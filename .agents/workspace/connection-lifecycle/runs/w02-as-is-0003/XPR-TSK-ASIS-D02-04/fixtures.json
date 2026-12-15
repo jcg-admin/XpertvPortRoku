@@ -1,0 +1,560 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "admitted": true,
+        "effect_proven": false,
+        "sid_known": false
+      },
+      "family": "admission_before_sid",
+      "id": "SEM-01",
+      "input": {
+        "action": "admission",
+        "current": {
+          "epoch": 7,
+          "generation": 1,
+          "host": "H1",
+          "operation": "op-A",
+          "owner": "A",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 7,
+          "generation": 1,
+          "host": "H1",
+          "operation": "op-A",
+          "owner": "A",
+          "positive": true,
+          "sid": null
+        }
+      }
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": false,
+        "positive": true,
+        "result_id": "op-A"
+      },
+      "family": "retained_result",
+      "id": "SEM-02",
+      "input": {
+        "action": "result",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 7,
+          "generation": 1,
+          "host": "H1",
+          "operation": "op-A",
+          "owner": "A",
+          "positive": true,
+          "sid": "SAME"
+        }
+      }
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": true,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "family": "retained_result",
+      "id": "SEM-03",
+      "input": {
+        "action": "result",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        }
+      }
+    },
+    {
+      "expected": {
+        "sid": "SAME",
+        "target": "H1"
+      },
+      "family": "host_change",
+      "id": "SEM-04",
+      "input": {
+        "action": "host",
+        "configured_host": "H2",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 7,
+          "generation": 1,
+          "host": "H1",
+          "operation": "op-A",
+          "owner": "A",
+          "positive": true,
+          "sid": "SAME"
+        }
+      }
+    },
+    {
+      "expected": {
+        "deduplication_adjudicated": false,
+        "effect_candidate": false,
+        "provenance_match": false,
+        "repeat_observed": false
+      },
+      "family": "foreign_callback",
+      "id": "SEM-05",
+      "input": {
+        "action": "callback",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 7,
+          "generation": 1,
+          "host": "H1",
+          "operation": "op-A",
+          "owner": "A",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "repeat": false
+      }
+    },
+    {
+      "expected": {
+        "deduplication_adjudicated": false,
+        "effect_candidate": false,
+        "provenance_match": false,
+        "repeat_observed": true
+      },
+      "family": "foreign_callback",
+      "id": "SEM-06",
+      "input": {
+        "action": "callback",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 7,
+          "generation": 1,
+          "host": "H1",
+          "operation": "op-A",
+          "owner": "A",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "repeat": true
+      }
+    },
+    {
+      "expected": {
+        "deduplication_adjudicated": false,
+        "effect_candidate": true,
+        "provenance_match": true,
+        "repeat_observed": true
+      },
+      "family": "foreign_callback",
+      "id": "SEM-07",
+      "input": {
+        "action": "callback",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "repeat": true
+      }
+    },
+    {
+      "expected": {
+        "local_retired": true,
+        "remote_confirmed": false,
+        "remote_request_count": 0
+      },
+      "family": "retire_without_sid",
+      "id": "SEM-08",
+      "input": {
+        "action": "retire",
+        "current": {
+          "epoch": 7,
+          "generation": 1,
+          "host": "H1",
+          "operation": "op-A",
+          "owner": "A",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 7,
+          "generation": 1,
+          "host": "H1",
+          "operation": "op-A",
+          "owner": "A",
+          "positive": true,
+          "sid": null
+        }
+      }
+    },
+    {
+      "expected": {
+        "local_retired": true,
+        "remote_confirmed": false,
+        "remote_request_count": 1
+      },
+      "family": "retire_without_sid",
+      "id": "SEM-09",
+      "input": {
+        "action": "retire",
+        "current": {
+          "epoch": 7,
+          "generation": 1,
+          "host": "H1",
+          "operation": "op-A",
+          "owner": "A",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 7,
+          "generation": 1,
+          "host": "H1",
+          "operation": "op-A",
+          "owner": "A",
+          "positive": true,
+          "sid": "SAME"
+        }
+      }
+    },
+    {
+      "expected": {
+        "logical_retired": true,
+        "physical_finished": false
+      },
+      "family": "retire_vs_finish",
+      "id": "SEM-10",
+      "input": {
+        "action": "finish",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 7,
+          "generation": 1,
+          "host": "H1",
+          "operation": "op-A",
+          "owner": "A",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "logical_retired": true,
+        "physical_finished": false
+      }
+    },
+    {
+      "expected": {
+        "logical_retired": true,
+        "physical_finished": true
+      },
+      "family": "retire_vs_finish",
+      "id": "SEM-11",
+      "input": {
+        "action": "finish",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 7,
+          "generation": 1,
+          "host": "H1",
+          "operation": "op-A",
+          "owner": "A",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "logical_retired": true,
+        "physical_finished": true
+      }
+    },
+    {
+      "expected": {
+        "foreign_observation": true,
+        "seek_pending": 31
+      },
+      "family": "foreign_seek",
+      "id": "SEM-12",
+      "input": {
+        "action": "seek",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 7,
+          "generation": 1,
+          "host": "H1",
+          "operation": "op-A",
+          "owner": "A",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "seek_pending": 31
+      }
+    },
+    {
+      "expected": {
+        "foreign_observation": false,
+        "seek_pending": 0
+      },
+      "family": "foreign_seek",
+      "id": "SEM-13",
+      "input": {
+        "action": "seek",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "seek_pending": 31
+      }
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": false,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "family": "single_identity_mismatch",
+      "id": "SEM-14",
+      "input": {
+        "action": "result",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 8,
+          "generation": 1,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        }
+      }
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": false,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "family": "single_identity_mismatch",
+      "id": "SEM-15",
+      "input": {
+        "action": "result",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 7,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        }
+      }
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": false,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "family": "single_identity_mismatch",
+      "id": "SEM-16",
+      "input": {
+        "action": "result",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "A",
+          "positive": true,
+          "sid": "SAME"
+        }
+      }
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": false,
+        "positive": true,
+        "result_id": "op-A"
+      },
+      "family": "single_identity_mismatch",
+      "id": "SEM-17",
+      "input": {
+        "action": "result",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-A",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        }
+      }
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": false,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "family": "single_identity_mismatch",
+      "id": "SEM-18",
+      "input": {
+        "action": "result",
+        "current": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H2",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        },
+        "event": {
+          "epoch": 8,
+          "generation": 2,
+          "host": "H1",
+          "operation": "op-B",
+          "owner": "B",
+          "positive": true,
+          "sid": "SAME"
+        }
+      }
+    }
+  ],
+  "model": "sem"
+}

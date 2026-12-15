@@ -1,0 +1,1254 @@
+{
+  "mode": "green",
+  "model": "identity",
+  "passed": 83,
+  "python": "3.13.5",
+  "results": [
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-01-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-01-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-01-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-02-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-02-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-02-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-03-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-03-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-03-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-04-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-04-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-04-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-05-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-05-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-05-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-06-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-06-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-06-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-07-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-07-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-07-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-08-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-08-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-08-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-09-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-09-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-09-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-10-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-10-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-10-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-11-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-11-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-11-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-12-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-12-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-12-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-13-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-13-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-13-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-14-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-14-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-14-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-15-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-15-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-15-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-16-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-16-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-16-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-17-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-17-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-17-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-18-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-18-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-18-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-19-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-19-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-19-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-20-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-20-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-20-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-21-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-21-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-21-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-22-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-22-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-22-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-23-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-23-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-23-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-24-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-24-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-24-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-25-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-25-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-25-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-26-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-26-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-26-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "family": "identity",
+      "id": "ID-27-valid",
+      "observed": {
+        "admit_evidence": true,
+        "discriminates": true,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_identity",
+      "id": "ID-27-wrong-cil",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "family": "constant_oracle",
+      "id": "ID-27-constant",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": false,
+        "same_identity": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "cross_component",
+      "id": "ID-token-collision",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "family": "wrong_method",
+      "id": "ID-other-method",
+      "observed": {
+        "admit_evidence": false,
+        "discriminates": true,
+        "same_identity": false
+      },
+      "pass": true
+    }
+  ],
+  "total": 83
+}

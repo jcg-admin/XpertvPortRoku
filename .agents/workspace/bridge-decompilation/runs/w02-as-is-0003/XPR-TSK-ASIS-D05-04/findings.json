@@ -1,0 +1,20 @@
+{
+  "findings": [
+    {
+      "classification": "synthetic_qualification_candidate",
+      "disposition": "awaiting_review",
+      "evidence_refs": [
+        "evidence.json",
+        "fixtures.json",
+        "tests/red.json",
+        "tests/green.json",
+        "synthetic-cases.json"
+      ],
+      "id": "D05-04-F01",
+      "native_qualified": false,
+      "statement": "Las 16 obligaciones por perfil, cuatro declaraciones y cinco arneses se conservaron por hash. El modelo distingue cancelación, orden FIFO, propiedad y callback tardío; los handles son contadores sintéticos. N03, N06, N07 y N08 no se cubren mediante un modelo de cola, y N04 sólo tiene evidencia conceptual. N04, N06, N07, N08 no tienen un arnés nativo específico acreditado. No se ejecutó Windows STA."
+    }
+  ],
+  "promotion": false,
+  "task": "XPR-TSK-ASIS-D05-04"
+}

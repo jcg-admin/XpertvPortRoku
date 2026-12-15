@@ -1,0 +1,1270 @@
+{
+  "control": "XPR-COORD-RECEIPT-W02-0021",
+  "worker_head": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+  "worker_tree": "c0ed54ab22afb64dc30676f4470aa4ba000b8869",
+  "parent": "7f91c893857f45ecf82f10f22a9db559d679d57a",
+  "coordinator_parent": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+  "originals": [
+    {
+      "name": "XPR-COORD-01-worker-02-inc-0021-handoff.md",
+      "bytes": 4856,
+      "sha256": "4f8272932530fb6ca41984883dfa51d975e853e761ba0129ad153cd470b23bea"
+    },
+    {
+      "name": "xpr-worker-02-inc-0021-delta-manifest.json",
+      "bytes": 27076,
+      "sha256": "43976bb20a58b30cef424401602b88fc561974c6541f8809fe0605c2ac10f640"
+    },
+    {
+      "name": "xpr-worker-02-inc-0021-private-delta.bundle",
+      "bytes": 97494,
+      "sha256": "91b5f135a6e811fe683ea51caa22578c8dd9ad136556a4fe62b92955054d267b"
+    },
+    {
+      "name": "xpr-worker-02-inc-0021-result-contract.json",
+      "bytes": 14037,
+      "sha256": "cbc15bdafe0711c060de3dcf0a73bec0f6d4a4d0634235e839a64fa7757c8bdb"
+    },
+    {
+      "name": "xpr-worker-02-inc-0021-verification.json",
+      "bytes": 1280,
+      "sha256": "cf7642b80aa5bb848f273813b25fb66a18ba90d498267b7a9da4538ad80c698e"
+    }
+  ],
+  "context_entries": [
+    86,
+    160,
+    257
+  ],
+  "source_identities": 13,
+  "postimages": 85,
+  "states": 5,
+  "manifest_entries": 80,
+  "dispositions": [
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/engineering/decompilation-detail.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/desktop-delta.rst",
+      "preimage_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "task": "XPR-TSK-ASIS-D01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "justification": "Destino focal: Discriminación de identidad y adecuación de arneses",
+      "mode": "proposal_or_justified_no_change",
+      "patch": "proposal.diff",
+      "path": "doc/engineering/decompilation-detail.rst",
+      "postimage_sha256": "6f576b620fcf809cd75b75b0a6adc81085ff9af8bd6164038303351c340a3155",
+      "preimage_sha256": "421da498058bee8e829220399309d40f495da3ca612436ef1259a3c085d6e2a7",
+      "task": "XPR-TSK-ASIS-D01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "INTEGRATED_CANDIDATE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/engineering/decompilation-detail.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/managed-inventory.rst",
+      "preimage_sha256": "306171ee327409321944876986421117480c13fa18aadf76587bd1661df290b1",
+      "task": "XPR-TSK-ASIS-D01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/engineering/decompilation-detail.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/semantic-baseline.rst",
+      "preimage_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+      "task": "XPR-TSK-ASIS-D01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/engineering/decompilation-detail.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/source-reconciliation.rst",
+      "preimage_sha256": "647d442ed92de597528fb173e4867076b4782519c91c8b250cde612aa4d3a840",
+      "task": "XPR-TSK-ASIS-D01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/engineering/decompilation-detail.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/desktop-check.rst",
+      "preimage_sha256": "bf0b152fc8b0560fcf1046389824580b0fd5e79ddfed9e0d0815ea5f7357c8c1",
+      "task": "XPR-TSK-ASIS-D01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/engineering/decompilation-detail.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "task": "XPR-TSK-ASIS-D01-04",
+      "current_preimage_matches": false,
+      "coord_disposition": "DEFER_GLOBAL_REGISTER"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/engineering/decompilation-detail.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "task": "XPR-TSK-ASIS-D01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/engineering/decompilation-detail.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/requirements/traceability.rst",
+      "preimage_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+      "task": "XPR-TSK-ASIS-D01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/bridge.rst",
+      "preimage_sha256": "06b7823dcb5ed80287f34afc4b5130267eddeb60fcae9f5428ed798673a4179d",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/bridge-flow.puml",
+      "preimage_sha256": "4fb104fadeae3e24188eefaf6f8542d3e04421ab7d39451b20ab9b842a248adf",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/network.rst",
+      "preimage_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/pipes.rst",
+      "preimage_sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "justification": "Destino focal: Oráculos de correlación SEM",
+      "mode": "proposal_or_justified_no_change",
+      "patch": "proposal.diff",
+      "path": "doc/architecture/session-race.rst",
+      "postimage_sha256": "39335a03e5e2e0b46607c20e30a65fc34454769793b960f99db13b216c90bbd4",
+      "preimage_sha256": "cb88a14032dd2416eadc73f04a3cf08d6b5066a35c31049ef073bf637c453306",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "current_preimage_matches": false,
+      "coord_disposition": "INTEGRATED_CANDIDATE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "current_preimage_matches": false,
+      "coord_disposition": "DEFER_GLOBAL_REGISTER"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/bridge.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "task": "XPR-TSK-ASIS-D03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/bridge.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/audio.rst",
+      "preimage_sha256": "560c72530bd4e8f0f12afaa14b6026779c2285045674f28449bca6fccda5e541",
+      "task": "XPR-TSK-ASIS-D03-04",
+      "current_preimage_matches": false,
+      "coord_disposition": "REVIEW_CHANGED_TARGET"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/bridge.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79",
+      "task": "XPR-TSK-ASIS-D03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "justification": "Destino focal: Modelo de selección y argumento del encoder",
+      "mode": "proposal_or_justified_no_change",
+      "patch": "proposal.diff",
+      "path": "doc/architecture/bridge.rst",
+      "postimage_sha256": "be5e5dba412151342bfb5516f190c466148d36f73c5f5d591a0adcc79eb1156f",
+      "preimage_sha256": "06b7823dcb5ed80287f34afc4b5130267eddeb60fcae9f5428ed798673a4179d",
+      "task": "XPR-TSK-ASIS-D03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "INTEGRATED_CANDIDATE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/bridge.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "task": "XPR-TSK-ASIS-D03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/bridge.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/groups.rst",
+      "preimage_sha256": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d",
+      "task": "XPR-TSK-ASIS-D03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/bridge.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/media.rst",
+      "preimage_sha256": "b1f4a4e329e195d0cf441ee3fa44333e6c8b7181463d909d982b1f8fc83e1a00",
+      "task": "XPR-TSK-ASIS-D03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/bridge.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/dependency-register.rst",
+      "preimage_sha256": "d9bfba322e20571a3bb0b5c5bc0f0efe9ff5628f69e142ec19cd592b0c878f94",
+      "task": "XPR-TSK-ASIS-D03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/bridge.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "task": "XPR-TSK-ASIS-D03-04",
+      "current_preimage_matches": false,
+      "coord_disposition": "DEFER_GLOBAL_REGISTER"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/bridge.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+      "task": "XPR-TSK-ASIS-D03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/as-is-build-install.puml",
+      "preimage_sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+      "task": "XPR-TSK-ASIS-D04-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/installer-flow.puml",
+      "preimage_sha256": "e6b14838b9c281ee3005da4441caec08851a5d350d52d5d436367f4c360e483d",
+      "task": "XPR-TSK-ASIS-D04-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/installer-flow.rst",
+      "preimage_sha256": "14457ff9bb22718e08b15c5084ffd8dc36eb699b67b6a8427c7a31e01be0e6c7",
+      "task": "XPR-TSK-ASIS-D04-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/installer.rst",
+      "preimage_sha256": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d",
+      "task": "XPR-TSK-ASIS-D04-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/ota.rst",
+      "preimage_sha256": "37edb661b49c01584db5148c582fefbb8f7a8b3f898b987454c29c95bb786d7d",
+      "task": "XPR-TSK-ASIS-D04-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/portal-api/ota-session.rst",
+      "preimage_sha256": "a7cf326252236a6bb56a28887fc5ed2bfa8bde05e3d38cb75c2dd964cd6b14f3",
+      "task": "XPR-TSK-ASIS-D04-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+      "task": "XPR-TSK-ASIS-D04-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/package-admission.rst",
+      "preimage_sha256": "9ad3bbb4208244c50738b6fd9a3b3e61b5178422388c109eb51b70da618aac05",
+      "task": "XPR-TSK-ASIS-D04-04",
+      "current_preimage_matches": false,
+      "coord_disposition": "REVIEW_CHANGED_TARGET"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "task": "XPR-TSK-ASIS-D04-04",
+      "current_preimage_matches": false,
+      "coord_disposition": "DEFER_GLOBAL_REGISTER"
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "justification": "Destino focal: Oráculos de admisión y efectos",
+      "mode": "proposal_or_justified_no_change",
+      "patch": "proposal.diff",
+      "path": "doc/requirements/installer-contracts.rst",
+      "postimage_sha256": "9e7ae79c75c3f1de6146d8a275247e2c10721aed36ca8a6a15b2e41e4c37593d",
+      "preimage_sha256": "801fe8d24726116b617668d736d52b1e22b3b72f16def79b2cb22c3e03a4480a",
+      "task": "XPR-TSK-ASIS-D04-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "INTEGRATED_CANDIDATE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "task": "XPR-TSK-ASIS-D04-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/quality/desktop-check.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "task": "XPR-TSK-ASIS-D05-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/quality/desktop-check.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/desktop-delta.rst",
+      "preimage_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "task": "XPR-TSK-ASIS-D05-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/quality/desktop-check.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/desktop.rst",
+      "preimage_sha256": "fb389bfeed26b958f9a446ba6eb1e102fba8c1897435b56db23f649b4069b915",
+      "task": "XPR-TSK-ASIS-D05-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/quality/desktop-check.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "task": "XPR-TSK-ASIS-D05-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/quality/desktop-check.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/operational-profiles.rst",
+      "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+      "task": "XPR-TSK-ASIS-D05-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "justification": "Destino focal: Cola sintética y brechas por perfil",
+      "mode": "proposal_or_justified_no_change",
+      "patch": "proposal.diff",
+      "path": "doc/quality/desktop-check.rst",
+      "postimage_sha256": "7023ed8e7f78558b65a10518c637a6e86883968607fdd373d0c4a86c6c94fb07",
+      "preimage_sha256": "bf0b152fc8b0560fcf1046389824580b0fd5e79ddfed9e0d0815ea5f7357c8c1",
+      "task": "XPR-TSK-ASIS-D05-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "INTEGRATED_CANDIDATE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/quality/desktop-check.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/diagrams/desktop-check.puml",
+      "preimage_sha256": "7ad1850653e89d761d05e57874b56582d4d450e6fbeabf617058a72d487a9eac",
+      "task": "XPR-TSK-ASIS-D05-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/quality/desktop-check.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "task": "XPR-TSK-ASIS-D05-04",
+      "current_preimage_matches": false,
+      "coord_disposition": "DEFER_GLOBAL_REGISTER"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/quality/desktop-check.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "task": "XPR-TSK-ASIS-D05-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    }
+  ],
+  "patches": [
+    {
+      "path": "doc/engineering/decompilation-detail.rst",
+      "task": "XPR-TSK-ASIS-D01-04",
+      "before": "421da498058bee8e829220399309d40f495da3ca612436ef1259a3c085d6e2a7",
+      "worker_after": "6f576b620fcf809cd75b75b0a6adc81085ff9af8bd6164038303351c340a3155",
+      "current_before": "421da498058bee8e829220399309d40f495da3ca612436ef1259a3c085d6e2a7",
+      "merged_after": "6f576b620fcf809cd75b75b0a6adc81085ff9af8bd6164038303351c340a3155",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/architecture/session-race.rst",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "before": "cb88a14032dd2416eadc73f04a3cf08d6b5066a35c31049ef073bf637c453306",
+      "worker_after": "39335a03e5e2e0b46607c20e30a65fc34454769793b960f99db13b216c90bbd4",
+      "current_before": "383f7fe2dc53b315615a54799f5a887c36929230ed7f13354e0556f0e3415cf1",
+      "merged_after": "24d64f9d5b5b6f6de622c620e7209e35a794fffbec405aea8f83b1bf22df6d9b",
+      "parallel_append": true
+    },
+    {
+      "path": "doc/architecture/bridge.rst",
+      "task": "XPR-TSK-ASIS-D03-04",
+      "before": "06b7823dcb5ed80287f34afc4b5130267eddeb60fcae9f5428ed798673a4179d",
+      "worker_after": "be5e5dba412151342bfb5516f190c466148d36f73c5f5d591a0adcc79eb1156f",
+      "current_before": "06b7823dcb5ed80287f34afc4b5130267eddeb60fcae9f5428ed798673a4179d",
+      "merged_after": "be5e5dba412151342bfb5516f190c466148d36f73c5f5d591a0adcc79eb1156f",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/requirements/installer-contracts.rst",
+      "task": "XPR-TSK-ASIS-D04-04",
+      "before": "801fe8d24726116b617668d736d52b1e22b3b72f16def79b2cb22c3e03a4480a",
+      "worker_after": "9e7ae79c75c3f1de6146d8a275247e2c10721aed36ca8a6a15b2e41e4c37593d",
+      "current_before": "801fe8d24726116b617668d736d52b1e22b3b72f16def79b2cb22c3e03a4480a",
+      "merged_after": "9e7ae79c75c3f1de6146d8a275247e2c10721aed36ca8a6a15b2e41e4c37593d",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/quality/desktop-check.rst",
+      "task": "XPR-TSK-ASIS-D05-04",
+      "before": "bf0b152fc8b0560fcf1046389824580b0fd5e79ddfed9e0d0815ea5f7357c8c1",
+      "worker_after": "7023ed8e7f78558b65a10518c637a6e86883968607fdd373d0c4a86c6c94fb07",
+      "current_before": "bf0b152fc8b0560fcf1046389824580b0fd5e79ddfed9e0d0815ea5f7357c8c1",
+      "merged_after": "7023ed8e7f78558b65a10518c637a6e86883968607fdd373d0c4a86c6c94fb07",
+      "parallel_append": false
+    }
+  ],
+  "reproduction": [
+    {
+      "task": "XPR-TSK-ASIS-D01-04",
+      "mode": "red",
+      "passed": 28,
+      "total": 83,
+      "sha256": "74070bd4a08e737b473b1b6f52a3067120d75a1075fb9b0bf344d9831decfc44",
+      "exit": 1
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-04",
+      "mode": "green",
+      "passed": 83,
+      "total": 83,
+      "sha256": "6606c0079fc741f17b82d006d994a88d4458caa6a9b441e74f0947bf7f134a28",
+      "exit": 0
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-04",
+      "mode": "red",
+      "passed": 5,
+      "total": 18,
+      "sha256": "d677bb9b50819d3ae8e024e67d4141ccc3d9ac735e654b0fb1fc3ecd88fdd332",
+      "exit": 1
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-04",
+      "mode": "green",
+      "passed": 18,
+      "total": 18,
+      "sha256": "36e04a5be32e31140a6051a02c764c3e750a70aa7023f6aeaf9a4fdfe401d69c",
+      "exit": 0
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-04",
+      "mode": "red",
+      "passed": 7,
+      "total": 9,
+      "sha256": "28bc5a2387d238bf7d31d33090b2172104cda86ff37821cda231def0a392ec39",
+      "exit": 1
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-04",
+      "mode": "green",
+      "passed": 9,
+      "total": 9,
+      "sha256": "d4f3fa12707b739e4cc2e4db9b6b80dfc6447c8b06414b41b4a05df167c2f4a0",
+      "exit": 0
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-04",
+      "mode": "red",
+      "passed": 11,
+      "total": 18,
+      "sha256": "3f958e07ae1abfa909e0246716f5def615675bbf97bbcf0eb8f094f385664fd5",
+      "exit": 1
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-04",
+      "mode": "green",
+      "passed": 18,
+      "total": 18,
+      "sha256": "a2ea5e84173155ce5fc222ef2ebaa3961f4b289263660477c39b5b49c9ec7207",
+      "exit": 0
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-04",
+      "mode": "red",
+      "passed": 3,
+      "total": 8,
+      "sha256": "7f76855a8f537e7b7c746c6f04ddb1262c311cfa49f1d70f2b99418a79a412a7",
+      "exit": 1
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-04",
+      "mode": "green",
+      "passed": 8,
+      "total": 8,
+      "sha256": "9eedf1e7a596551d42bce006b21d0fa0484b2e4b07d97fd1eaeb90d8193c360b",
+      "exit": 0
+    }
+  ],
+  "code_quality": [
+    {
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0003/XPR-TSK-ASIS-D01-04/tests/models.py",
+      "generic_filename": true,
+      "lines_over_79": [
+        5,
+        10
+      ],
+      "missing_docstrings": [],
+      "identifiers_with_digits": [],
+      "function_names": [
+        "identity"
+      ]
+    },
+    {
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0003/XPR-TSK-ASIS-D01-04/tests/run_cases.py",
+      "generic_filename": true,
+      "lines_over_79": [
+        23
+      ],
+      "missing_docstrings": [
+        "main"
+      ],
+      "identifiers_with_digits": [],
+      "function_names": [
+        "main"
+      ]
+    },
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/tests/iteration1-models.py",
+      "generic_filename": false,
+      "lines_over_79": [
+        4,
+        8,
+        26,
+        30
+      ],
+      "missing_docstrings": [],
+      "identifiers_with_digits": [],
+      "function_names": [
+        "sem"
+      ]
+    },
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/tests/models.py",
+      "generic_filename": true,
+      "lines_over_79": [
+        4,
+        8,
+        26,
+        30
+      ],
+      "missing_docstrings": [],
+      "identifiers_with_digits": [],
+      "function_names": [
+        "sem"
+      ]
+    },
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/tests/run_cases.py",
+      "generic_filename": true,
+      "lines_over_79": [
+        23
+      ],
+      "missing_docstrings": [
+        "main"
+      ],
+      "identifiers_with_digits": [],
+      "function_names": [
+        "main"
+      ]
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/tests/models.py",
+      "generic_filename": true,
+      "lines_over_79": [
+        10,
+        19,
+        22,
+        23,
+        24
+      ],
+      "missing_docstrings": [],
+      "identifiers_with_digits": [],
+      "function_names": [
+        "encoder"
+      ]
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/tests/run_cases.py",
+      "generic_filename": true,
+      "lines_over_79": [
+        23
+      ],
+      "missing_docstrings": [
+        "main"
+      ],
+      "identifiers_with_digits": [],
+      "function_names": [
+        "main"
+      ]
+    },
+    {
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/iteration1-models.py",
+      "generic_filename": false,
+      "lines_over_79": [
+        8,
+        16,
+        23,
+        27,
+        31,
+        32,
+        33
+      ],
+      "missing_docstrings": [],
+      "identifiers_with_digits": [],
+      "function_names": [
+        "package"
+      ]
+    },
+    {
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/models.py",
+      "generic_filename": true,
+      "lines_over_79": [
+        8,
+        16,
+        23,
+        27,
+        31,
+        33,
+        34
+      ],
+      "missing_docstrings": [],
+      "identifiers_with_digits": [],
+      "function_names": [
+        "package"
+      ]
+    },
+    {
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/run_cases.py",
+      "generic_filename": true,
+      "lines_over_79": [
+        23
+      ],
+      "missing_docstrings": [
+        "main"
+      ],
+      "identifiers_with_digits": [],
+      "function_names": [
+        "main"
+      ]
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/iteration1-models.py",
+      "generic_filename": false,
+      "lines_over_79": [
+        36
+      ],
+      "missing_docstrings": [],
+      "identifiers_with_digits": [],
+      "function_names": [
+        "sta"
+      ]
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/models.py",
+      "generic_filename": true,
+      "lines_over_79": [
+        14,
+        36
+      ],
+      "missing_docstrings": [],
+      "identifiers_with_digits": [],
+      "function_names": [
+        "sta"
+      ]
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/run_cases.py",
+      "generic_filename": true,
+      "lines_over_79": [
+        23
+      ],
+      "missing_docstrings": [
+        "main"
+      ],
+      "identifiers_with_digits": [],
+      "function_names": [
+        "main"
+      ]
+    }
+  ],
+  "priority_decisions": {
+    "reserved_native": 17,
+    "model_adequate": 1,
+    "insufficient": 9
+  },
+  "insufficient_harness_tokens": [
+    "0600000d",
+    "0600001a",
+    "06000028",
+    "0600002a",
+    "0600003f",
+    "06000040",
+    "06000041",
+    "06000042",
+    "06000043"
+  ],
+  "limitations": [
+    "Model evidence only; no historical or native execution",
+    "No BLD07 admission or promotion",
+    "No Sphinx or PlantUML render",
+    "Do not overwrite prior evidence; code quality correction required"
+  ],
+  "adjudication": "MODEL_EVIDENCE_REPRODUCED_PENDING_CODE_QUALITY_AND_BLD07",
+  "migration": {
+    "control": "XPR-COORD-RESEARCH-MIGRATION-0002",
+    "version": "1.0.0",
+    "common_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+    "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+    "common_research_total": 643,
+    "common_desktop": 229,
+    "private_desktop": 421,
+    "distinct_desktop_paths": 421,
+    "classification": {
+      "COMMON_AND_PRIVATE_IDENTICAL": 229,
+      "ALREADY_RELOCATED_EXACT": 60,
+      "PRIVATE_ONLY_REQUIRES_ADMISSION": 132
+    },
+    "common_groups": {
+      "research/worker02/inc-0008": 17,
+      "research/worker02/inc-0009": 18,
+      "research/worker02/inc-0012": 21,
+      "research/worker02/inc-0013": 60,
+      "research/worker02/inc-0014": 51,
+      "research/worker02/inc-0010": 5,
+      "research/runs/worker02/inc-0001": 21,
+      "research/worker02/inc-0006": 18,
+      "research/worker02/inc-0011": 12,
+      "research/worker02": 6
+    },
+    "pilot": {
+      "source": "research/runs/worker02/inc-0001/",
+      "target": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/",
+      "paths": 21,
+      "exact_renames": 21,
+      "git_diff": [
+        "R100\tresearch/runs/worker02/inc-0001/baseline-verification.json\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/baseline-verification.json",
+        "R100\tresearch/runs/worker02/inc-0001/bootstrap.log\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bootstrap.log",
+        "R100\tresearch/runs/worker02/inc-0001/bridge_audio_resources.json\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_audio_resources.json",
+        "R100\tresearch/runs/worker02/inc-0001/bridge_session.json\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_session.json",
+        "R100\tresearch/runs/worker02/inc-0001/capabilities.json\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json",
+        "R100\tresearch/runs/worker02/inc-0001/contract-tests-red.log\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests-red.log",
+        "R100\tresearch/runs/worker02/inc-0001/contract-tests.log\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests.log",
+        "R100\tresearch/runs/worker02/inc-0001/desktop_lifecycle.json\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/desktop_lifecycle.json",
+        "R100\tresearch/runs/worker02/inc-0001/dotnet.exit\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.exit",
+        "R100\tresearch/runs/worker02/inc-0001/dotnet.log\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.log",
+        "R100\tresearch/runs/worker02/inc-0001/ffmpeg-child.json\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/ffmpeg-child.json",
+        "R100\tresearch/runs/worker02/inc-0001/flow_inventory.json\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/flow_inventory.json",
+        "R100\tresearch/runs/worker02/inc-0001/git-tests.log\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/git-tests.log",
+        "R100\tresearch/runs/worker02/inc-0001/installer_contracts.json\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/installer_contracts.json",
+        "R100\tresearch/runs/worker02/inc-0001/method_contracts.json\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+        "R100\tresearch/runs/worker02/inc-0001/pip.exit\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.exit",
+        "R100\tresearch/runs/worker02/inc-0001/pip.log\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.log",
+        "R100\tresearch/runs/worker02/inc-0001/resource_ownership.json\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/resource_ownership.json",
+        "R100\tresearch/runs/worker02/inc-0001/uv.exit\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.exit",
+        "R100\tresearch/runs/worker02/inc-0001/uv.log\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.log",
+        "R100\tresearch/runs/worker02/inc-0001/verification-results.json\t.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/verification-results.json"
+      ],
+      "literal_reference_scan": [
+        {
+          "path": "research/runs/worker02/inc-0001/",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0022/receipt.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/findings.json",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/manifest.json",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/qualification.rst",
+            ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/findings.json",
+            ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/manifest.json",
+            ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/qualification.rst",
+            ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/method-priority-results.json",
+            ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+            ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/patch-02.diff",
+            ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__session-race.rst.patch",
+            "doc/architecture/desktop-delta.rst",
+            "doc/architecture/session-race.rst",
+            "research/worker02/inc-0012/test_callback_preparation.py"
+          ]
+        },
+        {
+          "path": "research/worker02/inc-0006/",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/findings.json",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/manifest.json",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/qualification.rst",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/findings.json",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/manifest.json",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/qualification.rst",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/residual-methods.json",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/residual-priority-matrix.json",
+            ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/findings.json",
+            ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/manifest.json",
+            ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/native-profile-identities.json",
+            ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+            ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/sta-qualification-matrix.json",
+            "research/worker02/inc-0013/consumer-results.json",
+            "research/worker02/inc-0013/native-compile.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/baseline-verification.json",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/bootstrap.log",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/bridge_audio_resources.json",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0022/receipt.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/findings.json",
+            ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/manifest.json",
+            ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/qualification.rst",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/bridge_session.json",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+            ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/patch-02.diff",
+            ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__session-race.rst.patch",
+            "doc/architecture/session-race.rst"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/capabilities.json",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/contract-tests-red.log",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/contract-tests.log",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/desktop_lifecycle.json",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/dotnet.exit",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/dotnet.log",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/ffmpeg-child.json",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/flow_inventory.json",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/git-tests.log",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/installer_contracts.json",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/method_contracts.json",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/findings.json",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/manifest.json",
+            ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/qualification.rst",
+            ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/method-priority-results.json",
+            ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+            "doc/architecture/desktop-delta.rst",
+            "research/worker02/inc-0012/test_callback_preparation.py"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/pip.exit",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/pip.log",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/resource_ownership.json",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/uv.exit",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/uv.log",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/verification-results.json",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json"
+          ]
+        }
+      ],
+      "distinct_consumers": [
+        ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+        ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0022/receipt.json",
+        ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+        ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+        ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/findings.json",
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/manifest.json",
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/qualification.rst",
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/findings.json",
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/manifest.json",
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/qualification.rst",
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/residual-methods.json",
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/residual-priority-matrix.json",
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/manifest.json",
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/qualification.rst",
+        ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/findings.json",
+        ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/manifest.json",
+        ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/native-profile-identities.json",
+        ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+        ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/sta-qualification-matrix.json",
+        ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/method-priority-results.json",
+        ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py",
+        ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/patch-02.diff",
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__session-race.rst.patch",
+        "doc/architecture/desktop-delta.rst",
+        "doc/architecture/session-race.rst",
+        "research/worker02/inc-0012/test_callback_preparation.py",
+        "research/worker02/inc-0013/consumer-results.json",
+        "research/worker02/inc-0013/native-compile.json"
+      ],
+      "potential_executable_consumers": [
+        ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py",
+        "research/worker02/inc-0012/test_callback_preparation.py"
+      ],
+      "disposition": "ISOLATED_RELOCATION_REPRODUCED_PENDING_CONSUMER_CLOSURE_AND_BLD07",
+      "common_paths_removed": 0,
+      "no_runtime_claim": true,
+      "distinct_pilot_consumers": [
+        ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+        ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0022/receipt.json",
+        ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+        ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+        ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/findings.json",
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/manifest.json",
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/qualification.rst",
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/manifest.json",
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/qualification.rst",
+        ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/method-priority-results.json",
+        ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py",
+        ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/patch-02.diff",
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__session-race.rst.patch",
+        "doc/architecture/desktop-delta.rst",
+        "doc/architecture/session-race.rst",
+        "research/worker02/inc-0012/test_callback_preparation.py"
+      ],
+      "literal_scan_scope": "Pilot and inc-0006 group; static literal paths only"
+    },
+    "limitations": [
+      "Literal scans do not prove dynamic path closure.",
+      "No movement of private-only or retained material into common candidate.",
+      "No change to active BLD07 or aggregate manifests.",
+      "Frozen source revisions remain available via Git."
+    ]
+  },
+  "code_quality_control": "XPR-PROJECT-CODE-QUALITY-0001 v1.0.0"
+}

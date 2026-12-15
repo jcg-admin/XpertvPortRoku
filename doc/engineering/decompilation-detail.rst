@@ -149,3 +149,16 @@ Se conciliaron 164 identidades contra XPR-W02-A0001: 130 L5 y 34 L6. Para las 27
 
 Propuesta de ``XPR-TSK-ASIS-D01-03``, padre privado ``d5543471f4a00c3492477cdc50159e808310f761``.
 No constituye aceptación ni cualificación nativa.
+
+
+Cualificación aislada Desktop ASIS-0003 — D01
+---------------------------------------------
+
+Se conservaron 164 identidades y los niveles 130 L5/34 L6. De 27 prioridades, una admite el
+modelo parcial de correlación, nueve tienen un arnés asignado insuficiente (raw_cases.cs.txt
+comprueba transporte/startSec, no las hipótesis de audio) y 17 quedan reservadas a cualificación
+nativa. Los controles de identidad compuesta y resultados constantes son sintéticos, no prueban
+equivalencia de un método.
+
+Campaña sintética: control defectuoso 28/83; modelo 83/83. Evidencias pendientes de adjudicación
+en ``XPR-TSK-ASIS-D01-04``. No se atribuye equivalencia productiva ni nativa.

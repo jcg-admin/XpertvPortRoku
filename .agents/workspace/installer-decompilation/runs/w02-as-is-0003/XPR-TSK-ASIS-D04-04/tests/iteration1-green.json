@@ -1,0 +1,256 @@
+{
+  "mode": "green",
+  "model": "package",
+  "passed": 17,
+  "python": "3.13.5",
+  "results": [
+    {
+      "expected": {
+        "ota_admitted": true,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-01",
+      "observed": {
+        "ota_admitted": true,
+        "ota_performed": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-02",
+      "observed": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-03",
+      "observed": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-04",
+      "observed": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-05",
+      "observed": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admission": false,
+        "identity_match": false
+      },
+      "family": "identity",
+      "id": "AUT-CASE-06",
+      "observed": {
+        "admission": false,
+        "identity_match": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admission": false,
+        "identity_match": true
+      },
+      "family": "identity",
+      "id": "AUT-CASE-07",
+      "observed": {
+        "admission": false,
+        "identity_match": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "experimental_pass": true,
+        "native_qualified": false,
+        "productive_budget_approved": false
+      },
+      "family": "evidence",
+      "id": "AUT-CASE-08",
+      "observed": {
+        "experimental_pass": true,
+        "native_qualified": false,
+        "productive_budget_approved": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "installation_performed": false,
+        "ota_admitted": false,
+        "selection_observed": "embedded"
+      },
+      "family": "manual",
+      "id": "AUT-CASE-09",
+      "observed": {
+        "installation_performed": false,
+        "ota_admitted": false,
+        "selection_observed": "embedded"
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "authority_inferred": false,
+        "configuration_effect": false,
+        "revision_match": false
+      },
+      "family": "configuration",
+      "id": "AUT-CASE-10",
+      "observed": {
+        "authority_inferred": false,
+        "configuration_effect": false,
+        "revision_match": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "distribution_admitted": false,
+        "distribution_performed": false
+      },
+      "family": "distribution",
+      "id": "AUT-CASE-11",
+      "observed": {
+        "distribution_admitted": false,
+        "distribution_performed": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "effect_confirmed": true,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "new"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-12",
+      "observed": {
+        "effect_confirmed": true,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "new"
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-13",
+      "observed": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-14",
+      "observed": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-15",
+      "observed": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "effect_confirmed": true,
+        "locator_retained": true,
+        "physical_cleanup": false
+      },
+      "family": "cleanup",
+      "id": "AUT-CASE-16",
+      "observed": {
+        "effect_confirmed": true,
+        "locator_retained": true,
+        "physical_cleanup": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "locator_retained": false,
+        "physical_cleanup": true
+      },
+      "family": "cleanup",
+      "id": "AUT-CASE-17",
+      "observed": {
+        "effect_confirmed": false,
+        "locator_retained": false,
+        "physical_cleanup": true
+      },
+      "pass": true
+    }
+  ],
+  "total": 17
+}

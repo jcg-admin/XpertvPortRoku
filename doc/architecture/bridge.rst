@@ -45,3 +45,16 @@ En la fuente Bridge coincidente con el baseline contractual, DetectEncoder sonde
 
 Propuesta de ``XPR-TSK-ASIS-D03-03``, padre privado ``d5543471f4a00c3492477cdc50159e808310f761``.
 No constituye aceptación ni cualificación nativa.
+
+
+Cualificación aislada Desktop ASIS-0003 — D03
+---------------------------------------------
+
+La fuente privada coincide con el baseline. DetectEncoder prueba QSV, NVENC y AMF, con retorno
+libx264. LaunchTranscode sólo contiene ramas explícitas QSV/NVENC; AMF produce el token libx264.
+El campo JSON en ping y sesión se llama encoder (encoderName y enc son variables C#). El modelo
+usa una fuente sintética y máximo dos intentos, no reproduce procesos, tiempo o hardware.
+D03-F01-SPIKE continúa PREPARED_NOT_AUTHORIZED_NOT_EXECUTED.
+
+Campaña sintética: control defectuoso 7/9; modelo 9/9. Evidencias pendientes de adjudicación en
+``XPR-TSK-ASIS-D03-04``. No se atribuye equivalencia productiva ni nativa.

@@ -1,0 +1,86 @@
+{
+  "base_revision": "7f91c893857f45ecf82f10f22a9db559d679d57a",
+  "entries": [
+    {
+      "path": "documentation-impact.json",
+      "sha256": "910e6bafdb1d85b05f773cd53a5e3b2eb8b65983b0ea094de500a72f40b2ff4f",
+      "size": 4716
+    },
+    {
+      "path": "evidence.json",
+      "sha256": "42bc53809bdcb1fb4ba0e82e15e01515e192778cb2ec67ef318f902e0894ecf6",
+      "size": 86945
+    },
+    {
+      "path": "execution-state.json",
+      "sha256": "6432543114065883d62636c05a56b432738ad92b4dc2836f27a8f41ffc075355",
+      "size": 1531
+    },
+    {
+      "path": "findings.json",
+      "sha256": "6ba684f6a67a842774d5643803dfcd474e4613c876cabedfd6effa866cfd0490",
+      "size": 1344
+    },
+    {
+      "path": "fixtures.json",
+      "sha256": "085a60393fe0be08494bbb9275054e397b6d08eb1ea9ea038d5e052667e9c242",
+      "size": 100078
+    },
+    {
+      "path": "proposal.diff",
+      "sha256": "8aef7716ef8550d2f711b37521857818572304331c9125db9c28a66a5478623f",
+      "size": 970
+    },
+    {
+      "path": "qualification.rst",
+      "sha256": "741a0b2b804a306c7224f43e39386fb2de5394681490af1de1cc2231c6fd64d8",
+      "size": 710
+    },
+    {
+      "path": "synthetic-cases.json",
+      "sha256": "40237d7baf9c0bedce759578c5b2b4c612f1aaabd51a2b86c319ba8cf531142b",
+      "size": 106468
+    },
+    {
+      "path": "tests/green.json",
+      "sha256": "6606c0079fc741f17b82d006d994a88d4458caa6a9b441e74f0947bf7f134a28",
+      "size": 28376
+    },
+    {
+      "path": "tests/initial-fixtures.json",
+      "sha256": "fa52e2593f144d277b3e2126dd731a6b03d7e31410d5fba421a77be418126cc0",
+      "size": 100078
+    },
+    {
+      "path": "tests/initial-green.json",
+      "sha256": "ddfff46e66e4fdb77fe9286d818091c4daa437ea904b78793f6e8376df9bf26e",
+      "size": 28349
+    },
+    {
+      "path": "tests/initial-red.json",
+      "sha256": "74070bd4a08e737b473b1b6f52a3067120d75a1075fb9b0bf344d9831decfc44",
+      "size": 28319
+    },
+    {
+      "path": "tests/models.py",
+      "sha256": "b64ad44be9c11ada5094f6ddb193cd4a837cf7f47037e3c18471ceb83706b4d2",
+      "size": 700
+    },
+    {
+      "path": "tests/red.json",
+      "sha256": "74070bd4a08e737b473b1b6f52a3067120d75a1075fb9b0bf344d9831decfc44",
+      "size": 28319
+    },
+    {
+      "path": "tests/run_cases.py",
+      "sha256": "ac947b2b2453f3ff554ff686528e4cc608662b70501cb6c084e7105a941fbb8a",
+      "size": 1090
+    },
+    {
+      "path": "verification.json",
+      "sha256": "fa8fc3b72b5cf26080579301314092a5ba93b9717a0237fd1160a5a01218e19f",
+      "size": 1296
+    }
+  ],
+  "task": "XPR-TSK-ASIS-D01-04"
+}

@@ -1,0 +1,84 @@
+diff --git a/research/runs/worker02/inc-0001/baseline-verification.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/baseline-verification.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/baseline-verification.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/baseline-verification.json
+diff --git a/research/runs/worker02/inc-0001/bootstrap.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bootstrap.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/bootstrap.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bootstrap.log
+diff --git a/research/runs/worker02/inc-0001/bridge_audio_resources.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_audio_resources.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/bridge_audio_resources.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_audio_resources.json
+diff --git a/research/runs/worker02/inc-0001/bridge_session.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_session.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/bridge_session.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_session.json
+diff --git a/research/runs/worker02/inc-0001/capabilities.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/capabilities.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json
+diff --git a/research/runs/worker02/inc-0001/contract-tests-red.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests-red.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/contract-tests-red.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests-red.log
+diff --git a/research/runs/worker02/inc-0001/contract-tests.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/contract-tests.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests.log
+diff --git a/research/runs/worker02/inc-0001/desktop_lifecycle.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/desktop_lifecycle.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/desktop_lifecycle.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/desktop_lifecycle.json
+diff --git a/research/runs/worker02/inc-0001/dotnet.exit b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.exit
+similarity index 100%
+rename from research/runs/worker02/inc-0001/dotnet.exit
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.exit
+diff --git a/research/runs/worker02/inc-0001/dotnet.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/dotnet.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.log
+diff --git a/research/runs/worker02/inc-0001/ffmpeg-child.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/ffmpeg-child.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/ffmpeg-child.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/ffmpeg-child.json
+diff --git a/research/runs/worker02/inc-0001/flow_inventory.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/flow_inventory.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/flow_inventory.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/flow_inventory.json
+diff --git a/research/runs/worker02/inc-0001/git-tests.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/git-tests.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/git-tests.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/git-tests.log
+diff --git a/research/runs/worker02/inc-0001/installer_contracts.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/installer_contracts.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/installer_contracts.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/installer_contracts.json
+diff --git a/research/runs/worker02/inc-0001/method_contracts.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/method_contracts.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json
+diff --git a/research/runs/worker02/inc-0001/pip.exit b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.exit
+similarity index 100%
+rename from research/runs/worker02/inc-0001/pip.exit
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.exit
+diff --git a/research/runs/worker02/inc-0001/pip.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/pip.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.log
+diff --git a/research/runs/worker02/inc-0001/resource_ownership.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/resource_ownership.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/resource_ownership.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/resource_ownership.json
+diff --git a/research/runs/worker02/inc-0001/uv.exit b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.exit
+similarity index 100%
+rename from research/runs/worker02/inc-0001/uv.exit
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.exit
+diff --git a/research/runs/worker02/inc-0001/uv.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/uv.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.log
+diff --git a/research/runs/worker02/inc-0001/verification-results.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/verification-results.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/verification-results.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/verification-results.json

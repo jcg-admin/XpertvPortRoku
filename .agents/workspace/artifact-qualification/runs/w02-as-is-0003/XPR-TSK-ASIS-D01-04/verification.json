@@ -1,0 +1,24 @@
+{
+  "deterministic_replay": true,
+  "documentation_preimages": 9,
+  "green_exit": 0,
+  "limitations": "Se conservaron 164 identidades y los niveles 130 L5/34 L6. De 27 prioridades, una admite el modelo parcial de correlación, nueve tienen un arnés asignado insuficiente (raw_cases.cs.txt comprueba transporte/startSec, no las hipótesis de audio) y 17 quedan reservadas a cualificación nativa. Los controles de identidad compuesta y resultados constantes son sintéticos, no prueban equivalencia de un método.",
+  "native_executed": false,
+  "patch_apply_check": true,
+  "patch_postimage_match": true,
+  "postimage_sha256": "6f576b620fcf809cd75b75b0a6adc81085ff9af8bd6164038303351c340a3155",
+  "preflight": {
+    "authority_adjudicated": "conditional dispatch XPR-COORD-W02-ASIS-0003",
+    "capacity_available": "Python standard library, no external effects",
+    "dependencies_satisfied": true,
+    "evidence_available": true,
+    "ownership_verified": true,
+    "ready_adjudicated": "local preflight; no institutional acceptance"
+  },
+  "red_exit": 1,
+  "same_expected_results": true,
+  "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+  "state_schema_id": "urn:xpr:agents:execution-state:0.2.0",
+  "state_valid": true,
+  "task": "XPR-TSK-ASIS-D01-04"
+}

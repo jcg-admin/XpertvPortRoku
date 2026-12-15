@@ -1,0 +1,321 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "ota_admitted": true,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-01",
+      "observed": {
+        "ota_admitted": true,
+        "ota_performed": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-02",
+      "observed": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-03",
+      "observed": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-04",
+      "observed": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-05",
+      "observed": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admission": false,
+        "identity_match": false
+      },
+      "family": "identity",
+      "id": "AUT-CASE-06",
+      "observed": {
+        "admission": false,
+        "identity_match": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "admission": false,
+        "identity_match": true
+      },
+      "family": "identity",
+      "id": "AUT-CASE-07",
+      "observed": {
+        "admission": false,
+        "identity_match": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "experimental_pass": true,
+        "native_qualified": false,
+        "productive_budget_approved": false
+      },
+      "family": "evidence",
+      "id": "AUT-CASE-08",
+      "observed": {
+        "experimental_pass": true,
+        "native_qualified": false,
+        "productive_budget_approved": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "installation_performed": false,
+        "ota_admitted": false,
+        "selection_observed": "embedded"
+      },
+      "family": "manual",
+      "id": "AUT-CASE-09",
+      "observed": {
+        "installation_performed": false,
+        "ota_admitted": false,
+        "selection_observed": "embedded"
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "authority_inferred": false,
+        "configuration_effect": false,
+        "revision_match": false
+      },
+      "family": "configuration",
+      "id": "AUT-CASE-10",
+      "observed": {
+        "authority_inferred": false,
+        "configuration_effect": false,
+        "revision_match": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "distribution_admitted": false,
+        "distribution_performed": false
+      },
+      "family": "distribution",
+      "id": "AUT-CASE-11",
+      "observed": {
+        "distribution_admitted": false,
+        "distribution_performed": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "effect_confirmed": true,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "new"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-12",
+      "observed": {
+        "effect_confirmed": true,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "new"
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-13",
+      "observed": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-14",
+      "observed": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-15",
+      "observed": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "effect_confirmed": true,
+        "locator_retained": true,
+        "physical_cleanup": false
+      },
+      "family": "cleanup",
+      "id": "AUT-CASE-16",
+      "observed": {
+        "effect_confirmed": true,
+        "locator_retained": true,
+        "physical_cleanup": false
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "locator_retained": false,
+        "physical_cleanup": true
+      },
+      "family": "cleanup",
+      "id": "AUT-CASE-17",
+      "observed": {
+        "effect_confirmed": false,
+        "locator_retained": false,
+        "physical_cleanup": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": false,
+        "selection": "previous"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-18",
+      "observed": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": false,
+        "selection": "previous"
+      },
+      "pass": true
+    }
+  ],
+  "commands": {
+    "green": "python3 -B tests/run_cases.py green",
+    "red": "python3 -B tests/run_cases.py red"
+  },
+  "families": {
+    "authority": 5,
+    "cleanup": 2,
+    "configuration": 1,
+    "distribution": 1,
+    "evidence": 1,
+    "identity": 2,
+    "manual": 1,
+    "provisional": 5
+  },
+  "fixture": {
+    "path": "fixtures.json",
+    "sha256": "70e9db0cc116e4c8105b6d8a81b3de99be9f09c3f775b8ae2a8720cc43ffc453",
+    "size": 6993
+  },
+  "green": {
+    "exit": 0,
+    "log": {
+      "path": "tests/green.json",
+      "sha256": "a2ea5e84173155ce5fc222ef2ebaa3961f4b289263660477c39b5b49c9ec7207",
+      "size": 6237
+    },
+    "matched": 18,
+    "total": 18
+  },
+  "independent_deterministic_reexecution": true,
+  "limits": "Las ocho fronteras se evaluaron mediante etiquetas en memoria. ZIP válido sin autoridad sintética vigente no admite el candidato OTA; identidad y manifest se comprueban por separado. Confirmación requiere provisional preparado, solicitud/selección vigente y autoridad; la limpieza se observa aparte. No se acredita proveedor real, linealización del producto, ZIP productivo ni presupuesto nuevo. Se preservan AUT-01–07, SEM-05, 350/42 y fail-closed.",
+  "python": "3.13.5",
+  "red": {
+    "exit": 1,
+    "log": {
+      "path": "tests/red.json",
+      "sha256": "3f958e07ae1abfa909e0246716f5def615675bbf97bbcf0eb8f094f385664fd5",
+      "size": 6227
+    },
+    "matched": 11,
+    "negative_controls": [
+      "AUT-CASE-02",
+      "AUT-CASE-03",
+      "AUT-CASE-04",
+      "AUT-CASE-15",
+      "AUT-CASE-16",
+      "AUT-CASE-17",
+      "AUT-CASE-18"
+    ],
+    "total": 18
+  },
+  "scope": "synthetic_model_only",
+  "task": "XPR-TSK-ASIS-D04-04"
+}

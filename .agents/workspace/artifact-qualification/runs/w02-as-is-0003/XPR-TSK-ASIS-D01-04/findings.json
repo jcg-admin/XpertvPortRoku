@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "classification": "synthetic_qualification_candidate",
+      "disposition": "awaiting_review",
+      "evidence_refs": [
+        "evidence.json",
+        "fixtures.json",
+        "tests/red.json",
+        "tests/green.json",
+        "synthetic-cases.json"
+      ],
+      "id": "D01-04-F01",
+      "native_qualified": false,
+      "statement": "Se conservaron 164 identidades y los niveles 130 L5/34 L6. De 27 prioridades, una admite el modelo parcial de correlación, nueve tienen un arnés asignado insuficiente (raw_cases.cs.txt comprueba transporte/startSec, no las hipótesis de audio) y 17 quedan reservadas a cualificación nativa. Los controles de identidad compuesta y resultados constantes son sintéticos, no prueban equivalencia de un método."
+    },
+    {
+      "classification": "fixture_construction_defect_corrected",
+      "evidence_refs": [
+        "tests/initial-fixtures.json",
+        "tests/initial-red.json",
+        "tests/initial-green.json",
+        "evidence.json"
+      ],
+      "id": "D01-04-F02",
+      "statement": "27 mutaciones iniciales compartían alias reference/observed; GREEN inicial 56/83. Se conservan los tres originales iniciales, se restauró sólo la referencia auténtica y no se cambió el oráculo."
+    }
+  ],
+  "promotion": false,
+  "task": "XPR-TSK-ASIS-D01-04"
+}

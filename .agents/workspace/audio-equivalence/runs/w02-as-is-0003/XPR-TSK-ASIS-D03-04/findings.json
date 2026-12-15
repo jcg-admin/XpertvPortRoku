@@ -1,0 +1,28 @@
+{
+  "findings": [
+    {
+      "classification": "synthetic_qualification_candidate",
+      "disposition": "awaiting_review",
+      "evidence_refs": [
+        "evidence.json",
+        "fixtures.json",
+        "tests/red.json",
+        "tests/green.json",
+        "synthetic-cases.json"
+      ],
+      "id": "D03-04-F01",
+      "native_qualified": false,
+      "statement": "La fuente privada coincide con el baseline. DetectEncoder prueba QSV, NVENC y AMF, con retorno libx264. LaunchTranscode sólo contiene ramas explícitas QSV/NVENC; AMF produce el token libx264. El campo JSON en ping y sesión se llama encoder (encoderName y enc son variables C#). El modelo usa una fuente sintética y máximo dos intentos, no reproduce procesos, tiempo o hardware. D03-F01-SPIKE continúa PREPARED_NOT_AUTHORIZED_NOT_EXECUTED."
+    },
+    {
+      "classification": "static_documentary_correction",
+      "evidence_refs": [
+        "evidence.json"
+      ],
+      "id": "D03-04-F02",
+      "statement": "El campo JSON es encoder, no enc. Los identificadores encoderName y enc son variables de la implementación, no nombres de campo."
+    }
+  ],
+  "promotion": false,
+  "task": "XPR-TSK-ASIS-D03-04"
+}

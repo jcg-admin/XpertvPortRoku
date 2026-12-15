@@ -1,0 +1,20 @@
+{
+  "findings": [
+    {
+      "classification": "synthetic_qualification_candidate",
+      "disposition": "awaiting_review",
+      "evidence_refs": [
+        "evidence.json",
+        "fixtures.json",
+        "tests/red.json",
+        "tests/green.json",
+        "synthetic-cases.json"
+      ],
+      "id": "D04-04-F01",
+      "native_qualified": false,
+      "statement": "Las ocho fronteras se evaluaron mediante etiquetas en memoria. ZIP válido sin autoridad sintética vigente no admite el candidato OTA; identidad y manifest se comprueban por separado. Confirmación requiere provisional preparado, solicitud/selección vigente y autoridad; la limpieza se observa aparte. No se acredita proveedor real, linealización del producto, ZIP productivo ni presupuesto nuevo. Se preservan AUT-01–07, SEM-05, 350/42 y fail-closed."
+    }
+  ],
+  "promotion": false,
+  "task": "XPR-TSK-ASIS-D04-04"
+}

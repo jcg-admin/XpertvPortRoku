@@ -1,0 +1,298 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "ota_admitted": true,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-01",
+      "input": {
+        "authority": "current",
+        "identity_match": true,
+        "manifest_match": true,
+        "mode": "authority",
+        "revision_match": true,
+        "valid_zip": true
+      }
+    },
+    {
+      "expected": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-02",
+      "input": {
+        "authority": "absent",
+        "identity_match": true,
+        "manifest_match": true,
+        "mode": "authority",
+        "revision_match": true,
+        "valid_zip": true
+      }
+    },
+    {
+      "expected": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-03",
+      "input": {
+        "authority": "revoked",
+        "identity_match": true,
+        "manifest_match": true,
+        "mode": "authority",
+        "revision_match": true,
+        "valid_zip": true
+      }
+    },
+    {
+      "expected": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-04",
+      "input": {
+        "authority": "current",
+        "identity_match": true,
+        "manifest_match": true,
+        "mode": "authority",
+        "revision_match": false,
+        "valid_zip": true
+      }
+    },
+    {
+      "expected": {
+        "ota_admitted": false,
+        "ota_performed": false
+      },
+      "family": "authority",
+      "id": "AUT-CASE-05",
+      "input": {
+        "authority": "current",
+        "identity_match": true,
+        "manifest_match": false,
+        "mode": "authority",
+        "revision_match": true,
+        "valid_zip": true
+      }
+    },
+    {
+      "expected": {
+        "admission": false,
+        "identity_match": false
+      },
+      "family": "identity",
+      "id": "AUT-CASE-06",
+      "input": {
+        "expected_id": "ZIP-A",
+        "mode": "identity",
+        "observed_id": "ZIP-B",
+        "valid_zip": true
+      }
+    },
+    {
+      "expected": {
+        "admission": false,
+        "identity_match": true
+      },
+      "family": "identity",
+      "id": "AUT-CASE-07",
+      "input": {
+        "expected_id": "ZIP-A",
+        "mode": "identity",
+        "observed_id": "ZIP-A",
+        "valid_zip": false
+      }
+    },
+    {
+      "expected": {
+        "experimental_pass": true,
+        "native_qualified": false,
+        "productive_budget_approved": false
+      },
+      "family": "evidence",
+      "id": "AUT-CASE-08",
+      "input": {
+        "mode": "evidence",
+        "passed": true
+      }
+    },
+    {
+      "expected": {
+        "installation_performed": false,
+        "ota_admitted": false,
+        "selection_observed": "embedded"
+      },
+      "family": "manual",
+      "id": "AUT-CASE-09",
+      "input": {
+        "mode": "manual",
+        "source": "embedded"
+      }
+    },
+    {
+      "expected": {
+        "authority_inferred": false,
+        "configuration_effect": false,
+        "revision_match": false
+      },
+      "family": "configuration",
+      "id": "AUT-CASE-10",
+      "input": {
+        "expected_revision": "R2",
+        "mode": "configuration",
+        "revision": "R1"
+      }
+    },
+    {
+      "expected": {
+        "distribution_admitted": false,
+        "distribution_performed": false
+      },
+      "family": "distribution",
+      "id": "AUT-CASE-11",
+      "input": {
+        "distribution_authorized": false,
+        "mode": "distribution"
+      }
+    },
+    {
+      "expected": {
+        "effect_confirmed": true,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "new"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-12",
+      "input": {
+        "authority": "current",
+        "confirmation_ok": true,
+        "identity_match": true,
+        "manifest_match": true,
+        "mode": "provisional",
+        "prepared": true,
+        "revision_match": true,
+        "selection_current": true,
+        "valid_zip": true
+      }
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-13",
+      "input": {
+        "authority": "current",
+        "confirmation_ok": false,
+        "identity_match": true,
+        "manifest_match": true,
+        "mode": "provisional",
+        "prepared": true,
+        "revision_match": true,
+        "selection_current": true,
+        "valid_zip": true
+      }
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-14",
+      "input": {
+        "authority": "current",
+        "confirmation_ok": true,
+        "identity_match": true,
+        "manifest_match": true,
+        "mode": "provisional",
+        "prepared": true,
+        "revision_match": true,
+        "selection_current": false,
+        "valid_zip": true
+      }
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": true,
+        "selection": "previous"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-15",
+      "input": {
+        "authority": "revoked",
+        "confirmation_ok": true,
+        "identity_match": true,
+        "manifest_match": true,
+        "mode": "provisional",
+        "prepared": true,
+        "revision_match": true,
+        "selection_current": true,
+        "valid_zip": true
+      }
+    },
+    {
+      "expected": {
+        "effect_confirmed": true,
+        "locator_retained": true,
+        "physical_cleanup": false
+      },
+      "family": "cleanup",
+      "id": "AUT-CASE-16",
+      "input": {
+        "cleanup_ok": false,
+        "confirmed": true,
+        "mode": "cleanup"
+      }
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "locator_retained": false,
+        "physical_cleanup": true
+      },
+      "family": "cleanup",
+      "id": "AUT-CASE-17",
+      "input": {
+        "cleanup_ok": true,
+        "confirmed": false,
+        "mode": "cleanup"
+      }
+    },
+    {
+      "expected": {
+        "effect_confirmed": false,
+        "physical_cleanup": false,
+        "provisional_prepared": false,
+        "selection": "previous"
+      },
+      "family": "provisional",
+      "id": "AUT-CASE-18",
+      "input": {
+        "authority": "current",
+        "confirmation_ok": true,
+        "identity_match": true,
+        "manifest_match": true,
+        "mode": "provisional",
+        "prepared": false,
+        "revision_match": true,
+        "selection_current": true,
+        "valid_zip": true
+      }
+    }
+  ],
+  "model": "package"
+}

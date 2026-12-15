@@ -1,0 +1,71 @@
+{
+  "base_revision": "7f91c893857f45ecf82f10f22a9db559d679d57a",
+  "entries": [
+    {
+      "path": "documentation-impact.json",
+      "sha256": "061e45a10c4b8e903b43740fb9c8ee53f1ae5521e99a20050ced81fdeb849e8b",
+      "size": 5075
+    },
+    {
+      "path": "evidence.json",
+      "sha256": "d5f1b6e755adac7f9bed77c71a164314c442b7f0e4bd47e667cb06974a87c521",
+      "size": 14514
+    },
+    {
+      "path": "execution-state.json",
+      "sha256": "a723e2f4645b36174e2ec202858b39601290a92bdeb73cf094521a6051cf1da4",
+      "size": 1531
+    },
+    {
+      "path": "findings.json",
+      "sha256": "c19d17320d15da7cbabc7f775cbd6e4d14e986adc3382e890f3dad6ac85257be",
+      "size": 1191
+    },
+    {
+      "path": "fixtures.json",
+      "sha256": "43686e03430d4fc4de5cf9a018448395bd90fdff6c3d3068c568f19b39ed8bb4",
+      "size": 8412
+    },
+    {
+      "path": "proposal.diff",
+      "sha256": "33cea71ceafc90a0564e1fb56cacbe1789bcaf28a7b7c1b1a4d1011927e599d3",
+      "size": 972
+    },
+    {
+      "path": "qualification.rst",
+      "sha256": "e2378d65ad62fcec039394882788f91c0c564fb3ded1236aabdb20f1533ed7b3",
+      "size": 723
+    },
+    {
+      "path": "synthetic-cases.json",
+      "sha256": "8c6b6ff9a76af40bf0d40ee696b281e3e27228424801a47520ab60f3875a6f17",
+      "size": 13946
+    },
+    {
+      "path": "tests/green.json",
+      "sha256": "d4f3fa12707b739e4cc2e4db9b6b80dfc6447c8b06414b41b4a05df167c2f4a0",
+      "size": 12521
+    },
+    {
+      "path": "tests/models.py",
+      "sha256": "f0c4cd1184e673ad3085fe48676b421ef9f700a5cfa3d9a8b9936b21d71cc40f",
+      "size": 1463
+    },
+    {
+      "path": "tests/red.json",
+      "sha256": "28bc5a2387d238bf7d31d33090b2172104cda86ff37821cda231def0a392ec39",
+      "size": 12525
+    },
+    {
+      "path": "tests/run_cases.py",
+      "sha256": "ac947b2b2453f3ff554ff686528e4cc608662b70501cb6c084e7105a941fbb8a",
+      "size": 1090
+    },
+    {
+      "path": "verification.json",
+      "sha256": "b120199182e29ece7221ba2bc0c3bf8d71b6e9e51cf32157ac897cc2721f2998",
+      "size": 1331
+    }
+  ],
+  "task": "XPR-TSK-ASIS-D03-04"
+}

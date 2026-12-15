@@ -1,0 +1,245 @@
+{
+  "mode": "red",
+  "model": "sta",
+  "passed": 3,
+  "python": "3.13.5",
+  "results": [
+    {
+      "expected": {
+        "closed": true,
+        "effects": [],
+        "handles_modelled": 0,
+        "native_closed": false,
+        "owner": null,
+        "queued": 0,
+        "retired": [
+          "A"
+        ]
+      },
+      "family": "cancel_before_drain",
+      "id": "STA-01",
+      "observed": {
+        "closed": true,
+        "effects": [
+          "A"
+        ],
+        "handles_modelled": 1,
+        "native_closed": false,
+        "owner": null,
+        "queued": 0,
+        "retired": [
+          "A"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "closed": false,
+        "effects": [
+          "A",
+          "A"
+        ],
+        "handles_modelled": 1,
+        "native_closed": false,
+        "owner": "A",
+        "queued": 0,
+        "retired": []
+      },
+      "family": "queue_order",
+      "id": "STA-02",
+      "observed": {
+        "closed": false,
+        "effects": [
+          "A",
+          "A"
+        ],
+        "handles_modelled": 1,
+        "native_closed": false,
+        "owner": "A",
+        "queued": 0,
+        "retired": []
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "closed": false,
+        "effects": [
+          "B"
+        ],
+        "handles_modelled": 1,
+        "native_closed": false,
+        "owner": "B",
+        "queued": 0,
+        "retired": [
+          "A"
+        ]
+      },
+      "family": "owner_replacement",
+      "id": "STA-03",
+      "observed": {
+        "closed": false,
+        "effects": [
+          "A",
+          "B"
+        ],
+        "handles_modelled": 1,
+        "native_closed": false,
+        "owner": "B",
+        "queued": 0,
+        "retired": [
+          "A"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "closed": false,
+        "effects": [],
+        "handles_modelled": 1,
+        "native_closed": false,
+        "owner": null,
+        "queued": 0,
+        "retired": [
+          "A"
+        ]
+      },
+      "family": "retire_before_callback",
+      "id": "STA-04",
+      "observed": {
+        "closed": false,
+        "effects": [
+          "A"
+        ],
+        "handles_modelled": 1,
+        "native_closed": false,
+        "owner": null,
+        "queued": 0,
+        "retired": [
+          "A"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "closed": true,
+        "effects": [
+          "A"
+        ],
+        "handles_modelled": 0,
+        "native_closed": false,
+        "owner": null,
+        "queued": 0,
+        "retired": [
+          "A"
+        ]
+      },
+      "family": "close_order",
+      "id": "STA-05",
+      "observed": {
+        "closed": true,
+        "effects": [
+          "A",
+          "A"
+        ],
+        "handles_modelled": 1,
+        "native_closed": false,
+        "owner": null,
+        "queued": 0,
+        "retired": [
+          "A"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "closed": true,
+        "effects": [],
+        "handles_modelled": 0,
+        "native_closed": false,
+        "owner": null,
+        "queued": 0,
+        "retired": [
+          "A"
+        ]
+      },
+      "family": "close_without_callback",
+      "id": "STA-06",
+      "observed": {
+        "closed": true,
+        "effects": [],
+        "handles_modelled": 0,
+        "native_closed": false,
+        "owner": null,
+        "queued": 0,
+        "retired": [
+          "A"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "closed": false,
+        "effects": [],
+        "handles_modelled": 1,
+        "native_closed": false,
+        "owner": "B",
+        "queued": 0,
+        "retired": [
+          "A"
+        ]
+      },
+      "family": "owner_replacement",
+      "id": "STA-07",
+      "observed": {
+        "closed": false,
+        "effects": [
+          "A"
+        ],
+        "handles_modelled": 1,
+        "native_closed": false,
+        "owner": "B",
+        "queued": 0,
+        "retired": [
+          "A"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "closed": false,
+        "effects": [
+          "callback-1",
+          "callback-2"
+        ],
+        "handles_modelled": 1,
+        "native_closed": false,
+        "owner": "A",
+        "queued": 0,
+        "retired": []
+      },
+      "family": "queue_order",
+      "id": "STA-08",
+      "observed": {
+        "closed": false,
+        "effects": [
+          "callback-1",
+          "callback-2"
+        ],
+        "handles_modelled": 1,
+        "native_closed": false,
+        "owner": "A",
+        "queued": 0,
+        "retired": []
+      },
+      "pass": true
+    }
+  ],
+  "total": 8
+}

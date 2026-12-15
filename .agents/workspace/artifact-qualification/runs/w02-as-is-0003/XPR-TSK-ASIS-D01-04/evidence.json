@@ -1,0 +1,2179 @@
+{
+  "analysis": [
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          15,
+          "static void Check(bool value, string name) {"
+        ],
+        [
+          22,
+          "Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA,"
+        ],
+        [
+          25,
+          "Check(!Field<bool>(bridge,\"running\") &&"
+        ],
+        [
+          28,
+          "Check(Field<Label>(bridge,\"lblStream\") != null &&"
+        ],
+        [
+          34,
+          "RuntimeHelpers.RunClassConstructor(installerType.TypeHandle);"
+        ],
+        [
+          37,
+          "Check(version == 50, \"fixture embedded build version\");"
+        ],
+        [
+          39,
+          "Check(installer.Text.Contains(\"Compilación v50\"), \"initialized build title\");"
+        ],
+        [
+          40,
+          "Check(Field<Button>(installer,\"btnInstall\") != null &&"
+        ],
+        [
+          48,
+          "Check(pass.UseSystemPasswordChar, \"password masked\");"
+        ],
+        [
+          50,
+          "Check(!pass.UseSystemPasswordChar, \"password visible\");"
+        ],
+        [
+          52,
+          "Check(pass.UseSystemPasswordChar, \"password masked again\");"
+        ]
+      ],
+      "expected_observation": "Dos instancias no comparten controles ni identidad; comparar referencias, enlaces de cierre y estado inicial sin Show/Load.",
+      "gap": "Windows STA y dos instancias con inspección de referencias y eventos.",
+      "harness": {
+        "bytes": 2791,
+        "path": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+        "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984"
+      },
+      "hypothesis": "Dos instancias no comparten controles ni identidad; comparar referencias, enlaces de cierre y estado inicial sin Show/Load.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "4bf4c389e6743c9ba86764265edbbd8a7a973d47608c4ae4f498e66183e3950b",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D03",
+        "signature": "XuperTvBridge.BridgeForm::.ctor()->void instance",
+        "token": "06000002"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; constructor y enlaces bajo revisión exacta; excluir inicialización externa.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Construye estado de instancia, inicializa controles y enlaza presentación y cierre.",
+      "static_observation": "NativeOwnerProbe crea una instancia Bridge; verifica running, listener y controles. Falta comparar dos instancias y enlaces de cierre."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          20,
+          "static void Check(bool condition, string contract) {"
+        ],
+        [
+          34,
+          "Check(line != null && line.Contains(\" 200 \"), \"accept callback /ping\");"
+        ],
+        [
+          40,
+          "Call(bridge, \"StartServer\");"
+        ],
+        [
+          43,
+          "Check(Field<bool>(bridge, \"running\") && listener != null && thread != null,"
+        ],
+        [
+          46,
+          "Check(IPAddress.IsLoopback(ep.Address) && ep.Port > 0, \"fixture loopback\");"
+        ],
+        [
+          51,
+          "Check(!Field<bool>(bridge, \"running\"), \"running false\");"
+        ],
+        [
+          52,
+          "Check(thread.Join(3000), \"accept thread retires\");"
+        ],
+        [
+          53,
+          "Check(Field<string>(bridge, \"activeSid\") == null, \"no active SID\");"
+        ],
+        [
+          57,
+          "Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA, \"fixture STA\");"
+        ],
+        [
+          65,
+          "Call(bridge, \"StopServer\");"
+        ],
+        [
+          68,
+          "Call(bridge, \"ShutdownAll\");"
+        ],
+        [
+          74,
+          "} finally { Call(bridge, \"ShutdownAll\"); }"
+        ]
+      ],
+      "expected_observation": "Inicio exitoso publica listener, puerto y hilo del propietario; fallo de bind no publica una generación utilizable.",
+      "gap": "Windows STA y listener; discriminante de fallo bind pendiente.",
+      "harness": {
+        "bytes": 3474,
+        "path": "research/worker02/inc-0011/NativeListenerProbe.cs",
+        "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de"
+      },
+      "hypothesis": "Inicio exitoso publica listener, puerto y hilo del propietario; fallo de bind no publica una generación utilizable.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "6ff455ca775f9aee25fd49206f19fad654b0560e53c8616396b4bafce64f531c",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D01",
+        "signature": "XuperTvBridge.BridgeForm::StartServer()->void instance",
+        "token": "06000006"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA y loopback aislado; observar identidad y salida del hilo.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Si está detenido abre escucha IPv4 y arranca aceptación en hilo de fondo. Informa fallos al usuario.",
+      "static_observation": "NativeListenerProbe Start verifica running, listener, hilo, loopback y ping. No induce fallo bind."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          20,
+          "static void Check(bool condition, string contract) {"
+        ],
+        [
+          34,
+          "Check(line != null && line.Contains(\" 200 \"), \"accept callback /ping\");"
+        ],
+        [
+          40,
+          "Call(bridge, \"StartServer\");"
+        ],
+        [
+          43,
+          "Check(Field<bool>(bridge, \"running\") && listener != null && thread != null,"
+        ],
+        [
+          46,
+          "Check(IPAddress.IsLoopback(ep.Address) && ep.Port > 0, \"fixture loopback\");"
+        ],
+        [
+          51,
+          "Check(!Field<bool>(bridge, \"running\"), \"running false\");"
+        ],
+        [
+          52,
+          "Check(thread.Join(3000), \"accept thread retires\");"
+        ],
+        [
+          53,
+          "Check(Field<string>(bridge, \"activeSid\") == null, \"no active SID\");"
+        ],
+        [
+          57,
+          "Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA, \"fixture STA\");"
+        ],
+        [
+          65,
+          "Call(bridge, \"StopServer\");"
+        ],
+        [
+          68,
+          "Call(bridge, \"ShutdownAll\");"
+        ],
+        [
+          74,
+          "} finally { Call(bridge, \"ShutdownAll\"); }"
+        ]
+      ],
+      "expected_observation": "Parar A frente a inicio B; la parada de A no cierra el listener ni productor de B.",
+      "gap": "Intercalado con dos propietarios y recursos; Windows STA.",
+      "harness": {
+        "bytes": 3474,
+        "path": "research/worker02/inc-0011/NativeListenerProbe.cs",
+        "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de"
+      },
+      "hypothesis": "Parar A frente a inicio B; la parada de A no cierra el listener ni productor de B.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "398634958ceccebf87d5ada03aae75e518a91550d412c87d2a6ce582268f9bbd",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D01",
+        "signature": "XuperTvBridge.BridgeForm::StopServer()->void instance",
+        "token": "06000007"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; observar retiro de puerto, hilo y propietario con barreras.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Desactiva la bandera, detiene escucha y transmisión y restablece los controles.",
+      "static_observation": "NativeListenerProbe ejecuta StopServer y verifica running, join y SID nulo; arranque y parada son secuenciales."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          20,
+          "static void Check(bool condition, string contract) {"
+        ],
+        [
+          34,
+          "Check(line != null && line.Contains(\" 200 \"), \"accept callback /ping\");"
+        ],
+        [
+          40,
+          "Call(bridge, \"StartServer\");"
+        ],
+        [
+          43,
+          "Check(Field<bool>(bridge, \"running\") && listener != null && thread != null,"
+        ],
+        [
+          46,
+          "Check(IPAddress.IsLoopback(ep.Address) && ep.Port > 0, \"fixture loopback\");"
+        ],
+        [
+          51,
+          "Check(!Field<bool>(bridge, \"running\"), \"running false\");"
+        ],
+        [
+          52,
+          "Check(thread.Join(3000), \"accept thread retires\");"
+        ],
+        [
+          53,
+          "Check(Field<string>(bridge, \"activeSid\") == null, \"no active SID\");"
+        ],
+        [
+          57,
+          "Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA, \"fixture STA\");"
+        ],
+        [
+          65,
+          "Call(bridge, \"StopServer\");"
+        ],
+        [
+          68,
+          "Call(bridge, \"ShutdownAll\");"
+        ],
+        [
+          74,
+          "} finally { Call(bridge, \"ShutdownAll\"); }"
+        ]
+      ],
+      "expected_observation": "ShutdownAll con listener y sesión vigentes; el cierre lógico no implica finalización de handlers.",
+      "gap": "Recursos, handlers y cierre nativo por revisión.",
+      "harness": {
+        "bytes": 3474,
+        "path": "research/worker02/inc-0011/NativeListenerProbe.cs",
+        "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de"
+      },
+      "hypothesis": "ShutdownAll con listener y sesión vigentes; el cierre lógico no implica finalización de handlers.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "c69372b9e04bf9f456777ff8e34bccf530b3a598a365e029bdc6831b0ff3d66e",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D01",
+        "signature": "XuperTvBridge.BridgeForm::ShutdownAll()->void instance",
+        "token": "06000008"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; probar salida de hilos, handles, PID y directorios.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Al cerrar el formulario detiene escucha y proceso sin repintar controles.",
+      "static_observation": "NativeListenerProbe ejecuta ShutdownAll, join y SID nulo; no demuestra finalización de todos los handlers ni handles."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          20,
+          "static void Check(bool condition, string contract) {"
+        ],
+        [
+          34,
+          "Check(line != null && line.Contains(\" 200 \"), \"accept callback /ping\");"
+        ],
+        [
+          40,
+          "Call(bridge, \"StartServer\");"
+        ],
+        [
+          43,
+          "Check(Field<bool>(bridge, \"running\") && listener != null && thread != null,"
+        ],
+        [
+          46,
+          "Check(IPAddress.IsLoopback(ep.Address) && ep.Port > 0, \"fixture loopback\");"
+        ],
+        [
+          51,
+          "Check(!Field<bool>(bridge, \"running\"), \"running false\");"
+        ],
+        [
+          52,
+          "Check(thread.Join(3000), \"accept thread retires\");"
+        ],
+        [
+          53,
+          "Check(Field<string>(bridge, \"activeSid\") == null, \"no active SID\");"
+        ],
+        [
+          57,
+          "Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA, \"fixture STA\");"
+        ],
+        [
+          65,
+          "Call(bridge, \"StopServer\");"
+        ],
+        [
+          68,
+          "Call(bridge, \"ShutdownAll\");"
+        ],
+        [
+          74,
+          "} finally { Call(bridge, \"ShutdownAll\"); }"
+        ]
+      ],
+      "expected_observation": "AcceptLoop con un cliente admitido antes de retiro y otro después; identidad de captura y cierre sin reusar generación.",
+      "gap": "Barreras, propietario del cliente y EOF nativos.",
+      "harness": {
+        "bytes": 3474,
+        "path": "research/worker02/inc-0011/NativeListenerProbe.cs",
+        "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de"
+      },
+      "hypothesis": "AcceptLoop con un cliente admitido antes de retiro y otro después; identidad de captura y cierre sin reusar generación.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "069ff745663417de49723c6ee90e37ab82b55e85b2708929298179c12b370df4",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D01",
+        "signature": "XuperTvBridge.BridgeForm::AcceptLoop()->void instance",
+        "token": "06000009"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; aceptación loopback y EOF, join acotado y contadores de recursos.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Acepta clientes mientras el servidor corre y entrega cada conexión a un trabajador.",
+      "static_observation": "NativeListenerProbe Ping verifica respuesta de callback y join; no distingue aceptación de cliente antes/después del retiro."
+    },
+    {
+      "decision": "model_adequate",
+      "evidence_locators": [
+        [
+          861,
+          "Pass(\"RAW-\" + id);"
+        ],
+        [
+          882,
+          "Check(d.Count == 1 && d[\"a\"] == \"5\" && ToStrDict(null).Count == 0,"
+        ],
+        [
+          884,
+          "Pass(\"BR-DICT\");"
+        ],
+        [
+          887,
+          "Check(a.Language == \"spa\" && a.Priority == 0, \"CONTRACT: audio latino\");"
+        ],
+        [
+          890,
+          "Check(b.Language == \"spa\" && b.Priority == 2, \"CONTRACT: audio España\");"
+        ],
+        [
+          893,
+          "Check(c.Language == \"eng\" && c.Priority == 3, \"CONTRACT: audio inglés\");"
+        ],
+        [
+          904,
+          "Check(String.Join(\",\", order) == \"2,4,1,3,5,0\", \"CONTRACT: AudioMap orden\");"
+        ],
+        [
+          905,
+          "Pass(\"BR-AUDIO\");"
+        ],
+        [
+          911,
+          "Check(String.Join(\",\", actualOrder) == \"2,4,1,3,5,0\", \"CONTRACT_OR_FIXTURE: ProbeAudioTracks seis pistas: \" + actual);"
+        ],
+        [
+          912,
+          "Check(ProbeAudioTracks(fixture, new Dictionary<string,string>(), \"\", owner-1, Stopwatch.StartNew()) == \"-map 0:a?\", \"CONTRACT: fencing sondeo\");"
+        ],
+        [
+          913,
+          "Pass(\"BR-PROBE\");"
+        ],
+        [
+          922,
+          "Check(accepted.Wait(30000), \"FIXTURE: response barrier\");"
+        ],
+        [
+          924,
+          "Check(Status(Finish(Begin(listener,\"/session\",Body(fixture,\"successor\"))))==200, \"CONTRACT successor\");"
+        ],
+        [
+          926,
+          "Check(Status(Finish(Begin(listener,\"/stop\",\"\",second.sid)))==200, \"CONTRACT stop successor\");"
+        ],
+        [
+          930,
+          "Check(Status(response)==200 && response.Contains(first.sid), \"CONTRACT old result identity\");"
+        ],
+        [
+          931,
+          "Check(Status(Finish(Begin(listener,\"/stop\",\"\",first.sid)))==409, \"CONTRACT stale stop with no owner\");"
+        ],
+        [
+          932,
+          "lock(procLock) Check(activeSid==null && activeFfmpeg==null && activeDir==null && sessionEpoch==stoppedEpoch,"
+        ],
+        [
+          934,
+          "Pass(\"DSK03-RETAINED-RESULT-AFTER-SUCCESSOR-STOP\");"
+        ]
+      ],
+      "expected_observation": "Admisión sin respuesta, SID antiguo y cancelación sin SID: distinguir respuesta, propietario y efecto sin retirar sucesor.",
+      "gap": "Modelo de identidad/efecto apto; cuerpo real, loopback y propiedad nativa quedan pendientes.",
+      "harness": {
+        "bytes": 46353,
+        "path": "research/worker02/inc-0017/bridge/BridgeDirected.cs",
+        "sha256": "0a1e22d24da77582d08a406de4c89b0472b6b5f87fe6fa573c24310714fbbcd1"
+      },
+      "hypothesis": "Admisión sin respuesta, SID antiguo y cancelación sin SID: distinguir respuesta, propietario y efecto sin retirar sucesor.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "a07f4291006c7430d91457d46ea05007fdf0beb1294e4bbaad2251b4dd97c4f7",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D01",
+        "signature": "XuperTvBridge.BridgeForm::HandleSession(System.Net.Sockets.NetworkStream,string,string)->void instance",
+        "token": "0600000b"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Contratos de cuerpos reales con loopback sintético; conciliar protocolo y cualificación nativa de recursos.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Interpreta título, posición, orígenes, cabeceras e indicios de idioma. Prueba combinaciones y entrega SID y URL o error.",
+      "static_observation": "BridgeDirected prueba resultado retenido después de stop sucesor, SID antiguo y recursos nulos (líneas 926–934). La admisión sin respuesta y stop sin SID necesitan observaciones separadas."
+    },
+    {
+      "decision": "insufficient",
+      "evidence_locators": [
+        [
+          3,
+          "static void UniqueKeys(JsonElement value) {"
+        ],
+        [
+          8,
+          "UniqueKeys(p.Value);"
+        ],
+        [
+          11,
+          "foreach (var e in value.EnumerateArray()) UniqueKeys(e);"
+        ],
+        [
+          14,
+          "static int RawStartSec(byte[] raw) {"
+        ],
+        [
+          18,
+          "UniqueKeys(doc.RootElement);"
+        ],
+        [
+          40,
+          "Check(ReadHttpRequest(acceptedClient.GetStream(), out string method, out string path,"
+        ],
+        [
+          42,
+          "Check(method == \"POST\" && path == \"/session\" && Convert.ToBase64String(actual) == base64,"
+        ],
+        [
+          45,
+          "try { observed = \"accept:\" + RawStartSec(actual); }"
+        ],
+        [
+          48,
+          "Check(observed == expected, \"ORACLE \" + id + \" expected=\" + expected + \" observed=\" + observed);"
+        ],
+        [
+          49,
+          "Pass(\"RAW-\" + id);"
+        ]
+      ],
+      "expected_observation": "Idiomas equivalentes y no reconocidos, etiquetas contradictorias y ordinal: comprobar clasificación, prioridad y salidas por referencia.",
+      "gap": "Arnés específico de clasificación y prioridades, sin confundir JSON con audio.",
+      "harness": {
+        "bytes": 2911,
+        "path": "research/worker02/inc-0006/raw_cases.cs.txt",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1"
+      },
+      "hypothesis": "Idiomas equivalentes y no reconocidos, etiquetas contradictorias y ordinal: comprobar clasificación, prioridad y salidas por referencia.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "eb2e72f86eb5a3207a601a8f8b11b37e5b84d2c9ac7a9dd43b498a75c4f27938",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D02",
+        "signature": "XuperTvBridge.BridgeForm::ClassifyAudioTrack(string,string,i4,string&,string&,i4&)->void",
+        "token": "0600000d"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Comparación de resultados por entrada, incluidas diferencias deliberadas; no acreditar igualdad histórica por nombre.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Combina etiqueta, título e índice en nombre de presentación, idioma y prioridad.",
+      "static_observation": "raw_cases.cs.txt verifica bytes de transporte y análisis léxico startSec; no invoca ClassifyAudioTrack ni contrasta salidas por referencia."
+    },
+    {
+      "decision": "insufficient",
+      "evidence_locators": [
+        [
+          3,
+          "static void UniqueKeys(JsonElement value) {"
+        ],
+        [
+          8,
+          "UniqueKeys(p.Value);"
+        ],
+        [
+          11,
+          "foreach (var e in value.EnumerateArray()) UniqueKeys(e);"
+        ],
+        [
+          14,
+          "static int RawStartSec(byte[] raw) {"
+        ],
+        [
+          18,
+          "UniqueKeys(doc.RootElement);"
+        ],
+        [
+          40,
+          "Check(ReadHttpRequest(acceptedClient.GetStream(), out string method, out string path,"
+        ],
+        [
+          42,
+          "Check(method == \"POST\" && path == \"/session\" && Convert.ToBase64String(actual) == base64,"
+        ],
+        [
+          45,
+          "try { observed = \"accept:\" + RawStartSec(actual); }"
+        ],
+        [
+          48,
+          "Check(observed == expected, \"ORACLE \" + id + \" expected=\" + expected + \" observed=\" + observed);"
+        ],
+        [
+          49,
+          "Pass(\"RAW-\" + id);"
+        ]
+      ],
+      "expected_observation": "Diccionario nulo, no diccionario y valores no string: distinguir resultado vacío, conversión y tratamiento de claves.",
+      "gap": "Casos nulo, no diccionario y valores no string con oráculo propio.",
+      "harness": {
+        "bytes": 2911,
+        "path": "research/worker02/inc-0006/raw_cases.cs.txt",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1"
+      },
+      "hypothesis": "Diccionario nulo, no diccionario y valores no string: distinguir resultado vacío, conversión y tratamiento de claves.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "67fcb969d17ad6d5f59053d2af82f78b0cccd3c3c09cbcdfc2c78ae21d2a35ce",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D01",
+        "signature": "XuperTvBridge.BridgeForm::ToStrDict(object)->System.Collections.Generic.Dictionary`2<string,string>",
+        "token": "0600001a"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Contrato puro con tipos exactos y excepciones; conciliación por artefacto/token.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Filtra valores nulos del diccionario de entrada y convierte valores restantes a texto.",
+      "static_observation": "raw_cases.cs.txt no llama ToStrDict; UniqueKeys y RawStartSec no observan diccionarios ni conversiones."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          16,
+          "static void Check(bool ok, string name) {"
+        ],
+        [
+          23,
+          "Check(worker.Join(5000), \"FIXTURE worker join\");"
+        ],
+        [
+          26,
+          "static void PumpUntil(Func<bool> predicate) {"
+        ],
+        [
+          31,
+          "Check(predicate(), \"queued callback did not arrive\");"
+        ],
+        [
+          43,
+          "PumpUntil(() => label.Text == \"fixture-worker\");"
+        ],
+        [
+          46,
+          "Check(log.Text.EndsWith(\"fixture-first\\r\\nfixture-second\"), \"AppendLog separator\");"
+        ],
+        [
+          55,
+          "PumpUntil(() => progress.Value == 100 && !scan.Enabled);"
+        ],
+        [
+          57,
+          "PumpUntil(() => progress.Value == 0 && scan.Enabled);"
+        ],
+        [
+          59,
+          "PumpUntil(() => log.Text.Contains(\"fixture-installer\"));"
+        ]
+      ],
+      "expected_observation": "SetStreamLabel desde dueño e hilo ajeno antes/después de cierre; no recrear handle ni aplicar etiqueta tardía.",
+      "gap": "Orden de callbacks y recreación de handle en Windows STA.",
+      "harness": {
+        "bytes": 3005,
+        "path": "research/worker02/inc-0006/NativeLifecycleProbe.cs",
+        "sha256": "5f8a7b85bedbdc2e64e9bb6ddf2cab1f18221b92dfabb320f3f0dcbb3117c8b8"
+      },
+      "hypothesis": "SetStreamLabel desde dueño e hilo ajeno antes/después de cierre; no recrear handle ni aplicar etiqueta tardía.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "27103de44985a0b66a2d6d0c7a7fe8310396df9cdb24adff5c985bd95aad9c20",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D03",
+        "signature": "XuperTvBridge.BridgeForm::SetStreamLabel(string)->void instance",
+        "token": "0600001f"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; capturar InvokeRequired, cola, handle y texto del dueño.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Actualiza texto de transmisión directamente o encola escritura en el hilo gráfico.",
+      "static_observation": "NativeLifecycleProbe encola SetStreamLabel y comprueba texto mientras existe handle; no encola después de cierre."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          16,
+          "static void Check(bool ok, string name) {"
+        ],
+        [
+          23,
+          "Check(worker.Join(5000), \"FIXTURE worker join\");"
+        ],
+        [
+          26,
+          "static void PumpUntil(Func<bool> predicate) {"
+        ],
+        [
+          31,
+          "Check(predicate(), \"queued callback did not arrive\");"
+        ],
+        [
+          43,
+          "PumpUntil(() => label.Text == \"fixture-worker\");"
+        ],
+        [
+          46,
+          "Check(log.Text.EndsWith(\"fixture-first\\r\\nfixture-second\"), \"AppendLog separator\");"
+        ],
+        [
+          55,
+          "PumpUntil(() => progress.Value == 100 && !scan.Enabled);"
+        ],
+        [
+          57,
+          "PumpUntil(() => progress.Value == 0 && scan.Enabled);"
+        ],
+        [
+          59,
+          "PumpUntil(() => log.Text.Contains(\"fixture-installer\"));"
+        ]
+      ],
+      "expected_observation": "AppendLog en cola y después de Dispose; medir ausencia de mutación tardía y orden sin atribuir equivalencia de lambda.",
+      "gap": "Oráculo de orden y rechazo tardío en STA.",
+      "harness": {
+        "bytes": 3005,
+        "path": "research/worker02/inc-0006/NativeLifecycleProbe.cs",
+        "sha256": "5f8a7b85bedbdc2e64e9bb6ddf2cab1f18221b92dfabb320f3f0dcbb3117c8b8"
+      },
+      "hypothesis": "AppendLog en cola y después de Dispose; medir ausencia de mutación tardía y orden sin atribuir equivalencia de lambda.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "84df5570c0e60de5e9c25ff763cc7c07d98e67069b643dfb82fc49cb554d76fb",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D03",
+        "signature": "XuperTvBridge.BridgeForm::AppendLog(string)->void instance",
+        "token": "06000021"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; registro observable y retiro de delegados.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Inserta separador si ya existe texto y agrega la línea recibida.",
+      "static_observation": "NativeLifecycleProbe comprueba sufijo CRLF de dos AppendLog directos; no prueba cola tardía tras Dispose."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          20,
+          "static void Check(bool condition, string contract) {"
+        ],
+        [
+          34,
+          "Check(line != null && line.Contains(\" 200 \"), \"accept callback /ping\");"
+        ],
+        [
+          40,
+          "Call(bridge, \"StartServer\");"
+        ],
+        [
+          43,
+          "Check(Field<bool>(bridge, \"running\") && listener != null && thread != null,"
+        ],
+        [
+          46,
+          "Check(IPAddress.IsLoopback(ep.Address) && ep.Port > 0, \"fixture loopback\");"
+        ],
+        [
+          51,
+          "Check(!Field<bool>(bridge, \"running\"), \"running false\");"
+        ],
+        [
+          52,
+          "Check(thread.Join(3000), \"accept thread retires\");"
+        ],
+        [
+          53,
+          "Check(Field<string>(bridge, \"activeSid\") == null, \"no active SID\");"
+        ],
+        [
+          57,
+          "Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA, \"fixture STA\");"
+        ],
+        [
+          65,
+          "Call(bridge, \"StopServer\");"
+        ],
+        [
+          68,
+          "Call(bridge, \"ShutdownAll\");"
+        ],
+        [
+          74,
+          "} finally { Call(bridge, \"ShutdownAll\"); }"
+        ]
+      ],
+      "expected_observation": "FormClosing del constructor con trabajo pendiente; probar asociación del delegado al dueño y cierre exactamente observado.",
+      "gap": "Inspección de enlace y eventos con trabajo pendiente.",
+      "harness": {
+        "bytes": 3474,
+        "path": "research/worker02/inc-0011/NativeListenerProbe.cs",
+        "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de"
+      },
+      "hypothesis": "FormClosing del constructor con trabajo pendiente; probar asociación del delegado al dueño y cierre exactamente observado.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "604aca3c2814be4c43d040cfb688dba9bd6eca4e8cf6b1d0862d96f1aeed59d2",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D03",
+        "signature": "XuperTvBridge.BridgeForm::<.ctor>b__1(object,System.Windows.Forms.FormClosingEventArgs)->void instance",
+        "token": "06000023"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; evento real del formulario y retiro de recursos.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "El evento de cierre inicia retiro de escucha y sesión de la instancia.",
+      "static_observation": "NativeListenerProbe invoca OnFormClosing y Stopped; no verifica identidad de delegado ni cierre exactamente una vez."
+    },
+    {
+      "decision": "insufficient",
+      "evidence_locators": [
+        [
+          3,
+          "static void UniqueKeys(JsonElement value) {"
+        ],
+        [
+          8,
+          "UniqueKeys(p.Value);"
+        ],
+        [
+          11,
+          "foreach (var e in value.EnumerateArray()) UniqueKeys(e);"
+        ],
+        [
+          14,
+          "static int RawStartSec(byte[] raw) {"
+        ],
+        [
+          18,
+          "UniqueKeys(doc.RootElement);"
+        ],
+        [
+          40,
+          "Check(ReadHttpRequest(acceptedClient.GetStream(), out string method, out string path,"
+        ],
+        [
+          42,
+          "Check(method == \"POST\" && path == \"/session\" && Convert.ToBase64String(actual) == base64,"
+        ],
+        [
+          45,
+          "try { observed = \"accept:\" + RawStartSec(actual); }"
+        ],
+        [
+          48,
+          "Check(observed == expected, \"ORACLE \" + id + \" expected=\" + expected + \" observed=\" + observed);"
+        ],
+        [
+          49,
+          "Pass(\"RAW-\" + id);"
+        ]
+      ],
+      "expected_observation": "Comparador de pistas con igualdad de prioridad y distinto ordinal, incluido orden inverso; observar signo y estabilidad de salida.",
+      "gap": "Comparador: signos opuestos, igualdad y estabilidad.",
+      "harness": {
+        "bytes": 2911,
+        "path": "research/worker02/inc-0006/raw_cases.cs.txt",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1"
+      },
+      "hypothesis": "Comparador de pistas con igualdad de prioridad y distinto ordinal, incluido orden inverso; observar signo y estabilidad de salida.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "f3b17274eaf1e060addce3b871a0fe4e12a9d606f922c20196d1cd3bb8d8883b",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D02",
+        "signature": "XuperTvBridge.BridgeForm::<ProbeAudioTracks>b__1e(XuperTvBridge.BridgeForm+AudioTrackInfo,XuperTvBridge.BridgeForm+AudioTrackInfo)->i4",
+        "token": "06000028"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Contrato puro con los tipos de pistas exactos; comparar orden, no nombres generados.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Compara pistas por prioridad y usa el orden de entrada para resolver empates.",
+      "static_observation": "raw_cases.cs.txt no contiene comparación de AudioTrackInfo ni orden por ordinal."
+    },
+    {
+      "decision": "insufficient",
+      "evidence_locators": [
+        [
+          3,
+          "static void UniqueKeys(JsonElement value) {"
+        ],
+        [
+          8,
+          "UniqueKeys(p.Value);"
+        ],
+        [
+          11,
+          "foreach (var e in value.EnumerateArray()) UniqueKeys(e);"
+        ],
+        [
+          14,
+          "static int RawStartSec(byte[] raw) {"
+        ],
+        [
+          18,
+          "UniqueKeys(doc.RootElement);"
+        ],
+        [
+          40,
+          "Check(ReadHttpRequest(acceptedClient.GetStream(), out string method, out string path,"
+        ],
+        [
+          42,
+          "Check(method == \"POST\" && path == \"/session\" && Convert.ToBase64String(actual) == base64,"
+        ],
+        [
+          45,
+          "try { observed = \"accept:\" + RawStartSec(actual); }"
+        ],
+        [
+          48,
+          "Check(observed == expected, \"ORACLE \" + id + \" expected=\" + expected + \" observed=\" + observed);"
+        ],
+        [
+          49,
+          "Pass(\"RAW-\" + id);"
+        ]
+      ],
+      "expected_observation": "Dos AudioTrackInfo recién construidos: comprobar campos iniciales y ausencia de alias al mutar uno.",
+      "gap": "Defaults y ausencia de alias entre dos instancias.",
+      "harness": {
+        "bytes": 2911,
+        "path": "research/worker02/inc-0006/raw_cases.cs.txt",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1"
+      },
+      "hypothesis": "Dos AudioTrackInfo recién construidos: comprobar campos iniciales y ausencia de alias al mutar uno.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D02",
+        "signature": "XuperTvBridge.BridgeForm+AudioTrackInfo::.ctor()->void instance",
+        "token": "0600002a"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Contrato puro de inicialización y campos; mapear responsabilidad del miembro histórico.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Construye el contenedor de una pista que el analizador llena después.",
+      "static_observation": "raw_cases.cs.txt no crea dos AudioTrackInfo ni muta sus campos."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          27,
+          "static void Check(bool ok, string label) {"
+        ],
+        [
+          43,
+          "Check(work.Release.Wait(30000), \"callback barrier timeout\");"
+        ],
+        [
+          60,
+          "Check(left > 0 && Monitor.Wait(Sync, left), \"accept dispatch timeout\");"
+        ],
+        [
+          67,
+          "Check(target != null && work.Callback.Method.DeclaringType != null,"
+        ],
+        [
+          69,
+          "Check(Object.ReferenceEquals(work.Owner, owner), \"same owner at dispatch\");"
+        ],
+        [
+          76,
+          "Check(ownerField && clientField, \"capture of this and exact TcpClient\");"
+        ],
+        [
+          77,
+          "Check(work.Socket.RemoteEndPoint.Equals(peer.Client.LocalEndPoint), \"correct peer\");"
+        ],
+        [
+          84,
+          "Check(work.Done.Wait(5000), \"callback completed\");"
+        ],
+        [
+          85,
+          "Check(work.Error == null && work.Calls == 1, \"exactly one invocation\");"
+        ],
+        [
+          89,
+          "Check(disposed, \"server socket disposed\");"
+        ],
+        [
+          96,
+          "Check(response.Length <= 65536, \"response bounded\");"
+        ],
+        [
+          99,
+          "Check(ping ? text.StartsWith(\"HTTP/1.1 200\") : text.Length == 0,"
+        ],
+        [
+          105,
+          "Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA, \"STA\");"
+        ],
+        [
+          112,
+          "Call(bridge, \"StartServer\");"
+        ],
+        [
+          115,
+          "Check(IPAddress.IsLoopback(endpoint.Address), \"isolated listener\");"
+        ],
+        [
+          121,
+          "Check(!Object.ReferenceEquals(first.Callback.Target, second.Callback.Target)"
+        ],
+        [
+          126,
+          "Call(bridge, \"StopServer\");"
+        ],
+        [
+          127,
+          "Check(accept.Join(3000), \"accept thread retires\");"
+        ],
+        [
+          128,
+          "Check(!first.Done.IsSet && !second.Done.IsSet,"
+        ],
+        [
+          131,
+          "Check(!first.Done.IsSet, \"one callback does not retire the other\");"
+        ],
+        [
+          135,
+          "Call(bridge, \"ShutdownAll\");"
+        ]
+      ],
+      "expected_observation": "Dos capturas de AcceptLoop deben tener targets distintos con dueño y TcpClient exactos.",
+      "gap": "Equivalencia de captura histórica y observación de recursos nativos.",
+      "harness": {
+        "bytes": 7194,
+        "path": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062"
+      },
+      "hypothesis": "Dos capturas de AcceptLoop deben tener targets distintos con dueño y TcpClient exactos.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D01",
+        "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass15::.ctor()->void instance",
+        "token": "0600002b"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; inspección de targets del delegado real; no identidad del miembro generado.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Reserva el entorno de captura por aceptación para el formulario y su cliente.",
+      "static_observation": "NativeCallbackProbe Captures verifica target, Owner, TcpClient y peer; dos targets distintos se comprueban en Main."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          27,
+          "static void Check(bool ok, string label) {"
+        ],
+        [
+          43,
+          "Check(work.Release.Wait(30000), \"callback barrier timeout\");"
+        ],
+        [
+          60,
+          "Check(left > 0 && Monitor.Wait(Sync, left), \"accept dispatch timeout\");"
+        ],
+        [
+          67,
+          "Check(target != null && work.Callback.Method.DeclaringType != null,"
+        ],
+        [
+          69,
+          "Check(Object.ReferenceEquals(work.Owner, owner), \"same owner at dispatch\");"
+        ],
+        [
+          76,
+          "Check(ownerField && clientField, \"capture of this and exact TcpClient\");"
+        ],
+        [
+          77,
+          "Check(work.Socket.RemoteEndPoint.Equals(peer.Client.LocalEndPoint), \"correct peer\");"
+        ],
+        [
+          84,
+          "Check(work.Done.Wait(5000), \"callback completed\");"
+        ],
+        [
+          85,
+          "Check(work.Error == null && work.Calls == 1, \"exactly one invocation\");"
+        ],
+        [
+          89,
+          "Check(disposed, \"server socket disposed\");"
+        ],
+        [
+          96,
+          "Check(response.Length <= 65536, \"response bounded\");"
+        ],
+        [
+          99,
+          "Check(ping ? text.StartsWith(\"HTTP/1.1 200\") : text.Length == 0,"
+        ],
+        [
+          105,
+          "Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA, \"STA\");"
+        ],
+        [
+          112,
+          "Call(bridge, \"StartServer\");"
+        ],
+        [
+          115,
+          "Check(IPAddress.IsLoopback(endpoint.Address), \"isolated listener\");"
+        ],
+        [
+          121,
+          "Check(!Object.ReferenceEquals(first.Callback.Target, second.Callback.Target)"
+        ],
+        [
+          126,
+          "Call(bridge, \"StopServer\");"
+        ],
+        [
+          127,
+          "Check(accept.Join(3000), \"accept thread retires\");"
+        ],
+        [
+          128,
+          "Check(!first.Done.IsSet && !second.Done.IsSet,"
+        ],
+        [
+          131,
+          "Check(!first.Done.IsSet, \"one callback does not retire the other\");"
+        ],
+        [
+          135,
+          "Call(bridge, \"ShutdownAll\");"
+        ]
+      ],
+      "expected_observation": "Despachar dos clientes capturados en orden inverso; observar respuesta propia y EOF sin efecto sobre el otro.",
+      "gap": "Ejecución Windows STA y equivalencia del delegado exacto.",
+      "harness": {
+        "bytes": 7194,
+        "path": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062"
+      },
+      "hypothesis": "Despachar dos clientes capturados en orden inverso; observar respuesta propia y EOF sin efecto sobre el otro.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "bf04a318801742f9abfb2c255a19203363dca12546c9e9742887f0c20e50f3d0",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D01",
+        "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass15::<AcceptLoop>b__14(object)->void instance",
+        "token": "0600002c"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; dispatch real y cierre de ambos sockets.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "El trabajador toma el cliente capturado y lo entrega a HandleClient.",
+      "static_observation": "NativeCallbackProbe Finish verifica una llamada, respuesta/EOF y disposición; Main retiene dos callbacks y libera en orden inverso."
+    },
+    {
+      "decision": "insufficient",
+      "evidence_locators": [
+        [
+          3,
+          "static void UniqueKeys(JsonElement value) {"
+        ],
+        [
+          8,
+          "UniqueKeys(p.Value);"
+        ],
+        [
+          11,
+          "foreach (var e in value.EnumerateArray()) UniqueKeys(e);"
+        ],
+        [
+          14,
+          "static int RawStartSec(byte[] raw) {"
+        ],
+        [
+          18,
+          "UniqueKeys(doc.RootElement);"
+        ],
+        [
+          40,
+          "Check(ReadHttpRequest(acceptedClient.GetStream(), out string method, out string path,"
+        ],
+        [
+          42,
+          "Check(method == \"POST\" && path == \"/session\" && Convert.ToBase64String(actual) == base64,"
+        ],
+        [
+          45,
+          "try { observed = \"accept:\" + RawStartSec(actual); }"
+        ],
+        [
+          48,
+          "Check(observed == expected, \"ORACLE \" + id + \" expected=\" + expected + \" observed=\" + observed);"
+        ],
+        [
+          49,
+          "Pass(\"RAW-\" + id);"
+        ]
+      ],
+      "expected_observation": "Dos sondeos independientes deben mantener capturas y presupuestos separados; no transferir estado de uno a otro.",
+      "gap": "Capturas independientes y presupuesto por sondeo.",
+      "harness": {
+        "bytes": 2911,
+        "path": "research/worker02/inc-0006/raw_cases.cs.txt",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1"
+      },
+      "hypothesis": "Dos sondeos independientes deben mantener capturas y presupuestos separados; no transferir estado de uno a otro.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D02",
+        "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass20::.ctor()->void instance",
+        "token": "0600003f"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Contrato del sucesor de cierre léxico con identidad de capturas; falta equivalencia de miembro generado.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Crea el entorno exterior que comparte la colección de pistas.",
+      "static_observation": "raw_cases.cs.txt no materializa dos sondeos ProbeAudioTracks ni sus presupuestos."
+    },
+    {
+      "decision": "insufficient",
+      "evidence_locators": [
+        [
+          3,
+          "static void UniqueKeys(JsonElement value) {"
+        ],
+        [
+          8,
+          "UniqueKeys(p.Value);"
+        ],
+        [
+          11,
+          "foreach (var e in value.EnumerateArray()) UniqueKeys(e);"
+        ],
+        [
+          14,
+          "static int RawStartSec(byte[] raw) {"
+        ],
+        [
+          18,
+          "UniqueKeys(doc.RootElement);"
+        ],
+        [
+          40,
+          "Check(ReadHttpRequest(acceptedClient.GetStream(), out string method, out string path,"
+        ],
+        [
+          42,
+          "Check(method == \"POST\" && path == \"/session\" && Convert.ToBase64String(actual) == base64,"
+        ],
+        [
+          45,
+          "try { observed = \"accept:\" + RawStartSec(actual); }"
+        ],
+        [
+          48,
+          "Check(observed == expected, \"ORACLE \" + id + \" expected=\" + expected + \" observed=\" + observed);"
+        ],
+        [
+          49,
+          "Pass(\"RAW-\" + id);"
+        ]
+      ],
+      "expected_observation": "Dos buffers de diagnóstico de sondeos no se comparten al intercalar callbacks.",
+      "gap": "Aislamiento de buffers y límites por productor.",
+      "harness": {
+        "bytes": 2911,
+        "path": "research/worker02/inc-0006/raw_cases.cs.txt",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1"
+      },
+      "hypothesis": "Dos buffers de diagnóstico de sondeos no se comparten al intercalar callbacks.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D02",
+        "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass22::.ctor()->void instance",
+        "token": "06000040"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Contrato del sucesor generado, observación de target y estado; sondeo sintético sin hardware.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Crea el entorno de la pista en curso, sus títulos, indicios y líneas recibidas.",
+      "static_observation": "raw_cases.cs.txt no observa dos buffers stderr ni intercalado."
+    },
+    {
+      "decision": "insufficient",
+      "evidence_locators": [
+        [
+          3,
+          "static void UniqueKeys(JsonElement value) {"
+        ],
+        [
+          8,
+          "UniqueKeys(p.Value);"
+        ],
+        [
+          11,
+          "foreach (var e in value.EnumerateArray()) UniqueKeys(e);"
+        ],
+        [
+          14,
+          "static int RawStartSec(byte[] raw) {"
+        ],
+        [
+          18,
+          "UniqueKeys(doc.RootElement);"
+        ],
+        [
+          40,
+          "Check(ReadHttpRequest(acceptedClient.GetStream(), out string method, out string path,"
+        ],
+        [
+          42,
+          "Check(method == \"POST\" && path == \"/session\" && Convert.ToBase64String(actual) == base64,"
+        ],
+        [
+          45,
+          "try { observed = \"accept:\" + RawStartSec(actual); }"
+        ],
+        [
+          48,
+          "Check(observed == expected, \"ORACLE \" + id + \" expected=\" + expected + \" observed=\" + observed);"
+        ],
+        [
+          49,
+          "Pass(\"RAW-\" + id);"
+        ]
+      ],
+      "expected_observation": "Callback de sondeo compite con cancelación; comprobar señal de finalización y que no cambia propietario posterior.",
+      "gap": "Distinguir señal de finalización y propietario sucesor.",
+      "harness": {
+        "bytes": 2911,
+        "path": "research/worker02/inc-0006/raw_cases.cs.txt",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1"
+      },
+      "hypothesis": "Callback de sondeo compite con cancelación; comprobar señal de finalización y que no cambia propietario posterior.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "facb175ec06d8f5cb3e3ea4595af3bab22f777e8183a02fcc23fda79f48e2493",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D02",
+        "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass22::<ProbeAudioTracks>b__1d()->void instance",
+        "token": "06000041"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Sondeo sintético con barrera y terminación acotada; cualificación de recursos nativa.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Al cambiar de pista o finalizar, aplica indicio, clasifica y agrega la pista pendiente.",
+      "static_observation": "raw_cases.cs.txt no ejecuta callback de sondeo ni cancelación."
+    },
+    {
+      "decision": "insufficient",
+      "evidence_locators": [
+        [
+          3,
+          "static void UniqueKeys(JsonElement value) {"
+        ],
+        [
+          8,
+          "UniqueKeys(p.Value);"
+        ],
+        [
+          11,
+          "foreach (var e in value.EnumerateArray()) UniqueKeys(e);"
+        ],
+        [
+          14,
+          "static int RawStartSec(byte[] raw) {"
+        ],
+        [
+          18,
+          "UniqueKeys(doc.RootElement);"
+        ],
+        [
+          40,
+          "Check(ReadHttpRequest(acceptedClient.GetStream(), out string method, out string path,"
+        ],
+        [
+          42,
+          "Check(method == \"POST\" && path == \"/session\" && Convert.ToBase64String(actual) == base64,"
+        ],
+        [
+          45,
+          "try { observed = \"accept:\" + RawStartSec(actual); }"
+        ],
+        [
+          48,
+          "Check(observed == expected, \"ORACLE \" + id + \" expected=\" + expected + \" observed=\" + observed);"
+        ],
+        [
+          49,
+          "Pass(\"RAW-\" + id);"
+        ]
+      ],
+      "expected_observation": "Dos receptores de stderr deben capturar su propio contexto y no intercambiar pistas.",
+      "gap": "Capturas y procedencia de dos receptores.",
+      "harness": {
+        "bytes": 2911,
+        "path": "research/worker02/inc-0006/raw_cases.cs.txt",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1"
+      },
+      "hypothesis": "Dos receptores de stderr deben capturar su propio contexto y no intercambiar pistas.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D02",
+        "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass25::.ctor()->void instance",
+        "token": "06000042"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Contrastar targets y datos de cada invocación; no atribuir equivalencia binaria.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Crea el entorno del evento de finalización y enlaza los entornos de lectura.",
+      "static_observation": "raw_cases.cs.txt no identifica receptores stderr ni contexto de pistas."
+    },
+    {
+      "decision": "insufficient",
+      "evidence_locators": [
+        [
+          3,
+          "static void UniqueKeys(JsonElement value) {"
+        ],
+        [
+          8,
+          "UniqueKeys(p.Value);"
+        ],
+        [
+          11,
+          "foreach (var e in value.EnumerateArray()) UniqueKeys(e);"
+        ],
+        [
+          14,
+          "static int RawStartSec(byte[] raw) {"
+        ],
+        [
+          18,
+          "UniqueKeys(doc.RootElement);"
+        ],
+        [
+          40,
+          "Check(ReadHttpRequest(acceptedClient.GetStream(), out string method, out string path,"
+        ],
+        [
+          42,
+          "Check(method == \"POST\" && path == \"/session\" && Convert.ToBase64String(actual) == base64,"
+        ],
+        [
+          45,
+          "try { observed = \"accept:\" + RawStartSec(actual); }"
+        ],
+        [
+          48,
+          "Check(observed == expected, \"ORACLE \" + id + \" expected=\" + expected + \" observed=\" + observed);"
+        ],
+        [
+          49,
+          "Pass(\"RAW-\" + id);"
+        ]
+      ],
+      "expected_observation": "stderr nulo, línea válida y exceso de límite: verificar acumulación y fin sin contaminación entre dos sondeos.",
+      "gap": "Acumulación acotada y fin por contexto de sondeo.",
+      "harness": {
+        "bytes": 2911,
+        "path": "research/worker02/inc-0006/raw_cases.cs.txt",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1"
+      },
+      "hypothesis": "stderr nulo, línea válida y exceso de límite: verificar acumulación y fin sin contaminación entre dos sondeos.",
+      "identity": {
+        "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "cil_sha256": "93f1a8492a9455a2a8e88682f8fecd893253fb1faf7149cfdcd4017b92455b21",
+        "component": "Bridge",
+        "level": 5,
+        "priority_unit": "D02",
+        "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass25::<ProbeAudioTracks>b__1c(object,System.Diagnostics.DataReceivedEventArgs)->void instance",
+        "token": "06000043"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Contrato dirigido con observación de buffer, límite y terminación; sin encoder real.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "El evento de stderr almacena líneas bajo exclusión y señala fin al recibir un dato nulo.",
+      "static_observation": "raw_cases.cs.txt no suministra stderr nulo, línea ni exceso de límite."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          15,
+          "static void Check(bool value, string name) {"
+        ],
+        [
+          22,
+          "Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA,"
+        ],
+        [
+          25,
+          "Check(!Field<bool>(bridge,\"running\") &&"
+        ],
+        [
+          28,
+          "Check(Field<Label>(bridge,\"lblStream\") != null &&"
+        ],
+        [
+          34,
+          "RuntimeHelpers.RunClassConstructor(installerType.TypeHandle);"
+        ],
+        [
+          37,
+          "Check(version == 50, \"fixture embedded build version\");"
+        ],
+        [
+          39,
+          "Check(installer.Text.Contains(\"Compilación v50\"), \"initialized build title\");"
+        ],
+        [
+          40,
+          "Check(Field<Button>(installer,\"btnInstall\") != null &&"
+        ],
+        [
+          48,
+          "Check(pass.UseSystemPasswordChar, \"password masked\");"
+        ],
+        [
+          50,
+          "Check(!pass.UseSystemPasswordChar, \"password visible\");"
+        ],
+        [
+          52,
+          "Check(pass.UseSystemPasswordChar, \"password masked again\");"
+        ]
+      ],
+      "expected_observation": "Dos MainForm construidos en STA no comparten selección, controles ni provisional; observar inicialización sin red.",
+      "gap": "Dos formularios, perfil descartable y propiedad nativa.",
+      "harness": {
+        "bytes": 2791,
+        "path": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+        "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984"
+      },
+      "hypothesis": "Dos MainForm construidos en STA no comparten selección, controles ni provisional; observar inicialización sin red.",
+      "identity": {
+        "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+        "cil_sha256": "138d10dacaa95b2f5dd65cf55fac7a446d4285dcdaa2503dbd90975cb01c5d0a",
+        "component": "Installer",
+        "level": 5,
+        "priority_unit": "D03",
+        "signature": "XuperTvInstaller.MainForm::.ctor()->void instance",
+        "token": "06000013"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; instancias, enlaces y recursos sintéticos con hashes.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Configura la política HTTP global, tolera error TLS, construye controles, restaura preferencias y conecta Shown",
+      "static_observation": "NativeOwnerProbe crea un MainForm, comprueba controles y título. No compara dos selecciones o provisionales."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          15,
+          "static void Check(bool value, string name) {"
+        ],
+        [
+          22,
+          "Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA,"
+        ],
+        [
+          25,
+          "Check(!Field<bool>(bridge,\"running\") &&"
+        ],
+        [
+          28,
+          "Check(Field<Label>(bridge,\"lblStream\") != null &&"
+        ],
+        [
+          34,
+          "RuntimeHelpers.RunClassConstructor(installerType.TypeHandle);"
+        ],
+        [
+          37,
+          "Check(version == 50, \"fixture embedded build version\");"
+        ],
+        [
+          39,
+          "Check(installer.Text.Contains(\"Compilación v50\"), \"initialized build title\");"
+        ],
+        [
+          40,
+          "Check(Field<Button>(installer,\"btnInstall\") != null &&"
+        ],
+        [
+          48,
+          "Check(pass.UseSystemPasswordChar, \"password masked\");"
+        ],
+        [
+          50,
+          "Check(!pass.UseSystemPasswordChar, \"password visible\");"
+        ],
+        [
+          52,
+          "Check(pass.UseSystemPasswordChar, \"password masked again\");"
+        ]
+      ],
+      "expected_observation": "InitializeUi debe enlazar controles y eventos al formulario correcto; verificar defaults sin mostrar configuración real.",
+      "gap": "Inventario de enlaces y eventos Windows STA.",
+      "harness": {
+        "bytes": 2791,
+        "path": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+        "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984"
+      },
+      "hypothesis": "InitializeUi debe enlazar controles y eventos al formulario correcto; verificar defaults sin mostrar configuración real.",
+      "identity": {
+        "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+        "cil_sha256": "a3cc21e0c792da327db98f3cdf0e2c085fcca049d8a245f0b4381c6f731d3f01",
+        "component": "Installer",
+        "level": 5,
+        "priority_unit": "D03",
+        "signature": "XuperTvInstaller.MainForm::InitializeUi()->void instance",
+        "token": "06000014"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; árbol de controles y eventos, sin instalación.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Crea controles y enlaza selección, visibilidad, consulta, instalación y apertura",
+      "static_observation": "NativeOwnerProbe verifica controles presentes y toggle de máscara; no cubre todos los enlaces y defaults."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          16,
+          "static void Check(bool ok, string name) {"
+        ],
+        [
+          23,
+          "Check(worker.Join(5000), \"FIXTURE worker join\");"
+        ],
+        [
+          26,
+          "static void PumpUntil(Func<bool> predicate) {"
+        ],
+        [
+          31,
+          "Check(predicate(), \"queued callback did not arrive\");"
+        ],
+        [
+          43,
+          "PumpUntil(() => label.Text == \"fixture-worker\");"
+        ],
+        [
+          46,
+          "Check(log.Text.EndsWith(\"fixture-first\\r\\nfixture-second\"), \"AppendLog separator\");"
+        ],
+        [
+          55,
+          "PumpUntil(() => progress.Value == 100 && !scan.Enabled);"
+        ],
+        [
+          57,
+          "PumpUntil(() => progress.Value == 0 && scan.Enabled);"
+        ],
+        [
+          59,
+          "PumpUntil(() => log.Text.Contains(\"fixture-installer\"));"
+        ]
+      ],
+      "expected_observation": "Log en owner y callback tardío: registrar orden y ausencia de mutación tras cierre.",
+      "gap": "Cola y texto tras retiro del dueño.",
+      "harness": {
+        "bytes": 3005,
+        "path": "research/worker02/inc-0006/NativeLifecycleProbe.cs",
+        "sha256": "5f8a7b85bedbdc2e64e9bb6ddf2cab1f18221b92dfabb320f3f0dcbb3117c8b8"
+      },
+      "hypothesis": "Log en owner y callback tardío: registrar orden y ausencia de mutación tras cierre.",
+      "identity": {
+        "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+        "cil_sha256": "68fcfe69b6b93b9a531d7581faa64c6961d78e432d2c27e5c4f0bd522a88d2ab",
+        "component": "Installer",
+        "level": 5,
+        "priority_unit": "D03",
+        "signature": "XuperTvInstaller.MainForm::Log(string)->void instance",
+        "token": "06000019"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; observar cola y texto, no sólo retorno.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Reenvía mensajes al hilo de ventana y agrega texto con hora local",
+      "static_observation": "NativeLifecycleProbe encola Log y observa texto durante handle vigente; no contrasta hora, orden ni cierre tardío."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          16,
+          "static void Check(bool ok, string name) {"
+        ],
+        [
+          23,
+          "Check(worker.Join(5000), \"FIXTURE worker join\");"
+        ],
+        [
+          26,
+          "static void PumpUntil(Func<bool> predicate) {"
+        ],
+        [
+          31,
+          "Check(predicate(), \"queued callback did not arrive\");"
+        ],
+        [
+          43,
+          "PumpUntil(() => label.Text == \"fixture-worker\");"
+        ],
+        [
+          46,
+          "Check(log.Text.EndsWith(\"fixture-first\\r\\nfixture-second\"), \"AppendLog separator\");"
+        ],
+        [
+          55,
+          "PumpUntil(() => progress.Value == 100 && !scan.Enabled);"
+        ],
+        [
+          57,
+          "PumpUntil(() => progress.Value == 0 && scan.Enabled);"
+        ],
+        [
+          59,
+          "PumpUntil(() => log.Text.Contains(\"fixture-installer\"));"
+        ]
+      ],
+      "expected_observation": "SetBusy con transiciones true/false y callback tardío; observar habilitación y progreso sin reactivar formulario retirado.",
+      "gap": "Controles y callbacks tardíos en STA.",
+      "harness": {
+        "bytes": 3005,
+        "path": "research/worker02/inc-0006/NativeLifecycleProbe.cs",
+        "sha256": "5f8a7b85bedbdc2e64e9bb6ddf2cab1f18221b92dfabb320f3f0dcbb3117c8b8"
+      },
+      "hypothesis": "SetBusy con transiciones true/false y callback tardío; observar habilitación y progreso sin reactivar formulario retirado.",
+      "identity": {
+        "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+        "cil_sha256": "20611f15f6f19a993982b64b4102565213fa9390c65ad5efe21b6d2c69c0e7fe",
+        "component": "Installer",
+        "level": 5,
+        "priority_unit": "D03",
+        "signature": "XuperTvInstaller.MainForm::SetBusy(bool,i4)->void instance",
+        "token": "0600001a"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; controles, progreso y orden de callbacks.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Reenvía estado de ocupación, habilita o bloquea acciones y recorta progreso a 0–100",
+      "static_observation": "NativeLifecycleProbe comprueba progreso 100/0 y btnScan en dos transiciones; no prueba callback posterior a retiro."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          12,
+          "static void Check(bool ok, string label) {"
+        ],
+        [
+          16,
+          "Check(Thread.CurrentThread.ManagedThreadId == owner && Application.MessageLoop,"
+        ],
+        [
+          18,
+          "Check(form.IsHandleCreated && !form.IsDisposed && !shown, \"owner visible once\");"
+        ],
+        [
+          22,
+          "Check(Thread.CurrentThread.ManagedThreadId == owner && Application.MessageLoop,"
+        ],
+        [
+          36,
+          "Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA, \"STA\");"
+        ],
+        [
+          39,
+          "try { MainForm.Main(); } // cuerpo de entrada original de la fuente mantenible"
+        ],
+        [
+          41,
+          "Check(shown && dispatched && closed && !Application.MessageLoop,"
+        ]
+      ],
+      "expected_observation": "Main entra en bucle STA y termina con cierre sintético sin invocar distribución ni dispositivo.",
+      "gap": "Revisión exacta y salida del hilo nativo, no sólo modelo.",
+      "harness": {
+        "bytes": 2031,
+        "path": "research/worker02/inc-0012/NativeEntryProbe.cs",
+        "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed"
+      },
+      "hypothesis": "Main entra en bucle STA y termina con cierre sintético sin invocar distribución ni dispositivo.",
+      "identity": {
+        "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+        "cil_sha256": "9f81253207fb7fe3ab761d7d518da4b8759c1b0912df2531777ae4d9dc553d90",
+        "component": "Installer",
+        "level": 5,
+        "priority_unit": "D03",
+        "signature": "XuperTvInstaller.MainForm::Main()->void",
+        "token": "06000033"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA, binario candidato autorizado por revisión y salida del hilo.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Configura presentación y ejecuta el bucle de mensajes con MainForm",
+      "static_observation": "NativeEntryProbe llama Main mantenible con Shown adaptado; comprueba STA, MessageLoop, callback y cierre."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          15,
+          "static void Check(bool value, string name) {"
+        ],
+        [
+          22,
+          "Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA,"
+        ],
+        [
+          25,
+          "Check(!Field<bool>(bridge,\"running\") &&"
+        ],
+        [
+          28,
+          "Check(Field<Label>(bridge,\"lblStream\") != null &&"
+        ],
+        [
+          34,
+          "RuntimeHelpers.RunClassConstructor(installerType.TypeHandle);"
+        ],
+        [
+          37,
+          "Check(version == 50, \"fixture embedded build version\");"
+        ],
+        [
+          39,
+          "Check(installer.Text.Contains(\"Compilación v50\"), \"initialized build title\");"
+        ],
+        [
+          40,
+          "Check(Field<Button>(installer,\"btnInstall\") != null &&"
+        ],
+        [
+          48,
+          "Check(pass.UseSystemPasswordChar, \"password masked\");"
+        ],
+        [
+          50,
+          "Check(!pass.UseSystemPasswordChar, \"password visible\");"
+        ],
+        [
+          52,
+          "Check(pass.UseSystemPasswordChar, \"password masked again\");"
+        ]
+      ],
+      "expected_observation": "Toggle de máscara altera sólo el control de la instancia objetivo; usar texto sintético, nunca contraseña real.",
+      "gap": "Toggle y dueño del control en dos instancias.",
+      "harness": {
+        "bytes": 2791,
+        "path": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+        "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984"
+      },
+      "hypothesis": "Toggle de máscara altera sólo el control de la instancia objetivo; usar texto sintético, nunca contraseña real.",
+      "identity": {
+        "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+        "cil_sha256": "5880f9e17e423132d491915eea1757a3d632406a981fe43b5bb985fa78392e5a",
+        "component": "Installer",
+        "level": 5,
+        "priority_unit": "D03",
+        "signature": "XuperTvInstaller.MainForm::<InitializeUi>b__15(object,System.EventArgs)->void instance",
+        "token": "06000036"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Windows STA; evento y propiedad de máscara; sin persistir texto.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Invierte el enmascaramiento según el cambio de la casilla de visibilidad",
+      "static_observation": "NativeOwnerProbe observa máscara false/true/false en una instancia. No comprueba no interferencia de segunda instancia."
+    },
+    {
+      "decision": "reserved_native",
+      "evidence_locators": [
+        [
+          15,
+          "static void Check(bool value, string name) {"
+        ],
+        [
+          22,
+          "Check(Thread.CurrentThread.GetApartmentState() == ApartmentState.STA,"
+        ],
+        [
+          25,
+          "Check(!Field<bool>(bridge,\"running\") &&"
+        ],
+        [
+          28,
+          "Check(Field<Label>(bridge,\"lblStream\") != null &&"
+        ],
+        [
+          34,
+          "RuntimeHelpers.RunClassConstructor(installerType.TypeHandle);"
+        ],
+        [
+          37,
+          "Check(version == 50, \"fixture embedded build version\");"
+        ],
+        [
+          39,
+          "Check(installer.Text.Contains(\"Compilación v50\"), \"initialized build title\");"
+        ],
+        [
+          40,
+          "Check(Field<Button>(installer,\"btnInstall\") != null &&"
+        ],
+        [
+          48,
+          "Check(pass.UseSystemPasswordChar, \"password masked\");"
+        ],
+        [
+          50,
+          "Check(!pass.UseSystemPasswordChar, \"password visible\");"
+        ],
+        [
+          52,
+          "Check(pass.UseSystemPasswordChar, \"password masked again\");"
+        ]
+      ],
+      "expected_observation": "Inicialización estática y recurso embebido: distinguir versión por bytes, no nombre ZIP ni constante histórica.",
+      "gap": "Perfiles y recursos exactos; oráculo de hash y defaults.",
+      "harness": {
+        "bytes": 2791,
+        "path": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+        "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984"
+      },
+      "hypothesis": "Inicialización estática y recurso embebido: distinguir versión por bytes, no nombre ZIP ni constante histórica.",
+      "identity": {
+        "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+        "cil_sha256": "c4801d38634349dc3cd5a2c67d48a611dae70502ef55ea65e6172149e9a4aaa1",
+        "component": "Installer",
+        "level": 5,
+        "priority_unit": "D03",
+        "signature": "XuperTvInstaller.MainForm::.cctor()->void",
+        "token": "0600003a"
+      },
+      "native_or_historical_executed": false,
+      "precondition": "Perfil exacto y recurso sintético autorizado; verificar campo y hash; sin build de distribución.; adjudicación independiente L6 por contrato, no ejecución del original ni promoción actual.",
+      "promotion": false,
+      "responsibility": "Inicializa direcciones de paquetes y colores compartidos para el formulario",
+      "static_observation": "NativeOwnerProbe RunClassConstructor comprueba EmbeddedBuildVersion=50 y título, sin contraste de bytes o constantes alternativas."
+    }
+  ],
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "authority": "XPR-COORD-W02-ASIS-0003",
+  "authority_base_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "boundary": {
+    "blocked": "D03 reserved Spike, Process.Start, FFmpeg, real HTTP/socket, Windows STA, native build, OTA, external providers, installation, original EXE, production edits, new budgets, BLD07 changes, L5/L6 promotion",
+    "classification": "MODEL_ORACLE_ONLY; distinguish static assertions, synthetic model results, historical records and native evidence; preserve RED.",
+    "permitted": "Python 3 standard library; pure deterministic models, read-only authenticated records, synthetic fixtures and in-memory doubles. No execution of historical harnesses without separate authority; inspect harness source read-only."
+  },
+  "candidate": {
+    "head": "d495a0abd2218659ddd420ad68f04746ab8ca010",
+    "tree": "880a8d39aa565a40ec8e8fe7bb26ee9e87249029"
+  },
+  "context_entries": 257,
+  "fixture_incident": {
+    "initial_green": "56/83",
+    "initial_sha256": "fa52e2593f144d277b3e2126dd731a6b03d7e31410d5fba421a77be418126cc0",
+    "reason": "deepcopy preservó alias entre reference y observed; la mutación modificaba ambos CIL. Se conservan fixtures y logs originales; se restauró reference desde el caso válido. No se alteró el resultado esperado."
+  },
+  "fixture_sha256": "085a60393fe0be08494bbb9275054e397b6d08eb1ea9ea038d5e052667e9c242",
+  "parent": {
+    "head": "7f91c893857f45ecf82f10f22a9db559d679d57a",
+    "reference": "worker-02-inc-0020",
+    "tree": "185d31941baa848a08c1884fd14bca82756c8b5d"
+  },
+  "prior_evidence": [
+    {
+      "bytes": 1950,
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/findings.json",
+      "sha256": "486f76d1a12bd366442cfd2a38026f38d1a39280d80d073bcfc6fe5c8cf6af86"
+    },
+    {
+      "bytes": 2233,
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/findings.json",
+      "sha256": "ca294ed751a04292c759597725bfeb32e1078616c0046d02a0114919b2d6e9f6"
+    },
+    {
+      "bytes": 4528,
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/documentation-impact.json",
+      "sha256": "63badadd7bdea465d7b5daaa79846768296d3f8ca317ce7dd8aea2dad426bb30"
+    },
+    {
+      "bytes": 11984,
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/evidence.json",
+      "sha256": "8e784919e1c47b7ac09092e38a52a828ce2330ec5b1056b2499d93818f8b5698"
+    },
+    {
+      "bytes": 1050,
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/execution-state.json",
+      "sha256": "8182b40dc5f27313cbf78f5ade4a72bfd05308491d18852dce23c5931d277fa7"
+    },
+    {
+      "bytes": 900,
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/findings.json",
+      "sha256": "f00abe2c8ca8da2d53bf048210e0928d54eff430802de4098cc563dc30d70e50"
+    },
+    {
+      "bytes": 2516,
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/manifest.json",
+      "sha256": "827de68a72b1e9c5d19eb4be1cf2234b9069fcdd3f71e5c59e6b97c82084bf26"
+    },
+    {
+      "bytes": 614,
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/qualification.rst",
+      "sha256": "da114a5a27a0869f91736e2ed9ce940ebe9ec0e0dd0a09531c9053e5b7e661b9"
+    },
+    {
+      "bytes": 196270,
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/residual-priority-matrix.json",
+      "sha256": "5bad4c18b7d7ca57092a97c81bf10556c222cce78c63626fc03e941b9c602d09"
+    },
+    {
+      "bytes": 872,
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/verification.json",
+      "sha256": "2371bb3ecb0f6194f3bbab32942d1a3e0261cdfed4b53d7add6fecc6b8a2e0e4"
+    },
+    {
+      "bytes": 43647,
+      "path": "coordination/w02-inc-0020-receipt.json",
+      "sha256": "d1fff6163d716e9dd215d6141176dbe9e40c7209debbc199dbce4d3f58627980"
+    }
+  ],
+  "source_identities": [
+    {
+      "baseline_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "coord_equals_baseline": true,
+      "coord_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "execution_parent_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "scope": "read_only",
+      "worker_equals_baseline": false,
+      "worker_parent_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042"
+    },
+    {
+      "baseline_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "coord_equals_baseline": true,
+      "coord_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "execution_parent_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "scope": "read_only",
+      "worker_equals_baseline": true,
+      "worker_parent_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6"
+    },
+    {
+      "baseline_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "coord_equals_baseline": true,
+      "coord_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "execution_parent_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "scope": "read_only",
+      "worker_equals_baseline": true,
+      "worker_parent_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206"
+    },
+    {
+      "baseline_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "coord_equals_baseline": true,
+      "coord_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "execution_parent_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "scope": "read_only",
+      "worker_equals_baseline": true,
+      "worker_parent_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6"
+    },
+    {
+      "baseline_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "coord_equals_baseline": true,
+      "coord_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "execution_parent_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+      "scope": "read_only",
+      "worker_equals_baseline": true,
+      "worker_parent_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1"
+    },
+    {
+      "baseline_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "coord_equals_baseline": true,
+      "coord_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "execution_parent_sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "scope": "read_only",
+      "worker_equals_baseline": false,
+      "worker_parent_sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603"
+    },
+    {
+      "baseline_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "coord_equals_baseline": true,
+      "coord_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "execution_parent_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "scope": "read_only",
+      "worker_equals_baseline": true,
+      "worker_parent_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+    },
+    {
+      "baseline_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+      "coord_equals_baseline": true,
+      "coord_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+      "execution_parent_sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "scope": "read_only",
+      "worker_equals_baseline": false,
+      "worker_parent_sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2"
+    },
+    {
+      "baseline_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "coord_equals_baseline": true,
+      "coord_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "execution_parent_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+      "scope": "read_only",
+      "worker_equals_baseline": true,
+      "worker_parent_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c"
+    },
+    {
+      "baseline_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+      "coord_equals_baseline": true,
+      "coord_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+      "execution_parent_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "scope": "read_only",
+      "worker_equals_baseline": true,
+      "worker_parent_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b"
+    },
+    {
+      "baseline_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "coord_equals_baseline": true,
+      "coord_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "execution_parent_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "scope": "read_only",
+      "worker_equals_baseline": true,
+      "worker_parent_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb"
+    },
+    {
+      "baseline_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "coord_equals_baseline": true,
+      "coord_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "execution_parent_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "scope": "read_only",
+      "worker_equals_baseline": true,
+      "worker_parent_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54"
+    },
+    {
+      "baseline_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "coord_equals_baseline": true,
+      "coord_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "execution_parent_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+      "scope": "read_only",
+      "worker_equals_baseline": true,
+      "worker_parent_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871"
+    }
+  ],
+  "task": "XPR-TSK-ASIS-D01-04"
+}

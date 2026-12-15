@@ -1,0 +1,20 @@
+{
+  "findings": [
+    {
+      "classification": "synthetic_qualification_candidate",
+      "disposition": "awaiting_review",
+      "evidence_refs": [
+        "evidence.json",
+        "fixtures.json",
+        "tests/red.json",
+        "tests/green.json",
+        "synthetic-cases.json"
+      ],
+      "id": "D02-04-F01",
+      "native_qualified": false,
+      "statement": "Se evaluaron familias de admisión sin SID, resultado retenido, host capturado, callback ajeno/repetido, retiro sin SID, finalización y seek. Se añadieron controles de una sola dimensión de identidad. El modelo exige procedencia para el efecto candidato; no afirma que la implementación tenga esa guarda ni decide deduplicación o política de STOP. R02-03 y R05-03 conservan las diferencias de revisión e inventario."
+    }
+  ],
+  "promotion": false,
+  "task": "XPR-TSK-ASIS-D02-04"
+}

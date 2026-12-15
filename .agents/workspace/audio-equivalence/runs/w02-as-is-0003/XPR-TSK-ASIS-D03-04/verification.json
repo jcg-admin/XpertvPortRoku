@@ -1,0 +1,24 @@
+{
+  "deterministic_replay": true,
+  "documentation_preimages": 10,
+  "green_exit": 0,
+  "limitations": "La fuente privada coincide con el baseline. DetectEncoder prueba QSV, NVENC y AMF, con retorno libx264. LaunchTranscode sólo contiene ramas explícitas QSV/NVENC; AMF produce el token libx264. El campo JSON en ping y sesión se llama encoder (encoderName y enc son variables C#). El modelo usa una fuente sintética y máximo dos intentos, no reproduce procesos, tiempo o hardware. D03-F01-SPIKE continúa PREPARED_NOT_AUTHORIZED_NOT_EXECUTED.",
+  "native_executed": false,
+  "patch_apply_check": true,
+  "patch_postimage_match": true,
+  "postimage_sha256": "be5e5dba412151342bfb5516f190c466148d36f73c5f5d591a0adcc79eb1156f",
+  "preflight": {
+    "authority_adjudicated": "conditional dispatch XPR-COORD-W02-ASIS-0003",
+    "capacity_available": "Python standard library, no external effects",
+    "dependencies_satisfied": true,
+    "evidence_available": true,
+    "ownership_verified": true,
+    "ready_adjudicated": "local preflight; no institutional acceptance"
+  },
+  "red_exit": 1,
+  "same_expected_results": true,
+  "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+  "state_schema_id": "urn:xpr:agents:execution-state:0.2.0",
+  "state_valid": true,
+  "task": "XPR-TSK-ASIS-D03-04"
+}

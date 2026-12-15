@@ -1,0 +1,24 @@
+{
+  "deterministic_replay": true,
+  "documentation_preimages": 9,
+  "green_exit": 0,
+  "limitations": "Las 16 obligaciones por perfil, cuatro declaraciones y cinco arneses se conservaron por hash. El modelo distingue cancelación, orden FIFO, propiedad y callback tardío; los handles son contadores sintéticos. N03, N06, N07 y N08 no se cubren mediante un modelo de cola, y N04 sólo tiene evidencia conceptual. N04, N06, N07, N08 no tienen un arnés nativo específico acreditado. No se ejecutó Windows STA.",
+  "native_executed": false,
+  "patch_apply_check": true,
+  "patch_postimage_match": true,
+  "postimage_sha256": "7023ed8e7f78558b65a10518c637a6e86883968607fdd373d0c4a86c6c94fb07",
+  "preflight": {
+    "authority_adjudicated": "conditional dispatch XPR-COORD-W02-ASIS-0003",
+    "capacity_available": "Python standard library, no external effects",
+    "dependencies_satisfied": true,
+    "evidence_available": true,
+    "ownership_verified": true,
+    "ready_adjudicated": "local preflight; no institutional acceptance"
+  },
+  "red_exit": 1,
+  "same_expected_results": true,
+  "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+  "state_schema_id": "urn:xpr:agents:execution-state:0.2.0",
+  "state_valid": true,
+  "task": "XPR-TSK-ASIS-D05-04"
+}

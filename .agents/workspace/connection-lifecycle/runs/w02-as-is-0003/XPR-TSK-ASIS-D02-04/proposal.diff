@@ -1,0 +1,19 @@
+--- a/doc/architecture/session-race.rst
++++ b/doc/architecture/session-race.rst
+@@ -313,3 +313,16 @@
+ 
+ Propuesta de ``XPR-TSK-ASIS-D02-03``, padre privado ``d5543471f4a00c3492477cdc50159e808310f761``.
+ No constituye aceptación ni cualificación nativa.
++
++
++Cualificación aislada Desktop ASIS-0003 — D02
++---------------------------------------------
++
++Se evaluaron familias de admisión sin SID, resultado retenido, host capturado, callback
++ajeno/repetido, retiro sin SID, finalización y seek. Se añadieron controles de una sola
++dimensión de identidad. El modelo exige procedencia para el efecto candidato; no afirma que la
++implementación tenga esa guarda ni decide deduplicación o política de STOP. R02-03 y R05-03
++conservan las diferencias de revisión e inventario.
++
++Campaña sintética: control defectuoso 5/18; modelo 18/18. Evidencias pendientes de adjudicación
++en ``XPR-TSK-ASIS-D02-04``. No se atribuye equivalencia productiva ni nativa.

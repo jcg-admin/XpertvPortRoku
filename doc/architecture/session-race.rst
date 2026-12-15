@@ -324,3 +324,16 @@ SEM-01/SEM-05: requiere scheduler nativo, procedencia de playing, destino remoto
 El resultado corresponde únicamente al modelo sintético y sus oráculos.
 No constituye aceptación funcional, ejecución nativa ni modificación de
 interfaces o políticas. Los productos están pendientes de revisión.
+
+
+Cualificación aislada Desktop ASIS-0003 — D02
+---------------------------------------------
+
+Se evaluaron familias de admisión sin SID, resultado retenido, host capturado, callback
+ajeno/repetido, retiro sin SID, finalización y seek. Se añadieron controles de una sola
+dimensión de identidad. El modelo exige procedencia para el efecto candidato; no afirma que la
+implementación tenga esa guarda ni decide deduplicación o política de STOP. R02-03 y R05-03
+conservan las diferencias de revisión e inventario.
+
+Campaña sintética: control defectuoso 5/18; modelo 18/18. Evidencias pendientes de adjudicación
+en ``XPR-TSK-ASIS-D02-04``. No se atribuye equivalencia productiva ni nativa.

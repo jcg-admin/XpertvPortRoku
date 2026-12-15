@@ -1,0 +1,88 @@
+{
+  "candidate": {
+    "head": "d495a0abd2218659ddd420ad68f04746ab8ca010",
+    "tree": "880a8d39aa565a40ec8e8fe7bb26ee9e87249029"
+  },
+  "dispositions": [
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/as-is-build-install.puml",
+      "preimage_sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/installer-flow.puml",
+      "preimage_sha256": "e6b14838b9c281ee3005da4441caec08851a5d350d52d5d436367f4c360e483d"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/installer-flow.rst",
+      "preimage_sha256": "14457ff9bb22718e08b15c5084ffd8dc36eb699b67b6a8427c7a31e01be0e6c7"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/installer.rst",
+      "preimage_sha256": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/ota.rst",
+      "preimage_sha256": "37edb661b49c01584db5148c582fefbb8f7a8b3f898b987454c29c95bb786d7d"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/portal-api/ota-session.rst",
+      "preimage_sha256": "a7cf326252236a6bb56a28887fc5ed2bfa8bde05e3d38cb75c2dd964cd6b14f3"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/package-admission.rst",
+      "preimage_sha256": "9ad3bbb4208244c50738b6fd9a3b3e61b5178422388c109eb51b70da618aac05"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec"
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "justification": "Destino focal: Oráculos de admisión y efectos",
+      "mode": "proposal_or_justified_no_change",
+      "patch": "proposal.diff",
+      "path": "doc/requirements/installer-contracts.rst",
+      "postimage_sha256": "9e7ae79c75c3f1de6146d8a275247e2c10721aed36ca8a6a15b2e41e4c37593d",
+      "preimage_sha256": "801fe8d24726116b617668d736d52b1e22b3b72f16def79b2cb22c3e03a4480a"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/requirements/installer-contracts.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966"
+    }
+  ],
+  "task": "XPR-TSK-ASIS-D04-04"
+}

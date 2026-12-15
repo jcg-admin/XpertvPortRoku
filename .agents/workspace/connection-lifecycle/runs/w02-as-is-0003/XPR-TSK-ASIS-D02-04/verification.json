@@ -1,0 +1,24 @@
+{
+  "deterministic_replay": true,
+  "documentation_preimages": 10,
+  "green_exit": 0,
+  "limitations": "Se evaluaron familias de admisión sin SID, resultado retenido, host capturado, callback ajeno/repetido, retiro sin SID, finalización y seek. Se añadieron controles de una sola dimensión de identidad. El modelo exige procedencia para el efecto candidato; no afirma que la implementación tenga esa guarda ni decide deduplicación o política de STOP. R02-03 y R05-03 conservan las diferencias de revisión e inventario.",
+  "native_executed": false,
+  "patch_apply_check": true,
+  "patch_postimage_match": true,
+  "postimage_sha256": "39335a03e5e2e0b46607c20e30a65fc34454769793b960f99db13b216c90bbd4",
+  "preflight": {
+    "authority_adjudicated": "conditional dispatch XPR-COORD-W02-ASIS-0003",
+    "capacity_available": "Python standard library, no external effects",
+    "dependencies_satisfied": true,
+    "evidence_available": true,
+    "ownership_verified": true,
+    "ready_adjudicated": "local preflight; no institutional acceptance"
+  },
+  "red_exit": 1,
+  "same_expected_results": true,
+  "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+  "state_schema_id": "urn:xpr:agents:execution-state:0.2.0",
+  "state_valid": true,
+  "task": "XPR-TSK-ASIS-D02-04"
+}

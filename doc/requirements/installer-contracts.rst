@@ -99,3 +99,16 @@ D04-F01–06 y AUT-01–07 distinguen autoridad, identidad ZIP, selección manua
 
 Propuesta de ``XPR-TSK-ASIS-D04-03``, padre privado ``d5543471f4a00c3492477cdc50159e808310f761``.
 No constituye aceptación ni cualificación nativa.
+
+
+Cualificación aislada Desktop ASIS-0003 — D04
+---------------------------------------------
+
+Las ocho fronteras se evaluaron mediante etiquetas en memoria. ZIP válido sin autoridad
+sintética vigente no admite el candidato OTA; identidad y manifest se comprueban por separado.
+Confirmación requiere provisional preparado, solicitud/selección vigente y autoridad; la
+limpieza se observa aparte. No se acredita proveedor real, linealización del producto, ZIP
+productivo ni presupuesto nuevo. Se preservan AUT-01–07, SEM-05, 350/42 y fail-closed.
+
+Campaña sintética: control defectuoso 11/18; modelo 18/18. Evidencias pendientes de adjudicación
+en ``XPR-TSK-ASIS-D04-04``. No se atribuye equivalencia productiva ni nativa.

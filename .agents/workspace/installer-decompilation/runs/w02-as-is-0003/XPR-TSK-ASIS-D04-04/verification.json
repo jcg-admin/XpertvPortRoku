@@ -1,0 +1,24 @@
+{
+  "deterministic_replay": true,
+  "documentation_preimages": 11,
+  "green_exit": 0,
+  "limitations": "Las ocho fronteras se evaluaron mediante etiquetas en memoria. ZIP válido sin autoridad sintética vigente no admite el candidato OTA; identidad y manifest se comprueban por separado. Confirmación requiere provisional preparado, solicitud/selección vigente y autoridad; la limpieza se observa aparte. No se acredita proveedor real, linealización del producto, ZIP productivo ni presupuesto nuevo. Se preservan AUT-01–07, SEM-05, 350/42 y fail-closed.",
+  "native_executed": false,
+  "patch_apply_check": true,
+  "patch_postimage_match": true,
+  "postimage_sha256": "9e7ae79c75c3f1de6146d8a275247e2c10721aed36ca8a6a15b2e41e4c37593d",
+  "preflight": {
+    "authority_adjudicated": "conditional dispatch XPR-COORD-W02-ASIS-0003",
+    "capacity_available": "Python standard library, no external effects",
+    "dependencies_satisfied": true,
+    "evidence_available": true,
+    "ownership_verified": true,
+    "ready_adjudicated": "local preflight; no institutional acceptance"
+  },
+  "red_exit": 1,
+  "same_expected_results": true,
+  "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+  "state_schema_id": "urn:xpr:agents:execution-state:0.2.0",
+  "state_valid": true,
+  "task": "XPR-TSK-ASIS-D04-04"
+}

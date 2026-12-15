@@ -1,0 +1,72 @@
+{
+  "agent_id": "XPR-WORKER-02",
+  "base_revision": "7f91c893857f45ecf82f10f22a9db559d679d57a",
+  "blocker_refs": [],
+  "evidence_refs": [
+    "evidence.json",
+    "findings.json",
+    "fixtures.json",
+    "synthetic-cases.json",
+    "documentation-impact.json"
+  ],
+  "execution_id": "XPR-TSK-ASIS-D01-04",
+  "pbi_id": "XPR-PBI-ASIS-D01",
+  "plan_revision": "d495a0abd2218659ddd420ad68f04746ab8ca010",
+  "state": "awaiting_review",
+  "steps": [
+    {
+      "evidence_refs": [
+        "evidence.json"
+      ],
+      "status": "completed",
+      "step_id": "preflight"
+    },
+    {
+      "evidence_refs": [
+        "fixtures.json",
+        "evidence.json"
+      ],
+      "status": "completed",
+      "step_id": "plan"
+    },
+    {
+      "evidence_refs": [
+        "tests/red.json"
+      ],
+      "status": "completed",
+      "step_id": "execute-red"
+    },
+    {
+      "evidence_refs": [
+        "tests/green.json",
+        "synthetic-cases.json"
+      ],
+      "status": "completed",
+      "step_id": "evaluate-green"
+    },
+    {
+      "evidence_refs": [
+        "findings.json",
+        "evidence.json"
+      ],
+      "status": "completed",
+      "step_id": "replan"
+    },
+    {
+      "evidence_refs": [
+        "documentation-impact.json",
+        "proposal.diff"
+      ],
+      "status": "completed",
+      "step_id": "documentation-impact"
+    },
+    {
+      "evidence_refs": [
+        "verification.json"
+      ],
+      "status": "completed",
+      "step_id": "local-verification"
+    }
+  ],
+  "workflow_version": "0.1.0"
+}

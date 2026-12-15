@@ -76,3 +76,16 @@ N01–N08 se cruzaron con cuatro perfiles y cinco arneses, produciendo 16 obliga
 
 Propuesta de ``XPR-TSK-ASIS-D05-03``, padre privado ``d5543471f4a00c3492477cdc50159e808310f761``.
 No constituye aceptación ni cualificación nativa.
+
+
+Cualificación aislada Desktop ASIS-0003 — D05
+---------------------------------------------
+
+Las 16 obligaciones por perfil, cuatro declaraciones y cinco arneses se conservaron por hash. El
+modelo distingue cancelación, orden FIFO, propiedad y callback tardío; los handles son
+contadores sintéticos. N03, N06, N07 y N08 no se cubren mediante un modelo de cola, y N04 sólo
+tiene evidencia conceptual. N04, N06, N07, N08 no tienen un arnés nativo específico acreditado.
+No se ejecutó Windows STA.
+
+Campaña sintética: control defectuoso 3/8; modelo 8/8. Evidencias pendientes de adjudicación en
+``XPR-TSK-ASIS-D05-04``. No se atribuye equivalencia productiva ni nativa.

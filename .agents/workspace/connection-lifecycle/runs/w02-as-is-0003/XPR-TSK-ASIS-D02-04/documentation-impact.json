@@ -1,0 +1,81 @@
+{
+  "candidate": {
+    "head": "d495a0abd2218659ddd420ad68f04746ab8ca010",
+    "tree": "880a8d39aa565a40ec8e8fe7bb26ee9e87249029"
+  },
+  "dispositions": [
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/bridge.rst",
+      "preimage_sha256": "06b7823dcb5ed80287f34afc4b5130267eddeb60fcae9f5428ed798673a4179d"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/bridge-flow.puml",
+      "preimage_sha256": "4fb104fadeae3e24188eefaf6f8542d3e04421ab7d39451b20ab9b842a248adf"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/network.rst",
+      "preimage_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/pipes.rst",
+      "preimage_sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444"
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "justification": "Destino focal: Oráculos de correlación SEM",
+      "mode": "proposal_or_justified_no_change",
+      "patch": "proposal.diff",
+      "path": "doc/architecture/session-race.rst",
+      "postimage_sha256": "39335a03e5e2e0b46607c20e30a65fc34454769793b960f99db13b216c90bbd4",
+      "preimage_sha256": "cb88a14032dd2416eadc73f04a3cf08d6b5066a35c31049ef073bf637c453306"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec"
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "justification": "La evidencia específica se propone en doc/architecture/session-race.rst; no se alteró el código, protocolo, población, niveles, autoridad ni obligaciones nativas. No se duplica el resultado sintético en este destino.",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2"
+    }
+  ],
+  "task": "XPR-TSK-ASIS-D02-04"
+}
