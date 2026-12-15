@@ -137,3 +137,10 @@ Custodia de registros de construcción histórica
 Se propone reubicar 12 rutas de procedencia, incluidos los cuatro registros historical-* del piloto R100. Los registros conservan sus bytes, modo y blob. Los dos perfiles históricos conservan diez registros y cinco identidades distintas sin coincidencias materiales dentro de la búsqueda ya acreditada. Los sucesores sólo concilian el inventario congelado y fixtures pequeños; no se regeneran artefactos ni se ejecutan los arneses históricos.
 
 Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json`` y ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/consumer_resolution.json``. Adjudicación pendiente.
+
+Para el expediente de reconstrucción histórica reubicado, la raíz
+de recuperación y la raíz del manifiesto se suministran de forma
+explícita. La propuesta verifica las identidades de sus insumos
+antes de cualquier importación; no ejecuta el arnés de ZIP. Los diez
+registros y cinco identidades materiales no localizadas se conservan.
+No se autoriza una construcción a partir de esta comprobación.

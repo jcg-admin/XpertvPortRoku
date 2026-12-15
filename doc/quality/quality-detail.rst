@@ -109,3 +109,10 @@ Custodia de evidencia histórica de calidad
 Se propone reubicar ocho rutas de calidad mediante renombres exactos. Los registros históricos conservan revisión, identidad y significado; las referencias a los resultados no implican una ejecución nueva. Los módulos sucesores reproducen con igualdad binaria los informes de clasificación de catálogos y procedencia de líneas sobre las revisiones exactas de ASIS-0003. Los oráculos y cuatro discrepancias se conservan; no se regeneran catálogos ni se acredita equivalencia funcional.
 
 Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json`` y ``.agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/consumer_resolution.json``. Adjudicación pendiente.
+
+Los ocho registros históricos de calidad conservan su revisión,
+modo, blob e identidad original. Sus localizadores candidatos se
+declaran en ``quality_evidence_locators.json`` del workspace
+``workspace-integrity/runs/historical-quality-baseline``. La
+resolución por identidad no cambia el resultado de un control
+histórico, no regenera catálogos y no acredita ejecución legacy.

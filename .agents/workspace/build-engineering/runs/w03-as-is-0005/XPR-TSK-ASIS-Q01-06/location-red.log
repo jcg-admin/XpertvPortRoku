@@ -1,0 +1,69 @@
+test_ambiguous_import (__main__.ConsumerLocationTests.test_ambiguous_import)
+Dos candidatos de importación no equivalen a identidad fijada. ... ok
+test_dangling_historical_symlink (__main__.ConsumerLocationTests.test_dangling_historical_symlink)
+Una ruta obsoleta con enlace roto sigue siendo una colisión. ... FAIL
+test_destination_collision (__main__.ConsumerLocationTests.test_destination_collision)
+Dos orígenes no pueden compartir destino. ... ok
+test_duplicate_source (__main__.ConsumerLocationTests.test_duplicate_source)
+Un origen no puede apuntar a dos destinos. ... ok
+test_exact_identity (__main__.ConsumerLocationTests.test_exact_identity)
+La ruta reubicada devuelve los mismos bytes. ... ok
+test_explicit_import (__main__.ConsumerLocationTests.test_explicit_import)
+La ubicación única y el digest permiten leer el stub exacto. ... ok
+test_explicit_root_independent_of_depth (__main__.ConsumerLocationTests.test_explicit_root_independent_of_depth)
+Una raíz explícita no cambia con la profundidad del archivo. ... ok
+test_invalid_destination_map (__main__.ConsumerLocationTests.test_invalid_destination_map)
+El manifiesto rechaza destinos no canónicos antes de leer. ... FAIL
+test_invalid_historical_source (__main__.ConsumerLocationTests.test_invalid_historical_source)
+No se admite una ruta histórica fuera de la raíz. ... FAIL
+test_missing_destination_no_fallback (__main__.ConsumerLocationTests.test_missing_destination_no_fallback)
+Un destino ausente no se sustituye por otro archivo. ... ok
+test_missing_root (__main__.ConsumerLocationTests.test_missing_root)
+La ausencia de raíz no activa búsqueda implícita. ... ok
+test_path_escape (__main__.ConsumerLocationTests.test_path_escape)
+Una ruta relativa no puede escapar de la raíz. ... ok
+test_same_size_wrong_identity (__main__.ConsumerLocationTests.test_same_size_wrong_identity)
+La igualdad de tamaño no concede igualdad de identidad. ... ok
+test_stale_source_present (__main__.ConsumerLocationTests.test_stale_source_present)
+Una copia vieja presente no se elige silenciosamente. ... ok
+test_symlink (__main__.ConsumerLocationTests.test_symlink)
+Un enlace a otro contenido dentro de la raíz se rechaza. ... ok
+test_unmapped_source (__main__.ConsumerLocationTests.test_unmapped_source)
+Una referencia histórica sin mapa no se resuelve por nombre. ... ok
+test_wrong_root (__main__.ConsumerLocationTests.test_wrong_root)
+Una carpeta existente sin marcadores no es la raíz. ... ok
+
+======================================================================
+FAIL: test_dangling_historical_symlink (__main__.ConsumerLocationTests.test_dangling_historical_symlink)
+Una ruta obsoleta con enlace roto sigue siendo una colisión.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03-asis-0005-work/test_consumer_location.py", line 131, in test_dangling_historical_symlink
+    with self.assertRaisesRegex(ValueError, 'candidate_collision'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_destination_map (__main__.ConsumerLocationTests.test_invalid_destination_map)
+El manifiesto rechaza destinos no canónicos antes de leer.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03-asis-0005-work/test_consumer_location.py", line 143, in test_invalid_destination_map
+    with self.assertRaisesRegex(ValueError, 'location_invalid'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_historical_source (__main__.ConsumerLocationTests.test_invalid_historical_source)
+No se admite una ruta histórica fuera de la raíz.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03-asis-0005-work/test_consumer_location.py", line 137, in test_invalid_historical_source
+    with self.assertRaisesRegex(ValueError, 'location_invalid'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.029s
+
+FAILED (failures=3)

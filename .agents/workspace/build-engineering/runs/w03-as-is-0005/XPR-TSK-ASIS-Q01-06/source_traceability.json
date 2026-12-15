@@ -1,0 +1,71 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-06",
+  "reference": "b3cce428402ac783b31887a0b432afdfa0031dea",
+  "parent": "73247176ada8c709f816d389976d03383314ef7d",
+  "consumers": [
+    {
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0003/provisioning.py",
+      "candidate": ".agents/workspace/build-engineering/runs/provisioning-inc-0003/provisioning_at_explicit_root.py",
+      "original_identity": {
+        "size_bytes": 14526,
+        "sha256": "c6cfc1533c015ea68848dc1622b76cc4cd0c024cacf802f22381b2c16b409233"
+      },
+      "candidate_identity": {
+        "size_bytes": 16588,
+        "sha256": "b9dc8182e0681cabd5d5c13b96dc3581065d8f35d97415371c998287291d92ce"
+      },
+      "disposition": "explicit_root_and_pinned_inventory_successor",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "candidate": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory_at_explicit_root.py",
+      "original_identity": {
+        "size_bytes": 2681,
+        "sha256": "be1a089c4e83cb2dd73ee841907b1f2c6bff2396d8c841cba81642a68674d18d"
+      },
+      "candidate_identity": {
+        "size_bytes": 5057,
+        "sha256": "06dbbeff91faa05167ce26d5f89a097e842467eba369b8dbbdd0f206a20fa486"
+      },
+      "disposition": "explicit_root_adjacent_fixture_and_pinned_import_successor",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "candidate": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure-locations.rst",
+      "original_identity": {
+        "size_bytes": 5596,
+        "sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf"
+      },
+      "candidate_identity": {
+        "size_bytes": 504,
+        "sha256": "ecddc41b29eb7297c8b3df5553cbc01eefe922dd6401dd6326e44ea8646c81c4"
+      },
+      "disposition": "historical_document_companion_no_command_execution",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "doc/engineering/toolchain.rst",
+      "candidate": "doc/engineering/toolchain.rst",
+      "original_identity": {
+        "size_bytes": 22678,
+        "sha256": "60922b94bb050d23221242d5bb1b1b5c49ee44023c4873e0be2405fbb47bd818"
+      },
+      "candidate_identity": {
+        "size_bytes": 23032,
+        "sha256": "67272cb5a20bdf400cd7b3661deda4f13dbfa08192878adb3787e47f2c4c031e"
+      },
+      "disposition": "candidate_documentary_reference",
+      "execution": "not_applicable"
+    }
+  ],
+  "pure_location_contract_sha256": "943ea4bf3da659443b4645696691ee5842f0f4cc5ffd9ff7c734dfa67f2bfc32",
+  "test_contract_sha256": "d82452eb091364e989d093df3f32c327534b239262673ad6a60368455bbdace8",
+  "previous_relocation_sha256": "4ef6f08a388ec96d914834611c33704e469f94f56ca5cce72d0dc290916a2efe",
+  "workflow_schema": "0.2.0",
+  "workflow_serialization": "0.1.0",
+  "workflow_definition": "0.1.1",
+  "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+  "workflow_sha256": "ed453d8419b14b6a096142298b8839b5c0260ab03dc4dfb26e6d66bd59f66ab9"
+}

@@ -1,0 +1,1679 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-06",
+  "reference": "b3cce428402ac783b31887a0b432afdfa0031dea",
+  "direct_map": {
+    "research/runs/worker-03/inc-0001/environment.log": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log",
+    "research/runs/worker-03/inc-0001/network-probe.log": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log",
+    "research/runs/worker-03/inc-0001/provision.log": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log",
+    "research/runs/worker-03/inc-0001/provisioning.md": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md",
+    "research/runs/worker-03/inc-0001/toolchain-verify.log": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log",
+    "research/runs/worker-03/inc-0001/uv-offline.log": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log",
+    "research/runs/worker-03/inc-0001/uv-online.log": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json"
+  },
+  "inverse_map": {
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log": "research/runs/worker-03/inc-0001/environment.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log": "research/runs/worker-03/inc-0001/network-probe.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log": "research/runs/worker-03/inc-0001/provision.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md": "research/runs/worker-03/inc-0001/provisioning.md",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log": "research/runs/worker-03/inc-0001/toolchain-verify.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log": "research/runs/worker-03/inc-0001/uv-offline.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log": "research/runs/worker-03/inc-0001/uv-online.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md": "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json": "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py": "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py": "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log": "research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json": "research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt": "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log": "research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json"
+  },
+  "records": [
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/environment.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log",
+      "sha256": "014080a189357921efb415502032b72991b90a47b0ad81215814fb47ba5ea6e7",
+      "mode": "100644",
+      "blob": "e5f8414af32157f59110bd989e80cd3883296697",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "79038682f790d8a03ca2e2819da0d2182e885681",
+      "private_last_change": "79038682f790d8a03ca2e2819da0d2182e885681"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/network-probe.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log",
+      "sha256": "39262421e5424ca0fb8ae4c67435e325389a2a7c84f4b8d08dca5ffc62742542",
+      "mode": "100644",
+      "blob": "6ad6cd2dcf8cdc3e8e96957b6d30df23836388b1",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "79038682f790d8a03ca2e2819da0d2182e885681",
+      "private_last_change": "79038682f790d8a03ca2e2819da0d2182e885681"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/provision.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log",
+      "sha256": "a331ef3923565f0f00b428fe8d7bba4a13f55b25a233b054540cde8678683432",
+      "mode": "100644",
+      "blob": "ba55fb6101f8ee5b8d15679d55254480a3356098",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "79038682f790d8a03ca2e2819da0d2182e885681",
+      "private_last_change": "79038682f790d8a03ca2e2819da0d2182e885681"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/provisioning.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md",
+      "sha256": "da00ac4094205dea7e8f092314baead944396291278a4ed9c805034de012ada1",
+      "mode": "100644",
+      "blob": "9bfb0a378502d1e7889ddcc1721736f111f03738",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "79038682f790d8a03ca2e2819da0d2182e885681",
+      "private_last_change": "79038682f790d8a03ca2e2819da0d2182e885681"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/toolchain-verify.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log",
+      "sha256": "a71d3001f978d371641bceb09cf62d77ac36102b3205471c70da860611514b27",
+      "mode": "100644",
+      "blob": "0a09a33967016c50f811a6c8b114fb7df7e4d597",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "79038682f790d8a03ca2e2819da0d2182e885681",
+      "private_last_change": "79038682f790d8a03ca2e2819da0d2182e885681"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/uv-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log",
+      "sha256": "f60e6b621ec392329f511ff650daadb85c4aeb743e37980951fdd33ea8ea534e",
+      "mode": "100644",
+      "blob": "bedc2a9c6ce9a881f084bad4648b457f87e8ef00",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "79038682f790d8a03ca2e2819da0d2182e885681",
+      "private_last_change": "79038682f790d8a03ca2e2819da0d2182e885681"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/uv-online.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log",
+      "sha256": "b1211599f6f44029d531715f5a64b06b1e640017b6ab5e0256a4ad8582df075b",
+      "mode": "100644",
+      "blob": "ee9dbb4b91a5fb6c069d32bb831d7a1b3c8437ed",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "79038682f790d8a03ca2e2819da0d2182e885681",
+      "private_last_change": "79038682f790d8a03ca2e2819da0d2182e885681"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+      "sha256": "166094ff310abd8f7852468d04152e073d62a26412e499d5c8d5d037711585e0",
+      "mode": "100644",
+      "blob": "5a75dd39f67a5e991062d15b657912eb16ba7457",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md",
+      "sha256": "d1359c492943e1809ab47220b5e9e504427ce3f55a60cede5941c412bbb03f0a",
+      "mode": "100644",
+      "blob": "0c8ccad23c11a44cf04a91828e7da7dcfd05dde0",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json",
+      "sha256": "dd2af18ff209c745f45ef4ec8783623c4c7b805e78b5230ecae46bbaf170b723",
+      "mode": "100644",
+      "blob": "7cf82b527cdda618ca694c139c95025518720c9f",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "mode": "100644",
+      "blob": "0cfbf08886fca9a91cb753ec8734c84fcbe52c9f",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json",
+      "sha256": "e9f128a4f57e0c55b3f9fbbdd77078a678d04b53790694b50833e06547577431",
+      "mode": "100644",
+      "blob": "bd4e6a3a2c4502e54bce3a186460c5b87aced2f2",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md",
+      "sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf",
+      "mode": "100644",
+      "blob": "825319ed6e9ce92eb4640a8145135f85acf01954",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py",
+      "sha256": "b4270d86b45ea1c7e658929a538bef1c1ebc36a29a370eb95e5a9652df0fc220",
+      "mode": "100644",
+      "blob": "0efb4a35f0fee99135f1963850852090056c0d39",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py",
+      "sha256": "cb2bfea43a56dd483ceeb1d025c01e27a18342c6ec853d0f42453852b18b3594",
+      "mode": "100644",
+      "blob": "1d26b5f8ccbb021cf5953151657db6780c22a014",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log",
+      "sha256": "51fb81b199b5dad695e2dab5fc4c35f3bed53e56f7000130ef7d165cd01eb623",
+      "mode": "100644",
+      "blob": "0ec2f82847a6c1d92d36329c2ee709fd398dccc7",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json",
+      "sha256": "db382883480d4268b02236b3744f4089ef70afcce4b64bd8032c18d4864f1450",
+      "mode": "100644",
+      "blob": "32609b0182b6e17222e9ad04720c8c326ad8e335",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt",
+      "sha256": "ea9944638a2005f3e0fa00f6e255598d9a6c3ae8377c5ba1922891bea675db7e",
+      "mode": "100644",
+      "blob": "0a7f0df23d334fbd9de77601a6f0cf58f64fed46",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log",
+      "sha256": "3be0dbcd16858fbb42266cc8155af4709ac0cd1c8bed3992265b2fa0ba37fd2e",
+      "mode": "100644",
+      "blob": "a20061a27390514a22431663f883bf2dede42a56",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py",
+      "sha256": "be1a089c4e83cb2dd73ee841907b1f2c6bff2396d8c841cba81642a68674d18d",
+      "mode": "100644",
+      "blob": "84ea8898ed8e21b2fa1ba7b1aae380b426f13313",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json",
+      "sha256": "3074eb853f075cf20c87dc4d29aa134c38747f8afaba9d92126ce435623dbbdc",
+      "mode": "100644",
+      "blob": "3841a10e471064c87f709fd16197398a128a2fca",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    },
+    {
+      "worker": "03",
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json",
+      "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+      "mode": "100644",
+      "blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+      "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+      "literal_references_in_new_code": [],
+      "common_last_change": "3904acd560f5ae457405c8440706259e5368263c",
+      "private_last_change": "3904acd560f5ae457405c8440706259e5368263c"
+    }
+  ],
+  "manifest_reference_dispositions": [
+    {
+      "source": "research/runs/worker-03/inc-0001/environment.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        461,
+        462
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/environment.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        55
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/environment.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5179,
+        5180
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/environment.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        6,
+        7
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/environment.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        6,
+        7
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/network-probe.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        484,
+        485
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/network-probe.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        195
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/network-probe.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5235,
+        5236
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/network-probe.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        29,
+        30
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/network-probe.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        29,
+        30
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provision.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        507,
+        508
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provision.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        212
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provision.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5242,
+        5243
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provision.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        52,
+        53
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provision.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        52,
+        53
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provisioning.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        530,
+        531
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provisioning.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        229
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provisioning.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5249,
+        5250
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provisioning.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        75,
+        76
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provisioning.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        75,
+        76
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/toolchain-verify.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        553,
+        554
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/toolchain-verify.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        382
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/toolchain-verify.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5312,
+        5313
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/toolchain-verify.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        98,
+        99
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/toolchain-verify.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        98,
+        99
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        576,
+        577
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        399
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5319,
+        5320
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        121,
+        122
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        121,
+        122
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-online.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        599,
+        600
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-online.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        416
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-online.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5326,
+        5327
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-online.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        144,
+        145
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-online.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        144,
+        145
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        622,
+        623
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        467
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5347,
+        5348
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        167,
+        168
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+      "manifest": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "scope": "common",
+      "sha256": "be1a089c4e83cb2dd73ee841907b1f2c6bff2396d8c841cba81642a68674d18d",
+      "lines": [
+        67
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        167,
+        168
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+      "manifest": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "scope": "private",
+      "sha256": "be1a089c4e83cb2dd73ee841907b1f2c6bff2396d8c841cba81642a68674d18d",
+      "lines": [
+        67
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "scope": "common",
+      "sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "lines": [
+        10387
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        645,
+        646
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        484
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5354,
+        5355
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        190,
+        191
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        190,
+        191
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "scope": "common",
+      "sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "lines": [
+        10388
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        668,
+        669
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        501
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5361,
+        5362
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        213,
+        214
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        213,
+        214
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        691,
+        692
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        518
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5368,
+        5369
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        236,
+        237
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        236,
+        237
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        714,
+        715
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        535
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5375,
+        5376
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        259,
+        260
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        259,
+        260
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        737,
+        738
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/receipt.json",
+      "scope": "common",
+      "sha256": "4ea1bfef038d6412428176788b61ec180fc3f8c0a766de0317e9799d4750472a",
+      "lines": [
+        1171,
+        1185
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        552,
+        9921,
+        9935
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5382,
+        5383
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        282,
+        283
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        282,
+        283
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        760,
+        761
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        569
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5389,
+        5390
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        305,
+        306
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        305,
+        306
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        783,
+        784
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        586
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5396,
+        5397
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        328,
+        329
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        328,
+        329
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        806,
+        807
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        603
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5403,
+        5404
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        351,
+        352
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        351,
+        352
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        829,
+        830
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        620
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5410,
+        5411
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        374,
+        375
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        374,
+        375
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        852,
+        853
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        637
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5417,
+        5418
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        397,
+        398
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        397,
+        398
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        875,
+        876
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        654
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5424,
+        5425
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        420,
+        421
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        420,
+        421
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        898,
+        899
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        671
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5431,
+        5432
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        443,
+        444
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        443,
+        444
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        921,
+        922
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        688
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5438,
+        5439
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        466,
+        467
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        466,
+        467
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        944,
+        945
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        705
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5445,
+        5446
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        489,
+        490
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json",
+      "manifest": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "4a37f604bc3db4c4da5653e5431ce6436e52c166c4497db1eae98e5960ebd2a5",
+      "lines": [
+        489,
+        490
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map"
+    }
+  ],
+  "frozen_historical_manifests_preserved": true,
+  "global_manifest_changes": 0,
+  "proposed_only": true
+}

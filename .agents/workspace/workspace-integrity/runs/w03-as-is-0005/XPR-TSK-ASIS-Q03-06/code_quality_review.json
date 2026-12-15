@@ -1,0 +1,60 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-06",
+  "control": "XPR-PROJECT-CODE-QUALITY-0001 v1.0.0",
+  "modules": [
+    {
+      "path": "successors/quality_evidence_location.py",
+      "ast": "PASS",
+      "inherited_historical_source": false,
+      "lines_over_79": [],
+      "missing_docstrings": [],
+      "disposition": "new focused read-only module",
+      "new_functions_reviewed": [
+        {
+          "name": "explicit_repository_root",
+          "max_line_length": 73,
+          "docstring": true
+        },
+        {
+          "name": "relative_location",
+          "max_line_length": 72,
+          "docstring": true
+        },
+        {
+          "name": "verified_bytes",
+          "max_line_length": 73,
+          "docstring": true
+        },
+        {
+          "name": "relocation_index",
+          "max_line_length": 69,
+          "docstring": true
+        },
+        {
+          "name": "resolve_relocated_bytes",
+          "max_line_length": 73,
+          "docstring": true
+        },
+        {
+          "name": "read_historical_quality_record",
+          "max_line_length": 74,
+          "docstring": true
+        }
+      ],
+      "inherited_exceptions": false
+    }
+  ],
+  "english_names": true,
+  "new_function_names": [
+    "read_historical_quality_record"
+  ],
+  "limits": "AST/line/docstring inspection; preserved inherited names and code; no claim of complete PEP/SOLID certification.",
+  "shared_pure_contract": {
+    "path": "location_contract.py (Q01-06)",
+    "max_line_length": 75,
+    "tests": "17/17",
+    "historical_source_executed": false
+  },
+  "new_identifier_digits_review": "No digits in own new function and module names; hashlib.sha256 is a preexisting external identifier.",
+  "review_limit": "Inherited function bodies and external literals retained for oracle preservation; style exceptions are not institutional acceptance."
+}

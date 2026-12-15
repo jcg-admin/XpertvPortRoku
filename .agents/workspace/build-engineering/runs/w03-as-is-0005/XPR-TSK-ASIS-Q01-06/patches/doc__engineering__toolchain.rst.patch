@@ -1,0 +1,11 @@
+--- a/doc/engineering/toolchain.rst
++++ b/doc/engineering/toolchain.rst
+@@ -399,0 +400,8 @@
++
++La ruta del expediente X02 citada arriba es histórica. Para la
++migración candidata, el inventario y los fixtures se localizan en::
++
++   .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/
++
++Su identidad original y la aprobación independiente se conservan.
++No se autoriza el uso operativo de los sucesores por su ubicación.

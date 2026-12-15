@@ -1,0 +1,204 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-06",
+  "control": "XPR-PROJECT-CODE-QUALITY-0001 v1.0.0",
+  "modules": [
+    {
+      "path": "successors/provisioning_at_explicit_root.py",
+      "ast": "PASS",
+      "inherited_historical_source": true,
+      "lines_over_79": [
+        {
+          "line": 62,
+          "length": 82
+        },
+        {
+          "line": 125,
+          "length": 80
+        },
+        {
+          "line": 199,
+          "length": 83
+        },
+        {
+          "line": 201,
+          "length": 120
+        },
+        {
+          "line": 224,
+          "length": 81
+        },
+        {
+          "line": 232,
+          "length": 82
+        },
+        {
+          "line": 238,
+          "length": 80
+        },
+        {
+          "line": 246,
+          "length": 83
+        },
+        {
+          "line": 251,
+          "length": 82
+        },
+        {
+          "line": 258,
+          "length": 82
+        },
+        {
+          "line": 260,
+          "length": 103
+        },
+        {
+          "line": 265,
+          "length": 86
+        },
+        {
+          "line": 278,
+          "length": 81
+        },
+        {
+          "line": 282,
+          "length": 85
+        },
+        {
+          "line": 287,
+          "length": 83
+        },
+        {
+          "line": 289,
+          "length": 83
+        },
+        {
+          "line": 313,
+          "length": 80
+        },
+        {
+          "line": 314,
+          "length": 91
+        },
+        {
+          "line": 362,
+          "length": 82
+        },
+        {
+          "line": 365,
+          "length": 83
+        },
+        {
+          "line": 367,
+          "length": 82
+        }
+      ],
+      "missing_docstrings": [
+        "digest",
+        "safe_path",
+        "select",
+        "receive",
+        "approve",
+        "run",
+        "install_node",
+        "check_tags",
+        "install_python",
+        "install_dotnet",
+        "verify_locks",
+        "host_gate",
+        "acquire",
+        "main"
+      ],
+      "disposition": "inherited source preserved; review changed lines separately",
+      "new_functions_reviewed": [
+        {
+          "name": "explicit_repository_root",
+          "max_line_length": 73,
+          "docstring": true
+        },
+        {
+          "name": "relative_location",
+          "max_line_length": 72,
+          "docstring": true
+        },
+        {
+          "name": "verified_bytes",
+          "max_line_length": 73,
+          "docstring": true
+        },
+        {
+          "name": "read_inventory_document",
+          "max_line_length": 74,
+          "docstring": true
+        }
+      ],
+      "inherited_exceptions": true
+    },
+    {
+      "path": "successors/test_offline_inventory_at_explicit_root.py",
+      "ast": "PASS",
+      "inherited_historical_source": true,
+      "lines_over_79": [
+        {
+          "line": 77,
+          "length": 84
+        },
+        {
+          "line": 78,
+          "length": 85
+        }
+      ],
+      "missing_docstrings": [
+        "ReceiptTests",
+        "setUp",
+        "receipt",
+        "test_missing",
+        "test_matching",
+        "test_wrong_hash_same_size",
+        "test_wrong_size",
+        "test_symlink",
+        "test_optional_not_required",
+        "test_parent_symlink",
+        "test_inventory_lock_coverage"
+      ],
+      "disposition": "inherited source preserved; review changed lines separately",
+      "new_functions_reviewed": [
+        {
+          "name": "explicit_repository_root",
+          "max_line_length": 73,
+          "docstring": true
+        },
+        {
+          "name": "relative_location",
+          "max_line_length": 72,
+          "docstring": true
+        },
+        {
+          "name": "verified_bytes",
+          "max_line_length": 73,
+          "docstring": true
+        },
+        {
+          "name": "load_pinned_inventory_module",
+          "max_line_length": 72,
+          "docstring": true
+        }
+      ],
+      "inherited_exceptions": true
+    }
+  ],
+  "english_names": true,
+  "new_function_names": [
+    "explicit_repository_root",
+    "verified_bytes",
+    "load_pinned_inventory_module"
+  ],
+  "limits": "AST/line/docstring inspection; preserved inherited names and code; no claim of complete PEP/SOLID certification.",
+  "shared_pure_contract": {
+    "path": "location_contract.py (Q01-06)",
+    "max_line_length": 75,
+    "tests": "17/17",
+    "historical_source_executed": false
+  },
+  "new_identifier_digits_review": "No digits in own new function and module names; hashlib.sha256 is a preexisting external identifier.",
+  "review_limit": "Inherited function bodies and external literals retained for oracle preservation; style exceptions are not institutional acceptance."
+}

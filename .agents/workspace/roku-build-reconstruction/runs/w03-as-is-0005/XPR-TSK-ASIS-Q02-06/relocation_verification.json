@@ -1,0 +1,21 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-06",
+  "prior_relocation_sha256": "b9b4efd4b1a7d24e869399c921e9c783f36bb661adb824591188c736a1dc90dd",
+  "prior_delta_used_only_as_precondition": true,
+  "count": 12,
+  "source_tree": "9442a307ed455c1530074fb8423fe372e98290ce",
+  "prior_relocation_tree": "6aabbb8d2b0d8b410bac4eed5204b981961071d5",
+  "consumer_tree": "a4726198cddacbb3777b333b796db18c50b94d48",
+  "consumer_changes": [
+    "A\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_identities.json",
+    "A\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_preflight.py",
+    "A\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recovery_at_explicit_root.py",
+    "M\tdoc/engineering/provenance.rst"
+  ],
+  "consumer_proposal_sha256": "c46cc424f96df8f2e913ec1d8e3da3fcbfc1861555e47a68634b35bb8aa13f91",
+  "independent_application": "PASS",
+  "reverse_restoration": "PASS",
+  "originals_unchanged": true,
+  "identity_mode_blob": "PASS",
+  "patch_application_mode": "--unidiff-zero, only after exact relocation_precondition_tree verification"
+}

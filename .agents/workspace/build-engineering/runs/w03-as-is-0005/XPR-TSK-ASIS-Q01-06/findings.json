@@ -1,0 +1,143 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-06",
+  "findings": [
+    {
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0003/provisioning.py",
+      "candidate": ".agents/workspace/build-engineering/runs/provisioning-inc-0003/provisioning_at_explicit_root.py",
+      "original_identity": {
+        "size_bytes": 14526,
+        "sha256": "c6cfc1533c015ea68848dc1622b76cc4cd0c024cacf802f22381b2c16b409233"
+      },
+      "candidate_identity": {
+        "size_bytes": 16588,
+        "sha256": "b9dc8182e0681cabd5d5c13b96dc3581065d8f35d97415371c998287291d92ce"
+      },
+      "disposition": "explicit_root_and_pinned_inventory_successor",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "candidate": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory_at_explicit_root.py",
+      "original_identity": {
+        "size_bytes": 2681,
+        "sha256": "be1a089c4e83cb2dd73ee841907b1f2c6bff2396d8c841cba81642a68674d18d"
+      },
+      "candidate_identity": {
+        "size_bytes": 5057,
+        "sha256": "06dbbeff91faa05167ce26d5f89a097e842467eba369b8dbbdd0f206a20fa486"
+      },
+      "disposition": "explicit_root_adjacent_fixture_and_pinned_import_successor",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "candidate": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure-locations.rst",
+      "original_identity": {
+        "size_bytes": 5596,
+        "sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf"
+      },
+      "candidate_identity": {
+        "size_bytes": 504,
+        "sha256": "ecddc41b29eb7297c8b3df5553cbc01eefe922dd6401dd6326e44ea8646c81c4"
+      },
+      "disposition": "historical_document_companion_no_command_execution",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "doc/engineering/toolchain.rst",
+      "candidate": "doc/engineering/toolchain.rst",
+      "original_identity": {
+        "size_bytes": 22678,
+        "sha256": "60922b94bb050d23221242d5bb1b1b5c49ee44023c4873e0be2405fbb47bd818"
+      },
+      "candidate_identity": {
+        "size_bytes": 23032,
+        "sha256": "67272cb5a20bdf400cd7b3661deda4f13dbfa08192878adb3787e47f2c4c031e"
+      },
+      "disposition": "candidate_documentary_reference",
+      "execution": "not_applicable"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "workspace-admission",
+      "condition": "BLD07 and Coordination admission pending"
+    },
+    {
+      "id": "historical-execution",
+      "condition": "Historical consumer execution not authorized; independent semantic review pending"
+    },
+    {
+      "id": "approval-provenance",
+      "condition": "No independent approval authority; CST01-CST07 not recovered; X02 transfer coordination only"
+    }
+  ],
+  "specific_obligations": [
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+      "sha256": "166094ff310abd8f7852468d04152e073d62a26412e499d5c8d5d037711585e0",
+      "mode": "100644",
+      "blob": "5a75dd39f67a5e991062d15b657912eb16ba7457",
+      "state": "specific_obligation_pending",
+      "specific_obligation": "operative_inventory_consumer_requires_adjudication",
+      "institutional_admission": "pending_BLD07_and_coordination",
+      "retirement_authorized": false
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md",
+      "sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf",
+      "mode": "100644",
+      "blob": "825319ed6e9ce92eb4640a8145135f85acf01954",
+      "state": "specific_obligation_pending",
+      "specific_obligation": "historical_commands_not_authorized",
+      "institutional_admission": "pending_BLD07_and_coordination",
+      "retirement_authorized": false
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py",
+      "sha256": "b4270d86b45ea1c7e658929a538bef1c1ebc36a29a370eb95e5a9652df0fc220",
+      "mode": "100644",
+      "blob": "0efb4a35f0fee99135f1963850852090056c0d39",
+      "state": "specific_obligation_pending",
+      "specific_obligation": "historical_module_import_not_qualified",
+      "institutional_admission": "pending_BLD07_and_coordination",
+      "retirement_authorized": false
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py",
+      "sha256": "cb2bfea43a56dd483ceeb1d025c01e27a18342c6ec853d0f42453852b18b3594",
+      "mode": "100644",
+      "blob": "1d26b5f8ccbb021cf5953151657db6780c22a014",
+      "state": "specific_obligation_pending",
+      "specific_obligation": "historical_executable_not_qualified",
+      "institutional_admission": "pending_BLD07_and_coordination",
+      "retirement_authorized": false
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt",
+      "sha256": "ea9944638a2005f3e0fa00f6e255598d9a6c3ae8377c5ba1922891bea675db7e",
+      "mode": "100644",
+      "blob": "0a7f0df23d334fbd9de77601a6f0cf58f64fed46",
+      "state": "specific_obligation_pending",
+      "specific_obligation": "installation_and_material_authority_pending",
+      "institutional_admission": "pending_BLD07_and_coordination",
+      "retirement_authorized": false
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py",
+      "sha256": "be1a089c4e83cb2dd73ee841907b1f2c6bff2396d8c841cba81642a68674d18d",
+      "mode": "100644",
+      "blob": "84ea8898ed8e21b2fa1ba7b1aae380b426f13313",
+      "state": "specific_obligation_pending",
+      "specific_obligation": "successor_not_executed_and_historical_oracles_pending_review",
+      "institutional_admission": "pending_BLD07_and_coordination",
+      "retirement_authorized": false
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-06",
+  "reference": "b3cce428402ac783b31887a0b432afdfa0031dea",
+  "impacts": [
+    {
+      "path": "doc/engineering/build-dependencies-detail.rst",
+      "preimage_sha256": "ea899a6aff1c965cbed1e28ce543690766761dc92b5bdaa7af68d6f8e8d8ab71",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Specialized locator clarification is consolidated in doc/engineering/toolchain.rst; the current document and original authority remain unchanged."
+    },
+    {
+      "path": "doc/engineering/build-engineering.rst",
+      "preimage_sha256": "3239e4fd7624c624718205418b5cc7b34a9d7f70d1652b50fd3769d80d777020",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Specialized locator clarification is consolidated in doc/engineering/toolchain.rst; the current document and original authority remain unchanged."
+    },
+    {
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Specialized locator clarification is consolidated in doc/engineering/toolchain.rst; the current document and original authority remain unchanged."
+    },
+    {
+      "path": "doc/engineering/dependency-register.rst",
+      "preimage_sha256": "d9bfba322e20571a3bb0b5c5bc0f0efe9ff5628f69e142ec19cd592b0c878f94",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Specialized locator clarification is consolidated in doc/engineering/toolchain.rst; the current document and original authority remain unchanged."
+    },
+    {
+      "path": "doc/engineering/diagrams/build.puml",
+      "preimage_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Specialized locator clarification is consolidated in doc/engineering/toolchain.rst; the current document and original authority remain unchanged."
+    },
+    {
+      "path": "doc/engineering/operational-profiles.rst",
+      "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Specialized locator clarification is consolidated in doc/engineering/toolchain.rst; the current document and original authority remain unchanged."
+    },
+    {
+      "path": "doc/engineering/package-admission.rst",
+      "preimage_sha256": "47d2667699e4584644b7de9f82981cc17282c903c1dda7a8d0dbe52ac4b53f61",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Specialized locator clarification is consolidated in doc/engineering/toolchain.rst; the current document and original authority remain unchanged."
+    },
+    {
+      "path": "doc/engineering/toolchain.rst",
+      "preimage_sha256": "60922b94bb050d23221242d5bb1b1b5c49ee44023c4873e0be2405fbb47bd818",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "postimage_sha256": "67272cb5a20bdf400cd7b3661deda4f13dbfa08192878adb3787e47f2c4c031e",
+      "patch_sha256": "7fbf67af2ee1a88c4191cd4089be88ea92ce6333a585905c6299fc279cd21de7",
+      "patch": "patches/doc__engineering__toolchain.rst.patch",
+      "verification": "same postimage verified by isolated consumer patch; do not apply twice"
+    },
+    {
+      "path": "doc/quality/recovery-verification.rst",
+      "preimage_sha256": "6f088f4dce51d978fe2ed9bbda447e964c3c037b59e7445a991533ff1c140dfb",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Specialized locator clarification is consolidated in doc/engineering/toolchain.rst; the current document and original authority remain unchanged."
+    },
+    {
+      "path": "doc/standards/configuration-management.rst",
+      "preimage_sha256": "6b87f34ec256d052cb06f8dcc05dc566c89545fc121a0a0bddae052f802655f5",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Specialized locator clarification is consolidated in doc/engineering/toolchain.rst; the current document and original authority remain unchanged."
+    },
+    {
+      "path": "doc/standards/workspace-evolution-detail.rst",
+      "preimage_sha256": "b4a214d30e7480de1839aa601c8b4acb1258534397087826d46385f1daeed4be",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Specialized locator clarification is consolidated in doc/engineering/toolchain.rst; the current document and original authority remain unchanged."
+    }
+  ]
+}

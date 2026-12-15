@@ -1,0 +1,164 @@
+diff --git a/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_identities.json b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_identities.json
+new file mode 100644
+index 0000000..eb36737
+--- /dev/null
++++ b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_identities.json
+@@ -0,0 +1,23 @@
++{
++  "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
++  "source_identities": {
++    "research/packages.py": "fc578313633f0033fde853c4bd7338d28695759a0a3bb7e167e0b2a675e32399",
++    "build/candidates.py": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
++    "build/profile.json": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841"
++  },
++  "profiles": {
++    "optimized": {
++      "checksums.sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
++      "build-manifest.json": "6a5e3348ffd9fa305cd89f408cd0e9ebb9eb4dda47b3fc3aa4911a0220db4920",
++      "sbom.cdx.json": "a8eddbcd6622de80049d1c66857675f6632e71f1286abb9d80fa994fb86b1d5f",
++      "validation-report.json": "a8f664582a8e96cf1d627e05083155769a27cf360e9524bf993a88939c749e6d"
++    },
++    "diagnostic": {
++      "checksums.sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
++      "build-manifest.json": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
++      "sbom.cdx.json": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
++      "validation-report.json": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e"
++    }
++  },
++  "authority": "identity_only_not_execution"
++}
+diff --git a/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_preflight.py b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_preflight.py
+new file mode 100644
+index 0000000..c07b740
+--- /dev/null
++++ b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_preflight.py
+@@ -0,0 +1,61 @@
++"""Verifica insumos del arnés ZIP sin importarlo ni construir."""
++from hashlib import sha256
++from pathlib import Path, PurePosixPath
++
++
++def explicit_repository_root(value):
++    """Exige una raíz explícita con marcadores del repositorio."""
++    if not value:
++        raise ValueError('repository_root_required')
++    root = Path(value)
++    if not root.is_absolute() or not root.is_dir():
++        raise ValueError('repository_root_invalid')
++    root = root.resolve()
++    if not (root / 'uv.lock').is_file() or not (root / 'build').is_dir():
++        raise ValueError('repository_root_markers_missing')
++    return root
++
++
++def relative_location(relative):
++    """Rechaza localizadores no canónicos antes de cualquier lectura."""
++    name = PurePosixPath(relative)
++    if (name.is_absolute() or '..' in name.parts or not name.parts
++            or str(name) != relative or '\\' in relative):
++        raise ValueError('relative_location_invalid')
++    return name
++
++def verified_bytes(root, relative, expected):
++    """Lee una ruta exacta, sin fallback, y verifica los bytes leídos."""
++    name = relative_location(relative)
++    root = Path(root).resolve()
++    target = root.joinpath(*name.parts)
++    if not target.resolve().is_relative_to(root):
++        raise ValueError('location_outside_root')
++    if any(root.joinpath(*name.parts[:index]).is_symlink()
++           for index in range(1, len(name.parts) + 1)):
++        raise ValueError('location_symlink')
++    if not target.is_file():
++        raise ValueError('destination_missing')
++    payload = target.read_bytes()
++    if sha256(payload).hexdigest() != expected:
++        raise ValueError('identity_mismatch')
++    return payload
++
++
++def qualify_historical_inputs(source, manifest, revision, profile, expected):
++    """Comprueba raíces e identidades, sin imports ni construcción."""
++    source = explicit_repository_root(source)
++    manifest = Path(manifest) if manifest else None
++    if not manifest or not manifest.is_absolute() or not manifest.is_dir():
++        raise ValueError('manifest_root_required')
++    if revision != expected['revision'] or profile not in expected['profiles']:
++        raise ValueError('historical_revision_or_profile_mismatch')
++    for name, identity in expected['source_identities'].items():
++        verified_bytes(source, name, identity)
++    for name, identity in expected['profiles'][profile].items():
++        verified_bytes(manifest, name, identity)
++    return {'source_root': str(source),
++            'manifest_root': str(manifest.resolve()),
++            'revision': revision, 'profile': profile,
++            'packages_location': str(source / 'research/packages.py'),
++            'authority': 'identity_only_not_execution'}
+diff --git a/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recovery_at_explicit_root.py b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recovery_at_explicit_root.py
+new file mode 100644
+index 0000000..15e4329
+--- /dev/null
++++ b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recovery_at_explicit_root.py
+@@ -0,0 +1,50 @@
++"""Comprueba la preparación independiente sin requerir un remoto."""
++import os
++import subprocess
++import tempfile
++import unittest
++from pathlib import Path
++
++def explicit_repository_root(value):
++    """Exige una raíz explícita con marcadores del repositorio."""
++    if not value:
++        raise ValueError('repository_root_required')
++    root = Path(value)
++    if not root.is_absolute() or not root.is_dir():
++        raise ValueError('repository_root_invalid')
++    root = root.resolve()
++    if not (root / 'uv.lock').is_file() or not (root / 'build').is_dir():
++        raise ValueError('repository_root_markers_missing')
++    return root
++
++
++ROOT = explicit_repository_root(
++    os.environ.get('XPR_REPOSITORY_ROOT'))
++REV = '9b99313eb59e4a379f64b201be2e922e60f0bf67'
++
++
++class RecoveryTest(unittest.TestCase):
++    def test_profiles(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            import os
++            env = dict(os.environ, TMPDIR=tmp)
++            roots = []
++            for profile in ('optimized', 'diagnostic'):
++                out = subprocess.check_output(
++                    ['bash', 'build/recover.sh', REV, profile, 'prepare'],
++                    cwd=ROOT, env=env, text=True)
++                path = Path(out.splitlines()[0].split('recuperación ', 1)[1]) / 'source'
++                self.assertEqual(subprocess.check_output(['git', '-C', str(path), 'rev-parse', 'HEAD'], text=True).strip(), REV)
++                self.assertEqual(subprocess.check_output(['git', '-C', str(path), 'remote'], text=True), '')
++                self.assertEqual(subprocess.check_output(['git', '-C', str(path), 'status', '--porcelain'], text=True), '')
++                roots.append(path)
++            self.assertNotEqual(*roots)
++
++    def test_invalid_inputs(self):
++        for rev, profile, mode in [('x', 'optimized', 'prepare'), (REV, 'other', 'prepare'), (REV, 'optimized', 'other')]:
++            result = subprocess.run(['bash', 'build/recover.sh', rev, profile, mode], cwd=ROOT, capture_output=True)
++            self.assertEqual(result.returncode, 2)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/doc/engineering/provenance.rst b/doc/engineering/provenance.rst
+index 8c99028..b0db37e 100644
+--- a/doc/engineering/provenance.rst
++++ b/doc/engineering/provenance.rst
+@@ -139,0 +140,7 @@ Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-i
++
++Para el expediente de reconstrucción histórica reubicado, la raíz
++de recuperación y la raíz del manifiesto se suministran de forma
++explícita. La propuesta verifica las identidades de sus insumos
++antes de cualquier importación; no ejecuta el arnés de ZIP. Los diez
++registros y cinco identidades materiales no localizadas se conservan.
++No se autoriza una construcción a partir de esta comprobación.

@@ -397,3 +397,11 @@ Custodia histórica de X02
 Se propone reubicar 22 rutas históricas del expediente X02-1.0.1 mediante renombres exactos, sin conceder admisión, instalación ni activación. La cita histórica conserva revisión y ruta originales. Las rutas candidatas y su mapa inverso se encuentran en el inventario de migración. Los consumidores que calculan rutas relativas deben conciliarse por separado; no se ejecutan los arneses originales. Los sucesores preservan seis contratos de staging, tres controles del guard y cinco oráculos del modelo de aprobación; la identidad esperada sintética no es autoridad.
 
 Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json`` y ``.agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/consumer_resolution.json``. Adjudicación pendiente.
+
+La ruta del expediente X02 citada arriba es histórica. Para la
+migración candidata, el inventario y los fixtures se localizan en::
+
+   .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/
+
+Su identidad original y la aprobación independiente se conservan.
+No se autoriza el uso operativo de los sucesores por su ubicación.

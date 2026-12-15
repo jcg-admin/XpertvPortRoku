@@ -1,0 +1,30 @@
+{
+  "unchanged_provisioning_functions": 14,
+  "unchanged_receipt_tests": [
+    "test_missing",
+    "test_matching",
+    "test_wrong_hash_same_size",
+    "test_wrong_size",
+    "test_symlink",
+    "test_optional_not_required",
+    "test_parent_symlink"
+  ],
+  "coverage_test_path_only_change": true,
+  "coverage_numeric_oracles_unchanged": true,
+  "stub_pinned_import": "PASS",
+  "shadow_module_ignored": "PASS",
+  "changed_stub_rejected": "PASS",
+  "historical_tests_executed": 0,
+  "historical_modules_loaded": 0,
+  "task": "XPR-TSK-ASIS-Q01-06",
+  "location_fixture_suite": "17/17 PASS (shared directed qualification only)",
+  "location_red": "3 failures, 14 passes before canonical path and dangling-symlink correction",
+  "historical_harness_executed": false,
+  "actual_tool_execution": false,
+  "actual_authority": false,
+  "actual_new_inventory_reader_fixture_cases": {
+    "valid_json": "PASS",
+    "original_hash_diagnostic": "PASS",
+    "missing_destination": "PASS"
+  }
+}

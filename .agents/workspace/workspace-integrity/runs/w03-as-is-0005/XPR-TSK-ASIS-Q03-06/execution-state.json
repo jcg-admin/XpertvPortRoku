@@ -1,0 +1,77 @@
+{
+  "execution_id": "XPR-TSK-ASIS-Q03-06",
+  "pbi_id": "XPR-PBI-ASIS-Q03",
+  "plan_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+  "base_revision": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "agent_id": "XPR-WORKER-03",
+  "workflow_version": "0.1.0",
+  "state": "awaiting_review",
+  "steps": [
+    {
+      "step_id": "P01",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/migration_inventory.json"
+      ]
+    },
+    {
+      "step_id": "P02",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/consumer_qualification.json"
+      ]
+    },
+    {
+      "step_id": "P03",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/consumer_resolution.json"
+      ]
+    },
+    {
+      "step_id": "P04",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/behavior_preservation.json"
+      ]
+    },
+    {
+      "step_id": "P05",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/admission_readiness.json"
+      ]
+    },
+    {
+      "step_id": "P06",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/documentation-impact.json"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/admission_readiness.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/behavior_preservation.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/code_quality_review.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/consumer_change_proposal.diff",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/consumer_qualification.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/consumer_resolution.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/documentation-impact.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/evidence.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/findings.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/manifest_relocation_proposal.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/migration_inventory.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/patches/doc__quality__quality-detail.rst.patch",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/qualification.rst",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/relocation_verification.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/source_traceability.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/successors/quality_evidence_location.py",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/manifest.json"
+  ],
+  "blocker_refs": [
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/findings.json#/blockers/0",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/findings.json#/blockers/1",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/findings.json#/blockers/2"
+  ]
+}

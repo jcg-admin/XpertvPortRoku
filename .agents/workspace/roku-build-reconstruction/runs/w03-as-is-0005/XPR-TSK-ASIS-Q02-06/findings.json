@@ -1,0 +1,99 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-06",
+  "findings": [
+    {
+      "consumer": "research/runs/worker-03/inc-0001/test_recover.py",
+      "candidate": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recovery_at_explicit_root.py",
+      "original_identity": {
+        "size_bytes": 1582,
+        "sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301"
+      },
+      "candidate_identity": {
+        "size_bytes": 2107,
+        "sha256": "405881a59b36f3f83a68af68f869caa69996cc8750ccb969d9951c767b00cc93"
+      },
+      "disposition": "explicit_root_successor_without_execution",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+      "candidate": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_identities.json",
+      "original_identity": {
+        "size_bytes": 3280,
+        "sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f"
+      },
+      "candidate_identity": {
+        "size_bytes": 1256,
+        "sha256": "41e2ca6c090c0efa5f9f6b263a95372dbc0a85328636d04e9a81f00365142992"
+      },
+      "disposition": "pinned_explicit_manifest_and_source_identity_contract",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+      "candidate": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_preflight.py",
+      "original_identity": {
+        "size_bytes": 3280,
+        "sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f"
+      },
+      "candidate_identity": {
+        "size_bytes": 2700,
+        "sha256": "f2793e3a0c55d1c632f364cc0e624e26a201a3ebe049af51dacffd21cd5adba7"
+      },
+      "disposition": "read_only_preflight_companion_historical_harness_retained",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "doc/engineering/provenance.rst",
+      "candidate": "doc/engineering/provenance.rst",
+      "original_identity": {
+        "size_bytes": 7959,
+        "sha256": "7c7a8beaccc906861fb26b22403f40c263de0e5400f6722789a03f4ccbd002e6"
+      },
+      "candidate_identity": {
+        "size_bytes": 8367,
+        "sha256": "11bfe9361cee3a08fe04cb520a688f9d33af3530221b40a1d2ab259cd6d55554"
+      },
+      "disposition": "candidate_documentary_reference",
+      "execution": "not_applicable"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "workspace-admission",
+      "condition": "BLD07 and Coordination admission pending"
+    },
+    {
+      "id": "historical-execution",
+      "condition": "Historical consumer execution not authorized; independent semantic review pending"
+    },
+    {
+      "id": "historical-identities",
+      "condition": "Five material identities not_located_in_examined_scope"
+    }
+  ],
+  "specific_obligations": [
+    {
+      "source": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py",
+      "sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f",
+      "mode": "100644",
+      "blob": "cdc18a3e9e3754d77e3c8abf48504ee3505dd416",
+      "state": "specific_obligation_pending",
+      "specific_obligation": "preflight_only_original_build_harness_not_qualified",
+      "institutional_admission": "pending_BLD07_and_coordination",
+      "retirement_authorized": false
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/test_recover.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py",
+      "sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301",
+      "mode": "100644",
+      "blob": "464b2027c5569468854f4d11beee80881c996080",
+      "state": "specific_obligation_pending",
+      "specific_obligation": "successor_recovery_execution_not_authorized",
+      "institutional_admission": "pending_BLD07_and_coordination",
+      "retirement_authorized": false
+    }
+  ]
+}

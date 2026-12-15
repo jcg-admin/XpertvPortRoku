@@ -1,0 +1,21 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-06",
+  "prior_relocation_sha256": "4ef6f08a388ec96d914834611c33704e469f94f56ca5cce72d0dc290916a2efe",
+  "prior_delta_used_only_as_precondition": true,
+  "count": 22,
+  "source_tree": "9442a307ed455c1530074fb8423fe372e98290ce",
+  "prior_relocation_tree": "10cb8307721ca161dd14e6f501464855278c58a2",
+  "consumer_tree": "19cebac49201e196938a91164b4f1f9b79108c7a",
+  "consumer_changes": [
+    "A\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure-locations.rst",
+    "A\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory_at_explicit_root.py",
+    "A\t.agents/workspace/build-engineering/runs/provisioning-inc-0003/provisioning_at_explicit_root.py",
+    "M\tdoc/engineering/toolchain.rst"
+  ],
+  "consumer_proposal_sha256": "963b0093158f623acad8ba1a776f87600ed7d602d63915726e8552a688f6fbfd",
+  "independent_application": "PASS",
+  "reverse_restoration": "PASS",
+  "originals_unchanged": true,
+  "identity_mode_blob": "PASS",
+  "patch_application_mode": "--unidiff-zero, only after exact relocation_precondition_tree verification"
+}

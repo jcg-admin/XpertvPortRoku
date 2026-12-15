@@ -1,0 +1,87 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-06",
+  "reference": "b3cce428402ac783b31887a0b432afdfa0031dea",
+  "precondition_relocation_tree": "6aabbb8d2b0d8b410bac4eed5204b981961071d5",
+  "candidate_tree": "a4726198cddacbb3777b333b796db18c50b94d48",
+  "consumers": [
+    {
+      "consumer": "research/runs/worker-03/inc-0001/test_recover.py",
+      "candidate": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recovery_at_explicit_root.py",
+      "original_identity": {
+        "size_bytes": 1582,
+        "sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301"
+      },
+      "candidate_identity": {
+        "size_bytes": 2107,
+        "sha256": "405881a59b36f3f83a68af68f869caa69996cc8750ccb969d9951c767b00cc93"
+      },
+      "disposition": "explicit_root_successor_without_execution",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+      "candidate": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_identities.json",
+      "original_identity": {
+        "size_bytes": 3280,
+        "sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f"
+      },
+      "candidate_identity": {
+        "size_bytes": 1256,
+        "sha256": "41e2ca6c090c0efa5f9f6b263a95372dbc0a85328636d04e9a81f00365142992"
+      },
+      "disposition": "pinned_explicit_manifest_and_source_identity_contract",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+      "candidate": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_preflight.py",
+      "original_identity": {
+        "size_bytes": 3280,
+        "sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f"
+      },
+      "candidate_identity": {
+        "size_bytes": 2700,
+        "sha256": "f2793e3a0c55d1c632f364cc0e624e26a201a3ebe049af51dacffd21cd5adba7"
+      },
+      "disposition": "read_only_preflight_companion_historical_harness_retained",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "doc/engineering/provenance.rst",
+      "candidate": "doc/engineering/provenance.rst",
+      "original_identity": {
+        "size_bytes": 7959,
+        "sha256": "7c7a8beaccc906861fb26b22403f40c263de0e5400f6722789a03f4ccbd002e6"
+      },
+      "candidate_identity": {
+        "size_bytes": 8367,
+        "sha256": "11bfe9361cee3a08fe04cb520a688f9d33af3530221b40a1d2ab259cd6d55554"
+      },
+      "disposition": "candidate_documentary_reference",
+      "execution": "not_applicable"
+    }
+  ],
+  "changed_paths": [
+    "A\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_identities.json",
+    "A\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical_zip_input_preflight.py",
+    "A\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recovery_at_explicit_root.py",
+    "M\tdoc/engineering/provenance.rst"
+  ],
+  "patch_sha256": "c46cc424f96df8f2e913ec1d8e3da3fcbfc1861555e47a68634b35bb8aa13f91",
+  "independent_application": "PASS",
+  "reverse_restoration": "PASS",
+  "original_executables_executed": 0,
+  "historical_source_modified": 0,
+  "limits": "Material proposals in local labs only. No execution of historical consumers.",
+  "depth_observations": [
+    {
+      "consumer": "research/runs/worker-03/inc-0001/test_recover.py",
+      "old_parents_index": 4,
+      "old_root_from_fixture": "/fixture/repo",
+      "moved_root_from_fixture": "/fixture/repo/.agents",
+      "explicit_root": "/fixture/repo",
+      "root_dependency": "removed_in_successor"
+    }
+  ],
+  "patch_application_mode": "--unidiff-zero, only after exact relocation_precondition_tree verification"
+}

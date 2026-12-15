@@ -1,0 +1,57 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-06",
+  "reference": "b3cce428402ac783b31887a0b432afdfa0031dea",
+  "parent": "73247176ada8c709f816d389976d03383314ef7d",
+  "consumers": [
+    {
+      "consumer": "research/runs/worker-03/inc-0001/findings.md",
+      "candidate": ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/quality_evidence_locators.json",
+      "original_identity": {
+        "size_bytes": 1598,
+        "sha256": "7a8566a6a2048cde5a128299691d3d788b5dcb5915525e985838a9e9c0174065"
+      },
+      "candidate_identity": {
+        "size_bytes": 3989,
+        "sha256": "21b1607bc6e005d4a4a29626933faf9c552552062899640b554ce1f2629e5ecb"
+      },
+      "disposition": "exact_historical_evidence_locator_manifest",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "research/runs/worker-03/inc-0001/findings.md",
+      "candidate": ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/quality_evidence_location.py",
+      "original_identity": {
+        "size_bytes": 1598,
+        "sha256": "7a8566a6a2048cde5a128299691d3d788b5dcb5915525e985838a9e9c0174065"
+      },
+      "candidate_identity": {
+        "size_bytes": 3038,
+        "sha256": "019fbf769ca1cd72e901d07dae9bcbb5c263471ebdd6c6c728d517bc493d7646"
+      },
+      "disposition": "read_only_exact_identity_consumer",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "doc/quality/quality-detail.rst",
+      "candidate": "doc/quality/quality-detail.rst",
+      "original_identity": {
+        "size_bytes": 6560,
+        "sha256": "6d9d031a15ac6fc57ed77befb558165c184caa3314a118ef8319f290796f60f7"
+      },
+      "candidate_identity": {
+        "size_bytes": 6945,
+        "sha256": "c888b274e025e3fe8c7e599bd53fcad10eabdb8914098e9ee83c1f232c081f3a"
+      },
+      "disposition": "candidate_documentary_reference",
+      "execution": "not_applicable"
+    }
+  ],
+  "pure_location_contract_sha256": "943ea4bf3da659443b4645696691ee5842f0f4cc5ffd9ff7c734dfa67f2bfc32",
+  "test_contract_sha256": "d82452eb091364e989d093df3f32c327534b239262673ad6a60368455bbdace8",
+  "previous_relocation_sha256": "f8afe890a99a032966670a5f600a99c748690c5a8cd11e75f92f2d5ef4f57ef2",
+  "workflow_schema": "0.2.0",
+  "workflow_serialization": "0.1.0",
+  "workflow_definition": "0.1.1",
+  "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+  "workflow_sha256": "ed453d8419b14b6a096142298b8839b5c0260ab03dc4dfb26e6d66bd59f66ab9"
+}

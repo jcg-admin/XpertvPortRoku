@@ -1,0 +1,10 @@
+--- a/doc/quality/quality-detail.rst
++++ b/doc/quality/quality-detail.rst
+@@ -111,0 +112,7 @@
++
++Los ocho registros históricos de calidad conservan su revisión,
++modo, blob e identidad original. Sus localizadores candidatos se
++declaran en ``quality_evidence_locators.json`` del workspace
++``workspace-integrity/runs/historical-quality-baseline``. La
++resolución por identidad no cambia el resultado de un control
++histórico, no regenera catálogos y no acredita ejecución legacy.

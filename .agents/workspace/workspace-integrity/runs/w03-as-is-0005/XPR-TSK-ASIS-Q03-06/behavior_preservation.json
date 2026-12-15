@@ -1,0 +1,13 @@
+{
+  "historical_quality_records_read_exactly": 8,
+  "catalog_regenerated": false,
+  "legacy_tests_executed": 0,
+  "four_historical_discrepancies_preserved": true,
+  "historical_modules_loaded": 0,
+  "task": "XPR-TSK-ASIS-Q03-06",
+  "location_fixture_suite": "17/17 PASS (shared directed qualification only)",
+  "location_red": "3 failures, 14 passes before canonical path and dangling-symlink correction",
+  "historical_harness_executed": false,
+  "actual_tool_execution": false,
+  "actual_authority": false
+}

@@ -1,0 +1,28 @@
+{
+  "unchanged_recovery_test_methods": [
+    "test_invalid_inputs",
+    "test_profiles"
+  ],
+  "preflight_fixture_cases": [
+    "explicit_source_and_manifest_PASS",
+    "repository_root_required_PASS",
+    "manifest_root_required_PASS",
+    "historical_revision_or_profile_mismatch_PASS",
+    "manifest_identity_mismatch_PASS"
+  ],
+  "historical_manifest_records": 10,
+  "historical_artifact_identities": 5,
+  "historical_documents": 8,
+  "historical_artifact_state": "not_located_in_examined_scope",
+  "historical_search_repeated": false,
+  "historical_tests_executed": 0,
+  "historical_modules_loaded": 0,
+  "task": "XPR-TSK-ASIS-Q02-06",
+  "location_fixture_suite": "17/17 PASS (shared directed qualification only)",
+  "location_red": "3 failures, 14 passes before canonical path and dangling-symlink correction",
+  "historical_harness_executed": false,
+  "actual_tool_execution": false,
+  "actual_authority": false,
+  "preflight_style_change_AST_identical": true,
+  "revision_argument_limit": "Caller-provided revision label plus pinned source bytes; not proof of complete repository identity or authority."
+}

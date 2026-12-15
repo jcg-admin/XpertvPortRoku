@@ -1,0 +1,98 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-06",
+  "reference": "b3cce428402ac783b31887a0b432afdfa0031dea",
+  "preflight": "PASS",
+  "products": [
+    "execution-state.json",
+    "evidence.json",
+    "findings.json",
+    "documentation-impact.json",
+    "manifest.json",
+    "qualification.rst",
+    "migration_inventory.json",
+    "consumer_resolution.json",
+    "consumer_qualification.json",
+    "consumer_change_proposal.diff (when applicable)",
+    "admission_readiness.json",
+    "relocation_verification.json",
+    "manifest_relocation_proposal.json",
+    "code_quality_review.json",
+    "behavior_preservation.json",
+    "source_traceability.json"
+  ],
+  "candidate_tree": "a4726198cddacbb3777b333b796db18c50b94d48",
+  "observations": {
+    "unchanged_recovery_test_methods": [
+      "test_invalid_inputs",
+      "test_profiles"
+    ],
+    "preflight_fixture_cases": [
+      "explicit_source_and_manifest_PASS",
+      "repository_root_required_PASS",
+      "manifest_root_required_PASS",
+      "historical_revision_or_profile_mismatch_PASS",
+      "manifest_identity_mismatch_PASS"
+    ],
+    "historical_manifest_records": 10,
+    "historical_artifact_identities": 5,
+    "historical_documents": 8,
+    "historical_artifact_state": "not_located_in_examined_scope",
+    "historical_search_repeated": false,
+    "historical_tests_executed": 0,
+    "historical_modules_loaded": 0,
+    "task": "XPR-TSK-ASIS-Q02-06",
+    "location_fixture_suite": "17/17 PASS (shared directed qualification only)",
+    "location_red": "3 failures, 14 passes before canonical path and dangling-symlink correction",
+    "historical_harness_executed": false,
+    "actual_tool_execution": false,
+    "actual_authority": false,
+    "preflight_style_change_AST_identical": true,
+    "revision_argument_limit": "Caller-provided revision label plus pinned source bytes; not proof of complete repository identity or authority."
+  },
+  "ready_gates": {
+    "authority_adjudicated": "conditional_local_scope_only",
+    "ownership_verified": "conditional_local_scope_only",
+    "dependencies_satisfied": "conditional_local_scope_only",
+    "evidence_available": "conditional_local_scope_only",
+    "capacity_available": "conditional_local_scope_only",
+    "ready_adjudicated": "conditional_local_scope_only"
+  },
+  "plan_execute_replan": [
+    {
+      "stage": "plan",
+      "observation": "Use prior relocation only as precondition"
+    },
+    {
+      "stage": "execute",
+      "observation": "Materialize concrete successors without executing originals"
+    },
+    {
+      "stage": "verify",
+      "observation": "Independent patch application and reversal"
+    },
+    {
+      "stage": "replan",
+      "observation": "Preserve independent obligations and pending admission"
+    }
+  ],
+  "state": "awaiting_review",
+  "no_stop_general": true,
+  "TDD_location": {
+    "RED": "3 failures and 14 passes",
+    "GREEN": "17/17",
+    "changed_boundaries": [
+      "noncanonical source",
+      "noncanonical destination",
+      "dangling historical symlink"
+    ]
+  },
+  "patch_format_correction": {
+    "task": "XPR-TSK-ASIS-Q02-06",
+    "old_patch_sha256": "d8abdbb68e8b7b8140d8dbb375da92781e66425dbcae6cd603a843c1b135dc23",
+    "new_patch_sha256": "c46cc424f96df8f2e913ec1d8e3da3fcbfc1861555e47a68634b35bb8aa13f91",
+    "postimage_tree_unchanged": "a4726198cddacbb3777b333b796db18c50b94d48",
+    "reason": "git diff --check rejected literal blank context lines in nested patch; context zero with exact precondition tree",
+    "independent_application": "PASS",
+    "reverse": "PASS"
+  }
+}

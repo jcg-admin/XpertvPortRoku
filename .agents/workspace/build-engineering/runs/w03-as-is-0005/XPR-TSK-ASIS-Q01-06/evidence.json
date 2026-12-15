@@ -1,0 +1,100 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-06",
+  "reference": "b3cce428402ac783b31887a0b432afdfa0031dea",
+  "preflight": "PASS",
+  "products": [
+    "execution-state.json",
+    "evidence.json",
+    "findings.json",
+    "documentation-impact.json",
+    "manifest.json",
+    "qualification.rst",
+    "migration_inventory.json",
+    "consumer_resolution.json",
+    "consumer_qualification.json",
+    "consumer_change_proposal.diff (when applicable)",
+    "admission_readiness.json",
+    "relocation_verification.json",
+    "manifest_relocation_proposal.json",
+    "code_quality_review.json",
+    "behavior_preservation.json",
+    "source_traceability.json"
+  ],
+  "candidate_tree": "19cebac49201e196938a91164b4f1f9b79108c7a",
+  "observations": {
+    "unchanged_provisioning_functions": 14,
+    "unchanged_receipt_tests": [
+      "test_missing",
+      "test_matching",
+      "test_wrong_hash_same_size",
+      "test_wrong_size",
+      "test_symlink",
+      "test_optional_not_required",
+      "test_parent_symlink"
+    ],
+    "coverage_test_path_only_change": true,
+    "coverage_numeric_oracles_unchanged": true,
+    "stub_pinned_import": "PASS",
+    "shadow_module_ignored": "PASS",
+    "changed_stub_rejected": "PASS",
+    "historical_tests_executed": 0,
+    "historical_modules_loaded": 0,
+    "task": "XPR-TSK-ASIS-Q01-06",
+    "location_fixture_suite": "17/17 PASS (shared directed qualification only)",
+    "location_red": "3 failures, 14 passes before canonical path and dangling-symlink correction",
+    "historical_harness_executed": false,
+    "actual_tool_execution": false,
+    "actual_authority": false,
+    "actual_new_inventory_reader_fixture_cases": {
+      "valid_json": "PASS",
+      "original_hash_diagnostic": "PASS",
+      "missing_destination": "PASS"
+    }
+  },
+  "ready_gates": {
+    "authority_adjudicated": "conditional_local_scope_only",
+    "ownership_verified": "conditional_local_scope_only",
+    "dependencies_satisfied": "conditional_local_scope_only",
+    "evidence_available": "conditional_local_scope_only",
+    "capacity_available": "conditional_local_scope_only",
+    "ready_adjudicated": "conditional_local_scope_only"
+  },
+  "plan_execute_replan": [
+    {
+      "stage": "plan",
+      "observation": "Use prior relocation only as precondition"
+    },
+    {
+      "stage": "execute",
+      "observation": "Materialize concrete successors without executing originals"
+    },
+    {
+      "stage": "verify",
+      "observation": "Independent patch application and reversal"
+    },
+    {
+      "stage": "replan",
+      "observation": "Preserve independent obligations and pending admission"
+    }
+  ],
+  "state": "awaiting_review",
+  "no_stop_general": true,
+  "TDD_location": {
+    "RED": "3 failures and 14 passes",
+    "GREEN": "17/17",
+    "changed_boundaries": [
+      "noncanonical source",
+      "noncanonical destination",
+      "dangling historical symlink"
+    ]
+  },
+  "patch_format_correction": {
+    "task": "XPR-TSK-ASIS-Q01-06",
+    "old_patch_sha256": "8edbddaa89d82fa54ec5a64de72ae3a126b864edfd1557d649991f0d4c99ce2b",
+    "new_patch_sha256": "963b0093158f623acad8ba1a776f87600ed7d602d63915726e8552a688f6fbfd",
+    "postimage_tree_unchanged": "19cebac49201e196938a91164b4f1f9b79108c7a",
+    "reason": "git diff --check rejected literal blank context lines in nested patch; context zero with exact precondition tree",
+    "independent_application": "PASS",
+    "reverse": "PASS"
+  }
+}

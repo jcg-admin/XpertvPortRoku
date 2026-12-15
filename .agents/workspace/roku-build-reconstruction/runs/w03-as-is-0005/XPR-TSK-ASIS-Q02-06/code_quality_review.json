@@ -1,0 +1,96 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-06",
+  "control": "XPR-PROJECT-CODE-QUALITY-0001 v1.0.0",
+  "modules": [
+    {
+      "path": "successors/historical_zip_input_preflight.py",
+      "ast": "PASS",
+      "inherited_historical_source": false,
+      "lines_over_79": [],
+      "missing_docstrings": [],
+      "disposition": "new focused read-only module",
+      "new_functions_reviewed": [
+        {
+          "name": "explicit_repository_root",
+          "max_line_length": 73,
+          "docstring": true
+        },
+        {
+          "name": "relative_location",
+          "max_line_length": 72,
+          "docstring": true
+        },
+        {
+          "name": "verified_bytes",
+          "max_line_length": 73,
+          "docstring": true
+        },
+        {
+          "name": "qualify_historical_inputs",
+          "max_line_length": 79,
+          "docstring": true
+        }
+      ],
+      "inherited_exceptions": false
+    },
+    {
+      "path": "successors/test_recovery_at_explicit_root.py",
+      "ast": "PASS",
+      "inherited_historical_source": true,
+      "lines_over_79": [
+        {
+          "line": 36,
+          "length": 88
+        },
+        {
+          "line": 37,
+          "length": 128
+        },
+        {
+          "line": 38,
+          "length": 108
+        },
+        {
+          "line": 39,
+          "length": 123
+        },
+        {
+          "line": 44,
+          "length": 122
+        },
+        {
+          "line": 45,
+          "length": 116
+        }
+      ],
+      "missing_docstrings": [
+        "RecoveryTest",
+        "test_profiles",
+        "test_invalid_inputs"
+      ],
+      "disposition": "inherited source preserved; review changed lines separately",
+      "new_functions_reviewed": [
+        {
+          "name": "explicit_repository_root",
+          "max_line_length": 73,
+          "docstring": true
+        }
+      ],
+      "inherited_exceptions": true
+    }
+  ],
+  "english_names": true,
+  "new_function_names": [
+    "explicit_repository_root",
+    "qualify_historical_inputs"
+  ],
+  "limits": "AST/line/docstring inspection; preserved inherited names and code; no claim of complete PEP/SOLID certification.",
+  "shared_pure_contract": {
+    "path": "location_contract.py (Q01-06)",
+    "max_line_length": 75,
+    "tests": "17/17",
+    "historical_source_executed": false
+  },
+  "new_identifier_digits_review": "No digits in own new function and module names; hashlib.sha256 is a preexisting external identifier.",
+  "review_limit": "Inherited function bodies and external literals retained for oracle preservation; style exceptions are not institutional acceptance."
+}

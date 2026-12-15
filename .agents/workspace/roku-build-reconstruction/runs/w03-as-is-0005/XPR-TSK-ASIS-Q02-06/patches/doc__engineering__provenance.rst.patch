@@ -1,0 +1,10 @@
+--- a/doc/engineering/provenance.rst
++++ b/doc/engineering/provenance.rst
+@@ -139,0 +140,7 @@
++
++Para el expediente de reconstrucción histórica reubicado, la raíz
++de recuperación y la raíz del manifiesto se suministran de forma
++explícita. La propuesta verifica las identidades de sus insumos
++antes de cualquier importación; no ejecuta el arnés de ZIP. Los diez
++registros y cinco identidades materiales no localizadas se conservan.
++No se autoriza una construcción a partir de esta comprobación.

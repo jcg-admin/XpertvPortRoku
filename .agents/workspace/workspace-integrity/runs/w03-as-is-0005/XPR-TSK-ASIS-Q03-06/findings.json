@@ -1,0 +1,62 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-06",
+  "findings": [
+    {
+      "consumer": "research/runs/worker-03/inc-0001/findings.md",
+      "candidate": ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/quality_evidence_locators.json",
+      "original_identity": {
+        "size_bytes": 1598,
+        "sha256": "7a8566a6a2048cde5a128299691d3d788b5dcb5915525e985838a9e9c0174065"
+      },
+      "candidate_identity": {
+        "size_bytes": 3989,
+        "sha256": "21b1607bc6e005d4a4a29626933faf9c552552062899640b554ce1f2629e5ecb"
+      },
+      "disposition": "exact_historical_evidence_locator_manifest",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "research/runs/worker-03/inc-0001/findings.md",
+      "candidate": ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/quality_evidence_location.py",
+      "original_identity": {
+        "size_bytes": 1598,
+        "sha256": "7a8566a6a2048cde5a128299691d3d788b5dcb5915525e985838a9e9c0174065"
+      },
+      "candidate_identity": {
+        "size_bytes": 3038,
+        "sha256": "019fbf769ca1cd72e901d07dae9bcbb5c263471ebdd6c6c728d517bc493d7646"
+      },
+      "disposition": "read_only_exact_identity_consumer",
+      "execution": "not_executed"
+    },
+    {
+      "consumer": "doc/quality/quality-detail.rst",
+      "candidate": "doc/quality/quality-detail.rst",
+      "original_identity": {
+        "size_bytes": 6560,
+        "sha256": "6d9d031a15ac6fc57ed77befb558165c184caa3314a118ef8319f290796f60f7"
+      },
+      "candidate_identity": {
+        "size_bytes": 6945,
+        "sha256": "c888b274e025e3fe8c7e599bd53fcad10eabdb8914098e9ee83c1f232c081f3a"
+      },
+      "disposition": "candidate_documentary_reference",
+      "execution": "not_applicable"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "workspace-admission",
+      "condition": "BLD07 and Coordination admission pending"
+    },
+    {
+      "id": "historical-execution",
+      "condition": "Historical consumer execution not authorized; independent semantic review pending"
+    },
+    {
+      "id": "quality-discrepancies",
+      "condition": "Four historical discrepancies retained; no catalog regeneration or legacy execution"
+    }
+  ],
+  "specific_obligations": []
+}
