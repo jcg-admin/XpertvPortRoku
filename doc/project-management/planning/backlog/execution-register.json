@@ -1,7 +1,7 @@
 {
   "control": "XPR-COORD-OPERATIONAL-REVIEW-0001",
   "version": "1.0.0",
-  "reference": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+  "reference": "e6cbee586ce62ea975696a439ab9584b175639fd",
   "scope": "candidate_operational_projection",
   "refinement_registry_unchanged": true,
   "authority_granted": false,
@@ -569,9 +569,189 @@
         "XPR-TSK-ASIS-D04-08",
         "XPR-TSK-ASIS-D05-08"
       ]
+    },
+    "XPR-COORD-W01-ASIS-0006": {
+      "contract_path": ".agents/workspace/agent-engineering/runs/coord-operational-review/dispatch_contracts/XPR-COORD-W01-ASIS-0006-task-contract.json",
+      "contract_sha256": "2035edf22d1c6f56ce47e1f91b9ab8d9b33ee6c34ffa1be5d321b4aea6084a5a",
+      "assignment": "XPR-W01-A0001",
+      "recipient": "XPR-WORKER-01",
+      "version": "1.0.0",
+      "originals": [
+        {
+          "name": "XPR-COORD-W01-ASIS-0006-context.zip",
+          "size": 10784759,
+          "sha256": "2603818f752d5ba4cd32ccd32b83a70e6a864cb15a9de26c47578619a6ddb283"
+        },
+        {
+          "name": "XPR-COORD-W01-ASIS-0006-task-contract.json",
+          "size": 491604,
+          "sha256": "2035edf22d1c6f56ce47e1f91b9ab8d9b33ee6c34ffa1be5d321b4aea6084a5a"
+        },
+        {
+          "name": "XPR-COORD-W01-ASIS-0006-v1.0.0.md",
+          "size": 12202,
+          "sha256": "0a3196c60e0f52da81b1633a0627d4d11250c4703830cd52f62004259400c6ef"
+        }
+      ],
+      "checksums_sha256": "63c4b0bb42adb4052805be8757177a4d499a0b0141d9e5c29d2421d398fa7e66",
+      "library_path": "/Roku/workers/worker-01/dispatches/ASIS-0006/",
+      "task_ids": [
+        "XPR-TSK-ASIS-R01-07",
+        "XPR-TSK-ASIS-R02-07",
+        "XPR-TSK-ASIS-R03-07",
+        "XPR-TSK-ASIS-R04-07",
+        "XPR-TSK-ASIS-R05-07"
+      ]
     }
   },
   "tasks": [
+    {
+      "id": "XPR-TSK-ASIS-C01-01",
+      "pbi_id": "XPR-PBI-ASIS-C01",
+      "title": "Reconciliar custodia vigente de Workers",
+      "agent_id": "XPR-COORD-01",
+      "assignment": "XPR-COORD-A0001",
+      "dispatch": null,
+      "dependencies": [],
+      "prior_evidence_tasks": [],
+      "acceptance": [
+        "Obtener originales actuales, validar SHA, HEAD/padre, Assignment y Ownership; no asumir reportes posteriores.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "write_scope": [],
+      "priority": null,
+      "authority": "existing_coordination_scope",
+      "observed_status": "partial_execution",
+      "reason": "Recepción y custodia; admisión BLD07 abierta.",
+      "state_evidence": null,
+      "acceptance_granted": false
+    },
+    {
+      "id": "XPR-TSK-ASIS-C02-01",
+      "pbi_id": "XPR-PBI-ASIS-C02",
+      "title": "Conciliar NET y SEM con baseline",
+      "agent_id": "XPR-COORD-01",
+      "assignment": "XPR-COORD-A0001",
+      "dispatch": null,
+      "dependencies": [],
+      "prior_evidence_tasks": [],
+      "acceptance": [
+        "Matriz de admisión, renovación, OTA, destino y efecto; evidencia y brechas por revisión.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "write_scope": [],
+      "priority": null,
+      "authority": "existing_coordination_scope",
+      "observed_status": "partial_execution",
+      "reason": "Conciliación NET/SEM documental; causalidad nativa abierta.",
+      "state_evidence": null,
+      "acceptance_granted": false
+    },
+    {
+      "id": "XPR-TSK-ASIS-C03-01",
+      "pbi_id": "XPR-PBI-ASIS-C03",
+      "title": "Cerrar cualificación documental",
+      "agent_id": "XPR-COORD-01",
+      "assignment": "XPR-COORD-A0001",
+      "dispatch": null,
+      "dependencies": [],
+      "prior_evidence_tasks": [],
+      "acceptance": [
+        "Verificar referencias, render y fuentes de herramienta; declarar limitaciones y diferencias respecto al AS-IS.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "write_scope": [],
+      "priority": null,
+      "authority": "existing_coordination_scope",
+      "observed_status": "partial_execution",
+      "reason": "Control estático; render y construcción pendientes.",
+      "state_evidence": null,
+      "acceptance_granted": false
+    },
+    {
+      "id": "XPR-TSK-ASIS-C04-01",
+      "pbi_id": "XPR-PBI-ASIS-C04",
+      "title": "Adjudicar suficiencia AS-IS",
+      "agent_id": "XPR-COORD-01",
+      "assignment": "XPR-COORD-A0001",
+      "dispatch": null,
+      "dependencies": [
+        "XPR-TSK-ASIS-C02-01",
+        "XPR-TSK-ASIS-C03-01",
+        "XPR-TSK-ASIS-R01-02",
+        "XPR-TSK-ASIS-R02-02",
+        "XPR-TSK-ASIS-R03-02",
+        "XPR-TSK-ASIS-R04-02",
+        "XPR-TSK-ASIS-R05-02",
+        "XPR-TSK-ASIS-D01-02",
+        "XPR-TSK-ASIS-D02-02",
+        "XPR-TSK-ASIS-D03-02",
+        "XPR-TSK-ASIS-D04-02",
+        "XPR-TSK-ASIS-D05-02",
+        "XPR-TSK-ASIS-Q01-02",
+        "XPR-TSK-ASIS-Q02-02",
+        "XPR-TSK-ASIS-Q03-02"
+      ],
+      "prior_evidence_tasks": [],
+      "acceptance": [
+        "Criterios por vista y cobertura, brechas aceptadas o bloqueantes; no declarar equivalencia integral.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "write_scope": [],
+      "priority": null,
+      "authority": "existing_coordination_scope",
+      "observed_status": "preparation_only",
+      "reason": "Preparar suficiencia; no adjudicar cierre AS-IS.",
+      "state_evidence": null,
+      "acceptance_granted": false
+    },
+    {
+      "id": "XPR-TSK-ASIS-C05-01",
+      "pbi_id": "XPR-PBI-ASIS-C05",
+      "title": "Elaborar TO-BE y análisis de brechas",
+      "agent_id": "XPR-COORD-01",
+      "assignment": "XPR-COORD-A0001",
+      "dispatch": null,
+      "dependencies": [
+        "XPR-TSK-ASIS-C04-01"
+      ],
+      "prior_evidence_tasks": [],
+      "acceptance": [
+        "Sólo tras AS-IS adjudicado; distinguir capacidad conservada, adaptada o retirada y sus pruebas.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "write_scope": [],
+      "priority": null,
+      "authority": "existing_coordination_scope",
+      "observed_status": "blocked_by_dependencies",
+      "reason": "No iniciar TO-BE antes de C04.",
+      "state_evidence": null,
+      "acceptance_granted": false
+    },
+    {
+      "id": "XPR-TSK-ASIS-C06-01",
+      "pbi_id": "XPR-PBI-ASIS-C06",
+      "title": "Refinar transición y preparar contratos",
+      "agent_id": "XPR-COORD-01",
+      "assignment": "XPR-COORD-A0001",
+      "dispatch": null,
+      "dependencies": [
+        "XPR-TSK-ASIS-C01-01",
+        "XPR-TSK-ASIS-C05-01"
+      ],
+      "prior_evidence_tasks": [],
+      "acceptance": [
+        "Conciliar población de 91 entradas, evidencia y dependencias; propuesta de nuevos Assignments sólo si requiere autoridad distinta.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "write_scope": [],
+      "priority": null,
+      "authority": "existing_coordination_scope",
+      "observed_status": "blocked_by_dependencies",
+      "reason": "No cerrar transición antes de C01 y C05.",
+      "state_evidence": null,
+      "acceptance_granted": false
+    },
     {
       "id": "XPR-TSK-ASIS-D01-01",
       "pbi_id": "XPR-PBI-ASIS-D01",
@@ -5314,6 +5494,37 @@
       }
     },
     {
+      "id": "XPR-TSK-ASIS-R01-07",
+      "pbi_id": "XPR-PBI-ASIS-R01",
+      "title": "Resolver consumidores y localizadores R01",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R01-01",
+        "XPR-TSK-ASIS-R01-02",
+        "XPR-TSK-ASIS-R01-03",
+        "XPR-TSK-ASIS-R01-04",
+        "XPR-TSK-ASIS-R01-05",
+        "XPR-TSK-ASIS-R01-06"
+      ],
+      "acceptance": [
+        "Resolver siete retenciones HLS: fixture_probe, media_characterize, playlists y manifiestos relativos. Conservar los doce originales retenidos por publicación y cuatro referencias compartidas. Probar localizadores sin cargar herramientas ni medios.",
+        "Emitir disposición individual de cada ruta exacta del residual_scope. Distinguir evidencia histórica congelada, referencia documental activa, dependencia relativa, consumidor ejecutable y dependencia dinámica no acreditada. Usar sus identidades y preimágenes exactas.",
+        "Materializar propuestas de resolución admisibles en laboratorio separado con localizadores explícitos y mapas inversos; comprobar sus preimágenes, postimágenes y reversión. Cualificar mediante AST, JSON y fixtures aislados únicamente cuando exista una obligación concreta. No ejecutar los consumidores originales ni las variantes propuestas.",
+        "Para las seis rutas R100 aportar sólo evidencia residual de consumidor y localizador, no recrear expedientes completos ni repetir los renombres como objetivo. Para operaciones reservadas generar expediente mínimo de decisión: operación, entradas, riesgos, autorización y prueba de cierre. Las 80 remisiones no están asignadas para traslado. Conservar los 57 resultados y el estándar permanente. No declarar cierre dinámico por ausencia de coincidencias literales."
+      ],
+      "write_scope": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/"
+      ],
+      "priority": "P0",
+      "agent_id": "XPR-WORKER-01",
+      "assignment": "XPR-W01-A0001",
+      "dispatch": "XPR-COORD-W01-ASIS-0006",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
+    },
+    {
       "id": "XPR-TSK-ASIS-R02-01",
       "pbi_id": "XPR-PBI-ASIS-R02",
       "title": "Conciliar intento, propietario y respuesta Bridge",
@@ -5846,6 +6057,37 @@
           }
         ]
       }
+    },
+    {
+      "id": "XPR-TSK-ASIS-R02-07",
+      "pbi_id": "XPR-PBI-ASIS-R02",
+      "title": "Resolver consumidores y localizadores R02",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R02-01",
+        "XPR-TSK-ASIS-R02-02",
+        "XPR-TSK-ASIS-R02-03",
+        "XPR-TSK-ASIS-R02-04",
+        "XPR-TSK-ASIS-R02-05",
+        "XPR-TSK-ASIS-R02-06"
+      ],
+      "acceptance": [
+        "Resolver dos retenciones bridge_runtime.py y test_contracts.py. Identificar prepare_runtime.py y sus dependencias por AST. Conservar el límite Bridge y las dos propuestas ya reproducidas.",
+        "Emitir disposición individual de cada ruta exacta del residual_scope. Distinguir evidencia histórica congelada, referencia documental activa, dependencia relativa, consumidor ejecutable y dependencia dinámica no acreditada. Usar sus identidades y preimágenes exactas.",
+        "Materializar propuestas de resolución admisibles en laboratorio separado con localizadores explícitos y mapas inversos; comprobar sus preimágenes, postimágenes y reversión. Cualificar mediante AST, JSON y fixtures aislados únicamente cuando exista una obligación concreta. No ejecutar los consumidores originales ni las variantes propuestas.",
+        "Para las seis rutas R100 aportar sólo evidencia residual de consumidor y localizador, no recrear expedientes completos ni repetir los renombres como objetivo. Para operaciones reservadas generar expediente mínimo de decisión: operación, entradas, riesgos, autorización y prueba de cierre. Las 80 remisiones no están asignadas para traslado. Conservar los 57 resultados y el estándar permanente. No declarar cierre dinámico por ausencia de coincidencias literales."
+      ],
+      "write_scope": [
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R02-07/"
+      ],
+      "priority": "P0",
+      "agent_id": "XPR-WORKER-01",
+      "assignment": "XPR-W01-A0001",
+      "dispatch": "XPR-COORD-W01-ASIS-0006",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
     },
     {
       "id": "XPR-TSK-ASIS-R03-01",
@@ -6382,6 +6624,37 @@
       }
     },
     {
+      "id": "XPR-TSK-ASIS-R03-07",
+      "pbi_id": "XPR-PBI-ASIS-R03",
+      "title": "Resolver consumidores y localizadores R03",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R03-01",
+        "XPR-TSK-ASIS-R03-02",
+        "XPR-TSK-ASIS-R03-03",
+        "XPR-TSK-ASIS-R03-04",
+        "XPR-TSK-ASIS-R03-05",
+        "XPR-TSK-ASIS-R03-06"
+      ],
+      "acceptance": [
+        "Resolver la retención de ts_lifecycle.json y sus referencias a fixture-probe.json. No asumir autoridad sobre los veinte productos de reconstrucción ni reproducir perfiles ART.",
+        "Emitir disposición individual de cada ruta exacta del residual_scope. Distinguir evidencia histórica congelada, referencia documental activa, dependencia relativa, consumidor ejecutable y dependencia dinámica no acreditada. Usar sus identidades y preimágenes exactas.",
+        "Materializar propuestas de resolución admisibles en laboratorio separado con localizadores explícitos y mapas inversos; comprobar sus preimágenes, postimágenes y reversión. Cualificar mediante AST, JSON y fixtures aislados únicamente cuando exista una obligación concreta. No ejecutar los consumidores originales ni las variantes propuestas.",
+        "Para las seis rutas R100 aportar sólo evidencia residual de consumidor y localizador, no recrear expedientes completos ni repetir los renombres como objetivo. Para operaciones reservadas generar expediente mínimo de decisión: operación, entradas, riesgos, autorización y prueba de cierre. Las 80 remisiones no están asignadas para traslado. Conservar los 57 resultados y el estándar permanente. No declarar cierre dinámico por ausencia de coincidencias literales."
+      ],
+      "write_scope": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R03-07/"
+      ],
+      "priority": "P0",
+      "agent_id": "XPR-WORKER-01",
+      "assignment": "XPR-W01-A0001",
+      "dispatch": "XPR-COORD-W01-ASIS-0006",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
+    },
+    {
       "id": "XPR-TSK-ASIS-R04-01",
       "pbi_id": "XPR-PBI-ASIS-R04",
       "title": "Conciliar ventanas Range y PTS",
@@ -6914,6 +7187,37 @@
           }
         ]
       }
+    },
+    {
+      "id": "XPR-TSK-ASIS-R04-07",
+      "pbi_id": "XPR-PBI-ASIS-R04",
+      "title": "Resolver consumidores y localizadores R04",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R04-01",
+        "XPR-TSK-ASIS-R04-02",
+        "XPR-TSK-ASIS-R04-03",
+        "XPR-TSK-ASIS-R04-04",
+        "XPR-TSK-ASIS-R04-05",
+        "XPR-TSK-ASIS-R04-06"
+      ],
+      "acceptance": [
+        "Cualificar localizadores efectivos de vod_duration.json, distinguir los ocho registros transversales congelados y remitir cualquier cambio compartido a Coordinación. No repetir el renombre ni la campaña de duración.",
+        "Emitir disposición individual de cada ruta exacta del residual_scope. Distinguir evidencia histórica congelada, referencia documental activa, dependencia relativa, consumidor ejecutable y dependencia dinámica no acreditada. Usar sus identidades y preimágenes exactas.",
+        "Materializar propuestas de resolución admisibles en laboratorio separado con localizadores explícitos y mapas inversos; comprobar sus preimágenes, postimágenes y reversión. Cualificar mediante AST, JSON y fixtures aislados únicamente cuando exista una obligación concreta. No ejecutar los consumidores originales ni las variantes propuestas.",
+        "Para las seis rutas R100 aportar sólo evidencia residual de consumidor y localizador, no recrear expedientes completos ni repetir los renombres como objetivo. Para operaciones reservadas generar expediente mínimo de decisión: operación, entradas, riesgos, autorización y prueba de cierre. Las 80 remisiones no están asignadas para traslado. Conservar los 57 resultados y el estándar permanente. No declarar cierre dinámico por ausencia de coincidencias literales."
+      ],
+      "write_scope": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R04-07/"
+      ],
+      "priority": "P0",
+      "agent_id": "XPR-WORKER-01",
+      "assignment": "XPR-W01-A0001",
+      "dispatch": "XPR-COORD-W01-ASIS-0006",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
     },
     {
       "id": "XPR-TSK-ASIS-R05-01",
@@ -7450,151 +7754,35 @@
       }
     },
     {
-      "id": "XPR-TSK-ASIS-C01-01",
-      "pbi_id": "XPR-PBI-ASIS-C01",
-      "title": "Reconciliar custodia vigente de Workers",
-      "agent_id": "XPR-COORD-01",
-      "assignment": "XPR-COORD-A0001",
-      "dispatch": null,
+      "id": "XPR-TSK-ASIS-R05-07",
+      "pbi_id": "XPR-PBI-ASIS-R05",
+      "title": "Resolver consumidores y localizadores R05",
       "dependencies": [],
-      "prior_evidence_tasks": [],
-      "acceptance": [
-        "Obtener originales actuales, validar SHA, HEAD/padre, Assignment y Ownership; no asumir reportes posteriores.",
-        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
-      ],
-      "write_scope": [],
-      "priority": null,
-      "authority": "existing_coordination_scope",
-      "observed_status": "partial_execution",
-      "reason": "Recepción y custodia; admisión BLD07 abierta.",
-      "state_evidence": null,
-      "acceptance_granted": false
-    },
-    {
-      "id": "XPR-TSK-ASIS-C02-01",
-      "pbi_id": "XPR-PBI-ASIS-C02",
-      "title": "Conciliar NET y SEM con baseline",
-      "agent_id": "XPR-COORD-01",
-      "assignment": "XPR-COORD-A0001",
-      "dispatch": null,
-      "dependencies": [],
-      "prior_evidence_tasks": [],
-      "acceptance": [
-        "Matriz de admisión, renovación, OTA, destino y efecto; evidencia y brechas por revisión.",
-        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
-      ],
-      "write_scope": [],
-      "priority": null,
-      "authority": "existing_coordination_scope",
-      "observed_status": "partial_execution",
-      "reason": "Conciliación NET/SEM documental; causalidad nativa abierta.",
-      "state_evidence": null,
-      "acceptance_granted": false
-    },
-    {
-      "id": "XPR-TSK-ASIS-C03-01",
-      "pbi_id": "XPR-PBI-ASIS-C03",
-      "title": "Cerrar cualificación documental",
-      "agent_id": "XPR-COORD-01",
-      "assignment": "XPR-COORD-A0001",
-      "dispatch": null,
-      "dependencies": [],
-      "prior_evidence_tasks": [],
-      "acceptance": [
-        "Verificar referencias, render y fuentes de herramienta; declarar limitaciones y diferencias respecto al AS-IS.",
-        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
-      ],
-      "write_scope": [],
-      "priority": null,
-      "authority": "existing_coordination_scope",
-      "observed_status": "partial_execution",
-      "reason": "Control estático; render y construcción pendientes.",
-      "state_evidence": null,
-      "acceptance_granted": false
-    },
-    {
-      "id": "XPR-TSK-ASIS-C04-01",
-      "pbi_id": "XPR-PBI-ASIS-C04",
-      "title": "Adjudicar suficiencia AS-IS",
-      "agent_id": "XPR-COORD-01",
-      "assignment": "XPR-COORD-A0001",
-      "dispatch": null,
-      "dependencies": [
-        "XPR-TSK-ASIS-C02-01",
-        "XPR-TSK-ASIS-C03-01",
-        "XPR-TSK-ASIS-R01-02",
-        "XPR-TSK-ASIS-R02-02",
-        "XPR-TSK-ASIS-R03-02",
-        "XPR-TSK-ASIS-R04-02",
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R05-01",
         "XPR-TSK-ASIS-R05-02",
-        "XPR-TSK-ASIS-D01-02",
-        "XPR-TSK-ASIS-D02-02",
-        "XPR-TSK-ASIS-D03-02",
-        "XPR-TSK-ASIS-D04-02",
-        "XPR-TSK-ASIS-D05-02",
-        "XPR-TSK-ASIS-Q01-02",
-        "XPR-TSK-ASIS-Q02-02",
-        "XPR-TSK-ASIS-Q03-02"
+        "XPR-TSK-ASIS-R05-03",
+        "XPR-TSK-ASIS-R05-04",
+        "XPR-TSK-ASIS-R05-05",
+        "XPR-TSK-ASIS-R05-06"
       ],
-      "prior_evidence_tasks": [],
       "acceptance": [
-        "Criterios por vista y cobertura, brechas aceptadas o bloqueantes; no declarar equivalencia integral.",
-        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+        "Resolver audio-order-results.json y audio_order.py; localizar la dependencia relativa de inspect_audio_transition.py. No ejecutar FFmpeg ni medios ni adjudicar los 19 productos de admisión o los dos medios retenidos por publicación.",
+        "Emitir disposición individual de cada ruta exacta del residual_scope. Distinguir evidencia histórica congelada, referencia documental activa, dependencia relativa, consumidor ejecutable y dependencia dinámica no acreditada. Usar sus identidades y preimágenes exactas.",
+        "Materializar propuestas de resolución admisibles en laboratorio separado con localizadores explícitos y mapas inversos; comprobar sus preimágenes, postimágenes y reversión. Cualificar mediante AST, JSON y fixtures aislados únicamente cuando exista una obligación concreta. No ejecutar los consumidores originales ni las variantes propuestas.",
+        "Para las seis rutas R100 aportar sólo evidencia residual de consumidor y localizador, no recrear expedientes completos ni repetir los renombres como objetivo. Para operaciones reservadas generar expediente mínimo de decisión: operación, entradas, riesgos, autorización y prueba de cierre. Las 80 remisiones no están asignadas para traslado. Conservar los 57 resultados y el estándar permanente. No declarar cierre dinámico por ausencia de coincidencias literales."
       ],
-      "write_scope": [],
-      "priority": null,
-      "authority": "existing_coordination_scope",
-      "observed_status": "preparation_only",
-      "reason": "Preparar suficiencia; no adjudicar cierre AS-IS.",
-      "state_evidence": null,
-      "acceptance_granted": false
-    },
-    {
-      "id": "XPR-TSK-ASIS-C05-01",
-      "pbi_id": "XPR-PBI-ASIS-C05",
-      "title": "Elaborar TO-BE y análisis de brechas",
-      "agent_id": "XPR-COORD-01",
-      "assignment": "XPR-COORD-A0001",
-      "dispatch": null,
-      "dependencies": [
-        "XPR-TSK-ASIS-C04-01"
+      "write_scope": [
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/"
       ],
-      "prior_evidence_tasks": [],
-      "acceptance": [
-        "Sólo tras AS-IS adjudicado; distinguir capacidad conservada, adaptada o retirada y sus pruebas.",
-        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
-      ],
-      "write_scope": [],
-      "priority": null,
-      "authority": "existing_coordination_scope",
-      "observed_status": "blocked_by_dependencies",
-      "reason": "No iniciar TO-BE antes de C04.",
-      "state_evidence": null,
-      "acceptance_granted": false
-    },
-    {
-      "id": "XPR-TSK-ASIS-C06-01",
-      "pbi_id": "XPR-PBI-ASIS-C06",
-      "title": "Refinar transición y preparar contratos",
-      "agent_id": "XPR-COORD-01",
-      "assignment": "XPR-COORD-A0001",
-      "dispatch": null,
-      "dependencies": [
-        "XPR-TSK-ASIS-C01-01",
-        "XPR-TSK-ASIS-C05-01"
-      ],
-      "prior_evidence_tasks": [],
-      "acceptance": [
-        "Conciliar población de 91 entradas, evidencia y dependencias; propuesta de nuevos Assignments sólo si requiere autoridad distinta.",
-        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
-      ],
-      "write_scope": [],
-      "priority": null,
-      "authority": "existing_coordination_scope",
-      "observed_status": "blocked_by_dependencies",
-      "reason": "No cerrar transición antes de C01 y C05.",
-      "state_evidence": null,
-      "acceptance_granted": false
+      "priority": "P0",
+      "agent_id": "XPR-WORKER-01",
+      "assignment": "XPR-W01-A0001",
+      "dispatch": "XPR-COORD-W01-ASIS-0006",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
     }
   ]
 }
