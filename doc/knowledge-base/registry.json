@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "3999024e3c2d682172251cfd4529bd1e78b98df4",
+  "source_revision": "fb615cec59695ed78c65c3a1a0d4d4ddc20e6c58",
   "next_document_id": 177,
-  "next_unit_id": 457,
+  "next_unit_id": 459,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -3461,10 +3461,16 @@
           "first": 166,
           "last": 173,
           "heading": "Cualificación discriminante XPR-TSK-ASIS-Q02-04"
+        },
+        {
+          "id": "XPR-KU-00458",
+          "first": 174,
+          "last": 191,
+          "heading": "Conciliación transversal de resultados candidatos"
         }
       ],
       "management_id": null,
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "id": "XPR-DOC-0133",
@@ -4238,10 +4244,16 @@
           "first": 62,
           "last": 69,
           "heading": "Conciliación candidata AS-IS de Build and Quality"
+        },
+        {
+          "id": "XPR-KU-00457",
+          "first": 70,
+          "last": 88,
+          "heading": "Registro operativo y revisión transversal"
         }
       ],
       "management_id": null,
-      "version": "1.1.2"
+      "version": "1.1.3"
     },
     {
       "id": "XPR-DOC-0176",
