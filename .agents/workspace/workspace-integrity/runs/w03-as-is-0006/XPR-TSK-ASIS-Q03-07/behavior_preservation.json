@@ -1,0 +1,76 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-07",
+  "normalizations": [],
+  "historical_consumers_executed": 0,
+  "previous_observations": {
+    "historical_quality_records_read_exactly": 8,
+    "catalog_regenerated": false,
+    "legacy_tests_executed": 0,
+    "four_historical_discrepancies_preserved": true,
+    "historical_modules_loaded": 0,
+    "task": "XPR-TSK-ASIS-Q03-06",
+    "location_fixture_suite": "17/17 PASS (shared directed qualification only)",
+    "location_red": "3 failures, 14 passes before canonical path and dangling-symlink correction",
+    "historical_harness_executed": false,
+    "actual_tool_execution": false,
+    "actual_authority": false
+  },
+  "previous_observations_not_reexecuted": true,
+  "discrepancy_traceability": {
+    "path": ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-01/evidence.json",
+    "sha256": "9bfac0328dd933e82e65a989fef45dd5e1485aa4864508dee6f4c8fc9244052c",
+    "discrepancies": [
+      "structure inventory",
+      "transport catalogue",
+      "test_node_path_substitution",
+      "test_real_path_activation_and_stale_variables"
+    ],
+    "prior_coordinator_result": {
+      "status": "partial_qualification",
+      "baseline": "f71be82487c2f94196685b704809264af5a4c791",
+      "baseline_and_candidate": {
+        "structure_check": {
+          "baseline_exit": 1,
+          "candidate_exit": 1,
+          "reason": "inventory differs from application"
+        },
+        "transports_check": {
+          "baseline_exit": 1,
+          "candidate_exit": 1,
+          "reason": "outdated transport catalog"
+        },
+        "legacy_interfaces": {
+          "baseline_passed": 6,
+          "candidate_passed": 6,
+          "baseline_failed": 2,
+          "candidate_failed": 2,
+          "same_failures": [
+            "test_node_path_substitution",
+            "test_real_path_activation_and_stale_variables"
+          ],
+          "reason": "legacy Node environment not authorized"
+        }
+      },
+      "candidate_static": {
+        "xml_components": 15,
+        "existing_paths": 43,
+        "syntax_checked_python": 57,
+        "historical_recovery_reproduced": true
+      },
+      "limitations": [
+        "No full verify run; native and distribution conditions remain independent",
+        "No change to historical oracles or product code",
+        "No new BLD07 exception"
+      ],
+      "logs": {
+        "structure-baseline.log": "886ac639ef71bb187a5830bd46fe7c134a928a06c31380c5097a61fe4d55b336",
+        "structure-candidate.log": "886ac639ef71bb187a5830bd46fe7c134a928a06c31380c5097a61fe4d55b336",
+        "transports-baseline.log": "504ffeab22439011e64163771c7553bdbb74ce2870d06a5c63a9434198601b2b",
+        "transports-candidate.log": "5dd64dae24ab75d4f3fab3dbd79c05de6703219a957c8d07fe4836160b9c39c7",
+        "legacy-baseline.log": "56c0c79f55f88eba174f1411d175212fcc392547737691965ce16175ebf43f27",
+        "legacy-candidate.log": "764e192406eebf4f185ed7f9fe45b10d508139459f2cc9b872051417cad6765e"
+      }
+    },
+    "catalog_regenerated": false
+  }
+}

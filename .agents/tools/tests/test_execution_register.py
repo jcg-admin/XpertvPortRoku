@@ -22,9 +22,20 @@ class ExecutionRegisterTests(unittest.TestCase):
         state_count = len(list((ROOT / '.agents/workspace').glob(
             '*/runs/w*-as-is-*/*/execution-state.json')))
         self.assertEqual(result['tasks'], len(self.register['tasks']))
-        self.assertEqual(result['status_counts']['awaiting_review'],
-                         state_count)
+        received_count = sum(result['status_counts'].get(status, 0)
+                             for status in ('awaiting_review', 'replanning'))
+        self.assertEqual(received_count, state_count)
         self.assertFalse(result['acceptance_granted'])
+
+    def test_partial_state_cannot_be_reported_as_completed(self):
+        """Impide convertir una recepción parcial en revisión final."""
+        partial = next((row for row in self.register['tasks']
+                        if row['observed_status'] == 'replanning'), None)
+        if partial is None:
+            self.skipTest('No partial receipt in this reference')
+        partial['observed_status'] = 'awaiting_review'
+        with self.assertRaises(ValueError):
+            control.validate(ROOT, self.register)
 
     def test_duplicate_task_rejected(self):
         """No admite dos registros de la misma tarea."""

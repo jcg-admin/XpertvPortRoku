@@ -84,8 +84,9 @@ def validate_state(root, row, validator):
     require(state['execution_id'] == row['id'] and all(
         state[key] == row[key] for key in ('agent_id', 'pbi_id')),
         'State identity mismatch')
-    require(state['state'] == row['observed_status'] == 'awaiting_review',
-            'Acceptance is not granted by this register')
+    require(state['state'] == row['observed_status'] and
+            state['state'] in {'awaiting_review', 'replanning'},
+            'Received state must remain nonterminal and observed')
     require(state['workflow_version'] ==
             evidence['serialized_workflow_version'],
             'Serialized workflow mismatch')

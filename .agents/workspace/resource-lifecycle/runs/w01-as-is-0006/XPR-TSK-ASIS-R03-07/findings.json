@@ -1,0 +1,29 @@
+{
+  "task": "XPR-TSK-ASIS-R03-07",
+  "state": "awaiting_review",
+  "findings": [
+    {
+      "path": "research/runs/worker01/inc-0001/resource_ownership.json",
+      "disposition": "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+      "reason": "Registro estático de responsabilidades; la ruta exacta acredita procedencia, no cierre físico ni existencia del destino candidato."
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/ts_lifecycle.json",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "Su campo fixture se resuelve a fixture-probe.json en el mismo directorio. Catálogo externo preserva ambos extremos; no reescribir JSON original."
+    }
+  ],
+  "reserved_decisions": [
+    {
+      "operation": "Adjudicar enlace fixture de ts_lifecycle.json en catálogo externo, sin reescribir registro",
+      "inputs": [
+        "research/runs/worker01/inc-0001/ts_lifecycle.json",
+        "research/runs/worker01/inc-0001/fixture-probe.json"
+      ],
+      "risks": "Interpretación incorrecta del nombre relativo al trasladar el registro.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Admisión del catálogo y verificación del blob exacto de ambos extremos.",
+      "status": "RESERVED_NOT_EXECUTED"
+    }
+  ]
+}

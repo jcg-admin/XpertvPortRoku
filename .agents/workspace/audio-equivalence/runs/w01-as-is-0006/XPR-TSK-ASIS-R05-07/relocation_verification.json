@@ -1,0 +1,61 @@
+{
+  "task": "XPR-TSK-ASIS-R05-07",
+  "reference_tree": "090b13f044b0f6f5b9e28ebaecea46f9e8ab731a",
+  "laboratory_tree": "a9d3ba48240d7e788a47a5c4be3e7c5d4571cb27",
+  "new_catalog_path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/manifest_locator_proposal.json",
+  "preimage": "ABSENT",
+  "postimage": {
+    "mode": "100644",
+    "blob": "2f966ca3ea2ccd6df78e7b41464c39b9d0cbf916",
+    "sha256": "4db3c21ae54b161fdfd9c5a8ba5ffdac7dd138b992abbde7b99508c0b259570d"
+  },
+  "patch_sha256": "a59e9023898291e156bd24e1343fa99d7715a281241517d5e106a2d88faefbbf",
+  "independent_apply": "PASS",
+  "reverse_apply": "PASS",
+  "all_original_paths_identical": true,
+  "resolved_targets": 3,
+  "negative_checks": [
+    {
+      "case": "wrong_blob",
+      "expected": false,
+      "observed": false,
+      "locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/audio_selection.json",
+        "mode": "100644",
+        "blob": "0000000000000000000000000000000000000000",
+        "size_bytes": 726,
+        "sha256": "eb73dd4ed5f7d5a1a54324a3b817639d97a91aa2e46914015c6e364967785181"
+      }
+    },
+    {
+      "case": "missing_path",
+      "expected": false,
+      "observed": false,
+      "locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "missing/audio_selection.json",
+        "mode": "100644",
+        "blob": "304c5d4ff4db9c5ab77d7fc75bd15af932739f45",
+        "size_bytes": 726,
+        "sha256": "eb73dd4ed5f7d5a1a54324a3b817639d97a91aa2e46914015c6e364967785181"
+      }
+    },
+    {
+      "case": "basename_only",
+      "expected": false,
+      "observed": false,
+      "locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "audio_selection.json",
+        "mode": "100644",
+        "blob": "304c5d4ff4db9c5ab77d7fc75bd15af932739f45",
+        "size_bytes": 726,
+        "sha256": "eb73dd4ed5f7d5a1a54324a3b817639d97a91aa2e46914015c6e364967785181"
+      }
+    }
+  ],
+  "consumer_code_changed": false,
+  "consumer_executed": false,
+  "limit": "Catálogo de localizadores, no reparación ejecutable ni traslado."
+}

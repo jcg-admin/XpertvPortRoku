@@ -1,0 +1,45 @@
+{
+  "task": "XPR-TSK-ASIS-R04-07",
+  "status": "LAB_LOCATOR_CATALOG_NOT_ADMITTED",
+  "reference": "e6cbee586ce62ea975696a439ab9584b175639fd",
+  "reference_tree": "090b13f044b0f6f5b9e28ebaecea46f9e8ab731a",
+  "records": [
+    {
+      "source": "research/runs/worker01/inc-0001/vod_duration.json",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/vod_duration.json",
+        "mode": "100644",
+        "blob": "0ebfc6ef285c35c49fff70904ea8fc7d36dd40a3",
+        "size_bytes": 850,
+        "sha256": "cfec8e5afbfcfc9ace1acc3ec9e759414292cb7b245d33a4b8d3c5dea3d1451d"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/vod_duration.json",
+        "mode": "100644",
+        "blob": "0ebfc6ef285c35c49fff70904ea8fc7d36dd40a3",
+        "size_bytes": 850,
+        "sha256": "cfec8e5afbfcfc9ace1acc3ec9e759414292cb7b245d33a4b8d3c5dea3d1451d"
+      },
+      "future_path": ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/vod_duration.json",
+      "future_path_status": "PENDING_ADJUDICATION",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    }
+  ],
+  "direct_map": {
+    "research/runs/worker01/inc-0001/vod_duration.json": "research/runs/worker01/inc-0001/vod_duration.json"
+  },
+  "inverse_map": {
+    "research/runs/worker01/inc-0001/vod_duration.json": "research/runs/worker01/inc-0001/vod_duration.json"
+  },
+  "candidate_forward_map": {
+    "research/runs/worker01/inc-0001/vod_duration.json": ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/vod_duration.json"
+  },
+  "candidate_inverse_map": {
+    ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/vod_duration.json": "research/runs/worker01/inc-0001/vod_duration.json"
+  },
+  "dependency_edges": [],
+  "shared_manifest_modified": false,
+  "retirement_authorized": false
+}

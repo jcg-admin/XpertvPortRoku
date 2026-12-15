@@ -1,0 +1,91 @@
+{
+  "task": "XPR-TSK-ASIS-R03-07",
+  "status": "LAB_LOCATOR_CATALOG_NOT_ADMITTED",
+  "reference": "e6cbee586ce62ea975696a439ab9584b175639fd",
+  "reference_tree": "090b13f044b0f6f5b9e28ebaecea46f9e8ab731a",
+  "records": [
+    {
+      "source": "research/runs/worker01/inc-0001/resource_ownership.json",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/resource_ownership.json",
+        "mode": "100644",
+        "blob": "7748e7ab4550cc6e4e684c75fb861eae0678f581",
+        "size_bytes": 2171,
+        "sha256": "58b8692a018da4d125eb798cff1a345a9689ce83af5f328209423bed6b26ffb4"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/resource_ownership.json",
+        "mode": "100644",
+        "blob": "7748e7ab4550cc6e4e684c75fb861eae0678f581",
+        "size_bytes": 2171,
+        "sha256": "58b8692a018da4d125eb798cff1a345a9689ce83af5f328209423bed6b26ffb4"
+      },
+      "future_path": ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/resource_ownership.json",
+      "future_path_status": "PENDING_ADJUDICATION",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/runs/worker01/inc-0001/ts_lifecycle.json",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/ts_lifecycle.json",
+        "mode": "100644",
+        "blob": "30c754c52d10f57ad6217831e9a6e89942e4f1e8",
+        "size_bytes": 813,
+        "sha256": "c4eed4a264233d6447b6a8fe4f86b3250eea9ab759e9bd93e317c905e997e2fb"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/ts_lifecycle.json",
+        "mode": "100644",
+        "blob": "30c754c52d10f57ad6217831e9a6e89942e4f1e8",
+        "size_bytes": 813,
+        "sha256": "c4eed4a264233d6447b6a8fe4f86b3250eea9ab759e9bd93e317c905e997e2fb"
+      },
+      "future_path": null,
+      "future_path_status": "NOT_AUTHORIZED",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    }
+  ],
+  "direct_map": {
+    "research/runs/worker01/inc-0001/resource_ownership.json": "research/runs/worker01/inc-0001/resource_ownership.json",
+    "research/runs/worker01/inc-0001/ts_lifecycle.json": "research/runs/worker01/inc-0001/ts_lifecycle.json"
+  },
+  "inverse_map": {
+    "research/runs/worker01/inc-0001/resource_ownership.json": "research/runs/worker01/inc-0001/resource_ownership.json",
+    "research/runs/worker01/inc-0001/ts_lifecycle.json": "research/runs/worker01/inc-0001/ts_lifecycle.json"
+  },
+  "candidate_forward_map": {
+    "research/runs/worker01/inc-0001/resource_ownership.json": ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/resource_ownership.json"
+  },
+  "candidate_inverse_map": {
+    ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/resource_ownership.json": "research/runs/worker01/inc-0001/resource_ownership.json"
+  },
+  "dependency_edges": [
+    {
+      "consumer": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/ts_lifecycle.json",
+        "mode": "100644",
+        "blob": "30c754c52d10f57ad6217831e9a6e89942e4f1e8",
+        "size_bytes": 813,
+        "sha256": "c4eed4a264233d6447b6a8fe4f86b3250eea9ab759e9bd93e317c905e997e2fb"
+      },
+      "field": "fixture",
+      "value": "fixture-probe.json",
+      "target": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/fixture-probe.json",
+        "mode": "100644",
+        "blob": "f3fb9956e23b9ba1fbf49bed4b0dfc5a0bdf056b",
+        "size_bytes": 343,
+        "sha256": "06674958e3159ef5d38783f06df1803c38d0fd504d22f2bf2e92a9d360dfbf66"
+      },
+      "status": "RELATIVE_JSON_LOCATOR_RESOLVED"
+    }
+  ],
+  "shared_manifest_modified": false,
+  "retirement_authorized": false
+}

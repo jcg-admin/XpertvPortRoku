@@ -1,0 +1,52 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-07",
+  "normalizations": [
+    {
+      "source": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0005/XPR-TSK-ASIS-Q02-06/successors/test_recovery_at_explicit_root.py",
+      "preimage": {
+        "size_bytes": 2107,
+        "sha256": "405881a59b36f3f83a68af68f869caa69996cc8750ccb969d9951c767b00cc93"
+      },
+      "postimage": {
+        "size_bytes": 2848,
+        "sha256": "567b48c3b9be968258e06a8b1d084e66aecfb2492bcba9b586b633799d180b28"
+      },
+      "candidate_path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0006/XPR-TSK-ASIS-Q02-07/successors/test_recovery_at_explicit_root.py",
+      "ast_excluding_docstrings_equal": true,
+      "patch_apply_reverse": "PASS",
+      "executed": false,
+      "remaining_lines_over_79": [],
+      "names": "Existing names retained to avoid changing external call signatures and historical test names; full naming review pending."
+    }
+  ],
+  "historical_consumers_executed": 0,
+  "previous_observations": {
+    "unchanged_recovery_test_methods": [
+      "test_invalid_inputs",
+      "test_profiles"
+    ],
+    "preflight_fixture_cases": [
+      "explicit_source_and_manifest_PASS",
+      "repository_root_required_PASS",
+      "manifest_root_required_PASS",
+      "historical_revision_or_profile_mismatch_PASS",
+      "manifest_identity_mismatch_PASS"
+    ],
+    "historical_manifest_records": 10,
+    "historical_artifact_identities": 5,
+    "historical_documents": 8,
+    "historical_artifact_state": "not_located_in_examined_scope",
+    "historical_search_repeated": false,
+    "historical_tests_executed": 0,
+    "historical_modules_loaded": 0,
+    "task": "XPR-TSK-ASIS-Q02-06",
+    "location_fixture_suite": "17/17 PASS (shared directed qualification only)",
+    "location_red": "3 failures, 14 passes before canonical path and dangling-symlink correction",
+    "historical_harness_executed": false,
+    "actual_tool_execution": false,
+    "actual_authority": false,
+    "preflight_style_change_AST_identical": true,
+    "revision_argument_limit": "Caller-provided revision label plus pinned source bytes; not proof of complete repository identity or authority."
+  },
+  "previous_observations_not_reexecuted": true
+}

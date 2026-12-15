@@ -1,0 +1,61 @@
+{
+  "task": "XPR-TSK-ASIS-R04-07",
+  "reference_tree": "090b13f044b0f6f5b9e28ebaecea46f9e8ab731a",
+  "laboratory_tree": "4c58515c66456b04abff41a824bbefba8b405dc3",
+  "new_catalog_path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R04-07/manifest_locator_proposal.json",
+  "preimage": "ABSENT",
+  "postimage": {
+    "mode": "100644",
+    "blob": "178d1ad6c37a5a0c2d5eea44aaa3337a55410657",
+    "sha256": "ef06ed0b428a8d8d0edd554f071d02dfa09ce9bd83d73babef6e8ff3d3660a37"
+  },
+  "patch_sha256": "8299b5ae87a408766b86ba06969b65746c3fe1cadd0aa1d8e908fa2856c74cc8",
+  "independent_apply": "PASS",
+  "reverse_apply": "PASS",
+  "all_original_paths_identical": true,
+  "resolved_targets": 1,
+  "negative_checks": [
+    {
+      "case": "wrong_blob",
+      "expected": false,
+      "observed": false,
+      "locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/vod_duration.json",
+        "mode": "100644",
+        "blob": "0000000000000000000000000000000000000000",
+        "size_bytes": 850,
+        "sha256": "cfec8e5afbfcfc9ace1acc3ec9e759414292cb7b245d33a4b8d3c5dea3d1451d"
+      }
+    },
+    {
+      "case": "missing_path",
+      "expected": false,
+      "observed": false,
+      "locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "missing/vod_duration.json",
+        "mode": "100644",
+        "blob": "0ebfc6ef285c35c49fff70904ea8fc7d36dd40a3",
+        "size_bytes": 850,
+        "sha256": "cfec8e5afbfcfc9ace1acc3ec9e759414292cb7b245d33a4b8d3c5dea3d1451d"
+      }
+    },
+    {
+      "case": "basename_only",
+      "expected": false,
+      "observed": false,
+      "locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "vod_duration.json",
+        "mode": "100644",
+        "blob": "0ebfc6ef285c35c49fff70904ea8fc7d36dd40a3",
+        "size_bytes": 850,
+        "sha256": "cfec8e5afbfcfc9ace1acc3ec9e759414292cb7b245d33a4b8d3c5dea3d1451d"
+      }
+    }
+  ],
+  "consumer_code_changed": false,
+  "consumer_executed": false,
+  "limit": "Catálogo de localizadores, no reparación ejecutable ni traslado."
+}

@@ -1,0 +1,123 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-07",
+  "reference": "bac21b782497c1abcad1388e3d27883581d91582",
+  "impacts": [
+    {
+      "path": "doc/architecture/as-is-views.rst",
+      "preimage_sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a",
+      "mode": "proposal_or_justified_no_change",
+      "actual_sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a",
+      "identity_match": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Las disposiciones son propuestas privadas y no cambian procedimientos, autoridad, diagramas ni resultados funcionales; la nota qualification.rst registra el alcance y las obligaciones pendientes."
+    },
+    {
+      "path": "doc/architecture/structure-detail.rst",
+      "preimage_sha256": "e2cd66529179457c5802fa38a3b6823a9f3b040a228519bfdb7fd20713b9297c",
+      "mode": "proposal_or_justified_no_change",
+      "actual_sha256": "e2cd66529179457c5802fa38a3b6823a9f3b040a228519bfdb7fd20713b9297c",
+      "identity_match": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Las disposiciones son propuestas privadas y no cambian procedimientos, autoridad, diagramas ni resultados funcionales; la nota qualification.rst registra el alcance y las obligaciones pendientes."
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "e7350336992051af977ad9103d62ed518a52409d2f4b69ed3e372c7af8251325",
+      "mode": "proposal_or_justified_no_change",
+      "actual_sha256": "e7350336992051af977ad9103d62ed518a52409d2f4b69ed3e372c7af8251325",
+      "identity_match": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Las disposiciones son propuestas privadas y no cambian procedimientos, autoridad, diagramas ni resultados funcionales; la nota qualification.rst registra el alcance y las obligaciones pendientes."
+    },
+    {
+      "path": "doc/engineering/documentation-strategy.rst",
+      "preimage_sha256": "e91fabec1bf6b792ecde204679217bd555e83364a812c806d4064490fffc344e",
+      "mode": "proposal_or_justified_no_change",
+      "actual_sha256": "e91fabec1bf6b792ecde204679217bd555e83364a812c806d4064490fffc344e",
+      "identity_match": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Las disposiciones son propuestas privadas y no cambian procedimientos, autoridad, diagramas ni resultados funcionales; la nota qualification.rst registra el alcance y las obligaciones pendientes."
+    },
+    {
+      "path": "doc/engineering/toolchain.rst",
+      "preimage_sha256": "67272cb5a20bdf400cd7b3661deda4f13dbfa08192878adb3787e47f2c4c031e",
+      "mode": "proposal_or_justified_no_change",
+      "actual_sha256": "67272cb5a20bdf400cd7b3661deda4f13dbfa08192878adb3787e47f2c4c031e",
+      "identity_match": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Las disposiciones son propuestas privadas y no cambian procedimientos, autoridad, diagramas ni resultados funcionales; la nota qualification.rst registra el alcance y las obligaciones pendientes."
+    },
+    {
+      "path": "doc/project-management/planning/as-is-documentation.rst",
+      "preimage_sha256": "77ac8f06d53360d7b0c30832593896118750f31b1f5514f84ce1f5062e0d5661",
+      "mode": "proposal_or_justified_no_change",
+      "actual_sha256": "77ac8f06d53360d7b0c30832593896118750f31b1f5514f84ce1f5062e0d5661",
+      "identity_match": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Las disposiciones son propuestas privadas y no cambian procedimientos, autoridad, diagramas ni resultados funcionales; la nota qualification.rst registra el alcance y las obligaciones pendientes."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "2ab1191152959b44285b5ce359e3290885bb3867447b9a64d3022977c80ed66d",
+      "mode": "proposal_or_justified_no_change",
+      "actual_sha256": "2ab1191152959b44285b5ce359e3290885bb3867447b9a64d3022977c80ed66d",
+      "identity_match": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Las disposiciones son propuestas privadas y no cambian procedimientos, autoridad, diagramas ni resultados funcionales; la nota qualification.rst registra el alcance y las obligaciones pendientes."
+    },
+    {
+      "path": "doc/quality/quality-detail.rst",
+      "preimage_sha256": "c888b274e025e3fe8c7e599bd53fcad10eabdb8914098e9ee83c1f232c081f3a",
+      "mode": "proposal_or_justified_no_change",
+      "actual_sha256": "c888b274e025e3fe8c7e599bd53fcad10eabdb8914098e9ee83c1f232c081f3a",
+      "identity_match": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Las disposiciones son propuestas privadas y no cambian procedimientos, autoridad, diagramas ni resultados funcionales; la nota qualification.rst registra el alcance y las obligaciones pendientes."
+    },
+    {
+      "path": "doc/quality/recovery-verification.rst",
+      "preimage_sha256": "6f088f4dce51d978fe2ed9bbda447e964c3c037b59e7445a991533ff1c140dfb",
+      "mode": "proposal_or_justified_no_change",
+      "actual_sha256": "6f088f4dce51d978fe2ed9bbda447e964c3c037b59e7445a991533ff1c140dfb",
+      "identity_match": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Las disposiciones son propuestas privadas y no cambian procedimientos, autoridad, diagramas ni resultados funcionales; la nota qualification.rst registra el alcance y las obligaciones pendientes."
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "mode": "proposal_or_justified_no_change",
+      "actual_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "identity_match": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Las disposiciones son propuestas privadas y no cambian procedimientos, autoridad, diagramas ni resultados funcionales; la nota qualification.rst registra el alcance y las obligaciones pendientes."
+    },
+    {
+      "path": "doc/requirements/traceability.rst",
+      "preimage_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+      "mode": "proposal_or_justified_no_change",
+      "actual_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+      "identity_match": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Las disposiciones son propuestas privadas y no cambian procedimientos, autoridad, diagramas ni resultados funcionales; la nota qualification.rst registra el alcance y las obligaciones pendientes."
+    },
+    {
+      "path": "doc/standards/rst-representation.rst",
+      "preimage_sha256": "bf24565dcb832ec9844c8b39a236197d05677ec0eb1d53d39ec8dc9bc7e6616d",
+      "mode": "proposal_or_justified_no_change",
+      "actual_sha256": "bf24565dcb832ec9844c8b39a236197d05677ec0eb1d53d39ec8dc9bc7e6616d",
+      "identity_match": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Las disposiciones son propuestas privadas y no cambian procedimientos, autoridad, diagramas ni resultados funcionales; la nota qualification.rst registra el alcance y las obligaciones pendientes."
+    },
+    {
+      "path": "doc/standards/verification-and-evidence.rst",
+      "preimage_sha256": "f8e4757e08060bd2164d218022fc8dc08ac4006c27a2d7c8fbc154bd156375fa",
+      "mode": "proposal_or_justified_no_change",
+      "actual_sha256": "f8e4757e08060bd2164d218022fc8dc08ac4006c27a2d7c8fbc154bd156375fa",
+      "identity_match": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Las disposiciones son propuestas privadas y no cambian procedimientos, autoridad, diagramas ni resultados funcionales; la nota qualification.rst registra el alcance y las obligaciones pendientes."
+    }
+  ]
+}

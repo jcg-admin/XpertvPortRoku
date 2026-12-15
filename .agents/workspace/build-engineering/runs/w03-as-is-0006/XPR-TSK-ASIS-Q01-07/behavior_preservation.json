@@ -1,0 +1,96 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-07",
+  "normalizations": [
+    {
+      "source": ".agents/workspace/build-engineering/runs/w03-as-is-0005/XPR-TSK-ASIS-Q01-06/successors/provisioning_at_explicit_root.py",
+      "preimage": {
+        "size_bytes": 16588,
+        "sha256": "b9dc8182e0681cabd5d5c13b96dc3581065d8f35d97415371c998287291d92ce"
+      },
+      "postimage": {
+        "size_bytes": 17590,
+        "sha256": "3775456cfbf832cd498addf0a8df86a606c146df13a12b9ec9181cb7f824fa95"
+      },
+      "candidate_path": ".agents/workspace/build-engineering/runs/w03-as-is-0006/XPR-TSK-ASIS-Q01-07/successors/provisioning_at_explicit_root.py",
+      "ast_excluding_docstrings_equal": true,
+      "patch_apply_reverse": "PASS",
+      "executed": false,
+      "remaining_lines_over_79": [
+        65,
+        131,
+        210,
+        212,
+        236,
+        244,
+        250,
+        259,
+        264,
+        271,
+        273,
+        278,
+        293,
+        297,
+        302,
+        304,
+        329,
+        330,
+        379,
+        382,
+        384
+      ],
+      "names": "Existing names retained to avoid changing external call signatures and historical test names; full naming review pending."
+    },
+    {
+      "source": ".agents/workspace/build-engineering/runs/w03-as-is-0005/XPR-TSK-ASIS-Q01-06/successors/test_offline_inventory_at_explicit_root.py",
+      "preimage": {
+        "size_bytes": 5057,
+        "sha256": "06dbbeff91faa05167ce26d5f89a097e842467eba369b8dbbdd0f206a20fa486"
+      },
+      "postimage": {
+        "size_bytes": 5762,
+        "sha256": "516ff57af1d78c95a346c73a847dcf38656a5fd47c7f80815b9987e35d236d18"
+      },
+      "candidate_path": ".agents/workspace/build-engineering/runs/w03-as-is-0006/XPR-TSK-ASIS-Q01-07/successors/test_offline_inventory_at_explicit_root.py",
+      "ast_excluding_docstrings_equal": true,
+      "patch_apply_reverse": "PASS",
+      "executed": false,
+      "remaining_lines_over_79": [
+        81,
+        82
+      ],
+      "names": "Existing names retained to avoid changing external call signatures and historical test names; full naming review pending."
+    }
+  ],
+  "historical_consumers_executed": 0,
+  "previous_observations": {
+    "unchanged_provisioning_functions": 14,
+    "unchanged_receipt_tests": [
+      "test_missing",
+      "test_matching",
+      "test_wrong_hash_same_size",
+      "test_wrong_size",
+      "test_symlink",
+      "test_optional_not_required",
+      "test_parent_symlink"
+    ],
+    "coverage_test_path_only_change": true,
+    "coverage_numeric_oracles_unchanged": true,
+    "stub_pinned_import": "PASS",
+    "shadow_module_ignored": "PASS",
+    "changed_stub_rejected": "PASS",
+    "historical_tests_executed": 0,
+    "historical_modules_loaded": 0,
+    "task": "XPR-TSK-ASIS-Q01-06",
+    "location_fixture_suite": "17/17 PASS (shared directed qualification only)",
+    "location_red": "3 failures, 14 passes before canonical path and dangling-symlink correction",
+    "historical_harness_executed": false,
+    "actual_tool_execution": false,
+    "actual_authority": false,
+    "actual_new_inventory_reader_fixture_cases": {
+      "valid_json": "PASS",
+      "original_hash_diagnostic": "PASS",
+      "missing_destination": "PASS"
+    }
+  },
+  "previous_observations_not_reexecuted": true
+}

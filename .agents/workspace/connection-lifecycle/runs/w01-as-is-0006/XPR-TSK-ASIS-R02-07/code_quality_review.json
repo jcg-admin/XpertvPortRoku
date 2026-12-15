@@ -1,0 +1,87 @@
+{
+  "task": "XPR-TSK-ASIS-R02-07",
+  "standard": {
+    "control": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "scope": "new authored code; preserve historical/contractual identifiers and evidence"
+  },
+  "new_executable_code": false,
+  "new_json_keys": "descriptive English",
+  "historical_names_preserved": true,
+  "ast_analysis_of_historical_sources": [
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": ".agents/workspace/connection-lifecycle/runs/roku-session-contracts-inc-0003/prepare_runtime.py",
+      "mode": "100644",
+      "blob": "f4dc5fd2895abf43de3ddc4a46002dc349d022ae",
+      "size_bytes": 5568,
+      "sha256": "6ee589de5dfd3fe9833d3af09ec23608459c377f8e9c2e6ba2597d2aba803974",
+      "line_start": 10,
+      "line_end": 10,
+      "range_sha256": "c5dd7807a6e0dd0f6d3bfc2ca982097423dffebe306618b9aa9d2cb568e5c1b1",
+      "text": "ROOT = Path(__file__).resolve().parents[3]\n",
+      "ast_node": "Assign",
+      "obligation": "root_depth"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": ".agents/workspace/connection-lifecycle/runs/roku-session-contracts-inc-0003/prepare_runtime.py",
+      "mode": "100644",
+      "blob": "f4dc5fd2895abf43de3ddc4a46002dc349d022ae",
+      "size_bytes": 5568,
+      "sha256": "6ee589de5dfd3fe9833d3af09ec23608459c377f8e9c2e6ba2597d2aba803974",
+      "line_start": 32,
+      "line_end": 32,
+      "range_sha256": "ef813760ed2bd661db89e2571f235dce58fd1d17fb1bcbc5c252b38045dcde44",
+      "text": "    path = ROOT / 'research/worker01/bridge_runtime.py'\n",
+      "ast_node": "Constant",
+      "obligation": "bridge_input"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/worker01/bridge_runtime.py",
+      "mode": "100644",
+      "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
+      "size_bytes": 1700,
+      "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a",
+      "line_start": 6,
+      "line_end": 6,
+      "range_sha256": "e5d2ffdcf69903ff2563000dd70dc4dcf8bca3298eb18458a602dee327f9c377",
+      "text": "from test_contracts import PLAYER, routine\n",
+      "ast_node": "ImportFrom",
+      "obligation": "historical_import"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/worker01/test_contracts.py",
+      "mode": "100644",
+      "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
+      "size_bytes": 3795,
+      "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c",
+      "line_start": 6,
+      "line_end": 6,
+      "range_sha256": "902709dc63f053e1e195a9129df7bb905730edca2d24b67dd7683bf285fd9485",
+      "text": "ROOT = Path(__file__).resolve().parents[2]\n",
+      "ast_node": "Assign",
+      "obligation": "root_depth"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/worker01/test_contracts.py",
+      "mode": "100644",
+      "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
+      "size_bytes": 3795,
+      "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c",
+      "line_start": 7,
+      "line_end": 7,
+      "range_sha256": "86d9441a0f12a623bf3afdce9917b325c0b1912f8208f38ba79eded06d2f8874",
+      "text": "COMP = next(ROOT.glob('Xuper*/components'))\n",
+      "ast_node": "Assign",
+      "obligation": "component_search"
+    }
+  ],
+  "human_review": "PENDING",
+  "semantic_review": "Catálogo, trazabilidad, evidencia y decisiones separados. Sin abstracción ejecutable prematura; no se acredita Clean Code integral."
+}

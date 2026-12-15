@@ -1,0 +1,773 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-07",
+  "private_parent": "04f629059463b3e15582bb7e26e42b752c936b9b",
+  "common_reference": "bac21b782497c1abcad1388e3d27883581d91582",
+  "source_identities": [
+    {
+      "path": ".agents/tools/bootstrap.sh",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "72152e9f643af40e92a8c6e4e880c357109a32dba51b018bf6640ad29425b508",
+          "actual": "72152e9f643af40e92a8c6e4e880c357109a32dba51b018bf6640ad29425b508",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "72152e9f643af40e92a8c6e4e880c357109a32dba51b018bf6640ad29425b508",
+          "actual": "72152e9f643af40e92a8c6e4e880c357109a32dba51b018bf6640ad29425b508",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": ".agents/tools/structure.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+          "actual": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+          "actual": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": ".agents/tools/transports.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+          "actual": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+          "actual": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": ".agents/tools/verify.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "798c0e10af16ddbdb17f3aad90b2243d8b093c7837f88cb99af2da015519a668",
+          "actual": "798c0e10af16ddbdb17f3aad90b2243d8b093c7837f88cb99af2da015519a668",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "798c0e10af16ddbdb17f3aad90b2243d8b093c7837f88cb99af2da015519a668",
+          "actual": "798c0e10af16ddbdb17f3aad90b2243d8b093c7837f88cb99af2da015519a668",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": ".agents/tools/workspace.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "actual": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "actual": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": ".python-version",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+          "actual": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+          "actual": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+          "actual": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+          "actual": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+          "actual": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+          "actual": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+          "actual": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+          "actual": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+          "actual": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+          "actual": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+          "actual": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+          "actual": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+          "actual": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+          "actual": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+          "actual": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+          "actual": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+          "actual": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+          "actual": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+          "actual": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+          "actual": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+          "actual": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/candidates.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+          "actual": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+          "actual": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+          "actual": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/contracts.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+          "actual": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+          "actual": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+          "actual": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/env.sh",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237",
+          "actual": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "fb0db2a85191d14061205ac5b13d7b9d0d6a92ded30b4c0cff2a77e293cb5baf",
+          "actual": "fb0db2a85191d14061205ac5b13d7b9d0d6a92ded30b4c0cff2a77e293cb5baf",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237",
+          "actual": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/isolation.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+          "actual": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+          "actual": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+          "actual": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/checksums.sha256",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+          "actual": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+          "actual": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+          "actual": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/checksums.sha256",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+          "actual": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+          "actual": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+          "actual": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/node-tools.sh",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93",
+          "actual": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "2a33c8962171b5e1e94ff52bdc57b6d1f83f0538a6307ab6769463ff2768fcbc",
+          "actual": "2a33c8962171b5e1e94ff52bdc57b6d1f83f0538a6307ab6769463ff2768fcbc",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93",
+          "actual": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/profile.json",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+          "actual": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+          "actual": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+          "actual": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/provision.sh",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78",
+          "actual": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "454e9b9d0b8af3932b18db24c967f96a4478c2f00fa96b19c3cfdc4e7da50c1d",
+          "actual": "454e9b9d0b8af3932b18db24c967f96a4478c2f00fa96b19c3cfdc4e7da50c1d",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78",
+          "actual": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/recover.sh",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f",
+          "actual": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "fbf344a0ab1feecc6a7e52b6af91a8fb8a8aa1fff31da82ec15b838d97cb5103",
+          "actual": "fbf344a0ab1feecc6a7e52b6af91a8fb8a8aa1fff31da82ec15b838d97cb5103",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f",
+          "actual": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/toolchain/acquire_x02.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+          "actual": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+          "actual": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/toolchain/native_activation.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+          "actual": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+          "actual": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/toolchain/offline_provision.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+          "actual": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+          "actual": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/toolchain/verify.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+          "actual": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+          "actual": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+          "actual": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/toolchain/x02-host.json",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "8afe994031c2df1f54f0863233492342b7b0d40a4f609275fec2d06d6d348d66",
+          "actual": "8afe994031c2df1f54f0863233492342b7b0d40a4f609275fec2d06d6d348d66",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "8afe994031c2df1f54f0863233492342b7b0d40a4f609275fec2d06d6d348d66",
+          "actual": "8afe994031c2df1f54f0863233492342b7b0d40a4f609275fec2d06d6d348d66",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "build/toolchain/x02-lots.json",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+          "actual": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+          "actual": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "doc/Makefile",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "4260f743ee63697217a042ebb9faf1b0eceedb9e952bedcb398d1a19b39e8d75",
+          "actual": "4260f743ee63697217a042ebb9faf1b0eceedb9e952bedcb398d1a19b39e8d75",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "4260f743ee63697217a042ebb9faf1b0eceedb9e952bedcb398d1a19b39e8d75",
+          "actual": "4260f743ee63697217a042ebb9faf1b0eceedb9e952bedcb398d1a19b39e8d75",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "doc/conf.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "7eed46d98580dd1d84ba52c208381c6ee5c9ee49359b0188d3e2278e208f66aa",
+          "actual": "7eed46d98580dd1d84ba52c208381c6ee5c9ee49359b0188d3e2278e208f66aa",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "4cbc21c97957927e51282af616ef47d6056d4fe0d74bae56c4a070eb7376b461",
+          "actual": "4cbc21c97957927e51282af616ef47d6056d4fe0d74bae56c4a070eb7376b461",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "7eed46d98580dd1d84ba52c208381c6ee5c9ee49359b0188d3e2278e208f66aa",
+          "actual": "7eed46d98580dd1d84ba52c208381c6ee5c9ee49359b0188d3e2278e208f66aa",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "doc/index.rst",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "258ec7db291c657ea083fd58cf6c244112db503d753c907f8d7e84370df4ba1d",
+          "actual": "258ec7db291c657ea083fd58cf6c244112db503d753c907f8d7e84370df4ba1d",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "7d683a849d830cf998be5fc6fbcb3e84469467719401c68ccd58329d0b815f92",
+          "actual": "7d683a849d830cf998be5fc6fbcb3e84469467719401c68ccd58329d0b815f92",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "258ec7db291c657ea083fd58cf6c244112db503d753c907f8d7e84370df4ba1d",
+          "actual": "258ec7db291c657ea083fd58cf6c244112db503d753c907f8d7e84370df4ba1d",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "global.json",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+          "actual": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+          "actual": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+          "actual": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "pyproject.toml",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+          "actual": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+          "actual": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+          "actual": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "research/bootstrap.sh",
+      "checks": {
+        "baseline_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "d4d6fd5b831e59f76956653fa6e7f26b1d31259b3e17dae0b735920a1de5be7c",
+          "actual": "d4d6fd5b831e59f76956653fa6e7f26b1d31259b3e17dae0b735920a1de5be7c",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "research/runs/exec05/outcomes.json",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+          "actual": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+          "actual": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+          "actual": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "research/verify.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "eb4000a9bb9733fcbc95b520e2f05927e0df7b8aac1d714176c2b34c9cafed24",
+          "actual": "eb4000a9bb9733fcbc95b520e2f05927e0df7b8aac1d714176c2b34c9cafed24",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "research/workspace.py",
+      "checks": {
+        "baseline_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb",
+          "actual": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": null,
+          "actual": null,
+          "match": true
+        }
+      }
+    },
+    {
+      "path": "uv.lock",
+      "checks": {
+        "baseline_sha256": {
+          "expected": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+          "actual": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+          "match": true
+        },
+        "execution_parent_sha256": {
+          "expected": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+          "actual": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+          "match": true
+        },
+        "coord_sha256": {
+          "expected": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+          "actual": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+          "match": true
+        }
+      }
+    }
+  ],
+  "prior_task": "XPR-TSK-ASIS-Q01-06",
+  "prior_manifest": {
+    "size_bytes": 3875,
+    "sha256": "fa0de5f5351f4396c17d3c35d1280cd56cf349376089013a4e79920eecf1a97a"
+  },
+  "historical_oracles_preserved": true
+}

@@ -1,0 +1,168 @@
+diff --git a/.agents/workspace/connection-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R02-07/manifest_locator_proposal.json b/.agents/workspace/connection-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R02-07/manifest_locator_proposal.json
+new file mode 100644
+index 0000000..58f0d67
+--- /dev/null
++++ b/.agents/workspace/connection-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R02-07/manifest_locator_proposal.json
+@@ -0,0 +1,162 @@
++{
++  "task": "XPR-TSK-ASIS-R02-07",
++  "status": "LAB_LOCATOR_CATALOG_NOT_ADMITTED",
++  "reference": "e6cbee586ce62ea975696a439ab9584b175639fd",
++  "reference_tree": "090b13f044b0f6f5b9e28ebaecea46f9e8ab731a",
++  "records": [
++    {
++      "source": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
++      "current": {
++        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
++        "path": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
++        "mode": "100644",
++        "blob": "2c98395b173f54e6383ac1b098bfcfa7c8f40676",
++        "size_bytes": 2029,
++        "sha256": "4c2228ae480053dba3d35ce3b0ac57e54c30a4f4c104da77fb3c65a00389a682"
++      },
++      "historical": {
++        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
++        "path": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
++        "mode": "100644",
++        "blob": "2c98395b173f54e6383ac1b098bfcfa7c8f40676",
++        "size_bytes": 2029,
++        "sha256": "4c2228ae480053dba3d35ce3b0ac57e54c30a4f4c104da77fb3c65a00389a682"
++      },
++      "future_path": ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/bridge-runtime-blocked.log",
++      "future_path_status": "PENDING_ADJUDICATION",
++      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
++    },
++    {
++      "source": "research/runs/worker01/inc-0001/pending_sid.json",
++      "current": {
++        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
++        "path": "research/runs/worker01/inc-0001/pending_sid.json",
++        "mode": "100644",
++        "blob": "953fea3fd3b5273720b759383de0d6a154f9b646",
++        "size_bytes": 1364,
++        "sha256": "3d55d7ae7e8733f4e7ca34bcbc8906e77bafe345173cb10af2512a56fb85a72a"
++      },
++      "historical": {
++        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
++        "path": "research/runs/worker01/inc-0001/pending_sid.json",
++        "mode": "100644",
++        "blob": "953fea3fd3b5273720b759383de0d6a154f9b646",
++        "size_bytes": 1364,
++        "sha256": "3d55d7ae7e8733f4e7ca34bcbc8906e77bafe345173cb10af2512a56fb85a72a"
++      },
++      "future_path": ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/pending_sid.json",
++      "future_path_status": "PENDING_ADJUDICATION",
++      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
++    },
++    {
++      "source": "research/worker01/bridge_runtime.py",
++      "current": {
++        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
++        "path": "research/worker01/bridge_runtime.py",
++        "mode": "100644",
++        "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
++        "size_bytes": 1700,
++        "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a"
++      },
++      "historical": {
++        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
++        "path": "research/worker01/bridge_runtime.py",
++        "mode": "100644",
++        "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
++        "size_bytes": 1700,
++        "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a"
++      },
++      "future_path": null,
++      "future_path_status": "NOT_AUTHORIZED",
++      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
++    },
++    {
++      "source": "research/worker01/test_contracts.py",
++      "current": {
++        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
++        "path": "research/worker01/test_contracts.py",
++        "mode": "100644",
++        "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
++        "size_bytes": 3795,
++        "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c"
++      },
++      "historical": {
++        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
++        "path": "research/worker01/test_contracts.py",
++        "mode": "100644",
++        "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
++        "size_bytes": 3795,
++        "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c"
++      },
++      "future_path": null,
++      "future_path_status": "NOT_AUTHORIZED",
++      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
++    }
++  ],
++  "direct_map": {
++    "research/runs/worker01/inc-0001/bridge-runtime-blocked.log": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
++    "research/runs/worker01/inc-0001/pending_sid.json": "research/runs/worker01/inc-0001/pending_sid.json",
++    "research/worker01/bridge_runtime.py": "research/worker01/bridge_runtime.py",
++    "research/worker01/test_contracts.py": "research/worker01/test_contracts.py"
++  },
++  "inverse_map": {
++    "research/runs/worker01/inc-0001/bridge-runtime-blocked.log": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
++    "research/runs/worker01/inc-0001/pending_sid.json": "research/runs/worker01/inc-0001/pending_sid.json",
++    "research/worker01/bridge_runtime.py": "research/worker01/bridge_runtime.py",
++    "research/worker01/test_contracts.py": "research/worker01/test_contracts.py"
++  },
++  "candidate_forward_map": {
++    "research/runs/worker01/inc-0001/bridge-runtime-blocked.log": ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/bridge-runtime-blocked.log",
++    "research/runs/worker01/inc-0001/pending_sid.json": ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/pending_sid.json"
++  },
++  "candidate_inverse_map": {
++    ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/bridge-runtime-blocked.log": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
++    ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/pending_sid.json": "research/runs/worker01/inc-0001/pending_sid.json"
++  },
++  "dependency_edges": [
++    {
++      "consumer": {
++        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
++        "path": ".agents/workspace/connection-lifecycle/runs/roku-session-contracts-inc-0003/prepare_runtime.py",
++        "mode": "100644",
++        "blob": "f4dc5fd2895abf43de3ddc4a46002dc349d022ae",
++        "size_bytes": 5568,
++        "sha256": "6ee589de5dfd3fe9833d3af09ec23608459c377f8e9c2e6ba2597d2aba803974"
++      },
++      "historical_path": "research/worker01/inc-0003/prepare_runtime.py",
++      "computed_path": ".agents/workspace/research/worker01/bridge_runtime.py",
++      "computed_exists": false,
++      "target": {
++        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
++        "path": "research/worker01/bridge_runtime.py",
++        "mode": "100644",
++        "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
++        "size_bytes": 1700,
++        "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a"
++      },
++      "status": "CURRENT_RELATIVE_LOCATOR_BROKEN_PROPOSAL_ONLY"
++    },
++    {
++      "consumer": {
++        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
++        "path": "research/worker01/bridge_runtime.py",
++        "mode": "100644",
++        "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
++        "size_bytes": 1700,
++        "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a"
++      },
++      "import": "test_contracts",
++      "target": {
++        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
++        "path": "research/worker01/test_contracts.py",
++        "mode": "100644",
++        "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
++        "size_bytes": 3795,
++        "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c"
++      },
++      "status": "COLOCATED_SOURCE_MODULE_NOT_IMPORTED"
++    }
++  ],
++  "shared_manifest_modified": false,
++  "retirement_authorized": false
++}

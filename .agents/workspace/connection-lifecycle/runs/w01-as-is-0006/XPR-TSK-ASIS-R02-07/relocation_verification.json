@@ -1,0 +1,61 @@
+{
+  "task": "XPR-TSK-ASIS-R02-07",
+  "reference_tree": "090b13f044b0f6f5b9e28ebaecea46f9e8ab731a",
+  "laboratory_tree": "d8d50a0f6c4d98c9b3dc2ef5fd29cf5815d84f7c",
+  "new_catalog_path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R02-07/manifest_locator_proposal.json",
+  "preimage": "ABSENT",
+  "postimage": {
+    "mode": "100644",
+    "blob": "58f0d67ebae7bc802cc40f5f66f5f5e9288996c3",
+    "sha256": "81f98b0c1f810893bd718eba0c391a905dc138a8e6255923b9c5ae71bc82d54a"
+  },
+  "patch_sha256": "9728b7a5e1a66d6c391513e94b5b0b9683c2bb749f896b2354b0e235b7983d97",
+  "independent_apply": "PASS",
+  "reverse_apply": "PASS",
+  "all_original_paths_identical": true,
+  "resolved_targets": 4,
+  "negative_checks": [
+    {
+      "case": "wrong_blob",
+      "expected": false,
+      "observed": false,
+      "locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+        "mode": "100644",
+        "blob": "0000000000000000000000000000000000000000",
+        "size_bytes": 2029,
+        "sha256": "4c2228ae480053dba3d35ce3b0ac57e54c30a4f4c104da77fb3c65a00389a682"
+      }
+    },
+    {
+      "case": "missing_path",
+      "expected": false,
+      "observed": false,
+      "locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "missing/bridge-runtime-blocked.log",
+        "mode": "100644",
+        "blob": "2c98395b173f54e6383ac1b098bfcfa7c8f40676",
+        "size_bytes": 2029,
+        "sha256": "4c2228ae480053dba3d35ce3b0ac57e54c30a4f4c104da77fb3c65a00389a682"
+      }
+    },
+    {
+      "case": "basename_only",
+      "expected": false,
+      "observed": false,
+      "locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "bridge-runtime-blocked.log",
+        "mode": "100644",
+        "blob": "2c98395b173f54e6383ac1b098bfcfa7c8f40676",
+        "size_bytes": 2029,
+        "sha256": "4c2228ae480053dba3d35ce3b0ac57e54c30a4f4c104da77fb3c65a00389a682"
+      }
+    }
+  ],
+  "consumer_code_changed": false,
+  "consumer_executed": false,
+  "limit": "Catálogo de localizadores, no reparación ejecutable ni traslado."
+}

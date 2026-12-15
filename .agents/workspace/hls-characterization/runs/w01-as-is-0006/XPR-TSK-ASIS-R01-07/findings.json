@@ -1,0 +1,72 @@
+{
+  "task": "XPR-TSK-ASIS-R01-07",
+  "state": "awaiting_review",
+  "findings": [
+    {
+      "path": "research/runs/worker01/inc-0001/fixture-probe.json",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "El campo fixture de ts_lifecycle.json y el log de verification-results.json resuelven a este objeto; conservar el contexto relativo y proponer enlace explícito."
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/hls_restart.json",
+      "disposition": "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+      "reason": "Registro de observación HLS histórico. El destino candidato está ausente; resolver el objeto actual sin repetir el renombre."
+    },
+    {
+      "path": "research/worker01/fixture_probe.py",
+      "disposition": "RESERVED_EXECUTABLE_ADAPTATION",
+      "reason": "Genera un medio temporal y emite JSON por stdout; el registro verification-results identifica comando y log, no una ruta de salida interna fija. Prohibida la ejecución y adaptación sin autorización."
+    },
+    {
+      "path": "research/worker01/inc-0007/media-results.json",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "Registro R01/R03/R05; su playlist coincide con ambos originales y los hashes declarados vinculan el expediente. No separar ni reescribir."
+    },
+    {
+      "path": "research/worker01/inc-0007/media_characterize.py",
+      "disposition": "RESERVED_EXECUTABLE_ADAPTATION",
+      "reason": "CLI originals/work y manifiesto relativo; inspect_audio_transition usa carga dinámica con ruta derivada. Adaptación sucesora reservada."
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/originals.json",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "Catorce entradas relativas: dos playlists verificadas y doce medios comprobados solo por modo/blob Git y hash declarado. No mover el conjunto ni cargar medios."
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run1/index.m3u8",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "La playlist tiene dos referencias de segmento relativas a su propio directorio; run1 y run2 son identidades de ubicación distintas aunque los bytes coinciden."
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run2/index.m3u8",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "La playlist tiene dos referencias de segmento relativas a su propio directorio; run1 y run2 son identidades de ubicación distintas aunque los bytes coinciden."
+    }
+  ],
+  "reserved_decisions": [
+    {
+      "operation": "Autorizar adaptación sucesora del consumidor multimedia, sin editar originales",
+      "inputs": [
+        ".agents/workspace/audio-equivalence/runs/audio-observation-inc-0012/inspect_audio_transition.py",
+        "research/worker01/inc-0007/media_characterize.py",
+        "research/worker01/inc-0007/originals/originals.json"
+      ],
+      "risks": "Carga dinámica, rutas relativas, medios y procesos externos.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Versión sucesora autorizada, resolución de localizadores por revisión y hash; prueba aislada sin medios antes de habilitar ejecución.",
+      "status": "RESERVED_NOT_EXECUTED"
+    },
+    {
+      "operation": "Adjudicar agrupación indivisible del fixture y su expediente",
+      "inputs": [
+        "research/runs/worker01/inc-0001/fixture-probe.json",
+        "research/runs/worker01/inc-0001/verification-results.json",
+        "research/runs/worker01/inc-0001/ts_lifecycle.json"
+      ],
+      "risks": "Pérdida de procedencia al separar registros relativos.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Mapa de relaciones validado y autorización de cambios de consumidores/manifiestos.",
+      "status": "RESERVED_NOT_EXECUTED"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+--- a/.agents/workspace/build-engineering/runs/w03-as-is-0005/XPR-TSK-ASIS-Q01-06/successors/provisioning_at_explicit_root.py
++++ b/.agents/workspace/build-engineering/runs/w03-as-is-0005/XPR-TSK-ASIS-Q01-06/successors/provisioning_at_explicit_root.py
+@@ -1,4 +1,5 @@
+ """Recepción y aprovisionamiento por lote, sin recuperación implícita."""
++
+ import argparse
+ import hashlib
+ from hashlib import sha256
+@@ -13,6 +14,7 @@
+ import urllib.request
+ import zipfile
+ 
++
+ def explicit_repository_root(value):
+     """Exige una raíz explícita con marcadores del repositorio."""
+     if not value:
+@@ -33,6 +35,7 @@
+             or str(name) != relative or '\\' in relative):
+         raise ValueError('relative_location_invalid')
+     return name
++
+ 
+ def verified_bytes(root, relative, expected):
+     """Lee una ruta exacta, sin fallback, y verifica los bytes leídos."""
+@@ -63,11 +66,13 @@
+ 
+ 
+ def digest(path, algorithm='sha256'):
++    """Calcula la huella del archivo con el algoritmo solicitado."""
+     with path.open('rb') as stream:
+         return hashlib.file_digest(stream, algorithm).hexdigest()
+ 
+ 
+ def safe_path(root, name):
++    """Comprueba que la ruta del lote no escape ni use enlaces."""
+     relative = PurePosixPath(name)
+     if (relative.is_absolute() or '..' in relative.parts or not relative.parts
+             or str(relative) != name or '\\' in name):
+@@ -81,6 +86,7 @@
+ 
+ 
+ def select(rows, groups, group):
++    """Valida la cobertura del inventario y selecciona el lote."""
+     required = {r['file']: r for r in rows if r['required']}
+     if len(required) != sum(r['required'] for r in rows):
+         raise ValueError('Inventario duplicado')
+@@ -132,6 +138,7 @@
+ 
+ 
+ def receive(rows, root):
++    """Comprueba los archivos recibidos y devuelve sus identidades."""
+     result = []
+     for row in rows:
+         path = safe_path(root, row['file'])
+@@ -148,6 +155,7 @@
+ 
+ 
+ def approve(receipt, records):
++    """Exige adjudicación de custodia y licencia por archivo."""
+     for row in receipt:
+         record = records.get(row['file'], {})
+         if (record.get('sha256') != row['sha256']
+@@ -158,10 +166,12 @@
+ 
+ 
+ def run(command, **kwargs):
++    """Ejecuta un comando y exige su terminación satisfactoria."""
+     return subprocess.run([str(c) for c in command], check=True, **kwargs)
+ 
+ 
+ def install_node(tool, locks, dest, payload, rows):
++    """Instala un lote Node aislado a partir de los locks y originales."""
+     folder = dest / ('.xpr' if tool == 'brs' else '.roku-tools')
+     folder.mkdir(parents=True)
+     for name in ('package.json', 'package-lock.json'):
+@@ -182,6 +192,7 @@
+ 
+ 
+ def check_tags(python, payload, rows):
++    """Comprueba las etiquetas de ruedas contra el anfitrión autorizado."""
+     # Importar packaging desde su rueda universal previamente verificada.
+     wheel = next(safe_path(payload, r['file']) for r in rows
+                  if r.get('package') == 'packaging')
+@@ -208,6 +219,7 @@
+ 
+ 
+ def install_python(python, dest, payload, rows):
++    """Prepara el entorno Python aislado y verifica los locks."""
+     check_tags(python, payload, rows)
+     dest.mkdir()
+     for name in ('pyproject.toml', 'uv.lock', '.python-version'):
+@@ -240,6 +252,7 @@
+ 
+ 
+ def install_dotnet(dest, payload):
++    """Extrae el SDK en un destino nuevo y verifica las referencias."""
+     dest.mkdir()
+     sdk = dest/'dotnet'
+     sdk.mkdir()
+@@ -266,12 +279,14 @@
+ 
+ 
+ def verify_locks(root, identities):
++    """Comprueba las identidades fijadas de los archivos de autoridad."""
+     for name, expected in identities.items():
+         if digest(safe_path(root, name)) != expected:
+             raise ValueError(f'Autoridad modificada: {name}')
+ 
+ 
+ def host_gate(group, approval):
++    """Exige las condiciones adjudicadas del anfitrión para el lote."""
+     host = approval.get('host', {})
+     if sys.platform != 'linux' or os.uname().machine != 'x86_64':
+         raise ValueError('Se requiere Linux x86-64')
+@@ -292,6 +307,7 @@
+ 
+ 
+ def acquire(rows, dest):
++    """Recupera originales HTTPS solo bajo autorización de adquisición."""
+     # Ejecutar solamente en un ambiente de adquisición autorizado.
+     for row in rows:
+         path = safe_path(dest, row['file'])
+@@ -322,6 +338,7 @@
+ 
+ 
+ def main():
++    """Interpreta la acción solicitada y aplica las guardas de custodia."""
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('action', choices=['receive', 'acquire', 'install'])
+     parser.add_argument('group')
+--- a/.agents/workspace/build-engineering/runs/w03-as-is-0005/XPR-TSK-ASIS-Q01-06/successors/test_offline_inventory_at_explicit_root.py
++++ b/.agents/workspace/build-engineering/runs/w03-as-is-0005/XPR-TSK-ASIS-Q01-06/successors/test_offline_inventory_at_explicit_root.py
+@@ -7,6 +7,7 @@
+ from pathlib import Path, PurePosixPath
+ import tempfile
+ import unittest
++
+ 
+ def explicit_repository_root(value):
+     """Exige una raíz explícita con marcadores del repositorio."""
+@@ -28,6 +29,7 @@
+             or str(name) != relative or '\\' in relative):
+         raise ValueError('relative_location_invalid')
+     return name
++
+ 
+ def verified_bytes(root, relative, expected):
+     """Lee una ruta exacta, sin fallback, y verifica los bytes leídos."""
+@@ -68,7 +70,9 @@
+ 
+ 
+ class ReceiptTests(unittest.TestCase):
++    """Conserva los contratos de recepción del inventario histórico."""
+     def setUp(self):
++        """Prepara un directorio temporal y una entrada de recepción."""
+         self.tmp = tempfile.TemporaryDirectory()
+         self.addCleanup(self.tmp.cleanup)
+         self.root = Path(self.tmp.name)
+@@ -80,34 +84,42 @@
+         (self.root / 'npm').mkdir()
+ 
+     def receipt(self):
++        """Devuelve el estado de recepción de la entrada de prueba."""
+         return verify(self.rows, self.root)[0]['state']
+ 
+     def test_missing(self):
++        """Comprueba la detección de un archivo ausente."""
+         self.assertEqual(self.receipt(), 'missing')
+ 
+     def test_matching(self):
++        """Comprueba la aceptación de bytes con identidad correcta."""
+         (self.root / 'npm/fixture.tgz').write_bytes(self.payload)
+         self.assertEqual(self.receipt(), 'verified_bytes_only')
+ 
+     def test_wrong_hash_same_size(self):
++        """Rechaza contenido distinto con el mismo tamaño."""
+         (self.root / 'npm/fixture.tgz').write_bytes(b'x' * len(self.payload))
+         self.assertEqual(self.receipt(), 'mismatch')
+ 
+     def test_wrong_size(self):
++        """Rechaza contenido con tamaño distinto."""
+         (self.root / 'npm/fixture.tgz').write_bytes(b'x')
+         self.assertEqual(self.receipt(), 'mismatch')
+ 
+     def test_symlink(self):
++        """Rechaza un enlace en el archivo de recepción."""
+         target = self.root / 'other'
+         target.write_bytes(self.payload)
+         (self.root / 'npm/fixture.tgz').symlink_to(target)
+         self.assertEqual(self.receipt(), 'unsafe_path')
+ 
+     def test_optional_not_required(self):
++        """Omite una entrada que no es obligatoria."""
+         self.rows[0]['required'] = False
+         self.assertEqual(verify(self.rows, self.root), [])
+ 
+     def test_parent_symlink(self):
++        """Rechaza un enlace en un directorio padre."""
+         (self.root / 'npm').rmdir()
+         (self.root / 'other').mkdir()
+         (self.root / 'other/fixture.tgz').write_bytes(self.payload)
+@@ -115,6 +127,7 @@
+         self.assertEqual(self.receipt(), 'unsafe_path')
+ 
+     def test_inventory_lock_coverage(self):
++        """Conserva los recuentos y el inventario fijado."""
+         root = explicit_repository_root(
+             os.environ.get('XPR_REPOSITORY_ROOT'))
+         rows = inventory(root)

@@ -1,0 +1,2438 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-07",
+  "count": 64,
+  "records": [
+    {
+      "source": "research/runs/worker-03/inc-0001/baseline-verification.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        967,
+        968
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 967,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/baseline-verification.json\","
+        },
+        {
+          "line": 968,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/baseline-verification.json",
+        "sha256": "f116eb4fcda2fb739afa4b98cfd61ce052686ff69deccea6bacc377dc08aa08e"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json",
+        "expected_sha256": "f116eb4fcda2fb739afa4b98cfd61ce052686ff69deccea6bacc377dc08aa08e",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/baseline-verification.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        21
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 21,
+          "text": "      \"path\": \"research/runs/worker-03/inc-0001/baseline-verification.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/baseline-verification.json",
+        "sha256": "f116eb4fcda2fb739afa4b98cfd61ce052686ff69deccea6bacc377dc08aa08e"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json",
+        "expected_sha256": "f116eb4fcda2fb739afa4b98cfd61ce052686ff69deccea6bacc377dc08aa08e",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/baseline-verification.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5165,
+        5166
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 5165,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/baseline-verification.json\","
+        },
+        {
+          "line": 5166,
+          "text": "      \"target\": \"research/runs/worker-03/inc-0001/baseline-verification.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/baseline-verification.json",
+        "sha256": "f116eb4fcda2fb739afa4b98cfd61ce052686ff69deccea6bacc377dc08aa08e"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json",
+        "expected_sha256": "f116eb4fcda2fb739afa4b98cfd61ce052686ff69deccea6bacc377dc08aa08e",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/baseline-verification.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        6,
+        7
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 6,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/baseline-verification.json\","
+        },
+        {
+          "line": 7,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/baseline-verification.json",
+        "sha256": "f116eb4fcda2fb739afa4b98cfd61ce052686ff69deccea6bacc377dc08aa08e"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json",
+        "expected_sha256": "f116eb4fcda2fb739afa4b98cfd61ce052686ff69deccea6bacc377dc08aa08e",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/baseline-verification.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        6,
+        7
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "observed_lines": [
+        {
+          "line": 6,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/baseline-verification.json\","
+        },
+        {
+          "line": 7,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/baseline-verification.json",
+        "sha256": "f116eb4fcda2fb739afa4b98cfd61ce052686ff69deccea6bacc377dc08aa08e"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json",
+        "expected_sha256": "f116eb4fcda2fb739afa4b98cfd61ce052686ff69deccea6bacc377dc08aa08e",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        990,
+        991
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 990,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/check_historical_zip.py\","
+        },
+        {
+          "line": 991,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+        "sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py",
+        "expected_sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        38
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 38,
+          "text": "      \"path\": \"research/runs/worker-03/inc-0001/check_historical_zip.py\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+        "sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py",
+        "expected_sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5172,
+        5173
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 5172,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/check_historical_zip.py\","
+        },
+        {
+          "line": 5173,
+          "text": "      \"target\": \"research/runs/worker-03/inc-0001/check_historical_zip.py\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+        "sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py",
+        "expected_sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        29,
+        30
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 29,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/check_historical_zip.py\","
+        },
+        {
+          "line": 30,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+        "sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py",
+        "expected_sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        29,
+        30
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "observed_lines": [
+        {
+          "line": 29,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/check_historical_zip.py\","
+        },
+        {
+          "line": 30,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+        "sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py",
+        "expected_sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        1013,
+        1014
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1013,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-diagnostic.err\","
+        },
+        {
+          "line": 1014,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/receipt.json",
+      "scope": "common",
+      "sha256": "4ea1bfef038d6412428176788b61ec180fc3f8c0a766de0317e9799d4750472a",
+      "lines": [
+        1157,
+        1189
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1157,
+          "text": "        \"R100\\tresearch/runs/worker-03/inc-0001/historical-diagnostic.err\\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err\","
+        },
+        {
+          "line": 1189,
+          "text": "          \"path\": \"research/runs/worker-03/inc-0001/historical-diagnostic.err\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        106,
+        121,
+        9907,
+        9939
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 106,
+          "text": "      \"path\": \"research/runs/worker-03/inc-0001/historical-diagnostic.err\","
+        },
+        {
+          "line": 121,
+          "text": "      \"pilot_target\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err\""
+        },
+        {
+          "line": 9907,
+          "text": "      \"R100\\tresearch/runs/worker-03/inc-0001/historical-diagnostic.err\\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err\","
+        },
+        {
+          "line": 9939,
+          "text": "        \"path\": \"research/runs/worker-03/inc-0001/historical-diagnostic.err\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5200,
+        5201
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 5200,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-diagnostic.err\","
+        },
+        {
+          "line": 5201,
+          "text": "      \"target\": \"research/runs/worker-03/inc-0001/historical-diagnostic.err\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        52,
+        53
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 52,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-diagnostic.err\","
+        },
+        {
+          "line": 53,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        52,
+        53
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "observed_lines": [
+        {
+          "line": 52,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-diagnostic.err\","
+        },
+        {
+          "line": 53,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        1036,
+        1037
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1036,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-diagnostic.json\","
+        },
+        {
+          "line": 1037,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+        "sha256": "733ce1d17bbcb88a164e80255cefa591fb8e574681703a10a35e34f3760ff3c0"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+        "expected_sha256": "733ce1d17bbcb88a164e80255cefa591fb8e574681703a10a35e34f3760ff3c0",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/receipt.json",
+      "scope": "common",
+      "sha256": "4ea1bfef038d6412428176788b61ec180fc3f8c0a766de0317e9799d4750472a",
+      "lines": [
+        1158,
+        1197
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1158,
+          "text": "        \"R100\\tresearch/runs/worker-03/inc-0001/historical-diagnostic.json\\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json\","
+        },
+        {
+          "line": 1197,
+          "text": "          \"path\": \"research/runs/worker-03/inc-0001/historical-diagnostic.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+        "sha256": "733ce1d17bbcb88a164e80255cefa591fb8e574681703a10a35e34f3760ff3c0"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+        "expected_sha256": "733ce1d17bbcb88a164e80255cefa591fb8e574681703a10a35e34f3760ff3c0",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        124,
+        139,
+        9908,
+        9947
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 124,
+          "text": "      \"path\": \"research/runs/worker-03/inc-0001/historical-diagnostic.json\","
+        },
+        {
+          "line": 139,
+          "text": "      \"pilot_target\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json\""
+        },
+        {
+          "line": 9908,
+          "text": "      \"R100\\tresearch/runs/worker-03/inc-0001/historical-diagnostic.json\\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json\","
+        },
+        {
+          "line": 9947,
+          "text": "        \"path\": \"research/runs/worker-03/inc-0001/historical-diagnostic.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+        "sha256": "733ce1d17bbcb88a164e80255cefa591fb8e574681703a10a35e34f3760ff3c0"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+        "expected_sha256": "733ce1d17bbcb88a164e80255cefa591fb8e574681703a10a35e34f3760ff3c0",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5207,
+        5208
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 5207,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-diagnostic.json\","
+        },
+        {
+          "line": 5208,
+          "text": "      \"target\": \"research/runs/worker-03/inc-0001/historical-diagnostic.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+        "sha256": "733ce1d17bbcb88a164e80255cefa591fb8e574681703a10a35e34f3760ff3c0"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+        "expected_sha256": "733ce1d17bbcb88a164e80255cefa591fb8e574681703a10a35e34f3760ff3c0",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        75,
+        76
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 75,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-diagnostic.json\","
+        },
+        {
+          "line": 76,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+        "sha256": "733ce1d17bbcb88a164e80255cefa591fb8e574681703a10a35e34f3760ff3c0"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+        "expected_sha256": "733ce1d17bbcb88a164e80255cefa591fb8e574681703a10a35e34f3760ff3c0",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        75,
+        76
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "observed_lines": [
+        {
+          "line": 75,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-diagnostic.json\","
+        },
+        {
+          "line": 76,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+        "sha256": "733ce1d17bbcb88a164e80255cefa591fb8e574681703a10a35e34f3760ff3c0"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+        "expected_sha256": "733ce1d17bbcb88a164e80255cefa591fb8e574681703a10a35e34f3760ff3c0",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-optimized.err",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        1059,
+        1060
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1059,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-optimized.err\","
+        },
+        {
+          "line": 1060,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-optimized.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-optimized.err",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/receipt.json",
+      "scope": "common",
+      "sha256": "4ea1bfef038d6412428176788b61ec180fc3f8c0a766de0317e9799d4750472a",
+      "lines": [
+        1159,
+        1205
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1159,
+          "text": "        \"R100\\tresearch/runs/worker-03/inc-0001/historical-optimized.err\\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err\","
+        },
+        {
+          "line": 1205,
+          "text": "          \"path\": \"research/runs/worker-03/inc-0001/historical-optimized.err\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-optimized.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-optimized.err",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        142,
+        157,
+        9909,
+        9955
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 142,
+          "text": "      \"path\": \"research/runs/worker-03/inc-0001/historical-optimized.err\","
+        },
+        {
+          "line": 157,
+          "text": "      \"pilot_target\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err\""
+        },
+        {
+          "line": 9909,
+          "text": "      \"R100\\tresearch/runs/worker-03/inc-0001/historical-optimized.err\\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err\","
+        },
+        {
+          "line": 9955,
+          "text": "        \"path\": \"research/runs/worker-03/inc-0001/historical-optimized.err\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-optimized.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-optimized.err",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5214,
+        5215
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 5214,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-optimized.err\","
+        },
+        {
+          "line": 5215,
+          "text": "      \"target\": \"research/runs/worker-03/inc-0001/historical-optimized.err\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-optimized.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-optimized.err",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        98,
+        99
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 98,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-optimized.err\","
+        },
+        {
+          "line": 99,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-optimized.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-optimized.err",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        98,
+        99
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "observed_lines": [
+        {
+          "line": 98,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-optimized.err\","
+        },
+        {
+          "line": 99,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/historical-optimized.err",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-optimized.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        1082,
+        1083
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1082,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-optimized.json\","
+        },
+        {
+          "line": 1083,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-optimized.json",
+        "sha256": "da2dba947e344a6c7817a284d971aaa715627dbafeed9e0838ccc2280fd9c02f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json",
+        "expected_sha256": "da2dba947e344a6c7817a284d971aaa715627dbafeed9e0838ccc2280fd9c02f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-optimized.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/receipt.json",
+      "scope": "common",
+      "sha256": "4ea1bfef038d6412428176788b61ec180fc3f8c0a766de0317e9799d4750472a",
+      "lines": [
+        1160,
+        1213
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1160,
+          "text": "        \"R100\\tresearch/runs/worker-03/inc-0001/historical-optimized.json\\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json\""
+        },
+        {
+          "line": 1213,
+          "text": "          \"path\": \"research/runs/worker-03/inc-0001/historical-optimized.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-optimized.json",
+        "sha256": "da2dba947e344a6c7817a284d971aaa715627dbafeed9e0838ccc2280fd9c02f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json",
+        "expected_sha256": "da2dba947e344a6c7817a284d971aaa715627dbafeed9e0838ccc2280fd9c02f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-optimized.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        160,
+        175,
+        9910,
+        9963
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 160,
+          "text": "      \"path\": \"research/runs/worker-03/inc-0001/historical-optimized.json\","
+        },
+        {
+          "line": 175,
+          "text": "      \"pilot_target\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json\""
+        },
+        {
+          "line": 9910,
+          "text": "      \"R100\\tresearch/runs/worker-03/inc-0001/historical-optimized.json\\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json\""
+        },
+        {
+          "line": 9963,
+          "text": "        \"path\": \"research/runs/worker-03/inc-0001/historical-optimized.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-optimized.json",
+        "sha256": "da2dba947e344a6c7817a284d971aaa715627dbafeed9e0838ccc2280fd9c02f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json",
+        "expected_sha256": "da2dba947e344a6c7817a284d971aaa715627dbafeed9e0838ccc2280fd9c02f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-optimized.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5221,
+        5222
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 5221,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-optimized.json\","
+        },
+        {
+          "line": 5222,
+          "text": "      \"target\": \"research/runs/worker-03/inc-0001/historical-optimized.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-optimized.json",
+        "sha256": "da2dba947e344a6c7817a284d971aaa715627dbafeed9e0838ccc2280fd9c02f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json",
+        "expected_sha256": "da2dba947e344a6c7817a284d971aaa715627dbafeed9e0838ccc2280fd9c02f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-optimized.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        121,
+        122
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 121,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-optimized.json\","
+        },
+        {
+          "line": 122,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/historical-optimized.json",
+        "sha256": "da2dba947e344a6c7817a284d971aaa715627dbafeed9e0838ccc2280fd9c02f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json",
+        "expected_sha256": "da2dba947e344a6c7817a284d971aaa715627dbafeed9e0838ccc2280fd9c02f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/historical-optimized.json",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        121,
+        122
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "observed_lines": [
+        {
+          "line": 121,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/historical-optimized.json\","
+        },
+        {
+          "line": 122,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/historical-optimized.json",
+        "sha256": "da2dba947e344a6c7817a284d971aaa715627dbafeed9e0838ccc2280fd9c02f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json",
+        "expected_sha256": "da2dba947e344a6c7817a284d971aaa715627dbafeed9e0838ccc2280fd9c02f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-build.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        1105,
+        1106
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1105,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-build.log\","
+        },
+        {
+          "line": 1106,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-build.log",
+        "sha256": "761a54cbc6eb762f97b96d2004d2a701ea2eb7e09866f1684dcfc224538d1a05"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log",
+        "expected_sha256": "761a54cbc6eb762f97b96d2004d2a701ea2eb7e09866f1684dcfc224538d1a05",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-build.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        246
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 246,
+          "text": "      \"path\": \"research/runs/worker-03/inc-0001/recover-build.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-build.log",
+        "sha256": "761a54cbc6eb762f97b96d2004d2a701ea2eb7e09866f1684dcfc224538d1a05"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log",
+        "expected_sha256": "761a54cbc6eb762f97b96d2004d2a701ea2eb7e09866f1684dcfc224538d1a05",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-build.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5256,
+        5257
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 5256,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-build.log\","
+        },
+        {
+          "line": 5257,
+          "text": "      \"target\": \"research/runs/worker-03/inc-0001/recover-build.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-build.log",
+        "sha256": "761a54cbc6eb762f97b96d2004d2a701ea2eb7e09866f1684dcfc224538d1a05"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log",
+        "expected_sha256": "761a54cbc6eb762f97b96d2004d2a701ea2eb7e09866f1684dcfc224538d1a05",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-build.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        144,
+        145
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 144,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-build.log\","
+        },
+        {
+          "line": 145,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-build.log",
+        "sha256": "761a54cbc6eb762f97b96d2004d2a701ea2eb7e09866f1684dcfc224538d1a05"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log",
+        "expected_sha256": "761a54cbc6eb762f97b96d2004d2a701ea2eb7e09866f1684dcfc224538d1a05",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-build.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        144,
+        145
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "observed_lines": [
+        {
+          "line": 144,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-build.log\","
+        },
+        {
+          "line": 145,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/recover-build.log",
+        "sha256": "761a54cbc6eb762f97b96d2004d2a701ea2eb7e09866f1684dcfc224538d1a05"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log",
+        "expected_sha256": "761a54cbc6eb762f97b96d2004d2a701ea2eb7e09866f1684dcfc224538d1a05",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-diagnostic.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        1128,
+        1129
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1128,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-diagnostic.log\","
+        },
+        {
+          "line": 1129,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-diagnostic.log",
+        "sha256": "868a12e80689e5cf79c8920dfd977d3a1a1f8c341ef444aa6c867bc86836825f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log",
+        "expected_sha256": "868a12e80689e5cf79c8920dfd977d3a1a1f8c341ef444aa6c867bc86836825f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-diagnostic.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        263
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 263,
+          "text": "      \"path\": \"research/runs/worker-03/inc-0001/recover-diagnostic.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-diagnostic.log",
+        "sha256": "868a12e80689e5cf79c8920dfd977d3a1a1f8c341ef444aa6c867bc86836825f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log",
+        "expected_sha256": "868a12e80689e5cf79c8920dfd977d3a1a1f8c341ef444aa6c867bc86836825f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-diagnostic.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5263,
+        5264
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 5263,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-diagnostic.log\","
+        },
+        {
+          "line": 5264,
+          "text": "      \"target\": \"research/runs/worker-03/inc-0001/recover-diagnostic.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-diagnostic.log",
+        "sha256": "868a12e80689e5cf79c8920dfd977d3a1a1f8c341ef444aa6c867bc86836825f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log",
+        "expected_sha256": "868a12e80689e5cf79c8920dfd977d3a1a1f8c341ef444aa6c867bc86836825f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-diagnostic.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        167,
+        168
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 167,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-diagnostic.log\","
+        },
+        {
+          "line": 168,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-diagnostic.log",
+        "sha256": "868a12e80689e5cf79c8920dfd977d3a1a1f8c341ef444aa6c867bc86836825f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log",
+        "expected_sha256": "868a12e80689e5cf79c8920dfd977d3a1a1f8c341ef444aa6c867bc86836825f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-diagnostic.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        167,
+        168
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "observed_lines": [
+        {
+          "line": 167,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-diagnostic.log\","
+        },
+        {
+          "line": 168,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/recover-diagnostic.log",
+        "sha256": "868a12e80689e5cf79c8920dfd977d3a1a1f8c341ef444aa6c867bc86836825f"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log",
+        "expected_sha256": "868a12e80689e5cf79c8920dfd977d3a1a1f8c341ef444aa6c867bc86836825f",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-optimized.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        1151,
+        1152
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1151,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-optimized.log\","
+        },
+        {
+          "line": 1152,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-optimized.log",
+        "sha256": "076a95e68bdb7c9050cb8ecb4582ab4dd8956e4b90b3badbf2765294a5316103"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log",
+        "expected_sha256": "076a95e68bdb7c9050cb8ecb4582ab4dd8956e4b90b3badbf2765294a5316103",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-optimized.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        280
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 280,
+          "text": "      \"path\": \"research/runs/worker-03/inc-0001/recover-optimized.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-optimized.log",
+        "sha256": "076a95e68bdb7c9050cb8ecb4582ab4dd8956e4b90b3badbf2765294a5316103"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log",
+        "expected_sha256": "076a95e68bdb7c9050cb8ecb4582ab4dd8956e4b90b3badbf2765294a5316103",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-optimized.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5270,
+        5271
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 5270,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-optimized.log\","
+        },
+        {
+          "line": 5271,
+          "text": "      \"target\": \"research/runs/worker-03/inc-0001/recover-optimized.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-optimized.log",
+        "sha256": "076a95e68bdb7c9050cb8ecb4582ab4dd8956e4b90b3badbf2765294a5316103"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log",
+        "expected_sha256": "076a95e68bdb7c9050cb8ecb4582ab4dd8956e4b90b3badbf2765294a5316103",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-optimized.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        190,
+        191
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 190,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-optimized.log\","
+        },
+        {
+          "line": 191,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-optimized.log",
+        "sha256": "076a95e68bdb7c9050cb8ecb4582ab4dd8956e4b90b3badbf2765294a5316103"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log",
+        "expected_sha256": "076a95e68bdb7c9050cb8ecb4582ab4dd8956e4b90b3badbf2765294a5316103",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-optimized.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        190,
+        191
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "observed_lines": [
+        {
+          "line": 190,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-optimized.log\","
+        },
+        {
+          "line": 191,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/recover-optimized.log",
+        "sha256": "076a95e68bdb7c9050cb8ecb4582ab4dd8956e4b90b3badbf2765294a5316103"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log",
+        "expected_sha256": "076a95e68bdb7c9050cb8ecb4582ab4dd8956e4b90b3badbf2765294a5316103",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-red.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        1174,
+        1175
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1174,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-red.log\","
+        },
+        {
+          "line": 1175,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-red.log",
+        "sha256": "d93875cadad6f6904b15e850fbe6ac1b6c2355c47ccc9f3128956063d84da7a0"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log",
+        "expected_sha256": "d93875cadad6f6904b15e850fbe6ac1b6c2355c47ccc9f3128956063d84da7a0",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-red.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        297
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 297,
+          "text": "      \"path\": \"research/runs/worker-03/inc-0001/recover-red.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-red.log",
+        "sha256": "d93875cadad6f6904b15e850fbe6ac1b6c2355c47ccc9f3128956063d84da7a0"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log",
+        "expected_sha256": "d93875cadad6f6904b15e850fbe6ac1b6c2355c47ccc9f3128956063d84da7a0",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-red.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5277,
+        5278
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 5277,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-red.log\","
+        },
+        {
+          "line": 5278,
+          "text": "      \"target\": \"research/runs/worker-03/inc-0001/recover-red.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-red.log",
+        "sha256": "d93875cadad6f6904b15e850fbe6ac1b6c2355c47ccc9f3128956063d84da7a0"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log",
+        "expected_sha256": "d93875cadad6f6904b15e850fbe6ac1b6c2355c47ccc9f3128956063d84da7a0",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-red.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        213,
+        214
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 213,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-red.log\","
+        },
+        {
+          "line": 214,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-red.log",
+        "sha256": "d93875cadad6f6904b15e850fbe6ac1b6c2355c47ccc9f3128956063d84da7a0"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log",
+        "expected_sha256": "d93875cadad6f6904b15e850fbe6ac1b6c2355c47ccc9f3128956063d84da7a0",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-red.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        213,
+        214
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "observed_lines": [
+        {
+          "line": 213,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-red.log\","
+        },
+        {
+          "line": 214,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/recover-red.log",
+        "sha256": "d93875cadad6f6904b15e850fbe6ac1b6c2355c47ccc9f3128956063d84da7a0"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log",
+        "expected_sha256": "d93875cadad6f6904b15e850fbe6ac1b6c2355c47ccc9f3128956063d84da7a0",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-tests.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        1197,
+        1198
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1197,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-tests.log\","
+        },
+        {
+          "line": 1198,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-tests.log",
+        "sha256": "1fa314ca9643d54c4e9542c4b763be3b11d8785f3d5095f99e2742f42f7aeaa6"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log",
+        "expected_sha256": "1fa314ca9643d54c4e9542c4b763be3b11d8785f3d5095f99e2742f42f7aeaa6",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-tests.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        314
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 314,
+          "text": "      \"path\": \"research/runs/worker-03/inc-0001/recover-tests.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-tests.log",
+        "sha256": "1fa314ca9643d54c4e9542c4b763be3b11d8785f3d5095f99e2742f42f7aeaa6"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log",
+        "expected_sha256": "1fa314ca9643d54c4e9542c4b763be3b11d8785f3d5095f99e2742f42f7aeaa6",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-tests.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5284,
+        5285
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 5284,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-tests.log\","
+        },
+        {
+          "line": 5285,
+          "text": "      \"target\": \"research/runs/worker-03/inc-0001/recover-tests.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-tests.log",
+        "sha256": "1fa314ca9643d54c4e9542c4b763be3b11d8785f3d5095f99e2742f42f7aeaa6"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log",
+        "expected_sha256": "1fa314ca9643d54c4e9542c4b763be3b11d8785f3d5095f99e2742f42f7aeaa6",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-tests.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        236,
+        237
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 236,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-tests.log\","
+        },
+        {
+          "line": 237,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/recover-tests.log",
+        "sha256": "1fa314ca9643d54c4e9542c4b763be3b11d8785f3d5095f99e2742f42f7aeaa6"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log",
+        "expected_sha256": "1fa314ca9643d54c4e9542c4b763be3b11d8785f3d5095f99e2742f42f7aeaa6",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/recover-tests.log",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        236,
+        237
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "observed_lines": [
+        {
+          "line": 236,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/recover-tests.log\","
+        },
+        {
+          "line": 237,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/recover-tests.log",
+        "sha256": "1fa314ca9643d54c4e9542c4b763be3b11d8785f3d5095f99e2742f42f7aeaa6"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log",
+        "expected_sha256": "1fa314ca9643d54c4e9542c4b763be3b11d8785f3d5095f99e2742f42f7aeaa6",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/test_recover.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "scope": "common",
+      "sha256": "72c5fd10772773c0fb0bce134f23118f6505b088b3cf38c5b6869852dc6b5652",
+      "lines": [
+        1220,
+        1221
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 1220,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/test_recover.py\","
+        },
+        {
+          "line": 1221,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/test_recover.py",
+        "sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py",
+        "expected_sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/test_recover.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "scope": "common",
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+      "lines": [
+        365
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 365,
+          "text": "      \"path\": \"research/runs/worker-03/inc-0001/test_recover.py\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/test_recover.py",
+        "sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py",
+        "expected_sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/test_recover.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "scope": "common",
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "lines": [
+        5305,
+        5306
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 5305,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/test_recover.py\","
+        },
+        {
+          "line": 5306,
+          "text": "      \"target\": \"research/runs/worker-03/inc-0001/test_recover.py\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/test_recover.py",
+        "sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py",
+        "expected_sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/test_recover.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "common",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        259,
+        260
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "observed_lines": [
+        {
+          "line": 259,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/test_recover.py\","
+        },
+        {
+          "line": 260,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/test_recover.py",
+        "sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py",
+        "expected_sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/test_recover.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py",
+      "manifest": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json",
+      "scope": "private",
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7",
+      "lines": [
+        259,
+        260
+      ],
+      "disposition": "preserve_frozen_locator_and_add_candidate_map",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "observed_lines": [
+        {
+          "line": 259,
+          "text": "      \"source\": \"research/runs/worker-03/inc-0001/test_recover.py\","
+        },
+        {
+          "line": 260,
+          "text": "      \"destination\": \".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py\","
+        }
+      ],
+      "manifest_identity_verified": true,
+      "source_identity_verified": true,
+      "historical_locator": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/test_recover.py",
+        "sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301"
+      },
+      "classification": "frozen_provenance_record",
+      "decision": "preserve_frozen_no_change",
+      "candidate_locator": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py",
+        "expected_sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301",
+        "activation": "pending_coordination_and_BLD07",
+        "not_claimed_present": true
+      }
+    }
+  ]
+}

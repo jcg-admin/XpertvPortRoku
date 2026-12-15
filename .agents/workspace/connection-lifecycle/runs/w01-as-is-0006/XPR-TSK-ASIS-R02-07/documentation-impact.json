@@ -1,0 +1,62 @@
+{
+  "task": "XPR-TSK-ASIS-R02-07",
+  "destinations": [
+    {
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados."
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados."
+    },
+    {
+      "path": "doc/architecture/session-race.rst",
+      "preimage_sha256": "1c22aabd0f79de35dea9059d9050b491b19f895e5c65639f65135561722af3c2",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "2ab1191152959b44285b5ce359e3290885bb3867447b9a64d3022977c80ed66d",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados."
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados."
+    }
+  ],
+  "shared_documents_modified": false
+}

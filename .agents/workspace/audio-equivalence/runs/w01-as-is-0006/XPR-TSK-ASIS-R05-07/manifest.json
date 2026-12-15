@@ -1,0 +1,68 @@
+{
+  "task": "XPR-TSK-ASIS-R05-07",
+  "scope": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/",
+  "parent": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+  "context_reference": "e6cbee586ce62ea975696a439ab9584b175639fd",
+  "entries": [
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/code_quality_review.json",
+      "size_bytes": 5871,
+      "sha256": "5a40b80fde4e91bd7707681f33af86231ac27187885c23dd439ad476af2156a2"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/consumer_change_proposal.diff",
+      "size_bytes": 7825,
+      "sha256": "a59e9023898291e156bd24e1343fa99d7715a281241517d5e106a2d88faefbbf"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/consumer_resolution.json",
+      "size_bytes": 27979,
+      "sha256": "00e1085a33eea10112147484d26513beb9545e89a27e4f2aeacfb19ac95b7a52"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/documentation-impact.json",
+      "size_bytes": 2942,
+      "sha256": "634df439154e27580eeefdf084c614917d4bdee6a0b1a2ac14fda46b3699c68e"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/evidence.json",
+      "size_bytes": 12944,
+      "sha256": "91b77a6003bb98898f9f8ed153018a5d07fdc671659cb9cf0f42434f9fdcaa47"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/execution-state.json",
+      "size_bytes": 2524,
+      "sha256": "634eabafe45f439155575a71976df89c4533c0e1b909128a03b6ba6de9f72baa"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/findings.json",
+      "size_bytes": 1884,
+      "sha256": "802cca48c9588cba9eb7925e7f924f85ae1d335a1ad1e9b01a297cea4f805f19"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/manifest_locator_proposal.json",
+      "size_bytes": 7249,
+      "sha256": "4db3c21ae54b161fdfd9c5a8ba5ffdac7dd138b992abbde7b99508c0b259570d"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/qualification.rst",
+      "size_bytes": 481,
+      "sha256": "42dff14b064887d2e45928ab6a266222060953de19f5746d36538bb7a6e36015"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/relocation_verification.json",
+      "size_bytes": 2188,
+      "sha256": "a8348e692fd4e21b8f8d9354833b2622d2bdcfb5db5cfa324bf9c5e0c49283db"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/residual_consumer_dispositions.json",
+      "size_bytes": 5266,
+      "sha256": "6516403663c770292752e33802d479a4b3b64b5ada4785a65ce48a6291b3ad51"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/source_traceability.json",
+      "size_bytes": 28193,
+      "sha256": "0f7ccd20cdcd56f8879d44d752304f49afe4d0a1effe1717d5384735fe45def3"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-07",
+  "control": {
+    "id": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md"
+  },
+  "normalizations": [],
+  "review": "partial; no claim of full PEP 8/257, Clean Code or behavioral compliance",
+  "limitations": [
+    "No code successor change required for frozen provenance records."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-07",
+  "operations": [
+    {
+      "source": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py",
+      "sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f",
+      "mode": "100644",
+      "blob": "cdc18a3e9e3754d77e3c8abf48504ee3505dd416",
+      "state": "specific_obligation_pending",
+      "specific_obligation": "preflight_only_original_build_harness_not_qualified",
+      "institutional_admission": "pending_BLD07_and_coordination",
+      "retirement_authorized": false,
+      "common_last_change": "79038682f790d8a03ca2e2819da0d2182e885681",
+      "private_last_change": "79038682f790d8a03ca2e2819da0d2182e885681",
+      "task": "XPR-TSK-ASIS-Q02-06",
+      "operation": "Adjudicar ejecución del arnés ZIP separada del preflight de identidad.",
+      "proposed_command_unexecuted": "python -B \"$historical_zip_harness\"",
+      "command_is_template": true,
+      "inputs": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+        "sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f",
+        "mode": "100644",
+        "blob": "cdc18a3e9e3754d77e3c8abf48504ee3505dd416"
+      },
+      "effects_and_risks": "Puede materializar artefactos; requiere cinco identidades históricas y autorización de build específica.",
+      "required_authority": "XPR-COORD-01; independent authorization where required; BLD07 admission and X02 material authority as applicable",
+      "closure_evidence": "Exact executable/fixture identities, separate approval with scope and SHA-256, isolated execution log, exit code, effect inventory and unchanged historical identities.",
+      "disposition": "reserved_pending_authorization",
+      "executed": false
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/test_recover.py",
+      "destination": ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py",
+      "sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301",
+      "mode": "100644",
+      "blob": "464b2027c5569468854f4d11beee80881c996080",
+      "state": "specific_obligation_pending",
+      "specific_obligation": "successor_recovery_execution_not_authorized",
+      "institutional_admission": "pending_BLD07_and_coordination",
+      "retirement_authorized": false,
+      "common_last_change": "79038682f790d8a03ca2e2819da0d2182e885681",
+      "private_last_change": "79038682f790d8a03ca2e2819da0d2182e885681",
+      "task": "XPR-TSK-ASIS-Q02-06",
+      "operation": "Autorizar pruebas de recuperación de ambos perfiles sin build.",
+      "proposed_command_unexecuted": "XPR_REPOSITORY_ROOT=\"$repository\" python -B \"$qualified_recovery_tests\"",
+      "command_is_template": true,
+      "inputs": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/test_recover.py",
+        "sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301",
+        "mode": "100644",
+        "blob": "464b2027c5569468854f4d11beee80881c996080"
+      },
+      "effects_and_risks": "Ejecuta recover.sh, crea clones temporales y valida entradas; build sigue reservado.",
+      "required_authority": "XPR-COORD-01; independent authorization where required; BLD07 admission and X02 material authority as applicable",
+      "closure_evidence": "Exact executable/fixture identities, separate approval with scope and SHA-256, isolated execution log, exit code, effect inventory and unchanged historical identities.",
+      "disposition": "reserved_pending_authorization",
+      "executed": false
+    }
+  ],
+  "prohibited_operations_executed": 0,
+  "retirement_authorized": false
+}

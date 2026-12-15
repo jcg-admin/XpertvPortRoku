@@ -1,0 +1,861 @@
+{
+  "control": "XPR-COORD-W01-ASIS-0006",
+  "head": "2a4656c9a9a21fd1edae55604398c134247327e0",
+  "tree": "e13d147b579e686a653dfb255fbca861f4835210",
+  "parent": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+  "commits": 90,
+  "files": 1598,
+  "additions": 65,
+  "context_entries": 539,
+  "sources": 19,
+  "tasks": [
+    {
+      "id": "XPR-TSK-ASIS-R01-07",
+      "state": "awaiting_review",
+      "lab_tree": "c2d29efe9254f2235351286b85a4a2b388e226e5",
+      "dispositions": [
+        "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+        "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+        "RESERVED_EXECUTABLE_ADAPTATION",
+        "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+        "RESERVED_EXECUTABLE_ADAPTATION",
+        "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+        "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+        "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL"
+      ]
+    },
+    {
+      "id": "XPR-TSK-ASIS-R02-07",
+      "state": "awaiting_review",
+      "lab_tree": "d8d50a0f6c4d98c9b3dc2ef5fd29cf5815d84f7c",
+      "dispositions": [
+        "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+        "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+        "RESERVED_EXECUTABLE_ADAPTATION",
+        "RESERVED_EXECUTABLE_ADAPTATION"
+      ]
+    },
+    {
+      "id": "XPR-TSK-ASIS-R03-07",
+      "state": "awaiting_review",
+      "lab_tree": "3d55747239a6c5cf626b7252674164f60313893a",
+      "dispositions": [
+        "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+        "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL"
+      ]
+    },
+    {
+      "id": "XPR-TSK-ASIS-R04-07",
+      "state": "awaiting_review",
+      "lab_tree": "4c58515c66456b04abff41a824bbefba8b405dc3",
+      "dispositions": [
+        "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH"
+      ]
+    },
+    {
+      "id": "XPR-TSK-ASIS-R05-07",
+      "state": "awaiting_review",
+      "lab_tree": "a9d3ba48240d7e788a47a5c4be3e7c5d4571cb27",
+      "dispositions": [
+        "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+        "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+        "RESERVED_EXECUTABLE_ADAPTATION"
+      ]
+    }
+  ],
+  "documentation": [
+    {
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R01-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+      "preimage_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R01-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R01-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "e7350336992051af977ad9103d62ed518a52409d2f4b69ed3e372c7af8251325",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R01-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "preimage_sha256": "3fbca0e1c62062af36c256030c74dc2ff70de07507004a915e43042c79573e54",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R01-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R01-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R02-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R02-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R02-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R02-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/session-race.rst",
+      "preimage_sha256": "1c22aabd0f79de35dea9059d9050b491b19f895e5c65639f65135561722af3c2",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R02-07",
+      "current_identity_matches": false
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "2ab1191152959b44285b5ce359e3290885bb3867447b9a64d3022977c80ed66d",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R02-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R02-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R03-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+      "preimage_sha256": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R03-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "e7350336992051af977ad9103d62ed518a52409d2f4b69ed3e372c7af8251325",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R03-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/ts-proxy.rst",
+      "preimage_sha256": "5943c7d8196484d4c3ab5a8bc6c202a32a66d99bc15b549f55d3c0e8f0878e7e",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R03-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/engineering/reach.rst",
+      "preimage_sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R03-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "2ab1191152959b44285b5ce359e3290885bb3867447b9a64d3022977c80ed66d",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R03-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R03-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+      "preimage_sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R04-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/duration.rst",
+      "preimage_sha256": "72c471c11de7769b4070b236f9c778dae580aee03180bf7fcd96410518fa0d89",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R04-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R04-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R04-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R04-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/analysis/capabilities.rst",
+      "preimage_sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R05-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/audio.rst",
+      "preimage_sha256": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R05-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R05-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/architecture/selector.rst",
+      "preimage_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R05-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "2ab1191152959b44285b5ce359e3290885bb3867447b9a64d3022977c80ed66d",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R05-07",
+      "current_identity_matches": true
+    },
+    {
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Localizadores actuales resueltos por catálogo externo; no se cambia arquitectura ni se activa destino futuro. Enlaces compartidos reservados.",
+      "task": "XPR-TSK-ASIS-R05-07",
+      "current_identity_matches": true
+    }
+  ],
+  "decisions": [
+    {
+      "operation": "Autorizar adaptación sucesora del consumidor multimedia, sin editar originales",
+      "inputs": [
+        ".agents/workspace/audio-equivalence/runs/audio-observation-inc-0012/inspect_audio_transition.py",
+        "research/worker01/inc-0007/media_characterize.py",
+        "research/worker01/inc-0007/originals/originals.json"
+      ],
+      "risks": "Carga dinámica, rutas relativas, medios y procesos externos.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Versión sucesora autorizada, resolución de localizadores por revisión y hash; prueba aislada sin medios antes de habilitar ejecución.",
+      "status": "RESERVED_NOT_EXECUTED",
+      "task": "XPR-TSK-ASIS-R01-07"
+    },
+    {
+      "operation": "Adjudicar agrupación indivisible del fixture y su expediente",
+      "inputs": [
+        "research/runs/worker01/inc-0001/fixture-probe.json",
+        "research/runs/worker01/inc-0001/verification-results.json",
+        "research/runs/worker01/inc-0001/ts_lifecycle.json"
+      ],
+      "risks": "Pérdida de procedencia al separar registros relativos.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Mapa de relaciones validado y autorización de cambios de consumidores/manifiestos.",
+      "status": "RESERVED_NOT_EXECUTED",
+      "task": "XPR-TSK-ASIS-R01-07"
+    },
+    {
+      "operation": "Sustituir cálculo ROOT por raíz explícita en sucesor de prepare_runtime.py",
+      "inputs": [
+        ".agents/workspace/connection-lifecycle/runs/roku-session-contracts-inc-0003/prepare_runtime.py",
+        "research/worker01/bridge_runtime.py",
+        "research/worker01/test_contracts.py"
+      ],
+      "risks": "ROOT relativo roto tras traslado; import y glob dependientes del contexto; ejecución histórica reservada.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Revisión autorizada del sucesor, validación AST y resolución de los tres localizadores; ejecución posterior solo con permiso específico.",
+      "status": "RESERVED_NOT_EXECUTED",
+      "task": "XPR-TSK-ASIS-R02-07"
+    },
+    {
+      "operation": "Adjudicar enlace fixture de ts_lifecycle.json en catálogo externo, sin reescribir registro",
+      "inputs": [
+        "research/runs/worker01/inc-0001/ts_lifecycle.json",
+        "research/runs/worker01/inc-0001/fixture-probe.json"
+      ],
+      "risks": "Interpretación incorrecta del nombre relativo al trasladar el registro.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Admisión del catálogo y verificación del blob exacto de ambos extremos.",
+      "status": "RESERVED_NOT_EXECUTED",
+      "task": "XPR-TSK-ASIS-R03-07"
+    },
+    {
+      "operation": "Adjudicar destino candidato de vod_duration.json y actualizar referencias activas si aparecen",
+      "inputs": [
+        "research/runs/worker01/inc-0001/vod_duration.json"
+      ],
+      "risks": "Destino futuro ausente en revisión congelada; referencias transversales reservadas.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Revisión posterior con identidad del destino y ausencia de rotura de localizadores acreditada.",
+      "status": "RESERVED_NOT_EXECUTED",
+      "task": "XPR-TSK-ASIS-R04-07"
+    },
+    {
+      "operation": "Adaptar consumidor sucesor con localizadores explícitos de reporte y herramienta",
+      "inputs": [
+        ".agents/workspace/audio-equivalence/runs/audio-observation-inc-0012/inspect_audio_transition.py",
+        "research/worker01/inc-0011/audio-order-results.json",
+        "research/worker01/inc-0007/media_characterize.py",
+        "research/worker01/inc-0011/audio_order.py"
+      ],
+      "risks": "Carga dinámica a nivel de módulo; rutas PREVIOUS inválidas; FFmpeg y medios reservados.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Sucesor autorizado, revisión de AST y resolución de entradas con hash; validación aislada sin carga de medios ni importación del original.",
+      "status": "RESERVED_NOT_EXECUTED",
+      "task": "XPR-TSK-ASIS-R05-07"
+    }
+  ],
+  "locators": [
+    {
+      "source": "research/runs/worker01/inc-0001/fixture-probe.json",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/fixture-probe.json",
+        "mode": "100644",
+        "blob": "f3fb9956e23b9ba1fbf49bed4b0dfc5a0bdf056b",
+        "size_bytes": 343,
+        "sha256": "06674958e3159ef5d38783f06df1803c38d0fd504d22f2bf2e92a9d360dfbf66"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/fixture-probe.json",
+        "mode": "100644",
+        "blob": "f3fb9956e23b9ba1fbf49bed4b0dfc5a0bdf056b",
+        "size_bytes": 343,
+        "sha256": "06674958e3159ef5d38783f06df1803c38d0fd504d22f2bf2e92a9d360dfbf66"
+      },
+      "future_path": null,
+      "future_path_status": "NOT_AUTHORIZED",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/runs/worker01/inc-0001/hls_restart.json",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/hls_restart.json",
+        "mode": "100644",
+        "blob": "06aa757cbb64cc898c1d0545cd648b7cf2c5a16b",
+        "size_bytes": 638,
+        "sha256": "ccef5680e51ea04db747dc6943f31b1b7370c8357e600093a78782bbff597ccc"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/hls_restart.json",
+        "mode": "100644",
+        "blob": "06aa757cbb64cc898c1d0545cd648b7cf2c5a16b",
+        "size_bytes": 638,
+        "sha256": "ccef5680e51ea04db747dc6943f31b1b7370c8357e600093a78782bbff597ccc"
+      },
+      "future_path": ".agents/workspace/hls-characterization/runs/historical-roku-baseline/hls_restart.json",
+      "future_path_status": "PENDING_ADJUDICATION",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/worker01/fixture_probe.py",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/fixture_probe.py",
+        "mode": "100644",
+        "blob": "00cf3e86ba6800076f974c05a18277490cde037d",
+        "size_bytes": 1271,
+        "sha256": "60f1f336da8a9590a980c1916c5a25d6f9c0208bc8619269e30cc265d1a8ee40"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/fixture_probe.py",
+        "mode": "100644",
+        "blob": "00cf3e86ba6800076f974c05a18277490cde037d",
+        "size_bytes": 1271,
+        "sha256": "60f1f336da8a9590a980c1916c5a25d6f9c0208bc8619269e30cc265d1a8ee40"
+      },
+      "future_path": null,
+      "future_path_status": "NOT_AUTHORIZED",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/worker01/inc-0007/media-results.json",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0007/media-results.json",
+        "mode": "100644",
+        "blob": "a78497035998f8207c1285174825472c3fed5ce2",
+        "size_bytes": 3497,
+        "sha256": "89d575c50f77d81e6634ea62de4cca199d298cfae8882ead5cd7cee172b461ef"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0007/media-results.json",
+        "mode": "100644",
+        "blob": "a78497035998f8207c1285174825472c3fed5ce2",
+        "size_bytes": 3497,
+        "sha256": "89d575c50f77d81e6634ea62de4cca199d298cfae8882ead5cd7cee172b461ef"
+      },
+      "future_path": null,
+      "future_path_status": "NOT_AUTHORIZED",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/worker01/inc-0007/media_characterize.py",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0007/media_characterize.py",
+        "mode": "100644",
+        "blob": "5256d0c0d9f0633b21011b1fb0947ea8e9b06d8d",
+        "size_bytes": 9683,
+        "sha256": "713e42ea4805fb6c70b058ef7839d6c38ab2a8469f5e31cf46ac6ef7e4e1dc57"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0007/media_characterize.py",
+        "mode": "100644",
+        "blob": "5256d0c0d9f0633b21011b1fb0947ea8e9b06d8d",
+        "size_bytes": 9683,
+        "sha256": "713e42ea4805fb6c70b058ef7839d6c38ab2a8469f5e31cf46ac6ef7e4e1dc57"
+      },
+      "future_path": null,
+      "future_path_status": "NOT_AUTHORIZED",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/worker01/inc-0007/originals/originals.json",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0007/originals/originals.json",
+        "mode": "100644",
+        "blob": "79cd495dbfcae8b573dd2406118b94bfae1aa4a9",
+        "size_bytes": 1190,
+        "sha256": "a839dcdd42ed5010f1658ce8b562631472ec24985d992d3a68eb0dcaf17e2e0d"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0007/originals/originals.json",
+        "mode": "100644",
+        "blob": "79cd495dbfcae8b573dd2406118b94bfae1aa4a9",
+        "size_bytes": 1190,
+        "sha256": "a839dcdd42ed5010f1658ce8b562631472ec24985d992d3a68eb0dcaf17e2e0d"
+      },
+      "future_path": null,
+      "future_path_status": "NOT_AUTHORIZED",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/worker01/inc-0007/originals/run1/index.m3u8",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0007/originals/run1/index.m3u8",
+        "mode": "100644",
+        "blob": "f4343f8227a98105c1a2e9045c07ac7ede9c7c33",
+        "size_bytes": 141,
+        "sha256": "bd332c0aa99ac26779f37671d35166e3489e7fd11a59491c29dea1b3fe9b62aa"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0007/originals/run1/index.m3u8",
+        "mode": "100644",
+        "blob": "f4343f8227a98105c1a2e9045c07ac7ede9c7c33",
+        "size_bytes": 141,
+        "sha256": "bd332c0aa99ac26779f37671d35166e3489e7fd11a59491c29dea1b3fe9b62aa"
+      },
+      "future_path": null,
+      "future_path_status": "NOT_AUTHORIZED",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/worker01/inc-0007/originals/run2/index.m3u8",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0007/originals/run2/index.m3u8",
+        "mode": "100644",
+        "blob": "f4343f8227a98105c1a2e9045c07ac7ede9c7c33",
+        "size_bytes": 141,
+        "sha256": "bd332c0aa99ac26779f37671d35166e3489e7fd11a59491c29dea1b3fe9b62aa"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0007/originals/run2/index.m3u8",
+        "mode": "100644",
+        "blob": "f4343f8227a98105c1a2e9045c07ac7ede9c7c33",
+        "size_bytes": 141,
+        "sha256": "bd332c0aa99ac26779f37671d35166e3489e7fd11a59491c29dea1b3fe9b62aa"
+      },
+      "future_path": null,
+      "future_path_status": "NOT_AUTHORIZED",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+        "mode": "100644",
+        "blob": "2c98395b173f54e6383ac1b098bfcfa7c8f40676",
+        "size_bytes": 2029,
+        "sha256": "4c2228ae480053dba3d35ce3b0ac57e54c30a4f4c104da77fb3c65a00389a682"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+        "mode": "100644",
+        "blob": "2c98395b173f54e6383ac1b098bfcfa7c8f40676",
+        "size_bytes": 2029,
+        "sha256": "4c2228ae480053dba3d35ce3b0ac57e54c30a4f4c104da77fb3c65a00389a682"
+      },
+      "future_path": ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/bridge-runtime-blocked.log",
+      "future_path_status": "PENDING_ADJUDICATION",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/runs/worker01/inc-0001/pending_sid.json",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/pending_sid.json",
+        "mode": "100644",
+        "blob": "953fea3fd3b5273720b759383de0d6a154f9b646",
+        "size_bytes": 1364,
+        "sha256": "3d55d7ae7e8733f4e7ca34bcbc8906e77bafe345173cb10af2512a56fb85a72a"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/pending_sid.json",
+        "mode": "100644",
+        "blob": "953fea3fd3b5273720b759383de0d6a154f9b646",
+        "size_bytes": 1364,
+        "sha256": "3d55d7ae7e8733f4e7ca34bcbc8906e77bafe345173cb10af2512a56fb85a72a"
+      },
+      "future_path": ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/pending_sid.json",
+      "future_path_status": "PENDING_ADJUDICATION",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/worker01/bridge_runtime.py",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/bridge_runtime.py",
+        "mode": "100644",
+        "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
+        "size_bytes": 1700,
+        "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/bridge_runtime.py",
+        "mode": "100644",
+        "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
+        "size_bytes": 1700,
+        "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a"
+      },
+      "future_path": null,
+      "future_path_status": "NOT_AUTHORIZED",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/worker01/test_contracts.py",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/test_contracts.py",
+        "mode": "100644",
+        "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
+        "size_bytes": 3795,
+        "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/test_contracts.py",
+        "mode": "100644",
+        "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
+        "size_bytes": 3795,
+        "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c"
+      },
+      "future_path": null,
+      "future_path_status": "NOT_AUTHORIZED",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/runs/worker01/inc-0001/resource_ownership.json",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/resource_ownership.json",
+        "mode": "100644",
+        "blob": "7748e7ab4550cc6e4e684c75fb861eae0678f581",
+        "size_bytes": 2171,
+        "sha256": "58b8692a018da4d125eb798cff1a345a9689ce83af5f328209423bed6b26ffb4"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/resource_ownership.json",
+        "mode": "100644",
+        "blob": "7748e7ab4550cc6e4e684c75fb861eae0678f581",
+        "size_bytes": 2171,
+        "sha256": "58b8692a018da4d125eb798cff1a345a9689ce83af5f328209423bed6b26ffb4"
+      },
+      "future_path": ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/resource_ownership.json",
+      "future_path_status": "PENDING_ADJUDICATION",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/runs/worker01/inc-0001/ts_lifecycle.json",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/ts_lifecycle.json",
+        "mode": "100644",
+        "blob": "30c754c52d10f57ad6217831e9a6e89942e4f1e8",
+        "size_bytes": 813,
+        "sha256": "c4eed4a264233d6447b6a8fe4f86b3250eea9ab759e9bd93e317c905e997e2fb"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/ts_lifecycle.json",
+        "mode": "100644",
+        "blob": "30c754c52d10f57ad6217831e9a6e89942e4f1e8",
+        "size_bytes": 813,
+        "sha256": "c4eed4a264233d6447b6a8fe4f86b3250eea9ab759e9bd93e317c905e997e2fb"
+      },
+      "future_path": null,
+      "future_path_status": "NOT_AUTHORIZED",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/runs/worker01/inc-0001/vod_duration.json",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/vod_duration.json",
+        "mode": "100644",
+        "blob": "0ebfc6ef285c35c49fff70904ea8fc7d36dd40a3",
+        "size_bytes": 850,
+        "sha256": "cfec8e5afbfcfc9ace1acc3ec9e759414292cb7b245d33a4b8d3c5dea3d1451d"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/vod_duration.json",
+        "mode": "100644",
+        "blob": "0ebfc6ef285c35c49fff70904ea8fc7d36dd40a3",
+        "size_bytes": 850,
+        "sha256": "cfec8e5afbfcfc9ace1acc3ec9e759414292cb7b245d33a4b8d3c5dea3d1451d"
+      },
+      "future_path": ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/vod_duration.json",
+      "future_path_status": "PENDING_ADJUDICATION",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/runs/worker01/inc-0001/audio_selection.json",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/audio_selection.json",
+        "mode": "100644",
+        "blob": "304c5d4ff4db9c5ab77d7fc75bd15af932739f45",
+        "size_bytes": 726,
+        "sha256": "eb73dd4ed5f7d5a1a54324a3b817639d97a91aa2e46914015c6e364967785181"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/audio_selection.json",
+        "mode": "100644",
+        "blob": "304c5d4ff4db9c5ab77d7fc75bd15af932739f45",
+        "size_bytes": 726,
+        "sha256": "eb73dd4ed5f7d5a1a54324a3b817639d97a91aa2e46914015c6e364967785181"
+      },
+      "future_path": ".agents/workspace/audio-equivalence/runs/historical-roku-baseline/audio_selection.json",
+      "future_path_status": "PENDING_ADJUDICATION",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/worker01/inc-0011/audio-order-results.json",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0011/audio-order-results.json",
+        "mode": "100644",
+        "blob": "02772fcca3d1bda301e8d8433aef0ad8db576243",
+        "size_bytes": 1297,
+        "sha256": "ea84159aa0922a1c89aa0009b2e52de8e8e78f60906cc3c0cf72ea45025093ef"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0011/audio-order-results.json",
+        "mode": "100644",
+        "blob": "02772fcca3d1bda301e8d8433aef0ad8db576243",
+        "size_bytes": 1297,
+        "sha256": "ea84159aa0922a1c89aa0009b2e52de8e8e78f60906cc3c0cf72ea45025093ef"
+      },
+      "future_path": null,
+      "future_path_status": "NOT_AUTHORIZED",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    },
+    {
+      "source": "research/worker01/inc-0011/audio_order.py",
+      "current": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0011/audio_order.py",
+        "mode": "100644",
+        "blob": "ddd5b6cbe1644130c82860622866f44344563f31",
+        "size_bytes": 2726,
+        "sha256": "512776358c09f3b3912bf965217402d1a600276a2f62001f427410e556fee659"
+      },
+      "historical": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0011/audio_order.py",
+        "mode": "100644",
+        "blob": "ddd5b6cbe1644130c82860622866f44344563f31",
+        "size_bytes": 2726,
+        "sha256": "512776358c09f3b3912bf965217402d1a600276a2f62001f427410e556fee659"
+      },
+      "future_path": null,
+      "future_path_status": "NOT_AUTHORIZED",
+      "policy": "RESOLVE_CURRENT_REVISION_AND_EXACT_PATH; NEVER_FALLBACK_BY_BASENAME"
+    }
+  ],
+  "normalizations": [],
+  "manifest_entries": 60,
+  "literal_references": 155,
+  "ast_ranges": 19,
+  "manifest_records": 0,
+  "negative_checks": 15,
+  "authority_granted": false
+}

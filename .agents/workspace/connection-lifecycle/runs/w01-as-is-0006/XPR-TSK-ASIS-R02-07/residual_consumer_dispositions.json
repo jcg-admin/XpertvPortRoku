@@ -1,0 +1,136 @@
+{
+  "task": "XPR-TSK-ASIS-R02-07",
+  "rows": [
+    {
+      "path": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+      "prior_disposition": "LAB_R100",
+      "disposition": "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+      "reason": "Log de ejecución bloqueada, localizado por verification-results.json; preservar la ruta y su diagnóstico, sin inferir ejecución.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+        "mode": "100644",
+        "blob": "2c98395b173f54e6383ac1b098bfcfa7c8f40676",
+        "size_bytes": 2029,
+        "sha256": "4c2228ae480053dba3d35ce3b0ac57e54c30a4f4c104da77fb3c65a00389a682"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+        "mode": "100644",
+        "blob": "2c98395b173f54e6383ac1b098bfcfa7c8f40676",
+        "size_bytes": 2029,
+        "sha256": "4c2228ae480053dba3d35ce3b0ac57e54c30a4f4c104da77fb3c65a00389a682"
+      },
+      "proposed_destination": ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/bridge-runtime-blocked.log",
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 8,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/pending_sid.json",
+      "prior_disposition": "LAB_R100",
+      "disposition": "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+      "reason": "Registro estático de SID pendiente, referencias a red.log y green.log y dependencia Desktop reservada; localizador histórico exacto, no nueva política.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/pending_sid.json",
+        "mode": "100644",
+        "blob": "953fea3fd3b5273720b759383de0d6a154f9b646",
+        "size_bytes": 1364,
+        "sha256": "3d55d7ae7e8733f4e7ca34bcbc8906e77bafe345173cb10af2512a56fb85a72a"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/pending_sid.json",
+        "mode": "100644",
+        "blob": "953fea3fd3b5273720b759383de0d6a154f9b646",
+        "size_bytes": 1364,
+        "sha256": "3d55d7ae7e8733f4e7ca34bcbc8906e77bafe345173cb10af2512a56fb85a72a"
+      },
+      "proposed_destination": ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/pending_sid.json",
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 7,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    },
+    {
+      "path": "research/worker01/bridge_runtime.py",
+      "prior_disposition": "RETAIN_CONSUMER",
+      "disposition": "RESERVED_EXECUTABLE_ADAPTATION",
+      "reason": "prepare_runtime lee MOCK mediante AST; en su ubicación candidata ROOT calculado no encuentra la ruta. El import test_contracts requiere conservar contexto. Adaptación reservada.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/bridge_runtime.py",
+        "mode": "100644",
+        "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
+        "size_bytes": 1700,
+        "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/bridge_runtime.py",
+        "mode": "100644",
+        "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
+        "size_bytes": 1700,
+        "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a"
+      },
+      "proposed_destination": null,
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 15,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    },
+    {
+      "path": "research/worker01/test_contracts.py",
+      "prior_disposition": "RETAIN_CONSUMER",
+      "disposition": "RESERVED_EXECUTABLE_ADAPTATION",
+      "reason": "Importado por bridge_runtime; deriva ROOT por parents[2] y busca componentes con glob. No ejecutar unittest ni inferir cierre dinámico.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/test_contracts.py",
+        "mode": "100644",
+        "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
+        "size_bytes": 3795,
+        "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/test_contracts.py",
+        "mode": "100644",
+        "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
+        "size_bytes": 3795,
+        "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c"
+      },
+      "proposed_destination": null,
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 11,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    }
+  ],
+  "decisions": [
+    {
+      "operation": "Sustituir cálculo ROOT por raíz explícita en sucesor de prepare_runtime.py",
+      "inputs": [
+        ".agents/workspace/connection-lifecycle/runs/roku-session-contracts-inc-0003/prepare_runtime.py",
+        "research/worker01/bridge_runtime.py",
+        "research/worker01/test_contracts.py"
+      ],
+      "risks": "ROOT relativo roto tras traslado; import y glob dependientes del contexto; ejecución histórica reservada.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Revisión autorizada del sucesor, validación AST y resolución de los tres localizadores; ejecución posterior solo con permiso específico.",
+      "status": "RESERVED_NOT_EXECUTED"
+    }
+  ],
+  "coordination_referrals_unchanged": 15
+}

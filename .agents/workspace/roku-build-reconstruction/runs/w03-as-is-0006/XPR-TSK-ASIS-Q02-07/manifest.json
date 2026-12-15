@@ -1,0 +1,75 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-07",
+  "files": [
+    {
+      "path": "behavior_preservation.json",
+      "size_bytes": 2230,
+      "sha256": "53ca45260b57d00ca4b85b1b8595a3ad6c818c66636da0dbf77080158e51b567"
+    },
+    {
+      "path": "code_quality_review.json",
+      "size_bytes": 1395,
+      "sha256": "69f2c8fd0651ea9ac3da59a2524ad4e5f02dd3ed3ddd4027c2111a819d4a1793"
+    },
+    {
+      "path": "consumer_change_proposal.diff",
+      "size_bytes": 3206,
+      "sha256": "022cef20b10401daf0b839e7b22d10a5622a8725b8488324b1a222707b63d2ca"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 7184,
+      "sha256": "cf5453bb763bb74b2f78989401f41c5f440f57a41c5d718b55d013b03683b2b9"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 1228,
+      "sha256": "10908fd2729545df54243bd005ea18917dec03e653c36eb941919f8aaacfad38"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 3484,
+      "sha256": "c32790a66099007109a8fb75f3e363b60c189d40d3277a7f3670a3f5578bbb16"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 463,
+      "sha256": "16e969e3d7458b3f000605b4acbf063b11c318fd5ab2f94895dbcbf9d00c649e"
+    },
+    {
+      "path": "manifest_locator_dispositions.json",
+      "size_bytes": 113824,
+      "sha256": "d73cd4835dadedfd8948dd2a0b4d13fdfa7c48a45fdb101ae3f8415786b8677a"
+    },
+    {
+      "path": "manifest_locator_proposal.json",
+      "size_bytes": 167,
+      "sha256": "e277a9904d71e09559389025090b6cd22bae3888fcfc293cffd6501199c24863"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 427,
+      "sha256": "7b30c52b3653e6730413612e3b8156c4a3e2ce30672feafb0a49704c5bfdd844"
+    },
+    {
+      "path": "reserved_execution_decisions.json",
+      "size_bytes": 3903,
+      "sha256": "168b57ad5a1d6cc2e8f1d6a26a70a710a5aba37a5c0887ef7f02d037c0ae741c"
+    },
+    {
+      "path": "residual_consumer_dispositions.json",
+      "size_bytes": 3878,
+      "sha256": "a74d54d5beddfa3402f400f6160194662b0946999dc6451d94d6c060484fba54"
+    },
+    {
+      "path": "source_traceability.json",
+      "size_bytes": 29313,
+      "sha256": "1363b7edbf1e3ef03ee44b8a7df6d27f28a35bc5fcc0c31a35d2a4d6a936dcf4"
+    },
+    {
+      "path": "successors/test_recovery_at_explicit_root.py",
+      "size_bytes": 2848,
+      "sha256": "567b48c3b9be968258e06a8b1d084e66aecfb2492bcba9b586b633799d180b28"
+    }
+  ]
+}

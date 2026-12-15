@@ -1,0 +1,101 @@
+{
+  "task": "XPR-TSK-ASIS-R01-07",
+  "standard": {
+    "control": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "scope": "new authored code; preserve historical/contractual identifiers and evidence"
+  },
+  "new_executable_code": false,
+  "new_json_keys": "descriptive English",
+  "historical_names_preserved": true,
+  "ast_analysis_of_historical_sources": [
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/worker01/fixture_probe.py",
+      "mode": "100644",
+      "blob": "00cf3e86ba6800076f974c05a18277490cde037d",
+      "size_bytes": 1271,
+      "sha256": "60f1f336da8a9590a980c1916c5a25d6f9c0208bc8619269e30cc265d1a8ee40",
+      "line_start": 10,
+      "line_end": 10,
+      "range_sha256": "f3ef0d7815e2d6f9fc63a576084855b09ca662f6c38ccc14d56b42ce3a968bcb",
+      "text": "    with tempfile.TemporaryDirectory() as tmp:\n",
+      "ast_node": "Call",
+      "obligation": "temporary_directory"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/worker01/fixture_probe.py",
+      "mode": "100644",
+      "blob": "00cf3e86ba6800076f974c05a18277490cde037d",
+      "size_bytes": 1271,
+      "sha256": "60f1f336da8a9590a980c1916c5a25d6f9c0208bc8619269e30cc265d1a8ee40",
+      "line_start": 12,
+      "line_end": 12,
+      "range_sha256": "70a7fe085d23b7e12fe167a91739db83cc4227c4e1e52ee4593512cb0679f9ab",
+      "text": "        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'sine=330:d=0.5', '-f', 'lavfi', '-i', 'sine=660:d=0.5', '-map', '0:a', '-map', '1:a', '-metadata:s:a:0', 'language=eng', '-metadata:s:a:1', 'language=spa', '-c:a', 'aac', '-f', 'mpegts', str(path)], check=True, timeout=20)\n",
+      "ast_node": "Call",
+      "obligation": "external_process"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/worker01/inc-0007/media_characterize.py",
+      "mode": "100644",
+      "blob": "5256d0c0d9f0633b21011b1fb0947ea8e9b06d8d",
+      "size_bytes": 9683,
+      "sha256": "713e42ea4805fb6c70b058ef7839d6c38ab2a8469f5e31cf46ac6ef7e4e1dc57",
+      "line_start": 76,
+      "line_end": 76,
+      "range_sha256": "e96eb5a6f382c66b9804cc2cded69ecc23caebb65dda57896b0deed402bc50a4",
+      "text": "    (dest / 'originals.json').write_text(json.dumps(manifest, indent=2) + '\\n')\n",
+      "ast_node": "Constant",
+      "obligation": "originals_manifest"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/worker01/inc-0007/media_characterize.py",
+      "mode": "100644",
+      "blob": "5256d0c0d9f0633b21011b1fb0947ea8e9b06d8d",
+      "size_bytes": 9683,
+      "sha256": "713e42ea4805fb6c70b058ef7839d6c38ab2a8469f5e31cf46ac6ef7e4e1dc57",
+      "line_start": 213,
+      "line_end": 213,
+      "range_sha256": "fac60c28d019bf68ff9761b3f501d5b48f6208746e4c4437ba0a77c875ceb39c",
+      "text": "    parser.add_argument('originals', type=Path)\n",
+      "ast_node": "Constant",
+      "obligation": "explicit_input"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/worker01/inc-0007/media_characterize.py",
+      "mode": "100644",
+      "blob": "5256d0c0d9f0633b21011b1fb0947ea8e9b06d8d",
+      "size_bytes": 9683,
+      "sha256": "713e42ea4805fb6c70b058ef7839d6c38ab2a8469f5e31cf46ac6ef7e4e1dc57",
+      "line_start": 83,
+      "line_end": 83,
+      "range_sha256": "5a21d2ec695986df21c0b85796742ce9c4d974ed8f482560c19f83299279a9f1",
+      "text": "    playlist = (dest / 'run1/index.m3u8').read_text()\n",
+      "ast_node": "Constant",
+      "obligation": "relative_playlist"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": ".agents/workspace/audio-equivalence/runs/audio-observation-inc-0012/inspect_audio_transition.py",
+      "mode": "100644",
+      "blob": "8ddaae3f92f6057221e3baf7bee28e5b3a3493f2",
+      "size_bytes": 5733,
+      "sha256": "10516eb019c7f2f995ed7060852c4c3d726b568cdd12ffdea853544dd5c23c0a",
+      "line_start": 12,
+      "line_end": 12,
+      "range_sha256": "d10e7824ec26b141f0e270a296d31f88c9c6ffb97233bd75ebc2a58f7a407d1f",
+      "text": "    'media_characterize', HERE.parent / 'inc-0007/media_characterize.py')\n",
+      "ast_node": "Constant",
+      "obligation": "relative_media_import"
+    }
+  ],
+  "human_review": "PENDING",
+  "semantic_review": "Catálogo, trazabilidad, evidencia y decisiones separados. Sin abstracción ejecutable prematura; no se acredita Clean Code integral."
+}

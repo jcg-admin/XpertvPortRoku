@@ -1,0 +1,16 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-07",
+  "findings": [
+    {
+      "statement": "Se conciliaron 64 registros por identidad, rango y ruta; 0 localizadores ejecutables históricos tienen propuesta no activada."
+    },
+    {
+      "statement": "Se documentaron 2 obligaciones reservadas, sin ejecución ni retiro."
+    }
+  ],
+  "blockers": [
+    "institutional_admission_pending",
+    "reserved_operations_not_authorized",
+    "code_quality_normalization_partial"
+  ]
+}

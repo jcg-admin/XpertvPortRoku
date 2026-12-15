@@ -1,0 +1,23 @@
+{
+  "task": "XPR-TSK-ASIS-R04-07",
+  "state": "awaiting_review",
+  "findings": [
+    {
+      "path": "research/runs/worker01/inc-0001/vod_duration.json",
+      "disposition": "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+      "reason": "Localizador exacto del registro de duración histórico; su contraejemplo no se reejecuta ni se extrapola. Destino futuro pendiente."
+    }
+  ],
+  "reserved_decisions": [
+    {
+      "operation": "Adjudicar destino candidato de vod_duration.json y actualizar referencias activas si aparecen",
+      "inputs": [
+        "research/runs/worker01/inc-0001/vod_duration.json"
+      ],
+      "risks": "Destino futuro ausente en revisión congelada; referencias transversales reservadas.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Revisión posterior con identidad del destino y ausencia de rotura de localizadores acreditada.",
+      "status": "RESERVED_NOT_EXECUTED"
+    }
+  ]
+}

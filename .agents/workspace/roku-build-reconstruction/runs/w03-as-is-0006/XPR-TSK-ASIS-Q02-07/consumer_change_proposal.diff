@@ -1,0 +1,72 @@
+--- a/.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0005/XPR-TSK-ASIS-Q02-06/successors/test_recovery_at_explicit_root.py
++++ b/.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0005/XPR-TSK-ASIS-Q02-06/successors/test_recovery_at_explicit_root.py
+@@ -4,6 +4,7 @@
+ import tempfile
+ import unittest
+ from pathlib import Path
++
+ 
+ def explicit_repository_root(value):
+     """Exige una raíz explícita con marcadores del repositorio."""
+@@ -24,7 +25,9 @@
+ 
+ 
+ class RecoveryTest(unittest.TestCase):
++    """Conserva los dos contratos históricos de recuperación."""
+     def test_profiles(self):
++        """Comprueba la recuperación independiente de ambos perfiles."""
+         with tempfile.TemporaryDirectory() as tmp:
+             import os
+             env = dict(os.environ, TMPDIR=tmp)
+@@ -33,16 +36,45 @@
+                 out = subprocess.check_output(
+                     ['bash', 'build/recover.sh', REV, profile, 'prepare'],
+                     cwd=ROOT, env=env, text=True)
+-                path = Path(out.splitlines()[0].split('recuperación ', 1)[1]) / 'source'
+-                self.assertEqual(subprocess.check_output(['git', '-C', str(path), 'rev-parse', 'HEAD'], text=True).strip(), REV)
+-                self.assertEqual(subprocess.check_output(['git', '-C', str(path), 'remote'], text=True), '')
+-                self.assertEqual(subprocess.check_output(['git', '-C', str(path), 'status', '--porcelain'], text=True), '')
++                path = Path(
++                    out.splitlines()[0].split('recuperación ', 1)[1]
++                ) / 'source'
++                self.assertEqual(
++                    subprocess.check_output(
++                        ['git', '-C', str(path), 'rev-parse', 'HEAD'],
++                        text=True,
++                    ).strip(),
++                    REV,
++                )
++                self.assertEqual(
++                    subprocess.check_output(
++                        ['git', '-C', str(path), 'remote'],
++                        text=True,
++                    ),
++                    '',
++                )
++                self.assertEqual(
++                    subprocess.check_output(
++                        ['git', '-C', str(path), 'status', '--porcelain'],
++                        text=True,
++                    ),
++                    '',
++                )
+                 roots.append(path)
+             self.assertNotEqual(*roots)
+ 
+     def test_invalid_inputs(self):
+-        for rev, profile, mode in [('x', 'optimized', 'prepare'), (REV, 'other', 'prepare'), (REV, 'optimized', 'other')]:
+-            result = subprocess.run(['bash', 'build/recover.sh', rev, profile, mode], cwd=ROOT, capture_output=True)
++        """Comprueba los rechazos de entradas inválidas."""
++        for rev, profile, mode in [
++            ('x', 'optimized', 'prepare'),
++            (REV, 'other', 'prepare'),
++            (REV, 'optimized', 'other'),
++        ]:
++            result = subprocess.run(
++                ['bash', 'build/recover.sh', rev, profile, mode],
++                cwd=ROOT,
++                capture_output=True,
++            )
+             self.assertEqual(result.returncode, 2)
+ 
+ 

@@ -1,0 +1,16 @@
+{
+  "task": "XPR-TSK-ASIS-R03-07",
+  "standard": {
+    "control": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "scope": "new authored code; preserve historical/contractual identifiers and evidence"
+  },
+  "new_executable_code": false,
+  "new_json_keys": "descriptive English",
+  "historical_names_preserved": true,
+  "ast_analysis_of_historical_sources": [],
+  "human_review": "PENDING",
+  "semantic_review": "Catálogo, trazabilidad, evidencia y decisiones separados. Sin abstracción ejecutable prematura; no se acredita Clean Code integral."
+}

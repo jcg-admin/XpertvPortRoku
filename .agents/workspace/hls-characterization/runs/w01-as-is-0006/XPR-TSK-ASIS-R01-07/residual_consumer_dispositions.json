@@ -1,0 +1,264 @@
+{
+  "task": "XPR-TSK-ASIS-R01-07",
+  "rows": [
+    {
+      "path": "research/runs/worker01/inc-0001/fixture-probe.json",
+      "prior_disposition": "RETAIN_CONSUMER",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "El campo fixture de ts_lifecycle.json y el log de verification-results.json resuelven a este objeto; conservar el contexto relativo y proponer enlace explícito.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/fixture-probe.json",
+        "mode": "100644",
+        "blob": "f3fb9956e23b9ba1fbf49bed4b0dfc5a0bdf056b",
+        "size_bytes": 343,
+        "sha256": "06674958e3159ef5d38783f06df1803c38d0fd504d22f2bf2e92a9d360dfbf66"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/fixture-probe.json",
+        "mode": "100644",
+        "blob": "f3fb9956e23b9ba1fbf49bed4b0dfc5a0bdf056b",
+        "size_bytes": 343,
+        "sha256": "06674958e3159ef5d38783f06df1803c38d0fd504d22f2bf2e92a9d360dfbf66"
+      },
+      "proposed_destination": null,
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 7,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/hls_restart.json",
+      "prior_disposition": "LAB_R100",
+      "disposition": "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+      "reason": "Registro de observación HLS histórico. El destino candidato está ausente; resolver el objeto actual sin repetir el renombre.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/hls_restart.json",
+        "mode": "100644",
+        "blob": "06aa757cbb64cc898c1d0545cd648b7cf2c5a16b",
+        "size_bytes": 638,
+        "sha256": "ccef5680e51ea04db747dc6943f31b1b7370c8357e600093a78782bbff597ccc"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/hls_restart.json",
+        "mode": "100644",
+        "blob": "06aa757cbb64cc898c1d0545cd648b7cf2c5a16b",
+        "size_bytes": 638,
+        "sha256": "ccef5680e51ea04db747dc6943f31b1b7370c8357e600093a78782bbff597ccc"
+      },
+      "proposed_destination": ".agents/workspace/hls-characterization/runs/historical-roku-baseline/hls_restart.json",
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 7,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    },
+    {
+      "path": "research/worker01/fixture_probe.py",
+      "prior_disposition": "RETAIN_CONSUMER",
+      "disposition": "RESERVED_EXECUTABLE_ADAPTATION",
+      "reason": "Genera un medio temporal y emite JSON por stdout; el registro verification-results identifica comando y log, no una ruta de salida interna fija. Prohibida la ejecución y adaptación sin autorización.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/fixture_probe.py",
+        "mode": "100644",
+        "blob": "00cf3e86ba6800076f974c05a18277490cde037d",
+        "size_bytes": 1271,
+        "sha256": "60f1f336da8a9590a980c1916c5a25d6f9c0208bc8619269e30cc265d1a8ee40"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/fixture_probe.py",
+        "mode": "100644",
+        "blob": "00cf3e86ba6800076f974c05a18277490cde037d",
+        "size_bytes": 1271,
+        "sha256": "60f1f336da8a9590a980c1916c5a25d6f9c0208bc8619269e30cc265d1a8ee40"
+      },
+      "proposed_destination": null,
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 9,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    },
+    {
+      "path": "research/worker01/inc-0007/media-results.json",
+      "prior_disposition": "RETAIN_CONSUMER",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "Registro R01/R03/R05; su playlist coincide con ambos originales y los hashes declarados vinculan el expediente. No separar ni reescribir.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0007/media-results.json",
+        "mode": "100644",
+        "blob": "a78497035998f8207c1285174825472c3fed5ce2",
+        "size_bytes": 3497,
+        "sha256": "89d575c50f77d81e6634ea62de4cca199d298cfae8882ead5cd7cee172b461ef"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0007/media-results.json",
+        "mode": "100644",
+        "blob": "a78497035998f8207c1285174825472c3fed5ce2",
+        "size_bytes": 3497,
+        "sha256": "89d575c50f77d81e6634ea62de4cca199d298cfae8882ead5cd7cee172b461ef"
+      },
+      "proposed_destination": null,
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 7,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    },
+    {
+      "path": "research/worker01/inc-0007/media_characterize.py",
+      "prior_disposition": "RETAIN_CONSUMER",
+      "disposition": "RESERVED_EXECUTABLE_ADAPTATION",
+      "reason": "CLI originals/work y manifiesto relativo; inspect_audio_transition usa carga dinámica con ruta derivada. Adaptación sucesora reservada.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0007/media_characterize.py",
+        "mode": "100644",
+        "blob": "5256d0c0d9f0633b21011b1fb0947ea8e9b06d8d",
+        "size_bytes": 9683,
+        "sha256": "713e42ea4805fb6c70b058ef7839d6c38ab2a8469f5e31cf46ac6ef7e4e1dc57"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0007/media_characterize.py",
+        "mode": "100644",
+        "blob": "5256d0c0d9f0633b21011b1fb0947ea8e9b06d8d",
+        "size_bytes": 9683,
+        "sha256": "713e42ea4805fb6c70b058ef7839d6c38ab2a8469f5e31cf46ac6ef7e4e1dc57"
+      },
+      "proposed_destination": null,
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 7,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/originals.json",
+      "prior_disposition": "RETAIN_CONSUMER",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "Catorce entradas relativas: dos playlists verificadas y doce medios comprobados solo por modo/blob Git y hash declarado. No mover el conjunto ni cargar medios.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0007/originals/originals.json",
+        "mode": "100644",
+        "blob": "79cd495dbfcae8b573dd2406118b94bfae1aa4a9",
+        "size_bytes": 1190,
+        "sha256": "a839dcdd42ed5010f1658ce8b562631472ec24985d992d3a68eb0dcaf17e2e0d"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0007/originals/originals.json",
+        "mode": "100644",
+        "blob": "79cd495dbfcae8b573dd2406118b94bfae1aa4a9",
+        "size_bytes": 1190,
+        "sha256": "a839dcdd42ed5010f1658ce8b562631472ec24985d992d3a68eb0dcaf17e2e0d"
+      },
+      "proposed_destination": null,
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 7,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run1/index.m3u8",
+      "prior_disposition": "RETAIN_CONSUMER",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "La playlist tiene dos referencias de segmento relativas a su propio directorio; run1 y run2 son identidades de ubicación distintas aunque los bytes coinciden.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0007/originals/run1/index.m3u8",
+        "mode": "100644",
+        "blob": "f4343f8227a98105c1a2e9045c07ac7ede9c7c33",
+        "size_bytes": 141,
+        "sha256": "bd332c0aa99ac26779f37671d35166e3489e7fd11a59491c29dea1b3fe9b62aa"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0007/originals/run1/index.m3u8",
+        "mode": "100644",
+        "blob": "f4343f8227a98105c1a2e9045c07ac7ede9c7c33",
+        "size_bytes": 141,
+        "sha256": "bd332c0aa99ac26779f37671d35166e3489e7fd11a59491c29dea1b3fe9b62aa"
+      },
+      "proposed_destination": null,
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 7,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run2/index.m3u8",
+      "prior_disposition": "RETAIN_CONSUMER",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "La playlist tiene dos referencias de segmento relativas a su propio directorio; run1 y run2 son identidades de ubicación distintas aunque los bytes coinciden.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0007/originals/run2/index.m3u8",
+        "mode": "100644",
+        "blob": "f4343f8227a98105c1a2e9045c07ac7ede9c7c33",
+        "size_bytes": 141,
+        "sha256": "bd332c0aa99ac26779f37671d35166e3489e7fd11a59491c29dea1b3fe9b62aa"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0007/originals/run2/index.m3u8",
+        "mode": "100644",
+        "blob": "f4343f8227a98105c1a2e9045c07ac7ede9c7c33",
+        "size_bytes": 141,
+        "sha256": "bd332c0aa99ac26779f37671d35166e3489e7fd11a59491c29dea1b3fe9b62aa"
+      },
+      "proposed_destination": null,
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 7,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    }
+  ],
+  "decisions": [
+    {
+      "operation": "Autorizar adaptación sucesora del consumidor multimedia, sin editar originales",
+      "inputs": [
+        ".agents/workspace/audio-equivalence/runs/audio-observation-inc-0012/inspect_audio_transition.py",
+        "research/worker01/inc-0007/media_characterize.py",
+        "research/worker01/inc-0007/originals/originals.json"
+      ],
+      "risks": "Carga dinámica, rutas relativas, medios y procesos externos.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Versión sucesora autorizada, resolución de localizadores por revisión y hash; prueba aislada sin medios antes de habilitar ejecución.",
+      "status": "RESERVED_NOT_EXECUTED"
+    },
+    {
+      "operation": "Adjudicar agrupación indivisible del fixture y su expediente",
+      "inputs": [
+        "research/runs/worker01/inc-0001/fixture-probe.json",
+        "research/runs/worker01/inc-0001/verification-results.json",
+        "research/runs/worker01/inc-0001/ts_lifecycle.json"
+      ],
+      "risks": "Pérdida de procedencia al separar registros relativos.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Mapa de relaciones validado y autorización de cambios de consumidores/manifiestos.",
+      "status": "RESERVED_NOT_EXECUTED"
+    }
+  ],
+  "coordination_referrals_unchanged": 16
+}

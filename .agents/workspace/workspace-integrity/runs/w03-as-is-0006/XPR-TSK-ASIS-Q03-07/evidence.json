@@ -1,0 +1,11 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-07",
+  "record_count": 40,
+  "active_reference_count": 0,
+  "route_count": 0,
+  "normalizations": [],
+  "historical_consumers_executed": 0,
+  "documentation_count": 13,
+  "documentation_preimages_matching": 13,
+  "custody_preflight_sha256": "02b9af21099db30df19130e9b3875255487634323225a266e5cab51499eff37b"
+}

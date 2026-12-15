@@ -1,0 +1,46 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-07",
+  "active_proposals": [
+    {
+      "manifest": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "scope": "common",
+      "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "preimage_sha256": "be1a089c4e83cb2dd73ee841907b1f2c6bff2396d8c841cba81642a68674d18d",
+      "lines": [
+        67
+      ],
+      "historical_locator": {
+        "revision": "bac21b782497c1abcad1388e3d27883581d91582",
+        "path": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+        "sha256": "166094ff310abd8f7852468d04152e073d62a26412e499d5c8d5d037711585e0"
+      },
+      "successor": "test_offline_inventory_at_explicit_root.py",
+      "candidate_fixture": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+      "expected_fixture_sha256": "166094ff310abd8f7852468d04152e073d62a26412e499d5c8d5d037711585e0",
+      "reverse": "Use original revision and hash; never rewrite frozen manifest.",
+      "execution_authorized": false
+    },
+    {
+      "manifest": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "scope": "private",
+      "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "preimage_sha256": "be1a089c4e83cb2dd73ee841907b1f2c6bff2396d8c841cba81642a68674d18d",
+      "lines": [
+        67
+      ],
+      "historical_locator": {
+        "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+        "path": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+        "sha256": "166094ff310abd8f7852468d04152e073d62a26412e499d5c8d5d037711585e0"
+      },
+      "successor": "test_offline_inventory_at_explicit_root.py",
+      "candidate_fixture": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+      "expected_fixture_sha256": "166094ff310abd8f7852468d04152e073d62a26412e499d5c8d5d037711585e0",
+      "reverse": "Use original revision and hash; never rewrite frozen manifest.",
+      "execution_authorized": false
+    }
+  ],
+  "frozen_records_preserved": 113,
+  "global_manifest_modified": false,
+  "activation_authorized": false
+}

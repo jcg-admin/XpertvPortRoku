@@ -1,0 +1,40 @@
+{
+  "task": "XPR-TSK-ASIS-R02-07",
+  "state": "awaiting_review",
+  "findings": [
+    {
+      "path": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+      "disposition": "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+      "reason": "Log de ejecución bloqueada, localizado por verification-results.json; preservar la ruta y su diagnóstico, sin inferir ejecución."
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/pending_sid.json",
+      "disposition": "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+      "reason": "Registro estático de SID pendiente, referencias a red.log y green.log y dependencia Desktop reservada; localizador histórico exacto, no nueva política."
+    },
+    {
+      "path": "research/worker01/bridge_runtime.py",
+      "disposition": "RESERVED_EXECUTABLE_ADAPTATION",
+      "reason": "prepare_runtime lee MOCK mediante AST; en su ubicación candidata ROOT calculado no encuentra la ruta. El import test_contracts requiere conservar contexto. Adaptación reservada."
+    },
+    {
+      "path": "research/worker01/test_contracts.py",
+      "disposition": "RESERVED_EXECUTABLE_ADAPTATION",
+      "reason": "Importado por bridge_runtime; deriva ROOT por parents[2] y busca componentes con glob. No ejecutar unittest ni inferir cierre dinámico."
+    }
+  ],
+  "reserved_decisions": [
+    {
+      "operation": "Sustituir cálculo ROOT por raíz explícita en sucesor de prepare_runtime.py",
+      "inputs": [
+        ".agents/workspace/connection-lifecycle/runs/roku-session-contracts-inc-0003/prepare_runtime.py",
+        "research/worker01/bridge_runtime.py",
+        "research/worker01/test_contracts.py"
+      ],
+      "risks": "ROOT relativo roto tras traslado; import y glob dependientes del contexto; ejecución histórica reservada.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Revisión autorizada del sucesor, validación AST y resolución de los tres localizadores; ejecución posterior solo con permiso específico.",
+      "status": "RESERVED_NOT_EXECUTED"
+    }
+  ]
+}

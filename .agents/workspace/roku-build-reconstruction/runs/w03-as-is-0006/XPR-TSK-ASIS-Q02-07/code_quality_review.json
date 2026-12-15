@@ -1,0 +1,32 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-07",
+  "control": {
+    "id": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md"
+  },
+  "normalizations": [
+    {
+      "source": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0005/XPR-TSK-ASIS-Q02-06/successors/test_recovery_at_explicit_root.py",
+      "preimage": {
+        "size_bytes": 2107,
+        "sha256": "405881a59b36f3f83a68af68f869caa69996cc8750ccb969d9951c767b00cc93"
+      },
+      "postimage": {
+        "size_bytes": 2848,
+        "sha256": "567b48c3b9be968258e06a8b1d084e66aecfb2492bcba9b586b633799d180b28"
+      },
+      "candidate_path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0006/XPR-TSK-ASIS-Q02-07/successors/test_recovery_at_explicit_root.py",
+      "ast_excluding_docstrings_equal": true,
+      "patch_apply_reverse": "PASS",
+      "executed": false,
+      "remaining_lines_over_79": [],
+      "names": "Existing names retained to avoid changing external call signatures and historical test names; full naming review pending."
+    }
+  ],
+  "review": "partial; no claim of full PEP 8/257, Clean Code or behavioral compliance",
+  "limitations": [
+    "Only focused formatting and docstrings; names and remaining long lines require directed review."
+  ]
+}

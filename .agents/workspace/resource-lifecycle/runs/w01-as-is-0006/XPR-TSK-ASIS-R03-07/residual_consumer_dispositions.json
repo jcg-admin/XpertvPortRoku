@@ -1,0 +1,77 @@
+{
+  "task": "XPR-TSK-ASIS-R03-07",
+  "rows": [
+    {
+      "path": "research/runs/worker01/inc-0001/resource_ownership.json",
+      "prior_disposition": "LAB_R100",
+      "disposition": "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+      "reason": "Registro estático de responsabilidades; la ruta exacta acredita procedencia, no cierre físico ni existencia del destino candidato.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/resource_ownership.json",
+        "mode": "100644",
+        "blob": "7748e7ab4550cc6e4e684c75fb861eae0678f581",
+        "size_bytes": 2171,
+        "sha256": "58b8692a018da4d125eb798cff1a345a9689ce83af5f328209423bed6b26ffb4"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/resource_ownership.json",
+        "mode": "100644",
+        "blob": "7748e7ab4550cc6e4e684c75fb861eae0678f581",
+        "size_bytes": 2171,
+        "sha256": "58b8692a018da4d125eb798cff1a345a9689ce83af5f328209423bed6b26ffb4"
+      },
+      "proposed_destination": ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/resource_ownership.json",
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 7,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/ts_lifecycle.json",
+      "prior_disposition": "RETAIN_CONSUMER",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "Su campo fixture se resuelve a fixture-probe.json en el mismo directorio. Catálogo externo preserva ambos extremos; no reescribir JSON original.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/ts_lifecycle.json",
+        "mode": "100644",
+        "blob": "30c754c52d10f57ad6217831e9a6e89942e4f1e8",
+        "size_bytes": 813,
+        "sha256": "c4eed4a264233d6447b6a8fe4f86b3250eea9ab759e9bd93e317c905e997e2fb"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/ts_lifecycle.json",
+        "mode": "100644",
+        "blob": "30c754c52d10f57ad6217831e9a6e89942e4f1e8",
+        "size_bytes": 813,
+        "sha256": "c4eed4a264233d6447b6a8fe4f86b3250eea9ab759e9bd93e317c905e997e2fb"
+      },
+      "proposed_destination": null,
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 8,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    }
+  ],
+  "decisions": [
+    {
+      "operation": "Adjudicar enlace fixture de ts_lifecycle.json en catálogo externo, sin reescribir registro",
+      "inputs": [
+        "research/runs/worker01/inc-0001/ts_lifecycle.json",
+        "research/runs/worker01/inc-0001/fixture-probe.json"
+      ],
+      "risks": "Interpretación incorrecta del nombre relativo al trasladar el registro.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Admisión del catálogo y verificación del blob exacto de ambos extremos.",
+      "status": "RESERVED_NOT_EXECUTED"
+    }
+  ],
+  "coordination_referrals_unchanged": 20
+}

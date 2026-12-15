@@ -1,0 +1,29 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-07",
+  "record_count": 64,
+  "active_reference_count": 0,
+  "route_count": 2,
+  "normalizations": [
+    {
+      "source": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0005/XPR-TSK-ASIS-Q02-06/successors/test_recovery_at_explicit_root.py",
+      "preimage": {
+        "size_bytes": 2107,
+        "sha256": "405881a59b36f3f83a68af68f869caa69996cc8750ccb969d9951c767b00cc93"
+      },
+      "postimage": {
+        "size_bytes": 2848,
+        "sha256": "567b48c3b9be968258e06a8b1d084e66aecfb2492bcba9b586b633799d180b28"
+      },
+      "candidate_path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0006/XPR-TSK-ASIS-Q02-07/successors/test_recovery_at_explicit_root.py",
+      "ast_excluding_docstrings_equal": true,
+      "patch_apply_reverse": "PASS",
+      "executed": false,
+      "remaining_lines_over_79": [],
+      "names": "Existing names retained to avoid changing external call signatures and historical test names; full naming review pending."
+    }
+  ],
+  "historical_consumers_executed": 0,
+  "documentation_count": 12,
+  "documentation_preimages_matching": 12,
+  "custody_preflight_sha256": "02b9af21099db30df19130e9b3875255487634323225a266e5cab51499eff37b"
+}

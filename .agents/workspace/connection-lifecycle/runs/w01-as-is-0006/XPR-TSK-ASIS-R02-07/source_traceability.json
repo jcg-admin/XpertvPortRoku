@@ -1,0 +1,567 @@
+{
+  "task": "XPR-TSK-ASIS-R02-07",
+  "target_locators": [
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+      "mode": "100644",
+      "blob": "2c98395b173f54e6383ac1b098bfcfa7c8f40676",
+      "size_bytes": 2029,
+      "sha256": "4c2228ae480053dba3d35ce3b0ac57e54c30a4f4c104da77fb3c65a00389a682"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/runs/worker01/inc-0001/pending_sid.json",
+      "mode": "100644",
+      "blob": "953fea3fd3b5273720b759383de0d6a154f9b646",
+      "size_bytes": 1364,
+      "sha256": "3d55d7ae7e8733f4e7ca34bcbc8906e77bafe345173cb10af2512a56fb85a72a"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/worker01/bridge_runtime.py",
+      "mode": "100644",
+      "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
+      "size_bytes": 1700,
+      "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/worker01/test_contracts.py",
+      "mode": "100644",
+      "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
+      "size_bytes": 3795,
+      "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c"
+    }
+  ],
+  "ast_evidence": [
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": ".agents/workspace/connection-lifecycle/runs/roku-session-contracts-inc-0003/prepare_runtime.py",
+      "mode": "100644",
+      "blob": "f4dc5fd2895abf43de3ddc4a46002dc349d022ae",
+      "size_bytes": 5568,
+      "sha256": "6ee589de5dfd3fe9833d3af09ec23608459c377f8e9c2e6ba2597d2aba803974",
+      "line_start": 10,
+      "line_end": 10,
+      "range_sha256": "c5dd7807a6e0dd0f6d3bfc2ca982097423dffebe306618b9aa9d2cb568e5c1b1",
+      "text": "ROOT = Path(__file__).resolve().parents[3]\n",
+      "ast_node": "Assign",
+      "obligation": "root_depth"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": ".agents/workspace/connection-lifecycle/runs/roku-session-contracts-inc-0003/prepare_runtime.py",
+      "mode": "100644",
+      "blob": "f4dc5fd2895abf43de3ddc4a46002dc349d022ae",
+      "size_bytes": 5568,
+      "sha256": "6ee589de5dfd3fe9833d3af09ec23608459c377f8e9c2e6ba2597d2aba803974",
+      "line_start": 32,
+      "line_end": 32,
+      "range_sha256": "ef813760ed2bd661db89e2571f235dce58fd1d17fb1bcbc5c252b38045dcde44",
+      "text": "    path = ROOT / 'research/worker01/bridge_runtime.py'\n",
+      "ast_node": "Constant",
+      "obligation": "bridge_input"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/worker01/bridge_runtime.py",
+      "mode": "100644",
+      "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
+      "size_bytes": 1700,
+      "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a",
+      "line_start": 6,
+      "line_end": 6,
+      "range_sha256": "e5d2ffdcf69903ff2563000dd70dc4dcf8bca3298eb18458a602dee327f9c377",
+      "text": "from test_contracts import PLAYER, routine\n",
+      "ast_node": "ImportFrom",
+      "obligation": "historical_import"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/worker01/test_contracts.py",
+      "mode": "100644",
+      "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
+      "size_bytes": 3795,
+      "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c",
+      "line_start": 6,
+      "line_end": 6,
+      "range_sha256": "902709dc63f053e1e195a9129df7bb905730edca2d24b67dd7683bf285fd9485",
+      "text": "ROOT = Path(__file__).resolve().parents[2]\n",
+      "ast_node": "Assign",
+      "obligation": "root_depth"
+    },
+    {
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "path": "research/worker01/test_contracts.py",
+      "mode": "100644",
+      "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
+      "size_bytes": 3795,
+      "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c",
+      "line_start": 7,
+      "line_end": 7,
+      "range_sha256": "86d9441a0f12a623bf3afdce9917b325c0b1912f8208f38ba79eded06d2f8874",
+      "text": "COMP = next(ROOT.glob('Xuper*/components'))\n",
+      "ast_node": "Assign",
+      "obligation": "component_search"
+    }
+  ],
+  "literal_matches": [
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "line": 10389,
+      "line_sha256": "12e31241bdd56303deb696dd80f9f80a6f15ada0845c3e2d7acf557eebdf35e2",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "bb3903860afbf1749b0e0d22a4103e6fe2f72f97",
+      "file_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-operational-review/dispatch_contracts/XPR-COORD-W01-ASIS-0005-task-contract.json",
+      "line": 538,
+      "line_sha256": "6fbca4c58be790b20fe6c6c53770411f83fe96bc52d938a6bc98a7932e51268f",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "cf4223d742c5d931ea5b0baf41e223a4202c1ab7",
+      "file_sha256": "4e5740f078a6b8a84c9cbe7f93179971ea6e33e946c9bed2ad572c5a2fb4cc4f",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/roku_migration_inventory.json",
+      "line": 17,
+      "line_sha256": "d951e93bc8ce011a33677ee7fe17a826c369102bbce48451a2add6c67d7bdb14",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "1396408978903ff0871d0e7f13b833295b552793",
+      "file_sha256": "f26526a687e6b9cb0b7727124f9d4ab69fb0808712b19c685d3aa2be6cea0517",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "line": 12751,
+      "line_sha256": "1c32ab85dd03a960782b6f864d73672abd2fcb25a7ed14910b7bbd662ee8d2bb",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "f8df66a5ae2d450fd0b14bf67621faab0cbab570",
+      "file_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "line": 5473,
+      "line_sha256": "a4afed777e1b7493188e3ca2594b2debf0e13fcf4ee7d2730803746d7974fb9a",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "7a6fcd4132d4452bcefb1309b158b740d44c83ec",
+      "file_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "line": 5474,
+      "line_sha256": "9af816e76f982ea394c0b2af8a5ae6de4a46abc674d504c9e6680d6cb10ede34",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "7a6fcd4132d4452bcefb1309b158b740d44c83ec",
+      "file_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "line": 1032,
+      "line_sha256": "1c32ab85dd03a960782b6f864d73672abd2fcb25a7ed14910b7bbd662ee8d2bb",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "7ffd15a2d9cb60c785d8ee02f805510b8031a137",
+      "file_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "line": 75,
+      "line_sha256": "d951e93bc8ce011a33677ee7fe17a826c369102bbce48451a2add6c67d7bdb14",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+      "file_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-operational-review/dispatch_contracts/XPR-COORD-W01-ASIS-0005-task-contract.json",
+      "line": 540,
+      "line_sha256": "4a88604ca546ad51e579682c4404ef8a6edbf79b4a651e0919fdfb12303cb6a9",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "cf4223d742c5d931ea5b0baf41e223a4202c1ab7",
+      "file_sha256": "4e5740f078a6b8a84c9cbe7f93179971ea6e33e946c9bed2ad572c5a2fb4cc4f",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/roku_migration_inventory.json",
+      "line": 71,
+      "line_sha256": "dd1711a2a16b600ec3044c85eb9cd56a492a9e2d26c96a454cf26fec7d0e8def",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "1396408978903ff0871d0e7f13b833295b552793",
+      "file_sha256": "f26526a687e6b9cb0b7727124f9d4ab69fb0808712b19c685d3aa2be6cea0517",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "line": 12760,
+      "line_sha256": "b2fd71a8a9a0793bcb8f43e0575c23702ddf396b4060e705e3c486ff036cb10c",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "f8df66a5ae2d450fd0b14bf67621faab0cbab570",
+      "file_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "line": 5536,
+      "line_sha256": "f3c38099d02162aca66e8264a923763f7f9d8be7441364646d49a435a4694b16",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "7a6fcd4132d4452bcefb1309b158b740d44c83ec",
+      "file_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "line": 5537,
+      "line_sha256": "a5b965d891dbbc981c50fa26e925a734c7a5aa6e43194de77d9157a5bd921738",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "7a6fcd4132d4452bcefb1309b158b740d44c83ec",
+      "file_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "line": 1041,
+      "line_sha256": "b2fd71a8a9a0793bcb8f43e0575c23702ddf396b4060e705e3c486ff036cb10c",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "7ffd15a2d9cb60c785d8ee02f805510b8031a137",
+      "file_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "line": 147,
+      "line_sha256": "dd1711a2a16b600ec3044c85eb9cd56a492a9e2d26c96a454cf26fec7d0e8def",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+      "file_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "line": 5,
+      "line_sha256": "fe3e6ef0ef5206039ce77939971e5de65979d6eb924a2b4f3a4490b035d64057",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "bb3903860afbf1749b0e0d22a4103e6fe2f72f97",
+      "file_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-operational-review/dispatch_contracts/XPR-COORD-W01-ASIS-0005-task-contract.json",
+      "line": 542,
+      "line_sha256": "6fb5bb92a84631db32c5d1469a5d25b30e94cdb85189ec6fc431efdf5ad8fda2",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "cf4223d742c5d931ea5b0baf41e223a4202c1ab7",
+      "file_sha256": "4e5740f078a6b8a84c9cbe7f93179971ea6e33e946c9bed2ad572c5a2fb4cc4f",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/roku_migration_inventory.json",
+      "line": 113,
+      "line_sha256": "d962ca58bb320f65c6ca69ecf5450bb3833eb70f7b01f23918885df66e0835b2",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "1396408978903ff0871d0e7f13b833295b552793",
+      "file_sha256": "f26526a687e6b9cb0b7727124f9d4ab69fb0808712b19c685d3aa2be6cea0517",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "line": 12802,
+      "line_sha256": "5fd1f9b936c51ae0f7511b2d2798e9de21802dd76205ae6f96b64862a886ff0e",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "f8df66a5ae2d450fd0b14bf67621faab0cbab570",
+      "file_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "line": 5865,
+      "line_sha256": "5296544f2a6b23790502993408c764d0c6a2c4803224e9f8f8bd98fb3fd4725c",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "7a6fcd4132d4452bcefb1309b158b740d44c83ec",
+      "file_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "line": 5866,
+      "line_sha256": "53c2ed4ac58f73e150962aa16ed26f9cd884841c6e2a657af58bbc5f35ed7076",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "7a6fcd4132d4452bcefb1309b158b740d44c83ec",
+      "file_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "line": 1069,
+      "line_sha256": "5fd1f9b936c51ae0f7511b2d2798e9de21802dd76205ae6f96b64862a886ff0e",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "7ffd15a2d9cb60c785d8ee02f805510b8031a137",
+      "file_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0003/integrated-gate.json",
+      "line": 177,
+      "line_sha256": "d962ca58bb320f65c6ca69ecf5450bb3833eb70f7b01f23918885df66e0835b2",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "74f31fbb89e861ca3f9aefef0678c334d4959e0d",
+      "file_sha256": "2c9ab9d1709c985c08d344262625034b70f01196033fa2b06784c2288d569eee",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/XPR-LL-0001-Continuous-Integration-and-Qualification.md",
+      "line": 37,
+      "line_sha256": "5452e220d9a0aa334bb995dd25067cfb4925a1885cb427ce02e7de6c8c479c12",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "4e6714dc1e946ca6e06a769822e286cdd56d5b2a",
+      "file_sha256": "c73ef0e76d856acb7aa56587c731a63c656a2e253097659b802efe58233e7a04",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "line": 203,
+      "line_sha256": "d962ca58bb320f65c6ca69ecf5450bb3833eb70f7b01f23918885df66e0835b2",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+      "file_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/connection-lifecycle/runs/roku-session-contracts-inc-0002/qualification.md",
+      "line": 45,
+      "line_sha256": "37c8b0ddd64d4504502f5d45bf98b1439cb56f072d66bb9e3367e67d9e200e33",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "80e384b3c62962ef2051b885ba5add2f6c495904",
+      "file_sha256": "5599dd2942fb521b5011ce732abc78e5b2243b179191050e7e13568100c7d571",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/connection-lifecycle/runs/roku-session-contracts-inc-0003/prepare_runtime.py",
+      "line": 32,
+      "line_sha256": "f057b08a8979f89be633a406bf4cd562692e8b139b53d59dd64515002ecde99b",
+      "classification": "executable_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "f4dc5fd2895abf43de3ddc4a46002dc349d022ae",
+      "file_sha256": "6ee589de5dfd3fe9833d3af09ec23608459c377f8e9c2e6ba2597d2aba803974",
+      "disposition": "EXECUTABLE_DEPENDENCY_REQUIRES_ADAPTATION"
+    },
+    {
+      "consumer": "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md",
+      "line": 11,
+      "line_sha256": "9a0cbecb449da2a15e5baa638a730243142967ef910afc8cbb610fd770a7edd2",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "0c8ccad23c11a44cf04a91828e7da7dcfd05dde0",
+      "file_sha256": "d1359c492943e1809ab47220b5e9e504427ce3f55a60cede5941c412bbb03f0a",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json",
+      "line": 6,
+      "line_sha256": "d962ca58bb320f65c6ca69ecf5450bb3833eb70f7b01f23918885df66e0835b2",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "7cf82b527cdda618ca694c139c95025518720c9f",
+      "file_sha256": "dd2af18ff209c745f45ef4ec8783623c4c7b805e78b5230ecae46bbaf170b723",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": "research/runs/worker01/inc-0001/verification-results.json",
+      "line": 41,
+      "line_sha256": "0859d9d6e222f0d84824eafa0ee8b91a7da0c18f1a80b8a5803843a50227e8a9",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "05610f4f53bcbb4b8439b4a2c0727c664f09112b",
+      "file_sha256": "798d6c2a378e678cf2c3f99918730d0f5086c04a205b2aabe4ba20da7a0ab2b9",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "line": 4863,
+      "line_sha256": "e4380de70924c531048145a92ade59218a43dfeb61f5c3d4ee9f8f62b3d4b900",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "bb3903860afbf1749b0e0d22a4103e6fe2f72f97",
+      "file_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-operational-review/dispatch_contracts/XPR-COORD-W01-ASIS-0005-task-contract.json",
+      "line": 556,
+      "line_sha256": "b2f52a721d239861566c84e95c42404eda49efd03c8ac809eef8b531720fe18a",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "cf4223d742c5d931ea5b0baf41e223a4202c1ab7",
+      "file_sha256": "4e5740f078a6b8a84c9cbe7f93179971ea6e33e946c9bed2ad572c5a2fb4cc4f",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/roku_migration_inventory.json",
+      "line": 587,
+      "line_sha256": "dd013253372b9a24b7d0667aa5f1f9f1830af254e72b2d0ba813e076eec942fb",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "1396408978903ff0871d0e7f13b833295b552793",
+      "file_sha256": "f26526a687e6b9cb0b7727124f9d4ab69fb0808712b19c685d3aa2be6cea0517",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "line": 12881,
+      "line_sha256": "4fb77ee5121a40141bb5160b8bbee255ee6da29ddb636bbedb3e248f22523359",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "f8df66a5ae2d450fd0b14bf67621faab0cbab570",
+      "file_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "line": 10723,
+      "line_sha256": "851ee93e4b66a804ff329f5e9c075643662440c28f2e9322b9bd6a19ff579696",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "7a6fcd4132d4452bcefb1309b158b740d44c83ec",
+      "file_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "line": 10724,
+      "line_sha256": "361ebb72db4b89a39dfcec71d4ec8ec70942ebc82d3f6588b7541e1acb173c18",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "7a6fcd4132d4452bcefb1309b158b740d44c83ec",
+      "file_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "line": 1148,
+      "line_sha256": "4fb77ee5121a40141bb5160b8bbee255ee6da29ddb636bbedb3e248f22523359",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "7ffd15a2d9cb60c785d8ee02f805510b8031a137",
+      "file_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/XPR-LL-0001-Continuous-Integration-and-Qualification.md",
+      "line": 37,
+      "line_sha256": "5452e220d9a0aa334bb995dd25067cfb4925a1885cb427ce02e7de6c8c479c12",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "4e6714dc1e946ca6e06a769822e286cdd56d5b2a",
+      "file_sha256": "c73ef0e76d856acb7aa56587c731a63c656a2e253097659b802efe58233e7a04",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "line": 227,
+      "line_sha256": "dd013253372b9a24b7d0667aa5f1f9f1830af254e72b2d0ba813e076eec942fb",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+      "file_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": "research/runs/worker01/inc-0001/verification-results.json",
+      "line": 5,
+      "line_sha256": "a49203c7c2c97dec669bf240eb27aee922e2d48a42351e749a663665e447e632",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "05610f4f53bcbb4b8439b4a2c0727c664f09112b",
+      "file_sha256": "798d6c2a378e678cf2c3f99918730d0f5086c04a205b2aabe4ba20da7a0ab2b9",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    },
+    {
+      "consumer": "research/runs/worker01/inc-0001/verification-results.json",
+      "line": 14,
+      "line_sha256": "a49203c7c2c97dec669bf240eb27aee922e2d48a42351e749a663665e447e632",
+      "classification": "document_or_record_candidate",
+      "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+      "blob": "05610f4f53bcbb4b8439b4a2c0727c664f09112b",
+      "file_sha256": "798d6c2a378e678cf2c3f99918730d0f5086c04a205b2aabe4ba20da7a0ab2b9",
+      "disposition": "HISTORICAL_OR_PLANNING_REFERENCE_PRESERVED"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "consumer": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": ".agents/workspace/connection-lifecycle/runs/roku-session-contracts-inc-0003/prepare_runtime.py",
+        "mode": "100644",
+        "blob": "f4dc5fd2895abf43de3ddc4a46002dc349d022ae",
+        "size_bytes": 5568,
+        "sha256": "6ee589de5dfd3fe9833d3af09ec23608459c377f8e9c2e6ba2597d2aba803974"
+      },
+      "historical_path": "research/worker01/inc-0003/prepare_runtime.py",
+      "computed_path": ".agents/workspace/research/worker01/bridge_runtime.py",
+      "computed_exists": false,
+      "target": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/bridge_runtime.py",
+        "mode": "100644",
+        "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
+        "size_bytes": 1700,
+        "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a"
+      },
+      "status": "CURRENT_RELATIVE_LOCATOR_BROKEN_PROPOSAL_ONLY"
+    },
+    {
+      "consumer": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/bridge_runtime.py",
+        "mode": "100644",
+        "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
+        "size_bytes": 1700,
+        "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a"
+      },
+      "import": "test_contracts",
+      "target": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/test_contracts.py",
+        "mode": "100644",
+        "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
+        "size_bytes": 3795,
+        "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c"
+      },
+      "status": "COLOCATED_SOURCE_MODULE_NOT_IMPORTED"
+    }
+  ],
+  "context_manifest_sha256": "a2008cb554f78114b7fccebd5afeafbe859b91f87ffe87a660fb4ded1cdd2a07",
+  "scope": "Identidades y rangos auténticos; inferencias estáticas no equivalen a ejecución."
+}

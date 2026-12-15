@@ -1,0 +1,36 @@
+{
+  "task": "XPR-TSK-ASIS-R05-07",
+  "state": "awaiting_review",
+  "findings": [
+    {
+      "path": "research/runs/worker01/inc-0001/audio_selection.json",
+      "disposition": "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+      "reason": "Registro de selección estática, no evidencia audible. Localizador por revisión y blob; destino candidato aún ausente."
+    },
+    {
+      "path": "research/worker01/inc-0011/audio-order-results.json",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "inspect_audio_transition lee PREVIOUS / audio-order-results.json; la derivación es inexistente en la ubicación candidata. Catálogo resuelve el reporte auténtico sin cargar medios."
+    },
+    {
+      "path": "research/worker01/inc-0011/audio_order.py",
+      "disposition": "RESERVED_EXECUTABLE_ADAPTATION",
+      "reason": "CLI repo/output/report y SOURCE histórico wide-pmt.ts con hash declarado. Remux, FFmpeg y medios reservados; no ejecutar ni sustituir."
+    }
+  ],
+  "reserved_decisions": [
+    {
+      "operation": "Adaptar consumidor sucesor con localizadores explícitos de reporte y herramienta",
+      "inputs": [
+        ".agents/workspace/audio-equivalence/runs/audio-observation-inc-0012/inspect_audio_transition.py",
+        "research/worker01/inc-0011/audio-order-results.json",
+        "research/worker01/inc-0007/media_characterize.py",
+        "research/worker01/inc-0011/audio_order.py"
+      ],
+      "risks": "Carga dinámica a nivel de módulo; rutas PREVIOUS inválidas; FFmpeg y medios reservados.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Sucesor autorizado, revisión de AST y resolución de entradas con hash; validación aislada sin carga de medios ni importación del original.",
+      "status": "RESERVED_NOT_EXECUTED"
+    }
+  ]
+}

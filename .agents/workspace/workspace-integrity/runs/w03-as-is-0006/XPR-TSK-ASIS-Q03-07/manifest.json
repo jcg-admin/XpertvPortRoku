@@ -1,0 +1,65 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-07",
+  "files": [
+    {
+      "path": "behavior_preservation.json",
+      "size_bytes": 3043,
+      "sha256": "a366047c43f9243f279f4946d206ad04476d355be76c3c6b84e4b4d5c9df78c5"
+    },
+    {
+      "path": "code_quality_review.json",
+      "size_bytes": 476,
+      "sha256": "f0957d92974f7129b0ffb16677adf34059683c988b42c0a26140c47ec1104fd4"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 7767,
+      "sha256": "9a4b860e519810ebef41fefb072eebcf8d81caa54294a887a7ec51eb9a0e7ba7"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 340,
+      "sha256": "f6f773b71faccefc8f54fb4fbcff6897f481b5ecde244239631455813a8ddbf9"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 2993,
+      "sha256": "5c94c2f97cfdd33225a6bab7475b26c5b71d7fb1b8b809cca901d4101c2b575e"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 421,
+      "sha256": "d25fb44e011d0cf77a1f3d49d932624cfa3d0abacd616fe027a08dc3125cb6f8"
+    },
+    {
+      "path": "manifest_locator_dispositions.json",
+      "size_bytes": 66808,
+      "sha256": "54d080fcd8dcb6f89a0da06a4cfd845508dbd6b482e6c8482e57ae2a0b031b04"
+    },
+    {
+      "path": "manifest_locator_proposal.json",
+      "size_bytes": 167,
+      "sha256": "417e047910ed7d1b7be45f9f347758c8c61e9ae0fd7c5f78599c9622cd67e6a2"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 327,
+      "sha256": "b0b2aa616f822f7df1c2c8f11fd2bf159e081233ccc9ff259e88d8689f535f60"
+    },
+    {
+      "path": "reserved_execution_decisions.json",
+      "size_bytes": 129,
+      "sha256": "b6a43f765925b9422ec31f4f8a1bb86b22daa590aa3f0d61826bb1b352962e13"
+    },
+    {
+      "path": "residual_consumer_dispositions.json",
+      "size_bytes": 103,
+      "sha256": "6c0b48410b5ff3174aff59ef0555eb27e038afa45727c5674558b97252413468"
+    },
+    {
+      "path": "source_traceability.json",
+      "size_bytes": 29313,
+      "sha256": "8a5a28c7b4cfab8d6237226190283e8dee2f8437295cabbbeea0ce9ba4c4bbe8"
+    }
+  ]
+}

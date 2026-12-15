@@ -1,0 +1,55 @@
+{
+  "execution_id": "XPR-TSK-ASIS-R01-07",
+  "pbi_id": "XPR-PBI-ASIS-R01",
+  "plan_revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+  "base_revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+  "agent_id": "XPR-WORKER-01",
+  "workflow_version": "0.1.0",
+  "state": "awaiting_review",
+  "steps": [
+    {
+      "step_id": "preflight",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/evidence.json"
+      ]
+    },
+    {
+      "step_id": "resolve",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/consumer_resolution.json"
+      ]
+    },
+    {
+      "step_id": "materialize",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/consumer_change_proposal.diff"
+      ]
+    },
+    {
+      "step_id": "verify",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/relocation_verification.json"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/code_quality_review.json",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/consumer_change_proposal.diff",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/consumer_resolution.json",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/documentation-impact.json",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/evidence.json",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/findings.json",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/manifest_locator_proposal.json",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/qualification.rst",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/relocation_verification.json",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/residual_consumer_dispositions.json",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/source_traceability.json"
+  ],
+  "blocker_refs": [
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/residual_consumer_dispositions.json"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "task": "XPR-TSK-ASIS-R05-07",
+  "rows": [
+    {
+      "path": "research/runs/worker01/inc-0001/audio_selection.json",
+      "prior_disposition": "LAB_R100",
+      "disposition": "DOCUMENT_LOCATOR_RESOLVED_CURRENT_PATH",
+      "reason": "Registro de selección estática, no evidencia audible. Localizador por revisión y blob; destino candidato aún ausente.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/runs/worker01/inc-0001/audio_selection.json",
+        "mode": "100644",
+        "blob": "304c5d4ff4db9c5ab77d7fc75bd15af932739f45",
+        "size_bytes": 726,
+        "sha256": "eb73dd4ed5f7d5a1a54324a3b817639d97a91aa2e46914015c6e364967785181"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/runs/worker01/inc-0001/audio_selection.json",
+        "mode": "100644",
+        "blob": "304c5d4ff4db9c5ab77d7fc75bd15af932739f45",
+        "size_bytes": 726,
+        "sha256": "eb73dd4ed5f7d5a1a54324a3b817639d97a91aa2e46914015c6e364967785181"
+      },
+      "proposed_destination": ".agents/workspace/audio-equivalence/runs/historical-roku-baseline/audio_selection.json",
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 7,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    },
+    {
+      "path": "research/worker01/inc-0011/audio-order-results.json",
+      "prior_disposition": "RETAIN_CONSUMER",
+      "disposition": "DEPENDENCY_RESOLVED_BY_IDENTITY_PROPOSAL",
+      "reason": "inspect_audio_transition lee PREVIOUS / audio-order-results.json; la derivación es inexistente en la ubicación candidata. Catálogo resuelve el reporte auténtico sin cargar medios.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0011/audio-order-results.json",
+        "mode": "100644",
+        "blob": "02772fcca3d1bda301e8d8433aef0ad8db576243",
+        "size_bytes": 1297,
+        "sha256": "ea84159aa0922a1c89aa0009b2e52de8e8e78f60906cc3c0cf72ea45025093ef"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0011/audio-order-results.json",
+        "mode": "100644",
+        "blob": "02772fcca3d1bda301e8d8433aef0ad8db576243",
+        "size_bytes": 1297,
+        "sha256": "ea84159aa0922a1c89aa0009b2e52de8e8e78f60906cc3c0cf72ea45025093ef"
+      },
+      "proposed_destination": null,
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 13,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    },
+    {
+      "path": "research/worker01/inc-0011/audio_order.py",
+      "prior_disposition": "RETAIN_CONSUMER",
+      "disposition": "RESERVED_EXECUTABLE_ADAPTATION",
+      "reason": "CLI repo/output/report y SOURCE histórico wide-pmt.ts con hash declarado. Remux, FFmpeg y medios reservados; no ejecutar ni sustituir.",
+      "current_locator": {
+        "revision": "e6cbee586ce62ea975696a439ab9584b175639fd",
+        "path": "research/worker01/inc-0011/audio_order.py",
+        "mode": "100644",
+        "blob": "ddd5b6cbe1644130c82860622866f44344563f31",
+        "size_bytes": 2726,
+        "sha256": "512776358c09f3b3912bf965217402d1a600276a2f62001f427410e556fee659"
+      },
+      "historical_locator": {
+        "revision": "25872ce2ffd3a0bc445a05a91ba428bc3dd32359",
+        "path": "research/worker01/inc-0011/audio_order.py",
+        "mode": "100644",
+        "blob": "ddd5b6cbe1644130c82860622866f44344563f31",
+        "size_bytes": 2726,
+        "sha256": "512776358c09f3b3912bf965217402d1a600276a2f62001f427410e556fee659"
+      },
+      "proposed_destination": null,
+      "destination_exists": false,
+      "dynamic_consumers": "NOT_EXHAUSTIVELY_VERIFIED",
+      "retirement_authorized": false,
+      "literal_matches": 14,
+      "historical_reference_preserved": true,
+      "active_document_edit": "NOT_AUTHORIZED_OR_REQUIRED_FOR_CURRENT_LOCATOR"
+    }
+  ],
+  "decisions": [
+    {
+      "operation": "Adaptar consumidor sucesor con localizadores explícitos de reporte y herramienta",
+      "inputs": [
+        ".agents/workspace/audio-equivalence/runs/audio-observation-inc-0012/inspect_audio_transition.py",
+        "research/worker01/inc-0011/audio-order-results.json",
+        "research/worker01/inc-0007/media_characterize.py",
+        "research/worker01/inc-0011/audio_order.py"
+      ],
+      "risks": "Carga dinámica a nivel de módulo; rutas PREVIOUS inválidas; FFmpeg y medios reservados.",
+      "authority_required": "XPR-COORD-01; Dirección si cambia autoridad de ejecución o publicación",
+      "closure_evidence": "Sucesor autorizado, revisión de AST y resolución de entradas con hash; validación aislada sin carga de medios ni importación del original.",
+      "status": "RESERVED_NOT_EXECUTED"
+    }
+  ],
+  "coordination_referrals_unchanged": 21
+}
