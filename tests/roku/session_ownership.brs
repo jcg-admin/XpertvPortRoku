@@ -92,9 +92,11 @@ sub check_session_failure()
     check_value("Bridge error code", -1005, m.top.lastErrorCode)
     check_value("Timeout does not restore seek", 0, m.pendingVodSeek)
     OnBridgeSessionResult(field_event(failed_owner, session_reply("late", 8)))
-    check_value("Late success keeps failed state", "PLAYBACK_FAILED", m.vodPlaybackState)
+    state = m.vodPlaybackState
+    check_value("Late success keeps failed state", "PLAYBACK_FAILED", state)
     check_value("Late success cannot adopt SID", "", m.bridgeSid)
-    check_value("Late success cannot start playback", 0, m.audioMenuPlaybackSerial)
+    serial = m.audioMenuPlaybackSerial
+    check_value("Late success cannot start playback", 0, serial)
     OnControlChanged(field_event(invalid, "stop"))
     check_value("Failure preserved", "PLAYBACK_FAILED", m.vodPlaybackState)
 end sub

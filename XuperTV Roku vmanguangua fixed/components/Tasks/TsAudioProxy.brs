@@ -804,7 +804,15 @@ end function
 function ProxyAudioPenalty(tok as String) as Integer
     t = LCase(tok).Trim()
     if t = "" or t = "und" then return 1000
-    if Instr(1, t, "latino") > 0 or Instr(1, t, "latam") > 0 or Instr(1, t, "419") > 0 or Instr(1, t, "america") > 0 or t = "es-mx" or t = "es-la" or t = "es-419" then return 0
+    if Instr(1, t, "latino") > 0 or Instr(1, t, "latam") > 0
+        return 0
+    end if
+    if Instr(1, t, "419") > 0 or Instr(1, t, "latin america") > 0
+        return 0
+    end if
+    if t = "es-mx" or t = "es-la" or t = "es-419"
+        return 0
+    end if
     if Instr(1, t, "castellano") > 0 or Instr(1, t, "espana") > 0 or Instr(1, t, "españa") > 0 or t = "es-es" then return 200
     if t = "es" or t = "spa" or t = "esp" or t = "esl" or Left(t, 3) = "es-" or Left(t, 3) = "spa" or Instr(1, t, "espa") > 0 or Instr(1, t, "spanish") > 0 or Instr(1, t, "espanol") > 0 then return 50
     if t = "en" or t = "eng" or Left(t, 3) = "en-" or Instr(1, t, "english") > 0 or Instr(1, t, "ingles") > 0 or Instr(1, t, "inglés") > 0 then return 800

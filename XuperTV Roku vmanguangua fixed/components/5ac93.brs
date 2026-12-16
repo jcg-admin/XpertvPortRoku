@@ -828,9 +828,13 @@ sub OnBridgeSessionResult(event as Object)
     if m.bridgeTask = invalid or not m.bridgeTask.IsSameNode(event.GetRoSGNode()) then return
     res = event.GetData()
     if res = invalid or res.generation <> m.vodGen then return
+    ' Una respuesta terminal consume la solicitud, no la sesión remota.
+    session_owner = m.bridgeTask
+    m.bridgeTask = invalid
+    session_owner.UnobserveField("result")
     if res.ok = true and SafeStr(res.playUrl) <> ""
         m.bridgeSid = SafeStr(res.sid)
-        m.bridgeSessionHost = m.bridgeTask.bridgeHost
+        m.bridgeSessionHost = session_owner.bridgeHost
         m.spinner.visible = false
         m.playingBridge = true
         enc = SafeStr(res.encoder)
@@ -1849,6 +1853,10 @@ sub HideOSD(event as Object)
     m.liveOsd.visible = false
 end sub
 sub OnVideoState(event as Object)
+    ' Un aviso en cola no debe reactivar una reproducción cancelada.
+    if m.osdMode = "vod" and m.vodPlaybackState = "PLAYBACK_CANCELLED"
+        return
+    end if
     state = event.GetData()
     if state = "error"
         print "[XuperVideo] state=error mode="; m.osdMode; " errCode="; m.video.errorCode
