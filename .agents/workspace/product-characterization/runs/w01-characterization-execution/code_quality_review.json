@@ -1,0 +1,102 @@
+{
+  "standard": "XPR-PROJECT-CODE-QUALITY-0001 v1.0.0",
+  "tested_files": [
+    {
+      "path": "tests/roku/ManifestProxyTests.brs",
+      "long_lines": [
+        23,
+        30,
+        34,
+        37,
+        41
+      ],
+      "historic_unchanged": true
+    },
+    {
+      "path": "tests/roku/TsAudioProxyTests.brs",
+      "long_lines": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        23
+      ],
+      "historic_unchanged": true
+    },
+    {
+      "path": "tests/roku/audio_language_priority.brs",
+      "long_lines": [],
+      "historic_unchanged": false
+    },
+    {
+      "path": "tests/roku/audio_ownership.brs",
+      "long_lines": [],
+      "historic_unchanged": false
+    },
+    {
+      "path": "tests/roku/bridge_transport.brs",
+      "long_lines": [],
+      "historic_unchanged": false
+    },
+    {
+      "path": "tests/roku/check_value.brs",
+      "long_lines": [],
+      "historic_unchanged": false
+    },
+    {
+      "path": "tests/roku/codec_capabilities.brs",
+      "long_lines": [],
+      "historic_unchanged": false
+    },
+    {
+      "path": "tests/roku/manifest_window.brs",
+      "long_lines": [],
+      "historic_unchanged": false
+    },
+    {
+      "path": "tests/roku/playback_transitions.brs",
+      "long_lines": [],
+      "historic_unchanged": false
+    },
+    {
+      "path": "tests/roku/player_events.brs",
+      "long_lines": [],
+      "historic_unchanged": false
+    },
+    {
+      "path": "tests/roku/player_host.brs",
+      "long_lines": [],
+      "historic_unchanged": false
+    },
+    {
+      "path": "tests/roku/session_ownership.brs",
+      "long_lines": [],
+      "historic_unchanged": false
+    },
+    {
+      "path": "tests/roku/track_selection.brs",
+      "long_lines": [],
+      "historic_unchanged": false
+    },
+    {
+      "path": "tests/roku/transport_packets.brs",
+      "long_lines": [],
+      "historic_unchanged": false
+    }
+  ],
+  "new_identifiers": "English descriptors; no digits; compatible with BrightScript interfaces",
+  "semantic_review": [
+    "OnBridgeSessionResult admits one terminal result; host/SID independent of pending request ownership.",
+    "OnVideoState blocks cancelled VOD without changing existing live guard.",
+    "ProxyAudioPenalty narrows geographic match to the existing player criterion; preserves rank and explicit track selection.",
+    "Tests invoke productive algorithms directly; doubles only for UI, hardware, transfer and events."
+  ],
+  "exceptions": [
+    "Existing historic suites unchanged, including long lines.",
+    "Existing product naming/format preserved outside corrected lines.",
+    "Python assembly helper is evidence processing only, not a product model.",
+    "No human review or universal Clean Code compliance claimed."
+  ]
+}

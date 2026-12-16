@@ -1,0 +1,14 @@
+{
+  "checkpoint": "coord-0035",
+  "archive_sha256": "40f6909a955afdb3009a5293afefcd5117ee9c3c5161d05549fb636a9267c72d",
+  "archive_bytes": 13024672,
+  "head": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+  "tree": "23d456960d8e404feadd7544920105e7c0bbe595",
+  "branch": "refs/heads/coord-local-engineering",
+  "commits": 347,
+  "files_verified": 4380,
+  "self_contained": true,
+  "canonical_promoted": false,
+  "archive": "xpr-coord-0035-delta.tar.xz",
+  "library_folder": "https://chatgpt.com/library/d/6b22e5e9902081919377270426fe4eb8"
+}

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/e4ae6b7c9849/common/build/toolchain/private_node_restore.py", line 85, in <module>
+    main()
+  File "/workspace/scratch/e4ae6b7c9849/common/build/toolchain/private_node_restore.py", line 80, in main
+    restore(args.lot, args.payload.absolute(), args.receipt.absolute(),
+  File "/workspace/scratch/e4ae6b7c9849/common/build/toolchain/private_node_restore.py", line 42, in restore
+    op.require_version(['node', '--version'], 'v22.16.0')
+  File "/workspace/scratch/e4ae6b7c9849/common/build/toolchain/offline_provision.py", line 135, in require_version
+    raise ValueError(f'Versión incompatible: {actual}; requerida {expected}')
+ValueError: Versión incompatible: v24.24.0; requerida v22.16.0

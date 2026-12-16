@@ -1,0 +1,33 @@
+Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.
+PASS {"actual":"","expected":"","label":"Empty response"}
+PASS {"actual":-1,"expected":-1,"label":"Empty sequence"}
+PASS {"actual":"#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:1\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:1.000000,\ns092.ts\n#EXTINF:1.000000,\ns093.ts\n","expected":"#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:1\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:1.000000,\ns092.ts\n#EXTINF:1.000000,\ns093.ts\n","label":"Same origin rewind ignored"}
+PASS {"actual":2,"expected":2,"label":"Same bytes after rewind"}
+PASS {"actual":6,"expected":6,"label":"Replacement accepts lower epoch"}
+PASS {"actual":1,"expected":1,"label":"One boundary after replacement"}
+PASS {"actual":2,"expected":2,"label":"Replacement starts at old tail"}
+PASS {"actual":"#EXT-X-DISCONTINUITY\n#EXTINF:1.000000,\ns090.ts\n","expected":"#EXT-X-DISCONTINUITY\n#EXTINF:1.000000,\ns090.ts\n","label":"Replacement segment boundary"}
+PASS {"actual":2,"expected":2,"label":"Repeated URI at new sequence"}
+PASS {"actual":7,"expected":7,"label":"Declared epoch before transition"}
+PASS {"actual":"#EXT-X-DISCONTINUITY\n#EXT-X-GAP\nsame.ts\n","expected":"#EXT-X-DISCONTINUITY\n#EXT-X-GAP\nsame.ts\n","label":"CRLF gap stays with segment"}
+PASS {"actual":8,"expected":8,"label":"Replay counts marker once"}
+PASS {"actual":3,"expected":3,"label":"Overlap appends only new tail"}
+PASS {"actual":"next.ts\n","expected":"next.ts\n","label":"Overlap does not add marker"}
+PASS {"actual":9,"expected":9,"label":"Removed boundary detected"}
+PASS {"actual":10,"expected":10,"label":"Gap plus marker increments once"}
+PASS {"actual":"#EXT-X-DISCONTINUITY\njump.ts\n","expected":"#EXT-X-DISCONTINUITY\njump.ts\n","label":"Single line for gap"}
+PASS {"actual":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:20\n#EXT-X-DISCONTINUITY-SEQUENCE:10\ns16.ts\ns17.ts\ns18.ts\ns19.ts\ns20.ts\ns21.ts\n","expected":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:20\n#EXT-X-DISCONTINUITY-SEQUENCE:10\ns16.ts\ns17.ts\ns18.ts\ns19.ts\ns20.ts\ns21.ts\n","label":"Rendered sliding window"}
+PASS {"actual":24,"expected":24,"label":"Retained segment count"}
+PASS {"actual":true,"expected":true,"label":"First evicted block"}
+PASS {"actual":true,"expected":true,"label":"Second evicted epoch"}
+PASS {"actual":2,"expected":2,"label":"First retained index"}
+PASS {"actual":6,"expected":6,"label":"Served segment count"}
+FAILURES= 0

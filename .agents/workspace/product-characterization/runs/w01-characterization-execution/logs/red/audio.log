@@ -1,0 +1,29 @@
+Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.
+PASS request current GET
+PASS request current HEAD
+PASS request stale generation
+PASS request invalid method
+PASS request incomplete
+PASS request invalid protocol
+PASS audio Latin Spanish
+PASS audio Spanish
+PASS audio Castilian
+PASS audio English
+PASS audio unknown
+PASS audio Portuguese
+PASS audio token count
+PASS audio token identity
+PASS HTTP explicit port
+PASS HTTP request path
+PASS HTTP rejects HTTPS
+PASS range digits
+PASS range invalid digits
+FAILURES= 0

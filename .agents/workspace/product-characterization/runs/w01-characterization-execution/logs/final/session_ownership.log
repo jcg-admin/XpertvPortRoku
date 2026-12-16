@@ -1,0 +1,61 @@
+Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.
+PASS {"actual":"session","expected":"session","label":"Session request"}
+PASS {"actual":13,"expected":13,"label":"Seek transferred to session"}
+PASS {"actual":0,"expected":0,"label":"Session consumes pending seek"}
+PASS {"actual":8,"expected":8,"label":"Session generation"}
+PASS {"actual":"PLAYBACK_LOADING","expected":"PLAYBACK_LOADING","label":"Loading before SID"}
+PASS {"actual":"STOP","expected":"STOP","label":"Pending task stop requested"}
+PASS {"actual":true,"expected":true,"label":"Pending owner detached"}
+PASS {"actual":true,"expected":true,"label":"No global stop issued"}
+PASS {"actual":"","expected":"","label":"Pending host cleared"}
+PASS {"actual":9,"expected":9,"label":"Stop advances VOD epoch"}
+PASS {"actual":"","expected":"","label":"Late SID after stop ignored"}
+PASS {"actual":0,"expected":0,"label":"Late success cannot play"}
+PASS {"actual":"PLAYBACK_CANCELLED","expected":"PLAYBACK_CANCELLED","label":"Still cancelled"}
+PASS {"actual":"STOP","expected":"STOP","label":"Retirement stops first task"}
+PASS {"actual":true,"expected":true,"label":"No stop on retirement"}
+PASS {"actual":8,"expected":8,"label":"Retirement keeps generation"}
+PASS {"actual":false,"expected":false,"label":"Distinct task identity"}
+PASS {"actual":"","expected":"","label":"Old owner same generation"}
+PASS {"actual":true,"expected":true,"label":"Old error keeps successor loading"}
+PASS {"actual":0,"expected":0,"label":"Current owner old generation"}
+[XuperBridge] Playing HLS enc= AVC
+[XuperPlay] isLive= false  fmt= hls  codec= 
+PASS {"actual":"current","expected":"current","label":"Current SID stored"}
+PASS {"actual":"second.invalid","expected":"second.invalid","label":"Current host stored"}
+PASS {"actual":"hls","expected":"hls","label":"Session starts HLS"}
+PASS {"actual":"http://media.invalid/current.m3u8","expected":"http://media.invalid/current.m3u8","label":"Session routes current URL"}
+PASS {"actual":1,"expected":1,"label":"One accepted result"}
+PASS {"actual":"PLAYBACK_LOADING","expected":"PLAYBACK_LOADING","label":"Play still loading"}
+PASS {"actual":1,"expected":1,"label":"Duplicate success ignored"}
+PASS {"actual":"current","expected":"current","label":"Queued duplicate keeps SID"}
+PASS {"actual":1,"expected":1,"label":"Queued duplicate keeps serial"}
+PASS {"actual":"stop","expected":"stop","label":"Targeted stop action"}
+PASS {"actual":"second.invalid","expected":"second.invalid","label":"Stop captures host"}
+PASS {"actual":"current","expected":"current","label":"Stop captures SID"}
+PASS {"actual":"","expected":"","label":"Local SID cleared"}
+PASS {"actual":true,"expected":true,"label":"No second stop"}
+PASS {"actual":1,"expected":1,"label":"Stopped result cannot replay"}
+[XuperBridge] Error:  timeout
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Timeout state"}
+PASS {"actual":"nocodec","expected":"nocodec","label":"Failure published"}
+PASS {"actual":-1005,"expected":-1005,"label":"Bridge error code"}
+PASS {"actual":0,"expected":0,"label":"Timeout does not restore seek"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Late success keeps failed state"}
+PASS {"actual":"","expected":"","label":"Late success cannot adopt SID"}
+PASS {"actual":0,"expected":0,"label":"Late success cannot start playback"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Failure preserved"}
+[XuperBridge] Playing HLS enc= AVC
+[XuperPlay] isLive= false  fmt= hls  codec= 
+PASS {"actual":"","expected":"","label":"SID absent on success"}
+PASS {"actual":1,"expected":1,"label":"URL accepted without SID"}
+PASS {"actual":true,"expected":true,"label":"No untargeted stop"}
+FAILURES= 0

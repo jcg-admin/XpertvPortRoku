@@ -1,0 +1,37 @@
+Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.
+PASS {"actual":"","expected":"","label":"Cancelled before URL check"}
+PASS {"actual":"url_no_http","expected":"url_no_http","label":"Unsupported source scheme"}
+PASS {"actual":true,"expected":true,"label":"Current path with headers"}
+PASS {"actual":false,"expected":false,"label":"Extra query rejected"}
+PASS {"actual":false,"expected":false,"label":"Old path rejected"}
+PASS {"actual":false,"expected":false,"label":"Previous request expires"}
+PASS {"actual":4096,"expected":4096,"label":"PAT maps PMT PID"}
+PASS {"actual":false,"expected":false,"label":"Bad CRC leaves inventory unpublished"}
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 1
+PASS {"actual":2,"expected":2,"label":"Complete audio inventory"}
+PASS {"actual":1,"expected":1,"label":"Manual ordinal"}
+PASS {"actual":263,"expected":263,"label":"Forward PID"}
+PASS {"actual":7,"expected":7,"label":"Forward output PID low byte"}
+PASS {"actual":24,"expected":24,"label":"Forward PMT reduced"}
+PASS {"actual":0,"expected":0,"label":"Rewritten CRC"}
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 1
+PASS {"actual":1,"expected":1,"label":"Manual ordinal retained"}
+PASS {"actual":257,"expected":257,"label":"Reordered PID"}
+PASS {"actual":1,"expected":1,"label":"Reordered output PID low byte"}
+[XuperTsProxy] PMT tracks= 1  pickedIdx= 0
+PASS {"actual":263,"expected":263,"label":"Single survivor PID"}
+PASS {"actual":0,"expected":0,"label":"Missing ordinal falls back"}
+[XuperTsProxy] PMT tracks= 0  pickedIdx= -1
+PASS {"actual":"[]","expected":"[]","label":"Video only inventory"}
+PASS {"actual":-1,"expected":-1,"label":"Video only selection"}
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 0
+PASS {"actual":0,"expected":0,"label":"Equal language prefers first"}
+FAILURES= 0

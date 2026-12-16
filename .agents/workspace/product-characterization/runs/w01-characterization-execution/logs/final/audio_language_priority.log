@@ -1,0 +1,25 @@
+Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.
+PASS {"actual":800,"expected":800,"label":"English label priority"}
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 1
+OUTPUT  English / spa  index= 1 pid= 263  low= 7
+PASS {"actual":263,"expected":263,"label":"Plain English leaves Spanish"}
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 1
+OUTPUT  American English / spa  index= 1 pid= 263  low= 7
+PASS {"actual":263,"expected":263,"label":"Explicit selection respected"}
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 0
+OUTPUT  es-MX / spa  index= 0 pid= 257  low= 1
+PASS {"actual":257,"expected":257,"label":"Latin preference"}
+PASS {"actual":800,"expected":800,"label":"Regional English penalty"}
+PASS {"actual":0,"expected":0,"label":"Latin American Spanish penalty"}
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 1
+OUTPUT  American English / spa  index= 1 pid= 263  low= 7
+PASS {"actual":263,"expected":263,"label":"American English leaves Spanish"}
+FAILURES= 0

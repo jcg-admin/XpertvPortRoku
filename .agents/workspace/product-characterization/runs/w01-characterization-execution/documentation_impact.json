@@ -1,0 +1,65 @@
+{
+  "entries": [
+    {
+      "path": "doc/architecture/session-race.rst",
+      "scope": "R02",
+      "disposition": "PATCH_PROPOSED_TEXT_ONLY",
+      "preimage_revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+      "preimage_sha256": "6faa019260ea97981e4af60d66595be7a2fae36d30caf2fc56b8f2c215459bd7",
+      "proposal": "Una respuesta Bridge terminal consume el propietario local de la solicitud después de validar nodo y generación; conserva host y SID para STOP dirigido. La respuesta repetida o en cola no vuelve a reproducir.",
+      "evidence": "case_results.json",
+      "candidate_source_revision": "4fcb8a4e725fe03dbfbb6d044d9b80f8c57a4e21"
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "scope": "R01/R02",
+      "disposition": "PATCH_PROPOSED_TEXT_ONLY",
+      "preimage_revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "proposal": "En VOD cancelado, OnVideoState descarta notificaciones tardías. No acredita identidad de eventos del mismo Video en una reproducción sucesora ni ejecución física.",
+      "evidence": "case_results.json",
+      "candidate_source_revision": "4fcb8a4e725fe03dbfbb6d044d9b80f8c57a4e21"
+    },
+    {
+      "path": "doc/architecture/audio.rst",
+      "scope": "R05",
+      "disposition": "PATCH_PROPOSED_TEXT_ONLY",
+      "preimage_revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+      "preimage_sha256": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a",
+      "proposal": "ProxyAudioPenalty distingue American English de Latin American Spanish. El fixture PMT selecciona PID 263 de español en modo automático y preserva selección explícita. No acredita audio audible.",
+      "evidence": "case_results.json",
+      "candidate_source_revision": "4fcb8a4e725fe03dbfbb6d044d9b80f8c57a4e21"
+    },
+    {
+      "path": "doc/architecture/ts-proxy.rst",
+      "scope": "R05",
+      "disposition": "PATCH_PROPOSED_TEXT_ONLY",
+      "preimage_revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+      "preimage_sha256": "5943c7d8196484d4c3ab5a8bc6c202a32a66d99bc15b549f55d3c0e8f0878e7e",
+      "proposal": "Se verificó selección PMT con paquetes sintéticos; retos de orden de notificaciones, readiness repetido y recursos quedan pendientes.",
+      "evidence": "case_results.json",
+      "candidate_source_revision": "4fcb8a4e725fe03dbfbb6d044d9b80f8c57a4e21"
+    },
+    {
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "scope": "R01",
+      "disposition": "PATCH_PROPOSED_TEXT_ONLY",
+      "preimage_revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+      "preimage_sha256": "3fbca0e1c62062af36c256030c74dc2ff70de07507004a915e43042c79573e54",
+      "proposal": "ManifestProxy conserva la ventana, deduplicación, discontinuidades y cambios de origen en pruebas de funciones reales. Sin equivalencia física.",
+      "evidence": "case_results.json",
+      "candidate_source_revision": "4fcb8a4e725fe03dbfbb6d044d9b80f8c57a4e21"
+    },
+    {
+      "path": "doc/architecture/bridge-flow.rst",
+      "scope": "R02",
+      "disposition": "PATCH_PROPOSED_TEXT_ONLY",
+      "preimage_revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+      "preimage_sha256": "b5413ae3b5e658bf0b1ff70954676f7885137f24fb0c4166a439812d75cd3e8f",
+      "proposal": "La admisión local por identidad y generación no prueba correlación del servidor; el protocolo Desktop no se modificó.",
+      "evidence": "case_results.json",
+      "candidate_source_revision": "4fcb8a4e725fe03dbfbb6d044d9b80f8c57a4e21"
+    }
+  ],
+  "shared_documents_modified": false
+}
