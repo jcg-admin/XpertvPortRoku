@@ -1,0 +1,50 @@
+static blocked /workspace/scratch/c74dec180e79/.roku-tools/node_modules/.bin/bsc
+xml passed 0
+structure passed 0
+resources passed 0
+build passed 0
+compare different 1
+auxiliary passed 0
+regression blocked /workspace/scratch/c74dec180e79/.xpr/node_modules/.bin/brs
+bridge blocked /workspace/scratch/c74dec180e79/.xpr/node_modules/.bin/brs
+windows_hls blocked /workspace/scratch/c74dec180e79/.xpr/node_modules/.bin/brs
+catalog blocked /workspace/scratch/c74dec180e79/.xpr/node_modules/.bin/brs
+ota blocked /workspace/scratch/c74dec180e79/.xpr/node_modules/.bin/brs
+subtitles blocked /workspace/scratch/c74dec180e79/.xpr/node_modules/.bin/brs
+probe blocked /workspace/scratch/c74dec180e79/.xpr/node_modules/.bin/brs
+audio blocked /workspace/scratch/c74dec180e79/.xpr/node_modules/.bin/brs
+installer blocked dotnet
+installer_versions blocked dotnet
+loopback blocked dotnet
+deadline blocked dotnet
+crossbuild blocked dotnet dnfile /tmp/xpr-net48.nupkg
+languages failed 1
+lab failed 1
+restart failed 1
+reach failed 1
+managed failed 1
+provenance failed 1
+partial_read failed 1
+selection_order failed 1
+device_order failed 1
+epochs failed 1
+selector failed 1
+session_race failed 1
+session_stop failed 1
+player_integration failed 1
+duration failed 1
+ts_proxy failed 1
+home_contracts failed 1
+workspace_tests passed 0
+recovery passed 0
+context blocked dnfile dncil
+groups blocked dotnet
+encoder blocked dotnet
+isolation blocked dotnet dnfile
+inventory failed 1
+transports failed 1
+desktop_check blocked dnfile pefile
+assembly blocked dnfile pefile dncil
+git_gate passed 0
+publication passed 0
+docs blocked /workspace/scratch/c74dec180e79/.roku-tools/venv/bin/sphinx-build

@@ -1,0 +1,105 @@
+{
+  "control": "XPR-COORD-W02-CHARACTERIZATION-0003",
+  "disposition": "INTEGRATED_LOCAL_WITH_OPEN_FUNCTIONAL_FAILURES",
+  "base": "cd687a23fe1b48d716776c0afc1b7767bb9fb2e5",
+  "candidate": "1e5f858161ef07348108a94cff5f66b2b820a768",
+  "candidate_tree": "d035c703bf99b8890bca3524b90046ccd1d5761b",
+  "originals": [
+    {
+      "name": "DesktopCharacterization.exe",
+      "bytes": 132608,
+      "sha256": "f49e33d467aa68679e0f01c999eee7f2d5f08596e726d8e3a555cfe8599e52b3"
+    },
+    {
+      "name": "XPR-W02-CHARACTERIZATION-0003-review.rst",
+      "bytes": 13181,
+      "sha256": "1b56b7fbcc34cb62a766b36f327244cbdc623310898f05c9c2d4377c72a075d9"
+    },
+    {
+      "name": "case_results.json",
+      "bytes": 23481,
+      "sha256": "2346629525f63ce89caba347330e81441313c3c9c98d9647a47be19880e5df67"
+    },
+    {
+      "name": "checksums.sha256",
+      "bytes": 692,
+      "sha256": "18685ac2ba98583f889dba3c2a637bfa549f68f9738c9a992be4fc49653764e3"
+    },
+    {
+      "name": "delivery-verification.json",
+      "bytes": 8712,
+      "sha256": "eca7d43b27a938e9c6138dcfd6507680b0a1c32b5eacdcf7e8937c4faf3bbade"
+    },
+    {
+      "name": "desktop-characterization-wave-three.diff",
+      "bytes": 110170,
+      "sha256": "c6de03fe91aafe25809bf2e697367c478ca0bdd8425cdd26b9a8c386a4bca41d"
+    },
+    {
+      "name": "fixture-identities.sha256",
+      "bytes": 1313,
+      "sha256": "c2a6b6a86bca2432856a08cc8114e5fa06612b838c7f1f9c20779d8a4912c2c5"
+    },
+    {
+      "name": "xpr-worker-02-characterization-wave-three.bundle",
+      "bytes": 26488,
+      "sha256": "ae5ce061715fdb8ae31c1bc7d242a0d76198f0b46b58b238ca7f46f74c92c075"
+    }
+  ],
+  "delivery_checksums_verified": 7,
+  "base_checksums_verified": 16,
+  "base_tree_files_verified": 4351,
+  "candidate_changes_verified": 28,
+  "diff_apply_reverse_exact": true,
+  "fast_forward": true,
+  "git_fsck_strict": "pass",
+  "git_gate": "pass",
+  "git_gate_regression": {
+    "passed": 7,
+    "total": 7
+  },
+  "candidate_files_verified": 4370,
+  "embedded_delivery_evidence_exact": [
+    "case_results.json",
+    "fixture-identities.sha256",
+    "review.rst"
+  ],
+  "worker_reported": {
+    "net48": {
+      "compiled": 73,
+      "not_run": 73
+    },
+    "portable_net8": {
+      "executed": 25,
+      "pass": 22,
+      "fail": 3,
+      "failed_cases": [
+        "Installer ZIP trailing",
+        "Installer ZIP concatenated",
+        "Installer ZIP truncated-eob"
+      ]
+    }
+  },
+  "worker_specific_tests_reexecuted_by_coordinator": false,
+  "reason": "No dotnet or exact private ZIP fixtures in current environment; preserve results as reported, not independently reproduced.",
+  "general_verification": {
+    "parent": {
+      "blocked": 22,
+      "passed": 9,
+      "different": 1,
+      "failed": 19
+    },
+    "candidate": {
+      "blocked": 22,
+      "passed": 9,
+      "different": 1,
+      "failed": 19
+    },
+    "changed_outcome_categories": {}
+  },
+  "worker_01": "No new published characterization delivery; execution complement required",
+  "worker_03": "No new published qualification delivery; execution complement required",
+  "institutional_promoted": false,
+  "bld07_changed": false,
+  "human_semantic_review_pending": true
+}
