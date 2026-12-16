@@ -132,6 +132,21 @@ sub check_transport_failures()
     end for
 end sub
 
+' Entrega la respuesta más reciente primero. El consumidor recibe el
+' resultado de RunBridgeTask, incluida la generación local de la petición.
+sub emit_session_results()
+    replies = []
+    for each sid in ["current", "previous"]
+        url = "http://service.invalid/" + sid + "/index.m3u8"
+        body = FormatJson({ok: true, sid: sid, playUrl: url, encoder: "AVC"})
+        prepare_request("session", 200, body)
+        m.top.payload = {urls: ["http://media.invalid/" + sid + ".ts"]}
+        RunBridgeTask()
+        replies.Push(m.top.result)
+    end for
+    print "SESSION_RESULTS " + FormatJson(replies)
+end sub
+
 sub Main()
     m.failures = 0
     prepare_request("session", 200, "")
@@ -153,6 +168,7 @@ sub Main()
     check_start_reply()
     check_stop_reply()
     check_transport_failures()
+    emit_session_results()
     _brs_.resetMocks()
     print "FAILURES="; m.failures.ToStr()
 end sub
