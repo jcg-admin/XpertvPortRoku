@@ -132,8 +132,8 @@ sub check_transport_failures()
     end for
 end sub
 
-' Entrega la respuesta más reciente primero. El consumidor recibe el
-' resultado de RunBridgeTask, incluida la generación local de la petición.
+' Envía primero la respuesta más reciente. RunBridgeTask incluye
+' la generación local de la petición en cada resultado.
 sub emit_session_results()
     replies = []
     for each sid in ["current", "previous"]

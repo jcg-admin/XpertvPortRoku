@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ejecuta las suites de referencia y entrega las dos respuestas al reproductor.
+# Pasa ambas respuestas de BridgeTask al reproductor.
 set -euo pipefail
 : "${tools:?Set tools to the absolute tool root}"
 : "${results:?Set results to a new absolute directory}"
@@ -14,7 +14,7 @@ brs="$tools/brs/node_modules/.bin/brs"
 bsc="$tools/bsc/node_modules/.bin/bsc"
 [[ $("$brs" --version) = 0.45.0 && $("$bsc" --version) = 0.73.9 ]]
 
-# Conserva intactos los comandos del despacho y sus dos modos de ejecución.
+# Reutiliza las dos formas de ejecución del despacho.
 if [[ ${coverage:-off} = on ]]; then
     export collector="$receipts/hits.cjs"
     bash "$receipts/coverage.sh"
@@ -29,7 +29,10 @@ cp "$tests"/{check_value,player_events}.brs "$host/"
 cp "$tests/session_delivery.brs" "$host/active_cases.brs"
 sed -n 's/^SESSION_RESULTS //p' "$results/bridge_transport.log" \
     > "$host/session_results.json"
-[[ $(wc -l < "$host/session_results.json") -eq 1 ]]
+if [[ $(wc -l < "$host/session_results.json") -ne 1 ]]; then
+    echo "NOT_RUN Expected one pair of BridgeTask results" >&2
+    exit 1
+fi
 status=0
 if [[ ${coverage:-off} = on ]]; then
     node "$collector" "$tools/brs/node_modules/brs" \
@@ -50,9 +53,9 @@ check_suite() {
     local passed
     passed=$(grep -c '^PASS ' "$log" || true)
     echo "$suite $passed/$count"
-    if [[ $(cat "$results/$suite.exit") != 0 || $passed != "$count" ]] ||
-        [[ $(grep '^FAILURES=' "$log") != "FAILURES= 0" ]] ||
-        grep -E '^(FAIL |NOT_RUN )' "$log"; then
+    if grep -E '^(FAIL |NOT_RUN )' "$log" ||
+        [[ $(cat "$results/$suite.exit") != 0 || $passed != "$count" ]] ||
+        [[ $(grep '^FAILURES=' "$log") != "FAILURES= 0" ]]; then
         outcome=1
     fi
 }

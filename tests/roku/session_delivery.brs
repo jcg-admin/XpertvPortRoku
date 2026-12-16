@@ -47,7 +47,7 @@ sub check_late_success(replies as Object)
     check_value("Late result leaves URL", url, m.video.content.url)
     check_value("Late result cannot replay", 1, m.audioMenuPlaybackSerial)
     check_value("No premature stop", true, m.bridgeStopTask = invalid)
-    ' Simula una notificación del propietario actual ya formada en la cola.
+    ' Reproduce un aviso del propietario actual que ya estaba en cola.
     OnBridgeSessionResult(field_event(current, replies[0]))
     check_value("Queued reply plays once", 1, m.audioMenuPlaybackSerial)
     check_value("Terminal owner released", true, m.bridgeTask = invalid)
