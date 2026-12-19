@@ -1,0 +1,124 @@
+{
+  "assignment": "XPR-W01-A0001",
+  "handover": "XPR-COORD-HANDOVER-W01-0002",
+  "dispatch": "XPR-COORD-W01-CHARACTERIZATION-0001",
+  "execution": "XPR-COORD-W01-CHARACTERIZATION-0001-EXECUTION-0001",
+  "version": "1.0.0",
+  "candidate": "roku-session-replay",
+  "state": "awaiting_review",
+  "disposition": "PATCH_PROPOSED_TEXT_ONLY",
+  "shared_documents_modified": 0,
+  "entries": [
+    {
+      "scope": "R01-08",
+      "preimage": {
+        "path": "doc/analysis/epochs-detail.rst",
+        "revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+        "sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d"
+      },
+      "suite": "manifest_window",
+      "candidate_revision": "ad2c69994d190a8aa7f283f0e36d7253df3a6844",
+      "proposal": "En la ventana sintética, el retroceso con el mismo origen conserva la secuencia. Al cambiar de origen se agrega una discontinuidad. Se sirven seis segmentos y se retienen 24."
+    },
+    {
+      "scope": "R01-08",
+      "preimage": {
+        "path": "doc/architecture/player-integration.rst",
+        "revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+        "sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4"
+      },
+      "suite": "playback_transitions",
+      "candidate_revision": "ad2c69994d190a8aa7f283f0e36d7253df3a6844",
+      "proposal": "El estado cancelado descarta playing tardío. Un aviso de un emisor ajeno durante una selección activa aún puede consumir la búsqueda pendiente. Verificar el orden en hardware."
+    },
+    {
+      "scope": "R02-08",
+      "preimage": {
+        "path": "doc/architecture/session-race.rst",
+        "revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+        "sha256": "6faa019260ea97981e4af60d66595be7a2fae36d30caf2fc56b8f2c215459bd7"
+      },
+      "suite": "session_delivery",
+      "candidate_revision": "ad2c69994d190a8aa7f283f0e36d7253df3a6844",
+      "proposal": "El consumidor descarta la respuesta de la solicitud sustituida incluso si coinciden host y generación. Tras un resultado terminal ya no admite una segunda notificación de la misma solicitud."
+    },
+    {
+      "scope": "R02-08",
+      "preimage": {
+        "path": "doc/architecture/bridge-flow.rst",
+        "revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+        "sha256": "b5413ae3b5e658bf0b1ff70954676f7885137f24fb0c4166a439812d75cd3e8f"
+      },
+      "suite": "bridge_transport",
+      "candidate_revision": "ad2c69994d190a8aa7f283f0e36d7253df3a6844",
+      "proposal": "La espera agotada solicita una cancelación al transporte. El consumidor conserva SID y servidor para dirigir STOP. El cierre de la sesión remota queda pendiente."
+    },
+    {
+      "scope": "R05-08",
+      "preimage": {
+        "path": "doc/architecture/audio.rst",
+        "revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+        "sha256": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a"
+      },
+      "suite": "audio_language_priority",
+      "candidate_revision": "ad2c69994d190a8aa7f283f0e36d7253df3a6844",
+      "proposal": "La etiqueta American English recibe penalización 800. La selección automática mantiene el PID 263 en el caso ensayado. La preferencia explícita por la primera pista conserva el PID 257."
+    },
+    {
+      "scope": "R05-08",
+      "preimage": {
+        "path": "doc/architecture/ts-proxy.rst",
+        "revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+        "sha256": "5943c7d8196484d4c3ab5a8bc6c202a32a66d99bc15b549f55d3c0e8f0878e7e"
+      },
+      "suite": "track_selection",
+      "candidate_revision": "ad2c69994d190a8aa7f283f0e36d7253df3a6844",
+      "proposal": "Con dos pistas de igual idioma, el ordinal 1 cambia de PID al invertirse la PMT. Un inventario obsoleto puede seguir visible hasta la siguiente notificación válida."
+    },
+    {
+      "scope": "R05-08",
+      "preimage": {
+        "path": "doc/quality/qualification-register.rst",
+        "revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+        "sha256": "5179645f3f7c496a2ce7448c6e71fee42da9758f979ad4401485891bb9208303"
+      },
+      "suite": "codec_capabilities",
+      "candidate_revision": "ad2c69994d190a8aa7f283f0e36d7253df3a6844",
+      "proposal": "Registrar las pruebas como diagnósticas de intérprete. Las capacidades se inyectan. Siguen pendientes el perfil exacto, la verificación en equipo autorizado y la revisión humana."
+    },
+    {
+      "scope": "R01-08/R02-08/R05-08",
+      "preimage": {
+        "path": "tests/roku/README.rst",
+        "revision": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+        "sha256": "8a8fea3680093a2d6c956eff042a558ff900e064e11dd3705f3b9fb2fbbf80a0"
+      },
+      "suite": "session_delivery",
+      "candidate_revision": "ad2c69994d190a8aa7f283f0e36d7253df3a6844",
+      "proposal": "Para el candidato, ejecutar bash tests/roku/replay_sessions.sh desde la raíz. Usar tools y results absolutos, un destino ausente y coverage=on para la pasada instrumentada."
+    }
+  ],
+  "preexisting_workspace_check": {
+    "command": "python3 -B .agents/tools/workspace.py --scope local --baseline <base>",
+    "exit_codes": {
+      "common": 1,
+      "next": 1,
+      "review": 1
+    },
+    "message": "Error del workspace: postimagen de traslado distinta",
+    "example": {
+      "original": "doc/channel/audio.rst",
+      "target": "doc/architecture/audio.rst",
+      "expected": {
+        "size": 7214,
+        "sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9"
+      },
+      "actual": {
+        "sha256": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a",
+        "size": 11687
+      }
+    },
+    "owner": "XPR-COORD-01",
+    "disposition": "UNCHANGED_PENDING_COORDINATION"
+  }
+}

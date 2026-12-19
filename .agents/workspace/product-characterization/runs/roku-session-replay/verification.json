@@ -1,0 +1,264 @@
+{
+  "assignment": "XPR-W01-A0001",
+  "handover": "XPR-COORD-HANDOVER-W01-0002",
+  "dispatch": "XPR-COORD-W01-CHARACTERIZATION-0001",
+  "execution": "XPR-COORD-W01-CHARACTERIZATION-0001-EXECUTION-0001",
+  "version": "1.0.0",
+  "candidate": "roku-session-replay",
+  "state": "awaiting_review",
+  "standard": "XPR-PROJECT-CODE-QUALITY-0001 v1.0.0",
+  "tested_commit": "ad2c69994d190a8aa7f283f0e36d7253df3a6844",
+  "original_test_parent": "b379a77d3df52bda565f1ab2d109d271fa554d9c",
+  "files": [
+    {
+      "path": "tests/roku/audio_language_priority.brs",
+      "revision": "ad2c69994d190a8aa7f283f0e36d7253df3a6844",
+      "sha256": "3df302e5505a74abdc2e5a7b649b8828f1807baed62272d8ff1285f565115957",
+      "maximum_code_line": 77,
+      "maximum_comment_line": 69,
+      "functions": [
+        {
+          "name": "chosen_pid",
+          "line": 3
+        },
+        {
+          "name": "Main",
+          "line": 21
+        }
+      ],
+      "declarations_and_assignments": 14,
+      "new_name_exceptions": [],
+      "framework_entrypoint": "Main",
+      "parser": "BrighterScript 0.73.9 / BrightScript",
+      "diagnostics": 0
+    },
+    {
+      "path": "tests/roku/bridge_transport.brs",
+      "revision": "ad2c69994d190a8aa7f283f0e36d7253df3a6844",
+      "sha256": "a8380cac4eada534ca24932f49248e927fd5e22599c15a516e890f184acd123d",
+      "maximum_code_line": 77,
+      "maximum_comment_line": 72,
+      "functions": [
+        {
+          "name": "bind_port",
+          "line": 2
+        },
+        {
+          "name": "record_url",
+          "line": 6
+        },
+        {
+          "name": "record_header",
+          "line": 10
+        },
+        {
+          "name": "record_post",
+          "line": 14
+        },
+        {
+          "name": "record_cancel",
+          "line": 19
+        },
+        {
+          "name": "response_code",
+          "line": 23
+        },
+        {
+          "name": "response_text",
+          "line": 27
+        },
+        {
+          "name": "receive_reply",
+          "line": 31
+        },
+        {
+          "name": "event_type",
+          "line": 37
+        },
+        {
+          "name": "prepare_request",
+          "line": 45
+        },
+        {
+          "name": "check_start_reply",
+          "line": 66
+        },
+        {
+          "name": "check_stop_reply",
+          "line": 92
+        },
+        {
+          "name": "check_transport_failures",
+          "line": 111
+        },
+        {
+          "name": "emit_session_results",
+          "line": 137
+        },
+        {
+          "name": "Main",
+          "line": 150
+        }
+      ],
+      "declarations_and_assignments": 37,
+      "new_name_exceptions": [],
+      "framework_entrypoint": "Main",
+      "parser": "BrighterScript 0.73.9 / BrightScript",
+      "diagnostics": 0
+    },
+    {
+      "path": "tests/roku/replay_sessions.sh",
+      "revision": "ad2c69994d190a8aa7f283f0e36d7253df3a6844",
+      "sha256": "0f306e62a11cd5421c688e37e8c91033ec7664bb2f275c65b8c1756f935801ca",
+      "maximum_code_line": 78,
+      "maximum_comment_line": 55,
+      "syntax": "bash -n passed",
+      "scope": "check_suite verifica las cantidades, las fallas declaradas y el código de cada proceso. El comando exige un destino nuevo."
+    },
+    {
+      "path": "tests/roku/session_delivery.brs",
+      "revision": "ad2c69994d190a8aa7f283f0e36d7253df3a6844",
+      "sha256": "fe05996c40a4a1c3ea1ded381446c9afdc016fd2f5cb136b8796ab8ec1e63ea7",
+      "maximum_code_line": 79,
+      "maximum_comment_line": 70,
+      "functions": [
+        {
+          "name": "session_host",
+          "line": 3
+        },
+        {
+          "name": "replace_pending_owner",
+          "line": 7
+        },
+        {
+          "name": "check_waiting_owner",
+          "line": 16
+        },
+        {
+          "name": "check_late_success",
+          "line": 29
+        },
+        {
+          "name": "Main",
+          "line": 61
+        }
+      ],
+      "declarations_and_assignments": 16,
+      "new_name_exceptions": [],
+      "framework_entrypoint": "Main",
+      "parser": "BrighterScript 0.73.9 / BrightScript",
+      "diagnostics": 0
+    }
+  ],
+  "semantic_review": "Los productores y consumidores intercambian resultados de las rutinas productivas. El orquestador Bash sólo copia entradas, comprueba el estado de salida y valida resúmenes. Los cambios no alteran la lógica del canal recibido. La evaluación semántica y la aprobación humanas quedan pendientes.",
+  "negative_controls": [
+    {
+      "case": "missing_result_pair",
+      "change": "Omitir en una copia temporal la llamada a emit_session_results().",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "status": "PASS",
+      "log_key": "missing_input.log"
+    },
+    {
+      "case": "existing_directory",
+      "change": "Usar un directorio de resultados ya existente.",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "failing_assertions",
+      "change": "Ejecutar contra las fuentes anteriores, con brs exit 0 y trece fallas.",
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "identifier_contains_digit",
+      "change": "Asignación temporal en el AST, sin archivo en Git.",
+      "rejected": [
+        "owner9"
+      ],
+      "expected": [
+        "owner9"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "interfaces_preserved": [
+    "RunBridgeTask",
+    "OnBridgeSessionResult",
+    "TryStartVodViaBridge",
+    "OnControlChanged",
+    "Main",
+    "playUrl",
+    "_brs_"
+  ],
+  "fixtures": {
+    "program_table": {
+      "source": "research/worker01/inc-0007/originals/a.ts",
+      "offset": 188,
+      "packet_sha256": "f8200f322e30c74a0d8e96de5e7d9a98f9e0f8341a420ab5e807d32808f6d62b",
+      "bytes": 188,
+      "match": true
+    },
+    "video_map": {
+      "source": "research/worker01/inc-0007/originals/a.ts",
+      "offset": 376,
+      "packet_sha256": "b6745b9d8954f4eb2e09a89dd5d1fc75c14b001920afcf4217495f4fd602adbc",
+      "bytes": 188,
+      "match": true
+    },
+    "forward_audio_map": {
+      "source": "research/worker01/inc-0011/audio-originals/forward.ts",
+      "offset": 376,
+      "packet_sha256": "fef8a27b70f01141bc9967dfba795ee468b260d56913abc30bc8636a27c4ce4d",
+      "bytes": 188,
+      "match": true
+    },
+    "reverse_audio_map": {
+      "source": "research/worker01/inc-0011/audio-originals/reverse.ts",
+      "offset": 376,
+      "packet_sha256": "78d919de2bd652e9088d1da99bd4f3b29e7ed4e2471f3a59c8c2be1e248ccc44",
+      "bytes": 188,
+      "match": true
+    },
+    "remaining_audio_map": {
+      "source": ".agents/workspace/audio-equivalence/runs/audio-observation-inc-0012/audio-originals/remaining.ts",
+      "offset": 376,
+      "packet_sha256": "fbaf61334d11cd2a3b867b98c3ecdd240583dea0b119ca6a655fef2aac0cbe16",
+      "bytes": 188,
+      "match": true
+    },
+    "unknown_language_map": {
+      "source": "FFmpeg 7.1.6, remultiplexado local de forward.ts, und y spa",
+      "offset": 376,
+      "packet_sha256": "190f7ada887fc4e10679dbad264143fe66b52c79184ffc0039c63315a227a29d",
+      "bytes": 188,
+      "match": true
+    }
+  },
+  "hls": {
+    "a92/index.m3u8": {
+      "size_bytes": 126,
+      "sha256": "b8c250fa9ad4fc9a351105c6968f1af931ac14bfbbdf0ef4fa14f32b962f1662"
+    },
+    "b92/index.m3u8": {
+      "size_bytes": 126,
+      "sha256": "b8c250fa9ad4fc9a351105c6968f1af931ac14bfbbdf0ef4fa14f32b962f1662"
+    },
+    "b90/index.m3u8": {
+      "size_bytes": 126,
+      "sha256": "5bfaf6cf6a8f83bf83f4c78229a3e975958c1d2aaf3c615e141441a1caba31a5"
+    },
+    "a92/s092.ts": {
+      "size_bytes": 39480,
+      "sha256": "c80ef24c0cb1bde1aa169fb79711750c336c41d18345aa9572ab91db835d235d"
+    },
+    "b92/s092.ts": {
+      "size_bytes": 2820,
+      "sha256": "96ba9283717ec827edf0ba259d34fb407e7c847bf9837d1733de345e7528141f"
+    }
+  }
+}
