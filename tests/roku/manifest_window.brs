@@ -95,5 +95,92 @@ sub Main()
     m.origin = "http://origin.invalid/live.m3u8"
     check_origin_restart()
     check_discontinuities()
+    check_origin_failover()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+' Se sustituye la transferencia de red. FetchManifest sigue en uso.
+sub record_manifest_url(url as String)
+    _brs_.testData.request_url = url
+end sub
+
+sub skip_certificate(path as String)
+end sub
+
+sub skip_initialization()
+end sub
+
+sub record_manifest_header(name as String, value as String)
+    if name = "Origin" then _brs_.testData.origin_header = value
+end sub
+
+sub skip_transfer_rate(rate as Integer, seconds as Integer)
+end sub
+
+function read_manifest_response() as String
+    request = _brs_.testData
+    request.urls.Push(request.request_url)
+    request.headers.Push(request.origin_header)
+    if request.request_url = request.primary then return request.first
+    return request.backup
+end function
+
+sub check_origin_failover()
+    reset_window()
+    alt = "http://alternate.invalid/live.m3u8"
+    m.candUrls = [m.origin, alt]
+    m.candHeaders = [{Origin: "primary"}, {Origin: "alternate"}]
+    m.candIdx = 0
+    nl = Chr(10)
+    head = "#EXTM3U" + nl + "#EXT-X-MEDIA-SEQUENCE:"
+    fixture = _brs_.testData
+    fixture.urls = []
+    fixture.headers = []
+    fixture.primary = m.origin
+    fixture.first = head + "31" + nl + "main.ts" + nl
+    fixture.backup = head + "7" + nl + "other.ts" + nl
+    _brs_.mockComponent("roUrlTransfer", {
+        SetUrl: record_manifest_url
+        SetCertificatesFile: skip_certificate
+        InitClientCertificates: skip_initialization
+        AddHeader: record_manifest_header
+        SetMinimumTransferRate: skip_transfer_rate
+        GetToString: read_manifest_response
+    })
+    first = AccumulateAndBuild()
+    check_value("Primary playlist", head + "0" + nl + "main.ts" + nl, first)
+    check_value("Primary read count", 3, fixture.urls.Count())
+    check_value("Primary repeated segment once", 1, m.nextIdx)
+    check_value("Primary header sent", "primary", fixture.headers[0])
+    fixture.first = "unavailable"
+    switched = AccumulateAndBuild()
+    check_value("Fallback attempts", 9, fixture.urls.Count())
+    check_value("Retry before switching", m.origin, fixture.urls[5])
+    check_value("Next origin requested", alt, fixture.urls[6])
+    check_value("Alternate header sent", "alternate", fixture.headers[6])
+    check_value("Alternate becomes current", 1, m.candIdx)
+    check_value("Alternate URL retained", alt, m.srcUrl)
+    check_value("Alternate fields retained", "alternate", m.headers.Origin)
+    check_value("Lower sequence retained", 7, m.lastSourceSeq)
+    check_value("One segment per origin", 2, m.servedN)
+    boundary = "#EXT-X-DISCONTINUITY" + nl + "other.ts" + nl
+    check_value("One switching marker", boundary, m.segBlk["1"])
+    check_value("One alternate epoch", 1, m.discNext)
+    repeated = AccumulateAndBuild()
+    check_value("Alternate stays preferred", alt, fixture.urls[9])
+    check_value("Repeated fallback stable", switched, repeated)
+    fixture.backup = ""
+    stale = AccumulateAndBuild()
+    check_value("Both unavailable preserve window", switched, stale)
+    check_value("Both unavailable retain owner", alt, m.srcUrl)
+    check_value("Both unavailable retry count", 18, fixture.urls.Count())
+    fixture.first = head + "32" + nl + "return.ts" + nl
+    restored = AccumulateAndBuild()
+    tail = "#EXT-X-DISCONTINUITY" + nl + "return.ts" + nl
+    check_value("Restored playlist tail", switched + tail, restored)
+    check_value("Primary restored", 0, m.candIdx)
+    check_value("Primary fields restored", "primary", m.headers.Origin)
+    check_value("Restored epoch", 2, m.discNext)
+    check_value("Restored segment count", 3, m.servedN)
+    _brs_.resetMocks()
 end sub

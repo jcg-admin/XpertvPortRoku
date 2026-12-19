@@ -60,5 +60,28 @@ sub Main()
     check_value("Empty probe emits nothing", true, m.top.probeResult = invalid)
     check_transport_codec()
     check_container_labels()
+    check_transport_alignment()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+' Sólo el PID declarado por la PAT actual aporta un códec a la prueba.
+sub check_transport_alignment()
+    orphan = video_map()
+    check_value("PMT needs PAT", "", ParseMpegTsCodec(orphan, 0))
+    foreign = probe_sample()
+    foreign[190] = 1
+    check_value("Foreign PMT not classified", "", ParseMpegTsCodec(foreign, 0))
+    truncated = probe_sample()
+    truncated.Pop()
+    truncated.Pop()
+    check_value("Incomplete PMT withheld", "", ParseMpegTsCodec(truncated, 0))
+    shifted = [0, 0, 0]
+    shifted.Append(probe_sample())
+    check_value("Wrong alignment ignored", "", ParseMpegTsCodec(shifted, 0))
+    codec = DetectCodecFromBytes(shifted)
+    check_value("Realigned probe", "MPEG-2", codec)
+    supported = Hardware_CodecSupported({mpeg2: false}, codec)
+    check_value("Realigned unsupported", false, supported)
+    supported = Hardware_CodecSupported({mpeg2: true}, codec)
+    check_value("Realigned supported", true, supported)
 end sub

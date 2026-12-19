@@ -60,5 +60,46 @@ sub Main()
     m.failures = 0
     check_admission()
     check_selection()
+    check_program_ownership()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub check_program_ownership()
+    m.crcTable = BuildMpeg2CrcTable()
+    m.top = {selectedAudioIdx: -1, detectedTracksJson: ""}
+    m.reportedPmt = false
+    m.pmtPid = -1
+    m.targetAudioIdx = 1
+    m.varTokens = []
+    orphan = forward_audio_map()
+    ScanAndPatchChunk(orphan, 188)
+    check_value("PMT before PAT ignored", false, m.reportedPmt)
+    check_value("Orphan length preserved", 35, orphan[7])
+    rejected = program_table()
+    rejected[20] = 0
+    ScanAndPatchChunk(rejected, 188)
+    check_value("Invalid PAT cannot own PMT", -1, m.pmtPid)
+    ScanAndPatchChunk(program_table(), 188)
+    foreign = forward_audio_map()
+    foreign[2] = 1
+    ScanAndPatchChunk(foreign, 188)
+    check_value("Other PMT PID ignored", false, m.reportedPmt)
+    check_value("Other PID bytes preserved", 35, foreign[7])
+    current = forward_audio_map()
+    ScanAndPatchChunk(current, 187)
+    check_value("Partial packet withheld", false, m.reportedPmt)
+    ScanAndPatchChunk(current, 188)
+    check_value("Owner publishes inventory", true, m.reportedPmt)
+    check_value("Owner selects ordinal", 1, m.top.selectedAudioIdx)
+    check_value("Owner keeps chosen PID", 7, current[19])
+    inventory = m.top.detectedTracksJson
+    stale = reverse_audio_map()
+    stale[2] = 1
+    ScanAndPatchChunk(stale, 188)
+    unchanged = inventory = m.top.detectedTracksJson
+    check_value("Foreign inventory ignored", true, unchanged)
+    tracks = ParseJson(m.top.detectedTracksJson)
+    check_value("Prior audio PID retained", 263, tracks[1].pid)
+    check_value("Foreign ordinal ignored", 1, m.top.selectedAudioIdx)
+    check_value("Foreign PMT intact", 35, stale[7])
 end sub

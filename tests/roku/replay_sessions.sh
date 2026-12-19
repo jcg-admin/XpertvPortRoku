@@ -30,7 +30,7 @@ cp "$tests/session_delivery.brs" "$host/active_cases.brs"
 sed -n 's/^SESSION_RESULTS //p' "$results/bridge_transport.log" \
     > "$host/session_results.json"
 if [[ $(wc -l < "$host/session_results.json") -ne 1 ]]; then
-    echo "NOT_RUN Expected one pair of BridgeTask results" >&2
+    echo "NOT_RUN Expected one BridgeTask result batch" >&2
     exit 1
 fi
 status=0
@@ -62,13 +62,13 @@ check_suite() {
 [[ $(cat "$results/channel.exit") = 0 ]] || outcome=1
 check_suite audio 19
 check_suite manifest 12
-check_suite manifest_window 23
+check_suite manifest_window 48
 check_suite playback_transitions 31
-check_suite bridge_transport 32
+check_suite bridge_transport 35
 check_suite session_ownership 46
-check_suite session_delivery 24
+check_suite session_delivery 54
 check_suite audio_ownership 39
-check_suite track_selection 22
-check_suite codec_capabilities 16
+check_suite track_selection 35
+check_suite codec_capabilities 23
 check_suite audio_language_priority 10
 exit "$outcome"

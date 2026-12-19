@@ -66,12 +66,109 @@ sub Main()
         print "NOT_RUN Missing session results"
         return
     end if
-    if replies.Count() <> 2
+    if replies.Count() <> 3
         print "NOT_RUN Invalid session result count"
         return
     end if
     _brs_.mockFunction("PcBridge_LoadHost", session_host)
     check_waiting_owner(replies)
     check_late_success(replies)
+    check_video_during_replacement(replies)
+    check_video_after_rejection(replies)
+    check_stopped_failure(replies)
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+' A ya reprodujo video. B espera respuesta en la misma generación.
+' El aviso playing en esa ventana sólo puede corresponder a A.
+function replace_playing_session(replies as Object) as Object
+    prepare_player("vod")
+    m.vodGen = 17
+    TryStartVodViaBridge({urls: ["http://media.invalid/previous.ts"]})
+    first = m.bridgeTask
+    first.result = replies[1]
+    OnVideoState(field_event(m.video, "playing"))
+    TryStartVodViaBridge({urls: ["http://media.invalid/current.ts"]})
+    return {first: first, pending: m.bridgeTask}
+end function
+
+sub check_video_during_replacement(replies as Object)
+    owners = replace_playing_session(replies)
+    stop_task = m.bridgeStopTask
+    check_value("Retired session targeted", "previous", stop_task.payload.sid)
+    check_value("Prior session played", 1, m.audioMenuPlaybackSerial)
+    check_value("New SID pending", "", m.bridgeSid)
+    OnBridgeSessionResult(field_event(owners.first, replies[1]))
+    OnVideoState(field_event(m.video, "playing"))
+    state = m.vodPlaybackState
+    check_value("Pending session stays loading", "PLAYBACK_LOADING", state)
+    check_value("Pending spinner retained", true, m.spinner.visible)
+    check_value("Pending SID still absent", "", m.bridgeSid)
+    OnVideoState(field_event(m.video, "finished"))
+    state = m.top.vodPlaybackState
+    check_value("Old finish cannot end wait", "PLAYBACK_LOADING", state)
+    check_value("Pending owner retained", true, m.bridgeTask <> invalid)
+    owners.pending.result = replies[0]
+    check_value("Successor SID after wait", "current", m.bridgeSid)
+    check_value("Current session played once", 2, m.audioMenuPlaybackSerial)
+    OnVideoState(field_event(m.video, "playing"))
+    state = m.top.vodPlaybackState
+    check_value("Playing admitted after success", "PLAYBACK_PLAYING", state)
+    OnControlChanged(field_event(invalid, "stop"))
+    sid = m.bridgeStopTask.payload.sid
+    check_value("New session stopped by SID", "current", sid)
+end sub
+
+sub check_video_after_rejection(replies as Object)
+    owners = replace_playing_session(replies)
+    stop_task = m.bridgeStopTask
+    owners.pending.result = replies[2]
+    state = m.vodPlaybackState
+    check_value("Session rejection terminal", "PLAYBACK_FAILED", state)
+    check_value("Failure classified", -1005, m.top.lastErrorCode)
+    OnBridgeSessionResult(field_event(owners.first, replies[1]))
+    OnBridgeSessionResult(field_event(owners.pending, replies[0]))
+    check_value("No SID after queued success", "", m.bridgeSid)
+    OnVideoState(field_event(m.video, "buffering"))
+    check_value("Failed status remains public", "nocodec", m.top.state)
+    check_value("Failure keeps spinner off", false, m.spinner.visible)
+    OnVideoState(field_event(m.video, "playing"))
+    state = m.top.vodPlaybackState
+    check_value("Failed session stays failed", "PLAYBACK_FAILED", state)
+    check_value("Failure status retained", "nocodec", m.top.state)
+    check_value("No additional play", 1, m.audioMenuPlaybackSerial)
+    OnControlChanged(field_event(invalid, "stop"))
+    retained = stop_task.IsSameNode(m.bridgeStopTask)
+    check_value("No global stop after failure", true, retained)
+    OnVideoState(field_event(m.video, "playing"))
+    state = m.top.vodPlaybackState
+    check_value("Failure survives stop", "PLAYBACK_FAILED", state)
+    check_value("Stopped content absent", true, m.video.content = invalid)
+    check_value("No restart after failed stop", "stop", m.video.control)
+    ' Una nueva solicitud puede avanzar incluso tras el fallo anterior.
+    TryStartVodViaBridge({urls: ["http://media.invalid/retry.ts"]})
+    retry = m.bridgeTask
+    ' El nuevo intento usa la generación posterior a STOP.
+    reply = ParseJson(FormatJson(replies[0]))
+    reply.generation = retry.generation
+    retry.result = reply
+    OnVideoState(field_event(m.video, "playing"))
+    state = m.vodPlaybackState
+    check_value("Retry starts fresh playback", "PLAYBACK_PLAYING", state)
+    check_value("Retry adopts SID", "current", m.bridgeSid)
+    OnControlChanged(field_event(invalid, "stop"))
+end sub
+
+' Aísla STOP sin intercalar avisos de video antes de la cancelación.
+sub check_stopped_failure(replies as Object)
+    owners = replace_playing_session(replies)
+    owners.pending.result = replies[2]
+    OnControlChanged(field_event(invalid, "stop"))
+    state = m.top.vodPlaybackState
+    check_value("Stop retains original failure", "PLAYBACK_FAILED", state)
+    OnVideoState(field_event(m.video, "playing"))
+    state = m.top.vodPlaybackState
+    check_value("Stopped failure rejects play", "PLAYBACK_FAILED", state)
+    check_value("Stopped failure keeps status", "nocodec", m.top.state)
+    check_value("No play after failed stop", 1, m.audioMenuPlaybackSerial)
 end sub

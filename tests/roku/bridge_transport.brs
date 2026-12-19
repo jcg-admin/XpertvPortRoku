@@ -144,6 +144,12 @@ sub emit_session_results()
         RunBridgeTask()
         replies.Push(m.top.result)
     end for
+    prepare_request("session", 503, "")
+    RunBridgeTask()
+    check_value("Rejected session error", "http_503", m.top.result.error)
+    check_value("Rejected session epoch", 17, m.top.result.generation)
+    check_value("Rejected session status", false, m.top.result.ok)
+    replies.Push(m.top.result)
     print "SESSION_RESULTS " + FormatJson(replies)
 end sub
 
