@@ -1853,9 +1853,15 @@ sub HideOSD(event as Object)
     m.liveOsd.visible = false
 end sub
 sub OnVideoState(event as Object)
-    ' Un aviso en cola no debe reactivar una reproducción cancelada.
-    if m.osdMode = "vod" and m.vodPlaybackState = "PLAYBACK_CANCELLED"
-        return
+    if m.osdMode = "vod"
+        if m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
+        ' El video sigue siendo de la sesión previa hasta la respuesta.
+        if m.bridgeTask <> invalid then return
+        if m.vodPlaybackState = "PLAYBACK_FAILED"
+            ' El rechazo no inicia video. STOP retira el contenido.
+            if m.bridgeUsed and not m.playingBridge then return
+            if m.video.content = invalid then return
+        end if
     end if
     state = event.GetData()
     if state = "error"
