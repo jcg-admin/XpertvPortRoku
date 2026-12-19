@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "elapsed_seconds": 1.1439581229999476,
+  "max_child_rss_kib": 121680,
+  "scope": "portable compilation and execution including 7,500,000-byte fixed empty-block stress"
+}

@@ -93,6 +93,153 @@ namespace XpertvPortRoku.Tests
                 false, false);
         }
 
+        private static void RunDeflateBoundaryCases(string root)
+        {
+            RunPackageCase(root, "raw-stored-final", 254,
+                "b6b1ec266e55d197239004690104a1fd963565bd9125643a49d3e883215082fc",
+                12345, 254,
+                "b6b1ec266e55d197239004690104a1fd963565bd9125643a49d3e883215082fc",
+                true, false);
+            RunPackageCase(root, "raw-fixed-final", 265,
+                "5113903634ead1be2493d0f0bf78358be661a0ea8b471c212e4ce11a908cf3e0",
+                12345, 265,
+                "5113903634ead1be2493d0f0bf78358be661a0ea8b471c212e4ce11a908cf3e0",
+                true, false);
+            RunPackageCase(root, "raw-dynamic-final", 2499,
+                "8dab6dba8bf78922f06616173f572db70b5caf1b90e265b21da8b9468f368377",
+                12345, 2499,
+                "8dab6dba8bf78922f06616173f572db70b5caf1b90e265b21da8b9468f368377",
+                true, false);
+            RunPackageCase(root, "raw-mixed-blocks", 273,
+                "134ca17241f88415f84050cbb59c065d722457b845fde92f31e30d4b86145370",
+                12345, 273,
+                "134ca17241f88415f84050cbb59c065d722457b845fde92f31e30d4b86145370",
+                true, false);
+            RunPackageCase(root, "raw-empty-padding", 248,
+                "35a526af73a85513e7474e6c8c08639a5e5e8150377c2061a02fe05d65994f6b",
+                12345, 248,
+                "35a526af73a85513e7474e6c8c08639a5e5e8150377c2061a02fe05d65994f6b",
+                true, false);
+            RunPackageCase(root, "raw-stored-padding", 254,
+                "3342bd637aa057d65b48c10e826485a37ffadc96de3c479b8d442592f513f118",
+                12345, 254,
+                "3342bd637aa057d65b48c10e826485a37ffadc96de3c479b8d442592f513f118",
+                true, false);
+            RunPackageCase(root, "raw-empty-stored", 251,
+                "d7a2c93b828b2e39ba68fb9f4f2e6fbe36def500e22334e8308d1f71a81801a8",
+                12345, 251,
+                "d7a2c93b828b2e39ba68fb9f4f2e6fbe36def500e22334e8308d1f71a81801a8",
+                true, false);
+            RunPackageCase(root, "raw-stored-incomplete", 253,
+                "ae8df5c7cb0135585b54d2ae8f20175accad20c22c612a16863fd469e1502621",
+                12345, 253,
+                "ae8df5c7cb0135585b54d2ae8f20175accad20c22c612a16863fd469e1502621",
+                false, false);
+            RunPackageCase(root, "raw-stored-complement", 254,
+                "f4fd8ea35829e5fd5191f8d8d6bc3c6137c954bb49170c8de632b645252c8fa7",
+                12345, 254,
+                "f4fd8ea35829e5fd5191f8d8d6bc3c6137c954bb49170c8de632b645252c8fa7",
+                false, false);
+            RunPackageCase(root, "raw-nonfinal", 254,
+                "7d0b199c9f6132536ffb5fa254567ceea3276e1bc14cf21a254a985c08ffa57b",
+                12345, 254,
+                "7d0b199c9f6132536ffb5fa254567ceea3276e1bc14cf21a254a985c08ffa57b",
+                false, false);
+            RunPackageCase(root, "raw-reserved-block", 247,
+                "a92994d75c6c08f57dfa19b31c5a88fa20a6453f4f0b6fcbc5a2ca51f21a7ed2",
+                12345, 247,
+                "a92994d75c6c08f57dfa19b31c5a88fa20a6453f4f0b6fcbc5a2ca51f21a7ed2",
+                false, false);
+            RunPackageCase(root, "raw-fixed-truncated", 264,
+                "d036be1038e165ce42910fe59d4de741d1bb682862e58847fd23e06ae2339eca",
+                12345, 264,
+                "d036be1038e165ce42910fe59d4de741d1bb682862e58847fd23e06ae2339eca",
+                false, false);
+            RunPackageCase(root, "raw-dynamic-truncated", 2498,
+                "f059d1b4bfcc60062b03e2d427cfab6b8c4608aa18c31c8cca81eb3540581b26",
+                12345, 2498,
+                "f059d1b4bfcc60062b03e2d427cfab6b8c4608aa18c31c8cca81eb3540581b26",
+                false, false);
+            RunPackageCase(root, "raw-dynamic-trailing", 2500,
+                "68bbc77ff4b8cbb0acb36de1ebba1cfe1d844accc6404093f572f3006b37792f",
+                12345, 2500,
+                "68bbc77ff4b8cbb0acb36de1ebba1cfe1d844accc6404093f572f3006b37792f",
+                false, false);
+            RunPackageCase(root, "raw-empty-concatenated", 250,
+                "591895640dc3e832a76e7c53d94720339bc29badc7a594bfc1d005be8fcc161d",
+                12345, 250,
+                "591895640dc3e832a76e7c53d94720339bc29badc7a594bfc1d005be8fcc161d",
+                false, false);
+            RunPackageCase(root, "raw-size-understated", 265,
+                "1bfe3618ac7de48a6c63409b168f4bd1cb35e8c31646d0ebaa929500f67c53ac",
+                12345, 265,
+                "1bfe3618ac7de48a6c63409b168f4bd1cb35e8c31646d0ebaa929500f67c53ac",
+                false, false);
+            RunPackageCase(root, "raw-size-overstated", 265,
+                "d203db3b1725dc493594bcb5a66fbf5e93dda3d09bdc16c6c66a490fec85f66a",
+                12345, 265,
+                "d203db3b1725dc493594bcb5a66fbf5e93dda3d09bdc16c6c66a490fec85f66a",
+                false, false);
+            RunPackageCase(root, "raw-empty-without-eob", 247,
+                "5d3322dfacd3ea3527007fcb5a6a912e4558a7a562d4b8474500431ca8be1778",
+                12345, 247,
+                "5d3322dfacd3ea3527007fcb5a6a912e4558a7a562d4b8474500431ca8be1778",
+                false, false);
+            RunPackageCase(root, "raw-distance-without-history", 249,
+                "7b286f024f1f2b71d600d6daf024c6ca83da2cd5a927a38d9f3857a90fe6e2f5",
+                12345, 249,
+                "7b286f024f1f2b71d600d6daf024c6ca83da2cd5a927a38d9f3857a90fe6e2f5",
+                false, false);
+        }
+
+        private static void RunAdmissionLimitCases(string root)
+        {
+            Run("Installer deflate bounded empty blocks", () =>
+            {
+                // Diez bits por bloque fijo vacío (BTYPE=01, EOB=0000000).
+                // El escaneo no genera salida ni requiere una tabla por bloque.
+                const int blocks = 6000000;
+                byte[] raw = new byte[(blocks * 10 + 7) / 8];
+                for (int index = 0; index < blocks; index++)
+                {
+                    int bit = index * 10 + 1;
+                    raw[bit / 8] |= (byte)(1 << (bit % 8));
+                }
+                int finalBit = (blocks - 1) * 10;
+                raw[finalBit / 8] |= (byte)(1 << (finalBit % 8));
+                Type boundary = typeof(MainForm).GetNestedType("DeflateBoundary", BindingFlags.NonPublic);
+                if (boundary == null) throw new MissingMemberException("DeflateBoundary");
+                Invoke(boundary, "Verify", raw, 0, raw.Length, 0);
+            });
+            string[] names = { "exact bounds", "archive excess", "expanded excess",
+                "entry excess", "member excess", "manifest excess" };
+            int[][] values = {
+                new[] { 254, 37, 2, 34, 1, 34 },
+                new[] { 253, 37, 2, 34, 1, 34 },
+                new[] { 254, 36, 2, 34, 1, 34 },
+                new[] { 254, 37, 1, 34, 1, 34 },
+                new[] { 254, 37, 2, 33, 1, 34 },
+                new[] { 254, 37, 2, 34, 1, 33 }
+            };
+            const string digest = "b6b1ec266e55d197239004690104a1fd963565bd9125643a49d3e883215082fc";
+            for (int index = 0; index < names.Length; index++)
+            {
+                int selected = index;
+                Runner.RunWithFixture("Installer admission " + names[selected],
+                    () => CaseRunner.ReadFixture(root, "raw-stored-final", 254, digest), bytes =>
+                {
+                    Type limitType = typeof(MainForm).GetNestedType("AdmissionLimits", BindingFlags.NonPublic);
+                    object[] arguments = Array.ConvertAll(values[selected], value => (object)value);
+                    object limits = Activator.CreateInstance(limitType,
+                        BindingFlags.Instance | BindingFlags.NonPublic, null, arguments, null);
+                    Action validate = () => Invoke(typeof(MainForm), "ValidateUpdatePackage",
+                        bytes, 12345, limits);
+                    if (selected == 0) validate();
+                    else Reject<InvalidDataException>(validate);
+                });
+            }
+        }
+
         private static void RunProvisionalCases()
         {
             Run("Installer stale provisional is discarded", () => CheckProvisional(false));

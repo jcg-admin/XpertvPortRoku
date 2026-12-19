@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ $# != 3 ]]; then
+    echo "Usage: $0 SDK_ROOT NET48_REFERENCE_DIRECTORY OUTPUT_DIRECTORY" >&2
+    exit 64
+fi
+sdk=$(realpath "$1")
+reference=$(realpath "$2")
+mkdir -p "$3"
+out=$(realpath "$3")
+cd "$(dirname "$0")/../.."
+export DOTNET_ROOT="$sdk" DOTNET_CLI_HOME="$out/home"
+export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+refs=()
+for assembly in mscorlib System System.Core System.Drawing System.Windows.Forms System.Web.Extensions System.Xml System.IO.Compression; do
+    refs+=("-r:$reference/$assembly.dll")
+done
+"$sdk/dotnet" "$sdk/sdk/8.0.428/Roslyn/bincore/csc.dll" \
+    -nologo -nostdlib+ -target:exe -deterministic+ -langversion:5 -optimize+ \
+    -main:XpertvPortRoku.Tests.DesktopCharacterization \
+    "-out:$out/DesktopCharacterization.exe" "${refs[@]}" \
+    tests/desktop/*.cs \
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs" \
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs" > "$out/compile.log" 2>&1
+sha256sum "$out/DesktopCharacterization.exe" > "$out/identity.sha256"

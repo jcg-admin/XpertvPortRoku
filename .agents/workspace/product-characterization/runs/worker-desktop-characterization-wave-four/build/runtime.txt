@@ -1,0 +1,47 @@
+.NET SDK:
+ Version:           8.0.428
+ Commit:            742a7a66c3
+ Workload version:  8.0.400-manifests.a830daf1
+ MSBuild version:   17.11.71+2613e0705
+
+Runtime Environment:
+ OS Name:     debian
+ OS Version:  13
+ OS Platform: Linux
+ RID:         linux-x64
+ Base Path:   /workspace/scratch/f1e601bb1d3b/sdk/sdk/8.0.428/
+
+.NET workloads installed:
+Configured to use loose manifests when installing new manifests.
+There are no installed workloads to display.
+
+Host:
+  Version:      8.0.34
+  Architecture: x64
+  Commit:       b455eab3a0
+
+.NET SDKs installed:
+  8.0.428 [/workspace/scratch/f1e601bb1d3b/sdk/sdk]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 8.0.34 [/workspace/scratch/f1e601bb1d3b/sdk/shared/Microsoft.AspNetCore.App]
+  Microsoft.NETCore.App 8.0.34 [/workspace/scratch/f1e601bb1d3b/sdk/shared/Microsoft.NETCore.App]
+
+Other architectures found:
+  None
+
+Environment variables:
+  Not set
+
+global.json file:
+  /workspace/scratch/f1e601bb1d3b/candidate/global.json
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download
+4.11.0-3.25569.22 (3fb752d4)
+
+Operating system: Linux 6.18.64 x86_64
+Native Windows/net48: unavailable

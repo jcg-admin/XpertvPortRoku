@@ -196,8 +196,11 @@ namespace XpertvPortRoku.Tests
             RunProvisionalCases();
             PackageSelectionCharacterization.RunAll(Runner);
             RunSessionSequenceCases();
+            RunSessionResponseCases();
             HarnessCharacterization.RunAll(Runner);
             RunPackageCases(args.Length == 1 ? args[0] : null);
+            RunDeflateBoundaryCases(args.Length == 1 ? args[0] : null);
+            RunAdmissionLimitCases(args.Length == 1 ? args[0] : null);
             RunPackageConsumptionCases(args.Length == 1 ? args[0] : null);
             return Runner.ExitCode;
         }

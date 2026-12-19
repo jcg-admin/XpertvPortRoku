@@ -1,0 +1,9 @@
+4d88546bfb76137cdb320a4a8b1488e53504fb8cde93803fb6c2742112661106  ../inputs/Roku/workers/worker-02/dispatches/CHARACTERIZATION-0004/XPR-COORD-W02-CHARACTERIZATION-0004-v1.0.0.md
+d7fb0f7c8dc1d5b6077986c968c5ed49c0d0378126600d9e08cc35ab9c7ae78d  ../inputs/Roku/workers/worker-02/dispatches/CHARACTERIZATION-0004/checksums.sha256
+7121424d8c188e9f95e8cc054e8f58bc1af8c71832bb16286d76449af42303f2  ../inputs/Roku/workers/worker-02/dispatches/CHARACTERIZATION-0004/reference.json
+40f6909a955afdb3009a5293afefcd5117ee9c3c5161d05549fb636a9267c72d  ../inputs/Roku/project-checkpoints/coord-0035/xpr-coord-0035-delta.tar.xz
+32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690  ../authority-input/Roku/instructions/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md
+0c7354b479f1baac0ef418aa9562f9e8f1ecae0056c4edab1ef75886462d51e8  ../authority-input/Roku/project-controls/XPR-COORD-LOCAL-ENGINEERING-0001/XPR-COORD-LOCAL-ENGINEERING-0001-v1.0.0.rst
+6f8b64ef9644b11bcab6748ebfec088d2ae4868df26204bb2354c3ada0f09cbe  ../tools-input/Roku/dotnet-sdk-8.0.428-linux-x64.tar.gz
+8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2  ../tools-input/Roku/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg
+6af228d0cd820f33a554ae56f2eb74e632779cdb2a7117447be9a230e22ef6ca  ../tools-input/XPR-Private-Custody/worker-02/handover-0002/xpr-worker-02-handover-0002-full.bundle

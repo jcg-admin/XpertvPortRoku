@@ -220,3 +220,34 @@ NOT_RUN; cualquier FAIL conserva precedencia. No usar el resultado Linux
 como sustituto de esta ejecución. No es preciso adquirir SDK ni net48
 otra vez. El expediente worker-desktop-characterization-wave-three
 contiene los resultados y las obligaciones no ejecutadas.
+
+Oleada CHARACTERIZATION-0004
+---------------------------
+
+El analizador productivo DeflateBoundary comprueba BFINAL, LEN/NLEN,
+árboles Huffman, EOB, distancias, cardinalidad expandida y consumo del
+último byte comprimido. No exige relleno nulo. ZipArchive conserva CRC
+y manifest; no cambian límites ni autoridad.
+
+Para repetir se recuperan los 16 originales desde la ruta
+research/worker02/inc-0018/fixtures/ del bundle privado inc-0025,
+se verifican sus hashes y se copian los 19 ZIP nuevos de
+tests/desktop/fixtures/deflate/ a la carpeta privada. El generador opcional
+escribe en una carpeta nueva; los tests utilizan los bytes fijados.
+
+La suite portable conserva las secuencias históricas y el arnés.
+Se agregan 19 ZIP, seis límites parametrizados, un escaneo de seis millones
+de bloques fijos vacíos y ocho casos de predicado/escritor Bridge.
+113 casos completos compilados en C# 5/net48, todos NOT_RUN nativos.
+Portable final: 71 ejecutados, 70 PASS y un FAIL de retiro D05.
+
+El antiguo caso Bridge sequence observes late response window pasa a
+Bridge sequence suppresses obsolete success por corrección autorizada.
+La vigencia se revalida antes del encabezado y cuerpo, sin sostener
+procLock durante I/O. No se garantiza retirar bytes ya entregados o en
+escritura. Las secuencias completas siguen NOT_RUN nativas.
+
+D05 conserva el FAIL de retiro de un archivo ajeno que reutiliza una
+ruta. Una cola en memoria no constituye recuperación duradera.
+La salida portable 1 corresponde a esa falla abierta, no a D04.
+Véase el expediente worker-desktop-characterization-wave-four.

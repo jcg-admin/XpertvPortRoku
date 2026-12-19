@@ -161,6 +161,56 @@ namespace XpertvPortRoku.Tests
                 selection.RetryRetirements(messages.Add);
                 Require(!File.Exists(path) && selection.PendingRetirements.Length == 0);
             }));
+            runner.Run("Installer close retries outstanding retirements", () => WithRoot(root =>
+            {
+                string old = Path.Combine(root, "old.zip");
+                string selected = Path.Combine(root, "selected.zip");
+                bool blocked = true;
+                var selection = new PackageSelection<object>(path =>
+                {
+                    if (blocked) throw new IOException("Controlled denial");
+                    File.Delete(path);
+                });
+                Require(selection.Publish(old, Bytes, new object(), () => true, Ignore));
+                Require(selection.Publish(selected, Bytes, new object(), () => true, Ignore));
+                // RetireDownload usa SelectEmbedded al cerrar Form.
+                blocked = false;
+                selection.SelectEmbedded(Ignore);
+                Require(selection.Path == null && selection.Authority == null);
+                Require(selection.PendingRetirements.Length == 0 &&
+                    !File.Exists(old) && !File.Exists(selected));
+            }));
+            runner.Run("Installer close failure has no durable retry", () => WithRoot(root =>
+            {
+                string path = Path.Combine(root, "owned.zip");
+                var selection = new PackageSelection<object>(_ =>
+                    { throw new UnauthorizedAccessException("Controlled denial"); });
+                Require(selection.Publish(path, Bytes, new object(), () => true, Ignore));
+                selection.SelectEmbedded(Ignore);
+                Require(selection.PendingRetirements.Length == 1 && File.Exists(path));
+                var reopened = new PackageSelection<object>();
+                Require(reopened.PendingRetirements.Length == 0 && File.Exists(path));
+            }));
+            runner.Run("Installer retirement must preserve externally replaced path", () => WithRoot(root =>
+            {
+                string path = Path.Combine(root, "owned.zip");
+                bool blocked = true;
+                var selection = new PackageSelection<object>(candidate =>
+                {
+                    if (blocked) throw new IOException("Controlled denial");
+                    File.Delete(candidate);
+                });
+                Require(selection.Publish(path, Bytes, new object(), () => true, Ignore));
+                selection.SelectEmbedded(Ignore);
+                Require(selection.PendingRetirements.Length == 1);
+                File.Delete(path);
+                File.WriteAllBytes(path, new byte[] { 9 });
+                blocked = false;
+                selection.RetryRetirements(Ignore);
+                // Contrato pendiente: la ruta sola no identifica el archivo original.
+                if (!File.Exists(path) || File.ReadAllBytes(path)[0] != 9)
+                    throw new InvalidOperationException("Retirement deleted a replacement file");
+            }));
         }
 
         // Punto de entrada portable; la compilación net48 elige el ejecutor completo.

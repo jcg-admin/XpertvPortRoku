@@ -113,7 +113,7 @@ namespace XpertvPortRoku.Tests
                     Equal(successorSid, BridgeField(form, "activeSid"));
                 }
             }));
-            Run("Bridge sequence observes late response window", () => WithSessionRoot(root =>
+            Run("Bridge sequence suppresses obsolete success", () => WithSessionRoot(root =>
             {
                 BridgeForm form = UninitializedBridge();
                 var operations = SessionOperations(root, form);
@@ -126,7 +126,7 @@ namespace XpertvPortRoku.Tests
                     return true;
                 };
                 // La presentación sucede después de CanStart y antes del envío.
-                // El resultado esperado documenta la brecha AS-IS, no su corrección.
+                // La expectativa vigente exige que A no emita éxito después de sustituirse.
                 operations.Label = text =>
                 {
                     if (!text.StartsWith("Transmitiendo")) return;
@@ -141,10 +141,37 @@ namespace XpertvPortRoku.Tests
                 {
                     InvokeBridge(form, "HandleSession", output, SyntheticRequest, "localhost", operations);
                     string response = Encoding.UTF8.GetString(output.ToArray());
-                    Equal(true, response.StartsWith("HTTP/1.1 200"));
-                    Equal(true, response.Contains(previousSid));
-                    Equal(false, response.Contains(successorSid));
+                    Equal("", response);
                     Equal(successorSid, BridgeField(form, "activeSid"));
+                    Equal(-1L, StopSession(form, previousSid, null));
+                    Equal(successorSid, BridgeField(form, "activeSid"));
+                }
+            }));
+            Run("Bridge sequence cancellation during presentation suppresses success", () => WithSessionRoot(root =>
+            {
+                BridgeForm form = UninitializedBridge();
+                var operations = SessionOperations(root, form);
+                operations.Label = text =>
+                {
+                    if (text.StartsWith("Transmitiendo")) StopSession(form, null, null);
+                };
+                using (var output = new MemoryStream())
+                {
+                    InvokeBridge(form, "HandleSession", output, SyntheticRequest, "localhost", operations);
+                    Equal(0L, output.Length);
+                    Equal<object>(null, BridgeField(form, "activeSid"));
+                }
+            }));
+            Run("Bridge sequence budget expires before response", () => WithSessionRoot(root =>
+            {
+                BridgeForm form = UninitializedBridge();
+                var operations = SessionOperations(root, form);
+                operations.ResponseElapsedMilliseconds = _ => 15500L;
+                using (var output = new MemoryStream())
+                {
+                    InvokeBridge(form, "HandleSession", output, SyntheticRequest, "localhost", operations);
+                    Equal(0L, output.Length);
+                    Equal<object>(null, BridgeField(form, "activeSid"));
                 }
             }));
             Run("Bridge sequence cancellation during probe prevents launch", () => WithSessionRoot(root =>
@@ -189,6 +216,24 @@ namespace XpertvPortRoku.Tests
                     InvokeBridge(form, "HandleHlsFile", output, "/hls/old/seg.ts", read);
                     Equal(true, Encoding.UTF8.GetString(output.ToArray()).StartsWith("HTTP/1.1 404"));
                     Equal(successor, BridgeField(form, "activeDir"));
+                }
+            }));
+            Run("Bridge sequence HLS epoch replaced during read", () => WithSessionRoot(root =>
+            {
+                BridgeForm form = UninitializedBridge();
+                SetBridgeField(form, "activeSid", "same");
+                SetBridgeField(form, "activeDir", root);
+                File.WriteAllBytes(Path.Combine(root, "seg.ts"), new byte[] { 1, 2 });
+                Func<string, byte[]> read = path =>
+                {
+                    byte[] bytes = File.ReadAllBytes(path);
+                    SetBridgeField(form, "sessionEpoch", 1L);
+                    return bytes;
+                };
+                using (var output = new MemoryStream())
+                {
+                    InvokeBridge(form, "HandleHlsFile", output, "/hls/same/seg.ts", read);
+                    Equal(true, Encoding.UTF8.GetString(output.ToArray()).StartsWith("HTTP/1.1 404"));
                 }
             }));
             Run("Bridge sequence delayed retirement preserves successor", () => WithSessionRoot(root =>

@@ -1,0 +1,12 @@
+{
+  "control": "XPR-COORD-W02-CHARACTERIZATION-0004",
+  "disposition": "candidate_documentation_updated",
+  "updated": [
+    {"path": "tests/desktop/README.rst", "scope": "suite, fixture provenance, RED/GREEN and limits"},
+    {"path": "doc/architecture/installer.rst", "scope": "D04 strict boundaries and D05 retirement identity"},
+    {"path": "doc/architecture/bridge.rst", "scope": "D02 response and HLS fencing, incomplete transport"}
+  ],
+  "preserved": ["historical reports", "distributed binaries", "OTA authority", "D03-F01-SPIKE reservation"],
+  "pending": ["native qualification", "consumer correlation W01", "resource identity and durable cleanup"],
+  "institutional_promotion": false
+}

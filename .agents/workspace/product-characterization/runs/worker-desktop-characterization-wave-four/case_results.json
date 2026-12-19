@@ -1,0 +1,1039 @@
+{
+  "control": "XPR-COORD-W02-CHARACTERIZATION-0004",
+  "assignment": "XPR-W02-A0001",
+  "net48": {
+    "total": 113,
+    "compiled": 113,
+    "passed": 0,
+    "failed": 0,
+    "not_run": 113
+  },
+  "net8_linux_portable": {
+    "executed": 71,
+    "passed": 70,
+    "failed": 1,
+    "not_run_in_full_suite": 42,
+    "exit_code": 1
+  },
+  "cases": [
+    {
+      "name": "Bridge language aliases",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge Latin Spanish priority",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge stable audio ordering",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge ambiguous audio",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge missing audio",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge six-track ordering",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer manifest version",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer duplicate version",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer missing version",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer noncanonical version key",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer manifest size",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer download exact limit",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer download excess",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer source syntax",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge owner and cancellation",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge time budget boundary",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge stale admission and SID",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge encoder argument divergence",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge language metadata overrides tag",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge hints classify unknown audio",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge classification priority and identity",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge unknown language remains unknown",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge audio count boundary",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge complete transcode arguments",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge HLS readiness boundaries",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge HLS replaced session identity",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer CRC reference vector",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer product exception is failure",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer stale provisional is discarded",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer current provisional is retained",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer locked stale provisional remains rejected",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer missing provisional cleanup is idempotent",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Harness missing directory",
+      "introduced": false,
+      "scope": "harness",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Harness missing file",
+      "introduced": false,
+      "scope": "harness",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Harness unreadable input",
+      "introduced": false,
+      "scope": "harness",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Harness wrong size",
+      "introduced": false,
+      "scope": "harness",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Harness wrong digest",
+      "introduced": false,
+      "scope": "harness",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Harness valid identity",
+      "introduced": false,
+      "scope": "harness",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Harness failure precedence",
+      "introduced": false,
+      "scope": "harness",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Harness failure before unavailable fixture",
+      "introduced": false,
+      "scope": "harness",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Harness consumer access denial is failure",
+      "introduced": false,
+      "scope": "harness",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP stored",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP deflated",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP multiple",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP compressed-manifest",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP no-manifest",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP wrong-version",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP ambiguous-version",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP identity-mismatch",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP identity-size",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP crc",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP trailing",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP concatenated",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP local-name",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP truncated-eob",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP duplicate",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP ratio-over",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer sequence stale before write",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer sequence stale after write retains predecessor",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer sequence replacement of selection during write",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer sequence collision preserves existing file",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer sequence consume verified snapshot",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer sequence absent or replaced authority",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer sequence pending retirement and retry",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer sequence manual and embedded provenance",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer sequence stale provisional retirement retry",
+      "introduced": false,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Bridge sequence cancelled before producer ready",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge sequence successor before ready preserves owner",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge sequence suppresses obsolete success",
+      "introduced": false,
+      "scope": "product",
+      "previous_name": "Bridge sequence observes late response window",
+      "expectation_change": "Authorized correction: obsolete success must be suppressed, not characterized as accepted",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge sequence cancellation during probe prevents launch",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge sequence HLS replaced during read",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge sequence delayed retirement preserves successor",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer native route validates downloaded consumption",
+      "introduced": false,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Installer close retries outstanding retirements",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer close failure has no durable retry",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer retirement must preserve externally replaced path",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "FAIL",
+      "net8_reason": "System.InvalidOperationException: Retirement deleted a replacement file",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled"
+    },
+    {
+      "name": "Installer ZIP raw-stored-final",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-fixed-final",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-dynamic-final",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-mixed-blocks",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-empty-padding",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-stored-padding",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-empty-stored",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-stored-incomplete",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-stored-complement",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-nonfinal",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-reserved-block",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-fixed-truncated",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-dynamic-truncated",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-dynamic-trailing",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-empty-concatenated",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-size-understated",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-size-overstated",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-empty-without-eob",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer ZIP raw-distance-without-history",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer deflate bounded empty blocks",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer admission exact bounds",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer admission archive excess",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer admission expanded excess",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer admission entry excess",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer admission member excess",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Installer admission manifest excess",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Bridge response current owner and SID",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Bridge response replaced owner",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Bridge response wrong SID with same epoch",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Bridge response cancellation",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Bridge response expired budget",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Bridge writer rejects stale before header",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Bridge writer omits body after header revocation",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Bridge writer sends current complete body",
+      "introduced": true,
+      "scope": "product",
+      "net8_linux": "PASS",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_reason": "Executed under .NET 8.0.34 on Linux using literal product declarations or shared harness"
+    },
+    {
+      "name": "Bridge sequence cancellation during presentation suppresses success",
+      "introduced": true,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge sequence budget expires before response",
+      "introduced": true,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    },
+    {
+      "name": "Bridge sequence HLS epoch replaced during read",
+      "introduced": true,
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable; compiled",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not included in literal portable extraction; native route unexecuted"
+    }
+  ]
+}

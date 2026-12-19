@@ -90,3 +90,19 @@ pasa los diez. El resultado sólo aplica a los métodos aislados en .NET 8.
 Se requiere .NET Framework con ZipArchive para compilar en Windows.
 
 .. literalinclude:: ../../research/runs/installer_versions.log
+
+Caracterización local dirigida CHARACTERIZATION-0004
+---------------------------------------------------
+
+D04 comprueba la sintaxis raw DEFLATE y el consumo exacto del miembro
+antes de la decodificación y CRC existentes. Los tres contraejemplos
+históricos se rechazan en .NET 8; se conservan bloques almacenados,
+fijos y dinámicos válidos, incluido relleno no nulo. No se modifica
+la autoridad de admisión ni el ámbito OTA.
+
+D05 mantiene abierta la identidad de archivo: un reintento por ruta
+puede borrar otro archivo que la reutilizó. El cierre reintenta dentro
+de la instancia, pero la cola no sobrevive al cierre. Se requiere
+propiedad por identidad de archivo y recuperación duradera cualificada
+en Windows; comparar nombre o hash y eliminar por ruta no basta.
+No se acredita WinForms, NTFS ni distribución.

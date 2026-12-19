@@ -756,7 +756,7 @@ namespace XuperTvInstaller
         private sealed class UpdateMember
         {
             internal string Name;
-            internal int Local, End, Length, Compressed;
+            internal int Local, End, Length, Compressed, DataStart, Method;
             internal uint Crc;
         }
 
@@ -884,7 +884,8 @@ namespace XuperTvInstaller
                 if (name == "manifest") RequireUpdate(!dir && expanded <= limits.Manifest,
                     "Límite de manifest");
                 members.Add(new UpdateMember { Name = name, Local = lp, End = dataEnd,
-                    Length = (int)expanded, Compressed = (int)compressed, Crc = crc });
+                    Length = (int)expanded, Compressed = (int)compressed, Crc = crc,
+                    DataStart = dataStart, Method = method });
                 pos = next;
             }
             RequireUpdate(pos == end && total <= (long)bytes.Length * limits.Ratio,
@@ -913,6 +914,214 @@ namespace XuperTvInstaller
             }
             RequireUpdate(cursor == start, "Bytes ZIP sin entrada");
             return members;
+        }
+
+        // Valida la estructura raw DEFLATE sin almacenar los bytes expandidos.
+        // ZipArchive conserva la responsabilidad de decodificar y verificar CRC.
+        private sealed class DeflateBoundary
+        {
+            private readonly byte[] bytes;
+            private readonly int start, bitLimit;
+            private int position, expanded;
+            private readonly int expected;
+            private readonly int[] lengths = new int[318];
+            private readonly int[] alphabet = new int[19];
+            private readonly Huffman codes = new Huffman(19);
+            private readonly Huffman literals = new Huffman(288);
+            private readonly Huffman distances = new Huffman(32);
+            private static readonly int[] LengthBase =
+                { 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43,
+                    51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258 };
+            private static readonly int[] LengthExtra =
+                { 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3,
+                    3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0 };
+            private static readonly int[] DistanceBase =
+                { 1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193,
+                    257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145,
+                    8193, 12289, 16385, 24577 };
+            private static readonly int[] CodeOrder =
+                { 16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15 };
+            private static readonly Huffman FixedLiterals = CreateFixedLiterals();
+            private static readonly Huffman FixedDistances = CreateFixedDistances();
+
+            private DeflateBoundary(byte[] bytes, int start, int count, int expected)
+            {
+                this.bytes = bytes;
+                this.start = start;
+                this.expected = expected;
+                bitLimit = checked(count * 8);
+            }
+
+            internal static void Verify(byte[] bytes, int start, int count, int expected)
+            {
+                new DeflateBoundary(bytes, start, count, expected).Scan();
+            }
+
+            private int Read(int count)
+            {
+                RequireUpdate(count <= bitLimit - position, "Flujo DEFLATE truncado");
+                int value = 0;
+                for (int i = 0; i < count; i++, position++)
+                    value |= ((bytes[start + position / 8] >> (position % 8)) & 1) << i;
+                return value;
+            }
+
+            private void AddExpanded(int count)
+            {
+                RequireUpdate(count <= expected - expanded, "Longitud DEFLATE excedida");
+                expanded += count;
+            }
+
+            // Tabla canónica: memoria constante y reutilizada por todos los bloques.
+            private sealed class Huffman
+            {
+                private readonly int[] counts = new int[16];
+                private readonly int[] offsets = new int[16];
+                private readonly int[] symbols;
+                private int maximum;
+
+                internal Huffman(int capacity) { symbols = new int[capacity]; }
+
+                internal void Build(int[] source, int start, int length,
+                    bool allowEmpty, bool allowSingle)
+                {
+                    Array.Clear(counts, 0, counts.Length);
+                    maximum = 0;
+                    for (int i = 0; i < length; i++)
+                    {
+                        int bits = source[start + i];
+                        if (bits == 0) continue;
+                        counts[bits]++;
+                        maximum = Math.Max(maximum, bits);
+                    }
+                    RequireUpdate(maximum != 0 || allowEmpty, "Árbol DEFLATE vacío");
+                    if (maximum == 0) return;
+                    int remaining = 1, offset = 0;
+                    for (int bits = 1; bits <= maximum; bits++)
+                    {
+                        remaining = remaining * 2 - counts[bits];
+                        RequireUpdate(remaining >= 0, "Árbol DEFLATE sobresuscrito");
+                        offsets[bits] = offset;
+                        offset += counts[bits];
+                    }
+                    RequireUpdate(remaining == 0 || (allowSingle && maximum == 1),
+                        "Árbol DEFLATE incompleto");
+                    for (int i = 0; i < length; i++)
+                    {
+                        int bits = source[start + i];
+                        if (bits != 0) symbols[offsets[bits]++] = i;
+                    }
+                }
+
+                internal int Decode(DeflateBoundary input)
+                {
+                    int code = 0, first = 0, index = 0;
+                    for (int bits = 1; bits <= maximum; bits++)
+                    {
+                        code = (code << 1) | input.Read(1);
+                        int count = counts[bits];
+                        if (code >= first && code - first < count)
+                            return symbols[index + code - first];
+                        index += count;
+                        first = (first + count) << 1;
+                    }
+                    throw new InvalidDataException("Código DEFLATE inválido");
+                }
+            }
+
+            private static Huffman CreateFixedLiterals()
+            {
+                int[] fixedLengths = new int[288];
+                for (int i = 0; i < fixedLengths.Length; i++)
+                    fixedLengths[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
+                var tree = new Huffman(fixedLengths.Length);
+                tree.Build(fixedLengths, 0, fixedLengths.Length, false, false);
+                return tree;
+            }
+
+            private static Huffman CreateFixedDistances()
+            {
+                int[] fixedLengths = new int[32];
+                for (int i = 0; i < fixedLengths.Length; i++) fixedLengths[i] = 5;
+                var tree = new Huffman(fixedLengths.Length);
+                tree.Build(fixedLengths, 0, fixedLengths.Length, false, false);
+                return tree;
+            }
+
+            private void ReadDynamicTrees()
+            {
+                int literalCount = Read(5) + 257, distanceCount = Read(5) + 1;
+                int codeCount = Read(4) + 4;
+                RequireUpdate(literalCount <= 286, "Cantidad de literales DEFLATE inválida");
+                Array.Clear(alphabet, 0, alphabet.Length);
+                for (int i = 0; i < codeCount; i++) alphabet[CodeOrder[i]] = Read(3);
+                codes.Build(alphabet, 0, alphabet.Length, false, false);
+                int total = literalCount + distanceCount;
+                for (int index = 0; index < total;)
+                {
+                    int value = codes.Decode(this), repeat = 1;
+                    if (value == 16)
+                    {
+                        RequireUpdate(index > 0, "Repetición DEFLATE sin precedente");
+                        value = lengths[index - 1];
+                        repeat = Read(2) + 3;
+                    }
+                    else if (value == 17) { value = 0; repeat = Read(3) + 3; }
+                    else if (value == 18) { value = 0; repeat = Read(7) + 11; }
+                    RequireUpdate(repeat <= total - index, "Repetición DEFLATE excedida");
+                    while (repeat-- > 0) lengths[index++] = value;
+                }
+                RequireUpdate(lengths[256] != 0, "Árbol DEFLATE sin EOB");
+                literals.Build(lengths, 0, literalCount, false, true);
+                distances.Build(lengths, literalCount, distanceCount, true, true);
+            }
+
+            private void ScanCompressed(Huffman literal, Huffman distance)
+            {
+                while (true)
+                {
+                    int symbol = literal.Decode(this);
+                    if (symbol < 256) { AddExpanded(1); continue; }
+                    if (symbol == 256) return;
+                    RequireUpdate(symbol <= 285, "Longitud DEFLATE reservada");
+                    int index = symbol - 257;
+                    int length = LengthBase[index] + Read(LengthExtra[index]);
+                    int code = distance.Decode(this);
+                    RequireUpdate(code < 30, "Distancia DEFLATE reservada");
+                    int offset = DistanceBase[code] + Read(code < 4 ? 0 : code / 2 - 1);
+                    RequireUpdate(offset <= expanded, "Distancia DEFLATE sin historial");
+                    AddExpanded(length);
+                }
+            }
+
+            private void Scan()
+            {
+                bool final;
+                do
+                {
+                    final = Read(1) != 0;
+                    int type = Read(2);
+                    if (type == 0)
+                    {
+                        Read((8 - position % 8) % 8);
+                        int length = Read(16), complement = Read(16);
+                        RequireUpdate((length ^ complement) == 65535, "LEN/NLEN DEFLATE inválido");
+                        RequireUpdate(length <= (bitLimit - position) / 8, "Bloque DEFLATE truncado");
+                        AddExpanded(length);
+                        position += length * 8;
+                    }
+                    else if (type == 1) ScanCompressed(FixedLiterals, FixedDistances);
+                    else if (type == 2)
+                    {
+                        ReadDynamicTrees();
+                        ScanCompressed(literals, distances);
+                    }
+                    else throw new InvalidDataException("Tipo de bloque DEFLATE reservado");
+                } while (!final);
+                // Los bits restantes del último byte no tienen valor obligatorio.
+                RequireUpdate((position + 7) / 8 == bitLimit / 8, "Bytes posteriores a DEFLATE final");
+                RequireUpdate(expanded == expected, "Longitud DEFLATE inconsistente");
+            }
         }
 
         private static readonly uint[] UpdateCrcTable = CreateUpdateCrcTable();
@@ -951,6 +1160,8 @@ namespace XuperTvInstaller
                     ZipArchiveEntry entry = archive.Entries[i];
                     RequireUpdate(entry.FullName == member.Name && entry.Length == member.Length &&
                         entry.CompressedLength == member.Compressed, "Interpretación ZIP inconsistente");
+                    if (member.Method == 8)
+                        DeflateBoundary.Verify(bytes, member.DataStart, member.Compressed, member.Length);
                     uint crc = 0xffffffffu;
                     int length = 0;
                     using (Stream input = entry.Open())
