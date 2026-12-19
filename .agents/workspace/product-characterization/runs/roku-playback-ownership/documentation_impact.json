@@ -1,0 +1,110 @@
+{
+  "assignment": "XPR-W01-A0001",
+  "control": "XPR-COORD-W01-CHARACTERIZATION-0001-EXECUTION-0001",
+  "version": "1.0.0",
+  "operational_base": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+  "prior_delivery": "957acef6422309f20f23deb05338116d93d93707",
+  "branch": "roku-playback-ownership",
+  "disposition": "AWAITING_COORDINATION_REVIEW",
+  "status": "PATCH_PROPOSED_TEXT_ONLY",
+  "changes_to_shared_documentation": 0,
+  "entries": [
+    {
+      "owner": "R01-08",
+      "preimage": {
+        "revision": "957acef6422309f20f23deb05338116d93d93707",
+        "path": "doc/analysis/epochs-detail.rst",
+        "sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d"
+      },
+      "unchanged": true,
+      "suite": "manifest_window",
+      "proposal": "En la prueba con transferencias controladas se conserva la ventana durante la indisponibilidad de ambos orígenes. El cambio a reserva y el regreso generan una discontinuidad cada uno. Las cabeceras del origen cambian con la selección."
+    },
+    {
+      "owner": "R02-08",
+      "preimage": {
+        "revision": "957acef6422309f20f23deb05338116d93d93707",
+        "path": "doc/architecture/session-race.rst",
+        "sha256": "6faa019260ea97981e4af60d66595be7a2fae36d30caf2fc56b8f2c215459bd7"
+      },
+      "unchanged": true,
+      "suite": "session_delivery",
+      "proposal": "El SID de la sesión retirada se usa sólo para su parada. El nodo Video puede emitir avisos antes de que la sesión sustituta entregue una URL. El reproductor los ignora en ese intervalo y preserva el rechazo terminal tras STOP."
+    },
+    {
+      "owner": "R02-08",
+      "preimage": {
+        "revision": "957acef6422309f20f23deb05338116d93d93707",
+        "path": "doc/architecture/player-integration.rst",
+        "sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4"
+      },
+      "unchanged": true,
+      "suite": "session_delivery",
+      "proposal": "OnVideoState conserva PLAYBACK_LOADING mientras existe una solicitud Bridge pendiente. Conserva PLAYBACK_FAILED si el puente rechazó la sesión o ya no hay contenido. Una nueva solicitud válida admite playing. El caso no identifica avisos tardíos tras instalar la URL nueva."
+    },
+    {
+      "owner": "R02-08",
+      "preimage": {
+        "revision": "957acef6422309f20f23deb05338116d93d93707",
+        "path": "doc/architecture/bridge-flow.rst",
+        "sha256": "b5413ae3b5e658bf0b1ff70954676f7885137f24fb0c4166a439812d75cd3e8f"
+      },
+      "unchanged": true,
+      "suite": "bridge_transport",
+      "proposal": "RunBridgeTask entrega el código http_503 y la generación local al consumidor. Un éxito tardío carece de autoridad después de un resultado terminal. El rechazo de reproducción no acredita cierre del proceso remoto."
+    },
+    {
+      "owner": "R05-08",
+      "preimage": {
+        "revision": "957acef6422309f20f23deb05338116d93d93707",
+        "path": "doc/architecture/ts-proxy.rst",
+        "sha256": "5943c7d8196484d4c3ab5a8bc6c202a32a66d99bc15b549f55d3c0e8f0878e7e"
+      },
+      "unchanged": true,
+      "suite": "track_selection",
+      "proposal": "Una PMT sin PAT vigente, con otro PID o incompleta no sustituye la selección. El proveedor vigente conserva el PID 263 y el ordinal 1 en el control de dos pistas."
+    },
+    {
+      "owner": "R05-08",
+      "preimage": {
+        "revision": "957acef6422309f20f23deb05338116d93d93707",
+        "path": "doc/quality/qualification-register.rst",
+        "sha256": "5179645f3f7c496a2ce7448c6e71fee42da9758f979ad4401485891bb9208303"
+      },
+      "unchanged": true,
+      "suite": "codec_capabilities",
+      "proposal": "La lectura identifica la alineación MPEG-TS y contrasta el tipo con capacidades inyectadas. La ejecución local no cualifica hardware, decodificación o audio audible."
+    },
+    {
+      "owner": "R01-08/R02-08/R05-08",
+      "preimage": {
+        "revision": "957acef6422309f20f23deb05338116d93d93707",
+        "path": "tests/roku/README.rst",
+        "sha256": "8a8fea3680093a2d6c956eff042a558ff900e064e11dd3705f3b9fb2fbbf80a0"
+      },
+      "unchanged": true,
+      "suite": "replay_sessions",
+      "proposal": "Ejecutar tests/roku/replay_sessions.sh con tools y results absolutos, destino de resultados ausente y coverage=on para la pasada instrumentada. Verificar las 352 aserciones y la salida del ejecutor."
+    }
+  ],
+  "existing_audit": {
+    "baseline": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+    "command": "python3 -B .agents/tools/workspace.py --scope local --baseline e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+    "message": "Error del workspace: postimagen de traslado distinta",
+    "exit_code": 1,
+    "same_error_as_base": true,
+    "example": {
+      "original": "doc/channel/audio.rst",
+      "target": "doc/architecture/audio.rst",
+      "expected": {
+        "size": 7214,
+        "sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9"
+      },
+      "actual": {
+        "sha256": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a",
+        "size": 11687
+      }
+    },
+    "pending": "XPR-COORD-01"
+  }
+}

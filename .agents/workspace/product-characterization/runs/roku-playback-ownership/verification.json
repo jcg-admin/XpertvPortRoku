@@ -1,0 +1,341 @@
+{
+  "assignment": "XPR-W01-A0001",
+  "control": "XPR-COORD-W01-CHARACTERIZATION-0001-EXECUTION-0001",
+  "version": "1.0.0",
+  "operational_base": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+  "prior_delivery": "957acef6422309f20f23deb05338116d93d93707",
+  "branch": "roku-playback-ownership",
+  "disposition": "AWAITING_COORDINATION_REVIEW",
+  "revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+  "standard": "XPR-PROJECT-CODE-QUALITY-0001 v1.0.0",
+  "files": [
+    {
+      "revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "sha256": "9b89e3cff7519b9862c17e2654db64f95766d7fe65c7e04f31073e03d325c508",
+      "added_lines": 9,
+      "maximum_added_code_width": 64,
+      "maximum_added_comment_width": 71,
+      "parser": "BrighterScript 0.73.9 BrightScript",
+      "diagnostics": 0,
+      "new_functions": [],
+      "reviewed_identifiers": [],
+      "parsed_functions": 126
+    },
+    {
+      "revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "path": "tests/roku/bridge_transport.brs",
+      "sha256": "72e1d14ccad68193397b3bf2d9941c4d492b25d08d4c437a9f9fa282bf610f2d",
+      "added_lines": 6,
+      "maximum_added_code_width": 73,
+      "maximum_added_comment_width": 0,
+      "parser": "BrighterScript 0.73.9 BrightScript",
+      "diagnostics": 0,
+      "new_functions": [],
+      "reviewed_identifiers": [],
+      "parsed_functions": 15
+    },
+    {
+      "revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "path": "tests/roku/codec_capabilities.brs",
+      "sha256": "8d44f5a641b73fe2743b1106f14a9b484b66a6aabfd851b9fbb35824822aad46",
+      "added_lines": 23,
+      "maximum_added_code_width": 79,
+      "maximum_added_comment_width": 70,
+      "parser": "BrighterScript 0.73.9 BrightScript",
+      "diagnostics": 0,
+      "new_functions": [
+        {
+          "name": "check_transport_alignment",
+          "line": 68
+        }
+      ],
+      "reviewed_identifiers": [
+        "check_transport_alignment",
+        "orphan",
+        "foreign",
+        "truncated",
+        "shifted",
+        "codec",
+        "supported"
+      ],
+      "parsed_functions": 7
+    },
+    {
+      "revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "path": "tests/roku/manifest_window.brs",
+      "sha256": "2da47a8c8cf893ca5d0153f5fe20222b24922ad736904e31c9f86f4dd2b9404b",
+      "added_lines": 87,
+      "maximum_added_code_width": 76,
+      "maximum_added_comment_width": 67,
+      "parser": "BrighterScript 0.73.9 BrightScript",
+      "diagnostics": 0,
+      "new_functions": [
+        {
+          "name": "record_manifest_url",
+          "line": 103
+        },
+        {
+          "name": "skip_certificate",
+          "line": 107
+        },
+        {
+          "name": "skip_initialization",
+          "line": 110
+        },
+        {
+          "name": "record_manifest_header",
+          "line": 113
+        },
+        {
+          "name": "skip_transfer_rate",
+          "line": 117
+        },
+        {
+          "name": "read_manifest_response",
+          "line": 120
+        },
+        {
+          "name": "check_origin_failover",
+          "line": 128
+        }
+      ],
+      "reviewed_identifiers": [
+        "record_manifest_url",
+        "url",
+        "skip_certificate",
+        "path",
+        "skip_initialization",
+        "record_manifest_header",
+        "name",
+        "value",
+        "skip_transfer_rate",
+        "rate",
+        "seconds",
+        "read_manifest_response",
+        "check_origin_failover",
+        "request",
+        "alt",
+        "nl",
+        "head",
+        "fixture",
+        "first",
+        "switched",
+        "boundary",
+        "repeated",
+        "stale",
+        "restored",
+        "tail"
+      ],
+      "parsed_functions": 11
+    },
+    {
+      "revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "path": "tests/roku/replay_sessions.sh",
+      "sha256": "c013c00f1097ca6723056041b877ba26ee2c8482632909d251d07d8657eaaaba",
+      "added_lines": 6,
+      "maximum_added_code_width": 59,
+      "maximum_added_comment_width": 0,
+      "syntax": "bash -n PASS"
+    },
+    {
+      "revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "path": "tests/roku/session_delivery.brs",
+      "sha256": "90c092e1d037b2612ab84ebfd160dc69e4515beb9c4523f3b5f93d1668d8357d",
+      "added_lines": 98,
+      "maximum_added_code_width": 78,
+      "maximum_added_comment_width": 71,
+      "parser": "BrighterScript 0.73.9 BrightScript",
+      "diagnostics": 0,
+      "new_functions": [
+        {
+          "name": "replace_playing_session",
+          "line": 84
+        },
+        {
+          "name": "check_video_during_replacement",
+          "line": 95
+        },
+        {
+          "name": "check_video_after_rejection",
+          "line": 122
+        },
+        {
+          "name": "check_stopped_failure",
+          "line": 163
+        }
+      ],
+      "reviewed_identifiers": [
+        "replace_playing_session",
+        "replies",
+        "check_video_during_replacement",
+        "check_video_after_rejection",
+        "check_stopped_failure",
+        "first",
+        "owners",
+        "stop_task",
+        "state",
+        "sid",
+        "retained",
+        "retry",
+        "reply"
+      ],
+      "parsed_functions": 9
+    },
+    {
+      "revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "path": "tests/roku/track_selection.brs",
+      "sha256": "a4e0a778c69e562fe96334f8eb7808acb4826249556a934a8ce79b1209356b6d",
+      "added_lines": 41,
+      "maximum_added_code_width": 69,
+      "maximum_added_comment_width": 0,
+      "parser": "BrighterScript 0.73.9 BrightScript",
+      "diagnostics": 0,
+      "new_functions": [
+        {
+          "name": "check_program_ownership",
+          "line": 67
+        }
+      ],
+      "reviewed_identifiers": [
+        "check_program_ownership",
+        "orphan",
+        "rejected",
+        "foreign",
+        "current",
+        "inventory",
+        "stale",
+        "unchanged",
+        "tracks"
+      ],
+      "parsed_functions": 4
+    }
+  ],
+  "semantic_review": "El cambio de producción se limita a OnVideoState. Los avisos en espera se descartan sin escribir en Video. Los casos de control exigen que la sesión siguiente se pueda reproducir. Las fuentes anteriores, XML, API Desktop y los 31 controles históricos conservan su identidad.",
+  "review_limit": "Pendiente de revisión humana y ejecución en dispositivo.",
+  "negative_controls": {
+    "pending": {
+      "removed_line": 1859,
+      "removed_text": "        if m.bridgeTask <> invalid then return",
+      "altered_source_sha256": "d64d3fae4f035bfb725934971b59656762a3dd1bb75998bbe9fb87545f3da6f6",
+      "pass": 51,
+      "fail": 3,
+      "diff": "diff --git a/final/session_delivery/components/5ac93.brs b/discrimination/pending/components/5ac93.brs\nindex 9bce3f0..1149a79 100644\n--- a/final/session_delivery/components/5ac93.brs\n+++ b/discrimination/pending/components/5ac93.brs\n@@ -1856,7 +1856,6 @@ sub OnVideoState(event as Object)\n     if m.osdMode = \"vod\"\n         if m.vodPlaybackState = \"PLAYBACK_CANCELLED\" then return\n         ' El video sigue siendo de la sesión previa hasta la respuesta.\n-        if m.bridgeTask <> invalid then return\n         if m.vodPlaybackState = \"PLAYBACK_FAILED\"\n             ' El rechazo no inicia video. STOP retira el contenido.\n             if m.bridgeUsed and not m.playingBridge then return\n",
+      "failures": [
+        {
+          "status": "FAIL",
+          "actual": "PLAYBACK_PLAYING",
+          "expected": "PLAYBACK_LOADING",
+          "label": "Pending session stays loading"
+        },
+        {
+          "status": "FAIL",
+          "actual": false,
+          "expected": true,
+          "label": "Pending spinner retained"
+        },
+        {
+          "status": "FAIL",
+          "actual": "PLAYBACK_FINISHED",
+          "expected": "PLAYBACK_LOADING",
+          "label": "Old finish cannot end wait"
+        }
+      ],
+      "log": {
+        "exit_code": 0,
+        "sha256": "e140c5da4d889ea71cb2f98ebbc36188499fdee611ed62d86ec654e665afed4d",
+        "output": "Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"Previous SID ignored while waiting\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Successor retains ownership\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Loading remains visible\"}\nPASS {\"actual\":0,\"expected\":0,\"label\":\"No play while waiting\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Waiting successor accepted\"}\nPASS {\"actual\":\"STOP\",\"expected\":\"STOP\",\"label\":\"Replaced task stopped\"}\nPASS {\"actual\":17,\"expected\":17,\"label\":\"Same generation\"}\nPASS {\"actual\":\"service.invalid\",\"expected\":\"service.invalid\",\"label\":\"Same server\"}\nPASS {\"actual\":false,\"expected\":false,\"label\":\"Independent owners\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Early success SID\"}\nPASS {\"actual\":\"previous\",\"expected\":\"previous\",\"label\":\"Late success SID\"}\nPASS {\"actual\":17,\"expected\":17,\"label\":\"Current epoch\"}\nPASS {\"actual\":17,\"expected\":17,\"label\":\"Prior epoch\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Successor adopted\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"First play issued\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Late result leaves SID\"}\nPASS {\"actual\":\"http://service.invalid/current/index.m3u8\",\"expected\":\"http://service.invalid/current/index.m3u8\",\"label\":\"Late result leaves URL\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"Late result cannot replay\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"No premature stop\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"Queued reply plays once\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Terminal owner released\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Stop stays targeted\"}\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"Late result cannot revive SID\"}\nPASS {\"actual\":\"stop\",\"expected\":\"stop\",\"label\":\"Late result cannot resume\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\nPASS {\"actual\":\"previous\",\"expected\":\"previous\",\"label\":\"Retired session targeted\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"Prior session played\"}\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"New SID pending\"}\n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\nFAIL {\"actual\":\"PLAYBACK_PLAYING\",\"expected\":\"PLAYBACK_LOADING\",\"label\":\"Pending session stays loading\"}\nFAIL {\"actual\":false,\"expected\":true,\"label\":\"Pending spinner retained\"}\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"Pending SID still absent\"}\nFAIL {\"actual\":\"PLAYBACK_FINISHED\",\"expected\":\"PLAYBACK_LOADING\",\"label\":\"Old finish cannot end wait\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Pending owner retained\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Successor SID after wait\"}\nPASS {\"actual\":2,\"expected\":2,\"label\":\"Current session played once\"}\n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\nPASS {\"actual\":\"PLAYBACK_PLAYING\",\"expected\":\"PLAYBACK_PLAYING\",\"label\":\"Playing admitted after success\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"New session stopped by SID\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\n[XuperBridge] Error:  http_503\nPASS {\"actual\":\"PLAYBACK_FAILED\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Session rejection terminal\"}\nPASS {\"actual\":-1005,\"expected\":-1005,\"label\":\"Failure classified\"}\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"No SID after queued success\"}\nPASS {\"actual\":\"nocodec\",\"expected\":\"nocodec\",\"label\":\"Failed status remains public\"}\nPASS {\"actual\":false,\"expected\":false,\"label\":\"Failure keeps spinner off\"}\nPASS {\"actual\":\"PLAYBACK_FAILED\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Failed session stays failed\"}\nPASS {\"actual\":\"nocodec\",\"expected\":\"nocodec\",\"label\":\"Failure status retained\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"No additional play\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"No global stop after failure\"}\nPASS {\"actual\":\"PLAYBACK_FAILED\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Failure survives stop\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Stopped content absent\"}\nPASS {\"actual\":\"stop\",\"expected\":\"stop\",\"label\":\"No restart after failed stop\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\nPASS {\"actual\":\"PLAYBACK_PLAYING\",\"expected\":\"PLAYBACK_PLAYING\",\"label\":\"Retry starts fresh playback\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Retry adopts SID\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\n[XuperBridge] Error:  http_503\nPASS {\"actual\":\"PLAYBACK_FAILED\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Stop retains original failure\"}\nPASS {\"actual\":\"PLAYBACK_FAILED\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Stopped failure rejects play\"}\nPASS {\"actual\":\"nocodec\",\"expected\":\"nocodec\",\"label\":\"Stopped failure keeps status\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"No play after failed stop\"}\nFAILURES= 3\n"
+      }
+    },
+    "rejected": {
+      "removed_line": 1862,
+      "removed_text": "            if m.bridgeUsed and not m.playingBridge then return",
+      "altered_source_sha256": "b626bf16de6601caa3e64dfc3ccff3900b3d9396d5259ed9274550492293d9c6",
+      "pass": 49,
+      "fail": 5,
+      "diff": "diff --git a/final/session_delivery/components/5ac93.brs b/discrimination/rejected/components/5ac93.brs\nindex 9bce3f0..b97bdb6 100644\n--- a/final/session_delivery/components/5ac93.brs\n+++ b/discrimination/rejected/components/5ac93.brs\n@@ -1859,7 +1859,6 @@ sub OnVideoState(event as Object)\n         if m.bridgeTask <> invalid then return\n         if m.vodPlaybackState = \"PLAYBACK_FAILED\"\n             ' El rechazo no inicia video. STOP retira el contenido.\n-            if m.bridgeUsed and not m.playingBridge then return\n             if m.video.content = invalid then return\n         end if\n     end if\n",
+      "failures": [
+        {
+          "status": "FAIL",
+          "actual": "buffering",
+          "expected": "nocodec",
+          "label": "Failed status remains public"
+        },
+        {
+          "status": "FAIL",
+          "actual": true,
+          "expected": false,
+          "label": "Failure keeps spinner off"
+        },
+        {
+          "status": "FAIL",
+          "actual": "PLAYBACK_PLAYING",
+          "expected": "PLAYBACK_FAILED",
+          "label": "Failed session stays failed"
+        },
+        {
+          "status": "FAIL",
+          "actual": "playing",
+          "expected": "nocodec",
+          "label": "Failure status retained"
+        },
+        {
+          "status": "FAIL",
+          "actual": "PLAYBACK_CANCELLED",
+          "expected": "PLAYBACK_FAILED",
+          "label": "Failure survives stop"
+        }
+      ],
+      "log": {
+        "exit_code": 0,
+        "sha256": "6c7275fe4bcfeee56b15ee1a4b156d66086157c2f702d5dd4e95bd5a55d6d565",
+        "output": "Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"Previous SID ignored while waiting\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Successor retains ownership\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Loading remains visible\"}\nPASS {\"actual\":0,\"expected\":0,\"label\":\"No play while waiting\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Waiting successor accepted\"}\nPASS {\"actual\":\"STOP\",\"expected\":\"STOP\",\"label\":\"Replaced task stopped\"}\nPASS {\"actual\":17,\"expected\":17,\"label\":\"Same generation\"}\nPASS {\"actual\":\"service.invalid\",\"expected\":\"service.invalid\",\"label\":\"Same server\"}\nPASS {\"actual\":false,\"expected\":false,\"label\":\"Independent owners\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Early success SID\"}\nPASS {\"actual\":\"previous\",\"expected\":\"previous\",\"label\":\"Late success SID\"}\nPASS {\"actual\":17,\"expected\":17,\"label\":\"Current epoch\"}\nPASS {\"actual\":17,\"expected\":17,\"label\":\"Prior epoch\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Successor adopted\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"First play issued\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Late result leaves SID\"}\nPASS {\"actual\":\"http://service.invalid/current/index.m3u8\",\"expected\":\"http://service.invalid/current/index.m3u8\",\"label\":\"Late result leaves URL\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"Late result cannot replay\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"No premature stop\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"Queued reply plays once\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Terminal owner released\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Stop stays targeted\"}\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"Late result cannot revive SID\"}\nPASS {\"actual\":\"stop\",\"expected\":\"stop\",\"label\":\"Late result cannot resume\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\nPASS {\"actual\":\"previous\",\"expected\":\"previous\",\"label\":\"Retired session targeted\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"Prior session played\"}\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"New SID pending\"}\nPASS {\"actual\":\"PLAYBACK_LOADING\",\"expected\":\"PLAYBACK_LOADING\",\"label\":\"Pending session stays loading\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Pending spinner retained\"}\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"Pending SID still absent\"}\nPASS {\"actual\":\"PLAYBACK_LOADING\",\"expected\":\"PLAYBACK_LOADING\",\"label\":\"Old finish cannot end wait\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Pending owner retained\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Successor SID after wait\"}\nPASS {\"actual\":2,\"expected\":2,\"label\":\"Current session played once\"}\n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\nPASS {\"actual\":\"PLAYBACK_PLAYING\",\"expected\":\"PLAYBACK_PLAYING\",\"label\":\"Playing admitted after success\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"New session stopped by SID\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\n[XuperBridge] Error:  http_503\nPASS {\"actual\":\"PLAYBACK_FAILED\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Session rejection terminal\"}\nPASS {\"actual\":-1005,\"expected\":-1005,\"label\":\"Failure classified\"}\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"No SID after queued success\"}\nFAIL {\"actual\":\"buffering\",\"expected\":\"nocodec\",\"label\":\"Failed status remains public\"}\nFAIL {\"actual\":true,\"expected\":false,\"label\":\"Failure keeps spinner off\"}\n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\nFAIL {\"actual\":\"PLAYBACK_PLAYING\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Failed session stays failed\"}\nFAIL {\"actual\":\"playing\",\"expected\":\"nocodec\",\"label\":\"Failure status retained\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"No additional play\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"No global stop after failure\"}\nFAIL {\"actual\":\"PLAYBACK_CANCELLED\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Failure survives stop\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Stopped content absent\"}\nPASS {\"actual\":\"stop\",\"expected\":\"stop\",\"label\":\"No restart after failed stop\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\nPASS {\"actual\":\"PLAYBACK_PLAYING\",\"expected\":\"PLAYBACK_PLAYING\",\"label\":\"Retry starts fresh playback\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Retry adopts SID\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\n[XuperBridge] Error:  http_503\nPASS {\"actual\":\"PLAYBACK_FAILED\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Stop retains original failure\"}\nPASS {\"actual\":\"PLAYBACK_FAILED\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Stopped failure rejects play\"}\nPASS {\"actual\":\"nocodec\",\"expected\":\"nocodec\",\"label\":\"Stopped failure keeps status\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"No play after failed stop\"}\nFAILURES= 5\n"
+      }
+    },
+    "cleared": {
+      "removed_line": 1863,
+      "removed_text": "            if m.video.content = invalid then return",
+      "altered_source_sha256": "0abb07eaa41eeddab9e311e8631ffab0ae13639bcea634ca5f0c2e8637d1519d",
+      "pass": 51,
+      "fail": 3,
+      "diff": "diff --git a/final/session_delivery/components/5ac93.brs b/discrimination/cleared/components/5ac93.brs\nindex 9bce3f0..079a8cb 100644\n--- a/final/session_delivery/components/5ac93.brs\n+++ b/discrimination/cleared/components/5ac93.brs\n@@ -1860,7 +1860,6 @@ sub OnVideoState(event as Object)\n         if m.vodPlaybackState = \"PLAYBACK_FAILED\"\n             ' El rechazo no inicia video. STOP retira el contenido.\n             if m.bridgeUsed and not m.playingBridge then return\n-            if m.video.content = invalid then return\n         end if\n     end if\n     state = event.GetData()\n",
+      "failures": [
+        {
+          "status": "FAIL",
+          "actual": "PLAYBACK_PLAYING",
+          "expected": "PLAYBACK_FAILED",
+          "label": "Failure survives stop"
+        },
+        {
+          "status": "FAIL",
+          "actual": "PLAYBACK_PLAYING",
+          "expected": "PLAYBACK_FAILED",
+          "label": "Stopped failure rejects play"
+        },
+        {
+          "status": "FAIL",
+          "actual": "playing",
+          "expected": "nocodec",
+          "label": "Stopped failure keeps status"
+        }
+      ],
+      "log": {
+        "exit_code": 0,
+        "sha256": "90986d1d2a15ca311268d33eccc003d41a6927e712b522561811d800b80d11db",
+        "output": "Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"Previous SID ignored while waiting\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Successor retains ownership\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Loading remains visible\"}\nPASS {\"actual\":0,\"expected\":0,\"label\":\"No play while waiting\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Waiting successor accepted\"}\nPASS {\"actual\":\"STOP\",\"expected\":\"STOP\",\"label\":\"Replaced task stopped\"}\nPASS {\"actual\":17,\"expected\":17,\"label\":\"Same generation\"}\nPASS {\"actual\":\"service.invalid\",\"expected\":\"service.invalid\",\"label\":\"Same server\"}\nPASS {\"actual\":false,\"expected\":false,\"label\":\"Independent owners\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Early success SID\"}\nPASS {\"actual\":\"previous\",\"expected\":\"previous\",\"label\":\"Late success SID\"}\nPASS {\"actual\":17,\"expected\":17,\"label\":\"Current epoch\"}\nPASS {\"actual\":17,\"expected\":17,\"label\":\"Prior epoch\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Successor adopted\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"First play issued\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Late result leaves SID\"}\nPASS {\"actual\":\"http://service.invalid/current/index.m3u8\",\"expected\":\"http://service.invalid/current/index.m3u8\",\"label\":\"Late result leaves URL\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"Late result cannot replay\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"No premature stop\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"Queued reply plays once\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Terminal owner released\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Stop stays targeted\"}\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"Late result cannot revive SID\"}\nPASS {\"actual\":\"stop\",\"expected\":\"stop\",\"label\":\"Late result cannot resume\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\nPASS {\"actual\":\"previous\",\"expected\":\"previous\",\"label\":\"Retired session targeted\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"Prior session played\"}\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"New SID pending\"}\nPASS {\"actual\":\"PLAYBACK_LOADING\",\"expected\":\"PLAYBACK_LOADING\",\"label\":\"Pending session stays loading\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Pending spinner retained\"}\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"Pending SID still absent\"}\nPASS {\"actual\":\"PLAYBACK_LOADING\",\"expected\":\"PLAYBACK_LOADING\",\"label\":\"Old finish cannot end wait\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Pending owner retained\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Successor SID after wait\"}\nPASS {\"actual\":2,\"expected\":2,\"label\":\"Current session played once\"}\n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\nPASS {\"actual\":\"PLAYBACK_PLAYING\",\"expected\":\"PLAYBACK_PLAYING\",\"label\":\"Playing admitted after success\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"New session stopped by SID\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\n[XuperBridge] Error:  http_503\nPASS {\"actual\":\"PLAYBACK_FAILED\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Session rejection terminal\"}\nPASS {\"actual\":-1005,\"expected\":-1005,\"label\":\"Failure classified\"}\nPASS {\"actual\":\"\",\"expected\":\"\",\"label\":\"No SID after queued success\"}\nPASS {\"actual\":\"nocodec\",\"expected\":\"nocodec\",\"label\":\"Failed status remains public\"}\nPASS {\"actual\":false,\"expected\":false,\"label\":\"Failure keeps spinner off\"}\nPASS {\"actual\":\"PLAYBACK_FAILED\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Failed session stays failed\"}\nPASS {\"actual\":\"nocodec\",\"expected\":\"nocodec\",\"label\":\"Failure status retained\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"No additional play\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"No global stop after failure\"}\n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\nFAIL {\"actual\":\"PLAYBACK_PLAYING\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Failure survives stop\"}\nPASS {\"actual\":true,\"expected\":true,\"label\":\"Stopped content absent\"}\nPASS {\"actual\":\"stop\",\"expected\":\"stop\",\"label\":\"No restart after failed stop\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\nPASS {\"actual\":\"PLAYBACK_PLAYING\",\"expected\":\"PLAYBACK_PLAYING\",\"label\":\"Retry starts fresh playback\"}\nPASS {\"actual\":\"current\",\"expected\":\"current\",\"label\":\"Retry adopts SID\"}\n[XuperBridge] Playing HLS enc= AVC\n[XuperPlay] isLive= false  fmt= hls  codec= \n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\n[XuperBridge] Error:  http_503\nPASS {\"actual\":\"PLAYBACK_FAILED\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Stop retains original failure\"}\n[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid\nFAIL {\"actual\":\"PLAYBACK_PLAYING\",\"expected\":\"PLAYBACK_FAILED\",\"label\":\"Stopped failure rejects play\"}\nFAIL {\"actual\":\"playing\",\"expected\":\"nocodec\",\"label\":\"Stopped failure keeps status\"}\nPASS {\"actual\":1,\"expected\":1,\"label\":\"No play after failed stop\"}\nFAILURES= 3\n"
+      }
+    }
+  },
+  "invalid_identifier_rejected": "session9",
+  "distinct_failures_reproduced": 10,
+  "gate_unit_tests": 7,
+  "runtime_not_run": "Node 22.16.0 / npm 10.9.2",
+  "original_distributions_verified": {
+    "npm_packages": 248,
+    "digests": [
+      "SHA-256",
+      "SHA-512"
+    ],
+    "receipt": "3226f4274c41777632dd83db80500984eaa54189c9384d82811865add3192b0f"
+  }
+}
