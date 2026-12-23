@@ -23,11 +23,19 @@ source='XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs'
     awk '/^        private static int UpdateManifestVersion/{copy=1} /^        private bool CurrentUpdate/{copy=0} copy' "$source"
     printf '%s\n' '}}'
 } > "$out/ProductDeclarations.cs"
+# Predicados de Bridge utilizados en la frontera de respuesta; no se simula Form.
+bridge='XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs'
+{
+    printf '%s\n' 'using System;' 'using System.IO;' 'using System.Text;' 'namespace XuperTvBridge { internal static class BridgeForm {'
+    awk '/^        private static bool IsCurrentOwner/{copy=1} /^        private static string BuildVideoEncoderArguments/{copy=0} copy' "$bridge"
+    awk '/^        private static bool SendJson/{copy=1} /^        private static Dictionary<string, string> ToStrDict/{copy=0} copy' "$bridge"
+    printf '%s\n' '}}'
+} > "$out/BridgeDeclarations.cs"
 # Reutilizar el ejecutor y casos ZIP existentes; excluir los métodos dependientes de Form.
 {
     printf '%s\n' 'using System;' 'using System.IO;' 'using System.Reflection;' 'namespace XpertvPortRoku.Tests {' 'internal static partial class DesktopCharacterization {'
     awk '/^        private static readonly CaseRunner Runner/{copy=1} /^        private static void LanguageAliasesAreNormalized/{copy=0} copy' tests/desktop/DesktopCharacterization.cs
-    printf '%s\n' 'private static int Main(string[] args) {' 'PackageSelectionCharacterization.RunAll(Runner);' 'RunPackageCases(args[0]);' 'return Runner.ExitCode;' '}}}'
+    printf '%s\n' 'private static int Main(string[] args) {' 'PackageSelectionCharacterization.RunAll(Runner);' 'RunPackageCases(args[0]);' 'RunDeflateBoundaryCases(args[0]);' 'RunAdmissionLimitCases(args[0]);' 'RunSessionResponseCases();' 'HarnessCharacterization.RunAll(Runner);' 'return Runner.ExitCode;' '}}}'
 } > "$out/PortableEntry.cs"
 export DOTNET_ROOT="$sdk" DOTNET_CLI_HOME="$out/home"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
@@ -39,11 +47,12 @@ done
     -nologo -nostdlib+ -target:exe -deterministic+ -langversion:5 -optimize+ \
     -main:XpertvPortRoku.Tests.DesktopCharacterization \
     "-out:$out/PortableCharacterization.dll" "${refs[@]}" \
-    "$out/ProductDeclarations.cs" "$out/PortableEntry.cs" \
+    "$out/ProductDeclarations.cs" "$out/BridgeDeclarations.cs" "$out/PortableEntry.cs" \
     tests/desktop/CaseRunner.cs tests/desktop/PackageSelectionCharacterization.cs \
-    tests/desktop/PackageAdmissionTests.cs > "$out/compile.log" 2>&1
+    tests/desktop/PackageAdmissionTests.cs tests/desktop/SessionResponseCharacterization.cs \
+    tests/desktop/HarnessCharacterization.cs > "$out/compile.log" 2>&1
 printf '%s\n' '{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"8.0.34"}}}' > "$out/PortableCharacterization.runtimeconfig.json"
-sha256sum "$source" "$out/ProductDeclarations.cs" "$out/PortableEntry.cs" "$out/PortableCharacterization.dll" > "$out/identities.sha256"
+sha256sum "$source" "$bridge" "$out/BridgeDeclarations.cs" "$out/ProductDeclarations.cs" "$out/PortableEntry.cs" "$out/PortableCharacterization.dll" > "$out/identities.sha256"
 set +e
 "$sdk/dotnet" "$out/PortableCharacterization.dll" "$fixtures" > "$out/results.log" 2>&1
 status=$?

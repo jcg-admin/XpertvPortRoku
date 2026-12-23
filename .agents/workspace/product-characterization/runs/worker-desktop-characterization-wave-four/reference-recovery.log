@@ -1,0 +1,18 @@
+/workspace/scratch/f1e601bb1d3b/payload/coord-0035-integrated.bundle is okay
+The bundle contains these 6 refs:
+e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd refs/heads/coord-local-engineering
+833cb3565e8eece904ad8f65d60f5e4861b5d5cf refs/heads/coord-w02-characterization-continuity
+1e5f858161ef07348108a94cff5f66b2b820a768 refs/heads/intake-worker-02-wave-three
+f0cdf3550ed4941bf91ed1d2f23a104004c8565d refs/heads/received/worker-02-characterization-continuation
+2408b20923969f48554849855109b2daeb2a0e4c refs/heads/received/worker-02-characterization-wave-two
+077fb48a3fc44a5b59376f1b0df5199818fe41ca refs/heads/worker-02-desktop-characterization-candidate
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+From /workspace/scratch/f1e601bb1d3b/payload/coord-0035-integrated.bundle
+ * [new branch]      worker-02-desktop-characterization-candidate -> worker-02-desktop-characterization-candidate
+ * [new branch]      received/worker-02-characterization-wave-two -> received/worker-02-characterization-wave-two
+ * [new branch]      received/worker-02-characterization-continuation -> received/worker-02-characterization-continuation
+ * [new branch]      intake-worker-02-wave-three -> intake-worker-02-wave-three
+ * [new branch]      coord-w02-characterization-continuity -> coord-w02-characterization-continuity
+ * [new branch]      coord-local-engineering     -> coord-local-engineering
+Recuperación verificada: e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd

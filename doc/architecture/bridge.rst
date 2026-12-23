@@ -102,3 +102,18 @@ históricos, ni se autoriza retirada, admisión BLD07 o promoción.
 
 Se propone resolver explícitamente los imports del sondeo de metadatos
 Bridge; no se ejecuta. D03-F01-SPIKE permanece reservado.
+
+Caracterización local dirigida CHARACTERIZATION-0004
+---------------------------------------------------
+
+La fuente candidata revalida época, SID y plazo antes de escribir
+el éxito de sesión y después del encabezado. HLS correlaciona época
+y propietario antes de cada escritura. No sostiene procLock durante I/O.
+Si se observa revocación después del encabezado, se omite el cuerpo
+y se cierra la conexión incompleta.
+
+Persiste una ventana entre el control y la escritura en curso: no se
+pueden retirar bytes aceptados por el transporte. El consumidor debe
+rechazar respuestas incompletas y correlacionar vigencia. No se cambia
+el protocolo. Los predicados y el escritor se ejecutaron en .NET 8;
+las secuencias completas de sesión, STOP y HLS permanecen NOT_RUN net48.

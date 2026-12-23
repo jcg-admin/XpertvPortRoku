@@ -487,6 +487,7 @@ namespace XuperTvBridge
             internal Func<string> TempRoot;
             internal Action<string> Log;
             internal Action<string> Label;
+            internal Func<Stopwatch, long> ResponseElapsedMilliseconds;
         }
 
         private void HandleSession(Stream ns, string rawJson, string reqHost,
@@ -582,7 +583,20 @@ namespace XuperTvBridge
                         operations.Log(string.Format("Listo [{0}]", enc));
                         operations.Label(string.Format("Transmitiendo ({0}): {1}", enc, title));
                         string okJson = ser.Serialize(new { ok = true, sid = sid, playUrl = playUrl, encoder = enc });
-                        SendJson(ns, 200, okJson);
+                        // La presentación y la serialización pueden ceder el propietario.
+                        Func<bool> current = () =>
+                        {
+                            long? observed = operations.ResponseElapsedMilliseconds == null
+                                ? (long?)null : operations.ResponseElapsedMilliseconds(budget);
+                            lock (procLock)
+                            {
+                                return CanSendSessionResponse(running, sessionEpoch,
+                                    owner, activeSid, sid, observed ?? budget.ElapsedMilliseconds);
+                            }
+                        };
+                        // No bloquear la sustitución de sesión durante I/O de transporte.
+                        if (!SendJson(ns, 200, okJson, current))
+                            KillActiveStream(owner, sid);
                         return;
                     }
                     else
@@ -618,6 +632,13 @@ namespace XuperTvBridge
         private static bool IsSessionBudgetAvailable(long elapsedMilliseconds)
         {
             return elapsedMilliseconds < 15500;
+        }
+
+        private static bool CanSendSessionResponse(bool isRunning, long epoch,
+            long owner, string activeSid, string requestedSid, long elapsedMilliseconds)
+        {
+            return IsCurrentOwner(isRunning, epoch, owner) &&
+                activeSid == requestedSid && IsSessionBudgetAvailable(elapsedMilliseconds);
         }
 
         private static bool CanReplaceSession(bool isRunning, long epoch,
@@ -777,9 +798,11 @@ namespace XuperTvBridge
             string file = Path.GetFileName(parts[2]);
 
             string dirNow;
+            long owner;
             lock (procLock)
             {
-                dirNow = activeSid == sid ? activeDir : null;
+                owner = sessionEpoch;
+                dirNow = running && activeSid == sid ? activeDir : null;
             }
             if (string.IsNullOrEmpty(dirNow))
             {
@@ -793,14 +816,16 @@ namespace XuperTvBridge
             {
                 lock (procLock)
                 {
-                    if (!IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow)) break;
+                    if (!IsCurrentOwner(running, sessionEpoch, owner) ||
+                        !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow)) break;
                 }
                 Thread.Sleep(40);
             }
             bool expired;
             lock (procLock)
             {
-                expired = !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow);
+                expired = !IsCurrentOwner(running, sessionEpoch, owner) ||
+                    !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow);
             }
             if (expired || !File.Exists(full))
             {
@@ -829,7 +854,8 @@ namespace XuperTvBridge
             // procLock across a network write to a potentially slow client.
             lock (procLock)
             {
-                expired = !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow);
+                expired = !IsCurrentOwner(running, sessionEpoch, owner) ||
+                    !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow);
             }
             if (expired)
             {
@@ -837,15 +863,26 @@ namespace XuperTvBridge
             }
             else if (playlist && !string.IsNullOrEmpty(body))
             {
-                SendText(ns, 200, "application/vnd.apple.mpegurl", body, "Cache-Control: no-cache\r\n");
+                SendText(ns, 200, "application/vnd.apple.mpegurl", body, "Cache-Control: no-cache\r\n",
+                    () => IsCurrentHlsOwner(owner, sid, dirNow));
             }
             else if (!playlist && data != null && data.Length > 0)
             {
-                SendBytes(ns, 200, "video/mp2t", data, "Cache-Control: public, max-age=3600\r\n");
+                SendBytes(ns, 200, "video/mp2t", data, "Cache-Control: public, max-age=3600\r\n",
+                    () => IsCurrentHlsOwner(owner, sid, dirNow));
             }
             else
             {
                 SendText(ns, 503, "text/plain", playlist ? "Playlist busy" : "Segment busy");
+            }
+        }
+
+        private bool IsCurrentHlsOwner(long owner, string sid, string directory)
+        {
+            lock (procLock)
+            {
+                return IsCurrentOwner(running, sessionEpoch, owner) &&
+                    IsHlsSessionCurrent(activeSid, activeDir, sid, directory);
             }
         }
 
@@ -1006,25 +1043,32 @@ namespace XuperTvBridge
             return true;
         }
 
-        private static void SendJson(Stream ns, int code, string json)
+        private static bool SendJson(Stream ns, int code, string json, Func<bool> current = null)
         {
-            SendText(ns, code, "application/json; charset=utf-8", json);
+            return SendText(ns, code, "application/json; charset=utf-8", json, "", current);
         }
 
-        private static void SendText(Stream ns, int code, string contentType, string text, string extraHeaders = "")
+        private static bool SendText(Stream ns, int code, string contentType, string text,
+            string extraHeaders = "", Func<bool> current = null)
         {
-            SendBytes(ns, code, contentType, Encoding.UTF8.GetBytes(text ?? ""), extraHeaders);
+            return SendBytes(ns, code, contentType, Encoding.UTF8.GetBytes(text ?? ""), extraHeaders, current);
         }
 
-        private static void SendBytes(Stream ns, int code, string contentType, byte[] data, string extraHeaders = "")
+        private static bool SendBytes(Stream ns, int code, string contentType, byte[] data,
+            string extraHeaders = "", Func<bool> current = null)
         {
             string statusText = code == 200 ? "OK" : (code == 404 ? "Not Found" : (code == 503 ? "Service Unavailable" : "Error"));
             string head = string.Format(
                 "HTTP/1.1 {0} {1}\r\nContent-Type: {2}\r\nContent-Length: {3}\r\n{4}Connection: close\r\n\r\n",
                 code, statusText, contentType, data.Length, extraHeaders);
             byte[] hb = Encoding.ASCII.GetBytes(head);
+            if (current != null && !current()) return false;
             ns.Write(hb, 0, hb.Length);
+            // Si se revocó la propiedad durante el encabezado, no enviar el cuerpo.
+            // La conexión se cierra con una respuesta incompleta, no un éxito válido.
+            if (current != null && !current()) return false;
             if (data.Length > 0) ns.Write(data, 0, data.Length);
+            return true;
         }
 
         private static Dictionary<string, string> ToStrDict(object obj)
