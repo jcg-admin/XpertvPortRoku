@@ -199,3 +199,12 @@ escritos, no compilados ni ejecutados. No se otorga nivel nativo ni
 aceptación por la existencia de pruebas. El perfil de construcción y
 las autorizaciones de ejecución siguen pendientes. Véase
 :doc:`/project-management/planning/product-characterization`.
+
+
+Caracterización local integrada (coord-0036)
+--------------------------------------------
+
+La lectura identifica la alineación MPEG-TS y contrasta el tipo con capacidades inyectadas. La ejecución local no cualifica hardware, decodificación o audio audible.
+
+Evidencia reproducida por Coordinación sobre fuentes integradas, sin
+cualificación física ni promoción institucional.

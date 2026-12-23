@@ -1,0 +1,88 @@
+Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.
+PASS {"actual":"","expected":"","label":"Previous SID ignored while waiting"}
+PASS {"actual":true,"expected":true,"label":"Successor retains ownership"}
+PASS {"actual":true,"expected":true,"label":"Loading remains visible"}
+PASS {"actual":0,"expected":0,"label":"No play while waiting"}
+[XuperBridge] Playing HLS enc= AVC
+[XuperPlay] isLive= false  fmt= hls  codec= 
+PASS {"actual":"current","expected":"current","label":"Waiting successor accepted"}
+PASS {"actual":"STOP","expected":"STOP","label":"Replaced task stopped"}
+PASS {"actual":17,"expected":17,"label":"Same generation"}
+PASS {"actual":"service.invalid","expected":"service.invalid","label":"Same server"}
+PASS {"actual":false,"expected":false,"label":"Independent owners"}
+PASS {"actual":"current","expected":"current","label":"Early success SID"}
+PASS {"actual":"previous","expected":"previous","label":"Late success SID"}
+PASS {"actual":17,"expected":17,"label":"Current epoch"}
+PASS {"actual":17,"expected":17,"label":"Prior epoch"}
+[XuperBridge] Playing HLS enc= AVC
+[XuperPlay] isLive= false  fmt= hls  codec= 
+PASS {"actual":"current","expected":"current","label":"Successor adopted"}
+PASS {"actual":1,"expected":1,"label":"First play issued"}
+PASS {"actual":"current","expected":"current","label":"Late result leaves SID"}
+PASS {"actual":"http://service.invalid/current/index.m3u8","expected":"http://service.invalid/current/index.m3u8","label":"Late result leaves URL"}
+PASS {"actual":1,"expected":1,"label":"Late result cannot replay"}
+PASS {"actual":true,"expected":true,"label":"No premature stop"}
+PASS {"actual":1,"expected":1,"label":"Queued reply plays once"}
+PASS {"actual":true,"expected":true,"label":"Terminal owner released"}
+PASS {"actual":"current","expected":"current","label":"Stop stays targeted"}
+PASS {"actual":"","expected":"","label":"Late result cannot revive SID"}
+PASS {"actual":"stop","expected":"stop","label":"Late result cannot resume"}
+[XuperBridge] Playing HLS enc= AVC
+[XuperPlay] isLive= false  fmt= hls  codec= 
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":"previous","expected":"previous","label":"Retired session targeted"}
+PASS {"actual":1,"expected":1,"label":"Prior session played"}
+PASS {"actual":"","expected":"","label":"New SID pending"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+FAIL {"actual":"PLAYBACK_PLAYING","expected":"PLAYBACK_LOADING","label":"Pending session stays loading"}
+FAIL {"actual":false,"expected":true,"label":"Pending spinner retained"}
+PASS {"actual":"","expected":"","label":"Pending SID still absent"}
+FAIL {"actual":"PLAYBACK_FINISHED","expected":"PLAYBACK_LOADING","label":"Old finish cannot end wait"}
+PASS {"actual":true,"expected":true,"label":"Pending owner retained"}
+[XuperBridge] Playing HLS enc= AVC
+[XuperPlay] isLive= false  fmt= hls  codec= 
+PASS {"actual":"current","expected":"current","label":"Successor SID after wait"}
+PASS {"actual":2,"expected":2,"label":"Current session played once"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":"PLAYBACK_PLAYING","expected":"PLAYBACK_PLAYING","label":"Playing admitted after success"}
+PASS {"actual":"current","expected":"current","label":"New session stopped by SID"}
+[XuperBridge] Playing HLS enc= AVC
+[XuperPlay] isLive= false  fmt= hls  codec= 
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+[XuperBridge] Error:  http_503
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Session rejection terminal"}
+PASS {"actual":-1005,"expected":-1005,"label":"Failure classified"}
+PASS {"actual":"","expected":"","label":"No SID after queued success"}
+FAIL {"actual":"buffering","expected":"nocodec","label":"Failed status remains public"}
+FAIL {"actual":true,"expected":false,"label":"Failure keeps spinner off"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+FAIL {"actual":"PLAYBACK_PLAYING","expected":"PLAYBACK_FAILED","label":"Failed session stays failed"}
+FAIL {"actual":"playing","expected":"nocodec","label":"Failure status retained"}
+PASS {"actual":1,"expected":1,"label":"No additional play"}
+PASS {"actual":true,"expected":true,"label":"No global stop after failure"}
+FAIL {"actual":"PLAYBACK_CANCELLED","expected":"PLAYBACK_FAILED","label":"Failure survives stop"}
+PASS {"actual":true,"expected":true,"label":"Stopped content absent"}
+PASS {"actual":"stop","expected":"stop","label":"No restart after failed stop"}
+[XuperBridge] Playing HLS enc= AVC
+[XuperPlay] isLive= false  fmt= hls  codec= 
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":"PLAYBACK_PLAYING","expected":"PLAYBACK_PLAYING","label":"Retry starts fresh playback"}
+PASS {"actual":"current","expected":"current","label":"Retry adopts SID"}
+[XuperBridge] Playing HLS enc= AVC
+[XuperPlay] isLive= false  fmt= hls  codec= 
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+[XuperBridge] Error:  http_503
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Stop retains original failure"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+FAIL {"actual":"PLAYBACK_PLAYING","expected":"PLAYBACK_FAILED","label":"Stopped failure rejects play"}
+FAIL {"actual":"playing","expected":"nocodec","label":"Stopped failure keeps status"}
+PASS {"actual":1,"expected":1,"label":"No play after failed stop"}
+FAILURES= 10

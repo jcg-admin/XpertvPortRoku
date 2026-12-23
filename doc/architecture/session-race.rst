@@ -400,3 +400,12 @@ Localizadores candidatos (no sustituyen la procedencia congelada):
 
 La recuperación histórica conserva la revisión exacta del registro.
 Los destinos requieren adjudicación de Coordinación antes de retirada.
+
+
+Caracterización local integrada (coord-0036)
+--------------------------------------------
+
+El SID de la sesión retirada se usa sólo para su parada. El nodo Video puede emitir avisos antes de que la sesión sustituta entregue una URL. El reproductor los ignora en ese intervalo y preserva el rechazo terminal tras STOP.
+
+Evidencia reproducida por Coordinación sobre fuentes integradas, sin
+cualificación física ni promoción institucional.

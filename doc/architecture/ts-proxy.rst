@@ -237,3 +237,12 @@ conformidad funcional, causalidad nativa ni una política aprobada.
 Evidencia candidata: ``XPR-TSK-ASIS-R03-05`` (ASIS-0004),
 ``behavior_preservation.json`` y ``source_traceability.json`` en su
 prefijo contractual.
+
+
+Caracterización local integrada (coord-0036)
+--------------------------------------------
+
+Una PMT sin PAT vigente, con otro PID o incompleta no sustituye la selección. El proveedor vigente conserva el PID 263 y el ordinal 1 en el control de dos pistas.
+
+Evidencia reproducida por Coordinación sobre fuentes integradas, sin
+cualificación física ni promoción institucional.

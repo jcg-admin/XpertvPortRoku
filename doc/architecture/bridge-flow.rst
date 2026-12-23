@@ -158,3 +158,12 @@ contraejemplo AS-IS, no como contrato aceptado. No se ejecuta el cuerpo
 real de LaunchTranscode ni se reproduce terminación de un proceso.
 Quedan pendientes la cualificación del reloj, las carreras nativas,
 el retiro fallido y la decisión transversal de protocolo.
+
+
+Caracterización local integrada (coord-0036)
+--------------------------------------------
+
+RunBridgeTask entrega el código http_503 y la generación local al consumidor. Un éxito tardío carece de autoridad después de un resultado terminal. El rechazo de reproducción no acredita cierre del proceso remoto.
+
+Evidencia reproducida por Coordinación sobre fuentes integradas, sin
+cualificación física ni promoción institucional.

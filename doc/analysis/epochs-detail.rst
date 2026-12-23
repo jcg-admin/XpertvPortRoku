@@ -87,3 +87,12 @@ admite dos historias latentes: reinicio y respuesta atrasada. Una decisión
 basada exclusivamente en ese prefijo es idéntica en ambas historias.
 El control independiente no sustituye las 46 ventanas históricas; no se
 incorporó ningún umbral ni modificación del ensamblador.
+
+
+Caracterización local integrada (coord-0036)
+--------------------------------------------
+
+En la prueba con transferencias controladas se conserva la ventana durante la indisponibilidad de ambos orígenes. El cambio a reserva y el regreso generan una discontinuidad cada uno. Las cabeceras del origen cambian con la selección.
+
+Evidencia reproducida por Coordinación sobre fuentes integradas, sin
+cualificación física ni promoción institucional.

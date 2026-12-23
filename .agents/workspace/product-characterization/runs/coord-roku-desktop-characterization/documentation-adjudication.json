@@ -1,0 +1,71 @@
+{
+  "worker_01_applied": [
+    {
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "postimage": "94c18f9c4f6daa9e80b730da7134c7157972566b82ac591133684f9f066b5a7b",
+      "suite": "manifest_window"
+    },
+    {
+      "path": "doc/architecture/session-race.rst",
+      "preimage": "6faa019260ea97981e4af60d66595be7a2fae36d30caf2fc56b8f2c215459bd7",
+      "postimage": "6ccba3fb4139690d0213dbd46751e4f408ce568b6059c152496cbc5737a79fad",
+      "suite": "session_delivery"
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "postimage": "2eeb8f051f076ed5e9af024525db03f8c4cb8f8064829d27ba876657884487a1",
+      "suite": "session_delivery"
+    },
+    {
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage": "b5413ae3b5e658bf0b1ff70954676f7885137f24fb0c4166a439812d75cd3e8f",
+      "postimage": "f29a713336ad06d35ad9df66caf090864f3af526d8ea3fa07c8712a8d7b7df54",
+      "suite": "bridge_transport"
+    },
+    {
+      "path": "doc/architecture/ts-proxy.rst",
+      "preimage": "5943c7d8196484d4c3ab5a8bc6c202a32a66d99bc15b549f55d3c0e8f0878e7e",
+      "postimage": "ab511d6c41b1e8361eb55e25caf1ab13bfbd185264c15c8d9e4991bbfbc9aefa",
+      "suite": "track_selection"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage": "5179645f3f7c496a2ce7448c6e71fee42da9758f979ad4401485891bb9208303",
+      "postimage": "68d5954d68794285bd5a4fdf14ce6f5cf708fb6df9c07d531ba71647fb6df86a",
+      "suite": "codec_capabilities"
+    },
+    {
+      "path": "tests/roku/README.rst",
+      "preimage": "8a8fea3680093a2d6c956eff042a558ff900e064e11dd3705f3b9fb2fbbf80a0",
+      "postimage": "60f25825ec1fd3d32a43b6bc9041c76b65b6257c1010e3f08f8aab2bb6a1b01a",
+      "suite": "replay_sessions"
+    }
+  ],
+  "worker_02_integrated": [
+    "tests/desktop/README.rst",
+    "doc/architecture/installer.rst",
+    "doc/architecture/bridge.rst"
+  ],
+  "preexisting_audit": {
+    "baseline": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+    "command": "python3 -B .agents/tools/workspace.py --scope local --baseline e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+    "message": "Error del workspace: postimagen de traslado distinta",
+    "exit_code": 1,
+    "same_error_as_base": true,
+    "example": {
+      "original": "doc/channel/audio.rst",
+      "target": "doc/architecture/audio.rst",
+      "expected": {
+        "size": 7214,
+        "sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9"
+      },
+      "actual": {
+        "sha256": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a",
+        "size": 11687
+      }
+    },
+    "pending": "XPR-COORD-01"
+  }
+}

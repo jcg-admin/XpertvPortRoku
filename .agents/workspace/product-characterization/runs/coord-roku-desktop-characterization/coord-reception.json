@@ -1,0 +1,848 @@
+{
+  "checkpoint": "coord-0036",
+  "base": "e73efb1dc4d87b8eb6061d74c65daca12dbc5cbd",
+  "integration_commit": "9b4ff3f5bbd6d8358f4a2f058419166ac24f8c35",
+  "integration_tree": "dcfb9f8d6095c3e0e50ca794d263b486ae64595d",
+  "received_originals": 68,
+  "checksum_entries_verified": 57,
+  "overlap": [],
+  "worker_01": {
+    "head": "eeff970cc62aa9134d4f416ade1135fcfe906dac",
+    "tree": "9429498368c9a61dafdcf042e546d7b7783e08f2",
+    "changes": [
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/roku-playback-ownership/documentation_impact.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/roku-playback-ownership/playback_ownership.rst"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/roku-playback-ownership/run_logs.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/roku-playback-ownership/source_coverage.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/roku-playback-ownership/verification.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/roku-session-replay/case_results.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/roku-session-replay/documentation_impact.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/roku-session-replay/run_logs.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/roku-session-replay/session_replay.rst"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/roku-session-replay/source_coverage.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/roku-session-replay/verification.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/assemble_case_results.py"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/case_results.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/characterization-report.rst"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/code_quality_review.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/documentation_impact.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/execution_state.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/audio.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/audio.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/audio.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/audio_language_priority.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/audio_language_priority.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/audio_language_priority.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/audio_ownership.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/audio_ownership.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/audio_ownership.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/bridge_transport.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/bridge_transport.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/bridge_transport.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/channel.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/channel.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/codec_capabilities.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/codec_capabilities.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/codec_capabilities.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/manifest.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/manifest.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/manifest.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/manifest_window.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/manifest_window.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/manifest_window.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/playback_transitions.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/playback_transitions.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/playback_transitions.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/session_ownership.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/session_ownership.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/session_ownership.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/track_selection.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/track_selection.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/final/track_selection.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/audio.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/audio.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/audio_language_priority.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/audio_language_priority.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/audio_ownership.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/audio_ownership.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/bridge_transport.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/bridge_transport.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/channel.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/channel.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/codec_capabilities.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/codec_capabilities.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/manifest.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/manifest.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/manifest_window.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/manifest_window.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/playback_transitions.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/playback_transitions.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/session_ownership.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/session_ownership.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/track_selection.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/green/track_selection.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/audio.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/audio.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/audio_language_priority.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/audio_language_priority.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/audio_ownership.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/audio_ownership.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/bridge_transport.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/bridge_transport.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/channel.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/channel.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/codec_capabilities.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/codec_capabilities.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/manifest.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/manifest.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/manifest_window.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/manifest_window.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/playback_transitions.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/playback_transitions.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/session_ownership.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/session_ownership.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/track_selection.exit"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/logs/red/track_selection.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/manifest.sha256"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/XPR-COORD-W01-CHARACTERIZATION-0001-EXECUTION-0001-v1.0.0.md"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/brs-diagnostic-lock.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/brs-profile.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/bsc-diagnostic-lock.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/bsc-profile.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/checksums.sha256"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/coord-0035-restore.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/coverage.sh"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/diagnostic.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/final-summary.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/git-gate.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/green-revision.txt"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/green-summary.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/hits.cjs"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/npm-verification.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/qualified-summary.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/red-revision.txt"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/red-summary.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/reference.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/replay.sh"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/runtime.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/tool-inputs.log"
+      },
+      {
+        "status": "M",
+        "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs"
+      },
+      {
+        "status": "M",
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/audio_language_priority.brs"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/audio_ownership.brs"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/bridge_transport.brs"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/check_value.brs"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/codec_capabilities.brs"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/manifest_window.brs"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/playback_transitions.brs"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/player_events.brs"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/player_host.brs"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/replay_sessions.sh"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/session_delivery.brs"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/session_ownership.brs"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/track_selection.brs"
+      },
+      {
+        "status": "A",
+        "path": "tests/roku/transport_packets.brs"
+      }
+    ],
+    "disposition": "INTEGRATED_LOCAL_CHARACTERIZATION_REPRODUCED",
+    "private_checkpoint": "worker-01-inc-0026",
+    "red": {
+      "pass": 342,
+      "fail": 10
+    },
+    "green": {
+      "pass": 352,
+      "fail": 0
+    },
+    "areas": {
+      "R01": 91,
+      "R02": 135,
+      "R05": 126
+    },
+    "prior_replay_ancestor": "957acef6422309f20f23deb05338116d93d93707",
+    "physical_roku": "NOT_RUN"
+  },
+  "worker_02": {
+    "head": "fe0f2358a082e5e602ac4fe86d4671dafd2c65ab",
+    "tree": "cedde1a3c5f147d349fdb64f700525d9fe62250e",
+    "changes": [
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/build/first.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/build/first.sha256"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/build/git-gate-regression.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/build/net48-status.txt"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/build/runtime.txt"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/build/second.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/build/second.sha256"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/code_quality_review.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/documentation_impact.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/fixture-generation.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/fixture-identities-new.sha256"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/fixture-identities-original.sha256"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/portable/compile.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/portable/exit-code.txt"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/portable/final.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/portable/green-expanded.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/portable/green-original.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/portable/identities.sha256"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/portable/red-expanded.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/portable/red-original.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/portable/resource.json"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/preflight-identities.sha256"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/reference-recovery.log"
+      },
+      {
+        "status": "A",
+        "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/review.rst"
+      },
+      {
+        "status": "M",
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs"
+      },
+      {
+        "status": "M",
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs"
+      },
+      {
+        "status": "M",
+        "path": "doc/architecture/bridge.rst"
+      },
+      {
+        "status": "M",
+        "path": "doc/architecture/installer.rst"
+      },
+      {
+        "status": "M",
+        "path": "tests/desktop/DesktopCharacterization.cs"
+      },
+      {
+        "status": "M",
+        "path": "tests/desktop/DesktopCharacterization.csproj"
+      },
+      {
+        "status": "M",
+        "path": "tests/desktop/PackageAdmissionTests.cs"
+      },
+      {
+        "status": "M",
+        "path": "tests/desktop/PackageSelectionCharacterization.cs"
+      },
+      {
+        "status": "M",
+        "path": "tests/desktop/README.rst"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/SessionResponseCharacterization.cs"
+      },
+      {
+        "status": "M",
+        "path": "tests/desktop/SessionSequenceCharacterization.cs"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/compile_net48_characterization.sh"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/generate_fixtures.py"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-distance-without-history.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-dynamic-final.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-dynamic-trailing.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-dynamic-truncated.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-empty-concatenated.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-empty-padding.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-empty-stored.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-empty-without-eob.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-fixed-final.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-fixed-truncated.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-mixed-blocks.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-nonfinal.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-reserved-block.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-size-overstated.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-size-understated.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-stored-complement.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-stored-final.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-stored-incomplete.zip"
+      },
+      {
+        "status": "A",
+        "path": "tests/desktop/fixtures/deflate/raw-stored-padding.zip"
+      },
+      {
+        "status": "M",
+        "path": "tests/desktop/run_portable_characterization.sh"
+      }
+    ],
+    "disposition": "INTEGRATED_LOCAL_WITH_OPEN_RESOURCE_FAILURE_AND_NATIVE_PENDING",
+    "private_checkpoint": "worker-02-inc-0025",
+    "portable_red": {
+      "pass": 22,
+      "fail": 3
+    },
+    "portable_green": {
+      "pass": 70,
+      "fail": 1,
+      "not_run": 42
+    },
+    "net48": {
+      "compiled": 113,
+      "pass": 0,
+      "fail": 0,
+      "not_run": 113,
+      "sha256": "44d0210d613e258e02276d6adf8fc64073d887bdc917aa4bc868bd284b72872c",
+      "binary_equal": true
+    },
+    "d04_pass": 42,
+    "d05_open": "Retirement deleted a replacement file"
+  },
+  "worker_03": {
+    "disposition": "NO_MATERIAL_DELIVERY_LOCATED",
+    "private_checkpoint": "worker-03-inc-0019"
+  },
+  "runtime": {
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "brs": "0.45.0",
+    "brighterscript": "0.73.9",
+    "npm_distributions_verified": 248,
+    "sdk": "8.0.428",
+    "net48_refs": "1.0.3",
+    "portable_dotnet": "8.0.34",
+    "historical_zip_fixtures_verified": 16,
+    "new_zip_fixtures_verified": 19,
+    "contractual_node_npm_pending": true
+  },
+  "workspace_audit": {
+    "base": "FAIL",
+    "integrated": "FAIL",
+    "same_error": "postimagen de traslado distinta"
+  },
+  "institutional_promotion": false,
+  "bld07_changed": false,
+  "human_review_pending": true
+}

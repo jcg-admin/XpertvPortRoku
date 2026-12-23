@@ -160,3 +160,12 @@ STOP, mientras RetireVodSelection puede retirar un propietario sin cambiar
 generation.
 
 Referencia de recepción: ``XPR-TSK-ASIS-R02-02``, incremento ``61fa6c325b11be443ef65905b2a55344b189a554``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+
+Caracterización local integrada (coord-0036)
+--------------------------------------------
+
+OnVideoState conserva PLAYBACK_LOADING mientras existe una solicitud Bridge pendiente. Conserva PLAYBACK_FAILED si el puente rechazó la sesión o ya no hay contenido. Una nueva solicitud válida admite playing. El caso no identifica avisos tardíos tras instalar la URL nueva.
+
+Evidencia reproducida por Coordinación sobre fuentes integradas, sin
+cualificación física ni promoción institucional.

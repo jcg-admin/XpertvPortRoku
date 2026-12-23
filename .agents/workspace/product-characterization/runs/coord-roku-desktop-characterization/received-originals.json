@@ -1,0 +1,345 @@
+{
+  "originals": [
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/XPR-W01-A0001-CHARACTERIZATION-0001-delivery.rst",
+      "size": 2504,
+      "sha256": "c461ad12be936ba28862cf8378ef355d3a73b419ca3b91090f7f8d72f562809c"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/case_results.json",
+      "size": 641509,
+      "sha256": "8e6406017f6a30a1e32f731c8adf51dc21a2914a432d250b56b8f4f7c2c327bf"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/characterization-logs.tar.xz",
+      "size": 57344,
+      "sha256": "b389d3fbc91dfe9945e681237870af5cd466b6e6329b756f2efd63107c5a5f2a"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/characterization-report.rst",
+      "size": 6340,
+      "sha256": "ce95f2b4b328379690cce99146fb694966e2ad3356374a9d04aaff06995df758"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/checksums.sha256",
+      "size": 1084,
+      "sha256": "de352a7db1ddd86fff90dff001e37641c82d481c02318957df0523d6ae6535ad"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/code_quality_review.json",
+      "size": 2762,
+      "sha256": "3c578a5652ee99709267b8cfcf527edaf787bc087496cb9982065d6489f2600d"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/complete-candidate.diff",
+      "size": 1070590,
+      "sha256": "37eb8d79e7607b44e252b08e993947324b3aaea933519d40dc67792f95f4fa38"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/delivery-verification.json",
+      "size": 46670,
+      "sha256": "c5ee9dff6e2aa4659ed6f96c2f2cdb202588d3755f91cd1a0c9418d0a25daa6d"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/documentation_impact.json",
+      "size": 3668,
+      "sha256": "dc5740fe9f6d5b4edbb2100c3617f40d56e86e124e1c2cc8026bc18b9e26657b"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/execution_state.json",
+      "size": 1442,
+      "sha256": "c4055279414ce5f06d05c206c1fb61ae77abf285bcf37b303ed0aef0009952d8"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/manifest.sha256",
+      "size": 10151,
+      "sha256": "e3430d2fe72a5ed8bf527c877e5193a34a8021a42c3e065aba4feb8c6251c21f"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/case_results.json",
+      "size": 405682,
+      "sha256": "527f139ed88cb228d5ec0abe900d9896de3e7b9daaf55ebddc8f72a6f8cabaa5"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/checksums.sha256",
+      "size": 1040,
+      "sha256": "036bb3d8971cbe5b5b68b978a9cfe9d5844680378dee58c7519ed03348079cab"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/coord_channel.diff",
+      "size": 63422,
+      "sha256": "7e1e7bd3945747c87ae5f782da75323100eb75664faa3b3207ea8ec17cb73153"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/documentation_impact.json",
+      "size": 5131,
+      "sha256": "938a4319d3371d5881d254264bd5e3b3ebd6e2c8fc3968b10f8bbea29f29329f"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/execution_manifest.json",
+      "size": 92234,
+      "sha256": "8826ffb4dd0f84b371243c03dc634f1512cec8ed668dea770dd987b93bad18a4"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/playback_ownership.diff",
+      "size": 16547,
+      "sha256": "13d4cf1180529745da1de7268a88a703eef59b757d2c915edb7c7b9fceb7f895"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/playback_ownership.rst",
+      "size": 8991,
+      "sha256": "8b63e5495a9b53ed060a7e73c38eb1e00e2f5edaa14c2b0525bf180a887ee548"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/recovery.log",
+      "size": 2263,
+      "sha256": "7842bacd4a9d13557a56cac9351636f815fa0356b741c2197dda2eff9008216d"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/roku-playback-ownership.bundle",
+      "size": 15720920,
+      "sha256": "491caee6af4022fb87fc1873b7dcaa513072cb3c131bf5dfc440c6ba4c7b489c"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/roundtrip_receipt.json",
+      "size": 10910,
+      "sha256": "05e4e4750087509594dd836ae54af4e520fb67719655b102fc3efe7fd9a6c2df"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/run_logs.json",
+      "size": 139090,
+      "sha256": "62aa05dbde2812fe422f7b19d7cfecdeddf9c9a7f20cdb7843e1466da7b37f2a"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/source_coverage.json",
+      "size": 93389,
+      "sha256": "b6cb365382a8510618578ffb9b2372e7f0b6e36c3ea77f2cbcc887dd2feaf5c9"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/verification.json",
+      "size": 32560,
+      "sha256": "0e9e6094931e951edefd5201777cde3efc478d72ab8f4dfe465d738e105637b2"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/playback-ownership/video_state.diff",
+      "size": 1153,
+      "sha256": "5867b12758c5c2a0afa6a9b019292550655861dd8769c00fa9cb83045810e2a1"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/recovery.log",
+      "size": 4603,
+      "sha256": "595610a38133d09adb7ee9e3b9f4ac8c4ad9fa274a41636708447abb48a674c3"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-characterization.diff",
+      "size": 42840,
+      "sha256": "65bb2bceea97025386e19fcfd1bb971b1dfdc772ae515c411ee10ddd65416874"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-session-replay/case_results.json",
+      "size": 540045,
+      "sha256": "716c5c21e4479f1e0c0a5b3758a9b0b52622eeef6a418fc3c2afc5546b99063b"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-session-replay/characterization-revalidation.json",
+      "size": 84327,
+      "sha256": "ea53fc3e2f47eebdb06512bbb65ae198acc0b4afc597fcc8f65125945c0390f5"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-session-replay/checksums.sha256",
+      "size": 860,
+      "sha256": "2642a45d72ab0c540cd679eca7e7a14b68b3819e27d4f52e246df0c20c93e97e"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-session-replay/documentation_impact.json",
+      "size": 5739,
+      "sha256": "6fd51d90f856c73c07be5eba37002a73a91c852c335500b3aa80059796a2d37c"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-session-replay/execution_manifest.json",
+      "size": 90955,
+      "sha256": "c60a7622d6a35953b881f8cd005a9a4bbb68e2dfabb6646a358c090f3600872a"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-session-replay/recovery.log",
+      "size": 4904,
+      "sha256": "0559a2368c4858ae2a9fd5707e7e8321b20eb23a26f0d7819b0b7e6b77c0f63a"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-session-replay/roku-session-replay.bundle",
+      "size": 216639,
+      "sha256": "2a3bcce6d1a2fa2b4e1ed38f2df05607395d7d59db7f393c09a76a2d69563f68"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-session-replay/roundtrip_receipt.json",
+      "size": 9245,
+      "sha256": "1c7b8b4c3f49517c9cf173ff0a043ac5d342e3689187e47452037676b9e3eacd"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-session-replay/run_logs.json",
+      "size": 195407,
+      "sha256": "b2cdd82d8cf7ce5967d604f4ebbd2bca28e740964c7f16a2c9df5ef1b24cbd6f"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-session-replay/session_replay.diff",
+      "size": 8893,
+      "sha256": "db2fcabe21bf977ba9b3cf964c22f91cbc7eebba1145672ad40659336a49f751"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-session-replay/session_replay.rst",
+      "size": 13208,
+      "sha256": "9c257b0a26eccba20abaa4af00adac8351719fe01c3eb892addcb7d702e9c19d"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-session-replay/source_coverage.json",
+      "size": 127506,
+      "sha256": "4209280f0598de428b969cfe1226c9b51498675e4a8fbe0669cb721437c0a239"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roku-session-replay/verification.json",
+      "size": 7847,
+      "sha256": "039d35e3e8a6d75c9245548e0c88968706d90ae38cfd392dd3b976adb88e0998"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/roundtrip_receipt.json",
+      "size": 6863,
+      "sha256": "9739ac7bc71d1be4fff505d9907a110cb4f38cad95f9b0f8a5a53a56ae259731"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/execution-0001/w01-characterization-execution.bundle",
+      "size": 15601801,
+      "sha256": "94fc4aa2455632db0348201eaba9b9dfea4c93ff5219f3fbb7f802877a8b3971"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/recovered-progress/bundle-verification.log",
+      "size": 626,
+      "sha256": "0d6e16fc1085a85c80a36e91ffb82bad26f92de6f2e9a79853d2fc97f797ab72"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/recovered-progress/checksums.sha256",
+      "size": 460,
+      "sha256": "187ab8fcc903e882a4dcde9e59847292c360b6dd4a7188f72448ff3fa771f067"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/recovered-progress/git-verification.log",
+      "size": 205,
+      "sha256": "7159e2ba5576bd5dfea4680c71f243694f333f0f5011acae4b91b7b917359565"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/recovered-progress/recovered-progress.diff",
+      "size": 154021,
+      "sha256": "2546566ad441c504ea6f0aa84e81e81fc551a40726ce42f3b3e7430db55d940b"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/recovered-progress/recovered-progress.rst",
+      "size": 1172,
+      "sha256": "407f226f15675577bed9f3d6988f160387d75eee0a95f5793913cb331a29ec46"
+    },
+    {
+      "path": "Roku/workers/worker-01/deliveries/CHARACTERIZATION-0001/recovered-progress/w01-characterization-recovered.bundle",
+      "size": 15107843,
+      "sha256": "1802c6217f456f29f37dfdc368c88db2f8fdb021561f25cf7401e6151924d835"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/DesktopCharacterization.exe",
+      "size": 153088,
+      "sha256": "44d0210d613e258e02276d6adf8fc64073d887bdc917aa4bc868bd284b72872c"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/PortableCharacterization.dll",
+      "size": 60928,
+      "sha256": "ace38d04c5a90140c8b32aea0a53ba181bb0be06feaf5cb6f544c3acf13decab"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/PortableCharacterization.runtimeconfig.json",
+      "size": 100,
+      "sha256": "4532e5beff4e89ca881106215d9860ad0cf38b8b5d744d489b6ab56ef8de3180"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/XPR-W02-CHARACTERIZATION-0004-review.rst",
+      "size": 8663,
+      "sha256": "05f1395ea5c68ffaf4e141e6384bd03637f73465be60cf3ca75c2756d27f88af"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/case_results.json",
+      "size": 41543,
+      "sha256": "87492f416db41c3adb0847ea9582d6cf8fb98c83e96f7e5e5f8cda41d9931286"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/checksums.sha256",
+      "size": 1686,
+      "sha256": "904f70dbbf34d58ee83bac30eaf7a28c7c4352105eb2df13f0ee44e9c6c4263c"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/code_quality_review.json",
+      "size": 1003,
+      "sha256": "f1287980eaa61da035be0270cda7b3e6866a0d2ede9b23b2f36b1bb9fa781fdf"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/compilation-and-regression.log",
+      "size": 2151,
+      "sha256": "c46cc84e403a1a97bbf13ef41b10e3a0da3b989ac98eef860e978f50af28cc09"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/delivery-verification.json",
+      "size": 30594,
+      "sha256": "a6de458cfea4e34dfb4c6cac50633b0b57a6fca9ff293b53010f8bcedf73e3c4"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/desktop-characterization-wave-four.diff",
+      "size": 164876,
+      "sha256": "cef74df8bea5447dc9b942e25a5cbedcc333d66099d380c7bd0538b3ef59c884"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/documentation_impact.json",
+      "size": 699,
+      "sha256": "4e74ce02df527fb71611a681218beea53cab522a00ce24bec5dd6fc8227a819f"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/final.log",
+      "size": 3214,
+      "sha256": "1527a2b343353eb5f53f5f76354af9c5ade630bcf4dda2855a02850341f0c4b8"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/fixture-identities-new.sha256",
+      "size": 1706,
+      "sha256": "e3e90580d900e29f0fda129514f5d6c23a5e1cfd57590808ff3f3b73e65b4016"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/fixture-identities-original.sha256",
+      "size": 1313,
+      "sha256": "c2a6b6a86bca2432856a08cc8114e5fa06612b838c7f1f9c20779d8a4912c2c5"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/green-original.log",
+      "size": 992,
+      "sha256": "d7b0d402a567d68c684073de5763047889bf0a385aed3863eab7e2e4c1a929e8"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/library-roundtrip.json",
+      "size": 6525,
+      "sha256": "88ef3f4801b77001bffefb39d0b0dee96c4e03226c3aeb4258712e174a620754"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/recovery.log",
+      "size": 2501,
+      "sha256": "51cbdf32e45f11a2524800cc66a0010786ada4e5494d8d63c69550a965a2efff"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/red-expanded.log",
+      "size": 7408,
+      "sha256": "01a5541a5cde02d8a5e1f259e6e4263555eec31791a5a6d9303bfa5e2ebc8efd"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/red-original.log",
+      "size": 2186,
+      "sha256": "9fe127c820649bccff592982e9acf2deff16a8989a0d03ad0fd0df1366728386"
+    },
+    {
+      "path": "Roku/workers/worker-02/deliveries/CHARACTERIZATION-0004/xpr-worker-02-characterization-wave-four.bundle",
+      "size": 15544843,
+      "sha256": "4a7302fb483b9cc70f8b6bbf2a0d621d19b5ca0b414afea736c486c411165528"
+    }
+  ],
+  "checksum_entries_verified": 57
+}

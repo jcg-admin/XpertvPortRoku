@@ -35,3 +35,12 @@ origen. No se prueba transporte, reproducción ni selección audible.
 El registro de Coordinación documenta las primeras ejecuciones y su
 procedencia. BrighterScript 0.73.9 valida el canal sin crear paquetes ni
 desplegar. El dispositivo físico y sus efectos permanecen pendientes.
+
+
+Caracterización local integrada (coord-0036)
+--------------------------------------------
+
+Ejecutar tests/roku/replay_sessions.sh con tools y results absolutos, destino de resultados ausente y coverage=on para la pasada instrumentada. Verificar las 352 aserciones y la salida del ejecutor.
+
+Evidencia reproducida por Coordinación sobre fuentes integradas, sin
+cualificación física ni promoción institucional.
