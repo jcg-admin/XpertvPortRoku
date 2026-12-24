@@ -617,3 +617,13 @@ admisiones PE32 v2. Los 682 registros CIL coinciden con Roslyn;
 las huellas de los PE completos difieren. No se modifica el SDK
 ni se fabrican assets. No se acredita ejecución Windows nativa.
 Consultar ``research/runs/coord-0030/disposition.json``.
+
+
+Continuidad directa desde el 24 de diciembre de 2026
+-----------------------------------------------------
+
+:doc:`planning/coordination-continuity` sustituye la modalidad de
+despachos a Workers. La instantánea integrada XPR-COORD-SNAPSHOT-0001
+preserva el árbol local coord-0036, su historia, sus evidencias y las
+obligaciones pendientes para ejecución directa por XPR-COORD-01. No
+constituye promoción institucional ni cierre funcional.

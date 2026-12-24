@@ -1,0 +1,72 @@
+Continuidad directa de Coordinación
+====================================
+
+:Control: XPR-COORD-SNAPSHOT-0001
+:Fecha: 24 de diciembre de 2026.
+:Agente ejecutor: XPR-COORD-01.
+:Assignment: XPR-COORD-A0001.
+:Estado: continuidad directa; candidato local no promovido.
+:Base: coord-0036, b1995ac69a0ef9e1514610f72d2092c6e16d0a20.
+
+Disposición vigente
+-------------------
+
+Por instrucción expresa de Dirección se cierra la modalidad de trabajo con
+Workers. No se enviarán los despachos CHARACTERIZATION-0002 (W01),
+CHARACTERIZATION-0005 (W02) ni QUALIFICATION-0005-EXECUTION-0002 (W03);
+quedan sin efecto operativo. No se eliminan sus documentos ni se alteran
+las asignaciones, adjudicaciones o checkpoints históricos. Los trabajos
+pendientes pasan a ejecución directa de Coordinación. Este control
+prevalece sobre las instrucciones de despacho anteriores, sin extender
+permisos de publicación, intervención externa ni OTA.
+
+Integración y custodia
+---------------------
+
+* Roku: candidato eeff970cc62aa9134d4f416ade1135fcfe906dac integrado.
+  352/352 aserciones locales y 11 suites reproducidas por Coordinación;
+  no se duplican las 274 previas. Falta cualificación física y perfil
+  contractual Node 22.16.0/npm 10.9.2.
+* Desktop: candidato fe0f2358a082e5e602ac4fe86d4671dafd2c65ab integrado.
+  Tres fallas ZIP corregidas; 70 PASS, 1 FAIL, 42 NOT_RUN portables.
+  113 casos net48 compilados, 113 NOT_RUN en Windows.
+* Build y calidad: no hay entrega posterior de QUALIFICATION-0005.
+  El candidato privado ASIS-0006, 1f85c5d94991b1ecf504f6b09853d13f88839d3d,
+  se restauró con historia completa y fsck estricto; sus 45 adiciones
+  frente al padre privado ya existen con igualdad de bytes en coord-0036.
+  No se importa de nuevo ni se declara cualificación nueva.
+* Los expedientes originales y los bundles de custodia se conservan en la
+  instantánea, fuera del árbol de construcción. Las genealogías privadas
+  no se fusionan ni se reconocen nuevos checkpoints de Workers.
+
+La evidencia previa permanece en
+``.agents/workspace/product-characterization/runs/coord-roku-desktop-characterization/``.
+El manifiesto de la instantánea contiene identidad íntegra del proyecto,
+estado Git, controles de custodia, evidencia y fuentes de reproducción.
+No hay sustitución de los ZIP y EXE históricos.
+
+Orden de trabajo directo
+------------------------
+
+#. Corregir D05: retiro seguro por identidad de archivo y recuperación
+   durable. Reproducir sustitución de ruta, fallo y reintento, acceso
+   denegado, renombre, interrupción y recuperación; conservar RED/GREEN.
+   No eliminar objetos ambiguos ni declarar equivalencia nativa falsa.
+#. Correlacionar D02/R02: estados de sesión, SID, época, propietario,
+   cancelación, STOP, respuesta/segmento tardío, URL nueva y escritura en
+   curso. Ejecutar pruebas discriminantes sobre las fuentes reales y
+   conservar las suites anteriores.
+#. Cualificar perfiles Node/npm, brs y BrighterScript; .NET SDK, Roslyn,
+   referencias net48, ILSpy y entorno Windows aislado; verificar las
+   distribuciones X02 sin confundir recepción y cualificación.
+#. Conciliar la discrepancia preexistente de auditoría documental:
+   postimagen de traslado distinta. Preservar hashes y auditar historial
+   de traslado y ediciones de doc/architecture/audio.rst.
+#. Cualificar físicamente Roku y nativamente Windows sólo cuando existan
+   los requisitos y autorización correspondientes. Registrar NOT_RUN
+   cuando proceda. Conservar estado y límites de cada prueba.
+
+Se mantiene XPR-COORD-LOCAL-ENGINEERING-0001, el estándar de calidad,
+las cuatro variables Git, Tim Pope y Git Gate. No se modifica BLD07 ni
+la referencia institucional coord-0031; no se promueve una versión,
+no se realiza push, OTA o despliegue físico.
