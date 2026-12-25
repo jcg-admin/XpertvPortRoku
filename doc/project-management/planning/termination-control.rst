@@ -156,3 +156,13 @@ existente; aquí sólo se ejecutan controles de verificación de datos.
 Antes de reutilizarlo, cotejar externamente los SHA del kit publicado y
 del runner corregido. No repetir la campaña mientras no cambien los
 insumos que delimitan la cualificación.
+
+Se aceptan documentalmente D01-01/02, D02-02, D03-02 y R02-02 con sus
+evidencias originales. No se transfieren a estos expedientes los PASS de
+Windows. La relación D01-01 → D01-02 y cinco prerrequisitos documentales
+de entrada quedan satisfechos; el expediente C04 conserva otros
+prerrequisitos y no obtuvo aceptación.
+
+Diez controles aislados adicionales de Roku R05 discriminan la
+confirmación de la selección cuando cambian los identificadores
+visibles. No se suman a Roku 362 ni acreditan audio audible.
