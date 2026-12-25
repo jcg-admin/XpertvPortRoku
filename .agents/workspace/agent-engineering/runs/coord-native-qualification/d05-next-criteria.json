@@ -1,0 +1,21 @@
+{
+  "authority": "XPR-COORD-OBL-D05",
+  "platform": "Windows .NET Framework / disposable NTFS fixture",
+  "lifecycle": "prepared_not_started",
+  "native_runs": 0,
+  "suite_0007_repeat": false,
+  "conditions": [
+    {
+      "criterion": "Real ACL-denied retirement and recovery",
+      "prior_evidence": "0007 case 41 injects denied access; cases 49 and 51 establish an exclusive handle and sharing violation, distinct from ACL.",
+      "positive_observation": "A disposable fixture demonstrates true DELETE denial distinct from sharing, preserves file identity and the pending record, and reports the path; after restoring fixture permissions, retry retires only the owned file and absence remains idempotent.",
+      "limits": "No host ACL changes, do not use production paths; execution requires authorized disposable Windows environment."
+    },
+    {
+      "criterion": "Abrupt process interruption after confirmed journal and before publish",
+      "prior_evidence": "0007 case 44 uses orderly Dispose and reopen; case 45 is a synthetic unconfirmed journal case.",
+      "positive_observation": "A new process recovers the confirmed retirement after the isolated child stops without normal cleanup at the intended boundary. The second fixture preserves a successor with the same bytes but different identity.",
+      "limits": "Terminate only the dedicated fixture child; not a power-loss or STA claim. No native RED from the existing campaign is attributed."
+    }
+  ]
+}

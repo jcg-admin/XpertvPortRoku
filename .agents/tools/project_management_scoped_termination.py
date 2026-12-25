@@ -328,3 +328,26 @@ def verify_native_cut_documentary(root, task, spec, receipt):
                     and audit.digest(b"".join(raw.splitlines(keepends=True)[a-1:z])) == entry["routine_sha256"], key)
     else:
         require(False, key)
+
+
+def verify_bridge_isolated_replay(root, task, spec, receipt):
+    """Rechaza equivalencia productiva a partir de un oráculo sintético."""
+    key = "XPR-TSK-ASIS-D02-04"
+    item = receipt["tasks"][key]
+    require(task["id"] == key and task["acceptance"] == item["criteria"]
+            and item["scope"] == spec["scope"] == "isolated_lab"
+            and item["boundary"] == spec["boundary"] and not item["native_execution"], key)
+    for entry in item["inputs"]:
+        require(audit.digest((root / entry["path"]).read_bytes()) == entry["sha256"], key)
+    for name, (passed, code) in {"red": (5, 1), "green": (18, 0)}.items():
+        phase = item["phases"][name]
+        raw = (root / phase["replay"]).read_bytes()
+        payload = json.loads(raw)
+        historic = audit.read(root, phase["frozen"])
+        require(phase["exit"] == code and phase["pass"] == payload["passed"] == passed
+                and audit.digest(raw) == phase["sha256"] and payload["total"] == 18
+                and {k: v for k, v in payload.items() if k != "python"} ==
+                {k: v for k, v in historic.items() if k != "python"}, key)
+        require({"admission_before_sid", "retained_result", "host_change", "foreign_callback",
+                 "retire_without_sid", "retire_vs_finish"} <= {r["family"] for r in payload["results"]},
+                "Missing isolated model family")

@@ -1265,6 +1265,63 @@
         "kind": "native_cut_documentary",
         "sha256": "6f89da33563d746ccc9bb93e414a7862e40c91152635ba30afb915190c029b7e"
       }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-04",
+      "disposition": "qualification_verified",
+      "finding": "Repetición aislada: seis familias obligatorias cubiertas, RED 5/18 y GREEN 18/18; las observaciones y esperados coinciden con las bitácoras congeladas.",
+      "next_action": "Modelo aislado, no ejecutar HTTP ni STOP real; no acredita atribución a producto ni finalización de recursos.",
+      "proof": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/tests/green.json",
+        "format": "json",
+        "checks": {
+          "passed": 18,
+          "total": 18
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Ejecutar al menos seis familias sintéticas derivadas de las seis filas SEM: admisión anterior al SID; resultado retenido tras sucesor; cambio de host; callback tardío o repetido con dueño ajeno; retiro sin SID; separación de retiro y finalización. Variar generación, época, SID y propietario como identidades no universales. Control negativo: aceptar todo resultado positivo o callback sin procedencia debe violar al menos un oráculo. Cruzar BR-01–06 y evidencia R02-03 ya recibida sin depender de W01 ASIS-0003. No HTTP ni STOP real; no cambios de protocolo.",
+          "result": "met",
+          "observation": "Repetición aislada: seis familias obligatorias cubiertas, RED 5/18 y GREEN 18/18; las observaciones y esperados coinciden con las bitácoras congeladas."
+        },
+        {
+          "criterion": "Registrar fixtures, casos esperados y observados, controles negativos, comando y versión Python, fuentes e identidades, evidencia RED y límites. Entregar awaiting_review o impedimento específico; no autoaceptar.",
+          "result": "met",
+          "observation": "Resultados, versiones, alcance y condición negativa preservados."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/d02-model-receipt.json#/tasks/XPR-TSK-ASIS-D02-04",
+          "observation": "Repetición aislada: seis familias obligatorias cubiertas, RED 5/18 y GREEN 18/18; las observaciones y esperados coinciden con las bitácoras congeladas."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/d02-model-receipt.json#/tasks/XPR-TSK-ASIS-D02-04",
+          "observation": "Artefactos reproducidos y cotejados."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/d02-model-receipt.json#/tasks/XPR-TSK-ASIS-D02-04",
+          "observation": "Artefactos reproducidos y cotejados."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/d02-model-receipt.json#/tasks/XPR-TSK-ASIS-D02-04",
+          "observation": "Modelo aislado, no ejecutar HTTP ni STOP real; no acredita atribución a producto ni finalización de recursos."
+        }
+      },
+      "scope": "isolated_lab",
+      "authority": "XPR-COORD-01",
+      "boundary": "Modelo aislado, no ejecutar HTTP ni STOP real; no acredita atribución a producto ni finalización de recursos.",
+      "dependency_resolved": false,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-native-qualification/d02-model-receipt.json",
+        "kind": "bridge_isolated_replay",
+        "sha256": "4291caeaa81221533c0f75c72adb8b6e54735ac15680b002fb3b6e1d2dd70400"
+      }
     }
   ],
   "directed": []

@@ -118,7 +118,11 @@ def apply(root, sheets, summary):
     evidence = RUN + "native-stdout.log"
     receipt = RUN + "xpr-native-0007-final-verification.json"
     kit = sheets["Native Kit Catalog"]
-    kit["headers"].extend(["Observed campaign", "Observed evidence", "Observed revision", "Qualification scope"])
+    for index, heading in {0: "Catalog origin population", 7: "Catalog origin declared revision",
+                           8: "Catalog origin kit SHA-256"}.items():
+        kit["headers"][index] = heading
+    kit["headers"].extend(["Observed campaign", "Observed evidence", "Observed revision", "Qualification scope",
+                           "Observed kit SHA-256", "Observed executable SHA-256"])
     observed = {name: (index, result) for index, (result, name) in enumerate(results, 1)}
     scope = audit.read(root, RUN + "scope-review.json")["partition_by_oracle_non_additive"]
     partition = {index: group for group, rec in scope.items() for index in rec["stdout_lines"]}
@@ -128,9 +132,10 @@ def apply(root, sheets, summary):
         if row[0] == "kit_0006_candidate":
             idx, result = observed[row[1]]
             row[5] = result
-            row.extend([report["record"], f"{evidence}:{idx}", BASE, partition[idx]])
+            row.extend([report["record"], f"{evidence}:{idx}", BASE, partition[idx],
+                        KIT_SHA, report["kit"]["executable_sha256"]])
         else:
-            row.extend([None] * 4)
+            row.extend([None] * 6)
     kit["note"] = "Una campaña Windows/NTFS; la comparación de 113 históricos no se suma ni se reescribe."
     summary["native_0007"] = {"pass": 120, "fail": 0, "not_run": 0, "files_verified": 7,
         "components": {"Bridge": 35, "Installer": 76, "Harness": 9}, "revision": BASE,

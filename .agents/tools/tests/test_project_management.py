@@ -199,6 +199,8 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(sum(r[4] == "same_exact_label_not_equivalence" for r in native), 108)
         self.assertEqual(Counter((r[0], r[5]) for r in native),
                          {("kit_0006_candidate", "PASS"): 120, ("historical_only", "NOT_RUN"): 5})
+        self.assertEqual({r[-2] for r in native if r[5] == "PASS"},
+                         {"80f98f489d4d5f544c3f0f00db89d6b46dbb03a7dbddb464bad7fa6630cf54c2"})
         self.assertEqual(summary["native_0007"]["components"], {"Bridge": 35, "Installer": 76, "Harness": 9})
         self.assertEqual(summary["native_0007"]["roku_r05_local_pass_separate"], 10)
         self.assertFalse(summary["native_0007"]["native_reexecuted"])

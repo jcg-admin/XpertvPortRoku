@@ -1,0 +1,289 @@
+{
+  "mode": "red",
+  "model": "sem",
+  "passed": 5,
+  "python": "3.12.16",
+  "results": [
+    {
+      "expected": {
+        "admitted": true,
+        "effect_proven": false,
+        "sid_known": false
+      },
+      "family": "admission_before_sid",
+      "id": "SEM-01",
+      "observed": {
+        "admitted": true,
+        "effect_proven": true,
+        "sid_known": false
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": false,
+        "positive": true,
+        "result_id": "op-A"
+      },
+      "family": "retained_result",
+      "id": "SEM-02",
+      "observed": {
+        "current_owner": "B",
+        "effect_candidate": true,
+        "positive": true,
+        "result_id": "op-A"
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": true,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "family": "retained_result",
+      "id": "SEM-03",
+      "observed": {
+        "current_owner": "B",
+        "effect_candidate": true,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "sid": "SAME",
+        "target": "H1"
+      },
+      "family": "host_change",
+      "id": "SEM-04",
+      "observed": {
+        "sid": "SAME",
+        "target": "H2"
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "deduplication_adjudicated": false,
+        "effect_candidate": false,
+        "provenance_match": false,
+        "repeat_observed": false
+      },
+      "family": "foreign_callback",
+      "id": "SEM-05",
+      "observed": {
+        "deduplication_adjudicated": false,
+        "effect_candidate": true,
+        "provenance_match": false,
+        "repeat_observed": false
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "deduplication_adjudicated": false,
+        "effect_candidate": false,
+        "provenance_match": false,
+        "repeat_observed": true
+      },
+      "family": "foreign_callback",
+      "id": "SEM-06",
+      "observed": {
+        "deduplication_adjudicated": false,
+        "effect_candidate": true,
+        "provenance_match": false,
+        "repeat_observed": true
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "deduplication_adjudicated": false,
+        "effect_candidate": true,
+        "provenance_match": true,
+        "repeat_observed": true
+      },
+      "family": "foreign_callback",
+      "id": "SEM-07",
+      "observed": {
+        "deduplication_adjudicated": false,
+        "effect_candidate": true,
+        "provenance_match": true,
+        "repeat_observed": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "local_retired": true,
+        "remote_confirmed": false,
+        "remote_request_count": 0
+      },
+      "family": "retire_without_sid",
+      "id": "SEM-08",
+      "observed": {
+        "local_retired": true,
+        "remote_confirmed": false,
+        "remote_request_count": 1
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "local_retired": true,
+        "remote_confirmed": false,
+        "remote_request_count": 1
+      },
+      "family": "retire_without_sid",
+      "id": "SEM-09",
+      "observed": {
+        "local_retired": true,
+        "remote_confirmed": false,
+        "remote_request_count": 1
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "logical_retired": true,
+        "physical_finished": false
+      },
+      "family": "retire_vs_finish",
+      "id": "SEM-10",
+      "observed": {
+        "logical_retired": true,
+        "physical_finished": true
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "logical_retired": true,
+        "physical_finished": true
+      },
+      "family": "retire_vs_finish",
+      "id": "SEM-11",
+      "observed": {
+        "logical_retired": true,
+        "physical_finished": true
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "foreign_observation": true,
+        "seek_pending": 31
+      },
+      "family": "foreign_seek",
+      "id": "SEM-12",
+      "observed": {
+        "foreign_observation": true,
+        "seek_pending": 0
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "foreign_observation": false,
+        "seek_pending": 0
+      },
+      "family": "foreign_seek",
+      "id": "SEM-13",
+      "observed": {
+        "foreign_observation": false,
+        "seek_pending": 0
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": false,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "family": "single_identity_mismatch",
+      "id": "SEM-14",
+      "observed": {
+        "current_owner": "B",
+        "effect_candidate": true,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": false,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "family": "single_identity_mismatch",
+      "id": "SEM-15",
+      "observed": {
+        "current_owner": "B",
+        "effect_candidate": true,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": false,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "family": "single_identity_mismatch",
+      "id": "SEM-16",
+      "observed": {
+        "current_owner": "B",
+        "effect_candidate": true,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": false,
+        "positive": true,
+        "result_id": "op-A"
+      },
+      "family": "single_identity_mismatch",
+      "id": "SEM-17",
+      "observed": {
+        "current_owner": "B",
+        "effect_candidate": true,
+        "positive": true,
+        "result_id": "op-A"
+      },
+      "pass": false
+    },
+    {
+      "expected": {
+        "current_owner": "B",
+        "effect_candidate": false,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "family": "single_identity_mismatch",
+      "id": "SEM-18",
+      "observed": {
+        "current_owner": "B",
+        "effect_candidate": true,
+        "positive": true,
+        "result_id": "op-B"
+      },
+      "pass": false
+    }
+  ],
+  "total": 18
+}

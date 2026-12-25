@@ -1,0 +1,47 @@
+{
+  "tasks": {
+    "XPR-TSK-ASIS-D02-04": {
+      "criteria": [
+        "Ejecutar al menos seis familias sintéticas derivadas de las seis filas SEM: admisión anterior al SID; resultado retenido tras sucesor; cambio de host; callback tardío o repetido con dueño ajeno; retiro sin SID; separación de retiro y finalización. Variar generación, época, SID y propietario como identidades no universales. Control negativo: aceptar todo resultado positivo o callback sin procedencia debe violar al menos un oráculo. Cruzar BR-01–06 y evidencia R02-03 ya recibida sin depender de W01 ASIS-0003. No HTTP ni STOP real; no cambios de protocolo.",
+        "Registrar fixtures, casos esperados y observados, controles negativos, comando y versión Python, fuentes e identidades, evidencia RED y límites. Entregar awaiting_review o impedimento específico; no autoaceptar."
+      ],
+      "scope": "isolated_lab",
+      "boundary": "Modelo aislado, no ejecutar HTTP ni STOP real; no acredita atribución a producto ni finalización de recursos.",
+      "inputs": [
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/fixtures.json",
+          "sha256": "65b1e3fd9d11cb2a268d0c30c1c0394e897c966f43df10da2864a1c9e03f2c20"
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/tests/models.py",
+          "sha256": "835816ce3ad3acd112e27fa8e98084419fa4f209ac000a73789ec76cc11fae9c"
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/tests/run_cases.py",
+          "sha256": "ac947b2b2453f3ff554ff686528e4cc608662b70501cb6c084e7105a941fbb8a"
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/evidence.json",
+          "sha256": "025775b8af4e64c7800536f7eaf55a5b7d1bd839fca8ea84ca983ce085f07d09"
+        }
+      ],
+      "phases": {
+        "red": {
+          "frozen": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/tests/red.json",
+          "replay": ".agents/workspace/agent-engineering/runs/coord-native-qualification/d02-model-red.json",
+          "sha256": "10404e951333473075a4b7c107f1b195b839553efae858d77ef6a829bae16965",
+          "exit": 1,
+          "pass": 5
+        },
+        "green": {
+          "frozen": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/tests/green.json",
+          "replay": ".agents/workspace/agent-engineering/runs/coord-native-qualification/d02-model-green.json",
+          "sha256": "95c2605591ccb9fd8a3f476fee6fa7734dfaf9b6556b884ab817b628b2f4fd0a",
+          "exit": 0,
+          "pass": 18
+        }
+      },
+      "native_execution": false
+    }
+  }
+}
