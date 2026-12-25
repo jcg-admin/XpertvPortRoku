@@ -26,6 +26,7 @@ import project_management_operational
 import project_management_pbi_status as pbi_status
 import project_management_audit_populations as audit_populations
 import project_management_view_consistency as view_consistency
+import project_management_portable_adjudication as portable_adjudication
 
 ROOT = Path(__file__).resolve().parents[2]
 MANAGEMENT = "doc/project-management/"
@@ -697,6 +698,7 @@ def build(root):
     pbi_status.apply(root, sheets, summary)
     audit_populations.apply(root, sheets, summary)
     view_consistency.apply(root, sheets, summary)
+    portable_adjudication.apply(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
 
 

@@ -1,0 +1,15 @@
+{
+  "pbi": "XPR-PLN-PBI-0009",
+  "criterion_result": "completed_verified_for_candidate_views",
+  "verification": ".agents/workspace/agent-engineering/runs/coord-snapshot-continuation/xpr-workbook-audit-q01-verification.json",
+  "verification_sha256": "71c2b3df1d7e41aeb4aaf9f49b6bcddd535b4fef98688380178355c97882fb48",
+  "revision": "e8d242c123aec0ffa1beea14b98731f19de253e4",
+  "controls": {
+    "historical_tasks": 108,
+    "trace_orphans": 0,
+    "dashboard_formulas": 95,
+    "management_tests": 58,
+    "real_new_assignments": 0,
+    "workbook_replaced": false
+  }
+}

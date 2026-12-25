@@ -69,7 +69,7 @@ def apply(root, sheets, summary):
                 reason = selection_record["boundary"]
                 # El recibo de 0008 acredita exactamente recuperación independiente.
                 # El 0012 sólo acredita laboratorios, no la cualificación integral.
-                if key == "XPR-PLN-PBI-0008":
+                if key in {"XPR-PLN-PBI-0008", "XPR-PLN-PBI-0009"}:
                     receipt = audit.read(root, evidence)
                     if (selection_record["disposition"] != "criterion_completed_verified"
                             or receipt["pbi"] != key
@@ -77,6 +77,18 @@ def apply(root, sheets, summary):
                         raise ValueError("Independent custody criterion lacks authority")
                     effect = "met_bounded"
                     reason = "Control permanente por incremento; la aceptación del PBI no se infiere."
+                    if key.endswith("0009"):
+                        proof = (root / receipt["verification"]).read_bytes()
+                        verified = audit.read(root, receipt["verification"])
+                        if (sha256(proof).hexdigest() != receipt["verification_sha256"]
+                                or verified["head"] != receipt["revision"]
+                                or verified["candidate"]["operating_workbook_replaced"]
+                                or verified["candidate"]["orphan_endpoints"] != 0
+                                or verified["candidate"]["management_tests_passed"] != 58
+                                or verified["candidate"]["verification"]["dashboard_formulas_verified"] != 95
+                                or verified["dashboard_comparison"]["Tareas operativas"]["at_e8d242c"] != 108):
+                            raise ValueError("Independent management view control differs")
+                        reason = "Vistas del candidato cotejadas sin sustituir operativo ni crear Assignments."
                 if key == "XPR-PLN-PBI-0012":
                     reason = "Comparación local acreditada; faltan ejecución nativa y obligaciones X02."
                 state = "criterion_met_bounded" if effect == "met_bounded" else "partial_evidence_verified"

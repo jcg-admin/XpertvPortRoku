@@ -1,0 +1,402 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-07",
+  "head": "e684bd72c564c36bc7b24f83aabefd25e6efbcb7",
+  "count": 40,
+  "scope": "exact manifest and historical blobs only",
+  "private_tree": "718fa5b21b817d80b51a785323a9f623664bd78d",
+  "consumers_executed": false,
+  "rows": [
+    {
+      "source": "research/runs/worker-03/inc-0001/findings.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        1243,
+        1244
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/findings.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        72
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/findings.md",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        5186,
+        5187
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/findings.md",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        6,
+        7
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/findings.md",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "lines": [
+        6,
+        7
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/git-tests.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        1266,
+        1267
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/git-tests.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        89
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/git-tests.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        5193,
+        5194
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/git-tests.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        29,
+        30
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/git-tests.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "lines": [
+        29,
+        30
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/isolation.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        1289,
+        1290
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/isolation.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        178
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/isolation.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        5228,
+        5229
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/isolation.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        52,
+        53
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/isolation.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "lines": [
+        52,
+        53
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/resources.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        1312,
+        1313
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/resources.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        331
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/resources.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        5291,
+        5292
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/resources.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        75,
+        76
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/resources.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "lines": [
+        75,
+        76
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/structure.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        1335,
+        1336
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/structure.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        348
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/structure.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        5298,
+        5299
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/structure.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        98,
+        99
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/structure.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "lines": [
+        98,
+        99
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/workspace-tests.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        1358,
+        1359
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/workspace-tests.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        433
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/workspace-tests.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        5333,
+        5334
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/workspace-tests.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        121,
+        122
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/workspace-tests.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "lines": [
+        121,
+        122
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/workspace.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        1381,
+        1382
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/workspace.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        450
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/workspace.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        5340,
+        5341
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/workspace.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        144,
+        145
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/workspace.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "lines": [
+        144,
+        145
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/xml.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0023-w03-asis-0004/receipt_worker_03.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        1404,
+        1405
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/xml.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        722
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/xml.log",
+      "manifest": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        5452,
+        5453
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/xml.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "bac21b782497c1abcad1388e3d27883581d91582",
+      "lines": [
+        167,
+        168
+      ],
+      "decision": "preserve_frozen_no_change"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/xml.log",
+      "manifest": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json",
+      "manifest_revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "lines": [
+        167,
+        168
+      ],
+      "decision": "preserve_frozen_no_change"
+    }
+  ]
+}

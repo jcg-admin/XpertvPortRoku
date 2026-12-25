@@ -817,6 +817,62 @@
         "kind": "q01_documentary",
         "sha256": "1c0c2419df3c242df0b47a5dd583b36117fb6c684943d53e387ee558c148026b"
       }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-02",
+      "disposition": "qualification_verified",
+      "finding": "Cinco rutinas, siete archivos y dos referencias históricas cotejadas. Se distinguen nodo/generación, inicio, admisión de duración, cancelación solicitada y retiro; una muestra parcial no prueba duración exacta.",
+      "next_action": "No acredita cancelación efectiva, borrado físico, duración exacta, render ni ejecución nativa.",
+      "proof": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-R04-02"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Mapear nodo/generación, inicio, resultado y retiro; no declarar duración exacta de muestra parcial.",
+          "result": "met",
+          "observation": "Cinco rutinas, siete archivos y dos referencias históricas cotejadas. Se distinguen nodo/generación, inicio, admisión de duración, cancelación solicitada y retiro; una muestra parcial no prueba duración exacta."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Se preservaron identidades y límites; se cotejó el expediente en forma independiente."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-snapshot-continuation/r04-02-documentary.json#/tasks/XPR-TSK-ASIS-R04-02",
+          "observation": "Cinco rutinas, siete archivos y dos referencias históricas cotejadas. Se distinguen nodo/generación, inicio, admisión de duración, cancelación solicitada y retiro; una muestra parcial no prueba duración exacta."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-snapshot-continuation/r04-02-documentary.json#/tasks/XPR-TSK-ASIS-R04-02",
+          "observation": "Evidencia versionada y validación independiente por SHA."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-snapshot-continuation/r04-02-documentary.json#/tasks/XPR-TSK-ASIS-R04-02",
+          "observation": "Evidencia versionada y validación independiente por SHA."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-snapshot-continuation/r04-02-documentary.json#/tasks/XPR-TSK-ASIS-R04-02",
+          "observation": "No acredita cancelación efectiva, borrado físico, duración exacta, render ni ejecución nativa."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No acredita cancelación efectiva, borrado físico, duración exacta, render ni ejecución nativa.",
+      "dependency_resolved": true,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-snapshot-continuation/r04-02-documentary.json",
+        "kind": "r04_retirement_documentary",
+        "sha256": "51b5ed62c575d37a833ffa850baae3add6fe8f8250c90177cbc01381e2d5d1e7"
+      }
     }
   ],
   "directed": []

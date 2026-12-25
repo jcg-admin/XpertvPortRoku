@@ -1,0 +1,16 @@
+test_changed_current (test_workspace_relocation.RelocationContracts.test_changed_current) ... ok
+test_changed_preimage (test_workspace_relocation.RelocationContracts.test_changed_preimage) ... ok
+test_duplicate_destination (test_workspace_relocation.RelocationContracts.test_duplicate_destination) ... ok
+test_legacy_document_rule_unchanged (test_workspace_relocation.RelocationContracts.test_legacy_document_rule_unchanged) ... ok
+test_missing_revision (test_workspace_relocation.RelocationContracts.test_missing_revision) ... ok
+test_no_new_csharp_exception (test_workspace_relocation.RelocationContracts.test_no_new_csharp_exception) ... ok
+test_old_path_not_allowed (test_workspace_relocation.RelocationContracts.test_old_path_not_allowed) ... ok
+test_outside_scope (test_workspace_relocation.RelocationContracts.test_outside_scope) ... ok
+test_traversal (test_workspace_relocation.RelocationContracts.test_traversal) ... ok
+test_valid (test_workspace_relocation.RelocationContracts.test_valid) ... ok
+test_workspace_refinement (test_workspace_relocation.RelocationContracts.test_workspace_refinement) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.024s
+
+OK

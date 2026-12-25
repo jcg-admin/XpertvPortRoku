@@ -24,6 +24,42 @@
       "prerequisite": "XPR-TSK-ASIS-D04-01",
       "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
       "criterion": "La preservación autenticada de los oráculos y el mapa estático da entrada a la separación de las rutas manual, ZIP y kit OTA; no habilita ninguna ejecución."
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-02",
+      "prerequisite": "XPR-TSK-ASIS-R04-01",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "La observación acotada de tamaño, entidad y PTS da entrada al mapa de nodo, solicitud y retiro. No habilita ejecución."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "prerequisite": "XPR-TSK-ASIS-D04-02",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Se conserva la separación de instalación manual, actualización ZIP y kit OTA. Sólo se satisface esta relación, no C04-01."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "prerequisite": "XPR-TSK-ASIS-D05-02",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Identidad y alcance de arneses documentados, sin ejecución nativa. Sólo se satisface esta relación, no C04-01."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "prerequisite": "XPR-TSK-ASIS-Q01-02",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Rutas y bitácoras históricas preservadas, sin consumidores activados. Sólo se satisface esta relación, no C04-01."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "prerequisite": "XPR-TSK-ASIS-Q02-02",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Artefactos y perfiles distinguidos por alcance histórico. Sólo se satisface esta relación, no C04-01."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "prerequisite": "XPR-TSK-ASIS-R04-02",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Mapa de temporales, retiro y resultado conciliado sin atribuir finalización. Sólo se satisface esta relación, no C04-01."
     }
   ]
 }

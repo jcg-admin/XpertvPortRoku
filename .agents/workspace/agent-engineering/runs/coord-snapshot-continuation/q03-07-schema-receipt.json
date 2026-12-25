@@ -1,0 +1,17 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-07",
+  "revision": "e684bd72c564c36bc7b24f83aabefd25e6efbcb7",
+  "schema": "urn:xpr:agents:execution-state:0.2.0",
+  "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+  "original_state": ".agents/workspace/workspace-integrity/runs/w03-as-is-0006/XPR-TSK-ASIS-Q03-07/execution-state.json",
+  "original_sha256": "5c94c2f97cfdd33225a6bab7475b26c5b71d7fb1b8b809cca901d4101c2b575e",
+  "workflow_version": "0.1.0",
+  "state": "awaiting_review",
+  "original_valid": true,
+  "invalid_workflow_mutation_rejected": true,
+  "projection_needed": false,
+  "manifest_files_verified": 12,
+  "new_active_code_proposed": false,
+  "quality_review": "partial_no_new_executable_code",
+  "acceptance_claimed": false
+}

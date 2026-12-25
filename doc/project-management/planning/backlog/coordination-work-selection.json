@@ -117,13 +117,13 @@
         "XPR-PLN-PBI-0007",
         "XPR-PLN-PBI-0008"
       ],
-      "activity": "Libro candidato 0005 regenerable y comprobado contra modelo; no modifica operativo.",
+      "activity": "Cotejo independiente del candidato e8d242c: 108 claves históricas, perspectivas separadas y 95 fórmulas verificadas.",
       "boundary": "No sustituir el operativo ni crear Assignments.",
       "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
       "mode": "independent_evidence_only",
-      "disposition": "partial_evidence_verified",
+      "disposition": "criterion_completed_verified",
       "procedure": null,
-      "evidence": ".agents/workspace/agent-engineering/runs/coord-completion/independent-workbook-control.json"
+      "evidence": ".agents/workspace/agent-engineering/runs/coord-snapshot-continuation/pbi-view-criteria.json"
     },
     {
       "pbi": "XPR-PLN-PBI-0010",

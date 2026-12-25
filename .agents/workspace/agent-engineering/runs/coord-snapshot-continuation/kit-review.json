@@ -1,0 +1,19 @@
+{
+  "target_commit": "e8d242c123aec0ffa1beea14b98731f19de253e4",
+  "candidate_base": "172e43896b889b5833700216458be55353272f9f",
+  "matching_product_sources": {
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs": true,
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs": true
+  },
+  "compiler_input_drift": [],
+  "csharp_test_inputs": 10,
+  "runner_matches_target": true,
+  "catalog_count": 120,
+  "catalog_sha256": "3793030effa95216d9111c93572abe00b17f48cb62f55ced8f99f6d475e56a6e",
+  "executable_sha256": "f0788f5ffa67aa42ab7021c757af048df2a748fb5a73145ade2ef25c3def892a",
+  "fixture_count": 35,
+  "checksums_pass": 40,
+  "archive_sha256": "76a2249a6960a6713f92691b02b55d11e6ef2fcbab541e69df09cb4fb911f663",
+  "native": "NOT_RUN",
+  "recompiled": false
+}

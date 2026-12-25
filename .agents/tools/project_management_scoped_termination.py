@@ -226,3 +226,28 @@ def verify_q01_documentary(root, task, spec, receipt):
             and set(receipt["changed_instrumentation"]) == set(source["oracle_record"]["changed_instrumentation"])
             and receipt["active_routes"] == original["active_routes"]
             and receipt["cost"] == source["cost"], key)
+
+
+def verify_r04_retirement(root, task, spec, data):
+    """Acepta el mapeo, no el efecto físico ni la duración exacta."""
+    key = "XPR-TSK-ASIS-R04-02"
+    item = data["tasks"][key]
+    boundary = item["boundary"]
+    require(task["id"] == key and item["criteria"] == task["acceptance"]
+            and task["dependencies"] == [item["prerequisite"]]
+            and spec["scope"] == "documentary_deliverable" and spec["boundary"] == boundary
+            and item["render"] == "NOT_EXECUTED" and not item["native"], key)
+    for entry in item["files"]:
+        pinned(root, entry, data["base"])
+    original = audit.read(root, item["original"])
+    require(original["state"] == "awaiting_review" and len(item["files"]) == 7, key)
+    observed = audit.read(root, item["findings"])
+    require(len(observed["historical_evidence"]) == 2 and len(observed["source_localizers"]) == 5, key)
+    for entry in observed["historical_evidence"]:
+        pinned(root, entry)
+    for entry in observed["source_localizers"].values():
+        raw = audit.git(root, "show", f"{entry['source_revision']}:{entry['path']}")
+        first, last = entry["lines"]
+        require(audit.digest(raw) == entry["source_sha256"]
+                and audit.digest(b"".join(raw.splitlines(keepends=True)[first-1:last])) ==
+                entry["routine_sha256"], key)

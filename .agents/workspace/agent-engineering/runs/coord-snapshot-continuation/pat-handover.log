@@ -1,0 +1,11 @@
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 1
+PASS {"actual":4096,"expected":4096,"label":"Original PAT owns PMT PID"}
+PASS {"actual":263,"expected":263,"label":"Original producer establishes manual ordinal"}
+PASS {"actual":4097,"expected":4097,"label":"Successor PAT changes authoritative PMT PID"}
+PASS {"actual":35,"expected":35,"label":"Stale producer cannot rewrite its PMT"}
+PASS {"actual":"[{"idx":0,"lang":"spa","pid":257},{"idx":1,"lang":"spa","pid":263}]","expected":"[{"idx":0,"lang":"spa","pid":257},{"idx":1,"lang":"spa","pid":263}]","label":"Stale producer cannot replace published inventory"}
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 1
+PASS {"actual":257,"expected":257,"label":"Successor inventory maps manual ordinal to its own PID"}
+PASS {"actual":1,"expected":1,"label":"Manual ordinal persists across a valid remap"}
+PASS {"actual":1,"expected":1,"label":"Successor PMT is rewritten for selected PID"}
+FAILURES= 0

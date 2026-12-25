@@ -1,0 +1,10 @@
+{
+  "state_sha256": "5c94c2f97cfdd33225a6bab7475b26c5b71d7fb1b8b809cca901d4101c2b575e",
+  "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+  "original_valid": true,
+  "invalid_workflow_mutation_rejected": true,
+  "manifest_files_verified": 12,
+  "projection_needed": false,
+  "quality_review": "partial; no claim of full PEP 8/257, Clean Code or behavioral compliance",
+  "acceptance_claimed": false
+}

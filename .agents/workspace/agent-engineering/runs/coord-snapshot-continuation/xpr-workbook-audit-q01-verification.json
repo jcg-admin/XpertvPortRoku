@@ -1,0 +1,364 @@
+{
+  "head": "e8d242c123aec0ffa1beea14b98731f19de253e4",
+  "bundles": [
+    {
+      "file": "xpr-workbook-audit-remediation.bundle",
+      "library_file_id": "libfile_4ad63b1441408191b03f39ee06e1614b",
+      "prerequisite": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+      "head": "91a95e46e109e39bcd4b1014fa824e144a3e478e",
+      "scope": "integrated",
+      "sha256": "7c7812023921702fb5f4d09ab1d36f5ae44ba8286fff91fc8f7fdcecb1011aaa",
+      "independent_replay": "PASS"
+    },
+    {
+      "file": "xpr-q01-verified-continuity.bundle",
+      "library_file_id": "libfile_8b0eb589e91c8191861374c4617b04f4",
+      "prerequisite": "91a95e46e109e39bcd4b1014fa824e144a3e478e",
+      "head": "e8d242c123aec0ffa1beea14b98731f19de253e4",
+      "scope": "integrated",
+      "sha256": "5b09c256bdf85b8c138e1420db1f440a7772fdbe3ec7b9e0249bbf84f4847b33",
+      "independent_replay": "PASS"
+    },
+    {
+      "file": "xpr-portable-audit-evidence.bundle",
+      "library_file_id": "libfile_5397faad838c8191bf6d6191e4f19603",
+      "prerequisite": "e8d242c123aec0ffa1beea14b98731f19de253e4",
+      "head": "e684bd72c564c36bc7b24f83aabefd25e6efbcb7",
+      "scope": "isolated_evidence_candidate",
+      "sha256": "92511113a8640d55f3a8d26b5d56f445bbf52dc7005253c4552a717b46dad2b4",
+      "independent_replay": "PASS"
+    }
+  ],
+  "candidate": {
+    "library_file_id": "libfile_e85f9547d50c8191a573ba2a5c7b965f",
+    "verification": {
+      "head": "e8d242c123aec0ffa1beea14b98731f19de253e4",
+      "worksheets": 59,
+      "data_cells_compared": 100772,
+      "dashboard_formulas_verified": 95,
+      "formula_errors": 0,
+      "candidate_sha256": "004e87c3d5d7233170a71b6e4c0110fd0a7a1330a42c1258dbd0efe3ee0c61a7",
+      "audit": {
+        "source_head": "e8d242c123aec0ffa1beea14b98731f19de253e4",
+        "operating_ancestor_present": false,
+        "audited_paths": 271,
+        "registered_units": 493,
+        "knowledge_dispositions": {
+          "reviewed_documentary": 221,
+          "supporting_navigation": 30,
+          "pending_semantic_review": 219,
+          "source_of_curated_contract": 2,
+          "classified_pending_semantic_review": 7,
+          "management_record": 14
+        },
+        "imported_campaign_cases": 119,
+        "retained_campaign_reverified": {
+          "cases": 29,
+          "individual_trace_links": 5,
+          "per_phase": {
+            "red": {
+              "FAIL": 14,
+              "PASS": 15
+            },
+            "green": {
+              "PASS": 29
+            },
+            "refactor": {
+              "PASS": 29
+            }
+          }
+        },
+        "original_review_cohort_preserved": 436,
+        "original_review_cohort_remaining": 226,
+        "reviewed_documentary_this_batch": 221,
+        "pending_documentary_review": 226,
+        "campaign_artifacts_censused": 693,
+        "nfr_attributes": 24,
+        "new_individual_links": 2,
+        "contextual_campaign_links": 99,
+        "documented_contract_task_links": 2,
+        "candidate_catalog_size": 14
+      }
+    },
+    "management_tests_passed": 58,
+    "trace_edges": 2732,
+    "orphan_endpoints": 0,
+    "operating_workbook_replaced": false
+  },
+  "dashboard_comparison": {
+    "Tareas operativas": {
+      "audited_prior": 108,
+      "candidate": 108,
+      "at_e8d242c": 108
+    },
+    "PBI de producto": {
+      "audited_prior": 19,
+      "candidate": 19,
+      "at_e8d242c": 19
+    },
+    "PBI de coordinación": {
+      "audited_prior": 13,
+      "candidate": 13,
+      "at_e8d242c": 13
+    },
+    "Criterios de PBI registrados": {
+      "audited_prior": null,
+      "candidate": 45,
+      "at_e8d242c": 45
+    },
+    "Criterios de PBI cumplidos por alcance": {
+      "audited_prior": null,
+      "candidate": 1,
+      "at_e8d242c": 1
+    },
+    "Criterios de PBI pendientes": {
+      "audited_prior": null,
+      "candidate": 44,
+      "at_e8d242c": 44
+    },
+    "PBI con aceptación explícita": {
+      "audited_prior": null,
+      "candidate": 0,
+      "at_e8d242c": 0
+    },
+    "Entregables descompuestos de coordinación": {
+      "audited_prior": null,
+      "candidate": 26,
+      "at_e8d242c": 26
+    },
+    "Tareas terminadas y aceptadas por alcance": {
+      "audited_prior": 14,
+      "candidate": 24,
+      "at_e8d242c": 25
+    },
+    "Aceptaciones documentales vigentes": {
+      "audited_prior": 9,
+      "candidate": 18,
+      "at_e8d242c": 19
+    },
+    "Aceptaciones técnicas de modelo": {
+      "audited_prior": 5,
+      "candidate": 6,
+      "at_e8d242c": 6
+    },
+    "Dependencias obligatorias resueltas": {
+      "audited_prior": null,
+      "candidate": 4,
+      "at_e8d242c": 4
+    },
+    "Obligaciones directas completadas": {
+      "audited_prior": 1,
+      "candidate": 1,
+      "at_e8d242c": 1
+    },
+    "Casos del kit nativo candidato": {
+      "audited_prior": null,
+      "candidate": 120,
+      "at_e8d242c": 120
+    },
+    "Casos del kit sin ejecución nativa": {
+      "audited_prior": null,
+      "candidate": 120,
+      "at_e8d242c": 120
+    },
+    "Resultados dirigidos por fase, no aditivos": {
+      "audited_prior": null,
+      "candidate": 45,
+      "at_e8d242c": 45
+    },
+    "Windows/net48 histórico NOT_RUN": {
+      "audited_prior": 113,
+      "candidate": 113,
+      "at_e8d242c": 113
+    },
+    "Desktop vigente PASS": {
+      "audited_prior": 78,
+      "candidate": 78,
+      "at_e8d242c": 78
+    },
+    "Roku vigente PASS": {
+      "audited_prior": 362,
+      "candidate": 362,
+      "at_e8d242c": 362
+    }
+  },
+  "audited_earlier_workbook": {
+    "sha256": "53db074f85f8d8ba479c31e31f1b9d9d7daeae574b794b135bba83ea9f0a66b1",
+    "library_file_id": "libfile_133fbd37c8248191bb07bcafd0407a31"
+  },
+  "acceptance": {
+    "new_documentary_tasks": [
+      "D03-01",
+      "R04-01",
+      "Q01-02"
+    ],
+    "documentary_total": 19,
+    "isolated_model_total": 6,
+    "functional_total": 0,
+    "not_yet_accepted": 83,
+    "review": 60
+  },
+  "q01_02": {
+    "all_exact_logs": 11,
+    "historical_executions_not_repeated": 127,
+    "strict_fsck": "PASS",
+    "private_history_integrated": false,
+    "CST01_07": "not_attributed",
+    "instrument_proposal_activated": false
+  },
+  "scope_gaps": {
+    "rtm": {
+      "Goal or need": {
+        "missing": 12,
+        "requirements": [
+          "REC-03",
+          "REC-04",
+          "REC-05",
+          "REC-06",
+          "NET-RQ-01",
+          "NET-RQ-02",
+          "NET-RQ-04",
+          "NET-RQ-05",
+          "NET-RQ-06",
+          "NET-RQ-08",
+          "NET-RQ-03",
+          "NET-RQ-07"
+        ]
+      },
+      "PBI": {
+        "missing": 10,
+        "requirements": [
+          "REC-01",
+          "REC-02",
+          "NET-RQ-01",
+          "NET-RQ-02",
+          "NET-RQ-04",
+          "NET-RQ-05",
+          "NET-RQ-06",
+          "NET-RQ-08",
+          "NET-RQ-03",
+          "NET-RQ-07"
+        ]
+      },
+      "Task": {
+        "missing": 10,
+        "requirements": [
+          "REC-01",
+          "REC-02",
+          "NET-RQ-01",
+          "NET-RQ-02",
+          "NET-RQ-04",
+          "NET-RQ-05",
+          "NET-RQ-06",
+          "NET-RQ-08",
+          "NET-RQ-03",
+          "NET-RQ-07"
+        ]
+      },
+      "Individual case links": {
+        "missing": 8,
+        "requirements": [
+          "REC-05",
+          "NET-RQ-01",
+          "NET-RQ-04",
+          "NET-RQ-05",
+          "NET-RQ-06",
+          "NET-RQ-08",
+          "NET-RQ-03",
+          "NET-RQ-07"
+        ]
+      },
+      "Verification evidence": {
+        "missing": 8,
+        "requirements": [
+          "REC-05",
+          "NET-RQ-01",
+          "NET-RQ-04",
+          "NET-RQ-05",
+          "NET-RQ-06",
+          "NET-RQ-08",
+          "NET-RQ-03",
+          "NET-RQ-07"
+        ]
+      },
+      "Requirement acceptance": {
+        "missing": 14,
+        "requirements": [
+          "REC-01",
+          "REC-02",
+          "REC-03",
+          "REC-04",
+          "REC-05",
+          "REC-06",
+          "NET-RQ-01",
+          "NET-RQ-02",
+          "NET-RQ-04",
+          "NET-RQ-05",
+          "NET-RQ-06",
+          "NET-RQ-08",
+          "NET-RQ-03",
+          "NET-RQ-07"
+        ]
+      }
+    },
+    "goals_exact_direct_approval": 0,
+    "documented_historical_objective_context": [
+      "O1/REC-01",
+      "O1/REC-02"
+    ]
+  },
+  "portable_evidence": {
+    "management_base": "e8d242c123aec0ffa1beea14b98731f19de253e4",
+    "source_qualifications": {
+      "Desktop_D02": {
+        "revision": "e8d242c123aec0ffa1beea14b98731f19de253e4",
+        "bridge_sha256": "2648982ff6a70c98c9da61dcde0ee89b16b41716708804f1c8ebba66fd3dc883",
+        "pass": 5,
+        "mutation_rejected": true,
+        "medium": "in_memory_extracted_product_declarations"
+      },
+      "Roku_R02": {
+        "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+        "passed": [
+          35,
+          46,
+          64
+        ],
+        "failed": 0,
+        "medium": "local_test_doubles"
+      },
+      "Roku_R04": {
+        "passed": 20,
+        "failed": 0,
+        "duration_observations": 28,
+        "medium": "local_test_doubles"
+      }
+    },
+    "native_execution": false,
+    "product_acceptance": false,
+    "changes_to_bld07": false,
+    "counted_in_current": false,
+    "incorporation": "isolated_candidate_evidence_only",
+    "sha256": {
+      "desktop/cases.log": "6975693958c5a4ac119ea3a0383fb7d6ea0fa979f6b6322fd2b2921fef7f79f4",
+      "desktop/harness.py": "c597338b283d6674d39b0df90e76a785bfba2d37ad4919efe4abf186f948f29b",
+      "desktop/mutation.exit": "e726b440cc164001999e718b51780d80314709efe06e7857282377be9111127b",
+      "desktop/mutation.log": "466dfe05e82d4191ba92e2fcd5925ca9b4abc21bd4f698526c99d2d5c3c964bd",
+      "desktop/revision.txt": "ea9953ad5c8af6374abb31722ed05ba330f9d23ee2a0aa6b4d201f33be53dad3",
+      "roku/SHA256SUMS": "ab27fa8956ac85f5a42d30eb8c8b4bb420acc8c0a2f173f28afc853c88169d10",
+      "roku/bridge_transport.log": "f92934fb4bb2f24273e0bb838d3285ae48af6c67d49662887e3365dc6f89f48e",
+      "roku/duration.log": "618d54deba7edadd4e53db8c1f420b42fdaebe1be12fb4f05c5aa843bfdace6d",
+      "roku/r02-summary.log": "6bbe342fc9b69aae7ff94fd6c82722132c210e5a04da8cf5f6baa1c62f5b04d7",
+      "roku/range/interpreter.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "roku/range/program.brs": "d6d6621944047e3307d4abcad55dc6b94b6c17c16900a3117fd46f823065defe",
+      "roku/range/raw.log": "b0aee8deff0be306673b7e827011e96c66c9ace604f5b3788ac0d7d57810a480",
+      "roku/range/results.json": "fd0b8da6a6b4f485b4c77c0add9b58bf38ce78a9604f2267c7d0f2525c48808d",
+      "roku/range/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "roku/range-summary.log": "2a1ab778933e71ead450c52637f4d1f569fc78cd19e10dfffbc7334b43639805",
+      "roku/session_delivery.log": "e6f0f2fb3b7c309a7b42ef659cb294f7309b4d84f653c92fa4d249303a33b7c6",
+      "roku/session_ownership.log": "bc470577739ad6711ca2641085663580c2a5584d3cc5d28df07b17610963b923",
+      "roku/toolchain.log": "b5fd71d87df69579d271f7557423d35a24b7ae379e5a7d428a67d9a4c408870e"
+    }
+  },
+  "no_bld07_no_remote_no_ota": true
+}

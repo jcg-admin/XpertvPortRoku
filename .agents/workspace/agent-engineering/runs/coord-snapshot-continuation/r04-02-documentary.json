@@ -1,0 +1,56 @@
+{
+  "base": "e684bd72c564c36bc7b24f83aabefd25e6efbcb7",
+  "tasks": {
+    "XPR-TSK-ASIS-R04-02": {
+      "authority": "doc/project-management/planning/backlog/execution-register.json",
+      "criteria": [
+        "Mapear nodo/generación, inicio, resultado y retiro; no declarar duración exacta de muestra parcial.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "manifest": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/manifest.json",
+      "files": [
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/documentation-impact.json",
+          "bytes": 6675,
+          "sha256": "48c4134dd25d2a7fa65d509d656004c82d9f2646d449a59ba6916fa4856b7cf4"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/execution-record.json",
+          "bytes": 4533,
+          "sha256": "3d180c7852a0d6d4b2067ebb1108058a257d0ad6e2d9d1df72fcb448daaf9ff0"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/execution-state.json",
+          "bytes": 1037,
+          "sha256": "03a2ab2c7abb04998e998fb1624643059ab2edb971db257e3e1e2a8b701b8417"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/findings.json",
+          "bytes": 10220,
+          "sha256": "9399e530acc5b46015a1d4c07c901f7728aa56e0dfd0a0d668beb74bef51a29b"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/patch-04.diff",
+          "bytes": 1208,
+          "sha256": "309bb054686ac37ed5a7528aa2150505d284f5aac826152c94508e6aabfdb5ba"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/qualification.rst",
+          "bytes": 3055,
+          "sha256": "35f22a8dcf82df6dfd4a04e449cb4bae5e4ff64d806722897ae1c32538958367"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/verification.json",
+          "bytes": 881,
+          "sha256": "5da13cbc1da56805cf6b2404336347427ff8596a4964d4fbd42b6333d8ddb1b0"
+        }
+      ],
+      "findings": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/findings.json",
+      "original": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/execution-state.json",
+      "prerequisite": "XPR-TSK-ASIS-R04-01",
+      "native": false,
+      "render": "NOT_EXECUTED",
+      "boundary": "No acredita cancelación efectiva, borrado físico, duración exacta, render ni ejecución nativa."
+    }
+  }
+}

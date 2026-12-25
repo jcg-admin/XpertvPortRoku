@@ -16,7 +16,9 @@ def verify(root, task, spec, data):
     """Comprueba resultados, sobriedad de alcance y objetos de prueba congelados."""
     key = task["id"]
     kind = spec["review_receipt"]["kind"]
-    if kind == "q01_documentary":
+    if kind == "r04_retirement_documentary":
+        termination.verify_r04_retirement(root, task, spec, data)
+    elif kind == "q01_documentary":
         termination.verify_q01_documentary(root, task, spec, data)
     elif kind == "parallel_documentary":
         termination.verify_parallel_documentary(root, task, spec, data)
