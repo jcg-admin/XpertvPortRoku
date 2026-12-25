@@ -1,0 +1,758 @@
+Running Sphinx v8.2.3
+loading translations [es]... done
+making output directory... done
+building [mo]: targets for 0 po files that are out of date
+writing output...
+building [html]: targets for 189 source files that are out of date
+updating environment: [new config] 189 added, 0 changed, 0 removed
+reading sources... [  1%] analysis/actors
+reading sources... [  1%] analysis/behavior-models
+reading sources... [  2%] analysis/capabilities
+reading sources... [  2%] analysis/catalog
+reading sources... [  3%] analysis/domain-dictionary
+reading sources... [  3%] analysis/domain-model
+reading sources... [  4%] analysis/epochs-detail
+reading sources... [  4%] analysis/index
+reading sources... [  5%] analysis/portal-operations
+reading sources... [  5%] analysis/portal-session
+reading sources... [  6%] analysis/processes
+reading sources... [  6%] analysis/system-context
+reading sources... [  7%] architecture/architecture-classification
+reading sources... [  7%] architecture/as-is-code-baseline
+reading sources... [  8%] architecture/as-is-views
+reading sources... [  8%] architecture/audio
+reading sources... [  9%] architecture/bridge
+reading sources... [ 10%] architecture/bridge-flow
+reading sources... [ 10%] architecture/current-architecture
+reading sources... [ 11%] architecture/current-flows-persistence-and-operations
+reading sources... [ 11%] architecture/deadline
+reading sources... [ 12%] architecture/decisions/index
+reading sources... [ 12%] architecture/design-vocabulary
+reading sources... [ 13%] architecture/desktop
+reading sources... [ 13%] architecture/desktop-delta
+reading sources... [ 14%] architecture/duration
+reading sources... [ 14%] architecture/flows-detail
+reading sources... [ 15%] architecture/groups
+reading sources... [ 15%] architecture/index
+reading sources... [ 16%] architecture/installer
+reading sources... [ 16%] architecture/installer-flow
+reading sources... [ 17%] architecture/media
+reading sources... [ 17%] architecture/network
+reading sources... [ 18%] architecture/ota
+reading sources... [ 19%] architecture/pipes
+reading sources... [ 19%] architecture/player-integration
+reading sources... [ 20%] architecture/portal-api/configuration
+reading sources... [ 20%] architecture/portal-api/diagrams
+reading sources... [ 21%] architecture/portal-api/external-destinations
+reading sources... [ 21%] architecture/portal-api/host-selection
+reading sources... [ 22%] architecture/portal-api/index
+reading sources... [ 22%] architecture/portal-api/ota-session
+reading sources... [ 23%] architecture/selector
+reading sources... [ 23%] architecture/session-race
+reading sources... [ 24%] architecture/structure-detail
+reading sources... [ 24%] architecture/target-architecture-and-evolution
+reading sources... [ 25%] architecture/transports
+reading sources... [ 25%] architecture/ts-proxy
+reading sources... [ 26%] architecture/upstream
+reading sources... [ 26%] business/business-objectives
+reading sources... [ 27%] business/index
+reading sources... [ 28%] business/objectives-detail
+reading sources... [ 28%] business/stakeholders-and-needs
+reading sources... [ 29%] engineering/assembly-detail
+reading sources... [ 29%] engineering/build
+reading sources... [ 30%] engineering/build-dependencies-detail
+reading sources... [ 30%] engineering/build-engineering
+reading sources... [ 31%] engineering/decompilation-detail
+reading sources... [ 31%] engineering/dependency-register
+reading sources... [ 32%] engineering/development-case
+reading sources... [ 32%] engineering/document-disposition
+reading sources... [ 33%] engineering/document-transition
+reading sources... [ 33%] engineering/documentation-strategy
+reading sources... [ 34%] engineering/external-reconciliation
+reading sources... [ 34%] engineering/index
+reading sources... [ 35%] engineering/managed-build-admission
+reading sources... [ 35%] engineering/managed-inventory
+reading sources... [ 36%] engineering/mechanism-inventory
+reading sources... [ 37%] engineering/operational-profiles
+reading sources... [ 37%] engineering/package-admission
+reading sources... [ 38%] engineering/provenance
+reading sources... [ 38%] engineering/reach
+reading sources... [ 39%] engineering/rebuild
+reading sources... [ 39%] engineering/reverse-engineering
+reading sources... [ 40%] engineering/semantic-baseline
+reading sources... [ 40%] engineering/source-document-inventory
+reading sources... [ 41%] engineering/source-reconciliation
+reading sources... [ 41%] engineering/toolchain
+reading sources... [ 42%] index
+reading sources... [ 42%] knowledge-base/foundations/evidence-and-identity
+reading sources... [ 43%] knowledge-base/index
+reading sources... [ 43%] knowledge-base/methodology/modular-knowledge
+reading sources... [ 44%] knowledge-base/methodology/state-model
+reading sources... [ 44%] knowledge-base/methodology/work-product-model
+reading sources... [ 45%] knowledge-base/references/index
+reading sources... [ 46%] knowledge-base/research/index
+reading sources... [ 46%] knowledge-base/traceability/semantic-relations
+reading sources... [ 47%] product/index
+reading sources... [ 47%] product/product-roadmap
+reading sources... [ 48%] product/vision
+reading sources... [ 48%] project-management/agent-coordination
+reading sources... [ 49%] project-management/compliance-matrix
+reading sources... [ 49%] project-management/continuity-plan
+reading sources... [ 50%] project-management/dashboard-detail
+reading sources... [ 50%] project-management/execution-register
+reading sources... [ 51%] project-management/governance
+reading sources... [ 51%] project-management/historical-management-index
+reading sources... [ 52%] project-management/index
+reading sources... [ 52%] project-management/lessons-learned/publication
+reading sources... [ 53%] project-management/planning/agent-engineering
+reading sources... [ 53%] project-management/planning/as-is-documentation
+reading sources... [ 54%] project-management/planning/continuity-loss-d05
+reading sources... [ 54%] project-management/planning/coordination-continuity
+reading sources... [ 55%] project-management/planning/coordination-portfolio
+reading sources... [ 56%] project-management/planning/d05-provisional-coverage
+reading sources... [ 56%] project-management/planning/directed-coordination-adjudication
+reading sources... [ 57%] project-management/planning/execution-populations
+reading sources... [ 57%] project-management/planning/index
+reading sources... [ 58%] project-management/planning/operational-milestone
+reading sources... [ 58%] project-management/planning/post-milestone-continuity
+reading sources... [ 59%] project-management/planning/product-characterization
+reading sources... [ 59%] project-management/planning/product-value-control
+reading sources... [ 60%] project-management/planning/requirements-reconciliation
+reading sources... [ 60%] project-management/planning/termination-control
+reading sources... [ 61%] project-management/project-management-workbook
+reading sources... [ 61%] project-management/recovery-detail
+reading sources... [ 62%] project-management/registers/actions/index
+reading sources... [ 62%] project-management/registers/actions/xpr-act-0001-recover-desktop-delta
+reading sources... [ 63%] project-management/registers/assumptions/index
+reading sources... [ 63%] project-management/registers/assumptions/xpr-asm-0001-original-artifact-availability
+reading sources... [ 64%] project-management/registers/changes/index
+reading sources... [ 65%] project-management/registers/changes/xpr-chg-0001-modular-knowledge-index
+reading sources... [ 65%] project-management/registers/decisions/index
+reading sources... [ 66%] project-management/registers/decisions/xpr-dec-0001-persistent-identity-and-document-root
+reading sources... [ 66%] project-management/registers/index
+reading sources... [ 67%] project-management/registers/issues/index
+reading sources... [ 67%] project-management/registers/issues/xpr-iss-0001-desktop-delta-unavailable
+reading sources... [ 68%] project-management/registers/lesson-applications/index
+reading sources... [ 68%] project-management/registers/lesson-applications/xpr-la-0001-independent-activity-continuity
+reading sources... [ 69%] project-management/registers/lesson-applications/xpr-la-0002-candidate-contract-execution
+reading sources... [ 69%] project-management/registers/lesson-applications/xpr-la-0003-documentation-candidate-recovery
+reading sources... [ 70%] project-management/registers/lesson-applications/xpr-la-0004-documentation-transition-recovery
+reading sources... [ 70%] project-management/registers/lessons-learned/index
+reading sources... [ 71%] project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification
+reading sources... [ 71%] project-management/registers/lessons-learned/xpr-ll-0002-partial-blocker-propagation
+reading sources... [ 72%] project-management/registers/lessons-learned/xpr-ll-0003-premature-execution-termination
+reading sources... [ 72%] project-management/registers/lessons-learned/xpr-ll-0004-incremental-persistence-and-recovery
+reading sources... [ 73%] project-management/registers/risks/index
+reading sources... [ 74%] project-management/registers/risks/xpr-rsk-0001-execution-tree-unavailability
+reading sources... [ 74%] project-management/registers/status-view
+reading sources... [ 75%] project-management/repository-branches
+reading sources... [ 75%] project-management/repository-management-detail
+reading sources... [ 76%] project-management/risk-list
+reading sources... [ 76%] project-management/succession/baseline
+reading sources... [ 77%] project-management/succession/x01-add0001-confirmation
+reading sources... [ 77%] project-management/succession/x01-roku-confirmation
+reading sources... [ 78%] project-management/worker-activity-control
+reading sources... [ 78%] quality/desktop-check
+reading sources... [ 79%] quality/experiments/index
+reading sources... [ 79%] quality/experiments/lab
+reading sources... [ 80%] quality/experiments/probe
+reading sources... [ 80%] quality/experiments/windows-hls
+reading sources... [ 81%] quality/index
+reading sources... [ 81%] quality/portal-contracts
+reading sources... [ 82%] quality/qualification-register
+reading sources... [ 83%] quality/quality-detail
+reading sources... [ 83%] quality/recovery-verification
+reading sources... [ 84%] quality/verification-model
+reading sources... [ 84%] requirements/audio-selection
+reading sources... [ 85%] requirements/business-requirements
+reading sources... [ 85%] requirements/business-rules
+reading sources... [ 86%] requirements/failure-conditions
+reading sources... [ 86%] requirements/functional-requirements
+reading sources... [ 87%] requirements/index
+reading sources... [ 87%] requirements/installer-contracts
+reading sources... [ 88%] requirements/portal-trust
+reading sources... [ 88%] requirements/requirements-analysis
+reading sources... [ 89%] requirements/requirements-classification
+reading sources... [ 89%] requirements/subtitle-contracts
+reading sources... [ 90%] requirements/supplementary-specification
+reading sources... [ 90%] requirements/traceability
+reading sources... [ 91%] requirements/use-case-model
+reading sources... [ 92%] requirements/use-cases/uc-01-catalog
+reading sources... [ 92%] requirements/use-cases/uc-02-playback
+reading sources... [ 93%] requirements/use-cases/uc-03-audio
+reading sources... [ 93%] requirements/use-cases/uc-04-package
+reading sources... [ 94%] standards/configuration-management
+reading sources... [ 94%] standards/engineering-mechanisms
+reading sources... [ 95%] standards/git-branches-commits-and-hooks
+reading sources... [ 95%] standards/governance-detail
+reading sources... [ 96%] standards/index
+reading sources... [ 96%] standards/references-and-external-research
+reading sources... [ 97%] standards/requirements-and-modeling
+reading sources... [ 97%] standards/rst-representation
+reading sources... [ 98%] standards/templates/flow-evidence
+reading sources... [ 98%] standards/templates/index
+reading sources... [ 99%] standards/templates/recovered-requirement
+reading sources... [ 99%] standards/verification-and-evidence
+reading sources... [100%] standards/workspace-evolution-detail
+
+doc/analysis/portal-session.rst:34: WARNING: Title underline too short.
+
+Evolución 0.2.0 — Renovación y resultados retenidos
+------------------------------------------------- [docutils]
+doc/architecture/bridge.rst:69: WARNING: Title underline too short.
+
+Cualificación de consumidores D03
+================================ [docutils]
+doc/architecture/bridge.rst:69: WARNING: Title underline too short.
+
+Cualificación de consumidores D03
+================================ [docutils]
+doc/architecture/bridge.rst:107: WARNING: Title underline too short.
+
+Caracterización local dirigida CHARACTERIZATION-0004
+--------------------------------------------------- [docutils]
+doc/architecture/desktop-delta.rst:196: WARNING: Title underline too short.
+
+Conciliación del recurso del Installer con Worker-01
+--------------------------------------------------- [docutils]
+doc/architecture/desktop-delta.rst:196: WARNING: Title underline too short.
+
+Conciliación del recurso del Installer con Worker-01
+--------------------------------------------------- [docutils]
+doc/architecture/desktop-delta.rst:385: WARNING: Title underline too short.
+
+Aprovisionamiento y ejecución efectiva (inc-0013)
+------------------------------------------------ [docutils]
+doc/architecture/desktop-delta.rst:385: WARNING: Title underline too short.
+
+Aprovisionamiento y ejecución efectiva (inc-0013)
+------------------------------------------------ [docutils]
+doc/architecture/duration.rst:50: WARNING: Title underline too short.
+
+Incremento Worker-01: identidad de entidad
+---------------------------------------- [docutils]
+doc/architecture/duration.rst:50: WARNING: Title underline too short.
+
+Incremento Worker-01: identidad de entidad
+---------------------------------------- [docutils]
+doc/architecture/installer.rst:95: WARNING: Title underline too short.
+
+Caracterización local dirigida CHARACTERIZATION-0004
+--------------------------------------------------- [docutils]
+doc/architecture/installer.rst:95: WARNING: Title underline too short.
+
+Caracterización local dirigida CHARACTERIZATION-0004
+--------------------------------------------------- [docutils]
+doc/architecture/player-integration.rst:85: WARNING: Title underline too short.
+
+Confirmación de intención de audio (inc-0014)
+-------------------------------------------- [docutils]
+doc/architecture/player-integration.rst:85: WARNING: Title underline too short.
+
+Confirmación de intención de audio (inc-0014)
+-------------------------------------------- [docutils]
+doc/architecture/portal-api/configuration.rst:29: WARNING: Title underline too short.
+
+Evolución 0.2.0 — Coherencia de revisión
+-------------------------------------- [docutils]
+doc/architecture/portal-api/diagrams.rst:27: WARNING: Title underline too short.
+
+Evolución 0.2.0 — Cualificación de fuentes
+---------------------------------------- [docutils]
+doc/architecture/portal-api/external-destinations.rst:49: WARNING: Title underline too short.
+
+Evolución 0.2.0 — Procedencia de destinos dinámicos
+-------------------------------------------------- [docutils]
+doc/architecture/portal-api/external-destinations.rst:49: WARNING: Title underline too short.
+
+Evolución 0.2.0 — Procedencia de destinos dinámicos
+-------------------------------------------------- [docutils]
+doc/architecture/portal-api/host-selection.rst:36: WARNING: Title underline too short.
+
+Evolución 0.2.0 — Transporte, resultado y preferencia
+--------------------------------------------------- [docutils]
+doc/architecture/portal-api/ota-session.rst:29: WARNING: Title underline too short.
+
+Evolución 0.2.0 — Monotonicidad y persistencia
+-------------------------------------------- [docutils]
+doc/architecture/session-race.rst:204: WARNING: Title underline too short.
+
+Incremento Worker-02 inc-0001: respuesta anterior al SID
+------------------------------------------------------ [docutils]
+doc/architecture/session-race.rst:204: WARNING: Title underline too short.
+
+Incremento Worker-02 inc-0001: respuesta anterior al SID
+------------------------------------------------------ [docutils]
+doc/architecture/session-race.rst:362: WARNING: Title underline too short.
+
+Cualificación de consumidores D02
+================================ [docutils]
+doc/architecture/session-race.rst:362: WARNING: Title underline too short.
+
+Cualificación de consumidores D02
+================================ [docutils]
+doc/architecture/ts-proxy.rst:87: WARNING: Title underline too short.
+
+Incremento Worker-01: límites de evidencia
+----------------------------------------- [docutils]
+doc/architecture/ts-proxy.rst:87: WARNING: Title underline too short.
+
+Incremento Worker-01: límites de evidencia
+----------------------------------------- [docutils]
+doc/architecture/ts-proxy.rst:98: WARNING: Title underline too short.
+
+Transiciones de inventario (inc-0014)
+------------------------------------ [docutils]
+doc/architecture/ts-proxy.rst:98: WARNING: Title underline too short.
+
+Transiciones de inventario (inc-0014)
+------------------------------------ [docutils]
+doc/engineering/build-dependencies-detail.rst:61: WARNING: Title underline too short.
+
+Disposición BLD04 de Worker-01
+----------------------------- [docutils]
+doc/engineering/build-engineering.rst:171: WARNING: Title underline too short.
+
+BLD01/BLD04 · Evidencia de Worker-01
+---------------------------------- [docutils]
+doc/engineering/build-engineering.rst:171: WARNING: Title underline too short.
+
+BLD01/BLD04 · Evidencia de Worker-01
+---------------------------------- [docutils]
+doc/engineering/build-engineering.rst:185: WARNING: Title underline too short.
+
+BLD01/BLD03/BLD06 · Conciliación PE y recurso CLR
+------------------------------------------------ [docutils]
+doc/engineering/build-engineering.rst:185: WARNING: Title underline too short.
+
+BLD01/BLD03/BLD06 · Conciliación PE y recurso CLR
+------------------------------------------------ [docutils]
+doc/engineering/build-engineering.rst:225: WARNING: Title underline too short.
+
+Conciliación del candidato unificado W03 (coord-0018)
+---------------------------------------------------- [docutils]
+doc/engineering/build-engineering.rst:225: WARNING: Title underline too short.
+
+Conciliación del candidato unificado W03 (coord-0018)
+---------------------------------------------------- [docutils]
+doc/engineering/build-engineering.rst:240: WARNING: Title underline too short.
+
+Conciliación del verificador de salida W02 (coord-0019)
+------------------------------------------------------ [docutils]
+doc/engineering/build-engineering.rst:240: WARNING: Title underline too short.
+
+Conciliación del verificador de salida W02 (coord-0019)
+------------------------------------------------------ [docutils]
+doc/engineering/build-engineering.rst:287: WARNING: Title underline too short.
+
+Recepción modular de W03 (coord-0021)
+----------------------------------- [docutils]
+doc/engineering/build-engineering.rst:287: WARNING: Title underline too short.
+
+Recepción modular de W03 (coord-0021)
+----------------------------------- [docutils]
+doc/engineering/build-engineering.rst:313: WARNING: Title underline too short.
+
+Recepción concurrente W01/W02 (coord-0022)
+----------------------------------------- [docutils]
+doc/engineering/build-engineering.rst:313: WARNING: Title underline too short.
+
+Recepción concurrente W01/W02 (coord-0022)
+----------------------------------------- [docutils]
+doc/engineering/decompilation-detail.rst:173: WARNING: Title underline too short.
+
+Cualificación de consumidores D01
+================================ [docutils]
+doc/engineering/decompilation-detail.rst:173: WARNING: Title underline too short.
+
+Cualificación de consumidores D01
+================================ [docutils]
+doc/engineering/managed-build-admission.rst:2: WARNING: Title underline too short.
+
+Admisión de entradas y salidas administradas
+========================================== [docutils]
+doc/engineering/operational-profiles.rst:2: WARNING: Title underline too short.
+
+Perfiles de aprovisionamiento por consumidor
+=========================================== [docutils]
+doc/engineering/package-admission.rst:2: WARNING: Title underline too short.
+
+Fachada de empaquetado y admisión experimental
+============================================= [docutils]
+doc/engineering/reach.rst:108: WARNING: Title underline too short.
+
+BLD01/BLD04 · Identidad del canal empaquetado
+------------------------------------------- [docutils]
+doc/engineering/reach.rst:108: WARNING: Title underline too short.
+
+BLD01/BLD04 · Identidad del canal empaquetado
+------------------------------------------- [docutils]
+doc/engineering/reach.rst:155: WARNING: Title underline too short.
+
+BLD04 · Admisión independiente (inc-0011)
+---------------------------------------- [docutils]
+doc/engineering/reach.rst:155: WARNING: Title underline too short.
+
+BLD04 · Admisión independiente (inc-0011)
+---------------------------------------- [docutils]
+doc/engineering/reach.rst:217: WARNING: Title underline too short.
+
+Cualificación efectiva BUILD-0024-01 (inc-0013)
+---------------------------------------------- [docutils]
+doc/engineering/reach.rst:217: WARNING: Title underline too short.
+
+Cualificación efectiva BUILD-0024-01 (inc-0013)
+---------------------------------------------- [docutils]
+doc/engineering/reach.rst:300: WARNING: Title underline too short.
+
+Cualificación BUILD-0029-01 (inc-0015)
+------------------------------------- [docutils]
+doc/engineering/reach.rst:300: WARNING: Title underline too short.
+
+Cualificación BUILD-0029-01 (inc-0015)
+------------------------------------- [docutils]
+doc/project-management/dashboard-detail.rst:372: WARNING: Title underline too short.
+
+Continuidad BLD01/BLD04 · Worker-01 inc-0009
+------------------------------------------ [docutils]
+doc/project-management/dashboard-detail.rst:372: WARNING: Title underline too short.
+
+Continuidad BLD01/BLD04 · Worker-01 inc-0009
+------------------------------------------ [docutils]
+doc/project-management/dashboard-detail.rst:445: WARNING: Title underline too short.
+
+Admisión histórica candidata W01 inc-0011
+---------------------------------------- [docutils]
+doc/project-management/dashboard-detail.rst:445: WARNING: Title underline too short.
+
+Admisión histórica candidata W01 inc-0011
+---------------------------------------- [docutils]
+doc/project-management/dashboard-detail.rst:534: WARNING: Title underline too short.
+
+Worker-01 · BUILD-0024-01 (recepción verificada)
+---------------------------------------------- [docutils]
+doc/project-management/dashboard-detail.rst:534: WARNING: Title underline too short.
+
+Worker-01 · BUILD-0024-01 (recepción verificada)
+---------------------------------------------- [docutils]
+doc/project-management/planning/coordination-continuity.rst:24: WARNING: Title underline too short.
+
+Integración y custodia
+--------------------- [docutils]
+doc/project-management/planning/coordination-continuity.rst:24: WARNING: Title underline too short.
+
+Integración y custodia
+--------------------- [docutils]
+doc/project-management/planning/execution-populations.rst:2: WARNING: Title underline too short.
+
+Poblaciones observadas y criterio de selección
+============================================ [docutils]
+doc/project-management/planning/operational-milestone.rst:1: WARNING: Title overline too short.
+
+================================
+Hito operativo integrado XPR 0005
+================================ [docutils]
+doc/project-management/planning/product-value-control.rst:48: WARNING: Title underline too short.
+
+Worker-01: corrección de ASIS-0007
+================================= [docutils]
+doc/project-management/planning/product-value-control.rst:48: WARNING: Title underline too short.
+
+Worker-01: corrección de ASIS-0007
+================================= [docutils]
+doc/project-management/planning/product-value-control.rst:85: WARNING: Title underline too short.
+
+Worker-02: ajuste de ASIS-0008
+============================= [docutils]
+doc/project-management/planning/product-value-control.rst:85: WARNING: Title underline too short.
+
+Worker-02: ajuste de ASIS-0008
+============================= [docutils]
+doc/project-management/planning/requirements-reconciliation.rst:4: WARNING: Title underline too short.
+
+Conciliación de requisitos y trazabilidad
+======================================== [docutils]
+doc/project-management/planning/requirements-reconciliation.rst:84: WARNING: Title underline too short.
+
+Partición y alias históricos
+--------------------------- [docutils]
+doc/project-management/planning/requirements-reconciliation.rst:84: WARNING: Title underline too short.
+
+Partición y alias históricos
+--------------------------- [docutils]
+doc/project-management/planning/termination-control.rst:12: WARNING: Title underline too short.
+
+Terminación adjudicada
+===================== [docutils]
+doc/project-management/planning/termination-control.rst:134: WARNING: Title underline too short.
+
+Campaña Windows/net48 y NTFS del kit 0007
+--------------------------------------- [docutils]
+doc/project-management/planning/termination-control.rst:134: WARNING: Title underline too short.
+
+Campaña Windows/net48 y NTFS del kit 0007
+--------------------------------------- [docutils]
+doc/project-management/project-management-workbook.rst:4: WARNING: Title underline too short.
+
+Libro de gestión y trazabilidad
+============================== [docutils]
+doc/quality/desktop-check.rst:100: WARNING: Title underline too short.
+
+Cualificación de consumidores D05
+================================ [docutils]
+doc/quality/desktop-check.rst:100: WARNING: Title underline too short.
+
+Cualificación de consumidores D05
+================================ [docutils]
+doc/quality/portal-contracts.rst:42: WARNING: Title underline too short.
+
+Evolución 0.2.0 — Poblaciones independientes
+----------------------------------------- [docutils]
+doc/quality/qualification-register.rst:176: WARNING: Title underline too short.
+
+Conciliación transversal de resultados candidatos
+------------------------------------------------ [docutils]
+doc/quality/qualification-register.rst:176: WARNING: Title underline too short.
+
+Conciliación transversal de resultados candidatos
+------------------------------------------------ [docutils]
+doc/requirements/installer-contracts.rst:68: WARNING: Title underline too short.
+
+Reverificación independiente de recurso y pendientes de ciclo de vida
+------------------------------------------------------------------- [docutils]
+doc/requirements/installer-contracts.rst:68: WARNING: Title underline too short.
+
+Reverificación independiente de recurso y pendientes de ciclo de vida
+------------------------------------------------------------------- [docutils]
+doc/requirements/installer-contracts.rst:123: WARNING: Title underline too short.
+
+Cualificación de consumidores D04
+================================ [docutils]
+doc/requirements/installer-contracts.rst:123: WARNING: Title underline too short.
+
+Cualificación de consumidores D04
+================================ [docutils]
+doc/requirements/portal-trust.rst:37: WARNING: Title underline too short.
+
+Evolución 0.2.0 — Disposición de cualificación
+-------------------------------------------- [docutils]
+doc/standards/rst-representation.rst:16: WARNING: Title underline too short.
+
+Nomenclatura y localización
+-------------------------- [docutils]
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+copying assets...
+copying static files...
+Writing evaluated template result to /workspace/scratch/1bde86cb56c7/x02-render-lab/html/_static/language_data.js
+Writing evaluated template result to /workspace/scratch/1bde86cb56c7/x02-render-lab/html/_static/basic.css
+Writing evaluated template result to /workspace/scratch/1bde86cb56c7/x02-render-lab/html/_static/documentation_options.js
+copying static files: done
+copying extra files...
+copying extra files: done
+copying assets: done
+writing output... [  1%] analysis/actors
+writing output... [  1%] analysis/behavior-models
+writing output... [  2%] analysis/capabilities
+writing output... [  2%] analysis/catalog
+writing output... [  3%] analysis/domain-dictionary
+writing output... [  3%] analysis/domain-model
+writing output... [  4%] analysis/epochs-detail
+writing output... [  4%] analysis/index
+writing output... [  5%] analysis/portal-operations
+writing output... [  5%] analysis/portal-session
+writing output... [  6%] analysis/processes
+writing output... [  6%] analysis/system-context
+writing output... [  7%] architecture/architecture-classification
+writing output... [  7%] architecture/as-is-code-baseline
+writing output... [  8%] architecture/as-is-views
+writing output... [  8%] architecture/audio
+writing output... [  9%] architecture/bridge
+writing output... [ 10%] architecture/bridge-flow
+writing output... [ 10%] architecture/current-architecture
+writing output... [ 11%] architecture/current-flows-persistence-and-operations
+writing output... [ 11%] architecture/deadline
+writing output... [ 12%] architecture/decisions/index
+writing output... [ 12%] architecture/design-vocabulary
+writing output... [ 13%] architecture/desktop
+writing output... [ 13%] architecture/desktop-delta
+writing output... [ 14%] architecture/duration
+writing output... [ 14%] architecture/flows-detail
+writing output... [ 15%] architecture/groups
+writing output... [ 15%] architecture/index
+writing output... [ 16%] architecture/installer
+writing output... [ 16%] architecture/installer-flow
+writing output... [ 17%] architecture/media
+writing output... [ 17%] architecture/network
+writing output... [ 18%] architecture/ota
+writing output... [ 19%] architecture/pipes
+writing output... [ 19%] architecture/player-integration
+writing output... [ 20%] architecture/portal-api/configuration
+writing output... [ 20%] architecture/portal-api/diagrams
+writing output... [ 21%] architecture/portal-api/external-destinations
+writing output... [ 21%] architecture/portal-api/host-selection
+writing output... [ 22%] architecture/portal-api/index
+writing output... [ 22%] architecture/portal-api/ota-session
+writing output... [ 23%] architecture/selector
+writing output... [ 23%] architecture/session-race
+writing output... [ 24%] architecture/structure-detail
+writing output... [ 24%] architecture/target-architecture-and-evolution
+writing output... [ 25%] architecture/transports
+writing output... [ 25%] architecture/ts-proxy
+writing output... [ 26%] architecture/upstream
+writing output... [ 26%] business/business-objectives
+writing output... [ 27%] business/index
+writing output... [ 28%] business/objectives-detail
+writing output... [ 28%] business/stakeholders-and-needs
+writing output... [ 29%] engineering/assembly-detail
+writing output... [ 29%] engineering/build
+writing output... [ 30%] engineering/build-dependencies-detail
+writing output... [ 30%] engineering/build-engineering
+writing output... [ 31%] engineering/decompilation-detail
+writing output... [ 31%] engineering/dependency-register
+writing output... [ 32%] engineering/development-case
+writing output... [ 32%] engineering/document-disposition
+writing output... [ 33%] engineering/document-transition
+writing output... [ 33%] engineering/documentation-strategy
+writing output... [ 34%] engineering/external-reconciliation
+writing output... [ 34%] engineering/index
+writing output... [ 35%] engineering/managed-build-admission
+writing output... [ 35%] engineering/managed-inventory
+writing output... [ 36%] engineering/mechanism-inventory
+writing output... [ 37%] engineering/operational-profiles
+writing output... [ 37%] engineering/package-admission
+writing output... [ 38%] engineering/provenance
+writing output... [ 38%] engineering/reach
+writing output... [ 39%] engineering/rebuild
+writing output... [ 39%] engineering/reverse-engineering
+writing output... [ 40%] engineering/semantic-baseline
+writing output... [ 40%] engineering/source-document-inventory
+writing output... [ 41%] engineering/source-reconciliation
+writing output... [ 41%] engineering/toolchain
+writing output... [ 42%] index
+writing output... [ 42%] knowledge-base/foundations/evidence-and-identity
+writing output... [ 43%] knowledge-base/index
+writing output... [ 43%] knowledge-base/methodology/modular-knowledge
+writing output... [ 44%] knowledge-base/methodology/state-model
+writing output... [ 44%] knowledge-base/methodology/work-product-model
+writing output... [ 45%] knowledge-base/references/index
+writing output... [ 46%] knowledge-base/research/index
+writing output... [ 46%] knowledge-base/traceability/semantic-relations
+writing output... [ 47%] product/index
+writing output... [ 47%] product/product-roadmap
+writing output... [ 48%] product/vision
+writing output... [ 48%] project-management/agent-coordination
+writing output... [ 49%] project-management/compliance-matrix
+writing output... [ 49%] project-management/continuity-plan
+writing output... [ 50%] project-management/dashboard-detail
+writing output... [ 50%] project-management/execution-register
+writing output... [ 51%] project-management/governance
+writing output... [ 51%] project-management/historical-management-index
+writing output... [ 52%] project-management/index
+writing output... [ 52%] project-management/lessons-learned/publication
+writing output... [ 53%] project-management/planning/agent-engineering
+writing output... [ 53%] project-management/planning/as-is-documentation
+writing output... [ 54%] project-management/planning/continuity-loss-d05
+writing output... [ 54%] project-management/planning/coordination-continuity
+writing output... [ 55%] project-management/planning/coordination-portfolio
+writing output... [ 56%] project-management/planning/d05-provisional-coverage
+writing output... [ 56%] project-management/planning/directed-coordination-adjudication
+writing output... [ 57%] project-management/planning/execution-populations
+writing output... [ 57%] project-management/planning/index
+writing output... [ 58%] project-management/planning/operational-milestone
+writing output... [ 58%] project-management/planning/post-milestone-continuity
+writing output... [ 59%] project-management/planning/product-characterization
+writing output... [ 59%] project-management/planning/product-value-control
+writing output... [ 60%] project-management/planning/requirements-reconciliation
+writing output... [ 60%] project-management/planning/termination-control
+writing output... [ 61%] project-management/project-management-workbook
+writing output... [ 61%] project-management/recovery-detail
+writing output... [ 62%] project-management/registers/actions/index
+writing output... [ 62%] project-management/registers/actions/xpr-act-0001-recover-desktop-delta
+writing output... [ 63%] project-management/registers/assumptions/index
+writing output... [ 63%] project-management/registers/assumptions/xpr-asm-0001-original-artifact-availability
+writing output... [ 64%] project-management/registers/changes/index
+writing output... [ 65%] project-management/registers/changes/xpr-chg-0001-modular-knowledge-index
+writing output... [ 65%] project-management/registers/decisions/index
+writing output... [ 66%] project-management/registers/decisions/xpr-dec-0001-persistent-identity-and-document-root
+writing output... [ 66%] project-management/registers/index
+writing output... [ 67%] project-management/registers/issues/index
+writing output... [ 67%] project-management/registers/issues/xpr-iss-0001-desktop-delta-unavailable
+writing output... [ 68%] project-management/registers/lesson-applications/index
+writing output... [ 68%] project-management/registers/lesson-applications/xpr-la-0001-independent-activity-continuity
+writing output... [ 69%] project-management/registers/lesson-applications/xpr-la-0002-candidate-contract-execution
+writing output... [ 69%] project-management/registers/lesson-applications/xpr-la-0003-documentation-candidate-recovery
+writing output... [ 70%] project-management/registers/lesson-applications/xpr-la-0004-documentation-transition-recovery
+writing output... [ 70%] project-management/registers/lessons-learned/index
+writing output... [ 71%] project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification
+writing output... [ 71%] project-management/registers/lessons-learned/xpr-ll-0002-partial-blocker-propagation
+writing output... [ 72%] project-management/registers/lessons-learned/xpr-ll-0003-premature-execution-termination
+writing output... [ 72%] project-management/registers/lessons-learned/xpr-ll-0004-incremental-persistence-and-recovery
+writing output... [ 73%] project-management/registers/risks/index
+writing output... [ 74%] project-management/registers/risks/xpr-rsk-0001-execution-tree-unavailability
+writing output... [ 74%] project-management/registers/status-view
+writing output... [ 75%] project-management/repository-branches
+writing output... [ 75%] project-management/repository-management-detail
+writing output... [ 76%] project-management/risk-list
+writing output... [ 76%] project-management/succession/baseline
+writing output... [ 77%] project-management/succession/x01-add0001-confirmation
+writing output... [ 77%] project-management/succession/x01-roku-confirmation
+writing output... [ 78%] project-management/worker-activity-control
+writing output... [ 78%] quality/desktop-check
+writing output... [ 79%] quality/experiments/index
+writing output... [ 79%] quality/experiments/lab
+writing output... [ 80%] quality/experiments/probe
+writing output... [ 80%] quality/experiments/windows-hls
+writing output... [ 81%] quality/index
+writing output... [ 81%] quality/portal-contracts
+writing output... [ 82%] quality/qualification-register
+writing output... [ 83%] quality/quality-detail
+writing output... [ 83%] quality/recovery-verification
+writing output... [ 84%] quality/verification-model
+writing output... [ 84%] requirements/audio-selection
+writing output... [ 85%] requirements/business-requirements
+writing output... [ 85%] requirements/business-rules
+writing output... [ 86%] requirements/failure-conditions
+writing output... [ 86%] requirements/functional-requirements
+writing output... [ 87%] requirements/index
+writing output... [ 87%] requirements/installer-contracts
+writing output... [ 88%] requirements/portal-trust
+writing output... [ 88%] requirements/requirements-analysis
+writing output... [ 89%] requirements/requirements-classification
+writing output... [ 89%] requirements/subtitle-contracts
+writing output... [ 90%] requirements/supplementary-specification
+writing output... [ 90%] requirements/traceability
+writing output... [ 91%] requirements/use-case-model
+writing output... [ 92%] requirements/use-cases/uc-01-catalog
+writing output... [ 92%] requirements/use-cases/uc-02-playback
+writing output... [ 93%] requirements/use-cases/uc-03-audio
+writing output... [ 93%] requirements/use-cases/uc-04-package
+writing output... [ 94%] standards/configuration-management
+writing output... [ 94%] standards/engineering-mechanisms
+writing output... [ 95%] standards/git-branches-commits-and-hooks
+writing output... [ 95%] standards/governance-detail
+writing output... [ 96%] standards/index
+writing output... [ 96%] standards/references-and-external-research
+writing output... [ 97%] standards/requirements-and-modeling
+writing output... [ 97%] standards/rst-representation
+writing output... [ 98%] standards/templates/flow-evidence
+writing output... [ 98%] standards/templates/index
+writing output... [ 99%] standards/templates/recovered-requirement
+writing output... [ 99%] standards/verification-and-evidence
+writing output... [100%] standards/workspace-evolution-detail
+
+generating indices... genindex done
+writing additional pages... search done
+copying images... [ 14%] architecture/diagrams/bridge.svg
+copying images... [ 29%] architecture/diagrams/ownership.svg
+copying images... [ 43%] architecture/diagrams/channel.svg
+copying images... [ 57%] architecture/diagrams/upstream.svg
+copying images... [ 71%] engineering/diagrams/build.svg
+copying images... [ 86%] engineering/diagrams/decompilation.svg
+copying images... [100%] quality/diagrams/desktop-check.svg
+
+dumping search index in Spanish (code: es)... done
+dumping object inventory... done
+build finished with problems, 86 warnings (with warnings treated as errors).

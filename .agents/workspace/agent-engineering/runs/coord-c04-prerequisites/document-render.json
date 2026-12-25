@@ -1,0 +1,157 @@
+{
+  "review_revision": "4ea77dd05584c43b5d09e8a60e33ba45a44175ba",
+  "native_execution": false,
+  "real_ota": false,
+  "tasks": {
+    "XPR-TSK-ASIS-C03-01": {
+      "criteria": [
+        "Verificar referencias, render y fuentes de herramienta; declarar limitaciones y diferencias respecto al AS-IS.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "boundary": "Aceptación del render documentado en Python 3.12.16; no equivale al perfil histórico 3.12.14 ni a aceptación institucional.",
+      "source_tree": "4c8c1212ce8732c48eca7300f684a5917b869b2d",
+      "python": {
+        "observed": "3.12.16",
+        "historical": "3.12.14"
+      },
+      "historical_equivalence": false,
+      "x02_authority": {
+        "path": "build/toolchain/x02-lots.json",
+        "revision": "4ea77dd05584c43b5d09e8a60e33ba45a44175ba",
+        "sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+        "bytes": 250310
+      },
+      "x02_verified": {
+        "binary/plantuml-1.2025.4.jar": "1e7964277a6c3907c640af5d584364d42a2ec86aae7d608ea52d2f45fb281c13",
+        "wheels/accessible_pygments-0.0.5-py3-none-any.whl": "88ae3211e68a1d0b011504b2ffc1691feafce124b845bd072ab6f9f66f34d4b7",
+        "wheels/alabaster-1.0.0-py3-none-any.whl": "fc6786402dc3fcb2de3cabd5fe455a2db534b371124f1f21de8731783dec828b",
+        "wheels/babel-2.19.0-py3-none-any.whl": "6d49734aed1d595b2c065d012174df8c83964692f26fc461702281634dd7555b",
+        "wheels/beautifulsoup4-4.15.0-py3-none-any.whl": "d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9",
+        "wheels/certifi-2026.11.20-py3-none-any.whl": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+        "wheels/charset_normalizer-3.5.3-py3-none-any.whl": "96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132",
+        "wheels/docutils-0.21.2-py3-none-any.whl": "dafca5b9e384f0e419294eb4d2ff9fa826435bf15f15b7bd45723e8ad76811b2",
+        "wheels/furo-2025.9.25-py3-none-any.whl": "2937f68e823b8e37b410c972c371bc2b1d88026709534927158e0cb3fac95afe",
+        "wheels/idna-3.22-py3-none-any.whl": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+        "wheels/imagesize-2.0.1-py3-none-any.whl": "ea0c9a0384df69ed86a943a15cde37d0360b82491b3910dc2215e202e62b5b02",
+        "wheels/jinja2-3.1.6-py3-none-any.whl": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+        "wheels/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581",
+        "wheels/packaging-26.4-py3-none-any.whl": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+        "wheels/pygments-2.21.0-py3-none-any.whl": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+        "wheels/requests-2.34.2-py3-none-any.whl": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+        "wheels/roman_numerals-4.1.0-py3-none-any.whl": "647ba99caddc2cc1e55a51e4360689115551bf4476d90e8162cf8c345fe233c7",
+        "wheels/roman_numerals_py-4.1.0-py3-none-any.whl": "553114c1167141c1283a51743759723ecd05604a1b6b507225e91dc1a6df0780",
+        "wheels/snowballstemmer-3.2.1-py3-none-any.whl": "694eb9753e14fb8ad77297fe440605711166191bdffe332027a36c58b5085d78",
+        "wheels/soupsieve-4.1.5-py3-none-any.whl": "dc826c879da19a5f4bac5bc326dbf02972eaae9fb63da33737ffa176112e073e",
+        "wheels/sphinx-8.2.3-py3-none-any.whl": "4405915165f13521d875a8c29c8970800a0141c14cc5416a38feca4ea5d9b9c3",
+        "wheels/sphinx_basic_ng-1.0.0b2-py3-none-any.whl": "eb09aedbabfb650607e9b4b68c9d240b90b1e1be221d6ad71d61c52e29f7932b",
+        "wheels/sphinxcontrib_applehelp-2.0.0-py3-none-any.whl": "4cd3f0ec4ac5dd9c17ec65e9ab272c9b867ea77425228e68ecf08d6b28ddbdb5",
+        "wheels/sphinxcontrib_devhelp-2.0.0-py3-none-any.whl": "aefb8b83854e4b0998877524d1029fd3e6879210422ee3780459e28a1f03a8a2",
+        "wheels/sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl": "166759820b47002d22914d64a075ce08f4c46818e17cfc9470a9786b759b19f8",
+        "wheels/sphinxcontrib_jsmath-2.0.0-py3-none-any.whl": "15ca92fe0eec82f0baf91a7efcc51ffacdb605924be6327683a52ebdacb6744c",
+        "wheels/sphinxcontrib_qthelp-2.0.0-py3-none-any.whl": "b18a828cdba941ccd6ee8445dbe72ffa3ef8cbe7505d8cd1fa0d42d3f2d5f3eb",
+        "wheels/sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl": "6e2cb0eef194e10c27ec0023bfeb25badbbb5868244cf5bc5bdc04e4464bf331",
+        "wheels/typing_extensions-4.16.0-py3-none-any.whl": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+        "wheels/urllib3-2.8.0-py3-none-any.whl": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+      },
+      "sphinx": {
+        "exit": 0,
+        "html": 191,
+        "warnings": 0,
+        "log": {
+          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/sphinx-green.log",
+          "sha256": "51c30f2173118aa70d940f1ac9dedc365a93b32630202315bfaac74af6950d6d"
+        }
+      },
+      "plantuml": {
+        "exit": 0,
+        "valid_xml": 33,
+        "outputs": {
+          "as-is-build-install.svg": "1f5e5eed96f9684fdcc27d36a1dbb2c50cb43ab3d1d9de09002a964036b745c8",
+          "as-is-components.svg": "dec49ea361b00dbf63e881c653350ad958ac1706369ee8d5f5661d7fe07b0e60",
+          "as-is-data-flow.svg": "992a0c9c2139a5f6cf0674288d49220d3427fb8569a3f955343c73416bb89c3e",
+          "as-is-deployment.svg": "cca18c5d7ae642c377fb89d61cb2e61ae2657306195d033cca051c3acb559da9",
+          "as-is-packages.svg": "220139fcf493f1e12683cc644ece44773f5ceae20c02dceaafa10f8fa7424948",
+          "as-is-playback-sequence.svg": "7b5fcfdf1516730e3616829bef8e735a78ca963c92de503fdfc07285df9535c3",
+          "as-is-process-boundaries.svg": "a5b3c5aca5bbf6c48fd50d0c84da5833b412470bf66730cb3d0bc3db5e3ccfb8",
+          "as-is-trust-boundaries.svg": "564a7aa99f449e75ace749139a53de84acc1c3144e92b6a194a12006c7f18b6e",
+          "as-is-vod-selection.svg": "2bfd7c29066e0ad39813b20b7abbdb461e28261105b20acd21c3d0c396ec064c",
+          "as-is-vod-state.svg": "a418dcef1e673f584421c5eb64396f04d19f10c77484d6f6399278373288f30b",
+          "bridge-flow.svg": "b3d850b7ad242a5eaf55d58b89147d235c69227a829979200f8cb2b3c262a3b3",
+          "bridge.svg": "218673145c92f0575668dedd540ebe3c19a00201f0b4dce4dacfa189374d9997",
+          "build.svg": "93c5d9a03e301db76b0fc8f5f245a904474d0d4d75d904089bc53832c55b6494",
+          "channel.svg": "9552def88e46039befbdfa445e7a77f8105650d036c7ab0b4464734e448f7819",
+          "continuous-execution.svg": "ec01a3c41d806bf55fe2acfe0dc3dd66cf96222823b093426b0970ba7505db0b",
+          "decompilation.svg": "88e6a6b7307598253165993e27fe5f85791fca2b2d88d3de2e4549bd1e682a61",
+          "desktop-check.svg": "b96261528d48be1d5aba88352cf04a7174ee969f8bf4e003c8e209170e79eef5",
+          "domain-relations.svg": "eb728abefa577f1330f52eb6302d1918d8f0bbe7c0f87f68cd1d2267a3f38acd",
+          "duration.svg": "6c4cd71ab00dd82551c8426d64df9e99a703a7339062bbc2b4197173061bfe26",
+          "etag-candidate.svg": "8336e4a6a5bae3a8bb4841ca8da8ae44df9a8312c7139cbd5af04b6e352bb4cc",
+          "installer-flow.svg": "d7797c648cde6a2936170db963819dc715ae05709c9c7156f9fff8cbefee49a8",
+          "legacy-admission-candidate.svg": "5a0ccaa6ee33455ba1429292f4b4eeb9661d7420aa6718824b565d0cd799908b",
+          "ownership.svg": "ad50bc7792afa3d36789d3d6d58b26ef83ad0adcbfd865970affa66a100e2878",
+          "portal-components.svg": "f2916438446e3db74d585d0d528af216eb085886e4ba2c5fa9a3134297cbe9d7",
+          "portal-sequence.svg": "2b7932f5c4720d61ab408a2d9d1a3ba188a2608441f1521fb1fa2faea14738f7",
+          "portal-session-state.svg": "a62d4bc2d6c604725c748dabece0dd65af8a3dd55bd9cf07a0fce6e5d4a4131d",
+          "recovered-use-cases.svg": "fcd79eb20532413678c76be9f63e32fa1fb04ecea50554223fdb8e9ffb9a4a12",
+          "reverse-engineering-workflow.svg": "d00f4b306ca53bf6228b08a0d595f7ffa9a311f0d9c344b09b577d60b7b59135",
+          "system-context.svg": "ce72c10c7e976f24babb88377010ee3a5b0fc0d969f425f3a861036c95003b24",
+          "ts-inventory-candidate.svg": "91661d53d7344e968b2a9b8b9df3646fbbb404983fbfa5e53ee2399b56bb4975",
+          "ts-proxy.svg": "acfb107f30abefb8ffbe601b52962ee290c783b02929f3718fb3e8e4f3706dd5",
+          "update-admission-candidate.svg": "d4f57c3be98c790989233fa54dd659a442cd74de49ab3220b0e78c14b716158f",
+          "upstream.svg": "9d499dfda18aae340f2aa529b338af2d99426c7fb0c7747991f30a8f8c3bad9c"
+        },
+        "independent_outputs": {
+          "as-is-deployment.svg": "cca18c5d7ae642c377fb89d61cb2e61ae2657306195d033cca051c3acb559da9",
+          "upstream.svg": "9d499dfda18aae340f2aa529b338af2d99426c7fb0c7747991f30a8f8c3bad9c",
+          "as-is-packages.svg": "220139fcf493f1e12683cc644ece44773f5ceae20c02dceaafa10f8fa7424948",
+          "ts-inventory-candidate.svg": "91661d53d7344e968b2a9b8b9df3646fbbb404983fbfa5e53ee2399b56bb4975",
+          "as-is-trust-boundaries.svg": "564a7aa99f449e75ace749139a53de84acc1c3144e92b6a194a12006c7f18b6e",
+          "update-admission-candidate.svg": "d4f57c3be98c790989233fa54dd659a442cd74de49ab3220b0e78c14b716158f",
+          "desktop-check.svg": "b96261528d48be1d5aba88352cf04a7174ee969f8bf4e003c8e209170e79eef5",
+          "continuous-execution.svg": "ec01a3c41d806bf55fe2acfe0dc3dd66cf96222823b093426b0970ba7505db0b",
+          "domain-relations.svg": "eb728abefa577f1330f52eb6302d1918d8f0bbe7c0f87f68cd1d2267a3f38acd",
+          "portal-sequence.svg": "2b7932f5c4720d61ab408a2d9d1a3ba188a2608441f1521fb1fa2faea14738f7",
+          "recovered-use-cases.svg": "fcd79eb20532413678c76be9f63e32fa1fb04ecea50554223fdb8e9ffb9a4a12",
+          "decompilation.svg": "88e6a6b7307598253165993e27fe5f85791fca2b2d88d3de2e4549bd1e682a61",
+          "reverse-engineering-workflow.svg": "d00f4b306ca53bf6228b08a0d595f7ffa9a311f0d9c344b09b577d60b7b59135",
+          "as-is-build-install.svg": "1f5e5eed96f9684fdcc27d36a1dbb2c50cb43ab3d1d9de09002a964036b745c8",
+          "duration.svg": "6c4cd71ab00dd82551c8426d64df9e99a703a7339062bbc2b4197173061bfe26",
+          "bridge.svg": "218673145c92f0575668dedd540ebe3c19a00201f0b4dce4dacfa189374d9997",
+          "build.svg": "93c5d9a03e301db76b0fc8f5f245a904474d0d4d75d904089bc53832c55b6494",
+          "as-is-components.svg": "dec49ea361b00dbf63e881c653350ad958ac1706369ee8d5f5661d7fe07b0e60",
+          "ts-proxy.svg": "acfb107f30abefb8ffbe601b52962ee290c783b02929f3718fb3e8e4f3706dd5",
+          "channel.svg": "9552def88e46039befbdfa445e7a77f8105650d036c7ab0b4464734e448f7819",
+          "legacy-admission-candidate.svg": "5a0ccaa6ee33455ba1429292f4b4eeb9661d7420aa6718824b565d0cd799908b",
+          "installer-flow.svg": "d7797c648cde6a2936170db963819dc715ae05709c9c7156f9fff8cbefee49a8",
+          "portal-components.svg": "f2916438446e3db74d585d0d528af216eb085886e4ba2c5fa9a3134297cbe9d7",
+          "as-is-data-flow.svg": "992a0c9c2139a5f6cf0674288d49220d3427fb8569a3f955343c73416bb89c3e",
+          "system-context.svg": "ce72c10c7e976f24babb88377010ee3a5b0fc0d969f425f3a861036c95003b24",
+          "as-is-playback-sequence.svg": "7b5fcfdf1516730e3616829bef8e735a78ca963c92de503fdfc07285df9535c3",
+          "as-is-vod-state.svg": "a418dcef1e673f584421c5eb64396f04d19f10c77484d6f6399278373288f30b",
+          "bridge-flow.svg": "b3d850b7ad242a5eaf55d58b89147d235c69227a829979200f8cb2b3c262a3b3",
+          "portal-session-state.svg": "a62d4bc2d6c604725c748dabece0dd65af8a3dd55bd9cf07a0fce6e5d4a4131d",
+          "as-is-process-boundaries.svg": "a5b3c5aca5bbf6c48fd50d0c84da5833b412470bf66730cb3d0bc3db5e3ccfb8",
+          "as-is-vod-selection.svg": "2bfd7c29066e0ad39813b20b7abbdb461e28261105b20acd21c3d0c396ec064c",
+          "etag-candidate.svg": "8336e4a6a5bae3a8bb4841ca8da8ae44df9a8312c7139cbd5af04b6e352bb4cc",
+          "ownership.svg": "ad50bc7792afa3d36789d3d6d58b26ef83ad0adcbfd865970affa66a100e2878"
+        },
+        "log": {
+          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/plantuml-green.log",
+          "sha256": "c50bc1ae8b62b3f82310cf028672a4eacfd900fedddf0e55752c88a7ad7fdd8b"
+        }
+      },
+      "red": {
+        "sphinx_diagnostics": 86,
+        "diagram_errors": 3,
+        "sphinx_log": {
+          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/sphinx-red.log",
+          "sha256": "168af8ed22c0564dfe8514ae4564f338be9b6dbe3d56d559f31beb063c07569e"
+        },
+        "plantuml_log": {
+          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/plantuml-red.log",
+          "sha256": "9dda3a01246ed810ec4a8c22405951443acaeae8bc7fc898e236ca59345188e1"
+        }
+      }
+    }
+  }
+}

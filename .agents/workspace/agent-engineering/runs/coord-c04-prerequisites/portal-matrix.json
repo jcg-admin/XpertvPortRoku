@@ -1,0 +1,176 @@
+{
+  "review_revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+  "executions_added": 0,
+  "native_execution": false,
+  "real_ota": false,
+  "tasks": {
+    "XPR-TSK-ASIS-C02-01": {
+      "criteria": [
+        "Matriz de admisión, renovación, OTA, destino y efecto; evidencia y brechas por revisión.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "boundary": "Aceptación documental de la matriz; no acredita conformidad operativa del Portal ni OTA real.",
+      "observations": {
+        "consolidation": {
+          "path": ".agents/workspace/portal-api/runs/coord-portal-consolidation/portal-results.json",
+          "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+          "sha256": "928b309344db295dc2dde42fd673f09fb6eff3cd37365766d887bb85d859bc5b",
+          "bytes": 6590
+        },
+        "evolution": {
+          "path": ".agents/workspace/portal-api/runs/coord-portal-evolution/results.json",
+          "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+          "sha256": "154c42271141ac48e5faf163d7a449d6589ea48298e825ea4ccf2534cc209bbd",
+          "bytes": 17186
+        },
+        "dynamic": {
+          "path": ".agents/workspace/portal-api/runs/coord-portal-evolution/dynamic/results.json",
+          "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+          "sha256": "08d9fd36ffa2f075795fd185403efb7f898113b0fffa930702e956c0df632b57",
+          "bytes": 3405
+        },
+        "model": {
+          "path": ".agents/workspace/portal-api/runs/coord-portal-evolution/model-results.json",
+          "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+          "sha256": "a72ab686a026ba5383ee60f5e45dbd036c40b65159cfaf430e45913722d45a33",
+          "bytes": 2262
+        },
+        "destinations": {
+          "path": ".agents/workspace/portal-api/runs/coord-portal-evolution/destination-provenance.json",
+          "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+          "sha256": "233a03003fa1297fc1c3418e12696147c2f26a4347b5c194f25babb2da6895fb",
+          "bytes": 4646
+        },
+        "semantics": {
+          "path": ".agents/workspace/portal-api/runs/coord-portal-evolution/semantic-boundaries-candidate-v0.3.0.json",
+          "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+          "sha256": "9e4834590cd8b788de0ec3e9e45e72d98417c9c48fb6d1029785e17a941e3104",
+          "bytes": 5418
+        },
+        "references": {
+          "path": ".agents/workspace/portal-api/runs/coord-portal-evolution/document-qualification.json",
+          "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+          "sha256": "6208534fe2614b75020eb369a4447a0432fc6ca621ee34743d7975ad27909dda",
+          "bytes": 1787
+        }
+      },
+      "matrix": [
+        {
+          "dimension": "admission",
+          "sources": [
+            {
+              "path": "doc/architecture/portal-api/configuration.rst",
+              "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+              "sha256": "2cee1632eb871dc8830c0bb6f78800cd2a95c76564cdaddce1b99099a4105e15",
+              "bytes": 2478,
+              "lines": [
+                31,
+                39
+              ]
+            },
+            {
+              "path": "doc/architecture/portal-api/host-selection.rst",
+              "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+              "sha256": "4f5cc1787c01efb0a68e3cab80e87c7a59a75a5bd9b4d3de7a9c872c30ac89e9",
+              "bytes": 3049,
+              "lines": [
+                24,
+                51
+              ]
+            }
+          ],
+          "evidence": [
+            "consolidation",
+            "evolution"
+          ],
+          "observation": "E01–E07 y NET08-12/13 separan HTTP, JSON, código, contenido y preferencia.",
+          "gap": "No se verifica autenticidad del propietario o del catálogo."
+        },
+        {
+          "dimension": "renewal",
+          "sources": [
+            {
+              "path": "doc/analysis/portal-session.rst",
+              "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+              "sha256": "b62a81661776140c0cb9b9b4af700dca1937d8b429022082e57fb6c900665f86",
+              "bytes": 3054,
+              "lines": [
+                36,
+                50
+              ]
+            }
+          ],
+          "evidence": [
+            "evolution"
+          ],
+          "observation": "E10–E18/E30–E31 separan renovaciones y callbacks retirados o repetidos.",
+          "gap": "No se acredita vigencia ni consistencia nativas."
+        },
+        {
+          "dimension": "ota",
+          "sources": [
+            {
+              "path": "doc/architecture/portal-api/ota-session.rst",
+              "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+              "sha256": "a7cf326252236a6bb56a28887fc5ed2bfa8bde05e3d38cb75c2dd964cd6b14f3",
+              "bytes": 3719,
+              "lines": [
+                31,
+                48
+              ]
+            }
+          ],
+          "evidence": [
+            "evolution",
+            "model"
+          ],
+          "observation": "E19–E31/M10–M16 separan revisión, versión, persistencia, caché y efecto.",
+          "gap": "No se acredita atomicidad, rollback real ni transferencia de autoridad a D04."
+        },
+        {
+          "dimension": "destination",
+          "sources": [
+            {
+              "path": "doc/architecture/portal-api/external-destinations.rst",
+              "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+              "sha256": "96295612ea5b4f538a4604861463a1ed18277ea5543a6e92d47cfbf615573d41",
+              "bytes": 2784,
+              "lines": [
+                23,
+                58
+              ]
+            }
+          ],
+          "evidence": [
+            "evolution",
+            "dynamic",
+            "destinations"
+          ],
+          "observation": "E08–E09/E29/E32–E38 separan Portal, CDN, OTA, ráfagas de sondeo y Bridge.",
+          "gap": "No se afirma identidad DNS/TLS ni entrega de red."
+        },
+        {
+          "dimension": "effect",
+          "sources": [
+            {
+              "path": "doc/analysis/portal-session.rst",
+              "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+              "sha256": "b62a81661776140c0cb9b9b4af700dca1937d8b429022082e57fb6c900665f86",
+              "bytes": 3054,
+              "lines": [
+                36,
+                50
+              ]
+            }
+          ],
+          "evidence": [
+            "semantics",
+            "references"
+          ],
+          "observation": "SEM-01–05 separan aceptación local, repetición, efecto y finalización.",
+          "gap": "Los cinco límites siguen abiertos; no se confirma scheduler ni socket."
+        }
+      ]
+    }
+  }
+}

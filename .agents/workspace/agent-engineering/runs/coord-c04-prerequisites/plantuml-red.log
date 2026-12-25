@@ -1,0 +1,20 @@
+Dec 25, 2026 11:01:08 AM java.util.prefs.FileSystemPreferences$1 run
+WARNING: Couldn't create user preferences directory. User preferences are unusable.
+Dec 25, 2026 11:01:08 AM java.util.prefs.FileSystemPreferences$1 run
+WARNING: java.io.IOException: No such file or directory
+protocolVersion=1
+status=ERROR
+lineNumber=21
+label=Syntax Error? (Assumed diagram type: component)
+Error line 21 in file: doc/architecture/diagrams/as-is-trust-boundaries.puml
+protocolVersion=1
+status=ERROR
+lineNumber=13
+label=Syntax Error? (Assumed diagram type: sequence)
+Error line 13 in file: doc/architecture/diagrams/as-is-process-boundaries.puml
+protocolVersion=1
+status=ERROR
+lineNumber=20
+label=Syntax Error? (Assumed diagram type: activity)
+Error line 20 in file: doc/architecture/diagrams/as-is-vod-selection.puml
+Some diagram description contains errors

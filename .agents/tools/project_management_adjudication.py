@@ -7,6 +7,7 @@ import project_management_reconciliation as audit
 import project_management_lifecycle as lifecycle
 import project_management_documentary_gates as documentary
 import project_management_completion_receipts as completion_receipts
+import project_management_coordination_dossiers as coordination_dossiers
 
 CONTROL = "doc/project-management/planning/quality/coordination-adjudication.json"
 BOARD_SOURCE = "doc/project-management/planning/backlog/execution-register.json"
@@ -88,21 +89,29 @@ def apply(root, sheets, summary, original):
     for key, spec in reviews.items():
         task = tasks[key]
         r = board[key]
-        if task["observed_status"] != "awaiting_review":
-            raise ValueError(f"Adjudication does not match historical state: {key}")
-        refs = {item["path"]: item for item in task["state_evidence"]["evidence"]}
         proof = spec["proof"]
-        expected = refs[proof["path"]]["sha256"]
-        payload = (root / proof["path"]).read_bytes()
-        if audit.digest(payload) != expected:
-            raise ValueError(f"Task proof changed: {key}")
-        if proof["format"] == "json":
-            data = audit.read(root, proof["path"])
-            matches = bool(proof["checks"]) and all(
-                measured_value(data, field) == wanted for field, wanted in proof["checks"].items()
-            )
+        supplemental = (key in coordination_dossiers.PARTIAL_TASKS
+                        and task["observed_status"] == "partial_execution"
+                        and spec.get("review_receipt", {}).get("kind") == coordination_dossiers.KIND)
+        if supplemental:
+            # Estas tareas estaban parcialmente ejecutadas, sin recepción histórica.
+            # El alcance y los inputs se comprueban abajo mediante el recibo fijado.
+            matches = proof["path"] == spec["review_receipt"]["path"]
         else:
-            matches = bool(proof["anchor"]) and proof["anchor"].casefold() in payload.decode().casefold()
+            if task["observed_status"] != "awaiting_review":
+                raise ValueError(f"Adjudication does not match historical state: {key}")
+            refs = {item["path"]: item for item in task["state_evidence"]["evidence"]}
+            expected = refs[proof["path"]]["sha256"]
+            payload = (root / proof["path"]).read_bytes()
+            if audit.digest(payload) != expected:
+                raise ValueError(f"Task proof changed: {key}")
+            if proof["format"] == "json":
+                data = audit.read(root, proof["path"])
+                matches = bool(proof["checks"]) and all(
+                    measured_value(data, field) == wanted for field, wanted in proof["checks"].items()
+                )
+            else:
+                matches = bool(proof["anchor"]) and proof["anchor"].casefold() in payload.decode().casefold()
         if not matches:
             raise ValueError(f"Task evidence does not support its decision: {key}")
         if task["dependencies"] and spec["disposition"] != "dependency_pending":
