@@ -167,6 +167,11 @@ sub RegisterAccount()
     m.regTask.control = "RUN"
 end sub
 sub OnRenewSnToken(event as Object)
+    if m.renewing <> true or m.regTask = invalid then return
+    source = event.GetRoSGNode()
+    if source = invalid then return
+    if not m.regTask.IsSameNode(source) then return
+    m.regTask = invalid
     data = Api_ParseOp(event.GetData())
     if data = invalid or not IsValidStr(data.snToken)
         RenewFailed("snToken sin token")
@@ -191,6 +196,12 @@ sub OnRenewSnToken(event as Object)
     m.actTask.control = "RUN"
 end sub
 sub OnRenewActive(event as Object)
+    if m.regTask <> invalid then return
+    if m.renewing <> true or m.actTask = invalid then return
+    source = event.GetRoSGNode()
+    if source = invalid then return
+    if not m.actTask.IsSameNode(source) then return
+    m.actTask = invalid
     data = Api_ParseOp(event.GetData())
     if data = invalid or not IsValidStr(data.userId)
         RenewFailed("active sin userId")
