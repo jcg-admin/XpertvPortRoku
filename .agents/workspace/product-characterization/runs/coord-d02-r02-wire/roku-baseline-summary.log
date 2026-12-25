@@ -1,0 +1,46 @@
+0.45.0
+0.73.9
+audio.log exit=0
+19
+FAILURES= 0
+audio_language_priority.log exit=0
+10
+FAILURES= 0
+audio_ownership.log exit=0
+39
+FAILURES= 0
+bridge_transport.log exit=0
+35
+FAILURES= 0
+channel.log exit=0
+0
+codec_capabilities.log exit=0
+23
+FAILURES= 0
+manifest.log exit=0
+12
+FAILURES= 0
+manifest_window.log exit=0
+48
+FAILURES= 0
+playback_transitions.log exit=0
+31
+FAILURES= 0
+session_ownership.log exit=0
+46
+[XuperBridge] Error:  timeout
+FAILURES= 0
+track_selection.log exit=0
+35
+FAILURES= 0
+audio 19/19
+manifest 12/12
+manifest_window 48/48
+playback_transitions 31/31
+bridge_transport 35/35
+session_ownership 46/46
+session_delivery 54/54
+audio_ownership 39/39
+track_selection 35/35
+codec_capabilities 23/23
+audio_language_priority 10/10

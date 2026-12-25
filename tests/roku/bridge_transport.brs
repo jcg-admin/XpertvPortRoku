@@ -136,15 +136,35 @@ end sub
 ' la generación local de la petición en cada resultado.
 sub emit_session_results()
     replies = []
+    wire = invalid
+    if _brs_.testData.wire_present then wire = ParseJson(_brs_.testData.wire_text)
+    if _brs_.testData.wire_present
+        if type(wire) <> "roAssociativeArray"
+            print "NOT_RUN Invalid Desktop wire fixtures"
+            return
+        end if
+    end if
     for each sid in ["current", "previous"]
         url = "http://service.invalid/" + sid + "/index.m3u8"
         body = FormatJson({ok: true, sid: sid, playUrl: url, encoder: "AVC"})
-        prepare_request("session", 200, body)
+        code = 200
+        if wire <> invalid
+            frame = wire[sid]
+            code = frame.code
+            body = frame.body
+        end if
+        prepare_request("session", code, body)
         m.top.payload = {urls: ["http://media.invalid/" + sid + ".ts"]}
         RunBridgeTask()
         replies.Push(m.top.result)
     end for
-    prepare_request("session", 503, "")
+    code = 503
+    body = ""
+    if wire <> invalid
+        code = wire.rejected.code
+        body = wire.rejected.body
+    end if
+    prepare_request("session", code, body)
     RunBridgeTask()
     check_value("Rejected session error", "http_503", m.top.result.error)
     check_value("Rejected session epoch", 17, m.top.result.generation)
@@ -155,6 +175,13 @@ end sub
 
 sub Main()
     m.failures = 0
+    _brs_.testData.wire_present = false
+    for each name in ListDir("pkg:/")
+        if name = "bridge_wire_fixture.json"
+            _brs_.testData.wire_present = true
+            _brs_.testData.wire_text = ReadAsciiFile("pkg:/bridge_wire_fixture.json")
+        end if
+    end for
     prepare_request("session", 200, "")
     m.top.bridgeHost = "  "
     RunBridgeTask()

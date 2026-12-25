@@ -1,0 +1,37 @@
+PASS {"actual":"sin_host","expected":"sin_host","label":"No host before transport"}
+PASS {"actual":17,"expected":17,"label":"Missing host generation"}
+PASS {"actual":true,"expected":true,"label":"Transfer bound to port"}
+PASS {"actual":"http://service.invalid/session","expected":"http://service.invalid/session","label":"Session endpoint"}
+PASS {"actual":13,"expected":13,"label":"Seek in POST"}
+PASS {"actual":18000,"expected":18000,"label":"Session deadline"}
+PASS {"actual":true,"expected":true,"label":"Session success"}
+PASS {"actual":17,"expected":17,"label":"Reply generation"}
+PASS {"actual":"returned","expected":"returned","label":"Reply SID"}
+PASS {"actual":"http://media.invalid/current.m3u8","expected":"http://media.invalid/current.m3u8","label":"Reply URL"}
+PASS {"actual":0,"expected":0,"label":"Success never cancels"}
+PASS {"actual":true,"expected":true,"label":"URL alone accepted"}
+PASS {"actual":"","expected":"","label":"Missing SID becomes empty"}
+PASS {"actual":"transcode_fallo","expected":"transcode_fallo","label":"URL required"}
+PASS {"actual":"https://other.invalid/stop","expected":"https://other.invalid/stop","label":"Stop endpoint"}
+PASS {"actual":"active","expected":"active","label":"Stop SID header"}
+PASS {"actual":"{}","expected":"{}","label":"Stop POST body"}
+PASS {"actual":1200,"expected":1200,"label":"Stop deadline"}
+PASS {"actual":true,"expected":true,"label":"Stop confirms success"}
+PASS {"actual":false,"expected":false,"label":"Empty SID omits header"}
+PASS {"actual":"respuesta_invalida","expected":"respuesta_invalida","label":"Stop refusal"}
+PASS {"actual":"http_503","expected":"http_503","label":"HTTP rejection"}
+PASS {"actual":"evento_inesperado","expected":"evento_inesperado","label":"Unexpected event"}
+PASS {"actual":"async_fallo","expected":"async_fallo","label":"Post refused"}
+PASS {"actual":0,"expected":0,"label":"No wait after refusal"}
+PASS {"actual":0,"expected":0,"label":"No cancel after refusal"}
+PASS {"actual":"timeout","expected":"timeout","label":"session timeout"}
+PASS {"actual":17,"expected":17,"label":"session timeout epoch"}
+PASS {"actual":1,"expected":1,"label":"session cancel count"}
+PASS {"actual":"timeout","expected":"timeout","label":"stop timeout"}
+PASS {"actual":17,"expected":17,"label":"stop timeout epoch"}
+PASS {"actual":1,"expected":1,"label":"stop cancel count"}
+PASS {"actual":"http_503","expected":"http_503","label":"Rejected session error"}
+PASS {"actual":17,"expected":17,"label":"Rejected session epoch"}
+PASS {"actual":false,"expected":false,"label":"Rejected session status"}
+SESSION_RESULTS [{"encoder":"AVC","generation":17,"ok":true,"playUrl":"http://service.invalid/current/index.m3u8","sid":"current"},{"encoder":"AVC","generation":17,"ok":true,"playUrl":"http://service.invalid/previous/index.m3u8","sid":"previous"},{"error":"http_503","generation":17,"ok":false}]
+FAILURES= 0

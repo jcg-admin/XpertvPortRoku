@@ -1,0 +1,3 @@
+# Los artefactos de transporte conservan CRLF y los logs sus bytes.
+frames/*.http -text -diff
+player.log -text -diff

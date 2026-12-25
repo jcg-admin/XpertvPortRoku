@@ -17,8 +17,47 @@ namespace XpertvPortRoku.Tests
             }
         }
 
+        private static void EmitBridgeWireFixtures(string destination)
+        {
+            Directory.CreateDirectory(destination);
+            foreach (string sid in new[] { "current", "previous" })
+            {
+                using (var stream = new MemoryStream())
+                {
+                    string json = "{\"ok\":true,\"sid\":\"" + sid + "\",\"playUrl\":\"http://service.invalid/" +
+                        sid + "/index.m3u8\",\"encoder\":\"AVC\"}";
+                    Func<bool> permitted = () => (bool)Invoke(typeof(BridgeForm), "CanSendSessionResponse",
+                        true, 8L, 8L, sid, sid, 10L);
+                    Equal(true, Invoke(typeof(BridgeForm), "SendJson", stream, 200, json, permitted));
+                    File.WriteAllBytes(Path.Combine(destination, sid + ".http"), stream.ToArray());
+                }
+            }
+            using (var stream = new MemoryStream())
+            {
+                Equal(true, Invoke(typeof(BridgeForm), "SendJson", stream, 503,
+                    "{\"ok\":false}", (Func<bool>)(() => true)));
+                File.WriteAllBytes(Path.Combine(destination, "rejected.http"), stream.ToArray());
+            }
+            using (var stream = new MemoryStream())
+            {
+                Func<bool> canceled = () => (bool)Invoke(typeof(BridgeForm), "CanSendSessionResponse",
+                    false, 8L, 8L, "current", "current", 10L);
+                Equal(false, Invoke(typeof(BridgeForm), "SendJson", stream, 200, "{}", canceled));
+                File.WriteAllBytes(Path.Combine(destination, "canceled.http"), stream.ToArray());
+            }
+            using (var stream = new RevokingStream())
+            {
+                Equal(false, Invoke(typeof(BridgeForm), "SendJson", stream, 200,
+                    "{\"ok\":true}", (Func<bool>)(() => stream.Current)));
+                File.WriteAllBytes(Path.Combine(destination, "truncated.http"), stream.ToArray());
+            }
+        }
+
         private static void RunSessionResponseCases()
         {
+            string wire = Environment.GetEnvironmentVariable("XPR_BRIDGE_WIRE_OUT");
+            if (!string.IsNullOrEmpty(wire))
+                Run("Bridge emits correlated wire fixtures", () => EmitBridgeWireFixtures(wire));
             Run("Bridge response current owner and SID", () =>
                 Equal(true, Invoke(typeof(BridgeForm), "CanSendSessionResponse",
                     true, 8L, 8L, "current", "current", 15499L)));
