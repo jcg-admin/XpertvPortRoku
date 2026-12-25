@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator
 import execution_register
 import planning_control
 import project_management_reconciliation
+import project_management_reproduced
 
 ROOT = Path(__file__).resolve().parents[2]
 MANAGEMENT = "doc/project-management/"
@@ -606,6 +607,7 @@ def build(root):
     summary["management_document_count"] = sum(
         row[0].startswith(MANAGEMENT) for row in sheets["Document Inventory"]["rows"]
     )
+    project_management_reproduced.apply_reproduced_evidence(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
 
 

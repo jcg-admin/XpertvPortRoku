@@ -1,0 +1,59 @@
+{
+  "genealogy": "reproduced_not_recovered",
+  "operational_promotion": false,
+  "originals_missing": [
+    "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7",
+    "13aae673e58e478e7b4d98e19ac7b72e5c5384dc"
+  ],
+  "continuity_report": "doc/project-management/planning/continuity-loss-d05.rst",
+  "verified": [
+    {
+      "obligation": "XPR-COORD-OBL-D05",
+      "revision": "1ada50b323968da58c4e38e86ed6f1721ca8c622",
+      "disposition": "verified_portable_native_pending",
+      "bound": "RED 70/71; GREEN 75/75. net48 compilado dos veces; ejecución Windows/NTFS NOT_RUN.",
+      "evidence": [
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d05-reproduction/execution.json",
+          "sha256": "5741d93aae3894b1e9fc9ef8657e9581c00b7adb6bb5b4237c8d9cb943765370"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d05-reproduction/red/results.log",
+          "sha256": "1527a2b343353eb5f53f5f76354af9c5ade630bcf4dda2855a02850341f0c4b8"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d05-reproduction/green/results.log",
+          "sha256": "cdcb4edb9292f6364ec98c77dcb2489f369215405e6d8593543f49acfba8025a"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d05-reproduction/net48/identity.sha256",
+          "sha256": "237fc57c62bb5bdad808aa25853bbc4837c6abc4a20450a532cfc68faac875a4"
+        }
+      ]
+    },
+    {
+      "obligation": "XPR-COORD-OBL-D02-R02",
+      "revision": "93330ccd6478569cca5bd3142f7b23ae87c50b46",
+      "disposition": "cross_runtime_replay_verified_native_pending",
+      "bound": "35/35 en BridgeTask y 54/54 en VideoPlayer con bytes Desktop; regresión Roku 352/352. Sin socket real, dispositivo nativo ni recuperación de avances anteriores.",
+      "evidence": [
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d02-r02-wire/replay.json",
+          "sha256": "2d7f022482d3e4de15d5bac119cf1fd76df44175238007d6597a5f048f709f44"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d02-r02-wire/roku-regression.log",
+          "sha256": "f375598e397f5b3a379379ad403faaab2b355380bc7b6b810959e1b3af4f0b63"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d02-r02-wire/results.log",
+          "sha256": "6b731e6deb5640a2290e65bd8cd5e2e23fc7421351f8fe53c958a2b823919cf1"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d02-r02-wire/net48-wire.sha256",
+          "sha256": "7a5e245a2a7b8d0b7c17f9e4f5bac096bf41e2d5a2b3f8aa9a216dd94906137a"
+        }
+      ]
+    }
+  ]
+}
