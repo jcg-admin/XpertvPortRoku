@@ -1,0 +1,974 @@
+diff --git a/components/17c82.brs b/components/17c82.brs
+index 20fba17..0f996f7 100644
+--- a/components/17c82.brs
++++ b/components/17c82.brs
+@@ -182,13 +182 @@ function CountStarPress() as Boolean
+-    now = CreateObject("roDateTime").AsSeconds()
+-    if m.lastStar = invalid or (now - m.lastStar) > 3
+-        m.starCount = 1
+-    else
+-        m.starCount = m.starCount + 1
+-    end if
+-    m.lastStar = now
+-    if m.starCount < 5 then return false
+-    m.starCount = 0
+-    sc = m.top.getScene()
+-    if sc = invalid then return false
+-    sc.showDebug = true
+-    return true
++    return false
+@@ -2530,2 +2518,2 @@ function VodFilterLabel() as String
+-    if m.vodFilter = "hide_hevc" then return "Ocultar HEVC"
+-    if m.vodFilter = "only_h264" then return "Solo H.264"
++    if m.vodFilter = "hide_hevc" then return "Priorizar otras variantes"
++    if m.vodFilter = "only_h264" then return "Priorizar H.264"
+@@ -2561,0 +2550 @@ sub ApplyVodFilter(keepSelection as Boolean)
++    deferred = []
+@@ -2564,7 +2553,2 @@ sub ApplyVodFilter(keepSelection as Boolean)
+-        keep = true
+-        if m.vodFilter = "hide_hevc"
+-            if c = "H.265/HEVC" then keep = false
+-        else if m.vodFilter = "only_h264"
+-            if c <> "H.264/AVC" then keep = false
+-        end if
+-        if keep then filtered.Push(it)
++        lowerPriority = (m.vodFilter = "hide_hevc" and c = "H.265/HEVC") or (m.vodFilter = "only_h264" and c <> "H.264/AVC")
++        if lowerPriority then deferred.Push(it) else filtered.Push(it)
+@@ -2571,0 +2556 @@ sub ApplyVodFilter(keepSelection as Boolean)
++    filtered.Append(deferred)
+@@ -2903,0 +2889 @@ sub OpenVodDetail(item as Object)
++    ClearPlaybackWarning()
+@@ -2983,0 +2970 @@ sub CloseVodDetail()
++    ClearPlaybackWarning()
+@@ -3271,0 +3259 @@ sub OpenVodEpisodeDetail(ep as Object)
++    ClearPlaybackWarning()
+@@ -3282,0 +3271 @@ sub ReturnToVodSeriesDetail()
++    ClearPlaybackWarning()
+@@ -3297,0 +3287 @@ sub PlayVodDetail()
++    if m.vodDetailWarning <> invalid then return
+@@ -3306,0 +3297 @@ sub PlayVodDetail()
++        dlg.ObserveField("wasClosed", "OnVodDetailWarningClosed")
+@@ -3313,2 +3304,17 @@ sub OnVodDetailWarning(event as Object)
+-    if event.GetData() = 0 then StartVodDetailPlayback()
+-    if m.vodDetailWarning <> invalid then m.vodDetailWarning.UnobserveField("buttonSelected")
++    dlg = event.GetRoSGNode()
++    if dlg = invalid or m.vodDetailWarning = invalid then return
++    if not dlg.IsSameNode(m.vodDetailWarning) then return
++    accepted = (event.GetData() = 0)
++    ClearPlaybackWarning()
++    if accepted then StartVodDetailPlayback() else m.top.SetFocus(true)
++end sub
++sub OnVodDetailWarningClosed(event as Object)
++    dlg = event.GetRoSGNode()
++    if dlg = invalid or m.vodDetailWarning = invalid then return
++    if not dlg.IsSameNode(m.vodDetailWarning) then return
++    ClearPlaybackWarning()
++    m.top.SetFocus(true)
++end sub
++sub ClearPlaybackWarning()
++    detail = m.vodDetailWarning
++    episode = m.codecWarningDlg
+@@ -3315,0 +3322,16 @@ sub OnVodDetailWarning(event as Object)
++    m.codecWarningDlg = invalid
++    m.codecPendingIdx = -1
++    m.codecPendingKey = ""
++    m.codecWarningAcceptedKey = ""
++    m.vodErrorActive = false
++    m.vodErrorFormat = false
++    m.vodErrorCode = ""
++    m.vodErrorChoice = 0
++    if m.gridState = "nohevc" then m.gridState = "ready"
++    for each dlg in [detail, episode]
++        if dlg <> invalid
++            dlg.UnobserveField("buttonSelected")
++            dlg.UnobserveField("wasClosed")
++            dlg.close = true
++        end if
++    end for
+@@ -3509,0 +3532 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String)
++    ClearPlaybackWarning()
+@@ -3562 +3585 @@ sub OnCodecWarningButton(event as Object)
+-    if not dlg.isSameNode(m.codecWarningDlg) then return
++    if not dlg.IsSameNode(m.codecWarningDlg) then return
+@@ -3563,0 +3587 @@ sub OnCodecWarningButton(event as Object)
++    key = m.codecPendingKey
+@@ -3565,11 +3589,7 @@ sub OnCodecWarningButton(event as Object)
+-    dlg.UnobserveField("buttonSelected")
+-    dlg.UnobserveField("wasClosed")
+-    dlg.close = true
+-    m.codecWarningDlg = invalid
+-    m.codecPendingIdx = -1
+-    if accepted
+-        m.codecWarningAcceptedKey = m.codecPendingKey
+-        DoOpenItem(idx)
+-    else
+-        m.top.SetFocus(true)
+-    end if
++    ClearPlaybackWarning()
++    m.top.SetFocus(true)
++    if not accepted or idx < 0 or idx >= m.items.Count() then return
++    if key = "" or VodCodecKey(m.items[idx]) <> key then return
++    m.codecWarningAcceptedKey = key
++    OpenItem(idx)
++    m.codecWarningAcceptedKey = ""
+@@ -3580,5 +3600,2 @@ sub OnCodecWarningClosed(event as Object)
+-    if not dlg.isSameNode(m.codecWarningDlg) then return
+-    dlg.UnobserveField("buttonSelected")
+-    dlg.UnobserveField("wasClosed")
+-    m.codecWarningDlg = invalid
+-    m.codecPendingIdx = -1
++    if not dlg.IsSameNode(m.codecWarningDlg) then return
++    ClearPlaybackWarning()
+@@ -3588,0 +3606 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
++    ClearPlaybackWarning()
+@@ -3798,5 +3815,0 @@ sub ShowVodPlaybackError(formatError as Boolean)
+-    if formatError and m.lastVodPlaybackItem <> invalid and m.top.hardwareInfo <> invalid and m.top.hardwareInfo.hevc = false
+-        if VodCodecForItem(m.lastVodPlaybackItem) = ""
+-            SaveVodCodec(VodCodecKey(m.lastVodPlaybackItem), ItemCode(m.lastVodPlaybackItem), "H.265/HEVC")
+-        end if
+-    end if
+@@ -3804,0 +3818 @@ sub ShowVodPlaybackError(formatError as Boolean)
++    print "XPR_NATIVE_NOTICE " + FormatJson({code:m.vodErrorCode})
+diff --git a/components/29bd4.brs b/components/29bd4.brs
+index ce210d8..27764c3 100644
+--- a/components/29bd4.brs
++++ b/components/29bd4.brs
+@@ -4 +3,0 @@ sub init()
+-    m.debugScreen = m.top.FindNode("debugScreen")
+@@ -6,2 +4,0 @@ sub init()
+-    m.debugScreen.ObserveField("action", "OnDebugAction")
+-    m.top.ObserveField("showDebug", "OnShowDebug")
+@@ -16,3 +12,0 @@ sub init()
+-    m.otaChecking  = false
+-    m.lastOtaAt    = 0
+-    m.otaTask      = invalid
+@@ -34 +27,0 @@ sub init()
+-    CheckOtaKit(false)
+@@ -122,24 +114,0 @@ end sub
+-sub OnShowDebug(event as Object)
+-    if event.GetData() <> true then return
+-    m.top.showDebug = false
+-    m.homeScreen.halt = true          ' que no siga sonando nada de fondo
+-    m.debugScreen.visible = true
+-    m.debugScreen.SetFocus(true)
+-end sub
+-sub OnDebugAction(event as Object)
+-    action = SafeStr(event.GetData())
+-    if action = "renew"
+-        CloseDebug()
+-        m.top.sessionStale = true      ' re-registra y recarga el Home
+-    else if action = "wipe"
+-        v4a24()
+-        CloseDebug()
+-        ShowSetup()
+-    else if action = "close"
+-        CloseDebug()
+-        ShowHome()
+-    end if
+-end sub
+-sub CloseDebug()
+-    m.debugScreen.visible = false
+-end sub
+@@ -149 +117,0 @@ sub OnSessionStale(event as Object)
+-    CheckOtaKit(true)
+@@ -243 +210,0 @@ sub RenewFailed(why as String)
+-    CheckOtaKit(true)
+@@ -266,42 +232,0 @@ end sub
+-sub CheckOtaKit(forceRenew as Boolean)
+-    nowSec = CreateObject("roDateTime").AsSeconds()
+-    if m.otaChecking = true then return
+-    if m.lastOtaAt <> invalid and m.lastOtaAt > 0 and (nowSec - m.lastOtaAt) < 60 then return
+-    m.lastOtaAt = nowSec
+-    m.otaChecking = true
+-    t = CreateObject("roSGNode", "OtaKitTask")
+-    t.forceRenew = forceRenew
+-    t.ObserveField("done", "OnOtaDone")
+-    m.otaTask = t
+-    t.control = "RUN"
+-end sub
+-sub OnOtaDone(event as Object)
+-    m.otaChecking = false
+-    t = m.otaTask
+-    if t = invalid then return
+-    st = SafeStr(t.status)
+-    updated = (t.kitUpdated = true)
+-    needsRenew = (t.needsRenew = true)
+-    rBuild = AsInt(t.remoteBuild)
+-    lBuild = AsInt(CreateObject("roAppInfo").GetValue("build_version"))
+-    print "[XuperOTA] status="; st; " updated="; updated; " needsRenew="; needsRenew; " kitVer="; t.kitVer; " remoteBuild="; rBuild
+-    v4a21_resetCache()
+-    msg = "estado OTA desconocido"
+-    if updated
+-        Api_ClearPreferredPortalHost()
+-        msg = "actualizado v" + AsInt(t.kitVer).ToStr()
+-    else if st = "ok_al_dia"
+-        msg = "al dia"
+-    else if st = "kit_invalido"
+-        msg = "kit rechazado"
+-    else if st = "error_red"
+-        msg = "sin red"
+-    end if
+-    if rBuild > lBuild
+-        msg = msg + " · ZIP v" + rBuild.ToStr() + " disponible en GitHub"
+-    end if
+-    m.top.otaInfo = msg
+-    if updated and (needsRenew or not v4a26()) and not m.renewing
+-        RegisterAccount()
+-    end if
+-end sub
+diff --git a/components/41e70.brs b/components/41e70.brs
+index caa055d..edf2679 100644
+--- a/components/41e70.brs
++++ b/components/41e70.brs
+@@ -8,2 +8,2 @@ sub init()
+-    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4")]
+-    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4")]
++    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3")]
++    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3")]
+@@ -18,2 +17,0 @@ sub init()
+-    m.bridgeDlg = invalid
+-    m.bridgePingTask = invalid
+@@ -40,3 +38 @@ sub OnSettingsShown(event as Object)
+-        m.codec.text = "Esta TV reproduce H.264 directo. Para HEVC (H.265) usa el Puente PC."
+-        m.codec2.color = "0x56CCF2FF"
+-        m.codec2.text = "Abre XuperTV-Puente-PC.exe en tu PC para ver películas y series HEVC en esta TV."
++        m.codec.text = "Esta TV reproduce H.264 directo. El contenido HEVC necesita una variante compatible."
+@@ -53,2 +49 @@ sub OnSettingsShown(event as Object)
+-    if not m.labels[3].visible and m.idx = 3 then m.idx = 4
+-    RefreshBridgeLabel()
++    if not m.labels[3].visible and m.idx = 3 then m.idx = 2
+@@ -58,8 +52,0 @@ end sub
+-sub RefreshBridgeLabel()
+-    bh = PcBridge_LoadHost()
+-    if bh = ""
+-        m.labels[4].text = "   Puente PC (para HEVC): Desactivado   (OK para configurar)"
+-    else
+-        m.labels[4].text = "   Puente PC (para HEVC): " + bh + "   (OK probar / cambiar IP)"
+-    end if
+-end sub
+@@ -72 +59 @@ sub HighlightSettings()
+-    for i = 0 to 4
++    for i = 0 to 3
+@@ -91 +78 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
+-        while nxt <= 4 and not m.labels[nxt].visible
++        while nxt <= 3 and not m.labels[nxt].visible
+@@ -94 +81 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
+-        if nxt <= 4 then m.idx = nxt : HighlightSettings()
++        if nxt <= 3 then m.idx = nxt : HighlightSettings()
+@@ -123,2 +109,0 @@ sub ActivateSetting()
+-    else if m.idx = 4
+-        OpenBridgeDialog()
+@@ -129,66 +113,0 @@ end sub
+-sub OpenBridgeDialog()
+-    dlg = CreateObject("roSGNode", "StandardKeyboardDialog")
+-    dlg.title = "Puente PC para HEVC"
+-    cur = PcBridge_LoadHost()
+-    dlg.message = ["Escribe IP:puerto de tu PC con XuperTV-Puente-PC.exe abierto (ej: " + PcBridge_DefaultHost() + ")."]
+-    dlg.text = cur
+-    dlg.buttons = ["Probar y Guardar", "Desactivar", "Cancelar"]
+-    m.bridgeDlg = dlg
+-    dlg.ObserveField("buttonSelected", "OnBridgeDlgButton")
+-    dlg.ObserveField("wasClosed", "OnBridgeDlgClosed")
+-    m.top.GetScene().dialog = dlg
+-end sub
+-sub OnBridgeDlgButton(event as Object)
+-    dlg = event.GetRoSGNode()
+-    if dlg = invalid or m.bridgeDlg = invalid or not dlg.isSameNode(m.bridgeDlg) then return
+-    idx = event.GetData()
+-    textVal = SafeStr(dlg.text).Trim()
+-    CloseBridgeDlg(dlg)
+-    if idx = 0
+-        if textVal = "" then return
+-        PcBridge_SaveHost(textVal)
+-        RefreshBridgeLabel()
+-        TestBridgeConnection()
+-    else if idx = 1
+-        PcBridge_SaveHost("off")
+-        RefreshBridgeLabel()
+-        m.status.color = "0x94A3B8FF"
+-        m.status.text = "Puente PC desactivado."
+-    end if
+-end sub
+-sub OnBridgeDlgClosed(event as Object)
+-    dlg = event.GetRoSGNode()
+-    if dlg = invalid or m.bridgeDlg = invalid or not dlg.isSameNode(m.bridgeDlg) then return
+-    CloseBridgeDlg(dlg)
+-end sub
+-sub CloseBridgeDlg(dlg as Object)
+-    dlg.UnobserveField("buttonSelected")
+-    dlg.UnobserveField("wasClosed")
+-    dlg.close = true
+-    m.bridgeDlg = invalid
+-    m.top.SetFocus(true)
+-end sub
+-sub TestBridgeConnection()
+-    host = PcBridge_LoadHost()
+-    if host = "" then return
+-    m.status.color = "0x56CCF2FF"
+-    m.status.text = "Probando conexión con Puente PC (" + host + ")..."
+-    if m.bridgePingTask <> invalid then m.bridgePingTask.control = "STOP"
+-    t = CreateObject("roSGNode", "BridgeTask")
+-    t.action = "ping"
+-    t.bridgeHost = host
+-    t.ObserveField("result", "OnBridgePingResult")
+-    m.bridgePingTask = t
+-    t.control = "RUN"
+-end sub
+-sub OnBridgePingResult(event as Object)
+-    res = event.GetData()
+-    if res <> invalid and res.ok = true
+-        enc = SafeStr(res.encoder)
+-        m.status.color = "0x34D399FF"
+-        m.status.text = "✓ Puente PC conectado en " + PcBridge_LoadHost() + " (codificador: " + enc + "). Listo para películas HEVC."
+-    else
+-        m.status.color = "0xFF5A6EFF"
+-        m.status.text = "No responde el Puente PC en " + PcBridge_LoadHost() + ". Abre XuperTV-Puente-PC.exe en tu PC (y permite puerto 8787 en Firewall)."
+-    end if
+-end sub
+diff --git a/components/5ac93.brs b/components/5ac93.brs
+index c412afb..76a84dd 100644
+--- a/components/5ac93.brs
++++ b/components/5ac93.brs
+@@ -3,0 +4,2 @@ sub init()
++    m.nativeFixtureLast = -1
++    RunNativeCapabilityProbes()
+@@ -259 +261 @@ sub ApplyVodCoverUrls(urls as Dynamic)
+-        print "[XuperCover] start uri="; SafeStr(urls[0]); " count="; urls.Count()
++        print "[XuperCover] candidate count="; urls.Count()
+@@ -264 +266 @@ sub ApplyVodCoverUrls(urls as Dynamic)
+-        print "[XuperCover] empty urls fallback="; SafeStr(m.top.channelLogo)
++        print "[XuperCover] using fallback"
+@@ -707,0 +710 @@ sub TryStartVod()
++    hlsTemplate = Right(LCase(SafeStr(k.vodUrl)).Split("?")[0], 5) = ".m3u8"
+@@ -711 +714 @@ sub TryStartVod()
+-        if skipIncompatibleHevc and (Instr(1, codec, "HEVC") > 0 or Instr(1, codec, "H.265") > 0)
++        if not hlsTemplate and skipIncompatibleHevc and (Instr(1, codec, "HEVC") > 0 or Instr(1, codec, "H.265") > 0)
+@@ -786 +788,0 @@ sub TryStartVod()
+-        print "[XuperBridge] Sin pista H.264 nativa; usando Puente PC"
+@@ -811,59 +812,0 @@ sub TryStartVodViaBridge(variant as Object)
+-    RetireVodSelection()
+-    host = PcBridge_LoadHost()
+-    if host = "" or variant = invalid
+-        SetVodPlaybackState("PLAYBACK_FAILED")
+-        m.top.state = "nocodec"
+-        return
+-    end if
+-    m.bridgeUsed = true
+-    m.bridgeSid = ""
+-    m.bridgeSessionHost = host
+-    m.playingVod = false
+-    m.playingBridge = false
+-    m.spinner.visible = true
+-    SetVodPlaybackState("PLAYBACK_LOADING")
+-    FlashAV("Conectando con Puente PC (" + host + ")...")
+-    seekStart = 0
+-    if m.pendingVodSeek <> invalid and m.pendingVodSeek > 0
+-        seekStart = m.pendingVodSeek
+-        m.pendingVodSeek = 0
+-    end if
+-    t = CreateObject("roSGNode", "BridgeTask")
+-    t.generation = m.vodGen
+-    t.action = "session"
+-    t.bridgeHost = host
+-    t.payload = {
+-        urls: variant.urls,
+-        headerList: variant.urlHeaders,
+-        headers: variant.headers,
+-        title: SafeStr(m.top.channelName),
+-        audioInfo: SafeStr(variant.audioInfo),
+-        startSec: seekStart
+-    }
+-    t.ObserveField("result", "OnBridgeSessionResult")
+-    m.bridgeTask = t
+-    t.control = "RUN"
+-end sub
+-sub OnBridgeSessionResult(event as Object)
+-    if m.bridgeTask = invalid or not m.bridgeTask.IsSameNode(event.GetRoSGNode()) then return
+-    res = event.GetData()
+-    if res = invalid or res.generation <> m.vodGen then return
+-    ' Una respuesta terminal consume la solicitud, no la sesión remota.
+-    session_owner = m.bridgeTask
+-    m.bridgeTask = invalid
+-    session_owner.UnobserveField("result")
+-    if res.ok = true and SafeStr(res.playUrl) <> ""
+-        m.bridgeSid = SafeStr(res.sid)
+-        m.bridgeSessionHost = session_owner.bridgeHost
+-        m.spinner.visible = false
+-        m.playingBridge = true
+-        enc = SafeStr(res.encoder)
+-        if enc = "" then enc = "H.264"
+-        FlashAV("Puente PC activo (" + enc + ")")
+-        print "[XuperBridge] Playing HLS enc="; enc
+-        PlayUrl(SafeStr(res.playUrl), invalid, false, "hls")
+-        return
+-    end if
+-    print "[XuperBridge] Error: "; SafeStr(res.error)
+-    m.spinner.visible = false
+-    m.playingBridge = false
+@@ -871,2 +813,0 @@ sub OnBridgeSessionResult(event as Object)
+-    m.top.lastErrorCode = -1005
+-    m.top.lastErrorMessage = "Puente PC no disponible (" + SafeStr(res.error) + ")"
+@@ -876,2 +816,0 @@ sub StopPcBridge()
+-    host = SafeStr(m.bridgeSessionHost)
+-    sid = SafeStr(m.bridgeSid)
+@@ -881,8 +819,0 @@ sub StopPcBridge()
+-    if host = "" then host = PcBridge_LoadHost()
+-    if host = "" then return
+-    t = CreateObject("roSGNode", "BridgeTask")
+-    t.action = "stop"
+-    t.bridgeHost = host
+-    if sid <> "" then t.payload = { sid: sid }
+-    m.bridgeStopTask = t
+-    t.control = "RUN"
+@@ -912 +843,8 @@ sub PlayVodUrl()
+-    if SafeStr(variant.codec) <> "" then m.top.detectedVideoCodec = SafeStr(variant.codec)
++    if variant.format = "hls"
++        m.top.detectedVideoCodec = ""
++    else if SafeStr(variant.codec) <> ""
++        m.top.detectedVideoCodec = SafeStr(variant.codec)
++    end if
++    BeginVodHostProbe(m.vodUrls, m.vodUrlHeaders, 0)
++end sub
++sub BeginVodHostProbe(urls as Object, headersByUrl as Dynamic, offset as Integer)
+@@ -913,0 +852 @@ sub PlayVodUrl()
++    m.vodProbeOffset = offset
+@@ -919 +858 @@ sub PlayVodUrl()
+-    m.probeTask.urls       = m.vodUrls
++    m.probeTask.urls       = urls
+@@ -921 +860,5 @@ sub PlayVodUrl()
+-    m.probeTask.headerList = m.vodUrlHeaders
++    if headersByUrl <> invalid then m.probeTask.headerList = headersByUrl
++    variant = m.vodVariants[m.vodVariantIdx]
++    m.probeTask.hlsSelection = (variant.format = "hls")
++    if m.hardwareInfo <> invalid then m.probeTask.hardware = m.hardwareInfo
++    if variant.height <> invalid then m.probeTask.preferredHeight = variant.height
+@@ -931,0 +875,6 @@ sub OnVodHostPicked(event as Object)
++        if src.hlsSelection and src.selectionStatus = "incompatible"
++            if TryNextVodVariant("hls_codec") then return
++            SetVodPlaybackState("PLAYBACK_FAILED")
++            m.top.state = "nocodec"
++            return
++        end if
+@@ -935,4 +884,11 @@ sub OnVodHostPicked(event as Object)
+-    m.vodUrlIdx = 0
+-    for i = 0 to m.vodUrls.Count() - 1
+-        if m.vodUrls[i] = url then m.vodUrlIdx = i
+-    end for
++    if src.hlsSelection
++        if src.pickedIndex < 0 or m.vodProbeOffset + src.pickedIndex >= m.vodUrls.Count() then return
++        m.vodUrlIdx = m.vodProbeOffset + src.pickedIndex
++        ' La etiqueta preliminar no sustituye al CODECS de la variante elegida.
++        m.top.detectedVideoCodec = src.pickedCodec
++    else
++        m.vodUrlIdx = 0
++        for i = 0 to m.vodUrls.Count() - 1
++            if m.vodUrls[i] = url then m.vodUrlIdx = i
++        end for
++    end if
+@@ -955,0 +912,5 @@ sub PlayVodUrlAt(idx as Integer)
++    fmt = m.vodVariants[m.vodVariantIdx].format
++    if fmt = "hls"
++        BeginVodHostProbe([m.vodUrls[idx]], [h], idx)
++        return
++    end if
+@@ -957 +918 @@ sub PlayVodUrlAt(idx as Integer)
+-    LaunchVodStream(m.vodUrls[idx], h, m.vodVariants[m.vodVariantIdx].format)
++    LaunchVodStream(m.vodUrls[idx], h, fmt)
+@@ -1122 +1082,0 @@ function TryNextVodVariant(reason as String) as Boolean
+-        print "[XuperBridge] Pistas directas fallaron ("; reason; "); intentando Puente PC"
+@@ -1885,0 +1846 @@ sub OnVideoState(event as Object)
++    OnNativeFixtureState(event)
+@@ -2030,0 +1992 @@ sub OnPosition(event as Object)
++    OnNativeFixturePosition(event)
+@@ -3045 +3006,0 @@ end sub
+-
+diff --git a/components/MainScene.xml b/components/MainScene.xml
+index 03dfd8d..d4d4e86 100644
+--- a/components/MainScene.xml
++++ b/components/MainScene.xml
+@@ -5 +4,0 @@
+-    <field id="showDebug" type="boolean" alwaysNotify="true" />
+@@ -7 +5,0 @@
+-    <field id="otaInfo" type="string" value="" />
+@@ -20 +17,0 @@
+-    <DebugScreen    id="debugScreen"    visible="false" />
+diff --git a/components/SettingsScreen.xml b/components/SettingsScreen.xml
+index 0d92943..8aa001d 100644
+--- a/components/SettingsScreen.xml
++++ b/components/SettingsScreen.xml
+@@ -61,4 +60,0 @@
+-    <Rectangle id="optBg4" translation="[190,800]" width="1540" height="64" color="0x0D162BFF" />
+-    <Label id="opt4" text="   Puente PC (HEVC): 192.168.0.37:8787" translation="[190,800]" width="1540" height="64" vertAlign="center" color="0xFFFFFFFF">
+-      <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+-    </Label>
+@@ -72 +68 @@
+-    <Label text="Compilaci&#x00F3;n v49 &#x00B7; Edici&#x00F3;n Manguangua (by wastrike)" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
++    <Label text="Candidato Roku-only 0003 Instrumentado &#x00B7; Edici&#x00F3;n Manguangua (by wastrike)" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
+diff --git a/components/Tasks/68d2f.brs b/components/Tasks/68d2f.brs
+index 77cd70d..e14a157 100644
+--- a/components/Tasks/68d2f.brs
++++ b/components/Tasks/68d2f.brs
+@@ -102,0 +103,6 @@ function AccumulateAndBuild() as String
++                manifest = HlsParseVariants(body)
++                if manifest.kind = "master"
++                    ' El proxy de ventana sólo acepta listas de segmentos.
++                    m.top.error = "master_hls_directo"
++                    return ""
++                end if
+diff --git a/components/Tasks/7be14.brs b/components/Tasks/7be14.brs
+index fde3e58..f4e3bee 100644
+--- a/components/Tasks/7be14.brs
++++ b/components/Tasks/7be14.brs
+@@ -9,0 +10,4 @@ sub Probe()
++    if m.top.hlsSelection
++        ProbeCompatibleHls(urls)
++        return
++    end if
+@@ -47,0 +52,102 @@ end function
++
++sub ProbeCompatibleHls(urls as Object)
++    rejected = 0
++    for i = 0 to urls.Count() - 1
++        h = m.top.headers
++        if m.top.headerList <> invalid and i < m.top.headerList.Count() and m.top.headerList[i] <> invalid then h = m.top.headerList[i]
++        body = ReadHlsForSelection(urls[i], h)
++        if body <> ""
++            choice = HlsSelectVariant(body, urls[i], m.top.hardware, m.top.preferredHeight)
++            ReportFixtureHlsDecisions(body, urls[i], choice, m.top.hardware, m.top.attempt, i)
++            if choice.status = "incompatible"
++                rejected = rejected + 1
++            else
++                m.top.pickedIndex = i
++                m.top.pickedCodec = choice.codec
++                m.top.selectionStatus = choice.status
++                m.top.okUrl = choice.url
++                return
++            end if
++        end if
++    end for
++    m.top.selectionStatus = "transport_unverified"
++    if rejected = urls.Count() then m.top.selectionStatus = "incompatible"
++    m.top.okUrl = ""
++end sub
++function ReadHlsForSelection(url as String, headers as Object) as String
++    req = CreateObject("roUrlTransfer")
++    req.SetUrl(url)
++    if headers <> invalid
++        for each key in headers
++            req.AddHeader(key, headers[key])
++        end for
++    end if
++    req.SetCertificatesFile("common:/certs/ca-bundle.crt")
++    req.InitClientCertificates()
++    port = CreateObject("roMessagePort")
++    req.SetMessagePort(port)
++    if not req.AsyncGetToString() then return ""
++    msg = Wait(4000, port)
++    if msg = invalid
++        req.AsyncCancel()
++        return ""
++    end if
++    if Type(msg) <> "roUrlEvent" then return ""
++    if msg.GetResponseCode() <> 200 then return ""
++    return msg.GetString()
++end function
++
++function FixtureCodecLabel(codec as String) as String
++    if codec = "H.264/AVC" then return "avc"
++    if codec = "H.265/HEVC" then return "hevc"
++    if codec = "AV1" then return "av1"
++    if codec = "VP9" then return "vp9"
++    return "unknown"
++end function
++
++sub ReportFixtureHlsDecisions(body as String, base as String, choice as Object, hw as Dynamic, attempt as Integer, sourceIndex as Integer)
++    for each row in FixtureHlsDecisionRows(body, base, choice, hw, attempt, sourceIndex)
++        print "XPR_NATIVE_VARIANT " + FormatJson(row)
++    end for
++end sub
++
++function FixtureHlsDecisionRows(body as String, base as String, choice as Object, hw as Dynamic, attempt as Integer, sourceIndex as Integer) as Object
++    out = []
++    parsed = HlsParseVariants(body)
++    if parsed.kind <> "master" then return out
++    pos = 0
++    for each variant in parsed.variants
++        pos = pos + 1
++        codec = FixtureCodecLabel(variant.codec)
++        out.Push({phase:"discovered",codec:codec,cause:"declared",ordinal:pos,attempt:attempt,source_index:sourceIndex})
++        cap = HlsCodecSupported(hw, variant.codec)
++        url = HlsVariantUrl(base, variant.ref)
++        phase = "unverified"
++        cause = "unknown_codec"
++        if cap = false
++            phase = "rejected"
++            cause = "hardware"
++        else if cap = true
++            if variant.grouped
++                phase = "deferred"
++                cause = "external_group"
++            else if url = ""
++                phase = "deferred"
++                cause = "origin"
++            else if choice.status = "selected" and choice.url = url and choice.codec = variant.codec
++                phase = "selected"
++                cause = "compatible"
++            else if choice.status = "selected"
++                phase = "rejected"
++                cause = "quality"
++            end if
++        end if
++        out.Push({phase:phase,codec:codec,cause:cause,ordinal:pos,attempt:attempt,source_index:sourceIndex})
++    end for
++    if choice.status = "incompatible"
++        out.Push({phase:"incompatible",codec:"unknown",cause:"no_compatible",ordinal:0,attempt:attempt,source_index:sourceIndex})
++    else if choice.status = "deferred"
++        out.Push({phase:"deferred",codec:"unknown",cause:"external_group",ordinal:0,attempt:attempt,source_index:sourceIndex})
++    end if
++    return out
++end function
+diff --git a/components/Tasks/CodecProbeTask.brs b/components/Tasks/CodecProbeTask.brs
+index 09090ba..9ebeac8 100644
+--- a/components/Tasks/CodecProbeTask.brs
++++ b/components/Tasks/CodecProbeTask.brs
+@@ -107,0 +108,3 @@ function ProbeSingleItem(k as Object, cdns as Object, item as Object) as String
++    hlsSource = Right(LCase(SafeStr(k.vodUrl)).Split("?")[0], 5) = ".m3u8"
++    hlsObserved = {}
++    hlsUncertain = false
+@@ -122,5 +125,3 @@ function ProbeSingleItem(k as Object, cdns as Object, item as Object) as String
+-                    if metaCodec = "H.264/AVC" then return "H.264/AVC"
+-                    if metaCodec <> "" and detectedFallback = "" then detectedFallback = metaCodec
+-
+-                    if metaCodec = ""
+-                        vfmt = LCase(SafeStr(mv.videoFormat))
++                    vfmt = LCase(SafeStr(mv.videoFormat))
++                    if hlsSource
++                        ' En una fuente HLS, la etiqueta de catálogo no acredita la variante.
+@@ -128,2 +129,10 @@ function ProbeSingleItem(k as Object, cdns as Object, item as Object) as String
+-                        if c = "H.264/AVC" then return "H.264/AVC"
+-                        if c <> "" and detectedFallback = "" then detectedFallback = c
++                        if c = "Variantes mixtas" then return c
++                        if c = "" then hlsUncertain = true else hlsObserved[c] = true
++                    else
++                        if metaCodec = "H.264/AVC" then return "H.264/AVC"
++                        if metaCodec <> "" and detectedFallback = "" then detectedFallback = metaCodec
++                        if metaCodec = ""
++                            c = ProbeVariantBytes(k, cdns, mediaCode, license, vfmt)
++                            if c = "H.264/AVC" then return "H.264/AVC"
++                            if c <> "" and detectedFallback = "" then detectedFallback = c
++                        end if
+@@ -134,0 +144,5 @@ function ProbeSingleItem(k as Object, cdns as Object, item as Object) as String
++    if hlsSource
++        if hlsObserved.Count() > 1 then return "Variantes mixtas"
++        if hlsObserved.Count() = 1 and not hlsUncertain then return hlsObserved.Keys()[0]
++        return ""
++    end if
+@@ -178,4 +192 @@ function ProbeHlsManifest(url as String, headers as Object) as String
+-    body = LCase(SafeStr(msg.GetString()))
+-    if Instr(1, body, "avc1") > 0 or Instr(1, body, "avc3") > 0 then return "H.264/AVC"
+-    if Instr(1, body, "hvc1") > 0 or Instr(1, body, "hev1") > 0 then return "H.265/HEVC"
+-    return ""
++    return HlsCatalogLabel(HlsParseVariants(SafeStr(msg.GetString())))
+diff --git a/components/Tasks/CodecProbeTask.xml b/components/Tasks/CodecProbeTask.xml
+index 6cc4aac..ca9efd4 100644
+--- a/components/Tasks/CodecProbeTask.xml
++++ b/components/Tasks/CodecProbeTask.xml
+@@ -15 +15 @@
+-  <script type="text/brightscript" uri="pkg:/components/Tasks/CodecProbeTask.brs" />
++  <script type="text/brightscript" uri="pkg:/source/b540f.brs" /><script type="text/brightscript" uri="pkg:/components/Tasks/CodecProbeTask.brs" />
+diff --git a/components/Tasks/ProbeTask.xml b/components/Tasks/ProbeTask.xml
+index 1e89ea6..792b9f1 100644
+--- a/components/Tasks/ProbeTask.xml
++++ b/components/Tasks/ProbeTask.xml
+@@ -1 +1 @@
+-<?xml version="1.0" encoding="utf-8" ?><component name="ProbeTask" extends="Task"><interface><field id="generation" type="integer" /><field id="attempt" type="integer" /><field id="urls"    type="array" /><field id="headers" type="assocarray" /><field id="headerList" type="array" /><field id="okUrl"   type="string" alwaysNotify="true" /></interface><script type="text/brightscript" uri="pkg:/components/Tasks/7be14.brs" /></component>
++<?xml version="1.0" encoding="utf-8" ?><component name="ProbeTask" extends="Task"><interface><field id="generation" type="integer" /><field id="attempt" type="integer" /><field id="urls"    type="array" /><field id="headers" type="assocarray" /><field id="headerList" type="array" /><field id="okUrl"   type="string" alwaysNotify="true" /><field id="hlsSelection" type="boolean" /><field id="hardware" type="assocarray" /><field id="preferredHeight" type="integer" /><field id="pickedIndex" type="integer" value="-1" /><field id="pickedCodec" type="string" /><field id="selectionStatus" type="string" /></interface><script type="text/brightscript" uri="pkg:/source/b540f.brs" /><script type="text/brightscript" uri="pkg:/components/Tasks/7be14.brs" /></component>
+diff --git a/manifest b/manifest
+index 236ddcc..e410225 100644
+--- a/manifest
++++ b/manifest
+@@ -2 +2 @@ title=XuperTV
+-subtitle=Compilación v49 · Edición Manguangua (by wastrike)
++subtitle=Candidato Roku-only 0003 Instrumentado · Edición Manguangua (by wastrike)
+@@ -5 +5 @@ minor_version=0
+-build_version=49
++build_version=53
+diff --git a/source/19d6e.brs b/source/19d6e.brs
+index 68c5500..bba8ed3 100644
+--- a/source/19d6e.brs
++++ b/source/19d6e.brs
+@@ -210,3 +209,0 @@ end sub
+-function PcBridge_DefaultHost() as String
+-    return "192.168.0.37:8787"
+-end function
+@@ -214,6 +210,0 @@ function PcBridge_LoadHost() as String
+-    reg = CreateObject("roRegistrySection", "xuper_prefs")
+-    if reg <> invalid and reg.Exists("pc_bridge_host")
+-        v = SafeStr(reg.Read("pc_bridge_host")).Trim()
+-        if LCase(v) = "off" then return ""
+-        if v <> "" then return v
+-    end if
+@@ -222,14 +212,0 @@ end function
+-sub PcBridge_SaveHost(host as String)
+-    reg = CreateObject("roRegistrySection", "xuper_prefs")
+-    if reg = invalid then return
+-    v = SafeStr(host).Trim().Replace("http://", "").Replace("https://", "")
+-    sp = Instr(1, v, "/")
+-    if sp > 0 then v = Left(v, sp - 1)
+-    if v = "" or LCase(v) = "off"
+-        reg.Write("pc_bridge_host", "off")
+-    else
+-        if Instr(1, v, ":") = 0 then v = v + ":8787"
+-        reg.Write("pc_bridge_host", v)
+-    end if
+-    reg.Flush()
+-end sub
+diff --git a/source/72ab4.brs b/source/72ab4.brs
+index 63a8677..29aa765 100644
+--- a/source/72ab4.brs
++++ b/source/72ab4.brs
+@@ -102,2 +102 @@ function v4a21() as Dynamic
+-    curGen = v4a19_otaPref("ota_gen")
+-    if m.kitCache <> invalid and SafeStr(m.kitCacheGen) = curGen then return m.kitCache
++    if m.kitCache <> invalid then return m.kitCache
+@@ -105,17 +103,0 @@ function v4a21() as Dynamic
+-    pkgVer = 0
+-    if pkgKit <> invalid and pkgKit.kitVersion <> invalid then pkgVer = AsInt(pkgKit.kitVersion)
+-    p = v4a19_otaPref("ota_path")
+-    if p <> ""
+-        otaRaw = SafeStr(ReadAsciiFile(p)).Trim()
+-        if otaRaw <> ""
+-            otaKit = v4a21_parseHex(otaRaw)
+-            if otaKit <> invalid and AsInt(otaKit.kitVersion) >= pkgVer
+-                otaKit._source = "ota"
+-                m.kitCache = otaKit
+-                m.kitCacheGen = curGen
+-                return otaKit
+-            end if
+-        end if
+-        ' Si estaba guardado un cachefs/tmp de una versión vieja menor a pkgVer, limpiarlo
+-        if pkgKit <> invalid then v4a19_setOtaPref("", "")
+-    end if
+@@ -125 +106,0 @@ function v4a21() as Dynamic
+-    m.kitCacheGen = curGen
+diff --git a/source/b540f.brs b/source/b540f.brs
+index f486980..091f0d9 100644
+--- a/source/b540f.brs
++++ b/source/b540f.brs
+@@ -55,0 +56,204 @@ function VISIBLE_ROWS()  as Integer : return 2   : end function
++
++' Intérprete limitado de listas HLS; no reescribe fuentes externas ni infiere códecs de un nombre.
++function HlsAttributes(raw as String) as Object
++    attrs = {}
++    piece = ""
++    quoted = false
++    fields = []
++    for i = 1 to Len(raw)
++        ch = Mid(raw, i, 1)
++        if ch = Chr(34) then quoted = not quoted
++        if ch = "," and not quoted
++            fields.Push(piece)
++            piece = ""
++        else
++            piece = piece + ch
++        end if
++    end for
++    if quoted then return {}
++    fields.Push(piece)
++    for each field in fields
++        eq = Instr(1, field, "=")
++        if eq < 2 then return {}
++        name = UCase(Left(field, eq - 1).Trim())
++        value = Mid(field, eq + 1).Trim()
++        if attrs.DoesExist(name) or value = "" then return {}
++        if Left(value, 1) = Chr(34)
++            if Len(value) < 2 or Right(value, 1) <> Chr(34) then return {}
++            value = Mid(value, 2, Len(value) - 2)
++        end if
++        if Instr(1, value, Chr(34)) > 0 then return {}
++        attrs[name] = value
++    end for
++    return attrs
++end function
++
++function HlsVideoCodec(token as String) as String
++    family = LCase(token.Trim()).Split(".")[0]
++    if family = "avc1" or family = "avc3" then return "H.264/AVC"
++    if family = "hvc1" or family = "hev1" then return "H.265/HEVC"
++    if family = "av01" then return "AV1"
++    if family = "vp09" or family = "vp9" then return "VP9"
++    return ""
++end function
++
++function HlsParseVariants(body as String) as Object
++    result = {kind: "invalid", variants: [], uncertain: false, codecs: {}}
++    if Len(body) > 262144 then return result
++    lines = body.Replace(Chr(13), "").Split(Chr(10))
++    if lines.Count() = 0 or lines[0].Trim() <> "#EXTM3U" then return result
++    pending = invalid
++    media = false
++    master = false
++    for each raw in lines
++        line = raw.Trim()
++        if Left(line, 18) = "#EXT-X-STREAM-INF:"
++            if pending <> invalid then return result
++            master = true
++            pending = HlsAttributes(Mid(line, 19))
++        else if Left(line, 8) = "#EXTINF:" or Left(line, 22) = "#EXT-X-TARGETDURATION:"
++            media = true
++        else if line <> "" and Left(line, 1) <> "#" and pending <> invalid
++            grouped = pending.DoesExist("AUDIO") or pending.DoesExist("VIDEO") or pending.DoesExist("SUBTITLES")
++            if pending.DoesExist("CLOSED-CAPTIONS") and pending["CLOSED-CAPTIONS"] <> "NONE" then grouped = true
++            known = {}
++            ambiguous = false
++            if pending.CODECS <> invalid
++                for each token in pending.CODECS.Split(",")
++                    codec = HlsVideoCodec(token)
++                    if codec <> ""
++                        known[codec] = true
++                        result.codecs[codec] = true
++                    else if not CreateObject("roRegex", "^(mp4a|ac-3|ec-3|opus|flac|stpp|wvtt)([.]|$)", "i").IsMatch(token.Trim())
++                        ambiguous = true
++                    end if
++                end for
++            end if
++            label = ""
++            if known.Count() = 1 and not ambiguous then label = known.Keys()[0]
++            if label = "" then result.uncertain = true
++            height = 0
++            if pending.RESOLUTION <> invalid
++                dims = LCase(pending.RESOLUTION).Split("x")
++                if dims.Count() = 2 then height = dims[1].ToInt()
++            end if
++            bandwidth = 0
++            if pending.BANDWIDTH <> invalid then bandwidth = pending.BANDWIDTH.ToInt()
++            result.variants.Push({ref: line, codec: label, grouped: grouped, height: height, bandwidth: bandwidth})
++            if result.variants.Count() > 128 then return result
++            pending = invalid
++        end if
++    end for
++    if pending <> invalid or (master and media) then return result
++    if master and result.variants.Count() > 0 then result.kind = "master"
++    if not master and media then result.kind = "media"
++    return result
++end function
++
++function HlsCatalogLabel(parsed as Object) as String
++    if parsed.kind <> "master" then return ""
++    if parsed.codecs.Count() > 1 then return "Variantes mixtas"
++    if parsed.uncertain or parsed.codecs.Count() <> 1 then return ""
++    return parsed.codecs.Keys()[0]
++end function
++
++function HlsCodecSupported(hw as Dynamic, codec as String) as Dynamic
++    if hw = invalid then return invalid
++    general = invalid
++    container = invalid
++    if codec = "H.264/AVC"
++        general = hw.avc
++        container = hw.avcHls
++    else if codec = "H.265/HEVC"
++        general = hw.hevc
++        container = hw.hevcHls
++    else if codec = "AV1"
++        general = hw.av1
++    end if
++    if general = false or container = false then return false
++    if container = true then return true
++    return general
++end function
++
++function HlsVariantUrl(origin as String, raw as String) as String
++    ' Conserva exactamente esquema y autoridad. No hereda el query del master.
++    schemeEnd = Instr(1, origin, "://")
++    if schemeEnd = 0 or raw = "" then return ""
++    scheme = LCase(Left(origin, schemeEnd - 1))
++    if scheme <> "http" and scheme <> "https" then return ""
++    if CreateObject("roRegex", "[[:space:]#]|%0a|%0d|%2f|%5c|%2e", "i").IsMatch(raw) then return ""
++    if Instr(1, raw, Chr(92)) <> 0 or Left(raw, 2) = "//" then return ""
++    parts = origin.Split("?")
++    base = parts[0]
++    firstSlash = Instr(schemeEnd + 3, base, "/")
++    if firstSlash < 1 then return ""
++    authority = Left(base, firstSlash - 1)
++    if Instr(1, authority, "@") <> 0 then return ""
++    refParts = raw.Split("?")
++    path = refParts[0]
++    query = Mid(raw, Len(path) + 1)
++    if Instr(1, path, "://") <> 0
++        if Left(path, Len(authority) + 1) <> authority + "/" then return ""
++        path = Mid(path, Len(authority) + 1)
++    else if Instr(1, path, ":") <> 0 or path = ""
++        return ""
++    else if Left(path, 1) <> "/"
++        slash = Len(base)
++        while slash > firstSlash and Mid(base, slash, 1) <> "/"
++            slash = slash - 1
++        end while
++        path = Mid(Left(base, slash), firstSlash) + path
++    end if
++    pieces = []
++    for each part in Mid(path, 2).Split("/")
++        if part = ".."
++            if pieces.Count() = 0 then return ""
++            pieces.Pop()
++        else if part <> "."
++            pieces.Push(part)
++        end if
++    end for
++    if pieces.Count() = 0 then return ""
++    return authority + "/" + pieces.Join("/") + query
++end function
++
++function HlsSelectVariant(body as String, origin as String, hw as Dynamic, preferredHeight as Integer) as Object
++    parsed = HlsParseVariants(body)
++    if parsed.kind = "media" then return {status: "media", url: origin, codec: ""}
++    if parsed.kind <> "master" then return {status: "unverified", url: origin, codec: ""}
++    selected = invalid
++    best = 2147483647
++    unknown = false
++    deferred = false
++    for each v in parsed.variants
++        compatible = HlsCodecSupported(hw, v.codec)
++        if compatible = invalid
++            unknown = true
++        else if compatible = true
++            candidate = HlsVariantUrl(origin, v.ref)
++            if v.grouped or candidate = ""
++                deferred = true
++            else
++                ' Compatibilidad antes de calidad preferida; el ancho sólo desempata.
++                delta = 0
++                if preferredHeight > 0 and v.height > 0 then delta = Abs(preferredHeight - v.height)
++                if preferredHeight > 0 and v.height <= 0 then delta = 2160
++                if delta > 10000 then delta = 10000
++                score = delta * 100000
++                band = v.bandwidth / 1000
++                if band > 99999 then band = 99999
++                if band < 0 then band = 0
++                score = score + Int(band)
++                if selected = invalid or score < best
++                    selected = {status: "selected", url: candidate, codec: v.codec}
++                    best = score
++                end if
++            end if
++        end if
++    end for
++    ' No se pierden grupos de audio/subtítulos al abrir una lista hija.
++    if deferred then return {status: "deferred", url: origin, codec: ""}
++    if selected <> invalid then return selected
++    if unknown then return {status: "unverified", url: origin, codec: ""}
++    return {status: "incompatible", url: "", codec: ""}
++end function
+diff --git a/source/f08ac.brs b/source/f08ac.brs
+index 4811f17..ce200c7 100644
+--- a/source/f08ac.brs
++++ b/source/f08ac.brs
+@@ -7,2 +7,2 @@ function Help_Get(code as String) as Object
+-        title = "Formato HEVC no compatible"
+-        description = "Este Roku no pudo usar una variante compatible de este video HEVC (H.265)."
++        title = "No se encontró una variante compatible"
++        description = "Este Roku no pudo reproducir las variantes disponibles de este título."
+@@ -10 +10 @@ function Help_Get(code as String) as Object
+-        action = "Prueba una variante H.264 si el título la ofrece. El Puente PC es opcional y se configura en Ajustes."
++        action = "Regresa al catálogo y selecciona otro título, o prueba una variante H.264 si está disponible."

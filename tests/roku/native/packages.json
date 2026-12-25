@@ -1,0 +1,9 @@
+{
+  "2.0.52": {
+    "name": "XuperTV-Roku-only-candidate-0003.zip",
+    "sha256": "2ba9418373c3c9be98d82ada554506f8a7e783268ab78b1803eff733fc4a7357",
+    "revision": "257aa7718494bb218dabd0641a2d7803e91d13e0",
+    "receipt_revision": "dd07519db496a9d02369e00a111d50d161ccc587",
+    "proof_path": ".agents/workspace/product-characterization/runs/coord-roku-only-0003/build-proof.json"
+  }
+}

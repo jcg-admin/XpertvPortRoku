@@ -1,0 +1,136 @@
+"""Captura sólo campos permitidos; un original de consola nunca se persiste."""
+from collections import deque
+import json
+import re
+import socket
+import threading
+import time
+
+CODECS = {"avc", "hevc", "av1", "vp9", "unknown"}
+RESULTS = {"discovered", "rejected", "selected", "deferred", "unverified", "incompatible"}
+CAUSES = {"declared", "hardware", "quality", "external_group", "origin",
+          "compatible", "unknown_codec", "transport", "no_compatible"}
+
+
+def parse_line(line):
+    """No devuelve texto crudo, URLs, mediaCode, serial, headers ni rutas."""
+    kinds = ("CAPABILITY", "ASSERT", "VIDEO", "NOTICE")
+    for key in kinds:
+        prefix = "XPR_NATIVE_" + key + " "
+        if not line.startswith(prefix):
+            continue
+        try:
+            obj = json.loads(line.removeprefix(prefix))
+        except ValueError:
+            return None
+        if not isinstance(obj, dict):
+            return None
+        if key == "CAPABILITY" and obj.get("codec") in ("avc", "hevc", "av1") and obj.get("supported") in ("yes", "no", "unknown"):
+            return {"kind": "native_capability", "codec": obj["codec"], "supported": obj["supported"]}
+        if key == "ASSERT" and obj.get("check") in ("mixed_manifest", "device_variant_gate") and obj.get("outcome") in ("PASS", "FAIL", "REVIEW"):
+            return {"kind": "native_assertion", "check": obj["check"], "outcome": obj["outcome"]}
+        if key == "NOTICE" and obj.get("code") in ("VOD-005", "VOD-002"):
+            return {"kind": "native_notice", "code": obj["code"]}
+        if key == "VIDEO" and obj.get("state") in ("none", "buffering", "playing", "paused", "finished", "stopped", "error", "stopping"):
+            event = {"kind": "native_video", "state": obj["state"]}
+            for field, maximum in (("position_s", 31536000), ("error_code", 999999999)):
+                if type(obj.get(field)) is int and -maximum <= obj[field] <= maximum:
+                    if field != "position_s" or obj[field] >= 0:
+                        event[field] = obj[field]
+            return event
+        return None
+    if line.startswith("XPR_NATIVE_VARIANT "):
+        try:
+            data = json.loads(line.removeprefix("XPR_NATIVE_VARIANT "))
+        except (ValueError, TypeError):
+            return None
+        if not isinstance(data, dict):
+            return None
+        phase, codec, cause = (data.get(k) for k in ("phase", "codec", "cause"))
+        n, attempt = data.get("ordinal"), data.get("attempt")
+        source = data.get("source_index", 0)
+        if (not all(isinstance(x, str) for x in (phase, codec, cause))
+                or phase not in RESULTS or codec not in CODECS or cause not in CAUSES
+                or type(n) is not int or not 0 <= n <= 128
+                or type(attempt) is not int or not 0 <= attempt <= 999999999
+                or type(source) is not int or not 0 <= source <= 127):
+            return None
+        return {"kind": "hls_decision", "phase": phase, "codec": codec,
+                "cause": cause, "ordinal": n, "attempt": attempt, "source_index": source}
+    if line.startswith("[XuperVOD] variant code="):
+        match = re.search(r"\bcodec=\s*(H\.264/AVC|H\.265/HEVC|AV1|VP9)\s+fmt=\s*(hls|mp4|ts|dash|mkv)\b", line)
+        if match:
+            return {"kind": "metadata_hint", "codec": match[1], "format": match[2]}
+    if line.startswith("[XuperPlay]"):
+        match = re.search(r"\bfmt=\s*(hls|mp4|ts|dash|mkv)\b", line)
+        if match:
+            return {"kind": "play_intent", "format": match[1]}
+    if line.startswith("[XuperVideo]"):
+        match = re.search(r"\b(?:code|errCode|errorCode)\s*[=:]?\s*(-?\d{1,9})\b", line, re.I)
+        if match:
+            return {"kind": "player_error", "code": int(match[1])}
+    # Las categorías son morfología estable, nunca la línea de diagnóstico.
+    if re.search(r"syntax error|compile error|compilation failed|error compiling", line, re.I):
+        return {"kind": "compile_failure"}
+    if re.search(r"^runtime error|^BRIGHTSCRIPT: ERROR|^\*\*\* ERROR", line, re.I):
+        return {"kind": "runtime_error"}
+    if re.search(r"Xuper(?:VOD|Video).*\bVOD-005\b", line):
+        return {"kind": "incompatible_notice"}
+    return None
+
+
+class Console:
+    """Una conexión sólo de lectura; no envía comandos ni persiste originales."""
+    def __init__(self, host):
+        self.host = host
+        self.events = deque(maxlen=1024)
+        self.stop = threading.Event()
+        self.connected = threading.Event()
+        self.lost = False
+        self.lock = threading.Lock()
+        self.thread = threading.Thread(target=self._listen, daemon=True)
+
+    def __enter__(self):
+        self.thread.start()
+        self.connected.wait(1.6)
+        return self
+
+    def __exit__(self, *exc):
+        self.stop.set()
+        self.thread.join(2.1)
+
+    def since(self, earliest):
+        with self.lock:
+            return [event for instant, event in self.events if instant >= earliest]
+
+    def _listen(self):
+        try:
+            with socket.create_connection((self.host, 8085), timeout=1.5) as conn:
+                conn.settimeout(0.4)
+                self.connected.set()
+                buf = b""
+                dropping = False
+                while not self.stop.is_set():
+                    try:
+                        chunk = conn.recv(4096)
+                    except TimeoutError:
+                        continue
+                    if not chunk:
+                        self.lost = not self.stop.is_set()
+                        return
+                    parts = chunk.split(b"\n")
+                    for i, part in enumerate(parts):
+                        if not dropping and len(buf) + len(part) <= 8192:
+                            buf += part
+                        else:
+                            dropping = True
+                        if i < len(parts) - 1:
+                            if not dropping:
+                                row = parse_line(buf.decode("utf-8", "replace").strip())
+                                if row:
+                                    with self.lock:
+                                        self.events.append((time.monotonic(), row))
+                            buf = b""
+                            dropping = False
+        except OSError:
+            self.lost = self.connected.is_set()
