@@ -1,0 +1,14 @@
+ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+brs 0.45.0
+69f16db LaunchTranscode -map 0:v:0 -map 0:a:0? -vf "scale=-2:min(1080\,ih),format=yuv420p" -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48 -c:a aac -ac 2 -b:a 192k -f hls -hls_time 2 -hls_list_size 0 -hls_playlist_type event -hls_segment_filename "seg_%05d.ts" "index.m3u8"
+Traceback (most recent call last):
+  File ".agents/tools/audio.py", line 175, in <module>
+    bridge(tmp)
+  File ".agents/tools/audio.py", line 54, in bridge
+    current = arguments(False)
+              ^^^^^^^^^^^^^^^^
+  File ".agents/tools/audio.py", line 44, in arguments
+    encoder, = re.findall(r'vEncArgs = (".*libx264.*");', method)
+    ^^^^^^^^
+ValueError: not enough values to unpack (expected 1, got 0)

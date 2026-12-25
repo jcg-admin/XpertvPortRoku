@@ -1,0 +1,15 @@
+ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+brs 0.45.0
+69f16db LaunchTranscode -map 0:v:0 -map 0:a:0? -vf "scale=-2:min(1080\,ih),format=yuv420p" -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48 -c:a aac -ac 2 -b:a 192k -f hls -hls_time 2 -hls_list_size 0 -hls_playlist_type event -hls_segment_filename "seg_%05d.ts" "index.m3u8"
+Actual BuildTranscodeArguments -map 0:v:0 -map '0:a?' -vf 'scale=-2:min(1080\,ih),format=yuv420p' -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48 -c:a aac -ac 2 -b:a 192k -f hls -hls_time 2 -hls_list_size 0 -hls_playlist_type event -hls_segment_filename ./seg_%05d.ts ./index.m3u8
+D-03 69f16db ('eng', 'spa') [440, 880] Hz -> 3 segmentos ('eng',) [440] Hz
+D-03 Actual ('eng', 'spa') [440, 880] Hz -> 3 segmentos ('eng', 'spa') [440, 880] Hz
+D-03 69f16db ('spa', 'eng') [880, 440] Hz -> 3 segmentos ('spa',) [880] Hz
+D-03 Actual ('spa', 'eng') [880, 440] Hz -> 3 segmentos ('spa', 'eng') [880, 440] Hz
+D-03 69f16db ('spa',) [880] Hz -> 3 segmentos ('spa',) [880] Hz
+D-03 Actual ('spa',) [880] Hz -> 3 segmentos ('spa',) [880] Hz
+D-03 69f16db () [] Hz -> 3 segmentos () [] Hz
+D-03 Actual () [] Hz -> 3 segmentos () [] Hz
+69f16db @avc=50 @hd=200 @hevc=20050 @bridge=350 @manual=1 @auto=2 @late=1 @american=1 @later=1 @latino=0 @es419=0
+Actual @avc=50 @hd=200 @hevc=20050 @bridge=350 @manual=1 @auto=2 @late=2 @american=2 @later=2 @latino=0 @es419=0

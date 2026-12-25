@@ -3,6 +3,7 @@ import array
 import json
 import re
 import shlex
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -36,22 +37,69 @@ def tone(tmp, path, index):
     return sum(a <= 0 < b for a, b in zip(samples, samples[1:]))
 
 
-def arguments(original):
+def current_arguments(source, tmp):
+    """Compila sólo el constructor puro y usa exclusivamente su salida local."""
+    start = source.index("private static string BuildVideoEncoderArguments(")
+    stop = source.index("private bool LaunchTranscode(", start)
+    program = (
+        "using System; using System.Collections.Generic; using System.IO; using System.Text;\n"
+        "class Contract { public static void Main() { "
+        'Console.WriteLine(BuildTranscodeArguments(".", "input.ts", '
+        'new Dictionary<string, string>(), "libx264", 0, "-map 0:a?")); }\n'
+        + source[start:stop] + "}"
+    )
+    executable = shutil.which("dotnet")
+    check(executable is not None, "Se requiere el SDK .NET 8.0.428 en PATH")
+    sdk = Path(executable).resolve().parent
+    check(run(tmp, executable, "--version").decode().strip() == "8.0.428", "Identidad del SDK")
+    compiler = sdk / "sdk/8.0.428/Roslyn/bincore/csc.dll"
+    refs = sorted((sdk / "packs/Microsoft.NETCore.App.Ref").glob("8.*/ref/net8.0"))
+    check(len(refs) == 1, "Referencias net8.0 ambiguas o ausentes")
+    with tempfile.TemporaryDirectory(dir=tmp) as folder:
+        work = Path(folder)
+        (work / "Contract.cs").write_text(program)
+        (work / "Contract.runtimeconfig.json").write_text(json.dumps({
+            "runtimeOptions": {"tfm": "net8.0", "framework": {
+                "name": "Microsoft.NETCore.App", "version": "8.0.0",
+            }},
+        }))
+        run(work, executable, compiler, "-nologo", "-langversion:5", "-out:Contract.dll",
+            *("-r:" + str(dll) for dll in sorted(refs[0].glob("*.dll"))), "Contract.cs")
+        command = shlex.split(run(work, executable, "Contract.dll").decode())
+    check(command.count("-i") == 1, "Se requiere una entrada local")
+    position = command.index("-i")
+    check(command[position + 1:position + 2] == ["input.ts"], "Entrada inesperada")
+    output = command[position + 2:]
+    check(output[-1:] == ["./index.m3u8"], "Lista de salida inesperada")
+    check(output.count("-hls_segment_filename") == 1, "Nombre de segmentos ambiguo")
+    segment = output.index("-hls_segment_filename")
+    check(output[segment + 1:segment + 2] == ["./seg_%05d.ts"], "Segmentos de salida inesperados")
+    print("Actual BuildTranscodeArguments", shlex.join(output))
+    return output
+
+
+def arguments(original, tmp=None):
     path = APP / "installer/XuperTvBridge.cs"
+    if not original:
+        source = path.read_text()
+        if tmp is not None:
+            return current_arguments(source, tmp)
+        with tempfile.TemporaryDirectory() as folder:
+            return current_arguments(source, Path(folder))
     src = run(ROOT, "git", "show", "69f16dbf8b92c69e951904a8552827864980c98d:" +
-              str(path.relative_to(ROOT))).decode() if original else path.read_text()
+              str(path.relative_to(ROOT))).decode()
     method = src.split("private bool LaunchTranscode(", 1)[1].split("ProcessStartInfo psi", 1)[0]
     encoder, = re.findall(r'vEncArgs = (".*libx264.*");', method)
     output, = re.findall(r'("-map .*") \+\s+("-f hls .*")', method)
     args = "".join(map(json.loads, output)).format("", "", "", json.loads(encoder),
                                                   "seg_%05d.ts", "index.m3u8", "-map 0:a?")
-    print("69f16db" if original else "Actual", "LaunchTranscode", args)
+    print("69f16db LaunchTranscode", args)
     return shlex.split(args)
 
 
 def bridge(tmp):
-    previous = arguments(True)
-    current = arguments(False)
+    previous = arguments(True, tmp)
+    current = arguments(False, tmp)
     for languages in [("eng", "spa"), ("spa", "eng"), ("spa",), ()]:
         inputs = []
         for lang in languages:
@@ -74,7 +122,8 @@ def bridge(tmp):
                                         ("Actual", current, languages)]:
             with tempfile.TemporaryDirectory(dir=tmp) as directory:
                 work = Path(directory)
-                run(work, "ffmpeg", "-v", "error", "-i", tmp / "input.ts", *args)
+                run(work, "ffmpeg", "-v", "error", "-protocol_whitelist", "file",
+                    "-i", tmp / "input.ts", *args)
                 playlist = (work / "index.m3u8").read_text()
                 segments = [line for line in playlist.splitlines() if line and not line.startswith("#")]
                 check("#EXT-X-ENDLIST" in playlist and "#EXT-X-PLAYLIST-TYPE:EVENT" in playlist, "HLS")
