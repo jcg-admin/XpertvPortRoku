@@ -1,0 +1,573 @@
+{
+  "custody_revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+  "campaign": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product",
+  "profile": "Roku local brs 0.45.0 con dobles",
+  "selection": "directed_not_additive",
+  "denominator": 20,
+  "historical_overlap": 13,
+  "directed_cases": 7,
+  "count_toward_roku_362": false,
+  "native_execution": false,
+  "product_acceptance": false,
+  "authority": "REC-04; doc/requirements/functional-requirements.rst. Solo criterio acotado, no aceptación.",
+  "phases": {
+    "green": {
+      "evidence": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json",
+      "sha256": "fd0b8da6a6b4f485b4c77c0add9b58bf38ce78a9604f2267c7d0f2525c48808d",
+      "pass": 20,
+      "fail": 0
+    },
+    "red": {
+      "evidence": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json",
+      "sha256": "13fff53f153d7f33281a6d0769e13c7b038d068f1ad1757d6ac9f9d95302d05f",
+      "pass": 17,
+      "fail": 3
+    }
+  },
+  "cases": [
+    {
+      "case_id": "H01-mixed-case",
+      "classification": "historical_overlap",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/0",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "Content-Range",
+          "eTaG"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/0",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "Content-Range",
+          "eTaG"
+        ]
+      }
+    },
+    {
+      "case_id": "H02-missing",
+      "classification": "historical_overlap",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/1",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/1",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "content-range"
+        ]
+      }
+    },
+    {
+      "case_id": "H03-weak",
+      "classification": "historical_overlap",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/2",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "ETag",
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/2",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "ETag",
+          "content-range"
+        ]
+      }
+    },
+    {
+      "case_id": "H04-conflicting-case-variants",
+      "classification": "historical_overlap",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/3",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "Content-Range",
+          "ETag",
+          "etag"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/3",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "Content-Range",
+          "ETag",
+          "etag"
+        ]
+      }
+    },
+    {
+      "case_id": "H05-identical-case-variants",
+      "classification": "historical_overlap",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/4",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "Content-Range",
+          "ETag",
+          "etag"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/4",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "Content-Range",
+          "ETag",
+          "etag"
+        ]
+      }
+    },
+    {
+      "case_id": "H12-conflict-swapped",
+      "classification": "historical_overlap",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/5",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "Content-Range",
+          "ETag",
+          "etag"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/5",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "Content-Range",
+          "ETag",
+          "etag"
+        ]
+      }
+    },
+    {
+      "case_id": "H13-case-sensitive-value",
+      "classification": "historical_overlap",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/6",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "Content-Range",
+          "ETag",
+          "etag"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/6",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "Content-Range",
+          "ETag",
+          "etag"
+        ]
+      }
+    },
+    {
+      "case_id": "H06-status-200",
+      "classification": "historical_overlap",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/7",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "ETag",
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/7",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "ETag",
+          "content-range"
+        ]
+      }
+    },
+    {
+      "case_id": "H07-size-mismatch",
+      "classification": "historical_overlap",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/8",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "ETag",
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/8",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "ETag",
+          "content-range"
+        ]
+      }
+    },
+    {
+      "case_id": "H08-cancel-before-admission",
+      "classification": "historical_overlap",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/9",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "ETag",
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/9",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "ETag",
+          "content-range"
+        ]
+      }
+    },
+    {
+      "case_id": "H09-wrong-start",
+      "classification": "historical_overlap",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/10",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "ETag",
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/10",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "ETag",
+          "content-range"
+        ]
+      }
+    },
+    {
+      "case_id": "H10-oversize",
+      "classification": "historical_overlap",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/11",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "ETag",
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/11",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "ETag",
+          "content-range"
+        ]
+      }
+    },
+    {
+      "case_id": "H11-same-key-collapsed",
+      "classification": "historical_overlap",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/12",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "content-range",
+          "etag"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/12",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "content-range",
+          "etag"
+        ]
+      }
+    },
+    {
+      "case_id": "range-contradictory-total",
+      "classification": "directed_range_case",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/13",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "Content-Range",
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/13",
+        "result": "FAIL",
+        "expected_accepted": false,
+        "observed_accepted": true,
+        "total": 90000,
+        "visible_header_keys": [
+          "Content-Range",
+          "content-range"
+        ]
+      }
+    },
+    {
+      "case_id": "range-contradictory-total-swapped",
+      "classification": "directed_range_case",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/14",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "Content-Range",
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/14",
+        "result": "FAIL",
+        "expected_accepted": false,
+        "observed_accepted": true,
+        "total": 90001,
+        "visible_header_keys": [
+          "Content-Range",
+          "content-range"
+        ]
+      }
+    },
+    {
+      "case_id": "range-valid-then-malformed",
+      "classification": "directed_range_case",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/15",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "Content-Range",
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/15",
+        "result": "FAIL",
+        "expected_accepted": false,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "Content-Range",
+          "content-range"
+        ]
+      }
+    },
+    {
+      "case_id": "range-malformed-then-valid",
+      "classification": "directed_range_case",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/16",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "Content-Range",
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/16",
+        "result": "PASS",
+        "expected_accepted": false,
+        "observed_accepted": false,
+        "total": null,
+        "visible_header_keys": [
+          "Content-Range",
+          "content-range"
+        ]
+      }
+    },
+    {
+      "case_id": "range-duplicate-equivalent",
+      "classification": "directed_range_case",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/17",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "Content-Range",
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/17",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "Content-Range",
+          "content-range"
+        ]
+      }
+    },
+    {
+      "case_id": "range-duplicate-identical",
+      "classification": "directed_range_case",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/18",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "Content-Range",
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/18",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "Content-Range",
+          "content-range"
+        ]
+      }
+    },
+    {
+      "case_id": "range-collapsed-before-reader",
+      "classification": "directed_range_case",
+      "acceptance_scope": "bounded_source_with_doubles",
+      "green": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-green.json#/19",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "content-range"
+        ]
+      },
+      "red": {
+        "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/roku-range-red.json#/19",
+        "result": "PASS",
+        "expected_accepted": true,
+        "observed_accepted": true,
+        "total": 1000,
+        "visible_header_keys": [
+          "content-range"
+        ]
+      }
+    }
+  ]
+}

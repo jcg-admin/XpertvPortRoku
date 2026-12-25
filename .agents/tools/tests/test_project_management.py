@@ -123,9 +123,9 @@ class ProjectManagementTest(unittest.TestCase):
     def test_operational_adjudication_keeps_history_and_shares_linkage_denominator(self):
         op = self.model["summary"]["operational"]
         tasks = self.rows("Task Board")
-        self.assertEqual((op["historical"]["review"], op["states"]["review"]), (94, 63))
+        self.assertEqual((op["historical"]["review"], op["states"]["review"]), (94, 61))
         self.assertEqual(sum(op["states"].values()), 108)
-        self.assertEqual(len(self.rows("State Transitions")), 64)
+        self.assertEqual(len(self.rows("State Transitions")), 68)
         self.assertEqual(len([r for r in tasks if r[5] == "review"]), 94)
         pending = sum(r[11] == "not_adjudicated" for r in self.rows("Test Cases"))
         self.assertEqual(pending, 618)
@@ -170,6 +170,7 @@ class ProjectManagementTest(unittest.TestCase):
                     "D04-03": "accepted", "D05-03": "accepted",
                     "R04-03": "accepted", "R05-04": "accepted",
                     "D04-08": "accepted", "Q02-04": "accepted",
+                    "D03-01": "accepted", "R04-01": "accepted",
                     "R03-04": "accepted"}
         for key, state in expected.items():
             row = tasks[f"XPR-TSK-ASIS-{key}"]
@@ -180,9 +181,33 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertNotIn("accepted", {tasks["XPR-TSK-ASIS-Q01-02"][25]})
         self.assertEqual(tasks["XPR-TSK-ASIS-D01-03"][28], "documentary_deliverable")
         self.assertEqual(tasks["XPR-TSK-ASIS-R01-04"][28], "isolated_lab")
-        self.assertEqual((accept["documentary_acceptances"], accept["product_acceptances"]), (16, 0))
+        self.assertEqual((accept["documentary_acceptances"], accept["product_acceptances"]), (18, 0))
         self.assertEqual({r[0]: r[3] for r in self.rows("Action Register")}["XPR-COORD-OBL-DOC"],
                          "accepted")
+
+    def test_audit_populations_and_pbi_do_not_transfer_acceptance(self):
+        summary = self.model["summary"]
+        self.assertEqual(summary["pbi_status"], {"product": 19, "coordination": 13, "criteria": 45,
+            "criteria_met_bounded": 1, "criteria_pending": 44, "coordination_work": 26, "accepted_pbi": 0})
+        self.assertEqual(len(self.rows("Task Board")), 108)
+        native = self.rows("Native Kit Catalog")
+        self.assertEqual(Counter(r[0] for r in native), {"kit_0006_candidate": 120, "historical_only": 5})
+        self.assertEqual(sum(r[4] == "same_exact_label_not_equivalence" for r in native), 108)
+        self.assertEqual({r[5] for r in native}, {"NOT_RUN"})
+        directed = self.rows("Directed Results")
+        self.assertEqual(len(directed), 45)
+        self.assertEqual({r[-1] for r in directed}, {"excluded"})
+
+    def test_acceptance_views_separate_history_and_requirement_scope(self):
+        execution = {r[0]: r for r in self.rows("Execution Register")}
+        self.assertFalse(execution["XPR-TSK-ASIS-D05-03"][12])
+        self.assertEqual(execution["XPR-TSK-ASIS-D05-03"][-2], "documentary_deliverable")
+        findings = {r[0]: r for r in self.rows("Audit Findings") if r[1] == "Requirement test linkage"}
+        self.assertEqual(findings["REC-05"][2], "open")
+        for req in ("REC-03", "REC-04", "REC-06"):
+            self.assertEqual(findings[req][2], "resolved_bounded_linkage")
+        self.assertEqual({r[-1] for r in self.rows("Operational RTM")}, {"not_granted"})
+        self.assertEqual(sum(r[-1] == "direct_obligation" for r in self.rows("Action Register")), 5)
 
     def test_distinct_catalog_cases_are_not_counted_with_aggregates(self):
         cases = [r for r in self.rows("Test Cases") if r[1] == "Roku historical simulation"]
@@ -292,7 +317,7 @@ class ProjectManagementTest(unittest.TestCase):
         })
         self.assertEqual([metrics[key] for key in ("Tareas en revisión vigente",
             "Transiciones vigentes", "Pruebas sin disposición de trazabilidad", "Casos vigentes sin disposición")],
-            [63, 64, 618, 0])
+            [61, 68, 618, 0])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()

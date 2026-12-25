@@ -1,0 +1,127 @@
+{
+  "base": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+  "tasks": {
+    "XPR-TSK-ASIS-D03-01": {
+      "task": "XPR-TSK-ASIS-D03-01",
+      "criteria": [
+        "Localizar selección y mapeo de pistas, FFmpeg, encoders, HLS y recursos; distinguir transcodificación de remuxing.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "authority": {
+        "path": "doc/project-management/planning/backlog/execution-register.json",
+        "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+        "bytes": 537537,
+        "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f"
+      },
+      "state": {
+        "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/execution-state.json",
+        "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+        "bytes": 882,
+        "sha256": "bd2abe76f04894fd1c031c2a019c02e7e35272526b8e4de8a9ade24e0c31b352"
+      },
+      "files": [
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/documentation-impact.json",
+          "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+          "bytes": 4185,
+          "sha256": "46dcd3a613befab0343d740cbf42a587dd429f3b5d6c256edcf6eb224cf0d0b2"
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/findings.json",
+          "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+          "bytes": 2801,
+          "sha256": "d99b6ec6eb27845ef2be10697e7fa2a741eba4158612e3a794aa13da2bf8f3ee"
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/manifest.json",
+          "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+          "bytes": 3051,
+          "sha256": "a0e410949086c08761bf36b1796a9e0116b2611dba5eb878aa2cee1b38af51c3"
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/qualification.rst",
+          "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+          "bytes": 1775,
+          "sha256": "a1da68e9109107a90fd45ba459c824f623190f3da7e7ef352381ff18ca12d534"
+        }
+      ],
+      "boundary": "No se cualificó hardware, audio audible, socket, Windows ni NTFS.",
+      "exact_sources": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "revision": "33648adc33f5792723d5ea441dcd17d1c825e78a",
+          "bytes": 46108,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+          "revision": "b747458cf33731bba7d77dbbb3e68ad8f71035bb",
+          "bytes": 30322,
+          "sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603"
+        }
+      ],
+      "observations": [
+        "Bridge: audio 318–414, encoder 603–624, propiedad 637–700, sondeo 1027–1093.",
+        "Roku: selección y reescritura PMT/PID 667–747; no es encode."
+      ]
+    },
+    "XPR-TSK-ASIS-R04-01": {
+      "task": "XPR-TSK-ASIS-R04-01",
+      "criteria": [
+        "Vincular tamaño, identidad de entidad, discontinuidades y estimación parcial con sus pruebas.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "authority": {
+        "path": "doc/project-management/planning/backlog/execution-register.json",
+        "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+        "bytes": 537537,
+        "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f"
+      },
+      "state": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-01/execution-state.json",
+        "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+        "bytes": 1037,
+        "sha256": "97909c0c5854f1654277b4a6a27d9bd47a2d1b4ee50a62db0758facc87f7b509"
+      },
+      "files": [
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-01/documentation-impact.json",
+          "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+          "bytes": 7932,
+          "sha256": "22a0294f5faa849506ee702d44ad91bd81095eae939bdea510f2365d47d0f142"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-01/execution-record.json",
+          "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+          "bytes": 4353,
+          "sha256": "cbc7e709d8da000d2ed28b2e498aa317da7e7de41064b13c778872868c0422c4"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-01/findings.json",
+          "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+          "bytes": 15818,
+          "sha256": "3ad8cd63e897a7e96bc080297390773e06c92a1cefbaee7a01c541952f15711a"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-01/qualification.rst",
+          "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+          "bytes": 3302,
+          "sha256": "9c4873609b273a7b82023030914ccbaba9c448a932e7d193999350362ce20b9c"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-01/verification.json",
+          "revision": "54fca08eeeb1c4d260537e8d0d105f4fa99a2211",
+          "bytes": 892,
+          "sha256": "d29fe5d7748f057671d8130b28b775126da2d1c74e003bfc999767d863c8639d"
+        }
+      ],
+      "boundary": "No se infiere continuidad intermedia, identidad fuerte, borrado físico ni ejecución nativa.",
+      "report": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/r04-adjudication.json",
+        "sha256": "aed856848331b34531ccac38c57c132481683194a20425eebb36ab82786261e8"
+      }
+    }
+  },
+  "product_acceptance": false,
+  "native_execution": false
+}

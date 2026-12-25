@@ -23,6 +23,9 @@ import project_management_completion as completion
 import project_management_product_replay as current_replay
 import project_management_scope
 import project_management_operational
+import project_management_pbi_status as pbi_status
+import project_management_audit_populations as audit_populations
+import project_management_view_consistency as view_consistency
 
 ROOT = Path(__file__).resolve().parents[2]
 MANAGEMENT = "doc/project-management/"
@@ -691,6 +694,9 @@ def build(root):
     coordination.apply(root, sheets, summary)
     current_replay.apply(root, sheets, summary)
     completion.project_criteria(root, sheets, summary)
+    pbi_status.apply(root, sheets, summary)
+    audit_populations.apply(root, sheets, summary)
+    view_consistency.apply(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
 
 

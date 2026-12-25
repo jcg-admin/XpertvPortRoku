@@ -1,0 +1,903 @@
+{
+  "historical_catalog": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json",
+  "historical_sha256": "87492f416db41c3adb0847ea9582d6cf8fb98c83e96f7e5e5f8cda41d9931286",
+  "candidate_catalog_sha256": "3793030effa95216d9111c93572abe00b17f48cb62f55ced8f99f6d475e56a6e",
+  "candidate_archive_sha256": "76a2249a6960a6713f92691b02b55d11e6ef2fcbab541e69df09cb4fb911f663",
+  "kit_revision_as_declared": "UNCOMMITTED_CANDIDATE",
+  "executable_sha256": "f0788f5ffa67aa42ab7021c757af048df2a748fb5a73145ade2ef25c3def892a",
+  "counts": {
+    "historical": 113,
+    "current": 120,
+    "exact_label_overlap": 108,
+    "historical_only": 5,
+    "current_only": 12,
+    "native_executed": 0
+  },
+  "historical_only": [
+    {
+      "case_label": "Installer current provisional is retained",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/29",
+      "related_current_labels_not_equivalent": [
+        "Installer current provisional becomes the selected package"
+      ],
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer missing provisional cleanup is idempotent",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/31",
+      "related_current_labels_not_equivalent": [
+        "Installer missing provisional retirement is silent and idempotent",
+        "Installer native retirement treats a missing owned path idempotently"
+      ],
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer locked stale provisional remains rejected",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/30",
+      "related_current_labels_not_equivalent": [
+        "Installer locked stale provisional remains rejected on NTFS"
+      ],
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer stale provisional is discarded",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/28",
+      "related_current_labels_not_equivalent": [
+        "Installer sequence stale before write",
+        "Installer sequence stale provisional retirement retry"
+      ],
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer close failure has no durable retry",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/74",
+      "related_current_labels_not_equivalent": [
+        "Installer close retries outstanding retirements",
+        "Installer denied retirement resumes after reopening"
+      ],
+      "native_execution": "NOT_RUN"
+    }
+  ],
+  "current_catalog": [
+    {
+      "case_label": "Bridge language aliases",
+      "case_locator": "expected-cases.txt:1",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/0",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge Latin Spanish priority",
+      "case_locator": "expected-cases.txt:2",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/1",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge stable audio ordering",
+      "case_locator": "expected-cases.txt:3",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/2",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge ambiguous audio",
+      "case_locator": "expected-cases.txt:4",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/3",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge missing audio",
+      "case_locator": "expected-cases.txt:5",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/4",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge six-track ordering",
+      "case_locator": "expected-cases.txt:6",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/5",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer manifest version",
+      "case_locator": "expected-cases.txt:7",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/6",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer duplicate version",
+      "case_locator": "expected-cases.txt:8",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/7",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer missing version",
+      "case_locator": "expected-cases.txt:9",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/8",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer noncanonical version key",
+      "case_locator": "expected-cases.txt:10",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/9",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer manifest size",
+      "case_locator": "expected-cases.txt:11",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/10",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer download exact limit",
+      "case_locator": "expected-cases.txt:12",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/11",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer download excess",
+      "case_locator": "expected-cases.txt:13",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/12",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer source syntax",
+      "case_locator": "expected-cases.txt:14",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/13",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge owner and cancellation",
+      "case_locator": "expected-cases.txt:15",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/14",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge time budget boundary",
+      "case_locator": "expected-cases.txt:16",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/15",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge stale admission and SID",
+      "case_locator": "expected-cases.txt:17",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/16",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge encoder argument divergence",
+      "case_locator": "expected-cases.txt:18",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/17",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge language metadata overrides tag",
+      "case_locator": "expected-cases.txt:19",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/18",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge hints classify unknown audio",
+      "case_locator": "expected-cases.txt:20",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/19",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge classification priority and identity",
+      "case_locator": "expected-cases.txt:21",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/20",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge unknown language remains unknown",
+      "case_locator": "expected-cases.txt:22",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/21",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge audio count boundary",
+      "case_locator": "expected-cases.txt:23",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/22",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge complete transcode arguments",
+      "case_locator": "expected-cases.txt:24",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/23",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge HLS readiness boundaries",
+      "case_locator": "expected-cases.txt:25",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/24",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge HLS replaced session identity",
+      "case_locator": "expected-cases.txt:26",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/25",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer CRC reference vector",
+      "case_locator": "expected-cases.txt:27",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/26",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer product exception is failure",
+      "case_locator": "expected-cases.txt:28",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/27",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer sequence stale before write",
+      "case_locator": "expected-cases.txt:29",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/57",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer sequence stale after write retains predecessor",
+      "case_locator": "expected-cases.txt:30",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/58",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer current provisional becomes the selected package",
+      "case_locator": "expected-cases.txt:31",
+      "historical_locator": null,
+      "linkage": "current_only_label",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer missing provisional retirement is silent and idempotent",
+      "case_locator": "expected-cases.txt:32",
+      "historical_locator": null,
+      "linkage": "current_only_label",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer sequence replacement of selection during write",
+      "case_locator": "expected-cases.txt:33",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/59",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer sequence collision preserves existing file",
+      "case_locator": "expected-cases.txt:34",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/60",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer sequence consume verified snapshot",
+      "case_locator": "expected-cases.txt:35",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/61",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer sequence absent or replaced authority",
+      "case_locator": "expected-cases.txt:36",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/62",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer sequence pending retirement and retry",
+      "case_locator": "expected-cases.txt:37",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/63",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer sequence manual and embedded provenance",
+      "case_locator": "expected-cases.txt:38",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/64",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer sequence stale provisional retirement retry",
+      "case_locator": "expected-cases.txt:39",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/65",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer close retries outstanding retirements",
+      "case_locator": "expected-cases.txt:40",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/73",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer denied retirement resumes after reopening",
+      "case_locator": "expected-cases.txt:41",
+      "historical_locator": null,
+      "linkage": "current_only_label",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer retirement must preserve externally replaced path",
+      "case_locator": "expected-cases.txt:42",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/75",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer recovery preserves same bytes with a different identity",
+      "case_locator": "expected-cases.txt:43",
+      "historical_locator": null,
+      "linkage": "current_only_label",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer recovers a selection abandoned before close",
+      "case_locator": "expected-cases.txt:44",
+      "historical_locator": null,
+      "linkage": "current_only_label",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer unconfirmed journal never authorizes deletion",
+      "case_locator": "expected-cases.txt:45",
+      "historical_locator": null,
+      "linkage": "current_only_label",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer second session must not retire the active owner",
+      "case_locator": "expected-cases.txt:46",
+      "historical_locator": null,
+      "linkage": "current_only_label",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer damaged journal record preserves unrelated files",
+      "case_locator": "expected-cases.txt:47",
+      "historical_locator": null,
+      "linkage": "current_only_label",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer native handle preserves replacement",
+      "case_locator": "expected-cases.txt:48",
+      "historical_locator": null,
+      "linkage": "current_only_label",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer locked stale provisional remains rejected on NTFS",
+      "case_locator": "expected-cases.txt:49",
+      "historical_locator": null,
+      "linkage": "current_only_label",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer native retirement treats a missing owned path idempotently",
+      "case_locator": "expected-cases.txt:50",
+      "historical_locator": null,
+      "linkage": "current_only_label",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer native handle retries after sharing violation",
+      "case_locator": "expected-cases.txt:51",
+      "historical_locator": null,
+      "linkage": "current_only_label",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge sequence cancelled before producer ready",
+      "case_locator": "expected-cases.txt:52",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/66",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge sequence successor before ready preserves owner",
+      "case_locator": "expected-cases.txt:53",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/67",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge sequence suppresses obsolete success",
+      "case_locator": "expected-cases.txt:54",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/68",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge sequence cancellation during presentation suppresses success",
+      "case_locator": "expected-cases.txt:55",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/110",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge sequence budget expires before response",
+      "case_locator": "expected-cases.txt:56",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/111",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge sequence cancellation during probe prevents launch",
+      "case_locator": "expected-cases.txt:57",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/69",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge sequence HLS replaced during read",
+      "case_locator": "expected-cases.txt:58",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/70",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge sequence HLS epoch replaced during read",
+      "case_locator": "expected-cases.txt:59",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/112",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge sequence delayed retirement preserves successor",
+      "case_locator": "expected-cases.txt:60",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/71",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge response current owner and SID",
+      "case_locator": "expected-cases.txt:61",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/102",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge response replaced owner",
+      "case_locator": "expected-cases.txt:62",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/103",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge response wrong SID with same epoch",
+      "case_locator": "expected-cases.txt:63",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/104",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge response cancellation",
+      "case_locator": "expected-cases.txt:64",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/105",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge response expired budget",
+      "case_locator": "expected-cases.txt:65",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/106",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge writer rejects stale before header",
+      "case_locator": "expected-cases.txt:66",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/107",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge writer omits body after header revocation",
+      "case_locator": "expected-cases.txt:67",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/108",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Bridge writer sends current complete body",
+      "case_locator": "expected-cases.txt:68",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/109",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Harness missing directory",
+      "case_locator": "expected-cases.txt:69",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/32",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Harness missing file",
+      "case_locator": "expected-cases.txt:70",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/33",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Harness unreadable input",
+      "case_locator": "expected-cases.txt:71",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/34",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Harness wrong size",
+      "case_locator": "expected-cases.txt:72",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/35",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Harness wrong digest",
+      "case_locator": "expected-cases.txt:73",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/36",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Harness valid identity",
+      "case_locator": "expected-cases.txt:74",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/37",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Harness failure precedence",
+      "case_locator": "expected-cases.txt:75",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/38",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Harness failure before unavailable fixture",
+      "case_locator": "expected-cases.txt:76",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/39",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Harness consumer access denial is failure",
+      "case_locator": "expected-cases.txt:77",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/40",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP stored",
+      "case_locator": "expected-cases.txt:78",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/41",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP deflated",
+      "case_locator": "expected-cases.txt:79",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/42",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP multiple",
+      "case_locator": "expected-cases.txt:80",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/43",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP compressed-manifest",
+      "case_locator": "expected-cases.txt:81",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/44",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP no-manifest",
+      "case_locator": "expected-cases.txt:82",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/45",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP wrong-version",
+      "case_locator": "expected-cases.txt:83",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/46",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP ambiguous-version",
+      "case_locator": "expected-cases.txt:84",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/47",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP identity-mismatch",
+      "case_locator": "expected-cases.txt:85",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/48",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP identity-size",
+      "case_locator": "expected-cases.txt:86",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/49",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP crc",
+      "case_locator": "expected-cases.txt:87",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/50",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP trailing",
+      "case_locator": "expected-cases.txt:88",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/51",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP concatenated",
+      "case_locator": "expected-cases.txt:89",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/52",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP local-name",
+      "case_locator": "expected-cases.txt:90",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/53",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP truncated-eob",
+      "case_locator": "expected-cases.txt:91",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/54",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP duplicate",
+      "case_locator": "expected-cases.txt:92",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/55",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP ratio-over",
+      "case_locator": "expected-cases.txt:93",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/56",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-stored-final",
+      "case_locator": "expected-cases.txt:94",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/76",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-fixed-final",
+      "case_locator": "expected-cases.txt:95",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/77",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-dynamic-final",
+      "case_locator": "expected-cases.txt:96",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/78",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-mixed-blocks",
+      "case_locator": "expected-cases.txt:97",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/79",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-empty-padding",
+      "case_locator": "expected-cases.txt:98",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/80",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-stored-padding",
+      "case_locator": "expected-cases.txt:99",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/81",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-empty-stored",
+      "case_locator": "expected-cases.txt:100",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/82",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-stored-incomplete",
+      "case_locator": "expected-cases.txt:101",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/83",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-stored-complement",
+      "case_locator": "expected-cases.txt:102",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/84",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-nonfinal",
+      "case_locator": "expected-cases.txt:103",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/85",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-reserved-block",
+      "case_locator": "expected-cases.txt:104",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/86",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-fixed-truncated",
+      "case_locator": "expected-cases.txt:105",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/87",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-dynamic-truncated",
+      "case_locator": "expected-cases.txt:106",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/88",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-dynamic-trailing",
+      "case_locator": "expected-cases.txt:107",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/89",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-empty-concatenated",
+      "case_locator": "expected-cases.txt:108",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/90",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-size-understated",
+      "case_locator": "expected-cases.txt:109",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/91",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-size-overstated",
+      "case_locator": "expected-cases.txt:110",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/92",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-empty-without-eob",
+      "case_locator": "expected-cases.txt:111",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/93",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer ZIP raw-distance-without-history",
+      "case_locator": "expected-cases.txt:112",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/94",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer deflate bounded empty blocks",
+      "case_locator": "expected-cases.txt:113",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/95",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer admission exact bounds",
+      "case_locator": "expected-cases.txt:114",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/96",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer admission archive excess",
+      "case_locator": "expected-cases.txt:115",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/97",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer admission expanded excess",
+      "case_locator": "expected-cases.txt:116",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/98",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer admission entry excess",
+      "case_locator": "expected-cases.txt:117",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/99",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer admission member excess",
+      "case_locator": "expected-cases.txt:118",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/100",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer admission manifest excess",
+      "case_locator": "expected-cases.txt:119",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/101",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    },
+    {
+      "case_label": "Installer native route validates downloaded consumption",
+      "case_locator": "expected-cases.txt:120",
+      "historical_locator": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-four/case_results.json#/cases/72",
+      "linkage": "same_exact_label_not_equivalence",
+      "native_execution": "NOT_RUN"
+    }
+  ]
+}

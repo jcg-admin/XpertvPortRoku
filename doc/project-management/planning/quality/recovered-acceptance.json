@@ -4833,6 +4833,150 @@
         "kind": "bounded_termination",
         "sha256": "9eb70ba0ca9b58a4e2945cd04b6e2d08b42dcb86198e022aad03db958dc22ee1"
       }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-01",
+      "disposition": "acceptance_granted",
+      "finding": "Mapeo de audio, sondeo FFmpeg, encoders, HLS y propietario documentados por fuentes públicas con SHA exacto. El sondeo AMF no equivale al encoder desplegado; H.264/AAC es transcodificación, no remux. Roku selecciona por PMT/PID, sin codificar.",
+      "next_action": "No se cualificó hardware, audio audible, socket, Windows ni NTFS.",
+      "proof": {
+        "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-D03-01"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Localizar selección y mapeo de pistas, FFmpeg, encoders, HLS y recursos; distinguir transcodificación de remuxing.",
+          "result": "met",
+          "observation": "Mapeo de audio, sondeo FFmpeg, encoders, HLS y propietario documentados por fuentes públicas con SHA exacto. El sondeo AMF no equivale al encoder desplegado; H.264/AAC es transcodificación, no remux. Roku selecciona por PMT/PID, sin codificar."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Identidades exactas, revisión independiente y límites conservados."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json#/tasks/XPR-TSK-ASIS-D03-01",
+          "observation": "Mapeo de audio, sondeo FFmpeg, encoders, HLS y propietario documentados por fuentes públicas con SHA exacto. El sondeo AMF no equivale al encoder desplegado; H.264/AAC es transcodificación, no remux. Roku selecciona por PMT/PID, sin codificar."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json#/tasks/XPR-TSK-ASIS-D03-01",
+          "observation": "Se cotejaron fuentes, informe y estado histórico."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json#/tasks/XPR-TSK-ASIS-D03-01",
+          "observation": "Se cotejaron fuentes, informe y estado histórico."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json#/tasks/XPR-TSK-ASIS-D03-01",
+          "observation": "Se cotejaron fuentes, informe y estado histórico."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json#/tasks/XPR-TSK-ASIS-D03-01",
+          "observation": "Se cotejaron fuentes, informe y estado histórico."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json#/tasks/XPR-TSK-ASIS-D03-01",
+          "observation": "Se cotejaron fuentes, informe y estado histórico."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se cualificó hardware, audio audible, socket, Windows ni NTFS.",
+      "dependency_resolved": false,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json",
+        "kind": "parallel_documentary",
+        "sha256": "fae3b2b5312401a3d4e75ccf5445b89f4d4b4fe94960ed8510b9e2a4a4a5127b"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D03-01"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-01",
+      "disposition": "acceptance_granted",
+      "finding": "Tamaño y rango, identidad de entidad, continuidad PTS y estimación parcial contrastados por rutina e historial. La observación de 93 s sólo es una estimación.",
+      "next_action": "No se infiere continuidad intermedia, identidad fuerte, borrado físico ni ejecución nativa.",
+      "proof": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-01/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-R04-01"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Vincular tamaño, identidad de entidad, discontinuidades y estimación parcial con sus pruebas.",
+          "result": "met",
+          "observation": "Tamaño y rango, identidad de entidad, continuidad PTS y estimación parcial contrastados por rutina e historial. La observación de 93 s sólo es una estimación."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Identidades exactas, revisión independiente y límites conservados."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json#/tasks/XPR-TSK-ASIS-R04-01",
+          "observation": "Tamaño y rango, identidad de entidad, continuidad PTS y estimación parcial contrastados por rutina e historial. La observación de 93 s sólo es una estimación."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json#/tasks/XPR-TSK-ASIS-R04-01",
+          "observation": "Se cotejaron fuentes, informe y estado histórico."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json#/tasks/XPR-TSK-ASIS-R04-01",
+          "observation": "Se cotejaron fuentes, informe y estado histórico."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json#/tasks/XPR-TSK-ASIS-R04-01",
+          "observation": "Se cotejaron fuentes, informe y estado histórico."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json#/tasks/XPR-TSK-ASIS-R04-01",
+          "observation": "Se cotejaron fuentes, informe y estado histórico."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json#/tasks/XPR-TSK-ASIS-R04-01",
+          "observation": "Se cotejaron fuentes, informe y estado histórico."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se infiere continuidad intermedia, identidad fuerte, borrado físico ni ejecución nativa.",
+      "dependency_resolved": false,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/parallel-documentary-review.json",
+        "kind": "parallel_documentary",
+        "sha256": "fae3b2b5312401a3d4e75ccf5445b89f4d4b4fe94960ed8510b9e2a4a4a5127b"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-R04-01"
+      }
     }
   ],
   "directed": []

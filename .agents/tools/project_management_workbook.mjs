@@ -107,6 +107,16 @@ const metrics = [
   ["Tareas reabiertas por decisión", has("Task Board", "AD", "reopened"), "Sólo con nuevo hecho y autoridad"],
   ["Tareas con impedimento comprobado", count("Task Board", "AF"), "Local, no bloqueo del proyecto"],
   ["Obligaciones directas completadas", `COUNTIFS(${range("Action Register", "A")},"XPR-COORD-OBL-*",${range("Action Register", "D")},"accepted")`, "Sólo alcance adjudicado"],
+  ["PBI con aceptación explícita", has("Product Backlog", columnFor("Product Backlog", "PBI acceptance"), "granted"), "19 de producto más 13 de coordinación; no se heredan cierres de tareas"],
+  ["Criterios de PBI registrados", count("PBI Criteria", "A"), "Un criterio por declaración original; denominador = 45"],
+  ["Criterios de PBI cumplidos por alcance", has("PBI Criteria", "D", "met_bounded"), "No acredita aceptación del PBI"],
+  ["Criterios de PBI pendientes", has("PBI Criteria", "J", "pending"), "Incluye evidencia parcial, no equivale a falta de actividad"],
+  ["Entregables descompuestos de coordinación", count("Coordination Work", "A"), "Separados del registro histórico de 108 tareas"],
+  ["Dependencias obligatorias resueltas", has("Dependencies", "E", "required_completion_verified"), "Aceptación explícita de la condición de entrada"],
+  ["Casos del kit nativo candidato", has("Native Kit Catalog", "A", "kit_0006_candidate"), "Población esperada independiente; no se suma a 113 históricos"],
+  ["Casos del kit sin ejecución nativa", `COUNTIFS(${range("Native Kit Catalog", "A")},"kit_0006_candidate",${range("Native Kit Catalog", "F")},"NOT_RUN")`, "El kit compilado no cuenta como ejecución"],
+  ["Resultados dirigidos por fase, no aditivos", count("Directed Results", "A"), "Roku 20 × 2 fases y Desktop 5 resultados por fase; no se suman a campañas vigentes"],
+
 
 
 ];
@@ -239,6 +249,16 @@ const historical = model.summary.test_results;
 const populations = model.summary.execution_populations.campaigns;
 const op = model.summary.operational;
 const expected_populations = {
+  "PBI con aceptación explícita": model.summary.pbi_status.accepted_pbi,
+  "Criterios de PBI registrados": model.summary.pbi_status.criteria,
+  "Criterios de PBI cumplidos por alcance": model.summary.pbi_status.criteria_met_bounded,
+  "Criterios de PBI pendientes": model.summary.pbi_status.criteria_pending,
+  "Entregables descompuestos de coordinación": model.summary.pbi_status.coordination_work,
+  "Dependencias obligatorias resueltas": op.dependencies.resolved_mandatory_edges,
+  "Casos del kit nativo candidato": model.summary.audit_populations.kit_cases,
+  "Casos del kit sin ejecución nativa": model.summary.audit_populations.kit_cases - model.summary.audit_populations.kit_executed,
+  "Resultados dirigidos por fase, no aditivos": model.summary.audit_populations.directed_phase_records,
+
   "Tareas iniciadas con evidencia histórica": model.summary.completion_control.historically_started ?? 0,
   "Tareas con terminación verificada": model.summary.completion_control.verified_deliverable_scope ?? 0,
   "Tareas terminadas y aceptadas por alcance": op.states.accepted ?? 0,

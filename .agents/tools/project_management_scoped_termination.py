@@ -164,3 +164,43 @@ def verify(root, task, spec, data):
             audio_model(report, proof["results"])
         else:
             require(False, key)
+
+
+def verify_parallel_documentary(root, task, spec, data):
+    """Verifica las entregas de ingeniería conciliadas en paralelo al libro."""
+    key = task["id"]
+    item = data["tasks"][key]
+    original = json.loads(pinned(root, item["authority"]))
+    reference = audit.index_unique(original["tasks"])[key]
+    require(not data["native_execution"] and not data["product_acceptance"]
+            and spec["scope"] == "documentary_deliverable"
+            and not reference["dependencies"] and item["criteria"] == task["acceptance"] == reference["acceptance"]
+            and item["boundary"] == spec["boundary"]
+            and json.loads(pinned(root, item["state"]))["state"] == "awaiting_review", key)
+    for entry in item["files"]:
+        pinned(root, entry)
+    if key.endswith("D03-01"):
+        hashes = ("6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+                  "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603")
+        require(tuple(audit.digest(pinned(root, e)) for e in item["exact_sources"]) == hashes, key)
+    elif key.endswith("R04-01"):
+        info = item["report"]
+        raw = (root / info["path"]).read_bytes()
+        require(audit.digest(raw) == info["sha256"], key)
+        report = json.loads(raw)
+        require(report["task"] == key and report["base"] == data["base"]
+                and report["scope"] == "documentary_static_only"
+                and not report["native_run"] and not report["product_accepted"]
+                and len(report["manifest_files"]) == 7 and len(report["historical_evidence"]) == 5
+                and len(report["source_localizers"]) == 7 and len(report["destination_preimages"]) == 5, key)
+        for entry in report["historical_evidence"]:
+            pinned(root, entry)
+        for entry in report["source_localizers"].values():
+            path = entry["path"]
+            content = audit.git(root, "show", f"{entry['source_revision']}:{path}")
+            start, end = entry["lines"]
+            require(audit.digest(content) == entry["source_sha256"]
+                    and audit.digest(b"".join(content.splitlines(keepends=True)[start-1:end])) ==
+                    entry["routine_sha256"], key)
+    else:
+        require(False, key)

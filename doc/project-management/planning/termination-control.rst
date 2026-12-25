@@ -75,3 +75,20 @@ históricos. Se preservaron las dependencias formales de la cartera.
 D04-08 termina la propuesta reversible, no la admisión ni el retiro.
 Q02-04 termina la búsqueda acotada, no la recuperación de los cinco
 artefactos exactos. Ambos residuales retienen su autoridad previa.
+
+Adjudicación y conciliación de vistas
+-------------------------------------
+
+El registro de 108 tareas no cambia de población. La descomposición de
+coordinación conserva 26 entregables, sus condiciones de entrada y su
+criterio original, en una población distinta de las tareas registradas.
+Las 32 PBI se proyectan por separado de sus tareas. Los 45 criterios
+permanecen anclados a su declaración; custodia aprobada por alcance no
+equivale a aceptación de PBI ni a cualificación integral de perfiles.
+
+El kit candidato contiene 120 etiquetas, 108 iguales al catálogo de
+113 casos históricos. Hay cinco etiquetas sólo históricas y doce sólo
+en el kit. La coincidencia de etiqueta no certifica equivalencia ni
+ejecución. Se registran 45 observaciones dirigidas por fase sin sumarlas
+a las campañas vigentes. D03-01 y R04-01 se aceptan en alcance documental;
+no se cualifica producto ni ejecución nativa.

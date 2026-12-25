@@ -372,6 +372,20 @@ def validate_requirement_partition(functional, nonfunctional, coverage):
         raise ValueError("Coverage must contain exactly one row per canonical requirement")
 
 
+def candidate_criteria(root, expected, source=None):
+    """Exige criterios observables con ancla única para los REC existentes."""
+    registered = read(root, "doc/project-management/planning/requirements/candidate-criteria.json") if source is None else source
+    if set(registered) != expected:
+        raise ValueError("Candidate acceptance criterion population differs")
+    result = {}
+    for key, entry in registered.items():
+        if not entry["text"].strip():
+            raise ValueError(f"Empty acceptance criterion: {key}")
+        locator, _ = location(root, entry["path"], entry["anchor"])
+        result[key] = entry["text"], locator
+    return result
+
+
 def requirements_catalog(root, catalog, units, sheets, edges):
     """Distingue identidad, tipo, criterio y estados de los requisitos."""
     validate_observation_aliases(root, catalog)
@@ -393,6 +407,7 @@ def requirements_catalog(root, catalog, units, sheets, edges):
     header = ["Identity", "Statement", "Kind", "BABOK attributes", "Criterion",
               "Authority locator", "Source revision", "Knowledge unit"] + statuses
     existing = sheets["Functional Requirements"]["rows"]
+    criteria = candidate_criteria(root, {r[0] for r in existing if r[0].startswith("REC-")})
     old_coverage = sheets["Coverage Report"]["rows"]
     retained_coverage = [row for row in old_coverage if not str(row[0]).startswith("NFR-SOURCE:")]
     preserved_requirements = {}
@@ -405,12 +420,11 @@ def requirements_catalog(root, catalog, units, sheets, edges):
             number = int(locator.rsplit(":", 1)[1])
             candidates = [u for u in candidates if u["first"] <= number <= u["last"]]
         kid = candidates[0]["id"] if len(candidates) == 1 else None
-        qualification = "verified_portable_native_pending" if key == "XPR-REQ-D05-RETIREMENT" else "documented"
-        preserved_requirements[key] = [key, description, "functional", None,
-            "Verificar el resultado observable en el contrato y sus límites.",
+        text, criterion_locator = criteria[key]
+        sheets["References"]["rows"].append(["acceptance_criterion", key, criterion_locator])
+        preserved_requirements[key] = [key, description, "functional", None, text,
             locator, current_revision(root, authority), kid,
-            *base_status[:2], "materialized" if key == "XPR-REQ-D05-RETIREMENT" else "not_adjudicated",
-            qualification, *base_status[4:]]
+            *base_status[:2], "not_adjudicated", "documented", *base_status[4:]]
     functional = list(preserved_requirements.values())
     nfr = []
     for key, entry in declared.items():
