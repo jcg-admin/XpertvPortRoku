@@ -11,7 +11,7 @@
       "obligation": "XPR-COORD-OBL-D05",
       "revision": "1ada50b323968da58c4e38e86ed6f1721ca8c622",
       "disposition": "verified_portable_native_pending",
-      "bound": "RED 70/71; GREEN 75/75. net48 compilado dos veces; ejecución Windows/NTFS NOT_RUN.",
+      "bound": "Reproducción: 70 PASS/1 FAIL a 75 PASS. Provisional: RED 76 PASS/1 FAIL a GREEN 77 PASS; .NET Framework 4.8 compiló dos veces; Windows/NTFS NOT_RUN.",
       "evidence": [
         {
           "path": ".agents/workspace/product-characterization/runs/coord-d05-reproduction/execution.json",
@@ -28,6 +28,69 @@
         {
           "path": ".agents/workspace/product-characterization/runs/coord-d05-reproduction/net48/identity.sha256",
           "sha256": "237fc57c62bb5bdad808aa25853bbc4837c6abc4a20450a532cfc68faac875a4"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d05-provisional-coverage/execution.json",
+          "sha256": "b4fa42f5dd0eade8fd187de3d7d5086313d9827a58a7eb365af46b9f8e2401f9",
+          "revision": "e41aa48c7a4b5d42986d8dbba9f62e94d1cd8376"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d05-provisional-coverage/green.log",
+          "sha256": "1e8107b0ca7f5d5f22f94b8d29cbe4f9699a82a4216b2e8d029d22ae9659f6a3",
+          "revision": "e41aa48c7a4b5d42986d8dbba9f62e94d1cd8376"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d05-provisional-coverage/red.log",
+          "sha256": "e865befe547638d7aaa78af0f3f2c26edc7829d269fd3f9316f23b4e7b190cf4",
+          "revision": "e41aa48c7a4b5d42986d8dbba9f62e94d1cd8376"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d05-provisional-coverage/net48.sha256",
+          "sha256": "4d5c058197003c913223bdabb82f987375177469b7e66a242a6526a1d8f9c04d",
+          "revision": "e41aa48c7a4b5d42986d8dbba9f62e94d1cd8376"
+        }
+      ],
+      "latest": "e41aa48c7a4b5d42986d8dbba9f62e94d1cd8376",
+      "cases": [
+        {
+          "label": "Installer sequence stale after write retains predecessor",
+          "profile": "D05 follow-up portable",
+          "result": "PASS",
+          "source": "tests/desktop/PackageSelectionCharacterization.cs",
+          "evidence": ".agents/workspace/product-characterization/runs/coord-d05-provisional-coverage/green.log",
+          "limit": "Clase productiva; identidad y disposición de archivo controladas."
+        },
+        {
+          "label": "Installer current provisional becomes the selected package",
+          "profile": "D05 follow-up portable",
+          "result": "PASS",
+          "source": "tests/desktop/PackageSelectionCharacterization.cs",
+          "evidence": ".agents/workspace/product-characterization/runs/coord-d05-provisional-coverage/green.log",
+          "limit": "Clase productiva; identidad y disposición de archivo controladas."
+        },
+        {
+          "label": "Installer sequence stale provisional retirement retry",
+          "profile": "D05 follow-up portable",
+          "result": "PASS",
+          "source": "tests/desktop/PackageSelectionCharacterization.cs",
+          "evidence": ".agents/workspace/product-characterization/runs/coord-d05-provisional-coverage/green.log",
+          "limit": "Clase productiva; identidad y disposición de archivo controladas."
+        },
+        {
+          "label": "Installer missing provisional retirement is silent and idempotent",
+          "profile": "D05 follow-up portable",
+          "result": "PASS",
+          "source": "tests/desktop/PackageSelectionCharacterization.cs",
+          "evidence": ".agents/workspace/product-characterization/runs/coord-d05-provisional-coverage/green.log",
+          "limit": "Clase productiva; identidad y disposición de archivo controladas."
+        },
+        {
+          "label": "Installer locked stale provisional remains rejected on NTFS",
+          "profile": "D05 follow-up Windows/NTFS",
+          "result": "NOT_RUN",
+          "source": "tests/desktop/PackageSelectionCharacterization.cs",
+          "evidence": ".agents/workspace/product-characterization/runs/coord-d05-provisional-coverage/execution.json",
+          "limit": "Compilado; FileShare.None y handle NTFS no ejercitados."
         }
       ]
     },
@@ -35,7 +98,7 @@
       "obligation": "XPR-COORD-OBL-D02-R02",
       "revision": "93330ccd6478569cca5bd3142f7b23ae87c50b46",
       "disposition": "cross_runtime_replay_verified_native_pending",
-      "bound": "35/35 en BridgeTask y 54/54 en VideoPlayer con bytes Desktop; regresión Roku 352/352. Sin socket real, dispositivo nativo ni recuperación de avances anteriores.",
+      "bound": "35/35 BridgeTask, 64/64 VideoPlayer y 362/362 Roku local. Los mutantes distinguen época y nodo. Sin scheduler Roku físico ni socket integrado.",
       "evidence": [
         {
           "path": ".agents/workspace/product-characterization/runs/coord-d02-r02-wire/replay.json",
@@ -52,6 +115,60 @@
         {
           "path": ".agents/workspace/product-characterization/runs/coord-d02-r02-wire/net48-wire.sha256",
           "sha256": "7a5e245a2a7b8d0b7c17f9e4f5bac096bf41e2d5a2b3f8aa9a216dd94906137a"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d02-r02-epoch/execution.json",
+          "sha256": "710bc16c66e3be7502940e229d02ef230cb35c94cefb58bbd2c43f6fde22d556",
+          "revision": "249c34ff0c21b34b4087a8f4d999584d9bbfedb8"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d02-r02-epoch/replay.json",
+          "sha256": "3f561b59f9e77d0b4bce5caec5ece36efeb06b554ef3f7e401b8dba630f15c1e",
+          "revision": "249c34ff0c21b34b4087a8f4d999584d9bbfedb8"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d02-r02-epoch/player.log",
+          "sha256": "161d23a70e7661c40435bca621edf6a3e5ceb6d6cd56de84dfb0fd2f46cf734e",
+          "revision": "249c34ff0c21b34b4087a8f4d999584d9bbfedb8"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d02-r02-epoch/bridge.log",
+          "sha256": "670b78699f2ad1495735baa5a1d265f04465e8024dc79eccad22b1e708de8b6d",
+          "revision": "249c34ff0c21b34b4087a8f4d999584d9bbfedb8"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d02-r02-epoch/roku-regression.log",
+          "sha256": "de936a8c9e8c536cb17fb129f46300b8488dda9df410277b60b9a1bb8c3e2c03",
+          "revision": "249c34ff0c21b34b4087a8f4d999584d9bbfedb8"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d02-r02-epoch/mutation-epoch.log",
+          "sha256": "14f149fed51f46d1fe7cebcf87b209bdde0eba2e6b4dfd855c0074daac140e2c",
+          "revision": "249c34ff0c21b34b4087a8f4d999584d9bbfedb8"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d02-r02-epoch/mutation-owner.log",
+          "sha256": "d74b3e99dbc60702d50b29f8dfa411d1a83d56102f4330c7c5b29a29d06e8ea8",
+          "revision": "249c34ff0c21b34b4087a8f4d999584d9bbfedb8"
+        }
+      ],
+      "latest": "249c34ff0c21b34b4087a8f4d999584d9bbfedb8",
+      "cases": [
+        {
+          "label": "Current node cannot admit stale epoch",
+          "profile": "D02/R02 follow-up brs",
+          "result": "PASS",
+          "source": "tests/roku/session_delivery.brs",
+          "evidence": ".agents/workspace/product-characterization/runs/coord-d02-r02-epoch/player.log",
+          "limit": "VideoPlayer productivo con resultados de BridgeTask y transporte controlado."
+        },
+        {
+          "label": "Fresh epoch cannot admit canceled node",
+          "profile": "D02/R02 follow-up brs",
+          "result": "PASS",
+          "source": "tests/roku/session_delivery.brs",
+          "evidence": ".agents/workspace/product-characterization/runs/coord-d02-r02-epoch/player.log",
+          "limit": "VideoPlayer productivo con resultados de BridgeTask y transporte controlado."
         }
       ]
     }

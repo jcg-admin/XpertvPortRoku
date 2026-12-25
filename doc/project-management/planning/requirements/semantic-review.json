@@ -67,6 +67,13 @@
       "basis": "Se distinguen necesidades inferidas de usuarios y autoridad de Dirección; no hay entrevistas ni validación de negocio."
     },
     {
+      "unit": "XPR-KU-00030",
+      "path": "doc/architecture/bridge.rst",
+      "indexed_sha256": "4fbb73a7c5bcc329de853aba256518a172b9f7046ecc14cc3faa783e8982fc3b",
+      "disposition": "known_test_boundary",
+      "basis": "BR1 distingue el acuse HTTP de la terminación de FFmpeg; 1200 ms es el plazo del cliente de paro. El ensayo histórico sustituye reloj y transporte; no autoriza repetir el STOP global."
+    },
+    {
       "unit": "XPR-KU-00031",
       "path": "doc/architecture/bridge-flow.rst",
       "indexed_sha256": "b2f5da1422a5cd23d181fe99d6ff438378ba8be7e3d5b88fafbe1555790895cc",
@@ -100,6 +107,13 @@
       "indexed_sha256": "f27aa2cb8e56fb1d40bfd3c8fa07f70c35fe2711a8d6e0eadb502206c6405007",
       "disposition": "contract_boundary",
       "basis": "El presupuesto compartido de 15 500 ms acota espera observada, no disco, inicio/cierre del sistema ni escritura de red."
+    },
+    {
+      "unit": "XPR-KU-00063",
+      "path": "doc/quality/desktop-check.rst",
+      "indexed_sha256": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974",
+      "disposition": "retained_historical",
+      "basis": "En los PE de referencia, MethodDef y Constant muestran diferencias con las fuentes: build 49 frente a 47 y recurso de 1 480 538 bytes. La comparación estática no demuestra invocación ni procedencia de compilación."
     },
     {
       "unit": "XPR-KU-00074",
@@ -151,6 +165,41 @@
       "basis": "Distingue liberación de respuestas HTTP, prioridad del ZIP y persistencia. El doble no confirma cierre Windows real."
     },
     {
+      "unit": "XPR-KU-00088",
+      "path": "doc/architecture/installer-flow.rst",
+      "indexed_sha256": "7db722c8beb58ff832b78d9b1fa4a36d36aa6ca9a52f1466d9574b84e9726452",
+      "disposition": "retained_historical",
+      "basis": "R65 identifica MethodDef 06000041 del ensamblado histórico según su revisión. El diagrama de dobles y su SVG pendiente no representan tráfico de Roku físico."
+    },
+    {
+      "unit": "XPR-KU-00089",
+      "path": "doc/architecture/installer-flow.rst",
+      "indexed_sha256": "e2eb28a81f38bad2dfb8b2f5e232a664eb9f1d2e3e91a386a070e32bf3eabb1c",
+      "disposition": "method_boundary",
+      "basis": "Los 36 generados son 15 constructores y 21 delegados; R58 queda fuera. Las escrituras de capturas pertenecen al método que prepara el delegado; contar la lambda en ambas salidas duplicaría el token."
+    },
+    {
+      "unit": "XPR-KU-00090",
+      "path": "doc/architecture/installer-flow.rst",
+      "indexed_sha256": "948ff200f8ca348dd9ea159fdba22e004c9ddf9d80a5560916b45b8360b4b64f",
+      "disposition": "contract_boundary",
+      "basis": "El paquete leído por R41 antecede al envío R79; el 100% de progreso no acredita éxito. El orden histórico de selección de R31 no acredita la procedencia de bytes en el Installer actual."
+    },
+    {
+      "unit": "XPR-KU-00091",
+      "path": "doc/architecture/installer-flow.rst",
+      "indexed_sha256": "cecb25e4ce25ae8ce2e794deaf775d6e322cc934ba6abfa3783a40a66b378da7",
+      "disposition": "known_test_boundary",
+      "basis": "El procedimiento propone VM .NET 4.8 aislada, callbacks invertidos y observación de temporales. No se acredita destrucción WinForms, colas ni medición nativa desde Linux."
+    },
+    {
+      "unit": "XPR-KU-00092",
+      "path": "doc/architecture/installer-flow.rst",
+      "indexed_sha256": "e3359e4129df85db92c35d0457343466af8894b09df7c00edb1f800324c19775",
+      "disposition": "known_test_boundary",
+      "basis": "En arnés sintético 6 de 7 fallaron antes: el avance usa generación de UI y revalida los campos de preferencias. El retiro histórico tolera errores, sin comprobar latencia ni persistencia."
+    },
+    {
       "unit": "XPR-KU-00094",
       "path": "doc/requirements/audio-selection.rst",
       "indexed_sha256": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6",
@@ -163,6 +212,41 @@
       "indexed_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
       "disposition": "model_boundary",
       "basis": "Lectura estática de destinos y consumidores. HTTP 200 léxico, JSON y autorización son capas separadas; se conserva el límite sin conexiones reales."
+    },
+    {
+      "unit": "XPR-KU-00100",
+      "path": "doc/architecture/ota.rst",
+      "indexed_sha256": "4b8be205a7fca31441202982366f501be4b9c11f3f568bfcbd12796d91fa1889",
+      "disposition": "known_test_boundary",
+      "basis": "N-01 valida el estado para la pantalla de diagnóstico en escritorio. La presentación en Roku sigue pendiente; no corresponde al instalador Windows."
+    },
+    {
+      "unit": "XPR-KU-00101",
+      "path": "doc/architecture/ota.rst",
+      "indexed_sha256": "04a1b946280435cd3e0889475db7424b63f349efd3f05ffbd213c896c63ce0e7",
+      "disposition": "contract_boundary",
+      "basis": "RunOtaCheck publica antes de done; kit_invalido no equivale a ok_al_dia. El anuncio de compilación es independiente incluso cuando se rechaza el kit."
+    },
+    {
+      "unit": "XPR-KU-00102",
+      "path": "doc/architecture/ota.rst",
+      "indexed_sha256": "d0729272c3f5f20248f1c0a824692c35c42244ff220be55fd126d258a695cf22",
+      "disposition": "known_test_boundary",
+      "basis": "La campaña conserva tres discrepancias históricas frente a cero en el corregido: 21 combinaciones y tres controles adicionales de registro. No mide latencia, persistencia ni despacho paralelo."
+    },
+    {
+      "unit": "XPR-KU-00103",
+      "path": "doc/architecture/ota.rst",
+      "indexed_sha256": "d92c8e2473c1a8416b4164aafc4abda94219fa1bcbf641edfa6799e8753387bf",
+      "disposition": "contract_boundary",
+      "basis": "La relectura acredita la copia local, no procedencia ni atomicidad. El piso de compatibilidad es el kit incluido; la política ante versión intermedia queda por decidir."
+    },
+    {
+      "unit": "XPR-KU-00104",
+      "path": "doc/architecture/ota.rst",
+      "indexed_sha256": "8e723b422c0e81798f6da6622ded2bd3a4695fb5779077384e5f40e9866a335e",
+      "disposition": "contract_boundary",
+      "basis": "Los 1 800 segundos regulan renovación y los 60 segundos separan consultas; ninguno acredita expiración. La omisión de una segunda alta no vincula la primera respuesta al kit más nuevo."
     },
     {
       "unit": "XPR-KU-00132",
@@ -550,11 +634,25 @@
       "basis": "Describe D05 de revisión Desktop privada: callbacks, efecto y cierre físico son distintos. No se extrapola al avance posterior."
     },
     {
+      "unit": "XPR-KU-00349",
+      "path": "doc/architecture/bridge.rst",
+      "indexed_sha256": "ffcfe75202ec466ae7dc9d23db4429a342b1c1ece2fcc8d581e502ef1f144112",
+      "disposition": "contract_boundary",
+      "basis": "La autoridad privada distingue desvincular bajo procLock de liberar y enviar fuera. La respuesta retenida no demuestra vigencia; no se transfiere la implementación a la base común."
+    },
+    {
       "unit": "XPR-KU-00350",
       "path": "doc/architecture/bridge-flow.rst",
       "indexed_sha256": "fbc4b55d6cd6aef52ae9e266009b0392a1a37643e700f5a89c84a2508da1c072",
       "disposition": "retained_historical",
       "basis": "Los cruces generación Roku, época Bridge y SID no unifican autoridad. El resultado 200 puede haber perdido vigencia."
+    },
+    {
+      "unit": "XPR-KU-00352",
+      "path": "doc/quality/desktop-check.rst",
+      "indexed_sha256": "0042b7a79aa6825cb27ded9ade82d3b52c471db17d60d9e472dfd6ea06a4add6",
+      "disposition": "known_test_boundary",
+      "basis": "El antecedente privado conserva cinco arneses y N01–N08 por revisión y perfil. Compilar net48 o ejecutar CoreCLR no califica el runtime STA."
     },
     {
       "unit": "XPR-KU-00354",
@@ -571,11 +669,25 @@
       "basis": "Conciliación D04 de revisión privada: la frontera estructural, la autorización y la limpieza son controles separados."
     },
     {
+      "unit": "XPR-KU-00356",
+      "path": "doc/architecture/installer-flow.rst",
+      "indexed_sha256": "8d829f94a13cc76593dbf169098cce1b87d8d9b013905d64bc709fe2ad32a966",
+      "disposition": "contract_boundary",
+      "basis": "D04 conserva AUT-01–07 como candidatos: dos revalidaciones de época no eliminan la ventana entre autorización y efecto; no acredita cierre del candidato privado."
+    },
+    {
       "unit": "XPR-KU-00357",
       "path": "doc/requirements/audio-selection.rst",
       "indexed_sha256": "62ed4353e86d5470733c6cd539cfbe8fa661367fc256a141077b4a1b25a7e5ea",
       "disposition": "retained_historical",
       "basis": "El consumidor Roku separa rutas native/tsidx/variant. La evidencia de modelos no confirma seek, STOP ni continuidad audible."
+    },
+    {
+      "unit": "XPR-KU-00361",
+      "path": "doc/architecture/ota.rst",
+      "indexed_sha256": "68621075ba7da9198efe640c16b1777abe14a275be41f9bac9cde6ca4360bf2d",
+      "disposition": "contract_boundary",
+      "basis": "No se extiende HasUpdateAuthority a procedencias manual/embebida; la instalación con Digest y la actualización del kit/publicador son fronteras distintas."
     },
     {
       "unit": "XPR-KU-00364",
@@ -655,6 +767,20 @@
       "basis": "Se separan llegada de resultado, host capturado, retiro sin SID y consumo de seek. B3 es inyección; el resto no se declara ejecutado."
     },
     {
+      "unit": "XPR-KU-00404",
+      "path": "doc/architecture/bridge.rst",
+      "indexed_sha256": "5af7e182362dea5a50e63be7868c6e4c59933148f03ef3816ed8d09f8ef6b6c5",
+      "disposition": "contract_boundary",
+      "basis": "Ping observa capacidad; no demuestra el encoder efectivo. Si AMF se detecta, los argumentos pueden seleccionar libx264; el Spike propuesto quedó sin ejecutar."
+    },
+    {
+      "unit": "XPR-KU-00406",
+      "path": "doc/quality/desktop-check.rst",
+      "indexed_sha256": "93a41f61c0df76bc783ed5360f1941d84ae63e2a4565bef3136fa878bc2fbea3",
+      "disposition": "known_test_boundary",
+      "basis": "Los 16 cruces aplicables no son 16 PASS: N04, N06, N07 y N08 requieren arneses Windows/STA específicos. Los resultados CoreCLR no verifican la cola ni los handles nativos."
+    },
+    {
       "unit": "XPR-KU-00407",
       "path": "doc/requirements/installer-contracts.rst",
       "indexed_sha256": "91ef0ad247cb5b76b1a32f3a7508b28e437844875f248de71e79a29a52e57f90",
@@ -683,11 +809,25 @@
       "basis": "Modelo sintético separa STOP sin SID, host capturado y efecto playing retenido. No se adjudica causalidad nativa."
     },
     {
+      "unit": "XPR-KU-00424",
+      "path": "doc/architecture/bridge.rst",
+      "indexed_sha256": "af773c8c3900923927dfcf277a68a7945d251eafa6cfca7d567e65a1340e4050",
+      "disposition": "known_test_boundary",
+      "basis": "El resultado 7/9 frente a 9/9 corresponde al modelo de máximo dos intentos, sin FFmpeg ni hardware; no habilita D03-F01-SPIKE."
+    },
+    {
       "unit": "XPR-KU-00425",
       "path": "doc/architecture/session-race.rst",
       "indexed_sha256": "d22a1afbb4a76934c25ec30af5a2e309075dfc128ed1ac9904b1a8433de43dca",
       "disposition": "retained_historical",
       "basis": "El control 5/18 y el modelo 18/18 discriminan el efecto candidato. No demuestra guarda productiva ni decide STOP o deduplicación."
+    },
+    {
+      "unit": "XPR-KU-00427",
+      "path": "doc/quality/desktop-check.rst",
+      "indexed_sha256": "e585114bfe3edb3f5fde4dfcda37766c415e05e673712afe3a1a36834421bdbb",
+      "disposition": "known_test_boundary",
+      "basis": "La transición sintética de 3/8 a 8/8 usa contadores, no handles. N03/N06/N07/N08 quedan fuera del modelo de cola y N04 tiene evidencia conceptual."
     },
     {
       "unit": "XPR-KU-00428",
@@ -704,6 +844,13 @@
       "basis": "El respaldo documental de Q02 no demuestra recuperación material de las cinco identidades ni pasa a aceptado."
     },
     {
+      "unit": "XPR-KU-00440",
+      "path": "doc/architecture/bridge.rst",
+      "indexed_sha256": "ef726aa01a54f7092c2abff3eb9ab288351560bb12d885f737b64e8fdc470254",
+      "disposition": "retained_historical",
+      "basis": "Los 64 R100 y una ruta retenida acreditan preservación y nueve casos por modo en laboratorio; no prueban el encoder efectivo ni autorización del Spike."
+    },
+    {
       "unit": "XPR-KU-00442",
       "path": "doc/architecture/session-race.rst",
       "indexed_sha256": "91b89aab1afc4d6c07129c047b825824cdb03d04a2080cb6b37fa8ebfe92c5fa",
@@ -718,6 +865,13 @@
       "basis": "La migración de 40 rutas R100 preserva referencias y 18 casos por modo. No cierra defectos ni rompe la genealogía histórica."
     },
     {
+      "unit": "XPR-KU-00446",
+      "path": "doc/quality/desktop-check.rst",
+      "indexed_sha256": "e77d753b73d35c20f5694e8df9634eaef5a83e5f34a273fb30a1c8d791f8f698",
+      "disposition": "retained_historical",
+      "basis": "Los 17 R100, una ruta preservada y ocho casos por modo conciernen a localizadores y custodia; N01–N08 y los cinco arneses siguen sujetos a cualificación."
+    },
+    {
       "unit": "XPR-KU-00448",
       "path": "doc/requirements/installer-contracts.rst",
       "indexed_sha256": "d1427bc2ee86452964b36e14645f5f6a5f878721d7b1cd7e9e8d4bd2be83cc17",
@@ -725,11 +879,25 @@
       "basis": "Los 59 renombres de D04 preservan localizadores; la migración de laboratorio no autoriza retiro ni cierre de contrato."
     },
     {
+      "unit": "XPR-KU-00449",
+      "path": "doc/architecture/bridge.rst",
+      "indexed_sha256": "3570b925cde2c1e259a2311c120e21dbf88c7ebe4ce6518b7892944f0928b0c5",
+      "disposition": "known_test_boundary",
+      "basis": "Las 65 rutas, dos propuestas y 75 controles puros delimitan consumidores; no demuestran ejecución histórica ni retiro."
+    },
+    {
       "unit": "XPR-KU-00450",
       "path": "doc/architecture/session-race.rst",
       "indexed_sha256": "191674eb3fc6137caf1c1dfd2ead58a1081c27bf0039187a4cb3ab215ff6ba8c",
       "disposition": "retained_historical",
       "basis": "42 rutas y 3 propuestas de consumidor verificadas estructuralmente. No se autoriza retirada ni se infiere ejecución."
+    },
+    {
+      "unit": "XPR-KU-00454",
+      "path": "doc/quality/desktop-check.rst",
+      "indexed_sha256": "65098533a0310141459f6c36e8f13caacba4226c8bf6de730395a153069804cf",
+      "disposition": "known_test_boundary",
+      "basis": "Las 18 rutas, dos propuestas y 27 controles puros establecen identidad y límites de lectura, no interacción STA ni retiro autorizado."
     },
     {
       "unit": "XPR-KU-00456",
@@ -753,11 +921,25 @@
       "basis": "21 registros de merge y guardas de procedencia comprobados; los stubs no sustituyen consumidores ejecutados ni admiten el C# reservado."
     },
     {
+      "unit": "XPR-KU-00461",
+      "path": "doc/architecture/bridge.rst",
+      "indexed_sha256": "66512f2a75514cb4c49b0a93090f1ee033d4c1cf12d88443daadcd67ee8471f5",
+      "disposition": "known_test_boundary",
+      "basis": "Tres expedientes y dos propuestas sólo verifican identidad y modo; las guardas de contratos y staging no cierran D03-F01-SPIKE."
+    },
+    {
       "unit": "XPR-KU-00462",
       "path": "doc/requirements/installer-contracts.rst",
       "indexed_sha256": "98cb020e77ae3946afef22391afa8d4d0a0447cbbffb06a3508470ee60272a9a",
       "disposition": "retained_historical",
       "basis": "Diez expedientes preservan identidad y modo; el stub no prueba cierre dinámico de consumidores."
+    },
+    {
+      "unit": "XPR-KU-00463",
+      "path": "doc/quality/desktop-check.rst",
+      "indexed_sha256": "ac45a8769110d1fd639e4db76c1efc8a8d11ce9bcc676045ad63d4a9db9501b3",
+      "disposition": "known_test_boundary",
+      "basis": "En 18 rutas y dos propuestas la ausencia opcional y los dos orígenes de contratos están discriminados con dobles. Seis merges cotejados no cierran N01–N08."
     },
     {
       "unit": "XPR-KU-00468",
@@ -767,11 +949,25 @@
       "basis": "La disposición de 38 relaciones conserva referencias congeladas y obligaciones de ejecución reservadas; no sustituye rutas por fuerza."
     },
     {
+      "unit": "XPR-KU-00469",
+      "path": "doc/architecture/bridge.rst",
+      "indexed_sha256": "8cf1b113f7279b4f95656390e67fef24e4792226799cebceb5fc6bc08c15cf34",
+      "disposition": "retained_historical",
+      "basis": "Diez relaciones residuales y 60 registros de manifiesto separan referencias congeladas, dependencias y efecto reservado; el sondeo Bridge no se ejecutó ni se admite en BLD07."
+    },
+    {
       "unit": "XPR-KU-00470",
       "path": "doc/requirements/installer-contracts.rst",
       "indexed_sha256": "9848e697e6a67cbbcb50b658a2d507aacc0f2782499bf5d2ad3da610c161cb99",
       "disposition": "retained_historical",
       "basis": "22 relaciones residuales; los localizadores candidatos no reemplazan procedencia congelada ni autorizan retirada BLD07."
+    },
+    {
+      "unit": "XPR-KU-00471",
+      "path": "doc/quality/desktop-check.rst",
+      "indexed_sha256": "7a05e73fc2f56ad562134a6dd91f19d8424f11af54328e56dd34c53f10d0d511",
+      "disposition": "retained_historical",
+      "basis": "Las 33 relaciones y 12 registros reparten localizadores, dependencias y cinco guardas con runtime reservado. No se autoriza retirar ni se cierran las 16 obligaciones Windows/STA."
     },
     {
       "unit": "XPR-KU-00473",

@@ -14,7 +14,7 @@
       ],
       "title": "Retiro seguro por identidad y recuperación durable",
       "acceptance": "Preservar el archivo que reemplaza la ruta; acreditar renombre, acceso denegado, interrupción, reintento y recuperación con RED/GREEN.",
-      "next_action": "Cualificar retiro y recuperación Windows/NTFS sin reejecutar el red histórico."
+      "next_action": "Ejecutar en Windows/NTFS el provisional obsoleto bloqueado, el reemplazo externo y el reintento; verificar FileShare.None, log con ruta y recuperación. La suite portable no cierra estos criterios."
     },
     {
       "id": "XPR-COORD-OBL-D02-R02",
@@ -26,7 +26,7 @@
       ],
       "title": "Correlacionar sesiones Bridge y reproducción Roku",
       "acceptance": "Conciliar propietario, SID, época, STOP, cancelación, respuestas o segmentos tardíos, URL nueva y escritura en curso.",
-      "next_action": "Cualificar causalidad y entrega en sockets y scheduler nativos; no atribuir al replay cobertura física."
+      "next_action": "Cualificar sockets y scheduler nativos: correlacionar STOP antes del SID y nueva época con respuesta del propietario vigente; no atribuir al replay cobertura física."
     },
     {
       "id": "XPR-COORD-OBL-PROFILES",

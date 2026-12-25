@@ -79,6 +79,25 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(coverage["observed_constraint"], 0)
         self.assertGreaterEqual(len(self.rows("Observed NFR Constraints")), 11)
 
+    def test_followup_does_not_promote_native_or_expand_requirement_count(self):
+        cases = {r[0]: r for r in self.rows("Test Cases")
+                 if r[9] == "coordination_followup"}
+        self.assertEqual(Counter(r[3] for r in cases.values()), {"PASS": 6, "NOT_RUN": 1})
+        locked = cases["Installer locked stale provisional remains rejected on NTFS"]
+        self.assertIsNone(locked[7])
+        self.assertTrue(all(r[10] is None for r in cases.values()))
+        self.assertEqual(len(self.rows("Coverage Report")), 14)
+        actions = {r[0]: r[3] for r in self.rows("Action Register")}
+        self.assertEqual(actions["XPR-COORD-OBL-D05"], "qualification")
+        self.assertEqual(actions["XPR-COORD-OBL-D02-R02"], "qualification")
+
+    def test_followup_log_requires_one_literal_case_result(self):
+        verdict = management.project_management_reproduced.result_in_log
+        self.assertEqual(verdict('FAIL {"label":"Wrong epoch"}', "Wrong epoch"), "FAIL")
+        for content in ("PASS Other", "PASS Wrong epoch\nFAIL Wrong epoch: details"):
+            with self.assertRaisesRegex(ValueError, "one observed"):
+                verdict(content, "Wrong epoch")
+
     def test_reference_validation_rejects_duplicates(self):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             management.index([{"id": "example"}, {"id": "example"}])
