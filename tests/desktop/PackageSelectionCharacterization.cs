@@ -328,6 +328,28 @@ namespace XpertvPortRoku.Tests
                     Require(reopened.PendingRetirements.Length == 0);
                 }
             }));
+            runner.Run("Installer recovery preserves same bytes with a different identity", () => WithRoot(root =>
+            {
+                string path = Path.Combine(root, "owned.zip");
+                string journalPath = Path.Combine(root, "journal");
+                var identity = new FixtureIdentity();
+                using (var selection = Select(root, identity))
+                    Require(selection.Publish(path, Bytes, new object(), () => true, Ignore));
+                File.Delete(path);
+                File.WriteAllBytes(path, Bytes);
+                identity.Replace(path);
+                var messages = new List<string>();
+                using (var reopened = Select(root, identity))
+                {
+                    reopened.RetryRetirements(messages.Add);
+                    Require(File.ReadAllBytes(path)[2] == Bytes[2]);
+                    Require(messages.Count == 1 && messages[0].Contains(path));
+                    Require(reopened.PendingRetirements.Length == 0);
+                    Require(Directory.GetFiles(journalPath, "*.retire").Length == 0);
+                    reopened.RetryRetirements(messages.Add);
+                    Require(File.Exists(path) && messages.Count == 1);
+                }
+            }));
             runner.Run("Installer recovers a selection abandoned before close", () => WithRoot(root =>
             {
                 string path = Path.Combine(root, "owned.zip");
@@ -423,6 +445,22 @@ namespace XpertvPortRoku.Tests
                     selection.RetryRetirements(messages.Add);
                     Require(!File.Exists(path) && selection.PendingRetirements.Length == 0);
                     Require(File.ReadAllBytes(previous)[0] == 9 && messages.Count == 1);
+                }
+            }));
+            runner.Run("Installer native retirement treats a missing owned path idempotently", () => WithRoot(root =>
+            {
+                string path = Path.Combine(root, "owned.zip");
+                string journalPath = Path.Combine(root, "journal");
+                using (var selection = Select(root, new WindowsRetirementIdentity()))
+                    Require(selection.Publish(path, Bytes, new object(), () => true, Ignore));
+                File.Delete(path);
+                var messages = new List<string>();
+                using (var reopened = Select(root, new WindowsRetirementIdentity()))
+                {
+                    reopened.RetryRetirements(messages.Add);
+                    reopened.RetryRetirements(messages.Add);
+                    Require(!File.Exists(path) && reopened.PendingRetirements.Length == 0);
+                    Require(Directory.GetFiles(journalPath, "*.retire").Length == 0 && messages.Count == 0);
                 }
             }));
             runner.Run("Installer native handle retries after sharing violation", () => WithRoot(root =>

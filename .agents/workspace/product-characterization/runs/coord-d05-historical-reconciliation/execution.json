@@ -1,0 +1,841 @@
+{
+  "source": {
+    "library_file_id": "libfile_f57c92706e74819191fd9747320e9303",
+    "version": 1,
+    "sheet": "Test Cases",
+    "workbook_sha256": "195280082250717969951d8cc0af8ce0b01feaa297cdba7b43165f6d15d8bbe8",
+    "classification": "historical_workbook_projection_not_raw_log"
+  },
+  "reported_green_pass": 76,
+  "reproduced_green_pass": 75,
+  "current_green_pass": 78,
+  "historical_cases_and_dispositions": [
+    {
+      "historical_id": "D05-GREEN:1",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer sequence stale before write",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:1",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:2",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer sequence stale after write retains predecessor",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:2",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:3",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer sequence replacement of selection during write",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:3",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:4",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer sequence collision preserves existing file",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:4",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:5",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer sequence consume verified snapshot",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:5",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:6",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer sequence absent or replaced authority",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:6",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:7",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer sequence pending retirement and retry",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:7",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:8",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer sequence manual and embedded provenance",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:8",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:9",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer sequence stale provisional retirement retry",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:9",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:10",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer close retries outstanding retirements",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:10",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:11",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer denied retirement resumes across instances",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:11",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:12",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer retirement must preserve externally replaced path",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:12",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:13",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer journal recovers an unretired selection",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:13",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:14",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer recovery preserves same bytes with a different identity",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:14",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:15",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer journal interruption before commit preserves ambiguous file",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:15",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:16",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer journal lease prevents retirement by another instance",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:16",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:17",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer recovery preserves malformed records and unrelated files",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:17",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:18",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP stored",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:18",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:19",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP deflated",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:19",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:20",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP multiple",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:20",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:21",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP compressed-manifest",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:21",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:22",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP no-manifest",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:22",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:23",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP wrong-version",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:23",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:24",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP ambiguous-version",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:24",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:25",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP identity-mismatch",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:25",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:26",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP identity-size",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:26",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:27",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP crc",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:27",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:28",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP trailing",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:28",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:29",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP concatenated",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:29",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:30",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP local-name",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:30",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:31",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP truncated-eob",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:31",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:32",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP duplicate",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:32",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:33",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP ratio-over",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:33",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:34",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-stored-final",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:34",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:35",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-fixed-final",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:35",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:36",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-dynamic-final",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:36",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:37",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-mixed-blocks",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:37",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:38",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-empty-padding",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:38",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:39",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-stored-padding",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:39",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:40",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-empty-stored",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:40",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:41",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-stored-incomplete",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:41",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:42",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-stored-complement",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:42",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:43",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-nonfinal",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:43",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:44",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-reserved-block",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:44",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:45",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-fixed-truncated",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:45",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:46",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-dynamic-truncated",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:46",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:47",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-dynamic-trailing",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:47",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:48",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-empty-concatenated",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:48",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:49",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-size-understated",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:49",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:50",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-size-overstated",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:50",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:51",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-empty-without-eob",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:51",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:52",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer ZIP raw-distance-without-history",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:52",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:53",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer deflate bounded empty blocks",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:53",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:54",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer admission exact bounds",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:54",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:55",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer admission archive excess",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:55",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:56",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer admission expanded excess",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:56",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:57",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer admission entry excess",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:57",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:58",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer admission member excess",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:58",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:59",
+      "profile": "Desktop D05 GREEN",
+      "case": "Installer admission manifest excess",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:59",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:60",
+      "profile": "Desktop D05 GREEN",
+      "case": "Bridge response current owner and SID",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:60",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:61",
+      "profile": "Desktop D05 GREEN",
+      "case": "Bridge response replaced owner",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:61",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:62",
+      "profile": "Desktop D05 GREEN",
+      "case": "Bridge response wrong SID with same epoch",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:62",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:63",
+      "profile": "Desktop D05 GREEN",
+      "case": "Bridge response cancellation",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:63",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:64",
+      "profile": "Desktop D05 GREEN",
+      "case": "Bridge response expired budget",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:64",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:65",
+      "profile": "Desktop D05 GREEN",
+      "case": "Bridge writer rejects stale before header",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:65",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:66",
+      "profile": "Desktop D05 GREEN",
+      "case": "Bridge writer omits body after header revocation",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:66",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:67",
+      "profile": "Desktop D05 GREEN",
+      "case": "Bridge writer sends current complete body",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:67",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:68",
+      "profile": "Desktop D05 GREEN",
+      "case": "Harness missing directory",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:68",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:69",
+      "profile": "Desktop D05 GREEN",
+      "case": "Harness missing file",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:69",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:70",
+      "profile": "Desktop D05 GREEN",
+      "case": "Harness unreadable input",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:70",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:71",
+      "profile": "Desktop D05 GREEN",
+      "case": "Harness wrong size",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:71",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:72",
+      "profile": "Desktop D05 GREEN",
+      "case": "Harness wrong digest",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:72",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:73",
+      "profile": "Desktop D05 GREEN",
+      "case": "Harness valid identity",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:73",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:74",
+      "profile": "Desktop D05 GREEN",
+      "case": "Harness failure precedence",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:74",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:75",
+      "profile": "Desktop D05 GREEN",
+      "case": "Harness failure before unavailable fixture",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:75",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-GREEN:76",
+      "profile": "Desktop D05 GREEN",
+      "case": "Harness consumer access denial is failure",
+      "verdict": "PASS",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/run_portable_characterization.sh",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/green/results.log:76",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-NATIVE:1",
+      "profile": "Windows D05 native",
+      "case": "Installer native identity preserves a replacement across reopen",
+      "verdict": "NOT_RUN",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/net48/identity.sha256",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-NATIVE:2",
+      "profile": "Windows D05 native",
+      "case": "Installer native handle retries an exclusively open file",
+      "verdict": "NOT_RUN",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/net48/identity.sha256",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    },
+    {
+      "historical_id": "D05-NATIVE:3",
+      "profile": "Windows D05 native",
+      "case": "Installer native retirement treats a missing owned path idempotently",
+      "verdict": "NOT_RUN",
+      "suite": "direct_retirement",
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs",
+      "original_log_locator": ".agents/workspace/product-characterization/runs/coord-d05-retirement/net48/identity.sha256",
+      "reported_revision": "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7"
+    }
+  ],
+  "comparison": {
+    "historical_and_reproduced_same_name": 70,
+    "historical_only_vs_reproduced": [
+      "Installer denied retirement resumes across instances",
+      "Installer journal recovers an unretired selection",
+      "Installer recovery preserves same bytes with a different identity",
+      "Installer journal interruption before commit preserves ambiguous file",
+      "Installer journal lease prevents retirement by another instance",
+      "Installer recovery preserves malformed records and unrelated files"
+    ],
+    "reproduced_only": [
+      "Installer denied retirement resumes after reopening",
+      "Installer recovers a selection abandoned before close",
+      "Installer unconfirmed journal never authorizes deletion",
+      "Installer second session must not retire the active owner",
+      "Installer damaged journal record preserves unrelated files"
+    ],
+    "historical_and_current_same_name": 71,
+    "same_contract_different_test_name": {
+      "Installer denied retirement resumes across instances": "Installer denied retirement resumes after reopening",
+      "Installer journal recovers an unretired selection": "Installer recovers a selection abandoned before close",
+      "Installer journal interruption before commit preserves ambiguous file": "Installer unconfirmed journal never authorizes deletion",
+      "Installer journal lease prevents retirement by another instance": "Installer second session must not retire the active owner",
+      "Installer recovery preserves malformed records and unrelated files": "Installer damaged journal record preserves unrelated files"
+    },
+    "additional_provisional_cases": [
+      "Installer current provisional becomes the selected package",
+      "Installer missing provisional retirement is silent and idempotent"
+    ]
+  },
+  "net48": {
+    "independent_builds_identical": true,
+    "windows_ntfs": "NOT_RUN",
+    "windows_selection_cases": [
+      "Installer native retirement treats a missing owned path idempotently"
+    ]
+  }
+}

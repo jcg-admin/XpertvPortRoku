@@ -24,23 +24,31 @@ métodos retirados no acreditaría la ruta productiva de hoy.
   reabrir el diario no generan avisos, no seleccionan el paquete y
   consumen el registro sin dejar pendientes.
 
-El reporte previo de 76 PASS y el GREEN de 75 PASS tienen una diferencia
-numérica de uno; no son resultados sobre el mismo universo. No hay una
-bitácora por caso acreditada de la corrida exacta de 76 en los objetos
-originales perdidos. Los cuatro casos retirados estaban en la entrada
-completa, no en la entrada portable reproducida. No se deducen cuatro
-pérdidas portables ni una falla de esa resta. En los archivos conservados
-de la reproducción, los 71 casos de RED (70 PASS, 1 FAIL) pasan a 75 en
-GREEN: el caso de falta de reintento durable se sustituye por el de
-reapertura y se agregan cuatro fronteras (abandono, intención sin
-confirmar, segunda sesión y registro dañado). El caso de reemplazo de
-archivo se conserva y pasa de FAIL a PASS.
+Comparación con el libro histórico
+----------------------------------
 
-Esta conciliación mantiene esos 75 casos y agrega dos portables:
-77 PASS, 0 FAIL. El RED de este lote, con los mismos 77 casos, produjo
-76 PASS y 1 FAIL porque el diagnóstico no identificaba la ruta. Ese
-76 es nuevo y no representa la corrida histórica reportada. El cambio
-productivo sólo precisa el diagnóstico de retiro pendiente; no altera
-identidad ni autoridad. La compilación net48 fue reproducible en dos
-directorios. El estado sigue en cualificación, sin aceptación de producto
-ni ejecución WinForms/NTFS.
+Se cotejaron las 76 filas ``Desktop D05 GREEN`` y las tres nativas en
+``Test Cases`` del libro operativo conservado en Library, versión 1.
+Se preservó la proyección por caso y el hash del libro en
+``.agents/workspace/product-characterization/runs/coord-d05-historical-reconciliation/execution.json``.
+Esto acredita qué se reportó y no recupera el log original ni sus commits.
+
+De 76 a 75: **70 nombres coinciden**, cinco controles tienen un nombre
+distinto en la reproducción (denegación y reapertura, recuperación de
+selección, intención sin confirmar, exclusión por lease y registro
+dañado), y no se mantuvo separado el caso histórico que sustituye el
+archivo por otro de iguales bytes. El GREEN de 75 sí prueba la
+sustitución con iguales bytes al renombrar el original, pero no la
+trata como un caso adicional con el original eliminado. Ninguno de los
+cuatro casos retirados de la entrada completa figura entre esos 76
+PASS portables. No corresponde restar cuatro ni inferir un FAIL.
+
+La primera conciliación obtuvo 77 PASS, con RED 76 PASS/1 FAIL por
+diagnóstico sin ruta y GREEN 77 PASS/0 FAIL. La corrida final conservó
+esos 77 y restableció por separado el reemplazo con bytes idénticos sin
+original retenido: **78 PASS, 0 FAIL**. El cotejo final da 71 nombres
+iguales, cinco equivalencias de contrato y dos nuevos casos provisionales
+portables. También se restableció el caso Windows de retiro idempotente
+ante un archivo ausente, junto al de provisional obsoleto bloqueado.
+La compilación net48 fue reproducible en dos directorios, pero las
+pruebas nativas se conservan como NOT_RUN. D05 sigue en cualificación.
