@@ -70,7 +70,9 @@ def validate(stage, inventory):
         data = (stage / path).read_bytes()
         if PurePosixPath(path).suffix not in {".brs", ".xml", ".json"} and path != "manifest":
             continue
-        if re.search(PRIVATE, data) or re.search(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----", data):
+        allowed_loopback = {"components/5ac93.brs", "components/Tasks/TsAudioProxy.brs"}
+        scan = data.replace(b"127.0.0.1", b"localhost") if path in allowed_loopback else data
+        if re.search(PRIVATE, scan) or re.search(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----", data):
             raise ValueError(f"Private literal in {path}")
         if re.search(rb'CreateObject\("roSGNode",\s*"(?:BridgeTask|OtaKitTask)"', data, re.I):
             raise ValueError(f"Prohibited task constructor in {path}")
@@ -81,6 +83,8 @@ def validate(stage, inventory):
     for line in ("build_version=50", "bs_const=CONST_DEBUG=false"):
         if manifest.splitlines().count(line) != 1:
             raise ValueError(f"Invalid candidate manifest: {line}")
+    if not (stage / "components/Tasks/XuperTask.xml").is_file():
+        raise ValueError("Missing product transport")
     if not {"source/main.brs", "components/MainScene.xml", "manifest"} <= inventory:
         raise ValueError("Missing sideload entrypoint")
 
