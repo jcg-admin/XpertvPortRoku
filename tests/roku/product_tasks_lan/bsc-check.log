@@ -1,0 +1,6 @@
+[[90m03:06:14:063 PM[39m] Using config file: "/tmp/xpr-task-bsc.json"
+[[90m03:06:14:064 PM[39m] Loading 0 plugins for cwd "/workspace/scratch/1bde86cb56c7/xpr-task-component-kit" []
+[[90m03:06:14:070 PM[39m] Parsing files
+[[90m03:06:14:209 PM[39m] Parsing files finished. ([34m137.884ms[39m)
+[[90m03:06:14:209 PM[39m] Validating project
+[[90m03:06:14:238 PM[39m] Validating project finished. ([34m28.773ms[39m)

@@ -1,0 +1,24 @@
+{
+  "revision": "b199fb753f021d95b0ee24946a6e82eb382fc2c7",
+  "files": {
+    "media/duration.ts": "547b475d7b4a2d89a831f71d445d377b930e141db7f2c1f13a3ddb4710faee5b",
+    "media/synthetic.srt": "71e203223b272a9adad3cf1a8316a8da10a8e12f4e9413597ad7d90243538e5f",
+    "channel/components/ProductTaskLab.brs": "bcd76b71f4b41a182d5e8fdde2292b28af7aaf3c5778bdb9880a364fe0b04294",
+    "channel/components/ProductTaskLab.xml": "ed63de031bb8f4b475b35fd0527cf8fe911b20ee0551f1c701b33f4d753f65a2",
+    "channel/components/Tasks/8f036.brs": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+    "channel/components/Tasks/SrtTask.xml": "1794b2171b5fd27b124d5f6ddcd3b13fdb4f5e456de1d5eff1628f998288091c",
+    "channel/components/Tasks/VodDurTask.brs": "d05a45f0ca8a8e59cbf64c8f7eb9c94a05e8ebd44d6293d476b385a857b3f3c7",
+    "channel/components/Tasks/VodDurTask.xml": "c398ec85096ee8c6adbeeb283c875e5028a4956ee9851d71b1cb5b54f719efdd",
+    "channel/manifest": "249e7475a420a0cec473fa721a7a0adf674f9cf3d3e0dcdd0e5f1c975dd14bd1",
+    "channel/source/d29a3.brs": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481",
+    "channel/source/lab_origin.brs": "c7bcf57c002e3339465bf714de39f089a8de6e6ab581bd800decb66460a1dc51",
+    "channel/source/main.brs": "dbd9aee551b5b89fd65b8a8df07ed4f51571eaf4f28c48e52d44fcba8d3ab752"
+  },
+  "product_paths_verified": [
+    "channel/components/Tasks/8f036.brs",
+    "channel/components/Tasks/SrtTask.xml",
+    "channel/components/Tasks/VodDurTask.brs",
+    "channel/components/Tasks/VodDurTask.xml",
+    "channel/source/d29a3.brs"
+  ]
+}

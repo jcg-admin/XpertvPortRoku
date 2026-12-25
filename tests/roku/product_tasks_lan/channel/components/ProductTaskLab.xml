@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="ProductTaskLab" extends="Scene">
+  <script type="text/brightscript" uri="pkg:/source/lab_origin.brs"/>
+  <script type="text/brightscript" uri="pkg:/components/ProductTaskLab.brs"/>
+  <children>
+    <Label id="status" translation="[64,64]" width="1152" height="64" text="OK: iniciar tareas locales; Back: salir" />
+  </children>
+</component>

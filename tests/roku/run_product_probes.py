@@ -1,4 +1,4 @@
-"""Ejecuta dos regresiones pequeñas desde sus archivos productivos."""
+"""Ejecuta regresiones dirigidas desde sus archivos productivos."""
 import argparse
 from pathlib import Path
 import re
@@ -9,6 +9,24 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 APP = "XuperTV Roku vmanguangua fixed/"
 SUITES = {
+    "poster-provenance": (3, {
+        "components/17c82.brs": ["UrlHost", "RewriteUrlHost", "ExpandPosterFallbacks"],
+        "source/d29a3.brs": ["SafeStr"],
+    }),
+    "session-renewal": (4, {
+        "components/17c82.brs": ["OnStart", "OnCategoriesError", "SetGridError"],
+        "source/a7f19.brs": ["Api_LicenseGone"],
+        "source/d29a3.brs": ["SafeStr"],
+    }),
+    "catalog-page-retry": (4, {
+        "components/17c82.brs": [
+            "LoadItemsForCurrentCategory", "GetCatId", "IsFavCat", "LoadVodPage",
+            "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod", "IsVodSection",
+            "SetGridError",
+        ],
+        "source/a7f19.brs": ["Api_ParseOp", "Api_LicenseGone"],
+        "source/d29a3.brs": ["SafeStr"],
+    }),
     "startup-provider": (
         4, {"components/17c82.brs": ["FindStartupChannel"], "source/d29a3.brs": ["SafeStr"]},
     ),
@@ -17,6 +35,18 @@ SUITES = {
     ),
 }
 LABELS = {
+    "poster-provenance": {
+        "E36 public poster origin ordering",
+        "E37 other poster paths do not change origin",
+        "E38 poster scheme preserved and URLs deduplicated",
+    },
+    "session-renewal": {
+        "renewed callback consumes signal and replaces task",
+        "retired task error preserves catalogue",
+        "off-section error preserves catalogue",
+        "active task error renders once",
+    },
+    "catalog-page-retry": {"network", "malformed", "missing", "stale"},
     "startup-provider": {"foreign provider with same category", "current provider recovery",
                          "legacy record without provider marker", "locked recovered channel"},
     "vod-cta": {"CTA offers variant search", "catalog metadata not guaranteed",
@@ -29,7 +59,7 @@ LABELS = {
 def assemble(suite, revision=None):
     """Conserva cuerpos exactos salvo la construcción del diálogo fuera de Roku."""
     output = []
-    if suite == "startup-provider":
+    if suite != "vod-cta":
         output.append((HERE / "check_value.brs").read_bytes())
     for path, routine_names in SUITES[suite][1].items():
         name = APP + path

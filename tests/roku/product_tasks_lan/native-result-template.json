@@ -1,0 +1,12 @@
+{
+  "device": {"model": null, "roku_os": null, "build": null},
+  "channel_scope": "laboratory_scene_exact_product_tasks_not_product_startup",
+  "product_component_revision": "b199fb7",
+  "package_sha256": null,
+  "kit_sha256": null,
+  "identities_sha256": null,
+  "results": [
+    {"id":"XPR-LAB-TASK-VOD","status":"NOT_RUN","observed":null,"evidence":[]},
+    {"id":"XPR-LAB-TASK-SRT","status":"NOT_RUN","observed":null,"evidence":[]}
+  ]
+}
