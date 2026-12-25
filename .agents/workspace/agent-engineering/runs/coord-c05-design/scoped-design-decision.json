@@ -1,0 +1,23 @@
+{
+  "authority": {
+    "path": "doc/project-management/planning/backlog/execution-register.json",
+    "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+    "bytes": 537537,
+    "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+  },
+  "product_acceptance": false,
+  "tasks": {
+    "XPR-TSK-ASIS-C05-01": {
+      "criteria": [
+        "Sólo tras AS-IS adjudicado; distinguir capacidad conservada, adaptada o retirada y sus pruebas.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "boundary": "C05 acepta el diseño Roku-only y sus pruebas propuestas. Las rutas vigentes, compatibilidad física, sideload, sustitución de Installer y retiro efectivo siguen sujetos a verificación y autoridad.",
+      "design": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-c05-design/design-receipt.json",
+        "sha256": "fdbd790d8397998a5645a461fd8b051883db277c20ddf390c4dc5d518e8a9626",
+        "bytes": 4351
+      }
+    }
+  }
+}

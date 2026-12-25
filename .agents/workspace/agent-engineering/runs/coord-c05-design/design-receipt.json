@@ -1,0 +1,108 @@
+{
+  "task": "XPR-TSK-ASIS-C05-01",
+  "entry_ledger": {
+    "path": "doc/project-management/planning/quality/operational-transition-ledger.json",
+    "sha256": "7d3244b5770c56218d479c892ba8bdea0e0d26c81cfe17a8948d9746c3283f52",
+    "bytes": 52493,
+    "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+  },
+  "entry_sequence": 112,
+  "sources": [
+    {
+      "path": "doc/project-management/planning/quality/operational-transition-ledger.json",
+      "sha256": "7d3244b5770c56218d479c892ba8bdea0e0d26c81cfe17a8948d9746c3283f52",
+      "bytes": 52493,
+      "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+    },
+    {
+      "path": "doc/project-management/planning/backlog/execution-register.json",
+      "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+      "bytes": 537537,
+      "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+    },
+    {
+      "path": "doc/project-management/planning/backlog/product-backlog.json",
+      "sha256": "5981351bd208be1e943ed03bffac7b7ebd0ce12f8cad9cdf44739078d1849741",
+      "bytes": 33564,
+      "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+    },
+    {
+      "path": "doc/project-management/planning/as-is-documentation.rst",
+      "sha256": "77ac8f06d53360d7b0c30832593896118750f31b1f5514f84ce1f5062e0d5661",
+      "bytes": 4715,
+      "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+    },
+    {
+      "path": "doc/architecture/bridge-flow.rst",
+      "sha256": "f29a713336ad06d35ad9df66caf090864f3af526d8ea3fa07c8712a8d7b7df54",
+      "bytes": 8976,
+      "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+    },
+    {
+      "path": "doc/architecture/installer-flow.rst",
+      "sha256": "375d74066c0673145ddd5aea705287d58e0b2045b61810d7a5379e989a039c16",
+      "bytes": 10843,
+      "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "sha256": "e7350336992051af977ad9103d62ed518a52409d2f4b69ed3e372c7af8251325",
+      "bytes": 9258,
+      "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+    },
+    {
+      "path": "doc/architecture/ts-proxy.rst",
+      "sha256": "c27507d2dc3d0748b50180454d3761d649c543106bcde5bcbca1aa70c0972217",
+      "bytes": 14812,
+      "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+    },
+    {
+      "path": "doc/requirements/subtitle-contracts.rst",
+      "sha256": "7258e9db37f962179abf068fe8d76508415a0017bc0ad205f643f0eb7d7ad461",
+      "bytes": 2739,
+      "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+    },
+    {
+      "path": ".agents/workspace/agent-engineering/runs/coord-roku-autonomy/run.log",
+      "sha256": "044914a33d9a4b4fbdbe428d298f71878e9b3be86ddf3e9ff9a8db0ffdc718eb",
+      "bytes": 1062,
+      "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+    },
+    {
+      "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/c04-views.json",
+      "sha256": "b737442110b4716ce45cd0af9e520f040e901580bb10c6f97f59a42a3e23d58c",
+      "bytes": 1399,
+      "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "sha256": "9b89e3cff7519b9862c17e2654db64f95766d7fe65c7e04f31073e03d325c508",
+      "bytes": 115073,
+      "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "sha256": "2648982ff6a70c98c9da61dcde0ee89b16b41716708804f1c8ebba66fd3dc883",
+      "bytes": 51603,
+      "revision": "03a7056048f08c118755f7bd9c028f5636e5e365"
+    }
+  ],
+  "design_text": {
+    "path": ".agents/workspace/agent-engineering/runs/coord-c05-design/design.rst",
+    "sha256": "96ce336e86140b5be2f0c3b8183ae4acbdb87f3fc095ba926b334510ded3a69e",
+    "bytes": 3654
+  },
+  "capacity_matrix": {
+    "path": ".agents/workspace/agent-engineering/runs/coord-c05-design/capacity_matrix.tsv",
+    "sha256": "ae4bdadbf367af5fde965c5db688d507ec6bd1bc4a6013f41d089a90414482b3",
+    "bytes": 3970
+  },
+  "planned_initial_routing": {
+    "path": ".agents/workspace/agent-engineering/runs/coord-c05-design/initial-routing-oracles.json",
+    "sha256": "4bfcc414fc471ab29f5a25ad10c536d291fff3b7aa1123ae8c4e56f18b65bcd7",
+    "bytes": 1723
+  },
+  "new_executions": 0,
+  "deployment_authorized": false,
+  "product_changed": false
+}

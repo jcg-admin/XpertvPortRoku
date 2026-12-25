@@ -94,8 +94,10 @@ def apply(root, sheets, summary, original):
         supplemental = (key in coordination_dossiers.PARTIAL_TASKS
                         and task["observed_status"] == "partial_execution"
                         and spec.get("review_receipt", {}).get("kind") == coordination_dossiers.KIND)
-        supplemental |= (key == quality_cut.PREFIX + "C04-01"
-                         and task["observed_status"] == "preparation_only"
+        supplemental |= ((key, task["observed_status"]) in {
+                         (quality_cut.PREFIX + "C04-01", "preparation_only"),
+                         (quality_cut.PREFIX + "C05-01", "blocked_by_dependencies"),
+                         }
                          and spec.get("review_receipt", {}).get("kind") == quality_cut.KIND)
         if supplemental:
             # Estas tareas estaban parcialmente ejecutadas, sin recepción histórica.

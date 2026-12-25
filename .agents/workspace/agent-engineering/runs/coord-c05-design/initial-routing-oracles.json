@@ -1,0 +1,17 @@
+{
+  "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43",
+  "status": "prepared_not_run",
+  "scope": "AS-IS initial VOD route selection with product function bodies; no design adjudication",
+  "source": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+  "routines": ["TryStartVod", "VodVariantScore"],
+  "fixtures": {"cdn": "source.invalid", "format": "mp4", "variant_height": 1080, "frame_rate": 30, "audio_hint": "spa", "same_non_codec_fields": true},
+  "doubles": ["capability provider", "CDN/template/format metadata", "header construction", "host configuration", "PlayVodUrl effect spy", "TryStartVodViaBridge effect spy"],
+  "oracles": [
+    {"case": "supported AVC and unsupported HEVC; host configured; hardware without HEVC", "expected": {"selected": "AVC", "direct_calls": 1, "bridge_calls": 0}},
+    {"case": "only unsupported HEVC; host configured; hardware without HEVC", "expected": {"selected": "HEVC", "direct_calls": 0, "bridge_calls": 1}},
+    {"case": "only HEVC which hardware reports supported; host configured; hardware with HEVC", "expected": {"selected": "HEVC", "direct_calls": 1, "bridge_calls": 0}},
+    {"case": "only unsupported HEVC; empty host; hardware without HEVC", "expected": {"selected": "HEVC", "direct_calls": 1, "bridge_calls": 0}, "boundary": "Records current branch attempt, not supported decoding or desirable TO-BE policy."}
+  ],
+  "non_overlap": "Existing 12 assertions exercise LaunchVodStream/SubOff/OnSrtParsed and TryNextVodVariant after exhaustion; this fixture starts before scoring and ordering and never enters those routines.",
+  "not_claimed": ["actual decode", "actual encoder", "external request", "subtitle rendering on device", "C04 or C05/C06 closure"]
+}

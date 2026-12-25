@@ -62,6 +62,69 @@
           "observation": "Nueve vistas adjudicadas, 15 prerrequisitos documentales y brechas clasificadas para el diseño."
         }
       }
+    },
+    {
+      "task": "XPR-TSK-ASIS-C05-01",
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "C05 acepta el diseño Roku-only y sus pruebas propuestas. Las rutas vigentes, compatibilidad física, sideload, sustitución de Installer y retiro efectivo siguen sujetos a verificación y autoridad.",
+      "finding": "Ocho capacidades clasificadas: tres conservadas, tres adaptadas y dos fuera del objetivo bajo condiciones.",
+      "next_action": "C05 acepta el diseño Roku-only y sus pruebas propuestas. Las rutas vigentes, compatibilidad física, sideload, sustitución de Installer y retiro efectivo siguen sujetos a verificación y autoridad.",
+      "proof": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-c05-design/scoped-design-decision.json",
+        "format": "json"
+      },
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-c05-design/scoped-design-decision.json",
+        "sha256": "9bc311d6f9fc23e081db5a162a5eb15bc947a59e4440fe7008bd2b6f83a382b7",
+        "kind": "quality_and_sufficiency_dossier"
+      },
+      "dependency_resolved": true,
+      "criteria": [
+        {
+          "criterion": "Sólo tras AS-IS adjudicado; distinguir capacidad conservada, adaptada o retirada y sus pruebas.",
+          "result": "met",
+          "observation": "Ocho capacidades clasificadas: tres conservadas, tres adaptadas y dos fuera del objetivo bajo condiciones."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Ledger C04 comprobado, fuentes por SHA; se separan oráculo observable, límite y condición de retiro."
+        }
+      ],
+      "disposition": "ready_verified",
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-c05-design/scoped-design-decision.json#/tasks/XPR-TSK-ASIS-C05-01",
+          "observation": "Ledger C04 comprobado, fuentes por SHA; se separan oráculo observable, límite y condición de retiro."
+        },
+        "inputs": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-c05-design/scoped-design-decision.json#/tasks/XPR-TSK-ASIS-C05-01",
+          "observation": "Ledger C04 comprobado, fuentes por SHA; se separan oráculo observable, límite y condición de retiro."
+        },
+        "dependencies": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-c05-design/scoped-design-decision.json#/tasks/XPR-TSK-ASIS-C05-01",
+          "observation": "Ledger C04 comprobado, fuentes por SHA; se separan oráculo observable, límite y condición de retiro."
+        },
+        "ownership": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-c05-design/scoped-design-decision.json#/tasks/XPR-TSK-ASIS-C05-01",
+          "observation": "Ledger C04 comprobado, fuentes por SHA; se separan oráculo observable, límite y condición de retiro."
+        },
+        "resources": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-c05-design/scoped-design-decision.json#/tasks/XPR-TSK-ASIS-C05-01",
+          "observation": "Ledger C04 comprobado, fuentes por SHA; se separan oráculo observable, límite y condición de retiro."
+        },
+        "write_scope": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-c05-design/scoped-design-decision.json#/tasks/XPR-TSK-ASIS-C05-01",
+          "observation": "Ledger C04 comprobado, fuentes por SHA; se separan oráculo observable, límite y condición de retiro."
+        }
+      }
     }
   ],
   "directed": []

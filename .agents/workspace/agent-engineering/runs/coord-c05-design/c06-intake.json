@@ -1,0 +1,25 @@
+{
+  "task": "XPR-TSK-ASIS-C06-01",
+  "state": "prepared_not_started",
+  "authority": "doc/project-management/planning/backlog/execution-register.json",
+  "required_predecessors": ["XPR-TSK-ASIS-C01-01", "XPR-TSK-ASIS-C05-01"],
+  "intake_condition": "Inventario autorizado de las 91 entradas",
+  "source": "doc/project-management/planning/backlog/coordination-work-breakdown.json",
+  "expected_original_entries": 91,
+  "authoritative_inventory_located": false,
+  "independent_reference_populations": {
+    "assignment_units": 13,
+    "original_control_lines": 12,
+    "unique_coordination_declarations": 58
+  },
+  "substitute_population_authorized": false,
+  "new_assignments": 0,
+  "library_search": {
+    "identified_original": false,
+    "related_item": "product-backlog.json",
+    "related_item_access": "HTTP 403 scope_violation",
+    "transfer_started": false
+  },
+  "residual": "Faltan C01-01 y el inventario fuente de 91 entradas. Las tres poblaciones de referencia se superponen y no se sustituyen por suma.",
+  "next_action": "Cotejar autoridad, revisión y SHA del inventario original; conciliar cada ID contra evidencia y dependencias sin conceder Assignment."
+}

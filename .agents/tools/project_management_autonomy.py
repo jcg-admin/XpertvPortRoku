@@ -31,6 +31,24 @@ def apply(root, sheets, summary):
                 key, "Q03 targeted verification", "open", findings["next_action"],
                 INTAKE + "q03-scope.json", findings["boundary"],
             ])
+    c06_path = ROOT + "coord-c05-design/c06-intake.json"
+    if (root / c06_path).is_file():
+        c06 = audit.read(root, c06_path)
+        key = PREFIX + "C06-01"
+        controls = [r for r in deps if r[0] == key and r[2] == "required"]
+        if (c06["task"] != key or sorted(r[1] for r in controls) != c06["required_predecessors"]
+                or c06["expected_original_entries"] != 91 or c06["substitute_population_authorized"]):
+            raise ValueError("Unexpected C06 authority or population")
+        missing = [r[1] for r in controls if r[4] != "required_completion_verified"]
+        if not c06["authoritative_inventory_located"] and board[key][25] == "blocked":
+            board[key][19] = c06["residual"]
+            sheets["Audit Findings"]["rows"].append([
+                key, "Original transition inventory", "open", c06["residual"],
+                c06_path, c06["next_action"],
+            ])
+        summary["c06_entry"] = {"mandatory_pending": missing,
+                                "expected_original_entries": c06["expected_original_entries"],
+                                "inventory_located": c06["authoritative_inventory_located"]}
     path = ROKU + "run.log"
     raw = (root / path).read_bytes()
     manifest = dict(reversed(line.split("  ", 1)) for line in

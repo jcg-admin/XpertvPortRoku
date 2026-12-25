@@ -174,6 +174,12 @@
       "prerequisite": "XPR-TSK-ASIS-C04-01",
       "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
       "criterion": "Criterio documental de entrada satisfecho; no se transfiere aceptación al dependiente."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C06-01",
+      "prerequisite": "XPR-TSK-ASIS-C05-01",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Diseño documental recibido; C01-01 y el inventario original siguen abiertos."
     }
   ]
 }

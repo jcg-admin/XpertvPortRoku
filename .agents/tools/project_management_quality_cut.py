@@ -136,5 +136,34 @@ def verify(root, task, spec, data):
                 and all(view["evidence"] and view["residual"] and view["blocks"] for view in views["views"]), key)
         for path in views["source_identities"]:
             checked(root, path)
+    elif key.endswith("C05-01"):
+        verify_design(root, item)
     else:
         require(False, key)
+
+
+def verify_design(root, item):
+    """Coteja condición de entrada y ocho decisiones de diseño, no sus pruebas futuras."""
+    dossier = json.loads(checked(root, item["design"]))
+    ledger = json.loads(pinned(root, dossier["entry_ledger"]))
+    prior = [e for e in ledger["events"] if e["task"] == PREFIX + "C04-01"]
+    require(prior and prior[-1]["decision"] == "acceptance_granted"
+            and prior[-1]["sequence"] == dossier["entry_sequence"]
+            and dossier["deployment_authorized"] is False and dossier["product_changed"] is False,
+            "C05 authorized documentary entry")
+    for ref in dossier["sources"]:
+        pinned(root, ref)
+    docs = checked(root, dossier["design_text"]).decode()
+    for token in ("Roku-only", "Developer Mode", "Datadog", "no retirar", "coexistencia"):
+        require(token in docs, "C05 design scope")
+    raw = checked(root, dossier["capacity_matrix"])
+    rows = list(csv.DictReader(raw.decode().splitlines(), delimiter="\t"))
+    require(len(rows) == len({r["capacidad"] for r in rows}) == 8
+            and Counter(r["disposicion_objetivo"] for r in rows) ==
+            {"conservar": 3, "adaptar": 3, "retirar_del_objetivo": 2}
+            and all(all(v.strip() for v in row.values()) for row in rows), "C05 capacity matrix")
+    for row in (r for r in rows if r["disposicion_objetivo"] == "retirar_del_objetivo"):
+        require(bool(row["condicion_para_retiro"]) and bool(row["oraculo_futuro"]), "C05 no premature retirement")
+    planned = json.loads(checked(root, dossier["planned_initial_routing"]))
+    require(planned["status"] == "prepared_not_run" and dossier["new_executions"] == 0,
+            "C05 route probes are pending")
