@@ -426,6 +426,19 @@
       }
     },
     {
+      "label": "HLS and SRT variant substitution",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "9c591ce4d43799a86cbb8e2ea61932f21091d8b3",
+      "phase": "characterization",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-hls-srt-variant-switch/run.log",
+        "sha256": "fc30df58480b0a1b52c9215a6efa93b7c307d33a0e757ea723c1600b6ec3197c",
+        "bytes": 1161
+      }
+    },
+    {
       "label": "VOD duration production flow",
       "class": "integration_with_doubles",
       "scope_owner": "XPR-PBI-ASIS-R04",

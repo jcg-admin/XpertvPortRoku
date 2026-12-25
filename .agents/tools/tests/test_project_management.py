@@ -237,7 +237,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(summary["native_0007"]["roku_r05_local_pass_separate"], 10)
         self.assertFalse(summary["native_0007"]["native_reexecuted"])
         directed = self.rows("Directed Results")
-        self.assertEqual(len(directed), 228)
+        self.assertEqual(len(directed), 240)
         self.assertEqual({r[-1] for r in directed}, {"excluded"})
         self.assertEqual(summary["portable_cut"]["roku_r02_replay"], 145)
         self.assertEqual(summary["portable_cut"]["roku_r03_new_scoped_pass"], 8)

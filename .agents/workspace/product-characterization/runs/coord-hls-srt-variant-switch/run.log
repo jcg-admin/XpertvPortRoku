@@ -1,0 +1,13 @@
+PASS {"actual":"http://source.invalid/first.m3u8","expected":"http://source.invalid/first.m3u8","label":"Initial HLS reaches direct effect"}
+PASS {"actual":true,"expected":true,"label":"Fallback enters second variant"}
+PASS {"actual":1,"expected":1,"label":"Pending fallback awaits timer"}
+PASS {"actual":"PLAYBACK_LOADING","expected":"PLAYBACK_LOADING","label":"Fallback uses loading state"}
+PASS {"actual":1,"expected":1,"label":"Retired timer cannot launch second HLS"}
+PASS {"actual":"http://source.invalid/second.m3u8","expected":"http://source.invalid/second.m3u8","label":"Current timer launches second HLS"}
+PASS {"actual":2,"expected":2,"label":"Duplicate timer cannot relaunch HLS"}
+PASS {"actual":0,"expected":0,"label":"Late retired SRT cannot draw on second HLS"}
+PASS {"actual":"cue:same-title","expected":"cue:same-title","label":"Pending same-title SRT survives format substitution"}
+PASS {"actual":true,"expected":true,"label":"Retired SRT did not contaminate cache"}
+PASS {"actual":2,"expected":2,"label":"Delivery of cues does not reroute HLS"}
+PASS {"actual":0,"expected":0,"label":"No Bridge path selected during substitution"}
+FAILURES= 0

@@ -132,6 +132,7 @@ def apply(root: Path, sheets, summary):
         ("Live startup provider","red","FAIL"): 1, ("Live startup provider","green","PASS"): 4,
         ("Live categories members","red","FAIL"): 3, ("Live categories members","green","PASS"): 4,
         ("Bridge settings save","red","FAIL"): 5, ("Bridge settings save","green","PASS"): 13,
+        ("HLS and SRT variant substitution","characterization","PASS"): 12,
         ("VOD duration production flow","characterization","PASS"): 6,
         ("D05 mixed journal sweep","characterization","PASS"): 4,
     }
