@@ -1,0 +1,39 @@
+{
+  "authority_message": "Sentinel_a6c6f2e539588191b290e53aba8e5be1",
+  "archive_sha256": "5b2b296f899f23c59d7a736bf9537da4e0dcca68f9f8636f83af246fdc02fcad",
+  "library_file_id": "libfile_df27db26b8e48191964448d3ffbde368",
+  "bytes": 1617,
+  "kit_sha256": "5f12eed83a6630b979314fddadbf407c7311e8ae2b5cf1f8d9115042450ad826",
+  "exe_sha256": "3bd693863b52d11da605e019f122e092c31c67c57012f8a6742f17cb793479da",
+  "stdout_sha256": "33b5d81988f7104c8dd01c456dbbb0bb4fa29f7dbeadfa359fc705797dd9db44",
+  "stderr_sha256": "9a723d4dc37b75ee7996dce62a816953c26b2b609d49e3503e738c1f9e73f8c9",
+  "exit_code": 1,
+  "validator": "REVIEW",
+  "objects": {
+    "owned_file": {
+      "changed": {
+        "auto_inherited": [
+          false,
+          true
+        ]
+      },
+      "ace_count": 3,
+      "same_dacl_order_and_fingerprint": true,
+      "temporary_ace": 0
+    },
+    "fixture_directory": {
+      "changed": {
+        "auto_inherited": [
+          false,
+          true
+        ]
+      },
+      "ace_count": 3,
+      "same_dacl_order_and_fingerprint": true,
+      "temporary_ace": 0
+    }
+  },
+  "abrupt_reexecuted": false,
+  "campaign_0007_reexecuted": false,
+  "post_restore_recovery_verified": false
+}

@@ -1,0 +1,47 @@
+SUITE startup
+PASS  account-init
+PASS  account-ota-boundary
+PASS  account-home
+PASS  account-home-once
+PASS  no-account-init
+PASS  no-account-registration-boundary
+PASS  no-account-ota-boundary
+PASS  no-account-waits
+SUMMARY startup 8 PASS; 2 known emulator diagnostics
+SUITE routing
+[XuperVOD] variant code= H.264/AVC  codec= H.264/AVC  fmt= mp4  audio= spa  q= 1080  score= 0
+[XuperVOD] variant code= H.264/AVC  codec= H.264/AVC  fmt= ts  audio= spa  q= 1080  score= 500
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"mixed selected"}
+PASS {"actual":1,"expected":1,"label":"mixed direct"}
+PASS {"actual":0,"expected":0,"label":"mixed bridge"}
+PASS {"actual":"","expected":"","label":"unsupported_bridge selected"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"unsupported_bridge terminal"}
+PASS {"actual":"nocodec","expected":"nocodec","label":"unsupported_bridge class"}
+PASS {"actual":0,"expected":0,"label":"unsupported_bridge direct"}
+PASS {"actual":0,"expected":0,"label":"unsupported_bridge bridge"}
+[XuperVOD] variant code= H.265/HEVC  codec= H.265/HEVC  fmt= mp4  audio= spa  q= 1080  score= 200
+[XuperVOD] variant code= H.265/HEVC  codec= H.265/HEVC  fmt= ts  audio= spa  q= 1080  score= 700
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"native_hevc selected"}
+PASS {"actual":1,"expected":1,"label":"native_hevc direct"}
+PASS {"actual":0,"expected":0,"label":"native_hevc bridge"}
+PASS {"actual":"","expected":"","label":"unsupported_no_bridge selected"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"unsupported_no_bridge terminal"}
+PASS {"actual":"nocodec","expected":"nocodec","label":"unsupported_no_bridge class"}
+PASS {"actual":0,"expected":0,"label":"unsupported_no_bridge direct"}
+PASS {"actual":0,"expected":0,"label":"unsupported_no_bridge bridge"}
+[XuperVOD] variant code= H.264/AVC  codec= H.264/AVC  fmt= mp4  audio= spa  q= 1080  score= 0
+[XuperVOD] variant code= H.264/AVC  codec= H.264/AVC  fmt= ts  audio= spa  q= 1080  score= 500
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"mixed_no_bridge selected"}
+PASS {"actual":1,"expected":1,"label":"mixed_no_bridge direct"}
+PASS {"actual":0,"expected":0,"label":"mixed_no_bridge bridge"}
+PASS {"actual":2,"expected":2,"label":"incompatible variants absent from subsequent fallback"}
+[XuperVOD] variant code= H.265/HEVC  codec= H.265/HEVC  fmt= mp4  audio= spa  q= 1080  score= 20000
+[XuperVOD] variant code= H.265/HEVC  codec= H.265/HEVC  fmt= ts  audio= spa  q= 1080  score= 20500
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"unknown_hevc_no_bridge selected"}
+PASS {"actual":1,"expected":1,"label":"unknown_hevc_no_bridge direct"}
+PASS {"actual":0,"expected":0,"label":"unknown_hevc_no_bridge bridge"}
+PASS {"actual":"","expected":"","label":"captured host cleared"}
+PASS {"actual":"","expected":"","label":"captured session cleared"}
+PASS {"actual":true,"expected":true,"label":"captured task cleared"}
+FAILURES= 0
+SUMMARY routing 26 PASS; 0 known emulator diagnostics

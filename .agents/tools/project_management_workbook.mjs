@@ -119,7 +119,7 @@ const metrics = [
   ["Windows/net48 0007 FAIL", `COUNTIFS(${range("Native Kit Catalog", "A")},"kit_0006_candidate",${range("Native Kit Catalog", "F")},"FAIL")`, "Códigos de ejecución y validación reconciliados"],
 
   ["D05: caso nativo aceptado", has("References", "A", "accepted_native_windows_ntfs"), "Corte abrupto en dos variantes; no se repite"],
-  ["D05: caso ACL pendiente", has("References", "A", "open_flags_not_recorded"), "DACL ordenada igual; discrepancia de flags por identificar"],
+  ["D05: caso ACL pendiente", has("References", "A", "acl_review_auto_inherited"), "DACL ordenada igual; auto_inherited cambió, sin determinar efecto"],
   ["Autonomía Roku: criterios físicos pendientes", has("References", "A", "roku_autonomy_native_pending"), "Cinco criterios autorizados; la infraestructura de prueba no es una dependencia productiva"],
   ["Autonomía Roku: controles locales no aditivos", has("Directed Results", "E", "network_autonomy_local_scope"), "Arranque y callbacks con dobles; no son autenticación real"],
   ["Controles Portal permanentes, no aditivos", has("Directed Results", "E", "portal_permanent_control"), "Renovación, paginación y procedencia; no acredita sesión real"],
@@ -128,6 +128,8 @@ const metrics = [
   ["Dependencias históricas fuera de ruta", has("Dependencies", "E", "required_excluded_by_direction"), "Pendientes archivadas; no cuentan como resueltas"],
   ["Resultados dirigidos por fase, no aditivos", count("Directed Results", "A"), "Fases y controles de alcance acotado; no se suman a campañas vigentes"],
   ["Roku físico: casos con reproducción visible", has("References", "A", "roku_diagnostic_visual"), "Cuatro casos de un canal diagnóstico; no acredita audio, subtítulos ni autonomía"],
+  ["Roku-only: candidatos completos entregados", has("References", "A", "roku_only_candidate_delivered"), "ZIP verificable de producto; no equivale a instalación ni aceptación"],
+  ["Roku-only: casos físicos sin ejecutar", has("References", "A", "roku_only_product_not_run"), "Trece casos del producto; no se suman a controles de diagnóstico"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
 
@@ -282,6 +284,8 @@ const expected_populations = {
   "Dependencias históricas fuera de ruta": op.dependencies.mandatory_historical_excluded,
   "Resultados dirigidos por fase, no aditivos": model.summary.audit_populations.directed_phase_records,
   "Roku físico: casos con reproducción visible": model.summary.roku_physical_diagnostic.visual_observed,
+  "Roku-only: candidatos completos entregados": model.summary.roku_only_candidate.delivered,
+  "Roku-only: casos físicos sin ejecutar": model.summary.roku_only_candidate.physical_not_run,
   "Roku físico: casos con criterio pendiente": model.summary.roku_physical_diagnostic.cases_open,
 
   "Tareas iniciadas con evidencia histórica": model.summary.completion_control.historically_started ?? 0,

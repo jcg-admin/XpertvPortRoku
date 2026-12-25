@@ -1,0 +1,38 @@
+{
+  "authority_message": "Sentinel_55d1055c7358819182006145bc8c2172",
+  "candidate": "XuperTV-Roku-only-candidate-0001.zip",
+  "priority": "P0",
+  "source_revision": "339a6cfbf6e223275d2254b472c3ee5540ca23ae",
+  "library_file_id": "libfile_09457a8eadb4819186ce5fec5a03bd65",
+  "matrix_library_file_id": "libfile_c2a8c36b9b00819185711111ea09c68a",
+  "sha256": "6bd83430d1fb950a986580cbd81cd57e2ea5e2f22c41afad185a623008abfff8",
+  "matrix_sha256": "05ef6142b841ddb980d224ccc91a5523788cc4b263fa406b9301b40541e36942",
+  "bytes": 1369617,
+  "entries": 69,
+  "deterministic_builds": 2,
+  "roundtrip_verified": true,
+  "proof_sha256": "e1550c693c51ddf7f771a0801add6211efd5ba684bec9f85ed87753476109972",
+  "probe_sha256": "944d557285f39cd4aea5ce15397795886296f82fb0a56f25f6c320a13040f5a8",
+  "local": {
+    "startup_pass": 8,
+    "routing_pass": 26,
+    "baseline_pass": 362,
+    "baseline_fail": 0
+  },
+  "physical_cases": {
+    "RO-01": "NOT_RUN",
+    "RO-02": "NOT_RUN",
+    "RO-03": "NOT_RUN",
+    "RO-04": "NOT_RUN",
+    "RO-05": "NOT_RUN",
+    "RO-06": "NOT_RUN",
+    "RO-07": "NOT_RUN",
+    "RO-08": "NOT_RUN",
+    "RO-09": "NOT_RUN",
+    "RO-10": "NOT_RUN",
+    "RO-11": "NOT_RUN",
+    "RO-12": "NOT_RUN",
+    "RO-13": "NOT_RUN"
+  },
+  "acceptance": "not_granted"
+}

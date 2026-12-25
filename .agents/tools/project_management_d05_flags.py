@@ -80,3 +80,57 @@ def apply(root, sheets, summary):
         "archive": kit["archive"], "prepared": 1, "executed": 0,
     }
     action[7] += " Diagnóstico exclusivo ACL entregado; ejecución pendiente."
+
+
+ACL_RESULT = "doc/project-management/planning/quality/d05-acl-flags-return.json"
+
+
+def apply_flags_result(root, sheets, summary):
+    """Acota la diferencia sin inferir que sea inocua ni relajar el criterio."""
+    data = audit.read(root, ACL_RESULT)
+    original = audit.read(root, SOURCE)["acl_only_diagnostic"]
+    expected = {"changed": {"auto_inherited": [False, True]}, "ace_count": 3,
+                "same_dacl_order_and_fingerprint": True, "temporary_ace": 0}
+    if (data["authority_message"] != "Sentinel_a6c6f2e539588191b290e53aba8e5be1"
+            or data["validator"] != "REVIEW" or data["exit_code"] != 1
+            or data["abrupt_reexecuted"] or data["campaign_0007_reexecuted"]
+            or data["post_restore_recovery_verified"]
+            or data["kit_sha256"] != original["sha256"]
+            or data["objects"] != {"owned_file": expected, "fixture_directory": expected}):
+        raise ValueError("ACL REVIEW disposition changed")
+
+    evidence = sheets["Evidence Register"]["rows"]
+    kit = next(row for row in evidence if row[1] == original["archive"])
+    kit[9] = "acl_flags_diagnostic_executed_review"
+    trace = sheets["Traceability Matrix"]["rows"]
+    for row in trace:
+        if row[0] == kit[2] and row[1] == "EVIDENCES":
+            row[3] = kit[9]
+    locator = "Library:" + data["library_file_id"]
+    evidence.append([
+        D05, "ACL flags return", locator, data["archive_sha256"], data["bytes"],
+        "Dirección", original["source_revision"], "available", "REVIEW",
+        "acl_flag_transition_observed", ACL_RESULT,
+    ])
+    trace.append([locator, "EVIDENCES", D05, "acl_flag_transition_observed", ACL_RESULT])
+    readiness = summary["hybrid_readiness"]
+    readiness["kits"]["windows_d05_acl_flags"].update(executed=1, review=1)
+    readiness["kits_not_run"] -= 1
+    refs = sheets["References"]["rows"]
+    refs.append(["acl_review_auto_inherited", "auto_inherited: false → true en archivo y directorio", ACL_RESULT])
+    next_step = ("Corte abrupto aceptado; no repetir. ACL en REVIEW: auto_inherited false → true "
+                 "en ambos objetos. DACL ordenada igual; medir el flag después de DENY y tras "
+                 "retirarlo; no se acredita la recuperación posterior.")
+    action = next(row for row in sheets["Action Register"]["rows"] if row[0] == D05)
+    previous_step = action[7].removesuffix(" Diagnóstico exclusivo ACL entregado; ejecución pendiente.")
+    action[7] = next_step
+    action[8] += " | " + ACL_RESULT
+    backlog = sheets["Product Backlog"]
+    item = next(row for row in backlog["rows"] if row[0] == PBI)
+    col = backlog["headers"].index("PBI outstanding condition")
+    item[col] = item[col].replace(previous_step, next_step)
+    sheets["Audit Findings"]["rows"].append([
+        D05, "Cambio de SE_DACL_AUTO_INHERITED después de restaurar", "open",
+        "En archivo y directorio; no demuestra causa ni cambio de acceso efectivo.",
+        ACL_RESULT, "Medir después de agregar DENY y tras retirarlo, preservando el criterio estricto.",
+    ])
