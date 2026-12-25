@@ -1,0 +1,49 @@
+{
+  "control": "XPR-COORD-PROJECT-MANAGEMENT-AUDIT-0001",
+  "reviewed_source_commit": "d64f05f9d83d6519dbb0fba53f78e273b2d4f94b",
+  "scope": "replayed retained-data verifier, not a fresh BrightScript execution",
+  "source_result_sha256": "8275375d1a32f7d92e3dd9e41bccf9f98ea483237eba36ff9ee03dee42e9edea",
+  "verifier_sha256": "a5fd2cda46e0e70722ad2f297054dab460fe2f62d36b10404c1642aa03731ebb",
+  "replayed_result_sha256": "8275375d1a32f7d92e3dd9e41bccf9f98ea483237eba36ff9ee03dee42e9edea",
+  "structural_match": true,
+  "relocated_input_paths": {
+    "inc-0015": ".agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0015",
+    "inc-0014": ".agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0014",
+    "inc-0013": ".agents/workspace/audio-equivalence/runs/audio-observation-inc-0013",
+    "inc-0012": ".agents/workspace/audio-equivalence/runs/audio-observation-inc-0012",
+    "inc-0007": "research/worker01/inc-0007"
+  },
+  "phase_counts": {
+    "red": {
+      "audio": {
+        "passed": 5,
+        "total": 16
+      },
+      "headers": {
+        "passed": 10,
+        "total": 13
+      }
+    },
+    "green": {
+      "audio": {
+        "passed": 16,
+        "total": 16
+      },
+      "headers": {
+        "passed": 13,
+        "total": 13
+      }
+    },
+    "refactor": {
+      "audio": {
+        "passed": 16,
+        "total": 16
+      },
+      "headers": {
+        "passed": 13,
+        "total": 13
+      }
+    }
+  },
+  "native_execution": false
+}

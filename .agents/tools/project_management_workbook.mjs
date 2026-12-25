@@ -64,7 +64,9 @@ const metrics = [
   ["Candidatos únicos", count("Candidate Catalog", "A"), "No sumar los candidatos mixtos entre hojas"],
   ["Atributos BABOK evaluados", count("NFR Attributes", "A"), "No equivale a requisitos aprobados"],
   ["Unidades inventariadas", count("Knowledge Unit Audit", "A"), "No equivale a revisión semántica"],
-  ["Unidades pendientes", count("Knowledge Unit Audit", "A") + "-" + has("Knowledge Unit Audit", "L", "supporting_navigation") + "-" + has("Knowledge Unit Audit", "L", "source_of_curated_contract") + "-" + has("Knowledge Unit Audit", "L", "management_record"), "Revisión y conciliación semánticas pendientes"],
+  ["Unidades pendientes", has("Knowledge Unit Audit", "L", "*pending*"), "Revisión y conciliación semánticas pendientes"],
+  ["Adjudicaciones documentales", has("Documentary Adjudications", "F", "reviewed_documentary"), "Sin aprobación de producto"],
+  ["Casos históricos reverificados", count("Retained Phase Comparison", "A"), "No sumar RED, GREEN y REFACTOR"],
   ["Vínculos candidatos por grupo", count("Campaign Context Links", "A"), "No equivale a verificación individual"],
 ];
 model.sheets.Dashboard.rows = metrics.map(([label, , basis]) => [label, null, basis]);

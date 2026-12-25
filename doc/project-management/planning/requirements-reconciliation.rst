@@ -59,3 +59,23 @@ no altera código ni evidencias técnicas de esos incrementos. Resolver
 conflictos sólo en fuentes de gestión, volver a generar desde Git, y
 ejecutar los controles, oráculos independientes del libro y Git Gate.
 No publicar el preview como gestión vigente ni promover BLD07.
+
+Revisión documental y nueva comprobación
+----------------------------------------
+
+El registro ``requirements/semantic-review.json`` conserva
+adjudicaciones documentales por unidad, ruta y preimagen. Una
+preimagen desplazada pero íntegra conserva su disposición; una
+unidad cuyo contenido cambió vuelve a conciliación. Las notas de
+revisiones privadas y los modelos no se promueven a requisitos
+aprobados. El tablero distingue revisión documental de aceptación.
+
+Se volvió a ejecutar el verificador retenido de inc-0015 en un
+laboratorio aislado. Se restituyeron sus localizadores históricos
+por copia o enlace a las fuentes preservadas, sin cambiar el
+verificador ni los originales. Se comprobó la igualdad estructural
+con el resultado histórico. No se reejecutó BrightScript ni se
+probó Roku OS o Windows. Las 29 filas son casos únicos con tres
+columnas de fase, no 87 ejecuciones independientes. Los oráculos
+T06/T07 y H04/H12/H13 comprueban las fronteras documentadas de
+REC-03 y REC-04, no la entrega efectiva ni la continuidad de PTS.

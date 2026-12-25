@@ -73,7 +73,7 @@ class ProjectManagementTest(unittest.TestCase):
                 self.assertIn(start, tasks | actions)
                 self.assertIn(end, pbi)
         coverage = Counter(r[4] for r in self.rows("Coverage Report"))
-        self.assertEqual(coverage["historical_simulation"], 2)
+        self.assertGreaterEqual(coverage["historical_simulation"], 4)
         self.assertGreaterEqual(coverage["candidate_characterization"], 8)
         self.assertNotIn("not_qualified", coverage)
         self.assertGreaterEqual(coverage["observed_constraint"], 11)

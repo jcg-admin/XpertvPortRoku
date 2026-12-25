@@ -583,7 +583,16 @@ def validate_reconciliation(root, sheets, table_rows):
     Draft202012Validator(schema).validate(catalog)
     index_unique(catalog["observations"], "selector")
     index_unique(catalog["contracts"], "unit")
+    from project_management_semantic_review import (
+        documentary_dispositions, retained_campaign,
+    )
+
     docs, knowledge, units, revision = knowledge_inventory(root, catalog)
+    review_control, reviewed = documentary_dispositions(root, knowledge, units)
+    add(sheets, "Documentary Adjudications", [
+        "Unit", "Authority", "Reviewed SHA-256", "Previous disposition", "Review class",
+        "Effective disposition", "Review basis and limit", "Review source cut", "Review record",
+    ], reviewed, "La revisión del contenido no equivale a aprobación de producto.")
     probe = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor",
                             catalog["required_live_ancestor"], revision], check=False,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -613,8 +622,16 @@ def validate_reconciliation(root, sheets, table_rows):
             explanation + " Autoridad: " + source)
     cases, campaigns = import_campaigns(root, catalog["campaigns"], sheets, edges)
     sheets["Test Cases"]["rows"].extend(cases)
+    retained = retained_campaign(root, review_control, sheets, edges)
+    retained_source = review_control["bounded_replay"]
+    campaigns.append([
+        retained_source["population"], retained["cases"], "retained_source_doubles",
+        retained_source["result"], digest((root / retained_source["result"]).read_bytes()),
+        None, "Oráculos retenidos reverificados; ninguna corrida nueva ni cualificación nativa.",
+    ])
     add(sheets, "Campaign Results", ["Population", "Cases", "Boundary", "Source", "SHA-256", "Execution revision", "Limits"], campaigns)
     imports = {x["path"] for x in catalog["campaigns"]}
+    imports.add(review_control["bounded_replay"]["result"])
     imports.update(row[2] for row in sheets["Evidence Register"]["rows"] if row[9] in (
         "characterization_case", "direct_execution", "historical_simulation"))
     artifacts = campaign_census(root, imports)
@@ -660,7 +677,11 @@ def validate_reconciliation(root, sheets, table_rows):
         "source_head": revision, "operating_ancestor_present": live,
         "audited_paths": len(source_files), "registered_units": len(knowledge),
         "knowledge_dispositions": dict(Counter(r[11] for r in knowledge)),
-        "imported_campaign_cases": len(cases), "campaign_artifacts_censused": len(artifacts),
+        "imported_campaign_cases": len(cases) + retained["cases"],
+        "retained_campaign_reverified": retained,
+        "reviewed_documentary_this_batch": sum(row[5] == "reviewed_documentary" for row in reviewed),
+        "pending_documentary_review": sum("pending" in row[11] for row in knowledge),
+        "campaign_artifacts_censused": len(artifacts),
         "nfr_attributes": len(catalog["attributes"]), **metrics,
     }
 
