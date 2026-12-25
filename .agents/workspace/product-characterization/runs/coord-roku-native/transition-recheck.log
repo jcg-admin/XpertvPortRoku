@@ -1,0 +1,21 @@
+PASS {"actual":0,"expected":0,"label":"no Desktop recommendation"}
+PASS {"actual":true,"expected":true,"label":"offers compatible alternatives"}
+PASS {"actual":0,"expected":0,"label":"late detail confirmation does not start"}
+PASS {"actual":true,"expected":true,"label":"late detail confirmation preserves current dialog"}
+PASS {"actual":1,"expected":1,"label":"confirmation is consumed exactly once"}
+PASS {"actual":true,"expected":true,"label":"current dialog disposed"}
+PASS {"actual":0,"expected":0,"label":"cancel does not play"}
+PASS {"actual":true,"expected":true,"label":"cancel closes owned dialog and restores focus"}
+PASS {"actual":false,"expected":false,"label":"leaving title clears incompatible panel"}
+PASS {"actual":"ready","expected":"ready","label":"leaving title clears grid incompatibility"}
+PASS {"actual":true,"expected":true,"label":"leaving title clears modal"}
+PASS {"actual":0,"expected":0,"label":"changed episode identity does not open"}
+PASS {"actual":1,"expected":1,"label":"current episode uses normal selection path"}
+PASS {"actual":"","expected":"","label":"confirmation was not retained for next selection"}
+XPR_NATIVE_NOTICE {"code":"VOD-005"}
+PASS {"actual":0,"expected":0,"label":"unknown codec remains unknown"}
+PASS {"actual":"VOD-005","expected":"VOD-005","label":"actual incompatibility still shows error"}
+PASS {"actual":1,"expected":1,"label":"compatible successor starts once on current action"}
+PASS {"actual":false,"expected":false,"label":"compatible successor has no prior panel"}
+FAILURES= 0
+SUMMARY green 18 PASS 0 FAIL

@@ -1,0 +1,74 @@
+{
+  "authority_message": "Sentinel_b137ae0e677c8191b9cf57388a4e97e0",
+  "consolidation_authority": "Sentinel_f44e3f71b57c81918201142b24fce415",
+  "method_authority": "Sentinel_6c1204e8a42881918c06fb16d54cc2fc",
+  "candidate_revision": "dd07519db496a9d02369e00a111d50d161ccc587",
+  "candidate_sha256": "2ba9418373c3c9be98d82ada554506f8a7e783268ab78b1803eff733fc4a7357",
+  "installed": "confirmed_by_direction",
+  "previous_0002_state": "superseded_in_active_native_qualification",
+  "partial_cases": {
+    "RO-01": "Arranque y navegación observados; no se verificó el ciclo completo.",
+    "RO-03": "Consulta de catálogo; no se acreditó la matriz completa de catálogo.",
+    "RO-04": "TV en vivo visible; audio y cambio de canal permanecen pendientes.",
+    "RO-12": "Se detectó incompatibilidad y VOD-005; no acredita ausencia efectiva de AVC."
+  },
+  "instrumented": {
+    "name": "XuperTV-Roku-only-0003-native-tests.zip",
+    "sha256": "c0a1536e926387295811e5dba995ca807276735185276cc6dbeb60fe4195f506",
+    "source_revision": "445a1e5c2be5da0bfb101514c397127238a377ed",
+    "version": "2.0.53",
+    "bytes": 1375072,
+    "scope": "full_app_instrumented_not_a_replacement",
+    "library_file_id": "libfile_6dd8cdfcc79c81918a55c784a2e2e647",
+    "guide_library_file_id": "libfile_b60450a877d0819183980bbf403a11f7",
+    "roundtrip": true,
+    "physical": "NOT_RUN"
+  },
+  "permanent_campaign": {
+    "startup": [
+      "RO-01"
+    ],
+    "live_audio": [
+      "RO-04",
+      "RO-06"
+    ],
+    "duration_seek_subtitles": [
+      "RO-05",
+      "RO-07"
+    ],
+    "codec_transition": [
+      "RO-12",
+      "RO-14",
+      "RO-15",
+      "RO-16",
+      "RO-17",
+      "RO-18"
+    ],
+    "autonomy": [
+      "RO-08",
+      "RO-09",
+      "RO-10",
+      "RO-11"
+    ]
+  },
+  "python_pass": 18,
+  "brightscript_replay_pass": 8,
+  "previous_brightscript_pass": 87,
+  "physical_runner_execution": "NOT_RUN",
+  "physical_acceptance": "not_granted",
+  "refs": {
+    "dev-doc-v2.0.tar.gz": "aefa38bf32fe14e05dc840d79e8945ba846eb3bf3a34fcc23cc44bd645cf4aa2",
+    "hello-world-master.tar.gz": "07f462ca8a640259da7147dac29da1ae2777cb80d0658dc5c79c5dcca2a36f31",
+    "maestro-roku-0.72.0.tar.gz": "11d5d14afc988dcd6d5266510efe8e204408565c87692c506405823710c1afee",
+    "multi-live-channel-master.tar.gz": "a345c0306acff7bd62032e8fe3d81c871a4378f4b64c422a985c84b0d8ceef6b",
+    "playlet-0.48.11.tar.gz": "02a5a487d788aeecdbf9611cd994ff2bc290468f824faca2f4c8df6219a184ca"
+  },
+  "evidence_sha256": {
+    "hls-recheck.log": "9d4a4122a3a6622fa5dfda8f75b6b16dd43ebb5416961587a9ab164bce7b5ea6",
+    "instrumented-build-proof.json": "69d81aed67532af9599f70ee9f779f33f78da692561225c154d29980bff7003f",
+    "native-brs-replay.log": "eaff5578ac51871500e484910fa5079078ab6752490f7fe603c5487d9a46f269",
+    "python-tests.log": "92c3a9b9a69a9b4fe8e67f58770f60da16775664183864a714945ad6268d8fd9",
+    "run-profile.log": "944d557285f39cd4aea5ce15397795886296f82fb0a56f25f6c320a13040f5a8",
+    "transition-recheck.log": "f8b6f4cb77a1b64df36cc70daa61313d21fd2e4ca6a50bfa0a00d97b6e9a0442"
+  }
+}

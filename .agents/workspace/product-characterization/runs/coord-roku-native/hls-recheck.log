@@ -1,0 +1,40 @@
+PASS {"actual":"Variantes mixtas","expected":"Variantes mixtas","label":"mixed master retains both codecs"}
+PASS {"actual":3,"expected":3,"label":"master retains three variant URIs"}
+PASS {"actual":"https://origin.invalid/path/a/full.m3u8?child=test","expected":"https://origin.invalid/path/a/full.m3u8?child=test","label":"HEVC first and 4K preference still picks AVC"}
+PASS {"actual":"https://origin.invalid/low.m3u8","expected":"https://origin.invalid/low.m3u8","label":"quality preference chooses eligible 720p"}
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"compatible hardware may choose HEVC"}
+PASS {"actual":"incompatible","expected":"incompatible","label":"declared unsupported AVC container excludes AVC"}
+PASS {"actual":"incompatible","expected":"incompatible","label":"only explicit incompatible variants reject"}
+PASS {"actual":"unverified","expected":"unverified","label":"unknown codec prevents unsupported conclusion"}
+PASS {"actual":"unverified","expected":"unverified","label":"unknown hardware remains unknown"}
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"AVC text in URI and comments is not CODECS"}
+PASS {"actual":"deferred","expected":"deferred","label":"audio group defers without losing rendition"}
+PASS {"actual":"https://origin.invalid/path/master.m3u8?master=test","expected":"https://origin.invalid/path/master.m3u8?master=test","label":"subtitles group retains master"}
+PASS {"actual":"https://origin.invalid/path/master.m3u8?master=test","expected":"https://origin.invalid/path/master.m3u8?master=test","label":"media playlist unchanged"}
+PASS {"actual":"","expected":"","label":"media segment name cannot label codec"}
+PASS {"actual":"https://origin.invalid/path/v.m3u8","expected":"https://origin.invalid/path/v.m3u8","label":"relative URI does not inherit parent query"}
+PASS {"actual":"https://origin.invalid/path/v.m3u8?k=v","expected":"https://origin.invalid/path/v.m3u8?k=v","label":"relative URI keeps child query"}
+PASS {"actual":"","expected":"","label":"cross-authority URI must not be rewritten"}
+PASS {"actual":"","expected":"","label":"network-path reference not accepted"}
+PASS {"actual":"","expected":"","label":"encoded dot path not accepted"}
+PASS {"actual":"invalid","expected":"invalid","label":"missing child URI is not a usable master"}
+FAILURES= 0
+[XuperVOD] variant code= synthetic  codec= H.265/HEVC  fmt= hls  audio= invalid  q= invalid  score= 20000
+PASS {"actual":1,"expected":1,"label":"catalog HEVC cannot discard HLS before manifest"}
+PASS {"actual":"hls","expected":"hls","label":"HLS candidate remains eligible for probing"}
+PASS {"actual":0,"expected":0,"label":"no desktop fallback"}
+PASS {"actual":0,"expected":0,"label":"late result cannot launch player"}
+PASS {"actual":"https://stream.invalid/selected-avc.m3u8","expected":"https://stream.invalid/selected-avc.m3u8","label":"playback consumes selected child URI"}
+PASS {"actual":"second","expected":"second","label":"playback uses selected original host header set"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"manifest codec overrides catalog label"}
+PASS {"actual":1,"expected":1,"label":"host result consumed exactly once"}
+PASS {"actual":1,"expected":1,"label":"incompatible first source tries next alternative"}
+PASS {"actual":"nocodec","expected":"nocodec","label":"incompatible with no remaining variants surfaces nocodec"}
+PASS {"actual":"error","expected":"error","label":"network uncertainty does not claim incompatibility"}
+FAILURES= 0
+PASS {"actual":"","expected":"","label":"master never becomes rewritten media"}
+PASS {"actual":0,"expected":0,"label":"master never enters segment accumulator"}
+PASS {"actual":"master_hls_directo","expected":"master_hls_directo","label":"live path requests native master handling"}
+PASS {"actual":true,"expected":true,"label":"media playlist reaches segment accumulator"}
+FAILURES= 0
+SUMMARY HLS 35 PASS 0 FAIL
