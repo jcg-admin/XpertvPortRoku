@@ -60,6 +60,18 @@
       "prerequisite": "XPR-TSK-ASIS-R04-02",
       "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
       "criterion": "Mapa de temporales, retiro y resultado conciliado sin atribuir finalización. Sólo se satisface esta relación, no C04-01."
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-02",
+      "prerequisite": "XPR-TSK-ASIS-D02-01",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "La evidencia de identidad y ciclo de sesión permite revisar las fronteras documentales; no autoriza HTTP ni STOP real."
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-02",
+      "prerequisite": "XPR-TSK-ASIS-R02-01",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "La evidencia de identidad y ciclo de sesión permite revisar las fronteras documentales; no autoriza HTTP ni STOP real."
     }
   ]
 }

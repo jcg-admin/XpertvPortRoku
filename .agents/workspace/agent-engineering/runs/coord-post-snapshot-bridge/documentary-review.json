@@ -1,0 +1,297 @@
+{
+  "base": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+  "private_bytes_exported": false,
+  "tasks": {
+    "XPR-TSK-ASIS-D02-01": {
+      "criteria": [
+        "Contrastar HandleSession, SID, generación y STOP con eventos de Roku y resultados retenidos.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "original": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/execution-state.json",
+        "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+        "sha256": "f060444e02ae5d2b81642dd634ffbf7c503a921100b5933d55553c349ef44438",
+        "bytes": 882
+      },
+      "authority": {
+        "path": "doc/project-management/planning/backlog/execution-register.json",
+        "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+        "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+        "bytes": 537537
+      },
+      "evidence": [
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/backlog-proposal.json",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "77042a6dfbd847bcaa6bd19444585df45013de1bd93eafb5a186300ac67899dd",
+          "bytes": 463
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/documentation-impact.json",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "26cc73a39dec9f2421c68c0178dd272add8987dca244464c585358e27b8b2a0c",
+          "bytes": 4908
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/execution-state.json",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "f060444e02ae5d2b81642dd634ffbf7c503a921100b5933d55553c349ef44438",
+          "bytes": 882
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/findings.json",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "cefb80db2e6b61dfdd28ccb04205d8a49bb7e58dfa0a16b4541b0bb24cfca56d",
+          "bytes": 4278
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__bridge-flow.rst.patch",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "4217ad0b928d70251978d71a51ece395b7b1810fb3a57ad1c061bc6be771f1d0",
+          "bytes": 730
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__diagrams__bridge-flow.puml.patch",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "18ca81f1df8f4ab0129fa7b15bb704d0ad150b4bfec745daf99c9e49c0f5a27d",
+          "bytes": 416
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__session-race.rst.patch",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "d9a770e9b10dcbf2188f23fa177521f3c4f7074e1d2d9881c7beedd94e0a4ffd",
+          "bytes": 681
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/qualification.rst",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "61d889a8aa8f2c08b0b011104fbffb554f0ded7f85d382f65ed6bb76eb3bf61d",
+          "bytes": 2138
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/verification.json",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "23fedf90ed55c2c8b2b416f031fbf28e3413597aaa8ab566b9f3e95f164f5497",
+          "bytes": 437
+        }
+      ],
+      "proof": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/findings.json",
+        "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+        "sha256": "cefb80db2e6b61dfdd28ccb04205d8a49bb7e58dfa0a16b4541b0bb24cfca56d",
+        "bytes": 4278
+      },
+      "native": false,
+      "executions_added": 0,
+      "exact_public": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "revision": "33648adc33f5792723d5ea441dcd17d1c825e78a",
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+          "bytes": 46108
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+          "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+          "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+          "bytes": 4435
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "revision": "b747458cf33731bba7d77dbbb3e68ad8f71035bb",
+          "sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+          "bytes": 111915
+        }
+      ],
+      "exact_private": {
+        "research/worker02/inc-0017/bridge-boundaries.json": {
+          "bytes": 20688,
+          "sha256": "29b99308b11e998638bbcc089aac16f5c07063fcc1c09f304646f0bb9990582a",
+          "verified": true
+        },
+        "research/worker02/inc-0016/README.rst": {
+          "bytes": 2766,
+          "sha256": "01a70c0627f6282d29439e8f459a0a1741f5ffcd3aaa4f7745189d9a13cdbf40",
+          "verified": true
+        }
+      },
+      "boundary": "No acredita STOP remoto, socket, efecto nativo ni procedencia del commit privado por equivalencia de bytes."
+    },
+    "XPR-TSK-ASIS-R02-01": {
+      "criteria": [
+        "Relacionar RetireVodSelection, respuesta tardía, host cambiado y generaciones con F11–F13, F17 y F19.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "original": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/execution-state.json",
+        "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+        "sha256": "2537491cb5e062bdfef2d8f5380fbf9acb542efc5eabaa2253ebe0033f1cecfc",
+        "bytes": 1037
+      },
+      "authority": {
+        "path": "doc/project-management/planning/backlog/execution-register.json",
+        "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+        "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+        "bytes": 537537
+      },
+      "evidence": [
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/documentation-impact.json",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "0beb703cf0cf2404b6981f08fdaf853bdb2a2e8fc88a714b8b2bd5d5eac100e8",
+          "bytes": 9258
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/execution-record.json",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "b9e3cb2508088c1e0f109a8fdb97c6ff9bfd3484f1faae39553bad23d60b3d97",
+          "bytes": 4437
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/execution-state.json",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "2537491cb5e062bdfef2d8f5380fbf9acb542efc5eabaa2253ebe0033f1cecfc",
+          "bytes": 1037
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/findings.json",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "7a5b82a76602b7d2dce610c87114e0dc70f7e99dc33eba4b5917e766131f3924",
+          "bytes": 12812
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/patch-02.diff",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "f1878f0da1042e7617aad7f1b7d93e0c0375eb1c71e40f371756020624ac976a",
+          "bytes": 1363
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/qualification.rst",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "100265ec07954d1390e7d49acc2e5a7f1d42cfabd0d4f59bb3768c98c4c48f61",
+          "bytes": 3477
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/verification.json",
+          "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+          "sha256": "995b345ac130fab38556ecca8a2f6243929fac35789214d79c0e40dc8b0d8213",
+          "bytes": 964
+        }
+      ],
+      "proof": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/findings.json",
+        "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+        "sha256": "7a5b82a76602b7d2dce610c87114e0dc70f7e99dc33eba4b5917e766131f3924",
+        "bytes": 12812
+      },
+      "native": false,
+      "executions_added": 0,
+      "historical": [
+        {
+          "id": "BR-B1",
+          "path": "research/worker01/inc-0018/p5-p7/result.json",
+          "selector": "RKU-01-B1",
+          "revision": "9eceb88be161890665d47d53319ee991c1ee71dd",
+          "sha256": "5323f326120c33137166da1b4e0b2282202ff9ed14008e15e2f762d9ba937e62",
+          "bytes": 3757,
+          "disposition": "preserved_evidence_not_rerun"
+        },
+        {
+          "id": "BR-B2",
+          "path": "research/worker01/inc-0019/result.json",
+          "selector": "RKU-01-B2; F13",
+          "revision": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+          "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+          "bytes": 3656,
+          "disposition": "preserved_evidence_not_rerun"
+        },
+        {
+          "id": "BR-B3",
+          "path": "research/worker01/inc-0020/result.json",
+          "selector": "RKU-01-B3; F17",
+          "revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "sha256": "646a3f9cec704a53430bd6d524bdbc35a2b4f95298fbbb089e568bd6a853313d",
+          "bytes": 4885,
+          "disposition": "preserved_evidence_not_rerun"
+        },
+        {
+          "id": "SEM-MODEL",
+          "path": "research/worker01/inc-0020/model-result.json",
+          "selector": "F19, contramodelo",
+          "revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "sha256": "02f6cb0cf082ef6da91873a4eb865eee6a9bec12eb7e0492a83aae454094aa10",
+          "bytes": 1806,
+          "disposition": "preserved_evidence_not_rerun"
+        }
+      ],
+      "localizers": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "symbol": "TryStartVodViaBridge",
+          "lines": [
+            790,
+            826
+          ],
+          "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+          "routine_sha256": "745906e7620b79334bdbccba7724486ffac3a03f2c1ed6c09a308386306f085f",
+          "baseline_match_declared": true
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "symbol": "OnBridgeSessionResult",
+          "lines": [
+            827,
+            850
+          ],
+          "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+          "routine_sha256": "7248d7dd5eebdd01bc1cbb4fd912cd4d237ea0cb2c2ffa3218b8cbc124ecb870",
+          "baseline_match_declared": true
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+          "symbol": "RunBridgeTask",
+          "lines": [
+            5,
+            130
+          ],
+          "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "blob": "03d8cd818c4c59f35f099e60c9d91b8ffcd486f1",
+          "source_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+          "routine_sha256": "f6a6cac81b920d30587c996b312104d3f1564b194b026b6a4a4ac58121214aca",
+          "baseline_match_declared": true
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "symbol": "RetireVodSelection",
+          "lines": [
+            772,
+            789
+          ],
+          "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+          "routine_sha256": "1ad9744918e2b764fe8205548234a764219a90827926983376582b8c5d5674dd",
+          "baseline_match_declared": true
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "symbol": "StopPcBridge",
+          "lines": [
+            851,
+            865
+          ],
+          "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+          "routine_sha256": "f0118741b53e8f6f187fb314260f17ff7dce62cc3bdcd25a4c593fa9f31bc3fd",
+          "baseline_match_declared": true
+        }
+      ],
+      "boundary": "No acredita HTTP, cancelación remota, reproducción, ni SceneGraph nativo. El antecedente F12 no se reejecuta."
+    }
+  }
+}

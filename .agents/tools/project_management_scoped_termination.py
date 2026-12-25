@@ -251,3 +251,39 @@ def verify_r04_retirement(root, task, spec, data):
         require(audit.digest(raw) == entry["source_sha256"]
                 and audit.digest(b"".join(raw.splitlines(keepends=True)[first-1:last])) ==
                 entry["routine_sha256"], key)
+
+
+def verify_bridge_documentary(root, task, spec, receipt):
+    """Comprueba criterios de sesión y custodia, no ejecución de red."""
+    key = task["id"]
+    item = receipt["tasks"][key]
+    require(not receipt["private_bytes_exported"] and not item["native"]
+            and item["executions_added"] == 0 and spec["scope"] == "documentary_deliverable"
+            and item["criteria"] == task["acceptance"] and item["boundary"] == spec["boundary"], key)
+    authority = json.loads(pinned(root, item["authority"]))
+    require(audit.index_unique(authority["tasks"])[key]["acceptance"] == item["criteria"]
+            and json.loads(pinned(root, item["original"]))["state"] == "awaiting_review", key)
+    proof = json.loads(pinned(root, item["proof"]))
+    for record in item["evidence"]:
+        pinned(root, record)
+    if key.endswith("D02-01"):
+        known = {x["path"]: x["sha256"] for finding in proof["findings"] for x in finding["evidence"]}
+        require(len(item["evidence"]) == 9 and len(item["exact_public"]) == 3
+                and len(item["exact_private"]) == 2, key)
+        for obj in item["exact_public"]:
+            require(audit.digest(pinned(root, obj)) == known[obj["path"]], key)
+        for path, obj in item["exact_private"].items():
+            require(obj["verified"] and obj["bytes"] > 0 and known[path] == obj["sha256"], key)
+    elif key.endswith("R02-01"):
+        require(len(item["evidence"]) == 7 and len(item["historical"]) == 4
+                and len(item["localizers"]) == 5, key)
+        for obj in item["historical"]:
+            pinned(root, obj)
+        for obj in item["localizers"]:
+            raw = audit.git(root, "show", f"{obj['source_revision']}:{obj['path']}")
+            first, last = obj["lines"]
+            require(audit.digest(raw) == obj["source_sha256"]
+                    and audit.digest(b"".join(raw.splitlines(keepends=True)[first-1:last])) ==
+                    obj["routine_sha256"], key)
+    else:
+        require(False, key)

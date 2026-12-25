@@ -5122,6 +5122,150 @@
         "scope": "documentary_deliverable",
         "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-R04-02"
       }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-01",
+      "disposition": "acceptance_granted",
+      "finding": "HandleSession, SID, generación, STOP y resultados retenidos confrontados en tres fuentes exactas y dos originales de custodia separada.",
+      "next_action": "No acredita STOP remoto, socket, efecto nativo ni procedencia del commit privado por equivalencia de bytes.",
+      "proof": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-D02-01"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Contrastar HandleSession, SID, generación y STOP con eventos de Roku y resultados retenidos.",
+          "result": "met",
+          "observation": "HandleSession, SID, generación, STOP y resultados retenidos confrontados en tres fuentes exactas y dos originales de custodia separada."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Identidades preservadas y verificación independiente; límites explícitos."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json#/tasks/XPR-TSK-ASIS-D02-01",
+          "observation": "HandleSession, SID, generación, STOP y resultados retenidos confrontados en tres fuentes exactas y dos originales de custodia separada."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json#/tasks/XPR-TSK-ASIS-D02-01",
+          "observation": "Cotejo de fuentes y original preservado."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json#/tasks/XPR-TSK-ASIS-D02-01",
+          "observation": "Cotejo de fuentes y original preservado."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json#/tasks/XPR-TSK-ASIS-D02-01",
+          "observation": "Cotejo de fuentes y original preservado."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json#/tasks/XPR-TSK-ASIS-D02-01",
+          "observation": "Cotejo de fuentes y original preservado."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json#/tasks/XPR-TSK-ASIS-D02-01",
+          "observation": "Cotejo de fuentes y original preservado."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No acredita STOP remoto, socket, efecto nativo ni procedencia del commit privado por equivalencia de bytes.",
+      "dependency_resolved": false,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json",
+        "kind": "bridge_documentary",
+        "sha256": "71b18070231dba927dd50280e763eb18d85213bb398516b48e0366021c8674f3"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D02-01"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-01",
+      "disposition": "acceptance_granted",
+      "finding": "Contraste de salida tardía, cambio de host y generaciones con F11–F13, F17 y F19. Cuatro insumos originales autenticados y siete archivos del expediente.",
+      "next_action": "No acredita HTTP, cancelación remota, reproducción, ni SceneGraph nativo. El antecedente F12 no se reejecuta.",
+      "proof": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-R02-01"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Relacionar RetireVodSelection, respuesta tardía, host cambiado y generaciones con F11–F13, F17 y F19.",
+          "result": "met",
+          "observation": "Contraste de salida tardía, cambio de host y generaciones con F11–F13, F17 y F19. Cuatro insumos originales autenticados y siete archivos del expediente."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Identidades preservadas y verificación independiente; límites explícitos."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json#/tasks/XPR-TSK-ASIS-R02-01",
+          "observation": "Contraste de salida tardía, cambio de host y generaciones con F11–F13, F17 y F19. Cuatro insumos originales autenticados y siete archivos del expediente."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json#/tasks/XPR-TSK-ASIS-R02-01",
+          "observation": "Cotejo de fuentes y original preservado."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json#/tasks/XPR-TSK-ASIS-R02-01",
+          "observation": "Cotejo de fuentes y original preservado."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json#/tasks/XPR-TSK-ASIS-R02-01",
+          "observation": "Cotejo de fuentes y original preservado."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json#/tasks/XPR-TSK-ASIS-R02-01",
+          "observation": "Cotejo de fuentes y original preservado."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json#/tasks/XPR-TSK-ASIS-R02-01",
+          "observation": "Cotejo de fuentes y original preservado."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No acredita HTTP, cancelación remota, reproducción, ni SceneGraph nativo. El antecedente F12 no se reejecuta.",
+      "dependency_resolved": false,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-post-snapshot-bridge/documentary-review.json",
+        "kind": "bridge_documentary",
+        "sha256": "71b18070231dba927dd50280e763eb18d85213bb398516b48e0366021c8674f3"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-R02-01"
+      }
     }
   ],
   "directed": []
