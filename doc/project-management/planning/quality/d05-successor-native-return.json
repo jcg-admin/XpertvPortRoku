@@ -73,6 +73,19 @@
   "campaign_0007_reexecuted": false,
   "continue_obligation_for_acl": true,
   "acl_only_diagnostic": {
+    "archive": "xpr-d05-acl-flags-private-windows.zip",
+    "bytes": 55163,
+    "sha256": "5f12eed83a6630b979314fddadbf407c7311e8ae2b5cf1f8d9115042450ad826",
+    "library_file_id": "libfile_67ae1b32d7d48191abab829d47b14e8d",
+    "source_revision": "9bfb1906f57132d1f404c16527f9d9713e24c08e",
+    "proof": ".agents/workspace/product-characterization/runs/coord-autonomy-network/acl-private-build-proof.json",
+    "proof_sha256": "964aa99e5259a3269b643783425c0db2f139618193c21af436ae2a13738a5453",
+    "case": "acl_denial",
+    "status": "COMPILED_NOT_RUN",
+    "abrupt_included": false,
+    "custody_verified": true
+  },
+  "superseded_acl_diagnostic": {
     "archive": "xpr-d05-acl-flags-windows.zip",
     "bytes": 54671,
     "sha256": "2c1a851a35e87c18691f6863e07e1009890467b2c9087abc78948efd78cc7ee3",
@@ -83,6 +96,7 @@
     "case": "acl_denial",
     "status": "COMPILED_NOT_RUN",
     "abrupt_included": false,
-    "custody_verified": true
+    "custody_verified": true,
+    "delivery_disposition": "superseded_before_native_execution_requested"
   }
 }
