@@ -1,0 +1,4230 @@
+{
+  "reviews": [
+    {
+      "task": "XPR-TSK-ASIS-D01-03",
+      "disposition": "acceptance_granted",
+      "finding": "Entrega documental terminada. 164 identidades y 27 prioridades conservadas; arnés de Bridge y preimagen Installer comprobados por bytes y SHA tras recuperación aislada. No se promueve L5.",
+      "next_action": "Aceptación documental; No se valida equivalencia productiva, ejecuta CIL ni mezcla genealogía privada.",
+      "proof": {
+        "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/residual-priority-matrix.json",
+        "format": "json",
+        "checks": {
+          "population": [
+            {
+              "component": "Bridge",
+              "token": "06000001",
+              "signature": "XuperTvBridge.Program::Main()->void",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "70ebddb6ee4ccddb56085e17deafa215ff19476ccd3ee77d9e35b8cf45497642",
+              "level": 5,
+              "group": "inicio",
+              "source_owner": "Main",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8272,
+                "name": "Main",
+                "body_sha256": "70ebddb6ee4ccddb56085e17deafa215ff19476ccd3ee77d9e35b8cf45497642",
+                "body_size": 23
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000002",
+              "signature": "XuperTvBridge.BridgeForm::.ctor()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "4bf4c389e6743c9ba86764265edbbd8a7a973d47608c4ae4f498e66183e3950b",
+              "level": 5,
+              "group": "inicio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D03",
+              "historical_observation": {
+                "rva": 8312,
+                "name": ".ctor",
+                "body_sha256": "4bf4c389e6743c9ba86764265edbbd8a7a973d47608c4ae4f498e66183e3950b",
+                "body_size": 130
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000003",
+              "signature": "XuperTvBridge.BridgeForm::InitializeUi()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "3f51c17d4364f0e4a356045235c6f191a267dc36e74b0314d502b8617b3e735e",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": "InitializeUi",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8488,
+                "name": "InitializeUi",
+                "body_sha256": "3f51c17d4364f0e4a356045235c6f191a267dc36e74b0314d502b8617b3e735e",
+                "body_size": 1248
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000004",
+              "signature": "XuperTvBridge.BridgeForm::MakeBtn(string,i4,i4,i4,i4,System.Drawing.Color)->System.Windows.Forms.Button instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "0fec0794c35c4dd176f30fecf82eba3e03792710970be227d27056fd6bf79be1",
+              "level": 6,
+              "group": "interfaz",
+              "source_owner": "MakeBtn",
+              "contract": "MakeBtn",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 9736,
+                "name": "MakeBtn",
+                "body_sha256": "0fec0794c35c4dd176f30fecf82eba3e03792710970be227d27056fd6bf79be1",
+                "body_size": 128
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000005",
+              "signature": "XuperTvBridge.BridgeForm::BeginSetup()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "b4991541db69cf378d5e43e7c2cecea6f2482df8804a19b793b4c4d73179f57a",
+              "level": 5,
+              "group": "inicio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 10161,
+                "name": "BeginSetup",
+                "body_sha256": "b4991541db69cf378d5e43e7c2cecea6f2482df8804a19b793b4c4d73179f57a",
+                "body_size": 20
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000006",
+              "signature": "XuperTvBridge.BridgeForm::StartServer()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "6ff455ca775f9aee25fd49206f19fad654b0560e53c8616396b4bafce64f531c",
+              "level": 5,
+              "group": "escucha",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D01",
+              "historical_observation": {
+                "rva": 10184,
+                "name": "StartServer",
+                "body_sha256": "6ff455ca775f9aee25fd49206f19fad654b0560e53c8616396b4bafce64f531c",
+                "body_size": 368
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000007",
+              "signature": "XuperTvBridge.BridgeForm::StopServer()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "398634958ceccebf87d5ada03aae75e518a91550d412c87d2a6ce582268f9bbd",
+              "level": 5,
+              "group": "escucha",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D01",
+              "historical_observation": {
+                "rva": 10552,
+                "name": "StopServer",
+                "body_sha256": "398634958ceccebf87d5ada03aae75e518a91550d412c87d2a6ce582268f9bbd",
+                "body_size": 156
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000008",
+              "signature": "XuperTvBridge.BridgeForm::ShutdownAll()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "c69372b9e04bf9f456777ff8e34bccf530b3a598a365e029bdc6831b0ff3d66e",
+              "level": 5,
+              "group": "escucha",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D01",
+              "historical_observation": {
+                "rva": 10708,
+                "name": "ShutdownAll",
+                "body_sha256": "c69372b9e04bf9f456777ff8e34bccf530b3a598a365e029bdc6831b0ff3d66e",
+                "body_size": 68
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000009",
+              "signature": "XuperTvBridge.BridgeForm::AcceptLoop()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "069ff745663417de49723c6ee90e37ab82b55e85b2708929298179c12b370df4",
+              "level": 5,
+              "group": "escucha",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D01",
+              "historical_observation": {
+                "rva": 10804,
+                "name": "AcceptLoop",
+                "body_sha256": "069ff745663417de49723c6ee90e37ab82b55e85b2708929298179c12b370df4",
+                "body_size": 108
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600000a",
+              "signature": "XuperTvBridge.BridgeForm::HandleClient(System.Net.Sockets.TcpClient)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "5592320e06a16bdb0efdbd9dcf943eb6befd41a9819adb9acb8cb664d746f8a2",
+              "level": 6,
+              "group": "HTTP",
+              "source_owner": null,
+              "contract": "research/runs/exec04/session_stop.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 11480,
+                "name": "HandleClient",
+                "body_sha256": "5592320e06a16bdb0efdbd9dcf943eb6befd41a9819adb9acb8cb664d746f8a2",
+                "body_size": 528
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600000b",
+              "signature": "XuperTvBridge.BridgeForm::HandleSession(System.Net.Sockets.NetworkStream,string,string)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "a07f4291006c7430d91457d46ea05007fdf0beb1294e4bbaad2251b4dd97c4f7",
+              "level": 5,
+              "group": "sesión",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D01",
+              "historical_observation": {
+                "rva": 12576,
+                "name": "HandleSession",
+                "body_sha256": "a07f4291006c7430d91457d46ea05007fdf0beb1294e4bbaad2251b4dd97c4f7",
+                "body_size": 1396
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600000c",
+              "signature": "XuperTvBridge.BridgeForm::SanitizeIsoLang(string)->string",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "1637115551bf68c61c611e95904b93dfb2e621e76674c6811e04be35192234e4",
+              "level": 6,
+              "group": "audio",
+              "source_owner": null,
+              "contract": "research/runs/exec04/differential.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 13972,
+                "name": "SanitizeIsoLang",
+                "body_sha256": "1637115551bf68c61c611e95904b93dfb2e621e76674c6811e04be35192234e4",
+                "body_size": 270
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600000d",
+              "signature": "XuperTvBridge.BridgeForm::ClassifyAudioTrack(string,string,i4,string&,string&,i4&)->void",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "eb2e72f86eb5a3207a601a8f8b11b37e5b84d2c9ac7a9dd43b498a75c4f27938",
+              "level": 5,
+              "group": "audio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D02",
+              "historical_observation": {
+                "rva": 14244,
+                "name": "ClassifyAudioTrack",
+                "body_sha256": "eb2e72f86eb5a3207a601a8f8b11b37e5b84d2c9ac7a9dd43b498a75c4f27938",
+                "body_size": 690
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600000e",
+              "signature": "XuperTvBridge.BridgeForm::ProbeAudioTracks(string,System.Collections.Generic.Dictionary`2<string,string>,string)->System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo> instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "31b978906c7cd2c8ae74a35c6763d8dfc1167cc8807af26476be352a82ef8db9",
+              "level": 6,
+              "group": "audio",
+              "source_owner": null,
+              "contract": "research/runs/exec04/selector.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 15372,
+                "name": "ProbeAudioTracks",
+                "body_sha256": "31b978906c7cd2c8ae74a35c6763d8dfc1167cc8807af26476be352a82ef8db9",
+                "body_size": 1364
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600000f",
+              "signature": "XuperTvBridge.BridgeForm::LaunchTranscode(string,string,string,string,System.Collections.Generic.Dictionary`2<string,string>,string,i4,System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo>,bool)->bool instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "2877b1e01fda039b2c57edbed4d62a89f91b5cc5cd2df5906ced3ef069a3e630",
+              "level": 5,
+              "group": "medios",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 17016,
+                "name": "LaunchTranscode",
+                "body_sha256": "2877b1e01fda039b2c57edbed4d62a89f91b5cc5cd2df5906ced3ef069a3e630",
+                "body_size": 1560
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000010",
+              "signature": "XuperTvBridge.BridgeForm::HandleHlsFile(System.Net.Sockets.NetworkStream,string)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "c6e4b559657958f5d870c1dcaf0a66d3b6bff7b3bfbd0b1049827ccdf2cd624b",
+              "level": 6,
+              "group": "HLS",
+              "source_owner": null,
+              "contract": "research/runs/exec04/session.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 18576,
+                "name": "HandleHlsFile",
+                "body_sha256": "c6e4b559657958f5d870c1dcaf0a66d3b6bff7b3bfbd0b1049827ccdf2cd624b",
+                "body_size": 696
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000011",
+              "signature": "XuperTvBridge.BridgeForm::KillActiveStream()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "fc2a32e23e7dae17544c32662852e7f4b7adbe4225d16117609e35070b928209",
+              "level": 6,
+              "group": "sesión",
+              "source_owner": null,
+              "contract": "research/runs/exec04/session_stop.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 19352,
+                "name": "KillActiveStream",
+                "body_sha256": "fc2a32e23e7dae17544c32662852e7f4b7adbe4225d16117609e35070b928209",
+                "body_size": 240
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000012",
+              "signature": "XuperTvBridge.BridgeForm::GetBridgeTempRoot()->string",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "468461894187fcc1206d722134a8f641e1c5d99eb32f5549728b86e0bd87ed56",
+              "level": 5,
+              "group": "temporales",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 19592,
+                "name": "GetBridgeTempRoot",
+                "body_sha256": "468461894187fcc1206d722134a8f641e1c5d99eb32f5549728b86e0bd87ed56",
+                "body_size": 37
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000013",
+              "signature": "XuperTvBridge.BridgeForm::CleanupOldTempDirs()->void",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "34069fe8dcd3591f3c95eee9c0759e615c599e26df7c04d1e75d77b0e0847923",
+              "level": 5,
+              "group": "temporales",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 19632,
+                "name": "CleanupOldTempDirs",
+                "body_sha256": "34069fe8dcd3591f3c95eee9c0759e615c599e26df7c04d1e75d77b0e0847923",
+                "body_size": 92
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000014",
+              "signature": "XuperTvBridge.BridgeForm::ReadSharedText(string)->string",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "919b9eb2e52d9963d562ae624060496c7bb09e60c70309ae427a24c30948bf52",
+              "level": 6,
+              "group": "HLS",
+              "source_owner": null,
+              "contract": "research/runs/exec04/session.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 19724,
+                "name": "ReadSharedText",
+                "body_sha256": "919b9eb2e52d9963d562ae624060496c7bb09e60c70309ae427a24c30948bf52",
+                "body_size": 116
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000015",
+              "signature": "XuperTvBridge.BridgeForm::ReadSharedBytes(string)->u1[]",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "b864557c7880d39edef1a930657a276fee2909cf7d2f2ef13b03b7603cde8626",
+              "level": 6,
+              "group": "HLS",
+              "source_owner": null,
+              "contract": "research/runs/exec04/session.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 19840,
+                "name": "ReadSharedBytes",
+                "body_sha256": "b864557c7880d39edef1a930657a276fee2909cf7d2f2ef13b03b7603cde8626",
+                "body_size": 132
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000016",
+              "signature": "XuperTvBridge.BridgeForm::ReadHttpRequest(System.Net.Sockets.NetworkStream,string&,string&,System.Collections.Generic.Dictionary`2<string,string>&,u1[]&)->bool",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "7663347a2400690eb0b54ca3ee8d7208d1ec0135b38cd5022e8115d20d65aa91",
+              "level": 6,
+              "group": "HTTP",
+              "source_owner": null,
+              "contract": "research/runs/exec04/partial.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 19972,
+                "name": "ReadHttpRequest",
+                "body_sha256": "7663347a2400690eb0b54ca3ee8d7208d1ec0135b38cd5022e8115d20d65aa91",
+                "body_size": 454
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000017",
+              "signature": "XuperTvBridge.BridgeForm::SendJson(System.Net.Sockets.NetworkStream,i4,string)->void",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "4b9a0cab16d4fa51c8accd4970fab2afc6483e27cfe1f42ff927a9acbef94398",
+              "level": 5,
+              "group": "HTTP",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 20426,
+                "name": "SendJson",
+                "body_sha256": "4b9a0cab16d4fa51c8accd4970fab2afc6483e27cfe1f42ff927a9acbef94398",
+                "body_size": 20
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000018",
+              "signature": "XuperTvBridge.BridgeForm::SendText(System.Net.Sockets.NetworkStream,i4,string,string,string)->void",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "30001eb095c4fd185e1e0ce2408fb6843d690eb87a0314aa0a5ae40f76f51b49",
+              "level": 5,
+              "group": "HTTP",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 20446,
+                "name": "SendText",
+                "body_sha256": "30001eb095c4fd185e1e0ce2408fb6843d690eb87a0314aa0a5ae40f76f51b49",
+                "body_size": 32
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000019",
+              "signature": "XuperTvBridge.BridgeForm::SendBytes(System.Net.Sockets.NetworkStream,i4,string,u1[],string)->void",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "62c91d3f7771dc7d9e945fbad54a7205bab9a660ac42f642723e2c74d70c5d7b",
+              "level": 5,
+              "group": "HTTP",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 20480,
+                "name": "SendBytes",
+                "body_sha256": "62c91d3f7771dc7d9e945fbad54a7205bab9a660ac42f642723e2c74d70c5d7b",
+                "body_size": 156
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600001a",
+              "signature": "XuperTvBridge.BridgeForm::ToStrDict(object)->System.Collections.Generic.Dictionary`2<string,string>",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "67fcb969d17ad6d5f59053d2af82f78b0cccd3c3c09cbcdfc2c78ae21d2a35ce",
+              "level": 5,
+              "group": "sesión",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D01",
+              "historical_observation": {
+                "rva": 20636,
+                "name": "ToStrDict",
+                "body_sha256": "67fcb969d17ad6d5f59053d2af82f78b0cccd3c3c09cbcdfc2c78ae21d2a35ce",
+                "body_size": 124
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600001b",
+              "signature": "XuperTvBridge.BridgeForm::BtnFirewall_Click(object,System.EventArgs)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "9a80c9f90c500a890b639238dc3a1da958257406ce4169b350b48631de66a9c5",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": "BtnFirewall_Click",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 20760,
+                "name": "BtnFirewall_Click",
+                "body_sha256": "9a80c9f90c500a890b639238dc3a1da958257406ce4169b350b48631de66a9c5",
+                "body_size": 208
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600001c",
+              "signature": "XuperTvBridge.BridgeForm::DetectLanIp()->string",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "ee764aa48bdd60739595fd003978537022ac303508db5b14cd3887c2478fd577",
+              "level": 5,
+              "group": "red",
+              "source_owner": "DetectLanIp",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 20968,
+                "name": "DetectLanIp",
+                "body_sha256": "ee764aa48bdd60739595fd003978537022ac303508db5b14cd3887c2478fd577",
+                "body_size": 256
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600001d",
+              "signature": "XuperTvBridge.BridgeForm::FindFfmpeg()->string",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "e1174a293e361a5e512548d0381c74fe675924ea6c391896ecb35e4efdfee4f7",
+              "level": 6,
+              "group": "inicio",
+              "source_owner": "FindFfmpeg",
+              "contract": "FindFfmpeg",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 21224,
+                "name": "FindFfmpeg",
+                "body_sha256": "e1174a293e361a5e512548d0381c74fe675924ea6c391896ecb35e4efdfee4f7",
+                "body_size": 272
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600001e",
+              "signature": "XuperTvBridge.BridgeForm::DetectEncoder(string)->string",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "62b60c17382b117f890de822cd2a1340373db925d3679a223d514415c0252428",
+              "level": 6,
+              "group": "medios",
+              "source_owner": null,
+              "contract": "research/runs/exec03/pipes_encoder_after.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 21496,
+                "name": "DetectEncoder",
+                "body_sha256": "62b60c17382b117f890de822cd2a1340373db925d3679a223d514415c0252428",
+                "body_size": 232
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600001f",
+              "signature": "XuperTvBridge.BridgeForm::SetStreamLabel(string)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "27103de44985a0b66a2d6d0c7a7fe8310396df9cdb24adff5c985bd95aad9c20",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D03",
+              "historical_observation": {
+                "rva": 21760,
+                "name": "SetStreamLabel",
+                "body_sha256": "27103de44985a0b66a2d6d0c7a7fe8310396df9cdb24adff5c985bd95aad9c20",
+                "body_size": 85
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000020",
+              "signature": "XuperTvBridge.BridgeForm::Log(string)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "3adedc33e4ce4d4f8db23c7b97d901ef72c9d46347ae48b911db04cf083f5dce",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 21872,
+                "name": "Log",
+                "body_sha256": "3adedc33e4ce4d4f8db23c7b97d901ef72c9d46347ae48b911db04cf083f5dce",
+                "body_size": 100
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000021",
+              "signature": "XuperTvBridge.BridgeForm::AppendLog(string)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "84df5570c0e60de5e9c25ff763cc7c07d98e67069b643dfb82fc49cb554d76fb",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D03",
+              "historical_observation": {
+                "rva": 21972,
+                "name": "AppendLog",
+                "body_sha256": "84df5570c0e60de5e9c25ff763cc7c07d98e67069b643dfb82fc49cb554d76fb",
+                "body_size": 44
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000022",
+              "signature": "XuperTvBridge.BridgeForm::<.ctor>b__0(object,System.EventArgs)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "3fccef5272cc14ed054f529bbc7246fd5393cfcfda1e202155565d43b960fd23",
+              "level": 5,
+              "group": "inicio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8295,
+                "name": "<.ctor>b__0",
+                "body_sha256": "3fccef5272cc14ed054f529bbc7246fd5393cfcfda1e202155565d43b960fd23",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000023",
+              "signature": "XuperTvBridge.BridgeForm::<.ctor>b__1(object,System.Windows.Forms.FormClosingEventArgs)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "604aca3c2814be4c43d040cfb688dba9bd6eca4e8cf6b1d0862d96f1aeed59d2",
+              "level": 5,
+              "group": "inicio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D03",
+              "historical_observation": {
+                "rva": 8303,
+                "name": "<.ctor>b__1",
+                "body_sha256": "604aca3c2814be4c43d040cfb688dba9bd6eca4e8cf6b1d0862d96f1aeed59d2",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000024",
+              "signature": "XuperTvBridge.BridgeForm::<InitializeUi>b__e(object,System.EventArgs)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "be4b0b383bd816f050194b13b7bf40db90254db09054dde1bdb0121230c2d239",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8442,
+                "name": "<InitializeUi>b__e",
+                "body_sha256": "be4b0b383bd816f050194b13b7bf40db90254db09054dde1bdb0121230c2d239",
+                "body_size": 25
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000025",
+              "signature": "XuperTvBridge.BridgeForm::<InitializeUi>b__f(object,System.EventArgs)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "61a52b1194cba32bf7966ac755f4bde0d822fca1379c2fedc2f87407a14ed93e",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8467,
+                "name": "<InitializeUi>b__f",
+                "body_sha256": "61a52b1194cba32bf7966ac755f4bde0d822fca1379c2fedc2f87407a14ed93e",
+                "body_size": 19
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000026",
+              "signature": "XuperTvBridge.BridgeForm::<BeginSetup>b__11(object)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "21f228e25f2ae42514a2de63666aa66d8d2f9c898f8b5c77635543d97a4e303a",
+              "level": 5,
+              "group": "inicio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 10072,
+                "name": "<BeginSetup>b__11",
+                "body_sha256": "21f228e25f2ae42514a2de63666aa66d8d2f9c898f8b5c77635543d97a4e303a",
+                "body_size": 89
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000027",
+              "signature": "XuperTvBridge.BridgeForm::<BeginSetup>b__12()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "f86365e37f715ac0ae9296e8a0d821e2c063b5daae5bc275a693bf9f2d905309",
+              "level": 5,
+              "group": "inicio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 9864,
+                "name": "<BeginSetup>b__12",
+                "body_sha256": "f86365e37f715ac0ae9296e8a0d821e2c063b5daae5bc275a693bf9f2d905309",
+                "body_size": 208
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000028",
+              "signature": "XuperTvBridge.BridgeForm::<ProbeAudioTracks>b__1e(XuperTvBridge.BridgeForm+AudioTrackInfo,XuperTvBridge.BridgeForm+AudioTrackInfo)->i4",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "f3b17274eaf1e060addce3b871a0fe4e12a9d606f922c20196d1cd3bb8d8883b",
+              "level": 5,
+              "group": "audio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D02",
+              "historical_observation": {
+                "rva": 15316,
+                "name": "<ProbeAudioTracks>b__1e",
+                "body_sha256": "f3b17274eaf1e060addce3b871a0fe4e12a9d606f922c20196d1cd3bb8d8883b",
+                "body_size": 53
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000029",
+              "signature": "XuperTvBridge.BridgeForm::.cctor()->void",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "907d86a6e3ca71ebb8a208c2be067a353e4e233865088d010939f104b415cf12",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": "palette",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 22016,
+                "name": ".cctor",
+                "body_sha256": "907d86a6e3ca71ebb8a208c2be067a353e4e233865088d010939f104b415cf12",
+                "body_size": 195
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600002a",
+              "signature": "XuperTvBridge.BridgeForm+AudioTrackInfo::.ctor()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+              "level": 5,
+              "group": "audio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D02",
+              "historical_observation": {
+                "rva": 22211,
+                "name": ".ctor",
+                "body_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600002b",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass15::.ctor()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+              "level": 5,
+              "group": "escucha",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D01",
+              "historical_observation": {
+                "rva": 10776,
+                "name": ".ctor",
+                "body_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600002c",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass15::<AcceptLoop>b__14(object)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "bf04a318801742f9abfb2c255a19203363dca12546c9e9742887f0c20e50f3d0",
+              "level": 5,
+              "group": "escucha",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D01",
+              "historical_observation": {
+                "rva": 10784,
+                "name": "<AcceptLoop>b__14",
+                "body_sha256": "bf04a318801742f9abfb2c255a19203363dca12546c9e9742887f0c20e50f3d0",
+                "body_size": 19
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600002d",
+              "signature": "<>f__AnonymousType0`5::.ctor(!0,!1,!2,!3,!4)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "4d75361da06f4224c3c745c9f7c9de1ffd041a12c4a6442e81856d3e42f4cebc",
+              "level": 5,
+              "group": "JSON ping",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 10912,
+                "name": ".ctor",
+                "body_sha256": "4d75361da06f4224c3c745c9f7c9de1ffd041a12c4a6442e81856d3e42f4cebc",
+                "body_size": 45
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600002e",
+              "signature": "<>f__AnonymousType0`5::get_ok()->!0 instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "7989c91e1c6246454ace91bd2aabea089a0f070392ba2270b0cab6883187f5b7",
+              "level": 5,
+              "group": "JSON ping",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 10957,
+                "name": "get_ok",
+                "body_sha256": "7989c91e1c6246454ace91bd2aabea089a0f070392ba2270b0cab6883187f5b7",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600002f",
+              "signature": "<>f__AnonymousType0`5::get_name()->!1 instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "09176c641c37bf54b17464dd5e19277527f2aae77833fd1ab15c6d118e9cedda",
+              "level": 5,
+              "group": "JSON ping",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 10965,
+                "name": "get_name",
+                "body_sha256": "09176c641c37bf54b17464dd5e19277527f2aae77833fd1ab15c6d118e9cedda",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000030",
+              "signature": "<>f__AnonymousType0`5::get_encoder()->!2 instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "cd371aa86738f3b42ef42493a390a42fbb6f0de57a16bc605bf07b264468cb5f",
+              "level": 5,
+              "group": "JSON ping",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 10973,
+                "name": "get_encoder",
+                "body_sha256": "cd371aa86738f3b42ef42493a390a42fbb6f0de57a16bc605bf07b264468cb5f",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000031",
+              "signature": "<>f__AnonymousType0`5::get_ip()->!3 instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "d82c106c7a01dfc91320d024110437b1c285e65be9535da924143f98bed7d301",
+              "level": 5,
+              "group": "JSON ping",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 10981,
+                "name": "get_ip",
+                "body_sha256": "d82c106c7a01dfc91320d024110437b1c285e65be9535da924143f98bed7d301",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000032",
+              "signature": "<>f__AnonymousType0`5::get_port()->!4 instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "28b6328f7197f7231d14a8e7abc914b6006f6a281f53db4022975a62f4d02c9d",
+              "level": 5,
+              "group": "JSON ping",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 10989,
+                "name": "get_port",
+                "body_sha256": "28b6328f7197f7231d14a8e7abc914b6006f6a281f53db4022975a62f4d02c9d",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000033",
+              "signature": "<>f__AnonymousType0`5::ToString()->string instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "9f02d8d20e9d9721efdbc86c69ed6e46518e36f276f41591771bf2bf1e8cbce0",
+              "level": 6,
+              "group": "JSON ping",
+              "source_owner": "HandleClient",
+              "contract": "HandleClient",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 11000,
+                "name": "ToString",
+                "body_sha256": "9f02d8d20e9d9721efdbc86c69ed6e46518e36f276f41591771bf2bf1e8cbce0",
+                "body_size": 187
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000034",
+              "signature": "<>f__AnonymousType0`5::Equals(object)->bool instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "160a578594a5975aa930c0fb1aaaa55f6577abdb5db765172276b678543731d2",
+              "level": 6,
+              "group": "JSON ping",
+              "source_owner": "HandleClient",
+              "contract": "HandleClient",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 11188,
+                "name": "Equals",
+                "body_sha256": "160a578594a5975aa930c0fb1aaaa55f6577abdb5db765172276b678543731d2",
+                "body_size": 143
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000035",
+              "signature": "<>f__AnonymousType0`5::GetHashCode()->i4 instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "c811d57d88c2c39446bbd05a817c12d33a57f2881d2dba774d88ad48f2977b4b",
+              "level": 6,
+              "group": "JSON ping",
+              "source_owner": "HandleClient",
+              "contract": "HandleClient",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 11332,
+                "name": "GetHashCode",
+                "body_sha256": "c811d57d88c2c39446bbd05a817c12d33a57f2881d2dba774d88ad48f2977b4b",
+                "body_size": 145
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000036",
+              "signature": "<>f__AnonymousType1`5::.ctor(!0,!1,!2,!3,!4)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "750940f2ff770740a0b9dc96a085fb495b80c5eb7c29c963cff8262468101b52",
+              "level": 5,
+              "group": "JSON sesión",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12008,
+                "name": ".ctor",
+                "body_sha256": "750940f2ff770740a0b9dc96a085fb495b80c5eb7c29c963cff8262468101b52",
+                "body_size": 45
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000037",
+              "signature": "<>f__AnonymousType1`5::get_ok()->!0 instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "ef79f240594691128183dceb767e1b360dbb027a15ef1cd0e4cecdb2077779c2",
+              "level": 5,
+              "group": "JSON sesión",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12053,
+                "name": "get_ok",
+                "body_sha256": "ef79f240594691128183dceb767e1b360dbb027a15ef1cd0e4cecdb2077779c2",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000038",
+              "signature": "<>f__AnonymousType1`5::get_sid()->!1 instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "3ea5e36cc1ac8ff2c8494500d95839f00dd4f76a00b0b4082caa85d286d8d2d0",
+              "level": 5,
+              "group": "JSON sesión",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12061,
+                "name": "get_sid",
+                "body_sha256": "3ea5e36cc1ac8ff2c8494500d95839f00dd4f76a00b0b4082caa85d286d8d2d0",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000039",
+              "signature": "<>f__AnonymousType1`5::get_playUrl()->!2 instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "4e1d82760cf881da995be23b14494e59b9d9df6bb5d54739f8ee8455acb4c1c5",
+              "level": 5,
+              "group": "JSON sesión",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12069,
+                "name": "get_playUrl",
+                "body_sha256": "4e1d82760cf881da995be23b14494e59b9d9df6bb5d54739f8ee8455acb4c1c5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600003a",
+              "signature": "<>f__AnonymousType1`5::get_encoder()->!3 instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "ddd99ece611a44460751a44004db00581ba6157321a83adbd2b87d66e5ecdb8e",
+              "level": 5,
+              "group": "JSON sesión",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12077,
+                "name": "get_encoder",
+                "body_sha256": "ddd99ece611a44460751a44004db00581ba6157321a83adbd2b87d66e5ecdb8e",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600003b",
+              "signature": "<>f__AnonymousType1`5::get_audioCount()->!4 instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "49b3ea4aa92147eb174c6dea16dac0e120e4f5d444612e166a1f70ffaf894c9b",
+              "level": 5,
+              "group": "JSON sesión",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12085,
+                "name": "get_audioCount",
+                "body_sha256": "49b3ea4aa92147eb174c6dea16dac0e120e4f5d444612e166a1f70ffaf894c9b",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600003c",
+              "signature": "<>f__AnonymousType1`5::ToString()->string instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "07f56867b6a321480de3ec1dfb871c422dd4dc4ac54f30c3655fa307ba017c22",
+              "level": 6,
+              "group": "JSON sesión",
+              "source_owner": "HandleSession",
+              "contract": "HandleSession",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12096,
+                "name": "ToString",
+                "body_sha256": "07f56867b6a321480de3ec1dfb871c422dd4dc4ac54f30c3655fa307ba017c22",
+                "body_size": 187
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600003d",
+              "signature": "<>f__AnonymousType1`5::Equals(object)->bool instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "0ea159f69126bf16935e5b2d5e38dd4482425bf03921af8374b83a6e00c58858",
+              "level": 6,
+              "group": "JSON sesión",
+              "source_owner": "HandleSession",
+              "contract": "HandleSession",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12284,
+                "name": "Equals",
+                "body_sha256": "0ea159f69126bf16935e5b2d5e38dd4482425bf03921af8374b83a6e00c58858",
+                "body_size": 143
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600003e",
+              "signature": "<>f__AnonymousType1`5::GetHashCode()->i4 instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "736c468114d4fdb7dbb9056c18cf80c0946c5977a389acc431a1e7439d66becf",
+              "level": 6,
+              "group": "JSON sesión",
+              "source_owner": "HandleSession",
+              "contract": "HandleSession",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12428,
+                "name": "GetHashCode",
+                "body_sha256": "736c468114d4fdb7dbb9056c18cf80c0946c5977a389acc431a1e7439d66becf",
+                "body_size": 145
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600003f",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass20::.ctor()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+              "level": 5,
+              "group": "audio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D02",
+              "historical_observation": {
+                "rva": 14934,
+                "name": ".ctor",
+                "body_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000040",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass22::.ctor()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+              "level": 5,
+              "group": "audio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D02",
+              "historical_observation": {
+                "rva": 14942,
+                "name": ".ctor",
+                "body_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000041",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass22::<ProbeAudioTracks>b__1d()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "facb175ec06d8f5cb3e3ea4595af3bab22f777e8183a02fcc23fda79f48e2493",
+              "level": 5,
+              "group": "audio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D02",
+              "historical_observation": {
+                "rva": 15084,
+                "name": "<ProbeAudioTracks>b__1d",
+                "body_sha256": "facb175ec06d8f5cb3e3ea4595af3bab22f777e8183a02fcc23fda79f48e2493",
+                "body_size": 230
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000042",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass25::.ctor()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+              "level": 5,
+              "group": "audio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D02",
+              "historical_observation": {
+                "rva": 14950,
+                "name": ".ctor",
+                "body_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000043",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass25::<ProbeAudioTracks>b__1c(object,System.Diagnostics.DataReceivedEventArgs)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "93f1a8492a9455a2a8e88682f8fecd893253fb1faf7149cfdcd4017b92455b21",
+              "level": 5,
+              "group": "audio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D02",
+              "historical_observation": {
+                "rva": 14960,
+                "name": "<ProbeAudioTracks>b__1c",
+                "body_sha256": "93f1a8492a9455a2a8e88682f8fecd893253fb1faf7149cfdcd4017b92455b21",
+                "body_size": 124
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000044",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass2d::.ctor()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+              "level": 5,
+              "group": "medios",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 16736,
+                "name": ".ctor",
+                "body_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000045",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass2d::<LaunchTranscode>b__2b(object,System.Diagnostics.DataReceivedEventArgs)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "487aafb9b7b503125eb03d0adea9e89a864d5470b8b8b0898227767bbf4bdead",
+              "level": 5,
+              "group": "medios",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 16744,
+                "name": "<LaunchTranscode>b__2b",
+                "body_sha256": "487aafb9b7b503125eb03d0adea9e89a864d5470b8b8b0898227767bbf4bdead",
+                "body_size": 156
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000046",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass2d::<LaunchTranscode>b__2c(object,System.EventArgs)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "ea5834c5d734cf6bb6c69eed48d3915c56395023d9a97b898c957eff70d34f63",
+              "level": 5,
+              "group": "medios",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 16900,
+                "name": "<LaunchTranscode>b__2c",
+                "body_sha256": "ea5834c5d734cf6bb6c69eed48d3915c56395023d9a97b898c957eff70d34f63",
+                "body_size": 116
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000047",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass33::.ctor()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+              "level": 5,
+              "group": "temporales",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 19272,
+                "name": ".ctor",
+                "body_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000048",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass33::<KillActiveStream>b__31(object)->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "07470a85977e41199a77ecd1818ac29439bfb44f29b647c7671d789a52c490c5",
+              "level": 5,
+              "group": "temporales",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 19280,
+                "name": "<KillActiveStream>b__31",
+                "body_sha256": "07470a85977e41199a77ecd1818ac29439bfb44f29b647c7671d789a52c490c5",
+                "body_size": 72
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "06000049",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass39::.ctor()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 21728,
+                "name": ".ctor",
+                "body_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600004a",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass39::<SetStreamLabel>b__37()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "aee48f3cb8b39c8fd05d53ffc41407ce1937078c1bfa5fbaafba1330d046ae35",
+              "level": 6,
+              "group": "interfaz",
+              "source_owner": "SetStreamLabel",
+              "contract": "SetStreamLabel",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 21736,
+                "name": "<SetStreamLabel>b__37",
+                "body_sha256": "aee48f3cb8b39c8fd05d53ffc41407ce1937078c1bfa5fbaafba1330d046ae35",
+                "body_size": 24
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600004b",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass3d::.ctor()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 21845,
+                "name": ".ctor",
+                "body_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Bridge",
+              "token": "0600004c",
+              "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass3d::<Log>b__3b()->void instance",
+              "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+              "cil_sha256": "54f2fbe97d2d522ebc9091b70c6498f91256848e4c20c288756b54f8078719e9",
+              "level": 6,
+              "group": "interfaz",
+              "source_owner": "Log",
+              "contract": "Log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 21853,
+                "name": "<Log>b__3b",
+                "body_sha256": "54f2fbe97d2d522ebc9091b70c6498f91256848e4c20c288756b54f8078719e9",
+                "body_size": 19
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000001",
+              "signature": "XuperTvInstaller.RokuDevice::get_Ip()->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "20ac4cb8ceb1e7ca175eed8b264cb3eca2b4a4eff3d8df62d115e13ccb6e80ff",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8272,
+                "name": "get_Ip",
+                "body_sha256": "20ac4cb8ceb1e7ca175eed8b264cb3eca2b4a4eff3d8df62d115e13ccb6e80ff",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000002",
+              "signature": "XuperTvInstaller.RokuDevice::set_Ip(string)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "c971012b8db6032fc675d72a52860b238b6a106b9ff21499be2b784a2997bf5e",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8280,
+                "name": "set_Ip",
+                "body_sha256": "c971012b8db6032fc675d72a52860b238b6a106b9ff21499be2b784a2997bf5e",
+                "body_size": 9
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000003",
+              "signature": "XuperTvInstaller.RokuDevice::get_FriendlyName()->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "6397de97a0ef1a2ba275ec35d5bfe0449d4f88a7c12f9f4707d0aa789b5e7eaa",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8289,
+                "name": "get_FriendlyName",
+                "body_sha256": "6397de97a0ef1a2ba275ec35d5bfe0449d4f88a7c12f9f4707d0aa789b5e7eaa",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000004",
+              "signature": "XuperTvInstaller.RokuDevice::set_FriendlyName(string)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "eaf400ce485323561f0568364f2c7eadfd778968658c2a069ec19eef00213e9d",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8297,
+                "name": "set_FriendlyName",
+                "body_sha256": "eaf400ce485323561f0568364f2c7eadfd778968658c2a069ec19eef00213e9d",
+                "body_size": 9
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000005",
+              "signature": "XuperTvInstaller.RokuDevice::get_ModelName()->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "4871a7f0ead011923a923ba46c22ca49636f7e326aa31dde6df9ab5f23933438",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8306,
+                "name": "get_ModelName",
+                "body_sha256": "4871a7f0ead011923a923ba46c22ca49636f7e326aa31dde6df9ab5f23933438",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000006",
+              "signature": "XuperTvInstaller.RokuDevice::set_ModelName(string)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "a93035d4340ea07acfd49977fcf9db83e298c2798d62654fbe8608a279405883",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8314,
+                "name": "set_ModelName",
+                "body_sha256": "a93035d4340ea07acfd49977fcf9db83e298c2798d62654fbe8608a279405883",
+                "body_size": 9
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000007",
+              "signature": "XuperTvInstaller.RokuDevice::get_ModelNumber()->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "8bbf7b74c3752d9c86fba737f65d40561e42ccbb4281021a78d82df71d12d014",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8323,
+                "name": "get_ModelNumber",
+                "body_sha256": "8bbf7b74c3752d9c86fba737f65d40561e42ccbb4281021a78d82df71d12d014",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000008",
+              "signature": "XuperTvInstaller.RokuDevice::set_ModelNumber(string)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "fadd44e63a3e1329bec948360723dea0460ee8c2b0eab0230987c5a79fa65f54",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8331,
+                "name": "set_ModelNumber",
+                "body_sha256": "fadd44e63a3e1329bec948360723dea0460ee8c2b0eab0230987c5a79fa65f54",
+                "body_size": 9
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000009",
+              "signature": "XuperTvInstaller.RokuDevice::get_OsVersion()->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "03cd8b086368e5c7078ada1c5afdfae916a7314f4eb8ee2702d5437a9cadb050",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8340,
+                "name": "get_OsVersion",
+                "body_sha256": "03cd8b086368e5c7078ada1c5afdfae916a7314f4eb8ee2702d5437a9cadb050",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600000a",
+              "signature": "XuperTvInstaller.RokuDevice::set_OsVersion(string)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "72a09114f999417a4c1310f4b805ebcbb23ba6415051a0ce9839ed8d35b77655",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8348,
+                "name": "set_OsVersion",
+                "body_sha256": "72a09114f999417a4c1310f4b805ebcbb23ba6415051a0ce9839ed8d35b77655",
+                "body_size": 9
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600000b",
+              "signature": "XuperTvInstaller.RokuDevice::get_DevEnabled()->bool instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "eb65c8414cd41a322fa621b6d2b60f97652996afda88fdc706b637fa0d200062",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8357,
+                "name": "get_DevEnabled",
+                "body_sha256": "eb65c8414cd41a322fa621b6d2b60f97652996afda88fdc706b637fa0d200062",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600000c",
+              "signature": "XuperTvInstaller.RokuDevice::set_DevEnabled(bool)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "22c638cc21fd4ad9373f9bb59ecde257753fec64d0682251c407e1e14fec56bd",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8365,
+                "name": "set_DevEnabled",
+                "body_sha256": "22c638cc21fd4ad9373f9bb59ecde257753fec64d0682251c407e1e14fec56bd",
+                "body_size": 9
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600000d",
+              "signature": "XuperTvInstaller.RokuDevice::get_VideoMode()->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "d0606f70a1c77e198c565bdb791bf4a4f8d264b34daef2c28dca1ceb1ae64d5c",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8374,
+                "name": "get_VideoMode",
+                "body_sha256": "d0606f70a1c77e198c565bdb791bf4a4f8d264b34daef2c28dca1ceb1ae64d5c",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600000e",
+              "signature": "XuperTvInstaller.RokuDevice::set_VideoMode(string)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "b1f574f8db3d72121d26af6a94e475d2e2cf079bb4ef18e813aa430a00a5f0b8",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8382,
+                "name": "set_VideoMode",
+                "body_sha256": "b1f574f8db3d72121d26af6a94e475d2e2cf079bb4ef18e813aa430a00a5f0b8",
+                "body_size": 9
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600000f",
+              "signature": "XuperTvInstaller.RokuDevice::get_SupportsHevcHint()->bool instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "9f62e33342c44f589d4ad7ce1cbf98060f3bcb759bd81c6c5d517f9abf1e6dfa",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8391,
+                "name": "get_SupportsHevcHint",
+                "body_sha256": "9f62e33342c44f589d4ad7ce1cbf98060f3bcb759bd81c6c5d517f9abf1e6dfa",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000010",
+              "signature": "XuperTvInstaller.RokuDevice::set_SupportsHevcHint(bool)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "d4c2a7bf96f72d62c380c772243bacdc8c22b6b950eb6e0125a6655b4783e077",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8399,
+                "name": "set_SupportsHevcHint",
+                "body_sha256": "d4c2a7bf96f72d62c380c772243bacdc8c22b6b950eb6e0125a6655b4783e077",
+                "body_size": 9
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_bytes",
+                "BC": "same_bytes",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000011",
+              "signature": "XuperTvInstaller.RokuDevice::ToString()->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "6850db7c474fdaf249abb17c8217157eb1c541188af80319ab8f4536d928c9e2",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8408,
+                "name": "ToString",
+                "body_sha256": "6850db7c474fdaf249abb17c8217157eb1c541188af80319ab8f4536d928c9e2",
+                "body_size": 83
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000012",
+              "signature": "XuperTvInstaller.RokuDevice::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "modelo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8491,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000013",
+              "signature": "XuperTvInstaller.MainForm::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "138d10dacaa95b2f5dd65cf55fac7a446d4285dcdaa2503dbd90975cb01c5d0a",
+              "level": 5,
+              "group": "inicio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D03",
+              "historical_observation": {
+                "rva": 8508,
+                "name": ".ctor",
+                "body_sha256": "138d10dacaa95b2f5dd65cf55fac7a446d4285dcdaa2503dbd90975cb01c5d0a",
+                "body_size": 104
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000014",
+              "signature": "XuperTvInstaller.MainForm::InitializeUi()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "a3cc21e0c792da327db98f3cdf0e2c085fcca049d8a245f0b4381c6f731d3f01",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": "InitializeUi",
+              "contract": null,
+              "priority_unit": "D03",
+              "historical_observation": {
+                "rva": 8748,
+                "name": "InitializeUi",
+                "body_sha256": "a3cc21e0c792da327db98f3cdf0e2c085fcca049d8a245f0b4381c6f731d3f01",
+                "body_size": 2673
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000015",
+              "signature": "XuperTvInstaller.MainForm::CreateCard(i4,i4,i4,i4)->System.Windows.Forms.Panel instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "c97849b19555ff4a69a7930d98a01bdfc9e59ab0c2cf820feb5e79ed66f8030c",
+              "level": 6,
+              "group": "interfaz",
+              "source_owner": "CreateCard",
+              "contract": "CreateCard",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 11424,
+                "name": "CreateCard",
+                "body_sha256": "c97849b19555ff4a69a7930d98a01bdfc9e59ab0c2cf820feb5e79ed66f8030c",
+                "body_size": 58
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000016",
+              "signature": "XuperTvInstaller.MainForm::CreateStepBadge(string,i4,i4)->System.Windows.Forms.Label instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "6fb3a5d2a128e873f05496b90892b356bf9dec8b64432265ef4e7b98b2846e58",
+              "level": 6,
+              "group": "interfaz",
+              "source_owner": "CreateStepBadge",
+              "contract": "CreateStepBadge",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 11484,
+                "name": "CreateStepBadge",
+                "body_sha256": "6fb3a5d2a128e873f05496b90892b356bf9dec8b64432265ef4e7b98b2846e58",
+                "body_size": 107
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000017",
+              "signature": "XuperTvInstaller.MainForm::CreateTextBox(i4,i4,i4)->System.Windows.Forms.TextBox instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "0fd0c15133f24d123e3f203d2698c2eb2a5bb8c83b8cf48f372b969d5ae23055",
+              "level": 6,
+              "group": "interfaz",
+              "source_owner": "CreateTextBox",
+              "contract": "CreateTextBox",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 11592,
+                "name": "CreateTextBox",
+                "body_sha256": "0fd0c15133f24d123e3f203d2698c2eb2a5bb8c83b8cf48f372b969d5ae23055",
+                "body_size": 76
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000018",
+              "signature": "XuperTvInstaller.MainForm::CreateButton(string,i4,i4,i4,i4,System.Drawing.Color)->System.Windows.Forms.Button instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "cb1e4f6ab16269245a8b726217040c1654ea058ebf6e2c08c2079bf04acf54b8",
+              "level": 6,
+              "group": "interfaz",
+              "source_owner": "CreateButton",
+              "contract": "CreateButton",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 11668,
+                "name": "CreateButton",
+                "body_sha256": "cb1e4f6ab16269245a8b726217040c1654ea058ebf6e2c08c2079bf04acf54b8",
+                "body_size": 106
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000019",
+              "signature": "XuperTvInstaller.MainForm::Log(string)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "68fcfe69b6b93b9a531d7581faa64c6961d78e432d2c27e5c4f0bd522a88d2ab",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D03",
+              "historical_observation": {
+                "rva": 11776,
+                "name": "Log",
+                "body_sha256": "68fcfe69b6b93b9a531d7581faa64c6961d78e432d2c27e5c4f0bd522a88d2ab",
+                "body_size": 90
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600001a",
+              "signature": "XuperTvInstaller.MainForm::SetBusy(bool,i4)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "20611f15f6f19a993982b64b4102565213fa9390c65ad5efe21b6d2c69c0e7fe",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D03",
+              "historical_observation": {
+                "rva": 11868,
+                "name": "SetBusy",
+                "body_sha256": "20611f15f6f19a993982b64b4102565213fa9390c65ad5efe21b6d2c69c0e7fe",
+                "body_size": 190
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600001b",
+              "signature": "XuperTvInstaller.MainForm::ConfigPath()->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "831b10306d0c948181ffd557bd54e6a7c1b84064440f80f0bb32c56d899395db",
+              "level": 5,
+              "group": "preferencias",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12060,
+                "name": "ConfigPath",
+                "body_sha256": "831b10306d0c948181ffd557bd54e6a7c1b84064440f80f0bb32c56d899395db",
+                "body_size": 42
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600001c",
+              "signature": "XuperTvInstaller.MainForm::LoadSavedConfig()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "68615f34ed98c9645241a03e5bbb0cb2d59369c1f6d6e8e22b2b514dd1b50c22",
+              "level": 5,
+              "group": "preferencias",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12104,
+                "name": "LoadSavedConfig",
+                "body_sha256": "68615f34ed98c9645241a03e5bbb0cb2d59369c1f6d6e8e22b2b514dd1b50c22",
+                "body_size": 128
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600001d",
+              "signature": "XuperTvInstaller.MainForm::SaveConfig()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "a20cc4841b7ff55d10e74b1e96d08d29d30d07ccc3e84ffb7e44f2ea131ee83e",
+              "level": 5,
+              "group": "preferencias",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12232,
+                "name": "SaveConfig",
+                "body_sha256": "a20cc4841b7ff55d10e74b1e96d08d29d30d07ccc3e84ffb7e44f2ea131ee83e",
+                "body_size": 108
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600001e",
+              "signature": "XuperTvInstaller.MainForm::HasEmbeddedZip()->bool instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "040a65167dc9127a5a1adbac03155416a8ece329e81e01350621d9b44795c303",
+              "level": 5,
+              "group": "paquete",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12340,
+                "name": "HasEmbeddedZip",
+                "body_sha256": "040a65167dc9127a5a1adbac03155416a8ece329e81e01350621d9b44795c303",
+                "body_size": 23
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600001f",
+              "signature": "XuperTvInstaller.MainForm::GetPackageBytes(string&)->u1[] instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "2aa9c7521b39697bad1cb4f1e9b53fc5711b1e73baa2c39488c80fadd486373e",
+              "level": 6,
+              "group": "paquete",
+              "source_owner": null,
+              "contract": "research/runs/exec04/qualification.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12364,
+                "name": "GetPackageBytes",
+                "body_sha256": "2aa9c7521b39697bad1cb4f1e9b53fc5711b1e73baa2c39488c80fadd486373e",
+                "body_size": 212
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000020",
+              "signature": "XuperTvInstaller.MainForm::BtnBrowseZip_Click(object,System.EventArgs)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "53c38604f2b8b52bd6b3e2cfa8d0205cccabb4dda64403d51dedc8ab7e2cbc8d",
+              "level": 5,
+              "group": "paquete",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12576,
+                "name": "BtnBrowseZip_Click",
+                "body_sha256": "53c38604f2b8b52bd6b3e2cfa8d0205cccabb4dda64403d51dedc8ab7e2cbc8d",
+                "body_size": 140
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000021",
+              "signature": "XuperTvInstaller.MainForm::CheckGitHubUpdate(bool)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "f9afd105c1a38e5f5c25c60c0bc01afcaa7e825e0ad037949205b6b5a3b4a877",
+              "level": 6,
+              "group": "actualización",
+              "source_owner": null,
+              "contract": "research/runs/exec04/selection.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 13924,
+                "name": "CheckGitHubUpdate",
+                "body_sha256": "f9afd105c1a38e5f5c25c60c0bc01afcaa7e825e0ad037949205b6b5a3b4a877",
+                "body_size": 70
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000022",
+              "signature": "XuperTvInstaller.MainForm::BtnScan_Click(object,System.EventArgs)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "456fc699628a05e8368a331297aa524e755a6056da5710192e5aefb2b390b762",
+              "level": 5,
+              "group": "descubrimiento",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 14357,
+                "name": "BtnScan_Click",
+                "body_sha256": "456fc699628a05e8368a331297aa524e755a6056da5710192e5aefb2b390b762",
+                "body_size": 40
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000023",
+              "signature": "XuperTvInstaller.MainForm::DiscoverRokus()->System.Collections.Generic.List`1<XuperTvInstaller.RokuDevice> instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "f3af08481dd0a0ff329dff1bacc794d8d91dc54b0e2374c73eeecb5426485a67",
+              "level": 5,
+              "group": "descubrimiento",
+              "source_owner": "DiscoverRokus",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 14632,
+                "name": "DiscoverRokus",
+                "body_sha256": "f3af08481dd0a0ff329dff1bacc794d8d91dc54b0e2374c73eeecb5426485a67",
+                "body_size": 660
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000024",
+              "signature": "XuperTvInstaller.MainForm::GetLocalSubnets()->System.Collections.Generic.List`1<string> instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "23ca2e9a239dce7b894cf4a0494ab70abd1c6ce5fee5f79c3fc17d5184dcf424",
+              "level": 5,
+              "group": "descubrimiento",
+              "source_owner": "GetLocalSubnets",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 15292,
+                "name": "GetLocalSubnets",
+                "body_sha256": "23ca2e9a239dce7b894cf4a0494ab70abd1c6ce5fee5f79c3fc17d5184dcf424",
+                "body_size": 300
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000025",
+              "signature": "XuperTvInstaller.MainForm::QueryDeviceInfo(string)->XuperTvInstaller.RokuDevice instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "9a633d5586e939b665ed190b95bbba09d6d8199bab8491cc7f1f9dbf39594ae5",
+              "level": 6,
+              "group": "dispositivo",
+              "source_owner": null,
+              "contract": "research/runs/exec04/qualification.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 15592,
+                "name": "QueryDeviceInfo",
+                "body_sha256": "9a633d5586e939b665ed190b95bbba09d6d8199bab8491cc7f1f9dbf39594ae5",
+                "body_size": 480
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000026",
+              "signature": "XuperTvInstaller.MainForm::GetXmlTag(System.Xml.XmlDocument,string)->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "acc585e91ab6addc95a8bd986b5e18395cc2ac2a7c27f986f38faef7d6afaa11",
+              "level": 6,
+              "group": "dispositivo",
+              "source_owner": null,
+              "contract": "research/runs/exec04/differential.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 16072,
+                "name": "GetXmlTag",
+                "body_sha256": "acc585e91ab6addc95a8bd986b5e18395cc2ac2a7c27f986f38faef7d6afaa11",
+                "body_size": 62
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000027",
+              "signature": "XuperTvInstaller.MainForm::ShowDeviceInfo(XuperTvInstaller.RokuDevice)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "90960b3bc4970d18cc77ddcdbfd433e642c21eba99808f682cc2791f8e6505d8",
+              "level": 6,
+              "group": "dispositivo",
+              "source_owner": "ShowDeviceInfo",
+              "contract": "ShowDeviceInfo",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 16136,
+                "name": "ShowDeviceInfo",
+                "body_sha256": "90960b3bc4970d18cc77ddcdbfd433e642c21eba99808f682cc2791f8e6505d8",
+                "body_size": 178
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000028",
+              "signature": "XuperTvInstaller.MainForm::BtnTest_Click(object,System.EventArgs)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "7443fc647c516878f49680d53ee0ca11405361a9740e5188d57a4229fa9f9994",
+              "level": 5,
+              "group": "prueba",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 16924,
+                "name": "BtnTest_Click",
+                "body_sha256": "7443fc647c516878f49680d53ee0ca11405361a9740e5188d57a4229fa9f9994",
+                "body_size": 174
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000029",
+              "signature": "XuperTvInstaller.MainForm::BtnInstall_Click(object,System.EventArgs)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "0766212719137012eca539072f5e3bbcf0d4298855d1c088fdd3ff1d42c55607",
+              "level": 5,
+              "group": "instalación",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 17972,
+                "name": "BtnInstall_Click",
+                "body_sha256": "0766212719137012eca539072f5e3bbcf0d4298855d1c088fdd3ff1d42c55607",
+                "body_size": 273
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600002a",
+              "signature": "XuperTvInstaller.MainForm::FinishInstallError(string)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "e10042328ca4205a55a2ecda1003d6b37d01da22e82e9b751e6c050959c6653e",
+              "level": 6,
+              "group": "instalación",
+              "source_owner": "FinishInstallError",
+              "contract": "FinishInstallError",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 18384,
+                "name": "FinishInstallError",
+                "body_sha256": "e10042328ca4205a55a2ecda1003d6b37d01da22e82e9b751e6c050959c6653e",
+                "body_size": 52
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600002b",
+              "signature": "XuperTvInstaller.MainForm::BtnLaunch_Click(object,System.EventArgs)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "6b8a36d6819a66713c2d2eec347312f5d69826a9ec2d37a8e67eea5504556f56",
+              "level": 6,
+              "group": "apertura",
+              "source_owner": null,
+              "contract": "research/runs/exec04/qualification.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 18616,
+                "name": "BtnLaunch_Click",
+                "body_sha256": "6b8a36d6819a66713c2d2eec347312f5d69826a9ec2d37a8e67eea5504556f56",
+                "body_size": 80
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600002c",
+              "signature": "XuperTvInstaller.MainForm::GetDigestChallenge(string)->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "ad6405b0fa8a93d44a0850a4909b84fed3b161c37b6374e25414313fba25a8a0",
+              "level": 5,
+              "group": "transporte",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 18696,
+                "name": "GetDigestChallenge",
+                "body_sha256": "ad6405b0fa8a93d44a0850a4909b84fed3b161c37b6374e25414313fba25a8a0",
+                "body_size": 168
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600002d",
+              "signature": "XuperTvInstaller.MainForm::TestDigestAuth(string,string,string,string&)->bool instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "048075674a3d11969771a3c2dadf54afaa2cad574c53ad59cddb7ded747d60e3",
+              "level": 5,
+              "group": "transporte",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 18864,
+                "name": "TestDigestAuth",
+                "body_sha256": "048075674a3d11969771a3c2dadf54afaa2cad574c53ad59cddb7ded747d60e3",
+                "body_size": 272
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600002e",
+              "signature": "XuperTvInstaller.MainForm::PostPluginInstall(string,string,string,string,string,u1[],string&)->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "594c5fb33c51fdfdb794878c5a74aa0d048423f93023077fb559b17fcafa3e3c",
+              "level": 5,
+              "group": "transporte",
+              "source_owner": "PostPluginInstall",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 19136,
+                "name": "PostPluginInstall",
+                "body_sha256": "594c5fb33c51fdfdb794878c5a74aa0d048423f93023077fb559b17fcafa3e3c",
+                "body_size": 588
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600002f",
+              "signature": "XuperTvInstaller.MainForm::BuildDigestHeader(string,string,string,string,string)->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "994589c2e6e413d5bb14c45d3481163fe40c928326a7ea965eec91c5629991ee",
+              "level": 5,
+              "group": "transporte",
+              "source_owner": "BuildDigestHeader",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 19724,
+                "name": "BuildDigestHeader",
+                "body_sha256": "994589c2e6e413d5bb14c45d3481163fe40c928326a7ea965eec91c5629991ee",
+                "body_size": 523
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000030",
+              "signature": "XuperTvInstaller.MainForm::ParseDigestParam(string,string)->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "435fe1d2f03eb986a7f881ce66085c60523a03a4ba6fbb71b6873a3aaf335d34",
+              "level": 5,
+              "group": "transporte",
+              "source_owner": "ParseDigestParam",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 20248,
+                "name": "ParseDigestParam",
+                "body_sha256": "435fe1d2f03eb986a7f881ce66085c60523a03a4ba6fbb71b6873a3aaf335d34",
+                "body_size": 106
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000031",
+              "signature": "XuperTvInstaller.MainForm::Md5Hex(string)->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "713508ed71ba7310792ab20446090864ddf1fb251823bc1f46100a361e9522ca",
+              "level": 5,
+              "group": "transporte",
+              "source_owner": "Md5Hex",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 20356,
+                "name": "Md5Hex",
+                "body_sha256": "713508ed71ba7310792ab20446090864ddf1fb251823bc1f46100a361e9522ca",
+                "body_size": 136
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000032",
+              "signature": "XuperTvInstaller.MainForm::ExtractRokuInstallResult(string)->string instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "32df518d5985a5642e39fcaf30675bf04790386c0e1659ff4f5fc7f21c16c653",
+              "level": 6,
+              "group": "instalación",
+              "source_owner": null,
+              "contract": "research/runs/exec04/differential.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 20492,
+                "name": "ExtractRokuInstallResult",
+                "body_sha256": "32df518d5985a5642e39fcaf30675bf04790386c0e1659ff4f5fc7f21c16c653",
+                "body_size": 220
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000033",
+              "signature": "XuperTvInstaller.MainForm::Main()->void",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "9f81253207fb7fe3ab761d7d518da4b8759c1b0912df2531777ae4d9dc553d90",
+              "level": 5,
+              "group": "inicio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D03",
+              "historical_observation": {
+                "rva": 20712,
+                "name": "Main",
+                "body_sha256": "9f81253207fb7fe3ab761d7d518da4b8759c1b0912df2531777ae4d9dc553d90",
+                "body_size": 23
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "same_normalized",
+                "BC": "same_normalized",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000034",
+              "signature": "XuperTvInstaller.MainForm::<.ctor>b__0(object,System.EventArgs)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "268a5d27aa81cee5beb6ea8e6ab1a8aece75f427700d7fc707a0360926d1d733",
+              "level": 5,
+              "group": "actualización",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8499,
+                "name": "<.ctor>b__0",
+                "body_sha256": "268a5d27aa81cee5beb6ea8e6ab1a8aece75f427700d7fc707a0360926d1d733",
+                "body_size": 9
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000035",
+              "signature": "XuperTvInstaller.MainForm::<InitializeUi>b__14(object,System.EventArgs)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "729a686746e67109b3b340ad92c344d8cd0814f3cd4a3b61715023986b1eb42f",
+              "level": 5,
+              "group": "dispositivo",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8612,
+                "name": "<InitializeUi>b__14",
+                "body_sha256": "729a686746e67109b3b340ad92c344d8cd0814f3cd4a3b61715023986b1eb42f",
+                "body_size": 57
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000036",
+              "signature": "XuperTvInstaller.MainForm::<InitializeUi>b__15(object,System.EventArgs)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "5880f9e17e423132d491915eea1757a3d632406a981fe43b5bb985fa78392e5a",
+              "level": 5,
+              "group": "interfaz",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D03",
+              "historical_observation": {
+                "rva": 8669,
+                "name": "<InitializeUi>b__15",
+                "body_sha256": "5880f9e17e423132d491915eea1757a3d632406a981fe43b5bb985fa78392e5a",
+                "body_size": 27
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000037",
+              "signature": "XuperTvInstaller.MainForm::<InitializeUi>b__16(object,System.EventArgs)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "f20906289201e9d3c5979de818a4312ec5ac9464c4d130b68eca72c2f9b62c81",
+              "level": 5,
+              "group": "actualización",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8696,
+                "name": "<InitializeUi>b__16",
+                "body_sha256": "f20906289201e9d3c5979de818a4312ec5ac9464c4d130b68eca72c2f9b62c81",
+                "body_size": 9
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000038",
+              "signature": "XuperTvInstaller.MainForm::<InitializeUi>b__17(object,System.EventArgs)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "24000a0808ee58b3e92aa8d60e5dbdc8f86f7d6a69786037af1ad5de8fb98beb",
+              "level": 5,
+              "group": "paquete",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 8705,
+                "name": "<InitializeUi>b__17",
+                "body_sha256": "24000a0808ee58b3e92aa8d60e5dbdc8f86f7d6a69786037af1ad5de8fb98beb",
+                "body_size": 41
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000039",
+              "signature": "XuperTvInstaller.MainForm::<BtnScan_Click>b__2c(object)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "cd7aa0d2f2fd2922b543f00e355fda2ed9a58ffa24b9e79aecd695efed305a70",
+              "level": 5,
+              "group": "descubrimiento",
+              "source_owner": "BtnScan_Click",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 14300,
+                "name": "<BtnScan_Click>b__2c",
+                "body_sha256": "cd7aa0d2f2fd2922b543f00e355fda2ed9a58ffa24b9e79aecd695efed305a70",
+                "body_size": 57
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600003a",
+              "signature": "XuperTvInstaller.MainForm::.cctor()->void",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "c4801d38634349dc3cd5a2c67d48a611dae70502ef55ea65e6172149e9a4aaa1",
+              "level": 5,
+              "group": "inicio",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": "D03",
+              "historical_observation": {
+                "rva": 20736,
+                "name": ".cctor",
+                "body_sha256": "c4801d38634349dc3cd5a2c67d48a611dae70502ef55ea65e6172149e9a4aaa1",
+                "body_size": 224
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "changed",
+                "BC": "changed",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600003b",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "actualización",
+              "source_owner": "CheckGitHubUpdate",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12716,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600003c",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20::<CheckGitHubUpdate>b__1c(object)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "ea8fa950f2273b59e4155b10f4b7ada59bd1a62c20cae36bd795bbd13f8d3226",
+              "level": 5,
+              "group": "actualización",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 13028,
+                "name": "<CheckGitHubUpdate>b__1c",
+                "body_sha256": "ea8fa950f2273b59e4155b10f4b7ada59bd1a62c20cae36bd795bbd13f8d3226",
+                "body_size": 896
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600003d",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass23::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "actualización",
+              "source_owner": "CheckGitHubUpdate",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12724,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600003e",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass23::<CheckGitHubUpdate>b__1e()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "356431a197e09ec58ae082eef750077e69519090be1941aa49e6dd1cb75baafa",
+              "level": 5,
+              "group": "actualización",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12924,
+                "name": "<CheckGitHubUpdate>b__1e",
+                "body_sha256": "356431a197e09ec58ae082eef750077e69519090be1941aa49e6dd1cb75baafa",
+                "body_size": 62
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600003f",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass25::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "actualización",
+              "source_owner": "CheckGitHubUpdate",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12732,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000040",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass27::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "actualización",
+              "source_owner": "CheckGitHubUpdate",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12740,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000041",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass27::<CheckGitHubUpdate>b__1d()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "92b5abbc1be3aac417894d7e47d788414633a6c3a1fbf85a551d817c47c9f7ce",
+              "level": 6,
+              "group": "actualización",
+              "source_owner": null,
+              "contract": "research/runs/exec04/selection.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12756,
+                "name": "<CheckGitHubUpdate>b__1d",
+                "body_sha256": "92b5abbc1be3aac417894d7e47d788414633a6c3a1fbf85a551d817c47c9f7ce",
+                "body_size": 168
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000042",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass2a::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "actualización",
+              "source_owner": "CheckGitHubUpdate",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12748,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000043",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass2a::<CheckGitHubUpdate>b__1f()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "0b09b8ac20d0963549f136450353123f2b08af23b0d2c3eec3fc41ff38d4c658",
+              "level": 5,
+              "group": "actualización",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 12986,
+                "name": "<CheckGitHubUpdate>b__1f",
+                "body_sha256": "0b09b8ac20d0963549f136450353123f2b08af23b0d2c3eec3fc41ff38d4c658",
+                "body_size": 39
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000044",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass2e::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "descubrimiento",
+              "source_owner": "BtnScan_Click",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 13994,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000045",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass2e::<BtnScan_Click>b__2d()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "38c010f58025996d844250f4b0b85cdf4078ec0e8de201771d49163b7b335f8a",
+              "level": 5,
+              "group": "descubrimiento",
+              "source_owner": "BtnScan_Click",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 14004,
+                "name": "<BtnScan_Click>b__2d",
+                "body_sha256": "38c010f58025996d844250f4b0b85cdf4078ec0e8de201771d49163b7b335f8a",
+                "body_size": 296
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000046",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass32::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "descubrimiento",
+              "source_owner": "DiscoverRokus",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 14397,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000047",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass34::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "descubrimiento",
+              "source_owner": "DiscoverRokus",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 14405,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000048",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass36::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "descubrimiento",
+              "source_owner": "DiscoverRokus",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 14413,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000049",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass36::<DiscoverRokus>b__31(object)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "328e343c81d72492ecadba8bb826477691420e83603185607194632407247c2d",
+              "level": 5,
+              "group": "descubrimiento",
+              "source_owner": "DiscoverRokus",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 14424,
+                "name": "<DiscoverRokus>b__31",
+                "body_sha256": "328e343c81d72492ecadba8bb826477691420e83603185607194632407247c2d",
+                "body_size": 208
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600004a",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass3b::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "prueba",
+              "source_owner": "BtnTest_Click",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 16314,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600004b",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass3b::<BtnTest_Click>b__39(object)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "442e3109dc605f7ad241844c8298aaf45c06c730b5016fcb64f0ad4330fe7e7e",
+              "level": 5,
+              "group": "prueba",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 16772,
+                "name": "<BtnTest_Click>b__39",
+                "body_sha256": "442e3109dc605f7ad241844c8298aaf45c06c730b5016fcb64f0ad4330fe7e7e",
+                "body_size": 149
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600004c",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass3b+<>c__DisplayClass3d::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "prueba",
+              "source_owner": "BtnTest_Click",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 16322,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600004d",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass3b+<>c__DisplayClass3d::<BtnTest_Click>b__3a()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "db62fd31469f373f540b3393d04fd06f2dcf493e40ebf0c98c8194bae93fa313",
+              "level": 6,
+              "group": "prueba",
+              "source_owner": null,
+              "contract": "research/runs/exec04/device.log",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 16332,
+                "name": "<BtnTest_Click>b__3a",
+                "body_sha256": "db62fd31469f373f540b3393d04fd06f2dcf493e40ebf0c98c8194bae93fa313",
+                "body_size": 439
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600004e",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "instalación",
+              "source_owner": "BtnInstall_Click",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 17098,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "0600004f",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__3f(object)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "185a5f43e661669c5888423335ac97cd5b59a3c70d2721554586bdd9744a0e34",
+              "level": 5,
+              "group": "instalación",
+              "source_owner": "BtnInstall_Click",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 17448,
+                "name": "<BtnInstall_Click>b__3f",
+                "body_sha256": "185a5f43e661669c5888423335ac97cd5b59a3c70d2721554586bdd9744a0e34",
+                "body_size": 524
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000050",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__41()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "9f8bd06fdc00eb6bc2f8417e590e7f4560b3701d7e48bdf8be26910d1b6abf16",
+              "level": 5,
+              "group": "instalación",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 17161,
+                "name": "<BtnInstall_Click>b__41",
+                "body_sha256": "9f8bd06fdc00eb6bc2f8417e590e7f4560b3701d7e48bdf8be26910d1b6abf16",
+                "body_size": 20
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000051",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__42()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "c3c2b869c32eb72343105b9a9d4b1976cb895a927d2630e2693c59172b68e476",
+              "level": 5,
+              "group": "instalación",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 17181,
+                "name": "<BtnInstall_Click>b__42",
+                "body_sha256": "c3c2b869c32eb72343105b9a9d4b1976cb895a927d2630e2693c59172b68e476",
+                "body_size": 20
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000052",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "instalación",
+              "source_owner": "BtnInstall_Click",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 17106,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000053",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::<BtnInstall_Click>b__40()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1a8062f09704a5a2407749dc1e3dfa7343adad059899db85a25f78f8edad6dee",
+              "level": 5,
+              "group": "instalación",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 17114,
+                "name": "<BtnInstall_Click>b__40",
+                "body_sha256": "1a8062f09704a5a2407749dc1e3dfa7343adad059899db85a25f78f8edad6dee",
+                "body_size": 47
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000054",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::<BtnInstall_Click>b__43()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "cd0a8b5a51beca1ab68cee18ac37caf129221d07e95a3429c538728845296f36",
+              "level": 5,
+              "group": "instalación",
+              "source_owner": "BtnInstall_Click",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 17204,
+                "name": "<BtnInstall_Click>b__43",
+                "body_sha256": "cd0a8b5a51beca1ab68cee18ac37caf129221d07e95a3429c538728845296f36",
+                "body_size": 241
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000055",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass4b::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "instalación",
+              "source_owner": "FinishInstallError",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 18245,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000056",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass4b::<FinishInstallError>b__4a()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "04ffc11a04b1955693a9a9174d244feddeb5980973e932fb9682fd2bcd70dea4",
+              "level": 6,
+              "group": "instalación",
+              "source_owner": "FinishInstallError",
+              "contract": "FinishInstallError",
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 18256,
+                "name": "<FinishInstallError>b__4a",
+                "body_sha256": "04ffc11a04b1955693a9a9174d244feddeb5980973e932fb9682fd2bcd70dea4",
+                "body_size": 126
+              },
+              "current_disposition": "preserve L6 regression",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000057",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass4e::.ctor()->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+              "level": 5,
+              "group": "apertura",
+              "source_owner": "BtnLaunch_Click",
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 18436,
+                "name": ".ctor",
+                "body_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+                "body_size": 8
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": "same_bytes"
+              }
+            },
+            {
+              "component": "Installer",
+              "token": "06000058",
+              "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass4e::<BtnLaunch_Click>b__4d(object)->void instance",
+              "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+              "cil_sha256": "7d458c84c5142c1672170d658b53843736c9c47a1742eaa1a12e8b81428366ed",
+              "level": 5,
+              "group": "apertura",
+              "source_owner": null,
+              "contract": null,
+              "priority_unit": null,
+              "historical_observation": {
+                "rva": 18444,
+                "name": "<BtnLaunch_Click>b__4d",
+                "body_sha256": "7d458c84c5142c1672170d658b53843736c9c47a1742eaa1a12e8b81428366ed",
+                "body_size": 172
+              },
+              "current_disposition": "L5; no promotion",
+              "historical_comparison": {
+                "AB": "unmatched",
+                "BC": "unmatched",
+                "BD": null
+              }
+            }
+          ]
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Conservar 164 identidades y niveles; para los 27 L5 prioritarios documentar por método hipótesis discriminante, evidencia existente, arnés y condición de promoción; no extraer CIL completo ni promover L5.",
+          "result": "met",
+          "observation": "164 identidades y 27 prioridades conservadas; arnés de Bridge y preimagen Installer comprobados por bytes y SHA tras recuperación aislada. No se promueve L5."
+        },
+        {
+          "criterion": "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada.",
+          "result": "met",
+          "observation": "Evidencia recuperable, SHA y alcance cotejados; awaiting_review histórico preservado."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D01-03",
+          "observation": "164 identidades y 27 prioridades conservadas; arnés de Bridge y preimagen Installer comprobados por bytes y SHA tras recuperación aislada. No se promueve L5."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D01-03",
+          "observation": "Criterios y objetos cotejados por identidad."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D01-03",
+          "observation": "Custodia verificada y separada."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D01-03",
+          "observation": "Mapa/documento histórico preservado con sus límites."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D01-03",
+          "observation": "Registro fuente histórico sin reescritura."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D01-03",
+          "observation": "Resultados de revisión independiente contrastados."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se valida equivalencia productiva, ejecuta CIL ni mezcla genealogía privada.",
+      "dependency_resolved": false,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json",
+        "kind": "private_document",
+        "sha256": "30c0a823e8fcaab924f25de434eac5b50adc40101c0b75297d43dfc7ac2beeb0"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D01-03"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-01",
+      "disposition": "acceptance_granted",
+      "finding": "Entrega documental terminada. Bridge, Installer y mapa N01–N08 confirmados por SHA; Main/STA, inicialización, colas y cierre cotejados con el expediente.",
+      "next_action": "Aceptación documental; No se cualifica STA, Windows o NTFS.",
+      "proof": {
+        "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-01/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-D05-01"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Relacionar Main, inicialización, colas, delegados y cierre con las obligaciones nativas.",
+          "result": "met",
+          "observation": "Bridge, Installer y mapa N01–N08 confirmados por SHA; Main/STA, inicialización, colas y cierre cotejados con el expediente."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Evidencia recuperable, SHA y alcance cotejados; awaiting_review histórico preservado."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-01",
+          "observation": "Bridge, Installer y mapa N01–N08 confirmados por SHA; Main/STA, inicialización, colas y cierre cotejados con el expediente."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-01",
+          "observation": "Criterios y objetos cotejados por identidad."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-01",
+          "observation": "Custodia verificada y separada."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-01",
+          "observation": "Mapa/documento histórico preservado con sus límites."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-01",
+          "observation": "Registro fuente histórico sin reescritura."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-01",
+          "observation": "Resultados de revisión independiente contrastados."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se cualifica STA, Windows o NTFS.",
+      "dependency_resolved": false,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json",
+        "kind": "private_document",
+        "sha256": "30c0a823e8fcaab924f25de434eac5b50adc40101c0b75297d43dfc7ac2beeb0"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D05-01"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-02",
+      "disposition": "acceptance_granted",
+      "finding": "Entrega documental terminada. Cinco arneses conservados, mapa nativo verificado y manifiestos enlazados a D05-01 por SHA. No se ejecutaron originales.",
+      "next_action": "Aceptación documental; N04/N06/N07/N08 siguen sin arnés específico; no se califica ejecución o recurso futuro.",
+      "proof": {
+        "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-D05-02"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Conservar arneses nativos mientras se evalúa AS-IS; identificar dependencias y criterios sin ejecutar EXE originales.",
+          "result": "met",
+          "observation": "Cinco arneses conservados, mapa nativo verificado y manifiestos enlazados a D05-01 por SHA. No se ejecutaron originales."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Evidencia recuperable, SHA y alcance cotejados; awaiting_review histórico preservado."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-02",
+          "observation": "Cinco arneses conservados, mapa nativo verificado y manifiestos enlazados a D05-01 por SHA. No se ejecutaron originales."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-02",
+          "observation": "Criterios y objetos cotejados por identidad."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-02",
+          "observation": "Custodia verificada y separada."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-02",
+          "observation": "Mapa/documento histórico preservado con sus límites."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-02",
+          "observation": "Registro fuente histórico sin reescritura."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-02",
+          "observation": "Resultados de revisión independiente contrastados."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "N04/N06/N07/N08 siguen sin arnés específico; no se califica ejecución o recurso futuro.",
+      "dependency_resolved": true,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json",
+        "kind": "private_document",
+        "sha256": "30c0a823e8fcaab924f25de434eac5b50adc40101c0b75297d43dfc7ac2beeb0"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D05-02"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q02-02",
+      "disposition": "acceptance_granted",
+      "finding": "Entrega documental terminada. Histórico, constructor candidato y objetivo ZIP-only son tres fronteras documentadas. Cinco hashes privados no son los de la base declarada; las diferencias y la reserva de genealogía privada se conservan, sin usarlas para inferir reproducción.",
+      "next_action": "Aceptación documental; Aceptación sólo del mapa histórico/candidato/futuro sobre fuentes exactas revalidadas. No permite ejecutar build u OTA ni retirar Bridge/Installer/FFmpeg. La identidad completa del padre privado continúa sin acreditar.",
+      "proof": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-02/evidence.json",
+        "format": "json",
+        "checks": {
+          "historical": "9b99313eb59e4a379f64b201be2e922e60f0bf67"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Separar build histórico, candidato y ZIP futuro; no afirmar reproducción actual sin evidencia.",
+          "result": "met",
+          "observation": "Histórico, constructor candidato y objetivo ZIP-only son tres fronteras documentadas. Cinco hashes privados no son los de la base declarada; las diferencias y la reserva de genealogía privada se conservan, sin usarlas para inferir reproducción."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Evidencia recuperable, SHA y alcance cotejados; awaiting_review histórico preservado."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/dependent-documentary-review.json#/tasks/XPR-TSK-ASIS-Q02-02",
+          "observation": "Histórico, constructor candidato y objetivo ZIP-only son tres fronteras documentadas. Cinco hashes privados no son los de la base declarada; las diferencias y la reserva de genealogía privada se conservan, sin usarlas para inferir reproducción."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/dependent-documentary-review.json#/tasks/XPR-TSK-ASIS-Q02-02",
+          "observation": "Criterios y objetos cotejados por identidad."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/dependent-documentary-review.json#/tasks/XPR-TSK-ASIS-Q02-02",
+          "observation": "Custodia verificada y separada."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/dependent-documentary-review.json#/tasks/XPR-TSK-ASIS-Q02-02",
+          "observation": "Mapa/documento histórico preservado con sus límites."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/dependent-documentary-review.json#/tasks/XPR-TSK-ASIS-Q02-02",
+          "observation": "Registro fuente histórico sin reescritura."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/dependent-documentary-review.json#/tasks/XPR-TSK-ASIS-Q02-02",
+          "observation": "Resultados de revisión independiente contrastados."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "Aceptación sólo del mapa histórico/candidato/futuro sobre fuentes exactas revalidadas. No permite ejecutar build u OTA ni retirar Bridge/Installer/FFmpeg. La identidad completa del padre privado continúa sin acreditar.",
+      "dependency_resolved": true,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-completion/dependent-documentary-review.json",
+        "kind": "quality_document",
+        "sha256": "066a87fc6cfb2f15edd832f3f2643d15d5b125fae43e4e529e5fd941e9706dc9"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-Q02-02"
+      }
+    }
+  ],
+  "directed": []
+}

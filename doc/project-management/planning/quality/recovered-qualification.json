@@ -1,0 +1,173 @@
+{
+  "reviews": [
+    {
+      "task": "XPR-TSK-ASIS-D05-01",
+      "disposition": "qualification_verified",
+      "finding": "Bridge, Installer y mapa N01–N08 confirmados por SHA; Main/STA, inicialización, colas y cierre cotejados con el expediente.",
+      "next_action": "No se cualifica STA, Windows o NTFS.",
+      "proof": {
+        "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-01/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-D05-01"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Relacionar Main, inicialización, colas, delegados y cierre con las obligaciones nativas.",
+          "result": "met",
+          "observation": "Bridge, Installer y mapa N01–N08 confirmados por SHA; Main/STA, inicialización, colas y cierre cotejados con el expediente."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Evidencia recuperable, SHA y alcance cotejados; awaiting_review histórico preservado."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-01",
+          "observation": "Bridge, Installer y mapa N01–N08 confirmados por SHA; Main/STA, inicialización, colas y cierre cotejados con el expediente."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-01",
+          "observation": "Cotejo independiente de preimágenes y criterio."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-01",
+          "observation": "Recibo SHA custodiado en Git."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-01",
+          "observation": "No se cualifica STA, Windows o NTFS."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se cualifica STA, Windows o NTFS.",
+      "dependency_resolved": false,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json",
+        "kind": "private_document",
+        "sha256": "30c0a823e8fcaab924f25de434eac5b50adc40101c0b75297d43dfc7ac2beeb0"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-02",
+      "disposition": "qualification_verified",
+      "finding": "Cinco arneses conservados, mapa nativo verificado y manifiestos enlazados a D05-01 por SHA. No se ejecutaron originales.",
+      "next_action": "N04/N06/N07/N08 siguen sin arnés específico; no se califica ejecución o recurso futuro.",
+      "proof": {
+        "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-D05-02"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Conservar arneses nativos mientras se evalúa AS-IS; identificar dependencias y criterios sin ejecutar EXE originales.",
+          "result": "met",
+          "observation": "Cinco arneses conservados, mapa nativo verificado y manifiestos enlazados a D05-01 por SHA. No se ejecutaron originales."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Evidencia recuperable, SHA y alcance cotejados; awaiting_review histórico preservado."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-02",
+          "observation": "Cinco arneses conservados, mapa nativo verificado y manifiestos enlazados a D05-01 por SHA. No se ejecutaron originales."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-02",
+          "observation": "Cotejo independiente de preimágenes y criterio."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-02",
+          "observation": "Recibo SHA custodiado en Git."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json#/tasks/XPR-TSK-ASIS-D05-02",
+          "observation": "N04/N06/N07/N08 siguen sin arnés específico; no se califica ejecución o recurso futuro."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "N04/N06/N07/N08 siguen sin arnés específico; no se califica ejecución o recurso futuro.",
+      "dependency_resolved": true,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-completion/private-custody-identity-receipt.json",
+        "kind": "private_document",
+        "sha256": "30c0a823e8fcaab924f25de434eac5b50adc40101c0b75297d43dfc7ac2beeb0"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q02-02",
+      "disposition": "qualification_verified",
+      "finding": "Histórico, constructor candidato y objetivo ZIP-only son tres fronteras documentadas. Cinco hashes privados no son los de la base declarada; las diferencias y la reserva de genealogía privada se conservan, sin usarlas para inferir reproducción.",
+      "next_action": "Aceptación sólo del mapa histórico/candidato/futuro sobre fuentes exactas revalidadas. No permite ejecutar build u OTA ni retirar Bridge/Installer/FFmpeg. La identidad completa del padre privado continúa sin acreditar.",
+      "proof": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-02/evidence.json",
+        "format": "json",
+        "checks": {
+          "historical": "9b99313eb59e4a379f64b201be2e922e60f0bf67"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Separar build histórico, candidato y ZIP futuro; no afirmar reproducción actual sin evidencia.",
+          "result": "met",
+          "observation": "Histórico, constructor candidato y objetivo ZIP-only son tres fronteras documentadas. Cinco hashes privados no son los de la base declarada; las diferencias y la reserva de genealogía privada se conservan, sin usarlas para inferir reproducción."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Evidencia recuperable, SHA y alcance cotejados; awaiting_review histórico preservado."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/dependent-documentary-review.json#/tasks/XPR-TSK-ASIS-Q02-02",
+          "observation": "Histórico, constructor candidato y objetivo ZIP-only son tres fronteras documentadas. Cinco hashes privados no son los de la base declarada; las diferencias y la reserva de genealogía privada se conservan, sin usarlas para inferir reproducción."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/dependent-documentary-review.json#/tasks/XPR-TSK-ASIS-Q02-02",
+          "observation": "Cotejo independiente de preimágenes y criterio."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/dependent-documentary-review.json#/tasks/XPR-TSK-ASIS-Q02-02",
+          "observation": "Recibo SHA custodiado en Git."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-completion/dependent-documentary-review.json#/tasks/XPR-TSK-ASIS-Q02-02",
+          "observation": "Aceptación sólo del mapa histórico/candidato/futuro sobre fuentes exactas revalidadas. No permite ejecutar build u OTA ni retirar Bridge/Installer/FFmpeg. La identidad completa del padre privado continúa sin acreditar."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "Aceptación sólo del mapa histórico/candidato/futuro sobre fuentes exactas revalidadas. No permite ejecutar build u OTA ni retirar Bridge/Installer/FFmpeg. La identidad completa del padre privado continúa sin acreditar.",
+      "dependency_resolved": true,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-completion/dependent-documentary-review.json",
+        "kind": "quality_document",
+        "sha256": "066a87fc6cfb2f15edd832f3f2643d15d5b125fae43e4e529e5fd941e9706dc9"
+      }
+    }
+  ],
+  "directed": []
+}

@@ -1,0 +1,90 @@
+{
+  "review_base": "ffe20d5aecb298f1431833b6449f534980549509",
+  "native_or_consumer_execution": false,
+  "tasks": {
+    "XPR-TSK-ASIS-Q01-02": {
+      "contract_sha256": "5d475dc88b18b0f816c5c0321e8c2fbcdc4518d6aee81607cb7e355aa881701a",
+      "authority": ".agents/workspace/agent-engineering/runs/coord-operational-review/dispatch_contracts/XPR-COORD-W03-ASIS-0001-task-contract.json",
+      "readiness": "historical_scope_verified_subject_to_predecessor_acceptance",
+      "criteria": [
+        {
+          "criterion": "Identificar consumidores directos/CLI, copias, fallas de etapa y límites de recursos; preservar contratos históricos.",
+          "status": "partial_active_routes_verified_private_proposal_not_revalidated"
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "status": "met_for_frozen_products_independent_review"
+        }
+      ],
+      "historical_state": "awaiting_review",
+      "required_predecessor": "XPR-TSK-ASIS-Q01-01",
+      "checksummed_evidence_files": 5,
+      "documentation_preimages": 7,
+      "patches_forward_and_reverse": [
+        "doc/engineering/toolchain.rst",
+        "doc/engineering/build.rst",
+        "doc/engineering/operational-profiles.rst",
+        "doc/engineering/package-admission.rst",
+        "doc/quality/recovery-verification.rst",
+        "doc/standards/workspace-evolution-detail.rst"
+      ],
+      "evidence_locator": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-02/evidence.json",
+      "evidence_sha256": "6fef8ec7a6710b3237ae68bf726891dbcce0bdf1f414b29ca5fce72640ffb5d9",
+      "disposition": "eligible_for_static_qualification_only_pending_exact_candidate_evidence",
+      "active_reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+      "active_consumer_sha256": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+      "source_routes_static_verified": [
+        "CLI",
+        "API direct",
+        "check-only"
+      ],
+      "historical_log_total_declared": 127,
+      "historical_logs_reattested": {},
+      "cst_state": "definition_not_located_in_verified_dispatch_or_prior_worker_evidence",
+      "finding": "Cotejo AST de tres consumidores exactos y consistencia interna de conteos y costos. No se reproduce equivalencia de instrumentación, RED/GREEN ni recursos físicos de la propuesta privada.",
+      "boundary": "El activo, la propuesta, la autoridad X02 y la verificación de bytes son distintos. Sin equivalencia validada de inc-0019, se mantienen sus resultados como históricos declarados, además de CST01–07 no localizados."
+    },
+    "XPR-TSK-ASIS-Q02-02": {
+      "contract_sha256": "5d475dc88b18b0f816c5c0321e8c2fbcdc4518d6aee81607cb7e355aa881701a",
+      "authority": ".agents/workspace/agent-engineering/runs/coord-operational-review/dispatch_contracts/XPR-COORD-W03-ASIS-0001-task-contract.json",
+      "readiness": "historical_scope_verified_subject_to_predecessor_acceptance",
+      "criteria": [
+        {
+          "criterion": "Separar build histórico, candidato y ZIP futuro; no afirmar reproducción actual sin evidencia.",
+          "status": "met_with_documentary_boundary"
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "status": "met_with_documentary_boundary"
+        }
+      ],
+      "historical_state": "awaiting_review",
+      "required_predecessor": "XPR-TSK-ASIS-Q02-01",
+      "checksummed_evidence_files": 5,
+      "documentation_preimages": 6,
+      "patches_forward_and_reverse": [
+        "doc/engineering/build-engineering.rst",
+        "doc/engineering/managed-build-admission.rst",
+        "doc/engineering/build-dependencies-detail.rst",
+        "doc/architecture/as-is-views.rst",
+        "doc/quality/verification-model.rst"
+      ],
+      "evidence_locator": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-02/evidence.json",
+      "evidence_sha256": "4957e341da68473fb1cefca9a1f12478bda9a5f25bc720e9b9f3b958cc415236",
+      "disposition": "eligible_for_bounded_documentary_acceptance",
+      "historical_revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "active_revision": "21c9c8415432e9fa060618cd4348eec351a61644",
+      "historical_and_active_locators": 158,
+      "build_anchors": 7,
+      "legacy_private_anchors_excluded": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs"
+      ],
+      "finding": "Histórico, constructor candidato y objetivo ZIP-only son tres fronteras documentadas. Cinco hashes privados no son los de la base declarada; las diferencias y la reserva de genealogía privada se conservan, sin usarlas para inferir reproducción.",
+      "boundary": "Aceptación sólo del mapa histórico/candidato/futuro sobre fuentes exactas revalidadas. No permite ejecutar build u OTA ni retirar Bridge/Installer/FFmpeg. La identidad completa del padre privado continúa sin acreditar."
+    }
+  }
+}

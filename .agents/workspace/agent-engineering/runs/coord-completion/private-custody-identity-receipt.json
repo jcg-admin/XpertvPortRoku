@@ -1,0 +1,64 @@
+{
+  "authorization_incident": {
+    "classification": "execution_environment_authorization_limit",
+    "http_status": 403,
+    "code": "scope_violation",
+    "message": "Could not verify that all required files are current attachments to this task. This check is independent of folder selection.",
+    "failure_stage": "before_action_invocation_no_transfer",
+    "originals_missing": false,
+    "resolved_with_user_attachments": true
+  },
+  "scope": "private_objects_separate_only_identity_reported",
+  "strict_fsck": "PASS",
+  "private_objects_published": false,
+  "private_history_merged": false,
+  "exact_originals": {
+    "research/worker02/inc-0017/bridge/BridgeDirected.cs": {
+      "sha256": "0a1e22d24da77582d08a406de4c89b0472b6b5f87fe6fa573c24310714fbbcd1",
+      "bytes": 46353
+    },
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs": {
+      "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+      "bytes": 67960
+    },
+    "research/worker02/inc-0017/native-obligations.json": {
+      "sha256": "d9580ec6f8db868bbeb4d85dba2870851b5ea5cc472fd02a9e96a4c8c289c531",
+      "bytes": 9760
+    }
+  },
+  "native_obligations": {
+    "count": 8,
+    "probe_count": 5,
+    "profile_count": 4,
+    "executed": false
+  },
+  "installer_statically_mapped": true,
+  "tasks": {
+    "XPR-TSK-ASIS-D05-01": {
+      "manifest": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-01/manifest.json",
+      "manifest_sha256": "e9bc7a6ed7b258940b2244d7fb5468003c76f256f8d7129618d092e9f1609ecb",
+      "outputs_verified": 10,
+      "input_count": 3,
+      "documentary_complete": true
+    },
+    "XPR-TSK-ASIS-D05-02": {
+      "manifest": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/manifest.json",
+      "manifest_sha256": "d2c3344bd2420a223eba515d52b12820cd61a36a40f29df537723f3b10a1ca28",
+      "outputs_verified": 10,
+      "input_count": 6,
+      "documentary_complete": true
+    },
+    "XPR-TSK-ASIS-D01-03": {
+      "documentary_complete": true,
+      "baseline_population": {
+        "total": 164,
+        "L5": 130,
+        "L6": 34,
+        "priority": 27,
+        "promotions": 0
+      },
+      "previous_missing_sources_now_exact": 2,
+      "eligibility_unchanged": true
+    }
+  }
+}
