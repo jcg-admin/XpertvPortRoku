@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["control", "baseline", "required_live_ancestor", "template", "attributes", "requirements", "observations", "contracts", "campaigns", "candidate_campaign_links", "individual_portal_links", "managed_source_families"],
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "path": {"type": "string", "pattern": "^(doc/|\\.agents/|research/)[^\\n]+$"},
+    "attributes_list": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "unit_ref": {"type": "string", "pattern": "^XPR-KU-[0-9]+$"},
+    "kind": {"enum": ["functional", "nonfunctional", "mixed", "engineering_control"]}
+  },
+  "properties": {
+    "control": {"const": "XPR-COORD-PROJECT-MANAGEMENT-AUDIT-0001"},
+    "baseline": {"$ref": "#/$defs/sha"},
+    "required_live_ancestor": {"$ref": "#/$defs/sha"},
+    "template": {"type": "object", "required": ["sha256", "source"], "properties": {"sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "source": {"type": "string"}}},
+    "attributes": {"type": "array", "minItems": 24, "maxItems": 24, "items": {"type": "object", "required": ["name", "status", "reason", "source"], "properties": {"name": {"type": "string"}, "status": {"enum": ["applicable_candidate", "pending", "project_control"]}, "reason": {"type": "string", "minLength": 10}, "source": {"$ref": "#/$defs/path"}}}},
+    "requirements": {"type": "array", "items": {"type": "object", "required": ["id", "path", "anchor", "kind", "attributes", "criterion", "unit"], "properties": {"id": {"type": "string", "pattern": "^NET-RQ-[0-9]+$"}, "path": {"$ref": "#/$defs/path"}, "anchor": {"type": "string"}, "kind": {"$ref": "#/$defs/kind"}, "attributes": {"$ref": "#/$defs/attributes_list"}, "criterion": {"type": "string"}, "unit": {"$ref": "#/$defs/unit_ref"}}}},
+    "observations": {"type": "array", "items": {"type": "object", "required": ["unit", "path", "selector", "anchor", "attributes", "criterion", "unit_of_measure", "legacy_alias"], "properties": {"unit": {"$ref": "#/$defs/unit_ref"}, "path": {"$ref": "#/$defs/path"}, "selector": {"type": "string", "pattern": "^[a-z][a-z-]+$"}, "anchor": {"type": "string"}, "attributes": {"$ref": "#/$defs/attributes_list"}, "criterion": {"type": "string"}, "unit_of_measure": {"type": ["string", "null"]}, "legacy_alias": {"type": ["string", "null"]}}}},
+    "contracts": {"type": "array", "items": {"type": "object", "required": ["unit", "label", "kind", "attributes", "criterion"], "properties": {"unit": {"$ref": "#/$defs/unit_ref"}, "label": {"type": "string"}, "kind": {"$ref": "#/$defs/kind"}, "attributes": {"$ref": "#/$defs/attributes_list"}, "criterion": {"type": "string"}}}},
+    "campaigns": {"type": "array", "items": {"type": "object", "required": ["name", "path", "scope", "pattern", "from", "through"], "properties": {"name": {"type": "string"}, "path": {"$ref": "#/$defs/path"}, "scope": {"enum": ["source_double", "abstract_model", "historical_characterization"]}, "pattern": {"type": ["string", "null"]}, "from": {"type": ["integer", "null"]}, "through": {"type": ["integer", "null"]}}}},
+    "candidate_campaign_links": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "integer"}, "uniqueItems": true}},
+    "individual_portal_links": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}},
+    "managed_source_families": {"type": "object", "additionalProperties": {"type": "string"}}
+  }
+}

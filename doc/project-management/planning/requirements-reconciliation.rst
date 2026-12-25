@@ -1,0 +1,61 @@
+.. _xpr-requirements-reconciliation:
+
+Conciliación de requisitos y trazabilidad
+========================================
+
+:Control: XPR-COORD-PROJECT-MANAGEMENT-AUDIT-0001.
+:Responsable: XPR-COORD-01.
+:Autoridad: disposición de Dirección; no es aprobación de producto.
+:Base de esta prueba: instantánea 0002, anterior a D05 y D02/R02 posteriores.
+
+Política de identidad
+---------------------
+
+Los identificadores REC, NET-RQ, CAP, UC, QG y los de campañas se
+conservan sin renumerar ni se reutilizan para otras familias. El
+registro y el índice de conocimiento son autoridades de la identidad
+XPR-DOC/XPR-KU. Un tramo reubicado conserva su identidad si se coteja
+con su preimagen exacta; un tramo modificado queda pendiente de
+conciliación, no adquiere otra identidad automáticamente.
+
+Las etiquetas NFR-SOURCE dependientes de la línea se preservan sólo
+como referencias históricas. Las observaciones se rastrean por su
+unidad de conocimiento, su selector de vista y el enunciado localizado,
+no por un ID nuevo de requisito. Varias observaciones de una unidad
+no son varios requisitos aprobados. Cada alta formal requiere fuente,
+criterio, revisión, autoridad y adjudicación. D05 conserva su ID en
+el HEAD que lo introdujo; esta copia no lo fabrica ni lo renumera.
+
+Tipo y atributo no son estados. Se separan autorización, aprobación,
+implementación, cualificación, vigencia, disponibilidad y adjudicación.
+La matriz de contexto no transforma una mención de casos en una
+verificación. La vista relacional permite varios casos por requisito
+y varios requisitos por caso, y deja ausentes los tramos no demostrados.
+
+Fuentes y verificación
+----------------------
+
+Editar el JSON ``requirements/reconciliation.json`` junto con la
+autoridad RST. Validar su esquema, el registro y el índice; regenerar
+el modelo y el libro conforme a :doc:`../project-management-workbook`.
+Para validar contra el archivo generado, fijar ``XPR_WORKBOOK_PATH``
+al XLSX que se pretende revisar, y ``XPR_BABOK_TEMPLATE`` a la
+plantilla original si no está junto a la instantánea.
+
+Cotejar Knowledge Unit Audit y Document Inventory por clave, no por
+número de fila. Revisar por separado requisitos, observaciones NFR,
+contratos, campañas, riesgos, controles y relaciones. El censo de
+fuentes de pruebas no acredita análisis individual de todas las
+campañas. Los estados pendientes permanecen visibles en la columna
+Disposition. La vista previa no sustituye la versión operativa de
+Library; requiere integrar y volver a verificar sobre el HEAD vigente.
+
+Criterio de integración
+-----------------------
+
+El corte debe contener el incremento operativo posterior a D05 y el
+HEAD identificado por Dirección para D02/R02. Verificar que el delta
+no altera código ni evidencias técnicas de esos incrementos. Resolver
+conflictos sólo en fuentes de gestión, volver a generar desde Git, y
+ejecutar los controles, oráculos independientes del libro y Git Gate.
+No publicar el preview como gestión vigente ni promover BLD07.

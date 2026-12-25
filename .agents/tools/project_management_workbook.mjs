@@ -43,10 +43,10 @@ const metrics = [
   ["PBI de producto", has("Product Backlog", "C", "product_pbi"), "Sin épicas, Features ni infraestructura"],
   ["PBI de coordinación", has("Product Backlog", "C", "coordination_pbi"), "Infraestructura"],
   ["Funcionales candidatos", count("Functional Requirements", "A"), "No aprobados"],
-  ["No funcionales observados", count("Non Functional Requirements", "A"), "Restricciones, no SLA"],
-  ["De negocio aprobados", count("Business Requirements", "A"), "No consta catálogo aprobado"],
+  ["No funcionales observados", count("Observed NFR Constraints", "A"), "Observaciones, no SLA"],
+  ["De negocio aprobados", has("Business Requirements", "C", "approved"), "No consta catálogo aprobado"],
   ["Con verificación histórica", has("Coverage Report", "E", "historical_simulation"), "Contrato y bitácora; sin físico"],
-  ["Sin verificación individual", count("Coverage Report", "A") + "-" + has("Coverage Report", "E", "historical_simulation"), "Incluye restricciones observadas"],
+  ["Candidatos sin vínculo individual", `COUNTBLANK(${range("Operational RTM", "I")})`, "No suma observaciones de NFR"],
   ["DoR sin adjudicar", has("Task Board", "X", "not_adjudicated"), "No implica incumplimiento probado"],
   ["DoD sin adjudicar", has("Task Board", "Y", "not_adjudicated"), "No implica incumplimiento probado"],
   ["Evidencias históricas verificadas", has("Evidence Register", "I", "verified_bytes"), "Referencias, no archivos únicos"],
@@ -59,8 +59,13 @@ const metrics = [
   ["Desktop portable FAIL", profile("Desktop portable", "FAIL"), "Casos .NET 8"],
   ["Desktop portable NOT_RUN", profile("Desktop portable", "NOT_RUN"), "Casos .NET 8"],
   ["Windows/net48 NOT_RUN", profile("Windows/net48", "NOT_RUN"), "Compilar no acredita ejecución"],
-  ["Windows/net48 compilados", has("Test Cases", "J", "compiled_only"), "No acredita ejecución"],
-  ["Pruebas y fronteras sin vínculo", has("Test Cases", "L", "not_adjudicated"), "Ver requisitos adjudicados y límites"],
+  ["Windows/net48 compilados", profile("Windows/net48", "NOT_RUN"), "No acredita ejecución"],
+  ["Pruebas y fronteras sin vínculo", has("Test Cases", "L", "not_adjudicated"), "No incluye contexto agrupado"],
+  ["Candidatos únicos", count("Candidate Catalog", "A"), "No sumar los candidatos mixtos entre hojas"],
+  ["Atributos BABOK evaluados", count("NFR Attributes", "A"), "No equivale a requisitos aprobados"],
+  ["Unidades inventariadas", count("Knowledge Unit Audit", "A"), "No equivale a revisión semántica"],
+  ["Unidades pendientes", count("Knowledge Unit Audit", "A") + "-" + has("Knowledge Unit Audit", "L", "supporting_navigation") + "-" + has("Knowledge Unit Audit", "L", "source_of_curated_contract") + "-" + has("Knowledge Unit Audit", "L", "management_record"), "Revisión y conciliación semánticas pendientes"],
+  ["Vínculos candidatos por grupo", count("Campaign Context Links", "A"), "No equivale a verificación individual"],
 ];
 model.sheets.Dashboard.rows = metrics.map(([label, , basis]) => [label, null, basis]);
 
@@ -88,7 +93,9 @@ function populate(sheet, name, spec, ordinal) {
   note.format.rowHeight = 23;
   const stamp = sheet.getRangeByIndexes(2, 0, 1, width);
   stamp.merge();
-  sheet.getCell(2, 0).values = [[`Corte documental: ${model.summary.documentary_cutoff}  |  XPR-COORD-01`]];
+  const audit = model.summary.requirements_audit;
+  const disposition = audit?.operating_ancestor_present ? "Corte operativo" : "VISTA PREVIA · No sustituye el libro vigente";
+  sheet.getCell(2, 0).values = [[`${disposition} · ${audit?.source_head.slice(0, 10) ?? model.summary.documentary_cutoff} | XPR-COORD-01`]];
   stamp.format.font.color = "#344F67";
   stamp.format.rowHeight = 19;
   const header = sheet.getRangeByIndexes(first - 2, 0, 1, width);

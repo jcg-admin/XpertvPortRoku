@@ -12,6 +12,7 @@ from jsonschema import Draft202012Validator
 
 import execution_register
 import planning_control
+import project_management_reconciliation
 
 ROOT = Path(__file__).resolve().parents[2]
 MANAGEMENT = "doc/project-management/"
@@ -339,7 +340,7 @@ def build(root):
     )
     docs = tracked_document_inventory(root)
     cases, case_evidence = test_results(root)
-    for path in {row[0] for row in case_evidence}:
+    for path in sorted({row[0] for row in case_evidence}):
         item = root / path
         digest, size = path_digest(item), item.stat().st_size
         for _, test_id, owner, revision, _ in (x for x in case_evidence if x[0] == path):
@@ -599,6 +600,12 @@ def build(root):
         "reference_revision": BASELINE,
         "documentary_cutoff": CUTOFF,
     }
+    audit = project_management_reconciliation.validate_reconciliation(root, sheets, rst_rows)
+    summary["requirements_audit"] = audit
+    summary["document_count"] = audit["audited_paths"]
+    summary["management_document_count"] = sum(
+        row[0].startswith(MANAGEMENT) for row in sheets["Document Inventory"]["rows"]
+    )
     return {"summary": summary, "sheets": sheets}
 
 

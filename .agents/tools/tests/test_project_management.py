@@ -1,6 +1,6 @@
 """Comprueba la conciliación operacional y la proyección exportada."""
 
-import json
+import os
 import sys
 import unittest
 from collections import Counter
@@ -29,8 +29,11 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(summary["execution_states"], 96)
         self.assertEqual(summary["refinement_overlap"], 32)
         self.assertEqual(summary["evidence_references"], 725)
-        self.assertEqual(summary["document_count"], 235)
-        self.assertEqual(summary["management_document_count"], 57)
+        documents = self.rows("Document Inventory")
+        self.assertEqual(summary["document_count"], len(documents))
+        self.assertEqual(summary["management_document_count"],
+                         sum(row[0].startswith(management.MANAGEMENT) for row in documents))
+        self.assertGreaterEqual(summary["document_count"], 239)
 
     def test_provenance_is_not_ownership_or_acceptance(self):
         tasks = self.rows("Task Board")
@@ -53,7 +56,7 @@ class ProjectManagementTest(unittest.TestCase):
 
     def test_checked_endpoints_and_coverage_scope(self):
         tasks = {row[0] for row in self.rows("Task Board")}
-        requirements = {row[0] for row in self.rows("Functional Requirements")}
+        requirements = {row[0] for row in self.rows("Candidate Catalog")}
         pbi = {row[0] for row in self.rows("Product Backlog")}
         tests = {row[0] for row in self.rows("Test Cases")}
         actions = {row[0] for row in self.rows("Action Register")}
@@ -62,16 +65,18 @@ class ProjectManagementTest(unittest.TestCase):
             if relation == "VERIFIES":
                 self.assertIn(start, tests)
                 self.assertIn(end, requirements)
-                self.assertEqual(level, "historical_simulation")
+                self.assertIn(level, {"historical_simulation", "partial_source_double", "portable_direct"})
             if relation == "EVIDENCES":
                 self.assertIn(start, paths)
                 self.assertIn(end, tests | tasks)
             if relation == "REALIZES":
                 self.assertIn(start, tasks | actions)
                 self.assertIn(end, pbi)
-        self.assertEqual(Counter(r[4] for r in self.rows("Coverage Report")), {
-            "documentary_only": 4, "historical_simulation": 2, "not_qualified": 5,
-        })
+        coverage = Counter(r[4] for r in self.rows("Coverage Report"))
+        self.assertEqual(coverage["historical_simulation"], 2)
+        self.assertGreaterEqual(coverage["candidate_characterization"], 8)
+        self.assertNotIn("not_qualified", coverage)
+        self.assertGreaterEqual(coverage["observed_constraint"], 11)
 
     def test_reference_validation_rejects_duplicates(self):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
@@ -80,7 +85,8 @@ class ProjectManagementTest(unittest.TestCase):
     def test_exported_workbook(self):
         from openpyxl import load_workbook
 
-        path = management.ROOT / management.MANAGEMENT / "project-management.xlsx"
+        path = Path(os.environ.get("XPR_WORKBOOK_PATH",
+            management.ROOT / management.MANAGEMENT / "project-management.xlsx"))
         with ZipFile(path) as archive:
             self.assertIsNone(archive.testzip())
         with path.open("rb") as stream:
