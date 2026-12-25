@@ -4669,6 +4669,170 @@
         "kind": "bounded_termination",
         "sha256": "6678b7b1a8c05148c5a37fdf7bd4bf169594c3da9f3e8d3d35b90abd690f1c59"
       }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-08",
+      "disposition": "acceptance_granted",
+      "finding": "Clasificadas 7 referencias pendientes y 15 activas; 51 localizadores conservan reversión exacta, nueve retenciones C# y los tres controles de pérdida, colisión y deriva. La propuesta se aplicó y revirtió en un laboratorio.",
+      "next_action": "El árbol de destino sigue sin admitir; no se autorizan retiro, ejecución de consumidores, OTA, nativo ni cambios de presupuesto.",
+      "proof": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/residual_consumer_dispositions.json",
+        "format": "json",
+        "checks": {
+          "counts": {
+            "ACTIVE_DOCUMENT_LOCATOR_PROPOSED": 1,
+            "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED": 4,
+            "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED": 2,
+            "FROZEN_REFERENCE_PRESERVED": 6,
+            "OUTPUT_EFFECT_RESERVED": 1,
+            "RETAINED_POLICY_REFERENCE_VERIFIED": 8
+          },
+          "unit": "D04",
+          "new_dynamic_closure_claims": 0
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Clasifica siete referencias pendientes y 15 activas. Prepara disposición de 51 registros del manifiesto; conserva las nueve retenciones C# de esta unidad y D04 fail-closed. No autoriza OTA ni presupuestos.",
+          "result": "met",
+          "observation": "Clasificadas 7 referencias pendientes y 15 activas; 51 localizadores conservan reversión exacta, nueve retenciones C# y los tres controles de pérdida, colisión y deriva. La propuesta se aplicó y revirtió en un laboratorio."
+        },
+        {
+          "criterion": "Para cada relación exacta del residual_scope, emitir disposición fundada: referencia congelada, referencia documental activa, dependencia ejecutable resuelta por identidad, o impedimento que requiere autorización/ejecución reservada. Registrar revisión, bytes, localizador y justificación. Materializar cambios de localizadores que sean posibles en laboratorio separado y verificar preimagen, postimagen y reversión.",
+          "result": "met",
+          "observation": "Revisión independiente del expediente, sus controles y sus límites; estado histórico preservado."
+        },
+        {
+          "criterion": "Para cada propuesta de manifiesto de la unidad, preservar el registro histórico exacto y proponer localizador activo separado; distinguir destino retenido y variante de código. Verificar que no se pierda recuperación por revisión ni se duplique identidad. No modificar manifiestos agregados: entregar propuesta reversible. Los 33 expedientes de retirada ya se adjudican en Coordinación, no repetirlos.",
+          "result": "met",
+          "observation": "Revisión independiente del expediente, sus controles y sus límites; estado histórico preservado."
+        },
+        {
+          "criterion": "No volver a ejecutar los 71 casos de imports ni los 136 GREEN/82 RED salvo modificación concreta que cambie su contrato. No afirmar cierre dinámico ni autenticidad de código. Para impedimentos reservados, producir expediente mínimo de decisión con operación, identidad, riesgo y autorización requerida; no ejecutar ni reiterar modelos como sustituto. Aplicar el estándar permanente y conservar evidencia original.",
+          "result": "met",
+          "observation": "Revisión independiente del expediente, sus controles y sus límites; estado histórico preservado."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json#/tasks/XPR-TSK-ASIS-D04-08",
+          "observation": "Clasificadas 7 referencias pendientes y 15 activas; 51 localizadores conservan reversión exacta, nueve retenciones C# y los tres controles de pérdida, colisión y deriva. La propuesta se aplicó y revirtió en un laboratorio."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json#/tasks/XPR-TSK-ASIS-D04-08",
+          "observation": "Evidencia y controles del entregable cotejados por separado."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json#/tasks/XPR-TSK-ASIS-D04-08",
+          "observation": "Evidencia y controles del entregable cotejados por separado."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json#/tasks/XPR-TSK-ASIS-D04-08",
+          "observation": "Evidencia y controles del entregable cotejados por separado."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json#/tasks/XPR-TSK-ASIS-D04-08",
+          "observation": "Evidencia y controles del entregable cotejados por separado."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json#/tasks/XPR-TSK-ASIS-D04-08",
+          "observation": "Evidencia y controles del entregable cotejados por separado."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "El árbol de destino sigue sin admitir; no se autorizan retiro, ejecución de consumidores, OTA, nativo ni cambios de presupuesto.",
+      "dependency_resolved": false,
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D04-08"
+      },
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json",
+        "kind": "bounded_termination",
+        "sha256": "9eb70ba0ca9b58a4e2945cd04b6e2d08b42dcb86198e022aad03db958dc22ee1"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "disposition": "acceptance_granted",
+      "finding": "Conservados 10 registros, cinco identidades y 158 localizadores previos. El rango público contiene cero candidatos por tamaño; 797 miembros históricos dentro del presupuesto. El comparador rechazó igualdad de tamaño con SHA distinto.",
+      "next_action": "Búsqueda acotada: cinco artefactos no localizados en ese alcance. No se reabren archivos, no se reconstruyen binarios ni se afirma inexistencia universal.",
+      "proof": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-Q02-04",
+          "state": "awaiting_review"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Conservar las cinco identidades distintas y diez registros, perfiles optimized/diagnostic, revisión 9b99313eb59e4a379f64b201be2e922e60f0bf67 y 158 localizadores ya verificados. Usar los objetos de referencia recién recuperables y límites de búsqueda previos; explorar sólo poblaciones nuevas (objetos alcanzables desde commits de Coordinación posteriores a coord-0031 no examinados y archivos anidados accesibles no examinados). Primero filtrar por tamaño exacto y verificar SHA-256 de candidato. No repetir los 2035/3706 objetos ya examinados sin nueva razón; deduplicar por Git blob/hash. Para archivos ZIP/TAR accesibles, inventario sin extracción ejecutable, máximo dos niveles de anidamiento, 10000 miembros o 256 MiB de bytes descomprimidos acumulados y detener sólo la operación que exceda presupuesto; registrar omisiones, formatos no soportados y alcance exacto. Sin extracción de ejecutables a directorios compartidos, ejecución, regeneración de originales, web ni builds. Emitir una disposición por identidad (match exacto verificado, no localizado en alcance, o impedimento específico). No declarar inexistencia universal ni promover cualificación.",
+          "result": "met",
+          "observation": "Conservados 10 registros, cinco identidades y 158 localizadores previos. El rango público contiene cero candidatos por tamaño; 797 miembros históricos dentro del presupuesto. El comparador rechazó igualdad de tamaño con SHA distinto."
+        },
+        {
+          "criterion": "Registrar identidades, oráculo, esperado y observado, control negativo, RED y límite, versiones y comandos; entregar awaiting_review con impedimento puntual cuando proceda, nunca autoaceptar.",
+          "result": "met",
+          "observation": "Revisión independiente del expediente, sus controles y sus límites; estado histórico preservado."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json#/tasks/XPR-TSK-ASIS-Q02-04",
+          "observation": "Conservados 10 registros, cinco identidades y 158 localizadores previos. El rango público contiene cero candidatos por tamaño; 797 miembros históricos dentro del presupuesto. El comparador rechazó igualdad de tamaño con SHA distinto."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json#/tasks/XPR-TSK-ASIS-Q02-04",
+          "observation": "Evidencia y controles del entregable cotejados por separado."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json#/tasks/XPR-TSK-ASIS-Q02-04",
+          "observation": "Evidencia y controles del entregable cotejados por separado."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json#/tasks/XPR-TSK-ASIS-Q02-04",
+          "observation": "Evidencia y controles del entregable cotejados por separado."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json#/tasks/XPR-TSK-ASIS-Q02-04",
+          "observation": "Evidencia y controles del entregable cotejados por separado."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json#/tasks/XPR-TSK-ASIS-Q02-04",
+          "observation": "Evidencia y controles del entregable cotejados por separado."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "Búsqueda acotada: cinco artefactos no localizados en ese alcance. No se reabren archivos, no se reconstruyen binarios ni se afirma inexistencia universal.",
+      "dependency_resolved": false,
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-Q02-04"
+      },
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-termination/additional-scoped-review.json",
+        "kind": "bounded_termination",
+        "sha256": "9eb70ba0ca9b58a4e2945cd04b6e2d08b42dcb86198e022aad03db958dc22ee1"
+      }
     }
   ],
   "directed": []

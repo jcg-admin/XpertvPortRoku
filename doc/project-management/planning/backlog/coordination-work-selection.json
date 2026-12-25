@@ -164,12 +164,12 @@
         "XPR-PLN-PBI-0010",
         "XPR-PLN-PBI-0011"
       ],
-      "activity": "Perfil aislado cumplido: custodia completa, ablación 214/248, build net48 e ILSpy sin ejecución nativa.",
+      "activity": "Perfil aislado cumplido: custodia completa, ablación 214/248, build net48 e ILSpy sin ejecución nativa. La preparación optimized/diagnostic recuperó el mismo árbol; 27 controles X02 y rechazo de build sin autorización.",
       "boundary": "Perfiles sintéticos y custodia no acreditan X02 ni ejecución nativa.",
       "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
       "mode": "independent_evidence_only",
       "disposition": "criterion_completed_verified",
-      "procedure": null,
+      "procedure": ".agents/workspace/agent-engineering/runs/coord-termination/build-deliverable-verification.json",
       "evidence": ".agents/workspace/agent-engineering/runs/coord-completion/operational-profile-comparison.json"
     },
     {

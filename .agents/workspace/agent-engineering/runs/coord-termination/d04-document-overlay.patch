@@ -1,0 +1,23 @@
+diff --git a/doc/requirements/installer-contracts.rst b/doc/requirements/installer-contracts.rst
+index b7a8862..17bac77 100644
+--- a/doc/requirements/installer-contracts.rst
++++ b/doc/requirements/installer-contracts.rst
+@@ -160,3 +160,18 @@ La recuperación histórica conserva la revisión exacta del registro.
+ Los destinos requieren adjudicación de Coordinación antes de retirada.
+ 
+ Se conservan AUT-01–07, SEM-05 y D04 fail-closed.
++
++Revisión independiente del mapa D04-08
++------------------------------------
++
++Se cotejaron en Git público las 7 referencias pendientes y las 15
++activas. El mapa de 51 registros se aplicó y revirtió en laboratorio,
++sin modificar el manifiesto agregado. Los controles rechazaron colisión,
++pérdida y deriva del registro. Se conservaron las nueve retenciones C#;
++ocho tienen representación en este mapa.
++
++El árbol de destino ``7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2``
++no está disponible en Git público. El mapa documenta localizadores
++candidatos; no acredita admisión, retirada, ni ejecución de consumidores.
++No se cierran los controles de autoridad OTA, ejecución nativa,
++atomicidad externa o liberación de artefactos.

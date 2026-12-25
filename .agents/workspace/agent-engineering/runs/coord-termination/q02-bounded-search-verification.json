@@ -1,0 +1,18 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-04",
+  "records_exact": 10,
+  "distinct_identities": 5,
+  "historical_documents_verified": 8,
+  "registered_prior_locators": 158,
+  "declared_new_git_objects": 2531,
+  "declared_new_blobs": 1526,
+  "bounded_public_superset_objects": 2829,
+  "bounded_public_superset_blobs": 1765,
+  "candidate_sizes_in_public_git_scope": 0,
+  "archives_inventory_reviewed": 18,
+  "archive_members_reported": 797,
+  "archive_rescan_performed": false,
+  "original_artifacts_found": 0,
+  "independent_matcher_positive_and_negative_control": "PASS",
+  "exact_binary_obligation": "pending"
+}

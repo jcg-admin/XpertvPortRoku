@@ -1,0 +1,32 @@
+test_ancestor_above_root_rejected (test_x02_ancestry.AncestryTests.test_ancestor_above_root_rejected) ... ok
+test_dangling_ancestor_rejected (test_x02_ancestry.AncestryTests.test_dangling_ancestor_rejected) ... ok
+test_nested_symlink_rejected (test_x02_ancestry.AncestryTests.test_nested_symlink_rejected) ... ok
+test_noncanonical_file_path_rejected (test_x02_ancestry.AncestryTests.test_noncanonical_file_path_rejected) ... ok
+test_real_path_accepted (test_x02_ancestry.AncestryTests.test_real_path_accepted) ... ok
+test_root_symlink_rejected (test_x02_ancestry.AncestryTests.test_root_symlink_rejected) ... ok
+test_root_traversal_rejected (test_x02_ancestry.AncestryTests.test_root_traversal_rejected) ... ok
+test_special_file_rejected (test_x02_ancestry.AncestryTests.test_special_file_rejected) ... ok
+test_stage_contains_only_selected_originals (test_x02_ancestry.AncestryTests.test_stage_contains_only_selected_originals) ... ok
+test_stage_rejects_ancestral_alias (test_x02_ancestry.AncestryTests.test_stage_rejects_ancestral_alias) ... ok
+test_approved_matching_host (test_x02_host_gate.HostGateTests.test_approved_matching_host) ... ok
+test_changed_executable_rejected (test_x02_host_gate.HostGateTests.test_changed_executable_rejected) ... ok
+test_incompatible_libc (test_x02_host_gate.HostGateTests.test_incompatible_libc) ... ok
+test_installation_gate_precedes_consumer (test_x02_host_gate.HostGateTests.test_installation_gate_precedes_consumer) ... ok
+test_missing_executable_rejected (test_x02_host_gate.HostGateTests.test_missing_executable_rejected) ... ok
+test_missing_host_approval (test_x02_host_gate.HostGateTests.test_missing_host_approval) ... ok
+test_missing_provenance_identity (test_x02_host_gate.HostGateTests.test_missing_provenance_identity) ... ok
+test_pending_abi_disposition (test_x02_host_gate.HostGateTests.test_pending_abi_disposition) ... ok
+test_actual_plan_union (test_x02_lots.LotTests.test_actual_plan_union) ... ok
+test_aggregate_population_preserved (test_x02_lots.LotTests.test_aggregate_population_preserved) ... ok
+test_bad_hash_rejected (test_x02_lots.LotTests.test_bad_hash_rejected) ... ok
+test_complete_consumer_without_global_completion (test_x02_lots.LotTests.test_complete_consumer_without_global_completion) ... ok
+test_license_not_approved (test_x02_lots.LotTests.test_license_not_approved) ... ok
+test_missing_consumer_rejected (test_x02_lots.LotTests.test_missing_consumer_rejected) ... ok
+test_symlink_rejected (test_x02_lots.LotTests.test_symlink_rejected) ... ok
+test_wrong_approval_hash (test_x02_lots.LotTests.test_wrong_approval_hash) ... ok
+test_wrong_plan_identity (test_x02_lots.LotTests.test_wrong_plan_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.023s
+
+OK

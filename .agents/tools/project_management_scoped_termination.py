@@ -55,6 +55,53 @@ def audio_model(report, original_results):
             "Roku audio model")
 
 
+def bounded_search(report, original):
+    """Distingue búsqueda terminada de recuperación de binarios."""
+    budget = original["archive_budget"]
+    identities = original["identities"]
+    require(report["records_exact"] == len(original["historical_records"]) == 10
+            and report["distinct_identities"] == len(identities) == 5
+            and len({i["sha256"] for i in identities}) == 5
+            and all(i["disposition"] == "not_located_in_examined_scope" and not i["matches"]
+                    for i in identities)
+            and not original["size_candidates"] and report["candidate_sizes_in_public_git_scope"] == 0
+            and report["original_artifacts_found"] == 0 and report["exact_binary_obligation"] == "pending"
+            and original["negative_control"] == "equal_size_distinct_sha256 PASS"
+            and report["independent_matcher_positive_and_negative_control"] == "PASS"
+            and report["archive_members_reported"] == budget["members"] == 797
+            and budget["declared_bytes"] <= budget["max_bytes"] == 268435456
+            and budget["members"] <= budget["max_members"] == 10000
+            and budget["max_archive_levels"] == 2 and not budget["exhausted"], "bounded search")
+
+
+def additional_review(root, key, item, proof):
+    """Verifica entregables de búsqueda y de propuesta reversible."""
+    artifacts = {}
+    for entry in item["attachments"]:
+        path = root / entry["path"]
+        artifacts[path.name] = path.read_bytes()
+        require(audit.digest(artifacts[path.name]) == entry["sha256"], key)
+    if key.endswith("D04-08"):
+        report = json.loads(artifacts["d04-overlay-review.json"])
+        require(report["review_revision"] == BASE and report["task"] == key
+                and report["relations"] == {"REFERENCE_REVIEW_PENDING": 7,
+                    "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING": 15}
+                and sum(report["relation_dispositions"].values()) == len(proof["relations"]) == 22
+                and len(report["retentions_verified"]) == 9 and report["reversible_rows"] == 51
+                and report["aggregate_unchanged"] and not report["historical_consumers_executed"]
+                and not report["acceptance_granted"]
+                and set(report["negative_controls"]) == {"collision", "missing", "drift"}, key)
+        patch = artifacts["d04-document-overlay.patch"].decode()
+        require([line for line in patch.splitlines() if line.startswith("diff --git ")] ==
+                ["diff --git a/doc/requirements/installer-contracts.rst "
+                 "b/doc/requirements/installer-contracts.rst"], key)
+    else:
+        original = next(p for p in item["files"] if p["path"].endswith("/artifact-search-new.json"))
+        report = json.loads(artifacts["q02-bounded-search-verification.json"])
+        require(report["task"] == key and not report["archive_rescan_performed"], key)
+        bounded_search(report, json.loads(pinned(root, original)))
+
+
 def verify(root, task, spec, data):
     """Comprueba autoridad, custodia y cada veredicto de terminación de este lote."""
     key = task["id"]
@@ -92,6 +139,8 @@ def verify(root, task, spec, data):
                     and all(r["missing_oracle"] for r in proof["boundaries"]), key)
     elif key.endswith("D05-03"):
         windows_matrix(proof)
+    elif key.endswith(("D04-08", "Q02-04")):
+        additional_review(root, key, item, proof)
     else:
         report_ref = item["independent_report"]
         raw = (root / report_ref["path"]).read_bytes()

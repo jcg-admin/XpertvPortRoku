@@ -28,6 +28,21 @@ def apply(root, sheets, summary):
             receipt = audit.read(root, row["evidence"])
             if receipt["pbi"] != key or not receipt["criterion_result"].startswith("completed_verified_for_"):
                 raise ValueError(f"Coordinator criterion not actually completed: {key}")
+        if key == "XPR-PLN-PBI-0012" and row.get("procedure"):
+            path = root / row["procedure"]
+            result = audit.read(root, row["procedure"])
+            controls = result["criteria_verified"]
+            prepare = controls["XPR-TSK-ASIS-Q02-07"]
+            if (result["admission_claimed"] or result["bld07_changed"]
+                    or result["product_acceptance_claimed"]
+                    or result["physical_execution"] != "NOT_RUN"
+                    or result["reserved_historical_operations_executed"] != 0
+                    or prepare["profiles"] != ["optimized", "diagnostic"]
+                    or prepare["build_without_approval"] != "rejected_before_build"
+                    or controls["XPR-TSK-ASIS-Q01-07"]["cases_passed"] != 27
+                    or any(audit.digest(path.with_name(log).read_bytes()) != digest
+                           for log, digest in result["sha256"].items())):
+                raise ValueError("Profile preparation boundary differs")
     backlog["headers"].extend(["Next bounded activity", "Prerequisites", "Activity disposition",
                                "Verified artifact", "Procedure", "Activity boundary"])
     for row in backlog["rows"]:

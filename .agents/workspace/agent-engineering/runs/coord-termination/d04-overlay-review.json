@@ -1,0 +1,225 @@
+{
+  "retentions_verified": [
+    "research/worker02/inc-0008/NativeOwnerProbe.cs",
+    "research/worker02/inc-0014/InstallerDirected.cs",
+    "research/worker02/inc-0014/MutexProbe.cs",
+    "research/worker02/inc-0014/green/BridgeDirected.cs",
+    "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+    "research/worker02/inc-0014/red/BridgeDirected.cs",
+    "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+    "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+    "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs"
+  ],
+  "review_revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+  "task": "XPR-TSK-ASIS-D04-08",
+  "manifest_entries_verified": 12,
+  "relations": {
+    "REFERENCE_REVIEW_PENDING": 7,
+    "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING": 15
+  },
+  "relation_dispositions": {
+    "ACTIVE_DOCUMENT_LOCATOR_PROPOSED": 1,
+    "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED": 4,
+    "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED": 2,
+    "FROZEN_REFERENCE_PRESERVED": 6,
+    "OUTPUT_EFFECT_RESERVED": 1,
+    "RETAINED_POLICY_REFERENCE_VERIFIED": 8
+  },
+  "consumer_recovery": [
+    {
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+      "source": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+      "scope": "revision_and_path",
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst"
+    },
+    {
+      "consumer": "research/worker02/inc-0008/prepare_update.py",
+      "source": "research/worker02/inc-0008/installer_update_cases.cs.txt",
+      "scope": "revision_and_path",
+      "path": "research/worker02/inc-0008/prepare_update.py"
+    },
+    {
+      "consumer": "research/worker02/inc-0014/run_corrections.py",
+      "source": "research/worker02/inc-0008/installer_update_cases.cs.txt",
+      "scope": "revision_and_path",
+      "path": "research/worker02/inc-0014/run_corrections.py"
+    },
+    {
+      "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/qualification.rst",
+      "source": "research/worker02/inc-0008/method-coverage-addendum.json",
+      "scope": "revision_and_path",
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/qualification.rst"
+    },
+    {
+      "consumer": "research/worker02/inc-0008/run_update.py",
+      "source": "research/worker02/inc-0008/package_contract.py",
+      "scope": "revision_and_path",
+      "path": "research/worker02/inc-0008/run_update.py"
+    },
+    {
+      "consumer": "research/worker02/inc-0008/test_new_contracts.py",
+      "source": "research/worker02/inc-0008/package_contract.py",
+      "scope": "revision_and_path",
+      "path": "research/worker02/inc-0008/test_new_contracts.py"
+    },
+    {
+      "consumer": "research/worker02/inc-0014/run_corrections.py",
+      "source": "research/worker02/inc-0008/package_contract.py",
+      "scope": "revision_and_path",
+      "path": "research/worker02/inc-0014/run_corrections.py"
+    },
+    {
+      "consumer": "research/worker02/inc-0008/test_new_contracts.py",
+      "source": "research/worker02/inc-0008/prepare_update.py",
+      "scope": "revision_and_path",
+      "path": "research/worker02/inc-0008/test_new_contracts.py"
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "source": "research/worker02/inc-0014/InstallerDirected.cs",
+      "scope": "revision_and_path",
+      "path": ".agents/tools/workspace.py"
+    },
+    {
+      "consumer": "research/worker02/inc-0014/InstallerDirected-compile.log",
+      "source": "research/worker02/inc-0014/InstallerDirected.cs",
+      "scope": "revision_and_path",
+      "path": "research/worker02/inc-0014/InstallerDirected-compile.log"
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "source": "research/worker02/inc-0014/MutexProbe.cs",
+      "scope": "revision_and_path",
+      "path": ".agents/tools/workspace.py"
+    },
+    {
+      "consumer": "doc/architecture/desktop-delta.rst",
+      "source": "research/worker02/inc-0014/fixture-measurements.json",
+      "scope": "revision_and_path",
+      "path": "doc/architecture/desktop-delta.rst"
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "source": "research/worker02/inc-0014/green/BridgeDirected.cs",
+      "scope": "revision_and_path",
+      "path": ".agents/tools/workspace.py"
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+      "scope": "revision_and_path",
+      "path": ".agents/tools/workspace.py"
+    },
+    {
+      "consumer": "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+      "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+      "scope": "revision_and_path",
+      "path": "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log"
+    },
+    {
+      "consumer": "research/worker02/inc-0014/replay_msbuild.py",
+      "source": "research/worker02/inc-0014/msbuild-results.json",
+      "scope": "revision_and_path",
+      "path": "research/worker02/inc-0014/replay_msbuild.py"
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "source": "research/worker02/inc-0014/red/BridgeDirected.cs",
+      "scope": "revision_and_path",
+      "path": ".agents/tools/workspace.py"
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+      "scope": "revision_and_path",
+      "path": ".agents/tools/workspace.py"
+    },
+    {
+      "consumer": "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+      "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+      "scope": "revision_and_path",
+      "path": "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log"
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "source": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+      "scope": "revision_and_path",
+      "path": ".agents/tools/workspace.py"
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+      "scope": "revision_and_path",
+      "path": ".agents/tools/workspace.py"
+    },
+    {
+      "consumer": "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+      "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+      "scope": "revision_and_path",
+      "path": "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log"
+    }
+  ],
+  "aggregate_unchanged": true,
+  "reversible_rows": 51,
+  "negative_controls": [
+    "collision",
+    "missing",
+    "drift"
+  ],
+  "overlay_independent_sha256": "d12da05b3a927b890c6199ae9ddbda34ef2d8a8602aabc22bae8796617be5c0c",
+  "destination_tree_missing": [
+    "/artifacts/129",
+    "/artifacts/130",
+    "/artifacts/131",
+    "/artifacts/132",
+    "/artifacts/133",
+    "/artifacts/134",
+    "/artifacts/135",
+    "/artifacts/136",
+    "/artifacts/137",
+    "/artifacts/138",
+    "/artifacts/139",
+    "/artifacts/140",
+    "/artifacts/141",
+    "/artifacts/142",
+    "/artifacts/143",
+    "/artifacts/144",
+    "/artifacts/145",
+    "/artifacts/146",
+    "/artifacts/147",
+    "/artifacts/148",
+    "/artifacts/149",
+    "/artifacts/150",
+    "/artifacts/151",
+    "/artifacts/152",
+    "/artifacts/153",
+    "/artifacts/154",
+    "/artifacts/155",
+    "/artifacts/156",
+    "/artifacts/157",
+    "/artifacts/158",
+    "/artifacts/159",
+    "/artifacts/160",
+    "/artifacts/161",
+    "/artifacts/162",
+    "/artifacts/163",
+    "/artifacts/164",
+    "/artifacts/165",
+    "/artifacts/166",
+    "/artifacts/167",
+    "/artifacts/168",
+    "/artifacts/169",
+    "/artifacts/170",
+    "/artifacts/171",
+    "/artifacts/172",
+    "/artifacts/173",
+    "/artifacts/174",
+    "/artifacts/175",
+    "/artifacts/176",
+    "/artifacts/177",
+    "/artifacts/178",
+    "/artifacts/179"
+  ],
+  "historical_consumers_executed": 0,
+  "acceptance_granted": false
+}

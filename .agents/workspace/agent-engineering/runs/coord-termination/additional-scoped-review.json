@@ -1,0 +1,161 @@
+{
+  "review_revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+  "tasks": {
+    "XPR-TSK-ASIS-D04-08": {
+      "criteria": [
+        "Clasifica siete referencias pendientes y 15 activas. Prepara disposición de 51 registros del manifiesto; conserva las nueve retenciones C# de esta unidad y D04 fail-closed. No autoriza OTA ni presupuestos.",
+        "Para cada relación exacta del residual_scope, emitir disposición fundada: referencia congelada, referencia documental activa, dependencia ejecutable resuelta por identidad, o impedimento que requiere autorización/ejecución reservada. Registrar revisión, bytes, localizador y justificación. Materializar cambios de localizadores que sean posibles en laboratorio separado y verificar preimagen, postimagen y reversión.",
+        "Para cada propuesta de manifiesto de la unidad, preservar el registro histórico exacto y proponer localizador activo separado; distinguir destino retenido y variante de código. Verificar que no se pierda recuperación por revisión ni se duplique identidad. No modificar manifiestos agregados: entregar propuesta reversible. Los 33 expedientes de retirada ya se adjudican en Coordinación, no repetirlos.",
+        "No volver a ejecutar los 71 casos de imports ni los 136 GREEN/82 RED salvo modificación concreta que cambie su contrato. No afirmar cierre dinámico ni autenticidad de código. Para impedimentos reservados, producir expediente mínimo de decisión con operación, identidad, riesgo y autorización requerida; no ejecutar ni reiterar modelos como sustituto. Aplicar el estándar permanente y conservar evidencia original."
+      ],
+      "scope": "documentary_deliverable",
+      "historical_state": "awaiting_review",
+      "original_state": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/execution-state.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "3d0fdaa5a2f34749f190b047e5ad97c7e617728927a67cf0531f6516bc2f835b",
+        "bytes": 1230
+      },
+      "files": [
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/admission_readiness.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "3bd40db7b50f06dd890ec496e75555e7460a46bcc7a2d6705ffb6c75a9d19dab",
+          "bytes": 711
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/documentation-impact.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "f29565abf46f00a00eef936f46675adea19017a6d7dd1f4f7b04929f35c8d614",
+          "bytes": 4438
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/evidence.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "d0bc745771a6477dc0be6249e3db85b34eafb5458dec61e531e5f0803190a2cf",
+          "bytes": 525
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/manifest.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "85dc80b3e4efc7c1dba3e03e29417f4c55da0e0632782fa81e9c42b228464753",
+          "bytes": 2014
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/manifest_locator_proposal.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "8e1cb18e038f050823b7513f089c95b0fd6ee8ec0a2bd89f5a51122e464a264a",
+          "bytes": 137383
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/residual_consumer_dispositions.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "2c26e45c7bc3367f85e39d517e7da6562a51676f08383aae2533705ce2090ec3",
+          "bytes": 109664
+        }
+      ],
+      "proof": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/residual_consumer_dispositions.json",
+      "authority": {
+        "path": "doc/project-management/planning/backlog/execution-register.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+        "bytes": 537537
+      },
+      "boundary": "El árbol de destino sigue sin admitir; no se autorizan retiro, ejecución de consumidores, OTA, nativo ni cambios de presupuesto.",
+      "independent_report": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-termination/d04-overlay-review.json",
+        "sha256": "37dcd6b7005a6955d6b26b46b547f5fb629960c0a144acd04f63724adb0dc684"
+      },
+      "attachments": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-termination/d04-overlay-review.json",
+          "sha256": "37dcd6b7005a6955d6b26b46b547f5fb629960c0a144acd04f63724adb0dc684"
+        },
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-termination/d04-document-overlay.patch",
+          "sha256": "131fcf2e60d27f399bdb7c294e4ad4a4c9070bde80a47113f602235f7ad8edbd"
+        },
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-termination/verify_d04_overlay.py",
+          "sha256": "8963d33ced33102799256d07b17110e70b232592326c9eb6a8701ef8193ede4a"
+        }
+      ]
+    },
+    "XPR-TSK-ASIS-Q02-04": {
+      "criteria": [
+        "Conservar las cinco identidades distintas y diez registros, perfiles optimized/diagnostic, revisión 9b99313eb59e4a379f64b201be2e922e60f0bf67 y 158 localizadores ya verificados. Usar los objetos de referencia recién recuperables y límites de búsqueda previos; explorar sólo poblaciones nuevas (objetos alcanzables desde commits de Coordinación posteriores a coord-0031 no examinados y archivos anidados accesibles no examinados). Primero filtrar por tamaño exacto y verificar SHA-256 de candidato. No repetir los 2035/3706 objetos ya examinados sin nueva razón; deduplicar por Git blob/hash. Para archivos ZIP/TAR accesibles, inventario sin extracción ejecutable, máximo dos niveles de anidamiento, 10000 miembros o 256 MiB de bytes descomprimidos acumulados y detener sólo la operación que exceda presupuesto; registrar omisiones, formatos no soportados y alcance exacto. Sin extracción de ejecutables a directorios compartidos, ejecución, regeneración de originales, web ni builds. Emitir una disposición por identidad (match exacto verificado, no localizado en alcance, o impedimento específico). No declarar inexistencia universal ni promover cualificación.",
+        "Registrar identidades, oráculo, esperado y observado, control negativo, RED y límite, versiones y comandos; entregar awaiting_review con impedimento puntual cuando proceda, nunca autoaceptar."
+      ],
+      "scope": "documentary_deliverable",
+      "historical_state": "awaiting_review",
+      "original_state": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/execution-state.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "a819f834fa5d07100dff08706c634f657c8955773058a9f9143cd96605ee0a0a",
+        "bytes": 2416
+      },
+      "files": [
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/artifact-search-new.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "deb1be305b28a519007cd33c82f352d34f29ef26ffe70667059d532eded1e154",
+          "bytes": 17554
+        },
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/documentation-impact.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "8d13fa329e44446cdc8096d4a86e7c1f8100cede37aa1c11d9e825e6673729c3",
+          "bytes": 5738
+        },
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/evidence.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "2b8718b30fed71e9b29db467bf30e737d927ff54094096da5975b1e35ce767be",
+          "bytes": 4905
+        },
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/findings.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "db30a0dca96b3c3ced49322266ce14b5f27b87369d14989733a576c8914d2d1d",
+          "bytes": 1221
+        },
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/manifest.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "de921f9dc2421080dd2a40663ed94d3fae3f022464a7bcf84851fe2bd10e7bd4",
+          "bytes": 2145
+        },
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/qualification.rst",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "97d3ed0af035e805511d4e3c72fdcbe21820ae66c5df57e1b681bdb0114fdd2f",
+          "bytes": 880
+        },
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/verification.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "022f7bfa888e83ff98000ce808740448ac0c1c8bbea355db87b0a486eaa8bfbe",
+          "bytes": 367
+        }
+      ],
+      "proof": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/findings.json",
+      "authority": {
+        "path": "doc/project-management/planning/backlog/execution-register.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+        "bytes": 537537
+      },
+      "boundary": "Búsqueda acotada: cinco artefactos no localizados en ese alcance. No se reabren archivos, no se reconstruyen binarios ni se afirma inexistencia universal.",
+      "independent_report": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-termination/q02-bounded-search-verification.json",
+        "sha256": "f8fe2efac9ccdc1782be870aae41c98d0f4c8efc6a6c4410bda63c96fa9f699d"
+      },
+      "attachments": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-termination/q02-bounded-search-verification.json",
+          "sha256": "f8fe2efac9ccdc1782be870aae41c98d0f4c8efc6a6c4410bda63c96fa9f699d"
+        }
+      ]
+    }
+  }
+}
