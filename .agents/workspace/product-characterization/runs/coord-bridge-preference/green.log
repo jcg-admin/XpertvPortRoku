@@ -1,0 +1,13 @@
+PASS {"actual":"","expected":"","label":"missing_registry runtime host"}
+PASS {"actual":"192.168.0.37:8787","expected":"192.168.0.37:8787","label":"missing_registry settings field"}
+PASS {"actual":"","expected":"","label":"first_install runtime host"}
+PASS {"actual":"192.168.0.37:8787","expected":"192.168.0.37:8787","label":"first_install settings field"}
+PASS {"actual":"","expected":"","label":"blank_preference runtime host"}
+PASS {"actual":"192.168.0.37:8787","expected":"192.168.0.37:8787","label":"blank_preference settings field"}
+PASS {"actual":"","expected":"","label":"off_preference runtime host"}
+PASS {"actual":"192.168.0.37:8787","expected":"192.168.0.37:8787","label":"off_preference settings field"}
+PASS {"actual":"bridge.invalid:8787","expected":"bridge.invalid:8787","label":"explicit_host runtime host"}
+PASS {"actual":"bridge.invalid:8787","expected":"bridge.invalid:8787","label":"explicit_host settings field"}
+PASS {"actual":"192.168.0.37:8787","expected":"192.168.0.37:8787","label":"explicit_example runtime host"}
+PASS {"actual":"192.168.0.37:8787","expected":"192.168.0.37:8787","label":"explicit_example settings field"}
+FAILURES= 0

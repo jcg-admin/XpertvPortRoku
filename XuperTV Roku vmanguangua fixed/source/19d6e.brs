@@ -217,7 +217,7 @@ function PcBridge_LoadHost() as String
         if LCase(v) = "off" then return ""
         if v <> "" then return v
     end if
-    return PcBridge_DefaultHost()
+    return ""
 end function
 sub PcBridge_SaveHost(host as String)
     reg = CreateObject("roRegistrySection", "xuper_prefs")

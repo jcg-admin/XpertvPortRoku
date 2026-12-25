@@ -1,0 +1,22 @@
+PASS {"actual":"","expected":"","label":"fresh_unknown_host_hevc selected"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"fresh_unknown_host_hevc terminal"}
+PASS {"actual":"nocodec","expected":"nocodec","label":"fresh_unknown_host_hevc class"}
+PASS {"actual":0,"expected":0,"label":"fresh_unknown_host_hevc direct"}
+PASS {"actual":0,"expected":0,"label":"fresh_unknown_host_hevc bridge"}
+[XuperVOD] variant code= H.265/HEVC  codec= H.265/HEVC  fmt= mp4  audio= spa  q= 1080  score= 300
+[XuperVOD] variant code= H.265/HEVC  codec= H.265/HEVC  fmt= ts  audio= spa  q= 1080  score= 800
+[XuperBridge] Sin pista H.264 nativa; usando Puente PC
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"persisted_bridge_hevc selected"}
+PASS {"actual":0,"expected":0,"label":"persisted_bridge_hevc direct"}
+PASS {"actual":1,"expected":1,"label":"persisted_bridge_hevc bridge"}
+[XuperVOD] variant code= H.264/AVC  codec= H.264/AVC  fmt= mp4  audio= spa  q= 1080  score= 0
+[XuperVOD] variant code= H.264/AVC  codec= H.264/AVC  fmt= ts  audio= spa  q= 1080  score= 500
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"fresh_prefer_avc selected"}
+PASS {"actual":1,"expected":1,"label":"fresh_prefer_avc direct"}
+PASS {"actual":0,"expected":0,"label":"fresh_prefer_avc bridge"}
+[XuperVOD] variant code= H.265/HEVC  codec= H.265/HEVC  fmt= mp4  audio= spa  q= 1080  score= 200
+[XuperVOD] variant code= H.265/HEVC  codec= H.265/HEVC  fmt= ts  audio= spa  q= 1080  score= 700
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"fresh_native_hevc selected"}
+PASS {"actual":1,"expected":1,"label":"fresh_native_hevc direct"}
+PASS {"actual":0,"expected":0,"label":"fresh_native_hevc bridge"}
+FAILURES= 0

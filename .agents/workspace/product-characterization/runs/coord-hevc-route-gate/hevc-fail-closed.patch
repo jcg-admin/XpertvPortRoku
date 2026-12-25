@@ -1,0 +1,116 @@
+--- a/XuperTV Roku vmanguangua fixed/components/5ac93.brs
++++ b/XuperTV Roku vmanguangua fixed/components/5ac93.brs
+@@ -699,47 +699,67 @@
+         return
+     end if
+     playable = []
++    bridgeHost = PcBridge_LoadHost()
++    skipIncompatibleHevc = false
++    if bridgeHost = "" and m.hardwareInfo <> invalid
++        ' Sin capacidad comprobada no se cambia el comportamiento indeterminado.
++        skipIncompatibleHevc = (m.hardwareInfo.hevc = false)
++    end if
++    rejectedHevc = false
+     for each variant in m.vodVariants
+-        exts = [{ ext: "ts", pen: 150 }]
+-        if SafeStr(variant.videoFormat) = "mp4"
+-            exts = [{ ext: "mp4", pen: 0 }, { ext: "ts", pen: 500 }]
+-        end if
+-        for each spec in exts
+-            urls = []
+-            urlHeaders = []
+-            format = ""
+-            for each proto in ["http://", "https://"]
+-                for each cdn in cdns
+-                    baseTpl = SafeStr(k.vodUrl)
+-                    if proto = "https://" then baseTpl = baseTpl.Replace("http://", "https://")
+-                    if spec.ext = "mp4" then baseTpl = baseTpl.Replace("_media.ts", "_media.mp4")
+-                    url = v4a28(baseTpl, { host: cdn.host, code: variant.mediaCode })
+-                    if format = "" then format = StreamFormatForUrl(url)
+-                    urls.Push(url)
+-                    urlHeaders.Push(StreamHeaders(k, cdn.auth, variant.license))
++        codec = UCase(SafeStr(variant.codec))
++        if skipIncompatibleHevc and (Instr(1, codec, "HEVC") > 0 or Instr(1, codec, "H.265") > 0)
++            rejectedHevc = true
++        else
++            exts = [{ ext: "ts", pen: 150 }]
++            if SafeStr(variant.videoFormat) = "mp4"
++                exts = [{ ext: "mp4", pen: 0 }, { ext: "ts", pen: 500 }]
++            end if
++            for each spec in exts
++                urls = []
++                urlHeaders = []
++                format = ""
++                for each proto in ["http://", "https://"]
++                    for each cdn in cdns
++                        baseTpl = SafeStr(k.vodUrl)
++                        if proto = "https://" then baseTpl = baseTpl.Replace("http://", "https://")
++                        if spec.ext = "mp4" then baseTpl = baseTpl.Replace("_media.ts", "_media.mp4")
++                        url = v4a28(baseTpl, { host: cdn.host, code: variant.mediaCode })
++                        if format = "" then format = StreamFormatForUrl(url)
++                        urls.Push(url)
++                        urlHeaders.Push(StreamHeaders(k, cdn.auth, variant.license))
++                    end for
+                 end for
++                if format <> "" and urls.Count() > 0
++                    score = VodVariantScore(variant, m.hardwareInfo, spec.pen)
++                    entry = {
++                        mediaCode: variant.mediaCode,
++                        codec: variant.codec,
++                        duration: variant.duration,
++                        audioInfo: variant.audioInfo,
++                        quality: variant.quality,
++                        height: variant.height,
++                        rawEncode: variant.rawEncode,
++                        urls: urls,
++                        urlHeaders: urlHeaders,
++                        headers: urlHeaders[0],
++                        format: format,
++                        score: score
++                    }
++                    playable.Push(entry)
++                    print "[XuperVOD] variant code="; variant.mediaCode; " codec="; variant.codec; " fmt="; format; " audio="; variant.audioInfo; " q="; variant.quality; " score="; score
++                end if
+             end for
+-            if format <> "" and urls.Count() > 0
+-                score = VodVariantScore(variant, m.hardwareInfo, spec.pen)
+-                entry = {
+-                    mediaCode: variant.mediaCode,
+-                    codec: variant.codec,
+-                    duration: variant.duration,
+-                    audioInfo: variant.audioInfo,
+-                    quality: variant.quality,
+-                    height: variant.height,
+-                    rawEncode: variant.rawEncode,
+-                    urls: urls,
+-                    urlHeaders: urlHeaders,
+-                    headers: urlHeaders[0],
+-                    format: format,
+-                    score: score
+-                }
+-                playable.Push(entry)
+-                print "[XuperVOD] variant code="; variant.mediaCode; " codec="; variant.codec; " fmt="; format; " audio="; variant.audioInfo; " q="; variant.quality; " score="; score
+-            end if
+-        end for
++        end if
+     end for
++    if playable.Count() = 0 and rejectedHevc
++        m.vodVariants = []
++        m.bestBridgeVariant = invalid
++        m.playingVod = false
++        SetVodPlaybackState("PLAYBACK_FAILED")
++        m.top.state = "nocodec"
++        return
++    end if
+     if playable.Count() = 0
+         print "[XuperVOD] No playable variants found"
+         m.top.state = "error"
+@@ -762,7 +782,7 @@
+     m.bestBridgeVariant = playable[0]
+     hevcOk = (m.hardwareInfo <> invalid and m.hardwareInfo.hevc = true)
+     bestSupported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[0].codec))
+-    if not hevcOk and (playable[0].score >= 20000 or not bestSupported) and PcBridge_LoadHost() <> ""
++    if not hevcOk and (playable[0].score >= 20000 or not bestSupported) and bridgeHost <> ""
+         print "[XuperBridge] Sin pista H.264 nativa; usando Puente PC"
+         TryStartVodViaBridge(playable[0])
+         return

@@ -1,0 +1,11 @@
+--- a/XuperTV Roku vmanguangua fixed/source/19d6e.brs
++++ b/XuperTV Roku vmanguangua fixed/source/19d6e.brs
+@@ -217,7 +217,7 @@
+         if LCase(v) = "off" then return ""
+         if v <> "" then return v
+     end if
+-    return PcBridge_DefaultHost()
++    return ""
+ end function
+ sub PcBridge_SaveHost(host as String)
+     reg = CreateObject("roRegistrySection", "xuper_prefs")
