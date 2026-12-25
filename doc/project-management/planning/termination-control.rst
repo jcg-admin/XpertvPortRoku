@@ -171,3 +171,16 @@ D02-04 se acepta sólo como modelo aislado: RED 5/18, GREEN 18/18 y
 seis familias obligatorias reproducidas. No se ejecutó el protocolo.
 Los dos discriminantes restantes de D05 (ACL real y corte abrupto) se
 conservan con estado preparado sin ejecución, no iniciados ni cerrados.
+
+Continuidad por GitHub y revisión de Roku
+-----------------------------------------
+
+La referencia pública 507abdf es hija directa de c12407a. Conserva los
+incrementos de coordinación y añade una sola corrección G02. Las pruebas
+locales G01 y G02 no ejercen un push real. Dirección conserva el push.
+
+Se aceptan R01-01/02, R03-01/02 y R05-01/02 sólo en alcance documental,
+con manifiestos, evidencias históricas y localizadores de los objetos
+originales. El sucesor de cada par se adjudica después del predecesor.
+Sus tres entregables de entrada no equivalen a la aceptación de C04.
+No se repiten campañas ni se trasladan resultados de dobles a Roku físico.

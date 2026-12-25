@@ -123,9 +123,9 @@ class ProjectManagementTest(unittest.TestCase):
     def test_operational_adjudication_keeps_history_and_shares_linkage_denominator(self):
         op = self.model["summary"]["operational"]
         tasks = self.rows("Task Board")
-        self.assertEqual((op["historical"]["review"], op["states"]["review"]), (94, 52))
+        self.assertEqual((op["historical"]["review"], op["states"]["review"]), (94, 46))
         self.assertEqual(sum(op["states"].values()), 108)
-        self.assertEqual(len(self.rows("State Transitions")), 88)
+        self.assertEqual(len(self.rows("State Transitions")), 100)
         self.assertEqual(len([r for r in tasks if r[5] == "review"]), 94)
         pending = sum(r[11] == "not_adjudicated" for r in self.rows("Test Cases"))
         self.assertEqual(pending, 618)
@@ -134,7 +134,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(op["links"]["current_role_counts"]["individual_requirement_verification"], 5)
         self.assertEqual(op["links"]["current_without_individual_requirement"], 435)
         self.assertEqual(op["dependencies"]["mandatory_edges"], 31)
-        self.assertEqual(op["dependencies"]["dependent_tasks_affected"], 7)
+        self.assertEqual(op["dependencies"]["dependent_tasks_affected"], 4)
         self.assertEqual(op["links"]["bounded_characterizations"], 17)
         self.assertEqual(op["links"]["bridge_overlap_review"],
                          {"matched": 94, "existing_responsibility_preserved": 5,
@@ -146,7 +146,7 @@ class ProjectManagementTest(unittest.TestCase):
                             for r in self.rows("Traceability Matrix")))
         deps = [r for r in self.rows("Dependencies") if r[2] == "required"]
         self.assertEqual(Counter(r[4] for r in deps),
-                         {"required_completion_not_verified": 13, "required_completion_verified": 18})
+                         {"required_completion_not_verified": 7, "required_completion_verified": 24})
 
     def test_scope_links_project_both_ways_without_granting_coverage(self):
         summary = self.model["summary"]["trace_scope"]
@@ -174,6 +174,9 @@ class ProjectManagementTest(unittest.TestCase):
                     "D02-01": "accepted", "R02-01": "accepted",
                     "D01-01": "accepted", "D01-02": "accepted",
                     "D02-02": "accepted", "D03-02": "accepted", "R02-02": "accepted",
+                    "R01-01": "accepted", "R01-02": "accepted",
+                    "R03-01": "accepted", "R03-02": "accepted",
+                    "R05-01": "accepted", "R05-02": "accepted",
                     "R03-04": "accepted"}
         for key, state in expected.items():
             row = tasks[f"XPR-TSK-ASIS-{key}"]
@@ -185,9 +188,21 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(tasks["XPR-TSK-ASIS-Q01-02"][28], "documentary_deliverable")
         self.assertEqual(tasks["XPR-TSK-ASIS-D01-03"][28], "documentary_deliverable")
         self.assertEqual(tasks["XPR-TSK-ASIS-R01-04"][28], "isolated_lab")
-        self.assertEqual((accept["documentary_acceptances"], accept["product_acceptances"]), (27, 0))
+        self.assertEqual((accept["documentary_acceptances"], accept["product_acceptances"]), (33, 0))
         self.assertEqual({r[0]: r[3] for r in self.rows("Action Register")}["XPR-COORD-OBL-DOC"],
                          "accepted")
+
+    def test_roku_dossiers_close_only_documentary_gates(self):
+        board = {row[0]: row for row in self.rows("Task Board")}
+        edges = {(row[0], row[1]): row[4] for row in self.rows("Dependencies")}
+        prefix = "XPR-TSK-ASIS-"
+        for family in ("R01", "R03", "R05"):
+            first, second = (prefix + family + suffix for suffix in ("-01", "-02"))
+            self.assertEqual(board[first][28], "documentary_deliverable")
+            self.assertEqual(board[second][28], "documentary_deliverable")
+            self.assertEqual(edges[second, first], "required_completion_verified")
+            self.assertEqual(edges[prefix + "C04-01", second], "required_completion_verified")
+        self.assertNotEqual(board[prefix + "C04-01"][25], "accepted")
 
     def test_audit_populations_and_pbi_do_not_transfer_acceptance(self):
         summary = self.model["summary"]
@@ -330,7 +345,7 @@ class ProjectManagementTest(unittest.TestCase):
         })
         self.assertEqual([metrics[key] for key in ("Tareas en revisión vigente",
             "Transiciones vigentes", "Pruebas sin disposición de trazabilidad", "Casos vigentes sin disposición")],
-            [52, 88, 618, 0])
+            [46, 100, 618, 0])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()

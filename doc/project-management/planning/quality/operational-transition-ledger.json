@@ -949,6 +949,138 @@
       "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
       "decision_revision": "5bc26105f0c49a578cd422ce815639a71fc846e9",
       "decision_sha256": "387a28b6256666009865e6052bca585a19df5b79e3d359041555f7df4808f7f5"
+    },
+    {
+      "sequence": 89,
+      "increment": "roku_documentary_dossiers_qualification",
+      "task": "XPR-TSK-ASIS-R01-01",
+      "decision": "qualification_verified",
+      "from": "review",
+      "to": "qualification",
+      "decision_source": "doc/project-management/planning/quality/recovered-qualification.json",
+      "decision_revision": "dd41a8c29b571b3c02e5939762353cd8492a9853",
+      "decision_sha256": "da63b243cc80007c3e206c74c733ba41840978a87932577227dbe6574fd811d9"
+    },
+    {
+      "sequence": 90,
+      "increment": "roku_documentary_dossiers_acceptance",
+      "task": "XPR-TSK-ASIS-R01-01",
+      "decision": "acceptance_granted",
+      "from": "qualification",
+      "to": "accepted",
+      "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "decision_revision": "dd41a8c29b571b3c02e5939762353cd8492a9853",
+      "decision_sha256": "8e672438af1be4597958c85d85cfe9c39ace3f9df9a9f567d63483ee6fd9d430"
+    },
+    {
+      "sequence": 91,
+      "increment": "roku_documentary_dossiers_qualification",
+      "task": "XPR-TSK-ASIS-R01-02",
+      "decision": "qualification_verified",
+      "from": "review",
+      "to": "qualification",
+      "decision_source": "doc/project-management/planning/quality/recovered-qualification.json",
+      "decision_revision": "dd41a8c29b571b3c02e5939762353cd8492a9853",
+      "decision_sha256": "da63b243cc80007c3e206c74c733ba41840978a87932577227dbe6574fd811d9"
+    },
+    {
+      "sequence": 92,
+      "increment": "roku_documentary_dossiers_acceptance",
+      "task": "XPR-TSK-ASIS-R01-02",
+      "decision": "acceptance_granted",
+      "from": "qualification",
+      "to": "accepted",
+      "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "decision_revision": "dd41a8c29b571b3c02e5939762353cd8492a9853",
+      "decision_sha256": "8e672438af1be4597958c85d85cfe9c39ace3f9df9a9f567d63483ee6fd9d430"
+    },
+    {
+      "sequence": 93,
+      "increment": "roku_documentary_dossiers_qualification",
+      "task": "XPR-TSK-ASIS-R03-01",
+      "decision": "qualification_verified",
+      "from": "review",
+      "to": "qualification",
+      "decision_source": "doc/project-management/planning/quality/recovered-qualification.json",
+      "decision_revision": "dd41a8c29b571b3c02e5939762353cd8492a9853",
+      "decision_sha256": "da63b243cc80007c3e206c74c733ba41840978a87932577227dbe6574fd811d9"
+    },
+    {
+      "sequence": 94,
+      "increment": "roku_documentary_dossiers_acceptance",
+      "task": "XPR-TSK-ASIS-R03-01",
+      "decision": "acceptance_granted",
+      "from": "qualification",
+      "to": "accepted",
+      "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "decision_revision": "dd41a8c29b571b3c02e5939762353cd8492a9853",
+      "decision_sha256": "8e672438af1be4597958c85d85cfe9c39ace3f9df9a9f567d63483ee6fd9d430"
+    },
+    {
+      "sequence": 95,
+      "increment": "roku_documentary_dossiers_qualification",
+      "task": "XPR-TSK-ASIS-R03-02",
+      "decision": "qualification_verified",
+      "from": "review",
+      "to": "qualification",
+      "decision_source": "doc/project-management/planning/quality/recovered-qualification.json",
+      "decision_revision": "dd41a8c29b571b3c02e5939762353cd8492a9853",
+      "decision_sha256": "da63b243cc80007c3e206c74c733ba41840978a87932577227dbe6574fd811d9"
+    },
+    {
+      "sequence": 96,
+      "increment": "roku_documentary_dossiers_acceptance",
+      "task": "XPR-TSK-ASIS-R03-02",
+      "decision": "acceptance_granted",
+      "from": "qualification",
+      "to": "accepted",
+      "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "decision_revision": "dd41a8c29b571b3c02e5939762353cd8492a9853",
+      "decision_sha256": "8e672438af1be4597958c85d85cfe9c39ace3f9df9a9f567d63483ee6fd9d430"
+    },
+    {
+      "sequence": 97,
+      "increment": "roku_documentary_dossiers_qualification",
+      "task": "XPR-TSK-ASIS-R05-01",
+      "decision": "qualification_verified",
+      "from": "review",
+      "to": "qualification",
+      "decision_source": "doc/project-management/planning/quality/recovered-qualification.json",
+      "decision_revision": "dd41a8c29b571b3c02e5939762353cd8492a9853",
+      "decision_sha256": "da63b243cc80007c3e206c74c733ba41840978a87932577227dbe6574fd811d9"
+    },
+    {
+      "sequence": 98,
+      "increment": "roku_documentary_dossiers_acceptance",
+      "task": "XPR-TSK-ASIS-R05-01",
+      "decision": "acceptance_granted",
+      "from": "qualification",
+      "to": "accepted",
+      "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "decision_revision": "dd41a8c29b571b3c02e5939762353cd8492a9853",
+      "decision_sha256": "8e672438af1be4597958c85d85cfe9c39ace3f9df9a9f567d63483ee6fd9d430"
+    },
+    {
+      "sequence": 99,
+      "increment": "roku_documentary_dossiers_qualification",
+      "task": "XPR-TSK-ASIS-R05-02",
+      "decision": "qualification_verified",
+      "from": "review",
+      "to": "qualification",
+      "decision_source": "doc/project-management/planning/quality/recovered-qualification.json",
+      "decision_revision": "dd41a8c29b571b3c02e5939762353cd8492a9853",
+      "decision_sha256": "da63b243cc80007c3e206c74c733ba41840978a87932577227dbe6574fd811d9"
+    },
+    {
+      "sequence": 100,
+      "increment": "roku_documentary_dossiers_acceptance",
+      "task": "XPR-TSK-ASIS-R05-02",
+      "decision": "acceptance_granted",
+      "from": "qualification",
+      "to": "accepted",
+      "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "decision_revision": "dd41a8c29b571b3c02e5939762353cd8492a9853",
+      "decision_sha256": "8e672438af1be4597958c85d85cfe9c39ace3f9df9a9f567d63483ee6fd9d430"
     }
   ],
   "baseline_model_sha256": "b8243e0806bffc230119916d29f80e97f0c8c20215ac5cb19df7d9a3de6b7e93",
