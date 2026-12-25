@@ -572,10 +572,14 @@ def map_traces(root, sheets, catalog, requirements, edges, cases, use_cases):
         if pbi not in pbi_ids:
             raise ValueError(f"Task points to nonexistent PBI: {ident}")
         links.append([kid, ident, pbi, "documented_contract_context", locator])
+    authorized = {row[0] for row in sheets.get("High Level Requirements", {}).get("rows", [])
+                  if row[2] == "authorized_tobe_architectural_requirement"}
     for task in task_rows.values():
         for ref in str(task[22] or "").split(" | "):
             if not ref:
                 continue
+            if ref in authorized:
+                continue  # Se reconcilia en el suplemento TO-BE, no como candidato AS-IS.
             if ref not in requirements:
                 raise ValueError(f"Task points to nonexistent requirement: {task[0]} -> {ref}")
             links.append([ref, task[0], task[2], "direct_requirement_trace", task[21]])

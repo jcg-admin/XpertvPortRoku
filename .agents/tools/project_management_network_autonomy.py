@@ -92,6 +92,7 @@ def apply(root: Path, sheets, summary):
     pbi = requirement["related_pbi"]
     board = next(row for row in sheets["Task Board"]["rows"] if row[0] == task)
     board[22] = " | ".join(filter(None, [board[22], KEY]))
+    sheets["Task Contract Links"]["rows"].append([KEY, task, pbi[-1], "authorized_tobe_scope", SOURCE])
     board[30] = " | ".join([board[30] or "", *[c["expected"] for c in requirement["criteria"]]]).strip(" |")
     board[20] = " | ".join(filter(None, [board[20], SOURCE, CONTROL]))
     board[19] = ("Ingeniería C06 activa. Aislar arranque sin egreso y verificar recuperación de red, "
