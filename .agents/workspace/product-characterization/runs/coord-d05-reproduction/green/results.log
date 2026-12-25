@@ -1,0 +1,75 @@
+PASS Installer sequence stale before write
+PASS Installer sequence stale after write retains predecessor
+PASS Installer sequence replacement of selection during write
+PASS Installer sequence collision preserves existing file
+PASS Installer sequence consume verified snapshot
+PASS Installer sequence absent or replaced authority
+PASS Installer sequence pending retirement and retry
+PASS Installer sequence manual and embedded provenance
+PASS Installer sequence stale provisional retirement retry
+PASS Installer close retries outstanding retirements
+PASS Installer denied retirement resumes after reopening
+PASS Installer retirement must preserve externally replaced path
+PASS Installer recovers a selection abandoned before close
+PASS Installer unconfirmed journal never authorizes deletion
+PASS Installer second session must not retire the active owner
+PASS Installer damaged journal record preserves unrelated files
+PASS Installer ZIP stored
+PASS Installer ZIP deflated
+PASS Installer ZIP multiple
+PASS Installer ZIP compressed-manifest
+PASS Installer ZIP no-manifest
+PASS Installer ZIP wrong-version
+PASS Installer ZIP ambiguous-version
+PASS Installer ZIP identity-mismatch
+PASS Installer ZIP identity-size
+PASS Installer ZIP crc
+PASS Installer ZIP trailing
+PASS Installer ZIP concatenated
+PASS Installer ZIP local-name
+PASS Installer ZIP truncated-eob
+PASS Installer ZIP duplicate
+PASS Installer ZIP ratio-over
+PASS Installer ZIP raw-stored-final
+PASS Installer ZIP raw-fixed-final
+PASS Installer ZIP raw-dynamic-final
+PASS Installer ZIP raw-mixed-blocks
+PASS Installer ZIP raw-empty-padding
+PASS Installer ZIP raw-stored-padding
+PASS Installer ZIP raw-empty-stored
+PASS Installer ZIP raw-stored-incomplete
+PASS Installer ZIP raw-stored-complement
+PASS Installer ZIP raw-nonfinal
+PASS Installer ZIP raw-reserved-block
+PASS Installer ZIP raw-fixed-truncated
+PASS Installer ZIP raw-dynamic-truncated
+PASS Installer ZIP raw-dynamic-trailing
+PASS Installer ZIP raw-empty-concatenated
+PASS Installer ZIP raw-size-understated
+PASS Installer ZIP raw-size-overstated
+PASS Installer ZIP raw-empty-without-eob
+PASS Installer ZIP raw-distance-without-history
+PASS Installer deflate bounded empty blocks
+PASS Installer admission exact bounds
+PASS Installer admission archive excess
+PASS Installer admission expanded excess
+PASS Installer admission entry excess
+PASS Installer admission member excess
+PASS Installer admission manifest excess
+PASS Bridge response current owner and SID
+PASS Bridge response replaced owner
+PASS Bridge response wrong SID with same epoch
+PASS Bridge response cancellation
+PASS Bridge response expired budget
+PASS Bridge writer rejects stale before header
+PASS Bridge writer omits body after header revocation
+PASS Bridge writer sends current complete body
+PASS Harness missing directory
+PASS Harness missing file
+PASS Harness unreadable input
+PASS Harness wrong size
+PASS Harness wrong digest
+PASS Harness valid identity
+PASS Harness failure precedence
+PASS Harness failure before unavailable fixture
+PASS Harness consumer access denial is failure

@@ -240,63 +240,6 @@ namespace XpertvPortRoku.Tests
             }
         }
 
-        private static void RunProvisionalCases()
-        {
-            Run("Installer stale provisional is discarded", () => CheckProvisional(false));
-            Run("Installer current provisional is retained", () => CheckProvisional(true));
-            Run("Installer locked stale provisional remains rejected", () =>
-            {
-                string root = Path.Combine(Path.GetTempPath(), "xpr-locked-" + Guid.NewGuid().ToString("N"));
-                Directory.CreateDirectory(root);
-                string path = Path.Combine(root, "provisional.zip");
-                var messages = new System.Collections.Generic.List<string>();
-                try
-                {
-                    using (var handle = new FileStream(path, FileMode.CreateNew,
-                        FileAccess.Write, FileShare.None))
-                    {
-                        Equal(false, Invoke(typeof(MainForm), "RevalidateProvisional", path,
-                            (Func<bool>)(() => false), (Action<string>)messages.Add));
-                        Equal(true, File.Exists(path));
-                        Equal(1, messages.Count);
-                        Equal(true, messages[0].Contains(path));
-                    }
-                }
-                finally { Directory.Delete(root, true); }
-            });
-            Run("Installer missing provisional cleanup is idempotent", () =>
-            {
-                string path = Path.Combine(Path.GetTempPath(), "xpr-absent-" + Guid.NewGuid().ToString("N"));
-                var messages = new System.Collections.Generic.List<string>();
-                Invoke(typeof(MainForm), "DiscardProvisional", path, (Action<string>)messages.Add);
-                Equal(0, messages.Count);
-            });
-        }
-
-        private static void CheckProvisional(bool current)
-        {
-            string root = Path.Combine(Path.GetTempPath(), "xpr-provisional-" + Guid.NewGuid().ToString("N"));
-            Directory.CreateDirectory(root);
-            try
-            {
-                string provisional = Path.Combine(root, "provisional.zip");
-                string previous = Path.Combine(root, "previous.zip");
-                File.WriteAllBytes(provisional, new byte[] { 1 });
-                File.WriteAllBytes(previous, new byte[] { 2 });
-                var messages = new System.Collections.Generic.List<string>();
-                int checks = 0;
-                Func<bool> isCurrent = () => { checks++; return current; };
-                Equal(current, Invoke(typeof(MainForm), "RevalidateProvisional",
-                    provisional, isCurrent, (Action<string>)messages.Add));
-                Equal(1, checks);
-                Equal(current, File.Exists(provisional));
-                Equal(true, File.Exists(previous));
-                Equal((byte)2, File.ReadAllBytes(previous)[0]);
-                Equal(0, messages.Count);
-            }
-            finally { Directory.Delete(root, true); }
-        }
-
         private static void RunPackageCase(string root, string name,
             int size, string digest, int version, int authorizedSize,
             string authorizedDigest, bool expected, bool identityOnly)

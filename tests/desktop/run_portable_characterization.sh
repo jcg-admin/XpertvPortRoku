@@ -15,7 +15,7 @@ source='XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs'
 # El archivo productivo es unitario por compatibilidad con consumidores csc.
 # Extraer literalmente sus declaraciones independientes, sin reescribir cuerpos.
 {
-    printf '%s\n' 'using System;' 'using System.IO;' 'using System.IO.Compression;' 'using System.Collections.Generic;' 'using System.Security.Cryptography;' 'using System.Text;' 'using System.Text.RegularExpressions;' 'namespace XuperTvInstaller {'
+    printf '%s\n' 'using System;' 'using System.IO;' 'using System.IO.Compression;' 'using System.Collections.Generic;' 'using System.Security.Cryptography;' 'using System.Runtime.InteropServices;' 'using Microsoft.Win32.SafeHandles;' 'using System.Text;' 'using System.Text.RegularExpressions;' 'namespace XuperTvInstaller {'
     awk '/^    internal sealed class PackageSelection</{copy=1} /^    public class MainForm : Form/{copy=0} copy' "$source"
     printf '%s\n' 'internal static class MainForm {'
     awk '/^        private sealed class UpdateAuthority/{copy=1} /^        private volatile UpdateAuthority/{copy=0} copy' "$source"

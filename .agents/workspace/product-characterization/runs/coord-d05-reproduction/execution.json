@@ -1,0 +1,38 @@
+{
+  "state": "LOCAL_PORTABLE_VERIFIED_NATIVE_PENDING",
+  "parent": "4f1c17ef00694fa6bb297e13ad8e5422729d5324",
+  "lost_originals": [
+    "fefc76ac7eea3584e320867f5fbe256ffc7b2dd7",
+    "13aae673e58e478e7b4d98e19ac7b72e5c5384dc"
+  ],
+  "recovery_sweep": {
+    "accessible_git_stores_checked": 4,
+    "library_checkpoint_list_checked": true,
+    "github_status": 422
+  },
+  "red": {
+    "pass": 70,
+    "fail": 1
+  },
+  "green": {
+    "pass": 75,
+    "fail": 0
+  },
+  "net48": {
+    "independent_builds_identical": true,
+    "native": "NOT_RUN"
+  },
+  "d02_r02_unavailable_changes_recovered": false,
+  "files": {
+    "green/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "green/exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "green/identities.sha256": "c1b657ca9b314c624d58bef2ad59b4fc6a7c3d2f16569b845aedef3f05189d86",
+    "green/results.log": "cdcb4edb9292f6364ec98c77dcb2489f369215405e6d8593543f49acfba8025a",
+    "net48/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "net48/identity.sha256": "237fc57c62bb5bdad808aa25853bbc4837c6abc4a20450a532cfc68faac875a4",
+    "red/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "red/exit-code.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "red/identities.sha256": "cf8a4087bcb03e97739c5d395f5bdf94e14e3e5f0fcbf7d9c9fa54d35b64e73c",
+    "red/results.log": "1527a2b343353eb5f53f5f76354af9c5ade630bcf4dda2855a02850341f0c4b8"
+  }
+}

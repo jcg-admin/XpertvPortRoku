@@ -38,77 +38,128 @@ namespace XpertvPortRoku.Tests
 
         private static void Ignore(string message) { }
 
+        // Doble de identidad y disposición, con archivos y diario reales.
+        private sealed class FixtureIdentity : IRetirementIdentity
+        {
+            private readonly Dictionary<string, string> records = new Dictionary<string, string>();
+            internal Action<string> BeforeRetire = _ => { };
+            internal bool RejectCommit;
+
+            internal void Replace(string path) { records[path] = Guid.NewGuid().ToString("N"); }
+
+            public string Capture(string path, FileStream stream)
+            {
+                Replace(path);
+                return records[path];
+            }
+
+            public RetirementOutcome Retire(string path, string expected)
+            {
+                if (!File.Exists(path)) return RetirementOutcome.Absent;
+                BeforeRetire(path);
+                string observed;
+                if (!records.TryGetValue(path, out observed) || observed != expected)
+                    return RetirementOutcome.Replaced;
+                File.Delete(path);
+                return RetirementOutcome.Deleted;
+            }
+
+            public void Commit(string source, string destination)
+            {
+                if (RejectCommit) throw new IOException("Controlled commit failure");
+                File.Move(source, destination);
+            }
+        }
+
+        private static PackageSelection<object> Select(string root, IRetirementIdentity identity = null)
+        {
+            return new PackageSelection<object>(new RetirementJournal(
+                Path.Combine(root, "journal"), root, identity ?? new FixtureIdentity()));
+        }
+
         internal static void RunAll(CaseRunner runner)
         {
             runner.Run("Installer sequence stale before write", () => WithRoot(root =>
             {
-                var selection = new PackageSelection<object>();
-                string path = Path.Combine(root, "stale.zip");
-                Require(!selection.Publish(path, Bytes, new object(), () => false, Ignore));
-                Require(!File.Exists(path) && selection.Path == null);
+                using (var selection = Select(root))
+                {
+                    string path = Path.Combine(root, "stale.zip");
+                    Require(!selection.Publish(path, Bytes, new object(), () => false, Ignore));
+                    Require(!File.Exists(path) && selection.Path == null);
+                }
             }));
             runner.Run("Installer sequence stale after write retains predecessor", () => WithRoot(root =>
             {
-                var selection = new PackageSelection<object>();
-                var authority = new object();
-                string previous = Path.Combine(root, "previous.zip");
-                string path = Path.Combine(root, "stale.zip");
-                Require(selection.Publish(previous, Bytes, authority, () => true, Ignore));
-                int checks = 0;
-                Require(!selection.Publish(path, Bytes, authority, () => ++checks == 1, Ignore));
-                Require(checks == 2 && selection.Path == previous && File.Exists(previous) && !File.Exists(path));
+                using (var selection = Select(root))
+                {
+                    var authority = new object();
+                    string previous = Path.Combine(root, "previous.zip");
+                    string path = Path.Combine(root, "stale.zip");
+                    Require(selection.Publish(previous, Bytes, authority, () => true, Ignore));
+                    int checks = 0;
+                    Require(!selection.Publish(path, Bytes, authority, () => ++checks == 1, Ignore));
+                    Require(checks == 2 && selection.Path == previous && File.Exists(previous) && !File.Exists(path));
+                }
             }));
             runner.Run("Installer sequence replacement of selection during write", () => WithRoot(root =>
             {
-                var selection = new PackageSelection<object>();
-                string path = Path.Combine(root, "stale.zip");
-                string manual = Path.Combine(root, "manual.zip");
-                File.WriteAllBytes(manual, Bytes);
-                int checks = 0;
-                Require(!selection.Publish(path, Bytes, new object(), () =>
+                using (var selection = Select(root))
                 {
-                    if (++checks == 1) return true;
-                    Require(selection.SelectManual(manual, Ignore));
-                    return false;
-                }, Ignore));
-                Require(selection.Path == manual && selection.Authority == null && File.Exists(manual) && !File.Exists(path));
+                    string path = Path.Combine(root, "stale.zip");
+                    string manual = Path.Combine(root, "manual.zip");
+                    File.WriteAllBytes(manual, Bytes);
+                    int checks = 0;
+                    Require(!selection.Publish(path, Bytes, new object(), () =>
+                {
+                        if (++checks == 1) return true;
+                        Require(selection.SelectManual(manual, Ignore));
+                        return false;
+                    }, Ignore));
+                    Require(selection.Path == manual && selection.Authority == null && File.Exists(manual) && !File.Exists(path));
+                }
             }));
             runner.Run("Installer sequence collision preserves existing file", () => WithRoot(root =>
             {
-                var selection = new PackageSelection<object>();
-                string path = Path.Combine(root, "existing.zip");
-                File.WriteAllBytes(path, new byte[] { 9 });
-                Require(!selection.Publish(path, Bytes, new object(), () => true, Ignore));
-                Require(File.ReadAllBytes(path)[0] == 9 && selection.Path == null);
+                using (var selection = Select(root))
+                {
+                    string path = Path.Combine(root, "existing.zip");
+                    File.WriteAllBytes(path, new byte[] { 9 });
+                    Require(!selection.Publish(path, Bytes, new object(), () => true, Ignore));
+                    Require(File.ReadAllBytes(path)[0] == 9 && selection.Path == null);
+                }
             }));
             runner.Run("Installer sequence consume verified snapshot", () => WithRoot(root =>
             {
-                var selection = new PackageSelection<object>();
-                var authority = new object();
-                string path = Path.Combine(root, "owned.zip");
-                Require(selection.Publish(path, Bytes, authority, () => true, Ignore));
-                byte[] observed = selection.ReadSelected(() => authority, _ => true, ReadAuthorized);
-                Require(observed.Length == 3 && observed[0] == 1 && observed[2] == 3);
-                File.WriteAllBytes(path, new byte[] { 1, 2, 9 });
-                Reject<InvalidDataException>(() => selection.ReadSelected(() => authority, _ => true, ReadAuthorized));
-                File.Delete(path);
-                Reject<FileNotFoundException>(() => selection.ReadSelected(() => authority, _ => true, ReadAuthorized));
-                Require(selection.Path == path && selection.Authority == authority);
+                using (var selection = Select(root))
+                {
+                    var authority = new object();
+                    string path = Path.Combine(root, "owned.zip");
+                    Require(selection.Publish(path, Bytes, authority, () => true, Ignore));
+                    byte[] observed = selection.ReadSelected(() => authority, _ => true, ReadAuthorized);
+                    Require(observed.Length == 3 && observed[0] == 1 && observed[2] == 3);
+                    File.WriteAllBytes(path, new byte[] { 1, 2, 9 });
+                    Reject<InvalidDataException>(() => selection.ReadSelected(() => authority, _ => true, ReadAuthorized));
+                    File.Delete(path);
+                    Reject<FileNotFoundException>(() => selection.ReadSelected(() => authority, _ => true, ReadAuthorized));
+                    Require(selection.Path == path && selection.Authority == authority);
+                }
             }));
             runner.Run("Installer sequence absent or replaced authority", () => WithRoot(root =>
             {
-                var selection = new PackageSelection<object>();
-                var authority = new object();
-                Require(selection.Publish(Path.Combine(root, "owned.zip"), Bytes, authority, () => true, Ignore));
-                bool read = false;
-                Func<string, object, byte[]> consumer = (path, token) => { read = true; return Bytes; };
-                Reject<InvalidDataException>(() => selection.ReadSelected(() => null, _ => true, consumer));
-                Reject<InvalidDataException>(() => selection.ReadSelected(() => new object(), _ => true, consumer));
-                Reject<InvalidDataException>(() => selection.ReadSelected(() => authority, _ => false, consumer));
-                Require(!read);
-                object current = authority;
-                Reject<InvalidDataException>(() => selection.ReadSelected(() => current, _ => true,
-                    (path, token) => { byte[] data = ReadAuthorized(path, token); current = null; return data; }));
+                using (var selection = Select(root))
+                {
+                    var authority = new object();
+                    Require(selection.Publish(Path.Combine(root, "owned.zip"), Bytes, authority, () => true, Ignore));
+                    bool read = false;
+                    Func<string, object, byte[]> consumer = (path, token) => { read = true; return Bytes; };
+                    Reject<InvalidDataException>(() => selection.ReadSelected(() => null, _ => true, consumer));
+                    Reject<InvalidDataException>(() => selection.ReadSelected(() => new object(), _ => true, consumer));
+                    Reject<InvalidDataException>(() => selection.ReadSelected(() => authority, _ => false, consumer));
+                    Require(!read);
+                    object current = authority;
+                    Reject<InvalidDataException>(() => selection.ReadSelected(() => current, _ => true,
+                        (path, token) => { byte[] data = ReadAuthorized(path, token); current = null; return data; }));
+                }
             }));
             runner.Run("Installer sequence pending retirement and retry", () => WithRoot(root =>
             {
@@ -116,100 +167,190 @@ namespace XpertvPortRoku.Tests
                 string successor = Path.Combine(root, "successor.zip");
                 bool retained = true;
                 var messages = new List<string>();
-                var selection = new PackageSelection<object>(path =>
+                var identity = new FixtureIdentity();
+                identity.BeforeRetire = path => { if (path == previous && retained) throw new IOException("Controlled retained file"); };
+                using (var selection = Select(root, identity))
                 {
-                    if (path == previous && retained) throw new IOException("Controlled retained file");
-                    File.Delete(path);
-                });
-                Require(selection.Publish(previous, Bytes, new object(), () => true, messages.Add));
-                Require(selection.Publish(successor, Bytes, new object(), () => true, messages.Add));
-                Require(selection.Path == successor && File.Exists(successor) && File.Exists(previous));
-                Require(selection.PendingRetirements.Length == 1 && selection.PendingRetirements[0] == previous && messages.Count == 1);
-                Require(!selection.SelectManual(previous, messages.Add) && !selection.SelectManual(successor, messages.Add));
-                retained = false;
-                selection.RetryRetirements(messages.Add);
-                Require(!File.Exists(previous) && File.Exists(successor) && selection.PendingRetirements.Length == 0);
+                    Require(selection.Publish(previous, Bytes, new object(), () => true, messages.Add));
+                    Require(selection.Publish(successor, Bytes, new object(), () => true, messages.Add));
+                    Require(selection.Path == successor && File.Exists(successor) && File.Exists(previous));
+                    Require(selection.PendingRetirements.Length == 1 && selection.PendingRetirements[0] == previous && messages.Count == 1);
+                    Require(!selection.SelectManual(previous, messages.Add) && !selection.SelectManual(successor, messages.Add));
+                    retained = false;
+                    selection.RetryRetirements(messages.Add);
+                    Require(!File.Exists(previous) && File.Exists(successor) && selection.PendingRetirements.Length == 0);
+                }
             }));
             runner.Run("Installer sequence manual and embedded provenance", () => WithRoot(root =>
             {
-                var selection = new PackageSelection<object>();
-                string owned = Path.Combine(root, "owned.zip");
-                string manual = Path.Combine(root, "manual.zip");
-                File.WriteAllBytes(manual, Bytes);
-                Require(selection.Publish(owned, Bytes, new object(), () => true, Ignore));
-                Require(!selection.SelectManual(owned, Ignore));
-                Require(selection.SelectManual(manual, Ignore));
-                Require(!File.Exists(owned) && File.Exists(manual) && selection.Authority == null);
-                Require(selection.ReadSelected(() => null, _ => false, ReadAuthorized)[2] == 3);
-                selection.SelectEmbedded(Ignore);
-                Require(selection.ReadSelected(() => null, _ => false, ReadAuthorized) == null && File.Exists(manual));
+                using (var selection = Select(root))
+                {
+                    string owned = Path.Combine(root, "owned.zip");
+                    string manual = Path.Combine(root, "manual.zip");
+                    File.WriteAllBytes(manual, Bytes);
+                    Require(selection.Publish(owned, Bytes, new object(), () => true, Ignore));
+                    Require(!selection.SelectManual(owned, Ignore));
+                    Require(selection.SelectManual(manual, Ignore));
+                    Require(!File.Exists(owned) && File.Exists(manual) && selection.Authority == null);
+                    Require(selection.ReadSelected(() => null, _ => false, ReadAuthorized)[2] == 3);
+                    selection.SelectEmbedded(Ignore);
+                    Require(selection.ReadSelected(() => null, _ => false, ReadAuthorized) == null && File.Exists(manual));
+                }
             }));
             runner.Run("Installer sequence stale provisional retirement retry", () => WithRoot(root =>
             {
                 string path = Path.Combine(root, "stale.zip");
                 bool retained = true;
                 var messages = new List<string>();
-                var selection = new PackageSelection<object>(candidate =>
+                var identity = new FixtureIdentity();
+                identity.BeforeRetire = candidate => { if (retained) throw new UnauthorizedAccessException("Controlled denial"); };
+                using (var selection = Select(root, identity))
                 {
-                    if (retained) throw new UnauthorizedAccessException("Controlled denial");
-                    File.Delete(candidate);
-                });
-                int checks = 0;
-                Require(!selection.Publish(path, Bytes, new object(), () => ++checks == 1, messages.Add));
-                Require(selection.Path == null && selection.PendingRetirements.Length == 1 && File.Exists(path));
-                retained = false;
-                selection.RetryRetirements(messages.Add);
-                Require(!File.Exists(path) && selection.PendingRetirements.Length == 0);
+                    int checks = 0;
+                    Require(!selection.Publish(path, Bytes, new object(), () => ++checks == 1, messages.Add));
+                    Require(selection.Path == null && selection.PendingRetirements.Length == 1 && File.Exists(path));
+                    retained = false;
+                    selection.RetryRetirements(messages.Add);
+                    Require(!File.Exists(path) && selection.PendingRetirements.Length == 0);
+                }
             }));
             runner.Run("Installer close retries outstanding retirements", () => WithRoot(root =>
             {
                 string old = Path.Combine(root, "old.zip");
                 string selected = Path.Combine(root, "selected.zip");
                 bool blocked = true;
-                var selection = new PackageSelection<object>(path =>
+                var identity = new FixtureIdentity();
+                identity.BeforeRetire = path => { if (blocked) throw new IOException("Controlled denial"); };
+                using (var selection = Select(root, identity))
                 {
-                    if (blocked) throw new IOException("Controlled denial");
-                    File.Delete(path);
-                });
-                Require(selection.Publish(old, Bytes, new object(), () => true, Ignore));
-                Require(selection.Publish(selected, Bytes, new object(), () => true, Ignore));
-                // RetireDownload usa SelectEmbedded al cerrar Form.
-                blocked = false;
-                selection.SelectEmbedded(Ignore);
-                Require(selection.Path == null && selection.Authority == null);
-                Require(selection.PendingRetirements.Length == 0 &&
-                    !File.Exists(old) && !File.Exists(selected));
+                    Require(selection.Publish(old, Bytes, new object(), () => true, Ignore));
+                    Require(selection.Publish(selected, Bytes, new object(), () => true, Ignore));
+                    // RetireDownload usa SelectEmbedded al cerrar Form.
+                    blocked = false;
+                    selection.SelectEmbedded(Ignore);
+                    Require(selection.Path == null && selection.Authority == null);
+                    Require(selection.PendingRetirements.Length == 0 &&
+                        !File.Exists(old) && !File.Exists(selected));
+                }
             }));
-            runner.Run("Installer close failure has no durable retry", () => WithRoot(root =>
+            runner.Run("Installer denied retirement resumes after reopening", () => WithRoot(root =>
             {
                 string path = Path.Combine(root, "owned.zip");
-                var selection = new PackageSelection<object>(_ =>
-                    { throw new UnauthorizedAccessException("Controlled denial"); });
-                Require(selection.Publish(path, Bytes, new object(), () => true, Ignore));
-                selection.SelectEmbedded(Ignore);
-                Require(selection.PendingRetirements.Length == 1 && File.Exists(path));
-                var reopened = new PackageSelection<object>();
-                Require(reopened.PendingRetirements.Length == 0 && File.Exists(path));
+                var identity = new FixtureIdentity();
+                identity.BeforeRetire = _ => { throw new UnauthorizedAccessException("Controlled denial"); };
+                using (var selection = Select(root, identity))
+                {
+                    Require(selection.Publish(path, Bytes, new object(), () => true, Ignore));
+                    selection.SelectEmbedded(Ignore);
+                    Require(selection.PendingRetirements.Length == 1 && File.Exists(path));
+                }
+                using (var reopened = Select(root, identity))
+                {
+                    reopened.RetryRetirements(Ignore);
+                    Require(File.Exists(path) && reopened.PendingRetirements.Length == 1);
+                    identity.BeforeRetire = _ => { };
+                    reopened.RetryRetirements(Ignore);
+                    Require(!File.Exists(path) && reopened.PendingRetirements.Length == 0);
+                }
             }));
             runner.Run("Installer retirement must preserve externally replaced path", () => WithRoot(root =>
             {
                 string path = Path.Combine(root, "owned.zip");
-                bool blocked = true;
-                var selection = new PackageSelection<object>(candidate =>
+                string renamed = Path.Combine(root, "renamed.zip");
+                var identity = new FixtureIdentity();
+                using (var selection = Select(root, identity))
+                    Require(selection.Publish(path, Bytes, new object(), () => true, Ignore));
+                File.Move(path, renamed);
+                File.WriteAllBytes(path, Bytes);
+                identity.Replace(path);
+                using (var reopened = Select(root, identity))
                 {
-                    if (blocked) throw new IOException("Controlled denial");
-                    File.Delete(candidate);
-                });
-                Require(selection.Publish(path, Bytes, new object(), () => true, Ignore));
-                selection.SelectEmbedded(Ignore);
-                Require(selection.PendingRetirements.Length == 1);
-                File.Delete(path);
-                File.WriteAllBytes(path, new byte[] { 9 });
-                blocked = false;
-                selection.RetryRetirements(Ignore);
-                // Contrato pendiente: la ruta sola no identifica el archivo original.
-                if (!File.Exists(path) || File.ReadAllBytes(path)[0] != 9)
-                    throw new InvalidOperationException("Retirement deleted a replacement file");
+                    reopened.RetryRetirements(Ignore);
+                    Require(File.Exists(path) && File.Exists(renamed));
+                    Require(reopened.PendingRetirements.Length == 0);
+                }
+            }));
+            runner.Run("Installer recovers a selection abandoned before close", () => WithRoot(root =>
+            {
+                string path = Path.Combine(root, "owned.zip");
+                var identity = new FixtureIdentity();
+                using (var selection = Select(root, identity))
+                    Require(selection.Publish(path, Bytes, new object(), () => true, Ignore));
+                using (var reopened = Select(root, identity))
+                {
+                    reopened.RetryRetirements(Ignore);
+                    Require(!File.Exists(path));
+                }
+            }));
+            runner.Run("Installer unconfirmed journal never authorizes deletion", () => WithRoot(root =>
+            {
+                var identity = new FixtureIdentity { RejectCommit = true };
+                string path = Path.Combine(root, "ambiguous.zip");
+                using (var selection = Select(root, identity))
+                    Require(!selection.Publish(path, Bytes, new object(), () => true, Ignore));
+                using (var reopened = Select(root, identity))
+                {
+                    reopened.RetryRetirements(Ignore);
+                    Require(new FileInfo(path).Length == 0 && reopened.PendingRetirements.Length == 0);
+                }
+            }));
+            runner.Run("Installer second session must not retire the active owner", () => WithRoot(root =>
+            {
+                string path = Path.Combine(root, "owned.zip");
+                var identity = new FixtureIdentity();
+                using (var first = Select(root, identity))
+                using (var second = Select(root, identity))
+                {
+                    Require(first.Publish(path, Bytes, new object(), () => true, Ignore));
+                    second.RetryRetirements(Ignore);
+                    Require(File.Exists(path));
+                    Require(!second.Publish(Path.Combine(root, "blocked.zip"), Bytes, new object(), () => true, Ignore));
+                }
+            }));
+            runner.Run("Installer damaged journal record preserves unrelated files", () => WithRoot(root =>
+            {
+                string path = Path.Combine(root, "unrelated.zip");
+                File.WriteAllBytes(path, Bytes);
+                Directory.CreateDirectory(Path.Combine(root, "journal"));
+                string record = Path.Combine(root, "journal", "bad.retire");
+                File.WriteAllBytes(record, new byte[] { 1, 4, 8 });
+                using (var selection = Select(root)) selection.RetryRetirements(Ignore);
+                Require(File.Exists(path) && File.Exists(record));
+            }));
+            if (Environment.OSVersion.Platform == PlatformID.Win32NT)
+                RunNativeRetirement(runner);
+        }
+
+        private static void RunNativeRetirement(CaseRunner runner)
+        {
+            runner.Run("Installer native handle preserves replacement", () => WithRoot(root =>
+            {
+                string path = Path.Combine(root, "owned.zip");
+                string replacement = Path.Combine(root, "new.zip");
+                using (var selection = Select(root, new WindowsRetirementIdentity()))
+                    Require(selection.Publish(path, Bytes, new object(), () => true, Ignore));
+                File.WriteAllBytes(replacement, Bytes);
+                File.Replace(replacement, path, null);
+                using (var reopened = Select(root, new WindowsRetirementIdentity()))
+                {
+                    reopened.RetryRetirements(Ignore);
+                    Require(reopened.PendingRetirements.Length == 0 && File.Exists(path));
+                }
+            }));
+            runner.Run("Installer native handle retries after sharing violation", () => WithRoot(root =>
+            {
+                string path = Path.Combine(root, "owned.zip");
+                using (var selection = Select(root, new WindowsRetirementIdentity()))
+                {
+                    Require(selection.Publish(path, Bytes, new object(), () => true, Ignore));
+                    using (var held = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
+                    {
+                        selection.SelectEmbedded(Ignore);
+                        Require(File.Exists(path) && selection.PendingRetirements.Length == 1);
+                    }
+                    selection.RetryRetirements(Ignore);
+                    Require(!File.Exists(path));
+                }
             }));
         }
 
