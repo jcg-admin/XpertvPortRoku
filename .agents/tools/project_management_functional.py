@@ -233,7 +233,7 @@ def hybrid_readiness(root, sheets, summary, receipt, directed):
                 or not (len(kit["sha256"]) == 64 and kit["bytes"] > 0)):
             raise ValueError(f"Preparation is not a native result: {name}")
         sheets["Evidence Register"]["rows"].append([
-            kit["owner"], kit["archive"], proof["path"], kit["sha256"], kit["bytes"],
+            kit["owner"], kit["archive"], f"Library:{kit['library_file_id']}", kit["sha256"], kit["bytes"],
             "XPR-COORD-01", native["source_revision"], "available", "custody_verified",
             "prepared_native_not_run", CONTROL,
         ])
