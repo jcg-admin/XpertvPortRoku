@@ -93,7 +93,8 @@ def main():
                          + 2 * int("d05_successor_adjudication" in data["summary"])
                          + 2 * int("roku_physical_diagnostic" in data["summary"])
                          + 4 * int("roku_only_candidate" in data["summary"])
-                         + 2 * int("roku_only_hls" in data["summary"]))
+                         + 2 * int("roku_only_hls" in data["summary"])
+                         + 2 * int("roku_native_campaign" in data["summary"]))
     assert not errors and checked_formulas == expected_formulas
     print(json.dumps({
         "head": data["summary"]["requirements_audit"]["source_head"],

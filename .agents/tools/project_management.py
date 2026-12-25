@@ -20,6 +20,7 @@ import project_management_d05_flags
 import project_management_network_autonomy
 import project_management_roku_physical
 import project_management_roku_candidate
+import project_management_roku_native
 import project_management_portal
 import project_management_functional
 import project_management_direction
@@ -719,6 +720,7 @@ def build(root):
     project_management_roku_candidate.apply(root, sheets, summary)
     project_management_roku_candidate.apply_physical_and_successor(root, sheets, summary)
     project_management_roku_candidate.apply_hls_successor(root, sheets, summary)
+    project_management_roku_native.apply(root, sheets, summary)
     project_management_d05_flags.apply_flags_result(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
 

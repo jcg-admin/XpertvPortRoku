@@ -129,11 +129,13 @@ const metrics = [
   ["Resultados dirigidos por fase, no aditivos", count("Directed Results", "A"), "Fases y controles de alcance acotado; no se suman a campañas vigentes"],
   ["Roku físico: casos con reproducción visible", has("References", "A", "roku_diagnostic_visual"), "Cuatro casos de un canal diagnóstico; no acredita audio, subtítulos ni autonomía"],
   ["Roku-only: candidatos completos entregados", has("References", "A", "roku_only_candidate_delivered"), "ZIP verificable de producto; no equivale a instalación ni aceptación"],
-  ["Roku-only: instalaciones confirmadas", has("References", "A", "roku_only_0001_installed"), "Evidencia física de 0001, independiente de 0002"],
+  ["Roku-only: instalaciones confirmadas", has("References", "A", "roku_only_installed"), "Instalaciones observadas de 0001 y 0003; no confieren aceptación"],
   ["Roku-only 0001: casos con observación parcial", has("References", "A", "roku_only_0001_observed_partial"), "Seis casos parciales; no confieren aceptación funcional"],
   ["Roku-only HLS: regresiones locales aprobadas", has("References", "A", "roku_only_hls_local_pass"), "Pruebas de 0003 con entradas controladas; no acreditan hardware"],
   ["Roku-only HLS: defectos reproducidos en 0002", has("References", "A", "roku_only_hls_legacy_failure"), "Resultados RED de la clasificación previa; no se suman a GREEN"],
-  ["Roku-only: casos físicos sin ejecutar", has("References", "A", "roku_only_product_not_run"), "Dieciocho casos de 0003; no se suman a versiones anteriores ni al diagnóstico"],
+  ["Roku-only 0003: casos con observación parcial", has("References", "A", "roku_only_0003_observed_partial"), "Sólo actos observados por Dirección; VOD-005 no demuestra ausencia de AVC"],
+  ["Roku: frentes de cualificación consolidada", has("References", "A", "roku_native_permanent_campaign"), "Incluye RO-14; no reabre la matriz de 0002 ni consolida ACL"],
+  ["Roku-only: casos físicos sin ejecutar", has("References", "A", "roku_only_product_not_run"), "Casos del candidato vigente sin evidencia; no incluye observaciones parciales ni campañas históricas"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
 
@@ -293,6 +295,8 @@ const expected_populations = {
   "Roku-only 0001: casos con observación parcial": model.summary.roku_only_candidate.observed_partial,
   "Roku-only HLS: regresiones locales aprobadas": model.summary.roku_only_hls.local_pass,
   "Roku-only HLS: defectos reproducidos en 0002": model.summary.roku_only_hls.legacy_fail,
+  "Roku-only 0003: casos con observación parcial": model.summary.roku_native_campaign.current_partial,
+  "Roku: frentes de cualificación consolidada": model.summary.roku_native_campaign.groups,
   "Roku-only: casos físicos sin ejecutar": model.summary.roku_only_candidate.physical_not_run,
   "Roku físico: casos con criterio pendiente": model.summary.roku_physical_diagnostic.cases_open,
 

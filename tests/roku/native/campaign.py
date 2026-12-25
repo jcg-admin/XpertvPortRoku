@@ -97,6 +97,16 @@ def leased_press(ecp, version, key):
     ecp.press(key)
 
 
+def unique_decision(events, phase, codec=None):
+    """No adjudica decisiones múltiples ni combina intentos por ventana."""
+    rows = [event for event in events if event.get("kind") == "hls_decision"]
+    attempts = {(row["attempt"], row["source_index"]) for row in rows}
+    observed = [row for row in rows if row["phase"] == phase and
+                (codec is None or row["codec"] == codec) and
+                (phase != "deferred" or row["ordinal"] == 0)]
+    return len(attempts) == 1 and len(observed) == 1
+
+
 def automate(case_id, keys, ecp, console, version, *, waiting=wait_for,
              clock=time.monotonic, sleep=time.sleep):
     """Obtiene hechos de máquina; una observación incompleta nunca se aprueba."""
@@ -130,7 +140,7 @@ def automate(case_id, keys, ecp, console, version, *, waiting=wait_for,
     events = console.since(started)
     if oracle == "avc_selection":
         final = result["playback"]["last"]
-        selected = any(e.get("phase") == "selected" and e.get("codec") == "avc" for e in events)
+        selected = unique_decision(events, "selected", "avc")
         result["effective_avc"] = final["video"] in {"avc", "avc1", "h264", "h.264", "mpeg4_10"}
         result["decision_avc_observed"] = selected
         native_video = any(e.get("kind") == "native_video" and e.get("state") == "playing"
@@ -151,9 +161,9 @@ def automate(case_id, keys, ecp, console, version, *, waiting=wait_for,
                 if str(exc) != "condition_timeout":
                     raise
         events = console.since(started)
-        reason = None if any(e.get("phase") == "incompatible" for e in events) else "rejection_not_observable"
+        reason = None if unique_decision(events, "incompatible") else "rejection_not_observable_or_ambiguous"
     if oracle == "hls_delegation":
-        reason = None if any(e.get("phase") == "deferred" for e in events) else "group_handling_not_observable"
+        reason = None if unique_decision(events, "deferred") else "group_handling_not_observable_or_ambiguous"
     return result, events, reason
 
 
@@ -177,7 +187,9 @@ def qualify(case_id, keys, ecp, console, version, *, interactive, input_fn=input
             for item in row["human"]:
                 row["human"][item] = ask(PROMPTS[item], input_fn)
         marks = row["human"].values()
-        if False in marks:
+        if any(e.get("kind") == "native_assertion" and e.get("outcome") == "FAIL" for e in events):
+            row.update(status="FAIL", reason="in_app_assertion_failed")
+        elif False in marks:
             row.update(status="FAIL", reason="operator_criterion_not_met")
         elif reason:
             row.update(status="REVIEW", reason=reason)

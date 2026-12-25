@@ -142,6 +142,14 @@ class NativeTests(unittest.TestCase):
                                    interactive=True, input_fn=lambda _: next(results))
             self.assertEqual(row["status"], "REVIEW")
 
+    def test_variant_evidence_never_merges_multiple_attempts(self):
+        one = {"kind": "hls_decision", "attempt": 2, "source_index": 0,
+               "phase": "selected", "codec": "avc", "ordinal": 1}
+        self.assertTrue(campaign.unique_decision([one], "selected", "avc"))
+        self.assertFalse(campaign.unique_decision([one, dict(one, attempt=3)], "selected", "avc"))
+        self.assertFalse(campaign.unique_decision([one, dict(one, source_index=1, phase="discovered")],
+                                                   "selected", "avc"))
+
     def test_junit_separates_review_and_failure(self):
         with tempfile.TemporaryDirectory() as path:
             out = Path(path) / "fresh"

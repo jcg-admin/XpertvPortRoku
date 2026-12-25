@@ -5,5 +5,12 @@
     "revision": "257aa7718494bb218dabd0641a2d7803e91d13e0",
     "receipt_revision": "dd07519db496a9d02369e00a111d50d161ccc587",
     "proof_path": ".agents/workspace/product-characterization/runs/coord-roku-only-0003/build-proof.json"
+  },
+  "2.0.53": {
+    "name": "XuperTV-Roku-only-0003-native-tests.zip",
+    "sha256": "c0a1536e926387295811e5dba995ca807276735185276cc6dbeb60fe4195f506",
+    "revision": "445a1e5c2be5da0bfb101514c397127238a377ed",
+    "receipt_revision": "d240cf70b12e57776bcd7d9eb262062c1083558a",
+    "proof_path": ".agents/workspace/product-characterization/runs/coord-roku-native/instrumented-build-proof.json"
   }
 }
