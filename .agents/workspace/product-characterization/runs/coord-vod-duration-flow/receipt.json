@@ -1,0 +1,26 @@
+{
+  "revision": "63ded0740cc47101d268ea049c22f637c6503e0b",
+  "source": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+  "source_sha256": "d05a45f0ca8a8e59cbf64c8f7eb9c94a05e8ebd44d6293d476b385a857b3f3c7",
+  "fixture_sha256": "2d61618a7f7e7645f89134fa536c190e0d2417a9ef5e850c4b6894cfd284e668",
+  "executed_functions": [
+    "RunVodDur",
+    "ExtractPtsFromTs",
+    "VodVideoPts",
+    "VodPtsSeconds"
+  ],
+  "replaced_boundaries": [
+    "FetchVodRange",
+    "SafeStr"
+  ],
+  "scope": "synthetic input; no network or physical Roku",
+  "passed": 6,
+  "lines": [
+    "same-validator|90|2",
+    "different-validator|777|2",
+    "cancel-after-head|777|1",
+    "cancel-after-tail|777|2",
+    "different-video-pid|777|2",
+    "no-validator-on-tail|90|2"
+  ]
+}

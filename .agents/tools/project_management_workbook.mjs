@@ -65,7 +65,7 @@ const metrics = [
   ["DoD sin adjudicar", has("Task Board", "Y", "not_adjudicated"), "No implica incumplimiento probado"],
   ["Evidencias históricas verificadas", has("Evidence Register", "I", "verified_bytes"), "Referencias, no archivos únicos"],
   ["Hallazgos abiertos", has("Audit Findings", "C", "open"), "No incluye proyecciones históricas registradas"],
-  ["Dependencias obligatorias sin cumplimiento", has("Dependencies", "E", "required_completion_not_verified"), "Efecto adjudicado; no supone cumplimiento"],
+  ["Dependencias obligatorias sin cumplimiento", has("Dependencies", "E", "required_completion_not_verified"), "Sólo ruta crítica vigente; la exclusión no supone cumplimiento"],
   ["Riesgos registrados", count("Risks", "A"), "No equivale a riesgos activos aprobados"],
   ["Entregas locales sin aceptación", has("Deliverables", "B", "integrated_local_not_accepted"), "No cuenta promoción"],
   ["Roku vigente PASS", profile("Roku local vigente", "PASS", "current"), "brs; no Roku físico"],
@@ -118,6 +118,7 @@ const metrics = [
   ["Windows/net48 0007 PASS", `COUNTIFS(${range("Native Kit Catalog", "A")},"kit_0006_candidate",${range("Native Kit Catalog", "F")},"PASS")`, "Una sola campaña; NTFS, sin duplicar históricos ni portables"],
   ["Windows/net48 0007 FAIL", `COUNTIFS(${range("Native Kit Catalog", "A")},"kit_0006_candidate",${range("Native Kit Catalog", "F")},"FAIL")`, "Códigos de ejecución y validación reconciliados"],
 
+  ["Dependencias históricas fuera de ruta", has("Dependencies", "E", "required_excluded_by_direction"), "Pendientes archivadas; no cuentan como resueltas"],
   ["Resultados dirigidos por fase, no aditivos", count("Directed Results", "A"), "Fases y controles de alcance acotado; no se suman a campañas vigentes"],
 
 
@@ -262,6 +263,7 @@ const expected_populations = {
   "Windows/net48 0007 PASS": model.summary.native_0007.pass,
   "Windows/net48 0007 FAIL": model.summary.native_0007.fail,
   "Casos del kit sin ejecución nativa": model.summary.audit_populations.kit_cases - model.summary.audit_populations.kit_executed,
+  "Dependencias históricas fuera de ruta": op.dependencies.mandatory_historical_excluded,
   "Resultados dirigidos por fase, no aditivos": model.summary.audit_populations.directed_phase_records,
 
   "Tareas iniciadas con evidencia histórica": model.summary.completion_control.historically_started ?? 0,
@@ -280,7 +282,7 @@ const expected_populations = {
   "Casos vigentes sin disposición": op.links.undisposed_after.current ?? 0,
   "Pruebas sin disposición de trazabilidad": Object.values(op.links.undisposed_after).reduce((a, b) => a + b, 0),
   "Casos sin requisito individual": op.links.without_individual_requirement,
-  "Dependencias obligatorias sin cumplimiento": op.dependencies.mandatory_edges - (op.dependencies.resolved_mandatory_edges ?? 0),
+  "Dependencias obligatorias sin cumplimiento": op.dependencies.mandatory_operational_open,
   "Vigentes con verificación individual": op.links.current_role_counts.individual_requirement_verification ?? 0,
 
   "Roku vigente PASS": current["Roku local vigente"].PASS ?? 0,

@@ -8,6 +8,7 @@ import project_management_characterizations as characterizations
 import project_management_lifecycle as lifecycle
 import project_management_nonadditive as nonadditive
 import project_management_completion as completion
+import project_management_direction as direction
 
 LEDGER = "doc/project-management/planning/quality/operational-transition-ledger.json"
 DECISIONS = "doc/project-management/planning/quality/coordination-adjudication.json"
@@ -97,6 +98,8 @@ def dependencies(root, sheets, states, decisions):
             if (key in approved or not entry["criterion"] or entry["authority"] not in {lifecycle.ACCEPTANCE, lifecycle.CUSTODY_ACCEPTANCE}):
                 raise ValueError(f"Invalid dependency completion: {key}")
             approved[key] = entry
+    policy = direction.read_direction(root)
+    excluded = tuple(policy["excluded_dependency"])
     affected = set()
     sheets["Dependencies"]["headers"].extend(
         ["Current prerequisite", "Effect on dependent", "Adjudication source"])
@@ -118,15 +121,21 @@ def dependencies(root, sheets, states, decisions):
             row[4] = "required_completion_verified"
             row.extend([previous, approved[edge]["criterion"], control])
             continue
+        if edge == excluded:
+            results[edge] = "historical_excluded_by_direction"
+            row[4] = "required_excluded_by_direction"
+            row.extend([previous, "Pendiente histórico; no bloquea la ingeniería local.", direction.SOURCE])
+            continue
         effect = ("gate_not_met_residuals_open" if previous in ("reviewed_residuals",
                   "lab_work_verified", "documentary_qualification") else "gate_not_met_no_completion")
         results[(task, prerequisite)] = effect
         affected.add(task)
         row[4] = "required_completion_not_verified"
         row.extend([previous, "Blocks admission or closure, not independent read-only work.", LEDGER])
-    if not set(approved) <= set(results):
+    if excluded in approved or excluded not in results or not set(approved) <= set(results):
         raise ValueError("Unknown resolved mandatory dependency")
     return {"mandatory_edges": len(results), "resolved_mandatory_edges": len(approved), "dependent_tasks_affected": len(affected),
+            "mandatory_historical_excluded": 1, "mandatory_operational_open": len(results) - len(approved) - 1,
             "effects": dict(Counter(results.values())),
             "affected_tasks": sorted(affected)}
 

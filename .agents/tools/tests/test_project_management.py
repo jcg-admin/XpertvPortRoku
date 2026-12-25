@@ -134,7 +134,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(op["links"]["current_role_counts"]["individual_requirement_verification"], 5)
         self.assertEqual(op["links"]["current_without_individual_requirement"], 435)
         self.assertEqual(op["dependencies"]["mandatory_edges"], 31)
-        self.assertEqual(op["dependencies"]["dependent_tasks_affected"], 1)
+        self.assertEqual(op["dependencies"]["dependent_tasks_affected"], 0)
         self.assertEqual(op["links"]["bounded_characterizations"], 17)
         self.assertEqual(op["links"]["bridge_overlap_review"],
                          {"matched": 94, "existing_responsibility_preserved": 5,
@@ -146,7 +146,7 @@ class ProjectManagementTest(unittest.TestCase):
                             for r in self.rows("Traceability Matrix")))
         deps = [r for r in self.rows("Dependencies") if r[2] == "required"]
         self.assertEqual(Counter(r[4] for r in deps),
-                         {"required_completion_not_verified": 1, "required_completion_verified": 30})
+                         {"required_excluded_by_direction": 1, "required_completion_verified": 30})
 
     def test_scope_links_project_both_ways_without_granting_coverage(self):
         summary = self.model["summary"]["trace_scope"]
@@ -211,8 +211,10 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(board[prefix + "C05-01"][26], "ledger_verified")
         self.assertEqual(board[prefix + "C06-01"][25], "blocked")
         self.assertEqual(self.model["summary"]["c06_entry"], {
-            "mandatory_pending": [prefix + "C01-01"],
+            "historical_documentary_pending": [prefix + "C01-01"],
             "expected_original_entries": 91, "inventory_located": False,
+            "engineering_admission": "authorized", "operational_required": [prefix + "C05-01"],
+            "operational_pending": [], "accepted": False,
         })
         self.assertEqual(self.model["summary"]["c04_preparation"], {
             "gates": 15, "resolved": 15, "pending": [],
@@ -235,7 +237,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(summary["native_0007"]["roku_r05_local_pass_separate"], 10)
         self.assertFalse(summary["native_0007"]["native_reexecuted"])
         directed = self.rows("Directed Results")
-        self.assertEqual(len(directed), 68)
+        self.assertEqual(len(directed), 228)
         self.assertEqual({r[-1] for r in directed}, {"excluded"})
         self.assertEqual(summary["portable_cut"]["roku_r02_replay"], 145)
         self.assertEqual(summary["portable_cut"]["roku_r03_new_scoped_pass"], 8)
@@ -266,7 +268,9 @@ class ProjectManagementTest(unittest.TestCase):
         current = [r for r in self.rows("Test Cases") if r[13] == "current"]
         latest = self.model["summary"]["latest_product_replay"]
         self.assertEqual(len(current), len({r[-1] for r in current}))
-        self.assertEqual({r[-2] for r in current}, {latest["revision"]})
+        self.assertEqual({r[-2] for r in current if r[1] == "Desktop portable vigente"}, {latest["revision"]})
+        self.assertEqual({r[-2] for r in current if r[1] == "Roku local vigente"},
+                         {self.model["summary"]["functional_recheck"]["revision"]})
         self.assertEqual(latest["case_counts"],
                          {"Desktop portable vigente": 78, "Roku local vigente": 362})
         self.assertEqual(latest["additional_cases_counted"], 0)

@@ -1,0 +1,4 @@
+PASS Denied record cannot block distinct healthy retirement
+Unhandled exception. System.InvalidOperationException: Malformed or uncommitted records do not authorize retirement
+   at Probe.Check(Boolean value, String description)
+   at Probe.Main()

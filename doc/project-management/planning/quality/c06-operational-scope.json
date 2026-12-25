@@ -1,0 +1,39 @@
+{
+  "authority": {
+    "role": "Dirección",
+    "issued_at": "2026-12-25T14:01:26-06:00",
+    "message": "Sentinel_db8a366a588c8191a1ef9204dcf27229",
+    "disposition": "Adoptar el repositorio vigente y C05 como base de ingeniería; conservar C01 y las 91 entradas fuera de la ruta crítica."
+  },
+  "base_revision": "63ded0740cc47101d268ea049c22f637c6503e0b",
+  "task": "XPR-TSK-ASIS-C06-01",
+  "excluded_dependency": ["XPR-TSK-ASIS-C06-01", "XPR-TSK-ASIS-C01-01"],
+  "historical": {
+    "inventory_population": 91,
+    "inventory_reconciled": false,
+    "c01_accepted": false,
+    "rewrite_history": false
+  },
+  "operational": {
+    "required": ["XPR-TSK-ASIS-C05-01"],
+    "design_sha256": "ae4bdadbf367af5fde965c5db688d507ec6bd1bc4a6013f41d089a90414482b3",
+    "accepted": false,
+    "deployment_authorized": false,
+    "new_assignments": false,
+    "criteria": [
+      "Fijar el árbol y contrastar las ocho capacidades C05 con fuentes y evidencia por revisión.",
+      "Ejecutar pruebas dirigidas sobre las funciones productivas; para defectos, conservar RED/GREEN e identidad del código.",
+      "Mantener puertas separadas para sustitución de Installer/Bridge, Windows y Roku físico. Ninguna cobertura completa se infiere de dobles."
+    ],
+    "capabilities": [
+      {"capability":"Reproducción HLS/MP4/TS compatible","scope":"local_and_physical","next_test":"Selección inicial con alternativas AVC/HEVC","observable_gate":"Solicita una sola variante declarada compatible; decodificación sólo en prueba física."},
+      {"capability":"HLS ManifestProxy y selección TsAudioProxy","scope":"local_and_physical","next_test":"Discontinuidad y propietario vigente en el maestro local","observable_gate":"Ventana y PID correctos; no inferir entrega física."},
+      {"capability":"Subtítulos SRT","scope":"local_and_physical","next_test":"A tardío durante sustitución por B vigente","observable_gate":"Sólo B publica/cachea y no reinicia Video; interfaz física separada."},
+      {"capability":"Compatibilidad inicial de variante","scope":"local","next_test":"HEVC incompatible sin Bridge y preferencia por alternativa admitida","observable_gate":"No ordena reproducción incompatible; entrega estado explícito."},
+      {"capability":"Bridge/FFmpeg de transcodificación","scope":"separate_authorization","next_test":"Inventario local de variantes y modo no compatible, sin retirar fallback existente","observable_gate":"Transcodificación sólo en rama admitida; ninguna retirada sin decisión y pruebas."},
+      {"capability":"Distribución y aprovisionamiento","scope":"separate_authorization","next_test":"Inventario ZIP sin consumidores Desktop; sideload separado","observable_gate":"Identidad, reversión y paquete validado antes de aprovisionar."},
+      {"capability":"Installer Desktop","scope":"separate_authorization","next_test":"Paridad de funciones de provisión sin instalar o hacer OTA","observable_gate":"No sustituir el Installer hasta verificar alternativa o aceptar pérdida."},
+      {"capability":"Observabilidad de verificación","scope":"local","next_test":"Proyectar resultados separados con caso, SHA y límites","observable_gate":"Libro y RTM no suman dobles a campañas físicas o vigentes."}
+    ]
+  }
+}

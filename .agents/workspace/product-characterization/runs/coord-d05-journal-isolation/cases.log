@@ -1,0 +1,4 @@
+PASS Denied record cannot block distinct healthy retirement
+PASS Malformed or uncommitted records do not authorize retirement
+PASS Retriable report includes the affected path
+PASS Reopened sweep completes only the former denial

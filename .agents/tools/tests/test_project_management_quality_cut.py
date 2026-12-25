@@ -27,7 +27,8 @@ class QualityCutTest(unittest.TestCase):
                 historic = subprocess.run([sys.executable, "-B", str(script), "--check"],
                                           capture_output=True, check=False)
                 self.assertNotEqual(historic.returncode, 0)
-                path = ROOT / quality.ROOT / f"{name}.tsv"
+                path = Path(temp) / f"{name}-current.tsv"
+                path.write_bytes(subprocess.check_output([sys.executable, "-B", str(script)]))
                 current = subprocess.run([sys.executable, "-B", str(script), "--check",
                                           "--snapshot", str(path)], capture_output=True, check=False)
                 self.assertEqual(current.returncode, 0, current.stderr)
