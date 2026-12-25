@@ -1,0 +1,32 @@
+{
+  "source": "doc/channel/audio.rst",
+  "target": "doc/architecture/audio.rst",
+  "rename": "704c6d4f8323593088029e18c88fa77bb26c9195",
+  "anchor": "ce025f53f6772f94cccab42a9fbb40fd594c2dd6",
+  "later": [
+    {
+      "commit": "a9d7fc2fec23b2918b612d0d1068aa468356586b",
+      "identity": {
+        "size": 10105,
+        "sha256": "560c72530bd4e8f0f12afaa14b6026779c2285045674f28449bca6fccda5e541"
+      },
+      "basis": "Recepción residual: acota inventario retenido y obligaciones causales de R05-03."
+    },
+    {
+      "commit": "e542e3e6846d73dacac0beef01a7f4014f8a032d",
+      "identity": {
+        "size": 10992,
+        "sha256": "f322dc10599d49d8e303818a9b062769e88fb0683bbc128a008b3c8892b5f57f"
+      },
+      "basis": "Modelo sintético: distingue conjuntos y selección sin acreditar audio físico."
+    },
+    {
+      "commit": "41264ed390e7dc8aa9ebe46b1151f3494c85155d",
+      "identity": {
+        "size": 11687,
+        "sha256": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a"
+      },
+      "basis": "Normalización: separa transferencia de propietario, selección solicitada y efecto audible."
+    }
+  ]
+}

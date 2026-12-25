@@ -27,8 +27,8 @@ const range = (name, col) => {
 };
 const count = (name, col) => `COUNTA(${range(name, col)})`;
 const has = (name, col, value) => `COUNTIF(${range(name, col)},"${value}")`;
-const profile = (name, status) => (
-  `COUNTIFS(${range("Test Cases", "B")},"${name}",${range("Test Cases", "D")},"${status}")`
+const profile = (name, status, population) => (
+  `COUNTIFS(${range("Test Cases", "B")},"${name}",${range("Test Cases", "D")},"${status}",${range("Test Cases", "N")},"${population}")`
 );
 const metrics = [
   ["Tareas operativas", count("Task Board", "A"), "Una fila por ID único"],
@@ -54,12 +54,12 @@ const metrics = [
   ["Dependencias obligatorias pendientes", has("Dependencies", "E", "pending_adjudication"), "No incluye evidencia previa"],
   ["Riesgos registrados", count("Risks", "A"), "No equivale a riesgos activos aprobados"],
   ["Entregas locales sin aceptación", has("Deliverables", "B", "integrated_local_not_accepted"), "No cuenta promoción"],
-  ["Roku local PASS", profile("Roku local", "PASS"), "Aserciones locales, no Roku OS"],
-  ["Desktop portable PASS", profile("Desktop portable", "PASS"), "Casos .NET 8"],
-  ["Desktop portable FAIL", profile("Desktop portable", "FAIL"), "Casos .NET 8"],
-  ["Desktop portable NOT_RUN", profile("Desktop portable", "NOT_RUN"), "Casos .NET 8"],
-  ["Windows/net48 NOT_RUN", profile("Windows/net48", "NOT_RUN"), "Compilar no acredita ejecución"],
-  ["Windows/net48 compilados", profile("Windows/net48", "NOT_RUN"), "No acredita ejecución"],
+  ["Roku vigente PASS", profile("Roku local vigente", "PASS", "current"), "brs; no Roku físico"],
+  ["Desktop vigente PASS", profile("Desktop portable vigente", "PASS", "current"), ".NET 8; no Windows nativo"],
+  ["Desktop vigente FAIL", profile("Desktop portable vigente", "FAIL", "current"), "Sólo la ejecución vigente"],
+  ["Desktop histórico NOT_RUN", profile("Desktop portable", "NOT_RUN", "historical"), "No son fallas ni parte de la corrida vigente"],
+  ["Windows/net48 histórico NOT_RUN", profile("Windows/net48", "NOT_RUN", "historical"), "Compilar no acredita ejecución"],
+  ["Windows/net48 históricos compilados", profile("Windows/net48", "NOT_RUN", "historical"), "Campaña histórica; no acredita ejecución"],
   ["Pruebas y fronteras sin vínculo", has("Test Cases", "L", "not_adjudicated"), "No incluye contexto agrupado"],
   ["Candidatos únicos", count("Candidate Catalog", "A"), "Partición funcional/no funcional sin duplicados"],
   ["Atributos BABOK evaluados", count("NFR Attributes", "A"), "No equivale a requisitos aprobados"],
@@ -70,6 +70,12 @@ const metrics = [
   ["No funcionales candidatos", count("Non Functional Requirements", "A"), "Tipo primario no funcional"],
   ["Asociaciones a atributos NFR", has("References", "A", "requirement_attribute"), "No son requisitos ni cobertura"],
   ["Vínculos candidatos por grupo", count("Campaign Context Links", "A"), "No equivale a verificación individual"],
+  ["Roku vigente FAIL", profile("Roku local vigente", "FAIL", "current"), "Sólo la ejecución vigente"],
+  ["Roku histórico PASS", profile("Roku local", "PASS", "historical"), "Referencia previa; no sumar"],
+  ["Desktop histórico PASS", profile("Desktop portable", "PASS", "historical"), "Referencia previa; no sumar"],
+  ["Desktop histórico FAIL", profile("Desktop portable", "FAIL", "historical"), "Referencia previa; no sumar"],
+  ["Replay cruzado no aditivo", has("Test Cases", "N", "overlap_not_additive"), "Oráculos repetidos con otros insumos; no sumar"],
+
 ];
 model.sheets.Dashboard.rows = metrics.map(([label, , basis]) => [label, null, basis]);
 
@@ -169,7 +175,24 @@ const expected = [
   model.summary.tasks,
   ...["review", "refinement", "in_progress", "blocked", "accepted"].map(state => flow[state] ?? 0),
 ];
-if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i])) {
+const calculated = Object.fromEntries(metrics.map(([label], i) => [label, computed[i]]));
+const current = model.summary.execution_populations.current;
+const historical = model.summary.test_results;
+const populations = model.summary.execution_populations.campaigns;
+const expected_populations = {
+  "Roku vigente PASS": current["Roku local vigente"].PASS ?? 0,
+  "Roku vigente FAIL": current["Roku local vigente"].FAIL ?? 0,
+  "Desktop vigente PASS": current["Desktop portable vigente"].PASS ?? 0,
+  "Desktop vigente FAIL": current["Desktop portable vigente"].FAIL ?? 0,
+  "Roku histórico PASS": historical["Roku local"].PASS,
+  "Desktop histórico PASS": historical["Desktop portable"].PASS,
+  "Desktop histórico FAIL": historical["Desktop portable"].FAIL,
+  "Replay cruzado no aditivo": Object.values(populations)
+    .filter(entry => entry.selection === "overlap_not_additive")
+    .reduce((total, entry) => total + entry.assertions, 0),
+};
+if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
+    Object.entries(expected_populations).some(([label, n]) => calculated[label] !== n)) {
   throw new Error(`Dashboard does not reconcile: ${JSON.stringify(computed)}`);
 }
 

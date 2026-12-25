@@ -31,25 +31,25 @@
     {
       "id": "XPR-COORD-OBL-PROFILES",
       "order": 3,
-      "state": "blocked",
+      "state": "qualification",
       "pbi_ids": [
         "XPR-PBI-ASIS-Q01",
         "XPR-PBI-ASIS-Q02"
       ],
       "title": "Cualificar perfiles contractuales y herramientas Desktop",
       "acceptance": "Verificar originales, límites y ejecución de Node 22.16.0/npm 10.9.2, BrighterScript, brs, .NET SDK, Roslyn, referencias net48 e ILSpy.",
-      "next_action": "Separar perfiles recuperables de distribuciones X02 pendientes. No modificar BLD07."
+      "next_action": "Perfiles Linux reproducidos; completar cualificación de consumidores y distribuciones pendientes de X02 por separado. No modificar BLD07."
     },
     {
       "id": "XPR-COORD-OBL-DOC",
       "order": 4,
-      "state": "review",
+      "state": "qualification",
       "pbi_ids": [
         "XPR-PBI-ASIS-C03"
       ],
       "title": "Conciliar el traslado documental de audio",
       "acceptance": "Identificar la preimagen, la postimagen del traslado y los cambios posteriores por SHA y revisión; no sobrescribir el historial.",
-      "next_action": "Revisar la genealogía en el hallazgo DOC-POSTIMAGE; adjudicar la regla del verificador por separado."
+      "next_action": "Conciliación Git de audio comprobada: revisar el uso del control acotado. No se relajó ni se cambió la política BLD07."
     },
     {
       "id": "XPR-COORD-OBL-NATIVE",
@@ -61,7 +61,7 @@
       ],
       "title": "Cualificación física Roku y nativa Windows/net48",
       "acceptance": "Evidencia de ejecución por plataforma aprobada; compilar o simular no acredita cualificación.",
-      "next_action": "Mantener NOT_RUN hasta contar con entorno y autorización aplicable; no ejecutar OTA."
+      "next_action": "Conectar un escritorio Windows autorizado con volumen NTFS y .NET Framework 4.8; usar arnés sin OTA, egreso ni dispositivos. Mantener NOT_RUN hasta ejecutar y comprobar."
     }
   ]
 }

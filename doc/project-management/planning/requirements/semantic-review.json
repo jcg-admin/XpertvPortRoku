@@ -67,6 +67,41 @@
       "basis": "Se distinguen necesidades inferidas de usuarios y autoridad de Dirección; no hay entrevistas ni validación de negocio."
     },
     {
+      "unit": "XPR-KU-00024",
+      "path": "doc/architecture/audio.rst",
+      "indexed_sha256": "49537fdb981bd7445de8b0a86e9b03d4171a569e6e5a3dfdd1637ffd037fba01",
+      "disposition": "known_test_boundary",
+      "basis": "T07 separa transcodificación Desktop de selección Roku en 69f16db. El entorno FFmpeg/FFprobe y brs identifica reproducción local, no el dispositivo ni un idioma audible certificado."
+    },
+    {
+      "unit": "XPR-KU-00025",
+      "path": "doc/architecture/audio.rst",
+      "indexed_sha256": "c35d33446599b53a702109f0749c37d796902f3779ff7755aa1b42a32b5f87e5",
+      "disposition": "known_test_boundary",
+      "basis": "En dos entradas TS sintéticas se invirtió el orden de dos pistas AAC identificadas por PID y frecuencia. La rama libx264 aislada no reproduce argumentos de red ni otros codificadores."
+    },
+    {
+      "unit": "XPR-KU-00026",
+      "path": "doc/architecture/audio.rst",
+      "indexed_sha256": "1d397735fe876e934da9adaba1d90797e4b95fe8c205ac3ed0d717c5f2543390",
+      "disposition": "known_test_boundary",
+      "basis": "Seis rutinas reales operan con dobles de video y Bridge. La puntuación de calidad es menor para la variante preferida; no mide rendimiento ni notificaciones de Roku OS."
+    },
+    {
+      "unit": "XPR-KU-00027",
+      "path": "doc/architecture/audio.rst",
+      "indexed_sha256": "198b8a55738c3f7f02fcea302c3084c4b443142c7b93b5c0e94c81b02276ae18",
+      "disposition": "contract_boundary",
+      "basis": "A-01 pospone la marca de selección automática si todavía no hay español; el evento posterior permite reevaluar sin sustituir elección manual. Las once filas por versión no certifican scheduler nativo."
+    },
+    {
+      "unit": "XPR-KU-00028",
+      "path": "doc/architecture/audio.rst",
+      "indexed_sha256": "127162e9ab556b3a891c304499a85e71c3541fb7f5210226c107741d3329d7a8",
+      "disposition": "contract_boundary",
+      "basis": "El mapeo opcional 0:a? conserva pistas en el TS y no crea grupos HLS. Se verificaron ambos órdenes, una pista y ningún audio; el costo por pista no se midió."
+    },
+    {
       "unit": "XPR-KU-00030",
       "path": "doc/architecture/bridge.rst",
       "indexed_sha256": "4fbb73a7c5bcc329de853aba256518a172b9f7046ecc14cc3faa783e8982fc3b",
@@ -247,6 +282,62 @@
       "indexed_sha256": "8e723b422c0e81798f6da6622ded2bd3a4695fb5779077384e5f40e9866a335e",
       "disposition": "contract_boundary",
       "basis": "Los 1 800 segundos regulan renovación y los 60 segundos separan consultas; ninguno acredita expiración. La omisión de una segunda alta no vincula la primera respuesta al kit más nuevo."
+    },
+    {
+      "unit": "XPR-KU-00107",
+      "path": "doc/architecture/player-integration.rst",
+      "indexed_sha256": "1feff07b0271883e1224a90d9b644291da26bc19f1dcc2cb97efeb55b9859da5",
+      "disposition": "retained_historical",
+      "basis": "La fusión XPR-EXEC-05 conserva siete conciliaciones y añade Id al filtrado de menú. La revisión histórica no demuestra independencia de variantes ni runtime actual."
+    },
+    {
+      "unit": "XPR-KU-00108",
+      "path": "doc/architecture/player-integration.rst",
+      "indexed_sha256": "733f5bb8b3a39067bbf1c3e6cd9119a998ef54e41c8a59304bea9b68bd1dba94",
+      "disposition": "contract_boundary",
+      "basis": "El índice solicitado no es el índice que confirma la tarea; el proxy aplica a TS HTTP y vuelve a URL directa al fallar. HTTPS y Bridge siguen fuera de ese camino."
+    },
+    {
+      "unit": "XPR-KU-00109",
+      "path": "doc/architecture/player-integration.rst",
+      "indexed_sha256": "9b1d281a290c8a15a561de8d2efb5a6ae81af21b605091ff649b1b90ffae220b",
+      "disposition": "known_test_boundary",
+      "basis": "El registro conserva nodos y generaciones retirados, fallback y aviso tardío. El arnés llama al consumidor controlado; los scripts históricos se citan por revisión y no equivalen a Roku físico."
+    },
+    {
+      "unit": "XPR-KU-00110",
+      "path": "doc/architecture/player-integration.rst",
+      "indexed_sha256": "08560e5334ad3bb02ed84062db17cdea384f96927a313ca95c6044e790e80f3a",
+      "disposition": "contract_boundary",
+      "basis": "Cancelar antes del SID retira la tarea local sin solicitar un paro global. Una solicitud remota ya aceptada aún puede existir; el resultado de STOP no prueba terminación."
+    },
+    {
+      "unit": "XPR-KU-00111",
+      "path": "doc/architecture/player-integration.rst",
+      "indexed_sha256": "050dbd05bb697bb0793866da67e478482187837bce8093b2660fc6784c0c75bc",
+      "disposition": "known_test_boundary",
+      "basis": "3/14 RED y 14/14 REFACTOR son resultados con dobles. T06 no publica inventario inicial de una pista y H04 trata contradicción explícita de ETag, no cabeceras invisibles."
+    },
+    {
+      "unit": "XPR-KU-00112",
+      "path": "doc/architecture/player-integration.rst",
+      "indexed_sha256": "fc0af925d6ae783c4e351e7ccb6f68ffbd2ce886fe51f0432923e16b7ffa97cb",
+      "disposition": "contract_boundary",
+      "basis": "Con inventario no observado se muestran opciones de metadatos; observar cero o una pista no confirma opciones tsidx. El incremento no cambia VideoPlayer ni acredita atomicidad."
+    },
+    {
+      "unit": "XPR-KU-00113",
+      "path": "doc/architecture/player-integration.rst",
+      "indexed_sha256": "257ab76d3e39f5a418f87817c5e1490c235769653ee328433880c8c15a59034c",
+      "disposition": "known_test_boundary",
+      "basis": "SK separa captura y consumo de intención; AT distingue nodo, JSON y lectura doble. Un aviso playing inyectado sin ID no demuestra envío tardío nativo."
+    },
+    {
+      "unit": "XPR-KU-00131",
+      "path": "doc/architecture/selector.rst",
+      "indexed_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "disposition": "known_test_boundary",
+      "basis": "El ensayo integra productor y selector local con pistas sintéticas y brs. Forma listas y elige según metadatos y estado; no mide salida audible de una TV."
     },
     {
       "unit": "XPR-KU-00132",
@@ -634,6 +725,13 @@
       "basis": "Describe D05 de revisión Desktop privada: callbacks, efecto y cierre físico son distintos. No se extrapola al avance posterior."
     },
     {
+      "unit": "XPR-KU-00348",
+      "path": "doc/architecture/audio.rst",
+      "indexed_sha256": "1b137ccb99b2970c7cb03b3b03b03749b5019f22756de329d4b4be895221e447",
+      "disposition": "contract_boundary",
+      "basis": "Un inventario desconocido permite metadatos, el vacío observado no. La comprobación de nodo, generación, JSON e índice no es una lectura atómica en SceneGraph."
+    },
+    {
       "unit": "XPR-KU-00349",
       "path": "doc/architecture/bridge.rst",
       "indexed_sha256": "ffcfe75202ec466ae7dc9d23db4429a342b1c1ece2fcc8d581e502ef1f144112",
@@ -688,6 +786,13 @@
       "indexed_sha256": "68621075ba7da9198efe640c16b1777abe14a275be41f9bac9cde6ca4360bf2d",
       "disposition": "contract_boundary",
       "basis": "No se extiende HasUpdateAuthority a procedencias manual/embebida; la instalación con Digest y la actualización del kit/publicador son fronteras distintas."
+    },
+    {
+      "unit": "XPR-KU-00362",
+      "path": "doc/architecture/player-integration.rst",
+      "indexed_sha256": "4156c826cd45187f9e2aaacf2da564f0c18efc032d5a43e01b6da0f33b5ae47e",
+      "disposition": "contract_boundary",
+      "basis": "Bridge consume seek al formar startSec y el error no lo restaura. Una notificación playing en el mismo Video carece de identidad causal si el arnés no la acredita."
     },
     {
       "unit": "XPR-KU-00364",
@@ -760,6 +865,13 @@
       "basis": "Q03-01 preserva logs, SHA y alcance; un control no ejecutado no puede presentarse como PASS."
     },
     {
+      "unit": "XPR-KU-00399",
+      "path": "doc/architecture/audio.rst",
+      "indexed_sha256": "cbd8a074a995516fa91473532ee80c8d565ff270a1f09fc8e4d2b2d8245c46d3",
+      "disposition": "contract_boundary",
+      "basis": "Desktop recodifica y reordena; Roku observa PMT. La matriz exige identidad de pista y procedencia por transición en lugar de transferirla con un solo campo."
+    },
+    {
       "unit": "XPR-KU-00401",
       "path": "doc/architecture/session-race.rst",
       "indexed_sha256": "9f1fc6f6a611b85f78dea5cb32ec78e1ff2f1282665deaead25baa0ca467f6fc",
@@ -802,6 +914,13 @@
       "basis": "Diez registros Q02 conciliados, cinco identidades no recuperadas; no se incrementa el nivel de calificación."
     },
     {
+      "unit": "XPR-KU-00419",
+      "path": "doc/architecture/audio.rst",
+      "indexed_sha256": "39c09e8c7d66090cee1d8acfa7ba3d84030957b0166caffcf6702ed6a7506b7e",
+      "disposition": "known_test_boundary",
+      "basis": "El doble separa cinco estados; PID reutilizado, ordinal reordenado o mismo idioma no demuestran identidad. Seis PID Desktop no equivalen a salida audible."
+    },
+    {
       "unit": "XPR-KU-00421",
       "path": "doc/architecture/session-race.rst",
       "indexed_sha256": "3ffbf6b43ecd0c32b894cabd847d90d71615b27e36715b53bb3fd240ae68fe6d",
@@ -842,6 +961,13 @@
       "indexed_sha256": "f1fef1c909308ba4a86b922ae3b3bcaac71565379c52743b1f132e24a17d6d5e",
       "disposition": "retained_historical",
       "basis": "El respaldo documental de Q02 no demuestra recuperación material de las cinco identidades ni pasa a aceptado."
+    },
+    {
+      "unit": "XPR-KU-00439",
+      "path": "doc/architecture/audio.rst",
+      "indexed_sha256": "387a61079ba62af8f6cc34852f033d0fc46f7cade3a20eb217ff4c354b08d87f",
+      "disposition": "known_test_boundary",
+      "basis": "El sucesor conserva el inventario frente al productor retirado. Los casos MODEL_ORACLE_ONLY no acreditan política aprobada, causalidad de dispositivo ni equivalencia audible."
     },
     {
       "unit": "XPR-KU-00440",

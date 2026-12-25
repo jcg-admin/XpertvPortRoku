@@ -32,3 +32,5 @@ y referencian identificadores de planificación, sin redefinirlos.
    continuity-loss-d05
    requirements-reconciliation
    d05-provisional-coverage
+   execution-populations
+   coordination-portfolio

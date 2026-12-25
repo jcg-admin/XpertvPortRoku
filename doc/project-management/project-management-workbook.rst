@@ -64,11 +64,12 @@ bloqueadas. Ninguna se acepta a partir de su recepción. La disponibilidad
 y el resultado de bytes no sustituyen Definition of Ready ni Definition
 of Done, que requieren adjudicación independiente.
 
-Los resultados conservados tienen denominadores distintos: Roku local
-352/352; Desktop portable 70 PASS, 1 FAIL y 42 NOT_RUN en 113 casos;
-Windows/net48 113 compilados y 113 NOT_RUN. Las fronteras fuera de la
-corrida Roku se registran aparte. No se vuelven a contar etapas RED/GREEN
-o resultados superpuestos. No se informa porcentaje general de avance.
+Los denominadores vigentes son 78 casos Desktop portables y 362
+aserciones Roku locales. El histórico conserva 70 PASS/1 FAIL Desktop
+y 352 PASS Roku; los 99 oráculos del replay cruzado no se suman. Los
+casos y sus bitácoras se reconcilian en el control de poblaciones de
+ejecución. Compilar net48 no acredita ejecución Windows. No se publica
+un porcentaje global de avance.
 
 Regeneración y controles
 ------------------------

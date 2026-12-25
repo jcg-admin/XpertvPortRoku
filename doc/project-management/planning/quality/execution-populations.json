@@ -1,0 +1,459 @@
+{
+  "evidence_commit": "8df7adc604adf07163fea730a00df54b086f269c",
+  "dashboard_current": {
+    "Desktop portable vigente": {
+      "PASS": 78
+    },
+    "Roku local vigente": {
+      "PASS": 362
+    }
+  },
+  "campaigns": [
+    {
+      "campaign": "coord-execution-populations/desktop",
+      "profile": "Desktop portable vigente",
+      "selection": "current",
+      "bound": "Declaraciones productivas ejecutadas en .NET 8; identidad NTFS y WinForms simulados o no ejecutados.",
+      "revision": "963a2d4707067bc64d28cd315523ddbcfd6fd699",
+      "total": 78,
+      "population_contract": {
+        "portable": 78
+      },
+      "suites": [
+        {
+          "suite": "portable",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/desktop/results.log",
+          "test_source": "tests/desktop/run_portable_characterization.sh",
+          "brs": false,
+          "sha256": "cc3a9c3176309f9f4eeb6cb668c8e23c5f71a44b5b928b73b56053292d3d4139",
+          "counts": {
+            "PASS": 78
+          },
+          "labels_sha256": "df64734b760e0cd832ae95474eaa9848147cbc3df965f37af9ca80c8a083c51d",
+          "exit_status": ".agents/workspace/product-characterization/runs/coord-execution-populations/desktop/exit-code.txt"
+        }
+      ],
+      "overlaps": []
+    },
+    {
+      "campaign": "coord-execution-populations/roku",
+      "profile": "Roku local vigente",
+      "selection": "current",
+      "bound": "Intérprete brs con dobles y BrighterScript; no Roku OS ni red física.",
+      "revision": "963a2d4707067bc64d28cd315523ddbcfd6fd699",
+      "total": 362,
+      "population_contract": {
+        "audio": 19,
+        "manifest": 12,
+        "manifest_window": 48,
+        "playback_transitions": 31,
+        "bridge_transport": 35,
+        "session_ownership": 46,
+        "session_delivery": 64,
+        "audio_ownership": 39,
+        "track_selection": 35,
+        "codec_capabilities": 23,
+        "audio_language_priority": 10
+      },
+      "suites": [
+        {
+          "suite": "audio",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/audio.log",
+          "test_source": "tests/roku/TsAudioProxyTests.brs",
+          "brs": true,
+          "sha256": "c8adecef5e0f6d3791622c3f772081dd514697599b792133c462f1105e328215",
+          "counts": {
+            "PASS": 19
+          },
+          "labels_sha256": "86d8242b256fae113c4f2de853960700bbd30150ba75e9c6b5b093d2fe04507e",
+          "exit_status": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/audio.exit"
+        },
+        {
+          "suite": "manifest",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/manifest.log",
+          "test_source": "tests/roku/ManifestProxyTests.brs",
+          "brs": true,
+          "sha256": "7ca462f88a5385765e5443e8af2315f2ed9bc184703462a3bb0c9b9a6a93e316",
+          "counts": {
+            "PASS": 12
+          },
+          "labels_sha256": "cc9bd51fd884c5defaf40e52fa53b3a72043a6830ab0fed5039d46d5aae96c8e",
+          "exit_status": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/manifest.exit"
+        },
+        {
+          "suite": "manifest_window",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/manifest_window.log",
+          "test_source": "tests/roku/manifest_window.brs",
+          "brs": true,
+          "sha256": "6432305ec68e92fcd04b96f0a2671a5d7b1a71997f102b8aeafcf83f82140886",
+          "counts": {
+            "PASS": 48
+          },
+          "labels_sha256": "7c8fc9c961293d8fd5b6cd22de997def2e64cb4a5e9392b30816b6d9f7e3ee28",
+          "exit_status": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/manifest_window.exit"
+        },
+        {
+          "suite": "playback_transitions",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/playback_transitions.log",
+          "test_source": "tests/roku/playback_transitions.brs",
+          "brs": true,
+          "sha256": "438288588eb49d8f524a6f6f3557946fdfe11633594605ced50ed2e04456b2a6",
+          "counts": {
+            "PASS": 31
+          },
+          "labels_sha256": "31aacbd9c9945da97987cb19464ac4af0fdebaef477a4225b8fda61d2f2feb0c",
+          "exit_status": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/playback_transitions.exit"
+        },
+        {
+          "suite": "bridge_transport",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/bridge_transport.log",
+          "test_source": "tests/roku/bridge_transport.brs",
+          "brs": true,
+          "sha256": "f92934fb4bb2f24273e0bb838d3285ae48af6c67d49662887e3365dc6f89f48e",
+          "counts": {
+            "PASS": 35
+          },
+          "labels_sha256": "9d2544fb4169fb7c0e7d4631fc854f3741227fdc3f4118ece3823db1cdf9afe3",
+          "exit_status": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/bridge_transport.exit"
+        },
+        {
+          "suite": "session_ownership",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/session_ownership.log",
+          "test_source": "tests/roku/session_ownership.brs",
+          "brs": true,
+          "sha256": "bc470577739ad6711ca2641085663580c2a5584d3cc5d28df07b17610963b923",
+          "counts": {
+            "PASS": 46
+          },
+          "labels_sha256": "5e3de70130bfa397aa5ee8bbca46224dfce34519bfe4bca11f460bccf8e518fc",
+          "exit_status": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/session_ownership.exit"
+        },
+        {
+          "suite": "session_delivery",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/session_delivery.log",
+          "test_source": "tests/roku/session_delivery.brs",
+          "brs": true,
+          "sha256": "e6f0f2fb3b7c309a7b42ef659cb294f7309b4d84f653c92fa4d249303a33b7c6",
+          "counts": {
+            "PASS": 64
+          },
+          "labels_sha256": "f99f5d51209b94c5ef65a6a3878a627826a6e0de431e33ca5b0f4324b6324002",
+          "exit_status": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/session_delivery.exit"
+        },
+        {
+          "suite": "audio_ownership",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/audio_ownership.log",
+          "test_source": "tests/roku/audio_ownership.brs",
+          "brs": true,
+          "sha256": "61df68a8624d9db5b9689bfc5418ed50561deb897e906137986709e97a2b272e",
+          "counts": {
+            "PASS": 39
+          },
+          "labels_sha256": "1a50f1c97daaf3f3f5bbb3e7ed59a42b1b0d2ec32e9fbc7f79dbd41719ac6ac4",
+          "exit_status": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/audio_ownership.exit"
+        },
+        {
+          "suite": "track_selection",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/track_selection.log",
+          "test_source": "tests/roku/track_selection.brs",
+          "brs": true,
+          "sha256": "96dc46f3b7facdbf252392157752a80a9b1a2862600beba4b8719c9647403638",
+          "counts": {
+            "PASS": 35
+          },
+          "labels_sha256": "4644d9734d92d7864e76d5e6d50072a03febc26c87bceb9e39c0fde8084e5d09",
+          "exit_status": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/track_selection.exit"
+        },
+        {
+          "suite": "codec_capabilities",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/codec_capabilities.log",
+          "test_source": "tests/roku/codec_capabilities.brs",
+          "brs": true,
+          "sha256": "0ce63366e0c80fdbe94ac88a3d5882870e2dc27396463c115a6af13427d3b5b1",
+          "counts": {
+            "PASS": 23
+          },
+          "labels_sha256": "2eb1f235932ea6903fdc894f4ec40fc3cd167c31b08c12eb02c779e3c6913c74",
+          "exit_status": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/codec_capabilities.exit"
+        },
+        {
+          "suite": "audio_language_priority",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/audio_language_priority.log",
+          "test_source": "tests/roku/audio_language_priority.brs",
+          "brs": true,
+          "sha256": "07d322d9b4b5e54414e5faf9e782987783256ee64b7485ddba7dbd54674d5890",
+          "counts": {
+            "PASS": 10
+          },
+          "labels_sha256": "33c71cb37e4b5606f6d08f8aa8af65a237b93c773ecb267fd3aa645c48ef732a",
+          "exit_status": ".agents/workspace/product-characterization/runs/coord-execution-populations/roku/audio_language_priority.exit"
+        }
+      ],
+      "overlaps": []
+    },
+    {
+      "campaign": "coord-execution-populations/bridge-wire",
+      "profile": "D02/R02 replay de bytes",
+      "selection": "overlap_not_additive",
+      "bound": "Respuestas emitidas por Desktop, transporte controlado; mismos oráculos de BridgeTask/VideoPlayer.",
+      "revision": "963a2d4707067bc64d28cd315523ddbcfd6fd699",
+      "total": 99,
+      "population_contract": {
+        "bridge_transport": 35,
+        "session_delivery": 64
+      },
+      "suites": [
+        {
+          "suite": "bridge_transport",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/bridge-wire/bridge.log",
+          "test_source": "tests/roku/bridge_transport.brs",
+          "brs": true,
+          "sha256": "670b78699f2ad1495735baa5a1d265f04465e8024dc79eccad22b1e708de8b6d",
+          "counts": {
+            "PASS": 35
+          },
+          "labels_sha256": "9d2544fb4169fb7c0e7d4631fc854f3741227fdc3f4118ece3823db1cdf9afe3"
+        },
+        {
+          "suite": "session_delivery",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/bridge-wire/player.log",
+          "test_source": "tests/roku/session_delivery.brs",
+          "brs": true,
+          "sha256": "161d23a70e7661c40435bca621edf6a3e5ceb6d6cd56de84dfb0fd2f46cf734e",
+          "counts": {
+            "PASS": 64
+          },
+          "labels_sha256": "f99f5d51209b94c5ef65a6a3878a627826a6e0de431e33ca5b0f4324b6324002"
+        }
+      ],
+      "overlaps": [
+        "coord-execution-populations/roku",
+        "coord-execution-populations/desktop"
+      ]
+    }
+  ],
+  "individual_links": [
+    {
+      "campaign": "coord-execution-populations/desktop",
+      "suite": "portable",
+      "label": "Installer sequence stale provisional retirement retry",
+      "authority": "doc/project-management/planning/d05-provisional-coverage.rst#Conciliación de la cobertura provisional D05",
+      "bound": "Retiro con diario productivo e identidad controlada, sin NTFS nativo.",
+      "obligation": "XPR-COORD-OBL-D05",
+      "pbi": "XPR-PBI-ASIS-D05",
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs"
+    },
+    {
+      "campaign": "coord-execution-populations/desktop",
+      "suite": "portable",
+      "label": "Installer retirement must preserve externally replaced path",
+      "authority": "doc/project-management/planning/d05-provisional-coverage.rst#Conciliación de la cobertura provisional D05",
+      "bound": "Retiro con diario productivo e identidad controlada, sin NTFS nativo.",
+      "obligation": "XPR-COORD-OBL-D05",
+      "pbi": "XPR-PBI-ASIS-D05",
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs"
+    },
+    {
+      "campaign": "coord-execution-populations/desktop",
+      "suite": "portable",
+      "label": "Installer recovery preserves same bytes with a different identity",
+      "authority": "doc/project-management/planning/d05-provisional-coverage.rst#Conciliación de la cobertura provisional D05",
+      "bound": "Retiro con diario productivo e identidad controlada, sin NTFS nativo.",
+      "obligation": "XPR-COORD-OBL-D05",
+      "pbi": "XPR-PBI-ASIS-D05",
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs"
+    },
+    {
+      "campaign": "coord-execution-populations/desktop",
+      "suite": "portable",
+      "label": "Installer missing provisional retirement is silent and idempotent",
+      "authority": "doc/project-management/planning/d05-provisional-coverage.rst#Conciliación de la cobertura provisional D05",
+      "bound": "Retiro con diario productivo e identidad controlada, sin NTFS nativo.",
+      "obligation": "XPR-COORD-OBL-D05",
+      "pbi": "XPR-PBI-ASIS-D05",
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs"
+    },
+    {
+      "campaign": "coord-execution-populations/desktop",
+      "suite": "portable",
+      "label": "Installer denied retirement resumes after reopening",
+      "authority": "doc/project-management/planning/d05-provisional-coverage.rst#Conciliación de la cobertura provisional D05",
+      "bound": "Retiro con diario productivo e identidad controlada, sin NTFS nativo.",
+      "obligation": "XPR-COORD-OBL-D05",
+      "pbi": "XPR-PBI-ASIS-D05",
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs"
+    },
+    {
+      "campaign": "coord-execution-populations/desktop",
+      "suite": "portable",
+      "label": "Installer second session must not retire the active owner",
+      "authority": "doc/project-management/planning/d05-provisional-coverage.rst#Conciliación de la cobertura provisional D05",
+      "bound": "Retiro con diario productivo e identidad controlada, sin NTFS nativo.",
+      "obligation": "XPR-COORD-OBL-D05",
+      "pbi": "XPR-PBI-ASIS-D05",
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs"
+    },
+    {
+      "campaign": "coord-execution-populations/desktop",
+      "suite": "portable",
+      "label": "Installer damaged journal record preserves unrelated files",
+      "authority": "doc/project-management/planning/d05-provisional-coverage.rst#Conciliación de la cobertura provisional D05",
+      "bound": "Retiro con diario productivo e identidad controlada, sin NTFS nativo.",
+      "obligation": "XPR-COORD-OBL-D05",
+      "pbi": "XPR-PBI-ASIS-D05",
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs"
+    },
+    {
+      "campaign": "coord-execution-populations/desktop",
+      "suite": "portable",
+      "label": "Installer unconfirmed journal never authorizes deletion",
+      "authority": "doc/project-management/planning/d05-provisional-coverage.rst#Conciliación de la cobertura provisional D05",
+      "bound": "Retiro con diario productivo e identidad controlada, sin NTFS nativo.",
+      "obligation": "XPR-COORD-OBL-D05",
+      "pbi": "XPR-PBI-ASIS-D05",
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs"
+    },
+    {
+      "campaign": "coord-execution-populations/desktop",
+      "suite": "portable",
+      "label": "Installer sequence stale before write",
+      "authority": "doc/architecture/installer-flow.rst#Publish comprueba vigencia antes y después de escribir un provisional",
+      "bound": "Subcriterio: rechaza publicar sin autoridad vigente; no acredita red OTA ni admisión ZIP completa.",
+      "requirement": "REC-06",
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs"
+    },
+    {
+      "campaign": "coord-execution-populations/roku",
+      "suite": "track_selection",
+      "label": "Bad CRC leaves inventory unpublished",
+      "authority": "doc/architecture/ts-proxy.rst#T06 y T07 prueban, con dobles de socket",
+      "bound": "Distingue inventario no publicado, conocido y sin pistas de audio con TS sintético.",
+      "requirement": "REC-03",
+      "pbi": "XPR-PBI-ASIS-R03"
+    },
+    {
+      "campaign": "coord-execution-populations/roku",
+      "suite": "track_selection",
+      "label": "Complete audio inventory",
+      "authority": "doc/architecture/ts-proxy.rst#T06 y T07 prueban, con dobles de socket",
+      "bound": "Distingue inventario no publicado, conocido y sin pistas de audio con TS sintético.",
+      "requirement": "REC-03",
+      "pbi": "XPR-PBI-ASIS-R03"
+    },
+    {
+      "campaign": "coord-execution-populations/roku",
+      "suite": "track_selection",
+      "label": "Video only inventory",
+      "authority": "doc/architecture/ts-proxy.rst#T06 y T07 prueban, con dobles de socket",
+      "bound": "Distingue inventario no publicado, conocido y sin pistas de audio con TS sintético.",
+      "requirement": "REC-03",
+      "pbi": "XPR-PBI-ASIS-R03"
+    },
+    {
+      "campaign": "coord-execution-populations/roku",
+      "suite": "audio_ownership",
+      "label": "Prior inventory still visible",
+      "authority": "doc/architecture/audio.rst#Evidencia candidata: ``XPR-TSK-ASIS-R05-05``",
+      "bound": "Corresponde a inventario publicado y pertenencia; no a continuidad audible.",
+      "pbi": "XPR-PBI-ASIS-R05",
+      "task": "XPR-TSK-ASIS-R05-05"
+    },
+    {
+      "campaign": "coord-execution-populations/roku",
+      "suite": "audio_ownership",
+      "label": "Old notification rejected",
+      "authority": "doc/architecture/audio.rst#Evidencia candidata: ``XPR-TSK-ASIS-R05-05``",
+      "bound": "Corresponde a inventario publicado y pertenencia; no a continuidad audible.",
+      "pbi": "XPR-PBI-ASIS-R05",
+      "task": "XPR-TSK-ASIS-R05-05"
+    },
+    {
+      "campaign": "coord-execution-populations/roku",
+      "suite": "audio_ownership",
+      "label": "New inventory admitted",
+      "authority": "doc/architecture/audio.rst#Evidencia candidata: ``XPR-TSK-ASIS-R05-05``",
+      "bound": "Corresponde a inventario publicado y pertenencia; no a continuidad audible.",
+      "pbi": "XPR-PBI-ASIS-R05",
+      "task": "XPR-TSK-ASIS-R05-05"
+    },
+    {
+      "campaign": "coord-execution-populations/roku",
+      "suite": "audio_ownership",
+      "label": "Empty notification admitted",
+      "authority": "doc/architecture/audio.rst#Evidencia candidata: ``XPR-TSK-ASIS-R05-05``",
+      "bound": "Corresponde a inventario publicado y pertenencia; no a continuidad audible.",
+      "pbi": "XPR-PBI-ASIS-R05",
+      "task": "XPR-TSK-ASIS-R05-05"
+    },
+    {
+      "campaign": "coord-execution-populations/bridge-wire",
+      "suite": "session_delivery",
+      "label": "Current node cannot admit stale epoch",
+      "authority": "doc/architecture/session-race.rst#Cualificación sintética residual R02-04",
+      "bound": "Correlación parcial de propietario/época y STOP sin sockets ni planificador nativos.",
+      "obligation": "XPR-COORD-OBL-D02-R02",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "task": "XPR-TSK-ASIS-R02-04"
+    },
+    {
+      "campaign": "coord-execution-populations/bridge-wire",
+      "suite": "session_delivery",
+      "label": "Fresh epoch cannot admit canceled node",
+      "authority": "doc/architecture/session-race.rst#Cualificación sintética residual R02-04",
+      "bound": "Correlación parcial de propietario/época y STOP sin sockets ni planificador nativos.",
+      "obligation": "XPR-COORD-OBL-D02-R02",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "task": "XPR-TSK-ASIS-R02-04"
+    },
+    {
+      "campaign": "coord-execution-populations/bridge-wire",
+      "suite": "session_delivery",
+      "label": "Pending stop has no unscoped remote stop",
+      "authority": "doc/architecture/session-race.rst#Cualificación sintética residual R02-04",
+      "bound": "Correlación parcial de propietario/época y STOP sin sockets ni planificador nativos.",
+      "obligation": "XPR-COORD-OBL-D02-R02",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "task": "XPR-TSK-ASIS-R02-04"
+    },
+    {
+      "campaign": "coord-execution-populations/bridge-wire",
+      "suite": "session_delivery",
+      "label": "Late result leaves URL",
+      "authority": "doc/architecture/session-race.rst#Cualificación sintética residual R02-04",
+      "bound": "Correlación parcial de propietario/época y STOP sin sockets ni planificador nativos.",
+      "obligation": "XPR-COORD-OBL-D02-R02",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "task": "XPR-TSK-ASIS-R02-04"
+    },
+    {
+      "campaign": "coord-execution-populations/bridge-wire",
+      "suite": "session_delivery",
+      "label": "Stop stays targeted",
+      "authority": "doc/architecture/session-race.rst#Cualificación sintética residual R02-04",
+      "bound": "Correlación parcial de propietario/época y STOP sin sockets ni planificador nativos.",
+      "obligation": "XPR-COORD-OBL-D02-R02",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "task": "XPR-TSK-ASIS-R02-04"
+    },
+    {
+      "campaign": "coord-execution-populations/desktop",
+      "suite": "portable",
+      "label": "Bridge writer rejects stale before header",
+      "authority": "doc/architecture/bridge.rst#Si se observa revocación después del encabezado",
+      "bound": "Frontera del escritor antes o después de encabezados; no socket real.",
+      "obligation": "XPR-COORD-OBL-D02-R02",
+      "pbi": "XPR-PBI-ASIS-D02",
+      "test_source": "tests/desktop/SessionResponseCharacterization.cs"
+    },
+    {
+      "campaign": "coord-execution-populations/desktop",
+      "suite": "portable",
+      "label": "Bridge writer omits body after header revocation",
+      "authority": "doc/architecture/bridge.rst#Si se observa revocación después del encabezado",
+      "bound": "Frontera del escritor antes o después de encabezados; no socket real.",
+      "obligation": "XPR-COORD-OBL-D02-R02",
+      "pbi": "XPR-PBI-ASIS-D02",
+      "test_source": "tests/desktop/SessionResponseCharacterization.cs"
+    }
+  ]
+}

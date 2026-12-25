@@ -1,0 +1,80 @@
+Cartera operativa de Coordinación
+==================================
+
+:Autoridad local: XPR-COORD-01, Assignment XPR-COORD-A0001.
+:Línea base aceptada para continuidad: 963a2d4.
+:Límite: no se reactivan Workers, no hay push, cambios a BLD07, OTA real ni sustitución del libro operativo.
+
+Universo y reglas de ejecución
+-------------------------------
+
+El inventario de obligaciones se lee de
+``backlog/direct-obligations.json``: D05, D02/R02, perfiles, traslado
+documental y cualificación nativa. ``backlog/product-backlog.json`` define
+los PBI; ``backlog/execution-register.json`` y Task Board conservan las 108
+tareas históricas y sus dependencias. El corte contiene 94 en revisión,
+nueve en refinamiento, tres en curso por ejecución parcial observada y
+dos bloqueadas. Ninguna se reasigna ni se declara aceptada por haber sido
+inventariada. El programa sólo activa trabajo que se derive de
+la autoridad de Coordinación. Los 13 PBI de infraestructura y las 58
+líneas de fuente del control de coordinación no son despachos ni
+autorización de ejecución.
+
+Carriles de trabajo y criterios
+--------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 23 34 43
+
+   * - Responsabilidad
+     - Resultado o siguiente unidad ejecutable
+     - Dependencia y límite
+   * - Gestión, Dashboard y RTM
+     - Acreditar cada denominador contra la bitácora y el control de poblaciones; conciliar oráculos individuales de los próximos requisitos.
+     - Único escritor de las fuentes de gestión. Un enlace de alcance no demuestra cobertura. Requiere autoridad y artefacto por oráculo. Portal conserva vínculos agrupados pendientes.
+   * - Revisión semántica
+     - Agrupar por familia, cotejar preimagen y escribir un dictamen explícito por unidad; avanzar después de audio/reproducción sobre transporte y contratos de sesión.
+     - Puede investigar en paralelo en modo lectura. Fusionar el expediente y actualizar la misma fuente de revisión en una sola pasada; no transferir dictamen a un hash cambiado.
+   * - Audio y revisión técnica
+     - Conciliado el traslado histórico y tres ediciones posteriores. Siguiente frontera: inventario, pista seleccionada y continuidad audible no son lo mismo.
+     - Control Git acotado, sin reapertura del traslado ni relajación de BLD07. Los oráculos brs no acreditan señalización efectiva en dispositivo.
+   * - D05 y Windows/NTFS
+     - Preparado el arnés reproducible; ejecutar sólo tras verificar escritorio conectado, volumen y .NET Framework. Preservar resultados por caso.
+     - No se detectó cliente de escritorio conectado. No se ejecuta Installer distribuido. En WinForms/STA quedan callbacks, cierre de handles y recuperación bajo interrupción.
+   * - D02/R02 y correlación
+     - Mantener diferenciadas la regresión Roku y la relectura de bytes. Siguiente frontera: propietario, SID y época para confirmación tardía bajo runtime real.
+     - Sin arranque de servidores o dispositivos externos. La simultaneidad con D05 es admisible con directorios y artefactos separados; aceptación nativa no se infiere.
+   * - Perfiles y X02
+     - Repetición con Node 22.16.0, npm 10.9.2, brs y BrighterScript; SDK/Roslyn y referencias net48; ILSpy sobre el arnés local. Siguiente paso: conciliar receptores de distribuciones restantes.
+     - Ejecución y hashes no sustituyen autorización de consumo, comprobación de firma, licencias ni X02. Cualificación nativa distinta.
+   * - Custodia y publicación
+     - Por commit: Git Gate, árbol limpio, bundle con padre conocido, materialización independiente y verificación del archivo.
+     - Se serializa después de cerrar cada lote para representar un corte estable. Library sirve de custodia privada, no de promoción operativa ni push remoto.
+   * - Riesgos y cualificación física
+     - Vigilar falsos verdes por duplicación, datos congelados o compilados; distinguir reinicio del diario de evidencia de continuidad de pista/sesión.
+     - Si no hay hardware autorizado se conserva NOT_RUN. No convertir limitaciones locales en bloqueos de ingeniería independiente.
+
+Responsabilidades recurrentes propuestas
+----------------------------------------
+
+* En cada incremento: validar poblaciones y Git Gate, publicar sólo
+  bundles confirmados, comprobar huellas y poder recuperar el padre.
+* Semanal: revisar brechas nuevas de RTM, revisiones semánticas y vínculos
+  con evidencias vencidas o modificadas. Informar sólo desviaciones
+  accionables, no repetir el mismo estado.
+* Mensual: revisar anuncios oficiales de Roku, .NET, Node y dependencias
+  fijadas; informar compatibilidad y riesgos sin actualizar herramientas
+  automáticamente ni cambiar el perfil contractual.
+* Al conectar equipo o recibir evidencia nativa: verificar precondiciones
+  y reconciliar el acta. Reservar confirmación para una ampliación de
+  alcance, una excepción de autoridad o un bloqueo real.
+
+La ejecución actual se mantiene en el entorno propio, sin tareas
+separadas de ChatGPT/Codex ni Workers. Las capacidades preferidas son
+Git local, el generador y validadores, Activity para el estado y Library
+para la recuperación independiente. Usar un conector para consultar
+fuentes autorizadas y sólo en lectura si el repositorio no basta.
+Si más adelante hay un equipo conectado, evaluar el acceso concreto
+antes de operar. Una tarea Codex independiente consumiría límites
+compartidos y se informaría antes de iniciarla.

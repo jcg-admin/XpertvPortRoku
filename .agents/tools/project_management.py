@@ -14,6 +14,8 @@ import execution_register
 import planning_control
 import project_management_reconciliation
 import project_management_reproduced
+import project_management_populations
+import project_management_audio
 
 ROOT = Path(__file__).resolve().parents[2]
 MANAGEMENT = "doc/project-management/"
@@ -310,7 +312,9 @@ def document_discrepancy(root):
             digest = hashlib.sha256(result.stdout).hexdigest()
             if digest == example["expected"]["sha256"]:
                 candidates.append({"revision": rev, "path": name})
+    scoped = project_management_audio.verify(root, load(root, project_management_audio.CONTROL))
     return {
+        "scoped_verification": scoped,
         "id": "DOC-POSTIMAGE", "path": path, "observed_sha256": current,
         "last_touch": local_revision(root, path),
         "expected_sha256": example["expected"]["sha256"],
@@ -446,9 +450,9 @@ def build(root):
     findings.extend([
         ["D05", "Portable functional failure", "open", "El retiro borra un archivo reemplazante.",
          DESKTOP, "Reproducir y corregir en incremento técnico separado."],
-        [discrepancy["id"], "Historical relocation postimage", "open",
-         f"Esperado {discrepancy['expected_sha256']}; actual {discrepancy['observed_sha256']}.",
-         discrepancy["path"], "Adjudicar postimagen histórica y regla de comparación."],
+        [discrepancy["id"], "Historical relocation postimage", "verified_documentary_evolution",
+         "Preimagen, traslado, postimagen congelada y tres ediciones comprobados en Git.",
+         project_management_audio.CONTROL, "El verificador general BLD07 no se modifica."],
         ["NATIVE", "Qualification pending", "open", "Roku físico y Windows/net48 no ejecutados.",
          CONTINUITY, "Esperar condiciones y autorización; mantener NOT_RUN."],
         ["TEST-LINKAGE", "Individual test requirement gaps", "open",
@@ -608,6 +612,23 @@ def build(root):
         row[0].startswith(MANAGEMENT) for row in sheets["Document Inventory"]["rows"]
     )
     project_management_reproduced.apply_reproduced_evidence(root, sheets, summary)
+    project_management_populations.apply(root, sheets, summary)
+    scoped_controls = [
+        ("XPR-COORD-OBL-DOC", project_management_audio.CONTROL,
+         "verified_documentary_evolution", "Control acotado; BLD07 conserva su regla."),
+        ("XPR-COORD-OBL-PROFILES", RUNS + "coord-execution-populations/receipt.json",
+         "verified_local_contractual_profiles", "Soporte local comprobado; X02 y ejecución nativa no se cierran."),
+    ]
+    for obligation, authority, code, bound in scoped_controls:
+        file = root / authority
+        sheets["Evidence Register"]["rows"].append([
+            obligation, file.name, authority, path_digest(file), file.stat().st_size,
+            OWNER, local_revision(root, authority), "available", "indexed_bytes", code, authority,
+        ])
+        sheets["Traceability Matrix"]["rows"].append([
+            authority, "EVIDENCES", obligation, code, authority,
+        ])
+        sheets["Compliance Matrix"]["rows"].append([obligation, code, bound, authority])
     return {"summary": summary, "sheets": sheets}
 
 

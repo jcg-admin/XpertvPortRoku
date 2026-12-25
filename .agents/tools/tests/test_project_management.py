@@ -65,7 +65,7 @@ class ProjectManagementTest(unittest.TestCase):
             if relation == "VERIFIES":
                 self.assertIn(start, tests)
                 self.assertIn(end, requirements)
-                self.assertIn(level, {"historical_simulation", "partial_source_double", "portable_direct"})
+                self.assertIn(level, {"historical_simulation", "partial_source_double", "portable_direct", "bounded_source_assertion"})
             if relation == "EVIDENCES":
                 self.assertIn(start, paths)
                 self.assertIn(end, tests | tasks | actions)
@@ -78,6 +78,17 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertNotIn("not_qualified", coverage)
         self.assertEqual(coverage["observed_constraint"], 0)
         self.assertGreaterEqual(len(self.rows("Observed NFR Constraints")), 11)
+
+    def test_complete_current_and_nonadditive_populations(self):
+        rows = self.rows("Test Cases")
+        current = Counter((r[1], r[3]) for r in rows if r[13] == "current")
+        self.assertEqual(current, {("Desktop portable vigente", "PASS"): 78,
+                                   ("Roku local vigente", "PASS"): 362})
+        overlap = [r for r in rows if r[13] == "overlap_not_additive"]
+        self.assertEqual(len(overlap), 99)
+        self.assertEqual(len({r[6] for r in overlap}), 99)
+        self.assertIn("REC-06", {r[10] for r in rows if r[13] == "current"})
+        self.assertTrue(any(r[16] == "XPR-TSK-ASIS-R02-04" for r in overlap))
 
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):
         cases = {r[0]: r for r in self.rows("Test Cases")
@@ -123,7 +134,14 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(dashboard["B6"].value, 108)
         self.assertEqual(dashboard["B24"].value, 725)
         self.assertEqual([dashboard[f"B{row}"].value for row in range(29, 34)],
-                         [352, 70, 1, 42, 113])
+                         [362, 78, 0, 42, 113])
+        metrics = {r[0]: r[1] for r in dashboard.iter_rows(min_row=6, max_col=2, values_only=True)}
+        self.assertEqual({key: metrics[key] for key in (
+            "Desktop histórico PASS", "Desktop histórico FAIL",
+            "Roku histórico PASS", "Roku vigente FAIL", "Replay cruzado no aditivo")}, {
+            "Desktop histórico PASS": 70, "Desktop histórico FAIL": 1,
+            "Roku histórico PASS": 352, "Roku vigente FAIL": 0, "Replay cruzado no aditivo": 99,
+        })
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()
