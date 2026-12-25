@@ -1,0 +1,12 @@
+{
+  "source_repo": "not_product",
+  "physical_execution": "NOT_RUN",
+  "sideloader_run": false,
+  "ota_run": false,
+  "network_test": "loopback_only",
+  "ffmpeg": "7.1.6",
+  "brighterscript": "0.73.9 (candidate source check, createPackage=false, copyToStaging=false)",
+  "media_verification": "full local decode of master, both media playlists, TS and SubRip",
+  "server_http_checks": 8,
+  "media_files": 13
+}

@@ -1,0 +1,6 @@
+sdk.tar.gz: OK
+net48.nupkg: OK
+fd7637fa53e4e1c624fe6eeb8be3a48b94923ea5817d6081d44b9d151b164525  build-one/D05Supplement.exe
+1c9a336b7ccbdf2c589525a0fb89444e1ce920183a393b8ab07d188c21bcd32d  Supplement.cs
+89b4d675b4b0f03dd577af968c8ad99c6c9ddeee9e4917fa74cf22df31fc32c2  Installer.original
+3d855aaa648b4ddded34105250a6d7385c1b907b913de43ad088eafacf93d07b  Declarations.cs
