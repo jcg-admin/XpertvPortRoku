@@ -1,5 +1,5 @@
 {
-  "evidence_commit": "8df7adc604adf07163fea730a00df54b086f269c",
+  "evidence_commit": "79feeda40a7c4beff8d90ffb2bb37776fd2df013",
   "dashboard_current": {
     "Desktop portable vigente": {
       "PASS": 78
@@ -230,6 +230,34 @@
         "coord-execution-populations/roku",
         "coord-execution-populations/desktop"
       ]
+    },
+    {
+      "campaign": "coord-execution-populations/bridge-wire-producer",
+      "profile": "D02/R02 productor de bytes Desktop",
+      "selection": "overlap_not_additive",
+      "bound": "Repite la población Desktop y emite las cinco respuestas sintéticas del replay.",
+      "revision": "963a2d4707067bc64d28cd315523ddbcfd6fd699",
+      "total": 79,
+      "population_contract": {
+        "wire_producer": 79
+      },
+      "suites": [
+        {
+          "suite": "wire_producer",
+          "log": ".agents/workspace/product-characterization/runs/coord-execution-populations/bridge-wire/desktop.log",
+          "test_source": "tests/desktop/SessionResponseCharacterization.cs",
+          "brs": false,
+          "sha256": "394c8767f896232894f5860f26bae1a70c31ccdb963337236fea6c68107e5d0c",
+          "counts": {
+            "PASS": 79
+          },
+          "labels_sha256": "82eb98cbd7093cc44825367a2b363ff4f78f80ec8ded8ac7b4485c2df1fc973c",
+          "exit_status": ".agents/workspace/product-characterization/runs/coord-execution-populations/bridge-wire/desktop.exit"
+        }
+      ],
+      "overlaps": [
+        "coord-execution-populations/desktop"
+      ]
     }
   ],
   "individual_links": [
@@ -320,7 +348,8 @@
       "authority": "doc/architecture/installer-flow.rst#Publish comprueba vigencia antes y después de escribir un provisional",
       "bound": "Subcriterio: rechaza publicar sin autoridad vigente; no acredita red OTA ni admisión ZIP completa.",
       "requirement": "REC-06",
-      "test_source": "tests/desktop/PackageSelectionCharacterization.cs"
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs",
+      "pbi": "XPR-PBI-ASIS-D04"
     },
     {
       "campaign": "coord-execution-populations/roku",
@@ -454,6 +483,17 @@
       "obligation": "XPR-COORD-OBL-D02-R02",
       "pbi": "XPR-PBI-ASIS-D02",
       "test_source": "tests/desktop/SessionResponseCharacterization.cs"
+    },
+    {
+      "campaign": "coord-execution-populations/desktop",
+      "suite": "portable",
+      "label": "Installer sequence stale after write retains predecessor",
+      "authority": "doc/architecture/installer-flow.rst#En fuente privada inc-0018, verificar epochs tras cerrar provisional",
+      "bound": "Cotejo del subcriterio de vigencia y preservación de selección previa; no equivale a ejecutar los casos privados AUT-01–07.",
+      "requirement": "REC-06",
+      "test_source": "tests/desktop/PackageSelectionCharacterization.cs",
+      "pbi": "XPR-PBI-ASIS-D04",
+      "task": "XPR-TSK-ASIS-D04-01"
     }
   ]
 }

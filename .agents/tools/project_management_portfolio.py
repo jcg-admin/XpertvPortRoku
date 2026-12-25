@@ -1,0 +1,49 @@
+"""Genera el inventario de responsabilidades sin modificar fuentes ni despachos."""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+
+
+def portfolio(model):
+    """Clasifica la próxima lectura o adjudicación, no autoriza nueva ejecución."""
+    sheets = model["sheets"]
+    rows = []
+    for record in sheets["Action Register"]["rows"]:
+        ident, _, topic, state, owner, pbi, criterion, action, source = record
+        rows.append(["direct_obligation", ident, topic, state, owner, pbi, None,
+                     criterion, action, source])
+    for task in sheets["Task Board"]["rows"]:
+        ident, topic, pbi = task[:3]
+        state = task[5]
+        action = {
+            "review": "Cotejar evidencia existente; decidir alcance y límite sin reactivar el despacho.",
+            "refinement": "Verificar autoridad, entradas y DoR antes de cualquier nueva ejecución.",
+            "in_progress": "Separar el criterio pendiente de la porción ya verificada; resolver dependencia.",
+            "blocked": "Conservar impedimento; no impulsar tareas dependientes sin resolverlo.",
+        }.get(state, "Conservar estado y comprobar autoridad antes de actuar.")
+        rows.append(["retained_task", ident, topic, state, task[3], pbi, task[16],
+                     task[15], action, task[21]])
+    return rows
+
+
+def main():
+    """Exporta un CSV verificable derivado del mismo corte del libro."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("model", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    rows = portfolio(json.loads(args.model.read_text(encoding="utf-8")))
+    if len({r[1] for r in rows}) != len(rows):
+        raise ValueError("Duplicate portfolio entry")
+    with args.output.open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["Record type", "Identity", "Topic", "State", "Coordinator", "PBI",
+                         "Dependencies", "Expected result", "Next decision", "Source"])
+        writer.writerows(rows)
+
+
+if __name__ == "__main__":
+    main()

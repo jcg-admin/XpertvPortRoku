@@ -85,9 +85,12 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(current, {("Desktop portable vigente", "PASS"): 78,
                                    ("Roku local vigente", "PASS"): 362})
         overlap = [r for r in rows if r[13] == "overlap_not_additive"]
-        self.assertEqual(len(overlap), 99)
-        self.assertEqual(len({r[6] for r in overlap}), 99)
+        self.assertEqual(len(overlap), 178)
+        self.assertEqual(len({r[6] for r in overlap}), 178)
         self.assertIn("REC-06", {r[10] for r in rows if r[13] == "current"})
+        rtm = {r[0]: r for r in self.rows("Operational RTM")}
+        self.assertIn("XPR-PBI-ASIS-D04", rtm["REC-06"][5])
+        self.assertIn("XPR-TSK-ASIS-D04-01", rtm["REC-06"][6])
         self.assertTrue(any(r[16] == "XPR-TSK-ASIS-R02-04" for r in overlap))
 
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):
@@ -140,7 +143,7 @@ class ProjectManagementTest(unittest.TestCase):
             "Desktop histórico PASS", "Desktop histórico FAIL",
             "Roku histórico PASS", "Roku vigente FAIL", "Replay cruzado no aditivo")}, {
             "Desktop histórico PASS": 70, "Desktop histórico FAIL": 1,
-            "Roku histórico PASS": 352, "Roku vigente FAIL": 0, "Replay cruzado no aditivo": 99,
+            "Roku histórico PASS": 352, "Roku vigente FAIL": 0, "Replay cruzado no aditivo": 178,
         })
         self.assertFalse(any(
             cell.data_type == "e"

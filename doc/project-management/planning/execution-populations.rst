@@ -5,8 +5,8 @@ Los indicadores vigentes derivan de
 ``quality/execution-populations.json`` y sus bitácoras Git congeladas.
 La corrida Desktop de 78 casos y la corrida Roku de 362 aserciones
 son referencias vigentes independientes. La reproducción cruzada de
-99 aserciones vuelve a usar oráculos con bytes Desktop: queda completa
-en Test Cases, marcada como no aditiva. El histórico 70 PASS/1 FAIL
+99 aserciones reutiliza oráculos con bytes Desktop. Su productor reejecuta 79 casos. Ambas poblaciones quedan completas
+en Test Cases, marcadas como no aditivas. El histórico 70 PASS/1 FAIL
 Desktop y 352 PASS Roku conserva su perfil y no alimenta el total
 vigente. Compilar net48 no es ejecutar y no se mezcla con .NET 8.
 

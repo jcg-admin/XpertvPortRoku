@@ -66,7 +66,7 @@ of Done, que requieren adjudicación independiente.
 
 Los denominadores vigentes son 78 casos Desktop portables y 362
 aserciones Roku locales. El histórico conserva 70 PASS/1 FAIL Desktop
-y 352 PASS Roku; los 99 oráculos del replay cruzado no se suman. Los
+y 352 PASS Roku; las 99 aserciones del replay cruzado y los 79 casos de su productor Desktop no se suman. Los
 casos y sus bitácoras se reconcilian en el control de poblaciones de
 ejecución. Compilar net48 no acredita ejecución Windows. No se publica
 un porcentaje global de avance.

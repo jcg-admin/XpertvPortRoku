@@ -147,9 +147,10 @@ def assign_case_edges(root, sheets, links, by_label, targets):
             matrix.append([case[0], relation, value, "bounded_source_assertion", locator])
             if field == "requirement":
                 case[11] = "linked"
-                for col, item in ((8, case[0]), (10, evidence)):
-                    prior = rtm[value][col].split(" | ") if rtm[value][col] else []
-                    rtm[value][col] = join([*prior, item])
+                for col, item in ((5, pbi), (6, task), (8, case[0]), (10, evidence)):
+                    if item:
+                        prior = rtm[value][col].split(" | ") if rtm[value][col] else []
+                        rtm[value][col] = join([*prior, item])
                 if coverage[value][4] in ("candidate_characterization", "candidate_no_link"):
                     coverage[value][4] = "bounded_source_assertion"
                     rtm[value][11] = "bounded_source_assertion"
