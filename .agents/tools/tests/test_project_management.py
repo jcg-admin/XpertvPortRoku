@@ -68,7 +68,7 @@ class ProjectManagementTest(unittest.TestCase):
                 self.assertIn(level, {"historical_simulation", "partial_source_double", "portable_direct"})
             if relation == "EVIDENCES":
                 self.assertIn(start, paths)
-                self.assertIn(end, tests | tasks)
+                self.assertIn(end, tests | tasks | actions)
             if relation == "REALIZES":
                 self.assertIn(start, tasks | actions)
                 self.assertIn(end, pbi)
