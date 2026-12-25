@@ -1,0 +1,88 @@
+{
+  "authority": {
+    "role": "Direcci\u00f3n",
+    "message": "Sentinel_372549c8752081918383be8dd06aac6d",
+    "issued_at": "2026-12-25T15:42:47-06:00"
+  },
+  "published_base": "6f071398a1491cf68a77aa30ca0b7a304482a275",
+  "supplement_sources": "f24af9f6a504aa3c2ab08dd2b1502a7f6876cb21",
+  "cases": {
+    "abrupt_child_reopen": {
+      "sha256": "db8dcd5d74ffa8894bc58bdc617b869306981eb7f0349410ed67bd84b8fa4ac1",
+      "library_file_id": "libfile_bc1b0111810c81919f4845d239eff949",
+      "bytes": 1493,
+      "result": {
+        "id": "abrupt_child_reopen",
+        "observed": "PASS",
+        "exit_code": 0,
+        "timed_out": false,
+        "stdout_sha256": "c0248009006ca36d22067ca1d009007349f99c4c89ca365efbc0d70cef02069a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "observation_validation": true
+      },
+      "execution_sha256": "07ffe99e31b4ed534633ce7bf2c3893168f47c2f936835a45151a2733311734a",
+      "dotnet_release": 533509,
+      "observations": 9,
+      "disposition": "accepted_native_windows_ntfs",
+      "variants": [
+        "equal_byte_successor",
+        "original_owned"
+      ]
+    },
+    "acl_denial": {
+      "sha256": "f01d805a2c624e63d839e446a41990da19927769ad8c5bcb480411fab7736020",
+      "library_file_id": "libfile_33ec03c025dc81919b5a99954c010c09",
+      "bytes": 1496,
+      "result": {
+        "id": "acl_denial",
+        "observed": "REVIEW",
+        "exit_code": 1,
+        "timed_out": false,
+        "stdout_sha256": "0ec14fcef4936a0ac3e01539327ff151784ed12296ab5322f7bd3c573d510e77",
+        "stderr_sha256": "4668fe6746f2476c8d3fca2564a37bc1103a2037cb56c5031716f0476036da8c",
+        "observation_validation": false
+      },
+      "execution_sha256": "965c8d3b3d5c1860738244a8d894f2237cb57b67aba40b425ddff5a58b68086d",
+      "dotnet_release": 533509,
+      "observations": 4,
+      "objects": [
+        {
+          "target": "owned_file",
+          "raw_ordered_dacl_equal": true,
+          "dacl_flags_equal": false,
+          "sddl_equal": false,
+          "introduced_explicit_rule_count": 0,
+          "baseline_dacl_count": 3,
+          "restored_dacl_count": 3
+        },
+        {
+          "target": "fixture_directory",
+          "raw_ordered_dacl_equal": true,
+          "dacl_flags_equal": false,
+          "sddl_equal": false,
+          "introduced_explicit_rule_count": 0,
+          "baseline_dacl_count": 3,
+          "restored_dacl_count": 3
+        }
+      ],
+      "identified_flags": null,
+      "disposition": "open_flags_not_recorded",
+      "first_terminal_error": "System.InvalidOperationException: Fixture directory ACL restoration"
+    }
+  },
+  "campaign_0007_reexecuted": false,
+  "continue_obligation_for_acl": true,
+  "acl_only_diagnostic": {
+    "archive": "xpr-d05-acl-flags-windows.zip",
+    "bytes": 54671,
+    "sha256": "2c1a851a35e87c18691f6863e07e1009890467b2c9087abc78948efd78cc7ee3",
+    "library_file_id": "libfile_7356361cff4481918931c197ca31739e",
+    "source_revision": "cad36ea8fb6376a430f7d9b611c42283827f2362",
+    "proof": ".agents/workspace/product-characterization/runs/coord-autonomy-network/acl-flags-build-proof.json",
+    "proof_sha256": "e42ee3a7f1e738703538b9ae5f040a7582dd67c7343a2d27cc1c0daedb370625",
+    "case": "acl_denial",
+    "status": "COMPILED_NOT_RUN",
+    "abrupt_included": false,
+    "custody_verified": true
+  }
+}

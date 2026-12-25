@@ -1,0 +1,25 @@
+{
+  "kit_source_revision": "cad36ea8fb6376a430f7d9b611c42283827f2362",
+  "original_installer_revision": "eb50561fb574a9afc49da09e70c25324618117fa",
+  "build": {
+    "roslyn_sdk": "8.0.428",
+    "references": "net48 1.0.3",
+    "deterministic_builds": 2,
+    "build_log_sha256": "e987a4df83c6c341f535902d424088d3e1964bd513707ab390e396dcb72649b5"
+  },
+  "case": "acl_denial",
+  "status": "COMPILED_NOT_RUN",
+  "product_code_unchanged": true,
+  "abrupt_included": false,
+  "campaign_0007_reexecuted": false,
+  "identities": {
+    "D05Supplement.exe": "9902e7e3629d3de209dfc904c799eb910bc184f977b798924e61d421320a652b",
+    "README.md": "85c20d371ca64f01079d505b4fb82d72c3e9ea7b4d72c9d31615cf2aae75db89",
+    "run_windows.py": "a0ca9c71deabbfed10c360f1839ce40224c91a81086641f28373d3ca1a9373f8",
+    "source/Declarations.cs": "3d855aaa648b4ddded34105250a6d7385c1b907b913de43ad088eafacf93d07b",
+    "source/Installer.original": "89b4d675b4b0f03dd577af968c8ad99c6c9ddeee9e4917fa74cf22df31fc32c2",
+    "source/Supplement.cs": "ab3e0dbdc1faa99e91fb7d80bc2010f54bacfc2fa6861f1dede0f77ac2d6a384",
+    "source/build.sh": "8805e37e8e99941015a0aa54ba8a203d05e1d565d7a9007e31e01020096e661f",
+    "test_flags.py": "e5ac774579446651b94fddea0b8e89017a0efc1a45751c3418b8abe8b57d7530"
+  }
+}

@@ -259,6 +259,14 @@ class ProjectManagementTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             read_authority(management.ROOT, {KEY})
 
+    def test_native_d05_acceptance_does_not_accept_acl_or_the_obligation(self):
+        state = self.model["summary"]["d05_successor_adjudication"]
+        self.assertEqual(state, {"accepted_native": 1, "acl_pending": 1, "obligation_closed": False})
+        cases = {row[1]: row[8] for row in self.rows("Evidence Register")
+                 if row[9] == "d05_successor_native_result"}
+        self.assertEqual(cases, {"abrupt_child_reopen": "accepted_native_windows_ntfs",
+                                 "acl_denial": "open_flags_not_recorded"})
+
     def test_acceptance_views_separate_history_and_requirement_scope(self):
         execution = {r[0]: r for r in self.rows("Execution Register")}
         self.assertFalse(execution["XPR-TSK-ASIS-D05-03"][12])
@@ -312,7 +320,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual({name: (kit["prepared"], kit["executed"])
                           for name, kit in readiness["kits"].items()},
                          {"windows_d05": (2, 0), "roku_lan": (4, 0), "roku_component_lan": (2, 0),
-                          "windows_d05_successor": (2, 0)})
+                          "windows_d05_successor": (2, 2), "windows_d05_acl_flags": (1, 0)})
         self.assertEqual(readiness["kits_not_run"], 3)
         self.assertEqual(readiness["kits"]["windows_d05"]["reported_review"], 2)
         self.assertEqual(readiness["kits"]["windows_d05"]["adjudicated"], 2)
