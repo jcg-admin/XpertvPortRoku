@@ -127,6 +127,8 @@ const metrics = [
   ["Kits nativos preparados, no ejecutados", has("Evidence Register", "J", "prepared_native_not_run"), "Custodia verificada; ejecución reservada a Dirección"],
   ["Dependencias históricas fuera de ruta", has("Dependencies", "E", "required_excluded_by_direction"), "Pendientes archivadas; no cuentan como resueltas"],
   ["Resultados dirigidos por fase, no aditivos", count("Directed Results", "A"), "Fases y controles de alcance acotado; no se suman a campañas vigentes"],
+  ["Roku físico: casos con reproducción visible", has("References", "A", "roku_diagnostic_visual"), "Cuatro casos de un canal diagnóstico; no acredita audio, subtítulos ni autonomía"],
+  ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
 
 
@@ -279,6 +281,8 @@ const expected_populations = {
   "Kits nativos preparados, no ejecutados": model.summary.hybrid_readiness.kits_not_run,
   "Dependencias históricas fuera de ruta": op.dependencies.mandatory_historical_excluded,
   "Resultados dirigidos por fase, no aditivos": model.summary.audit_populations.directed_phase_records,
+  "Roku físico: casos con reproducción visible": model.summary.roku_physical_diagnostic.visual_observed,
+  "Roku físico: casos con criterio pendiente": model.summary.roku_physical_diagnostic.cases_open,
 
   "Tareas iniciadas con evidencia histórica": model.summary.completion_control.historically_started ?? 0,
   "Tareas con terminación verificada": model.summary.completion_control.verified_deliverable_scope ?? 0,

@@ -1,0 +1,19 @@
+{
+  "authority": "Dirección",
+  "message": "Sentinel_af5cc4c10f24819182bd5d3d76cfee63",
+  "revision": "ce098a06efe786380bc30af09fbf933dec5cf2d9",
+  "evidence_level": "direction_attestation",
+  "originals_ingested": false,
+  "scope": "diagnostic_video_node",
+  "platform": {"model": "Roku Express 3930RW", "os": "16.0.4", "build": 853},
+  "kit_sha256": "0d52e25b845afc21090a54b93dac02b00ce0a68e427b9d4e87265f636532c84c",
+  "http": {"total": 50, "200": 39, "206": 11, "errors": 0},
+  "cases": {
+    "ROKU-LAN-HLS-VIDEO": {"visual": "observed", "latency": "open", "loading_percent": [33, 62, 77], "visual_approx_seconds": 183},
+    "ROKU-LAN-HLS-AV": {"visual": "observed", "audio": "unconfirmed"},
+    "ROKU-LAN-TS-AV": {"visual": "observed", "audio": "unconfirmed"},
+    "ROKU-LAN-SUBRIP": {"visual": "observed", "subtitle_download": "observed", "subtitle_display": "unconfirmed"}
+  },
+  "physical_autonomy_criteria_met": 0,
+  "functional_acceptance": false
+}

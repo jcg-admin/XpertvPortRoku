@@ -90,7 +90,8 @@ def main():
                          + 2 * int("hybrid_readiness" in data["summary"])
                          + int("portal_continuation" in data["summary"])
                          + 2 * int("network_autonomy" in data["summary"])
-                         + 2 * int("d05_successor_adjudication" in data["summary"]))
+                         + 2 * int("d05_successor_adjudication" in data["summary"])
+                         + 2 * int("roku_physical_diagnostic" in data["summary"]))
     assert not errors and checked_formulas == expected_formulas
     print(json.dumps({
         "head": data["summary"]["requirements_audit"]["source_head"],

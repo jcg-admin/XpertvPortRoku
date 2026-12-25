@@ -18,6 +18,7 @@ import project_management_populations
 import project_management_audio
 import project_management_d05_flags
 import project_management_network_autonomy
+import project_management_roku_physical
 import project_management_portal
 import project_management_functional
 import project_management_direction
@@ -713,6 +714,7 @@ def build(root):
     project_management_portal.apply(root, sheets, summary)
     project_management_network_autonomy.apply(root, sheets, summary)
     project_management_d05_flags.apply(root, sheets, summary)
+    project_management_roku_physical.apply(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
 
 
