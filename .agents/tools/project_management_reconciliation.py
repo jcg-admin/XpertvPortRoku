@@ -19,6 +19,7 @@ LES = ("doc/project-management/registers/lessons-learned/"
        "xpr-ll-0001-continuous-integration-and-qualification.rst")
 BACKLOG = "doc/project-management/planning/backlog/"
 TRACE = "doc/requirements/traceability.rst"
+RENDER_ADORNMENT_REVISION = "4ea77dd05584c43b5d09e8a60e33ba45a44175ba"
 
 
 def git(root, *args):
@@ -78,6 +79,31 @@ def blocks(root, path, id_pattern):
             statement.append(rest.strip())
         result[key] = (" ".join(statement), f"{path}:{i + 1}")
     return result
+
+
+def adornment_corrections(root):
+    """Identifica las preimágenes del cambio editorial ya adjudicado."""
+    revision = RENDER_ADORNMENT_REVISION
+    predecessor = revision + "^"
+    paths = git(root, "diff", "--name-only", "-z", predecessor, revision).decode()
+    verified = {}
+    pattern = re.compile(rb"(?P<mark>[-~=^])(?P=mark){2,}(?=\r?\n$)")
+
+    def normalized(lines):
+        return [pattern.sub(rb"\g<mark>", line) for line in lines]
+
+    for path in paths.split("\0"):
+        if not path.endswith(".rst") or not path.startswith("doc/"):
+            continue
+        current = (root / path).read_bytes()
+        if current != git(root, "show", f"{revision}:{path}"):
+            # Cambios posteriores no heredan la revisión de este corte.
+            continue
+        previous = git(root, "show", f"{predecessor}:{path}")
+        if normalized(previous.splitlines(keepends=True)) != normalized(current.splitlines(keepends=True)):
+            raise ValueError(f"Render correction changed knowledge text: {path}")
+        verified[path] = previous
+    return verified
 
 
 def knowledge_inventory(root, catalog):
@@ -141,6 +167,7 @@ def knowledge_inventory(root, catalog):
         ])
         if old and current is not None:
             pristine[path] = current
+    adornments = adornment_corrections(root)
     for key, unit in sorted(units.items()):
         path = unit["path"]
         historical = git(root, "show", f"{unit['source_revision']}:{path}") if path not in pristine or digest(pristine[path]) != unit["document_sha256"] else pristine[path]
@@ -158,6 +185,15 @@ def knowledge_inventory(root, catalog):
         else:
             pos, match = None, "changed_or_ambiguous"
         first = None if pos is None else current[:pos].count(b"\n") + 1
+        if first is None and (previous := adornments.get(path)) is not None:
+            before = previous.splitlines(keepends=True)
+            offset = sum(len(line) for line in before[:unit["first"] - 1])
+            if previous[offset:offset + len(fragment)] == fragment:
+                first = unit["first"]
+            elif previous.count(fragment) == 1:
+                first = previous[:previous.index(fragment)].count(b"\n") + 1
+            if first is not None:
+                match = "render_adornment_only"
         states = unit["states"]
         if unit["role"] in ("navigation", "generated_view"):
             disposition = "supporting_navigation"

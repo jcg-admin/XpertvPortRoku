@@ -28,7 +28,7 @@ def documentary_dispositions(root, knowledge, units):
             raise ValueError(f"Unknown review authority: {key}")
         row = by_unit[key]["row"]
         current = (unit["sha256"] == review["indexed_sha256"] and
-                   row[9] in ("same_span", "relocated_exact"))
+                   row[9] in ("same_span", "relocated_exact", "render_adornment_only"))
         prior = row[11]
         if current:
             row[11] = "reviewed_documentary"
