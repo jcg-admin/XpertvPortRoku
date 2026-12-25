@@ -1,0 +1,18 @@
+{
+  "source_revision": "f9a8e6ab029da56d71b3dcd2a43e965b64cc76c5",
+  "archive": "xpr-roku-physical-followup.zip",
+  "library_file_id": "libfile_71679f3142488191b24cf48ba34a81d4",
+  "sha256": "4486bc79b82fa7d1000b2e841e798d7040cfbd54a9676b36f8ab3c3b20cc29d6",
+  "bytes": 1630852,
+  "custody_verified": true,
+  "case_scope": "physical_diagnostic_followup",
+  "native_status": "NOT_RUN",
+  "cases": [
+    "ROKU-LAN-HLS-VIDEO",
+    "ROKU-LAN-HLS-AV",
+    "ROKU-LAN-TS-AV",
+    "ROKU-LAN-SUBRIP"
+  ],
+  "isolated_loopback_checks": 18,
+  "checksums_verified": 37
+}

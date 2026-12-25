@@ -3,6 +3,8 @@
 import project_management_reconciliation as audit
 
 SOURCE = "doc/project-management/planning/quality/roku-physical-diagnostic-return.json"
+DELIVERY = (".agents/workspace/product-characterization/runs/coord-roku-physical/"
+            "followup-delivery.json")
 TASK = "XPR-TSK-ASIS-C06-01"
 KEY = "XPR-REQ-TOBE-ROKU-AUTONOMY"
 EXPECTED = {
@@ -82,6 +84,25 @@ def apply(root, sheets, summary):
         "Dirección observó video alrededor del segundo 183; aún no se atribuye causa.",
         SOURCE, "Contrastar un par HLS equivalente con y sin AAC y correlacionar tiempos HTTP.",
     ])
+    followup = audit.read(root, DELIVERY)
+    source = followup["source_revision"]
+    audit.git(root, "merge-base", "--is-ancestor", source, "HEAD")
+    if (set(followup["cases"]) != set(EXPECTED)
+            or followup["native_status"] != "NOT_RUN"
+            or followup["case_scope"] != "physical_diagnostic_followup"
+            or followup["custody_verified"] is not True
+            or followup["isolated_loopback_checks"] != 18):
+        raise ValueError("Roku follow-up preparation cannot confer physical acceptance")
+    locator = "Library:" + followup["library_file_id"]
+    evidence.append([TASK, followup["archive"], locator, followup["sha256"], followup["bytes"],
+                     "XPR-COORD-01", source, "available", "custody_verified",
+                     "prepared_native_not_run", DELIVERY])
+    trace.append([locator, "EVIDENCES", TASK, "prepared_native_not_run", DELIVERY])
+    readiness["kits_not_run"] += 1
+    readiness["kits"]["roku_lan_followup"] = {
+        "prepared": 4, "executed": 0, "archive": followup["archive"],
+    }
+    task[20] = " | ".join(filter(None, [task[20], SOURCE, DELIVERY]))
     summary["roku_physical_diagnostic"] = {
         "executed": 4, "visual_observed": 4, "cases_open": 4, "accepted": 0,
         "http": data["http"],
