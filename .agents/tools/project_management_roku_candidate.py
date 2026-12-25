@@ -99,7 +99,9 @@ def apply_physical_and_successor(root, sheets, summary):
     for name, passes, fails in (("transition-red.log", 3, 15), ("transition-green.log", 18, 0),
                                 ("previous-probes.log", 34, 0)):
         data = (root / (RUN_NEXT + name)).read_bytes()
-        if data.count(b"\nPASS ") != passes or data.count(b"\nFAIL ") != fails:
+        rows = data.splitlines()
+        if (sum(row.startswith(b"PASS ") for row in rows) != passes
+                or sum(row.startswith(b"FAIL ") for row in rows) != fails):
             raise ValueError("Unexpected Roku-only regression verification")
 
     refs = sheets["References"]["rows"]
