@@ -3300,8 +3300,8 @@ sub PlayVodDetail()
     if codec <> "" and supported = false and PcBridge_LoadHost() = ""
         dlg = CreateObject("roSGNode", "StandardMessageDialog")
         dlg.title = "Compatibilidad de video"
-        dlg.message = [codec + " está confirmado para este contenido, pero este Roku informó que no puede decodificarlo."]
-        dlg.buttons = ["Intentar reproducir", "Cancelar"]
+        dlg.message = ["El catálogo o historial indica " + codec + ", que este Roku no admite. Podemos buscar otra variante; no se garantiza que exista."]
+        dlg.buttons = ["Buscar variante compatible", "Cancelar"]
         m.vodDetailWarning = dlg
         dlg.ObserveField("buttonSelected", "OnVodDetailWarning")
         m.top.GetScene().dialog = dlg

@@ -1,0 +1,9 @@
+PASS  CTA offers variant search
+PASS  catalog metadata not guaranteed
+PASS  warning does not start by itself
+PASS  confirm starts unchanged normal pipeline
+PASS  same content remains selected
+PASS  cancel does not start
+PASS  unknown capability does not suppress negotiation
+PASS  explicit bridge keeps normal pipeline
+FAILURES= 0
