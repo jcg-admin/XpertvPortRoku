@@ -516,7 +516,7 @@ index 77cd70d..e14a157 100644
 +                    return ""
 +                end if
 diff --git a/components/Tasks/7be14.brs b/components/Tasks/7be14.brs
-index fde3e58..f4e3bee 100644
+index fde3e58..7f00ab6 100644
 --- a/components/Tasks/7be14.brs
 +++ b/components/Tasks/7be14.brs
 @@ -9,0 +10,4 @@ sub Probe()
@@ -591,11 +591,11 @@ index fde3e58..f4e3bee 100644
 +    out = []
 +    parsed = HlsParseVariants(body)
 +    if parsed.kind <> "master" then return out
-+    pos = 0
++    ordinal = 0
 +    for each variant in parsed.variants
-+        pos = pos + 1
++        ordinal = ordinal + 1
 +        codec = FixtureCodecLabel(variant.codec)
-+        out.Push({phase:"discovered",codec:codec,cause:"declared",ordinal:pos,attempt:attempt,source_index:sourceIndex})
++        out.Push({phase:"discovered",codec:codec,cause:"declared",ordinal:ordinal,attempt:attempt,source_index:sourceIndex})
 +        cap = HlsCodecSupported(hw, variant.codec)
 +        url = HlsVariantUrl(base, variant.ref)
 +        phase = "unverified"
@@ -618,7 +618,7 @@ index fde3e58..f4e3bee 100644
 +                cause = "quality"
 +            end if
 +        end if
-+        out.Push({phase:phase,codec:codec,cause:cause,ordinal:pos,attempt:attempt,source_index:sourceIndex})
++        out.Push({phase:phase,codec:codec,cause:cause,ordinal:ordinal,attempt:attempt,source_index:sourceIndex})
 +    end for
 +    if choice.status = "incompatible"
 +        out.Push({phase:"incompatible",codec:"unknown",cause:"no_compatible",ordinal:0,attempt:attempt,source_index:sourceIndex})

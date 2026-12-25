@@ -13,9 +13,9 @@ sub RunNativeCapabilityProbes()
         print "XPR_NATIVE_CAPABILITY " + FormatJson({codec:item.id, supported:verdict})
     end for
     lf = Chr(10)
-    q = Chr(34)
-    master = "#EXTM3U" + lf + "#EXT-X-STREAM-INF:BANDWIDTH=4000000,RESOLUTION=3840x2160,CODECS=" + q + "hvc1.1.6" + q + lf + "high.m3u8" + lf
-    master = master + "#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1920x1080,CODECS=" + q + "avc1.640028" + q + lf + "compatible.m3u8" + lf
+    quoteChar = Chr(34)
+    master = "#EXTM3U" + lf + "#EXT-X-STREAM-INF:BANDWIDTH=4000000,RESOLUTION=3840x2160,CODECS=" + quoteChar + "hvc1.1.6" + quoteChar + lf + "high.m3u8" + lf
+    master = master + "#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1920x1080,CODECS=" + quoteChar + "avc1.640028" + quoteChar + lf + "compatible.m3u8" + lf
     parsed = HlsParseVariants(master)
     FixtureNativeAssert("mixed_manifest", HlsCatalogLabel(parsed) = "Variantes mixtas")
     choice = HlsSelectVariant(master, "https://fixture.invalid/master.m3u8", info, 2160)
