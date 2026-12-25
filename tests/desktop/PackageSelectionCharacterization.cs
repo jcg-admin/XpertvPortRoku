@@ -397,7 +397,7 @@ namespace XpertvPortRoku.Tests
                 using (var selection = Select(root)) selection.RetryRetirements(Ignore);
                 Require(File.Exists(path) && File.Exists(record));
             }));
-            if (Environment.OSVersion.Platform == PlatformID.Win32NT)
+            if (runner.ListNativeCases || Environment.OSVersion.Platform == PlatformID.Win32NT)
                 RunNativeRetirement(runner);
         }
 

@@ -2,7 +2,8 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$KitDirectory,
-    [Parameter(Mandatory)][string]$OutputDirectory
+    [Parameter(Mandatory)][string]$OutputDirectory,
+    [ValidateRange(15, 3600)][int]$TimeoutSeconds = 300
 )
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT') { throw 'Windows is required' }
@@ -13,12 +14,32 @@ $output = [IO.Path]::GetFullPath($OutputDirectory)
 if (Test-Path -LiteralPath $output) { throw 'Use a new output directory' }
 $root = [IO.Path]::GetPathRoot($output)
 if ($root -notmatch '^[A-Za-z]:\\$') { throw 'Use a local NTFS volume, not a UNC path' }
+$parent = Split-Path -Parent $output
+while ($parent -and (Test-Path -LiteralPath $parent)) {
+    $entry = Get-Item -LiteralPath $parent -Force
+    if ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+        throw 'Output cannot be below a Windows reparse point'
+    }
+    if ($parent -eq $root) { break }
+    $parent = Split-Path -Parent $parent
+}
+if (-not (Test-Path -LiteralPath (Split-Path -Parent $output) -PathType Container)) {
+    throw 'Create an approved parent output directory first'
+}
 $volume = Get-Volume -DriveLetter $root.Substring(0, 1)
 if ($volume.FileSystem -ne 'NTFS') { throw 'NTFS is required' }
 $metadata = Get-Content -LiteralPath (Join-Path $kit 'native-kit.json') -Raw | ConvertFrom-Json
 $exe = Join-Path $kit 'DesktopCharacterization.exe'
 if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne $metadata.executable_sha256) {
     throw 'Executable SHA-256 mismatch'
+}
+$catalog = Join-Path $kit 'expected-cases.txt'
+if ((Get-FileHash -LiteralPath $catalog -Algorithm SHA256).Hash -ne $metadata.catalog_sha256) {
+    throw 'Case catalog SHA-256 mismatch'
+}
+$names = @(Get-Content -LiteralPath $catalog)
+if ($names.Count -ne $metadata.case_count -or @($names | Sort-Object -Unique).Count -ne $names.Count) {
+    throw 'Incomplete or duplicated case catalog'
 }
 $fixtures = Join-Path $kit 'fixtures'
 foreach ($property in $metadata.fixtures.PSObject.Properties) {
@@ -41,6 +62,9 @@ try {
         os = $os
         revision = $metadata.revision
         executable_sha256 = $metadata.executable_sha256
+        catalog_sha256 = $metadata.catalog_sha256
+        expected_cases = $metadata.case_count
+        timeout_seconds = $TimeoutSeconds
     } | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $output 'environment.json') -Encoding UTF8
     # No activar tráfico externo; el arnés usa dobles y archivos sintéticos.
     $start = @{
@@ -50,9 +74,42 @@ try {
         RedirectStandardOutput = (Join-Path $output 'stdout.log')
         RedirectStandardError = (Join-Path $output 'stderr.log')
     }
-    $proc = Start-Process @start -Wait -PassThru
-    $proc.ExitCode | Set-Content -LiteralPath (Join-Path $output 'exit-code.txt') -Encoding ASCII
-    exit $proc.ExitCode
+    $watch = [Diagnostics.Stopwatch]::StartNew()
+    $proc = Start-Process @start -PassThru
+    $timedOut = -not $proc.WaitForExit($TimeoutSeconds * 1000)
+    if ($timedOut -and -not $proc.HasExited) {
+        Stop-Process -Id $proc.Id -Force
+        [void]$proc.WaitForExit(5000)
+    }
+    $watch.Stop()
+    $code = if ($timedOut) { 124 } else { $proc.ExitCode }
+    $code | Set-Content -LiteralPath (Join-Path $output 'exit-code.txt') -Encoding ASCII
+    # Validar después del límite, incluso con una transcripción parcial.
+    $verify = $null
+    if ($proc.HasExited) {
+        $catalogArg = '"' + $catalog + '"'
+        $outArg = '"' + $start.RedirectStandardOutput + '"'
+        $errArg = '"' + $start.RedirectStandardError + '"'
+        $validator = @{
+            FilePath = $exe
+            ArgumentList = @('--verify-native-results', $catalogArg, $outArg, $errArg, "$code")
+            WorkingDirectory = $output
+            RedirectStandardOutput = (Join-Path $output 'case-results.log')
+            RedirectStandardError = (Join-Path $output 'case-validation-errors.log')
+        }
+        $parser = Start-Process @validator -PassThru
+        if ($parser.WaitForExit(15000)) { $verify = $parser.ExitCode }
+        else { if (-not $parser.HasExited) { Stop-Process -Id $parser.Id -Force }; $verify = 125 }
+    }
+    @{
+        elapsed_ms = $watch.ElapsedMilliseconds
+        timed_out = $timedOut
+        execution_exit = $code
+        verification_exit = $verify
+    } | ConvertTo-Json -Compress | Set-Content -LiteralPath (Join-Path $output 'run-result.json') -Encoding UTF8
+    if ($timedOut) { exit 124 }
+    if ($null -eq $verify) { exit 3 }
+    exit $verify
 } finally {
     $env:TEMP = $previousTemp; $env:TMP = $previousTmp; $env:XPR_BRIDGE_WIRE_OUT = $previousWire
 }

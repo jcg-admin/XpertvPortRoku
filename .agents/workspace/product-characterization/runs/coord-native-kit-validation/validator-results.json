@@ -1,0 +1,15 @@
+{
+  "catalog_size": 120,
+  "validator_outcomes": {
+    "complete": 0,
+    "missing": 3,
+    "duplicate": 3,
+    "foreign": 3,
+    "timeout": 3,
+    "wrong_stream": 3,
+    "failed": 1,
+    "unavailable": 2,
+    "bad_exit": 3
+  },
+  "native_cases_executed": 0
+}

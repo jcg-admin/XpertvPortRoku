@@ -11,6 +11,7 @@ namespace XpertvPortRoku.Tests
         private readonly TextWriter errors;
         private int failures;
         private int notRun;
+        internal bool ListNativeCases { get; set; }
 
         internal CaseRunner(TextWriter output, TextWriter errors)
         {
@@ -25,6 +26,7 @@ namespace XpertvPortRoku.Tests
 
         internal void Run(string name, Action test)
         {
+            if (ListNativeCases) { output.WriteLine(name); return; }
             try
             {
                 test();
@@ -39,6 +41,7 @@ namespace XpertvPortRoku.Tests
 
         internal void RunWithFixture(string name, Func<byte[]> read, Action<byte[]> test)
         {
+            if (ListNativeCases) { output.WriteLine(name); return; }
             byte[] bytes;
             try { bytes = read(); }
             catch (InvalidDataException error) { Unavailable(name, error); return; }

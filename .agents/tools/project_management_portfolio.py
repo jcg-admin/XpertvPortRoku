@@ -11,9 +11,17 @@ def portfolio(model):
     """Clasifica la próxima lectura o adjudicación, no autoriza nueva ejecución."""
     sheets = model["sheets"]
     rows = []
+    direct_source = "doc/project-management/planning/backlog/direct-obligations.json"
+    actions_root = "doc/project-management/registers/actions/"
     for record in sheets["Action Register"]["rows"]:
         ident, _, topic, state, owner, pbi, criterion, action, source = record
-        rows.append(["direct_obligation", ident, topic, state, owner, pbi, None,
+        if source == direct_source and ident.startswith("XPR-COORD-OBL-") and record[1] is not None:
+            kind = "direct_obligation"
+        elif source == f"{actions_root}{ident}.rst" and record[1] is None:
+            kind = "historical_action"
+        else:
+            raise ValueError(f"Unrecognized action authority: {ident}")
+        rows.append([kind, ident, topic, state, owner, pbi, None,
                      criterion, action, source])
     for task in sheets["Task Board"]["rows"]:
         ident, topic, pbi = task[:3]

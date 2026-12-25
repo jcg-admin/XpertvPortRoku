@@ -56,7 +56,7 @@ namespace XpertvPortRoku.Tests
         private static void RunSessionResponseCases()
         {
             string wire = Environment.GetEnvironmentVariable("XPR_BRIDGE_WIRE_OUT");
-            if (!string.IsNullOrEmpty(wire))
+            if (!Runner.ListNativeCases && !string.IsNullOrEmpty(wire))
                 Run("Bridge emits correlated wire fixtures", () => EmitBridgeWireFixtures(wire));
             Run("Bridge response current owner and SID", () =>
                 Equal(true, Invoke(typeof(BridgeForm), "CanSendSessionResponse",

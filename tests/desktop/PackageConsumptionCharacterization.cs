@@ -38,14 +38,16 @@ namespace XpertvPortRoku.Tests
                 object authority = Activator.CreateInstance(authorityType,
                     BindingFlags.Instance | BindingFlags.NonPublic, null,
                     new object[] { 12345, bytes.Length, digest, new string('a', 40), manifestUrl, packageUrls[0] }, null);
-                object selection = Activator.CreateInstance(selectionField.FieldType, true);
-                selectionField.SetValue(form, selection);
-                authorityField.SetValue(form, authority);
                 string root = Path.Combine(Path.GetTempPath(), "xpr-consume-" + Guid.NewGuid().ToString("N"));
                 Directory.CreateDirectory(root);
+                var journal = new RetirementJournal(Path.Combine(root, "journal"), root, new WindowsRetirementIdentity());
                 string path = Path.Combine(root, "owned.zip");
                 try
                 {
+                    object selection = Activator.CreateInstance(selectionField.FieldType,
+                        BindingFlags.Instance | BindingFlags.NonPublic, null, new object[] { journal }, null);
+                    selectionField.SetValue(form, selection);
+                    authorityField.SetValue(form, authority);
                     Equal(true, InvokeInstance(selection, "Publish", path, bytes, authority,
                         (Func<bool>)(() => true), (Action<string>)(_ => { })));
                     object[] arguments = { null };
@@ -63,7 +65,7 @@ namespace XpertvPortRoku.Tests
                     File.Delete(path);
                     Reject<FileNotFoundException>(() => InvokeInstance(form, "GetPackageBytes", new object[] { null }));
                 }
-                finally { Directory.Delete(root, true); }
+                finally { journal.Dispose(); Directory.Delete(root, true); }
             });
         }
     }

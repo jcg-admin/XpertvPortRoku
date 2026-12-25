@@ -1,0 +1,120 @@
+Bridge language aliases
+Bridge Latin Spanish priority
+Bridge stable audio ordering
+Bridge ambiguous audio
+Bridge missing audio
+Bridge six-track ordering
+Installer manifest version
+Installer duplicate version
+Installer missing version
+Installer noncanonical version key
+Installer manifest size
+Installer download exact limit
+Installer download excess
+Installer source syntax
+Bridge owner and cancellation
+Bridge time budget boundary
+Bridge stale admission and SID
+Bridge encoder argument divergence
+Bridge language metadata overrides tag
+Bridge hints classify unknown audio
+Bridge classification priority and identity
+Bridge unknown language remains unknown
+Bridge audio count boundary
+Bridge complete transcode arguments
+Bridge HLS readiness boundaries
+Bridge HLS replaced session identity
+Installer CRC reference vector
+Installer product exception is failure
+Installer sequence stale before write
+Installer sequence stale after write retains predecessor
+Installer current provisional becomes the selected package
+Installer missing provisional retirement is silent and idempotent
+Installer sequence replacement of selection during write
+Installer sequence collision preserves existing file
+Installer sequence consume verified snapshot
+Installer sequence absent or replaced authority
+Installer sequence pending retirement and retry
+Installer sequence manual and embedded provenance
+Installer sequence stale provisional retirement retry
+Installer close retries outstanding retirements
+Installer denied retirement resumes after reopening
+Installer retirement must preserve externally replaced path
+Installer recovery preserves same bytes with a different identity
+Installer recovers a selection abandoned before close
+Installer unconfirmed journal never authorizes deletion
+Installer second session must not retire the active owner
+Installer damaged journal record preserves unrelated files
+Installer native handle preserves replacement
+Installer locked stale provisional remains rejected on NTFS
+Installer native retirement treats a missing owned path idempotently
+Installer native handle retries after sharing violation
+Bridge sequence cancelled before producer ready
+Bridge sequence successor before ready preserves owner
+Bridge sequence suppresses obsolete success
+Bridge sequence cancellation during presentation suppresses success
+Bridge sequence budget expires before response
+Bridge sequence cancellation during probe prevents launch
+Bridge sequence HLS replaced during read
+Bridge sequence HLS epoch replaced during read
+Bridge sequence delayed retirement preserves successor
+Bridge response current owner and SID
+Bridge response replaced owner
+Bridge response wrong SID with same epoch
+Bridge response cancellation
+Bridge response expired budget
+Bridge writer rejects stale before header
+Bridge writer omits body after header revocation
+Bridge writer sends current complete body
+Harness missing directory
+Harness missing file
+Harness unreadable input
+Harness wrong size
+Harness wrong digest
+Harness valid identity
+Harness failure precedence
+Harness failure before unavailable fixture
+Harness consumer access denial is failure
+Installer ZIP stored
+Installer ZIP deflated
+Installer ZIP multiple
+Installer ZIP compressed-manifest
+Installer ZIP no-manifest
+Installer ZIP wrong-version
+Installer ZIP ambiguous-version
+Installer ZIP identity-mismatch
+Installer ZIP identity-size
+Installer ZIP crc
+Installer ZIP trailing
+Installer ZIP concatenated
+Installer ZIP local-name
+Installer ZIP truncated-eob
+Installer ZIP duplicate
+Installer ZIP ratio-over
+Installer ZIP raw-stored-final
+Installer ZIP raw-fixed-final
+Installer ZIP raw-dynamic-final
+Installer ZIP raw-mixed-blocks
+Installer ZIP raw-empty-padding
+Installer ZIP raw-stored-padding
+Installer ZIP raw-empty-stored
+Installer ZIP raw-stored-incomplete
+Installer ZIP raw-stored-complement
+Installer ZIP raw-nonfinal
+Installer ZIP raw-reserved-block
+Installer ZIP raw-fixed-truncated
+Installer ZIP raw-dynamic-truncated
+Installer ZIP raw-dynamic-trailing
+Installer ZIP raw-empty-concatenated
+Installer ZIP raw-size-understated
+Installer ZIP raw-size-overstated
+Installer ZIP raw-empty-without-eob
+Installer ZIP raw-distance-without-history
+Installer deflate bounded empty blocks
+Installer admission exact bounds
+Installer admission archive excess
+Installer admission expanded excess
+Installer admission entry excess
+Installer admission member excess
+Installer admission manifest excess
+Installer native route validates downloaded consumption
