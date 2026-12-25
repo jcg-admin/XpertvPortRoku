@@ -1,0 +1,158 @@
+"""Construye el ZIP Roku-only desde objetos Git y el perfil versionado."""
+
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import subprocess
+import tempfile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+ROOT = Path(__file__).resolve().parents[2]
+CHANNEL = "XuperTV Roku vmanguangua fixed"
+REFERENCE = "XuperTV-vManguangua-fixed.zip"
+PATCH = "build/roku-only/channel-profile.patch"
+OMIT = {
+    "components/03fa1.brs", "components/DebugScreen.xml", "rsc/intro.mp3",
+    "components/Tasks/BridgeTask.brs", "components/Tasks/BridgeTask.xml",
+    "components/Tasks/OtaKitTask.brs", "components/Tasks/OtaKitTask.xml",
+}
+ADD = {"components/Tasks/" + name + extension
+       for name in ("TsAudioProxy", "VodDurTask") for extension in (".brs", ".xml")}
+ALLOWED = {
+    "source": {".brs"}, "components": {".brs", ".xml"}, "images": {".png", ".jpg"},
+    "rsc": {".dat", ".json", ".mp3"},
+}
+PRIVATE = rb"\b(?:127\.\d{1,3}|10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2[0-9]|3[01]))\.\d{1,3}\.\d{1,3}(?=[:/\"\s<]|$)"
+
+
+def git(*args, cwd=ROOT, **options):
+    return subprocess.check_output(["git", *args], cwd=cwd, **options)
+
+
+def blob(revision, path):
+    return git("show", f"{revision}:{path}")
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def admitted(name):
+    if name == "manifest":
+        return True
+    path = PurePosixPath(name)
+    return (name == path.as_posix() and not path.is_absolute()
+            and all(not part.startswith(".") for part in path.parts)
+            and path.suffix in ALLOWED.get(path.parts[0], set()))
+
+
+def named_members(book):
+    """Verifica el ZIP antes de usarlo como inventario, nunca como código."""
+    names = set()
+    for entry in book.infolist():
+        name = entry.filename
+        if (not admitted(name) or name in names or entry.flag_bits & 1
+                or stat.S_ISLNK(entry.external_attr >> 16)):
+            raise ValueError(f"Unsafe or duplicate member: {name}")
+        names.add(name)
+    if book.testzip() is not None:
+        raise ValueError("ZIP CRC failed")
+    return names
+
+
+def validate(stage, inventory):
+    """Rechaza referencias rotas, herramientas y destinos privados fijos."""
+    for path in sorted(inventory):
+        data = (stage / path).read_bytes()
+        if PurePosixPath(path).suffix not in {".brs", ".xml", ".json"} and path != "manifest":
+            continue
+        if re.search(PRIVATE, data) or re.search(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----", data):
+            raise ValueError(f"Private literal in {path}")
+        if re.search(rb'CreateObject\("roSGNode",\s*"(?:BridgeTask|OtaKitTask)"', data, re.I):
+            raise ValueError(f"Prohibited task constructor in {path}")
+        for ref in re.findall(rb'pkg:/([a-zA-Z0-9_.\-/]+\.[a-zA-Z0-9]{2,4})(?=["<\s]|$)', data):
+            if ref.decode() not in inventory:
+                raise ValueError(f"Missing packaged resource in {path}: {ref!r}")
+    manifest = (stage / "manifest").read_text(encoding="utf-8")
+    for line in ("build_version=50", "bs_const=CONST_DEBUG=false"):
+        if manifest.splitlines().count(line) != 1:
+            raise ValueError(f"Invalid candidate manifest: {line}")
+    if not {"source/main.brs", "components/MainScene.xml", "manifest"} <= inventory:
+        raise ValueError("Missing sideload entrypoint")
+
+
+def build(revision, output, bsc):
+    """Compara membresía, compila la entrega y construye con metadatos fijos."""
+    reference = blob(revision, REFERENCE)
+    with ZipFile(io.BytesIO(reference)) as book:
+        origin = named_members(book)
+    expected = origin | ADD
+    inventory = expected - OMIT
+    exported = git("ls-tree", "-r", "-z", "--name-only", revision, "--", CHANNEL)
+    candidates = {path.removeprefix(CHANNEL + "/") for path in
+                  exported.decode().split("\0") if path and admitted(path.removeprefix(CHANNEL + "/"))}
+    if candidates != expected or OMIT - expected:
+        raise ValueError(f"Unexpected runtime inventory: {sorted(candidates ^ expected)}")
+    patch = blob(revision, PATCH)
+    with tempfile.TemporaryDirectory(prefix="xpr-roku-only-") as tmp:
+        stage = Path(tmp)
+        for name in sorted(inventory):
+            path = stage / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(blob(revision, f"{CHANNEL}/{name}"))
+        for changed, before in re.findall(
+                rb"(?m)^diff --git a/([^\n]+) b/[^\n]+\nindex ([a-f0-9]+)\.\.", patch):
+            observed = subprocess.check_output(
+                ["git", "hash-object", str(stage / changed.decode())], text=True).strip()
+            if not observed.startswith(before.decode()):
+                raise ValueError(f"Candidate preimage changed: {changed.decode()}")
+        subprocess.run(["git", "apply", "--unidiff-zero", "--whitespace=error", "-"], cwd=stage, input=patch, check=True)
+        validate(stage, inventory)
+        version = subprocess.check_output([str(bsc), "--version"], text=True).strip()
+        if version != "0.73.9":
+            raise ValueError(f"Unexpected compiler: {version}")
+        result = subprocess.run([str(bsc), "--no-project", "--root-dir", ".", "--create-package=false",
+                                 "--copy-to-staging=false", "--deploy=false",
+                                 "--diagnostic-level=warn", "--noColor"], cwd=stage,
+                                capture_output=True, text=True, check=True)
+        if result.stderr or re.search(r"\b(?:warning|error) BS\d+", result.stdout, re.I):
+            raise ValueError("Candidate compiler diagnostics")
+        with ZipFile(output, "x") as book:
+            for name in sorted(inventory):
+                entry = ZipInfo(name)
+                entry.create_system = 3
+                entry.external_attr = (stat.S_IFREG | 0o644) << 16
+                book.writestr(entry, (stage / name).read_bytes(), ZIP_DEFLATED, 9)
+        with ZipFile(output) as book:
+            if named_members(book) != inventory:
+                raise ValueError("Candidate ZIP inventory changed")
+            files = {name: sha(book.read(name)) for name in sorted(inventory)}
+    proof = {
+        "source_revision": revision, "profile_sha256": sha(patch),
+        "reference_sha256": sha(reference), "candidate_sha256": sha(output.read_bytes()),
+        "candidate_bytes": output.stat().st_size, "files": files, "excluded": sorted(OMIT),
+        "brighterscript": version, "node": subprocess.check_output(["node", "--version"], text=True).strip(),
+        "compiler_diagnostics": 0, "native": "NOT_RUN", "network": False,
+    }
+    return proof
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--revision", required=True)
+    parser.add_argument("--bsc", required=True, type=Path)
+    parser.add_argument("--proof", required=True, type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    if not re.fullmatch("[a-f0-9]{40}", args.revision):
+        parser.error("An exact Git commit is required")
+    proof = build(args.revision, args.output.resolve(), args.bsc.resolve(strict=True))
+    args.proof.write_text(json.dumps(proof, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

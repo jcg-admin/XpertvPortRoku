@@ -1,0 +1,390 @@
+diff --git a/components/17c82.brs b/components/17c82.brs
+index 20fba17..da8a9a8 100644
+--- a/components/17c82.brs
++++ b/components/17c82.brs
+@@ -182,13 +182 @@ function CountStarPress() as Boolean
+-    now = CreateObject("roDateTime").AsSeconds()
+-    if m.lastStar = invalid or (now - m.lastStar) > 3
+-        m.starCount = 1
+-    else
+-        m.starCount = m.starCount + 1
+-    end if
+-    m.lastStar = now
+-    if m.starCount < 5 then return false
+-    m.starCount = 0
+-    sc = m.top.getScene()
+-    if sc = invalid then return false
+-    sc.showDebug = true
+-    return true
++    return false
+diff --git a/components/29bd4.brs b/components/29bd4.brs
+index ce210d8..27764c3 100644
+--- a/components/29bd4.brs
++++ b/components/29bd4.brs
+@@ -4 +3,0 @@ sub init()
+-    m.debugScreen = m.top.FindNode("debugScreen")
+@@ -6,2 +4,0 @@ sub init()
+-    m.debugScreen.ObserveField("action", "OnDebugAction")
+-    m.top.ObserveField("showDebug", "OnShowDebug")
+@@ -16,3 +12,0 @@ sub init()
+-    m.otaChecking  = false
+-    m.lastOtaAt    = 0
+-    m.otaTask      = invalid
+@@ -34 +27,0 @@ sub init()
+-    CheckOtaKit(false)
+@@ -122,24 +114,0 @@ end sub
+-sub OnShowDebug(event as Object)
+-    if event.GetData() <> true then return
+-    m.top.showDebug = false
+-    m.homeScreen.halt = true          ' que no siga sonando nada de fondo
+-    m.debugScreen.visible = true
+-    m.debugScreen.SetFocus(true)
+-end sub
+-sub OnDebugAction(event as Object)
+-    action = SafeStr(event.GetData())
+-    if action = "renew"
+-        CloseDebug()
+-        m.top.sessionStale = true      ' re-registra y recarga el Home
+-    else if action = "wipe"
+-        v4a24()
+-        CloseDebug()
+-        ShowSetup()
+-    else if action = "close"
+-        CloseDebug()
+-        ShowHome()
+-    end if
+-end sub
+-sub CloseDebug()
+-    m.debugScreen.visible = false
+-end sub
+@@ -149 +117,0 @@ sub OnSessionStale(event as Object)
+-    CheckOtaKit(true)
+@@ -243 +210,0 @@ sub RenewFailed(why as String)
+-    CheckOtaKit(true)
+@@ -266,42 +232,0 @@ end sub
+-sub CheckOtaKit(forceRenew as Boolean)
+-    nowSec = CreateObject("roDateTime").AsSeconds()
+-    if m.otaChecking = true then return
+-    if m.lastOtaAt <> invalid and m.lastOtaAt > 0 and (nowSec - m.lastOtaAt) < 60 then return
+-    m.lastOtaAt = nowSec
+-    m.otaChecking = true
+-    t = CreateObject("roSGNode", "OtaKitTask")
+-    t.forceRenew = forceRenew
+-    t.ObserveField("done", "OnOtaDone")
+-    m.otaTask = t
+-    t.control = "RUN"
+-end sub
+-sub OnOtaDone(event as Object)
+-    m.otaChecking = false
+-    t = m.otaTask
+-    if t = invalid then return
+-    st = SafeStr(t.status)
+-    updated = (t.kitUpdated = true)
+-    needsRenew = (t.needsRenew = true)
+-    rBuild = AsInt(t.remoteBuild)
+-    lBuild = AsInt(CreateObject("roAppInfo").GetValue("build_version"))
+-    print "[XuperOTA] status="; st; " updated="; updated; " needsRenew="; needsRenew; " kitVer="; t.kitVer; " remoteBuild="; rBuild
+-    v4a21_resetCache()
+-    msg = "estado OTA desconocido"
+-    if updated
+-        Api_ClearPreferredPortalHost()
+-        msg = "actualizado v" + AsInt(t.kitVer).ToStr()
+-    else if st = "ok_al_dia"
+-        msg = "al dia"
+-    else if st = "kit_invalido"
+-        msg = "kit rechazado"
+-    else if st = "error_red"
+-        msg = "sin red"
+-    end if
+-    if rBuild > lBuild
+-        msg = msg + " · ZIP v" + rBuild.ToStr() + " disponible en GitHub"
+-    end if
+-    m.top.otaInfo = msg
+-    if updated and (needsRenew or not v4a26()) and not m.renewing
+-        RegisterAccount()
+-    end if
+-end sub
+diff --git a/components/41e70.brs b/components/41e70.brs
+index caa055d..edf2679 100644
+--- a/components/41e70.brs
++++ b/components/41e70.brs
+@@ -8,2 +8,2 @@ sub init()
+-    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4")]
+-    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4")]
++    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3")]
++    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3")]
+@@ -18,2 +17,0 @@ sub init()
+-    m.bridgeDlg = invalid
+-    m.bridgePingTask = invalid
+@@ -40,3 +38 @@ sub OnSettingsShown(event as Object)
+-        m.codec.text = "Esta TV reproduce H.264 directo. Para HEVC (H.265) usa el Puente PC."
+-        m.codec2.color = "0x56CCF2FF"
+-        m.codec2.text = "Abre XuperTV-Puente-PC.exe en tu PC para ver películas y series HEVC en esta TV."
++        m.codec.text = "Esta TV reproduce H.264 directo. El contenido HEVC necesita una variante compatible."
+@@ -53,2 +49 @@ sub OnSettingsShown(event as Object)
+-    if not m.labels[3].visible and m.idx = 3 then m.idx = 4
+-    RefreshBridgeLabel()
++    if not m.labels[3].visible and m.idx = 3 then m.idx = 2
+@@ -58,8 +52,0 @@ end sub
+-sub RefreshBridgeLabel()
+-    bh = PcBridge_LoadHost()
+-    if bh = ""
+-        m.labels[4].text = "   Puente PC (para HEVC): Desactivado   (OK para configurar)"
+-    else
+-        m.labels[4].text = "   Puente PC (para HEVC): " + bh + "   (OK probar / cambiar IP)"
+-    end if
+-end sub
+@@ -72 +59 @@ sub HighlightSettings()
+-    for i = 0 to 4
++    for i = 0 to 3
+@@ -91 +78 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
+-        while nxt <= 4 and not m.labels[nxt].visible
++        while nxt <= 3 and not m.labels[nxt].visible
+@@ -94 +81 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
+-        if nxt <= 4 then m.idx = nxt : HighlightSettings()
++        if nxt <= 3 then m.idx = nxt : HighlightSettings()
+@@ -123,2 +109,0 @@ sub ActivateSetting()
+-    else if m.idx = 4
+-        OpenBridgeDialog()
+@@ -129,66 +113,0 @@ end sub
+-sub OpenBridgeDialog()
+-    dlg = CreateObject("roSGNode", "StandardKeyboardDialog")
+-    dlg.title = "Puente PC para HEVC"
+-    cur = PcBridge_LoadHost()
+-    dlg.message = ["Escribe IP:puerto de tu PC con XuperTV-Puente-PC.exe abierto (ej: " + PcBridge_DefaultHost() + ")."]
+-    dlg.text = cur
+-    dlg.buttons = ["Probar y Guardar", "Desactivar", "Cancelar"]
+-    m.bridgeDlg = dlg
+-    dlg.ObserveField("buttonSelected", "OnBridgeDlgButton")
+-    dlg.ObserveField("wasClosed", "OnBridgeDlgClosed")
+-    m.top.GetScene().dialog = dlg
+-end sub
+-sub OnBridgeDlgButton(event as Object)
+-    dlg = event.GetRoSGNode()
+-    if dlg = invalid or m.bridgeDlg = invalid or not dlg.isSameNode(m.bridgeDlg) then return
+-    idx = event.GetData()
+-    textVal = SafeStr(dlg.text).Trim()
+-    CloseBridgeDlg(dlg)
+-    if idx = 0
+-        if textVal = "" then return
+-        PcBridge_SaveHost(textVal)
+-        RefreshBridgeLabel()
+-        TestBridgeConnection()
+-    else if idx = 1
+-        PcBridge_SaveHost("off")
+-        RefreshBridgeLabel()
+-        m.status.color = "0x94A3B8FF"
+-        m.status.text = "Puente PC desactivado."
+-    end if
+-end sub
+-sub OnBridgeDlgClosed(event as Object)
+-    dlg = event.GetRoSGNode()
+-    if dlg = invalid or m.bridgeDlg = invalid or not dlg.isSameNode(m.bridgeDlg) then return
+-    CloseBridgeDlg(dlg)
+-end sub
+-sub CloseBridgeDlg(dlg as Object)
+-    dlg.UnobserveField("buttonSelected")
+-    dlg.UnobserveField("wasClosed")
+-    dlg.close = true
+-    m.bridgeDlg = invalid
+-    m.top.SetFocus(true)
+-end sub
+-sub TestBridgeConnection()
+-    host = PcBridge_LoadHost()
+-    if host = "" then return
+-    m.status.color = "0x56CCF2FF"
+-    m.status.text = "Probando conexión con Puente PC (" + host + ")..."
+-    if m.bridgePingTask <> invalid then m.bridgePingTask.control = "STOP"
+-    t = CreateObject("roSGNode", "BridgeTask")
+-    t.action = "ping"
+-    t.bridgeHost = host
+-    t.ObserveField("result", "OnBridgePingResult")
+-    m.bridgePingTask = t
+-    t.control = "RUN"
+-end sub
+-sub OnBridgePingResult(event as Object)
+-    res = event.GetData()
+-    if res <> invalid and res.ok = true
+-        enc = SafeStr(res.encoder)
+-        m.status.color = "0x34D399FF"
+-        m.status.text = "✓ Puente PC conectado en " + PcBridge_LoadHost() + " (codificador: " + enc + "). Listo para películas HEVC."
+-    else
+-        m.status.color = "0xFF5A6EFF"
+-        m.status.text = "No responde el Puente PC en " + PcBridge_LoadHost() + ". Abre XuperTV-Puente-PC.exe en tu PC (y permite puerto 8787 en Firewall)."
+-    end if
+-end sub
+diff --git a/components/5ac93.brs b/components/5ac93.brs
+index c412afb..3e07094 100644
+--- a/components/5ac93.brs
++++ b/components/5ac93.brs
+@@ -259 +259 @@ sub ApplyVodCoverUrls(urls as Dynamic)
+-        print "[XuperCover] start uri="; SafeStr(urls[0]); " count="; urls.Count()
++        print "[XuperCover] candidate count="; urls.Count()
+@@ -264 +264 @@ sub ApplyVodCoverUrls(urls as Dynamic)
+-        print "[XuperCover] empty urls fallback="; SafeStr(m.top.channelLogo)
++        print "[XuperCover] using fallback"
+@@ -811,59 +810,0 @@ sub TryStartVodViaBridge(variant as Object)
+-    RetireVodSelection()
+-    host = PcBridge_LoadHost()
+-    if host = "" or variant = invalid
+-        SetVodPlaybackState("PLAYBACK_FAILED")
+-        m.top.state = "nocodec"
+-        return
+-    end if
+-    m.bridgeUsed = true
+-    m.bridgeSid = ""
+-    m.bridgeSessionHost = host
+-    m.playingVod = false
+-    m.playingBridge = false
+-    m.spinner.visible = true
+-    SetVodPlaybackState("PLAYBACK_LOADING")
+-    FlashAV("Conectando con Puente PC (" + host + ")...")
+-    seekStart = 0
+-    if m.pendingVodSeek <> invalid and m.pendingVodSeek > 0
+-        seekStart = m.pendingVodSeek
+-        m.pendingVodSeek = 0
+-    end if
+-    t = CreateObject("roSGNode", "BridgeTask")
+-    t.generation = m.vodGen
+-    t.action = "session"
+-    t.bridgeHost = host
+-    t.payload = {
+-        urls: variant.urls,
+-        headerList: variant.urlHeaders,
+-        headers: variant.headers,
+-        title: SafeStr(m.top.channelName),
+-        audioInfo: SafeStr(variant.audioInfo),
+-        startSec: seekStart
+-    }
+-    t.ObserveField("result", "OnBridgeSessionResult")
+-    m.bridgeTask = t
+-    t.control = "RUN"
+-end sub
+-sub OnBridgeSessionResult(event as Object)
+-    if m.bridgeTask = invalid or not m.bridgeTask.IsSameNode(event.GetRoSGNode()) then return
+-    res = event.GetData()
+-    if res = invalid or res.generation <> m.vodGen then return
+-    ' Una respuesta terminal consume la solicitud, no la sesión remota.
+-    session_owner = m.bridgeTask
+-    m.bridgeTask = invalid
+-    session_owner.UnobserveField("result")
+-    if res.ok = true and SafeStr(res.playUrl) <> ""
+-        m.bridgeSid = SafeStr(res.sid)
+-        m.bridgeSessionHost = session_owner.bridgeHost
+-        m.spinner.visible = false
+-        m.playingBridge = true
+-        enc = SafeStr(res.encoder)
+-        if enc = "" then enc = "H.264"
+-        FlashAV("Puente PC activo (" + enc + ")")
+-        print "[XuperBridge] Playing HLS enc="; enc
+-        PlayUrl(SafeStr(res.playUrl), invalid, false, "hls")
+-        return
+-    end if
+-    print "[XuperBridge] Error: "; SafeStr(res.error)
+-    m.spinner.visible = false
+-    m.playingBridge = false
+@@ -871,2 +811,0 @@ sub OnBridgeSessionResult(event as Object)
+-    m.top.lastErrorCode = -1005
+-    m.top.lastErrorMessage = "Puente PC no disponible (" + SafeStr(res.error) + ")"
+@@ -876,2 +814,0 @@ sub StopPcBridge()
+-    host = SafeStr(m.bridgeSessionHost)
+-    sid = SafeStr(m.bridgeSid)
+@@ -881,8 +817,0 @@ sub StopPcBridge()
+-    if host = "" then host = PcBridge_LoadHost()
+-    if host = "" then return
+-    t = CreateObject("roSGNode", "BridgeTask")
+-    t.action = "stop"
+-    t.bridgeHost = host
+-    if sid <> "" then t.payload = { sid: sid }
+-    m.bridgeStopTask = t
+-    t.control = "RUN"
+diff --git a/components/MainScene.xml b/components/MainScene.xml
+index 03dfd8d..d4d4e86 100644
+--- a/components/MainScene.xml
++++ b/components/MainScene.xml
+@@ -5 +4,0 @@
+-    <field id="showDebug" type="boolean" alwaysNotify="true" />
+@@ -7 +5,0 @@
+-    <field id="otaInfo" type="string" value="" />
+@@ -20 +17,0 @@
+-    <DebugScreen    id="debugScreen"    visible="false" />
+diff --git a/components/SettingsScreen.xml b/components/SettingsScreen.xml
+index 0d92943..5e5659b 100644
+--- a/components/SettingsScreen.xml
++++ b/components/SettingsScreen.xml
+@@ -61,4 +60,0 @@
+-    <Rectangle id="optBg4" translation="[190,800]" width="1540" height="64" color="0x0D162BFF" />
+-    <Label id="opt4" text="   Puente PC (HEVC): 192.168.0.37:8787" translation="[190,800]" width="1540" height="64" vertAlign="center" color="0xFFFFFFFF">
+-      <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+-    </Label>
+@@ -72 +68 @@
+-    <Label text="Compilaci&#x00F3;n v49 &#x00B7; Edici&#x00F3;n Manguangua (by wastrike)" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
++    <Label text="Candidato Roku-only 0001 &#x00B7; Edici&#x00F3;n Manguangua (by wastrike)" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
+diff --git a/manifest b/manifest
+index 236ddcc..335677c 100644
+--- a/manifest
++++ b/manifest
+@@ -2 +2 @@ title=XuperTV
+-subtitle=Compilación v49 · Edición Manguangua (by wastrike)
++subtitle=Candidato Roku-only 0001 · Edición Manguangua (by wastrike)
+@@ -5 +5 @@ minor_version=0
+-build_version=49
++build_version=50
+diff --git a/source/19d6e.brs b/source/19d6e.brs
+index 68c5500..bba8ed3 100644
+--- a/source/19d6e.brs
++++ b/source/19d6e.brs
+@@ -210,3 +209,0 @@ end sub
+-function PcBridge_DefaultHost() as String
+-    return "192.168.0.37:8787"
+-end function
+@@ -214,6 +210,0 @@ function PcBridge_LoadHost() as String
+-    reg = CreateObject("roRegistrySection", "xuper_prefs")
+-    if reg <> invalid and reg.Exists("pc_bridge_host")
+-        v = SafeStr(reg.Read("pc_bridge_host")).Trim()
+-        if LCase(v) = "off" then return ""
+-        if v <> "" then return v
+-    end if
+@@ -222,14 +212,0 @@ end function
+-sub PcBridge_SaveHost(host as String)
+-    reg = CreateObject("roRegistrySection", "xuper_prefs")
+-    if reg = invalid then return
+-    v = SafeStr(host).Trim().Replace("http://", "").Replace("https://", "")
+-    sp = Instr(1, v, "/")
+-    if sp > 0 then v = Left(v, sp - 1)
+-    if v = "" or LCase(v) = "off"
+-        reg.Write("pc_bridge_host", "off")
+-    else
+-        if Instr(1, v, ":") = 0 then v = v + ":8787"
+-        reg.Write("pc_bridge_host", v)
+-    end if
+-    reg.Flush()
+-end sub
+diff --git a/source/72ab4.brs b/source/72ab4.brs
+index 63a8677..29aa765 100644
+--- a/source/72ab4.brs
++++ b/source/72ab4.brs
+@@ -102,2 +102 @@ function v4a21() as Dynamic
+-    curGen = v4a19_otaPref("ota_gen")
+-    if m.kitCache <> invalid and SafeStr(m.kitCacheGen) = curGen then return m.kitCache
++    if m.kitCache <> invalid then return m.kitCache
+@@ -105,17 +103,0 @@ function v4a21() as Dynamic
+-    pkgVer = 0
+-    if pkgKit <> invalid and pkgKit.kitVersion <> invalid then pkgVer = AsInt(pkgKit.kitVersion)
+-    p = v4a19_otaPref("ota_path")
+-    if p <> ""
+-        otaRaw = SafeStr(ReadAsciiFile(p)).Trim()
+-        if otaRaw <> ""
+-            otaKit = v4a21_parseHex(otaRaw)
+-            if otaKit <> invalid and AsInt(otaKit.kitVersion) >= pkgVer
+-                otaKit._source = "ota"
+-                m.kitCache = otaKit
+-                m.kitCacheGen = curGen
+-                return otaKit
+-            end if
+-        end if
+-        ' Si estaba guardado un cachefs/tmp de una versión vieja menor a pkgVer, limpiarlo
+-        if pkgKit <> invalid then v4a19_setOtaPref("", "")
+-    end if
+@@ -125 +106,0 @@ function v4a21() as Dynamic
+-    m.kitCacheGen = curGen
