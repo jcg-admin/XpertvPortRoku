@@ -793,20 +793,22 @@
       "pbi": "XPR-PBI-ASIS-Q03",
       "ordinal": 1,
       "criterion": "Registrar códigos, dependencias y diferencias esperadas; ejecutar controles disponibles; no calificar N5 integral.",
-      "status": "partial_evidence",
+      "status": "met_bounded",
       "scope": "documentary_deliverable",
-      "observation": "Registro de ejecución y evaluación Q03 disponibles en continuidad; Q03-02 no figura aceptada.",
-      "residual": "Catálogos actuales y controles sintéticos verificados; falta aislamiento y adjudicar Q03-01/02.",
-      "documentary_tasks": [],
+      "observation": "Se cotejaron controles actuales y códigos históricos, seis artefactos de dos perfiles de aislamiento y ocho legacy sintéticos.",
+      "residual": "No califica N5 integral ni altera la evidencia histórica.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-Q03-01",
+        "XPR-TSK-ASIS-Q03-02"
+      ],
       "evidence": [
         {
           "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/quality-receipt.json",
           "sha256": "bea4c839e52dc85d80e55905e9a066375eb268b52494fcd0466741864873ee96"
         },
         {
-          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/q03-scope.json",
-          "sha256": "3f927fef16ea38d50374a9b75d4657e4ff09e68fab4d0f7f3b3a506f0ead034d",
-          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+          "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/isolation/isolation-receipt.json",
+          "sha256": "0e0de867fe1cb1137ee34c11a17169f9beaecbc0f18dfa692938fbd215b5a639"
         }
       ]
     },
@@ -814,20 +816,18 @@
       "pbi": "XPR-PBI-ASIS-Q03",
       "ordinal": 2,
       "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
-      "status": "partial_evidence",
+      "status": "met_bounded",
       "scope": "documentary_deliverable",
-      "observation": "Hay expediente histórico.",
-      "residual": "Catálogos actuales y controles sintéticos verificados; falta aislamiento y adjudicar Q03-01/02.",
-      "documentary_tasks": [],
+      "observation": "Estados, objetos, manifiestos y límites de Q03 se verificaron y se adjudicaron independientemente.",
+      "residual": "No autoriza consumidores legacy, distribución ni cambios de alcance.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-Q03-01",
+        "XPR-TSK-ASIS-Q03-02"
+      ],
       "evidence": [
         {
-          "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/quality-receipt.json",
-          "sha256": "bea4c839e52dc85d80e55905e9a066375eb268b52494fcd0466741864873ee96"
-        },
-        {
-          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/q03-scope.json",
-          "sha256": "3f927fef16ea38d50374a9b75d4657e4ff09e68fab4d0f7f3b3a506f0ead034d",
-          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+          "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json",
+          "sha256": "869d45d561083e0d9e7d42e2cb36acea145b6867779336d16cd26b7906fb65b0"
         }
       ]
     },
@@ -895,21 +895,21 @@
       "pbi": "XPR-PBI-ASIS-C04",
       "ordinal": 1,
       "criterion": "Revisión independiente de cobertura y brechas; determinar cuáles son límites aceptados y cuáles bloquean el diseño objetivo.",
-      "status": "partial_evidence",
+      "status": "met_bounded",
       "scope": "documentary_deliverable",
-      "observation": "Matriz de nueve vistas y 14 de 15 prerrequisitos documentales.",
-      "residual": "Depende de Q03-02; preparación no es ejecución ni aceptación.",
-      "documentary_tasks": [],
+      "observation": "Se adjudicaron 15 prerrequisitos y nueve vistas; cada brecha se conserva con la decisión de diseño que limita.",
+      "residual": "Permite elaborar el TO-BE, no declarar equivalencia ni despliegue.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-C04-01"
+      ],
       "evidence": [
         {
-          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/c04-views.json",
-          "sha256": "b737442110b4716ce45cd0af9e520f040e901580bb10c6f97f59a42a3e23d58c",
-          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/c04-sufficiency.json",
+          "sha256": "be14f1b510777305089ec0a8184e39441b868493a9a559e5e11ef00f71ae26d0"
         },
         {
-          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/q03-scope.json",
-          "sha256": "3f927fef16ea38d50374a9b75d4657e4ff09e68fab4d0f7f3b3a506f0ead034d",
-          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+          "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json",
+          "sha256": "869d45d561083e0d9e7d42e2cb36acea145b6867779336d16cd26b7906fb65b0"
         }
       ]
     },
