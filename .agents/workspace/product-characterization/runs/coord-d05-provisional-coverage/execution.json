@@ -1,0 +1,29 @@
+{
+  "baseline": "91f78ec2b9eecd68930710af49c33d0d9a52c4c5",
+  "d05_reproduction": "1ada50b323968da58c4e38e86ed6f1721ca8c622",
+  "platform": "Linux portable .NET 8.0.34 with controlled file identity",
+  "red": {
+    "PASS": 76,
+    "FAIL": 1
+  },
+  "green": {
+    "PASS": 77,
+    "FAIL": 0
+  },
+  "net48": {
+    "independent_builds_identical": true,
+    "windows_ntfs": "NOT_RUN",
+    "windows_selection_cases": [
+      "Installer native handle preserves replacement",
+      "Installer locked stale provisional remains rejected on NTFS",
+      "Installer native handle retries after sharing violation"
+    ]
+  },
+  "files": {
+    "green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "green.log": "1e8107b0ca7f5d5f22f94b8d29cbe4f9699a82a4216b2e8d029d22ae9659f6a3",
+    "net48.sha256": "4d5c058197003c913223bdabb82f987375177469b7e66a242a6526a1d8f9c04d",
+    "red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "red.log": "e865befe547638d7aaa78af0f3f2c26edc7829d269fd3f9316f23b4e7b190cf4"
+  }
+}

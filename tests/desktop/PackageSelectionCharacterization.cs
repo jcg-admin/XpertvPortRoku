@@ -97,8 +97,60 @@ namespace XpertvPortRoku.Tests
                     string path = Path.Combine(root, "stale.zip");
                     Require(selection.Publish(previous, Bytes, authority, () => true, Ignore));
                     int checks = 0;
-                    Require(!selection.Publish(path, Bytes, authority, () => ++checks == 1, Ignore));
-                    Require(checks == 2 && selection.Path == previous && File.Exists(previous) && !File.Exists(path));
+                    var messages = new List<string>();
+                    Require(!selection.Publish(path, Bytes, authority, () =>
+                    {
+                        if (++checks == 1) return true;
+                        Require(File.ReadAllBytes(path)[2] == Bytes[2]);
+                        return false;
+                    }, messages.Add));
+                    Require(checks == 2 && selection.Path == previous && selection.Authority == authority);
+                    Require(File.ReadAllBytes(previous)[2] == Bytes[2] && !File.Exists(path));
+                    Require(selection.PendingRetirements.Length == 0 && messages.Count == 0);
+                }
+            }));
+            runner.Run("Installer current provisional becomes the selected package", () => WithRoot(root =>
+            {
+                var authority = new object();
+                string previous = Path.Combine(root, "previous.zip");
+                string path = Path.Combine(root, "current.zip");
+                var messages = new List<string>();
+                using (var selection = Select(root))
+                {
+                    File.WriteAllBytes(previous, new byte[] { 9 });
+                    Require(selection.SelectManual(previous, messages.Add));
+                    int checks = 0;
+                    Require(selection.Publish(path, Bytes, authority, () =>
+                    {
+                        if (++checks == 2)
+                            Require(selection.Path == previous && File.ReadAllBytes(path)[2] == Bytes[2]);
+                        return true;
+                    }, messages.Add));
+                    Require(checks == 2 && selection.Path == path && selection.Authority == authority);
+                    Require(selection.ReadSelected(() => authority, _ => true, ReadAuthorized)[2] == Bytes[2]);
+                    Require(File.ReadAllBytes(previous)[0] == 9 && messages.Count == 0);
+                }
+            }));
+            runner.Run("Installer missing provisional retirement is silent and idempotent", () => WithRoot(root =>
+            {
+                var authority = new object();
+                var messages = new List<string>();
+                var identity = new FixtureIdentity();
+                string path = Path.Combine(root, "missing.zip");
+                string journalPath = Path.Combine(root, "journal");
+                using (var selection = Select(root, identity))
+                {
+                    Require(selection.Publish(path, Bytes, authority, () => true, messages.Add));
+                    Require(Directory.GetFiles(journalPath, "*.retire").Length == 1);
+                    File.Delete(path);
+                }
+                using (var reopened = Select(root, identity))
+                {
+                    reopened.RetryRetirements(messages.Add);
+                    reopened.RetryRetirements(messages.Add);
+                    Require(!File.Exists(path) && reopened.Path == null && reopened.Authority == null);
+                    Require(reopened.PendingRetirements.Length == 0 && messages.Count == 0);
+                    Require(Directory.GetFiles(journalPath, "*.retire").Length == 0);
                 }
             }));
             runner.Run("Installer sequence replacement of selection during write", () => WithRoot(root =>
@@ -203,15 +255,21 @@ namespace XpertvPortRoku.Tests
                 bool retained = true;
                 var messages = new List<string>();
                 var identity = new FixtureIdentity();
-                identity.BeforeRetire = candidate => { if (retained) throw new UnauthorizedAccessException("Controlled denial"); };
+                identity.BeforeRetire = candidate =>
+                {
+                    Require(candidate == path);
+                    if (retained) throw new UnauthorizedAccessException("Controlled denial");
+                };
                 using (var selection = Select(root, identity))
                 {
                     int checks = 0;
                     Require(!selection.Publish(path, Bytes, new object(), () => ++checks == 1, messages.Add));
-                    Require(selection.Path == null && selection.PendingRetirements.Length == 1 && File.Exists(path));
+                    Require(checks == 2 && selection.Path == null && selection.Authority == null);
+                    Require(selection.PendingRetirements.Length == 1 && selection.PendingRetirements[0] == path);
+                    Require(File.ReadAllBytes(path)[2] == Bytes[2] && messages.Count == 1 && messages[0].Contains(path));
                     retained = false;
                     selection.RetryRetirements(messages.Add);
-                    Require(!File.Exists(path) && selection.PendingRetirements.Length == 0);
+                    Require(!File.Exists(path) && selection.PendingRetirements.Length == 0 && messages.Count == 1);
                 }
             }));
             runner.Run("Installer close retries outstanding retirements", () => WithRoot(root =>
@@ -335,6 +393,36 @@ namespace XpertvPortRoku.Tests
                 {
                     reopened.RetryRetirements(Ignore);
                     Require(reopened.PendingRetirements.Length == 0 && File.Exists(path));
+                }
+            }));
+            runner.Run("Installer locked stale provisional remains rejected on NTFS", () => WithRoot(root =>
+            {
+                string path = Path.Combine(root, "stale.zip");
+                string previous = Path.Combine(root, "previous.zip");
+                var messages = new List<string>();
+                int checks = 0;
+                FileStream held = null;
+                File.WriteAllBytes(previous, new byte[] { 9 });
+                using (var selection = Select(root, new WindowsRetirementIdentity()))
+                {
+                    Require(selection.SelectManual(previous, messages.Add));
+                    try
+                    {
+                        Require(!selection.Publish(path, Bytes, new object(), () =>
+                        {
+                            if (++checks == 1) return true;
+                            held = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None);
+                            return false;
+                        }, messages.Add));
+                        Require(checks == 2 && selection.Path == previous && selection.Authority == null);
+                        Require(File.Exists(path) && held.ReadByte() == Bytes[0]);
+                        Require(selection.PendingRetirements.Length == 1 && selection.PendingRetirements[0] == path);
+                        Require(messages.Count == 1 && messages[0].Contains(path));
+                    }
+                    finally { if (held != null) held.Dispose(); }
+                    selection.RetryRetirements(messages.Add);
+                    Require(!File.Exists(path) && selection.PendingRetirements.Length == 0);
+                    Require(File.ReadAllBytes(previous)[0] == 9 && messages.Count == 1);
                 }
             }));
             runner.Run("Installer native handle retries after sharing violation", () => WithRoot(root =>

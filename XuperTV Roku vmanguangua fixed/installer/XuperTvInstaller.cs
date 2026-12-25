@@ -382,17 +382,19 @@ namespace XuperTvInstaller
         {
             foreach (string entry in Entries())
             {
+                string target = entry;
                 try
                 {
                     string token;
                     string path = Read(entry, out token);
                     if (isActive(path)) continue;
+                    target = path;
                     if (identity.Retire(path, token) == RetirementOutcome.Replaced)
                         log("Se conserva el archivo reemplazante: " + path);
                     File.Delete(entry);
                 }
-                catch (IOException error) { log("Retiro pendiente: " + error.Message); }
-                catch (UnauthorizedAccessException error) { log("Retiro pendiente: " + error.Message); }
+                catch (IOException error) { log("Retiro pendiente: " + target + ": " + error.Message); }
+                catch (UnauthorizedAccessException error) { log("Retiro pendiente: " + target + ": " + error.Message); }
                 catch (ArgumentException error) { log("Registro no admitido: " + error.Message); }
                 catch (FormatException error) { log("Registro no admitido: " + error.Message); }
             }
