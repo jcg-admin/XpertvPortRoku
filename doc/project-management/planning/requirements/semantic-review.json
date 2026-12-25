@@ -1500,6 +1500,55 @@
       "indexed_sha256": "7b5fa4c3f6125c7829f3b5823be5363287563c51d8ee2bd3abcedb3886fb4c58",
       "disposition": "method_boundary",
       "basis": "Ruta, símbolo, línea, SHA y revisión delimitan trazabilidad; contratos R/D/Q retenidos no son nuevas asignaciones."
+    },
+    {
+      "unit": "XPR-KU-00375",
+      "path": "doc/engineering/build-dependencies-detail.rst",
+      "indexed_sha256": "8dc92c22d9cfe2641d4c4684980f7c4ac7cb3412c15c488a7d2d5191cba8d852",
+      "disposition": "contract_boundary",
+      "basis": "Q01-01 concilia perfiles y licencias por lote; otra procedencia no sustituye hashes. Q02-02 distingue inventario de disponibilidad efectiva."
+    },
+    {
+      "unit": "XPR-KU-00376",
+      "path": "doc/engineering/build-engineering.rst",
+      "indexed_sha256": "dd868c5f3882e1dd154ddad4d614a7765c7a46e30c64a761955d01126d8bd474",
+      "disposition": "contract_boundary",
+      "basis": "Q01-01 separa verified_bytes_only, custodia/licencia y activación adjudicada. Q02-02 no convierte ZIP-only en AS-IS."
+    },
+    {
+      "unit": "XPR-KU-00377",
+      "path": "doc/engineering/build.rst",
+      "indexed_sha256": "ca8d92e3e680546310743a765361e74d615567ecfc43aa2f79a7063d03be6dde",
+      "disposition": "retained_historical",
+      "basis": "Q02-01 registra cinco artefactos por perfil sin regeneración. Los modos check-only, CLI y API directa de Q01-02 tienen efectos distintos."
+    },
+    {
+      "unit": "XPR-KU-00382",
+      "path": "doc/engineering/rebuild.rst",
+      "indexed_sha256": "441c2540b42d07cf0cf60567390dfa20748e95afab8bda3accbe8053a3cf0a8a",
+      "disposition": "retained_historical",
+      "basis": "Q02-01 vincula 79 fuentes por perfil a 9b99313. Verificar blobs y manifiestos es identidad de entradas, no reconstrucción."
+    },
+    {
+      "unit": "XPR-KU-00384",
+      "path": "doc/engineering/toolchain.rst",
+      "indexed_sha256": "b912f5a53d040261d1850094bf384729a922d826eac4b14e3da21c5377a06faa",
+      "disposition": "contract_boundary",
+      "basis": "Q01-01 separa recepción, uso, host e instalación. Bytes verificados y dict de API no acreditan autoridad externa ni cierran X02."
+    },
+    {
+      "unit": "XPR-KU-00415",
+      "path": "doc/engineering/rebuild.rst",
+      "indexed_sha256": "9f1b54975970f1af7985bd2bea110ef06b0d9d9cac24f2042b2efea1d10b590d",
+      "disposition": "retained_historical",
+      "basis": "Q02-03 conserva 79 localizadores y registros por perfil. Constatar referencias no es localizar originales ni regenerar o ejecutar ZIP/PE."
+    },
+    {
+      "unit": "XPR-KU-00423",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "indexed_sha256": "3d7cd47c3401166a65475302cbea93758ff6d6ff982fa6d03a53be7f7ead5734",
+      "disposition": "known_test_boundary",
+      "basis": "R01-04 conserva cinco de seis proyecciones iguales y 24 pares: testigo hipotético discrimina; SEM-01/02 no lo acredita en respuesta nativa ni impone 25 s."
     }
   ],
   "bounded_replay": {

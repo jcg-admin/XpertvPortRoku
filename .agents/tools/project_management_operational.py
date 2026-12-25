@@ -7,6 +7,7 @@ import project_management_reconciliation as audit
 import project_management_characterizations as characterizations
 import project_management_lifecycle as lifecycle
 import project_management_nonadditive as nonadditive
+import project_management_completion as completion
 
 LEDGER = "doc/project-management/planning/quality/operational-transition-ledger.json"
 DECISIONS = "doc/project-management/planning/quality/coordination-adjudication.json"
@@ -14,9 +15,10 @@ MANIFEST = "doc/project-management/planning/quality/execution-populations.json"
 REGISTER = "doc/project-management/planning/backlog/execution-register.json"
 
 
-def replay(baseline, events, justified):
+def replay(baseline, events, justified, required=None):
     """Aplica transiciones cronológicas sin inventar altas ni adjudicaciones."""
     states = dict(baseline)
+    required = required or {}
     rows = []
     seen = set()
     for ordinal, event in enumerate(events, 1):
@@ -38,6 +40,9 @@ def replay(baseline, events, justified):
         destination = (lifecycle.assess_transition(key, states[key], code, proposal)
                        if code in lifecycle.STAGES and isinstance(proposal, dict)
                        else destinations.get(code))
+        if code in lifecycle.STAGES and code != "work_reopened" and any(
+                states.get(predecessor) != "accepted" for predecessor in required.get(key, ())):
+            raise ValueError(f"Required predecessor was not yet accepted for transition: {key}")
         if destination is None or event["decision"] != code or event["to"] != destination:
             raise ValueError(f"Unsupported operational state: {key}")
         seen.add((event["increment"], key))
@@ -78,9 +83,20 @@ def roles(sheets):
     }
 
 
-def dependencies(sheets, states):
+def dependencies(root, sheets, states, decisions):
     """Identifica el efecto de relaciones obligatorias sin satisfacerlas por evidencia parcial."""
     results = {}
+    control = "doc/project-management/planning/quality/confirmed-completion-dependencies.json"
+    approved = {}
+    if (root / control).is_file():
+        receipt = audit.read(root, control)
+        if receipt["scope"] != "documentary_deliverable":
+            raise ValueError("Unexpected dependency completion scope")
+        for entry in receipt["edges"]:
+            key = entry["task"], entry["prerequisite"]
+            if (key in approved or not entry["criterion"] or entry["authority"] not in {lifecycle.ACCEPTANCE, lifecycle.CUSTODY_ACCEPTANCE}):
+                raise ValueError(f"Invalid dependency completion: {key}")
+            approved[key] = entry
     affected = set()
     sheets["Dependencies"]["headers"].extend(
         ["Current prerequisite", "Effect on dependent", "Adjudication source"])
@@ -92,13 +108,25 @@ def dependencies(sheets, states):
         if task == prerequisite or (task, prerequisite) in results:
             raise ValueError("Invalid mandatory dependency population")
         previous = states[prerequisite]
+        edge = (task, prerequisite)
+        if edge in approved:
+            decision = decisions.get(prerequisite, {})
+            if (previous != "accepted" or decision.get("scope") != "documentary_deliverable"
+                    or decision.get("disposition") != "acceptance_granted"):
+                raise ValueError(f"Dependency cannot close without scoped completion: {edge}")
+            results[edge] = "gate_met_documentary_scope"
+            row[4] = "required_completion_verified"
+            row.extend([previous, approved[edge]["criterion"], control])
+            continue
         effect = ("gate_not_met_residuals_open" if previous in ("reviewed_residuals",
                   "lab_work_verified", "documentary_qualification") else "gate_not_met_no_completion")
         results[(task, prerequisite)] = effect
         affected.add(task)
         row[4] = "required_completion_not_verified"
         row.extend([previous, "Blocks admission or closure, not independent read-only work.", LEDGER])
-    return {"mandatory_edges": len(results), "dependent_tasks_affected": len(affected),
+    if not set(approved) <= set(results):
+        raise ValueError("Unknown resolved mandatory dependency")
+    return {"mandatory_edges": len(results), "resolved_mandatory_edges": len(approved), "dependent_tasks_affected": len(affected),
             "effects": dict(Counter(results.values())),
             "affected_tasks": sorted(affected)}
 
@@ -181,7 +209,8 @@ def apply(root, sheets, summary, registry):
         task = event["task"]
         authorized[(event["sequence"], task)] = pinned[cache_key][task]
         last_events[task] = event["decision"]
-    states, transition_rows = replay(baseline, control["events"], authorized)
+    required = {task["id"]: task["dependencies"] for task in registry["tasks"]}
+    states, transition_rows = replay(baseline, control["events"], authorized, required)
     if last_events != decisions:
         raise ValueError("Latest decisions and transitions do not reconcile")
     sheets["Task Board"]["headers"].append("Current operational state")
@@ -195,10 +224,11 @@ def apply(root, sheets, summary, registry):
     links["bounded_characterizations"] = characterizations.apply(root, sheets)
     links["producer_overlap_review"] = nonadditive.apply(sheets)
     links["bridge_overlap_review"] = nonadditive.bridge_replays(root, sheets)
+    links["historical_bridge_responsibility"] = completion.historical_bridge(root, sheets)
     test_rows = sheets["Test Cases"]["rows"]
     links["undisposed_after"] = dict(Counter(r[13] for r in test_rows if r[11] == "not_adjudicated"))
     links["without_individual_requirement"] = sum(not r[10] for r in test_rows)
-    impacts = dependencies(sheets, states)
+    impacts = dependencies(root, sheets, states, staged)
     inventory = backlog(root, sheets)
     before, after = links["undisposed_before"], links["undisposed_after"]
     baseline_metrics = control["baseline_comparison"]

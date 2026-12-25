@@ -1,0 +1,79 @@
+{
+  "items": 19,
+  "tasks": 32,
+  "contract_units": 13,
+  "aie": 24,
+  "ready_tasks": [],
+  "authority_verified": false,
+  "worker_views": [
+    {
+      "worker": "XPR-WORKER-01",
+      "candidate_items": [
+        "XPR-PBI-ASIS-R01",
+        "XPR-PBI-ASIS-R02",
+        "XPR-PBI-ASIS-R03",
+        "XPR-PBI-ASIS-R04",
+        "XPR-PBI-ASIS-R05"
+      ],
+      "candidate_tasks": [
+        "XPR-TSK-ASIS-R01-01",
+        "XPR-TSK-ASIS-R01-02",
+        "XPR-TSK-ASIS-R02-01",
+        "XPR-TSK-ASIS-R02-02",
+        "XPR-TSK-ASIS-R03-01",
+        "XPR-TSK-ASIS-R03-02",
+        "XPR-TSK-ASIS-R04-01",
+        "XPR-TSK-ASIS-R04-02",
+        "XPR-TSK-ASIS-R05-01",
+        "XPR-TSK-ASIS-R05-02"
+      ],
+      "ready_tasks": [],
+      "authority_verified": false,
+      "status": "REFINEMENT_ONLY_NOT_DISPATCHED"
+    },
+    {
+      "worker": "XPR-WORKER-02",
+      "candidate_items": [
+        "XPR-PBI-ASIS-D01",
+        "XPR-PBI-ASIS-D02",
+        "XPR-PBI-ASIS-D03",
+        "XPR-PBI-ASIS-D04",
+        "XPR-PBI-ASIS-D05"
+      ],
+      "candidate_tasks": [
+        "XPR-TSK-ASIS-D01-01",
+        "XPR-TSK-ASIS-D01-02",
+        "XPR-TSK-ASIS-D02-01",
+        "XPR-TSK-ASIS-D02-02",
+        "XPR-TSK-ASIS-D03-01",
+        "XPR-TSK-ASIS-D03-02",
+        "XPR-TSK-ASIS-D04-01",
+        "XPR-TSK-ASIS-D04-02",
+        "XPR-TSK-ASIS-D05-01",
+        "XPR-TSK-ASIS-D05-02"
+      ],
+      "ready_tasks": [],
+      "authority_verified": false,
+      "status": "REFINEMENT_ONLY_NOT_DISPATCHED"
+    },
+    {
+      "worker": "XPR-WORKER-03",
+      "candidate_items": [
+        "XPR-PBI-ASIS-Q01",
+        "XPR-PBI-ASIS-Q02",
+        "XPR-PBI-ASIS-Q03"
+      ],
+      "candidate_tasks": [
+        "XPR-TSK-ASIS-Q01-01",
+        "XPR-TSK-ASIS-Q01-02",
+        "XPR-TSK-ASIS-Q02-01",
+        "XPR-TSK-ASIS-Q02-02",
+        "XPR-TSK-ASIS-Q03-01",
+        "XPR-TSK-ASIS-Q03-02"
+      ],
+      "ready_tasks": [],
+      "authority_verified": false,
+      "status": "REFINEMENT_ONLY_NOT_DISPATCHED"
+    }
+  ]
+}

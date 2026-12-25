@@ -37,3 +37,4 @@ y referencian identificadores de planificación, sin redefinirlos.
    directed-coordination-adjudication
    operational-milestone
    post-milestone-continuity
+   termination-control

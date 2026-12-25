@@ -19,11 +19,15 @@ def apply(root, sheets, summary):
                 or row["mode"] != "independent_evidence_only"
                 or not row["activity"] or not row["boundary"]):
             raise ValueError(f"Coordination authority differs: {key}")
-        if row["disposition"] == "partial_evidence_verified":
+        if row["disposition"] in {"partial_evidence_verified", "criterion_completed_verified"}:
             if not row["evidence"] or not (root / row["evidence"]).is_file():
                 raise ValueError(f"Coordination evidence unavailable: {key}")
         elif row["disposition"] != "defined_not_closed":
             raise ValueError(f"Coordination activity cannot grant closure: {key}")
+        if row["disposition"] == "criterion_completed_verified":
+            receipt = audit.read(root, row["evidence"])
+            if receipt["pbi"] != key or not receipt["criterion_result"].startswith("completed_verified_for_"):
+                raise ValueError(f"Coordinator criterion not actually completed: {key}")
     backlog["headers"].extend(["Next bounded activity", "Prerequisites", "Activity disposition",
                                "Verified artifact", "Procedure", "Activity boundary"])
     for row in backlog["rows"]:
@@ -35,5 +39,7 @@ def apply(root, sheets, summary):
     summary["coordination_activity_selection"] = {
         "activities": len(work), "criteria_with_partial_evidence":
         sum(row["disposition"] == "partial_evidence_verified" for row in work.values()),
+        "criteria_completed_in_scope":
+        sum(row["disposition"] == "criterion_completed_verified" for row in work.values()),
         "new_product_authorizations": 0,
     }

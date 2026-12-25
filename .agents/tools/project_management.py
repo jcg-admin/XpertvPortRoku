@@ -19,6 +19,7 @@ import project_management_audio
 import project_management_adjudication
 import project_management_catalog as catalog_history
 import project_management_coordination as coordination
+import project_management_completion as completion
 import project_management_product_replay as current_replay
 import project_management_scope
 import project_management_operational
@@ -689,6 +690,7 @@ def build(root):
     project_management_scope.apply(root, sheets, summary)
     coordination.apply(root, sheets, summary)
     current_replay.apply(root, sheets, summary)
+    completion.project_criteria(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
 
 

@@ -1,0 +1,101 @@
+"""Comprueba todas las filas de datos y los valores calculados del Dashboard."""
+import argparse
+import fnmatch
+import hashlib
+import json
+import re
+from pathlib import Path
+
+from openpyxl import load_workbook
+
+FIRST = 6
+RANGE = re.compile(r"(?:'([^']+)'|([^!]+))!\$([A-Z]+)\$(\d+):\$([A-Z]+)\$(\d+)")
+
+
+def clean(value):
+    return None if value == "" else value
+
+
+def resolved(formula, sheets, dash):
+    link = re.fullmatch(r"=(B\d+)", formula)
+    if link:
+        return resolved(dash[link.group(1)].value, sheets, dash)
+    call = re.fullmatch(r"=(COUNTA|COUNTBLANK|COUNTIF|COUNTIFS)\((.*)\)", formula)
+    if not call:
+        raise ValueError(f"Unexpected dashboard formula: {formula}")
+    name, raw = call.groups()
+    args = raw.split(",")
+    ranges = []
+    patterns = []
+    for arg in args:
+        found = RANGE.fullmatch(arg)
+        if not found:
+            if not arg.startswith('"') or not arg.endswith('"'):
+                raise ValueError(f"Unexpected formula argument: {arg}")
+            patterns.append(arg[1:-1].casefold())
+            continue
+        quoted, plain, first_column, first_row, last_column, last_row = found.groups()
+        assert first_column == last_column
+        sheet = sheets[quoted or plain]
+        values = sheet["rows"]
+        column = 0
+        for letter in first_column:
+            column = column * 26 + ord(letter) - ord("A") + 1
+        column -= 1
+        ranges.append([clean(values[i][column]) if i < len(values) else None
+                       for i in range(int(first_row) - FIRST, int(last_row) - FIRST + 1)])
+    if name == "COUNTA":
+        return sum(value is not None for value in ranges[0])
+    if name == "COUNTBLANK":
+        return sum(value is None for value in ranges[0])
+    assert len(ranges) == len(patterns)
+    return sum(all(value is not None and fnmatch.fnmatchcase(str(value).casefold(), pattern)
+                   for value, pattern in zip(items, patterns))
+               for items in zip(*ranges, strict=True))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("model", type=Path)
+    parser.add_argument("workbook", type=Path)
+    parser.add_argument("recalculated", type=Path)
+    args = parser.parse_args()
+    data = json.loads(args.model.read_bytes())
+    sheets = data["sheets"]
+    book = load_workbook(args.workbook)
+    cached = load_workbook(args.recalculated, data_only=True)
+    assert book.sheetnames == cached.sheetnames == list(sheets)
+    checked_cells = 0
+    for name, sheet in sheets.items():
+        if name == "Dashboard":
+            continue
+        for i, values in enumerate([sheet["headers"], *sheet["rows"]], FIRST - 1):
+            for j, value in enumerate(values, 1):
+                for version in (book, cached):
+                    got = version[name].cell(i, j).value
+                    assert clean(got) == clean(value), (name, i, j, value, got)
+                checked_cells += 1
+    dash = book["Dashboard"]
+    checked_formulas = 0
+    for row in dash.iter_rows():
+        for cell in row:
+            if cell.data_type == "f":
+                want = resolved(cell.value, sheets, dash)
+                got = cached[dash.title][cell.coordinate].value
+                assert type(got) is int and got == want, (cell.coordinate, got, want)
+                checked_formulas += 1
+    errors = sum(c.data_type == "e" for ws in cached for row in ws.iter_rows() for c in row)
+    assert not errors and checked_formulas == 86
+    print(json.dumps({
+        "head": data["summary"]["requirements_audit"]["source_head"],
+        "worksheets": len(sheets),
+        "data_cells_compared": checked_cells,
+        "dashboard_formulas_verified": checked_formulas,
+        "formula_errors": errors,
+        "candidate_sha256": hashlib.sha256(args.recalculated.read_bytes()).hexdigest(),
+        "audit": data["summary"]["requirements_audit"],
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()

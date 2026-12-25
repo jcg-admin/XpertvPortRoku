@@ -1,0 +1,20 @@
+v22.16.0
+10.9.2
+8.0.428
+4.11.0-3.25569.22 (3fb752d4)
+sdk/8.0.428/Roslyn/bincore/csc.dll: OK
+sdk/8.0.428/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll: OK
+0.45.0
+0.73.9
+ilspycmd: 9.1.0.7988
+ICSharpCode.Decompiler: 9.1.0.7988
+profile-smoke-pass
+[[90m12:38:14:061 AM[39m] Using config file: "bsconfig.json"
+[[90m12:38:14:063 AM[39m] Loading 0 plugins for cwd "<profile-laboratory>/fixture" []
+[[90m12:38:14:069 AM[39m] Parsing files
+[[90m12:38:14:100 AM[39m] Parsing files finished. ([34m30.171ms[39m)
+[[90m12:38:14:101 AM[39m] Validating project
+[[90m12:38:14:105 AM[39m] Validating project finished. ([34m3.444ms[39m)
+Class Xpr.QualificationProbe
+Operative Node/npm exact version gate PASS
+Historical host gate rejected operative versions: Versión incompatible: v22.16.0; requerida v24.22.3

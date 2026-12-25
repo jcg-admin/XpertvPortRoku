@@ -6,6 +6,7 @@ import re
 import project_management_reconciliation as audit
 import project_management_lifecycle as lifecycle
 import project_management_documentary_gates as documentary
+import project_management_completion_receipts as completion_receipts
 
 CONTROL = "doc/project-management/planning/quality/coordination-adjudication.json"
 BOARD_SOURCE = "doc/project-management/planning/backlog/execution-register.json"
@@ -32,6 +33,14 @@ def verify_scoped_receipt(root, key, task, spec, documented):
     if audit.digest((root / path).read_bytes()) != source["sha256"]:
         raise ValueError(f"Scoped evidence digest differs: {key}")
     receipt = audit.read(root, path)
+    if source.get("kind"):
+        if any(g["locator"] != f"{path}#/tasks/{key}" for g in spec["gates"].values()):
+            raise ValueError(f"Unexpected completion authority: {key}")
+        if (spec["disposition"] == "acceptance_granted"
+                and spec["acceptance_authority"]["locator"] not in {f"{table}#/reviews/{key}" for table in (lifecycle.ACCEPTANCE, lifecycle.CUSTODY_ACCEPTANCE)}):
+            raise ValueError(f"No explicit completion authority: {key}")
+        completion_receipts.verify(root, task, spec, receipt)
+        return path
     item = receipt["tasks"][key]
     for gate in spec["gates"].values():
         if gate["locator"] != f"{path}#/tasks/{key}":
@@ -97,7 +106,13 @@ def apply(root, sheets, summary, original):
         if not matches:
             raise ValueError(f"Task evidence does not support its decision: {key}")
         if task["dependencies"] and spec["disposition"] != "dependency_pending":
-            raise ValueError(f"Required task dependency cannot be assumed: {key}")
+            path = "doc/project-management/planning/quality/confirmed-completion-dependencies.json"
+            records = audit.read(root, path)["edges"]
+            proven = {r["prerequisite"] for r in records if r["task"] == key
+                      and scoped.get(r["prerequisite"], {}).get("disposition") == "acceptance_granted"
+                      and scoped[r["prerequisite"]]["scope"] == "documentary_deliverable"}
+            if set(task["dependencies"]) != proven or not spec.get("dependency_resolved"):
+                raise ValueError(f"Required task dependency cannot be assumed: {key}")
         r[14], r[19] = spec["disposition"], spec["next_action"]
         r[24] = "residuals_pending"
         if spec["disposition"] in lifecycle.STAGES:
@@ -114,7 +129,7 @@ def apply(root, sheets, summary, original):
                     if reference != key or audit.read(root, path)[key] != reproduced[key]:
                         raise ValueError(f"Unreproduced lifecycle control: {key}")
             r[23] = "entry_verified_for_scoped_review"
-            r[24] = ("accepted_documentary_scope" if spec["disposition"] == "acceptance_granted"
+            r[24] = (f"accepted_{spec['scope']}" if spec["disposition"] == "acceptance_granted"
                      else "criterion_met_for_scoped_qualification")
             r[15] = " | ".join(
                 f"{entry['criterion']} → {entry['observation']}" for entry in spec["criteria"]
@@ -137,7 +152,8 @@ def apply(root, sheets, summary, original):
         ])
         counts[spec["disposition"]] += 1
     pending = "XPR-TSK-ASIS-D01-03"
-    if any(spec.get("review_receipt") for spec in scoped.values()):
+    if (any(spec.get("review_receipt") for spec in scoped.values())
+            and scoped.get(pending, {}).get("disposition") != "acceptance_granted"):
         source = (".agents/workspace/agent-engineering/runs/coord-post-milestone/"
                   "documentary-acceptance-qa.json")
         item = audit.read(root, source)["tasks"][pending]
@@ -189,5 +205,8 @@ def apply(root, sheets, summary, original):
         "original_review_queue": sum(t["observed_status"] == "awaiting_review" for t in tasks.values()),
         "directed_tasks": len(observed), "rtm_documentary_links": len(control["rtm_context"]),
         "product_acceptances": 0,
-        "documentary_acceptances": counts["acceptance_granted"],
+        "documentary_acceptances": sum(s["disposition"] == "acceptance_granted"
+                                       and s["scope"] == "documentary_deliverable" for s in scoped.values()),
+        "isolated_model_acceptances": sum(s["disposition"] == "acceptance_granted"
+                                           and s["scope"] == "isolated_lab" for s in scoped.values()),
     }

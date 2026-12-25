@@ -1,0 +1,49 @@
+{
+  "head": "172e43896b889b5833700216458be55353272f9f",
+  "worksheets": 55,
+  "data_cells_compared": 90721,
+  "dashboard_formulas_verified": 78,
+  "formula_errors": 0,
+  "candidate_sha256": "0f29878af1fc97c9384e7935b08e3d71abefaad8dbee052e30642b5435035119",
+  "audit": {
+    "source_head": "172e43896b889b5833700216458be55353272f9f",
+    "operating_ancestor_present": false,
+    "audited_paths": 259,
+    "registered_units": 493,
+    "knowledge_dispositions": {
+      "reviewed_documentary": 199,
+      "supporting_navigation": 30,
+      "pending_semantic_review": 241,
+      "source_of_curated_contract": 2,
+      "classified_pending_semantic_review": 7,
+      "management_record": 14
+    },
+    "imported_campaign_cases": 119,
+    "retained_campaign_reverified": {
+      "cases": 29,
+      "individual_trace_links": 5,
+      "per_phase": {
+        "red": {
+          "FAIL": 14,
+          "PASS": 15
+        },
+        "green": {
+          "PASS": 29
+        },
+        "refactor": {
+          "PASS": 29
+        }
+      }
+    },
+    "original_review_cohort_preserved": 436,
+    "original_review_cohort_remaining": 248,
+    "reviewed_documentary_this_batch": 199,
+    "pending_documentary_review": 248,
+    "campaign_artifacts_censused": 673,
+    "nfr_attributes": 24,
+    "new_individual_links": 2,
+    "contextual_campaign_links": 99,
+    "documented_contract_task_links": 2,
+    "candidate_catalog_size": 14
+  }
+}

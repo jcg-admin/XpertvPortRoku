@@ -1,0 +1,62 @@
+{
+  "artifact_sha256": {
+    "brs-install.log": "a6dedfdd7b89e82e4302e7da41d97b57f3560c864288bb5d4bc0aabbdfc0f5dc",
+    "bsc-install.log": "3edf713f4fad58998061758c8091689955c73ff7061e3875e82e0bff0bb08bf7",
+    "incomplete-214.log": "b1267be1eb51ae60ac18eacc5ca2cffbf739ddbc1cb51addbea19cd5bfbca007",
+    "net48/QualificationProbe.dll": "76c09ee739a5b02ee9f85c61cd3eb76c7908f32a8935876be1e1dd63ff4368a4",
+    "operational-matrix.log": "02b95bb8a41b555dbb0c91cea6b61182b22f691cb1179c8ad0c8d965a8b7e036"
+  },
+  "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+  "base": "ffe20d5aecb298f1431833b6449f534980549509",
+  "bld07_changed": false,
+  "criterion_result": "completed_verified_for_operational_profile_only",
+  "effective": {
+    "brighterscript": "0.73.9",
+    "brs": "0.45.0",
+    "dotnet_sdk": "8.0.428",
+    "ilspy": "9.1.0.7988",
+    "net48_reference_package": "1.0.3",
+    "node": "22.16.0",
+    "npm": "10.9.2",
+    "roslyn_sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+    "roslyn_version": "4.11.0-3.25569.22 (3fb752d4)"
+  },
+  "files_verified_by_sha256": {
+    "dotnet-sdk-8.0.428-linux-x64.tar.gz": "6f8b64ef9644b11bcab6748ebfec088d2ae4868df26204bb2354c3ada0f09cbe",
+    "ilspycmd.9.1.0.7988.nupkg": "2b5058f5ccc164c33b7aabf1a5eb0cf3d3a6af6c145aaf58efd3ed891443af7c",
+    "microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
+    "node-v22.16.0-linux-x64.tar.gz": "fb870226119d47378fa9c92c4535389c72dae14fcc7b47e6fdcc82c43de5a547",
+    "xpr-npm-all-originals.tar.gz": "950e8ab214f0ad5860ba1ddb25de85dae110fb0ce4395d1e8041b52f16a143c8"
+  },
+  "historical_node_npm": {
+    "node": "24.22.3",
+    "npm": "11.19.1"
+  },
+  "matching_compiler_lock_rows": 2,
+  "npm_packages": {
+    "ablated_result": "rejected ENOTCACHED: util-deprecate@1.0.2",
+    "complete_verified": 248,
+    "initial_archive_only": 214,
+    "missing_archive_complement": 34,
+    "offline_install_without_scripts": true,
+    "size_sha256_sha512_matched": true
+  },
+  "pbi": "XPR-PLN-PBI-0012",
+  "product_acceptance_claimed": false,
+  "profile_authority": ".agents/workspace/build-engineering/runs/provisioning-inc-0009/toolchain-profiles.json",
+  "remaining": [
+    "Native Windows/NTFS",
+    "physical Roku",
+    "complete X02 material and consumer qualification"
+  ],
+  "scope_matrix": {
+    "X02": "not_admitted",
+    "brighterscript": "synthetic_parse_validation_pass_no_package",
+    "brs": "synthetic_interpretation_pass",
+    "dotnet_roslyn_net48": "synthetic_library_compiled_no_runtime",
+    "ilspy": "synthetic_library_class_discovered",
+    "node_npm": "operational_gate_pass_historical_gate_reject",
+    "roku_physical": "NOT_RUN",
+    "windows_net48": "NOT_RUN"
+  }
+}

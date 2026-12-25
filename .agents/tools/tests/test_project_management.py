@@ -43,8 +43,8 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(len({row[0] for row in tasks}), len(tasks))
         self.assertEqual({row[3] for row in tasks}, {"XPR-COORD-01"})
         self.assertIn("XPR-WORKER-02", {row[7] for row in tasks})
-        self.assertEqual(sum(row[14] == "reviewed_with_residuals" for row in tasks), 11)
-        self.assertEqual(sum(row[14] == "dependency_pending" for row in tasks), 1)
+        self.assertEqual(sum(row[14] == "reviewed_with_residuals" for row in tasks), 10)
+        self.assertEqual(sum(row[14] == "dependency_pending" for row in tasks), 0)
         self.assertNotIn("accepted", {row[14] for row in tasks})
         self.assertTrue(all(row[24] == "residuals_pending" for row in tasks
                             if row[14] not in {"pending_review", "qualification_verified", "acceptance_granted"}))
@@ -123,18 +123,18 @@ class ProjectManagementTest(unittest.TestCase):
     def test_operational_adjudication_keeps_history_and_shares_linkage_denominator(self):
         op = self.model["summary"]["operational"]
         tasks = self.rows("Task Board")
-        self.assertEqual((op["historical"]["review"], op["states"]["review"]), (94, 77))
+        self.assertEqual((op["historical"]["review"], op["states"]["review"]), (94, 70))
         self.assertEqual(sum(op["states"].values()), 108)
-        self.assertEqual(len(self.rows("State Transitions")), 27)
+        self.assertEqual(len(self.rows("State Transitions")), 48)
         self.assertEqual(len([r for r in tasks if r[5] == "review"]), 94)
         pending = sum(r[11] == "not_adjudicated" for r in self.rows("Test Cases"))
-        self.assertEqual(pending, 653)
+        self.assertEqual(pending, 618)
         finding = next(r for r in self.rows("Audit Findings") if r[0] == "TEST-LINKAGE")
         self.assertTrue(finding[3].startswith(f"{pending} sin disposición"))
         self.assertEqual(op["links"]["current_role_counts"]["individual_requirement_verification"], 5)
         self.assertEqual(op["links"]["current_without_individual_requirement"], 435)
         self.assertEqual(op["dependencies"]["mandatory_edges"], 31)
-        self.assertEqual(op["dependencies"]["dependent_tasks_affected"], 16)
+        self.assertEqual(op["dependencies"]["dependent_tasks_affected"], 13)
         self.assertEqual(op["links"]["bounded_characterizations"], 17)
         self.assertEqual(op["links"]["bridge_overlap_review"],
                          {"matched": 94, "existing_responsibility_preserved": 5,
@@ -145,7 +145,8 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertTrue(any(r[:3] == ["F04", "CHARACTERIZES", "REC-05"]
                             for r in self.rows("Traceability Matrix")))
         deps = [r for r in self.rows("Dependencies") if r[2] == "required"]
-        self.assertTrue(all(r[4] == "required_completion_not_verified" for r in deps))
+        self.assertEqual(Counter(r[4] for r in deps),
+                         {"required_completion_not_verified": 28, "required_completion_verified": 3})
 
     def test_scope_links_project_both_ways_without_granting_coverage(self):
         summary = self.model["summary"]["trace_scope"]
@@ -159,18 +160,23 @@ class ProjectManagementTest(unittest.TestCase):
                     self.assertIn(task[0], rtm[req][6].split(" | "))
                     self.assertIn(task[2], rtm[req][5].split(" | "))
         self.assertEqual(self.model["summary"]["requirements_audit"]["original_review_cohort_remaining"],
-                         233)
+                         226)
 
     def test_post_milestone_documentary_and_model_are_separate(self):
         tasks = {r[0]: r for r in self.rows("Task Board")}
-        expected = {"D01-03": "qualification", "D02-03": "accepted",
-                    "D03-03": "accepted", "R01-04": "qualification",
-                    "R03-04": "qualification"}
+        expected = {"D01-03": "accepted", "D02-03": "accepted",
+                    "D03-03": "accepted", "R01-04": "accepted",
+                    "R03-04": "accepted"}
         for key, state in expected.items():
             row = tasks[f"XPR-TSK-ASIS-{key}"]
             self.assertEqual((row[5], row[25]), ("review", state))
         accept = self.model["summary"]["coordination_adjudication"]
-        self.assertEqual((accept["documentary_acceptances"], accept["product_acceptances"]), (2, 0))
+        self.assertEqual(accept["isolated_model_acceptances"], 5)
+        self.assertEqual(tasks["XPR-TSK-ASIS-Q01-02"][31], tasks["XPR-TSK-ASIS-Q01-02"][19])
+        self.assertNotIn("accepted", {tasks["XPR-TSK-ASIS-Q01-02"][25]})
+        self.assertEqual(tasks["XPR-TSK-ASIS-D01-03"][28], "documentary_deliverable")
+        self.assertEqual(tasks["XPR-TSK-ASIS-R01-04"][28], "isolated_lab")
+        self.assertEqual((accept["documentary_acceptances"], accept["product_acceptances"]), (9, 0))
         self.assertEqual({r[0]: r[3] for r in self.rows("Action Register")}["XPR-COORD-OBL-DOC"],
                          "accepted")
 
@@ -282,7 +288,7 @@ class ProjectManagementTest(unittest.TestCase):
         })
         self.assertEqual([metrics[key] for key in ("Tareas en revisión vigente",
             "Transiciones vigentes", "Pruebas sin disposición de trazabilidad", "Casos vigentes sin disposición")],
-            [77, 27, 653, 0])
+            [70, 48, 618, 0])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()

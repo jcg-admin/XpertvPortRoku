@@ -99,6 +99,14 @@ const metrics = [
   ["Casos vigentes sin disposición", `COUNTIFS(${range("Test Cases", "N")},"current",${range("Test Cases", "L")},"not_adjudicated")`, "421 pendientes en la línea base"],
   ["Casos sin requisito individual", `COUNTBLANK(${range("Test Cases", "K")})`, "Contexto e infraestructura no acreditan requisitos"],
   ["Vigentes con verificación individual", `COUNTIFS(${range("Test Cases", "N")},"current",${range("Test Cases", "R")},"individual_requirement_verification")`, "No incluye responsabilidad ni contexto"],
+  ["Tareas iniciadas con evidencia histórica", has("Task Board", "AA", "historically_observed"), "No se crean altas nuevas"],
+  ["Tareas con terminación verificada", count("Task Board", "AB"), "Terminar el entregable no concede aceptación automática"],
+  ["Tareas terminadas y aceptadas por alcance", count("Task Board", "AC"), "Aceptación explícita, no promoción"],
+  ["Aceptaciones documentales vigentes", has("Task Board", "AC", "documentary_deliverable"), "No confiere cualificación nativa"],
+  ["Aceptaciones técnicas de modelo", has("Task Board", "AC", "isolated_lab"), "No equivale a aceptación de producto"],
+  ["Tareas reabiertas por decisión", has("Task Board", "AD", "reopened"), "Sólo con nuevo hecho y autoridad"],
+  ["Tareas con impedimento comprobado", count("Task Board", "AF"), "Local, no bloqueo del proyecto"],
+  ["Obligaciones directas completadas", `COUNTIFS(${range("Action Register", "A")},"XPR-COORD-OBL-*",${range("Action Register", "D")},"accepted")`, "Sólo alcance adjudicado"],
 
 
 ];
@@ -231,6 +239,14 @@ const historical = model.summary.test_results;
 const populations = model.summary.execution_populations.campaigns;
 const op = model.summary.operational;
 const expected_populations = {
+  "Tareas iniciadas con evidencia histórica": model.summary.completion_control.historically_started ?? 0,
+  "Tareas con terminación verificada": model.summary.completion_control.verified_deliverable_scope ?? 0,
+  "Tareas terminadas y aceptadas por alcance": op.states.accepted ?? 0,
+  "Aceptaciones documentales vigentes": model.summary.completion_control.accepted_documentary_deliverable ?? 0,
+  "Aceptaciones técnicas de modelo": model.summary.completion_control.accepted_isolated_lab ?? 0,
+  "Tareas reabiertas por decisión": model.summary.completion_control.reopened ?? 0,
+  "Tareas con impedimento comprobado": model.summary.completion_control.verified_impediment ?? 0,
+  "Obligaciones directas completadas": model.summary.completion_control.accepted_direct_obligations,
   "Tareas en revisión vigente": op.states.review ?? 0,
   "Revisión con residuales": op.states.reviewed_residuals ?? 0,
   "Tareas con trabajo de laboratorio": op.states.lab_work_verified ?? 0,
@@ -239,7 +255,7 @@ const expected_populations = {
   "Casos vigentes sin disposición": op.links.undisposed_after.current ?? 0,
   "Pruebas sin disposición de trazabilidad": Object.values(op.links.undisposed_after).reduce((a, b) => a + b, 0),
   "Casos sin requisito individual": op.links.without_individual_requirement,
-  "Dependencias obligatorias sin cumplimiento": op.dependencies.mandatory_edges,
+  "Dependencias obligatorias sin cumplimiento": op.dependencies.mandatory_edges - (op.dependencies.resolved_mandatory_edges ?? 0),
   "Vigentes con verificación individual": op.links.current_role_counts.individual_requirement_verification ?? 0,
 
   "Roku vigente PASS": current["Roku local vigente"].PASS ?? 0,

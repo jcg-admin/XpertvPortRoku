@@ -47,3 +47,22 @@ class LifecycleTests(unittest.TestCase):
             event, proof = self.make("acceptance_granted", origin, 1)
             with self.subTest(origin=origin, mutation=mutation), self.assertRaises(ValueError):
                 replay({"T": origin}, [event], {"T": dict(proof, **mutation)})
+
+    def test_dependency_must_be_satisfied_before_qualification(self):
+        event, proof = self.make("qualification_verified", "blocked_dependency", 1)
+        proof["dependency_resolved"] = True
+        with self.assertRaisesRegex(ValueError, "predecessor"):
+            replay({"T": "blocked_dependency", "P": "qualification"}, [event], {"T": proof}, {"T": ["P"]})
+        self.assertEqual(
+            replay({"T": "blocked_dependency", "P": "accepted"}, [event], {"T": proof}, {"T": ["P"]})[0]["T"],
+            "qualification",
+        )
+
+    def test_reopening_preserves_accepted_history_and_requires_a_new_reason(self):
+        event, proof = self.make("work_reopened", "accepted", 1)
+        with self.assertRaisesRegex(ValueError, "reason to reopen"):
+            replay({"T": "accepted"}, [event], {"T": proof})
+        proof["reopening_reason"] = "A separately reproduced counterexample invalidated the accepted criterion."
+        states, history = replay({"T": "accepted"}, [event], {"T": proof})
+        self.assertEqual(states["T"], "refinement")
+        self.assertEqual(history[0][3:6], ["accepted", "refinement", "work_reopened"])

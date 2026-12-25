@@ -1,0 +1,23 @@
+{
+  "scope": "documentary_deliverable",
+  "edges": [
+    {
+      "task": "XPR-TSK-ASIS-Q01-02",
+      "prerequisite": "XPR-TSK-ASIS-Q01-01",
+      "authority": "doc/project-management/planning/quality/completion-acceptance.json",
+      "criterion": "La trazabilidad documental de lock, inventario y consumidores habilita la revisión documental de esos consumidores; no los autoriza a ejecutarse."
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q02-02",
+      "prerequisite": "XPR-TSK-ASIS-Q02-01",
+      "authority": "doc/project-management/planning/quality/completion-acceptance.json",
+      "criterion": "La procedencia documental de perfiles y artefactos habilita su separación histórica; no acredita reproducción de un build."
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-02",
+      "prerequisite": "XPR-TSK-ASIS-D05-01",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Mapa D05-01 confrontado por SHA y aceptado documentalmente; habilita la clasificación de arneses, no su ejecución."
+    }
+  ]
+}

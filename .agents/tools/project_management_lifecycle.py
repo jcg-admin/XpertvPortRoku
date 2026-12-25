@@ -3,7 +3,12 @@
 CONTROL = "doc/project-management/planning/quality/coordination-lifecycle-adjudication.json"
 FOLLOWUP = "doc/project-management/planning/quality/post-milestone-adjudication.json"
 LEDGER = "doc/project-management/planning/quality/operational-transition-ledger.json"
-SCOPED_SOURCES = (CONTROL, FOLLOWUP)
+QUALIFICATION = "doc/project-management/planning/quality/completion-qualification.json"
+ACCEPTANCE = "doc/project-management/planning/quality/completion-acceptance.json"
+CUSTODY_QUALIFICATION = "doc/project-management/planning/quality/recovered-qualification.json"
+CUSTODY_ACCEPTANCE = "doc/project-management/planning/quality/recovered-acceptance.json"
+SCOPED_SOURCES = (CONTROL, FOLLOWUP, QUALIFICATION, ACCEPTANCE,
+                  CUSTODY_QUALIFICATION, CUSTODY_ACCEPTANCE)
 
 
 def active_reviews(root, audit):
@@ -25,9 +30,10 @@ STAGES = {
     ),
     "qualification_verified": (
         "qualification", {"review", "reviewed_residuals", "in_progress", "lab_work_verified",
-                          "documentary_qualification"},
+                          "documentary_qualification", "blocked_dependency"},
         {"criteria", "reproduction", "evidence", "boundary"},
     ),
+    "work_reopened": ("refinement", {"accepted"}, {"change_authority", "verified_trigger"}),
     "acceptance_granted": (
         "accepted", {"qualification"},
         {"criteria", "regression", "custody", "documentation", "registers", "independent_review"},
@@ -48,6 +54,10 @@ def assess_transition(task, from_state, code, decision):
         raise ValueError(f"Unsatisfied lifecycle gate: {task} / {code}")
     if any(c.get("result") != "met" or not c.get("observation") for c in decision["criteria"]):
         raise ValueError(f"Unsatisfied task criterion: {task}")
+    if code == "qualification_verified" and from_state == "blocked_dependency" and not decision.get("dependency_resolved"):
+        raise ValueError(f"No verified dependency resolution: {task}")
+    if code == "work_reopened" and not decision.get("reopening_reason"):
+        raise ValueError(f"No explicit reason to reopen accepted work: {task}")
     if code == "acceptance_granted":
         proof = decision.get("acceptance_authority", {})
         if (proof.get("scope") != decision["scope"] or proof.get("verdict") != "accept"
