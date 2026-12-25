@@ -1,5 +1,6 @@
 """Restringe los destinos de escritura de G02 antes de publicar."""
 import argparse
+import os
 from pathlib import Path
 import subprocess
 
@@ -12,9 +13,27 @@ def git(*args):
     return subprocess.check_output(["git", *args], text=True).splitlines()
 
 
-def require(condition):
+def require(condition, detail="Revisar origen, destinos y hooks."):
     if not condition:
-        raise SystemExit("G02: publicación bloqueada. Revisar origen, destinos y hooks.")
+        raise SystemExit(f"G02: publicación bloqueada. {detail}")
+
+
+def verify_hook(platform=os.name):
+    hook = Path(".githooks/pre-push")
+    require(hook.is_file() and not hook.is_symlink(),
+            "Falta el hook pre-push regular.")
+    entries = git("ls-files", "--stage", "--", hook.as_posix())
+    require(len(entries) == 1, "El hook pre-push debe estar versionado.")
+    metadata, _, path = entries[0].partition("\t")
+    fields = metadata.split()
+    require(len(fields) == 3 and fields[0] == "100755"
+            and fields[2] == "0" and path == hook.as_posix(),
+            "El índice Git debe conservar pre-push en modo 100755.")
+    # NTFS no expone los permisos de ejecución POSIX a Python.
+    # El índice conserva la intención; git hook run verifica la invocación.
+    if platform != "nt":
+        require(hook.stat().st_mode & 0o111,
+                "El hook pre-push debe ser ejecutable en POSIX.")
 
 
 def audit(install=False):
@@ -32,7 +51,7 @@ def audit(install=False):
         git("config", "--local", "remote.pushDefault", "origin")
     require(git("config", "--get", "core.hooksPath") == [".githooks"])
     require(git("config", "--get", "remote.pushDefault") == ["origin"])
-    require(Path(".githooks/pre-push").stat().st_mode & 0o111)
+    verify_hook()
     for name in remotes:
         if name != "origin" and install:
             git("config", "--local", "--replace-all", f"remote.{name}.pushurl", BLOCKED)

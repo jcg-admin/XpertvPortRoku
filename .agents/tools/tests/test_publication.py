@@ -1,4 +1,5 @@
 """Pruebas sin red de la política local de publicación."""
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -25,10 +26,11 @@ class Publication(unittest.TestCase):
         shutil.copytree(ROOT / ".githooks", self.root / ".githooks")
         (self.root / ".agents/tools").mkdir(parents=True)
         shutil.copy(ROOT / ".agents/tools/publication.py", self.root / ".agents/tools")
+        self.git("add", "--chmod=+x", ".githooks/pre-push")
         self.git("remote", "add", "origin", OWN)
         self.git("remote", "add", "upstream", OTHER)
         for _ in range(2):
-            subprocess.run(["python3", "-B", ".agents/tools/publication.py", "install"],
+            subprocess.run([sys.executable, "-B", ".agents/tools/publication.py", "install"],
                            cwd=self.root, check=True)
 
     def hook(self, remote, url, accepted=False):
@@ -37,6 +39,47 @@ class Publication(unittest.TestCase):
         self.assertEqual(result.returncode == 0, accepted, result.stderr)
         if not accepted:
             self.assertIn("G02", result.stderr)
+
+    def check_policy(self, accepted):
+        result = subprocess.run(
+            [sys.executable, "-B", ".agents/tools/publication.py", "check"],
+            cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(result.returncode == 0, accepted, result.stderr)
+        return result
+
+    def test_index_mode_required(self):
+        self.git("update-index", "--chmod=-x", ".githooks/pre-push")
+        result = self.check_policy(False)
+        self.assertIn("100755", result.stderr)
+
+    def test_missing_hook_rejected(self):
+        (self.root / ".githooks/pre-push").unlink()
+        self.check_policy(False)
+
+    @unittest.skipIf(os.name == "nt", "POSIX mode is not visible on NTFS")
+    def test_posix_mode_required(self):
+        hook = self.root / ".githooks/pre-push"
+        hook.chmod(0o644)
+        self.check_policy(False)
+
+    @unittest.skipIf(os.name == "nt", "Model of NTFS mode on POSIX")
+    def test_windows_index_mode_model(self):
+        hook = self.root / ".githooks/pre-push"
+        hook.chmod(0o644)
+        result = subprocess.run(
+            [sys.executable, "-B", "-c",
+             "import sys; sys.path.insert(0, '.agents/tools'); "
+             "from publication import verify_hook; verify_hook('nt')"],
+            cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.git("update-index", "--chmod=-x", ".githooks/pre-push")
+        result = subprocess.run(
+            [sys.executable, "-B", "-c",
+             "import sys; sys.path.insert(0, '.agents/tools'); "
+             "from publication import verify_hook; verify_hook('nt')"],
+            cwd=self.root, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("100755", result.stderr)
 
     def test_read_only(self):
         self.assertEqual(self.git("remote", "get-url", "upstream"), OTHER)
