@@ -64,6 +64,14 @@ class FlagTest(TestCase):
                 corrupted["dacl_flags_changed"][flag] = False
                 self.assertFalse(explain_flags(corrupted)["consistent"])
 
+    def test_launch_error_does_not_leak_private_path(self):
+        def invoke(*args, **kwargs):
+            raise FileNotFoundError(2, "test-only exception", "synthetic-private/path")
+        result, _, stderr = execute_case(Path("synthetic.exe"), CASE, HOST, invoke)
+        self.assertEqual(result["observed"], "REVIEW")
+        self.assertNotIn(b"synthetic-private", stderr)
+        self.assertIn(b"errno=2", stderr)
+
     def test_partial_failure_returns_flag_diagnostic_without_acceptance(self):
         rows = fixture()[:4]
         state = rows[3]

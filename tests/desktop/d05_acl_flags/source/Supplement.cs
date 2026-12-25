@@ -15,9 +15,13 @@ internal static class Supplement
     private static extern Microsoft.Win32.SafeHandles.SafeFileHandle ProbeOpen(
         string path, uint access, uint share, IntPtr security, uint disposition, uint flags, IntPtr template);
     private static readonly byte[] Bytes = { 14, 25, 36 };
+    private sealed class FixtureCheckException : Exception
+    {
+        internal FixtureCheckException(string checkpoint) : base(checkpoint) { }
+    }
     private static void Require(bool ok, string name)
     {
-        if (!ok) throw new InvalidOperationException(name);
+        if (!ok) throw new FixtureCheckException(name);
     }
     private static void Note(string value) { Console.WriteLine(value); }
     private static void NoRawPath(string value) { }
@@ -217,7 +221,7 @@ internal static class Supplement
         {
             final.RetryRetirements(NoRawPath);
             Require(!File.Exists(path) && final.PendingRetirements.Length == 0, "Retire owned file after ACL restoration");
-            final.RetryRetirements(_ => { throw new InvalidOperationException("Expected silent second retry"); });
+            final.RetryRetirements(_ => { throw new FixtureCheckException("Expected silent second retry"); });
             Require(HashFile(sentinel) == sentinelHash, "Preserve sentinel");
             Observe(new { @case = "acl_denial", stage = "restored_recovery",
                 file_acl_restored = fileAclRestored, directory_acl_restored = directoryAclRestored,
@@ -254,6 +258,15 @@ internal static class Supplement
             }
             return 0;
         }
-        catch (Exception error) { Console.Error.WriteLine(error); return 1; }
+        catch (FixtureCheckException error)
+        {
+            Console.Error.WriteLine("Fixture check: " + error.Message);
+            return 1;
+        }
+        catch (Exception error)
+        {
+            Console.Error.WriteLine("Fixture system error: " + error.GetType().Name + " HResult=" + error.HResult);
+            return 1;
+        }
     }
 }

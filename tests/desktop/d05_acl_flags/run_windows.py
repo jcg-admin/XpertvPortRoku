@@ -121,7 +121,9 @@ def execute_case(program, case, dotnet_release, invoke=subprocess.run):
         stdout, stderr = error.stdout or b"", error.stderr or b""
         exit_code, timeout = None, True
     except OSError as error:
-        stdout, stderr, exit_code = b"", str(error).encode(), None
+        stdout, stderr, exit_code = b"", (
+            f"Fixture launch error: {type(error).__name__}; errno={error.errno}".encode()
+        ), None
     lines = stdout.decode("utf-8", "replace").splitlines()
     observations = []
     try:
