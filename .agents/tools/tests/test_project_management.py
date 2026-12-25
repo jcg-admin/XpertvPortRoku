@@ -240,7 +240,7 @@ class ProjectManagementTest(unittest.TestCase):
         legacy = [r for r in directed if r[4] != "portal_permanent_control"
                   and r[0] != "VOD and SRT HTTP loopback"]
         self.assertEqual(len(legacy), 258)
-        self.assertEqual(len(directed), 270)
+        self.assertEqual(len(directed), 280)
         self.assertEqual({r[-1] for r in directed}, {"excluded"})
         self.assertEqual(summary["portable_cut"]["roku_r02_replay"], 145)
         self.assertEqual(summary["portable_cut"]["roku_r03_new_scoped_pass"], 8)
@@ -283,11 +283,11 @@ class ProjectManagementTest(unittest.TestCase):
     def test_portal_continuation_keeps_campaign_and_native_separate(self):
         import project_management_portal as portal
         scope = self.model["summary"]["portal_continuation"]
-        self.assertEqual(scope, {"permanent_pass": 11, "historic": 38, "migrated": 3,
+        self.assertEqual(scope, {"permanent_pass": 21, "historic": 38, "migrated": 3,
                                  "equivalent_prior": 1, "additional_campaign_cases": 0,
                                  "native": "NOT_RUN"})
         rows = [r for r in self.rows("Directed Results") if r[4] == portal.LOCAL]
-        self.assertEqual(len(rows), 11)
+        self.assertEqual(len(rows), 21)
         self.assertTrue(all(r[-2:] == ["NOT_RUN", "excluded"] for r in rows))
         with self.assertRaisesRegex(ValueError, "Incomplete"):
             portal.current_cases(b"SUITE session-renewal\nFAILURES= 0\n")
@@ -298,8 +298,9 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(readiness["permanent_pass"], 12)
         self.assertEqual({name: (kit["prepared"], kit["executed"])
                           for name, kit in readiness["kits"].items()},
-                         {"windows_d05": (2, 0), "roku_lan": (4, 0), "roku_component_lan": (2, 0)})
-        self.assertEqual(readiness["kits_not_run"], 2)
+                         {"windows_d05": (2, 0), "roku_lan": (4, 0), "roku_component_lan": (2, 0),
+                          "windows_d05_successor": (2, 0)})
+        self.assertEqual(readiness["kits_not_run"], 3)
         self.assertEqual(readiness["kits"]["windows_d05"]["reported_review"], 2)
         self.assertEqual(readiness["kits"]["windows_d05"]["adjudicated"], 2)
         self.assertEqual(readiness["kits"]["windows_d05"]["case_disposition"],

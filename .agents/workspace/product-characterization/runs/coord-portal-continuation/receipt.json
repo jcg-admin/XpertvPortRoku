@@ -88,5 +88,59 @@
       "bytes": 349,
       "sha256": "9cdc4b76df241cb639ca440f183b92f33422b0ae22ce5a9cf9469a52be3280c7"
     }
+  },
+  "session_stale_guard": {
+    "log": {
+      "path": ".agents/workspace/product-characterization/runs/coord-portal-continuation/session-stale-guard.log",
+      "bytes": 904,
+      "sha256": "04cf908cb3d2bb59a3e99b4fff4148ccb9ec6cca3b67ca3e4120894b5c290b2a"
+    },
+    "source": {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "bytes": 9250,
+      "sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d"
+    },
+    "runner": {
+      "path": "tests/roku/run_session_stale_probe.py",
+      "bytes": 2256,
+      "sha256": "5f808b41913f1c9d6d5b94d0b9bf1467ed96160ec4872a4b320e3d3d7418aa56"
+    },
+    "fixture": {
+      "path": "tests/roku/fixtures/product-probes/session-stale-guard.brs",
+      "bytes": 1912,
+      "sha256": "bc7e4f4c59031fcfbc9e8f7f3d0794eb91466b6cd9332184ea2562e4c49b5ddc"
+    },
+    "observations": 10,
+    "historical_reference": "E15",
+    "credential_or_ota_execution": false
+  },
+  "roku_host_acceptance": {
+    "authority": "Direcci\u00f3n",
+    "source_message": "Sentinel_b0085e263f3081918fe4e68c5329cc80",
+    "kit": "xpr-roku-native-lan-kit.zip",
+    "platform": "Windows",
+    "python": "3.14.3",
+    "reported_pass": 8,
+    "adjudication": "accepted_server_compatibility",
+    "roku_physical": "NOT_RUN"
+  },
+  "d05_successor": {
+    "name": "xpr-d05-supplement-successor-windows.zip",
+    "library_file_id": "libfile_d86842a86ad48191866eb33796a73fd5",
+    "sha256": "8e69465a0f92fb6fde832374649f0773c6debfa21e2467b94976c427cba73a8e",
+    "executable_sha256": "adf2a6bc9b7b80940c63618674845148dd437878edb724ba9665544e8947e205",
+    "bytes": 59526,
+    "commit": "f24af9f6a504aa3c2ab08dd2b1502a7f6876cb21",
+    "status": "COMPILED_NOT_RUN",
+    "cases": [
+      "acl_denial",
+      "abrupt_child_reopen"
+    ],
+    "delivery": "verified_readback",
+    "build_proof": {
+      "path": ".agents/workspace/product-characterization/runs/coord-portal-continuation/d05-successor-build-proof.json",
+      "bytes": 1550,
+      "sha256": "18e118d7b598f3859ba86d9472ada742b738ad3fe99f9f92f286821c59c43b0e"
+    }
   }
 }

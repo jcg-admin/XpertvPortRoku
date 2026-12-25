@@ -1,0 +1,36 @@
+{
+  "status": "COMPILED_NOT_RUN",
+  "product_source_revision": "171a0921a2d60d610ceba5cfbf2da4c0f5d86547",
+  "candidate_source_sha256": {
+    "Declarations.cs": "3d855aaa648b4ddded34105250a6d7385c1b907b913de43ad088eafacf93d07b",
+    "Supplement.cs": "b3009ea4c6a0e2d5e65169e648c2d376ec96969325a2328c7d779b7665a15344",
+    "Installer.original": "89b4d675b4b0f03dd577af968c8ad99c6c9ddeee9e4917fa74cf22df31fc32c2"
+  },
+  "flags": [
+    "-nologo",
+    "-langversion:5",
+    "-nostdlib+",
+    "-target:exe",
+    "-deterministic+",
+    "-optimize+"
+  ],
+  "references_sha256": {
+    "System.Core.dll": "94a1fc97eb0d36f13acd209bb7207da504c8be10caf7e5096b2c46e671dc6fe2",
+    "System.Web.Extensions.dll": "7512218c4a6a83de0cdbb8a25240b8b5ee542f93ff9b31acfbf9f7399394450e",
+    "System.dll": "2fe343569f794f2ca92ee14a41875571a9f21bf92637b8f8ee86306534209cca",
+    "mscorlib.dll": "6b35530467b914b0b195146ca1d1485ddd219afaad6461103f16f54e952f75a9"
+  },
+  "roslyn_sha256": {
+    "Microsoft.CodeAnalysis.CSharp.dll": "c31e5f415a2ea22c849b40ef957c9d7eed6b9be0f723382c703eea9c2e34dc48",
+    "csc.dll": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293"
+  },
+  "sdk": "8.0.428",
+  "net48_reference_package": "1.0.3",
+  "output_sha256": {
+    "successor-one/D05Supplement.exe": "adf2a6bc9b7b80940c63618674845148dd437878edb724ba9665544e8947e205",
+    "successor-two/D05Supplement.exe": "adf2a6bc9b7b80940c63618674845148dd437878edb724ba9665544e8947e205"
+  },
+  "outputs_byte_equal": true,
+  "native_executed": false,
+  "windows_0007_repeated": false
+}

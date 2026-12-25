@@ -154,7 +154,46 @@ def apply(root: Path, sheets, summary):
         "prepared": 2, "executed": 0, "archive": component_kit["name"],
     }
     summary["audit_populations"]["directed_phase_records"] += 1
+    record_stale_guard(root, sheets, summary, receipt, revision)
     record_d05_return(root, sheets, summary)
+    record_d05_successor(root, sheets, summary, receipt["d05_successor"])
+
+
+def record_stale_guard(root, sheets, summary, receipt, revision):
+    """Incorpora la entrada previa a renovar, separada del callback posterior."""
+    record = receipt["session_stale_guard"]
+    for key in ("source", "runner", "fixture"):
+        checked(root, record[key])
+    log = record["log"]
+    lines = checked(root, log).decode().splitlines()
+    rows = [json.loads(line[5:]) for line in lines if line.startswith("PASS ")]
+    if (record["historical_reference"] != "E15" or record["credential_or_ota_execution"]
+            or len(rows) != record["observations"] or len(rows) != 10 or lines[-1] != "FAILURES= 0"
+            or len(lines) != 11 or len({r["label"] for r in rows}) != 10
+            or any(r["actual"] != r["expected"] for r in rows)):
+        raise ValueError("Incomplete stale-session evidence")
+    for line, row in enumerate(rows, 1):
+        sheets["Directed Results"]["rows"].append([
+            "Stale session single-flight", row["label"], "characterization", "PASS", LOCAL,
+            "directed_nonadditive", revision, f"{log['path']}:{line}", log["sha256"],
+            str(row["expected"]), str(row["actual"]), C06, CONTROL, "NOT_RUN", "excluded",
+        ])
+    sheets["Evidence Register"]["rows"].append([
+        C06, "Stale session single-flight", log["path"], log["sha256"], log["bytes"],
+        "XPR-COORD-01", revision, "available", "verified_local_scope", LOCAL, CONTROL,
+    ])
+    sheets["Traceability Matrix"]["rows"].append([
+        log["path"], "EXERCISES_SCOPE", C06, LOCAL, CONTROL,
+    ])
+    summary["portal_continuation"]["permanent_pass"] += len(rows)
+    summary["audit_populations"]["directed_phase_records"] += len(rows)
+    host = receipt["roku_host_acceptance"]
+    if (host["authority"] != "Dirección" or host["platform"] != "Windows" or host["python"] != "3.14.3"
+            or host["adjudication"] != "accepted_server_compatibility" or host["reported_pass"] != 8
+            or host["roku_physical"] != "NOT_RUN"):
+        raise ValueError("Host compatibility does not qualify native Roku")
+    summary["hybrid_readiness"]["kits"]["roku_lan"]["host_compatibility"] = host
+
 
 
 def record_d05_return(root, sheets, summary):
@@ -219,3 +258,30 @@ def record_d05_return(root, sheets, summary):
         native_path, "EVIDENCES", D05_OBLIGATION, "native_partial_evidence", D05_ADJUDICATION,
     ])
     tracker["case_disposition"] = {key: result[key] for key in ("acl_denial", "abrupt_child_reopen")}
+
+
+def record_d05_successor(root, sheets, summary, kit):
+    """Mantiene el expediente anterior y la preparación sucesora en poblaciones distintas."""
+    checked(root, kit["build_proof"])
+    revision = kit["commit"]
+    audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
+    if (kit["status"] != "COMPILED_NOT_RUN" or kit["delivery"] != "verified_readback"
+            or kit["cases"] != ["acl_denial", "abrupt_child_reopen"]):
+        raise ValueError("An unrun D05 successor is preparation only")
+    path = "Library:" + kit["library_file_id"]
+    sheets["Evidence Register"]["rows"].append([
+        D05_OBLIGATION, kit["name"], path, kit["sha256"], kit["bytes"], "XPR-COORD-01",
+        revision, "available", "custody_verified", "prepared_native_not_run", CONTROL,
+    ])
+    sheets["Traceability Matrix"]["rows"].append([
+        path, "EVIDENCES", D05_OBLIGATION, "prepared_native_not_run", CONTROL,
+    ])
+    tracker = summary["hybrid_readiness"]
+    tracker["kits_not_run"] += 1
+    tracker["kits"]["windows_d05_successor"] = {
+        "prepared": 2, "executed": 0, "archive": kit["name"],
+    }
+    action = next(row for row in sheets["Action Register"]["rows"] if row[0] == D05_OBLIGATION)
+    action[7] = ("Sucesor reproducible entregado, ejecución pendiente. Iniciar corte en un proceso "
+                 "independiente; cotejar DACL binaria y flags en el caso ACL. No repetir 0007.")
+    action[8] += " | " + CONTROL
