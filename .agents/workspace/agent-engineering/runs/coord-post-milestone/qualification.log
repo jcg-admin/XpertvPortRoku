@@ -1,0 +1,28 @@
+test_node_activation_rejects_inherited_options_before_execution (test_node_environment.NodeEnvironmentTests.test_node_activation_rejects_inherited_options_before_execution) ... ok
+test_version_probe_strips_node_and_npm_settings (test_node_environment.NodeEnvironmentTests.test_version_probe_strips_node_and_npm_settings) ... ok
+test_activation_rejects_changed_dependency_before_execution (test_node_restore.NodeRestoreTests.test_activation_rejects_changed_dependency_before_execution) ... ok
+test_activation_rejects_missing_tree_before_cli (test_node_restore.NodeRestoreTests.test_activation_rejects_missing_tree_before_cli) ... ok
+test_installed_graph_excludes_only_other_platform (test_node_restore.NodeRestoreTests.test_installed_graph_excludes_only_other_platform) ... ok
+test_installed_graph_missing_required (test_node_restore.NodeRestoreTests.test_installed_graph_missing_required) ... ok
+test_manifest_covers_dependency_bytes (test_node_restore.NodeRestoreTests.test_manifest_covers_dependency_bytes) ... ok
+test_manifest_rejects_escape (test_node_restore.NodeRestoreTests.test_manifest_rejects_escape) ... ok
+test_manifest_rejects_symlink_root (test_node_restore.NodeRestoreTests.test_manifest_rejects_symlink_root) ... ok
+test_npm_configurations_are_distinct_and_private (test_node_restore.NodeRestoreTests.test_npm_configurations_are_distinct_and_private) ... ok
+test_receipt_scope_rejects_other_lot (test_node_restore.NodeRestoreTests.test_receipt_scope_rejects_other_lot) ... ok
+test_receipt_scope_rejects_unadjudicated_digest (test_node_restore.NodeRestoreTests.test_receipt_scope_rejects_unadjudicated_digest) ... ok
+test_restore_rejects_existing_destination (test_node_restore.NodeRestoreTests.test_restore_rejects_existing_destination) ... ok
+test_exact_external_approval_identity (test_offline_custody.CustodyTests.test_exact_external_approval_identity) ... ok
+test_net48_reference_present (test_offline_custody.CustodyTests.test_net48_reference_present) ... ok
+test_net48_reference_required (test_offline_custody.CustodyTests.test_net48_reference_required) ... ok
+test_stage_independent_of_original (test_offline_custody.CustodyTests.test_stage_independent_of_original) ... ok
+test_stage_rejects_changed_original (test_offline_custody.CustodyTests.test_stage_rejects_changed_original) ... ok
+test_wrong_external_approval_identity (test_offline_custody.CustodyTests.test_wrong_external_approval_identity) ... ok
+test_actual_audio_lineage_and_refusal_to_skip_revision (test_project_management_audio.AudioPostimageTests.test_actual_audio_lineage_and_refusal_to_skip_revision) ... ok
+test_operational_admission_pins_both_probes (__main__.ProfileAdmissionTests.test_operational_admission_pins_both_probes) ... ok
+test_operational_admission_rejects_historical_npm_with_correct_node (__main__.ProfileAdmissionTests.test_operational_admission_rejects_historical_npm_with_correct_node) ... ok
+test_scope_does_not_inherit_operational_node_admission (__main__.ProfileAdmissionTests.test_scope_does_not_inherit_operational_node_admission) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.132s
+
+OK

@@ -1,0 +1,267 @@
+{
+  "reviews": [
+    {
+      "task": "XPR-TSK-ASIS-D02-03",
+      "disposition": "acceptance_granted",
+      "finding": "D02-F01–06 y BR-01–06 completos, cuatro dimensiones SEM, hipótesis y oráculos por fila; se distinguen entrega, dueño, retiro y finalización.",
+      "next_action": "Entregable documental aceptado. La caracterización documental no acredita entrega por socket, aplicación ni STOP nativo.",
+      "proof": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/sem-boundary-matrix.json",
+        "format": "json",
+        "checks": {
+          "rows|count": 6,
+          "dimensions|count": 4,
+          "executed": false
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Cruzar D02-F01–06 y BR-01–06; distinguir admisión, SID, época, propietario, resultado HTTP, retiro y finalización; proponer casos discriminantes sin alterar protocolo, sin STOP real.",
+          "result": "met",
+          "observation": "D02-F01–06 y BR-01–06 completos, cuatro dimensiones SEM, hipótesis y oráculos por fila; se distinguen entrega, dueño, retiro y finalización."
+        },
+        {
+          "criterion": "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada.",
+          "result": "met",
+          "observation": "Identidades y límites conservados; reproduce .agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json. No se concede aceptación."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json#/tasks/XPR-TSK-ASIS-D02-03",
+          "observation": "D02-F01–06 y BR-01–06 completos, cuatro dimensiones SEM, hipótesis y oráculos por fila; se distinguen entrega, dueño, retiro y finalización."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json#/tasks/XPR-TSK-ASIS-D02-03",
+          "observation": "Reproducción de oráculos documentales y controles de no promoción."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json#/tasks/XPR-TSK-ASIS-D02-03",
+          "observation": "Autoridad original y preimágenes comprobadas por SHA y Git; no se recupera historia privada por inferencia."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json#/tasks/XPR-TSK-ASIS-D02-03",
+          "observation": "Reaplicación en memoria reprodujo la postimagen RST y se comprobó su persistencia."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json#/tasks/XPR-TSK-ASIS-D02-03",
+          "observation": "Registro histórico awaiting_review preservado; responsable y aceptación nueva constan en el ledger."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json#/tasks/XPR-TSK-ASIS-D02-03",
+          "observation": "Verificación independiente del expediente verificó todos los criterios documentales."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "La caracterización documental no acredita entrega por socket, aplicación ni STOP nativo.",
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json",
+        "sha256": "bffe69c8236a2cc3797c47c33e1dadc32c6d02b15ecb8bd1f4f7689e6a89490c"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "verdict": "accept",
+        "scope": "documentary_deliverable",
+        "locator": "doc/project-management/planning/quality/post-milestone-adjudication.json#/reviews/XPR-TSK-ASIS-D02-03"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-03",
+      "disposition": "acceptance_granted",
+      "finding": "Cuatro ramas QSV/NVENC/AMF/libx264 verificadas; el oráculo separa etiqueta AMF del token libx264. La preimagen de Bridge coincide por SHA desde 33648ad, no por recuperación de la genealogía privada.",
+      "next_action": "Entregable documental aceptado. Se cualifica el diseño estático; ejecución del Spike, hardware y audio audible quedan fuera.",
+      "proof": {
+        "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/encoder-spike-design.json",
+        "format": "json",
+        "checks": {
+          "rows|count": 4,
+          "cases|count": 4,
+          "state": "PREPARED_NOT_AUTHORIZED_NOT_EXECUTED"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Documentar tabla de selección estática QSV/NVENC/AMF y alternativa libx264 por revisión, más diseño de Spike discriminante y oráculo de argumentos; no ejecutar Spike ni activar encoder/hardware sin autorización específica.",
+          "result": "met",
+          "observation": "Cuatro ramas QSV/NVENC/AMF/libx264 verificadas; el oráculo separa etiqueta AMF del token libx264. La preimagen de Bridge coincide por SHA desde 33648ad, no por recuperación de la genealogía privada."
+        },
+        {
+          "criterion": "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada.",
+          "result": "met",
+          "observation": "Identidades y límites conservados; reproduce .agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json. No se concede aceptación."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json#/tasks/XPR-TSK-ASIS-D03-03",
+          "observation": "Cuatro ramas QSV/NVENC/AMF/libx264 verificadas; el oráculo separa etiqueta AMF del token libx264. La preimagen de Bridge coincide por SHA desde 33648ad, no por recuperación de la genealogía privada."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json#/tasks/XPR-TSK-ASIS-D03-03",
+          "observation": "Reproducción de oráculos documentales y controles de no promoción."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json#/tasks/XPR-TSK-ASIS-D03-03",
+          "observation": "Autoridad original y preimágenes comprobadas por SHA y Git; no se recupera historia privada por inferencia."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json#/tasks/XPR-TSK-ASIS-D03-03",
+          "observation": "Reaplicación en memoria reprodujo la postimagen RST y se comprobó su persistencia."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json#/tasks/XPR-TSK-ASIS-D03-03",
+          "observation": "Registro histórico awaiting_review preservado; responsable y aceptación nueva constan en el ledger."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json#/tasks/XPR-TSK-ASIS-D03-03",
+          "observation": "Verificación independiente del expediente verificó todos los criterios documentales."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "Se cualifica el diseño estático; ejecución del Spike, hardware y audio audible quedan fuera.",
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-post-milestone/documentary-acceptance-qa.json",
+        "sha256": "bffe69c8236a2cc3797c47c33e1dadc32c6d02b15ecb8bd1f4f7689e6a89490c"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "verdict": "accept",
+        "scope": "documentary_deliverable",
+        "locator": "doc/project-management/planning/quality/post-milestone-adjudication.json#/reviews/XPR-TSK-ASIS-D03-03"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "disposition": "qualification_verified",
+      "finding": "Seis pares históricos, cinco proyecciones iguales. Cinco casos del modelo y dos negativos por valor; 240 comprobaciones adicionales conservan testigo hipotético y simetría.",
+      "next_action": "No se demuestra testigo nativo, red, ventana física ni un umbral de 25 s.",
+      "proof": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+        "format": "json",
+        "checks": {
+          "results|count": 7
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Construir y ejecutar una prueba de propiedades sobre pares de historias sintéticas con idéntica ventana y distinta identidad de instancia; variar orden, repetición, vacío y señal de procedencia ausente/presente. Comparar contra las seis parejas históricas sin repetir la suite. Control negativo: clasificador basado sólo en ventana/tiempo debe fallar al discriminar al menos una pareja. Separar identidad local y remota; no imponer 25 s ni inventar señal disponible.",
+          "result": "met",
+          "observation": "Seis pares históricos, cinco proyecciones iguales. Cinco casos del modelo y dos negativos por valor; 240 comprobaciones adicionales conservan testigo hipotético y simetría."
+        },
+        {
+          "criterion": "Ejecutar los casos sintéticos y controles negativos; conservar comandos, versión Python, fixtures, resultados por caso y limitaciones. Resultados del modelo no constituyen ejecución del producto. Si un oráculo no se sostiene, preservar RED y continuar los demás.",
+          "result": "met",
+          "observation": "Python -I -B, resultados y controles conservados. No se demuestra testigo nativo, red, ventana física ni un umbral de 25 s."
+        },
+        {
+          "criterion": "No autoaceptar; entregar awaiting_review o impedimento específico.",
+          "result": "met",
+          "observation": "Awaiting review histórico preservado; sin aceptación automática."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/roku-model-criteria.json#/tasks/XPR-TSK-ASIS-R01-04",
+          "observation": "Seis pares históricos, cinco proyecciones iguales. Cinco casos del modelo y dos negativos por valor; 240 comprobaciones adicionales conservan testigo hipotético y simetría."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/roku-model-criteria.json#/tasks/XPR-TSK-ASIS-R01-04",
+          "observation": "Replay exacto y negativos comparados con el oráculo corregido."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/roku-model-criteria.json#/tasks/XPR-TSK-ASIS-R01-04",
+          "observation": "Reproducción preservada en .agents/workspace/agent-engineering/runs/coord-operational-milestone/roku-models/XPR-TSK-ASIS-R01-04.replay.json."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/roku-model-criteria.json#/tasks/XPR-TSK-ASIS-R01-04",
+          "observation": "No se demuestra testigo nativo, red, ventana física ni un umbral de 25 s."
+        }
+      },
+      "scope": "isolated_lab",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se demuestra testigo nativo, red, ventana física ni un umbral de 25 s.",
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-post-milestone/roku-model-criteria.json",
+        "sha256": "c73782ba0f01ffd21f8a327498bbeaa4159f63f5d089e6bd2ec5fc1c6ce0ac74"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "disposition": "qualification_verified",
+      "finding": "Cinco escenarios de cuatro recursos y dos negativos por valor. Envío parcial, PMT y STOP/cierre se distinguen con contadores e identidades independientes.",
+      "next_action": "No se demuestra entrega efectiva, confirmación nativa, fuga, red, ni SceneGraph.",
+      "proof": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test-results.json",
+        "format": "json",
+        "checks": {
+          "results|count": 7
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Ejecutar dobles de listener, cliente, sucesor y upstream con identificadores únicos y contadores separados para consumo, aceptación, publicación PMT, solicitud STOP, cierre solicitado y confirmación simulada. Incluir envío parcial, sucesor retenido y cierre fallido; control negativo: equiparar aceptación y entrega o STOP y cierre produce falso positivo. No abrir sockets ni afirmar fuga nativa.",
+          "result": "met",
+          "observation": "Cinco escenarios de cuatro recursos y dos negativos por valor. Envío parcial, PMT y STOP/cierre se distinguen con contadores e identidades independientes."
+        },
+        {
+          "criterion": "Ejecutar los casos sintéticos y controles negativos; conservar comandos, versión Python, fixtures, resultados por caso y limitaciones. Resultados del modelo no constituyen ejecución del producto. Si un oráculo no se sostiene, preservar RED y continuar los demás.",
+          "result": "met",
+          "observation": "Python -I -B, resultados y controles conservados. No se demuestra entrega efectiva, confirmación nativa, fuga, red, ni SceneGraph."
+        },
+        {
+          "criterion": "No autoaceptar; entregar awaiting_review o impedimento específico.",
+          "result": "met",
+          "observation": "Awaiting review histórico preservado; sin aceptación automática."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/roku-model-criteria.json#/tasks/XPR-TSK-ASIS-R03-04",
+          "observation": "Cinco escenarios de cuatro recursos y dos negativos por valor. Envío parcial, PMT y STOP/cierre se distinguen con contadores e identidades independientes."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/roku-model-criteria.json#/tasks/XPR-TSK-ASIS-R03-04",
+          "observation": "Replay exacto y negativos comparados con el oráculo corregido."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/roku-model-criteria.json#/tasks/XPR-TSK-ASIS-R03-04",
+          "observation": "Reproducción preservada en .agents/workspace/agent-engineering/runs/coord-operational-milestone/roku-models/XPR-TSK-ASIS-R03-04.replay.json."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-post-milestone/roku-model-criteria.json#/tasks/XPR-TSK-ASIS-R03-04",
+          "observation": "No se demuestra entrega efectiva, confirmación nativa, fuga, red, ni SceneGraph."
+        }
+      },
+      "scope": "isolated_lab",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se demuestra entrega efectiva, confirmación nativa, fuga, red, ni SceneGraph.",
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-post-milestone/roku-model-criteria.json",
+        "sha256": "c73782ba0f01ffd21f8a327498bbeaa4159f63f5d089e6bd2ec5fc1c6ce0ac74"
+      }
+    }
+  ],
+  "directed": []
+}

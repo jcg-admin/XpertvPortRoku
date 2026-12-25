@@ -1,0 +1,88 @@
+{
+  "base": "172e43896b889b5833700216458be55353272f9f",
+  "audit_python": "3.12.16",
+  "tasks": {
+    "XPR-TSK-ASIS-R01-04": {
+      "scope": "MODEL_ORACLE_ONLY",
+      "hashes": {
+        "fixtures": "ed541336dd09badd11244b0cc7ed29cf004d5ad8a073383d90b985b3e295272f",
+        "model": "a7852837ea507136c5ef4a55138ee12fabebd994a3eba1e651f48b46159b87fa"
+      },
+      "counts": {
+        "PASS_MODEL": 5,
+        "NEGATIVE_REJECTED": 2
+      },
+      "negative_controls": {
+        "NEG_time_only": {
+          "observed": {
+            "identity": "different"
+          },
+          "expected": {
+            "identity": "same"
+          },
+          "corrected_projection": {
+            "identity": "same"
+          }
+        },
+        "NEG_window_only": {
+          "observed": {
+            "identity": "same"
+          },
+          "expected": {
+            "identity": "different"
+          },
+          "corrected_projection": {
+            "identity": "different"
+          }
+        }
+      },
+      "independent_replay_python": "3.12.16",
+      "exact_case_rows_match": true,
+      "historical_pairs": 6,
+      "historical_equal_projections": 5,
+      "historical_harness_executed": false,
+      "extended_property_checks": {
+        "unknown": 144,
+        "same": 48,
+        "different": 48
+      }
+    },
+    "XPR-TSK-ASIS-R03-04": {
+      "scope": "MODEL_ORACLE_ONLY",
+      "hashes": {
+        "fixtures": "a5e27e6cb1a8eb1f7bb369eb7bc0ecc1cd8220b86729545107003927ad8ed73a",
+        "model": "3ecaffa200dfeb827891e17c67518ffc743ba9cbcd81d9a46ec1a7ff68eff067"
+      },
+      "counts": {
+        "PASS_MODEL": 5,
+        "NEGATIVE_REJECTED": 2
+      },
+      "negative_controls": {
+        "NEG_accept_delivery": {
+          "observed": {
+            "delivered": 188
+          },
+          "expected": {
+            "delivered": 0
+          },
+          "corrected_projection": {
+            "delivered": 0
+          }
+        },
+        "NEG_stop_close": {
+          "observed": {
+            "confirmed": true
+          },
+          "expected": {
+            "confirmed": false
+          },
+          "corrected_projection": {
+            "confirmed": false
+          }
+        }
+      },
+      "independent_replay_python": "3.12.16",
+      "exact_case_rows_match": true
+    }
+  }
+}

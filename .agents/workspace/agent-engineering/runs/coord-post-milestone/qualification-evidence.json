@@ -1,0 +1,70 @@
+{
+  "audio": {
+    "anchor": "ce025f53f6772f94cccab42a9fbb40fd594c2dd6",
+    "bld07_change": false,
+    "disposition": "verified_documentary_evolution",
+    "frozen_postimage": {
+      "sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9",
+      "size": 7214
+    },
+    "later": [
+      {
+        "basis": "Recepci\u00f3n residual: acota inventario retenido y obligaciones causales de R05-03.",
+        "commit": "a9d7fc2fec23b2918b612d0d1068aa468356586b",
+        "identity": {
+          "sha256": "560c72530bd4e8f0f12afaa14b6026779c2285045674f28449bca6fccda5e541",
+          "size": 10105
+        }
+      },
+      {
+        "basis": "Modelo sint\u00e9tico: distingue conjuntos y selecci\u00f3n sin acreditar audio f\u00edsico.",
+        "commit": "e542e3e6846d73dacac0beef01a7f4014f8a032d",
+        "identity": {
+          "sha256": "f322dc10599d49d8e303818a9b062769e88fb0683bbc128a008b3c8892b5f57f",
+          "size": 10992
+        }
+      },
+      {
+        "basis": "Normalizaci\u00f3n: separa transferencia de propietario, selecci\u00f3n solicitada y efecto audible.",
+        "commit": "41264ed390e7dc8aa9ebe46b1151f3494c85155d",
+        "identity": {
+          "sha256": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a",
+          "size": 11687
+        }
+      }
+    ],
+    "observed": {
+      "sha256": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a",
+      "size": 11687
+    },
+    "postimage_edits": 3,
+    "preimage": {
+      "sha256": "e8ac4f84e55699ba0aa8e815bcd2f4ed4434154f0365e9718e9141943b92d354",
+      "size": 4863
+    },
+    "rename": "704c6d4f8323593088029e18c88fa77bb26c9195"
+  },
+  "authority": "doc/project-management/planning/backlog/direct-obligations.json",
+  "base": "172e43896b889b5833700216458be55353272f9f",
+  "profile_receipt": ".agents/workspace/product-characterization/runs/coord-execution-populations/receipt.json",
+  "publication_tooling": {
+    "ilspy_package_version_verified": "9.1.0.7988",
+    "matched_compiler_binaries_in_archive": {
+      "Microsoft.CodeAnalysis.CSharp.dll": "c31e5f415a2ea22c849b40ef957c9d7eed6b9be0f723382c703eea9c2e34dc48",
+      "csc.dll": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293"
+    },
+    "matched_original_distributions": {
+      "dotnet-sdk-8.0.428-linux-x64.tar.gz": "6f8b64ef9644b11bcab6748ebfec088d2ae4868df26204bb2354c3ada0f09cbe",
+      "ilspycmd.9.1.0.7988.nupkg": "2b5058f5ccc164c33b7aabf1a5eb0cf3d3a6af6c145aaf58efd3ed891443af7c",
+      "microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
+      "node-v22.16.0-linux-x64.tar.gz": "fb870226119d47378fa9c92c4535389c72dae14fcc7b47e6fdcc82c43de5a547",
+      "xpr-npm-all-originals.tar.gz": "950e8ab214f0ad5860ba1ddb25de85dae110fb0ce4395d1e8041b52f16a143c8"
+    },
+    "native_execution": "NOT_RUN",
+    "net48_required_reference_present": true,
+    "npm_installation_performed": false,
+    "original_consumers_executed": false,
+    "scoped_audio_cases_passed": 2,
+    "synthetic_contract_cases_passed": 22
+  }
+}

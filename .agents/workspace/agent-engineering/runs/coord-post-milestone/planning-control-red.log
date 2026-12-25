@@ -1,0 +1,14 @@
+.......F.........
+======================================================================
+FAIL: test_duplicate_dependency (test_planning_control.PlanningTests.test_duplicate_dependency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".agents/tools/tests/test_planning_control.py", line 48, in test_duplicate_dependency
+    with self.assertRaisesRegex(ValueError, 'Dependencia duplicada'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.004s
+
+FAILED (failures=1)

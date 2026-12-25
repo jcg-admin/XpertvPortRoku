@@ -1,0 +1,103 @@
+{
+  "review_revision": "172e43896b889b5833700216458be55353272f9f",
+  "source": "research/runs/catalog.log",
+  "source_sha256": "b6b15c664f130876b3984a737808e82dc886d9784d9b32a833538f94ce331c7d",
+  "historical_baseline_label": "69f16dbf8b92c69e951904a8552827864980c98d",
+  "comparison_execution_revision": null,
+  "individual_cases": [
+    {
+      "label": "network",
+      "contract": "F-01",
+      "requirement": "REC-01",
+      "use_case": "UC-01",
+      "baseline_line": 2,
+      "baseline_observation": "1234 [1,2,3]",
+      "comparison_line": 12,
+      "comparison_observation": "1223 [1,2,3]"
+    },
+    {
+      "label": "malformed",
+      "contract": "F-01",
+      "requirement": "REC-01",
+      "use_case": "UC-01",
+      "baseline_line": 3,
+      "baseline_observation": "1234 [1,2,3]",
+      "comparison_line": 13,
+      "comparison_observation": "1223 [1,2,3]"
+    },
+    {
+      "label": "missing",
+      "contract": "F-01",
+      "requirement": "REC-01",
+      "use_case": "UC-01",
+      "baseline_line": 4,
+      "baseline_observation": "1234 [1,2,3]",
+      "comparison_line": 14,
+      "comparison_observation": "1223 [1,2,3]"
+    },
+    {
+      "label": "stale",
+      "contract": "F-01",
+      "requirement": "REC-01",
+      "use_case": "UC-01",
+      "baseline_line": 5,
+      "baseline_observation": "[99,1]",
+      "comparison_line": 15,
+      "comparison_observation": "[1]"
+    },
+    {
+      "label": "renew",
+      "contract": "F-02",
+      "requirement": "REC-02",
+      "use_case": "UC-01",
+      "baseline_line": 6,
+      "baseline_observation": "1",
+      "comparison_line": 16,
+      "comparison_observation": "2"
+    },
+    {
+      "label": "leave",
+      "contract": "F-02",
+      "requirement": "REC-02",
+      "use_case": "UC-01",
+      "baseline_line": 7,
+      "baseline_observation": "1",
+      "comparison_line": 17,
+      "comparison_observation": "1"
+    },
+    {
+      "label": "ordinary",
+      "contract": "F-02",
+      "requirement": "REC-02",
+      "use_case": "UC-01",
+      "baseline_line": 8,
+      "baseline_observation": "1",
+      "comparison_line": 18,
+      "comparison_observation": "1"
+    },
+    {
+      "label": "debug",
+      "contract": "F-02",
+      "requirement": "REC-02",
+      "use_case": "UC-01",
+      "baseline_line": 9,
+      "baseline_observation": "1",
+      "comparison_line": 19,
+      "comparison_observation": "1"
+    },
+    {
+      "label": "repeat",
+      "contract": "F-02",
+      "requirement": "REC-02",
+      "use_case": "UC-01",
+      "baseline_line": 10,
+      "baseline_observation": "1",
+      "comparison_line": 20,
+      "comparison_observation": "2"
+    }
+  ],
+  "additional_executions": 0,
+  "coverage_boundary": "Historical observations only. Do not add the aggregate as an extra case.",
+  "next_action": "Split F-01 and F-02 by original oracle. Verify actual output and scenario authority before updating RTM.",
+  "adjudication": "isolated_population_reconciled_not_yet_integrated"
+}

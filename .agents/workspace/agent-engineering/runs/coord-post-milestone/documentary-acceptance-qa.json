@@ -1,0 +1,144 @@
+{
+  "source_commit": "172e43896b889b5833700216458be55353272f9f",
+  "dispatch": "XPR-COORD-W02-ASIS-0002",
+  "contract_sha256": "74b36ee7d405729e18c9c2c1a5b528fe50a1a8e3b9fa2a3b54eea350b80b58f1",
+  "tasks": {
+    "XPR-TSK-ASIS-D01-03": {
+      "scope": "documentary_deliverable",
+      "original_criteria": [
+        "Conservar 164 identidades y niveles; para los 27 L5 prioritarios documentar por método hipótesis discriminante, evidencia existente, arnés y condición de promoción; no extraer CIL completo ni promover L5.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "required_evidence_sha256": {
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/findings.json": "486f76d1a12bd366442cfd2a38026f38d1a39280d80d073bcfc6fe5c8cf6af86",
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/findings.json": "ca294ed751a04292c759597725bfeb32e1078616c0046d02a0114919b2d6e9f6"
+      },
+      "documentation_preimages": 9,
+      "patch_replays_and_text_preserved": "doc/engineering/decompilation-detail.rst",
+      "historical_status": "awaiting_review",
+      "promotion": false,
+      "native_execution": false,
+      "verdict": "qualification_open",
+      "criteria_results": [
+        "partial_exact_harness_not_attested",
+        "awaiting_review_preserved_formal_impediment_required"
+      ],
+      "identity_population": {
+        "total": 164,
+        "L5": 130,
+        "L6": 34,
+        "priority": 27,
+        "promotions": 0
+      },
+      "unresolved_exact_bytes": [
+        {
+          "path": "research/worker02/inc-0017/bridge/BridgeDirected.cs",
+          "bytes": 46353,
+          "sha256": "0a1e22d24da77582d08a406de4c89b0472b6b5f87fe6fa573c24310714fbbcd1",
+          "revision": "d5543471f4a00c3492477cdc50159e808310f761",
+          "locator": "BridgeDirected.cs"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "bytes": 67960,
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+          "revision": "d5543471f4a00c3492477cdc50159e808310f761",
+          "locator": "fuente privada verificada"
+        }
+      ],
+      "custody_followup": {
+        "parent": "/XPR-Private-Custody/worker-02/inc-0016/xpr-worker-02-inc-0016-private-recovery.bundle",
+        "delta": "/XPR-Private-Custody/worker-02/inc-0017/xpr-worker-02-inc-0017-private-delta.bundle",
+        "boundary": "Private verification only; excluded from published material by custody manifest. Reconcile Installer from documented worker parent or exact bytes, without claiming recovered genealogy."
+      }
+    },
+    "XPR-TSK-ASIS-D02-03": {
+      "scope": "documentary_deliverable",
+      "original_criteria": [
+        "Cruzar D02-F01–06 y BR-01–06; distinguir admisión, SID, época, propietario, resultado HTTP, retiro y finalización; proponer casos discriminantes sin alterar protocolo, sin STOP real.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "required_evidence_sha256": {
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/findings.json": "cefb80db2e6b61dfdd28ccb04205d8a49bb7e58dfa0a16b4541b0bb24cfca56d",
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/findings.json": "95122e491b00300a1da4700fe0217f22476036dbef28031057f8d5e905ec8d27",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/findings.json": "7a5b82a76602b7d2dce610c87114e0dc70f7e99dc33eba4b5917e766131f3924",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-02/findings.json": "893f8f6f8494f9db8416b259975d93f020e23655ebb3030b27e32b234800f2d3"
+      },
+      "documentation_preimages": 10,
+      "patch_replays_and_text_preserved": "doc/architecture/session-race.rst",
+      "historical_status": "awaiting_review",
+      "promotion": false,
+      "native_execution": false,
+      "verdict": "eligible_for_bounded_documentary_acceptance",
+      "criteria_results": [
+        "met_documentary_six_pairs_four_dimensions",
+        "met_awaiting_review_preserved"
+      ],
+      "pairs": [
+        [
+          "D02-F01",
+          "BR-01"
+        ],
+        [
+          "D02-F02",
+          "BR-03"
+        ],
+        [
+          "D02-F03",
+          "BR-02"
+        ],
+        [
+          "D02-F04",
+          "BR-06"
+        ],
+        [
+          "D02-F05",
+          "BR-04"
+        ],
+        [
+          "D02-F06",
+          "BR-05"
+        ]
+      ],
+      "equivalent_source_anchors_not_worker_genealogy": {
+        "5ac93.brs": "b747458cf33731bba7d77dbbb3e68ad8f71035bb",
+        "BridgeTask.brs": "172e43896b889b5833700216458be55353272f9f",
+        "XuperTvBridge.cs": "33648adc33f5792723d5ea441dcd17d1c825e78a"
+      },
+      "reserved": [
+        "no socket or SceneGraph execution",
+        "no STOP or protocol change",
+        "private auxiliary notes not used as acceptance evidence"
+      ]
+    },
+    "XPR-TSK-ASIS-D03-03": {
+      "scope": "documentary_deliverable",
+      "original_criteria": [
+        "Documentar tabla de selección estática QSV/NVENC/AMF y alternativa libx264 por revisión, más diseño de Spike discriminante y oráculo de argumentos; no ejecutar Spike ni activar encoder/hardware sin autorización específica.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "required_evidence_sha256": {
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/findings.json": "d99b6ec6eb27845ef2be10697e7fa2a741eba4158612e3a794aa13da2bf8f3ee",
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/findings.json": "f9cb2514f0a974e683875406fe837aa2613dee019123360275b5e9ed49d15e84",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-01/findings.json": "8dc287a6819f8721971b1314fd7161a69655e7dd40ad6e6b9a7dff6598fafead",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/findings.json": "fc550aea4a376d0dfff88d269106b913792cf6af270653bf8b25378e0a1686c4"
+      },
+      "documentation_preimages": 10,
+      "patch_replays_and_text_preserved": "doc/architecture/bridge.rst",
+      "historical_status": "awaiting_review",
+      "promotion": false,
+      "native_execution": false,
+      "verdict": "eligible_for_bounded_documentary_acceptance",
+      "criteria_results": [
+        "met_four_static_branches_and_discriminating_oracle",
+        "met_awaiting_review_preserved"
+      ],
+      "equivalent_bridge_source_not_worker_genealogy": "33648adc33f5792723d5ea441dcd17d1c825e78a",
+      "negative_control": "AMF response label versus libx264 actual -c:v",
+      "reserved": [
+        "spike not executed",
+        "no hardware activation or audible media validation"
+      ]
+    }
+  }
+}
