@@ -163,6 +163,17 @@ dashboard.getRange("E:E").format.columnWidth = 21;
 const chart = dashboard.charts.add("bar", dashboard.getRange("E5:F10"));
 chart.title = "Línea base: tareas por flujo histórico";
 chart.setPosition("E12", "L26");
+// Resumen de gestión con cifras de la vista comparativa, no de la gráfica histórica.
+const comparison = model.sheets["Increment Comparison"].rows.map(
+  ([label, denominator, baseline, current]) => [label, baseline, current, denominator]
+);
+dashboard.getRangeByIndexes(27, 4, comparison.length + 1, 4).values =
+  [["Comparación por incremento", "Línea base", "Vigente", "Denominador"], ...comparison];
+dashboard.getRange("E28:H28").format.fill = accent;
+dashboard.getRange("E28:H28").format.font.color = "#FFFFFF";
+dashboard.getRange("E29:E36").format.columnWidth = 50;
+dashboard.getRange("F29:H36").setNumberFormat("0");
+
 
 const test_rows = model.sheets["Test Cases"].rows.length;
 const tests = workbook.worksheets.getItem("Test Cases");

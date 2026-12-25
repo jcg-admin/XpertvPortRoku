@@ -40,3 +40,12 @@ class TransitionTests(unittest.TestCase):
                     **{"from": "reviewed_residuals"})
         with self.assertRaisesRegex(ValueError, "Invalid operational transition"):
             replay(self.base, [self.event, noop], self.proof)
+
+    def test_successive_increments_use_their_own_frozen_decision(self):
+        next_event = dict(self.event, sequence=2, increment="second",
+                          decision="documentary_verified_execution_reserved",
+                          to="documentary_qualification", **{"from": "reviewed_residuals"})
+        proofs = {(1, "T"): "verified", (2, "T"): "documentary_verified_execution_reserved"}
+        states, rows = replay(self.base, [self.event, next_event], proofs)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(states["T"], "documentary_qualification")

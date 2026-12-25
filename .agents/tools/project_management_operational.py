@@ -1,6 +1,7 @@
 """Separa línea base, transiciones vigentes y verificación técnica."""
 
 from collections import Counter, defaultdict
+import json
 
 import project_management_reconciliation as audit
 import project_management_characterizations as characterizations
@@ -19,9 +20,10 @@ def replay(baseline, events, justified):
     for ordinal, event in enumerate(events, 1):
         key = event["task"]
         if (event["sequence"] != ordinal or key not in states or states[key] != event["from"]
-                or event["from"] == event["to"] or (event["increment"], key) in seen or key not in justified):
+                or event["from"] == event["to"] or (event["increment"], key) in seen
+                or ((ordinal, key) not in justified and key not in justified)):
             raise ValueError(f"Invalid operational transition: {key}")
-        proposal = justified[key]
+        proposal = justified.get((ordinal, key), justified.get(key))
         destinations = {
             "reviewed_with_residuals": "reviewed_residuals",
             "dependency_pending": "blocked_dependency",
@@ -36,7 +38,8 @@ def replay(baseline, events, justified):
         seen.add((event["increment"], key))
         states[key] = event["to"]
         rows.append([ordinal, event["increment"], key, event["from"], event["to"],
-                     event["decision"], DECISIONS, LEDGER])
+                     event["decision"], DECISIONS, LEDGER,
+                     event.get("decision_revision"), event.get("decision_sha256")])
     return states, rows
 
 
@@ -142,14 +145,32 @@ def apply(root, sheets, summary, registry):
     if set(baseline) != {t["id"] for t in registry["tasks"]} or len(board) != len(baseline):
         raise ValueError("Operational baseline does not cover all tasks")
     decisions = {r["task"]: r["disposition"] for r in [*adjudication["reviews"], *adjudication["directed"]]}
-    states, transition_rows = replay(baseline, control["events"], decisions)
-    if {row[2] for row in transition_rows} != set(decisions):
-        raise ValueError("Missing transition for a verified adjudication")
+    authorized = {}
+    pinned = {}
+    last_events = {}
+    for event in control["events"]:
+        revision = event["decision_revision"]
+        digest = event["decision_sha256"]
+        cache_key = revision, digest
+        if cache_key not in pinned:
+            audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
+            raw = audit.git(root, "show", f"{revision}:{DECISIONS}")
+            if audit.digest(raw) != digest:
+                raise ValueError(f"Decision object differs: {revision}")
+            frozen = json.loads(raw)
+            pinned[cache_key] = audit.index_unique([*frozen["reviews"], *frozen["directed"]], "task")
+        task = event["task"]
+        authorized[(event["sequence"], task)] = pinned[cache_key][task]["disposition"]
+        last_events[task] = event["decision"]
+    states, transition_rows = replay(baseline, control["events"], authorized)
+    if last_events != decisions:
+        raise ValueError("Latest decisions and transitions do not reconcile")
     sheets["Task Board"]["headers"].append("Current operational state")
     for row in board:
         row.append(states[row[0]])
     sheets["State Transitions"] = {"headers": ["Sequence", "Increment", "Task", "From", "To",
-        "Decision", "Evidence authority", "Transition authority"], "rows": transition_rows,
+        "Decision", "Evidence authority", "Transition authority", "Frozen decision revision",
+        "Decision SHA-256"], "rows": transition_rows,
         "note": "Lectura secuencial desde el registro histórico congelado; no sustituye Execution State."}
     links = roles(sheets)
     links["bounded_characterizations"] = characterizations.apply(root, sheets)

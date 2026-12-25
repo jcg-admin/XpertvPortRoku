@@ -8,7 +8,9 @@
       "task": "XPR-TSK-ASIS-D01-08",
       "from": "review",
       "to": "reviewed_residuals",
-      "decision": "reviewed_with_residuals"
+      "decision": "reviewed_with_residuals",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 2,
@@ -16,7 +18,9 @@
       "task": "XPR-TSK-ASIS-D02-08",
       "from": "review",
       "to": "reviewed_residuals",
-      "decision": "reviewed_with_residuals"
+      "decision": "reviewed_with_residuals",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 3,
@@ -24,7 +28,9 @@
       "task": "XPR-TSK-ASIS-D03-08",
       "from": "review",
       "to": "reviewed_residuals",
-      "decision": "reviewed_with_residuals"
+      "decision": "reviewed_with_residuals",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 4,
@@ -32,7 +38,9 @@
       "task": "XPR-TSK-ASIS-R01-07",
       "from": "review",
       "to": "reviewed_residuals",
-      "decision": "reviewed_with_residuals"
+      "decision": "reviewed_with_residuals",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 5,
@@ -40,7 +48,9 @@
       "task": "XPR-TSK-ASIS-R02-07",
       "from": "review",
       "to": "reviewed_residuals",
-      "decision": "reviewed_with_residuals"
+      "decision": "reviewed_with_residuals",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 6,
@@ -48,7 +58,9 @@
       "task": "XPR-TSK-ASIS-R05-07",
       "from": "review",
       "to": "reviewed_residuals",
-      "decision": "reviewed_with_residuals"
+      "decision": "reviewed_with_residuals",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 7,
@@ -56,7 +68,9 @@
       "task": "XPR-TSK-ASIS-Q01-06",
       "from": "review",
       "to": "reviewed_residuals",
-      "decision": "reviewed_with_residuals"
+      "decision": "reviewed_with_residuals",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 8,
@@ -64,7 +78,9 @@
       "task": "XPR-TSK-ASIS-Q02-06",
       "from": "review",
       "to": "reviewed_residuals",
-      "decision": "reviewed_with_residuals"
+      "decision": "reviewed_with_residuals",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 9,
@@ -72,7 +88,9 @@
       "task": "XPR-TSK-ASIS-D02-04",
       "from": "review",
       "to": "reviewed_residuals",
-      "decision": "reviewed_with_residuals"
+      "decision": "reviewed_with_residuals",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 10,
@@ -80,7 +98,9 @@
       "task": "XPR-TSK-ASIS-R02-04",
       "from": "review",
       "to": "reviewed_residuals",
-      "decision": "reviewed_with_residuals"
+      "decision": "reviewed_with_residuals",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 11,
@@ -88,7 +108,9 @@
       "task": "XPR-TSK-ASIS-D05-03",
       "from": "review",
       "to": "reviewed_residuals",
-      "decision": "reviewed_with_residuals"
+      "decision": "reviewed_with_residuals",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 12,
@@ -96,7 +118,9 @@
       "task": "XPR-TSK-ASIS-D05-02",
       "from": "review",
       "to": "blocked_dependency",
-      "decision": "dependency_pending"
+      "decision": "dependency_pending",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 13,
@@ -104,7 +128,9 @@
       "task": "XPR-TSK-ASIS-D01-09",
       "from": "refinement",
       "to": "lab_work_verified",
-      "decision": "lab_verified_dependency_pending"
+      "decision": "lab_verified_dependency_pending",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 14,
@@ -112,7 +138,9 @@
       "task": "XPR-TSK-ASIS-D02-09",
       "from": "refinement",
       "to": "lab_work_verified",
-      "decision": "lab_composed_with_residual"
+      "decision": "lab_composed_with_residual",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 15,
@@ -120,7 +148,9 @@
       "task": "XPR-TSK-ASIS-D03-09",
       "from": "refinement",
       "to": "lab_work_verified",
-      "decision": "lab_composed_with_residual"
+      "decision": "lab_composed_with_residual",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 16,
@@ -128,7 +158,9 @@
       "task": "XPR-TSK-ASIS-R01-08",
       "from": "refinement",
       "to": "lab_work_verified",
-      "decision": "lab_verified_dependency_pending"
+      "decision": "lab_verified_dependency_pending",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 17,
@@ -136,7 +168,9 @@
       "task": "XPR-TSK-ASIS-R02-08",
       "from": "refinement",
       "to": "lab_work_verified",
-      "decision": "lab_proposal_with_residual"
+      "decision": "lab_proposal_with_residual",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 18,
@@ -144,7 +178,9 @@
       "task": "XPR-TSK-ASIS-R05-08",
       "from": "refinement",
       "to": "lab_work_verified",
-      "decision": "lab_proposal_with_residual"
+      "decision": "lab_proposal_with_residual",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 19,
@@ -152,7 +188,9 @@
       "task": "XPR-TSK-ASIS-Q01-07",
       "from": "refinement",
       "to": "documentary_qualification",
-      "decision": "documentary_verified_execution_reserved"
+      "decision": "documentary_verified_execution_reserved",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     },
     {
       "sequence": 20,
@@ -160,7 +198,9 @@
       "task": "XPR-TSK-ASIS-Q02-07",
       "from": "refinement",
       "to": "documentary_qualification",
-      "decision": "documentary_verified_execution_reserved"
+      "decision": "documentary_verified_execution_reserved",
+      "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
+      "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
     }
   ],
   "baseline_model_sha256": "b8243e0806bffc230119916d29f80e97f0c8c20215ac5cb19df7d9a3de6b7e93",
