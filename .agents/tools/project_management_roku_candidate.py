@@ -1,5 +1,7 @@
 """Registra el ZIP de producto sin convertir preparación en ejecución física."""
 
+import json
+
 import project_management_reconciliation as audit
 
 RUN = ".agents/workspace/product-characterization/runs/coord-roku-only-candidate/"
@@ -159,3 +161,90 @@ def apply_physical_and_successor(root, sheets, summary):
     summary["roku_only_candidate"] = {"delivered": 2, "physical_not_run": 14,
                                       "local_checks": 52, "native_accepted": 0,
                                       "physically_installed": 1, "observed_partial": 6}
+
+
+RUN_HLS = ".agents/workspace/product-characterization/runs/coord-roku-only-0003/"
+HLS_DELIVERY = RUN_HLS + "delivery.json"
+
+
+def apply_hls_successor(root, sheets, summary):
+    """Distingue RED de 0002, GREEN local de 0003 y casos físicos pendientes."""
+    data = audit.read(root, HLS_DELIVERY)
+    proof = audit.read(root, RUN_HLS + "build-proof.json")
+    previous = audit.read(root, DELIVERY_NEXT)
+    rev = data["source_revision"]
+    audit.git(root, "merge-base", "--is-ancestor", data["previous_revision"], rev)
+    audit.git(root, "merge-base", "--is-ancestor", rev, "HEAD")
+    checks = {"hls-red.log": (0, 2), "hls-green.log": (35, 0),
+              "previous-probes.log": (34, 0), "transition-recheck.log": (18, 0)}
+    if (data["authority_message"] != "Sentinel_2d597aab80448191bf5efafa60f7eeaf"
+            or data["previous_acceptance"] != "technical_delivery_only"
+            or data["previous_sha256"] != previous["sha256"] or data["profile_version"] != "2.0.52"
+            or data["acceptance"] != "not_granted"
+            or data["physical_cases"] != {f"RO-{i:02}": "NOT_RUN" for i in range(1, 19)}
+            or data["reproducible_builds"] != 2 or data["roundtrip_verified"] is not True
+            or data["reference_scope"] != "architectural_only"
+            or data["reference_sha256"] != data["uploaded_reference_sha256"]
+            or proof["source_revision"] != rev or proof["candidate_sha256"] != data["sha256"]
+            or proof["native"] != "NOT_RUN" or proof["network"] is not False
+            or set(data["evidence_sha256"]) != set(checks) | {"build-proof.json"}):
+        raise ValueError("Invalid Roku-only HLS candidate or physical attribution")
+    for name, digest in data["evidence_sha256"].items():
+        raw = (root / (RUN_HLS + name)).read_bytes()
+        if audit.digest(raw) != digest:
+            raise ValueError(f"Changed Roku-only HLS evidence: {name}")
+        if name in checks:
+            rows = raw.splitlines()
+            passed = sum(row.startswith(b"PASS ") for row in rows)
+            failed = sum(row.startswith((b"FAIL ", b"RED ")) for row in rows)
+            if (passed, failed) != checks[name]:
+                raise ValueError(f"Incorrect Roku-only HLS test counts: {name}")
+
+    refs = sheets["References"]["rows"]
+    for row in refs:
+        if row[0] == "roku_only_product_not_run" and row[2] == DELIVERY_NEXT:
+            row[0] = "roku_only_0002_no_physical_result"
+    refs.append(["roku_only_candidate_delivered", data["candidate"], HLS_DELIVERY])
+    for case in data["physical_cases"]:
+        refs.append(["roku_only_product_not_run", case, HLS_DELIVERY])
+    for name in checks:
+        refs.append(["roku_only_hls_evidence", name, RUN_HLS + name])
+    for line in (root / (RUN_HLS + "hls-green.log")).read_text().splitlines():
+        if line.startswith("PASS "):
+            label = json.loads(line[5:])["label"]
+            refs.append(["roku_only_hls_local_pass", label, RUN_HLS + "hls-green.log"])
+    for line in (root / (RUN_HLS + "hls-red.log")).read_text().splitlines():
+        if line.startswith("RED "):
+            refs.append(["roku_only_hls_legacy_failure", line[4:], RUN_HLS + "hls-red.log"])
+
+    locator = "Library:" + data["archive_library_file_id"]
+    sheets["Evidence Register"]["rows"].append([
+        TASK, data["candidate"], locator, data["sha256"], data["bytes"], "XPR-COORD-01",
+        rev, "available", "custody_verified", "product_candidate_prepared", HLS_DELIVERY,
+    ])
+    sheets["Traceability Matrix"]["rows"].append([
+        locator, "EXERCISES_SCOPE", KEY, "hls_selection_local_only", HLS_DELIVERY,
+    ])
+    deliverables = sheets["Deliverables"]["rows"]
+    next(row for row in deliverables if row[0] == previous["name"])[1] = "technical_accepted_physical_pending"
+    deliverables.append([data["candidate"], "ready_for_manual_sideload_not_run", rev,
+                         HLS_DELIVERY, "product_candidate"])
+    sheets["Audit Findings"]["rows"].append([
+        KEY, "Sonda HLS devuelve códec singular en máster mixto",
+        "fixed_local_pending_native", "Reproducido en 0002; 0003 distingue variantes y prefiere "
+        "compatibilidad antes de calidad en VOD. Los grupos externos y redirecciones siguen en revisión.",
+        HLS_DELIVERY, "Verificar RO-15 a RO-18 y conservar la evidencia nativa por alcance.",
+    ])
+    next_step = ("C06: verificar RO-15 a RO-18 en 0003. 0002 aceptado técnicamente, sin "
+                 "aceptación física. Másteres agrupados, redirecciones y selección nativa Live pendientes.")
+    row = next(item for item in sheets["Task Board"]["rows"] if item[0] == TASK)
+    row[19] = next_step
+    row[20] += " | " + HLS_DELIVERY
+    backlog = sheets["Product Backlog"]
+    next(item for item in backlog["rows"] if item[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] = next_step
+    rtm = next(item for item in sheets["Operational RTM"]["rows"] if item[0] == KEY)
+    rtm[10] += " | " + HLS_DELIVERY
+    rtm[12] += " 0003: 35 pruebas HLS locales; 18 casos físicos NOT_RUN."
+    summary["roku_only_candidate"].update(delivered=3, physical_not_run=18, local_checks=87)
+    summary["roku_only_hls"] = {"legacy_fail": 2, "local_pass": 35, "native_accepted": 0}

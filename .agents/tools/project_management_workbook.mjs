@@ -131,7 +131,9 @@ const metrics = [
   ["Roku-only: candidatos completos entregados", has("References", "A", "roku_only_candidate_delivered"), "ZIP verificable de producto; no equivale a instalación ni aceptación"],
   ["Roku-only: instalaciones confirmadas", has("References", "A", "roku_only_0001_installed"), "Evidencia física de 0001, independiente de 0002"],
   ["Roku-only 0001: casos con observación parcial", has("References", "A", "roku_only_0001_observed_partial"), "Seis casos parciales; no confieren aceptación funcional"],
-  ["Roku-only: casos físicos sin ejecutar", has("References", "A", "roku_only_product_not_run"), "Catorce casos del producto 0002; no se suman a 0001 ni al diagnóstico"],
+  ["Roku-only HLS: regresiones locales aprobadas", has("References", "A", "roku_only_hls_local_pass"), "Pruebas de 0003 con entradas controladas; no acreditan hardware"],
+  ["Roku-only HLS: defectos reproducidos en 0002", has("References", "A", "roku_only_hls_legacy_failure"), "Resultados RED de la clasificación previa; no se suman a GREEN"],
+  ["Roku-only: casos físicos sin ejecutar", has("References", "A", "roku_only_product_not_run"), "Dieciocho casos de 0003; no se suman a versiones anteriores ni al diagnóstico"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
 
@@ -289,6 +291,8 @@ const expected_populations = {
   "Roku-only: candidatos completos entregados": model.summary.roku_only_candidate.delivered,
   "Roku-only: instalaciones confirmadas": model.summary.roku_only_candidate.physically_installed,
   "Roku-only 0001: casos con observación parcial": model.summary.roku_only_candidate.observed_partial,
+  "Roku-only HLS: regresiones locales aprobadas": model.summary.roku_only_hls.local_pass,
+  "Roku-only HLS: defectos reproducidos en 0002": model.summary.roku_only_hls.legacy_fail,
   "Roku-only: casos físicos sin ejecutar": model.summary.roku_only_candidate.physical_not_run,
   "Roku físico: casos con criterio pendiente": model.summary.roku_physical_diagnostic.cases_open,
 

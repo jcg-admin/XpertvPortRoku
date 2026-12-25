@@ -325,8 +325,10 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(readiness["kits_not_run"], 2)
         self.assertEqual(readiness["kits"]["roku_lan"]["accepted"], 0)
         self.assertEqual(readiness["kits"]["windows_d05_acl_flags"]["review"], 1)
+        self.assertEqual(self.model["summary"]["roku_only_hls"],
+                         {"legacy_fail": 2, "local_pass": 35, "native_accepted": 0})
         self.assertEqual(self.model["summary"]["roku_only_candidate"],
-                         {"delivered": 2, "physical_not_run": 14, "local_checks": 52, "native_accepted": 0,
+                         {"delivered": 3, "physical_not_run": 18, "local_checks": 87, "native_accepted": 0,
                           "physically_installed": 1, "observed_partial": 6})
         self.assertEqual(self.model["summary"]["network_autonomy"]["criteria_native_pending"], 5)
         self.assertEqual(self.model["summary"]["roku_physical_diagnostic"]["cases_open"], 4)
@@ -436,7 +438,7 @@ class ProjectManagementTest(unittest.TestCase):
             "Roku-only: candidatos completos entregados",
             "Roku-only: instalaciones confirmadas",
             "Roku-only 0001: casos con observación parcial",
-            "Roku-only: casos físicos sin ejecutar")], [2, 1, 6, 14])
+            "Roku-only: casos físicos sin ejecutar")], [3, 1, 6, 18])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()
