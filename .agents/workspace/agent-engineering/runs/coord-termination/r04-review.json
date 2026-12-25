@@ -1,0 +1,253 @@
+{
+  "base": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+  "task": "XPR-TSK-ASIS-R04-03",
+  "manifest_sha256": "0c73888433410e399d8f74d3c01ab7bae79c4e5993fb938fb7e0d9e012ee25c3",
+  "manifest_entries": [
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/documentation-impact.json",
+      "size_bytes": 2505,
+      "sha256": "02f86b3576367803aea9f2353e6f99f08bd50d747c5adc2ea092f5d6b281f2e6"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/evidence.json",
+      "size_bytes": 23366,
+      "sha256": "4da4e371246e20c1b3dcd7347b264b09034970e5f9325baaa9f6f87ebc699e5a"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/execution-record.json",
+      "size_bytes": 1110,
+      "sha256": "d7088d921844bf3326d33cc06b31d08aa298dc794093112f176778351d461b8e"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/execution-state.json",
+      "size_bytes": 2128,
+      "sha256": "91c762bfc18b98f21cf1e866ae1619bfddee4a3a4b7ca7927673c3e2bffbbbbf"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/findings.json",
+      "size_bytes": 4404,
+      "sha256": "c53574c87ec7c8ca1828b07ab989d9018b3924d08e22d9e82220d08154fb9b6c"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/proposal.diff",
+      "size_bytes": 3285,
+      "sha256": "9e22761b34dde564610bf0add5657a76d38006439e49fa11cb008910521931f5"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/qualification.rst",
+      "size_bytes": 2747,
+      "sha256": "2602312dd1edcdc7fb9fcae85060d2d79a2cf9019ab5db198de8fd6e3a18be46"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/read-vod-range-historical.diff.txt",
+      "size_bytes": 1222,
+      "sha256": "011713da4a835156bafa91dd8a32930c27527e27a97e3896ca63d6d4535e8358"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/verification.json",
+      "size_bytes": 317,
+      "sha256": "5034e8a8345c51e8387db9267f11f74706e49216d230da04283780dba8f8d6d1"
+    }
+  ],
+  "historical_evidence": [
+    {
+      "id": "DUR-OLD",
+      "path": "research/worker01/inc-0013/qualification.rst",
+      "selector": "R04: no cancelación física",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "d78c58b7635dc471fd387e90826f6f293a8962af1ec38341c2eca676b40edf0e",
+      "bytes": 6667,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "DUR-LOG",
+      "path": "research/worker01/inc-0013/logs/duration-after.log",
+      "selector": "regresión de duración",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "618d54deba7edadd4e53db8c1f420b42fdaebe1be12fb4f05c5aa843bfdace6d",
+      "bytes": 420,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "DUR-GAP",
+      "path": "research/worker01/inc-0013/logs/unsampled-pts.log",
+      "selector": "PID 256, 3600/8456400, 93 s",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "624d1f01afb72e5c1229b93caf72e90e58898e4248a7199b10d1d75be4c24b15",
+      "bytes": 63,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "DUR-H13",
+      "path": "research/worker01/inc-0015/green/header-results.json",
+      "selector": "H06, H08, H10",
+      "revision": "c6dd83cfda8fc5003c63d71f910fa448dbb8cd66",
+      "sha256": "21e07f7c8d279d5fd75f95deac1cf3b9e2132b7cb869414f6ae196add4442a75",
+      "bytes": 4051,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "DUR-LATEST",
+      "path": "research/worker01/inc-0015/qualification.rst",
+      "selector": "contradicciones, continuidad no demostrada",
+      "revision": "c6dd83cfda8fc5003c63d71f910fa448dbb8cd66",
+      "sha256": "7892b12b52eb1a8c2fe384638343815a7506103a2c1d6f1d1cb9ac0d72706ca0",
+      "bytes": 4281,
+      "disposition": "preserved_evidence_not_rerun"
+    }
+  ],
+  "authenticated_routines": 10,
+  "historical_diff": {
+    "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+    "old_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+    "current_revision": "61fa6c325b11be443ef65905b2a55344b189a554",
+    "old_routine_sha256": "813e9aa313bac236de0273f811a69dd5a3d7a7495038b6d1c9700d3c777a3e31",
+    "current_routine_sha256": "ac0352a8c1cd22e72016acf4a0d7228d54b759d754485700eff033225f1f5e23",
+    "diff_sha256": "011713da4a835156bafa91dd8a32930c27527e27a97e3896ca63d6d4535e8358"
+  },
+  "header_observations": {
+    "H02": {
+      "accepted": true,
+      "cancelCalls": 0,
+      "etagBytes": [],
+      "headerKeys": [
+        "content-range"
+      ],
+      "id": "H02-missing",
+      "ticks": 1,
+      "total": 1000
+    },
+    "H03": {
+      "accepted": true,
+      "cancelCalls": 0,
+      "etagBytes": [
+        87,
+        47,
+        34,
+        119,
+        101,
+        97,
+        107,
+        45,
+        97,
+        34
+      ],
+      "headerKeys": [
+        "ETag",
+        "content-range"
+      ],
+      "id": "H03-weak",
+      "ticks": 1,
+      "total": 1000
+    },
+    "H04": {
+      "accepted": false,
+      "cancelCalls": 0,
+      "etagBytes": null,
+      "headerKeys": [
+        "Content-Range",
+        "ETag",
+        "etag"
+      ],
+      "id": "H04-conflicting-case-variants",
+      "ticks": 1,
+      "total": null
+    },
+    "H05": {
+      "accepted": true,
+      "cancelCalls": 0,
+      "etagBytes": [
+        34,
+        115,
+        116,
+        114,
+        111,
+        110,
+        103,
+        45,
+        97,
+        34
+      ],
+      "headerKeys": [
+        "Content-Range",
+        "ETag",
+        "etag"
+      ],
+      "id": "H05-identical-case-variants",
+      "ticks": 1,
+      "total": 1000
+    },
+    "H12": {
+      "accepted": false,
+      "cancelCalls": 0,
+      "etagBytes": null,
+      "headerKeys": [
+        "Content-Range",
+        "ETag",
+        "etag"
+      ],
+      "id": "H12-conflict-swapped",
+      "ticks": 1,
+      "total": null
+    },
+    "H13": {
+      "accepted": false,
+      "cancelCalls": 0,
+      "etagBytes": null,
+      "headerKeys": [
+        "Content-Range",
+        "ETag",
+        "etag"
+      ],
+      "id": "H13-case-sensitive-value",
+      "ticks": 1,
+      "total": null
+    },
+    "H08": {
+      "accepted": false,
+      "cancelCalls": 1,
+      "etagBytes": null,
+      "headerKeys": [
+        "ETag",
+        "content-range"
+      ],
+      "id": "H08-cancel-before-admission",
+      "ticks": 1,
+      "total": null
+    },
+    "H11": {
+      "accepted": true,
+      "cancelCalls": 0,
+      "etagBytes": [
+        34,
+        115,
+        116,
+        114,
+        111,
+        110,
+        103,
+        45,
+        98,
+        34
+      ],
+      "headerKeys": [
+        "content-range",
+        "etag"
+      ],
+      "id": "H11-same-key-collapsed",
+      "ticks": 1,
+      "total": 1000
+    }
+  },
+  "scope": "documentary_static_only",
+  "original_status": "awaiting_review",
+  "ready": {
+    "required_dependencies": [],
+    "prior_sources": [
+      "R04-01",
+      "R04-02"
+    ],
+    "authority": "existing_dispatch_conditional_not_new; coordination documentary review only"
+  },
+  "limitations": "93 s partial estimate, no strong identity inferred, no execution or confirmation of physical cleanup."
+}

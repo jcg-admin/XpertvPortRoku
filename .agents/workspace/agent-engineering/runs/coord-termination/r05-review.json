@@ -1,0 +1,714 @@
+{
+  "base": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+  "task": "XPR-TSK-ASIS-R05-04",
+  "scope": "MODEL_ORACLE_ONLY",
+  "model_artifact_candidate_qualified": true,
+  "product_accepted": false,
+  "original_state": "awaiting_review",
+  "command": "python3 -I -B test_oracles.py",
+  "runtime": "3.12.16",
+  "hashes": {
+    "fixtures.json": "6339a3f54bc6032211431bbf3c875d116c97e4558a4f2024a7164a2a53d33456",
+    "test_oracles.py": "ee9cbe081cdcfd6c85bf02cc93a0d4d07d7954b002cef2cc24aee44ac66953cf"
+  },
+  "history": {
+    "AUD-AS": {
+      "id": "AUD-AS",
+      "path": "research/worker01/inc-0016/qualification-results.json",
+      "selector": "AS01/AS02/AS03/AS04",
+      "revision": "879f411af34c5d1b4499fae82e9bdba234f2c174",
+      "sha256": "088ae79a55171284a49348b27954846fbfd4ae12df038b29cdd9e64f73e08dd9",
+      "bytes": 61100,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true
+    },
+    "AUD-PMT": {
+      "id": "AUD-PMT",
+      "path": "research/worker01/inc-0015/qualification.rst",
+      "selector": "primera PMT cero/una pista y CRC",
+      "revision": "c6dd83cfda8fc5003c63d71f910fa448dbb8cd66",
+      "sha256": "7892b12b52eb1a8c2fe384638343815a7506103a2c1d6f1d1cb9ac0d72706ca0",
+      "bytes": 4281,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true
+    },
+    "AUD-T6": {
+      "id": "AUD-T6",
+      "path": "research/worker01/inc-0019/result.json",
+      "selector": "T6/A2; F15",
+      "revision": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+      "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+      "bytes": 3656,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true
+    },
+    "AUD-T7": {
+      "id": "AUD-T7",
+      "path": "research/worker01/inc-0019/result.json",
+      "selector": "T7; F16",
+      "revision": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+      "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+      "bytes": 3656,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true
+    },
+    "AUD-A3": {
+      "id": "AUD-A3",
+      "path": "research/worker01/inc-0020/result.json",
+      "selector": "A3 y B3",
+      "revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "sha256": "646a3f9cec704a53430bd6d524bdbc35a2b4f95298fbbb089e568bd6a853313d",
+      "bytes": 4885,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true
+    },
+    "AUD-SEEK": {
+      "id": "AUD-SEEK",
+      "path": "research/worker01/inc-0017/qualification-results.json",
+      "selector": "S1–S4",
+      "revision": "cca24c246f7980c19be9d64c715532a2c3b07893",
+      "sha256": "2ac7d4a4023c05cb1690b8cf5d91bccda405e903949c27855038cd3f38d5a319",
+      "bytes": 17924,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true
+    },
+    "AUD-P6": {
+      "id": "AUD-P6",
+      "path": "research/worker01/inc-0018/p5-p7/result.json",
+      "selector": "P6",
+      "revision": "9eceb88be161890665d47d53319ee991c1ee71dd",
+      "sha256": "5323f326120c33137166da1b4e0b2282202ff9ed14008e15e2f762d9ba937e62",
+      "bytes": 3757,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true
+    }
+  },
+  "desktop": {
+    "path": "research/runs/worker02/inc-0001/bridge_audio_resources.json",
+    "sha256": "b53c4104685cfb4268152c61cd4f8d7e5f8d4feef41c42860e583fbf5f4c602e",
+    "outputs": 6,
+    "distinct_pids": 6,
+    "spanish_language_codes": 2,
+    "medium_recovered": false
+  },
+  "replay_sha256": "ed7c086a02b6ee99044d4e51b4de5f1a889f6ad862df6e8c9671a44f75ae3e0f",
+  "cases": [
+    {
+      "id": "unknown_vs_empty",
+      "hypothesis": "Desconocido, retenido y vacío son estados diferentes.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "reused_pid",
+      "hypothesis": "PID reutilizado por otro propietario no acredita identidad de pista.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "replacement"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "replacement"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "reordered_ordinal",
+      "hypothesis": "Ordinal constante puede apuntar a PID diferente.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "repeated_language",
+      "hypothesis": "Mismo idioma no implica misma selección.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "manual_preference",
+      "hypothesis": "Preferencia manual no es selección confirmada; desaparición y reaparición.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 0,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 0,
+          "audible": null
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "direct_return",
+      "hypothesis": "Retorno directo invalida inventario conservando preferencia.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unknown",
+          "owner": null,
+          "inventory_owner": null,
+          "selected": null,
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unknown",
+          "owner": null,
+          "inventory_owner": null,
+          "selected": null,
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "historical_desktop_six",
+      "hypothesis": "El registro histórico muestra seis salidas; no audio Roku.",
+      "expected": {
+        "outputs": 6,
+        "distinct_pids": 6,
+        "spanish": 2,
+        "audible": null,
+        "mapping": [
+          2,
+          4,
+          1,
+          3,
+          5,
+          0
+        ]
+      },
+      "observed": {
+        "outputs": 6,
+        "distinct_pids": 6,
+        "spanish": 2,
+        "audible": null,
+        "mapping": [
+          2,
+          4,
+          1,
+          3,
+          5,
+          0
+        ]
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "NEG_pid_ordinal_language",
+      "hypothesis": "PID, ordinal e idioma iguales no acreditan identidad entre propietarios.",
+      "expected": {
+        "same_track": false
+      },
+      "observed": {
+        "same_track": true
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED"
+    }
+  ],
+  "boundary": "SEM-03/04: identidad causal, PMT nativa y salida audible no observadas. Sin C#, FFmpeg ni Roku físico."
+}

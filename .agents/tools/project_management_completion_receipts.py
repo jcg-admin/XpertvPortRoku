@@ -1,6 +1,7 @@
 """Verifica evidencias de criterios y termina sólo el alcance adjudicado."""
 
 import project_management_reconciliation as audit
+import project_management_scoped_termination as termination
 
 BASE = "ffe20d5aecb298f1431833b6449f534980549509"
 
@@ -15,7 +16,9 @@ def verify(root, task, spec, data):
     """Comprueba resultados, sobriedad de alcance y objetos de prueba congelados."""
     key = task["id"]
     kind = spec["review_receipt"]["kind"]
-    if kind == "roku_model":
+    if kind == "bounded_termination":
+        termination.verify(root, task, spec, data)
+    elif kind == "roku_model":
         item = audit.index_unique(data["tasks"], "task")[key]
         expected = 6 if key.endswith("R02-04") else 5
         require(data["revision"] == BASE and item["scope"] == "MODEL_ORACLE_ONLY"

@@ -18,6 +18,12 @@
       "prerequisite": "XPR-TSK-ASIS-D05-01",
       "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
       "criterion": "Mapa D05-01 confrontado por SHA y aceptado documentalmente; habilita la clasificación de arneses, no su ejecución."
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-02",
+      "prerequisite": "XPR-TSK-ASIS-D04-01",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "La preservación autenticada de los oráculos y el mapa estático da entrada a la separación de las rutas manual, ZIP y kit OTA; no habilita ninguna ejecución."
     }
   ]
 }

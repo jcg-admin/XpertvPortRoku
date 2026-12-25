@@ -4224,6 +4224,451 @@
         "verdict": "accept",
         "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-Q02-02"
       }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-01",
+      "finding": "La fuente histórica exacta separa selección, descarga, identidad, ZIP/CRC, rechazo sin autoridad y recurso temporal. Se verificó por bytes la preservación de 350 y 42 oráculos; no se reejecutaron campañas ni se cambió autoridad.",
+      "next_action": "Subsisten proveedor auténtico, equivalencia productiva y cualificación nativa.",
+      "proof": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-D04-01"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Revisar selección, descargas, ZIP/DEFLATE, identidad, fail-closed y temporales; conservar oráculos 350 y 42 según su revisión.",
+          "result": "met",
+          "observation": "La fuente histórica exacta separa selección, descarga, identidad, ZIP/CRC, rechazo sin autoridad y recurso temporal. Se verificó por bytes la preservación de 350 y 42 oráculos; no se reejecutaron campañas ni se cambió autoridad."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Expediente cotejado por SHA y revisión independiente; awaiting_review histórico preservado."
+        }
+      ],
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "Subsisten proveedor auténtico, equivalencia productiva y cualificación nativa.",
+      "dependency_resolved": false,
+      "disposition": "acceptance_granted",
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-01",
+          "observation": "La fuente histórica exacta separa selección, descarga, identidad, ZIP/CRC, rechazo sin autoridad y recurso temporal. Se verificó por bytes la preservación de 350 y 42 oráculos; no se reejecutaron campañas ni se cambió autoridad."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-01",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-01",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-01",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-01",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-01",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        }
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D04-01"
+      },
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json",
+        "kind": "bounded_termination",
+        "sha256": "6678b7b1a8c05148c5a37fdf7bd4bf169594c3da9f3e8d3d35b90abd690f1c59"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-02",
+      "finding": "La instalación manual, el actualizador ZIP y el kit OTA son tres rutas distintas. Se verificaron localizadores de la fuente y la publicación histórica por SHA; no se ejecutó ninguna.",
+      "next_action": "No se instala, escanea, construye ni activa OTA; Developer Mode futuro no describe el AS-IS.",
+      "proof": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-D04-02"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Separar actualizador ZIP, instalación y OTA de kit; no instalar, no escanear redes ni activar actualización real.",
+          "result": "met",
+          "observation": "La instalación manual, el actualizador ZIP y el kit OTA son tres rutas distintas. Se verificaron localizadores de la fuente y la publicación histórica por SHA; no se ejecutó ninguna."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Expediente cotejado por SHA y revisión independiente; awaiting_review histórico preservado."
+        }
+      ],
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se instala, escanea, construye ni activa OTA; Developer Mode futuro no describe el AS-IS.",
+      "dependency_resolved": true,
+      "disposition": "acceptance_granted",
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-02",
+          "observation": "La instalación manual, el actualizador ZIP y el kit OTA son tres rutas distintas. Se verificaron localizadores de la fuente y la publicación histórica por SHA; no se ejecutó ninguna."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-02",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-02",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-02",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-02",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-02",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        }
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D04-02"
+      },
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json",
+        "kind": "bounded_termination",
+        "sha256": "6678b7b1a8c05148c5a37fdf7bd4bf169594c3da9f3e8d3d35b90abd690f1c59"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-03",
+      "finding": "Ocho fronteras, D04-F01–06, AUT-01–07 y SEM-05 conciliados. La tabla identifica oráculos faltantes y no aumenta presupuestos ni cambia fail-closed. Los dos resultados reubicados coinciden byte a byte y el contexto de inc-0017 pasó cotejo privado.",
+      "next_action": "No se acredita OTA real, proveedor auténtico, presupuesto nuevo ni recuperación local del bundle inc-0018.",
+      "proof": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/package-effect-matrix.json",
+        "format": "json",
+        "checks": {
+          "boundaries|count": 8,
+          "findings|count": 6,
+          "authority_obligations|count": 7,
+          "fail_closed": true,
+          "limits_unchanged": true,
+          "no_ota": true
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Separar D04-F01–06, AUT-01–07 y SEM-05; matriz de autoridad, selección manual, validación ZIP, publicación y limpieza, indicando qué oráculos faltan; mantener fail-closed, sin OTA, instalación ni presupuestos nuevos.",
+          "result": "met",
+          "observation": "Ocho fronteras, D04-F01–06, AUT-01–07 y SEM-05 conciliados. La tabla identifica oráculos faltantes y no aumenta presupuestos ni cambia fail-closed. Los dos resultados reubicados coinciden byte a byte y el contexto de inc-0017 pasó cotejo privado."
+        },
+        {
+          "criterion": "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada.",
+          "result": "met",
+          "observation": "Expediente cotejado por SHA y revisión independiente; awaiting_review histórico preservado."
+        }
+      ],
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se acredita OTA real, proveedor auténtico, presupuesto nuevo ni recuperación local del bundle inc-0018.",
+      "dependency_resolved": false,
+      "disposition": "acceptance_granted",
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-03",
+          "observation": "Ocho fronteras, D04-F01–06, AUT-01–07 y SEM-05 conciliados. La tabla identifica oráculos faltantes y no aumenta presupuestos ni cambia fail-closed. Los dos resultados reubicados coinciden byte a byte y el contexto de inc-0017 pasó cotejo privado."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D04-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        }
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D04-03"
+      },
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json",
+        "kind": "bounded_termination",
+        "sha256": "6678b7b1a8c05148c5a37fdf7bd4bf169594c3da9f3e8d3d35b90abd690f1c59"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-03",
+      "finding": "Cinco arneses, cuatro perfiles y 16 cruces N01–N08 con dueño, caso aislable y oráculo de cierre. Ocho cruces no tienen un arnés específico en ese corte.",
+      "next_action": "Windows STA/net48 no ejecutado; N04/N06/N07/N08 conservan sus oráculos nativos pendientes.",
+      "proof": {
+        "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/sta-qualification-matrix.json",
+        "format": "json",
+        "checks": {
+          "rows|count": 16,
+          "profiles|count": 4,
+          "probes|count": 5,
+          "executed": false
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Cruzar cinco arneses, cuatro perfiles, N01–N08 y propietarios; matriz de capacidades aislables frente a Windows STA y criterios verificables de cierre; no ejecutar originales ni instalar distribución.",
+          "result": "met",
+          "observation": "Cinco arneses, cuatro perfiles y 16 cruces N01–N08 con dueño, caso aislable y oráculo de cierre. Ocho cruces no tienen un arnés específico en ese corte."
+        },
+        {
+          "criterion": "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada.",
+          "result": "met",
+          "observation": "Expediente cotejado por SHA y revisión independiente; awaiting_review histórico preservado."
+        }
+      ],
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "Windows STA/net48 no ejecutado; N04/N06/N07/N08 conservan sus oráculos nativos pendientes.",
+      "dependency_resolved": false,
+      "disposition": "acceptance_granted",
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D05-03",
+          "observation": "Cinco arneses, cuatro perfiles y 16 cruces N01–N08 con dueño, caso aislable y oráculo de cierre. Ocho cruces no tienen un arnés específico en ese corte."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D05-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D05-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D05-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D05-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-D05-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        }
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D05-03"
+      },
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json",
+        "kind": "bounded_termination",
+        "sha256": "6678b7b1a8c05148c5a37fdf7bd4bf169594c3da9f3e8d3d35b90abd690f1c59"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-03",
+      "finding": "Diez rutinas y cinco evidencias autenticadas. Se distinguen rechazo por rango contradictorio, cancelación solicitada y estimación de 93 s, sin inferir limpieza física.",
+      "next_action": "No se recupera el objeto 61fa6c3; se verificó identidad de la rutina histórica desde 0de014e.",
+      "proof": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-R04-03"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Revisar diferencia histórica ReadVodRange por rutina; casos de cambio de entidad, discontinuidad PTS y cancelación de temporales con fuente exacta y límites de muestras; proponer oráculos sin duración exacta ficticia.",
+          "result": "met",
+          "observation": "Diez rutinas y cinco evidencias autenticadas. Se distinguen rechazo por rango contradictorio, cancelación solicitada y estimación de 93 s, sin inferir limpieza física."
+        },
+        {
+          "criterion": "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada.",
+          "result": "met",
+          "observation": "Expediente cotejado por SHA y revisión independiente; awaiting_review histórico preservado."
+        }
+      ],
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se recupera el objeto 61fa6c3; se verificó identidad de la rutina histórica desde 0de014e.",
+      "dependency_resolved": false,
+      "disposition": "acceptance_granted",
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-R04-03",
+          "observation": "Diez rutinas y cinco evidencias autenticadas. Se distinguen rechazo por rango contradictorio, cancelación solicitada y estimación de 93 s, sin inferir limpieza física."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-R04-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-R04-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-R04-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-R04-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-R04-03",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        }
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "documentary_deliverable",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-R04-03"
+      },
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json",
+        "kind": "bounded_termination",
+        "sha256": "6678b7b1a8c05148c5a37fdf7bd4bf169594c3da9f3e8d3d35b90abd690f1c59"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "finding": "Siete casos sintéticos y control negativo discriminaron inventario, propietario, idioma y retorno directo. El JSON Desktop exacto conserva seis salidas, no medios.",
+      "next_action": "SEM-03/04, identidad causal, PMT nativa y audio audible siguen pendientes. No se ejecutaron FFmpeg ni Roku.",
+      "proof": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+        "format": "json",
+        "checks": {
+          "results|count": 8
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Ejecutar inventarios sintéticos desconocido/retenido/vacío, PID reutilizado, ordinal reordenado, idiomas repetidos, preferencia manual y retorno directo. Usar el JSON histórico Desktop recuperado como evidencia de seis salidas, no como medio ni prueba audible. Control negativo: igualdad de PID/ordinal/idioma no implica identidad entre productores; distinguir selección solicitada, PMT y salida audible no observada. No ejecutar FFmpeg ni Roku.",
+          "result": "met",
+          "observation": "Siete casos sintéticos y control negativo discriminaron inventario, propietario, idioma y retorno directo. El JSON Desktop exacto conserva seis salidas, no medios."
+        },
+        {
+          "criterion": "Ejecutar los casos sintéticos y controles negativos; conservar comandos, versión Python, fixtures, resultados por caso y limitaciones. Resultados del modelo no constituyen ejecución del producto. Si un oráculo no se sostiene, preservar RED y continuar los demás.",
+          "result": "met",
+          "observation": "Expediente cotejado por SHA y revisión independiente; awaiting_review histórico preservado."
+        },
+        {
+          "criterion": "No autoaceptar; entregar awaiting_review o impedimento específico.",
+          "result": "met",
+          "observation": "Expediente cotejado por SHA y revisión independiente; awaiting_review histórico preservado."
+        }
+      ],
+      "scope": "isolated_lab",
+      "authority": "XPR-COORD-01",
+      "boundary": "SEM-03/04, identidad causal, PMT nativa y audio audible siguen pendientes. No se ejecutaron FFmpeg ni Roku.",
+      "dependency_resolved": false,
+      "disposition": "acceptance_granted",
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-R05-04",
+          "observation": "Siete casos sintéticos y control negativo discriminaron inventario, propietario, idioma y retorno directo. El JSON Desktop exacto conserva seis salidas, no medios."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-R05-04",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-R05-04",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-R05-04",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-R05-04",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json#/tasks/XPR-TSK-ASIS-R05-04",
+          "observation": "Revisión y verificación reproducibles del entregable acotado."
+        }
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "scope": "isolated_lab",
+        "verdict": "accept",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-R05-04"
+      },
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-termination/scoped-review.json",
+        "kind": "bounded_termination",
+        "sha256": "6678b7b1a8c05148c5a37fdf7bd4bf169594c3da9f3e8d3d35b90abd690f1c59"
+      }
     }
   ],
   "directed": []

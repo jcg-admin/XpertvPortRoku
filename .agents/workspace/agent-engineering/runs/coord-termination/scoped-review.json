@@ -1,0 +1,443 @@
+{
+  "review_revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+  "private_custody": {
+    "inc_0017_recovered_strict_fsck": "PASS",
+    "originals": [
+      {
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "bytes": 67960,
+        "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2"
+      },
+      {
+        "path": "research/worker02/inc-0017/results.json",
+        "bytes": 114935,
+        "sha256": "d6540a86adea245478f9fb21c09c219e02614911080644ef39ee9fdb6cf48467"
+      },
+      {
+        "path": "research/worker02/inc-0017/installer-boundaries.json",
+        "bytes": 22075,
+        "sha256": "eb541cd70546a23a29cdaa4fa00f64f8f1065bbc7f50448d40ba0ef8645c2d7c"
+      }
+    ],
+    "inc_0018_owner_report": "Original restaurado, fsck estricto satisfactorio e informes exactos según Coordinación.",
+    "inc_0018_local_transfer": "HTTP 403 scope_violation: Could not verify that all required files are current attachments to this task. This check is independent of folder selection.",
+    "inc_0018_local_delivery": "NOT_TRANSFERRED",
+    "exported_originals": false,
+    "local_public_originals": [
+      {
+        "path": ".agents/workspace/portal-api/runs/coord-portal-consolidation/worker-02-receipt/zip-results.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "4408824a81de5b837658f2f166b035093b129cee0a8ef3c0894ccdc6ee8061c1",
+        "bytes": 19878
+      },
+      {
+        "path": ".agents/workspace/portal-api/runs/coord-portal-consolidation/worker-02-receipt/authority-results.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "f56140f39ca88e9d2c7d1e668597e7b383492ac4a256c1bf0d0066f5c367f03e",
+        "bytes": 14176
+      }
+    ],
+    "prior_intake": {
+      "path": ".agents/workspace/portal-api/runs/coord-portal-consolidation/intake-verification.json",
+      "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+      "sha256": "66efba6470f1000c2f1bd2a22877566334d21f393b82c2360385cba17bfa7d42",
+      "bytes": 36695
+    }
+  },
+  "installer_static_checks": {
+    "selection_432_466": true,
+    "authority_521_550": true,
+    "zip_660_829": true,
+    "identity_830_845": true,
+    "provisional_877_945": true,
+    "config_374_405": true,
+    "manual_install_1207_1303": true
+  },
+  "ota_source": {
+    "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+    "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+    "sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+    "bytes": 4086
+  },
+  "tasks": {
+    "XPR-TSK-ASIS-D04-01": {
+      "criteria": [
+        "Revisar selección, descargas, ZIP/DEFLATE, identidad, fail-closed y temporales; conservar oráculos 350 y 42 según su revisión.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "scope": "documentary_deliverable",
+      "historical_state": "awaiting_review",
+      "original_state": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/execution-state.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "b06235a79e1676a3f85159d5568c4561de636160eb5e2611c8ae312ba09ab71d",
+        "bytes": 882
+      },
+      "files": [
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/documentation-impact.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "e7cc92d6c4be3f622a289d40f5ea7e2dedaad13bce6c59f51a8f7e5319008ebb",
+          "bytes": 4972
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/findings.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "22fa41c187d0a7b1405a0202c47eb19d395b00aacddd783d2f26dcbed8c2bb47",
+          "bytes": 3793
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/manifest.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "a17ec7808c0f52b9d279ec1015cb46aa48c45034bfb05f519ded0094d502458d",
+          "bytes": 3978
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/qualification.rst",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "6409a7e272c10c60cdedafbf7ec06a352fb2c0378dea7d5e0e9521cb732dc0e0",
+          "bytes": 2106
+        }
+      ],
+      "proof": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/findings.json",
+      "authority": {
+        "path": "doc/project-management/planning/backlog/execution-register.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+        "bytes": 537537
+      },
+      "boundary": "Subsisten proveedor auténtico, equivalencia productiva y cualificación nativa.",
+      "independent_report": null
+    },
+    "XPR-TSK-ASIS-D04-02": {
+      "criteria": [
+        "Separar actualizador ZIP, instalación y OTA de kit; no instalar, no escanear redes ni activar actualización real.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "scope": "documentary_deliverable",
+      "historical_state": "awaiting_review",
+      "original_state": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/execution-state.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "62ecc7ad1a4a4bf6651894ccfe27dc29b308ca1d76ceab5e0c78069f9bd2ccee",
+        "bytes": 882
+      },
+      "files": [
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/documentation-impact.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "f97ce52534d5538dabb21f53b8c5ef6ba940e0ef4afee50bd38e273382bdf006",
+          "bytes": 4931
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/findings.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "21be8e898aeaf32e8154d4b8415c02368e040063260404cd1867e0c0c0bc1c5c",
+          "bytes": 3147
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/manifest.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "d7dfb6de5e9f92bff7d5ba6fc9d9ad4fca45ee0cc4a6bf4a805f59c719d1f147",
+          "bytes": 3217
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/qualification.rst",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "4cb6b7b702650fee9c06b44e1119def8ff2d24de2fb5df4f5e3944f35d8b0c98",
+          "bytes": 1924
+        }
+      ],
+      "proof": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/findings.json",
+      "authority": {
+        "path": "doc/project-management/planning/backlog/execution-register.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+        "bytes": 537537
+      },
+      "boundary": "No se instala, escanea, construye ni activa OTA; Developer Mode futuro no describe el AS-IS.",
+      "independent_report": null
+    },
+    "XPR-TSK-ASIS-D04-03": {
+      "criteria": [
+        "Separar D04-F01–06, AUT-01–07 y SEM-05; matriz de autoridad, selección manual, validación ZIP, publicación y limpieza, indicando qué oráculos faltan; mantener fail-closed, sin OTA, instalación ni presupuestos nuevos.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "scope": "documentary_deliverable",
+      "historical_state": "awaiting_review",
+      "original_state": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/execution-state.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "d455998e5978fc4cac92879756f9d9ac5f2f7ba59ac9ea5c9758e2513c1ad7bf",
+        "bytes": 1044
+      },
+      "files": [
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/documentation-impact.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "a354a85ca9083cb4d6df42da18841886cdd849e24d355f485e38268f64c5d688",
+          "bytes": 5519
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/evidence.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "bd3d81808f2ff489ed7e481ae8ae0bf57ecfa0b924a1014803ef8ef5f72f89bb",
+          "bytes": 12416
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/findings.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "3ece5371f425effe51ed0391a965d611a24dc54819f45ec52f65a54c5c655c60",
+          "bytes": 1002
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/package-effect-matrix.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "10a9421bd3cb915cf86cf35ceb383635e844a656df21b245e76a6f4139eb0024",
+          "bytes": 12994
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/verification.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "c7a3c3706116d361c402e359ac07e9c66b606663709053329dd0b338d20802e7",
+          "bytes": 873
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/manifest.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "e2443e6d6f6732baf68b1218d89614c3db0c9ff19ae93654ec386c52f2f837fe",
+          "bytes": 2522
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/qualification.rst",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "668fe3bf848b446e51798214ea8fd6e82cec131bd176fd0cb61d75171b19f930",
+          "bytes": 686
+        }
+      ],
+      "proof": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/package-effect-matrix.json",
+      "authority": {
+        "path": "doc/project-management/planning/backlog/execution-register.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+        "bytes": 537537
+      },
+      "boundary": "No se acredita OTA real, proveedor auténtico, presupuesto nuevo ni recuperación local del bundle inc-0018.",
+      "independent_report": null
+    },
+    "XPR-TSK-ASIS-D05-03": {
+      "criteria": [
+        "Cruzar cinco arneses, cuatro perfiles, N01–N08 y propietarios; matriz de capacidades aislables frente a Windows STA y criterios verificables de cierre; no ejecutar originales ni instalar distribución.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "scope": "documentary_deliverable",
+      "historical_state": "awaiting_review",
+      "original_state": {
+        "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/execution-state.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "439224d68b8ca3493593faa68bf51f73b38198cb1a52b770cccb9335e418dd7b",
+        "bytes": 1050
+      },
+      "files": [
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/documentation-impact.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "500633f68be1bf42267c08a1c45b10c724e3f6fad56df0318d736b6fa63c0946",
+          "bytes": 4549
+        },
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/evidence.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "4276ee9ff805e9beb7a573ec73dfaa3f048310151103905d69d1b56527dec130",
+          "bytes": 11584
+        },
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/findings.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "480c51fb8510f483c4a74a21b6f57de0746a378ca4efe496d5e5cb27909bd912",
+          "bytes": 949
+        },
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/sta-qualification-matrix.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "9f3b2173c7b3a8d84b3ed658e67b62109342e3c26743ee39a6a8f3ebb0cc3809",
+          "bytes": 35191
+        },
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/verification.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "b24ebb495360b1f5ae110fd39239e493edb98ee3a53519914578f75e5940fa86",
+          "bytes": 872
+        },
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/manifest.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "624b423659661d364f6fe8a55f337824470967acf57c503d281900378453cdb1",
+          "bytes": 2489
+        },
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/qualification.rst",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "41eda70f1672507a2a7d53438304d2a24f7b260cf788bf6e1bbb3d065a7bbc88",
+          "bytes": 640
+        }
+      ],
+      "proof": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/sta-qualification-matrix.json",
+      "authority": {
+        "path": "doc/project-management/planning/backlog/execution-register.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+        "bytes": 537537
+      },
+      "boundary": "Windows STA/net48 no ejecutado; N04/N06/N07/N08 conservan sus oráculos nativos pendientes.",
+      "independent_report": null
+    },
+    "XPR-TSK-ASIS-R04-03": {
+      "criteria": [
+        "Revisar diferencia histórica ReadVodRange por rutina; casos de cambio de entidad, discontinuidad PTS y cancelación de temporales con fuente exacta y límites de muestras; proponer oráculos sin duración exacta ficticia.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "scope": "documentary_deliverable",
+      "historical_state": "awaiting_review",
+      "original_state": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/execution-state.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "91c762bfc18b98f21cf1e866ae1619bfddee4a3a4b7ca7927673c3e2bffbbbbf",
+        "bytes": 2128
+      },
+      "files": [
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/documentation-impact.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "02f86b3576367803aea9f2353e6f99f08bd50d747c5adc2ea092f5d6b281f2e6",
+          "bytes": 2505
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/evidence.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "4da4e371246e20c1b3dcd7347b264b09034970e5f9325baaa9f6f87ebc699e5a",
+          "bytes": 23366
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/findings.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "c53574c87ec7c8ca1828b07ab989d9018b3924d08e22d9e82220d08154fb9b6c",
+          "bytes": 4404
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/qualification.rst",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "2602312dd1edcdc7fb9fcae85060d2d79a2cf9019ab5db198de8fd6e3a18be46",
+          "bytes": 2747
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/manifest.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "0c73888433410e399d8f74d3c01ab7bae79c4e5993fb938fb7e0d9e012ee25c3",
+          "bytes": 2442
+        }
+      ],
+      "proof": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/findings.json",
+      "authority": {
+        "path": "doc/project-management/planning/backlog/execution-register.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+        "bytes": 537537
+      },
+      "boundary": "No se recupera el objeto 61fa6c3; se verificó identidad de la rutina histórica desde 0de014e.",
+      "independent_report": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-termination/r04-review.json",
+        "sha256": "de3503562beabc2d81e8fc12ce42eaf6bae141d50b562bbc94f64e729d60bf2f"
+      }
+    },
+    "XPR-TSK-ASIS-R05-04": {
+      "criteria": [
+        "Ejecutar inventarios sintéticos desconocido/retenido/vacío, PID reutilizado, ordinal reordenado, idiomas repetidos, preferencia manual y retorno directo. Usar el JSON histórico Desktop recuperado como evidencia de seis salidas, no como medio ni prueba audible. Control negativo: igualdad de PID/ordinal/idioma no implica identidad entre productores; distinguir selección solicitada, PMT y salida audible no observada. No ejecutar FFmpeg ni Roku.",
+        "Ejecutar los casos sintéticos y controles negativos; conservar comandos, versión Python, fixtures, resultados por caso y limitaciones. Resultados del modelo no constituyen ejecución del producto. Si un oráculo no se sostiene, preservar RED y continuar los demás.",
+        "No autoaceptar; entregar awaiting_review o impedimento específico."
+      ],
+      "scope": "isolated_lab",
+      "historical_state": "awaiting_review",
+      "original_state": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/execution-state.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "fcb286084e105573eaad1ad84316be9d65887a54c5be79bb843c993d1302f4ee",
+        "bytes": 2592
+      },
+      "files": [
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/documentation-impact.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "5e71dfc6020a8b05a152499998df3747e0b0895ac2bb5237de7e3e898bd5705f",
+          "bytes": 2979
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/evidence.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "6d0b0ce1b3fb59aa8fb0595017d419c1669bb4831d8a8e53a4248c3e6637bbeb",
+          "bytes": 31713
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/findings.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "fec225c8437e6e8861b209f3089a206ad9a16ef2c9d409d02a0bd3972b2b1644",
+          "bytes": 18323
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/fixtures.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "6339a3f54bc6032211431bbf3c875d116c97e4558a4f2024a7164a2a53d33456",
+          "bytes": 17613
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/proposal.diff",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "8647331ecd38f4c2ed596422f93fce47420b8a178b89cb4471ee2a44e74efbf2",
+          "bytes": 1285
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/qualification.rst",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "7e5af8e7132a728f2de5677e27546d2fb5b4840dc21f076da9f2de251753db0f",
+          "bytes": 1697
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+          "bytes": 14570
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test.log",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+          "bytes": 14570
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test_oracles.py",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "ee9cbe081cdcfd6c85bf02cc93a0d4d07d7954b002cef2cc24aee44ac66953cf",
+          "bytes": 3625
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/manifest.json",
+          "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+          "sha256": "a12ca25720ac627b7dac49316cd3bcef94dc23ad1fa61418c24396e9f50f9995",
+          "bytes": 2825
+        }
+      ],
+      "proof": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+      "authority": {
+        "path": "doc/project-management/planning/backlog/execution-register.json",
+        "revision": "6d0781c99b68c715af214cd4af8ddb89d4b04e18",
+        "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+        "bytes": 537537
+      },
+      "boundary": "SEM-03/04, identidad causal, PMT nativa y audio audible siguen pendientes. No se ejecutaron FFmpeg ni Roku.",
+      "independent_report": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-termination/r05-review.json",
+        "sha256": "ce201f483742842f5370ae4f99cc686abd670798554e1166bcdb289ff7880f94"
+      }
+    }
+  }
+}
