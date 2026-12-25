@@ -11,6 +11,15 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class Legacy(unittest.TestCase):
+    def setUp(self):
+        # Cada fixture parte de una sesión Node sin opciones externas.
+        clean = dict(os.environ)
+        clean.pop("NODE_OPTIONS", None)
+        clean.pop("NODE_PATH", None)
+        environment = patch.dict(os.environ, clean, clear=True)
+        environment.start()
+        self.addCleanup(environment.stop)
+
     def run_shell(self, *args, **env):
         return subprocess.run(['bash', *args], cwd=ROOT,
                               env={**os.environ, **env}, capture_output=True, text=True)
