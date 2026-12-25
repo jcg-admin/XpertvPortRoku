@@ -917,16 +917,21 @@
       "pbi": "XPR-PBI-ASIS-C05",
       "ordinal": 1,
       "criterion": "Sólo tras adjudicación AS-IS: Roku-only, sideloading ZIP, sin Datadog; evaluar sustitución de capacidades antes de retirar componentes.",
-      "status": "partial_evidence",
+      "status": "met_bounded",
       "scope": "documentary_deliverable",
-      "observation": "Evidencia previa discrimina ruta compatible directa y fallback a Bridge.",
-      "residual": "El TO-BE formal debe esperar C04. Los sustitutos de instalación/medios aún no están adjudicados.",
-      "documentary_tasks": [],
+      "observation": "Tras C04, diseño Roku-only con ZIP manual, sin Datadog, tres capacidades conservadas, tres adaptadas y dos fuera de la meta.",
+      "residual": "Conservar rutas AS-IS hasta verificar sustitutos. No prueba Roku físico, sideload, retiro ni despliegue.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-C05-01"
+      ],
       "evidence": [
         {
-          "path": ".agents/workspace/agent-engineering/runs/coord-roku-autonomy/scope.rst",
-          "sha256": "b60eeba59ee30146e2d4c9c0e6336093e6722f1e8a15f55f61360e459ff113c5",
-          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+          "path": ".agents/workspace/agent-engineering/runs/coord-c05-design/design-receipt.json",
+          "sha256": "fdbd790d8397998a5645a461fd8b051883db277c20ddf390c4dc5d518e8a9626"
+        },
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-c05-design/scoped-design-decision.json",
+          "sha256": "9bc311d6f9fc23e081db5a162a5eb15bc947a59e4440fe7008bd2b6f83a382b7"
         }
       ]
     },
@@ -936,14 +941,17 @@
       "criterion": "Conciliar 91 entradas preliminares con evidencias y contratos; proponer nuevas autoridades si cambia Ownership; no autorizar por simple selección.",
       "status": "partial_evidence",
       "scope": "documentary_deliverable",
-      "observation": "Se preservan antecedentes y reglas de la transición.",
-      "residual": "C01-01 y C05-01 no aceptadas; falta conciliar individualmente 91 entradas.",
+      "observation": "Diseño C05 aceptado sólo documentalmente; búsqueda dirigida de la población original concluida.",
+      "residual": "C01-01 y el inventario autorizado de 91 IDs siguen pendientes; no iniciar C06.",
       "documentary_tasks": [],
       "evidence": [
         {
-          "path": "doc/project-management/planning/coordination-continuity.rst",
-          "sha256": "8f9e50aa2315b2a7462b07997e6a0451d2c5c52e8e105d317959a7c576d0b783",
-          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+          "path": ".agents/workspace/agent-engineering/runs/coord-c05-design/c06-intake.json",
+          "sha256": "dcb1de91271c36a34a072a08d56784128a7e249e18c783d817686cdc4de25719"
+        },
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/c01-custody-review.json",
+          "sha256": "dca84a9578ef106ecb1182b16acebbf0f81636512339a65489d9cb81d6dbbfea"
         }
       ]
     },

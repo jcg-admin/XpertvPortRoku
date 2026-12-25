@@ -12,7 +12,7 @@ PLAN = BACKLOG + "coordination-work-breakdown.json"
 SELECTION = BACKLOG + "coordination-work-selection.json"
 ADJUDICATION = "doc/project-management/planning/quality/pbi-criterion-adjudication.json"
 RETAINED_CUSTODY = {"XPR-PLN-PBI-0008", "XPR-PLN-PBI-0009"}
-PRIMARY_DOCUMENTARY = {"XPR-PBI-ASIS-" + name for name in ("D01", "D05", "C02", "C03", "C04", "Q03")}
+PRIMARY_DOCUMENTARY = {"XPR-PBI-ASIS-" + name for name in ("D01", "D05", "C02", "C03", "C04", "C05", "Q03")}
 
 
 def individual_criteria(root, sources, known, projection):
