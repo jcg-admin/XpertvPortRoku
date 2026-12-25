@@ -1,0 +1,42 @@
+[
+  {
+    "segment": "seg00.ts",
+    "bytes": 98136,
+    "pat_packets": 1,
+    "pmt_packets": 1,
+    "video_packets_identical": 338,
+    "audio_packets_to_null": 181,
+    "av_sha256": "012cde3dd1e38f496f3b636a1826d78d7693a89c830559cc58a69d268e1c3fa2",
+    "video_sha256": "3c9ec78e311c270e10572fe395e91a9d84d4e69c7c0cf938a7e0467c1a4556bc"
+  },
+  {
+    "segment": "seg01.ts",
+    "bytes": 105280,
+    "pat_packets": 1,
+    "pmt_packets": 1,
+    "video_packets_identical": 369,
+    "audio_packets_to_null": 188,
+    "av_sha256": "910bdac258adeec8aac32ba55d40fdb6af9882d40e98bb33db07da2013525fb6",
+    "video_sha256": "114cbdfbee9cae04d2a63fc665573e8810651859616a4a2f54395558f7b77933"
+  },
+  {
+    "segment": "seg02.ts",
+    "bytes": 99640,
+    "pat_packets": 1,
+    "pmt_packets": 1,
+    "video_packets_identical": 339,
+    "audio_packets_to_null": 188,
+    "av_sha256": "36fef65792a87dff36ec7b0568b2d70eeb44387fac677acf95e437c4603f17cd",
+    "video_sha256": "2f1b774b28e15755a2d182b36d0d1ccf4af0a43e4644eeb80bdae730d507476e"
+  },
+  {
+    "segment": "seg03.ts",
+    "bytes": 109604,
+    "pat_packets": 1,
+    "pmt_packets": 1,
+    "video_packets_identical": 386,
+    "audio_packets_to_null": 194,
+    "av_sha256": "8a968203d081c20072fb87af9a256ce64758b1b8d099e412ba47bb46ebe65886",
+    "video_sha256": "e535cd30db0ce35ce20ef6ab449ffffc18ada31eb817134231d11bd5f90a5119"
+  }
+]

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component name="DiagnosticScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/source/config.brs" />
+    <script type="text/brightscript" uri="pkg:/components/DiagnosticScene.brs" />
+    <children>
+        <Label translation="[50,40]" width="1130" height="55" text="XPR Roku LAN Diagnostic" />
+        <Label id="status" translation="[50,100]" width="1150" height="65" text="Selecciona un caso" />
+        <LabelList id="menu" translation="[50,175]" numRows="4" itemSize="[1000,60]" />
+        <Video id="video" width="1280" height="720" visible="false" />
+    </children>
+</component>

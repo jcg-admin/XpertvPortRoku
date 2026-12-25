@@ -1,0 +1,117 @@
+ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+original video 00 bytes=64108
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=1.483333|duration=2.000000
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=1.483333|duration=2.000000
+format|start_time=1.483333|duration=2.000000|bit_rate=256432
+238a11b801932dae291667cb7d5d26cb06df95dcaf085b8f6fe71a2ee9fb25b4  -
+original av 00 bytes=98136
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=1.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=1.462000|duration=1.898667
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=1.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=1.462000|duration=1.898667
+format|start_time=1.462000|duration=2.021333|bit_rate=388401
+238a11b801932dae291667cb7d5d26cb06df95dcaf085b8f6fe71a2ee9fb25b4  -
+original video 01 bytes=69936
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=3.483333|duration=2.000000
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=3.483333|duration=2.000000
+format|start_time=3.483333|duration=2.000000|bit_rate=279744
+58d8b121d778964b812c7c6292b49704c22dee68d9ab9a4927fc4380f210dad9  -
+original av 01 bytes=105280
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=3.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=3.403333|duration=1.898667
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=3.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=3.403333|duration=1.898667
+format|start_time=3.403333|duration=2.080000|bit_rate=404923
+58d8b121d778964b812c7c6292b49704c22dee68d9ab9a4927fc4380f210dad9  -
+original video 02 bytes=64296
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=5.483333|duration=2.000000
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=5.483333|duration=2.000000
+format|start_time=5.483333|duration=2.000000|bit_rate=257184
+ed36d031a56cecc8609612740e88caf0c5d691de302a0f51889a766547329fe3  -
+original av 02 bytes=99640
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=5.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=5.408667|duration=1.898667
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=5.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=5.408667|duration=1.898667
+format|start_time=5.408667|duration=2.074666|bit_rate=384216
+d213cbef4340be69c83cb45b3442bdaeb5e1ac97aaa5f5abfc89d8e2cc5680a1  -
+original video 03 bytes=73132
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=7.483333|duration=2.000000
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=7.483333|duration=2.000000
+format|start_time=7.483333|duration=2.000000|bit_rate=292528
+95523c48ed5e9d27aab2dbe4b153a6b5beb321f0471d9ec5dadaca79252e80d9  -
+original av 03 bytes=109604
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=7.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=7.414000|duration=2.069333
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=7.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=7.414000|duration=2.069333
+format|start_time=7.414000|duration=2.069333|bit_rate=423726
+95523c48ed5e9d27aab2dbe4b153a6b5beb321f0471d9ec5dadaca79252e80d9  -
+PASS decode original video
+PASS decode original av
+paired video 00 bytes=98136
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=1.483333|duration=2.000000
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=1.483333|duration=2.000000
+format|start_time=1.483333|duration=2.000000|bit_rate=392544
+238a11b801932dae291667cb7d5d26cb06df95dcaf085b8f6fe71a2ee9fb25b4  -
+paired av 00 bytes=98136
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=1.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=1.462000|duration=1.898667
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=1.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=1.462000|duration=1.898667
+format|start_time=1.462000|duration=2.021333|bit_rate=388401
+238a11b801932dae291667cb7d5d26cb06df95dcaf085b8f6fe71a2ee9fb25b4  -
+paired video 01 bytes=105280
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=3.483333|duration=2.000000
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=3.483333|duration=2.000000
+format|start_time=3.483333|duration=2.000000|bit_rate=421120
+58d8b121d778964b812c7c6292b49704c22dee68d9ab9a4927fc4380f210dad9  -
+paired av 01 bytes=105280
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=3.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=3.403333|duration=1.898667
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=3.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=3.403333|duration=1.898667
+format|start_time=3.403333|duration=2.080000|bit_rate=404923
+58d8b121d778964b812c7c6292b49704c22dee68d9ab9a4927fc4380f210dad9  -
+paired video 02 bytes=99640
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=5.483333|duration=2.000000
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=5.483333|duration=2.000000
+format|start_time=5.483333|duration=2.000000|bit_rate=398560
+d213cbef4340be69c83cb45b3442bdaeb5e1ac97aaa5f5abfc89d8e2cc5680a1  -
+paired av 02 bytes=99640
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=5.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=5.408667|duration=1.898667
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=5.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=5.408667|duration=1.898667
+format|start_time=5.408667|duration=2.074666|bit_rate=384216
+d213cbef4340be69c83cb45b3442bdaeb5e1ac97aaa5f5abfc89d8e2cc5680a1  -
+paired video 03 bytes=109604
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=7.483333|duration=2.000000
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=7.483333|duration=2.000000
+format|start_time=7.483333|duration=2.000000|bit_rate=438416
+95523c48ed5e9d27aab2dbe4b153a6b5beb321f0471d9ec5dadaca79252e80d9  -
+paired av 03 bytes=109604
+program|program_id=1|pmt_pid=4096|pcr_pid=256|stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=7.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=7.414000|duration=2.069333
+
+stream|codec_name=h264|profile=Main|width=320|height=180|level=30|id=0x100|r_frame_rate=24/1|time_base=1/90000|start_time=7.483333|duration=2.000000
+stream|codec_name=aac|profile=LC|sample_rate=48000|channels=2|id=0x101|r_frame_rate=0/0|time_base=1/90000|start_time=7.414000|duration=2.069333
+format|start_time=7.414000|duration=2.069333|bit_rate=423726
+95523c48ed5e9d27aab2dbe4b153a6b5beb321f0471d9ec5dadaca79252e80d9  -
+PASS decode paired video
+PASS decode paired av

@@ -1,0 +1,52 @@
+{
+  "campaign": null,
+  "operator": null,
+  "run_date_utc": null,
+  "device": {
+    "model": null,
+    "roku_os_version": null,
+    "roku_os_build": null
+  },
+  "channel": {
+    "commit": null,
+    "git_tree": null,
+    "manifest_version": null,
+    "package_sha256": null
+  },
+  "kit": {
+    "archive_sha256": null,
+    "media_manifest_sha256": null
+  },
+  "scope": "LAN aislada; sideload manual autorizado; sin OTA",
+  "results": [
+    {
+      "id": "ROKU-LAN-HLS-VIDEO",
+      "result": "NOT_RUN",
+      "observed": null,
+      "evidence": [],
+      "attempts": []
+    },
+    {
+      "id": "ROKU-LAN-HLS-AV",
+      "result": "NOT_RUN",
+      "observed": null,
+      "evidence": [],
+      "attempts": []
+    },
+    {
+      "id": "ROKU-LAN-TS-AV",
+      "result": "NOT_RUN",
+      "observed": null,
+      "evidence": [],
+      "attempts": []
+    },
+    {
+      "id": "ROKU-LAN-SUBRIP",
+      "result": "NOT_RUN",
+      "observed": null,
+      "evidence": [],
+      "attempts": []
+    }
+  ],
+  "comparative_protocol": "Alternar cinco pares del mismo HLS pareado; guardar observaciones y latencias por intento; no hay equivalencia automática."
+}
