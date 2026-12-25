@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 import project_management_quality_cut as quality
+import project_management_autonomy as autonomy
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -35,6 +36,13 @@ class QualityCutTest(unittest.TestCase):
                 changed = subprocess.run([sys.executable, "-B", str(script), "--check",
                                           "--snapshot", str(wrong)], capture_output=True, check=False)
                 self.assertNotEqual(changed.returncode, 0)
+
+    def test_initial_route_does_not_convert_attempt_to_decode(self):
+        proof = autonomy.initial_routing(ROOT)
+        self.assertEqual(proof["fixtures"]["unsupported_no_bridge"], ["HEVC", 1, 0])
+        self.assertEqual(proof["fixtures"]["unsupported_bridge"], ["HEVC", 0, 1])
+        self.assertFalse(proof["native_playback"])
+        self.assertEqual(proof["assertions_pass"], 12)
 
     def test_isolation_receipt_does_not_call_native_or_lift_deployment(self):
         evidence = quality.verify_isolation(ROOT)

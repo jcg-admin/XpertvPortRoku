@@ -1,0 +1,28 @@
+{
+  "source_revision": "2c05ba767553564dec7bbc4e73866e96effb1d43",
+  "scope": "AS-IS initial route selection under local doubles",
+  "task_context": "XPR-TSK-ASIS-C05-01",
+  "source": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+  "routines": ["TryStartVod", "VodVariantScore"],
+  "program_sha256": "a0f731bbfcb5debaf2ae70755617eca9ff31671bad4b38318ee3a33d867f554b",
+  "log_sha256": "730071a6c6f9acf8558af6a19ad6602b46b3bf74d05ed0139227dc069748bef7",
+  "runtime": {
+    "node": "22.16.0",
+    "node_tar_sha256": "fb870226119d47378fa9c92c4535389c72dae14fcc7b47e6fdcc82c43de5a547",
+    "npm": "10.9.2",
+    "brs": "0.45.0",
+    "lock_sha256": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393"
+  },
+  "fixtures": {
+    "mixed": ["AVC", 1, 0],
+    "unsupported_bridge": ["HEVC", 0, 1],
+    "native_hevc": ["HEVC", 1, 0],
+    "unsupported_no_bridge": ["HEVC", 1, 0]
+  },
+  "assertions_pass": 12,
+  "assertions_fail": 0,
+  "independent_replay_byte_equal": true,
+  "additive": false,
+  "native_playback": false,
+  "boundary": "Una variante HEVC no compatible sin host intenta ruta directa; no demuestra decodificación. No modifica TO-BE ni autoriza retirar transcodificación."
+}

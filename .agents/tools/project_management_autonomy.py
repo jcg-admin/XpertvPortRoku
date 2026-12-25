@@ -8,6 +8,29 @@ ROOT = ".agents/workspace/agent-engineering/runs/"
 INTAKE = ROOT + "coord-c04-prerequisites/"
 ROKU = ROOT + "coord-roku-autonomy/"
 PREFIX = "XPR-TSK-ASIS-"
+INITIAL = ".agents/workspace/product-characterization/runs/coord-roku-initial-routing/"
+
+
+def initial_routing(root):
+    """Coteja la selección inicial separada del agotamiento y de los resultados nativos."""
+    run = audit.read(root, INITIAL + "result-scope.json")
+    log = (root / INITIAL / "run.log").read_bytes()
+    audit.git(root, "merge-base", "--is-ancestor", run["source_revision"], "HEAD")
+    if (audit.digest(log) != run["log_sha256"] or run["native_playback"]
+            or run["additive"] or not run["independent_replay_byte_equal"]):
+        raise ValueError("Unverified initial routing provenance")
+    fields = ("selected", "direct", "bridge")
+    expected = {f"{case} {field}": value for case, values in run["fixtures"].items()
+                for field, value in zip(fields, values, strict=True)}
+    observed = [json.loads(line[5:]) for line in log.decode().splitlines() if line.startswith("PASS ")]
+    if (len(run["fixtures"]) != 4 or len(observed) != run["assertions_pass"] or len(expected) != 12
+            or set(expected) != {row["label"] for row in observed}
+            or any(expected[row["label"]] != row["actual"] or row["actual"] != row["expected"]
+                   for row in observed)
+            or run["assertions_fail"] or log.splitlines()[-1] != b"FAILURES= 0"):
+        raise ValueError("Incomplete initial routing oracle")
+    return run
+
 
 
 def apply(root, sheets, summary):
@@ -49,6 +72,21 @@ def apply(root, sheets, summary):
         summary["c06_entry"] = {"mandatory_pending": missing,
                                 "expected_original_entries": c06["expected_original_entries"],
                                 "inventory_located": c06["authoritative_inventory_located"]}
+    if (root / INITIAL / "result-scope.json").is_file():
+        initial = initial_routing(root)
+        path = INITIAL + "run.log"
+        log = (root / path).read_bytes()
+        sheets["Evidence Register"]["rows"].append([
+            initial["task_context"], "Initial Roku route selection", path, audit.digest(log), len(log),
+            "XPR-COORD-01", initial["source_revision"], "available", "indexed_bytes",
+            "separate_isolated_route_selection", INITIAL + "result-scope.json",
+        ])
+        sheets["Traceability Matrix"]["rows"].append([
+            path, "EVIDENCES", initial["task_context"], "separate_isolated_route_selection",
+            INITIAL + "result-scope.json",
+        ])
+        summary["roku_initial_routing"] = {"fixtures": len(initial["fixtures"]), "pass": initial["assertions_pass"],
+                                           "additive": False, "native": False}
     path = ROKU + "run.log"
     raw = (root / path).read_bytes()
     manifest = dict(reversed(line.split("  ", 1)) for line in
