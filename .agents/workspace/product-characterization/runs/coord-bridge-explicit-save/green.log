@@ -1,0 +1,14 @@
+PASS  blank field
+PASS  example only in help
+PASS  untouched save no mutation
+PASS  untouched save no ping
+PASS  untouched save closes dialog
+PASS  white space no mutation
+PASS  white space no ping
+PASS  disable mutates once
+PASS  disable preserves off
+PASS  disable no ping
+PASS  explicit host mutates once
+PASS  explicit host trimmed
+PASS  explicit host pings once
+FAILURES= 0

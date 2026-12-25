@@ -130,7 +130,6 @@ sub OpenBridgeDialog()
     dlg = CreateObject("roSGNode", "StandardKeyboardDialog")
     dlg.title = "Puente PC para HEVC"
     cur = PcBridge_LoadHost()
-    if cur = "" then cur = PcBridge_DefaultHost()
     dlg.message = ["Escribe IP:puerto de tu PC con XuperTV-Puente-PC.exe abierto (ej: " + PcBridge_DefaultHost() + ")."]
     dlg.text = cur
     dlg.buttons = ["Probar y Guardar", "Desactivar", "Cancelar"]
@@ -146,6 +145,7 @@ sub OnBridgeDlgButton(event as Object)
     textVal = SafeStr(dlg.text).Trim()
     CloseBridgeDlg(dlg)
     if idx = 0
+        if textVal = "" then return
         PcBridge_SaveHost(textVal)
         RefreshBridgeLabel()
         TestBridgeConnection()

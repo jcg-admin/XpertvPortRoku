@@ -1,0 +1,14 @@
+FAIL  blank field  expected=   actual= example.invalid:8787
+PASS  example only in help
+FAIL  untouched save no mutation  expected= 0  actual= 1
+FAIL  untouched save no ping  expected= 0  actual= 1
+PASS  untouched save closes dialog
+FAIL  white space no mutation  expected= 0  actual= 1
+FAIL  white space no ping  expected= 0  actual= 1
+PASS  disable mutates once
+PASS  disable preserves off
+PASS  disable no ping
+PASS  explicit host mutates once
+PASS  explicit host trimmed
+PASS  explicit host pings once
+FAILURES= 5
