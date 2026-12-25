@@ -119,3 +119,13 @@ Q03-07 conserva 40 localizadores cotejados, 11 pruebas sintéticas y un
 estado original válido bajo el esquema 0.2.0 con workflow 0.1.0. No se
 sustituye el estado ni se declara completa la revisión de código. El kit
 Windows coincide con las fuentes integradas y sigue NOT_RUN.
+
+Continuación posterior al corte 0007
+------------------------------------
+
+D02-01 y R02-01 se aceptan como expedientes documentales. Se preservan
+originales privados fuera de Git integrado y sólo se registran sus
+identidades. Estas decisiones satisfacen sus dos puertas documentales
+a D02-02 y R02-02; no autorizan ejecución de HTTP, STOP remoto o
+reproducción física. La instantánea 0007 conserva su propio corte y el
+incremento posterior se recupera por separado.
