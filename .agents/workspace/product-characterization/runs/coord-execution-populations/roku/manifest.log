@@ -1,0 +1,22 @@
+Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.
+PASS HLS initial segments
+PASS HLS initial sequence
+PASS HLS local sequence
+PASS HLS replay does not append
+PASS HLS stale header preserved
+PASS HLS stale sequence preserved
+PASS HLS gap appends one segment
+PASS HLS gap marks discontinuity
+PASS HLS discontinuity count
+PASS HLS fallback keeps local sequence
+PASS HLS fallback marks discontinuity
+PASS HLS fallback count
+FAILURES= 0

@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "wire_sha256": {
+    "current": "3158598277d13c9d337cf2940ffe048885c13b3b471df0f50bbd15dc6117e539",
+    "previous": "a63d45e4ba86af3c9e2d5dc1728c99e0609331b38f080c24cc7430b0082810d4",
+    "rejected": "7f574624745b4138b08353cb4e1df3eb73db736cde709654c0837e5296146f9b",
+    "canceled": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "truncated": "257ae70d5cf9134c7b96cae2e9b1ce7fb0df2029ca03a1a08f8151d2c9e18457"
+  },
+  "bridge_transport": 35,
+  "player_assertions": 64,
+  "native_or_socket_end_to_end": false,
+  "canceled": "empty",
+  "truncated": "headers_only_excluded",
+  "results": [
+    {
+      "encoder": "AVC",
+      "generation": 17,
+      "ok": true,
+      "playUrl": "http://service.invalid/current/index.m3u8",
+      "sid": "current"
+    },
+    {
+      "encoder": "AVC",
+      "generation": 17,
+      "ok": true,
+      "playUrl": "http://service.invalid/previous/index.m3u8",
+      "sid": "previous"
+    },
+    {
+      "error": "http_503",
+      "generation": 17,
+      "ok": false
+    }
+  ]
+}
