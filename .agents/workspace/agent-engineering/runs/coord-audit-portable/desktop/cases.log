@@ -1,0 +1,5 @@
+PASS Deadline crosses during header, suppressing JSON body
+PASS Composed response guard suppresses late change 1
+PASS Composed response guard suppresses late change 2
+PASS Composed response guard suppresses late change 3
+PASS Current JSON uses UTF-8 byte count and complete payload

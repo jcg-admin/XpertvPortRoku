@@ -1,0 +1,6 @@
+FAILURES= 0
+bridge_transport 35 PASS, exact frozen lines
+FAILURES= 0
+session_ownership 46 PASS, exact frozen lines
+FAILURES= 0
+session_delivery 64 PASS, exact frozen lines
