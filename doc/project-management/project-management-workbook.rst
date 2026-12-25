@@ -1,0 +1,116 @@
+.. _xpr-project-management-workbook:
+
+Libro de gestión y trazabilidad
+==============================
+
+:Control: XPR-COORD-PROJECT-MANAGEMENT-0001, versión 1.0.0.
+:Assignment: XPR-COORD-A0001.
+:Responsable operativo: XPR-COORD-01.
+:Base de auditoría: XPR-COORD-SNAPSHOT-0001, corte 24 de diciembre de 2026.
+:Disposición: gestión local, sin aceptación de producto ni promoción.
+
+Autoridades y uso
+-----------------
+
+`project-management.xlsx <project-management.xlsx>`_ es una vista de
+trabajo. Git conserva la genealogía; los JSON de
+:doc:`planning/index` conservan la planificación y las fuentes RST
+conservan criterios, decisiones y límites. El libro no admite cambios
+operativos por sí mismo. Para corregir un registro, identificar su ID y
+localizador, proponer el ajuste en el JSON/RST autorizado, verificar
+esquema y diff y regenerar. No editar ni reimportar directamente las
+celdas como un mecanismo de adjudicación.
+
+El recorrido recomendado comienza en Dashboard. Filtrar Task Board por
+estado, PBI o prioridad. Consultar Execution Register por ID para
+distinguir el alcance original, la proyección validada y los pasos
+reportados. Buscar el mismo ID en Evidence Register y Dependencies.
+El control :doc:`planning/coordination-continuity` cambia al responsable
+operativo, no al Assignment ni al Ownership históricos.
+
+La plantilla BABOK se adaptó sin copiar su contenido de ejemplo:
+instrucciones y portada se reflejan en Instructions y Project Information;
+motivadores, requisitos de alto nivel, alcance, reglas, requisitos de
+negocio, funcionales y no funcionales conservan vistas separadas;
+la matriz de requisitos y los reportes de cobertura se separan de
+asignación y resultados de prueba. References contiene el vocabulario
+local. Se usa el patrón de encabezados congelados, catálogos, filtros y
+resúmenes calculados. No se usa una tabla dinámica que requiera actualizar
+una caché externa. El archivo de referencia conserva SHA-256
+``ddb0c54523fe9e471c1bc4994b692e1eb74dce1c3dfa210f9cd250589ee7291f``.
+
+Trazabilidad e interpretación
+-----------------------------
+
+El inventario documental parte de las 235 rutas de la instantánea; su
+comparación con el índice de conocimiento distingue no indexado de
+diferente. No afirma que todas las rutas deban indexarse. Un
+``REALIZES`` marcado como ``planning_link`` representa la relación
+explícita de planificación tarea–PBI, no una implementación demostrada.
+``EVIDENCES`` distingue verificación de bytes de ejecución o validez.
+``VERIFIES`` distingue evidencia histórica simulada de evidencia nativa.
+
+Dos contratos históricos de catálogo (F-01 y F-02) tienen requisito,
+procedimiento y bitácora enlazados. Los otros cuatro requisitos
+funcionales candidatos conservan brecha de enlace a ejecución individual;
+las restricciones observadas no son SLA. No hay catálogo aprobado de
+requisitos de negocio o de alto nivel. Las 32 tareas de refinamiento
+son un subconjunto de las 108 tareas históricas.
+
+Los 21 despachos y 96 registros de estado no se reactivan. La auditoría
+verificó 725 referencias declaradas y distinguió 94 en revisión, nueve en
+refinamiento, tres en curso por ejecución parcial observada y dos
+bloqueadas. Ninguna se acepta a partir de su recepción. La disponibilidad
+y el resultado de bytes no sustituyen Definition of Ready ni Definition
+of Done, que requieren adjudicación independiente.
+
+Los resultados conservados tienen denominadores distintos: Roku local
+352/352; Desktop portable 70 PASS, 1 FAIL y 42 NOT_RUN en 113 casos;
+Windows/net48 113 compilados y 113 NOT_RUN. Las fronteras fuera de la
+corrida Roku se registran aparte. No se vuelven a contar etapas RED/GREEN
+o resultados superpuestos. No se informa porcentaje general de avance.
+
+Regeneración y controles
+------------------------
+
+Desde la raíz, usar Python con ``jsonschema`` y Node con la biblioteca
+``@oai/artifact-tool`` disponible. En el entorno administrado se proveen
+``CODEX_PRIMARY_RUNTIME_NODE`` y
+``CODEX_PRIMARY_RUNTIME_NODE_MODULES``. No se necesitan macros ni
+acceso de red para abrir el Excel::
+
+   build_dir=$(mktemp -d)
+   python3 -B .agents/tools/execution_register.py check
+   python3 -B .agents/tools/planning_control.py check
+   python3 -B .agents/tools/project_management.py "$build_dir/model.json"
+   "${CODEX_PRIMARY_RUNTIME_NODE:-node}" .agents/tools/project_management_workbook.mjs \
+     "$build_dir/model.json" doc/project-management/project-management.xlsx
+   python3 -B -m unittest discover -s .agents/tools/tests -p test_project_management.py
+
+La revisión de salida compara todas las fórmulas del Dashboard contra
+las fuentes, y relee los datos exportados. Se verifica equivalencia
+semántica, no igualdad binaria entre exportaciones XLSX.
+
+Pendientes y portabilidad
+-------------------------
+
+Action Register deriva del registro de obligaciones directas. La
+siguiente ejecución técnica es D05: reproducir el retiro incorrecto ante
+reemplazo de ruta y cualificar el comportamiento sin borrar objetos
+ambiguos. D02/R02, perfiles, cierre documental y pruebas nativas mantienen
+su orden y sus fronteras. No se ejecutan pruebas físicas, OTA ni
+intervención externa en este incremento.
+
+La postimagen esperada de ``doc/architecture/audio.rst`` se encontró
+en ``ce025f53f6772f94cccab42a9fbb40fd594c2dd6``. El último cambio
+registrado en la instantánea es
+``41264ed390e7dc8aa9ebe46b1151f3494c85155d``. La diferencia queda
+explicada como edición posterior; la regla del control histórico aún
+requiere adjudicación y no se cambió.
+
+La base no contiene ``.gitattributes``. La inspección de los 4,637
+archivos de la base detectó 4,377 con LF, 179 sin finales y 81
+clasificados binarios por Git; no se observó CRLF en índice ni árbol.
+Se difiere versionar atributos y se conserva la configuración local
+documentada para Windows. No se renormalizaron rutas ni se modificaron
+binarios, evidencia histórica o archivos sujetos a hashes.

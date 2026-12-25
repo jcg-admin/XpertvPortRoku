@@ -1,0 +1,26 @@
+{
+  "baseline": "6b463a28376e1a1191884c5d3d154463978377f1",
+  "workbook": "doc/project-management/project-management.xlsx",
+  "sha256": "5865a013b6b4439bb7e56129c47c0e848a53bf19dc5c277e78e94990e5c7171d",
+  "sheets": 34,
+  "formula_cells": 35,
+  "model_rows_verified": 4400,
+  "formula_errors": 0,
+  "xml_parts_differing_between_exports": 69,
+  "checks": {
+    "local_schema_and_evidence": "PASS",
+    "repeat_model_generation": "PASS",
+    "repeat_workbook_values_formulas_tables_and_validation": "PASS",
+    "ooxml_readback_and_model_values": "PASS",
+    "libreoffice_open_and_recalculation": "PASS",
+    "microsoft_excel_desktop": "NOT_RUN",
+    "rst_links_toctree_and_pandoc_render": "PASS",
+    "sphinx_build": "NOT_RUN",
+    "physical_or_native_product_execution": "NOT_RUN"
+  },
+  "eol_counts_before_staging": {
+    "i/lf w/lf": 4377,
+    "i/-text w/-text": 81,
+    "i/none w/none": 179
+  }
+}

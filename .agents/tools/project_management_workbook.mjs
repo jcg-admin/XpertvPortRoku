@@ -1,0 +1,178 @@
+/** Construye la vista Excel de XPR desde el modelo auditado. */
+import { createRequire } from "node:module";
+import { mkdtemp, readFile, rename, rm } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const [, , model_path, workbook_path] = process.argv;
+if (!model_path || !workbook_path) {
+  throw new Error("Usage: project_management_workbook.mjs MODEL.json OUTPUT.xlsx");
+}
+const modules = process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES;
+const { Workbook, SpreadsheetFile } = modules
+  ? await import(pathToFileURL(createRequire(join(modules, "_xpr_loader.cjs"))
+    .resolve("@oai/artifact-tool")))
+  : await import("@oai/artifact-tool");
+
+const model = JSON.parse(await readFile(model_path, "utf8"));
+const workbook = Workbook.create({ defaultFont: "Calibri" });
+const first = 6;
+const cover = "#172D49";
+const accent = "#17766F";
+const slate = "#EBF2F8";
+
+const range = (name, col) => {
+  const last = first + Math.max(model.sheets[name].rows.length, 1) - 1;
+  return `'${name}'!$${col}$${first}:$${col}$${last}`;
+};
+const count = (name, col) => `COUNTA(${range(name, col)})`;
+const has = (name, col, value) => `COUNTIF(${range(name, col)},"${value}")`;
+const profile = (name, status) => (
+  `COUNTIFS(${range("Test Cases", "B")},"${name}",${range("Test Cases", "D")},"${status}")`
+);
+const metrics = [
+  ["Tareas operativas", count("Task Board", "A"), "Una fila por ID único"],
+  ["En revisión", has("Task Board", "F", "review"), "No equivale a aceptación"],
+  ["En refinamiento", has("Task Board", "F", "refinement"), "Incluye observaciones sin recepción"],
+  ["En curso", has("Task Board", "F", "in_progress"), "Ejecución parcial histórica"],
+  ["Bloqueadas", has("Task Board", "F", "blocked"), "Bloqueo local"],
+  ["Aceptadas", has("Task Board", "F", "accepted"), "No hay autoaceptación"],
+  ["P0", has("Task Board", "E", "P0"), "Prioridad declarada o del PBI"],
+  ["P1", has("Task Board", "E", "P1"), "Prioridad declarada o del PBI"],
+  ["P2", has("Task Board", "E", "P2"), "Prioridad declarada o del PBI"],
+  ["PBI de producto", has("Product Backlog", "C", "product_pbi"), "Sin épicas, Features ni infraestructura"],
+  ["PBI de coordinación", has("Product Backlog", "C", "coordination_pbi"), "Infraestructura"],
+  ["Funcionales candidatos", count("Functional Requirements", "A"), "No aprobados"],
+  ["No funcionales observados", count("Non Functional Requirements", "A"), "Restricciones, no SLA"],
+  ["De negocio aprobados", count("Business Requirements", "A"), "No consta catálogo aprobado"],
+  ["Con verificación histórica", has("Coverage Report", "E", "historical_simulation"), "Contrato y bitácora; sin físico"],
+  ["Sin verificación individual", count("Coverage Report", "A") + "-" + has("Coverage Report", "E", "historical_simulation"), "Incluye restricciones observadas"],
+  ["DoR sin adjudicar", has("Task Board", "X", "not_adjudicated"), "No implica incumplimiento probado"],
+  ["DoD sin adjudicar", has("Task Board", "Y", "not_adjudicated"), "No implica incumplimiento probado"],
+  ["Evidencias históricas verificadas", has("Evidence Register", "I", "verified_bytes"), "Referencias, no archivos únicos"],
+  ["Hallazgos abiertos", has("Audit Findings", "C", "open"), "No incluye proyecciones históricas registradas"],
+  ["Dependencias obligatorias pendientes", has("Dependencies", "E", "pending_adjudication"), "No incluye evidencia previa"],
+  ["Riesgos registrados", count("Risks", "A"), "No equivale a riesgos activos aprobados"],
+  ["Entregas locales sin aceptación", has("Deliverables", "B", "integrated_local_not_accepted"), "No cuenta promoción"],
+  ["Roku local PASS", profile("Roku local", "PASS"), "Aserciones locales, no Roku OS"],
+  ["Desktop portable PASS", profile("Desktop portable", "PASS"), "Casos .NET 8"],
+  ["Desktop portable FAIL", profile("Desktop portable", "FAIL"), "Casos .NET 8"],
+  ["Desktop portable NOT_RUN", profile("Desktop portable", "NOT_RUN"), "Casos .NET 8"],
+  ["Windows/net48 NOT_RUN", profile("Windows/net48", "NOT_RUN"), "Compilar no acredita ejecución"],
+  ["Windows/net48 compilados", has("Test Cases", "J", "compiled_only"), "No acredita ejecución"],
+  ["Pruebas y fronteras sin vínculo", has("Test Cases", "L", "not_adjudicated"), "Ver requisitos adjudicados y límites"],
+];
+model.sheets.Dashboard.rows = metrics.map(([label, , basis]) => [label, null, basis]);
+
+function populate(sheet, name, spec, ordinal) {
+  const width = spec.headers.length;
+  const size = Math.max(spec.rows.length, 1);
+  const content = sheet.getRangeByIndexes(0, 0, size + first, width);
+  content.format.font.name = "Calibri";
+  content.format.font.size = 11;
+  content.format.verticalAlignment = "center";
+  sheet.showGridLines = false;
+  sheet.tabColor = ["Dashboard", "Task Board", "Audit Findings", "Coverage Report"].includes(name) ? accent : cover;
+  const heading = sheet.getRangeByIndexes(0, 0, 1, width);
+  heading.merge();
+  sheet.getCell(0, 0).values = [[`${String(ordinal).padStart(2, "0")}  /  ${name}`]];
+  heading.format.fill = cover;
+  heading.format.font.color = "#FFFFFF";
+  heading.format.font.bold = true;
+  heading.format.font.size = 19;
+  heading.format.rowHeight = 36;
+  const note = sheet.getRangeByIndexes(1, 0, 1, width);
+  note.merge();
+  sheet.getCell(1, 0).values = [[spec.note || "XpertvPortRoku  |  Vista derivada de las fuentes de Git"]];
+  note.format.fill = slate;
+  note.format.rowHeight = 23;
+  const stamp = sheet.getRangeByIndexes(2, 0, 1, width);
+  stamp.merge();
+  sheet.getCell(2, 0).values = [[`Corte documental: ${model.summary.documentary_cutoff}  |  XPR-COORD-01`]];
+  stamp.format.font.color = "#344F67";
+  stamp.format.rowHeight = 19;
+  const header = sheet.getRangeByIndexes(first - 2, 0, 1, width);
+  header.values = [spec.headers];
+  header.format.fill = accent;
+  header.format.font.color = "#FFFFFF";
+  header.format.font.bold = true;
+  header.format.wrapText = true;
+  header.format.rowHeight = 31;
+  const data = sheet.getRangeByIndexes(first - 1, 0, size, width);
+  data.format.wrapText = true;
+  data.format.rowHeight = 38;
+  if (spec.rows.length) {
+    data.values = spec.rows;
+    if (name !== "Dashboard") {
+      const table = sheet.tables.add(
+        sheet.getRangeByIndexes(first - 2, 0, size + 1, width), true, `XprView${ordinal}`
+      );
+      table.style = "TableStyleMedium2";
+      table.showFilterButton = true;
+    }
+  }
+  spec.headers.forEach((label, col) => {
+    const longest = spec.rows.reduce((n, row) => Math.max(n, String(row[col] ?? "").length), label.length);
+    sheet.getRangeByIndexes(0, col, 1, 1).format.columnWidth = Math.min(57, Math.max(15, longest + 2));
+  });
+  sheet.freezePanes.freezeRows(first - 1);
+}
+
+const tabs = Object.entries(model.sheets);
+tabs.forEach(([name]) => workbook.worksheets.add(name));
+tabs.forEach(([name, spec], index) => populate(workbook.worksheets.getItem(name), name, spec, index + 1));
+
+const dashboard = workbook.worksheets.getItem("Dashboard");
+dashboard.getRangeByIndexes(first - 1, 1, metrics.length, 1).formulas =
+  metrics.map(([, expression]) => [`=${expression}`]);
+dashboard.getRangeByIndexes(first - 1, 1, metrics.length, 1).setNumberFormat("0");
+dashboard.getRange("A5:C33").format.rowHeight = 22;
+dashboard.getRange("E5:F10").values = [
+  ["Flujo conciliado", "Tareas"], ["En revisión", null], ["En refinamiento", null],
+  ["En curso", null], ["Bloqueadas", null], ["Aceptadas", null],
+];
+dashboard.getRange("F6:F10").formulas = [[ "=B7" ], [ "=B8" ], [ "=B9" ], [ "=B10" ], [ "=B11" ]];
+dashboard.getRange("E5:F5").format.font.bold = true;
+dashboard.getRange("E:E").format.columnWidth = 21;
+const chart = dashboard.charts.add("bar", dashboard.getRange("E5:F10"));
+chart.title = "Tareas por flujo conciliado";
+chart.setPosition("E12", "L26");
+
+const test_rows = model.sheets["Test Cases"].rows.length;
+const tests = workbook.worksheets.getItem("Test Cases");
+tests.getRange(`D${first}:D${first + test_rows - 1}`).dataValidation = {
+  rule: { type: "list", values: ["PASS", "FAIL", "NOT_RUN"] },
+};
+for (const [result, color] of [["FAIL", "#FCE2DD"], ["NOT_RUN", "#FFF1C8"]]) {
+  tests.getRange(`D${first}:D${first + test_rows - 1}`).conditionalFormats
+    .addCustom(`=$D${first}="${result}"`, { fill: color });
+}
+const board = workbook.worksheets.getItem("Task Board");
+board.getRange(`E${first}:E${first + model.sheets["Task Board"].rows.length - 1}`).dataValidation = {
+  rule: { type: "list", values: ["P0", "P1", "P2"] },
+};
+workbook.recalculate();
+const computed = dashboard.getRangeByIndexes(first - 1, 1, metrics.length, 1).values.map(([n]) => n);
+const flow = model.summary.reconciled_flow;
+const expected = [
+  model.summary.tasks,
+  ...["review", "refinement", "in_progress", "blocked", "accepted"].map(state => flow[state] ?? 0),
+];
+if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i])) {
+  throw new Error(`Dashboard does not reconcile: ${JSON.stringify(computed)}`);
+}
+
+if (process.env.XPR_MANAGEMENT_PREVIEW) {
+  const preview = await workbook.render({ sheetName: "Dashboard", range: "A1:L27", scale: 1, format: "png" });
+  const { writeFile } = await import("node:fs/promises");
+  await writeFile(process.env.XPR_MANAGEMENT_PREVIEW, new Uint8Array(await preview.arrayBuffer()));
+}
+const output = await SpreadsheetFile.exportXlsx(workbook);
+const build_path = await mkdtemp(join(dirname(workbook_path), ".xpr-workbook-"));
+try {
+  const emitted = join(build_path, "project-management.xlsx");
+  await output.save(emitted);
+  await rename(emitted, workbook_path);
+} finally {
+  await rm(build_path, { recursive: true, force: true });
+}

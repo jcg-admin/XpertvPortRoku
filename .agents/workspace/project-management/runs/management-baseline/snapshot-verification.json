@@ -1,0 +1,20 @@
+{
+  "snapshot": "XPR-COORD-SNAPSHOT-0001",
+  "files_expected": 4824,
+  "files_found": 4824,
+  "files_verified": 4824,
+  "missing": [],
+  "extra": [],
+  "mismatched": [],
+  "git": {
+    "head": true,
+    "tree": true,
+    "ref": true,
+    "commits": true,
+    "tracked_files": true,
+    "refs": true,
+    "clean": true,
+    "no_remote": true,
+    "strict_fsck": true
+  }
+}

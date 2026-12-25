@@ -14,6 +14,7 @@ Dirección, continuidad y registros; autoridades históricas conservadas.
    :maxdepth: 1
 
    planning/index
+   project-management-workbook
    agent-coordination
    compliance-matrix
    continuity-plan

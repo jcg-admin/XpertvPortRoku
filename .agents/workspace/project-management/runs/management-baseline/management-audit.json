@@ -1,0 +1,57 @@
+{
+  "tasks": 108,
+  "dispatches": 21,
+  "status_counts": {
+    "partial_execution": 3,
+    "preparation_only": 1,
+    "blocked_by_dependencies": 2,
+    "awaiting_review": 94,
+    "replanning": 2,
+    "dispatched_not_received": 6
+  },
+  "evidence_references": 725,
+  "authority_verified": false,
+  "acceptance_granted": false,
+  "document_count": 235,
+  "management_document_count": 57,
+  "product_pbi": 19,
+  "coordination_pbi": 13,
+  "refinement_tasks": 32,
+  "refinement_overlap": 32,
+  "execution_states": 96,
+  "test_results": {
+    "Roku local": {
+      "PASS": 352
+    },
+    "Desktop portable": {
+      "NOT_RUN": 42,
+      "PASS": 70,
+      "FAIL": 1
+    },
+    "Windows/net48": {
+      "NOT_RUN": 113
+    }
+  },
+  "relocation": {
+    "id": "DOC-POSTIMAGE",
+    "path": "doc/architecture/audio.rst",
+    "observed_sha256": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a",
+    "last_touch": "41264ed390e7dc8aa9ebe46b1151f3494c85155d",
+    "expected_sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9",
+    "matches_in_history": [
+      {
+        "revision": "ce025f53f6772f94cccab42a9fbb40fd594c2dd6",
+        "path": "doc/architecture/audio.rst"
+      }
+    ],
+    "historical_audit_result": "Error del workspace: postimagen de traslado distinta"
+  },
+  "reconciled_flow": {
+    "in_progress": 3,
+    "refinement": 9,
+    "blocked": 2,
+    "review": 94
+  },
+  "reference_revision": "6b463a28376e1a1191884c5d3d154463978377f1",
+  "documentary_cutoff": "2026-12-24"
+}
