@@ -1,0 +1,51 @@
+{
+  "base": "172e43896b889b5833700216458be55353272f9f",
+  "bld07_touched": false,
+  "changed_paths": [
+    ".agents/tools/languages.py",
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs"
+  ],
+  "desktop": {
+    "focal_green_sha256": "fb6396d86f07feb693b1d294572bfd17622ce7b5c483ff688a15ac719b9fca1f",
+    "focal_red_sha256": "93021d8fbfca0e1a6b57191f636d8691d088cfe7c39d03b6bca6d204730a3e1a",
+    "native_execution": "NOT_RUN",
+    "patch_sha256": "5632f7a678fd77db9ccd965159a28f1dfd6f9a1e3bb33cb3b7e657accea7922f",
+    "portable_sha256": "cc3a9c3176309f9f4eeb6cb668c8e23c5f71a44b5b928b73b56053292d3d4139",
+    "preserved_portable_count": 78
+  },
+  "native_kit_touched_by_these_patches": false,
+  "real_network_used_by_focal_runners": false,
+  "real_ota_performed": false,
+  "roku": {
+    "focal_green": {
+      "failures": [],
+      "pass": 20,
+      "sha256": "fd0b8da6a6b4f485b4c77c0add9b58bf38ce78a9604f2267c7d0f2525c48808d"
+    },
+    "focal_red": {
+      "failures": [
+        "range-contradictory-total",
+        "range-contradictory-total-swapped",
+        "range-valid-then-malformed"
+      ],
+      "pass": 17,
+      "sha256": "13fff53f153d7f33281a6d0769e13c7b038d068f1ad1757d6ac9f9d95302d05f"
+    },
+    "patch_sha256": "6dc9e4df6275afd4dbfe027fd08a9ccc35af997e8953d9dac0c761419e4aa57a",
+    "physical_execution": "NOT_RUN",
+    "preserved_legacy_cases": {
+      "audio.log": 19,
+      "audio_language_priority.log": 10,
+      "audio_ownership.log": 39,
+      "bridge_transport.log": 35,
+      "codec_capabilities.log": 23,
+      "manifest.log": 12,
+      "manifest_window.log": 48,
+      "playback_transitions.log": 31,
+      "session_delivery.log": 64,
+      "session_ownership.log": 46,
+      "track_selection.log": 35
+    }
+  }
+}

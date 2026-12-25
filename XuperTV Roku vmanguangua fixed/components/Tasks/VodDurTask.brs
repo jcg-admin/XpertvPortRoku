@@ -72,20 +72,27 @@ function ReadVodRange(ut as Object, port as Object, outPath as String, lo as Lon
                     etagSeen = true
                 end if
             end for
+            total = 0&
+            info = invalid
             for each hk in hdrs
                 if LCase(hk) = "content-range"
-                    info = CreateObject("roFileSystem").Stat(outPath)
-                    if info = invalid then return invalid
-                    if info.size = invalid or info.size > 131072 then return invalid
-                    total = VodRangeTotal(msg.GetResponseCode(), hdrs[hk], lo, hi, info.size)
-                    if total = 0& then return invalid
-                    data = CreateObject("roByteArray")
-                    if not data.ReadFile(outPath) then return invalid
-                    if data.Count() <> info.size then return invalid
-                    return {total: total, data: data, etag: etag}
+                    if info = invalid
+                        info = CreateObject("roFileSystem").Stat(outPath)
+                        if info = invalid then return invalid
+                        if info.size = invalid or info.size > 131072 then return invalid
+                    end if
+                    rangeTotal = VodRangeTotal(msg.GetResponseCode(), hdrs[hk], lo, hi, info.size)
+                    if rangeTotal = 0& then return invalid
+                    ' Comparar todos los rangos visibles antes de leer el cuerpo.
+                    if total <> 0& and total <> rangeTotal then return invalid
+                    total = rangeTotal
                 end if
             end for
-            return invalid
+            if total = 0& then return invalid
+            data = CreateObject("roByteArray")
+            if not data.ReadFile(outPath) then return invalid
+            if data.Count() <> info.size then return invalid
+            return {total: total, data: data, etag: etag}
         end if
     end for
     ut.AsyncCancel()

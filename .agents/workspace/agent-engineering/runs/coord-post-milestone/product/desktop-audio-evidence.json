@@ -1,0 +1,55 @@
+{
+  "base_revision": "172e43896b889b5833700216458be55353272f9f",
+  "patch_sha256": "5632f7a678fd77db9ccd965159a28f1dfd6f9a1e3bb33cb3b7e657accea7922f",
+  "authority": "doc/requirements/audio-selection.rst: formato ambiguo conserva mapeo opcional",
+  "native": {
+    "status": "NOT_RUN",
+    "previous_archive_kit_revision": "963a2d4707067bc64d28cd315523ddbcfd6fd699",
+    "catalog_size": 120,
+    "validator_outcomes": {
+      "complete": 0,
+      "missing": 3,
+      "duplicate": 3,
+      "foreign": 3,
+      "timeout": 3,
+      "wrong_stream": 3,
+      "failed": 1,
+      "unavailable": 2,
+      "bad_exit": 3,
+      "malformed_failure_marker": 3
+    },
+    "malformed_invocation_controls": 2,
+    "native_cases_executed": 0,
+    "executable_sha256": "f0788f5ffa67aa42ab7021c757af048df2a748fb5a73145ade2ef25c3def892a",
+    "catalog_sha256": "3793030effa95216d9111c93572abe00b17f48cb62f55ced8f99f6d475e56a6e",
+    "deterministic_rebuild": true,
+    "candidate_fixture_count": 35
+  },
+  "portable_cases": {
+    "PASS": 78
+  },
+  "audio": {
+    "red_exit": 1,
+    "green_exit": 0,
+    "passing_map_oracles": 9,
+    "software_media_conditions": [
+      "MPEG-TS eng/spa -> HLS ['spa', 'eng'] [880, 440] Hz",
+      "Índice repetido -> HLS ['eng', 'spa'] [440, 880] Hz"
+    ],
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "evidence_sha256": {
+    "audio-red.log": "1b0efa8d60eb6b52e6489eb6be99c50e4476b2524a894d6d0930fddd49fc57ad",
+    "audio-green.log": "fb6396d86f07feb693b1d294572bfd17622ce7b5c483ff688a15ac719b9fca1f",
+    "portable-final.log": "cc3a9c3176309f9f4eeb6cb668c8e23c5f71a44b5b928b73b56053292d3d4139",
+    "native-catalog-green.json": "c871be9c4243a583ec8c1bccec2364712a774f2b25656c9bc35f21cf83718f2d"
+  },
+  "excluded": [
+    "Windows/net48 execution",
+    "NTFS",
+    "Roku physical",
+    "real OTA",
+    "network transport",
+    "GUI scheduling"
+  ]
+}

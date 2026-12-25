@@ -319,6 +319,7 @@ namespace XuperTvBridge
         {
             // Si una línea de audio es ambigua, conservar todas las pistas en su orden original.
             var tracks = new List<AudioTrack>();
+            var streamIndices = new HashSet<int>();
             AudioTrack current = null;
             foreach (string raw in report.Split('\n'))
             {
@@ -327,9 +328,12 @@ namespace XuperTvBridge
                 {
                     current = null;
                     if (!line.Contains("Audio:")) continue;
-                    Match stream = Regex.Match(line, @"^Stream #0:\d+(?:\[[^\]]+\])?(?:\(([^)]*)\))?:\s*Audio:");
-                    if (!stream.Success || tracks.Count >= 32) return "-map 0:a?";
-                    current = new AudioTrack { Index = tracks.Count, Tag = stream.Groups[1].Value };
+                    Match stream = Regex.Match(line, @"^Stream #0:([0-9]+)(?:\[[^\]]+\])?(?:\(([^)]*)\))?:\s*Audio:");
+                    int streamIndex;
+                    if (!stream.Success || tracks.Count >= 32 ||
+                        !int.TryParse(stream.Groups[1].Value, out streamIndex) || !streamIndices.Add(streamIndex))
+                        return "-map 0:a?";
+                    current = new AudioTrack { Index = tracks.Count, Tag = stream.Groups[2].Value };
                     tracks.Add(current);
                 }
                 else if (current != null)

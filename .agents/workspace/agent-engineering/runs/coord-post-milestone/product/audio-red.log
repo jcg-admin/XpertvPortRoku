@@ -1,0 +1,12 @@
+Mapa alterno OK
+Mapa [(1, 'spa'), (0, 'eng')] OK
+Traceback (most recent call last):
+  File "/workspace/scratch/1bde86cb56c7/xpr-0006-desktop-lab/project/.agents/tools/languages.py", line 131, in <module>
+    main(Path(tmp))
+  File "/workspace/scratch/1bde86cb56c7/xpr-0006-desktop-lab/project/.agents/tools/languages.py", line 79, in main
+    expect("Stream #0:7[0x110](eng): Audio: aac\n"
+  File "/workspace/scratch/1bde86cb56c7/xpr-0006-desktop-lab/project/.agents/tools/languages.py", line 67, in expect
+    check(mapping == "-map 0:a?", mapping)
+  File "/workspace/scratch/1bde86cb56c7/xpr-0006-desktop-lab/project/.agents/tools/audio.py", line 21, in check
+    raise ValueError(detail)
+ValueError: -map 0:a:1? -disposition:a:0 default -metadata:s:a:0 language=spa -map 0:a:0? -disposition:a:1 0 -metadata:s:a:1 language=eng

@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from audio import APP, arguments, check, run, tone, tracks
+from audio import APP, check, run, tone, tracks
 
 HARNESS = r"""
 using System;
@@ -14,16 +14,21 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Diagnostics;
+using System.IO;
 using System.Threading;
 class Contract {
     string ffmpegPath;
     bool CanStart(long owner, Stopwatch clock) { return owner == 1 && clock.ElapsedMilliseconds < 15500; }
     // TRACKS
+    // TRANSCODE
     public static void Main(string[] args) {
         var bridge = new Contract { ffmpegPath = args[0] };
         if (args[1] == "probe") {
             Console.WriteLine(bridge.ProbeAudioTracks(args[2], new Dictionary<string,string>(), "",
                               long.Parse(args[3]), Stopwatch.StartNew()));
+        } else if (args[1] == "transcode") {
+            Console.WriteLine(BuildTranscodeArguments(".", "input.ts",
+                new Dictionary<string, string>(), "libx264", 0, args[2]));
         } else {
             Console.WriteLine(AudioMap(Console.In.ReadToEnd(), args[2]));
         }
@@ -35,7 +40,10 @@ class Contract {
 def compile_test(tmp, sdk):
     source = (APP / "installer/XuperTvBridge.cs").read_text()
     subset = source[source.index("private sealed class AudioTrack"):source.index("private void HandleClient(")]
-    (tmp / "Contract.cs").write_text(HARNESS.replace("// TRACKS", subset))
+    transcode = source[source.index("private static string BuildVideoEncoderArguments("):
+                       source.index("private bool LaunchTranscode(")]
+    (tmp / "Contract.cs").write_text(
+        HARNESS.replace("// TRACKS", subset).replace("// TRANSCODE", transcode))
     (tmp / "Contract.runtimeconfig.json").write_text(
         '{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"8.0.0"}}}')
     compiler = sdk.parent / "sdk/8.0.428/Roslyn/bincore/csc.dll"
@@ -65,6 +73,11 @@ def main(tmp):
         print("Mapa", expected if expected is not None else "alterno", "OK")
 
     expect("", "", None)
+    expect("Stream #0:7[0x110](eng): Audio: aac\n"
+           "Stream #0:42[0x111](es-MX): Audio: aac", "",
+           [(1, "spa"), (0, "eng")])
+    expect("Stream #0:7[0x110](eng): Audio: aac\n"
+           "Stream #0:7[0x110](es-MX): Audio: aac", "", None)
     expect("Stream #0:0: Video: h264\nStream #0:1(foo) extra: Audio: aac", "", None)
     expect("Stream #0:1[0x110](und): Audio: aac\nStream #0:2: Audio: aac", "en,es",
            [(1, "spa"), (0, "eng")])
@@ -86,16 +99,31 @@ def main(tmp):
     check(execute("probe", "input.ts", "0") == "-map 0:a?", "Cancelación")
     check(execute("probe", "missing.ts", "1") == "-map 0:a?", "Archivo ausente")
     mapping = execute("probe", "input.ts", "1")
-    flags = arguments(False)
-    position = flags.index("0:a?")
-    flags[position-1:position+1] = shlex.split(mapping)
-    run(tmp, "ffmpeg", "-v", "error", "-i", "input.ts", *flags)
+    def transcode(audio_map):
+        flags = shlex.split(execute("transcode", audio_map))
+        position = flags.index("-i")
+        check(flags[position + 1] == "input.ts", flags)
+        # Usa los argumentos productivos de salida; no activa reconexión HTTP.
+        run(tmp, "ffmpeg", "-v", "error", "-y", "-i", "input.ts",
+            *flags[position + 2:])
+
+    transcode(mapping)
     languages = [s["tags"]["language"] for s in tracks(tmp, "index.m3u8")]
     frequencies = [tone(tmp, "index.m3u8", i) for i in range(2)]
     check(languages == ["spa", "eng"], languages)
     check(abs(frequencies[0] - 880) < 4 and abs(frequencies[1] - 440) < 4, frequencies)
     print("Cancelación previa y archivo ausente OK")
     print("MPEG-TS eng/spa -> HLS", languages, frequencies, "Hz")
+
+    duplicate_report = ("Stream #0:7[0x110](eng): Audio: aac\n"
+                        "Stream #0:7[0x110](es-MX): Audio: aac")
+    fallback = execute("parse", "", lines=duplicate_report)
+    transcode(fallback)
+    languages = [s["tags"]["language"] for s in tracks(tmp, "index.m3u8")]
+    frequencies = [tone(tmp, "index.m3u8", i) for i in range(2)]
+    check(languages == ["eng", "spa"], languages)
+    check(abs(frequencies[0] - 440) < 4 and abs(frequencies[1] - 880) < 4, frequencies)
+    print("Índice repetido -> HLS", languages, frequencies, "Hz")
 
 
 if __name__ == "__main__":
