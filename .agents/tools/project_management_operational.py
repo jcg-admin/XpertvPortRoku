@@ -194,6 +194,7 @@ def apply(root, sheets, summary, registry):
     links = roles(sheets)
     links["bounded_characterizations"] = characterizations.apply(root, sheets)
     links["producer_overlap_review"] = nonadditive.apply(sheets)
+    links["bridge_overlap_review"] = nonadditive.bridge_replays(root, sheets)
     test_rows = sheets["Test Cases"]["rows"]
     links["undisposed_after"] = dict(Counter(r[13] for r in test_rows if r[11] == "not_adjudicated"))
     links["without_individual_requirement"] = sum(not r[10] for r in test_rows)

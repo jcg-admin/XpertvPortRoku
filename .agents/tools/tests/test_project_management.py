@@ -128,7 +128,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(len(self.rows("State Transitions")), 27)
         self.assertEqual(len([r for r in tasks if r[5] == "review"]), 94)
         pending = sum(r[11] == "not_adjudicated" for r in self.rows("Test Cases"))
-        self.assertEqual(pending, 747)
+        self.assertEqual(pending, 653)
         finding = next(r for r in self.rows("Audit Findings") if r[0] == "TEST-LINKAGE")
         self.assertTrue(finding[3].startswith(f"{pending} sin disposición"))
         self.assertEqual(op["links"]["current_role_counts"]["individual_requirement_verification"], 5)
@@ -136,6 +136,9 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(op["dependencies"]["mandatory_edges"], 31)
         self.assertEqual(op["dependencies"]["dependent_tasks_affected"], 16)
         self.assertEqual(op["links"]["bounded_characterizations"], 17)
+        self.assertEqual(op["links"]["bridge_overlap_review"],
+                         {"matched": 94, "existing_responsibility_preserved": 5,
+                          "additional_current_executions": 0})
         negative = next(r for r in self.rows("Test Cases") if r[0] == "F04")
         self.assertEqual((negative[3], negative[11]), ("FAIL", "characterization_only"))
         self.assertIsNone(negative[10])
@@ -279,7 +282,7 @@ class ProjectManagementTest(unittest.TestCase):
         })
         self.assertEqual([metrics[key] for key in ("Tareas en revisión vigente",
             "Transiciones vigentes", "Pruebas sin disposición de trazabilidad", "Casos vigentes sin disposición")],
-            [77, 27, 747, 0])
+            [77, 27, 653, 0])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()

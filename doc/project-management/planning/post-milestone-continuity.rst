@@ -29,7 +29,10 @@ Adjudicación
   conservan criterios residuales.
 * De 830 registros pendientes se conciliaron 78 coincidencias
   no aditivas, una emisión de fixtures y cuatro caracterizaciones
-  históricas AS01--AS04. Quedan 747. F-01 aporta cuatro casos históricos
+  históricas AS01--AS04. Se conciliaron además 94 casos Bridge wire por
+  igualdad de oráculo, observación y suite, sin transferir conformidad
+  ni alterar las cinco responsabilidades técnicas previas. Quedan 653.
+  F-01 aporta cuatro casos históricos
   y F-02 cinco de la misma bitácora, sin sumar agregados ni asignar a
   «Actual» una revisión de ejecución que no consta.
 * Se adjudicaron 15 tramos semánticos con preimagen comprobada; quedan
