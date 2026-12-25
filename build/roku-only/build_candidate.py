@@ -16,6 +16,7 @@ CHANNEL = "XuperTV Roku vmanguangua fixed"
 REFERENCE = "XuperTV-vManguangua-fixed.zip"
 PATCH = "build/roku-only/channel-profile.patch"
 SECOND_PROFILE = "build/roku-only/channel-profile-0002.patch"
+HLS_PROFILE = "build/roku-only/channel-profile-0003.patch"
 OMIT = {
     "components/03fa1.brs", "components/DebugScreen.xml", "rsc/intro.mp3",
     "components/Tasks/BridgeTask.brs", "components/Tasks/BridgeTask.xml",
@@ -82,9 +83,9 @@ def validate(stage, inventory):
                 raise ValueError(f"Missing packaged resource in {path}: {ref!r}")
     manifest = (stage / "manifest").read_text(encoding="utf-8")
     version_lines = {line for line in manifest.splitlines() if line.startswith("build_version=")}
-    if version_lines not in ({"build_version=50"}, {"build_version=51"}):
+    if version_lines not in ({"build_version=50"}, {"build_version=51"}, {"build_version=52"}):
         raise ValueError("Unknown candidate profile version")
-    if version_lines == {"build_version=51"}:
+    if version_lines != {"build_version=50"}:
         for name in inventory:
             if name.endswith((".brs", ".xml")) and re.search(
                     r"puente[ -]pc|puente-pc\.exe", (stage / name).read_text(encoding="utf-8"), re.I):
@@ -110,7 +111,7 @@ def build(revision, output, bsc, profile="0001"):
                   exported.decode().split("\0") if path and admitted(path.removeprefix(CHANNEL + "/"))}
     if candidates != expected or OMIT - expected:
         raise ValueError(f"Unexpected runtime inventory: {sorted(candidates ^ expected)}")
-    patch = blob(revision, PATCH if profile == "0001" else SECOND_PROFILE)
+    patch = blob(revision, {"0001": PATCH, "0002": SECOND_PROFILE, "0003": HLS_PROFILE}[profile])
     with tempfile.TemporaryDirectory(prefix="xpr-roku-only-") as tmp:
         stage = Path(tmp)
         for name in sorted(inventory):
@@ -125,7 +126,7 @@ def build(revision, output, bsc, profile="0001"):
                 raise ValueError(f"Candidate preimage changed: {changed.decode()}")
         subprocess.run(["git", "apply", "--unidiff-zero", "--whitespace=error", "-"], cwd=stage, input=patch, check=True)
         validate(stage, inventory)
-        wanted_build = "50" if profile == "0001" else "51"
+        wanted_build = {"0001": "50", "0002": "51", "0003": "52"}[profile]
         if f"build_version={wanted_build}" not in (stage / "manifest").read_text().splitlines():
             raise ValueError("Package version does not match the selected profile")
         version = subprocess.check_output([str(bsc), "--version"], text=True).strip()
@@ -160,7 +161,7 @@ def build(revision, output, bsc, profile="0001"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True)
-    parser.add_argument("--profile", choices=("0001", "0002"), default="0001")
+    parser.add_argument("--profile", choices=("0001", "0002", "0003"), default="0001")
     parser.add_argument("--bsc", required=True, type=Path)
     parser.add_argument("--proof", required=True, type=Path)
     parser.add_argument("output", type=Path)
