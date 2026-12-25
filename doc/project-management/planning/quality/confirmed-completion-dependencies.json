@@ -156,30 +156,6 @@
       "prerequisite": "XPR-TSK-ASIS-C03-01",
       "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
       "criterion": "Predecesor documental verificado; no equivale a aceptación integral."
-    },
-    {
-      "task": "XPR-TSK-ASIS-C04-01",
-      "prerequisite": "XPR-TSK-ASIS-C02-01",
-      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
-      "criterion": "Predecesor documental verificado; no equivale a aceptación integral."
-    },
-    {
-      "task": "XPR-TSK-ASIS-C04-01",
-      "prerequisite": "XPR-TSK-ASIS-C03-01",
-      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
-      "criterion": "Predecesor documental verificado; no equivale a aceptación integral."
-    },
-    {
-      "task": "XPR-TSK-ASIS-C04-01",
-      "prerequisite": "XPR-TSK-ASIS-C02-01",
-      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
-      "criterion": "Predecesor documental verificado; no equivale a aceptación integral."
-    },
-    {
-      "task": "XPR-TSK-ASIS-C04-01",
-      "prerequisite": "XPR-TSK-ASIS-C03-01",
-      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
-      "criterion": "Predecesor documental verificado; no equivale a aceptación integral."
     }
   ]
 }
