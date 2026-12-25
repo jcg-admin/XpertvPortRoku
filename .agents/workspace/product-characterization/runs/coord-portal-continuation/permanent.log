@@ -1,0 +1,33 @@
+SUITE catalog-page-retry
+PASS {"actual":"1223 [1,2,3]","expected":"1223 [1,2,3]","label":"network"}
+PASS {"actual":"1223 [1,2,3]","expected":"1223 [1,2,3]","label":"malformed"}
+PASS {"actual":"1223 [1,2,3]","expected":"1223 [1,2,3]","label":"missing"}
+PASS {"actual":"[1]","expected":"[1]","label":"stale"}
+FAILURES= 0
+SUITE poster-provenance
+PASS {"actual":"https://working.invalid/public/synthetic.png https://retired.invalid/public/synthetic.png","expected":"https://working.invalid/public/synthetic.png https://retired.invalid/public/synthetic.png","label":"E36 public poster origin ordering"}
+PASS {"actual":"https://retired.invalid/private/synthetic.png","expected":"https://retired.invalid/private/synthetic.png","label":"E37 other poster paths do not change origin"}
+PASS {"actual":"http://working.invalid/public/synthetic.png http://retired.invalid/public/synthetic.png","expected":"http://working.invalid/public/synthetic.png http://retired.invalid/public/synthetic.png","label":"E38 poster scheme preserved and URLs deduplicated"}
+FAILURES= 0
+SUITE session-renewal
+PASS {"actual":"1 renewed false true","expected":"1 renewed false true","label":"renewed callback consumes signal and replaces task"}
+PASS {"actual":"ready 0","expected":"ready 0","label":"retired task error preserves catalogue"}
+PASS {"actual":"ready 0","expected":"ready 0","label":"off-section error preserves catalogue"}
+PASS {"actual":"error 1","expected":"error 1","label":"active task error renders once"}
+FAILURES= 0
+SUITE startup-provider
+PASS {"actual":0,"expected":0,"label":"foreign provider with same category"}
+PASS {"actual":1,"expected":1,"label":"current provider recovery"}
+PASS {"actual":1,"expected":1,"label":"legacy record without provider marker"}
+PASS {"actual":0,"expected":0,"label":"locked recovered channel"}
+FAILURES= 0
+SUITE vod-cta
+PASS  CTA offers variant search
+PASS  catalog metadata not guaranteed
+PASS  warning does not start by itself
+PASS  confirm starts unchanged normal pipeline
+PASS  same content remains selected
+PASS  cancel does not start
+PASS  unknown capability does not suppress negotiation
+PASS  explicit bridge keeps normal pipeline
+FAILURES= 0

@@ -1,0 +1,92 @@
+{
+  "source_revision": "b199fb753f021d95b0ee24946a6e82eb382fc2c7",
+  "runtime": {
+    "node": "22.16.0",
+    "npm": "10.9.2",
+    "brs": "0.45.0",
+    "bsc": "0.73.9"
+  },
+  "pass_log": {
+    "path": ".agents/workspace/product-characterization/runs/coord-portal-continuation/permanent.log",
+    "bytes": 2170,
+    "sha256": "8bbdac2b1c4fc483b094d0b385ecba328178b36e7a28e593585b379b3a4bd686"
+  },
+  "fixtures": {
+    "catalog-page-retry": {
+      "path": "tests/roku/fixtures/product-probes/catalog-page-retry.brs",
+      "bytes": 2465,
+      "sha256": "4e76fe62f369707e35e3296655e2394aa839e2e633d8e4b8fab23260da624795"
+    },
+    "poster-provenance": {
+      "path": "tests/roku/fixtures/product-probes/poster-provenance.brs",
+      "bytes": 997,
+      "sha256": "9f942f374e3faa25afc8f4ef5e6cefb3e32b96bfcb690b1606ce031336b3a869"
+    },
+    "session-renewal": {
+      "path": "tests/roku/fixtures/product-probes/session-renewal.brs",
+      "bytes": 1745,
+      "sha256": "e62783bb9d79817923d4cd8177c47f9f8fb80256d213b4ce2168fd4c8216cbe2"
+    }
+  },
+  "runner": {
+    "path": "tests/roku/run_product_probes.py",
+    "bytes": 5949,
+    "sha256": "ff9d39d97e465df442252ef867e5671413d4f14ee82edf0f93712b48d524c59e"
+  },
+  "historical_red": {
+    "path": ".agents/workspace/product-characterization/runs/coord-portal-continuation/catalog-historical-red.log",
+    "bytes": 322,
+    "sha256": "0a81ce5a5c0026035e7447a93f9f7b549165f9ae44968f001f68d5761da19e42"
+  },
+  "historic_portal": [
+    {
+      "path": ".agents/workspace/portal-api/runs/coord-portal-evolution/results.json",
+      "bytes": 17186,
+      "sha256": "154c42271141ac48e5faf163d7a449d6589ea48298e825ea4ccf2534cc209bbd"
+    },
+    {
+      "path": ".agents/workspace/portal-api/runs/coord-portal-evolution/dynamic/results.json",
+      "bytes": 3405,
+      "sha256": "08d9fd36ffa2f075795fd185403efb7f898113b0fffa930702e956c0df632b57"
+    }
+  ],
+  "equivalent_prior": [
+    "E05"
+  ],
+  "replayed_migrations": [
+    "E36",
+    "E37",
+    "E38"
+  ],
+  "repeated_integrations": [
+    {
+      "path": ".agents/workspace/product-characterization/runs/coord-portal-continuation/hls-replay.json",
+      "bytes": 1165,
+      "sha256": "564904f2b2a2cfa1f56d2c90033b299b7f4fd6fb7bf46a077daa373de89db805"
+    },
+    {
+      "path": ".agents/workspace/product-characterization/runs/coord-portal-continuation/portal-replay.json",
+      "bytes": 2174,
+      "sha256": "a0a4f82e8e622424e7bc21ab7d6c887846a4eeb082479129f785913a7efb73a9"
+    }
+  ],
+  "native_executed": false,
+  "new_campaign_rows": 0,
+  "component_kit": {
+    "name": "xpr-roku-product-tasks-lan-kit.zip",
+    "library_file_id": "libfile_f0b72584d5908191a65e29c57d3fb523",
+    "bytes": 1734789,
+    "sha256": "647de586a7e039d67f8f21afa4365a9b4f372f3b5bb6fa5e29877661656c8841",
+    "cases": [
+      "XPR-LAB-TASK-VOD",
+      "XPR-LAB-TASK-SRT"
+    ],
+    "execution": "NOT_RUN",
+    "delivery": "delivered_readback_verified",
+    "local": {
+      "path": "tests/roku/product_tasks_lan/local-verification.json",
+      "bytes": 349,
+      "sha256": "9cdc4b76df241cb639ca440f183b92f33422b0ae22ce5a9cf9469a52be3280c7"
+    }
+  }
+}

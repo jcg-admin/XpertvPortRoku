@@ -118,6 +118,7 @@ const metrics = [
   ["Windows/net48 0007 PASS", `COUNTIFS(${range("Native Kit Catalog", "A")},"kit_0006_candidate",${range("Native Kit Catalog", "F")},"PASS")`, "Una sola campaña; NTFS, sin duplicar históricos ni portables"],
   ["Windows/net48 0007 FAIL", `COUNTIFS(${range("Native Kit Catalog", "A")},"kit_0006_candidate",${range("Native Kit Catalog", "F")},"FAIL")`, "Códigos de ejecución y validación reconciliados"],
 
+  ["Controles Portal permanentes, no aditivos", has("Directed Results", "E", "portal_permanent_control"), "Renovación, paginación y procedencia; no acredita sesión real"],
   ["Integraciones HTTP locales verificadas", has("Directed Results", "E", "http_loopback_integration"), "No acredita red nativa ni prueba física"],
   ["Kits nativos preparados, no ejecutados", has("Evidence Register", "J", "prepared_native_not_run"), "Custodia verificada; ejecución reservada a Dirección"],
   ["Dependencias históricas fuera de ruta", has("Dependencies", "E", "required_excluded_by_direction"), "Pendientes archivadas; no cuentan como resueltas"],
@@ -265,6 +266,7 @@ const expected_populations = {
   "Windows/net48 0007 PASS": model.summary.native_0007.pass,
   "Windows/net48 0007 FAIL": model.summary.native_0007.fail,
   "Casos del kit sin ejecución nativa": model.summary.audit_populations.kit_cases - model.summary.audit_populations.kit_executed,
+  "Controles Portal permanentes, no aditivos": model.summary.portal_continuation.permanent_pass,
   "Integraciones HTTP locales verificadas": model.summary.hybrid_readiness.local_http_integrations,
   "Kits nativos preparados, no ejecutados": Object.keys(model.summary.hybrid_readiness.kits).length,
   "Dependencias históricas fuera de ruta": op.dependencies.mandatory_historical_excluded,

@@ -277,16 +277,28 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(latest["windows_native"], "NOT_RUN")
         self.assertEqual(self.model["summary"]["coordination_activity_selection"]["activities"], 13)
 
+    def test_portal_continuation_keeps_campaign_and_native_separate(self):
+        import project_management_portal as portal
+        scope = self.model["summary"]["portal_continuation"]
+        self.assertEqual(scope, {"permanent_pass": 11, "historic": 38, "migrated": 3,
+                                 "equivalent_prior": 1, "additional_campaign_cases": 0,
+                                 "native": "NOT_RUN"})
+        rows = [r for r in self.rows("Directed Results") if r[4] == portal.LOCAL]
+        self.assertEqual(len(rows), 11)
+        self.assertTrue(all(r[-2:] == ["NOT_RUN", "excluded"] for r in rows))
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            portal.current_cases(b"SUITE session-renewal\nFAILURES= 0\n")
+
     def test_hybrid_separates_loopback_and_native_preparation(self):
         readiness = self.model["summary"]["hybrid_readiness"]
-        self.assertEqual(readiness["local_http_integrations"], 2)
+        self.assertEqual(readiness["local_http_integrations"], 3)
         self.assertEqual(readiness["permanent_pass"], 12)
         self.assertEqual({name: (kit["prepared"], kit["executed"])
                           for name, kit in readiness["kits"].items()},
-                         {"windows_d05": (2, 0), "roku_lan": (4, 0)})
+                         {"windows_d05": (2, 0), "roku_lan": (4, 0), "roku_component_lan": (2, 0)})
         directed = self.rows("Directed Results")
         local_http = [row for row in directed if row[4] == "http_loopback_integration"]
-        self.assertEqual(len(local_http), 2)
+        self.assertEqual(len(local_http), 3)
         self.assertTrue(all(row[-2:] == ["NOT_RUN", "excluded"] for row in local_http))
 
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):

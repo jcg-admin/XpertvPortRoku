@@ -1,0 +1,6 @@
+SUITE catalog-page-retry
+FAIL {"actual":"1234 [1,2,3]","expected":"1223 [1,2,3]","label":"network"}
+FAIL {"actual":"1234 [1,2,3]","expected":"1223 [1,2,3]","label":"malformed"}
+FAIL {"actual":"1234 [1,2,3]","expected":"1223 [1,2,3]","label":"missing"}
+FAIL {"actual":"[99,1]","expected":"[1]","label":"stale"}
+FAILURES= 4
