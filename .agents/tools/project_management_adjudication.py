@@ -25,12 +25,45 @@ def measured_value(payload, expression):
     return payload
 
 
+def verify_scoped_receipt(root, key, task, spec, documented):
+    """Verifica comprobantes independientes sin transferir alcance al producto."""
+    source = spec["review_receipt"]
+    path = source["path"]
+    if audit.digest((root / path).read_bytes()) != source["sha256"]:
+        raise ValueError(f"Scoped evidence digest differs: {key}")
+    receipt = audit.read(root, path)
+    item = receipt["tasks"][key]
+    for gate in spec["gates"].values():
+        if gate["locator"] != f"{path}#/tasks/{key}":
+            raise ValueError(f"Unexpected scoped gate authority: {key}")
+    if spec["disposition"] == "acceptance_granted":
+        if (spec["scope"] != "documentary_deliverable" or key not in documented
+                or documented[key]["path"] != spec["proof"]["path"]
+                or item["original_criteria"] != task["acceptance"]
+                or item["verdict"] != "eligible_for_bounded_documentary_acceptance"
+                or item["native_execution"] or item["promotion"]
+                or item["historical_status"] != "awaiting_review"
+                or spec["acceptance_authority"]["locator"] != f"{lifecycle.FOLLOWUP}#/reviews/{key}"):
+            raise ValueError(f"No independently verified documentary completion: {key}")
+        for evidence, digest in item["required_evidence_sha256"].items():
+            if audit.digest(audit.git(root, "show", f"{receipt['source_commit']}:{evidence}")) != digest:
+                raise ValueError(f"Documentary acceptance input differs: {key}")
+    elif (spec["scope"] != "isolated_lab" or not item["exact_case_rows_match"]
+          or item["scope"] != "MODEL_ORACLE_ONLY"
+          or item["counts"] != {"PASS_MODEL": 5, "NEGATIVE_REJECTED": 2}
+          or any(r["observed"] == r["expected"] or r["corrected_projection"] != r["expected"]
+                 for r in item["negative_controls"].values())):
+        raise ValueError(f"Isolated model receipts do not support qualification: {key}")
+    return path
+
+
 def apply(root, sheets, summary, original):
     """Exige autoridad, bytes de evidencia y criterio antes de cambiar una vista."""
     control = audit.read(root, CONTROL)
     tasks = audit.index_unique(original["tasks"])
-    scoped = audit.read(root, lifecycle.CONTROL)
-    reviews = audit.index_unique([*control["reviews"], *scoped["reviews"]], "task")
+    scoped = lifecycle.active_reviews(root, audit)
+    reviews = audit.index_unique(control["reviews"], "task")
+    reviews.update(scoped)
     reproduced = documentary.generate(root)
     board = {row[0]: row for row in sheets["Task Board"]["rows"]}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -71,23 +104,54 @@ def apply(root, sheets, summary, original):
             implemented = [entry["criterion"] for entry in spec.get("criteria", [])]
             if implemented != task["acceptance"]:
                 raise ValueError(f"Incomplete task criteria: {key}")
-            if reproduced[key]["path"] != proof["path"]:
-                raise ValueError(f"Lifecycle adjudication does not reference replay: {key}")
-            for gate in spec["gates"].values():
-                path, _, reference = gate["locator"].partition("#")
-                if reference != key or audit.read(root, path)[key] != reproduced[key]:
-                    raise ValueError(f"Unreproduced lifecycle control: {key}")
-            r[23] = "entry_verified_for_documentary_review"
-            r[24] = "criterion_met_for_documentary_scope"
+            if spec.get("review_receipt"):
+                verify_scoped_receipt(root, key, task, spec, reproduced)
+            else:
+                if reproduced[key]["path"] != proof["path"]:
+                    raise ValueError(f"Lifecycle adjudication does not reference replay: {key}")
+                for gate in spec["gates"].values():
+                    path, _, reference = gate["locator"].partition("#")
+                    if reference != key or audit.read(root, path)[key] != reproduced[key]:
+                        raise ValueError(f"Unreproduced lifecycle control: {key}")
+            r[23] = "entry_verified_for_scoped_review"
+            r[24] = ("accepted_documentary_scope" if spec["disposition"] == "acceptance_granted"
+                     else "criterion_met_for_scoped_qualification")
             r[15] = " | ".join(
                 f"{entry['criterion']} → {entry['observation']}" for entry in spec["criteria"]
             )
+        if spec.get("review_receipt"):
+            authority = spec["review_receipt"]["path"]
+            payload = (root / authority).read_bytes()
+            sheets["Evidence Register"]["rows"].append([
+                key, "Independent scoped adjudication", authority, audit.digest(payload),
+                len(payload), "XPR-COORD-01", None, "available", "verified_scoped_receipt",
+                spec["scope"], lifecycle.FOLLOWUP,
+            ])
+            sheets["Traceability Matrix"]["rows"].append([
+                authority, "EVIDENCES", key, spec["scope"], lifecycle.FOLLOWUP,
+            ])
         execution[key][13] = spec["finding"]
         sheets["Audit Findings"]["rows"].append([
             key, "Independent historical review", spec["disposition"], spec["finding"],
             proof["path"], spec["next_action"],
         ])
         counts[spec["disposition"]] += 1
+    pending = "XPR-TSK-ASIS-D01-03"
+    if any(spec.get("review_receipt") for spec in scoped.values()):
+        source = (".agents/workspace/agent-engineering/runs/coord-post-milestone/"
+                  "documentary-acceptance-qa.json")
+        item = audit.read(root, source)["tasks"][pending]
+        if item["verdict"] != "qualification_open" or not item["unresolved_exact_bytes"]:
+            raise ValueError("D01 qualification residual not adjudicated")
+        observation = ("Faltan el arnés exacto de Bridge 0600000b y la preimagen de Installer; "
+                       "la búsqueda Git no encontró sus SHA. No ejecutar ni sustituir por una variante.")
+        board[pending][19] = observation
+        board[pending][24] = "documentary_provenance_pending"
+        execution[pending][13] += " " + observation
+        sheets["Audit Findings"]["rows"].append([
+            pending, "Documentary provenance gap", "open", observation,
+            source, "Verificar el material de custodia con acceso específico; no es un bloqueo Windows.",
+        ])
     for spec in control["directed"]:
         key = spec["task"]
         r = board[key]
@@ -125,4 +189,5 @@ def apply(root, sheets, summary, original):
         "original_review_queue": sum(t["observed_status"] == "awaiting_review" for t in tasks.values()),
         "directed_tasks": len(observed), "rtm_documentary_links": len(control["rtm_context"]),
         "product_acceptances": 0,
+        "documentary_acceptances": counts["acceptance_granted"],
     }

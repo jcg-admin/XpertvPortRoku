@@ -38,18 +38,18 @@
       ],
       "title": "Cualificar perfiles contractuales y herramientas Desktop",
       "acceptance": "Verificar originales, límites y ejecución de Node 22.16.0/npm 10.9.2, BrighterScript, brs, .NET SDK, Roslyn, referencias net48 e ILSpy.",
-      "next_action": "Perfiles Linux reproducidos; completar cualificación de consumidores y distribuciones pendientes de X02 por separado. No modificar BLD07."
+      "next_action": "Cinco distribuciones y dos binarios Roslyn cotejados, 22 contratos sintéticos; completar consumidores y X02 por separado. No acredita Windows, Roku físico, ni activación de consumidores."
     },
     {
       "id": "XPR-COORD-OBL-DOC",
       "order": 4,
-      "state": "qualification",
+      "state": "accepted",
       "pbi_ids": [
         "XPR-PBI-ASIS-C03"
       ],
       "title": "Conciliar el traslado documental de audio",
       "acceptance": "Identificar la preimagen, la postimagen del traslado y los cambios posteriores por SHA y revisión; no sobrescribir el historial.",
-      "next_action": "Conciliación Git de audio comprobada: revisar el uso del control acotado. No se relajó ni se cambió la política BLD07."
+      "next_action": "Cierre documental: verificar la genealogía sólo si cambia la ruta, la preimagen o una revisión de audio. No concede aceptación funcional."
     },
     {
       "id": "XPR-COORD-OBL-NATIVE",

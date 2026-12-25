@@ -1,0 +1,63 @@
+======================================
+Continuidad ejecutada posterior a 0005
+======================================
+
+Base aceptada: 172e43896b889b5833700216458be55353272f9f.
+Se preserva la población histórica y no se sustituye el libro operativo.
+No se realizó push remoto, ejecución OTA ni cambio de BLD07.
+
+Adjudicación
+============
+
+* D02-03 y D03-03: aceptadas por Coordinación como entregables
+  documentales después de una verificación independiente de contratos,
+  preimágenes y criterios. El estado histórico awaiting_review no se
+  cambia. No se cierran sockets/STOP nativos ni el Spike de encoders.
+* D01-03: conserva la cualificación documental parcial. Las 164
+  identidades y 27 prioridades se verificaron, pero faltan el arnés
+  exacto de Bridge 0600000b y la preimagen de Installer. Las dos
+  custodias se localizaron por metadatos, pero no hubo acceso a los
+  bytes en esta actividad. No se usó una copia de reemplazo.
+* R01-04 y R03-04: cualificación del modelo exclusivamente. Por cada
+  tarea, cinco PASS de modelo y dos controles negativos rechazados por
+  valor, no por forma. R01 coteja seis pares históricos y otras 240
+  comprobaciones sintéticas; R03 distingue entrega de aceptación y
+  cierre confirmado de solicitud STOP, sin sockets.
+* Se acepta la obligación de traslado documental de audio tras comprobar
+  preimagen, traslado, postimagen y tres revisiones posteriores.
+  No se otorga aceptación funcional. Las otras cuatro obligaciones
+  conservan criterios residuales.
+* De 830 registros pendientes se conciliaron 78 coincidencias
+  no aditivas, una emisión de fixtures y cuatro caracterizaciones
+  históricas AS01--AS04. Quedan 747. F-01 aporta cuatro casos históricos
+  y F-02 cinco de la misma bitácora, sin sumar agregados ni asignar a
+  «Actual» una revisión de ejecución que no consta.
+* Se adjudicaron 15 tramos semánticos con preimagen comprobada; quedan
+  233. Las 13 PBI de coordinación tienen una actividad concreta, con
+  prerrequisitos y fronteras preservadas. El selector rechaza ahora
+  dependencias duplicadas. Las comprobaciones parciales no conceden
+  admisión o cierre automático.
+
+Resultados de ingeniería
+========================
+
+* R04: ReadVodRange valida todos los valores Content-Range visibles
+  antes de leer el cuerpo. Tres controles fallaban en la base; los
+  20 pasan en el candidato. Se admiten duplicados equivalentes; un
+  mapa que ya colapsó cabeceras no permite detectar la contradicción.
+  Se repitieron 362 aserciones, once suites y BSC, sin Roku físico.
+* D03: AudioMap conserva el orden de entrada ante índices de stream
+  ambiguos mediante mapeo opcional. El RED se reprodujo antes del
+  parche; nueve oráculos y tonos locales confirman la salida. Los 78
+  resultados Desktop portables se conservan.
+* El arnés offline audio.py usa el constructor productivo y no copia
+  flags de red a la muestra local; conserva el uso desde groups.py.
+* El kit candidato net48 recompilado conserva 120 casos y 35 fixtures.
+  Compilar y enumerar el catálogo no acredita Windows, NTFS ni STA:
+  el estado de ejecución es NOT_RUN. No se sustituye el kit 0005.
+
+La vista candidata separa observaciones originales y nuevas repeticiones
+por revisión y localizador. La trazabilidad se audita por cambios, no
+por calendario. Se selecciona el siguiente trabajo según evidencia y
+dependencias; un perfil nativo pendiente no congela la caracterización
+local o el cierre documental independiente.

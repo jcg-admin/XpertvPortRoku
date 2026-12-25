@@ -234,6 +234,50 @@
       "decision_source": "doc/project-management/planning/quality/coordination-lifecycle-adjudication.json",
       "decision_revision": "47601f7a3fb857e8f70aff46c5b25a3a0b923fef",
       "decision_sha256": "d768b115ab70eae08823929239873c509a75f6dd6ffc82fc0ad9e3a9a656b7ad"
+    },
+    {
+      "sequence": 24,
+      "increment": "post_milestone_scoped_adjudication",
+      "task": "XPR-TSK-ASIS-D02-03",
+      "from": "qualification",
+      "to": "accepted",
+      "decision": "acceptance_granted",
+      "decision_source": "doc/project-management/planning/quality/post-milestone-adjudication.json",
+      "decision_revision": "d658895d925e865d95decea79d8c7e10b52b6b00",
+      "decision_sha256": "cc6b4f55b81c1058b6d6ce79e5a9047184a6a5c9769d1766e625c7ee67536ab6"
+    },
+    {
+      "sequence": 25,
+      "increment": "post_milestone_scoped_adjudication",
+      "task": "XPR-TSK-ASIS-D03-03",
+      "from": "qualification",
+      "to": "accepted",
+      "decision": "acceptance_granted",
+      "decision_source": "doc/project-management/planning/quality/post-milestone-adjudication.json",
+      "decision_revision": "d658895d925e865d95decea79d8c7e10b52b6b00",
+      "decision_sha256": "cc6b4f55b81c1058b6d6ce79e5a9047184a6a5c9769d1766e625c7ee67536ab6"
+    },
+    {
+      "sequence": 26,
+      "increment": "post_milestone_scoped_adjudication",
+      "task": "XPR-TSK-ASIS-R01-04",
+      "from": "review",
+      "to": "qualification",
+      "decision": "qualification_verified",
+      "decision_source": "doc/project-management/planning/quality/post-milestone-adjudication.json",
+      "decision_revision": "d658895d925e865d95decea79d8c7e10b52b6b00",
+      "decision_sha256": "cc6b4f55b81c1058b6d6ce79e5a9047184a6a5c9769d1766e625c7ee67536ab6"
+    },
+    {
+      "sequence": 27,
+      "increment": "post_milestone_scoped_adjudication",
+      "task": "XPR-TSK-ASIS-R03-04",
+      "from": "review",
+      "to": "qualification",
+      "decision": "qualification_verified",
+      "decision_source": "doc/project-management/planning/quality/post-milestone-adjudication.json",
+      "decision_revision": "d658895d925e865d95decea79d8c7e10b52b6b00",
+      "decision_sha256": "cc6b4f55b81c1058b6d6ce79e5a9047184a6a5c9769d1766e625c7ee67536ab6"
     }
   ],
   "baseline_model_sha256": "b8243e0806bffc230119916d29f80e97f0c8c20215ac5cb19df7d9a3de6b7e93",

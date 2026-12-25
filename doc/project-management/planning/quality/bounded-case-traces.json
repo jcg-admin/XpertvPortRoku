@@ -51,6 +51,19 @@
       "fixture": ".agents/workspace/portal-api/runs/coord-portal-evolution/fixture.brs.txt",
       "evidence": ".agents/workspace/portal-api/runs/coord-portal-evolution/results.json",
       "bound": "Discriminantes sintéticos de versión y persistencia; no equivalen a política aprobada."
+    },
+    {
+      "requirement": "REC-03",
+      "cases": [
+        "AS01",
+        "AS02",
+        "AS03",
+        "AS04"
+      ],
+      "authority": "doc/requirements/traceability.rst:29",
+      "anchor": "AS01–AS04 caracterizaciones",
+      "results_path": ".agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0016/qualification-results.json",
+      "bound": "Ordinal, inventario, productor y confirmación históricos. Conserva la disposición por caso; no acredita selección audible ni conformidad nativa."
     }
   ]
 }

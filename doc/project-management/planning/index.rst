@@ -36,3 +36,4 @@ y referencian identificadores de planificación, sin redefinirlos.
    coordination-portfolio
    directed-coordination-adjudication
    operational-milestone
+   post-milestone-continuity

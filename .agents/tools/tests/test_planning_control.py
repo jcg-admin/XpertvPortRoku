@@ -42,6 +42,12 @@ class PlanningTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             control.validate(self.backlog)
 
+    def test_duplicate_dependency(self):
+        task = self.backlog['items'][2]
+        task['dependencies'].append(task['dependencies'][0])
+        with self.assertRaisesRegex(ValueError, 'Dependencia duplicada'):
+            control.validate(self.backlog)
+
     def test_cycle(self):
         self.backlog['items'][0]['dependencies'] = [self.backlog['items'][2]['id']]
         with self.assertRaises(ValueError):

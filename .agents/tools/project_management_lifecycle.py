@@ -1,6 +1,19 @@
 """Valida decisiones de ciclo de vida acotadas a un entregable verificable."""
 
 CONTROL = "doc/project-management/planning/quality/coordination-lifecycle-adjudication.json"
+FOLLOWUP = "doc/project-management/planning/quality/post-milestone-adjudication.json"
+LEDGER = "doc/project-management/planning/quality/operational-transition-ledger.json"
+SCOPED_SOURCES = (CONTROL, FOLLOWUP)
+
+
+def active_reviews(root, audit):
+    """Sólo proyecta decisiones activadas por una transición versionada."""
+    sources = {event.get("decision_source") for event in audit.read(root, LEDGER)["events"]}
+    reviews = {}
+    for source in SCOPED_SOURCES:
+        if source in sources:
+            reviews.update(audit.index_unique(audit.read(root, source)["reviews"], "task"))
+    return reviews
 
 STAGES = {
     "ready_verified": (

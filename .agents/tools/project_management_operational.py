@@ -6,6 +6,7 @@ import json
 import project_management_reconciliation as audit
 import project_management_characterizations as characterizations
 import project_management_lifecycle as lifecycle
+import project_management_nonadditive as nonadditive
 
 LEDGER = "doc/project-management/planning/quality/operational-transition-ledger.json"
 DECISIONS = "doc/project-management/planning/quality/coordination-adjudication.json"
@@ -157,9 +158,9 @@ def apply(root, sheets, summary, registry):
     baseline = {r[0]: r[5] for r in board}
     if set(baseline) != {t["id"] for t in registry["tasks"]} or len(board) != len(baseline):
         raise ValueError("Operational baseline does not cover all tasks")
-    staged = audit.read(root, lifecycle.CONTROL)
+    staged = lifecycle.active_reviews(root, audit)
     decisions = {r["task"]: r["disposition"] for r in
-                 [*adjudication["reviews"], *adjudication["directed"], *staged["reviews"]]}
+                 [*adjudication["reviews"], *adjudication["directed"], *staged.values()]}
     authorized = {}
     pinned = {}
     last_events = {}
@@ -167,7 +168,7 @@ def apply(root, sheets, summary, registry):
         revision = event["decision_revision"]
         digest = event["decision_sha256"]
         source = event.get("decision_source", DECISIONS)
-        if source not in {DECISIONS, lifecycle.CONTROL}:
+        if source not in {DECISIONS, *lifecycle.SCOPED_SOURCES}:
             raise ValueError(f"Unknown decision source: {source}")
         cache_key = revision, digest, source
         if cache_key not in pinned:
@@ -192,6 +193,7 @@ def apply(root, sheets, summary, registry):
         "note": "Lectura secuencial desde el registro histórico congelado; no sustituye Execution State."}
     links = roles(sheets)
     links["bounded_characterizations"] = characterizations.apply(root, sheets)
+    links["producer_overlap_review"] = nonadditive.apply(sheets)
     test_rows = sheets["Test Cases"]["rows"]
     links["undisposed_after"] = dict(Counter(r[13] for r in test_rows if r[11] == "not_adjudicated"))
     links["without_individual_requirement"] = sum(not r[10] for r in test_rows)

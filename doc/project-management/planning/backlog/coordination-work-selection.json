@@ -1,0 +1,190 @@
+{
+  "owner": "XPR-COORD-01",
+  "items": [
+    {
+      "pbi": "XPR-PLN-PBI-0001",
+      "dependencies": [],
+      "activity": "Auditar población preliminar y cotejar las 19 PBI recuperadas.",
+      "boundary": "Inventario de 91 no acreditado; no cerrar por conteo de rangos.",
+      "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+      "mode": "independent_evidence_only",
+      "disposition": "defined_not_closed",
+      "procedure": null,
+      "evidence": null
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0002",
+      "dependencies": [],
+      "activity": "Contrastar Assignment, Ownership y rutas efectivas con el registro histórico.",
+      "boundary": "Preservar diferencias; cambios de autoridad requieren adjudicación.",
+      "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+      "mode": "independent_evidence_only",
+      "disposition": "defined_not_closed",
+      "procedure": null,
+      "evidence": null
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0003",
+      "dependencies": [
+        "XPR-PLN-PBI-0001",
+        "XPR-PLN-PBI-0002"
+      ],
+      "activity": "Validar esquema del backlog y estados; rechazar dependencia duplicada.",
+      "boundary": "Un control local no autentica permisos.",
+      "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+      "mode": "independent_evidence_only",
+      "disposition": "partial_evidence_verified",
+      "procedure": "python -B -m unittest discover -s .agents/tools/tests -p test_planning_control.py",
+      "evidence": ".agents/workspace/agent-engineering/runs/coord-post-milestone/planning-control-green.log"
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0004",
+      "dependencies": [
+        "XPR-PLN-PBI-0003"
+      ],
+      "activity": "Comprobar grafo y selector con dependencias ausentes, cíclicas y duplicadas.",
+      "boundary": "El selector sólo lee declaraciones; no habilita ejecución de PBI.",
+      "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+      "mode": "independent_evidence_only",
+      "disposition": "partial_evidence_verified",
+      "procedure": "python -B -m unittest discover -s .agents/tools/tests -p test_planning_control.py",
+      "evidence": ".agents/workspace/agent-engineering/runs/coord-post-milestone/planning-control-green.log"
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0005",
+      "dependencies": [
+        "XPR-PLN-PBI-0002",
+        "XPR-PLN-PBI-0003"
+      ],
+      "activity": "Resolver por hash el contexto de entrada y probar denegación fuera de alcance.",
+      "boundary": "No operar servicios ni conceder autoridad por un contexto reconstruido.",
+      "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+      "mode": "independent_evidence_only",
+      "disposition": "defined_not_closed",
+      "procedure": null,
+      "evidence": null
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0006",
+      "dependencies": [
+        "XPR-PLN-PBI-0003",
+        "XPR-PLN-PBI-0004",
+        "XPR-PLN-PBI-0005"
+      ],
+      "activity": "Reproducir las transiciones anteriores; rechazar saltos y aceptación tácita.",
+      "boundary": "No reabrir aceptados ni promover producto.",
+      "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+      "mode": "independent_evidence_only",
+      "disposition": "partial_evidence_verified",
+      "procedure": "python -B -m unittest discover -s .agents/tools/tests -p test_project_management_lifecycle.py",
+      "evidence": ".agents/workspace/agent-engineering/runs/coord-post-milestone/lifecycle-control.log"
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0007",
+      "dependencies": [
+        "XPR-PLN-PBI-0003",
+        "XPR-PLN-PBI-0005",
+        "XPR-PLN-PBI-0006"
+      ],
+      "activity": "Comparar oráculo, resultado y residual de un expediente contra cada criterio.",
+      "boundary": "No adjudicar por presencia de un archivo ni duplicar el residual.",
+      "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+      "mode": "independent_evidence_only",
+      "disposition": "defined_not_closed",
+      "procedure": null,
+      "evidence": null
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0008",
+      "dependencies": [
+        "XPR-PLN-PBI-0002",
+        "XPR-PLN-PBI-0003",
+        "XPR-PLN-PBI-0006"
+      ],
+      "activity": "Recuperar el último bundle desde Library sobre el padre y cotejar HEAD, árbol y fsck.",
+      "boundary": "Sólo publicar evidencia verificada; no ejercer push.",
+      "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+      "mode": "independent_evidence_only",
+      "disposition": "defined_not_closed",
+      "procedure": null,
+      "evidence": null
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0009",
+      "dependencies": [
+        "XPR-PLN-PBI-0004",
+        "XPR-PLN-PBI-0006",
+        "XPR-PLN-PBI-0007",
+        "XPR-PLN-PBI-0008"
+      ],
+      "activity": "Regenerar candidato y verificar visibilidad histórica, vigente y comparativa.",
+      "boundary": "No sustituir el operativo ni crear Assignments.",
+      "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+      "mode": "independent_evidence_only",
+      "disposition": "defined_not_closed",
+      "procedure": null,
+      "evidence": null
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0010",
+      "dependencies": [
+        "XPR-PLN-PBI-0006",
+        "XPR-PLN-PBI-0007"
+      ],
+      "activity": "Auditar diferencial RTM, denominador y autoridad de aristas nuevas.",
+      "boundary": "Caracterización no es conformidad; no rellenar por tema.",
+      "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+      "mode": "independent_evidence_only",
+      "disposition": "defined_not_closed",
+      "procedure": null,
+      "evidence": null
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0011",
+      "dependencies": [
+        "XPR-PLN-PBI-0005",
+        "XPR-PLN-PBI-0007",
+        "XPR-PLN-PBI-0008"
+      ],
+      "activity": "Tomar la siguiente unidad de la cohorte y cotejar revisión, huella y decisión.",
+      "boundary": "No derivar nuevos requisitos sin autoridad documental.",
+      "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+      "mode": "independent_evidence_only",
+      "disposition": "defined_not_closed",
+      "procedure": null,
+      "evidence": null
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0012",
+      "dependencies": [
+        "XPR-PLN-PBI-0006",
+        "XPR-PLN-PBI-0007",
+        "XPR-PLN-PBI-0008",
+        "XPR-PLN-PBI-0009",
+        "XPR-PLN-PBI-0010",
+        "XPR-PLN-PBI-0011"
+      ],
+      "activity": "Comprobar distribuciones, versiones efectivas y límites por plataforma.",
+      "boundary": "Perfiles sintéticos y custodia no acreditan X02 ni ejecución nativa.",
+      "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+      "mode": "independent_evidence_only",
+      "disposition": "partial_evidence_verified",
+      "procedure": null,
+      "evidence": ".agents/workspace/agent-engineering/runs/coord-post-milestone/qualification-evidence.json"
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0013",
+      "dependencies": [
+        "XPR-PLN-PBI-0011",
+        "XPR-PLN-PBI-0012"
+      ],
+      "activity": "Preparar prueba de una hipótesis discriminante con presupuesto e insumos fijados.",
+      "boundary": "No ejecutar el Spike ni habilitar accesos sin autorización.",
+      "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+      "mode": "independent_evidence_only",
+      "disposition": "defined_not_closed",
+      "procedure": null,
+      "evidence": null
+    }
+  ]
+}

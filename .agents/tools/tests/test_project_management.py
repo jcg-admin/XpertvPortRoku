@@ -47,7 +47,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(sum(row[14] == "dependency_pending" for row in tasks), 1)
         self.assertNotIn("accepted", {row[14] for row in tasks})
         self.assertTrue(all(row[24] == "residuals_pending" for row in tasks
-                            if row[14] not in {"pending_review", "qualification_verified"}))
+                            if row[14] not in {"pending_review", "qualification_verified", "acceptance_granted"}))
         self.assertEqual({row[12] for row in self.rows("Execution Register")}, {False})
 
     def test_result_profiles_do_not_sum_overlapping_runs(self):
@@ -123,19 +123,19 @@ class ProjectManagementTest(unittest.TestCase):
     def test_operational_adjudication_keeps_history_and_shares_linkage_denominator(self):
         op = self.model["summary"]["operational"]
         tasks = self.rows("Task Board")
-        self.assertEqual((op["historical"]["review"], op["states"]["review"]), (94, 79))
+        self.assertEqual((op["historical"]["review"], op["states"]["review"]), (94, 77))
         self.assertEqual(sum(op["states"].values()), 108)
-        self.assertEqual(len(self.rows("State Transitions")), 23)
+        self.assertEqual(len(self.rows("State Transitions")), 27)
         self.assertEqual(len([r for r in tasks if r[5] == "review"]), 94)
         pending = sum(r[11] == "not_adjudicated" for r in self.rows("Test Cases"))
-        self.assertEqual(pending, 830)
+        self.assertEqual(pending, 747)
         finding = next(r for r in self.rows("Audit Findings") if r[0] == "TEST-LINKAGE")
         self.assertTrue(finding[3].startswith(f"{pending} sin disposición"))
         self.assertEqual(op["links"]["current_role_counts"]["individual_requirement_verification"], 5)
         self.assertEqual(op["links"]["current_without_individual_requirement"], 435)
         self.assertEqual(op["dependencies"]["mandatory_edges"], 31)
         self.assertEqual(op["dependencies"]["dependent_tasks_affected"], 16)
-        self.assertEqual(op["links"]["bounded_characterizations"], 13)
+        self.assertEqual(op["links"]["bounded_characterizations"], 17)
         negative = next(r for r in self.rows("Test Cases") if r[0] == "F04")
         self.assertEqual((negative[3], negative[11]), ("FAIL", "characterization_only"))
         self.assertIsNone(negative[10])
@@ -156,7 +156,41 @@ class ProjectManagementTest(unittest.TestCase):
                     self.assertIn(task[0], rtm[req][6].split(" | "))
                     self.assertIn(task[2], rtm[req][5].split(" | "))
         self.assertEqual(self.model["summary"]["requirements_audit"]["original_review_cohort_remaining"],
-                         248)
+                         233)
+
+    def test_post_milestone_documentary_and_model_are_separate(self):
+        tasks = {r[0]: r for r in self.rows("Task Board")}
+        expected = {"D01-03": "qualification", "D02-03": "accepted",
+                    "D03-03": "accepted", "R01-04": "qualification",
+                    "R03-04": "qualification"}
+        for key, state in expected.items():
+            row = tasks[f"XPR-TSK-ASIS-{key}"]
+            self.assertEqual((row[5], row[25]), ("review", state))
+        accept = self.model["summary"]["coordination_adjudication"]
+        self.assertEqual((accept["documentary_acceptances"], accept["product_acceptances"]), (2, 0))
+        self.assertEqual({r[0]: r[3] for r in self.rows("Action Register")}["XPR-COORD-OBL-DOC"],
+                         "accepted")
+
+    def test_distinct_catalog_cases_are_not_counted_with_aggregates(self):
+        cases = [r for r in self.rows("Test Cases") if r[1] == "Roku historical simulation"]
+        self.assertEqual(len(cases), 9)
+        self.assertTrue(all(":" in r[0] and r[7] is None for r in cases))
+        self.assertEqual(Counter(r[10] for r in cases), {"REC-01": 4, "REC-02": 5})
+        links = {r[0]: r for r in self.rows("Operational RTM")}
+        for row in cases:
+            self.assertIn(row[0], links[row[10]][8].split(" | "))
+        self.assertEqual(len({r[6] for r in cases}), 9)
+
+    def test_replay_validates_latest_sources_without_adding_results(self):
+        current = [r for r in self.rows("Test Cases") if r[13] == "current"]
+        latest = self.model["summary"]["latest_product_replay"]
+        self.assertEqual(len(current), len({r[-1] for r in current}))
+        self.assertEqual({r[-2] for r in current}, {latest["revision"]})
+        self.assertEqual(latest["case_counts"],
+                         {"Desktop portable vigente": 78, "Roku local vigente": 362})
+        self.assertEqual(latest["additional_cases_counted"], 0)
+        self.assertEqual(latest["windows_native"], "NOT_RUN")
+        self.assertEqual(self.model["summary"]["coordination_activity_selection"]["activities"], 13)
 
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):
         cases = {r[0]: r for r in self.rows("Test Cases")
@@ -245,7 +279,7 @@ class ProjectManagementTest(unittest.TestCase):
         })
         self.assertEqual([metrics[key] for key in ("Tareas en revisión vigente",
             "Transiciones vigentes", "Pruebas sin disposición de trazabilidad", "Casos vigentes sin disposición")],
-            [79, 23, 830, 0])
+            [77, 27, 747, 0])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()

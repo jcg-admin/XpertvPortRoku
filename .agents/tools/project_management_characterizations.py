@@ -45,6 +45,14 @@ def apply(root, sheets):
             if "fixture" in group and (f'Report("{label}",' not in (root / group["fixture"]).read_text(encoding="utf-8")
                                        or group["evidence"] not in case[6]):
                 raise ValueError(f"Cannot locate exact oracle or evidence: {label}")
+            if "results_path" in group:
+                evidence = group["results_path"]
+                result = audit.read(root, evidence)["cases"][label]
+                if (case[6] != f"{evidence}#/cases/{label}"
+                        or result["execution"] != "complete"
+                        or case[3] != result["disposition"]
+                        or not result["oracle"] or not result["records"] or not result["limit"]):
+                    raise ValueError(f"Historical observation not supported: {label}")
             case[11] = "characterization_only"
             case[17:19] = ["individual_characterization", authority]
             sheets["Traceability Matrix"]["rows"].append([

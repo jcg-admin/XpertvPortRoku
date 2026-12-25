@@ -143,4 +143,4 @@ def apply(root, sheets, summary):
     for row in rows("Audit Findings"):
         if row[0] == "TEST-LINKAGE":
             row[3] += f" {len(observed) + contextual}/412 contextos vigentes revisados por caso."
-            row[5] = "Adjudicar los 830 registros históricos y superpuestos sin inferir cobertura."
+            row[5] = "Adjudicar el saldo histórico y superpuesto sin inferir cobertura."

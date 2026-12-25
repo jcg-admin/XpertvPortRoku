@@ -1395,6 +1395,111 @@
       "indexed_sha256": "1a16e9b675bd1b049a1a5b85d20a66a53afec59ae02c276bfc15d5d1b618537e",
       "disposition": "retained_historical",
       "basis": "57 net48 NOT_RUN y 9 Linux PASS; D02, D04, D05 no confieren ejecución del Spike D03."
+    },
+    {
+      "unit": "XPR-KU-00260",
+      "path": "doc/project-management/dashboard-detail.rst",
+      "indexed_sha256": "d03983b4c091ffeed111e6e958b19f5bc24cc0b9d71c42b47942cb5eea2e852d",
+      "disposition": "retained_historical",
+      "basis": "R05 inc-0012 conserva tres PMT y separa ordinal, PID, ID de pista, nodo y generación; 15 casos preparados no ejecutados."
+    },
+    {
+      "unit": "XPR-KU-00261",
+      "path": "doc/project-management/dashboard-detail.rst",
+      "indexed_sha256": "d424b3a0cde32ee6018746ebf328f4ffd540b0e9197fb9a60fc01a7532584819",
+      "disposition": "retained_historical",
+      "basis": "Recepción material de inc-0012; los 12+10 controles Python no son ejecución BRS/C# ni calificación nativa."
+    },
+    {
+      "unit": "XPR-KU-00262",
+      "path": "doc/project-management/dashboard-detail.rst",
+      "indexed_sha256": "13b9c4a387f96400c76d4b786b14bde1dc5384d4ba7e946219fd0b051002e7f6",
+      "disposition": "retained_historical",
+      "basis": "Custodia de 34 tarballs y brecha histórica de 214; no acredita aprovisionamiento ni activación AP."
+    },
+    {
+      "unit": "XPR-KU-00263",
+      "path": "doc/project-management/dashboard-detail.rst",
+      "indexed_sha256": "fae33ea06c952858bf18cdbf25b16d70b211ac9b696ade90bc137a74acec9a41",
+      "disposition": "retained_historical",
+      "basis": "Custodia 248/248, instalación offline y bsc separados; límites de FormatJson no son fallas funcionales."
+    },
+    {
+      "unit": "XPR-KU-00264",
+      "path": "doc/project-management/dashboard-detail.rst",
+      "indexed_sha256": "2c576947d2e243f37683fc4609fdbac03ba1854678096adcddc764e65141d285",
+      "disposition": "retained_historical",
+      "basis": "Concilia 55 contratos W03 y fachadas no compiladas; W01 conserva A09 como observación separada de PTS/HTTP."
+    },
+    {
+      "unit": "XPR-KU-00265",
+      "path": "doc/project-management/dashboard-detail.rst",
+      "indexed_sha256": "b1a36ba008facb8f3ffd0864e85c8d4e42823e3af98ab6d9e2690a7ed57445b2",
+      "disposition": "retained_historical",
+      "basis": "71 contratos originales y 73 tras aislamiento Node; integración AP sin activar y cuatro PE no acreditados."
+    },
+    {
+      "unit": "XPR-KU-00266",
+      "path": "doc/project-management/dashboard-detail.rst",
+      "indexed_sha256": "11cd66215eab7177fa10ed7ad514c3ee52a4fe57e973c7336a1e2cc07df50f0a",
+      "disposition": "retained_historical",
+      "basis": "Roslyn reproducido más ocho controles PE32; Restore falló. No acredita ejecución Windows del Installer."
+    },
+    {
+      "unit": "XPR-KU-00267",
+      "path": "doc/project-management/dashboard-detail.rst",
+      "indexed_sha256": "28fdda1f0c8192d08e9363f2f845d0a5ad3320aeb8c8f67ab2e186aff72e6fa2",
+      "disposition": "known_test_boundary",
+      "basis": "Inventario PMT/cursor inc-0014 pasa de RED 3/14 a GREEN/REFACTOR 14/14 con dobles; cabeceras/startSec no califican HTTP/SceneGraph."
+    },
+    {
+      "unit": "XPR-KU-00268",
+      "path": "doc/project-management/dashboard-detail.rst",
+      "indexed_sha256": "050dbd05bb697bb0793866da67e478482187837bce8093b2660fc6784c0c75bc",
+      "disposition": "retained_historical",
+      "basis": "T06 no publicó el primer inventario unitario en aquel corte. H04 no demuestra H11. Dobles no sustituyen Windows/Roku."
+    },
+    {
+      "unit": "XPR-KU-00269",
+      "path": "doc/project-management/dashboard-detail.rst",
+      "indexed_sha256": "8ac03d6782872e402b50e699edcce0034f98e6d6447f6fbe9b42e8283a5c9a19",
+      "disposition": "retained_historical",
+      "basis": "Ocho PE y 682 registros CIL conciliados; distinto binario completo por compilador. D04 es TDD acotado, no OTA."
+    },
+    {
+      "unit": "XPR-KU-00188",
+      "path": "doc/engineering/semantic-baseline.rst",
+      "indexed_sha256": "866737fcbdaf461c99331ad4b80a91c855bf085bbda7a8dcb5c9242ef873f7c1",
+      "disposition": "method_boundary",
+      "basis": "Inventario por familia con catálogo como análisis. Requiere distinguir oráculos históricos de aprobación o exhaustividad."
+    },
+    {
+      "unit": "XPR-KU-00189",
+      "path": "doc/engineering/semantic-baseline.rst",
+      "indexed_sha256": "1a8fa0dd3c380ab52647bae6cd4351742ffba8e08d3a59d09ac2c42224ddcd3e",
+      "disposition": "retained_historical",
+      "basis": "PMT/seek con dobles; Bridge legacy reportado y OTA no acreditada. Identidad de rutas y hash no acredita avance general."
+    },
+    {
+      "unit": "XPR-KU-00337",
+      "path": "doc/architecture/as-is-views.rst",
+      "indexed_sha256": "b98070b795840b6e0c18c502a45b7fe97195a2118532edac6ced8a5a335ec45e",
+      "disposition": "model_boundary",
+      "basis": "HomeScreen administra navegación y catálogo; LoadCategoriesForSection localiza código sin probar orden temporal o XML."
+    },
+    {
+      "unit": "XPR-KU-00338",
+      "path": "doc/architecture/as-is-views.rst",
+      "indexed_sha256": "ef52cf45a697fe6f8a9f512e4c74c6d20fe54eec3ab3edade81dae207032d7d3",
+      "disposition": "model_boundary",
+      "basis": "Imports pkg y Api_OpTask describen frontera, no llamadas dinámicas ni flujo ejecutado."
+    },
+    {
+      "unit": "XPR-KU-00345",
+      "path": "doc/architecture/as-is-views.rst",
+      "indexed_sha256": "7b5fa4c3f6125c7829f3b5823be5363287563c51d8ee2bd3abcedb3886fb4c58",
+      "disposition": "method_boundary",
+      "basis": "Ruta, símbolo, línea, SHA y revisión delimitan trazabilidad; contratos R/D/Q retenidos no son nuevas asignaciones."
     }
   ],
   "bounded_replay": {

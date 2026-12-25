@@ -26,6 +26,8 @@ def validate(backlog):
     require(len(sources) == len(set(sources)) and set(sources) == EXPECTED,
             'Cobertura de fuentes inválida')
     for item in items:
+        require(len(item['dependencies']) == len(set(item['dependencies'])),
+                'Dependencia duplicada')
         require(set(item['dependencies']) <= indexed.keys(),
                 'Dependencia no identificada')
         if item['state'] in TERMINAL:

@@ -17,6 +17,9 @@ import project_management_reproduced
 import project_management_populations
 import project_management_audio
 import project_management_adjudication
+import project_management_catalog as catalog_history
+import project_management_coordination as coordination
+import project_management_product_replay as current_replay
 import project_management_scope
 import project_management_operational
 
@@ -424,13 +427,9 @@ def build(root):
         "observed_constraint", "NFR-SOURCE",
     )
     coverage = []
-    catalog_log = "research/runs/catalog.log"
-    catalog_document = "doc/analysis/catalog.rst"
-    catalog_lines = (root / catalog_log).read_text(encoding="utf-8").splitlines()
-    historical_checks = {
-        "REC-01": ("F-01", ["network 1223 [1,2,3]", "malformed 1223 [1,2,3]", "missing 1223 [1,2,3]", "stale [1]"]),
-        "REC-02": ("F-02", ["renew 2", "leave 1", "ordinary 1", "debug 1", "repeat 2"]),
-    }
+    catalog_cases = catalog_history.load(root)
+    catalog_log = catalog_history.LOG
+    catalog_document = catalog_history.CONTRACT
     for number, columns in rst_rows(root, TRACE):
         req = columns[0]
         if not re.fullmatch(r"REC-\d+", req):
@@ -439,31 +438,35 @@ def build(root):
         path = target_doc(columns[3])
         if path and (root / path).is_file():
             relations.append([req, "DERIVES_FROM", path, "documentary_candidate", anchor])
+        observed_contract = columns[2]
         verification = "documentary_only"
         boundary = "No se acreditó enlace individual a caso ejecutado."
-        if req in historical_checks:
-            test_id, expected = historical_checks[req]
-            actual = catalog_lines[catalog_lines.index("Actual") + 1:]
-            if not set(expected) <= set(actual):
-                raise ValueError(f"Catalog output does not match: {test_id}")
-            revision = local_revision(root, catalog_log)
-            cases.append([
-                test_id, "Roku historical simulation", columns[2], "PASS",
-                "Catalog and renewal", ".agents/tools/catalog.py",
-                catalog_log, revision, "Resultado histórico simulado; no se reejecutó.",
-                "historical_contract",
-            ])
-            evidence.append([
-                test_id, catalog_log, catalog_log, path_digest(root / catalog_log),
-                (root / catalog_log).stat().st_size, "Historical project evidence",
-                revision, "available", "indexed_bytes", "historical_simulation", catalog_document,
-            ])
-            relations.extend([
-                [test_id, "VERIFIES", req, "historical_simulation", catalog_document],
-                [catalog_log, "EVIDENCES", test_id, "observed_log_lines", catalog_document],
-            ])
+        if req in catalog_history.EXPECTED:
+            for result in (item for item in catalog_cases if item["requirement"] == req):
+                test_id = f"{result['contract']}:{result['label']}"
+                line = f"{catalog_log}:{result['comparison_line']}"
+                cases.append([
+                    test_id, "Roku historical simulation", result["label"], "PASS",
+                    "Catalog and renewal", ".agents/tools/catalog.py", line, None,
+                    f"Histórico con dobles: {result['baseline_observation']} → "
+                    f"{result['comparison_observation']}. Revisión de ejecución de «Actual» "
+                    "no registrada; no se reejecutó para esta adjudicación.",
+                    "historical_contract",
+                ])
+                evidence.append([
+                    test_id, line, catalog_log, path_digest(root / catalog_log),
+                    (root / catalog_log).stat().st_size, "Historical project evidence",
+                    local_revision(root, catalog_log), "available", "indexed_bytes",
+                    "historical_simulation", catalog_history.CONTROL,
+                ])
+                relations.extend([
+                    [test_id, "VERIFIES", req, "historical_simulation", line],
+                    [catalog_log, "EVIDENCES", test_id, "observed_log_lines", line],
+                ])
+            total_cases = sum(result["requirement"] == req for result in catalog_cases)
+            observed_contract = f"{catalog_history.EXPECTED[req][0]}: {total_cases} de 9 escenarios históricos."
             verification = "historical_simulation"
-            boundary = "Contrato y bitácora históricos enlazados; no acredita Roku físico."
+            boundary = "Casos por observación de F-01/F-02 sin agregar el agregado ni acreditar Roku físico."
         else:
             findings.append([
                 req, "Requirement test linkage", "open",
@@ -471,7 +474,7 @@ def build(root):
                 anchor, "Adjudicar el caso, revisión y alcance antes de contabilizar ejecución.",
             ])
         coverage.append([
-            req, "functional_candidate", columns[1], columns[2],
+            req, "functional_candidate", columns[1], observed_contract,
             verification, boundary, anchor,
         ])
     coverage.extend([row[0], row[2], None, None, "not_qualified",
@@ -684,6 +687,8 @@ def build(root):
     project_management_operational.apply(root, sheets, summary, registry)
     apply_historical_net48_compilation(root, sheets, summary)
     project_management_scope.apply(root, sheets, summary)
+    coordination.apply(root, sheets, summary)
+    current_replay.apply(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
 
 
