@@ -31,7 +31,6 @@ def replay(baseline, events, justified):
             "lab_composed_with_residual": "lab_work_verified",
             "lab_proposal_with_residual": "lab_work_verified",
             "documentary_verified_execution_reserved": "documentary_qualification",
-            "verified": "reviewed_residuals",
         }
         if proposal not in destinations or event["decision"] != proposal or event["to"] != destinations[proposal]:
             raise ValueError(f"Unsupported operational state: {key}")
