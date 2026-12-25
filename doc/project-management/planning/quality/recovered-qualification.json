@@ -1328,11 +1328,11 @@
       "finding": "El expediente cruza lecturas vacías, secuencia, origen, ventana 6/24 y consumidor por nodo/generación.",
       "next_action": "Atraso y reinicio pueden ser indistinguibles; no se acredita identidad de origen, entrega ni decodificación.",
       "proof": {
-        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-01/manifest.json",
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-01/findings.json",
         "format": "json",
         "checks": {
           "task": "XPR-TSK-ASIS-R01-01",
-          "state": "awaiting_review"
+          "perspective": "AS_IS"
         }
       },
       "criteria": [
@@ -1385,11 +1385,11 @@
       "finding": "Se especifican historias con prefijo idéntico, Timer retirado y límites de claves/mapas/contador sin un umbral inventado.",
       "next_action": "Los 25 s son reloj lógico, no un umbral; quedan pruebas de medios y temporización física.",
       "proof": {
-        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-02/manifest.json",
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-02/findings.json",
         "format": "json",
         "checks": {
           "task": "XPR-TSK-ASIS-R01-02",
-          "state": "awaiting_review"
+          "perspective": "AS_IS"
         }
       },
       "criteria": [
@@ -1442,11 +1442,11 @@
       "finding": "F05–F10 distinguen propiedad, cancelación, cierre, cliente sucesor y recursos.",
       "next_action": "STOP solicitado no es cierre confirmado; ausencia de cierre explícito del doble no demuestra fuga nativa.",
       "proof": {
-        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-01/manifest.json",
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-01/findings.json",
         "format": "json",
         "checks": {
           "task": "XPR-TSK-ASIS-R03-01",
-          "state": "awaiting_review"
+          "perspective": "AS_IS"
         }
       },
       "criteria": [
@@ -1499,11 +1499,11 @@
       "finding": "Se delimitan Range, cabeceras, redirección HTTP, PMT/CRC y continuidad; consumo separado de aceptación.",
       "next_action": "Bytes aceptados por el doble no demuestran entrega física, TLS ni continuidad global.",
       "proof": {
-        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-02/manifest.json",
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-02/findings.json",
         "format": "json",
         "checks": {
           "task": "XPR-TSK-ASIS-R03-02",
-          "state": "awaiting_review"
+          "perspective": "AS_IS"
         }
       },
       "criteria": [
@@ -1556,11 +1556,11 @@
       "finding": "F15–F18 separan inventario desconocido, retenido, vacío, no seleccionado y seleccionado; PID/ordinal relativos.",
       "next_action": "Preferencia no equivale a selección observada ni identidad audible entre productores.",
       "proof": {
-        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-01/manifest.json",
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-01/findings.json",
         "format": "json",
         "checks": {
           "task": "XPR-TSK-ASIS-R05-01",
-          "state": "awaiting_review"
+          "perspective": "AS_IS"
         }
       },
       "criteria": [
@@ -1613,11 +1613,11 @@
       "finding": "Se distinguen estados internos, Video, selección manual, posición y eventos retirados al cambiar variante.",
       "next_action": "No se acredita audio audible, posición aplicada ni término físico.",
       "proof": {
-        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/manifest.json",
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/findings.json",
         "format": "json",
         "checks": {
           "task": "XPR-TSK-ASIS-R05-02",
-          "state": "awaiting_review"
+          "perspective": "AS_IS"
         }
       },
       "criteria": [
