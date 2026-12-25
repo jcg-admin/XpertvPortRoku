@@ -92,3 +92,9 @@ en el kit. La coincidencia de etiqueta no certifica equivalencia ni
 ejecución. Se registran 45 observaciones dirigidas por fase sin sumarlas
 a las campañas vigentes. D03-01 y R04-01 se aceptan en alcance documental;
 no se cualifica producto ni ejecución nativa.
+
+Las once bitácoras de Q01-02 coinciden con sus SHA en una genealogía
+separada. Los 127 resultados son históricos. El cotejo estático preserva
+seis AST y evalúa dos cambios de instrumentación sin ejecutar consumidores.
+CST01–07 no se atribuyen y la propuesta no se activa. El vínculo O1 con
+REC-01/02 es contexto histórico de F-01/F-02, no aprobación de requisitos.

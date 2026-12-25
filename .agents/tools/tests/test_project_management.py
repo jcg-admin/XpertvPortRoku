@@ -123,9 +123,9 @@ class ProjectManagementTest(unittest.TestCase):
     def test_operational_adjudication_keeps_history_and_shares_linkage_denominator(self):
         op = self.model["summary"]["operational"]
         tasks = self.rows("Task Board")
-        self.assertEqual((op["historical"]["review"], op["states"]["review"]), (94, 61))
+        self.assertEqual((op["historical"]["review"], op["states"]["review"]), (94, 60))
         self.assertEqual(sum(op["states"].values()), 108)
-        self.assertEqual(len(self.rows("State Transitions")), 68)
+        self.assertEqual(len(self.rows("State Transitions")), 70)
         self.assertEqual(len([r for r in tasks if r[5] == "review"]), 94)
         pending = sum(r[11] == "not_adjudicated" for r in self.rows("Test Cases"))
         self.assertEqual(pending, 618)
@@ -177,11 +177,12 @@ class ProjectManagementTest(unittest.TestCase):
             self.assertEqual((row[5], row[25]), ("review", state))
         accept = self.model["summary"]["coordination_adjudication"]
         self.assertEqual(accept["isolated_model_acceptances"], 6)
-        self.assertEqual(tasks["XPR-TSK-ASIS-Q01-02"][31], tasks["XPR-TSK-ASIS-Q01-02"][19])
-        self.assertNotIn("accepted", {tasks["XPR-TSK-ASIS-Q01-02"][25]})
+        self.assertIsNone(tasks["XPR-TSK-ASIS-Q01-02"][31])
+        self.assertEqual(tasks["XPR-TSK-ASIS-Q01-02"][25], "accepted")
+        self.assertEqual(tasks["XPR-TSK-ASIS-Q01-02"][28], "documentary_deliverable")
         self.assertEqual(tasks["XPR-TSK-ASIS-D01-03"][28], "documentary_deliverable")
         self.assertEqual(tasks["XPR-TSK-ASIS-R01-04"][28], "isolated_lab")
-        self.assertEqual((accept["documentary_acceptances"], accept["product_acceptances"]), (18, 0))
+        self.assertEqual((accept["documentary_acceptances"], accept["product_acceptances"]), (19, 0))
         self.assertEqual({r[0]: r[3] for r in self.rows("Action Register")}["XPR-COORD-OBL-DOC"],
                          "accepted")
 
@@ -317,7 +318,7 @@ class ProjectManagementTest(unittest.TestCase):
         })
         self.assertEqual([metrics[key] for key in ("Tareas en revisión vigente",
             "Transiciones vigentes", "Pruebas sin disposición de trazabilidad", "Casos vigentes sin disposición")],
-            [61, 68, 618, 0])
+            [60, 70, 618, 0])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()
