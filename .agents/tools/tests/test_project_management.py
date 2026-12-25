@@ -216,7 +216,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(len(formulas._charts), 1)
         self.assertEqual(
             {series.val.numRef.f.replace("'", "") for series in formulas._charts[0].series},
-            {"Dashboard!$F$6:$F$14", "Dashboard!$G$6:$G$14"},
+            {"Dashboard!$F$6:$F$18", "Dashboard!$G$6:$G$18"},
         )
         with path.open("rb") as stream:
             cached = load_workbook(stream, data_only=True)
