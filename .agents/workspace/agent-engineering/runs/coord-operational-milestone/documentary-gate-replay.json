@@ -1,0 +1,33 @@
+{
+  "XPR-TSK-ASIS-D01-03": {
+    "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/residual-priority-matrix.json",
+    "sha256": "5bad4c18b7d7ca57092a97c81bf10556c222cce78c63626fc03e941b9c602d09",
+    "checks": {
+      "identity_population": true,
+      "levels": true,
+      "priority_population": true,
+      "priority_discriminants": true,
+      "no_promotion": true
+    }
+  },
+  "XPR-TSK-ASIS-D02-03": {
+    "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/sem-boundary-matrix.json",
+    "sha256": "5d74744c78af67c911e5b94711bc8b3308d6b97f216f49076fe7afe811e54296",
+    "checks": {
+      "desktop_contracts": true,
+      "roku_contracts": true,
+      "observable_boundaries": true,
+      "no_execution": true
+    }
+  },
+  "XPR-TSK-ASIS-D03-03": {
+    "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/encoder-spike-design.json",
+    "sha256": "ed0ee30842de690fedb69d84f45f80df36bccc23256669d3a424d47def7d427c",
+    "checks": {
+      "source_identity": true,
+      "encoder_order": true,
+      "oracle_detects_mismatch": true,
+      "execution_not_assumed": true
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "reviews": [
+    {
+      "task": "XPR-TSK-ASIS-D01-03",
+      "disposition": "qualification_verified",
+      "finding": "164 identidades compuestas únicas; 130 L5, 34 L6. Los 27 métodos prioritarios poseen hipótesis, arnés, antecedente y condición de promoción; ninguna promoción.",
+      "next_action": "La equivalencia y las pruebas Windows siguen fuera del entregable documental.",
+      "proof": {
+        "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/residual-priority-matrix.json",
+        "format": "json",
+        "checks": {
+          "population|count": 164,
+          "priority_contracts|count": 27,
+          "counts/L5": 130,
+          "counts/L6": 34,
+          "promotions": 0
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Conservar 164 identidades y niveles; para los 27 L5 prioritarios documentar por método hipótesis discriminante, evidencia existente, arnés y condición de promoción; no extraer CIL completo ni promover L5.",
+          "result": "met",
+          "observation": "164 identidades compuestas únicas; 130 L5, 34 L6. Los 27 métodos prioritarios poseen hipótesis, arnés, antecedente y condición de promoción; ninguna promoción."
+        },
+        {
+          "criterion": "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada.",
+          "result": "met",
+          "observation": "Identidades y límites conservados; reproduce .agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json. No se concede aceptación."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json#XPR-TSK-ASIS-D01-03",
+          "observation": "164 identidades compuestas únicas; 130 L5, 34 L6. Los 27 métodos prioritarios poseen hipótesis, arnés, antecedente y condición de promoción; ninguna promoción."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json#XPR-TSK-ASIS-D01-03",
+          "observation": "Controles semánticos y de cardinalidad reejecutados por Coordinación."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json#XPR-TSK-ASIS-D01-03",
+          "observation": "Preimagen de evidencia coincide con el SHA congelado en el registro original."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json#XPR-TSK-ASIS-D01-03",
+          "observation": "La equivalencia y las pruebas Windows siguen fuera del entregable documental."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "La equivalencia y las pruebas Windows siguen fuera del entregable documental."
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-03",
+      "disposition": "qualification_verified",
+      "finding": "D02-F01–06 y BR-01–06 completos, cuatro dimensiones SEM, hipótesis y oráculos por fila; se distinguen entrega, dueño, retiro y finalización.",
+      "next_action": "La caracterización documental no acredita entrega por socket, aplicación ni STOP nativo.",
+      "proof": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/sem-boundary-matrix.json",
+        "format": "json",
+        "checks": {
+          "rows|count": 6,
+          "dimensions|count": 4,
+          "executed": false
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Cruzar D02-F01–06 y BR-01–06; distinguir admisión, SID, época, propietario, resultado HTTP, retiro y finalización; proponer casos discriminantes sin alterar protocolo, sin STOP real.",
+          "result": "met",
+          "observation": "D02-F01–06 y BR-01–06 completos, cuatro dimensiones SEM, hipótesis y oráculos por fila; se distinguen entrega, dueño, retiro y finalización."
+        },
+        {
+          "criterion": "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada.",
+          "result": "met",
+          "observation": "Identidades y límites conservados; reproduce .agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json. No se concede aceptación."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json#XPR-TSK-ASIS-D02-03",
+          "observation": "D02-F01–06 y BR-01–06 completos, cuatro dimensiones SEM, hipótesis y oráculos por fila; se distinguen entrega, dueño, retiro y finalización."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json#XPR-TSK-ASIS-D02-03",
+          "observation": "Controles semánticos y de cardinalidad reejecutados por Coordinación."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json#XPR-TSK-ASIS-D02-03",
+          "observation": "Preimagen de evidencia coincide con el SHA congelado en el registro original."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json#XPR-TSK-ASIS-D02-03",
+          "observation": "La caracterización documental no acredita entrega por socket, aplicación ni STOP nativo."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "La caracterización documental no acredita entrega por socket, aplicación ni STOP nativo."
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-03",
+      "disposition": "qualification_verified",
+      "finding": "Cuatro ramas QSV/NVENC/AMF/libx264 verificadas; el oráculo separa etiqueta AMF del token libx264. La preimagen de Bridge coincide por SHA desde 33648ad, no por recuperación de la genealogía privada.",
+      "next_action": "Se cualifica el diseño estático; ejecución del Spike, hardware y audio audible quedan fuera.",
+      "proof": {
+        "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/encoder-spike-design.json",
+        "format": "json",
+        "checks": {
+          "rows|count": 4,
+          "cases|count": 4,
+          "state": "PREPARED_NOT_AUTHORIZED_NOT_EXECUTED"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Documentar tabla de selección estática QSV/NVENC/AMF y alternativa libx264 por revisión, más diseño de Spike discriminante y oráculo de argumentos; no ejecutar Spike ni activar encoder/hardware sin autorización específica.",
+          "result": "met",
+          "observation": "Cuatro ramas QSV/NVENC/AMF/libx264 verificadas; el oráculo separa etiqueta AMF del token libx264. La preimagen de Bridge coincide por SHA desde 33648ad, no por recuperación de la genealogía privada."
+        },
+        {
+          "criterion": "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada.",
+          "result": "met",
+          "observation": "Identidades y límites conservados; reproduce .agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json. No se concede aceptación."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json#XPR-TSK-ASIS-D03-03",
+          "observation": "Cuatro ramas QSV/NVENC/AMF/libx264 verificadas; el oráculo separa etiqueta AMF del token libx264. La preimagen de Bridge coincide por SHA desde 33648ad, no por recuperación de la genealogía privada."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json#XPR-TSK-ASIS-D03-03",
+          "observation": "Controles semánticos y de cardinalidad reejecutados por Coordinación."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json#XPR-TSK-ASIS-D03-03",
+          "observation": "Preimagen de evidencia coincide con el SHA congelado en el registro original."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-operational-milestone/documentary-gate-replay.json#XPR-TSK-ASIS-D03-03",
+          "observation": "Se cualifica el diseño estático; ejecución del Spike, hardware y audio audible quedan fuera."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "Se cualifica el diseño estático; ejecución del Spike, hardware y audio audible quedan fuera."
+    }
+  ],
+  "directed": []
+}
