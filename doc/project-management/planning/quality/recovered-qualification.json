@@ -1322,6 +1322,348 @@
         "kind": "bridge_isolated_replay",
         "sha256": "4291caeaa81221533c0f75c72adb8b6e54735ac15680b002fb3b6e1d2dd70400"
       }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-01",
+      "finding": "El expediente cruza lecturas vacías, secuencia, origen, ventana 6/24 y consumidor por nodo/generación.",
+      "next_action": "Atraso y reinicio pueden ser indistinguibles; no se acredita identidad de origen, entrega ni decodificación.",
+      "proof": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-01/manifest.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-R01-01",
+          "state": "awaiting_review"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Matriz señal, ventana, consumidor y casos acreditados; conservar indistinguibilidad cuando proceda.",
+          "result": "met",
+          "observation": "El expediente cruza lecturas vacías, secuencia, origen, ventana 6/24 y consumidor por nodo/generación."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Cotejo independiente: 7 archivos, 2 referencias y 9 localizadores."
+        }
+      ],
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "Atraso y reinicio pueden ser indistinguibles; no se acredita identidad de origen, entrega ni decodificación.",
+      "dependency_resolved": false,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json",
+        "kind": "roku_historical_dossier",
+        "sha256": "d2fb1ebd67ab32206011a9741611d51fe1c22716f12771142e2c631aa7cd9c08"
+      },
+      "disposition": "qualification_verified",
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R01-01",
+          "observation": "El expediente cruza lecturas vacías, secuencia, origen, ventana 6/24 y consumidor por nodo/generación."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R01-01",
+          "observation": "Cotejo independiente: 7 archivos, 2 referencias y 9 localizadores."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R01-01",
+          "observation": "Cotejo independiente: 7 archivos, 2 referencias y 9 localizadores."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R01-01",
+          "observation": "Atraso y reinicio pueden ser indistinguibles; no se acredita identidad de origen, entrega ni decodificación."
+        }
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-02",
+      "finding": "Se especifican historias con prefijo idéntico, Timer retirado y límites de claves/mapas/contador sin un umbral inventado.",
+      "next_action": "Los 25 s son reloj lógico, no un umbral; quedan pruebas de medios y temporización física.",
+      "proof": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-02/manifest.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-R01-02",
+          "state": "awaiting_review"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Identificar escenarios no acreditados y criterios discriminantes, sin umbrales arbitrarios.",
+          "result": "met",
+          "observation": "Se especifican historias con prefijo idéntico, Timer retirado y límites de claves/mapas/contador sin un umbral inventado."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Cotejo independiente: 7 archivos, 3 referencias y 9 localizadores."
+        }
+      ],
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "Los 25 s son reloj lógico, no un umbral; quedan pruebas de medios y temporización física.",
+      "dependency_resolved": true,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json",
+        "kind": "roku_historical_dossier",
+        "sha256": "d2fb1ebd67ab32206011a9741611d51fe1c22716f12771142e2c631aa7cd9c08"
+      },
+      "disposition": "qualification_verified",
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R01-02",
+          "observation": "Se especifican historias con prefijo idéntico, Timer retirado y límites de claves/mapas/contador sin un umbral inventado."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R01-02",
+          "observation": "Cotejo independiente: 7 archivos, 3 referencias y 9 localizadores."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R01-02",
+          "observation": "Cotejo independiente: 7 archivos, 3 referencias y 9 localizadores."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R01-02",
+          "observation": "Los 25 s son reloj lógico, no un umbral; quedan pruebas de medios y temporización física."
+        }
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-01",
+      "finding": "F05–F10 distinguen propiedad, cancelación, cierre, cliente sucesor y recursos.",
+      "next_action": "STOP solicitado no es cierre confirmado; ausencia de cierre explícito del doble no demuestra fuga nativa.",
+      "proof": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-01/manifest.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-R03-01",
+          "state": "awaiting_review"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Listener, cliente, origen, cancelación, cierre y recursos con referencias F05–F10.",
+          "result": "met",
+          "observation": "F05–F10 distinguen propiedad, cancelación, cierre, cliente sucesor y recursos."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Cotejo independiente: 7 archivos, 5 referencias y 9 localizadores."
+        }
+      ],
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "STOP solicitado no es cierre confirmado; ausencia de cierre explícito del doble no demuestra fuga nativa.",
+      "dependency_resolved": false,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json",
+        "kind": "roku_historical_dossier",
+        "sha256": "d2fb1ebd67ab32206011a9741611d51fe1c22716f12771142e2c631aa7cd9c08"
+      },
+      "disposition": "qualification_verified",
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R03-01",
+          "observation": "F05–F10 distinguen propiedad, cancelación, cierre, cliente sucesor y recursos."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R03-01",
+          "observation": "Cotejo independiente: 7 archivos, 5 referencias y 9 localizadores."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R03-01",
+          "observation": "Cotejo independiente: 7 archivos, 5 referencias y 9 localizadores."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R03-01",
+          "observation": "STOP solicitado no es cierre confirmado; ausencia de cierre explícito del doble no demuestra fuga nativa."
+        }
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-02",
+      "finding": "Se delimitan Range, cabeceras, redirección HTTP, PMT/CRC y continuidad; consumo separado de aceptación.",
+      "next_action": "Bytes aceptados por el doble no demuestran entrega física, TLS ni continuidad global.",
+      "proof": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-02/manifest.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-R03-02",
+          "state": "awaiting_review"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Integridad HTTP/TS, PMT, continuidad, HTTPS y cabeceras; distinguir procesamiento de entrega física.",
+          "result": "met",
+          "observation": "Se delimitan Range, cabeceras, redirección HTTP, PMT/CRC y continuidad; consumo separado de aceptación."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Cotejo independiente: 8 archivos, 4 referencias y 10 localizadores."
+        }
+      ],
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "Bytes aceptados por el doble no demuestran entrega física, TLS ni continuidad global.",
+      "dependency_resolved": true,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json",
+        "kind": "roku_historical_dossier",
+        "sha256": "d2fb1ebd67ab32206011a9741611d51fe1c22716f12771142e2c631aa7cd9c08"
+      },
+      "disposition": "qualification_verified",
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R03-02",
+          "observation": "Se delimitan Range, cabeceras, redirección HTTP, PMT/CRC y continuidad; consumo separado de aceptación."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R03-02",
+          "observation": "Cotejo independiente: 8 archivos, 4 referencias y 10 localizadores."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R03-02",
+          "observation": "Cotejo independiente: 8 archivos, 4 referencias y 10 localizadores."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R03-02",
+          "observation": "Bytes aceptados por el doble no demuestran entrega física, TLS ni continuidad global."
+        }
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-01",
+      "finding": "F15–F18 separan inventario desconocido, retenido, vacío, no seleccionado y seleccionado; PID/ordinal relativos.",
+      "next_action": "Preferencia no equivale a selección observada ni identidad audible entre productores.",
+      "proof": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-01/manifest.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-R05-01",
+          "state": "awaiting_review"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Cruzar F15–F18 con identidad, PID, ordinal, productor, idioma y preferencia.",
+          "result": "met",
+          "observation": "F15–F18 separan inventario desconocido, retenido, vacío, no seleccionado y seleccionado; PID/ordinal relativos."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Cotejo independiente: 7 archivos, 5 referencias y 9 localizadores."
+        }
+      ],
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "Preferencia no equivale a selección observada ni identidad audible entre productores.",
+      "dependency_resolved": false,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json",
+        "kind": "roku_historical_dossier",
+        "sha256": "d2fb1ebd67ab32206011a9741611d51fe1c22716f12771142e2c631aa7cd9c08"
+      },
+      "disposition": "qualification_verified",
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R05-01",
+          "observation": "F15–F18 separan inventario desconocido, retenido, vacío, no seleccionado y seleccionado; PID/ordinal relativos."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R05-01",
+          "observation": "Cotejo independiente: 7 archivos, 5 referencias y 9 localizadores."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R05-01",
+          "observation": "Cotejo independiente: 7 archivos, 5 referencias y 9 localizadores."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R05-01",
+          "observation": "Preferencia no equivale a selección observada ni identidad audible entre productores."
+        }
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-02",
+      "finding": "Se distinguen estados internos, Video, selección manual, posición y eventos retirados al cambiar variante.",
+      "next_action": "No se acredita audio audible, posición aplicada ni término físico.",
+      "proof": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/manifest.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-R05-02",
+          "state": "awaiting_review"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Separar estados internos, Video, selección manual, posición, eventos retirados y audio efectivamente reproducido.",
+          "result": "met",
+          "observation": "Se distinguen estados internos, Video, selección manual, posición y eventos retirados al cambiar variante."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Cotejo independiente: 8 archivos, 4 referencias y 12 localizadores."
+        }
+      ],
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se acredita audio audible, posición aplicada ni término físico.",
+      "dependency_resolved": true,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json",
+        "kind": "roku_historical_dossier",
+        "sha256": "d2fb1ebd67ab32206011a9741611d51fe1c22716f12771142e2c631aa7cd9c08"
+      },
+      "disposition": "qualification_verified",
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R05-02",
+          "observation": "Se distinguen estados internos, Video, selección manual, posición y eventos retirados al cambiar variante."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R05-02",
+          "observation": "Cotejo independiente: 8 archivos, 4 referencias y 12 localizadores."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R05-02",
+          "observation": "Cotejo independiente: 8 archivos, 4 referencias y 12 localizadores."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-roku-dossier-review/documentary-review.json#/tasks/XPR-TSK-ASIS-R05-02",
+          "observation": "No se acredita audio audible, posición aplicada ni término físico."
+        }
+      }
     }
   ],
   "directed": []

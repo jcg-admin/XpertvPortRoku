@@ -2,6 +2,7 @@
 
 import project_management_reconciliation as audit
 import project_management_scoped_termination as termination
+import project_management_roku_dossiers as roku_dossiers
 
 BASE = "ffe20d5aecb298f1431833b6449f534980549509"
 
@@ -20,6 +21,8 @@ def verify(root, task, spec, data):
         termination.verify_bridge_isolated_replay(root, task, spec, data)
     elif kind == "native_cut_documentary":
         termination.verify_native_cut_documentary(root, task, spec, data)
+    elif kind == "roku_historical_dossier":
+        roku_dossiers.verify(root, task, spec, data)
     elif kind == "bridge_documentary":
         termination.verify_bridge_documentary(root, task, spec, data)
     elif kind == "r04_retirement_documentary":

@@ -108,6 +108,42 @@
       "prerequisite": "XPR-TSK-ASIS-R02-02",
       "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
       "criterion": "El expediente del predecesor cumple el criterio documental de entrada. No acredita la totalidad de la tarea dependiente ni ejecución física."
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-02",
+      "prerequisite": "XPR-TSK-ASIS-R01-01",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Predecesor documental adjudicado; no acredita ejecución física."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "prerequisite": "XPR-TSK-ASIS-R01-02",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Expediente documental de entrada terminado; no acepta la integración."
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-02",
+      "prerequisite": "XPR-TSK-ASIS-R03-01",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Predecesor documental adjudicado; no acredita ejecución física."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "prerequisite": "XPR-TSK-ASIS-R03-02",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Expediente documental de entrada terminado; no acepta la integración."
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-02",
+      "prerequisite": "XPR-TSK-ASIS-R05-01",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Predecesor documental adjudicado; no acredita ejecución física."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "prerequisite": "XPR-TSK-ASIS-R05-02",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Expediente documental de entrada terminado; no acepta la integración."
     }
   ]
 }

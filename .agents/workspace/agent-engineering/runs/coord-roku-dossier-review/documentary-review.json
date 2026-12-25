@@ -1,0 +1,90 @@
+{
+  "revision": "507abdf6a521c515f83aeaaf4d85dfdf0ff8888c",
+  "authority": {
+    "path": ".agents/workspace/agent-engineering/runs/coord-operational-review/dispatch_contracts/XPR-COORD-W01-ASIS-0001-task-contract.json",
+    "sha256": "cb565022a850986066c04cb876b69f17fd14ce25c72f3198361928849616f007",
+    "bytes": 55710
+  },
+  "executions_added": 0,
+  "physical_qualification": false,
+  "tasks": {
+    "XPR-TSK-ASIS-R01-01": {
+      "manifest": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-01/manifest.json",
+        "sha256": "a3d005314044ae04bf8945818819b7d03d14f37307623e50b555c94d61bf3e1a",
+        "bytes": 1263
+      },
+      "criteria": [
+        "Matriz señal, ventana, consumidor y casos acreditados; conservar indistinguibilidad cuando proceda.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "boundary": "Atraso y reinicio pueden ser indistinguibles; no se acredita identidad de origen, entrega ni decodificación.",
+      "adjudication": "El expediente cruza lecturas vacías, secuencia, origen, ventana 6/24 y consumidor por nodo/generación."
+    },
+    "XPR-TSK-ASIS-R01-02": {
+      "manifest": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-02/manifest.json",
+        "sha256": "284f3bc246902a095db3e7a6ca551e51302702ac514ea99db28c29a16416c738",
+        "bytes": 1263
+      },
+      "criteria": [
+        "Identificar escenarios no acreditados y criterios discriminantes, sin umbrales arbitrarios.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "boundary": "Los 25 s son reloj lógico, no un umbral; quedan pruebas de medios y temporización física.",
+      "adjudication": "Se especifican historias con prefijo idéntico, Timer retirado y límites de claves/mapas/contador sin un umbral inventado."
+    },
+    "XPR-TSK-ASIS-R03-01": {
+      "manifest": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-01/manifest.json",
+        "sha256": "e089a8f541dd967dadf428bc2af04bec7120547022dda09be638cc574fb3d484",
+        "bytes": 1263
+      },
+      "criteria": [
+        "Listener, cliente, origen, cancelación, cierre y recursos con referencias F05–F10.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "boundary": "STOP solicitado no es cierre confirmado; ausencia de cierre explícito del doble no demuestra fuga nativa.",
+      "adjudication": "F05–F10 distinguen propiedad, cancelación, cierre, cliente sucesor y recursos."
+    },
+    "XPR-TSK-ASIS-R03-02": {
+      "manifest": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-02/manifest.json",
+        "sha256": "8474b4d5e628b88b91c75e88a203f332df429a03ac63cd9aa021c99952ba1db8",
+        "bytes": 1409
+      },
+      "criteria": [
+        "Integridad HTTP/TS, PMT, continuidad, HTTPS y cabeceras; distinguir procesamiento de entrega física.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "boundary": "Bytes aceptados por el doble no demuestran entrega física, TLS ni continuidad global.",
+      "adjudication": "Se delimitan Range, cabeceras, redirección HTTP, PMT/CRC y continuidad; consumo separado de aceptación."
+    },
+    "XPR-TSK-ASIS-R05-01": {
+      "manifest": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-01/manifest.json",
+        "sha256": "d48abfccab0f5b6918fd9558337dff7058241324028accebcfc33adba8bbd188",
+        "bytes": 1263
+      },
+      "criteria": [
+        "Cruzar F15–F18 con identidad, PID, ordinal, productor, idioma y preferencia.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "boundary": "Preferencia no equivale a selección observada ni identidad audible entre productores.",
+      "adjudication": "F15–F18 separan inventario desconocido, retenido, vacío, no seleccionado y seleccionado; PID/ordinal relativos."
+    },
+    "XPR-TSK-ASIS-R05-02": {
+      "manifest": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/manifest.json",
+        "sha256": "d2ae3e31e3ec3f0ae11991b3ccb65fbfe9e3b060307e07487d6b5f52d396e5b6",
+        "bytes": 1409
+      },
+      "criteria": [
+        "Separar estados internos, Video, selección manual, posición, eventos retirados y audio efectivamente reproducido.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "boundary": "No se acredita audio audible, posición aplicada ni término físico.",
+      "adjudication": "Se distinguen estados internos, Video, selección manual, posición y eventos retirados al cambiar variante."
+    }
+  }
+}
