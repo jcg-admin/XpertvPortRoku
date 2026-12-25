@@ -94,13 +94,14 @@ def project_criteria(root, sheets, summary):
     if pending_report["disposition"] != "eligible_for_static_qualification_only_pending_exact_candidate_evidence":
         raise ValueError("Q01-02 residual must be reevaluated")
     waiting = board_rows["XPR-TSK-ASIS-Q01-02"]
-    waiting[19] = ("Tres rutas (CLI, API y check-only) contrastadas. Faltan los localizadores "
-                   "exactos de 11 bitácoras de inc-0019; los 127 resultados siguen como reportados.")
-    waiting[24] = "documentary_provenance_pending"
-    sheets["Audit Findings"]["rows"].append([
-        waiting[0], "Qualified prerequisite; remaining candidate provenance", "open",
-        waiting[19], pending_proof, "No bloquear revisión estática; no activar consumidores ni inferir CST.",
-    ])
+    if active.get(waiting[0], {}).get("disposition") != "acceptance_granted":
+        waiting[19] = ("Tres rutas (CLI, API y check-only) contrastadas. Faltan los localizadores "
+                       "exactos de 11 bitácoras de inc-0019; los 127 resultados siguen como reportados.")
+        waiting[24] = "documentary_provenance_pending"
+        sheets["Audit Findings"]["rows"].append([
+            waiting[0], "Qualified prerequisite; remaining candidate provenance", "open",
+            waiting[19], pending_proof, "No bloquear revisión estática; no activar consumidores ni inferir CST.",
+        ])
     counts = Counter()
     board["headers"].extend([
         "Execution started evidence", "Criterion completion scope", "Acceptance scope",

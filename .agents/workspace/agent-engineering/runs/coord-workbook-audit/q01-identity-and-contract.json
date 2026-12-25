@@ -1,0 +1,233 @@
+{
+  "private_head": "3b138c220b43179595245573ac555e5371de03c1",
+  "verified_parent": "e4e76cd7dadd772f972000f38165bc5741e66099",
+  "strict_fsck": "PASS",
+  "logs": [
+    {
+      "path": "research/worker03/inc-0019/logs/historical.log",
+      "declared_executions": 54,
+      "sha256": "a45d6b7718f82bebc7d40a15a9ba967de259bb16b57a8b64da44ff953a1453ad",
+      "scope": "prior_worker_log_not_reexecuted",
+      "bytes": 6023
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/consumer-green.log",
+      "declared_executions": 8,
+      "sha256": "8642a1ac72c63530bbaa2c1f2526767cc3b14a928c117e4bff18cd4c4a88ad42",
+      "scope": "prior_worker_log_not_reexecuted",
+      "bytes": 106
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/operation.log",
+      "declared_executions": 5,
+      "sha256": "328b8bc3c6b5c5d4f2d81934f4d8954acc6cd28e20f895ec8d5535941b3b8c00",
+      "scope": "prior_worker_log_not_reexecuted",
+      "bytes": 718
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/payload-regression.log",
+      "declared_executions": 7,
+      "sha256": "44696f3b2c0062effae076bed6e27015eb0e7e07eff77861d1265af18f6892ed",
+      "scope": "prior_worker_log_not_reexecuted",
+      "bytes": 1000
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/test_json_contract-regression.log",
+      "declared_executions": 15,
+      "sha256": "ebb3cd7997c3c8d79e82d5c2d8098879299a5be8524ebf204662b3227b09be0f",
+      "scope": "prior_worker_log_not_reexecuted",
+      "bytes": 1212
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/test_receiver_contract-regression.log",
+      "declared_executions": 6,
+      "sha256": "82edb6e0b04566ffaa50a23c050a283c1db40fc0924561ab7d21d82512ba81d6",
+      "scope": "prior_worker_log_not_reexecuted",
+      "bytes": 733
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/test_receipt_identity-regression.log",
+      "declared_executions": 3,
+      "sha256": "2f8bcf645aa15605003a6d8083963900b56aa6d913803d40b2758a7498bc56ca",
+      "scope": "prior_worker_log_not_reexecuted",
+      "bytes": 394
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/legacy-regression.log",
+      "declared_executions": 7,
+      "sha256": "19d70e7118bc1b759687f7b05a0b159f9b99b8c33316a86109b7417f939a9667",
+      "scope": "prior_worker_log_not_reexecuted",
+      "bytes": 626
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/test_migration_provenance-regression.log",
+      "declared_executions": 4,
+      "sha256": "bd485522eb25b5f3a1ee17b975afa213260a530fd0037251c9fead4271fad292",
+      "scope": "prior_worker_log_not_reexecuted",
+      "bytes": 504
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/test_operation_scope-regression.log",
+      "declared_executions": 4,
+      "sha256": "80b5670123adc086ad92e96edd09773670c341f601fc3017f1971b4fb009cf8f",
+      "scope": "prior_worker_log_not_reexecuted",
+      "bytes": 468
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/snapshot-green.log",
+      "declared_executions": 14,
+      "sha256": "e52f8a096d7f05e53951e886f8c4798ebcdd1f9275f8d5fe5a9ca60713324575",
+      "scope": "prior_worker_log_not_reexecuted",
+      "bytes": 1652
+    }
+  ],
+  "prior_executions": 127,
+  "reexecuted": false,
+  "private_bytes_exported": false,
+  "archive_members_sha256_verified": 6,
+  "original_evidence": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-02/evidence.json",
+  "original_evidence_sha256": "6fef8ec7a6710b3237ae68bf726891dbcce0bdf1f414b29ca5fce72640ffb5d9",
+  "unchanged_ast": [
+    "test_change_before_check",
+    "test_direct_provision_checks_before_profile_probe",
+    "test_duplicate_nested_stage",
+    "test_duplicate_root_check",
+    "test_same_rejection_as_receiver",
+    "test_stable_check"
+  ],
+  "changed_instrumentation": [
+    "test_change_after_stage",
+    "test_stable_stage_uses_private_copy"
+  ],
+  "oracle_record": {
+    "original_path": "research/worker03/inc-0017/test_consumer_snapshot.py",
+    "original_sha256": "c9ab354c190d27f95339e0036b7dffdf98ac58c0157977459466d2b7d0e54f14",
+    "candidate_sha256": "70647d6ebc888b5439283354e4609d92835cb8b218377c086bacbe8e8b513197",
+    "unchanged_ast": [
+      "test_duplicate_root_check",
+      "test_duplicate_nested_stage",
+      "test_same_rejection_as_receiver",
+      "test_change_before_check",
+      "test_direct_provision_checks_before_profile_probe",
+      "test_stable_check"
+    ],
+    "changed_instrumentation": {
+      "test_change_after_stage": "Same rejection and no destination/output; profile and runner doubles now mark consumption after real staging; no profile or runner reached.",
+      "test_stable_stage_uses_private_copy": "Same different path, identical bytes, one consumer observation and no destination; spy observes real stage at profile boundary and stops before real consumption; additionally verifies cleanup."
+    },
+    "before_migration_failures": 2,
+    "after_migration_pass": 8,
+    "original_test_preserved": true
+  },
+  "active_routes": [
+    {
+      "route": "CLI",
+      "staging_owner": "verified_stage in main",
+      "admission": "load_approval + check_lot; then provision",
+      "effect": "only if separately authorized"
+    },
+    {
+      "route": "direct",
+      "staging_owner": "none in active provision",
+      "admission": "host/profile plus plan and check_lot",
+      "effect": "reads supplied mutable payload"
+    },
+    {
+      "route": "check-only",
+      "staging_owner": "none",
+      "admission": "load_approval + check_lot",
+      "effect": "verification only"
+    }
+  ],
+  "cost": [
+    {
+      "route": "direct",
+      "fixture_bytes": 65536,
+      "before_stages": 1,
+      "after_stages": 1,
+      "before_logical_bytes": 65536,
+      "after_logical_bytes": 65536,
+      "before_verify_calls": 4,
+      "after_verify_calls": 4,
+      "before_elapsed_ns": 6708784,
+      "after_elapsed_ns": 6299653,
+      "scope": "single observation; no RSS, physical storage or production benchmark"
+    },
+    {
+      "route": "cli",
+      "fixture_bytes": 65536,
+      "before_stages": 2,
+      "after_stages": 1,
+      "before_logical_bytes": 131072,
+      "after_logical_bytes": 65536,
+      "before_verify_calls": 6,
+      "after_verify_calls": 5,
+      "before_elapsed_ns": 10560802,
+      "after_elapsed_ns": 8054341,
+      "scope": "single observation; no RSS, physical storage or production benchmark"
+    },
+    {
+      "route": "check-only",
+      "fixture_bytes": 65536,
+      "before_stages": 0,
+      "after_stages": 0,
+      "before_logical_bytes": 0,
+      "after_logical_bytes": 0,
+      "before_verify_calls": 1,
+      "after_verify_calls": 1,
+      "before_elapsed_ns": 2797849,
+      "after_elapsed_ns": 2258908,
+      "scope": "single observation; no RSS, physical storage or production benchmark"
+    },
+    {
+      "route": "direct",
+      "fixture_bytes": 1048576,
+      "before_stages": 1,
+      "after_stages": 1,
+      "before_logical_bytes": 1048576,
+      "after_logical_bytes": 1048576,
+      "before_verify_calls": 4,
+      "after_verify_calls": 4,
+      "before_elapsed_ns": 17944337,
+      "after_elapsed_ns": 8094870,
+      "scope": "single observation; no RSS, physical storage or production benchmark"
+    },
+    {
+      "route": "cli",
+      "fixture_bytes": 1048576,
+      "before_stages": 2,
+      "after_stages": 1,
+      "before_logical_bytes": 2097152,
+      "after_logical_bytes": 1048576,
+      "before_verify_calls": 6,
+      "after_verify_calls": 5,
+      "before_elapsed_ns": 18160564,
+      "after_elapsed_ns": 17576878,
+      "scope": "single observation; no RSS, physical storage or production benchmark"
+    },
+    {
+      "route": "check-only",
+      "fixture_bytes": 1048576,
+      "before_stages": 0,
+      "after_stages": 0,
+      "before_logical_bytes": 0,
+      "after_logical_bytes": 0,
+      "before_verify_calls": 1,
+      "after_verify_calls": 1,
+      "before_elapsed_ns": 3197657,
+      "after_elapsed_ns": 4032272,
+      "scope": "single observation; no RSS, physical storage or production benchmark"
+    }
+  ],
+  "cst_scope": "not_attributed",
+  "instrument_proposal_activated": false,
+  "product_accepted": false,
+  "tasks": {
+    "XPR-TSK-ASIS-Q01-02": {
+      "verified_log_count": 11,
+      "authority": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-02/evidence.json",
+      "scope": "documentary_deliverable",
+      "reexecuted": false
+    }
+  }
+}

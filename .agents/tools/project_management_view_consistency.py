@@ -67,6 +67,28 @@ def apply(root, sheets, summary):
         accepted = [f"{t['Task ID']}: {t['Acceptance scope']}" for t in linked if t["Acceptance scope"]]
         row.extend([" | ".join(accepted) or None, "not_granted"])
         lookup[key] = (individual, row[10], row[12])
+    context = audit.read(root, "doc/project-management/planning/requirements/technical-objective-context.json")
+    objective_loc, objective_text = audit.location(root, context["objective_source"], context["objective_anchor"])
+    known_goals = {r[0] for r in sheets["Business Drivers"]["rows"]}
+    official_rtm = {r[0]: r for r in rtm["rows"]}
+    for link in context["records"]:
+        objective, requirement, case = link["objective"], link["requirement"], link["historical_case"]
+        if (objective not in known_goals or objective not in objective_text or case not in objective_text
+                or requirement not in official_rtm or context["scope"] != "documented_historical_context_only"):
+            raise ValueError("Unsupported historical objective context")
+        second_loc, _ = audit.location(root, context["case_source"], f"* - {requirement}")
+        index = int(second_loc.rsplit(":", 1)[1])
+        lines = (root / context["case_source"]).read_text().splitlines()
+        if not any(case in value for value in lines[index:index + 3]):
+            raise ValueError(f"Missing exact historical case link: {requirement}")
+        official_rtm[requirement][2] = f"{objective} (contexto histórico, no alineación aprobada)"
+        sheets["References"]["rows"].extend([
+            ["objective_historical_context", f"{objective} | {case}", objective_loc],
+            ["requirement_historical_context", f"{requirement} | {case}", second_loc],
+        ])
+        sheets["Traceability Matrix"]["rows"].append([
+            requirement, "HAS_HISTORICAL_CONTEXT", objective, context["scope"], objective_loc,
+        ])
     coverage = sheets["Coverage Report"]
     coverage["headers"].extend(["Individual links in current RTM", "Scope of evidence", "Requirement acceptance"])
     for row in coverage["rows"]:

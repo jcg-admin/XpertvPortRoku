@@ -760,6 +760,63 @@
         "kind": "parallel_documentary",
         "sha256": "fae3b2b5312401a3d4e75ccf5445b89f4d4b4fe94960ed8510b9e2a4a4a5127b"
       }
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q01-02",
+      "disposition": "qualification_verified",
+      "finding": "Tres rutas estáticas, copias lógicas y fallas de etapa confrontadas; 11 bitácoras exactas preservan 127 ejecuciones históricas. Seis AST idénticos y dos cambios de instrumentación mantienen el oráculo acotado.",
+      "next_action": "No se reejecutaron consumidores; CST01–07 no atribuidos, propuesta sin activar, sin cualificación de recursos reales ni promoción.",
+      "proof": {
+        "path": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-02/evidence.json",
+        "format": "json",
+        "checks": {
+          "candidate_inc0019/total_prior_executions": 127,
+          "candidate_inc0019/logs|count": 11
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Identificar consumidores directos/CLI, copias, fallas de etapa y límites de recursos; preservar contratos históricos.",
+          "result": "met",
+          "observation": "Tres rutas estáticas, copias lógicas y fallas de etapa confrontadas; 11 bitácoras exactas preservan 127 ejecuciones históricas. Seis AST idénticos y dos cambios de instrumentación mantienen el oráculo acotado."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Identidades cotejadas por SHA e inspección estática independiente; límites explícitos."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/q01-identity-and-contract.json#/tasks/XPR-TSK-ASIS-Q01-02",
+          "observation": "Tres rutas estáticas, copias lógicas y fallas de etapa confrontadas; 11 bitácoras exactas preservan 127 ejecuciones históricas. Seis AST idénticos y dos cambios de instrumentación mantienen el oráculo acotado."
+        },
+        "reproduction": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/q01-identity-and-contract.json#/tasks/XPR-TSK-ASIS-Q01-02",
+          "observation": "Cotejados recibo, Git y expediente histórico."
+        },
+        "evidence": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/q01-identity-and-contract.json#/tasks/XPR-TSK-ASIS-Q01-02",
+          "observation": "Cotejados recibo, Git y expediente histórico."
+        },
+        "boundary": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/q01-identity-and-contract.json#/tasks/XPR-TSK-ASIS-Q01-02",
+          "observation": "No se reejecutaron consumidores; CST01–07 no atribuidos, propuesta sin activar, sin cualificación de recursos reales ni promoción."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se reejecutaron consumidores; CST01–07 no atribuidos, propuesta sin activar, sin cualificación de recursos reales ni promoción.",
+      "dependency_resolved": true,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-workbook-audit/q01-identity-and-contract.json",
+        "kind": "q01_documentary",
+        "sha256": "1c0c2419df3c242df0b47a5dd583b36117fb6c684943d53e387ee558c148026b"
+      }
     }
   ],
   "directed": []

@@ -204,3 +204,25 @@ def verify_parallel_documentary(root, task, spec, data):
                     entry["routine_sha256"], key)
     else:
         require(False, key)
+
+
+def verify_q01_documentary(root, task, spec, receipt):
+    """Comprueba el recibo privado sin integrar objetos ni ejecutar consumidores."""
+    key = "XPR-TSK-ASIS-Q01-02"
+    require(task["id"] == key and spec["scope"] == "documentary_deliverable"
+            and task["dependencies"] == ["XPR-TSK-ASIS-Q01-01"]
+            and receipt["strict_fsck"] == "PASS" and not receipt["reexecuted"]
+            and not receipt["private_bytes_exported"] and not receipt["instrument_proposal_activated"]
+            and receipt["cst_scope"] == "not_attributed" and not receipt["product_accepted"], key)
+    raw = (root / receipt["original_evidence"]).read_bytes()
+    require(audit.digest(raw) == receipt["original_evidence_sha256"], key)
+    original = json.loads(raw)
+    source = original["candidate_inc0019"]
+    require(len(receipt["logs"]) == 11 and all(row["bytes"] > 0 for row in receipt["logs"])
+            and [{k: v for k, v in row.items() if k != "bytes"} for row in receipt["logs"]] == source["logs"]
+            and receipt["prior_executions"] == sum(row["declared_executions"] for row in source["logs"]) == 127
+            and receipt["oracle_record"] == source["oracle_record"]
+            and set(receipt["unchanged_ast"]) == set(source["oracle_record"]["unchanged_ast"])
+            and set(receipt["changed_instrumentation"]) == set(source["oracle_record"]["changed_instrumentation"])
+            and receipt["active_routes"] == original["active_routes"]
+            and receipt["cost"] == source["cost"], key)

@@ -1,0 +1,10 @@
+{
+  "records": [
+    {"objective":"O1","requirement":"REC-01","historical_case":"F-01"},
+    {"objective":"O1","requirement":"REC-02","historical_case":"F-02"}
+  ],
+  "objective_source":"doc/project-management/dashboard-detail.rst",
+  "objective_anchor":"T06 · O1 · Datos. F-01, F-02",
+  "case_source":"doc/requirements/traceability.rst",
+  "scope":"documented_historical_context_only"
+}
