@@ -1,0 +1,177 @@
+{
+  "baseline_revision": "5465e1be0ae92d696c81972b7e9ed35c4a238e0d",
+  "baseline_register_sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+  "events": [
+    {
+      "sequence": 1,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-D01-08",
+      "from": "review",
+      "to": "reviewed_residuals",
+      "decision": "reviewed_with_residuals"
+    },
+    {
+      "sequence": 2,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-D02-08",
+      "from": "review",
+      "to": "reviewed_residuals",
+      "decision": "reviewed_with_residuals"
+    },
+    {
+      "sequence": 3,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-D03-08",
+      "from": "review",
+      "to": "reviewed_residuals",
+      "decision": "reviewed_with_residuals"
+    },
+    {
+      "sequence": 4,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-R01-07",
+      "from": "review",
+      "to": "reviewed_residuals",
+      "decision": "reviewed_with_residuals"
+    },
+    {
+      "sequence": 5,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-R02-07",
+      "from": "review",
+      "to": "reviewed_residuals",
+      "decision": "reviewed_with_residuals"
+    },
+    {
+      "sequence": 6,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-R05-07",
+      "from": "review",
+      "to": "reviewed_residuals",
+      "decision": "reviewed_with_residuals"
+    },
+    {
+      "sequence": 7,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-Q01-06",
+      "from": "review",
+      "to": "reviewed_residuals",
+      "decision": "reviewed_with_residuals"
+    },
+    {
+      "sequence": 8,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-Q02-06",
+      "from": "review",
+      "to": "reviewed_residuals",
+      "decision": "reviewed_with_residuals"
+    },
+    {
+      "sequence": 9,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "from": "review",
+      "to": "reviewed_residuals",
+      "decision": "reviewed_with_residuals"
+    },
+    {
+      "sequence": 10,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-R02-04",
+      "from": "review",
+      "to": "reviewed_residuals",
+      "decision": "reviewed_with_residuals"
+    },
+    {
+      "sequence": 11,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-D05-03",
+      "from": "review",
+      "to": "reviewed_residuals",
+      "decision": "reviewed_with_residuals"
+    },
+    {
+      "sequence": 12,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-D05-02",
+      "from": "review",
+      "to": "blocked_dependency",
+      "decision": "dependency_pending"
+    },
+    {
+      "sequence": 13,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-D01-09",
+      "from": "refinement",
+      "to": "lab_work_verified",
+      "decision": "lab_verified_dependency_pending"
+    },
+    {
+      "sequence": 14,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-D02-09",
+      "from": "refinement",
+      "to": "lab_work_verified",
+      "decision": "lab_composed_with_residual"
+    },
+    {
+      "sequence": 15,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-D03-09",
+      "from": "refinement",
+      "to": "lab_work_verified",
+      "decision": "lab_composed_with_residual"
+    },
+    {
+      "sequence": 16,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-R01-08",
+      "from": "refinement",
+      "to": "lab_work_verified",
+      "decision": "lab_verified_dependency_pending"
+    },
+    {
+      "sequence": 17,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-R02-08",
+      "from": "refinement",
+      "to": "lab_work_verified",
+      "decision": "lab_proposal_with_residual"
+    },
+    {
+      "sequence": 18,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-R05-08",
+      "from": "refinement",
+      "to": "lab_work_verified",
+      "decision": "lab_proposal_with_residual"
+    },
+    {
+      "sequence": 19,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-Q01-07",
+      "from": "refinement",
+      "to": "documentary_qualification",
+      "decision": "documentary_verified_execution_reserved"
+    },
+    {
+      "sequence": 20,
+      "increment": "post-0004-adjudication",
+      "task": "XPR-TSK-ASIS-Q02-07",
+      "from": "refinement",
+      "to": "documentary_qualification",
+      "decision": "documentary_verified_execution_reserved"
+    }
+  ],
+  "baseline_model_sha256": "b8243e0806bffc230119916d29f80e97f0c8c20215ac5cb19df7d9a3de6b7e93",
+  "baseline_comparison": {
+    "task_count": 108,
+    "test_records": 1332,
+    "test_records_undisposed": 1252,
+    "current_cases": 440,
+    "current_undisposed": 421,
+    "mandatory_edges": 31,
+    "mandatory_effects_adjudicated": 0,
+    "stale_test_linkage_observation": "584 registros de prueba o frontera sin vínculo adjudicado a requisito."
+  }
+}

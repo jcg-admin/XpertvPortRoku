@@ -40,7 +40,11 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(len({row[0] for row in tasks}), len(tasks))
         self.assertEqual({row[3] for row in tasks}, {"XPR-COORD-01"})
         self.assertIn("XPR-WORKER-02", {row[7] for row in tasks})
-        self.assertEqual({row[14] for row in tasks}, {"pending_review"})
+        self.assertEqual(sum(row[14] == "reviewed_with_residuals" for row in tasks), 11)
+        self.assertEqual(sum(row[14] == "dependency_pending" for row in tasks), 1)
+        self.assertNotIn("accepted", {row[14] for row in tasks})
+        self.assertTrue(all(row[24] == "residuals_pending" for row in tasks
+                            if row[14] != "pending_review"))
         self.assertEqual({row[12] for row in self.rows("Execution Register")}, {False})
 
     def test_result_profiles_do_not_sum_overlapping_runs(self):
@@ -92,6 +96,24 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertIn("XPR-PBI-ASIS-D04", rtm["REC-06"][5])
         self.assertIn("XPR-TSK-ASIS-D04-01", rtm["REC-06"][6])
         self.assertTrue(any(r[16] == "XPR-TSK-ASIS-R02-04" for r in overlap))
+
+    def test_operational_adjudication_keeps_history_and_shares_linkage_denominator(self):
+        op = self.model["summary"]["operational"]
+        tasks = self.rows("Task Board")
+        self.assertEqual((op["historical"]["review"], op["states"]["review"]), (94, 82))
+        self.assertEqual(sum(op["states"].values()), 108)
+        self.assertEqual(len(self.rows("State Transitions")), 20)
+        self.assertEqual(len([r for r in tasks if r[5] == "review"]), 94)
+        pending = sum(r[11] == "not_adjudicated" for r in self.rows("Test Cases"))
+        self.assertEqual(pending, 831)
+        finding = next(r for r in self.rows("Audit Findings") if r[0] == "TEST-LINKAGE")
+        self.assertTrue(finding[3].startswith(f"{pending} sin disposición"))
+        self.assertEqual(op["links"]["current_role_counts"]["individual_requirement_verification"], 5)
+        self.assertEqual(op["links"]["current_without_individual_requirement"], 435)
+        self.assertEqual(op["dependencies"]["mandatory_edges"], 31)
+        self.assertEqual(op["dependencies"]["dependent_tasks_affected"], 16)
+        deps = [r for r in self.rows("Dependencies") if r[2] == "required"]
+        self.assertTrue(all(r[4] == "required_completion_not_verified" for r in deps))
 
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):
         cases = {r[0]: r for r in self.rows("Test Cases")
@@ -145,6 +167,9 @@ class ProjectManagementTest(unittest.TestCase):
             "Desktop histórico PASS": 70, "Desktop histórico FAIL": 1,
             "Roku histórico PASS": 352, "Roku vigente FAIL": 0, "Replay cruzado no aditivo": 178,
         })
+        self.assertEqual([metrics[key] for key in ("Tareas en revisión vigente",
+            "Transiciones vigentes", "Pruebas sin disposición de trazabilidad", "Casos vigentes sin disposición")],
+            [82, 20, 831, 0])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()

@@ -1,0 +1,394 @@
+{
+  "contexts": {
+    "W01-ASIS-0007": {
+      "archive_sha256": "228cd21fdd57b425216f9a9ec612a88c0b3d6c640cd59826677dd5c223c4454c",
+      "verified_entries": 619,
+      "reference": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+      "original_worker_parent_present": false,
+      "control": "XPR-COORD-W01-ASIS-0007",
+      "parent_custody_attempts": [
+        {
+          "bundle": "worker-01-inc-0025.bundle",
+          "sha256": "af603cc5c224021bdd9af26561309d5a2bc43d6f09a20f759d058b705f80ca2c",
+          "requirements_available": false
+        },
+        {
+          "bundle": "worker-01-inc-0026.bundle",
+          "sha256": "d955f98487832aebb470ec91cace41e8d6727f21b073cb0f05d2ed0d1b2352bf",
+          "requirements_available": false
+        }
+      ]
+    },
+    "W02-ASIS-0008": {
+      "archive_sha256": "83c9dda854548e628b0c0a64c82686c875b7d887237157bd658559e20dc50a17",
+      "verified_entries": 1149,
+      "reference": "44578d0b92968a4738b82b17c10c3fe645f0fae4",
+      "original_worker_parent_present": false,
+      "control": "XPR-COORD-W02-ASIS-0008",
+      "parent_custody_attempts": [
+        {
+          "bundle": "xpr-worker-02-inc-0024-private-delta.bundle",
+          "sha256": "72d23bba04d27d8d006ec1ac1fda94b1c7dd22aee4a631338dda8f431c7d5977",
+          "requirements_available": false
+        },
+        {
+          "bundle": "xpr-worker-02-inc-0025-private-delta.bundle",
+          "sha256": "3ed57c800551f8f84216ff6abed4b9573236375439cd5f0a214764f7971043c5",
+          "requirements_available": false
+        }
+      ]
+    },
+    "W03-ASIS-0006": {
+      "archive_sha256": "4e03764c797e4ccc2888c550b8df1f429780f0d54de56fdca96082014b96cfe8",
+      "verified_entries": 491,
+      "reference": "bac21b782497c1abcad1388e3d27883581d91582",
+      "original_worker_parent_present": true,
+      "control": "XPR-COORD-W03-ASIS-0006",
+      "parent_custody_attempts": [
+        {
+          "bundle": "xpr-worker-03-asis-0005-full-recovery.bundle",
+          "sha256": "4afac4f6c46c054d1b529655baa2e69bfab106e4877018e42d8bc0ed4fb1b1ec",
+          "requirements_available": true
+        }
+      ]
+    }
+  },
+  "tasks": {
+    "XPR-TSK-ASIS-R01-08": {
+      "media_identities": 14,
+      "negative_controls": 3,
+      "consumer_executed": false,
+      "tree": "55dabaac468a4215c0647acce8fe31f0d2dc17ab",
+      "patch_sha256": "760b22798a4e042a227120eeabb7cd64f5d014ca0f1ef1bcec22b2fe1cda89e3",
+      "index_reversal_exact": true
+    },
+    "XPR-TSK-ASIS-R02-08": {
+      "verified_inputs": 3,
+      "assertions_preserved": 1,
+      "consumer_executed": false,
+      "successor_sha256": "d7b6b02a201847474feee0ead363efd44b4dfad0871e095c60a1a95451589fb0",
+      "tree": "0f63c6dcdc009a2d81e8254ae74f8cd4cf49b560",
+      "patch_sha256": "11375f456f1fa4e61250b5c98b4cf7827b6173f379fe171632e66430806f7329",
+      "index_reversal_exact": true
+    },
+    "XPR-TSK-ASIS-R05-08": {
+      "verified_inputs": 4,
+      "assertions_preserved": 13,
+      "consumer_executed": false,
+      "successor_sha256": "aee89699cb3dff7b3673d43c307db44da2e1355b27d69ca188db83d25a0e81f9",
+      "tree": "c109a634e1261d3f92f3c247815f03f353040589",
+      "patch_sha256": "5607c5f2bdeebf202b40bace7a8d66c1be108151ed6d1833d54ba30e71a33498",
+      "index_reversal_exact": true
+    },
+    "XPR-TSK-ASIS-D01-09": {
+      "locators": 145,
+      "negative_controls": 3,
+      "frozen_git_identities": 145,
+      "consumer_executed": false
+    },
+    "XPR-TSK-ASIS-D02-09": {
+      "members": [
+        ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+        ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+        "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "research/worker02/inc-0012/NativeEntryProbe.cs",
+        ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+        ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py",
+        ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+        ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+        ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/stage_sdk.py"
+      ],
+      "tree": "bc70bfc04362fee7ed0b604105116e65fb485cf3",
+      "patch_sha256": "993f3c8708099bd542606d261b6f68193abe157040261b96a62704abdad1010e",
+      "index_reversal_exact": true,
+      "static_references": {
+        ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py": {
+          "imports": [
+            "argparse",
+            "importlib",
+            "json",
+            "pathlib",
+            "resource_contract",
+            "struct",
+            "sys"
+          ],
+          "path_literals": [
+            ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py"
+          ],
+          "historical_path_literals": [],
+          "local_imports_missing_from_slice": []
+        },
+        ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py": {
+          "imports": [
+            "argparse",
+            "hashlib",
+            "json",
+            "pathlib",
+            "subprocess"
+          ],
+          "path_literals": [],
+          "historical_path_literals": [],
+          "local_imports_missing_from_slice": []
+        },
+        ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py": {
+          "imports": [
+            "argparse",
+            "hashlib",
+            "importlib",
+            "json",
+            "pathlib",
+            "prepare_listener",
+            "subprocess",
+            "sys",
+            "zipfile"
+          ],
+          "path_literals": [
+            ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py"
+          ],
+          "historical_path_literals": [],
+          "local_imports_missing_from_slice": []
+        },
+        ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py": {
+          "imports": [
+            "hashlib",
+            "importlib",
+            "json",
+            "output_contract",
+            "pathlib",
+            "prepare_callbacks",
+            "resource_contract",
+            "sys",
+            "tempfile",
+            "unittest"
+          ],
+          "path_literals": [
+            ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+            ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+            ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py"
+          ],
+          "historical_path_literals": [],
+          "local_imports_missing_from_slice": []
+        },
+        ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py": {
+          "imports": [
+            "argparse",
+            "ast",
+            "build_recipe",
+            "hashlib",
+            "importlib",
+            "io",
+            "json",
+            "pathlib",
+            "stage_sdk",
+            "struct",
+            "subprocess",
+            "sys",
+            "tempfile",
+            "xml",
+            "zipfile"
+          ],
+          "path_literals": [
+            ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+            ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/stage_sdk.py",
+            "build/candidates.py",
+            "research/packages.py"
+          ],
+          "historical_path_literals": [
+            "research/packages.py"
+          ],
+          "local_imports_missing_from_slice": []
+        },
+        ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py": {
+          "imports": [
+            "argparse",
+            "hashlib",
+            "importlib",
+            "inspect_pe",
+            "io",
+            "json",
+            "pathlib",
+            "struct",
+            "subprocess",
+            "sys",
+            "zipfile"
+          ],
+          "path_literals": [
+            ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+            "build/candidates.py"
+          ],
+          "historical_path_literals": [],
+          "local_imports_missing_from_slice": [
+            "inspect_pe"
+          ]
+        },
+        ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/stage_sdk.py": {
+          "imports": [
+            "argparse",
+            "build_recipe",
+            "io",
+            "json",
+            "pathlib",
+            "re",
+            "xml",
+            "zipfile"
+          ],
+          "path_literals": [],
+          "historical_path_literals": [],
+          "local_imports_missing_from_slice": []
+        }
+      },
+      "consumer_executed": false,
+      "runtime_closure_demonstrated": false
+    },
+    "XPR-TSK-ASIS-D03-09": {
+      "members": [
+        ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+        ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+        ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+        ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/stage_sdk.py",
+        ".agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py"
+      ],
+      "tree": "21c4e076bbe8f811319ae207037a30fa44bc1f54",
+      "patch_sha256": "57ac8cef30074a0efe4ab5cdc54b52ce9a14c685c5b4f92d0b182c41aca5ceea",
+      "index_reversal_exact": true,
+      "static_references": {
+        ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py": {
+          "imports": [
+            "argparse",
+            "importlib",
+            "json",
+            "pathlib",
+            "resource_contract",
+            "struct",
+            "sys"
+          ],
+          "path_literals": [
+            ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py"
+          ],
+          "historical_path_literals": [],
+          "local_imports_missing_from_slice": []
+        },
+        ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py": {
+          "imports": [
+            "argparse",
+            "ast",
+            "build_recipe",
+            "hashlib",
+            "importlib",
+            "io",
+            "json",
+            "pathlib",
+            "stage_sdk",
+            "struct",
+            "subprocess",
+            "sys",
+            "tempfile",
+            "xml",
+            "zipfile"
+          ],
+          "path_literals": [
+            ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+            ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/stage_sdk.py",
+            "build/candidates.py",
+            "research/packages.py"
+          ],
+          "historical_path_literals": [
+            "research/packages.py"
+          ],
+          "local_imports_missing_from_slice": []
+        },
+        ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py": {
+          "imports": [
+            "argparse",
+            "hashlib",
+            "importlib",
+            "inspect_pe",
+            "io",
+            "json",
+            "pathlib",
+            "struct",
+            "subprocess",
+            "sys",
+            "zipfile"
+          ],
+          "path_literals": [
+            ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+            "build/candidates.py"
+          ],
+          "historical_path_literals": [],
+          "local_imports_missing_from_slice": [
+            "inspect_pe"
+          ]
+        },
+        ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/stage_sdk.py": {
+          "imports": [
+            "argparse",
+            "build_recipe",
+            "io",
+            "json",
+            "pathlib",
+            "re",
+            "xml",
+            "zipfile"
+          ],
+          "path_literals": [],
+          "historical_path_literals": [],
+          "local_imports_missing_from_slice": []
+        },
+        ".agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py": {
+          "imports": [
+            "importlib",
+            "json",
+            "output_contract",
+            "pathlib",
+            "resource_contract",
+            "struct",
+            "sys"
+          ],
+          "path_literals": [],
+          "historical_path_literals": [],
+          "local_imports_missing_from_slice": []
+        }
+      },
+      "consumer_executed": false,
+      "runtime_closure_demonstrated": false
+    },
+    "XPR-TSK-ASIS-Q01-07": {
+      "locators_reviewed": 115,
+      "frozen_lines_match": 115,
+      "authority_bytes_match": 115,
+      "reserved_operations": 6,
+      "reserved_register_sha256": "064ef3cde13283eb4607af0532cd8062b3f34c6cec9b7911f55d394ec7161006",
+      "successor_ast": {
+        "provisioning_at_explicit_root.py": {
+          "sha256": "3775456cfbf832cd498addf0a8df86a606c146df13a12b9ec9181cb7f824fa95",
+          "ast_excluding_docstrings_equal": true
+        },
+        "test_offline_inventory_at_explicit_root.py": {
+          "sha256": "516ff57af1d78c95a346c73a847dcf38656a5fd47c7f80815b9987e35d236d18",
+          "ast_excluding_docstrings_equal": true
+        }
+      },
+      "worker_parent_present": true,
+      "consumers_executed": false
+    },
+    "XPR-TSK-ASIS-Q02-07": {
+      "locators_reviewed": 64,
+      "frozen_lines_match": 64,
+      "authority_bytes_match": 64,
+      "reserved_operations": 2,
+      "reserved_register_sha256": "168b57ad5a1d6cc2e8f1d6a26a70a710a5aba37a5c0887ef7f02d037c0ae741c",
+      "successor_ast": {
+        "test_recovery_at_explicit_root.py": {
+          "sha256": "567b48c3b9be968258e06a8b1d084e66aecfb2492bcba9b586b633799d180b28",
+          "ast_excluding_docstrings_equal": true
+        }
+      },
+      "worker_parent_present": true,
+      "consumers_executed": false
+    }
+  },
+  "worker_dispatches_reactivated": false,
+  "bld07_changed": false,
+  "ota_executed": false
+}

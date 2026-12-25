@@ -32,11 +32,11 @@ const profile = (name, status, population) => (
 );
 const metrics = [
   ["Tareas operativas", count("Task Board", "A"), "Una fila por ID único"],
-  ["En revisión", has("Task Board", "F", "review"), "No equivale a aceptación"],
-  ["En refinamiento", has("Task Board", "F", "refinement"), "Incluye observaciones sin recepción"],
-  ["En curso", has("Task Board", "F", "in_progress"), "Ejecución parcial histórica"],
-  ["Bloqueadas", has("Task Board", "F", "blocked"), "Bloqueo local"],
-  ["Aceptadas", has("Task Board", "F", "accepted"), "No hay autoaceptación"],
+  ["En revisión histórica", has("Task Board", "F", "review"), "No equivale a aceptación"],
+  ["En refinamiento histórico", has("Task Board", "F", "refinement"), "Incluye observaciones sin recepción"],
+  ["En curso histórico", has("Task Board", "F", "in_progress"), "Ejecución parcial histórica"],
+  ["Bloqueadas históricas", has("Task Board", "F", "blocked"), "Bloqueo local"],
+  ["Aceptadas históricas", has("Task Board", "F", "accepted"), "No hay autoaceptación"],
   ["P0", has("Task Board", "E", "P0"), "Prioridad declarada o del PBI"],
   ["P1", has("Task Board", "E", "P1"), "Prioridad declarada o del PBI"],
   ["P2", has("Task Board", "E", "P2"), "Prioridad declarada o del PBI"],
@@ -51,7 +51,7 @@ const metrics = [
   ["DoD sin adjudicar", has("Task Board", "Y", "not_adjudicated"), "No implica incumplimiento probado"],
   ["Evidencias históricas verificadas", has("Evidence Register", "I", "verified_bytes"), "Referencias, no archivos únicos"],
   ["Hallazgos abiertos", has("Audit Findings", "C", "open"), "No incluye proyecciones históricas registradas"],
-  ["Dependencias obligatorias pendientes", has("Dependencies", "E", "pending_adjudication"), "No incluye evidencia previa"],
+  ["Dependencias obligatorias sin cumplimiento", has("Dependencies", "E", "required_completion_not_verified"), "Efecto adjudicado; no supone cumplimiento"],
   ["Riesgos registrados", count("Risks", "A"), "No equivale a riesgos activos aprobados"],
   ["Entregas locales sin aceptación", has("Deliverables", "B", "integrated_local_not_accepted"), "No cuenta promoción"],
   ["Roku vigente PASS", profile("Roku local vigente", "PASS", "current"), "brs; no Roku físico"],
@@ -60,7 +60,7 @@ const metrics = [
   ["Desktop histórico NOT_RUN", profile("Desktop portable", "NOT_RUN", "historical"), "No son fallas ni parte de la corrida vigente"],
   ["Windows/net48 histórico NOT_RUN", profile("Windows/net48", "NOT_RUN", "historical"), "Compilar no acredita ejecución"],
   ["Windows/net48 históricos compilados", profile("Windows/net48", "NOT_RUN", "historical"), "Campaña histórica; no acredita ejecución"],
-  ["Pruebas y fronteras sin vínculo", has("Test Cases", "L", "not_adjudicated"), "No incluye contexto agrupado"],
+  ["Pruebas sin disposición de trazabilidad", has("Test Cases", "L", "not_adjudicated"), "No equivale a faltar un requisito individual"],
   ["Candidatos únicos", count("Candidate Catalog", "A"), "Partición funcional/no funcional sin duplicados"],
   ["Atributos BABOK evaluados", count("NFR Attributes", "A"), "No equivale a requisitos aprobados"],
   ["Unidades inventariadas", count("Knowledge Unit Audit", "A"), "No equivale a revisión semántica"],
@@ -75,6 +75,15 @@ const metrics = [
   ["Desktop histórico PASS", profile("Desktop portable", "PASS", "historical"), "Referencia previa; no sumar"],
   ["Desktop histórico FAIL", profile("Desktop portable", "FAIL", "historical"), "Referencia previa; no sumar"],
   ["Replay cruzado no aditivo", has("Test Cases", "N", "overlap_not_additive"), "Oráculos repetidos con otros insumos; no sumar"],
+  ["Tareas en revisión vigente", has("Task Board", "Z", "review"), "Distinto del estado histórico de recepción"],
+  ["Revisión con residuales", has("Task Board", "Z", "reviewed_residuals"), "Decisión documentada, no aceptación"],
+  ["Tareas con trabajo de laboratorio", has("Task Board", "Z", "lab_work_verified"), "Sin activar consumidores"],
+  ["Cualificación documental", has("Task Board", "Z", "documentary_qualification"), "Criterios técnicos reservados"],
+  ["Transiciones vigentes", count("State Transitions", "A"), "Reproducibles desde Git"],
+  ["Casos vigentes sin disposición", `COUNTIFS(${range("Test Cases", "N")},"current",${range("Test Cases", "L")},"not_adjudicated")`, "421 pendientes en la línea base"],
+  ["Casos sin requisito individual", `COUNTBLANK(${range("Test Cases", "K")})`, "Contexto e infraestructura no acreditan requisitos"],
+  ["Vigentes con verificación individual", `COUNTIFS(${range("Test Cases", "N")},"current",${range("Test Cases", "R")},"individual_requirement_verification")`, "No incluye responsabilidad ni contexto"],
+
 
 ];
 model.sheets.Dashboard.rows = metrics.map(([label, , basis]) => [label, null, basis]);
@@ -152,7 +161,7 @@ dashboard.getRange("F6:F10").formulas = [[ "=B7" ], [ "=B8" ], [ "=B9" ], [ "=B1
 dashboard.getRange("E5:F5").format.font.bold = true;
 dashboard.getRange("E:E").format.columnWidth = 21;
 const chart = dashboard.charts.add("bar", dashboard.getRange("E5:F10"));
-chart.title = "Tareas por flujo conciliado";
+chart.title = "Línea base: tareas por flujo histórico";
 chart.setPosition("E12", "L26");
 
 const test_rows = model.sheets["Test Cases"].rows.length;
@@ -179,7 +188,19 @@ const calculated = Object.fromEntries(metrics.map(([label], i) => [label, comput
 const current = model.summary.execution_populations.current;
 const historical = model.summary.test_results;
 const populations = model.summary.execution_populations.campaigns;
+const op = model.summary.operational;
 const expected_populations = {
+  "Tareas en revisión vigente": op.states.review ?? 0,
+  "Revisión con residuales": op.states.reviewed_residuals ?? 0,
+  "Tareas con trabajo de laboratorio": op.states.lab_work_verified ?? 0,
+  "Cualificación documental": op.states.documentary_qualification ?? 0,
+  "Transiciones vigentes": op.transitions,
+  "Casos vigentes sin disposición": op.links.undisposed_after.current ?? 0,
+  "Pruebas sin disposición de trazabilidad": Object.values(op.links.undisposed_after).reduce((a, b) => a + b, 0),
+  "Casos sin requisito individual": op.links.without_individual_requirement,
+  "Dependencias obligatorias sin cumplimiento": op.dependencies.mandatory_edges,
+  "Vigentes con verificación individual": op.links.current_role_counts.individual_requirement_verification ?? 0,
+
   "Roku vigente PASS": current["Roku local vigente"].PASS ?? 0,
   "Roku vigente FAIL": current["Roku local vigente"].FAIL ?? 0,
   "Desktop vigente PASS": current["Desktop portable vigente"].PASS ?? 0,

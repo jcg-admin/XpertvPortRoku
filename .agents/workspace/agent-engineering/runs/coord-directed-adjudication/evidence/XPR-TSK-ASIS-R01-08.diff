@@ -1,0 +1,353 @@
+diff --git a/coordination-proposals/XPR-TSK-ASIS-R01-08/manifest_locator_resolution.py b/coordination-proposals/XPR-TSK-ASIS-R01-08/manifest_locator_resolution.py
+new file mode 100644
+index 0000000..336ffd3
+--- /dev/null
++++ b/coordination-proposals/XPR-TSK-ASIS-R01-08/manifest_locator_resolution.py
+@@ -0,0 +1,84 @@
++"""Resuelve punteros explícitos sin ejecutar consumidores ni cambiar manifiestos."""
++
++import hashlib
++import json
++from pathlib import PurePosixPath
++
++
++def sha(raw):
++    """Identifica bytes sin admitir una representación alterna."""
++    return hashlib.sha256(raw).hexdigest()
++
++
++def git_blob(raw):
++    """Calcula el identificador Git del blob, no la identidad del artefacto."""
++    return hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
++
++
++def read_json(raw):
++    """Rechaza propiedades duplicadas antes de construir un índice."""
++    def unique(pairs):
++        result = {}
++        for key, value in pairs:
++            if key in result:
++                raise ValueError(f"Duplicate key: {key}")
++            result[key] = value
++        return result
++    return json.loads(raw, object_pairs_hook=unique)
++
++
++def canonical(value):
++    """No permite rutas implícitas, normalización silenciosa ni fallback."""
++    path = PurePosixPath(value)
++    if (not path.parts or path.is_absolute() or str(path) != value or
++            ".." in path.parts or ".git" in path.parts or "\\" in value or ":" in value):
++        raise ValueError(f"Noncanonical path: {value}")
++    return value
++
++
++def verify_bytes(raw, expected):
++    """Exige correspondencia de tamaño, SHA-256 y blob Git."""
++    if (len(raw), sha(raw), git_blob(raw)) != (expected["size"], expected["sha256"], expected["git_blob"]):
++        raise ValueError("Locator bytes differ from declared identity")
++
++
++def resolve_locators(overlay_bytes, manifest_bytes, candidates, expected_keys):
++    """Concilia una sola lectura de cada autoridad y separa presencia de permiso."""
++    overlay, frozen = read_json(overlay_bytes), read_json(manifest_bytes)
++    if len(expected_keys) != len(set(expected_keys)) or set(overlay) != set(expected_keys):
++        raise ValueError("Unexpected locator population")
++    manifest_digest = sha(manifest_bytes)
++    results = []
++    for key in expected_keys:
++        row = overlay[key]
++        group, _, index = row["historical_pointer"].split("/")
++        if group != "" or not index.isdecimal() or str(int(index)) != index:
++            raise ValueError("Invalid history locator")
++        group = row["historical_pointer"].split("/")[1]
++        if group not in ("artifacts", "dependencies") or int(index) >= len(frozen.get(group, ())):
++            raise ValueError(f"Missing frozen locator: {key}")
++        original = frozen[group][int(index)]
++        active = row["active_candidate"]
++        src = canonical(active["source"])
++        target = canonical(active["proposed_destination"])
++        if group == "artifacts":
++            raw = json.dumps(original, sort_keys=True, separators=(",", ":")).encode()
++            if (key != "artifact:" + index or original["path"] != src
++                    or sha(raw) != row["historical_record_sha256"]
++                    or (original["size"], original["sha256"]) !=
++                    (active["original_identity"]["size"], active["original_identity"]["sha256"])):
++                raise ValueError(f"Frozen artifact identity differs: {key}")
++        elif (key != f"dependency:/dependencies/{index}" or src != original
++              or row["historical_value"] != original or row["manifest_preimage_sha256"] != manifest_digest):
++            raise ValueError(f"Frozen dependency identity differs: {key}")
++        if target not in candidates:
++            raise ValueError(f"Candidate not present: {target}")
++        mode, payload = candidates[target]
++        if mode != active["destination_mode"] or mode not in ("100644", "100755"):
++            raise ValueError(f"Indirect candidate or inconsistent mode: {target}")
++        verify_bytes(payload, active["destination_identity"])
++        results.append({"key": key, "historical_pointer": row["historical_pointer"], "source": src,
++                        "original_identity": active["original_identity"], "candidate": target,
++                        "candidate_identity": active["destination_identity"], "present": True,
++                        "execution_authorized": False, "disposition": row["disposition"]})
++    return results
+diff --git a/coordination-proposals/XPR-TSK-ASIS-R01-08/media_characterize_with_explicit_resolution.py b/coordination-proposals/XPR-TSK-ASIS-R01-08/media_characterize_with_explicit_resolution.py
+new file mode 100644
+index 0000000..445756f
+--- /dev/null
++++ b/coordination-proposals/XPR-TSK-ASIS-R01-08/media_characterize_with_explicit_resolution.py
+@@ -0,0 +1,214 @@
++"""Caracteriza medios propios con FFmpeg; no ejecuta código Roku."""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import threading
++from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++from urllib.request import Request, urlopen
++
++LANGUAGES = 'eng spa por fra deu ita jpn spa kor zho rus ara pol nld swe dan fin nor ces hun'.split()
++
++
++def sha(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def execute(args, cwd):
++    result = subprocess.run(args, cwd=cwd, capture_output=True, timeout=45,
++                            check=True)
++    return result.stdout
++
++
++def ffmpeg(dest, *args):
++    execute(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *args],
++            dest)
++
++
++def probe(dest, name, *args):
++    return json.loads(execute(['ffprobe', '-v', 'error', *args,
++                               '-of', 'json', name], dest))
++
++
++def packets(raw):
++    assert len(raw) % 188 == 0
++    for offset in range(0, len(raw), 188):
++        p = raw[offset:offset + 188]
++        assert p[0] == 0x47
++        yield offset, p, ((p[1] & 31) << 8) | p[2]
++
++
++def crc32_mpeg(section):
++    value = 0xffffffff
++    for byte in section:
++        value ^= byte << 24
++        for _ in range(8):
++            value = ((value << 1) ^ (0x04c11db7 if value >> 31 else 0)) & 0xffffffff
++    return value
++
++
++def generate(dest):
++    # Persistir los originales antes de aplicar cualquier comprobación.
++    dest.mkdir(parents=True, exist_ok=False)
++    ffmpeg(dest, '-f', 'lavfi', '-i',
++           'testsrc2=size=320x240:rate=25:duration=4', '-an', '-c:v',
++           'mpeg2video', '-bf', '0', '-g', '12', '-q:v', '3', '-threads',
++           '1', '-muxdelay', '0', '-muxpreload', '0', '-f', 'mpegts', 'a.ts')
++    ffmpeg(dest, '-i', 'a.ts', '-map', '0:v:0', '-c', 'copy',
++           '-output_ts_offset', '90', '-muxdelay', '0', '-muxpreload', '0',
++           '-mpegts_flags', 'initial_discontinuity', '-f', 'mpegts', 'b.ts')
++    (dest / 'gap.ts').write_bytes((dest / 'a.ts').read_bytes() +
++                                  (dest / 'b.ts').read_bytes())
++    for name in ['run1', 'run2']:
++        (dest / name).mkdir()
++        ffmpeg(dest / name, '-i', '../a.ts', '-map', '0:v:0', '-c', 'copy',
++               '-f', 'hls', '-hls_time', '1', '-hls_list_size', '2',
++               '-start_number', '90', '-hls_segment_filename', 's%03d.ts',
++               'index.m3u8')
++    args = ['-f', 'lavfi', '-i', 'sine=440:d=0.25']
++    for i, lang in enumerate(LANGUAGES):
++        args.extend(['-map', '0:a:0', f'-metadata:s:a:{i}', f'language={lang}'])
++    ffmpeg(dest, *args, '-c:a', 'aac', '-b:a', '32k', '-f', 'mpegts',
++           'wide-pmt.ts')
++    manifest = {p.relative_to(dest).as_posix(): sha(p.read_bytes())
++                for p in sorted(dest.rglob('*')) if p.is_file()}
++    (dest / 'originals.json').write_text(json.dumps(manifest, indent=2) + '\n')
++
++
++def verify_hls(dest):
++    first = {p.name: sha(p.read_bytes()) for p in (dest / 'run1').iterdir()}
++    second = {p.name: sha(p.read_bytes()) for p in (dest / 'run2').iterdir()}
++    assert first == second and len(first) == 5
++    playlist = (dest / 'run1/index.m3u8').read_text()
++    assert '#EXT-X-MEDIA-SEQUENCE:92' in playlist
++    assert '#EXT-X-ENDLIST' in playlist
++    return {'separate_ffmpeg_invocations': 2, 'files_equal': len(first),
++            'hashes': dict(sorted(first.items())), 'playlist': playlist,
++            'limit': 'finite HLS output; no live restart or Roku execution'}
++
++
++def fetch_ranges(raw):
++    # Servidor de fixture inmutable, no implementación del Bridge.
++    etag = '"' + sha(raw) + '"'
++    ranges = [(0, 65535), (len(raw) - 131072, len(raw) - 1)]
++
++    class Handler(BaseHTTPRequestHandler):
++        def do_GET(self):
++            value = self.headers.get('Range')
++            if self.path != '/sample.ts' or value not in {
++                    f'bytes={lo}-{hi}' for lo, hi in ranges}:
++                self.send_error(400)
++                return
++            lo, hi = map(int, value[6:].split('-'))
++            body = raw[lo:hi + 1]
++            self.send_response(206)
++            self.send_header('ETag', etag)
++            self.send_header('Content-Range', f'bytes {lo}-{hi}/{len(raw)}')
++            self.send_header('Content-Length', str(len(body)))
++            self.end_headers()
++            self.wfile.write(body)
++
++        def log_message(self, *args):
++            pass
++
++    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
++    thread = threading.Thread(target=server.serve_forever, daemon=True)
++    thread.start()
++    samples = []
++    metadata = []
++    try:
++        for lo, hi in ranges:
++            url = f'http://127.0.0.1:{server.server_port}/sample.ts'
++            request = Request(url, headers={'Range': f'bytes={lo}-{hi}'})
++            with urlopen(request, timeout=5) as response:
++                data = response.read()
++                assert response.status == 206
++                assert response.headers['ETag'] == etag
++                assert response.headers['Content-Range'] == f'bytes {lo}-{hi}/{len(raw)}'
++                assert data == raw[lo:hi + 1]
++                samples.append(data)
++                metadata.append({'range': [lo, hi], 'status': 206,
++                                 'etag': etag, 'bytes': len(data), 'sha256': sha(data)})
++    finally:
++        server.shutdown()
++        server.server_close()
++        thread.join(timeout=5)
++    return samples, metadata
++
++
++def pts(dest, name):
++    p = probe(dest, name, '-select_streams', 'v:0', '-show_packets',
++              '-show_entries', 'packet=pts,pos')['packets']
++    return [int(x['pts']) for x in p]
++
++
++def verify_gap(dest, work):
++    raw = (dest / 'gap.ts').read_bytes()
++    assert raw == (dest / 'a.ts').read_bytes() + (dest / 'b.ts').read_bytes()
++    samples, metadata = fetch_ranges(raw)
++    for name, data in zip(['head.ts', 'tail.ts'], samples, strict=True):
++        (work / name).write_bytes(data)
++    full = pts(dest, 'gap.ts')
++    head, tail = pts(work, 'head.ts'), pts(work, 'tail.ts')
++    frames = probe(dest, 'gap.ts', '-count_frames', '-select_streams', 'v:0',
++                   '-show_entries', 'stream=nb_read_frames,r_frame_rate')['streams'][0]
++    assert len(full) == int(frames['nb_read_frames']) == 200
++    assert frames['r_frame_rate'] == '25/1'
++    jumps = [(i, full[i] - full[i-1]) for i in range(1, len(full))
++             if full[i] - full[i-1] != 3600]
++    assert len(jumps) == 1 and jumps[0][0] == 100 and jumps[0][1] > 90000
++    flags = [o for o, p, pid in packets(raw) if pid == 256 and
++             (p[3] >> 4) & 2 and p[4] > 0 and p[5] & 128]
++    assert len(flags) == 1 and 65536 <= flags[0] < len(raw) - 131072
++    assert head[0] == full[0] and tail[-1] == full[-1]
++    apparent = (tail[-1] - head[0]) // 90000
++    assert apparent == 93
++    return {'ranges': metadata, 'video_pid': 256, 'packets_with_pts': len(full),
++            'decoded_frames': int(frames['nb_read_frames']), 'fps': '25/1',
++            'coded_frame_seconds': 8, 'first_pts': head[0], 'last_pts': tail[-1],
++            'sample_packet_counts': [len(head), len(tail)], 'pts_jumps': jumps,
++            'discontinuity_packet_offsets': flags, 'endpoint_delta_floor_seconds': apparent,
++            'limit': 'frame count is not wall-clock presentation duration; FFprobe and local HTTP only'}
++
++
++def verify_pmt(dest):
++    raw = (dest / 'wide-pmt.ts').read_bytes()
++    program = probe(dest, 'wide-pmt.ts', '-show_programs')['programs'][0]
++    tracks = [{'pid': int(s['id'], 16), 'language': s['tags']['language']}
++              for s in program['streams']]
++    assert [s['language'] for s in tracks] == LANGUAGES
++    assert len(tracks) == program['nb_streams'] == 20
++    section = bytearray()
++    offsets = []
++    size = None
++    for offset, p, pid in packets(raw):
++        if pid != program['pmt_pid']:
++            continue
++        afc = (p[3] >> 4) & 3
++        if afc not in [1, 3]:
++            continue
++        start = 4 if afc == 1 else 5 + p[4]
++        if p[1] & 64:
++            if offsets:
++                raise AssertionError('PMT incompleta')
++            start += 1 + p[start]
++            size = 3 + ((p[start+1] & 15) << 8) + p[start+2]
++        if size is None:
++            continue
++        offsets.append(offset)
++        section.extend(p[start:])
++        if len(section) >= size:
++            break
++    assert size == 236 and len(offsets) == 2
++    assert section[0] == 2 and crc32_mpeg(section[:size]) == 0
++    assert [s['pid'] for s in tracks if s['language'] == 'spa'] == [257, 263]
++    return {'pmt_pid': program['pmt_pid'], 'section_bytes': size,
++            'packet_offsets': offsets, 'crc_valid': True, 'tracks': tracks,
++            'limit': 'FFprobe and PSI inspection; no proxy or audio selection executed'}
++
++
++
++def prepare_media_inputs(root, identity_records, requests):
++    from media_input_resolution import resolve_media
++    return resolve_media(root, identity_records, requests)
+diff --git a/coordination-proposals/XPR-TSK-ASIS-R01-08/media_input_resolution.py b/coordination-proposals/XPR-TSK-ASIS-R01-08/media_input_resolution.py
+new file mode 100644
+index 0000000..3d8aa80
+--- /dev/null
++++ b/coordination-proposals/XPR-TSK-ASIS-R01-08/media_input_resolution.py
+@@ -0,0 +1,37 @@
++"""Verifica identidades de medios sin decodificar ni procesar contenido."""
++
++import stat
++from pathlib import Path
++
++from manifest_locator_resolution import canonical, verify_bytes
++
++
++def resolve_media(root, entries, requested):
++    """Usa identidad completa y conserva ámbitos separados para ambas playlists."""
++    if not root.is_absolute() or root.resolve() != root or not root.is_dir():
++        raise ValueError("An explicit canonical root is required")
++    index = {}
++    for item in entries:
++        key = canonical(item["path"])
++        if key in index:
++            raise ValueError(f"Duplicate media locator: {key}")
++        index[key] = item
++    output = []
++    if len(requested) != len(set(requested)):
++        raise ValueError("Duplicate requested input")
++    for key in requested:
++        key = canonical(key)
++        if key not in index:
++            raise ValueError(f"Undeclared media input: {key}")
++        item = index[key]
++        path = root / key
++        if path.resolve() != path or not path.is_file():
++            raise ValueError(f"Missing or indirect media input: {key}")
++        mode = "100755" if path.stat().st_mode & stat.S_IXUSR else "100644"
++        if mode != item["mode"]:
++            raise ValueError(f"Unexpected media file mode: {key}")
++        verify_bytes(path.read_bytes(), {**item, "git_blob": item["blob"]})
++        output.append({"path": key, "revision": item["revision"],
++                       "context": Path(key).parent.as_posix(),
++                       "sha256": item["sha256"], "execution_authorized": False})
++    return output

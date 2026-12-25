@@ -1,0 +1,253 @@
+{
+  "base": "5465e1be0ae92d696c81972b7e9ed35c4a238e0d",
+  "laboratory_evidence": {
+    "path": ".agents/workspace/agent-engineering/runs/coord-directed-adjudication/evidence/laboratory.json",
+    "sha256": "a6282c67fc566ce937c68447a53435d639e4cceaa9220093488368cdaf6a541b"
+  },
+  "reviews": [
+    {
+      "task": "XPR-TSK-ASIS-D01-08",
+      "disposition": "reviewed_with_residuals",
+      "finding": "36 rutas conservadas; cero expedientes recreados. La clasificación no admite ni retira consumidores.",
+      "next_action": "Mantener los expedientes y reservas bajo adjudicación de Coordinación.",
+      "proof": {
+        "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0007/XPR-TSK-ASIS-D01-08/admission_readiness.json",
+        "checks": {
+          "candidate_dossiers_recreated": 0,
+          "retirement_authorized": false,
+          "assigned_paths_preserved": 36
+        },
+        "format": "json"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-08",
+      "disposition": "reviewed_with_residuals",
+      "finding": "38 relaciones residuales; no se concede cierre dinámico.",
+      "next_action": "Conciliar inspect_pe y la referencia histórica research/packages.py del corte D02-09.",
+      "proof": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0007/XPR-TSK-ASIS-D02-08/residual_consumer_dispositions.json",
+        "checks": {
+          "relations|count": 38,
+          "new_dynamic_closure_claims": 0
+        },
+        "format": "json"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-08",
+      "disposition": "reviewed_with_residuals",
+      "finding": "60 localizadores más una dependencia, con reversión en propuesta separada; manifiesto intacto.",
+      "next_action": "Conservar /dependencies/0 sin activar mientras se adjudica su variante y sus dependencias.",
+      "proof": {
+        "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0007/XPR-TSK-ASIS-D03-08/manifest_locator_proposal.json",
+        "checks": {
+          "forward|count": 61,
+          "inverse|count": 61,
+          "aggregate_modified": false
+        },
+        "format": "json"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-07",
+      "disposition": "reviewed_with_residuals",
+      "finding": "21 vínculos de dependencia inspeccionados sin importar consumidores.",
+      "next_action": "Usar únicamente el resolvedor de laboratorio; conservar dos playlists con distintos padres.",
+      "proof": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/consumer_resolution.json",
+        "checks": {
+          "dependency_edges|count": 21,
+          "dynamic_closure": "NOT_VERIFIED"
+        },
+        "format": "json"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-07",
+      "disposition": "reviewed_with_residuals",
+      "finding": "41 localizadores literales y límites de imports conservados; cierre dinámico no verificado.",
+      "next_action": "Revisar el sucesor de raíz explícita antes de autorizar prepare o brs.",
+      "proof": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R02-07/consumer_resolution.json",
+        "checks": {
+          "literal_matches|count": 41,
+          "dynamic_closure": "NOT_VERIFIED"
+        },
+        "format": "json"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-07",
+      "disposition": "reviewed_with_residuals",
+      "finding": "34 coincidencias literales; no hay observación de salida audible ni activación de medios.",
+      "next_action": "Conservar inputs y herramientas explícitas sin invocar FFmpeg ni FFprobe.",
+      "proof": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/consumer_resolution.json",
+        "checks": {
+          "literal_matches|count": 34,
+          "dynamic_closure": "NOT_VERIFIED"
+        },
+        "format": "json"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q01-06",
+      "disposition": "reviewed_with_residuals",
+      "finding": "22 rutas comprobadas en el expediente de admisión; BLD07 permanece pendiente.",
+      "next_action": "Separar las seis operaciones reservadas de las referencias congeladas de Q01-07.",
+      "proof": {
+        "path": ".agents/workspace/build-engineering/runs/w03-as-is-0005/XPR-TSK-ASIS-Q01-06/admission_readiness.json",
+        "checks": {
+          "no_retirement": true,
+          "BLD07": "pending",
+          "rows|count": 22
+        },
+        "format": "json"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q02-06",
+      "disposition": "reviewed_with_residuals",
+      "finding": "12 rutas comprobadas; la resolución de entradas no admite un build histórico.",
+      "next_action": "Conservar el arnés de recuperación sin ejecución y las dos operaciones reservadas.",
+      "proof": {
+        "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0005/XPR-TSK-ASIS-Q02-06/admission_readiness.json",
+        "checks": {
+          "no_retirement": true,
+          "BLD07": "pending",
+          "rows|count": 12
+        },
+        "format": "json"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-04",
+      "disposition": "reviewed_with_residuals",
+      "finding": "RED/GREEN determinista del modelo; no constata sincronización real, STOP ni entrega por socket.",
+      "next_action": "Cualificar el runtime nativo por separado sin promover el modelo.",
+      "proof": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/verification.json",
+        "checks": {
+          "deterministic_replay": true,
+          "green_exit": 0,
+          "red_exit": 1,
+          "native_executed": false
+        },
+        "format": "json"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "disposition": "reviewed_with_residuals",
+      "finding": "Ocho resultados del modelo; no prueban planificador físico ni correlación efectiva de retardo.",
+      "next_action": "Correlacionar host, propietario y época bajo runtime nativo antes del cierre.",
+      "proof": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test-results.json",
+        "checks": {
+          "classification": "MODEL_ORACLE_ONLY",
+          "results|count": 8
+        },
+        "format": "json"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-03",
+      "disposition": "reviewed_with_residuals",
+      "finding": "Matriz de 16 cruces, cuatro perfiles y cinco arneses. Ninguna ejecución STA.",
+      "next_action": "Ejecutar el kit sólo en escritorio Windows autorizado con volumen NTFS.",
+      "proof": {
+        "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/sta-qualification-matrix.json",
+        "checks": {
+          "profiles|count": 4,
+          "probes|count": 5,
+          "rows|count": 16,
+          "executed": false
+        },
+        "format": "json"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-02",
+      "disposition": "dependency_pending",
+      "finding": "Expediente documental localizado, pero D05-01 es dependencia exigida y su adjudicación no se infiere.",
+      "next_action": "Resolver D05-01 antes de cerrar D05-02; no ejecutar originales.",
+      "proof": {
+        "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+        "checks": {},
+        "format": "text",
+        "anchor": "arneses"
+      }
+    }
+  ],
+  "directed": [
+    {
+      "task": "XPR-TSK-ASIS-D01-09",
+      "entry": "bounded_reference_full_parent_pending",
+      "disposition": "lab_verified_dependency_pending",
+      "observed": "145 localizadores y sus identidades históricas/candidatas; controles de rechazo.",
+      "limitation": "Bundle padre W02 incremental sin su cadena completa. No activar ni escribir el manifiesto."
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-09",
+      "entry": "bounded_reference_full_parent_pending",
+      "disposition": "lab_composed_with_residual",
+      "observed": "Nueve piezas compuestas y reversión exacta del índice.",
+      "limitation": "inspect_pe: ruta guardada exacta fuera de la porción. research/packages.py se resuelve como blob en 6815806, no como ruta vigente. Sin cierre transitivo, carga ni padre W02 restaurado."
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-09",
+      "entry": "bounded_reference_full_parent_pending",
+      "disposition": "lab_composed_with_residual",
+      "observed": "Cuatro insumos y sondeo focal compuestos bajo identidad; parche reversible.",
+      "limitation": "inspect_pe: ruta guardada exacta fuera de la porción. research/packages.py se resuelve como blob en 6815806, no como ruta vigente. Sin cierre transitivo, carga ni padre W02 restaurado."
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-08",
+      "entry": "bounded_reference_full_parent_pending",
+      "disposition": "lab_verified_dependency_pending",
+      "observed": "14 identidades y dos playlists distinguidas por ruta; propuesta reversible.",
+      "limitation": "No se restauró la cadena completa del padre W01. No procesar medios ni activar el consumidor."
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-08",
+      "entry": "bounded_reference_full_parent_pending",
+      "disposition": "lab_proposal_with_residual",
+      "observed": "Sucesor con localizadores explícitos; oráculos AST preservados y parche reversible.",
+      "limitation": "No se restauró el padre W01; no ejecutar prepare, execute ni brs."
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-08",
+      "entry": "bounded_reference_full_parent_pending",
+      "disposition": "lab_proposal_with_residual",
+      "observed": "Sucesor con reporte, herramientas e inputs explícitos; 13 aserciones conservadas y parche reversible.",
+      "limitation": "No se restauró el padre W01; ninguna carga dinámica ni procesamiento multimedia autorizado."
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q01-07",
+      "entry": "verified_exact_parent_and_reference",
+      "disposition": "documentary_verified_execution_reserved",
+      "observed": "115 localizadores congelados verificados y dos sucesores con AST equivalente sin docstrings.",
+      "limitation": "Padre W03 recuperado; seis operaciones siguen reservadas, sin activación X02 ni cambios en BLD07."
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q02-07",
+      "entry": "verified_exact_parent_and_reference",
+      "disposition": "documentary_verified_execution_reserved",
+      "observed": "64 localizadores congelados verificados y sucesor con AST equivalente sin docstrings.",
+      "limitation": "Padre W03 recuperado; dos operaciones siguen reservadas, sin ejecutar arneses históricos ni construcción."
+    }
+  ],
+  "rtm_context": [
+    {
+      "requirement": "REC-02",
+      "capability": "CAP-01",
+      "shared_document": "/analysis/catalog"
+    },
+    {
+      "requirement": "REC-04",
+      "capability": "CAP-05",
+      "shared_document": "/architecture/duration"
+    }
+  ]
+}

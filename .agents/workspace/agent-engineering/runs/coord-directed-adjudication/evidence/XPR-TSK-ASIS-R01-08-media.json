@@ -1,0 +1,100 @@
+[
+  {
+    "path": "research/worker01/inc-0007/originals/a.ts",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals",
+    "sha256": "72ae3e25d67e59e808e3469e4cdfdda0ce883277071fea617e2ee8bf21efd1f8",
+    "execution_authorized": false
+  },
+  {
+    "path": "research/worker01/inc-0007/originals/b.ts",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals",
+    "sha256": "46d6a34073f040061d58c7464fef1422f985f5cdd4bd416524073ebd162faa33",
+    "execution_authorized": false
+  },
+  {
+    "path": "research/worker01/inc-0007/originals/gap.ts",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals",
+    "sha256": "7673cb60ae6289c975c9431d2d3cf51b1276ae66e71eb506bfb27124edad97f8",
+    "execution_authorized": false
+  },
+  {
+    "path": "research/worker01/inc-0007/originals/run1/index.m3u8",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals/run1",
+    "sha256": "bd332c0aa99ac26779f37671d35166e3489e7fd11a59491c29dea1b3fe9b62aa",
+    "execution_authorized": false
+  },
+  {
+    "path": "research/worker01/inc-0007/originals/run1/s090.ts",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals/run1",
+    "sha256": "6b47d067eb3b1d8cac22740c49453053ba08eefe5c18e0dafe64bc4eccf22fe6",
+    "execution_authorized": false
+  },
+  {
+    "path": "research/worker01/inc-0007/originals/run1/s091.ts",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals/run1",
+    "sha256": "21d37756227e1d08c13dd0c4854fcd2fbac94fc5afd1bc48bac17e38bb3f45c7",
+    "execution_authorized": false
+  },
+  {
+    "path": "research/worker01/inc-0007/originals/run1/s092.ts",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals/run1",
+    "sha256": "ed91aa547a59294dc7716cef16124ebb1e6ab7ffad30abfe54564376f2217684",
+    "execution_authorized": false
+  },
+  {
+    "path": "research/worker01/inc-0007/originals/run1/s093.ts",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals/run1",
+    "sha256": "f0c2fe4a6190fdfcb56e68b389c0c22a8664fc9ca9bef5e74c0e006d5a75edea",
+    "execution_authorized": false
+  },
+  {
+    "path": "research/worker01/inc-0007/originals/run2/index.m3u8",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals/run2",
+    "sha256": "bd332c0aa99ac26779f37671d35166e3489e7fd11a59491c29dea1b3fe9b62aa",
+    "execution_authorized": false
+  },
+  {
+    "path": "research/worker01/inc-0007/originals/run2/s090.ts",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals/run2",
+    "sha256": "6b47d067eb3b1d8cac22740c49453053ba08eefe5c18e0dafe64bc4eccf22fe6",
+    "execution_authorized": false
+  },
+  {
+    "path": "research/worker01/inc-0007/originals/run2/s091.ts",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals/run2",
+    "sha256": "21d37756227e1d08c13dd0c4854fcd2fbac94fc5afd1bc48bac17e38bb3f45c7",
+    "execution_authorized": false
+  },
+  {
+    "path": "research/worker01/inc-0007/originals/run2/s092.ts",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals/run2",
+    "sha256": "ed91aa547a59294dc7716cef16124ebb1e6ab7ffad30abfe54564376f2217684",
+    "execution_authorized": false
+  },
+  {
+    "path": "research/worker01/inc-0007/originals/run2/s093.ts",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals/run2",
+    "sha256": "f0c2fe4a6190fdfcb56e68b389c0c22a8664fc9ca9bef5e74c0e006d5a75edea",
+    "execution_authorized": false
+  },
+  {
+    "path": "research/worker01/inc-0007/originals/wide-pmt.ts",
+    "revision": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+    "context": "research/worker01/inc-0007/originals",
+    "sha256": "7dbe326843e1178ab6909170c52f0260afe1cb754363597abfc792c4d1df4ebc",
+    "execution_authorized": false
+  }
+]

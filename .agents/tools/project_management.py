@@ -16,6 +16,8 @@ import project_management_reconciliation
 import project_management_reproduced
 import project_management_populations
 import project_management_audio
+import project_management_adjudication
+import project_management_operational
 
 ROOT = Path(__file__).resolve().parents[2]
 MANAGEMENT = "doc/project-management/"
@@ -629,6 +631,8 @@ def build(root):
             authority, "EVIDENCES", obligation, code, authority,
         ])
         sheets["Compliance Matrix"]["rows"].append([obligation, code, bound, authority])
+    project_management_adjudication.apply(root, sheets, summary, registry)
+    project_management_operational.apply(root, sheets, summary, registry)
     return {"summary": summary, "sheets": sheets}
 
 

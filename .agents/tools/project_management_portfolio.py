@@ -25,12 +25,16 @@ def portfolio(model):
                      criterion, action, source])
     for task in sheets["Task Board"]["rows"]:
         ident, topic, pbi = task[:3]
-        state = task[5]
+        state = task[25] if len(task) > 25 else task[5]
         action = {
             "review": "Cotejar evidencia existente; decidir alcance y límite sin reactivar el despacho.",
             "refinement": "Verificar autoridad, entradas y DoR antes de cualquier nueva ejecución.",
             "in_progress": "Separar el criterio pendiente de la porción ya verificada; resolver dependencia.",
             "blocked": "Conservar impedimento; no impulsar tareas dependientes sin resolverlo.",
+            "reviewed_residuals": task[19],
+            "lab_work_verified": task[19],
+            "documentary_qualification": task[19],
+            "blocked_dependency": task[19],
         }.get(state, "Conservar estado y comprobar autoridad antes de actuar.")
         rows.append(["retained_task", ident, topic, state, task[3], pbi, task[16],
                      task[15], action, task[21]])

@@ -34,3 +34,4 @@ y referencian identificadores de planificación, sin redefinirlos.
    d05-provisional-coverage
    execution-populations
    coordination-portfolio
+   directed-coordination-adjudication

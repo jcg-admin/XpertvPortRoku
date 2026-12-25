@@ -158,6 +158,27 @@
       "basis": "El lector exige 206, Content-Range y tamaño. PTS extremos dan estimación, no duración exacta ni continuidad del tramo omitido."
     },
     {
+      "unit": "XPR-KU-00075",
+      "path": "doc/architecture/duration.rst",
+      "indexed_sha256": "79888832e5d8387f9b53e09eee14112f2e3a326dcd67fc2a38fcdff55f9ea476",
+      "disposition": "known_test_boundary",
+      "basis": "El arnés con dobles separa cálculo y cercado de callbacks: un total discrepante no publica; nodo ajeno y generación obsoleta conservan 15 s, y sólo el evento vigente publica 150 s. PTS de extremos iguales no prueba que ambas muestras pertenezcan a una entidad."
+    },
+    {
+      "unit": "XPR-KU-00076",
+      "path": "doc/architecture/duration.rst",
+      "indexed_sha256": "a81beb3257ae5b6a59e2834acc7b7aada648d1a8396021be30bc30db607bdd86",
+      "disposition": "known_test_boundary",
+      "basis": "El cambio de RED [90,90,0] a GREEN [90,0,0] sólo discrimina ETag no vacíos contradictorios visibles. No acredita política para ETag ausente o débil, If-Range, recepción nativa ni borrado físico. Los 93 s del fixture son estimación por extremos."
+    },
+    {
+      "unit": "XPR-KU-00077",
+      "path": "doc/architecture/duration.rst",
+      "indexed_sha256": "1c21985ac5d3e89786aec26504d5d07d87ec4e62445356e0e85ea2c329cc9557",
+      "disposition": "known_test_boundary",
+      "basis": "La recepción reprodujo RED, GREEN y 28 observaciones con brs 0.45.0, además de validar el canal integrado con bsc 0.73.9. No demuestra adquisición nativa de cabeceras ni continuidad PTS."
+    },
+    {
       "unit": "XPR-KU-00078",
       "path": "doc/architecture/duration.rst",
       "indexed_sha256": "a812ded79c86370cbdc42f63ac65a0bdc917bf6e222dece798092fd39a12f03a",
@@ -249,6 +270,13 @@
       "basis": "Lectura estática de destinos y consumidores. HTTP 200 léxico, JSON y autorización son capas separadas; se conserva el límite sin conexiones reales."
     },
     {
+      "unit": "XPR-KU-00099",
+      "path": "doc/engineering/operational-profiles.rst",
+      "indexed_sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6",
+      "disposition": "method_boundary",
+      "basis": "Node/npm fijados se distinguen del almacenamiento por consumidor; brs y bsc comparten 28 originales, que no deben duplicarse en la contabilidad. Recuperar recibos no otorga activación global."
+    },
+    {
       "unit": "XPR-KU-00100",
       "path": "doc/architecture/ota.rst",
       "indexed_sha256": "4b8be205a7fca31441202982366f501be4b9c11f3f568bfcbd12796d91fa1889",
@@ -333,6 +361,27 @@
       "basis": "SK separa captura y consumo de intención; AT distingue nodo, JSON y lectura doble. Un aviso playing inyectado sin ID no demuestra envío tardío nativo."
     },
     {
+      "unit": "XPR-KU-00116",
+      "path": "doc/engineering/provenance.rst",
+      "indexed_sha256": "0afe7105511b6d06e9924861e4790afc5d4bbb2ba80b2049ac1ed957ddd35728",
+      "disposition": "retained_historical",
+      "basis": "Los cinco ZIP tienen correspondencia de rutas y bytes en árboles Git; ni la coincidencia ni el nombre de un recurso permiten atribuir el commit que produjo el paquete."
+    },
+    {
+      "unit": "XPR-KU-00117",
+      "path": "doc/engineering/provenance.rst",
+      "indexed_sha256": "64892813e1807af660537e85bff57fd93352948e9475be48f4e996dbdbd2bd8b",
+      "disposition": "retained_historical",
+      "basis": "Se conserva la genealogía de variantes A/B/C: versiones de recurso y nombres publicados cambian independientemente del árbol equivalente. No permite afirmar procedencia binaria exacta."
+    },
+    {
+      "unit": "XPR-KU-00118",
+      "path": "doc/engineering/provenance.rst",
+      "indexed_sha256": "102f75761dc738de6041c62f40215b54f1d95721f7b951068b388838f9e7bf30",
+      "disposition": "method_boundary",
+      "basis": "El delta distingue 44→46→47→48→49 y compara por ruta. Los 62 contenidos idénticos del contraste directo no prueban ausencia de diferencias de empaquetado ni ejecución."
+    },
+    {
       "unit": "XPR-KU-00131",
       "path": "doc/architecture/selector.rst",
       "indexed_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
@@ -396,11 +445,32 @@
       "basis": "M-01 protege vigencia de subtítulos/caché. M-03 observa solicitud de borrado, no borrado físico ni STOP completo."
     },
     {
+      "unit": "XPR-KU-00163",
+      "path": "doc/architecture/ts-proxy.rst",
+      "indexed_sha256": "cf74a39a32061b82568a59312bc70644b3c97848579f326d31195421a267fe38",
+      "disposition": "contract_boundary",
+      "basis": "XML y StartTsAudioProxy preservan URL, cabeceras, idioma, índice y generación VOD; la tarea corre en el canal sin depender de Bridge. El SVG permanece pendiente y el contrato no acredita ejecución nativa."
+    },
+    {
       "unit": "XPR-KU-00164",
       "path": "doc/architecture/ts-proxy.rst",
       "indexed_sha256": "ceab4f6c68f6bbd32e45370b07a4c2108fadbe370270fdfe506a141929648c2c",
       "disposition": "contract_boundary",
       "basis": "Identidad de ruta/generación y cabecera completa condicionan reemplazo de cliente; plazos y cierre no son SLA de Roku OS."
+    },
+    {
+      "unit": "XPR-KU-00165",
+      "path": "doc/architecture/ts-proxy.rst",
+      "indexed_sha256": "4419f4f7e5b9f68231de3da82db47ef0c02392bb86f5bf717457aedc3e1bbb9c",
+      "disposition": "known_test_boundary",
+      "basis": "El alcance integra PAT/PMT completas con CRC, índice explícito y conservación de PES sin transcodificar. Doce variantes dañadas no cambian; dobles de socket y roByteArray no prueban latencia ni reproducción. Las observaciones de inventario no acreditan atomicidad SceneGraph."
+    },
+    {
+      "unit": "XPR-KU-00166",
+      "path": "doc/architecture/ts-proxy.rst",
+      "indexed_sha256": "050dbd05bb697bb0793866da67e478482187837bce8093b2660fc6784c0c75bc",
+      "disposition": "known_test_boundary",
+      "basis": "La adjudicación provisional sólo abarca dobles: RED 3/14 y REFACTOR 14/14. T06 distingue una primera PMT sin publicación; H04 rechaza contradicción visible y no recupera claves ya colapsadas. No es admisión nativa."
     },
     {
       "unit": "XPR-KU-00167",
@@ -485,6 +555,13 @@
       "indexed_sha256": "dc2e2a094a402bc6a3f89086662178b788edcda5ac1d2f5f09181839e066a0c8",
       "disposition": "method_boundary",
       "basis": "Cinco riesgos candidatos con consecuencia y control. No se atribuyen probabilidades; el riesgo de migración no equivale a problema material."
+    },
+    {
+      "unit": "XPR-KU-00235",
+      "path": "doc/quality/recovery-verification.rst",
+      "indexed_sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5",
+      "disposition": "method_boundary",
+      "basis": "La verificación de recuperación conserva una bitácora por comando; cero es éxito local de ese comando y nulo significa no ejecutado. Ninguno sustituye el control de dispositivos."
     },
     {
       "unit": "XPR-KU-00270",
@@ -781,6 +858,13 @@
       "basis": "El consumidor Roku separa rutas native/tsidx/variant. La evidencia de modelos no confirma seek, STOP ni continuidad audible."
     },
     {
+      "unit": "XPR-KU-00360",
+      "path": "doc/engineering/operational-profiles.rst",
+      "indexed_sha256": "ef09313d2667dbd051939b175c404b27ddf1ffa342366553c423a6b6ab5b33e8",
+      "disposition": "known_test_boundary",
+      "basis": "Cuatro declaraciones Desktop y cinco arneses cotejados con obligaciones nativas acreditan inventario estático, no una distribución recompilada ni clasificación N4/N5."
+    },
+    {
       "unit": "XPR-KU-00361",
       "path": "doc/architecture/ota.rst",
       "indexed_sha256": "68621075ba7da9198efe640c16b1777abe14a275be41f9bac9cde6ca4360bf2d",
@@ -802,6 +886,13 @@
       "basis": "Distingue nodo, generación, resultado y host capturado. La parada sin SID no acredita la terminación remota de otro propietario."
     },
     {
+      "unit": "XPR-KU-00366",
+      "path": "doc/architecture/ts-proxy.rst",
+      "indexed_sha256": "b07ec95ce02dcef30f45af7d9f282a7be5688b67392b193e200f2574c0570906",
+      "disposition": "contract_boundary",
+      "basis": "El listener, el cliente atendido, el sucesor y el origen tienen responsabilidades diferenciadas. P5 no observa cierre explícito del sucesor en el camino detenido, pero no demuestra fuga. P6 distingue error vacío vigente de ready=false, sin acreditar emisión causal."
+    },
+    {
       "unit": "XPR-KU-00370",
       "path": "doc/quality/verification-model.rst",
       "indexed_sha256": "083c582f9d70bfc37553e97010524bc32aec12d9c5e16e130aa687e2e3b77692",
@@ -816,11 +907,32 @@
       "basis": "La propuesta D02 requiere probar STOP obsoleto y medir cierre lógico y físico por separado. No se adjudica sobre este corte."
     },
     {
+      "unit": "XPR-KU-00379",
+      "path": "doc/engineering/operational-profiles.rst",
+      "indexed_sha256": "4b0119353ffe6aae5d4c30c1aed580e02921b515c157655baa1114db508c7b40",
+      "disposition": "known_test_boundary",
+      "basis": "Dos fixtures discriminan copia CLI/API y check-only; bytes lógicos no significan RSS ni benchmark. Los perfiles candidatos no admiten X02 automáticamente."
+    },
+    {
+      "unit": "XPR-KU-00381",
+      "path": "doc/engineering/provenance.rst",
+      "indexed_sha256": "3f479b382557dcc8241934db2428e969568efd2f4f8155cdffe26ff35cd48ae3",
+      "disposition": "retained_historical",
+      "basis": "Ocho huellas por perfil separan cinco artefactos y tres documentos. Verificar SBOM y validación documental no equivale a recuperar bytes ausentes."
+    },
+    {
       "unit": "XPR-KU-00386",
       "path": "doc/standards/workspace-evolution-detail.rst",
       "indexed_sha256": "969042e08a01f24faced035293e81ac0b8b33f65f69a3cc9f55e0d1e1207f9a5",
       "disposition": "retained_historical",
       "basis": "Custodia privada y publicación institucional son distintas; deben preservarse instrumentación y oráculos de origen."
+    },
+    {
+      "unit": "XPR-KU-00389",
+      "path": "doc/quality/recovery-verification.rst",
+      "indexed_sha256": "4577ddf642e6f1afd5112940eb97e69e193a24945a8bb56b8020aba8854b0fb0",
+      "disposition": "known_test_boundary",
+      "basis": "Recepción y verificación de lote son controles distintos de instalación o reproducibilidad. Los 37 originales y seis avisos corresponden al corte histórico y no se recalculan por inferencia."
     },
     {
       "unit": "XPR-KU-00391",
@@ -872,11 +984,25 @@
       "basis": "Desktop recodifica y reordena; Roku observa PMT. La matriz exige identidad de pista y procedencia por transición en lugar de transferirla con un solo campo."
     },
     {
+      "unit": "XPR-KU-00400",
+      "path": "doc/architecture/duration.rst",
+      "indexed_sha256": "606cd56cf1ba3706f455ec1bc3ed7f6b42be02220a482500d76f8893ab396a93",
+      "disposition": "contract_boundary",
+      "basis": "ReadVodRange separa contradicción visible de identidad de entidad; igualdad de total y validador ausente o débil no prueban identidad. La aritmética de extremos no revela discontinuidad intermedia; solicitud de cancelación, intento de borrado y recurso ausente son efectos distintos."
+    },
+    {
       "unit": "XPR-KU-00401",
       "path": "doc/architecture/session-race.rst",
       "indexed_sha256": "9f1fc6f6a611b85f78dea5cb32ec78e1ff2f1282665deaead25baa0ca467f6fc",
       "disposition": "retained_historical",
       "basis": "Se separan llegada de resultado, host capturado, retiro sin SID y consumo de seek. B3 es inyección; el resto no se declara ejecutado."
+    },
+    {
+      "unit": "XPR-KU-00402",
+      "path": "doc/architecture/ts-proxy.rst",
+      "indexed_sha256": "099680dc929075e3e86797b4b6f57421ff19a96a7f312e67e3c52c66c4ad424d",
+      "disposition": "contract_boundary",
+      "basis": "P4/P5/P6 sustentan oráculos separados para transferencias lógicas, consumo, aceptación, publicación, entrega y cierre por identidad. El caso de parada con sucesor no acredita fuga y los dobles no confirman liberación efectiva."
     },
     {
       "unit": "XPR-KU-00404",
@@ -907,11 +1033,25 @@
       "basis": "Cruce D02-F/BR organiza oráculos de identidad, efecto y finalización. No es modificación de protocolo ni resultado posterior a 0002."
     },
     {
+      "unit": "XPR-KU-00414",
+      "path": "doc/engineering/provenance.rst",
+      "indexed_sha256": "1a4d68ee7eb3a3cb31ff8237c928a56e185a817ffd26763c6d5de02e113bc5f2",
+      "disposition": "retained_historical",
+      "basis": "Diez registros optimized/diagnostic corresponden a cinco identidades. La búsqueda delimitada sin coincidencias exactas no implica inexistencia ni permite reconstruir los faltantes."
+    },
+    {
       "unit": "XPR-KU-00416",
       "path": "doc/quality/qualification-register.rst",
       "indexed_sha256": "d1105bcdff33266c8b385e2d55a2a5f75d8673e285df4df4747f4de3a936088e",
       "disposition": "retained_historical",
       "basis": "Diez registros Q02 conciliados, cinco identidades no recuperadas; no se incrementa el nivel de calificación."
+    },
+    {
+      "unit": "XPR-KU-00418",
+      "path": "doc/quality/recovery-verification.rst",
+      "indexed_sha256": "be3d0409a6aaac3089ef22781b96ebf3646340cd5179589a28f806228f6d7101",
+      "disposition": "known_test_boundary",
+      "basis": "El fixture de custodia conserva el parcial sin registro de finalización y no observa ejecución externa. El doble y la guarda Python no son aislamiento general."
     },
     {
       "unit": "XPR-KU-00419",
@@ -921,11 +1061,25 @@
       "basis": "El doble separa cinco estados; PID reutilizado, ordinal reordenado o mismo idioma no demuestran identidad. Seis PID Desktop no equivalen a salida audible."
     },
     {
+      "unit": "XPR-KU-00420",
+      "path": "doc/architecture/duration.rst",
+      "indexed_sha256": "650db76df42902de09ef666f1b38cfe69dd49fa051e016bc78795de6fbcfbb39",
+      "disposition": "known_test_boundary",
+      "basis": "El modelo discriminó entidades distintas con el mismo total y secuencias PTS distintas con extremos iguales; también separó cancelación de borrado fallido. Los 93 s no acreditan duración exacta ni los dobles cualificación nativa."
+    },
+    {
       "unit": "XPR-KU-00421",
       "path": "doc/architecture/session-race.rst",
       "indexed_sha256": "3ffbf6b43ecd0c32b894cabd847d90d71615b27e36715b53bb3fd240ae68fe6d",
       "disposition": "known_test_boundary",
       "basis": "Modelo sintético separa STOP sin SID, host capturado y efecto playing retenido. No se adjudica causalidad nativa."
+    },
+    {
+      "unit": "XPR-KU-00422",
+      "path": "doc/architecture/ts-proxy.rst",
+      "indexed_sha256": "e33c3edf1053e45fc3f13636cf30e7f0fbdc0757aeaaa354b22f1c52dba3e8f1",
+      "disposition": "known_test_boundary",
+      "basis": "El doble separa envío parcial 564/188, publicación previa al rechazo, STOP, solicitud de cierre y confirmación. Los controles negativos no demuestran entrega, fuga ni ejecución causal de RunTsProxy."
     },
     {
       "unit": "XPR-KU-00424",
@@ -956,11 +1110,25 @@
       "basis": "Comparación D04 11/18 a 18/18 corresponde a etiquetas en memoria; no acredita proveedor o linealización."
     },
     {
+      "unit": "XPR-KU-00434",
+      "path": "doc/engineering/provenance.rst",
+      "indexed_sha256": "b1a73215bee62d94ed3e1da5008c7712b4d03c4f7039ed8c7a5f0ddd207cb738",
+      "disposition": "known_test_boundary",
+      "basis": "Cotejar 2,531 objetos nuevos y 797 miembros sin candidato del tamaño esperado no prueba ausencia fuera de las fuentes inspeccionadas."
+    },
+    {
       "unit": "XPR-KU-00436",
       "path": "doc/quality/qualification-register.rst",
       "indexed_sha256": "f1fef1c909308ba4a86b922ae3b3bcaac71565379c52743b1f132e24a17d6d5e",
       "disposition": "retained_historical",
       "basis": "El respaldo documental de Q02 no demuestra recuperación material de las cinco identidades ni pasa a aceptado."
+    },
+    {
+      "unit": "XPR-KU-00438",
+      "path": "doc/quality/recovery-verification.rst",
+      "indexed_sha256": "4dced053b033a2b8ef33230b400bf4128b97005498ceda6a15c873b0c036ed84",
+      "disposition": "contract_boundary",
+      "basis": "Seis contratos de staging distinguen autorización, destino, licencia e instantánea; sus guardas no demuestran rollback integral ni confirman seguridad frente a cambios concurrentes."
     },
     {
       "unit": "XPR-KU-00439",
@@ -977,6 +1145,13 @@
       "basis": "Los 64 R100 y una ruta retenida acreditan preservación y nueve casos por modo en laboratorio; no prueban el encoder efectivo ni autorización del Spike."
     },
     {
+      "unit": "XPR-KU-00441",
+      "path": "doc/architecture/duration.rst",
+      "indexed_sha256": "d7ca9c10845a912ff563213635172767f41901bd2455d32bf5e1b2ca5aa1da3c",
+      "disposition": "known_test_boundary",
+      "basis": "La normalización conserva expectativas históricas; las tres secuencias con iguales extremos dan 93 s aunque sólo una es estrictamente monótona. ETag débiles iguales no prueban identidad y MODEL_ORACLE_ONLY no valida HTTP."
+    },
+    {
       "unit": "XPR-KU-00442",
       "path": "doc/architecture/session-race.rst",
       "indexed_sha256": "91b89aab1afc4d6c07129c047b825824cdb03d04a2080cb6b37fa8ebfe92c5fa",
@@ -989,6 +1164,13 @@
       "indexed_sha256": "27b097e610fbf1048a41b5f2e8a9713c17bd92af36bc23fb77d89baf35e60baa",
       "disposition": "retained_historical",
       "basis": "La migración de 40 rutas R100 preserva referencias y 18 casos por modo. No cierra defectos ni rompe la genealogía histórica."
+    },
+    {
+      "unit": "XPR-KU-00444",
+      "path": "doc/architecture/ts-proxy.rst",
+      "indexed_sha256": "ab53eccef0574fc0d5173e3fe3df60f7720a98372403ca2e7f6ffbdc6f90f5a4",
+      "disposition": "known_test_boundary",
+      "basis": "Dos secuencias con el mismo total de confirmaciones pueden atribuir cierres a recursos distintos; confirmar A no confirma B. El caso nuevo es MODEL_ORACLE_ONLY, sin API productiva ni cierre físico."
     },
     {
       "unit": "XPR-KU-00446",
@@ -1017,6 +1199,13 @@
       "indexed_sha256": "191674eb3fc6137caf1c1dfd2ead58a1081c27bf0039187a4cb3ab215ff6ba8c",
       "disposition": "retained_historical",
       "basis": "42 rutas y 3 propuestas de consumidor verificadas estructuralmente. No se autoriza retirada ni se infiere ejecución."
+    },
+    {
+      "unit": "XPR-KU-00452",
+      "path": "doc/engineering/provenance.rst",
+      "indexed_sha256": "c7ce9a8f43a06d2cb7e3860fcfca3ffaabd94dfdfcbe49d382533650c1d58605",
+      "disposition": "retained_historical",
+      "basis": "Las 12 rutas propuestas y el piloto R100 conservan modo, bytes y blob; diez registros siguen representando cinco identidades ausentes. Los fixtures no reconstruyen artefactos."
     },
     {
       "unit": "XPR-KU-00454",
@@ -1066,6 +1255,13 @@
       "indexed_sha256": "ac45a8769110d1fd639e4db76c1efc8a8d11ce9bcc676045ad63d4a9db9501b3",
       "disposition": "known_test_boundary",
       "basis": "En 18 rutas y dos propuestas la ausencia opcional y los dos orígenes de contratos están discriminados con dobles. Seis merges cotejados no cierran N01–N08."
+    },
+    {
+      "unit": "XPR-KU-00465",
+      "path": "doc/engineering/provenance.rst",
+      "indexed_sha256": "3dd71d998c8f8d8dc1ce06b84b45d271d185ec7b6c0aead9b97b62eff6950179",
+      "disposition": "contract_boundary",
+      "basis": "Las dos raíces explícitas de recuperación/manifiesto se validan antes de importar; el arnés de ZIP y la construcción quedan sin ejecutar y sin nueva autorización."
     },
     {
       "unit": "XPR-KU-00468",
