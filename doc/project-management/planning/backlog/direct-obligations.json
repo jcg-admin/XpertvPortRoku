@@ -14,7 +14,7 @@
       ],
       "title": "Retiro seguro por identidad y recuperación durable",
       "acceptance": "Preservar el archivo que reemplaza la ruta; acreditar renombre, acceso denegado, interrupción, reintento y recuperación con RED/GREEN.",
-      "next_action": "Ejecutar en Windows/NTFS el provisional obsoleto bloqueado, el reemplazo externo y el reintento; verificar FileShare.None, log con ruta y recuperación. La suite portable no cierra estos criterios."
+      "next_action": "Ejecutar en Windows/NTFS el provisional obsoleto bloqueado, el reemplazo externo, el reintento y la ausencia idempotente; verificar FileShare.None, log con ruta y recuperación. La suite portable no cierra estos criterios."
     },
     {
       "id": "XPR-COORD-OBL-D02-R02",

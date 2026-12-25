@@ -110,11 +110,12 @@ def apply_reproduced_evidence(root, sheets, summary):
         sheets["Project Information"]["rows"].append([
             entry["obligation"], entry["bound"], CONTROL,
         ])
+    d05 = next(entry for entry in control["verified"] if entry["obligation"] == "XPR-COORD-OBL-D05")
     for finding in sheets["Audit Findings"]["rows"]:
         if finding[0] == "D05":
             finding[2:] = [
                 "resolved_portable_native_pending",
-                "D05: GREEN 75/75, ampliado a 77/77; restaurada la cobertura provisional.",
+                d05["bound"],
                 CONTROL, "Cualificar operación, reintento y recuperación nativos en Windows/NTFS.",
             ]
     sheets["Project Information"]["rows"].append([

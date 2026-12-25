@@ -11,7 +11,7 @@
       "obligation": "XPR-COORD-OBL-D05",
       "revision": "1ada50b323968da58c4e38e86ed6f1721ca8c622",
       "disposition": "verified_portable_native_pending",
-      "bound": "Reproducción: 70 PASS/1 FAIL a 75 PASS. Provisional: RED 76 PASS/1 FAIL a GREEN 77 PASS; .NET Framework 4.8 compiló dos veces; Windows/NTFS NOT_RUN.",
+      "bound": "Histórico 76; reproducción 75; conciliación inicial 77; GREEN final 78/78. net48 compilado dos veces; Windows/NTFS NOT_RUN.",
       "evidence": [
         {
           "path": ".agents/workspace/product-characterization/runs/coord-d05-reproduction/execution.json",
@@ -48,9 +48,24 @@
           "path": ".agents/workspace/product-characterization/runs/coord-d05-provisional-coverage/net48.sha256",
           "sha256": "4d5c058197003c913223bdabb82f987375177469b7e66a242a6526a1d8f9c04d",
           "revision": "e41aa48c7a4b5d42986d8dbba9f62e94d1cd8376"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d05-historical-reconciliation/execution.json",
+          "sha256": "50154fc5336611c406214ca2809b6475338c754e83b67b1fd8ff97dd2ecf5ec7",
+          "revision": "9644e060c46f76c9d31bf27560549b8a946e857b"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d05-historical-reconciliation/green.log",
+          "sha256": "cc3a9c3176309f9f4eeb6cb668c8e23c5f71a44b5b928b73b56053292d3d4139",
+          "revision": "9644e060c46f76c9d31bf27560549b8a946e857b"
+        },
+        {
+          "path": ".agents/workspace/product-characterization/runs/coord-d05-historical-reconciliation/net48.sha256",
+          "sha256": "043c32f9834a00a78d22cc29018cfc3be03444b0a1cb9f103352ba98aee49027",
+          "revision": "9644e060c46f76c9d31bf27560549b8a946e857b"
         }
       ],
-      "latest": "e41aa48c7a4b5d42986d8dbba9f62e94d1cd8376",
+      "latest": "9644e060c46f76c9d31bf27560549b8a946e857b",
       "cases": [
         {
           "label": "Installer sequence stale after write retains predecessor",
@@ -91,6 +106,22 @@
           "source": "tests/desktop/PackageSelectionCharacterization.cs",
           "evidence": ".agents/workspace/product-characterization/runs/coord-d05-provisional-coverage/execution.json",
           "limit": "Compilado; FileShare.None y handle NTFS no ejercitados."
+        },
+        {
+          "label": "Installer recovery preserves same bytes with a different identity",
+          "profile": "D05 follow-up portable",
+          "result": "PASS",
+          "source": "tests/desktop/PackageSelectionCharacterization.cs",
+          "evidence": ".agents/workspace/product-characterization/runs/coord-d05-historical-reconciliation/green.log",
+          "limit": "Iguales bytes; identidad diferente sin conservar el archivo anterior."
+        },
+        {
+          "label": "Installer native retirement treats a missing owned path idempotently",
+          "profile": "D05 follow-up Windows/NTFS",
+          "result": "NOT_RUN",
+          "source": "tests/desktop/PackageSelectionCharacterization.cs",
+          "evidence": ".agents/workspace/product-characterization/runs/coord-d05-historical-reconciliation/execution.json",
+          "limit": "Compilado; ausencia y consumo del registro no ejercitados en Windows/NTFS."
         }
       ]
     },

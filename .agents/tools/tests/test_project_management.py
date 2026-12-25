@@ -82,7 +82,7 @@ class ProjectManagementTest(unittest.TestCase):
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):
         cases = {r[0]: r for r in self.rows("Test Cases")
                  if r[9] == "coordination_followup"}
-        self.assertEqual(Counter(r[3] for r in cases.values()), {"PASS": 6, "NOT_RUN": 1})
+        self.assertEqual(Counter(r[3] for r in cases.values()), {"PASS": 7, "NOT_RUN": 2})
         locked = cases["Installer locked stale provisional remains rejected on NTFS"]
         self.assertIsNone(locked[7])
         self.assertTrue(all(r[10] is None for r in cases.values()))
