@@ -1,0 +1,189 @@
+{
+  "source_revision": "2c05ba767553564dec7bbc4e73866e96effb1d43",
+  "historical_tsvs_modified": false,
+  "catalogs": {
+    "structure": {
+      "historical_source": {
+        "path": "research/runs/structure.tsv",
+        "bytes": 579656,
+        "sha256": "52379afd02167d0f63ebded2b55bcade4ec445a53d01775d7e58fd5344d6692d"
+      },
+      "historical_revision": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+      "current_catalog": {
+        "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/structure.tsv",
+        "bytes": 614349,
+        "sha256": "a770bf3a1c2a99aaf39786ecdab6e0c31945dfb517527c3a088faebb2864b6b9"
+      },
+      "checked_generator": {
+        "path": ".agents/tools/structure.py",
+        "bytes": 9755,
+        "sha256": "d928f2b720e2bf10fa0723f2b6e724f62246bf94378d497e04c2e0ab0b01c077"
+      },
+      "historical_check": {
+        "status": "FAIL",
+        "log": {
+          "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/structure-historical.log",
+          "bytes": 51,
+          "sha256": "886ac639ef71bb187a5830bd46fe7c134a928a06c31380c5097a61fe4d55b336"
+        }
+      },
+      "current_check": "PASS",
+      "rows": {
+        "historical": 8704,
+        "current": 9129
+      },
+      "raw_delta": {
+        "added": 2894,
+        "removed": 2469
+      },
+      "without_location_numbers": {
+        "added": 455,
+        "removed": 30
+      },
+      "changed_source_files": {
+        "components/5ac93.brs": {
+          "historical_sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+          "current_sha256": "9b89e3cff7519b9862c17e2654db64f95766d7fe65c7e04f31073e03d325c508",
+          "added": 55,
+          "removed": 1
+        },
+        "components/Tasks/TsAudioProxy.brs": {
+          "historical_sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+          "current_sha256": "05977b6a0f479e625788d4ba07b89704f488fdf8e3aceb6f3767ba0f41351bed",
+          "added": 3,
+          "removed": 0
+        },
+        "components/Tasks/VodDurTask.brs": {
+          "historical_sha256": "fd68e0a9da48124ecaf6e2d552500b9c5fff0beb18bf30a237233444dddda1bd",
+          "current_sha256": "d05a45f0ca8a8e59cbf64c8f7eb9c94a05e8ebd44d6293d476b385a857b3f3c7",
+          "added": 2,
+          "removed": 0
+        },
+        "installer/XuperTvBridge.cs": {
+          "historical_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+          "current_sha256": "2648982ff6a70c98c9da61dcde0ee89b16b41716708804f1c8ebba66fd3dc883",
+          "added": 48,
+          "removed": 14
+        },
+        "installer/XuperTvInstaller.cs": {
+          "historical_sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+          "current_sha256": "89b4d675b4b0f03dd577af968c8ad99c6c9ddeee9e4917fa74cf22df31fc32c2",
+          "added": 347,
+          "removed": 15
+        }
+      }
+    },
+    "transports": {
+      "historical_source": {
+        "path": "research/runs/transports.tsv",
+        "bytes": 27845,
+        "sha256": "dc7ae60412e4a52aa5dc98388f051a22afdbbc1396738fea2c35d43cfde57b03"
+      },
+      "historical_revision": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+      "current_catalog": {
+        "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/transports.tsv",
+        "bytes": 28406,
+        "sha256": "fa9075e475f07bb8b318a67fde88bb7baeec8f5b15453de1a3cfffad73bee614"
+      },
+      "checked_generator": {
+        "path": ".agents/tools/transports.py",
+        "bytes": 4356,
+        "sha256": "0abede3ac463a8c3f88e4267f05ff396fcb82723c1b5fe11bfa3d8d6e739ebb2"
+      },
+      "historical_check": {
+        "status": "FAIL",
+        "log": {
+          "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/transports-historical.log",
+          "bytes": 210,
+          "sha256": "953b4d1da3076909ae6ad24d12e96ab83751b1b62bec707948858742f186b927"
+        }
+      },
+      "current_check": "PASS",
+      "rows": {
+        "historical": 428,
+        "current": 438
+      },
+      "raw_delta": {
+        "added": 203,
+        "removed": 193
+      },
+      "without_location_numbers": {
+        "added": 27,
+        "removed": 17
+      },
+      "changed_source_files": {
+        "installer/XuperTvBridge.cs": {
+          "historical_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+          "current_sha256": "2648982ff6a70c98c9da61dcde0ee89b16b41716708804f1c8ebba66fd3dc883",
+          "added": 1,
+          "removed": 0
+        },
+        "installer/XuperTvInstaller.cs": {
+          "historical_sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+          "current_sha256": "89b4d675b4b0f03dd577af968c8ad99c6c9ddeee9e4917fa74cf22df31fc32c2",
+          "added": 26,
+          "removed": 17
+        }
+      }
+    }
+  },
+  "static_checks": {
+    "xml": "PASS",
+    "resources": "PASS",
+    "current_missing": 0,
+    "required_transport_primitives_missing": 0,
+    "log": {
+      "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/current-checks.log",
+      "bytes": 543,
+      "sha256": "6b7bee944f2c0f92fd51652299eac517cb1819eaf2dc4eaf292f75882e32879e"
+    }
+  },
+  "legacy_synthetic": {
+    "observed": 8,
+    "activation_real": false,
+    "log": {
+      "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/legacy-synthetic.log",
+      "bytes": 908,
+      "sha256": "4a3b9a58ecc87fd6ce58f1dc82628be9e5fe0a792d71799082280dca4ba225b0"
+    }
+  },
+  "isolation": {
+    "status": "NOT_RUN_BY_THIS_RECEIPT",
+    "boundary": "No integra todavía ninguna ejecución de aislamiento."
+  },
+  "q03_02": {
+    "manifest": {
+      "path": ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/manifest.json",
+      "bytes": 2301,
+      "sha256": "88a85d01db6a17b5ac93d84a91b3fc92bf7c4ee18343e57ea6db1aa758b35faa"
+    },
+    "manifest_entries": 12,
+    "original_evidence": {
+      "path": ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/evidence.json",
+      "bytes": 62302,
+      "sha256": "0869839964c1f845671b28defb1fba521bf11c8a805261d47eb4d52076793d57"
+    },
+    "planned_checks": [
+      "verify original hash and size, archive integrity and actual license/notice separately",
+      "verify exact Python lock group and packaging auxiliary, host and operation-specific authorization",
+      "record Java/Graphviz profile for PlantUML; keep historical and candidate populations separate",
+      "two independent isolated renders per source; compare output bytes and diagnostics, validate SVG/XML and visual legibility",
+      "Sphinx -b html in isolated approved environment; record exact dependency graph, references, warnings, navigation and output manifest",
+      "no installation, activation, redistribution or promotion without authority"
+    ],
+    "original_reported_render": 0,
+    "exact_tool_inputs_verified": 30,
+    "qualified_render_evidence": {
+      "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/document-render.json",
+      "bytes": 12734,
+      "sha256": "db2d45ab9a1402922400368a32e18508626bf4fa4abd065c716810f31faf95d2"
+    },
+    "html": 191,
+    "svg": 33,
+    "render_repeated": false,
+    "original_profile_equivalence": false,
+    "status": "documentary_dependency_open",
+    "boundary": "Se coteja plan y render independiente; Q03-01 sigue siendo requisito obligatorio."
+  },
+  "boundary": "Proyección estática actual, no reescribe historial ni acredita red, Roku físico, N5 o activación de consumidores."
+}

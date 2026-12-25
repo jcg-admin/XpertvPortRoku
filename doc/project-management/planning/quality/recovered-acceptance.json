@@ -6275,6 +6275,219 @@
         "scope": "documentary_deliverable",
         "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-C03-01"
       }
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q03-01",
+      "scope": "documentary_deliverable",
+      "boundary": "No se reescriben fallos históricos; no activación legacy real, PE ejecutado ni N5 integral.",
+      "finding": "XML, recursos, estructura y transportes vigentes, legacy sintético y aislamiento cotejados.",
+      "next_action": "No se reescriben fallos históricos; no activación legacy real, PE ejecutado ni N5 integral.",
+      "proof": {
+        "path": ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-01/evidence.json",
+        "format": "json",
+        "checks": {
+          "prior_log_identities_verified": 6
+        }
+      },
+      "authority": "XPR-COORD-01",
+      "review_receipt": {
+        "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json",
+        "sha256": "869d45d561083e0d9e7d42e2cb36acea145b6867779336d16cd26b7906fb65b0",
+        "kind": "quality_and_sufficiency_dossier"
+      },
+      "dependency_resolved": false,
+      "criteria": [
+        {
+          "criterion": "XML, estructura, recursos, transportes, aislamiento y activación legacy; reproducir sólo controles afectados.",
+          "result": "met",
+          "observation": "XML, recursos, estructura y transportes vigentes, legacy sintético y aislamiento cotejados."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Ocho legacy sintéticos; dos perfiles de aislamiento histórico reproducidos, cada uno con ZIP y dos PE idénticos bajo señuelos."
+        }
+      ],
+      "disposition": "acceptance_granted",
+      "residuals_in_scope": [],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-Q03-01",
+          "observation": "XML, recursos, estructura y transportes vigentes, legacy sintético y aislamiento cotejados."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-Q03-01",
+          "observation": "XML, recursos, estructura y transportes vigentes, legacy sintético y aislamiento cotejados."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-Q03-01",
+          "observation": "Ocho legacy sintéticos; dos perfiles de aislamiento histórico reproducidos, cada uno con ZIP y dos PE idénticos bajo señuelos."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-Q03-01",
+          "observation": "XML, recursos, estructura y transportes vigentes, legacy sintético y aislamiento cotejados."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-Q03-01",
+          "observation": "XML, recursos, estructura y transportes vigentes, legacy sintético y aislamiento cotejados."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-Q03-01",
+          "observation": "Ocho legacy sintéticos; dos perfiles de aislamiento histórico reproducidos, cada uno con ZIP y dos PE idénticos bajo señuelos."
+        }
+      },
+      "acceptance_authority": {
+        "verdict": "accept",
+        "scope": "documentary_deliverable",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-Q03-01"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q03-02",
+      "scope": "documentary_deliverable",
+      "boundary": "Aceptación del expediente y plan; quedan revisión de licencias y avisos, legibilidad exhaustiva y navegación/manifest completo; no equivale al Python histórico ni autoriza redistribución.",
+      "finding": "Manifiesto y seis controles del plan cotejados con 30 insumos originales y render ya acreditado.",
+      "next_action": "Aceptación del expediente y plan; quedan revisión de licencias y avisos, legibilidad exhaustiva y navegación/manifest completo; no equivale al Python histórico ni autoriza redistribución.",
+      "proof": {
+        "path": ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/evidence.json",
+        "format": "json",
+        "checks": {
+          "priority_count": 30
+        }
+      },
+      "authority": "XPR-COORD-01",
+      "review_receipt": {
+        "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json",
+        "sha256": "869d45d561083e0d9e7d42e2cb36acea145b6867779336d16cd26b7906fb65b0",
+        "kind": "quality_and_sufficiency_dossier"
+      },
+      "dependency_resolved": true,
+      "criteria": [
+        {
+          "criterion": "Verificar insumos X02 exactos y plan de render; no confundir presencia de fuente con render válido.",
+          "result": "met",
+          "observation": "Manifiesto y seis controles del plan cotejados con 30 insumos originales y render ya acreditado."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Doce entradas del expediente; 191 HTML y 33 SVG locales, sin repetir la campaña."
+        }
+      ],
+      "disposition": "acceptance_granted",
+      "residuals_in_scope": [],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-Q03-02",
+          "observation": "Manifiesto y seis controles del plan cotejados con 30 insumos originales y render ya acreditado."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-Q03-02",
+          "observation": "Manifiesto y seis controles del plan cotejados con 30 insumos originales y render ya acreditado."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-Q03-02",
+          "observation": "Doce entradas del expediente; 191 HTML y 33 SVG locales, sin repetir la campaña."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-Q03-02",
+          "observation": "Manifiesto y seis controles del plan cotejados con 30 insumos originales y render ya acreditado."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-Q03-02",
+          "observation": "Manifiesto y seis controles del plan cotejados con 30 insumos originales y render ya acreditado."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-Q03-02",
+          "observation": "Doce entradas del expediente; 191 HTML y 33 SVG locales, sin repetir la campaña."
+        }
+      },
+      "acceptance_authority": {
+        "verdict": "accept",
+        "scope": "documentary_deliverable",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-Q03-02"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "scope": "documentary_deliverable",
+      "boundary": "Sólo habilita el diseño Roku-only. No autoriza promoción, OTA, retiro de capacidades no sustituidas ni aceptación nativa.",
+      "finding": "Nueve vistas adjudicadas, 15 prerrequisitos documentales y brechas clasificadas para el diseño.",
+      "next_action": "Sólo habilita el diseño Roku-only. No autoriza promoción, OTA, retiro de capacidades no sustituidas ni aceptación nativa.",
+      "proof": {
+        "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json",
+        "format": "json"
+      },
+      "authority": "XPR-COORD-01",
+      "review_receipt": {
+        "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json",
+        "sha256": "869d45d561083e0d9e7d42e2cb36acea145b6867779336d16cd26b7906fb65b0",
+        "kind": "quality_and_sufficiency_dossier"
+      },
+      "dependency_resolved": true,
+      "criteria": [
+        {
+          "criterion": "Criterios por vista y cobertura, brechas aceptadas o bloqueantes; no declarar equivalencia integral.",
+          "result": "met",
+          "observation": "Nueve vistas adjudicadas, 15 prerrequisitos documentales y brechas clasificadas para el diseño."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "El expediente de suficiencia conserva revisión independiente y separa límites que no bloquean el diseño de los que sí impiden afirmar equivalencia."
+        }
+      ],
+      "disposition": "acceptance_granted",
+      "residuals_in_scope": [],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-C04-01",
+          "observation": "Nueve vistas adjudicadas, 15 prerrequisitos documentales y brechas clasificadas para el diseño."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-C04-01",
+          "observation": "Nueve vistas adjudicadas, 15 prerrequisitos documentales y brechas clasificadas para el diseño."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-C04-01",
+          "observation": "El expediente de suficiencia conserva revisión independiente y separa límites que no bloquean el diseño de los que sí impiden afirmar equivalencia."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-C04-01",
+          "observation": "Nueve vistas adjudicadas, 15 prerrequisitos documentales y brechas clasificadas para el diseño."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-C04-01",
+          "observation": "Nueve vistas adjudicadas, 15 prerrequisitos documentales y brechas clasificadas para el diseño."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-C04-01",
+          "observation": "El expediente de suficiencia conserva revisión independiente y separa límites que no bloquean el diseño de los que sí impiden afirmar equivalencia."
+        }
+      },
+      "acceptance_authority": {
+        "verdict": "accept",
+        "scope": "documentary_deliverable",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-C04-01"
+      }
     }
   ],
   "directed": []

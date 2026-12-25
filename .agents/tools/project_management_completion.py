@@ -118,6 +118,7 @@ def project_criteria(root, sheets, summary):
             row[6] == "partial_execution" and row[10] == "materialized")
         if started:
             counts["historically_started"] += 1
+        started_here = any(item[5] == "execution_started" for item in latest)
         bounded = bool(verdict in {"qualification_verified", "acceptance_granted"})
         accepted = state == "accepted"
         if accepted:
@@ -133,7 +134,7 @@ def project_criteria(root, sheets, summary):
                       row[24] == "documentary_provenance_pending" else None)
         if impediment:
             counts["verified_impediment"] += 1
-        row.extend(["historically_observed" if started else None,
+        row.extend(["ledger_verified" if started_here else "historically_observed" if started else None,
                     scoped if bounded else None,
                     scoped if accepted else None, "reopened" if reopened else None,
                     pending, impediment, latest[-1][-2] if latest else pending_proof if impediment else MEDIA if criterion else None,

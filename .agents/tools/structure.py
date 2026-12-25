@@ -166,13 +166,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verificar la captura versionada")
     parser.add_argument("--metrics", action="store_true", help="Emitir JSON en lugar del TSV")
+    parser.add_argument("--snapshot", type=Path,
+                        help="Captura alternativa; requiere --check")
     args = parser.parse_args()
+    if args.snapshot is not None and not args.check:
+        parser.error("--snapshot requires --check")
     rows = inventory()
     totals = Counter(r[3] for r in rows)
     table = "archivo\tlínea\torigen\trelación\tdestino\n" + "".join(
         "\t".join(map(str, row)) + "\n" for row in rows)
     if args.check:
-        snapshot = ROOT / "research/runs/structure.tsv"
+        snapshot = args.snapshot or ROOT / "research/runs/structure.tsv"
         if table != snapshot.read_text(encoding="utf-8"):
             sys.exit("El inventario versionado difiere de la aplicación")
         if any(kind.startswith("missing") for kind in totals):

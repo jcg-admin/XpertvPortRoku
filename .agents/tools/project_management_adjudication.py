@@ -8,6 +8,7 @@ import project_management_lifecycle as lifecycle
 import project_management_documentary_gates as documentary
 import project_management_completion_receipts as completion_receipts
 import project_management_coordination_dossiers as coordination_dossiers
+import project_management_quality_cut as quality_cut
 
 CONTROL = "doc/project-management/planning/quality/coordination-adjudication.json"
 BOARD_SOURCE = "doc/project-management/planning/backlog/execution-register.json"
@@ -93,6 +94,9 @@ def apply(root, sheets, summary, original):
         supplemental = (key in coordination_dossiers.PARTIAL_TASKS
                         and task["observed_status"] == "partial_execution"
                         and spec.get("review_receipt", {}).get("kind") == coordination_dossiers.KIND)
+        supplemental |= (key == quality_cut.PREFIX + "C04-01"
+                         and task["observed_status"] == "preparation_only"
+                         and spec.get("review_receipt", {}).get("kind") == quality_cut.KIND)
         if supplemental:
             # Estas tareas estaban parcialmente ejecutadas, sin recepción histórica.
             # El alcance y los inputs se comprueban abajo mediante el recibo fijado.

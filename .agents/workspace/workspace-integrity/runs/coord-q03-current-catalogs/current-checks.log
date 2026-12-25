@@ -1,0 +1,4 @@
+{'assembly-use': 30, 'call': 2623, 'callback': 115, 'class': 14, 'component': 15, 'config': 15, 'constant': 4, 'create': 153, 'duplicate': 4, 'entry': 22, 'event': 20, 'external-or-unknown': 920, 'field': 96, 'file': 79, 'imports': 61, 'instantiate': 41, 'interface': 5, 'member': 68, 'module': 4, 'no-static-caller': 51, 'node': 178, 'resource': 35, 'routine': 721, 'state': 3831, 'task': 9, 'timer': 14, 'worker': 1}
+438 operaciones en 147 funciones de 20 archivos
+15 componentes
+4 referencias, kit presente, mapa válido y MP3 decodificado

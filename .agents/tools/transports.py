@@ -64,12 +64,17 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--snapshot", type=Path,
+                        help="Captura alternativa; requiere --check")
     args = parser.parse_args()
+    if args.snapshot is not None and not args.check:
+        parser.error("--snapshot requires --check")
     rows = list(inventory())
     table = "archivo\tfunción\tlínea\tclase\toperación\n" + "".join(
         "\t".join(map(str, row)) + "\n" for row in rows)
     if args.check:
-        if table != (Path(__file__).resolve().parents[2] / "research/runs/transports.tsv").read_text():
+        snapshot = args.snapshot or Path(__file__).resolve().parents[2] / "research/runs/transports.tsv"
+        if table != snapshot.read_text(encoding="utf-8"):
             raise ValueError("Catálogo de transportes desactualizado")
         print(len(rows), "operaciones en", len({r[:2] for r in rows}), "funciones de",
               len({r[0] for r in rows}), "archivos")

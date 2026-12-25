@@ -1,0 +1,121 @@
+{
+  "task": "XPR-TSK-ASIS-C04-01",
+  "source_revision": "2c05ba767553564dec7bbc4e73866e96effb1d43",
+  "covered_prerequisites": [
+    "XPR-TSK-ASIS-C02-01",
+    "XPR-TSK-ASIS-C03-01",
+    "XPR-TSK-ASIS-R01-02",
+    "XPR-TSK-ASIS-R02-02",
+    "XPR-TSK-ASIS-R03-02",
+    "XPR-TSK-ASIS-R04-02",
+    "XPR-TSK-ASIS-R05-02",
+    "XPR-TSK-ASIS-D01-02",
+    "XPR-TSK-ASIS-D02-02",
+    "XPR-TSK-ASIS-D03-02",
+    "XPR-TSK-ASIS-D04-02",
+    "XPR-TSK-ASIS-D05-02",
+    "XPR-TSK-ASIS-Q01-02",
+    "XPR-TSK-ASIS-Q02-02",
+    "XPR-TSK-ASIS-Q03-02"
+  ],
+  "runtime_equivalence": false,
+  "authorized_next": "XPR-TSK-ASIS-C05-01",
+  "source_identities": [
+    {
+      "path": "doc/architecture/as-is-views.rst",
+      "bytes": 9726,
+      "sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a"
+    },
+    {
+      "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/c04-views.json",
+      "bytes": 1399,
+      "sha256": "b737442110b4716ce45cd0af9e520f040e901580bb10c6f97f59a42a3e23d58c"
+    },
+    {
+      "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/quality-receipt.json",
+      "bytes": 7658,
+      "sha256": "bea4c839e52dc85d80e55905e9a066375eb268b52494fcd0466741864873ee96"
+    },
+    {
+      "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/isolation/isolation-receipt.json",
+      "bytes": 2258,
+      "sha256": "0e0de867fe1cb1137ee34c11a17169f9beaecbc0f18dfa692938fbd215b5a639"
+    }
+  ],
+  "views": [
+    {
+      "view": "logical",
+      "line": 14,
+      "evidence": "C02/R02/R05: consumidores e inventario",
+      "residual": "Eventos y campos dinámicos",
+      "status": "bounded_sufficient_for_design",
+      "blocks": "No retirar consumidores dependientes de comportamiento dinámico."
+    },
+    {
+      "view": "development",
+      "line": 32,
+      "evidence": "C03/Q02: fuentes, imports y artefactos",
+      "residual": "Dependencias dinámicas no agotadas",
+      "status": "bounded_sufficient_for_design",
+      "blocks": "No certificar dependencias dinámicas sólo por inventario estático."
+    },
+    {
+      "view": "process",
+      "line": 48,
+      "evidence": "R02/R03/D02/D05: intento, propietario y retiro",
+      "residual": "Confirmación nativa de terminación",
+      "status": "bounded_sufficient_for_design",
+      "blocks": "No declarar cierre nativo ni reemplazar una obligación de limpieza."
+    },
+    {
+      "view": "physical",
+      "line": 66,
+      "evidence": "Q01/Q02/D05: perfiles y arneses",
+      "residual": "Topología y dispositivos físicos",
+      "status": "bounded_sufficient_for_design",
+      "blocks": "No declarar soporte en hardware ni aplicar despliegue."
+    },
+    {
+      "view": "data",
+      "line": 83,
+      "evidence": "R04/R05/D04: identidad, PTS y provisionales",
+      "residual": "Continuidad y persistencia en uso real",
+      "status": "bounded_sufficient_for_design",
+      "blocks": "No afirmar persistencia o continuidad fuera de los oráculos."
+    },
+    {
+      "view": "behavior",
+      "line": 101,
+      "evidence": "R01–R05: fronteras y dobles; 12 casos independientes de autonomía",
+      "residual": "Continuidad Live/VOD física",
+      "status": "bounded_sufficient_for_design",
+      "blocks": "No prometer reproducción física Live/VOD por dobles."
+    },
+    {
+      "view": "security",
+      "line": 119,
+      "evidence": "C02/D04/R03: autoridad, cabeceras y OTA separadas",
+      "residual": "Identidad TLS y efecto real",
+      "status": "bounded_sufficient_for_design",
+      "blocks": "No autorizar OTA, autenticidad TLS institucional ni efectos reales."
+    },
+    {
+      "view": "build",
+      "line": 137,
+      "evidence": "Q01/Q02: perfiles originales y límites",
+      "residual": "Aislamiento actual y contraste de catálogos Q03-01",
+      "status": "bounded_sufficient_for_design",
+      "blocks": "No promover artefactos nuevos ni equiparar zlib/Python históricos por versión."
+    },
+    {
+      "view": "traceability",
+      "line": 151,
+      "evidence": "C03: referencias, insumos y render estricto",
+      "residual": "Q03-02 aún depende de Q03-01",
+      "status": "bounded_sufficient_for_design",
+      "blocks": "No tratar evidencia documental como conformidad de producto."
+    }
+  ],
+  "disposition": "Suficiente para diseño, no despliegue o equivalencia. C05 puede elaborar sustituciones; C06 conserva C01-01.",
+  "independent_review": "Matices y nueve vistas verificadas; Q03-02 se acredita por expediente reconciliado."
+}

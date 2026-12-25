@@ -7,7 +7,9 @@ QUALIFICATION = "doc/project-management/planning/quality/completion-qualificatio
 ACCEPTANCE = "doc/project-management/planning/quality/completion-acceptance.json"
 CUSTODY_QUALIFICATION = "doc/project-management/planning/quality/recovered-qualification.json"
 CUSTODY_ACCEPTANCE = "doc/project-management/planning/quality/recovered-acceptance.json"
-SCOPED_SOURCES = (CONTROL, FOLLOWUP, QUALIFICATION, ACCEPTANCE,
+CUSTODY_READY = "doc/project-management/planning/quality/recovered-ready.json"
+CUSTODY_START = "doc/project-management/planning/quality/recovered-started.json"
+SCOPED_SOURCES = (CONTROL, FOLLOWUP, CUSTODY_READY, CUSTODY_START, QUALIFICATION, ACCEPTANCE,
                   CUSTODY_QUALIFICATION, CUSTODY_ACCEPTANCE)
 
 
@@ -22,7 +24,7 @@ def active_reviews(root, audit):
 
 STAGES = {
     "ready_verified": (
-        "ready", {"refinement", "review", "reviewed_residuals", "blocked_dependency"},
+        "ready", {"refinement", "review", "reviewed_residuals", "blocked", "blocked_dependency"},
         {"criteria", "inputs", "dependencies", "ownership", "resources", "write_scope"},
     ),
     "execution_started": (
@@ -54,7 +56,8 @@ def assess_transition(task, from_state, code, decision):
         raise ValueError(f"Unsatisfied lifecycle gate: {task} / {code}")
     if any(c.get("result") != "met" or not c.get("observation") for c in decision["criteria"]):
         raise ValueError(f"Unsatisfied task criterion: {task}")
-    if code == "qualification_verified" and from_state == "blocked_dependency" and not decision.get("dependency_resolved"):
+    if ((code == "qualification_verified" and from_state == "blocked_dependency")
+            or (code == "ready_verified" and from_state in {"blocked", "blocked_dependency"})) and not decision.get("dependency_resolved"):
         raise ValueError(f"No verified dependency resolution: {task}")
     if code == "work_reopened" and not decision.get("reopening_reason"):
         raise ValueError(f"No explicit reason to reopen accepted work: {task}")

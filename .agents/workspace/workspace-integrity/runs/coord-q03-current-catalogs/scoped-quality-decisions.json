@@ -1,0 +1,37 @@
+{
+  "authority": {
+    "path": "doc/project-management/planning/backlog/execution-register.json",
+    "bytes": 537537,
+    "sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+    "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+  },
+  "product_acceptance": false,
+  "tasks": {
+    "XPR-TSK-ASIS-Q03-01": {
+      "boundary": "No se reescriben fallos históricos; no activación legacy real, PE ejecutado ni N5 integral.",
+      "criteria": [
+        "XML, estructura, recursos, transportes, aislamiento y activación legacy; reproducir sólo controles afectados.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ]
+    },
+    "XPR-TSK-ASIS-Q03-02": {
+      "boundary": "Aceptación del expediente y plan; quedan revisión de licencias y avisos, legibilidad exhaustiva y navegación/manifest completo; no equivale al Python histórico ni autoriza redistribución.",
+      "criteria": [
+        "Verificar insumos X02 exactos y plan de render; no confundir presencia de fuente con render válido.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ]
+    },
+    "XPR-TSK-ASIS-C04-01": {
+      "boundary": "Sólo habilita el diseño Roku-only. No autoriza promoción, OTA, retiro de capacidades no sustituidas ni aceptación nativa.",
+      "criteria": [
+        "Criterios por vista y cobertura, brechas aceptadas o bloqueantes; no declarar equivalencia integral.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "sufficiency": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/c04-sufficiency.json",
+        "bytes": 4546,
+        "sha256": "be14f1b510777305089ec0a8184e39441b868493a9a559e5e11ef00f71ae26d0"
+      }
+    }
+  }
+}

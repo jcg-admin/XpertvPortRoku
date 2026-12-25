@@ -156,6 +156,24 @@
       "prerequisite": "XPR-TSK-ASIS-C03-01",
       "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
       "criterion": "Predecesor documental verificado; no equivale a aceptación integral."
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q03-02",
+      "prerequisite": "XPR-TSK-ASIS-Q03-01",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Criterio documental de entrada satisfecho; no se transfiere aceptación al dependiente."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "prerequisite": "XPR-TSK-ASIS-Q03-02",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Criterio documental de entrada satisfecho; no se transfiere aceptación al dependiente."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C05-01",
+      "prerequisite": "XPR-TSK-ASIS-C04-01",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "Criterio documental de entrada satisfecho; no se transfiere aceptación al dependiente."
     }
   ]
 }

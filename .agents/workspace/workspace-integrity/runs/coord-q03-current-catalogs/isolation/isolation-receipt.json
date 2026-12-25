@@ -1,0 +1,57 @@
+{
+  "driver_revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+  "fixture_revision": "1d46b107e8f56407f8f8ebdc862860963d17285e",
+  "exit_code": 0,
+  "profiles": {
+    "diagnostic": {
+      "manifest_sha256": "ace14c86dbb37368247f406ed292aed6ab93bcc233e7dfee01d09c7c191452cd",
+      "expected_artifacts": {
+        "Channel.zip": {
+          "bytes": 1481716,
+          "sha256": "c3bfd4f88c9d67950ffabb581ce9dd5dcf372b127c3c4196efcd9a69aa33a0b9"
+        },
+        "Bridge.exe": {
+          "bytes": 38912,
+          "sha256": "8014598cf0c8b4627e47c2471e0e7797e1f78de0e32e991c1607ee370b1245b0"
+        },
+        "Installer.exe": {
+          "bytes": 1522688,
+          "sha256": "917877731429a94005b45a22e1b7d2d2c305cabb8a7d7b8dd4a193713be59774"
+        }
+      },
+      "exact_match_reported": true
+    },
+    "optimized": {
+      "manifest_sha256": "bd4e886e0d1145d6d8da614433244d3952a624a5ec56f9e01e5fa0dd1073bb41",
+      "expected_artifacts": {
+        "Channel.zip": {
+          "bytes": 1481716,
+          "sha256": "c3bfd4f88c9d67950ffabb581ce9dd5dcf372b127c3c4196efcd9a69aa33a0b9"
+        },
+        "Bridge.exe": {
+          "bytes": 36864,
+          "sha256": "742b9682467d22740d96a4bad704830ea427cc45c8935610cf069f37a992d5cf"
+        },
+        "Installer.exe": {
+          "bytes": 1521152,
+          "sha256": "13a3099528803ace671a99a850459655e36b230ddce94255761f4ae822bfcd2a"
+        }
+      },
+      "exact_match_reported": true
+    }
+  },
+  "status": "PASS",
+  "logs_sha256": {
+    "original-hashes.log": "2f9fa84bd13433779e714a9f484179c7d72338b73fabaa4850ecd5d5304b6881",
+    "dotnet-originals.log": "e2eb720be8dbf6fc9366bdb33eed2501d75e96aa98003372bfb685540bea2938",
+    "driver-preflight.log": "e4a16205540f07b69251fd84e60c258e22ddbae37cb9c6f52eb9e8a216c3ffee",
+    "runtime-check.log": "afc60fd8ab08500768bb9a019592f2c876ffed235f9d542082da004b9a20fe47",
+    "roslyn-check.log": "bfcad5844aec341f245730e5492835413824a6e28f59e28eb28b1678594a2682",
+    "isolation.log": "901612707bdc753d682fa260f2e6c588bfba63b7246ec517f64e4f3e0e349f48"
+  },
+  "runtime_provenance": "clean source build; not historical executable identity",
+  "native_executables_run": false,
+  "bld07_changed": false,
+  "ota_performed": false,
+  "remote_push": false
+}

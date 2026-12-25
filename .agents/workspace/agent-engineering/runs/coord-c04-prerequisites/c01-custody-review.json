@@ -1,0 +1,38 @@
+{
+  "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43",
+  "task": "XPR-TSK-ASIS-C01-01",
+  "status": "partial_execution",
+  "authorities": [
+    {
+      "checkpoint": "worker-01-inc-0026",
+      "head": "2a4656c9a9a21fd1edae55604398c134247327e0",
+      "assignment": "XPR-W01-A0001",
+      "ownership": "R01–R05, R03/R04 reservados"
+    },
+    {
+      "checkpoint": "worker-02-inc-0025",
+      "head_prefix": "4106156",
+      "assignment": "XPR-W02-A0001",
+      "ownership": "D01–D05"
+    },
+    {
+      "checkpoint": "worker-03-inc-0019",
+      "head": "3b138c220b43179595245573ac555e5371de03c1",
+      "assignment": "XPR-W03-A0001",
+      "ownership": "Q01–Q03"
+    }
+  ],
+  "source": "doc/project-management/planning/coordination-continuity.rst",
+  "residual": "Acreditar SHA exacto del expediente recuperable, objeto HEAD y padre de cada checkpoint oficial. Las 68 piezas de caracterización archivadas no son los tres checkpoints, y un candidato posterior no los sustituye.",
+  "private_custody_inspected": false,
+  "library_scope": {
+    "w01_and_w02_exact_metadata_matches": 0,
+    "w03_receipt": {
+      "file": "xpr-worker-03-inc-0019-verification.json",
+      "bytes": 883,
+      "library_file_id": "libfile_0362253414348191aed71b7ac14809fe",
+      "access_result": "HTTP 403 scope_violation",
+      "transfer_started": false
+    }
+  }
+}

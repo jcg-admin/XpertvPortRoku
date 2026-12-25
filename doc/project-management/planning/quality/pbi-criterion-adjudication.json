@@ -1,0 +1,1138 @@
+{
+  "authority": "XPR-COORD-01",
+  "decision_cut": "2c05ba767553564dec7bbc4e73866e96effb1d43",
+  "source_sha256": {
+    "doc/project-management/planning/backlog/product-backlog.json": "5981351bd208be1e943ed03bffac7b7ebd0ce12f8cad9cdf44739078d1849741",
+    "doc/project-management/planning/backlog/coordination-backlog.json": "3ca5f82180de28d3c8207732ca730dedcd4e043f40a7127cadc84dde5479c5c0"
+  },
+  "criteria": [
+    {
+      "pbi": "XPR-PBI-ASIS-R01",
+      "ordinal": 1,
+      "criterion": "Contrastar señales disponibles; preservar ventanas y producir casos discriminantes o demostrar indistinguibilidad. No introducir umbrales arbitrarios.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "R01-01/02 y R01-04 preservan señales/ventanas y muestran modelos locales.",
+      "residual": "Conciliar por señal la observabilidad de la ventana completa y el oráculo de casos indistinguibles; no inferir disponibilidad nativa.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-R01-01",
+        "XPR-TSK-ASIS-R01-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-01/findings.json",
+          "sha256": "97688bbbbbb5f673c06efe0983c9830a4504e2eacecf1824dbd8a9e8e258afb7",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-02/findings.json",
+          "sha256": "d4e7c8595759e2f87de7eff8cc27a271fe5d58517113ddfdc6388feff04c036f",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+          "sha256": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-R01",
+      "ordinal": 2,
+      "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Estado y revisiones AS-IS congelados, límites por expediente y adjudicación independiente.",
+      "residual": "No se autoriza código/operación, ni se hereda la aceptación de una tarea.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-R01-01",
+        "XPR-TSK-ASIS-R01-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-01/findings.json",
+          "sha256": "97688bbbbbb5f673c06efe0983c9830a4504e2eacecf1824dbd8a9e8e258afb7",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-02/findings.json",
+          "sha256": "d4e7c8595759e2f87de7eff8cc27a271fe5d58517113ddfdc6388feff04c036f",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+          "sha256": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-R02",
+      "ordinal": 1,
+      "criterion": "Reproducir retirada de solicitud pendiente, respuesta tardía, nuevo productor y host cambiado; no emitir una parada global como sustituto de identidad; cualquier cambio de protocolo requiere coordinación con Worker-02.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "R02-01/02 y R02-04 registran identidad/época y modelo con dobles; el replay local conserva resultados.",
+      "residual": "Cruzar en un solo expediente R02 la matriz retiro pendiente/respuesta tardía/nuevo productor/host cambiado y demostrar que el efecto nunca es STOP global; no sustituir scheduler ni socket real con simulación.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-R02-01",
+        "XPR-TSK-ASIS-R02-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/findings.json",
+          "sha256": "7a5b82a76602b7d2dce610c87114e0dc70f7e99dc33eba4b5917e766131f3924",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-02/findings.json",
+          "sha256": "893f8f6f8494f9db8416b259975d93f020e23655ebb3030b27e32b234800f2d3",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test-results.json",
+          "sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-R02",
+      "ordinal": 2,
+      "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Estado y revisiones AS-IS congelados, límites por expediente y adjudicación independiente.",
+      "residual": "No se autoriza código/operación, ni se hereda la aceptación de una tarea.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-R02-01",
+        "XPR-TSK-ASIS-R02-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/findings.json",
+          "sha256": "7a5b82a76602b7d2dce610c87114e0dc70f7e99dc33eba4b5917e766131f3924",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-02/findings.json",
+          "sha256": "893f8f6f8494f9db8416b259975d93f020e23655ebb3030b27e32b234800f2d3",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test-results.json",
+          "sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-R03",
+      "ordinal": 1,
+      "criterion": "Revisar propiedad de listener/cliente/origen, cierre, cancelación, límites, integridad HTTP/TS y redirecciones sin fuga de cabeceras; pruebas con dobles y datos propios, separar límites del runtime Roku.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "R03-01/02 y R03-04 preservan límites de propiedad y modelo aislado.",
+      "residual": "Faltan una matriz única listener/cliente/origen, cierre y redirecciones sin reenvío de cabeceras, con referencias de prueba una por una y límites de compatibilidad HTTP/TS.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-R03-01",
+        "XPR-TSK-ASIS-R03-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-01/findings.json",
+          "sha256": "4123ae49b6bb459caaf515eeace317133ce1d8fb1f9e5f6b957948de08821033",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-02/findings.json",
+          "sha256": "a4ea849ce7c255fa62861aee50ca52a3a2bae8593cfb6b3bc48635c99e13aba5",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test-results.json",
+          "sha256": "c2cd4531f43c5588cf7aaa6ace3060c6141852c53b511c338aed5190901f95d6",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-R03",
+      "ordinal": 2,
+      "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Estado y revisiones AS-IS congelados, límites por expediente y adjudicación independiente.",
+      "residual": "No se autoriza código/operación, ni se hereda la aceptación de una tarea.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-R03-01",
+        "XPR-TSK-ASIS-R03-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-01/findings.json",
+          "sha256": "4123ae49b6bb459caaf515eeace317133ce1d8fb1f9e5f6b957948de08821033",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-02/findings.json",
+          "sha256": "a4ea849ce7c255fa62861aee50ca52a3a2bae8593cfb6b3bc48635c99e13aba5",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test-results.json",
+          "sha256": "c2cd4531f43c5588cf7aaa6ace3060c6141852c53b511c338aed5190901f95d6",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-R04",
+      "ordinal": 1,
+      "criterion": "Caracterizar Range, tamaño, identidad de entidad, PTS, discontinuidades, temporales y cancelación; validar nodo/generación. No afirmar duración exacta de muestras parciales.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "R04-01/02/03 y la evidencia dirigida Range distinguen contradicción y generación; observaciones PTS no son resultados de duración exacta.",
+      "residual": "Cotejar temporales, discontinuidades, PTS, entidad y cancelación con veredicto explícito por frontera; limpieza física no acreditada.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-R04-03",
+        "XPR-TSK-ASIS-R04-01",
+        "XPR-TSK-ASIS-R04-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-01/findings.json",
+          "sha256": "3ad8cd63e897a7e96bc080297390773e06c92a1cefbaee7a01c541952f15711a",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/findings.json",
+          "sha256": "9399e530acc5b46015a1d4c07c901f7728aa56e0dfd0a0d668beb74bef51a29b",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/findings.json",
+          "sha256": "c53574c87ec7c8ca1828b07ab989d9018b3924d08e22d9e82220d08154fb9b6c",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-R04",
+      "ordinal": 2,
+      "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Estado y revisiones AS-IS congelados, límites por expediente y adjudicación independiente.",
+      "residual": "No se autoriza código/operación, ni se hereda la aceptación de una tarea.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-R04-03",
+        "XPR-TSK-ASIS-R04-01",
+        "XPR-TSK-ASIS-R04-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-01/findings.json",
+          "sha256": "3ad8cd63e897a7e96bc080297390773e06c92a1cefbaee7a01c541952f15711a",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/findings.json",
+          "sha256": "9399e530acc5b46015a1d4c07c901f7728aa56e0dfd0a0d668beb74bef51a29b",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/findings.json",
+          "sha256": "c53574c87ec7c8ca1828b07ab989d9018b3924d08e22d9e82220d08154fb9b6c",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-R05",
+      "ordinal": 1,
+      "criterion": "Verificar selección manual, eventos viejos, cambios de variante, pistas tardías, retorno directo, posición y estados; distinguir simulación de audio real.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "R05-01/02 y R05-04 acreditan inventario, forma local y siete casos sintéticos, no audio físico.",
+      "residual": "Cruzar selección manual, variant switching, posición y transiciones tardías por caso; audio real y semántica causal quedan separados.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-R05-01",
+        "XPR-TSK-ASIS-R05-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-01/findings.json",
+          "sha256": "8dc287a6819f8721971b1314fd7161a69655e7dd40ad6e6b9a7dff6598fafead",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/findings.json",
+          "sha256": "fc550aea4a376d0dfff88d269106b913792cf6af270653bf8b25378e0a1686c4",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+          "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-R05",
+      "ordinal": 2,
+      "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Estado y revisiones AS-IS congelados, límites por expediente y adjudicación independiente.",
+      "residual": "No se autoriza código/operación, ni se hereda la aceptación de una tarea.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-R05-01",
+        "XPR-TSK-ASIS-R05-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-01/findings.json",
+          "sha256": "8dc287a6819f8721971b1314fd7161a69655e7dd40ad6e6b9a7dff6598fafead",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/findings.json",
+          "sha256": "fc550aea4a376d0dfff88d269106b913792cf6af270653bf8b25378e0a1686c4",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+          "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-D01",
+      "ordinal": 1,
+      "criterion": "Disposición individual de los 130 objetivos, preservación de 34 L6, evidencia discriminante para toda promoción; identificar método histórico por artefacto, token, firma y CIL. No afirmar equivalencia integral por recompilar.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "D01-01/02/03 evidencian 164 identidades 130 L5 + 34 L6; 27 prioridades con hipótesis/arnés y 103 conservadas.",
+      "residual": "Aceptar sólo disposición individual y preservación; las promociones y equivalencia productiva no se afirman.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-D01-03",
+        "XPR-TSK-ASIS-D01-01",
+        "XPR-TSK-ASIS-D01-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/findings.json",
+          "sha256": "486f76d1a12bd366442cfd2a38026f38d1a39280d80d073bcfc6fe5c8cf6af86",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/findings.json",
+          "sha256": "ca294ed751a04292c759597725bfeb32e1078616c0046d02a0114919b2d6e9f6",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/residual-priority-matrix.json",
+          "sha256": "5bad4c18b7d7ca57092a97c81bf10556c222cce78c63626fc03e941b9c602d09",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-D01",
+      "ordinal": 2,
+      "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Estado y revisiones AS-IS congelados, límites por expediente y adjudicación independiente.",
+      "residual": "No se autoriza código/operación, ni se hereda la aceptación de una tarea.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-D01-03",
+        "XPR-TSK-ASIS-D01-01",
+        "XPR-TSK-ASIS-D01-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/findings.json",
+          "sha256": "486f76d1a12bd366442cfd2a38026f38d1a39280d80d073bcfc6fe5c8cf6af86",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/findings.json",
+          "sha256": "ca294ed751a04292c759597725bfeb32e1078616c0046d02a0114919b2d6e9f6",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/residual-priority-matrix.json",
+          "sha256": "5bad4c18b7d7ca57092a97c81bf10556c222cce78c63626fc03e941b9c602d09",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-D02",
+      "ordinal": 1,
+      "criterion": "Caracterizar solicitud aceptada sin SID visible, propiedad de generación y carreras; probar transporte local y retiro de productor sin afectar sucesor; conservar parada global heredada para consumidores autorizados. Proponer contrato coordinado con W01 antes de cambiar protocolo.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "D02-01–04 y replay portable/nativo prueban propiedad y escritura de respuesta; el aislado no acredita protocolo del producto.",
+      "residual": "Identificar oráculo por aceptación sin SID visible, retiro sin afectar sucesor y compatibilidad autorizada de STOP global heredado.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-D02-03",
+        "XPR-TSK-ASIS-D02-01",
+        "XPR-TSK-ASIS-D02-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/findings.json",
+          "sha256": "cefb80db2e6b61dfdd28ccb04205d8a49bb7e58dfa0a16b4541b0bb24cfca56d",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/findings.json",
+          "sha256": "95122e491b00300a1da4700fe0217f22476036dbef28031057f8d5e905ec8d27",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/sem-boundary-matrix.json",
+          "sha256": "5d74744c78af67c911e5b94711bc8b3308d6b97f216f49076fe7afe811e54296",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/tests/green.json",
+          "sha256": "36e04a5be32e31140a6051a02c764c3e750a70aa7023f6aeaf9a4fdfe401d69c",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-D02",
+      "ordinal": 2,
+      "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Estado y revisiones AS-IS congelados, límites por expediente y adjudicación independiente.",
+      "residual": "No se autoriza código/operación, ni se hereda la aceptación de una tarea.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-D02-03",
+        "XPR-TSK-ASIS-D02-01",
+        "XPR-TSK-ASIS-D02-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/findings.json",
+          "sha256": "cefb80db2e6b61dfdd28ccb04205d8a49bb7e58dfa0a16b4541b0bb24cfca56d",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/findings.json",
+          "sha256": "95122e491b00300a1da4700fe0217f22476036dbef28031057f8d5e905ec8d27",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/sem-boundary-matrix.json",
+          "sha256": "5d74744c78af67c911e5b94711bc8b3308d6b97f216f49076fe7afe811e54296",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/tests/green.json",
+          "sha256": "36e04a5be32e31140a6051a02c764c3e750a70aa7023f6aeaf9a4fdfe401d69c",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-D03",
+      "ordinal": 1,
+      "criterion": "Verificar pistas efectivamente emitidas, identidad/nombres/grupos por generación, fallback, cancelación, plazo, diagnósticos, cierre de procesos y archivos; preservar seis pistas y correcciones de idioma; medios propios.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "D03-01/02/03 y AudioMap sintético preservan orden, mapeo y diseño de Spike.",
+      "residual": "Faltan seis pistas efectivamente emitidas persistidas por generación, plazo/cancelación y cierre de procesos/archivos en el alcance originalmente exigido.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-D03-03",
+        "XPR-TSK-ASIS-D03-01",
+        "XPR-TSK-ASIS-D03-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/findings.json",
+          "sha256": "d99b6ec6eb27845ef2be10697e7fa2a741eba4158612e3a794aa13da2bf8f3ee",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/findings.json",
+          "sha256": "f9cb2514f0a974e683875406fe837aa2613dee019123360275b5e9ed49d15e84",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/encoder-spike-design.json",
+          "sha256": "ed0ee30842de690fedb69d84f45f80df36bccc23256669d3a424d47def7d427c",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-D03",
+      "ordinal": 2,
+      "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Estado y revisiones AS-IS congelados, límites por expediente y adjudicación independiente.",
+      "residual": "No se autoriza código/operación, ni se hereda la aceptación de una tarea.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-D03-03",
+        "XPR-TSK-ASIS-D03-01",
+        "XPR-TSK-ASIS-D03-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/findings.json",
+          "sha256": "d99b6ec6eb27845ef2be10697e7fa2a741eba4158612e3a794aa13da2bf8f3ee",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/findings.json",
+          "sha256": "f9cb2514f0a974e683875406fe837aa2613dee019123360275b5e9ed49d15e84",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/encoder-spike-design.json",
+          "sha256": "ed0ee30842de690fedb69d84f45f80df36bccc23256669d3a424d47def7d427c",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-D04",
+      "ordinal": 1,
+      "criterion": "Verificar recurso/versión, actualización y selección fuera de orden, configuración, errores y cancelación, respuestas cerradas y temporales; servicios locales simulados; no instalar ni OTA real ni escanear redes externas.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "D04-01/02/03/04/08 separan autoridad, selección, ZIP, publicación y limpieza; Windows 0007 acredita casos NTFS de la campaña.",
+      "residual": "Vincular casos originales para configuración/errores/cancelación, fuera de orden y respuestas cerradas en una matriz única; no confundir pruebas del escáner con actualizador real.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-D04-01",
+        "XPR-TSK-ASIS-D04-02",
+        "XPR-TSK-ASIS-D04-03",
+        "XPR-TSK-ASIS-D04-08"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/findings.json",
+          "sha256": "22fa41c187d0a7b1405a0202c47eb19d395b00aacddd783d2f26dcbed8c2bb47",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/findings.json",
+          "sha256": "21be8e898aeaf32e8154d4b8415c02368e040063260404cd1867e0c0c0bc1c5c",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/package-effect-matrix.json",
+          "sha256": "10a9421bd3cb915cf86cf35ceb383635e844a656df21b245e76a6f4139eb0024",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/green.json",
+          "sha256": "a2ea5e84173155ce5fc222ef2ebaa3961f4b289263660477c39b5b49c9ec7207",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/residual_consumer_dispositions.json",
+          "sha256": "2c26e45c7bc3367f85e39d517e7da6562a51676f08383aae2533705ce2090ec3",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-D04",
+      "ordinal": 2,
+      "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Estado y revisiones AS-IS congelados, límites por expediente y adjudicación independiente.",
+      "residual": "No se autoriza código/operación, ni se hereda la aceptación de una tarea.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-D04-01",
+        "XPR-TSK-ASIS-D04-02",
+        "XPR-TSK-ASIS-D04-03",
+        "XPR-TSK-ASIS-D04-08"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/findings.json",
+          "sha256": "22fa41c187d0a7b1405a0202c47eb19d395b00aacddd783d2f26dcbed8c2bb47",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/findings.json",
+          "sha256": "21be8e898aeaf32e8154d4b8415c02368e040063260404cd1867e0c0c0bc1c5c",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/package-effect-matrix.json",
+          "sha256": "10a9421bd3cb915cf86cf35ceb383635e844a656df21b245e76a6f4139eb0024",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/green.json",
+          "sha256": "a2ea5e84173155ce5fc222ef2ebaa3961f4b289263660477c39b5b49c9ec7207",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/residual_consumer_dispositions.json",
+          "sha256": "2c26e45c7bc3367f85e39d517e7da6562a51676f08383aae2533705ce2090ec3",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-D05",
+      "ordinal": 1,
+      "criterion": "Mapear hilo, cola, propietarios y cierre; probar contratos aislables y regresiones; distinguir sustitutos de ejecución nativa; plan de validación Windows aislada si no disponible. No cambiar firewall, privilegios o configuración del anfitrión.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "D05-01/02/03: mapa STA, cinco arneses/cuatro perfiles, 16 pares y N01–N08; D05-04 modelo; Windows 0007 distingue ejecución real de sustitutos.",
+      "residual": "Se cierra sólo mapa/contratos/plan descritos por este criterio; ACL real, corte abrupto, STA específico y obligación D05 quedan abiertos.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-D05-03",
+        "XPR-TSK-ASIS-D05-02",
+        "XPR-TSK-ASIS-D05-01"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-01/findings.json",
+          "sha256": "255d582636bdd228c63a9f24f078bee09d27bd2db852780736d5a9397c66da06",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/findings.json",
+          "sha256": "3e071d06806173feb208dfcbbb84a44e193f9a62644711f46928322e0ab31915",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/sta-qualification-matrix.json",
+          "sha256": "9f3b2173c7b3a8d84b3ed658e67b62109342e3c26743ee39a6a8f3ebb0cc3809",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/green.json",
+          "sha256": "9eedf1e7a596551d42bce006b21d0fa0484b2e4b07d97fd1eaeb90d8193c360b",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-native-qualification/d05-next-criteria.json",
+          "sha256": "1c4cffef9dc6e91eee07f02f17ed8b18d19f4f5dbdc999bd7b156bb54f752031",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-D05",
+      "ordinal": 2,
+      "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Estado y revisiones AS-IS congelados, límites por expediente y adjudicación independiente.",
+      "residual": "No se autoriza código/operación, ni se hereda la aceptación de una tarea.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-D05-03",
+        "XPR-TSK-ASIS-D05-02",
+        "XPR-TSK-ASIS-D05-01"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-01/findings.json",
+          "sha256": "255d582636bdd228c63a9f24f078bee09d27bd2db852780736d5a9397c66da06",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/findings.json",
+          "sha256": "3e071d06806173feb208dfcbbb84a44e193f9a62644711f46928322e0ab31915",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/sta-qualification-matrix.json",
+          "sha256": "9f3b2173c7b3a8d84b3ed658e67b62109342e3c26743ee39a6a8f3ebb0cc3809",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/green.json",
+          "sha256": "9eedf1e7a596551d42bce006b21d0fa0484b2e4b07d97fd1eaeb90d8193c360b",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-Q01",
+      "ordinal": 1,
+      "criterion": "Inventario efectivo; adquirir sólo versiones bloqueadas si posible; validar hashes y permisos; si no disponible registrar bloqueo sin cambiar locks.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Q01-01/02 demuestran inventario, permisos y 127 registros históricos; no hubo activación.",
+      "residual": "Reconciliar bloqueo/permiso por versión y los 37 X02/6 avisos contra fuente vigente; no inferir adquisición o autoridad de los controles de bytes.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-Q01-01",
+        "XPR-TSK-ASIS-Q01-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-01/evidence.json",
+          "sha256": "b3a43e1d3f6e2874da22d786be91acfb5fe7b29cb6d265e68066fb879dfd3fee",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-02/evidence.json",
+          "sha256": "6fef8ec7a6710b3237ae68bf726891dbcce0bdf1f414b29ca5fce72640ffb5d9",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-Q01",
+      "ordinal": 2,
+      "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Estado y revisiones AS-IS congelados, límites por expediente y adjudicación independiente.",
+      "residual": "No se autoriza código/operación, ni se hereda la aceptación de una tarea.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-Q01-01",
+        "XPR-TSK-ASIS-Q01-02"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-01/evidence.json",
+          "sha256": "b3a43e1d3f6e2874da22d786be91acfb5fe7b29cb6d265e68066fb879dfd3fee",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-02/evidence.json",
+          "sha256": "6fef8ec7a6710b3237ae68bf726891dbcce0bdf1f414b29ca5fce72640ffb5d9",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-Q02",
+      "ordinal": 1,
+      "criterion": "Recuperar revisión exacta 9b99313eb59e4a379f64b201be2e922e60f0bf67 en árbol limpio local; comparar 5 artefactos por perfil, no ejecutar EXE ni pedir red GitHub.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Q02-01–04 verifican árbol 9b99313, 158 fuentes, 8 documentos, 5 artefactos declarados por perfil, 10 registros y cinco identidades únicas.",
+      "residual": "Coinciden registros e identidades; no se verificaron materialmente los cinco artefactos.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-Q02-01",
+        "XPR-TSK-ASIS-Q02-03",
+        "XPR-TSK-ASIS-Q02-02",
+        "XPR-TSK-ASIS-Q02-04"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-01/evidence.json",
+          "sha256": "378245445589e05243da9e2dff9964ad16aaf1717724692da4f0760c57f41016",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-02/evidence.json",
+          "sha256": "4957e341da68473fb1cefca9a1f12478bda9a5f25bc720e9b9f3b958cc415236",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json",
+          "sha256": "9be5292352be2c5454d2f9e955e097dc216e31dcf3c8b4926aa3afa00076e425",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/findings.json",
+          "sha256": "db30a0dca96b3c3ced49322266ce14b5f27b87369d14989733a576c8914d2d1d",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-Q02",
+      "ordinal": 2,
+      "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Estado y revisiones AS-IS congelados, límites por expediente y adjudicación independiente.",
+      "residual": "No se autoriza código/operación, ni se hereda la aceptación de una tarea.",
+      "documentary_tasks": [
+        "XPR-TSK-ASIS-Q02-01",
+        "XPR-TSK-ASIS-Q02-03",
+        "XPR-TSK-ASIS-Q02-02",
+        "XPR-TSK-ASIS-Q02-04"
+      ],
+      "evidence": [
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-01/evidence.json",
+          "sha256": "378245445589e05243da9e2dff9964ad16aaf1717724692da4f0760c57f41016",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-02/evidence.json",
+          "sha256": "4957e341da68473fb1cefca9a1f12478bda9a5f25bc720e9b9f3b958cc415236",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json",
+          "sha256": "9be5292352be2c5454d2f9e955e097dc216e31dcf3c8b4926aa3afa00076e425",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/findings.json",
+          "sha256": "db30a0dca96b3c3ced49322266ce14b5f27b87369d14989733a576c8914d2d1d",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-Q03",
+      "ordinal": 1,
+      "criterion": "Registrar códigos, dependencias y diferencias esperadas; ejecutar controles disponibles; no calificar N5 integral.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Registro de ejecución y evaluación Q03 disponibles en continuidad; Q03-02 no figura aceptada.",
+      "residual": "Catálogos actuales y controles sintéticos verificados; falta aislamiento y adjudicar Q03-01/02.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/quality-receipt.json",
+          "sha256": "bea4c839e52dc85d80e55905e9a066375eb268b52494fcd0466741864873ee96"
+        },
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/q03-scope.json",
+          "sha256": "3f927fef16ea38d50374a9b75d4657e4ff09e68fab4d0f7f3b3a506f0ead034d",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-Q03",
+      "ordinal": 2,
+      "criterion": "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Hay expediente histórico.",
+      "residual": "Catálogos actuales y controles sintéticos verificados; falta aislamiento y adjudicar Q03-01/02.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/quality-receipt.json",
+          "sha256": "bea4c839e52dc85d80e55905e9a066375eb268b52494fcd0466741864873ee96"
+        },
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/q03-scope.json",
+          "sha256": "3f927fef16ea38d50374a9b75d4657e4ff09e68fab4d0f7f3b3a506f0ead034d",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-C01",
+      "ordinal": 1,
+      "criterion": "Recuperar originales vigentes, verificar padres, cambios de rutas y adjudicaciones; mantener obligaciones y evidencia privada separadas.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Se identifican los tres cortes, Assignments y Ownership sin mezclar candidatos.",
+      "residual": "Faltan comprobantes recuperables que unan SHA y genealogía oficial de los tres cortes.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/c01-custody-review.json",
+          "sha256": "dca84a9578ef106ecb1182b16acebbf0f81636512339a65489d9cb81d6dbbfea"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-C02",
+      "ordinal": 1,
+      "criterion": "Conciliar NET-EV01–07 y SEM01–05 con baseline; distinguir simulación de red de ejecución real.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Matriz de cinco dimensiones cotejada y NET-EV01–07 / SEM01–05 se mantienen como evidencia y límites, no red real.",
+      "residual": "No acredita conformidad operativa, entrega ni OTA.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/portal-matrix.json",
+          "sha256": "68d7b6c8ac5207fc5417124d8f8df02655dbdf495f3cfd3a4788d7ad74768cb5",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": "doc/requirements/portal-trust.rst",
+          "sha256": "3f5a58a5869e23651d75f4c610366fe9a5badda04012015ab98cfb7dc44633ec",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": "doc/quality/portal-contracts.rst",
+          "sha256": "3e4d59b72779cfed18d34fe12cc7c11b84c3fea3871a7a7873d5d264f2bb2554",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-C03",
+      "ordinal": 1,
+      "criterion": "Sphinx y PlantUML con insumos exactos, revisión de renders, referencias y discrepancias; declarar pendientes nativos.",
+      "status": "met_bounded",
+      "scope": "documentary_deliverable",
+      "observation": "Render local estricto: 191 páginas, 33 SVG reproducidos y 30 entradas exactas.",
+      "residual": "Python histórico no equiparado; sin aceptación institucional ni nativa.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/document-render.json",
+          "sha256": "db2d45ab9a1402922400368a32e18508626bf4fa4abd065c716810f31faf95d2",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-C04",
+      "ordinal": 1,
+      "criterion": "Revisión independiente de cobertura y brechas; determinar cuáles son límites aceptados y cuáles bloquean el diseño objetivo.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Matriz de nueve vistas y 14 de 15 prerrequisitos documentales.",
+      "residual": "Depende de Q03-02; preparación no es ejecución ni aceptación.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/c04-views.json",
+          "sha256": "b737442110b4716ce45cd0af9e520f040e901580bb10c6f97f59a42a3e23d58c",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        },
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-c04-prerequisites/q03-scope.json",
+          "sha256": "3f927fef16ea38d50374a9b75d4657e4ff09e68fab4d0f7f3b3a506f0ead034d",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-C05",
+      "ordinal": 1,
+      "criterion": "Sólo tras adjudicación AS-IS: Roku-only, sideloading ZIP, sin Datadog; evaluar sustitución de capacidades antes de retirar componentes.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Evidencia previa discrimina ruta compatible directa y fallback a Bridge.",
+      "residual": "El TO-BE formal debe esperar C04. Los sustitutos de instalación/medios aún no están adjudicados.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-roku-autonomy/scope.rst",
+          "sha256": "b60eeba59ee30146e2d4c9c0e6336093e6722f1e8a15f55f61360e459ff113c5",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PBI-ASIS-C06",
+      "ordinal": 1,
+      "criterion": "Conciliar 91 entradas preliminares con evidencias y contratos; proponer nuevas autoridades si cambia Ownership; no autorizar por simple selección.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Se preservan antecedentes y reglas de la transición.",
+      "residual": "C01-01 y C05-01 no aceptadas; falta conciliar individualmente 91 entradas.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": "doc/project-management/planning/coordination-continuity.rst",
+          "sha256": "8f9e50aa2315b2a7462b07997e6a0451d2c5c52e8e105d317959a7c576d0b783",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0001",
+      "ordinal": 1,
+      "criterion": "Product Backlog depurado con fuentes, tipo y cobertura contractual; ninguna entrada desaparece sin disposición.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "19 PBI, 32 tareas y 13 unidades recuperables en la conciliación del ingreso.",
+      "residual": "Falta adjudicar la población de 91 entradas, sin descartar originales.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-completion/intake-result.json",
+          "sha256": "5ab3adf2f9f985be52b602b2a1222abe648e9d5f37c74066ccd05d0d6b4399f5",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0002",
+      "ordinal": 1,
+      "criterion": "Inventario y matriz de autoridad; migraciones verificadas sin pérdida de procedencia.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Se preservaron rutas, identidades y el traslado de audio.",
+      "residual": "Falta reconciliar toda la matriz de autoridad y Ownership.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-completion/register-control.log",
+          "sha256": "034d5a48a9dfcf106a362ec1e64efcce976c23cd6194d6d0433cf6f035e64ba0",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0003",
+      "ordinal": 1,
+      "criterion": "Esquemas validados, criterios observables y verificadores sin autoautorización.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Validador de esquema y casos negativos no conceden permisos.",
+      "residual": "Falta conciliar entradas de los entregables 0001 y 0002.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-completion/intake-control.log",
+          "sha256": "dab82ea858b369de4e434085a2fa9e7b5f3d8a73a3334b91ff412249b0717d59",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0004",
+      "ordinal": 1,
+      "criterion": "Sin ciclos ni referencias ausentes; rechazo de tareas bloqueadas o no autorizadas.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "El control declarativo detecta ciclos/referencias y rechaza alcance no autorizado.",
+      "residual": "Falta cerrar la autoridad de entrada de 0003 para el flujo integral.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-completion/planning-control.log",
+          "sha256": "ca3691546a64a4d2c903e70a78b53a9453c2785cda14a3ed2f0c3bde38f8d3dd",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0005",
+      "ordinal": 1,
+      "criterion": "Contexto recuperable por identidad; Skills pertinentes y permisos comprobados.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "22 referencias y cinco controles negativos acotan recuperación.",
+      "residual": "Falta resolver pertinencia de Skills, activación y permisos.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-completion/intake-control.log",
+          "sha256": "dab82ea858b369de4e434085a2fa9e7b5f3d8a73a3334b91ff412249b0717d59",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0006",
+      "ordinal": 1,
+      "criterion": "Transiciones legales; no repetir trabajo aceptado sin nueva hipótesis; bloqueo local.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "La genealogía conserva transiciones, límites y rechazo de saltos.",
+      "residual": "Faltan prerrequisitos 0003, 0004 y 0005; no se acepta el flujo completo.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-completion/lifecycle-control.log",
+          "sha256": "feabb4add9e2ca3374e538560634d1ec97dc4f4ce89aab12f3d726e36ea9b2f6",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0007",
+      "ordinal": 1,
+      "criterion": "Oráculos independientes, decisión trazable y trabajo pendiente sin duplicados.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Varios expedientes tienen revisión independiente y límites explícitos.",
+      "residual": "Falta un control integral que demuestre hallazgos y residuales sin duplicados.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-completion/documentary-review.json",
+          "sha256": "52590010ac8fe92722e72377b7d92e97b044bbae4fd0d54eccb38763c21e4759",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0010",
+      "ordinal": 1,
+      "criterion": "Métricas reproducibles con datos observados; retrospectiva vinculada al backlog.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "RTM y métricas cotejadas con fuentes.",
+      "residual": "Falta retrospectiva trazada al backlog.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-completion/graph-observation.log",
+          "sha256": "1c4d3afdcc471c44458350a2f82707c110e5b405fe6a857644a90bfe932ef8d2",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0011",
+      "ordinal": 1,
+      "criterion": "Comparar con línea base determinista; preservación de fuente, revisión y acceso.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Comparación determinista y cohorte preservada con evidencia de fuentes.",
+      "residual": "Faltan reconciliaciones semánticas y de acceso pendientes.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-completion/semantic-cohort-check.json",
+          "sha256": "0935ad343b7a914daa512d859ebedc785e4301a1531e272161c8c07a070a2389",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0012",
+      "ordinal": 1,
+      "criterion": "Resultados comparables; límites, regresiones y disposición registrados.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Se compararon perfiles locales y límites; el residual nativo se mantiene separado.",
+      "residual": "Falta integrar equivalencia de perfiles y obligaciones X02 para el alcance total.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-completion/operational-profile-comparison.json",
+          "sha256": "e60abbf9cf46045a729a790b771b8dbd498a653145e7773f1ecc2c94d1086c7e",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    },
+    {
+      "pbi": "XPR-PLN-PBI-0013",
+      "ordinal": 1,
+      "criterion": "Hipótesis discriminantes, datos suficientes, línea base y autorización previa; sin despliegue autónomo.",
+      "status": "partial_evidence",
+      "scope": "documentary_deliverable",
+      "observation": "Control negativo de alcance comprobado.",
+      "residual": "El Spike no tiene población ni autorización suficientes.",
+      "documentary_tasks": [],
+      "evidence": [
+        {
+          "path": ".agents/workspace/agent-engineering/runs/coord-completion/planning-control.log",
+          "sha256": "ca3691546a64a4d2c903e70a78b53a9453c2785cda14a3ed2f0c3bde38f8d3dd",
+          "revision": "2c05ba767553564dec7bbc4e73866e96effb1d43"
+        }
+      ]
+    }
+  ]
+}

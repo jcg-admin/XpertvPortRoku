@@ -10,6 +10,56 @@ PRODUCT = BACKLOG + "product-backlog.json"
 COORDINATION = BACKLOG + "coordination-backlog.json"
 PLAN = BACKLOG + "coordination-work-breakdown.json"
 SELECTION = BACKLOG + "coordination-work-selection.json"
+ADJUDICATION = "doc/project-management/planning/quality/pbi-criterion-adjudication.json"
+RETAINED_CUSTODY = {"XPR-PLN-PBI-0008", "XPR-PLN-PBI-0009"}
+PRIMARY_DOCUMENTARY = {"XPR-PBI-ASIS-" + name for name in ("D01", "D05", "C02", "C03")}
+
+
+def individual_criteria(root, sources, known, projection):
+    """Verifica población, texto original y evidencia de cada disposición."""
+    control = audit.read(root, ADJUDICATION)
+    if control["authority"] != "XPR-COORD-01":
+        raise ValueError("PBI criterion review authority differs")
+    audit.git(root, "merge-base", "--is-ancestor", control["decision_cut"], "HEAD")
+    if control["source_sha256"] != {p: sha256((root / p).read_bytes()).hexdigest() for p in sources}:
+        raise ValueError("PBI criterion authority bytes changed")
+    decisions = {}
+    for record in control["criteria"]:
+        pbi, ordinal = record["pbi"], record["ordinal"]
+        key = (pbi, ordinal)
+        if (pbi not in known or key in decisions or pbi in RETAINED_CUSTODY
+                or not 1 <= ordinal <= len(known[pbi]["acceptance"])
+                or record["criterion"] != known[pbi]["acceptance"][ordinal - 1]
+                or record["scope"] != "documentary_deliverable"
+                or record["status"] not in {"partial_evidence", "met_bounded"}
+                or not record["observation"] or not record["residual"] or not record["evidence"]):
+            raise ValueError(f"Invalid PBI criterion review: {key}")
+        accepted = {row["Task ID"] for row in projection[pbi]
+                    if row.get("Acceptance scope") == "documentary_deliverable"}
+        tasks = set(record["documentary_tasks"])
+        if not tasks <= accepted:
+            raise ValueError(f"Unverified PBI task reference: {key}")
+        if record["status"] == "met_bounded":
+            supported = ordinal == 2 and pbi.startswith("XPR-PBI-ASIS-") and bool(tasks)
+            supported |= ordinal == 1 and pbi in PRIMARY_DOCUMENTARY and (bool(tasks) or pbi.endswith(("C02", "C03")))
+            if not supported:
+                raise ValueError(f"Unsupported PBI criterion promotion: {key}")
+        for obj in record["evidence"]:
+            if obj.get("revision"):
+                if obj["revision"] != control["decision_cut"]:
+                    raise ValueError(f"Unapproved PBI evidence revision: {key}")
+                raw = audit.git(root, "show", f"{obj['revision']}:{obj['path']}")
+            else:
+                raw = (root / obj["path"]).read_bytes()
+            if sha256(raw).hexdigest() != obj["sha256"]:
+                raise ValueError(f"PBI criterion evidence differs: {key}")
+        decisions[key] = record
+    expected = {(pbi, ordinal) for pbi, item in known.items() if pbi not in RETAINED_CUSTODY
+                for ordinal in range(1, len(item["acceptance"]) + 1)}
+    if decisions.keys() != expected:
+        raise ValueError("Incomplete individual PBI criterion review")
+    return decisions
+
 
 
 def apply(root, sheets, summary):
@@ -50,6 +100,7 @@ def apply(root, sheets, summary):
         "rows": work_rows,
         "note": "Descomposición de coordinación, no altera las 108 tareas históricas ni emite despachos.",
     }
+    reviewed = individual_criteria(root, sources, known, projection)
     summary_status = {}
     criteria = []
     for source, entries in sources.items():
@@ -101,13 +152,30 @@ def apply(root, sheets, summary):
                 state = "task_review_in_progress"
             else:
                 state = "refinement_pending"
-            for ordinal, statement in enumerate(item["acceptance"]):
-                criteria.append([key, ordinal + 1, statement, effect, evidence, reason,
-                                 f"{source}#/items/{index}/acceptance/{ordinal}", source_sha,
-                                 " | ".join(item["source_ids"]), "met" if effect == "met_bounded" else "pending"])
-            summary_status[key] = [state, len(accepted_tasks), len(grouped),
-                                   len(item["acceptance"]), len(item["acceptance"]) * (effect == "met_bounded"),
-                                   len(item["acceptance"]) * (effect != "met_bounded"), reason,
+            per_pbi = []
+            for ordinal, statement in enumerate(item["acceptance"], 1):
+                record = reviewed.get((key, ordinal))
+                if record:
+                    criterion_effect = record["status"]
+                    criterion_evidence = " | ".join(obj["path"] for obj in record["evidence"])
+                    criterion_reason = f"{record['observation']} Límite: {record['residual']}"
+                else:
+                    criterion_effect, criterion_evidence, criterion_reason = effect, evidence, reason
+                met = criterion_effect == "met_bounded"
+                per_pbi.append(met)
+                criteria.append([key, ordinal, statement, criterion_effect, criterion_evidence, criterion_reason,
+                                 f"{source}#/items/{index}/acceptance/{ordinal - 1}", source_sha,
+                                 " | ".join(item["source_ids"]), "met" if met else "pending"])
+            if any(per_pbi):
+                state = "criterion_met_bounded"
+            elif reviewed.get((key, 1)):
+                state = "partial_evidence_verified"
+            if reviewed.get((key, 1)):
+                reason = " | ".join(reviewed[key, ordinal]["residual"]
+                                    for ordinal in range(1, len(per_pbi) + 1)
+                                    if not per_pbi[ordinal - 1]) or "Alcance documental; no implica aceptación PBI."
+            summary_status[key] = [state, len(accepted_tasks), len(grouped), len(per_pbi),
+                                   sum(per_pbi), len(per_pbi) - sum(per_pbi), reason,
                                    " | ".join(item["dependencies"]),
                                    " | ".join(f"{name}={count}" for name, count in sorted(status_counts.items())),
                                    "not_granted"]

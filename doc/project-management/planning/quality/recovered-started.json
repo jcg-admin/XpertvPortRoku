@@ -1,0 +1,48 @@
+{
+  "reviews": [
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "scope": "documentary_deliverable",
+      "boundary": "Sólo habilita el diseño Roku-only. No autoriza promoción, OTA, retiro de capacidades no sustituidas ni aceptación nativa.",
+      "finding": "Nueve vistas adjudicadas, 15 prerrequisitos documentales y brechas clasificadas para el diseño.",
+      "next_action": "Sólo habilita el diseño Roku-only. No autoriza promoción, OTA, retiro de capacidades no sustituidas ni aceptación nativa.",
+      "proof": {
+        "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json",
+        "format": "json"
+      },
+      "authority": "XPR-COORD-01",
+      "review_receipt": {
+        "path": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json",
+        "sha256": "869d45d561083e0d9e7d42e2cb36acea145b6867779336d16cd26b7906fb65b0",
+        "kind": "quality_and_sufficiency_dossier"
+      },
+      "dependency_resolved": true,
+      "criteria": [
+        {
+          "criterion": "Criterios por vista y cobertura, brechas aceptadas o bloqueantes; no declarar equivalencia integral.",
+          "result": "met",
+          "observation": "Nueve vistas adjudicadas, 15 prerrequisitos documentales y brechas clasificadas para el diseño."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "El expediente de suficiencia conserva revisión independiente y separa límites que no bloquean el diseño de los que sí impiden afirmar equivalencia."
+        }
+      ],
+      "disposition": "execution_started",
+      "gates": {
+        "run_identity": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-C04-01",
+          "observation": "Nueve vistas adjudicadas, 15 prerrequisitos documentales y brechas clasificadas para el diseño."
+        },
+        "authorized_scope": {
+          "result": "met",
+          "locator": ".agents/workspace/workspace-integrity/runs/coord-q03-current-catalogs/scoped-quality-decisions.json#/tasks/XPR-TSK-ASIS-C04-01",
+          "observation": "Nueve vistas adjudicadas, 15 prerrequisitos documentales y brechas clasificadas para el diseño."
+        }
+      }
+    }
+  ],
+  "directed": []
+}
