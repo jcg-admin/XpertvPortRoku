@@ -1,8 +1,9 @@
 /** Construye la vista Excel de XPR desde el modelo auditado. */
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { mkdtemp, readFile, rename, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const [, , model_path, workbook_path] = process.argv;
 if (!model_path || !workbook_path) {
@@ -277,6 +278,9 @@ const build_path = await mkdtemp(join(dirname(workbook_path), ".xpr-workbook-"))
 try {
   const emitted = join(build_path, "project-management.xlsx");
   await output.save(emitted);
+  execFileSync(process.env.CODEX_PRIMARY_RUNTIME_PYTHON ?? "python3", [
+    fileURLToPath(new URL("./project_management_chart_cache.py", import.meta.url)), emitted,
+  ]);
   await rename(emitted, workbook_path);
 } finally {
   await rm(build_path, { recursive: true, force: true });

@@ -218,6 +218,9 @@ class ProjectManagementTest(unittest.TestCase):
             {series.val.numRef.f.replace("'", "") for series in formulas._charts[0].series},
             {"Dashboard!$F$6:$F$18", "Dashboard!$G$6:$G$18"},
         )
+        for series in formulas._charts[0].series:
+            self.assertEqual(len(series.cat.strRef.strCache.pt), 13)
+            self.assertEqual(sum(point.v for point in series.val.numRef.numCache.pt), 108)
         with path.open("rb") as stream:
             cached = load_workbook(stream, data_only=True)
         dashboard = cached["Dashboard"]
