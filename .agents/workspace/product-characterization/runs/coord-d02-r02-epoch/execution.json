@@ -1,0 +1,24 @@
+{
+  "baseline": "e41aa48c7a4b5d42986d8dbba9f62e94d1cd8376",
+  "node": "v24.24.0",
+  "npm": "11.21.3",
+  "brs": "0.45.0",
+  "brighterscript": "0.73.9",
+  "roku_suite_assertions": 362,
+  "bridge_transport": 35,
+  "player_assertions": 64,
+  "guards_distinguished": [
+    "current_node_with_stale_epoch",
+    "canceled_node_with_current_epoch"
+  ],
+  "native_or_socket_end_to_end": false,
+  "files": {
+    ".gitattributes": "1faae7cd9e6e2d4234287828997fa6c0640553daf605afbe13ce052d58bf43f8",
+    "bridge.log": "670b78699f2ad1495735baa5a1d265f04465e8024dc79eccad22b1e708de8b6d",
+    "mutation-epoch.log": "14f149fed51f46d1fe7cebcf87b209bdde0eba2e6b4dfd855c0074daac140e2c",
+    "mutation-owner.log": "d74b3e99dbc60702d50b29f8dfa411d1a83d56102f4330c7c5b29a29d06e8ea8",
+    "player.log": "161d23a70e7661c40435bca621edf6a3e5ceb6d6cd56de84dfb0fd2f46cf734e",
+    "replay.json": "3f561b59f9e77d0b4bce5caec5ece36efeb06b554ef3f7e401b8dba630f15c1e",
+    "roku-regression.log": "de936a8c9e8c536cb17fb129f46300b8488dda9df410277b60b9a1bb8c3e2c03"
+  }
+}

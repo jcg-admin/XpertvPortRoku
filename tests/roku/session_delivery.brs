@@ -76,6 +76,7 @@ sub Main()
     check_video_during_replacement(replies)
     check_video_after_rejection(replies)
     check_stopped_failure(replies)
+    check_epoch_after_pending_stop(replies)
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -171,4 +172,31 @@ sub check_stopped_failure(replies as Object)
     check_value("Stopped failure rejects play", "PLAYBACK_FAILED", state)
     check_value("Stopped failure keeps status", "nocodec", m.top.state)
     check_value("No play after failed stop", 1, m.audioMenuPlaybackSerial)
+end sub
+
+' STOP invalida el intento antes de que exista un SID; después se exige
+' tanto el nuevo propietario como la nueva época de una respuesta.
+sub check_epoch_after_pending_stop(replies as Object)
+    owners = replace_pending_owner()
+    canceled = owners.current
+    OnControlChanged(field_event(invalid, "stop"))
+    check_value("Pending task canceled by stop", "STOP", canceled.control)
+    check_value("Pending stop has no unscoped remote stop", true, m.bridgeStopTask = invalid)
+    OnBridgeSessionResult(field_event(canceled, replies[0]))
+    check_value("Canceled result cannot play", 0, m.audioMenuPlaybackSerial)
+    TryStartVodViaBridge({urls: ["http://media.invalid/retry.ts"]})
+    retry = m.bridgeTask
+    check_value("Retry advances epoch", true, retry.generation <> replies[0].generation)
+    OnBridgeSessionResult(field_event(retry, replies[0]))
+    check_value("Current node cannot admit stale epoch", "", m.bridgeSid)
+    check_value("Stale epoch leaves retry subscribed", true, retry.IsSameNode(m.bridgeTask))
+    check_value("Stale epoch keeps spinner visible", true, m.spinner.visible)
+    valid_reply = ParseJson(FormatJson(replies[0]))
+    valid_reply.generation = retry.generation
+    OnBridgeSessionResult(field_event(canceled, valid_reply))
+    check_value("Fresh epoch cannot admit canceled node", "", m.bridgeSid)
+    retry.result = valid_reply
+    check_value("Retry accepts its own epoch and SID", "current", m.bridgeSid)
+    check_value("Retry issues exactly one play", 1, m.audioMenuPlaybackSerial)
+    OnControlChanged(field_event(invalid, "stop"))
 end sub

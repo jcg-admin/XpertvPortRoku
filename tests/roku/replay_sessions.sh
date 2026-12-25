@@ -66,7 +66,7 @@ check_suite manifest_window 48
 check_suite playback_transitions 31
 check_suite bridge_transport 35
 check_suite session_ownership 46
-check_suite session_delivery 54
+check_suite session_delivery 64
 check_suite audio_ownership 39
 check_suite track_selection 35
 check_suite codec_capabilities 23

@@ -86,9 +86,9 @@ def main():
         shutil.copy2(source, player / source.name)
     shutil.copy2(TESTS / "session_delivery.brs", player / "active_cases.brs")
     (player / "session_results.json").write_text(results[0], encoding="utf-8")
-    execute(args.brs, player, [TESTS / "player_host.brs"], args.output / "player.log", 54)
+    execute(args.brs, player, [TESTS / "player_host.brs"], args.output / "player.log", 64)
     observable = {"status": "PASS", "wire_sha256": hashes, "bridge_transport": 35,
-                  "player_assertions": 54, "native_or_socket_end_to_end": False,
+                  "player_assertions": 64, "native_or_socket_end_to_end": False,
                   "canceled": "empty", "truncated": "headers_only_excluded",
                   "results": json.loads(results[0])}
     (args.output / "replay.json").write_text(json.dumps(observable, indent=2) + "\n")
