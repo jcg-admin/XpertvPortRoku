@@ -683,7 +683,7 @@ end function
 function FindStartupChannel() as Integer
     wanted = ""
     rec = m.startupRecord
-    if rec <> invalid
+    if rec <> invalid and (SafeStr(rec.provider) = "" or SafeStr(rec.provider) = LiveProviderId())
         if SafeStr(rec.categoryId) = GetCatId(m.categories[m.catIdx]).ToStr() or LCase(SafeStr(rec.categoryName)) = LCase(SafeStr(m.categories[m.catIdx].name))
             wanted = SafeStr(rec.channelId)
         end if

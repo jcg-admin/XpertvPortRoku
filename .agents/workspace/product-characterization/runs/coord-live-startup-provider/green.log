@@ -1,0 +1,5 @@
+PASS {"actual":0,"expected":0,"label":"foreign provider with same category"}
+PASS {"actual":1,"expected":1,"label":"current provider recovery"}
+PASS {"actual":1,"expected":1,"label":"legacy record without provider marker"}
+PASS {"actual":0,"expected":0,"label":"locked recovered channel"}
+FAILURES= 0
