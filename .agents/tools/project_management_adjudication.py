@@ -74,6 +74,9 @@ def apply(root, sheets, summary, original):
         r = board[key]
         if observed[key].get("consumer_executed", observed[key].get("consumers_executed")) is not False:
             raise ValueError(f"Directed work exceeded the consumer execution boundary: {key}")
+        if not spec["checks"] or any(measured_value(observed[key], name) != value
+                                     for name, value in spec["checks"].items()):
+            raise ValueError(f"Directed observation does not support its decision: {key}")
         if not spec["limitation"] or tasks[key]["acceptance_granted"]:
             raise ValueError(f"Unexpected directed qualification or missing residual: {key}")
         r[14], r[19] = spec["disposition"], spec["limitation"]

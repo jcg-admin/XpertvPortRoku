@@ -3,6 +3,7 @@
 from collections import Counter, defaultdict
 
 import project_management_reconciliation as audit
+import project_management_characterizations as characterizations
 
 LEDGER = "doc/project-management/planning/quality/operational-transition-ledger.json"
 DECISIONS = "doc/project-management/planning/quality/coordination-adjudication.json"
@@ -18,7 +19,7 @@ def replay(baseline, events, justified):
     for ordinal, event in enumerate(events, 1):
         key = event["task"]
         if (event["sequence"] != ordinal or key not in states or states[key] != event["from"]
-                or (event["increment"], key) in seen or key not in justified):
+                or event["from"] == event["to"] or (event["increment"], key) in seen or key not in justified):
             raise ValueError(f"Invalid operational transition: {key}")
         proposal = justified[key]
         destinations = {
@@ -30,7 +31,7 @@ def replay(baseline, events, justified):
             "documentary_verified_execution_reserved": "documentary_qualification",
             "verified": "reviewed_residuals",
         }
-        if event["decision"] != proposal or event["to"] != destinations.get(proposal):
+        if proposal not in destinations or event["decision"] != proposal or event["to"] != destinations[proposal]:
             raise ValueError(f"Unsupported operational state: {key}")
         seen.add((event["increment"], key))
         states[key] = event["to"]
@@ -151,6 +152,10 @@ def apply(root, sheets, summary, registry):
         "Decision", "Evidence authority", "Transition authority"], "rows": transition_rows,
         "note": "Lectura secuencial desde el registro histórico congelado; no sustituye Execution State."}
     links = roles(sheets)
+    links["bounded_characterizations"] = characterizations.apply(root, sheets)
+    test_rows = sheets["Test Cases"]["rows"]
+    links["undisposed_after"] = dict(Counter(r[13] for r in test_rows if r[11] == "not_adjudicated"))
+    links["without_individual_requirement"] = sum(not r[10] for r in test_rows)
     impacts = dependencies(sheets, states)
     inventory = backlog(sheets)
     before, after = links["undisposed_before"], links["undisposed_after"]

@@ -7,6 +7,12 @@ namespace XpertvPortRoku.Tests
     // Adjudica la integridad de la transcripción sin ejecutar los casos.
     internal static class NativeResultValidation
     {
+        private static bool IsResultMarker(string line, string marker)
+        {
+            return line.StartsWith(marker, StringComparison.Ordinal)
+                && (line.Length == marker.Length || char.IsWhiteSpace(line[marker.Length]));
+        }
+
         private static bool Collect(string path, bool standardOutput, HashSet<string> expected,
             Dictionary<string, string> results)
         {
@@ -18,7 +24,16 @@ namespace XpertvPortRoku.Tests
                 if (line.StartsWith("PASS ", StringComparison.Ordinal)) { verdict = "PASS"; prefix = 5; }
                 else if (line.StartsWith("FAIL ", StringComparison.Ordinal)) { verdict = "FAIL"; prefix = 5; }
                 else if (line.StartsWith("NOT_RUN ", StringComparison.Ordinal)) { verdict = "NOT_RUN"; prefix = 8; }
-                else continue;
+                else
+                {
+                    if (IsResultMarker(line, "PASS") || IsResultMarker(line, "FAIL")
+                        || IsResultMarker(line, "NOT_RUN"))
+                    {
+                        Console.Error.WriteLine("INVALID " + line);
+                        valid = false;
+                    }
+                    continue;
+                }
                 int separator = verdict == "PASS" ? -1 : line.IndexOf(": ", prefix, StringComparison.Ordinal);
                 string name = separator < 0 ? line.Substring(prefix) : line.Substring(prefix, separator - prefix);
                 if (!expected.Contains(name) || results.ContainsKey(name) || ((verdict == "PASS") != standardOutput))

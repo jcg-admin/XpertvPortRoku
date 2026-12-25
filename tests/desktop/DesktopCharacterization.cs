@@ -178,9 +178,17 @@ namespace XpertvPortRoku.Tests
 
         private static int Main(string[] args)
         {
-            if (args.Length == 5 && args[0] == "--verify-native-results")
-                return NativeResultValidation.Verify(args[1], args[2], args[3], args[4]);
-            Runner.ListNativeCases = args.Length == 1 && args[0] == "--list-native-cases";
+            if (args.Length > 0 && args[0].StartsWith("--", StringComparison.Ordinal))
+            {
+                if (args.Length == 5 && args[0] == "--verify-native-results")
+                    return NativeResultValidation.Verify(args[1], args[2], args[3], args[4]);
+                if (args.Length != 1 || args[0] != "--list-native-cases")
+                {
+                    Console.Error.WriteLine("INVALID INVOCATION");
+                    return 3;
+                }
+                Runner.ListNativeCases = true;
+            }
             Run("Bridge language aliases", LanguageAliasesAreNormalized);
             Run("Bridge Latin Spanish priority", LatinSpanishPrecedesEnglish);
             Run("Bridge stable audio ordering", EqualPriorityRetainsInputOrder);

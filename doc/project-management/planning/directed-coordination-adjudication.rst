@@ -74,3 +74,29 @@ El inventario congelado del directorio doc incluye modo de revisión
 documental separado de la lectura semántica pendiente. Los indicadores
 de población, estados e impacto de dependencias se vuelven a derivar del
 registro y se cotejan contra la vista exportada.
+
+Contraste independiente e integración de hallazgos
+---------------------------------------------------
+
+La repetición Roku sobre 5465e1b comprobó 362/362 aserciones, 11 suites y
+las 362 líneas de resultado en orden contra el corte aceptado. Se
+cotejaron 248 tarballs npm de los archivos congelados antes de instalar
+fuera de línea y sin scripts. Lo anterior no constituye ejecución física.
+La revisión separada de Build/Quality recuperó los mismos 179 localizadores
+Q y revirtió D02/D03 al árbol de referencia sin ejecutar consumidores.
+
+Se registraron 13 caracterizaciones individuales sin ampliar la cobertura
+de conformidad. F04 es un contraejemplo histórico del modelo Python para
+REC-05, no un RED del puente C# ni una demostración nativa. El Portal
+conserva el alcance sintético de configuración, espera y persistencia.
+NET08-14 deja la cola sin disposición, que baja de 831 a 830. Al agregar
+F04 quedan 1,333 renglones, 1,319 sin requisito individual; el resultado
+histórico de cada renglón preexistente se mantiene. Los 435 casos
+vigentes sin vínculo a requisito no cambian.
+
+La revisión separada del kit detectó una carrera al terminar procesos
+y un veredicto malformado que pasaba inadvertido. El kit conserva
+acta y salida de timeout aun cuando el proceso termine durante Kill,
+rechaza marcadores malformados y no ejecuta la suite ante argumentos
+incorrectos de verificación. Se revalidaron 120 nombres y se compararon
+dos compilaciones. Windows y NTFS siguen pendientes.

@@ -77,15 +77,22 @@ try {
     $watch = [Diagnostics.Stopwatch]::StartNew()
     $proc = Start-Process @start -PassThru
     $timedOut = -not $proc.WaitForExit($TimeoutSeconds * 1000)
+    $terminationError = $null
     if ($timedOut -and -not $proc.HasExited) {
-        Stop-Process -Id $proc.Id -Force
-        [void]$proc.WaitForExit(5000)
+        # El proceso puede salir entre WaitForExit y Kill; conservar el acta.
+        try {
+            $proc.Kill()
+            if (-not $proc.WaitForExit(5000)) { $terminationError = 'Process did not exit after termination' }
+        } catch {
+            if (-not $proc.HasExited) { $terminationError = $_.Exception.Message }
+        }
     }
     $watch.Stop()
     $code = if ($timedOut) { 124 } else { $proc.ExitCode }
     $code | Set-Content -LiteralPath (Join-Path $output 'exit-code.txt') -Encoding ASCII
     # Validar después del límite, incluso con una transcripción parcial.
     $verify = $null
+    $validatorTerminationError = $null
     if ($proc.HasExited) {
         $catalogArg = '"' + $catalog + '"'
         $outArg = '"' + $start.RedirectStandardOutput + '"'
@@ -99,13 +106,21 @@ try {
         }
         $parser = Start-Process @validator -PassThru
         if ($parser.WaitForExit(15000)) { $verify = $parser.ExitCode }
-        else { if (-not $parser.HasExited) { Stop-Process -Id $parser.Id -Force }; $verify = 125 }
+        else {
+            $verify = 125
+            if (-not $parser.HasExited) {
+                try { $parser.Kill(); [void]$parser.WaitForExit(5000) }
+                catch { if (-not $parser.HasExited) { $validatorTerminationError = $_.Exception.Message } }
+            }
+        }
     }
     @{
         elapsed_ms = $watch.ElapsedMilliseconds
         timed_out = $timedOut
         execution_exit = $code
         verification_exit = $verify
+        termination_error = $terminationError
+        validator_termination_error = $validatorTerminationError
     } | ConvertTo-Json -Compress | Set-Content -LiteralPath (Join-Path $output 'run-result.json') -Encoding UTF8
     if ($timedOut) { exit 124 }
     if ($null -eq $verify) { exit 3 }

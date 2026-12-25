@@ -1,0 +1,67 @@
+{
+  "quality": {
+    "context_entries_verified": 491,
+    "commit": "bac21b782497c1abcad1388e3d27883581d91582",
+    "tree": "a52847e30dfe67aa3191c1559b28ce6ddc48d1c8",
+    "context_sha256": "4e03764c797e4ccc2888c550b8df1f429780f0d54de56fdca96082014b96cfe8",
+    "reference_bundle_sha256": "3ee1b8c2c6302aee867fc770463d2727161970f68ab0974a6aa5ea06abe48d3b",
+    "worker_parent": {
+      "head": "04f629059463b3e15582bb7e26e42b752c936b9b",
+      "tree": "718fa5b21b817d80b51a785323a9f623664bd78d",
+      "bundle_sha256": "4afac4f6c46c054d1b529655baa2e69bfab106e4877018e42d8bc0ed4fb1b1ec"
+    },
+    "XPR-TSK-ASIS-Q01-07": {
+      "locators_byte_verified": 115,
+      "dispositions": {
+        "preserve_frozen_no_change": 113,
+        "preserve_original_and_propose_explicit_successor": 2
+      },
+      "successor_ast_equal_except_docstrings": 2,
+      "reserved_count": 6,
+      "consumers_executed": false
+    },
+    "XPR-TSK-ASIS-Q02-07": {
+      "locators_byte_verified": 64,
+      "dispositions": {
+        "preserve_frozen_no_change": 64
+      },
+      "successor_ast_equal_except_docstrings": 1,
+      "reserved_count": 2,
+      "consumers_executed": false
+    }
+  },
+  "desktop": {
+    "context_entries_verified": 1149,
+    "commit": "44578d0b92968a4738b82b17c10c3fe645f0fae4",
+    "tree": "72531156b81d529f76db85fd56579dc3c7834af6",
+    "context_sha256": "83c9dda854548e628b0c0a64c82686c875b7d887237157bd658559e20dc50a17",
+    "reference_bundle_sha256": "3d023f312349fee27937636dcf5a05a822f4d6a31754408f8b339c8c988e340e",
+    "XPR-TSK-ASIS-D02-09": {
+      "proposed_tree": "bc70bfc04362fee7ed0b604105116e65fb485cf3",
+      "reverted_tree": "72531156b81d529f76db85fd56579dc3c7834af6",
+      "patch_sha256": "993f3c8708099bd542606d261b6f68193abe157040261b96a62704abdad1010e",
+      "consumers_executed": false
+    },
+    "XPR-TSK-ASIS-D03-09": {
+      "proposed_tree": "21c4e076bbe8f811319ae207037a30fa44bc1f54",
+      "reverted_tree": "72531156b81d529f76db85fd56579dc3c7834af6",
+      "patch_sha256": "57ac8cef30074a0efe4ab5cdc54b52ce9a14c685c5b4f92d0b182c41aca5ceea",
+      "consumers_executed": false
+    },
+    "dependency_objects": {
+      "44578d0b92968a4738b82b17c10c3fe645f0fae4": {
+        "inspect_pe_guarded": null,
+        "inspect_pe_old": "100644 blob 16521da417f13279475cc69be69b6171579bdba3\tresearch/worker02/inspect_pe.py",
+        "packages_old": null,
+        "packages_current": "100644 blob a8c778ee53b5e5546a7d70b7a21474463f4623d7\t.agents/tools/packages.py"
+      },
+      "6815806fabc30afd7ca6c1588b4521e9b872d566": {
+        "inspect_pe_guarded": null,
+        "inspect_pe_old": "100644 blob 16521da417f13279475cc69be69b6171579bdba3\tresearch/worker02/inspect_pe.py",
+        "packages_old": "100644 blob 890902e043d5fbbb9b969cd75dd5955d531e62ad\tresearch/packages.py",
+        "packages_current": null
+      }
+    },
+    "assessment": "Guarded inspect_pe path absent at current reference; old path not equivalent to declared import origin. research/packages.py exists at the exact history read by resource_contract, not current checkout. Static only."
+  }
+}

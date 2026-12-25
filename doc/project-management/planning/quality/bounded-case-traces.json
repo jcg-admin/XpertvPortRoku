@@ -1,0 +1,56 @@
+{
+  "negative_model": {
+    "requirement": "REC-05",
+    "cases": [
+      "F04"
+    ],
+    "authority": "doc/requirements/traceability.rst:37",
+    "anchor": "* - REC-05",
+    "path": ".agents/workspace/connection-lifecycle/runs/coord-0004/f01-f04-rerun.json",
+    "bound": "Contraejemplo del modelo histórico Python: 200 y pérdida del sucesor frente a 409 y conservación; no ejecución C# o Roku."
+  },
+  "characterizations": [
+    {
+      "requirement": "NET-RQ-01",
+      "cases": [
+        "E01",
+        "E02"
+      ],
+      "authority": "doc/architecture/portal-api/configuration.rst:31",
+      "anchor": "E01 confirma la solicitud estable",
+      "fixture": ".agents/workspace/portal-api/runs/coord-portal-evolution/fixture.brs.txt",
+      "evidence": ".agents/workspace/portal-api/runs/coord-portal-evolution/results.json",
+      "bound": "Revisión estable y lectura mixta del kit; PASS del oráculo no acredita conformidad."
+    },
+    {
+      "requirement": "NET-RQ-06",
+      "cases": [
+        "NET08-14"
+      ],
+      "authority": "doc/architecture/portal-api/host-selection.rst:25",
+      "anchor": "reproduce el tope de seis timeouts",
+      "fixture": ".agents/workspace/portal-api/runs/coord-portal-consolidation/portal-lab.brs",
+      "evidence": ".agents/workspace/portal-api/runs/coord-portal-consolidation/portal-results.json",
+      "bound": "Seis solicitudes y cancelaciones con reloj simulado; no umbral de red real."
+    },
+    {
+      "requirement": "NET-RQ-05",
+      "cases": [
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25",
+        "E26",
+        "E27",
+        "E28"
+      ],
+      "authority": "doc/architecture/portal-api/ota-session.rst:31",
+      "anchor": "admite el 11 si el empaquetado es 10",
+      "fixture": ".agents/workspace/portal-api/runs/coord-portal-evolution/fixture.brs.txt",
+      "evidence": ".agents/workspace/portal-api/runs/coord-portal-evolution/results.json",
+      "bound": "Discriminantes sintéticos de versión y persistencia; no equivalen a política aprobada."
+    }
+  ]
+}

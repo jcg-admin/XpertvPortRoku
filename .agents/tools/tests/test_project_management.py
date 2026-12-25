@@ -105,13 +105,19 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(len(self.rows("State Transitions")), 20)
         self.assertEqual(len([r for r in tasks if r[5] == "review"]), 94)
         pending = sum(r[11] == "not_adjudicated" for r in self.rows("Test Cases"))
-        self.assertEqual(pending, 831)
+        self.assertEqual(pending, 830)
         finding = next(r for r in self.rows("Audit Findings") if r[0] == "TEST-LINKAGE")
         self.assertTrue(finding[3].startswith(f"{pending} sin disposición"))
         self.assertEqual(op["links"]["current_role_counts"]["individual_requirement_verification"], 5)
         self.assertEqual(op["links"]["current_without_individual_requirement"], 435)
         self.assertEqual(op["dependencies"]["mandatory_edges"], 31)
         self.assertEqual(op["dependencies"]["dependent_tasks_affected"], 16)
+        self.assertEqual(op["links"]["bounded_characterizations"], 13)
+        negative = next(r for r in self.rows("Test Cases") if r[0] == "F04")
+        self.assertEqual((negative[3], negative[11]), ("FAIL", "characterization_only"))
+        self.assertIsNone(negative[10])
+        self.assertTrue(any(r[:3] == ["F04", "CHARACTERIZES", "REC-05"]
+                            for r in self.rows("Traceability Matrix")))
         deps = [r for r in self.rows("Dependencies") if r[2] == "required"]
         self.assertTrue(all(r[4] == "required_completion_not_verified" for r in deps))
 
@@ -169,7 +175,7 @@ class ProjectManagementTest(unittest.TestCase):
         })
         self.assertEqual([metrics[key] for key in ("Tareas en revisión vigente",
             "Transiciones vigentes", "Pruebas sin disposición de trazabilidad", "Casos vigentes sin disposición")],
-            [82, 20, 831, 0])
+            [82, 20, 830, 0])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()

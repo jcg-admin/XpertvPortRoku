@@ -1,0 +1,72 @@
+{
+  "baseline_model_sha256": {
+    "actual": "b8243e0806bffc230119916d29f80e97f0c8c20215ac5cb19df7d9a3de6b7e93",
+    "expected": "b8243e0806bffc230119916d29f80e97f0c8c20215ac5cb19df7d9a3de6b7e93",
+    "pass": true
+  },
+  "historical_task_identity_population": {
+    "actual": 108,
+    "expected": 108,
+    "pass": true
+  },
+  "historical_task_flow_preserved": {
+    "actual": {
+      "in_progress": 3,
+      "refinement": 9,
+      "blocked": 2,
+      "review": 94
+    },
+    "expected": {
+      "in_progress": 3,
+      "refinement": 9,
+      "blocked": 2,
+      "review": 94
+    },
+    "pass": true
+  },
+  "task_transition_rows": {
+    "actual": 20,
+    "expected": 20,
+    "pass": true
+  },
+  "records_without_disposition_before": {
+    "actual": 1252,
+    "expected": 1252,
+    "pass": true
+  },
+  "records_without_disposition_now": {
+    "actual": 831,
+    "expected": 831,
+    "pass": true
+  },
+  "current_without_disposition_now": {
+    "actual": 0,
+    "expected": 0,
+    "pass": true
+  },
+  "current_without_individual_requirement": {
+    "actual": 435,
+    "expected": 435,
+    "pass": true
+  },
+  "test_result_preserved": {
+    "actual": 1332,
+    "expected": 1332,
+    "pass": true
+  },
+  "required_edge_population": {
+    "actual": 31,
+    "expected": 31,
+    "pass": true
+  },
+  "required_edges_not_marked_complete": {
+    "actual": 31,
+    "expected": 31,
+    "pass": true
+  },
+  "canonical_requirement_ids_preserved": {
+    "actual": 14,
+    "expected": 14,
+    "pass": true
+  }
+}

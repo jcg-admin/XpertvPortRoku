@@ -36,6 +36,7 @@ def main():
         ("failed", success[1:], ["FAIL " + expected[0] + ": fixture"], 1, 1),
         ("unavailable", success[1:], ["NOT_RUN " + expected[0] + ": fixture"], 2, 2),
         ("bad_exit", success, [], 1, 3),
+        ("malformed_failure_marker", success, ["FAIL\t" + expected[0] + ": fixture"], 0, 3),
     ]
     outcomes = {}
     for name, stdout, stderr, exit_code, want in cases:
@@ -47,7 +48,12 @@ def main():
         if result.returncode != want:
             raise ValueError(f"Unexpected validator outcome: {name}: {result.returncode}")
         outcomes[name] = result.returncode
+    for wrong in (["--verify-native-results"], ["--unknown"]):
+        check = subprocess.run(prefix + wrong, capture_output=True, timeout=15)
+        if check.returncode != 3 or b"PASS " in check.stdout:
+            raise ValueError("Malformed validator options were not fail-closed")
     print(json.dumps({"catalog_size": len(expected), "validator_outcomes": outcomes,
+                      "malformed_invocation_controls": 2,
                       "native_cases_executed": 0}, indent=2))
 
 

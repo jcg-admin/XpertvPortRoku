@@ -34,3 +34,9 @@ class TransitionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             replay(self.base, [self.event, dict(self.event, sequence=2, **{"from": "reviewed_residuals"})],
                    self.proof)
+
+    def test_rejects_no_op_even_across_increments(self):
+        noop = dict(self.event, sequence=2, increment="next",
+                    **{"from": "reviewed_residuals"})
+        with self.assertRaisesRegex(ValueError, "Invalid operational transition"):
+            replay(self.base, [self.event, noop], self.proof)

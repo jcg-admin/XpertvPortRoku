@@ -186,56 +186,100 @@
       "entry": "bounded_reference_full_parent_pending",
       "disposition": "lab_verified_dependency_pending",
       "observed": "145 localizadores y sus identidades históricas/candidatas; controles de rechazo.",
-      "limitation": "Bundle padre W02 incremental sin su cadena completa. No activar ni escribir el manifiesto."
+      "limitation": "Bundle padre W02 incremental sin su cadena completa. No activar ni escribir el manifiesto.",
+      "checks": {
+        "locators": 145,
+        "frozen_git_identities": 145,
+        "negative_controls": 3
+      }
     },
     {
       "task": "XPR-TSK-ASIS-D02-09",
       "entry": "bounded_reference_full_parent_pending",
       "disposition": "lab_composed_with_residual",
       "observed": "Nueve piezas compuestas y reversión exacta del índice.",
-      "limitation": "inspect_pe: ruta guardada exacta fuera de la porción. research/packages.py se resuelve como blob en 6815806, no como ruta vigente. Sin cierre transitivo, carga ni padre W02 restaurado."
+      "limitation": "inspect_pe: ruta guardada exacta fuera de la porción. research/packages.py se resuelve como blob en 6815806, no como ruta vigente. Sin cierre transitivo, carga ni padre W02 restaurado.",
+      "checks": {
+        "index_reversal_exact": true,
+        "runtime_closure_demonstrated": false,
+        "members|count": 9
+      }
     },
     {
       "task": "XPR-TSK-ASIS-D03-09",
       "entry": "bounded_reference_full_parent_pending",
       "disposition": "lab_composed_with_residual",
       "observed": "Cuatro insumos y sondeo focal compuestos bajo identidad; parche reversible.",
-      "limitation": "inspect_pe: ruta guardada exacta fuera de la porción. research/packages.py se resuelve como blob en 6815806, no como ruta vigente. Sin cierre transitivo, carga ni padre W02 restaurado."
+      "limitation": "inspect_pe: ruta guardada exacta fuera de la porción. research/packages.py se resuelve como blob en 6815806, no como ruta vigente. Sin cierre transitivo, carga ni padre W02 restaurado.",
+      "checks": {
+        "index_reversal_exact": true,
+        "runtime_closure_demonstrated": false,
+        "members|count": 5
+      }
     },
     {
       "task": "XPR-TSK-ASIS-R01-08",
       "entry": "bounded_reference_full_parent_pending",
       "disposition": "lab_verified_dependency_pending",
       "observed": "14 identidades y dos playlists distinguidas por ruta; propuesta reversible.",
-      "limitation": "No se restauró la cadena completa del padre W01. No procesar medios ni activar el consumidor."
+      "limitation": "No se restauró la cadena completa del padre W01. No procesar medios ni activar el consumidor.",
+      "checks": {
+        "media_identities": 14,
+        "index_reversal_exact": true,
+        "negative_controls": 3
+      }
     },
     {
       "task": "XPR-TSK-ASIS-R02-08",
       "entry": "bounded_reference_full_parent_pending",
       "disposition": "lab_proposal_with_residual",
       "observed": "Sucesor con localizadores explícitos; oráculos AST preservados y parche reversible.",
-      "limitation": "No se restauró el padre W01; no ejecutar prepare, execute ni brs."
+      "limitation": "No se restauró el padre W01; no ejecutar prepare, execute ni brs.",
+      "checks": {
+        "verified_inputs": 3,
+        "assertions_preserved": 1,
+        "index_reversal_exact": true
+      }
     },
     {
       "task": "XPR-TSK-ASIS-R05-08",
       "entry": "bounded_reference_full_parent_pending",
       "disposition": "lab_proposal_with_residual",
       "observed": "Sucesor con reporte, herramientas e inputs explícitos; 13 aserciones conservadas y parche reversible.",
-      "limitation": "No se restauró el padre W01; ninguna carga dinámica ni procesamiento multimedia autorizado."
+      "limitation": "No se restauró el padre W01; ninguna carga dinámica ni procesamiento multimedia autorizado.",
+      "checks": {
+        "verified_inputs": 4,
+        "assertions_preserved": 13,
+        "index_reversal_exact": true
+      }
     },
     {
       "task": "XPR-TSK-ASIS-Q01-07",
       "entry": "verified_exact_parent_and_reference",
       "disposition": "documentary_verified_execution_reserved",
       "observed": "115 localizadores congelados verificados y dos sucesores con AST equivalente sin docstrings.",
-      "limitation": "Padre W03 recuperado; seis operaciones siguen reservadas, sin activación X02 ni cambios en BLD07."
+      "limitation": "Padre W03 recuperado; seis operaciones siguen reservadas, sin activación X02 ni cambios en BLD07.",
+      "checks": {
+        "locators_reviewed": 115,
+        "frozen_lines_match": 115,
+        "authority_bytes_match": 115,
+        "reserved_operations": 6,
+        "worker_parent_present": true
+      }
     },
     {
       "task": "XPR-TSK-ASIS-Q02-07",
       "entry": "verified_exact_parent_and_reference",
       "disposition": "documentary_verified_execution_reserved",
       "observed": "64 localizadores congelados verificados y sucesor con AST equivalente sin docstrings.",
-      "limitation": "Padre W03 recuperado; dos operaciones siguen reservadas, sin ejecutar arneses históricos ni construcción."
+      "limitation": "Padre W03 recuperado; dos operaciones siguen reservadas, sin ejecutar arneses históricos ni construcción.",
+      "checks": {
+        "locators_reviewed": 64,
+        "frozen_lines_match": 64,
+        "authority_bytes_match": 64,
+        "reserved_operations": 2,
+        "worker_parent_present": true
+      }
     }
   ],
   "rtm_context": [
