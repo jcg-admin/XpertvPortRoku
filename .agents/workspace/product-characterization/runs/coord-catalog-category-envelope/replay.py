@@ -10,7 +10,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 APP = "XuperTV Roku vmanguangua fixed/"
 SOURCE = {
-    APP + "components/17c82.brs": ("OnCategoriesResp", "SetGridError", "InjectFavCategory", "IsFavCat", "GetCatId"),
+    APP + "components/17c82.brs": ("OnCategoriesResp", "LiveCategoryArray", "SetGridError", "InjectFavCategory", "IsFavCat", "GetCatId"),
     APP + "source/a7f19.brs": ("Api_ParseOp",),
     APP + "source/d29a3.brs": ("SafeStr",),
 }
@@ -74,6 +74,8 @@ def main():
         for symbol in symbols:
             match = re.search(rf"^(?:sub|function) {symbol}\(.*?^end (?:sub|function)\b",
                               code, re.M | re.S)
+            if match is None and symbol == "LiveCategoryArray":
+                continue  # La preimagen no incluye esta guarda.
             if match is None:
                 raise ValueError(f"Missing productive declaration: {symbol}")
             parts.append(match[0])

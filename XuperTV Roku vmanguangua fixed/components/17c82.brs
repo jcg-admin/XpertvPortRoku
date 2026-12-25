@@ -336,6 +336,13 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
     m.catTask.ObserveField("error",   "OnCategoriesError")
     m.catTask.control = "RUN"
 end sub
+function LiveCategoryArray(value as Dynamic) as Boolean
+    if Type(value) <> "roArray" then return false
+    for each category in value
+        if Type(category) <> "roAssociativeArray" then return false
+    end for
+    return true
+end function
 sub OnCategoriesResp(event as Object)
     if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return
     if m.NAV[m.navIdx].id <> "vivo" then return
@@ -352,8 +359,8 @@ sub OnCategoriesResp(event as Object)
         SetGridError("columns", "respuesta inválida")
         return
     end if
-    hasChildren = Type(data.childColumnList) = "roArray"
-    hasList = Type(data.list) = "roArray"
+    hasChildren = LiveCategoryArray(data.childColumnList)
+    hasList = LiveCategoryArray(data.list)
     if hasChildren then cats = data.childColumnList
     if hasList and cats.Count() = 0 then cats = data.list
     if not hasChildren and not hasList and (data.childColumnList <> invalid or data.list <> invalid)

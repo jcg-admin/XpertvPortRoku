@@ -1,0 +1,4 @@
+{"case": "scalar_primary_member_valid_fallback", "expected": "RESULT true|2|loading", "observed": ["RESULT true|2|loading"], "exit": 0, "stderr": "", "pass": true}
+{"case": "scalar_primary_member_no_fallback", "expected": "RESULT false|-1|error", "observed": ["RESULT false|-1|error"], "exit": 0, "stderr": "", "pass": true}
+{"case": "invalid_fallback_members", "expected": "RESULT true|1|loading", "observed": ["RESULT true|1|loading"], "exit": 0, "stderr": "", "pass": true}
+{"case": "mixed_members_valid_fallback", "expected": "RESULT true|2|loading", "observed": ["RESULT true|2|loading"], "exit": 0, "stderr": "", "pass": true}
