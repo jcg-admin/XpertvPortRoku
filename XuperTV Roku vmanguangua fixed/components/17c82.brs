@@ -348,9 +348,17 @@ sub OnCategoriesResp(event as Object)
         return
     end if
     cats = []
-    if data <> invalid
-        if data.childColumnList <> invalid then cats = data.childColumnList
-        if data.list <> invalid and cats.Count() = 0 then cats = data.list
+    if Type(data) <> "roAssociativeArray"
+        SetGridError("columns", "respuesta inválida")
+        return
+    end if
+    hasChildren = Type(data.childColumnList) = "roArray"
+    hasList = Type(data.list) = "roArray"
+    if hasChildren then cats = data.childColumnList
+    if hasList and cats.Count() = 0 then cats = data.list
+    if not hasChildren and not hasList and (data.childColumnList <> invalid or data.list <> invalid)
+        SetGridError("columns", "lista inválida")
+        return
     end if
     nav = m.NAV[m.navIdx]
     if nav.id = "vivo" then cats = InjectFavCategory(cats)

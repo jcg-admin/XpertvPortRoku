@@ -1,0 +1,7 @@
+{"case": "invalid_primary_fallback", "expected": "RESULT true|1|loading", "observed": ["RESULT true|1|loading"], "exit": 0, "stderr": "", "pass": true}
+{"case": "invalid_primary_only", "expected": "RESULT false|-1|error", "observed": ["RESULT false|-1|error"], "exit": 0, "stderr": "", "pass": true}
+{"case": "empty_primary", "expected": "RESULT true|1|loading", "observed": ["RESULT true|1|loading"], "exit": 0, "stderr": "", "pass": true}
+{"case": "valid_primary", "expected": "RESULT true|2|loading", "observed": ["RESULT true|2|loading"], "exit": 0, "stderr": "", "pass": true}
+{"case": "missing_both", "expected": "RESULT true|1|loading", "observed": ["RESULT true|1|loading"], "exit": 0, "stderr": "", "pass": true}
+{"case": "nonobject_data", "expected": "RESULT false|-1|error", "observed": ["RESULT false|-1|error"], "exit": 0, "stderr": "", "pass": true}
+{"case": "obsolete_node", "expected": "RESULT false|-1|loading", "observed": ["RESULT false|-1|loading"], "exit": 0, "stderr": "", "pass": true}
