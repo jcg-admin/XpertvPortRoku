@@ -685,6 +685,50 @@
       "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
       "decision_revision": "88462a32df552f554733c56c82f9b21ef6e877fe",
       "decision_sha256": "9def2fb69d2c2103b6716857327e2a7f5bd1ed078c4c52728b64db5af3acbbb2"
+    },
+    {
+      "sequence": 65,
+      "increment": "parallel_audit_qualification",
+      "task": "XPR-TSK-ASIS-D03-01",
+      "decision": "qualification_verified",
+      "to": "qualification",
+      "decision_source": "doc/project-management/planning/quality/recovered-qualification.json",
+      "decision_revision": "c14d75c0f22dc57e0013eaa4a939baa7d403a4c0",
+      "decision_sha256": "ab89cf9f9b4679aadc853056477323258b971bdace6f15bb0bc93d051e0d5f70",
+      "from": "review"
+    },
+    {
+      "sequence": 66,
+      "increment": "parallel_audit_acceptance",
+      "task": "XPR-TSK-ASIS-D03-01",
+      "decision": "acceptance_granted",
+      "to": "accepted",
+      "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "decision_revision": "c14d75c0f22dc57e0013eaa4a939baa7d403a4c0",
+      "decision_sha256": "8290551ec10a2c0409fc899325f9959bb178a4f37548ab953ae36e577e310353",
+      "from": "qualification"
+    },
+    {
+      "sequence": 67,
+      "increment": "parallel_audit_qualification",
+      "task": "XPR-TSK-ASIS-R04-01",
+      "decision": "qualification_verified",
+      "to": "qualification",
+      "decision_source": "doc/project-management/planning/quality/recovered-qualification.json",
+      "decision_revision": "c14d75c0f22dc57e0013eaa4a939baa7d403a4c0",
+      "decision_sha256": "ab89cf9f9b4679aadc853056477323258b971bdace6f15bb0bc93d051e0d5f70",
+      "from": "review"
+    },
+    {
+      "sequence": 68,
+      "increment": "parallel_audit_acceptance",
+      "task": "XPR-TSK-ASIS-R04-01",
+      "decision": "acceptance_granted",
+      "to": "accepted",
+      "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "decision_revision": "c14d75c0f22dc57e0013eaa4a939baa7d403a4c0",
+      "decision_sha256": "8290551ec10a2c0409fc899325f9959bb178a4f37548ab953ae36e577e310353",
+      "from": "qualification"
     }
   ],
   "baseline_model_sha256": "b8243e0806bffc230119916d29f80e97f0c8c20215ac5cb19df7d9a3de6b7e93",
