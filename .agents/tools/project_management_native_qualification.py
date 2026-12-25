@@ -1,0 +1,173 @@
+"""Verifica el expediente Windows existente sin ejecutar el kit."""
+
+from collections import Counter
+from io import BytesIO
+import json
+from pathlib import PurePosixPath
+import re
+from zipfile import ZipFile
+
+import project_management_reconciliation as audit
+from project_management_portable_adjudication import successes
+
+RUN = ".agents/workspace/agent-engineering/runs/coord-native-qualification/"
+RUNNER = "tests/desktop/run_native_characterization_recovery.ps1"
+SOURCE = "XuperTV Roku vmanguangua fixed/installer/"
+BASE = "305b00163b8f0f2301ce5935fa70f4d477ea2a3c"
+ARCHIVE_SHA = "1b078dc69270d5820c783ccc995e370acd92e1c3e4b2b703dd030988db16349f"
+KIT_SHA = "80f98f489d4d5f544c3f0f00db89d6b46dbb03a7dbddb464bad7fa6630cf54c2"
+RUNNER_SHA = "64c80327da9856b0dec326b6b75517793d5c216da209aedd5ddec63701ef3f99"
+
+
+def require(ok, message):
+    """No reduce un expediente incompleto a un resultado positivo."""
+    if not ok:
+        raise ValueError(message)
+
+
+def validate_exit(execution, verification, result):
+    """Comprueba la evidencia de proceso, captura y terminación independientes."""
+    require(int(execution.strip()) == 0 and result["execution_exit"] == result["verification_exit"] == 0
+            and not result["timed_out"] and result["termination_error"] is None
+            and result["capture_method"] == "System.Diagnostics.Process", "Native exit evidence")
+    for name in ("execution_capture", "validator_capture"):
+        observed = result[name]
+        require(observed["exit_code"] == 0 and observed["exited"] is True
+                and observed["capture_complete"] is True and observed["timed_out"] is False
+                and observed["capture_error"] is None and observed["termination_error"] is None,
+                f"Native capture evidence: {name}")
+    require(not verification, "Native validator stderr is not empty")
+
+
+def verify_case_lines(stdout, validation, names):
+    """Admite sólo la población exacta, en orden y sin duplicados."""
+    lines = stdout.decode().splitlines()
+    observed = [(m[1], m[2]) for line in lines if (m := re.fullmatch(r"(PASS|FAIL|NOT_RUN) (.+)", line))]
+    require(len(names) == len(set(names)) == 120 and [x[1] for x in observed] == names,
+            "Native result catalog order or population")
+    require(all(x[0] == "PASS" for x in observed), "Native campaign is not all PASS")
+    validator = validation.decode().splitlines()
+    require(validator == [f"PASS {name}" for name in names] +
+            ["EXPECTED=120 OBSERVED=120 FAIL=0 NOT_RUN=0 MISSING=0"], "Native case validation report")
+    return observed
+
+
+def verify_campaign(root):
+    """Confronta ejecutable, runner, catálogo, fixtures, bitácoras y revisión."""
+    report = audit.read(root, RUN + "xpr-native-0007-final-verification.json")
+    archive_raw = (root / (RUN + "native-0007-recovery.zip")).read_bytes()
+    require(audit.digest(archive_raw) == report["archive"]["sha256"] == ARCHIVE_SHA
+            and len(archive_raw) == report["archive"]["bytes"] and report["revision"] == BASE
+            and not report["scope"]["aggregate_product_acceptance"]
+            and not report["scope"]["physical_roku"] and not report["scope"]["ota_real"],
+            "Native archive identity or scope")
+    runner = (root / RUNNER).read_bytes()
+    require(audit.digest(runner) == report["kit"]["runner_recovery_sha256"] == RUNNER_SHA,
+            "Recovery runner identity")
+    kit_raw = (root / (RUN + "xpr-windows-native-kit-0007.zip")).read_bytes()
+    require(audit.digest(kit_raw) == report["kit"]["sha256"] == KIT_SHA, "Original kit identity")
+    with ZipFile(BytesIO(kit_raw)) as kit:
+        metadata = json.loads(kit.read("native-kit.json"))
+        require(len(kit.namelist()) == len(set(kit.namelist())) == 41
+                and kit.testzip() is None and metadata["revision"] == BASE
+                and metadata["case_count"] == 120 and len(metadata["fixtures"]) == 35, "Original kit contents")
+        for path, key in (("expected-cases.txt", "catalog_sha256"),
+                          ("DesktopCharacterization.exe", "executable_sha256"),
+                          ("run_native_characterization.ps1", "runner_sha256")):
+            require(audit.digest(kit.read(path)) == metadata[key], f"Kit entry {path}")
+        for name, sha in metadata["fixtures"].items():
+            require(PurePosixPath(name).name == name and audit.digest(kit.read("fixtures/" + name)) == sha,
+                    f"Native fixture identity: {name}")
+        for name, sha in metadata["binding_verification"]["compiler_inputs_identical"].items():
+            original = audit.git(root, "show", f"{BASE}:{name}")
+            require(audit.digest(original) == sha and original == (root / name).read_bytes(),
+                    f"Native compiler input changed: {name}")
+        names = kit.read("expected-cases.txt").decode().splitlines()
+    with ZipFile(BytesIO(archive_raw)) as campaign:
+        expected = {"case-results.log", "case-validation-errors.log", "environment.json", "exit-code.txt",
+                    "run-result.json", "stderr.log", "stdout.log"}
+        require(len(campaign.namelist()) == len(expected) == 7
+                and set(campaign.namelist()) == expected == set(report["files"]) and campaign.testzip() is None,
+                "Native archive file set")
+        raw = {name: campaign.read(name) for name in expected}
+        for name, data in raw.items():
+            require(len(data) == report["files"][name]["bytes"]
+                    and audit.digest(data) == report["files"][name]["sha256"], f"Native log {name}")
+    env, result = json.loads(raw["environment.json"]), json.loads(raw["run-result.json"])
+    require(env == report["environment"] and result == report["run_result"]
+            and env["revision"] == BASE and env["file_system"] == "NTFS" and env["net48_release"] == 533509
+            and env["expected_cases"] == 120 and env["recovery_runner_sha256"] == RUNNER_SHA
+            and env["executable_sha256"] == metadata["executable_sha256"] == report["kit"]["executable_sha256"]
+            and env["catalog_sha256"] == metadata["catalog_sha256"] == report["kit"]["catalog_sha256"]
+            and env["original_runner_sha256"] == metadata["runner_sha256"] == report["kit"]["runner_original_sha256"]
+            and not raw["stderr.log"], "Native run environment")
+    validate_exit(raw["exit-code.txt"], raw["case-validation-errors.log"], result)
+    rows = verify_case_lines(raw["stdout.log"], raw["case-results.log"], names)
+    require([{"name": name, "result": verdict} for verdict, name in rows] == report["case_results"]["cases"],
+            "Coordinación case receipt")
+    require(dict(Counter(name.split()[0] for _, name in rows)) ==
+            {"Bridge": 35, "Installer": 76, "Harness": 9}, "Native component populations")
+    source = (root / (RUN + "native-stdout.log")).read_bytes()
+    require(source == raw["stdout.log"], "Individual native evidence locator")
+    return report, rows
+
+
+def apply(root, sheets, summary):
+    """Registra la campaña única y sus límites, sin cambiar las 113 filas históricas."""
+    report, results = verify_campaign(root)
+    evidence = RUN + "native-stdout.log"
+    receipt = RUN + "xpr-native-0007-final-verification.json"
+    kit = sheets["Native Kit Catalog"]
+    kit["headers"].extend(["Observed campaign", "Observed evidence", "Observed revision", "Qualification scope"])
+    observed = {name: (index, result) for index, (result, name) in enumerate(results, 1)}
+    scope = audit.read(root, RUN + "scope-review.json")["partition_by_oracle_non_additive"]
+    partition = {index: group for group, rec in scope.items() for index in rec["stdout_lines"]}
+    require(set(partition) == set(range(1, 121))
+            and sum(len(row["stdout_lines"]) for row in scope.values()) == 120, "Native oracle scope partition")
+    for row in kit["rows"]:
+        if row[0] == "kit_0006_candidate":
+            idx, result = observed[row[1]]
+            row[5] = result
+            row.extend([report["record"], f"{evidence}:{idx}", BASE, partition[idx]])
+        else:
+            row.extend([None] * 4)
+    kit["note"] = "Una campaña Windows/NTFS; la comparación de 113 históricos no se suma ni se reescribe."
+    summary["native_0007"] = {"pass": 120, "fail": 0, "not_run": 0, "files_verified": 7,
+        "components": {"Bridge": 35, "Installer": 76, "Harness": 9}, "revision": BASE,
+        "native_reexecuted": False, "product_acceptance": False}
+    summary["audit_populations"]["kit_executed"] = 120
+    old_pending = next(r for r in sheets["Audit Findings"]["rows"] if r[0] == "D05")
+    old_pending[2:] = ["verified_ntfs_bounded_residuals_open",
+        "Cuatro oráculos NTFS reales: reemplazo, bloqueo exclusivo, ausencia idempotente y reintento. "
+        "Denegación ACL e interrupción abrupta no acreditadas; STA sigue separado.",
+        receipt, "Planear sólo pruebas discriminantes de ACL y corte abrupto; no repetir los 120 casos."]
+    for key, boundary in (
+        ("XPR-COORD-OBL-D05", "Cuatro controles NTFS aceptados por alcance; ACL, corte abrupto y STA no se infieren."),
+        ("XPR-COORD-OBL-D02-R02", "22 casos afines en banco de pruebas; no acredita socket/STOP/scheduler real."),
+        ("XPR-COORD-OBL-NATIVE", "120 casos Windows/NTFS verificados; quedan Roku físico y arneses STA específicos."),
+    ):
+        content = (root / evidence).read_bytes()
+        sheets["Evidence Register"]["rows"].append([key, "Windows/net48 NTFS 0007", evidence,
+            audit.digest(content), len(content), "XPR-COORD-01", BASE, "available", "verified_windows_archive",
+            "native_campaign_not_additive", receipt])
+        sheets["Traceability Matrix"]["rows"].append([evidence, "EVIDENCES", key, "scoped_native_campaign", receipt])
+        sheets["Compliance Matrix"]["rows"].append([key, "scoped_native_campaign", boundary, receipt])
+    sheets["Deliverables"]["rows"].append([report["record"], "verified_native_not_product_accepted",
+                                          BASE, receipt, "native_campaign"])
+    sheets["Project Information"]["rows"].append(["Current Windows/net48 campaign",
+        "120 PASS, 0 FAIL, 0 NOT_RUN; no reejecución ni aceptación integral.", receipt])
+
+    r05_path = RUN + "menu-confirmation.log"
+    r05 = (root / r05_path).read_bytes()
+    tests = successes(r05, allow_br_json=True)
+    require(len(tests) == 10 and audit.digest(r05) ==
+            "993f3c47a0b91465c5984d4034a157661e22eac716147a89a128472c6b7f7cf5",
+            "R05 locally executed menu fixture")
+    r05_revision = "54fc32bf75ae1010aac37e32da2525eb6a1be305"
+    for line, obs in tests:
+        sheets["Directed Results"]["rows"].append(["Roku / intención de pista", obs["label"], "scoped_green",
+            "PASS", "brs local / inventario de prueba", "directed_non_additive", r05_revision,
+            f"{r05_path}:{line}", audit.digest(r05), json.dumps(obs["expected"]), json.dumps(obs["actual"]),
+            "R05 (criterio acotado de menú)", "doc/requirements/audio-selection.rst", "NOT_RUN", "excluded"])
+    summary["audit_populations"]["directed_phase_records"] += len(tests)
+    summary["native_0007"]["roku_r05_local_pass_separate"] = len(tests)

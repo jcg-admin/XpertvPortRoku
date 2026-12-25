@@ -113,8 +113,11 @@ const metrics = [
   ["Criterios de PBI pendientes", has("PBI Criteria", "J", "pending"), "Incluye evidencia parcial, no equivale a falta de actividad"],
   ["Entregables descompuestos de coordinación", count("Coordination Work", "A"), "Separados del registro histórico de 108 tareas"],
   ["Dependencias obligatorias resueltas", has("Dependencies", "E", "required_completion_verified"), "Aceptación explícita de la condición de entrada"],
-  ["Casos del kit nativo candidato", has("Native Kit Catalog", "A", "kit_0006_candidate"), "Población esperada independiente; no se suma a 113 históricos"],
+  ["Casos del kit nativo candidato", has("Native Kit Catalog", "A", "kit_0006_candidate"), "Campaña Windows/NTFS separada; no se suma a 113 históricos"],
   ["Casos del kit sin ejecución nativa", `COUNTIFS(${range("Native Kit Catalog", "A")},"kit_0006_candidate",${range("Native Kit Catalog", "F")},"NOT_RUN")`, "El kit compilado no cuenta como ejecución"],
+  ["Windows/net48 0007 PASS", `COUNTIFS(${range("Native Kit Catalog", "A")},"kit_0006_candidate",${range("Native Kit Catalog", "F")},"PASS")`, "Una sola campaña; NTFS, sin duplicar históricos ni portables"],
+  ["Windows/net48 0007 FAIL", `COUNTIFS(${range("Native Kit Catalog", "A")},"kit_0006_candidate",${range("Native Kit Catalog", "F")},"FAIL")`, "Códigos de ejecución y validación reconciliados"],
+
   ["Resultados dirigidos por fase, no aditivos", count("Directed Results", "A"), "Fases y controles de alcance acotado; no se suman a campañas vigentes"],
 
 
@@ -256,6 +259,8 @@ const expected_populations = {
   "Entregables descompuestos de coordinación": model.summary.pbi_status.coordination_work,
   "Dependencias obligatorias resueltas": op.dependencies.resolved_mandatory_edges,
   "Casos del kit nativo candidato": model.summary.audit_populations.kit_cases,
+  "Windows/net48 0007 PASS": model.summary.native_0007.pass,
+  "Windows/net48 0007 FAIL": model.summary.native_0007.fail,
   "Casos del kit sin ejecución nativa": model.summary.audit_populations.kit_cases - model.summary.audit_populations.kit_executed,
   "Resultados dirigidos por fase, no aditivos": model.summary.audit_populations.directed_phase_records,
 

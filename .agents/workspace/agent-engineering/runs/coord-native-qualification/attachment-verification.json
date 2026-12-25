@@ -1,0 +1,103 @@
+{
+  "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+  "archive_sha256": "1b078dc69270d5820c783ccc995e370acd92e1c3e4b2b703dd030988db16349f",
+  "files_verified": 7,
+  "catalog_reconstructed": true,
+  "native_cases": 120,
+  "ntfs": true,
+  "net48_release": 533509,
+  "d05_candidates": [
+    {
+      "line": 29,
+      "name": "Installer sequence stale before write"
+    },
+    {
+      "line": 30,
+      "name": "Installer sequence stale after write retains predecessor"
+    },
+    {
+      "line": 31,
+      "name": "Installer current provisional becomes the selected package"
+    },
+    {
+      "line": 32,
+      "name": "Installer missing provisional retirement is silent and idempotent"
+    },
+    {
+      "line": 33,
+      "name": "Installer sequence replacement of selection during write"
+    },
+    {
+      "line": 34,
+      "name": "Installer sequence collision preserves existing file"
+    },
+    {
+      "line": 35,
+      "name": "Installer sequence consume verified snapshot"
+    },
+    {
+      "line": 36,
+      "name": "Installer sequence absent or replaced authority"
+    },
+    {
+      "line": 37,
+      "name": "Installer sequence pending retirement and retry"
+    },
+    {
+      "line": 38,
+      "name": "Installer sequence manual and embedded provenance"
+    },
+    {
+      "line": 39,
+      "name": "Installer sequence stale provisional retirement retry"
+    },
+    {
+      "line": 40,
+      "name": "Installer close retries outstanding retirements"
+    },
+    {
+      "line": 41,
+      "name": "Installer denied retirement resumes after reopening"
+    },
+    {
+      "line": 42,
+      "name": "Installer retirement must preserve externally replaced path"
+    },
+    {
+      "line": 43,
+      "name": "Installer recovery preserves same bytes with a different identity"
+    },
+    {
+      "line": 44,
+      "name": "Installer recovers a selection abandoned before close"
+    },
+    {
+      "line": 45,
+      "name": "Installer unconfirmed journal never authorizes deletion"
+    },
+    {
+      "line": 46,
+      "name": "Installer second session must not retire the active owner"
+    },
+    {
+      "line": 47,
+      "name": "Installer damaged journal record preserves unrelated files"
+    },
+    {
+      "line": 48,
+      "name": "Installer native handle preserves replacement"
+    },
+    {
+      "line": 49,
+      "name": "Installer locked stale provisional remains rejected on NTFS"
+    },
+    {
+      "line": 50,
+      "name": "Installer native retirement treats a missing owned path idempotently"
+    },
+    {
+      "line": 51,
+      "name": "Installer native handle retries after sharing violation"
+    }
+  ]
+}

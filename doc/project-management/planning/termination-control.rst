@@ -129,3 +129,30 @@ identidades. Estas decisiones satisfacen sus dos puertas documentales
 a D02-02 y R02-02; no autorizan ejecución de HTTP, STOP remoto o
 reproducción física. La instantánea 0007 conserva su propio corte y el
 incremento posterior se recupera por separado.
+
+Campaña Windows/net48 y NTFS del kit 0007
+---------------------------------------
+
+La campaña comprobada ejecutó 120 casos PASS, cero FAIL y cero NOT_RUN
+(35 Bridge, 76 Installer y nueve de infraestructura). Se cotejaron los
+siete archivos, las 14 entradas de compilación y validación, el catálogo
+y los 35 fixtures por identidad. Los 113 casos históricos y el primer
+intento sin código de salida no se suman. El parser replay de Dirección
+no ejecutó casos nativos.
+
+D05 acredita en NTFS real reemplazo de identidad, bloqueo exclusivo,
+ausencia idempotente y reintento tras desbloqueo. Los casos simulados de
+denegación y reapertura no acreditan ACL efectiva ni corte abrupto; los
+casos STA N01–N08 siguen bajo sus propios oráculos. D02 demuestra
+guardas del escritor en el arnés; D03 argumentos y mapeo; D04 controles
+de admisión de paquetes. Ninguno se extiende a socket, encoder físico,
+OTA real, Roku físico o aceptación funcional global.
+
+Conservar el runner original como parte de la identidad del kit. El
+runner adicional tests/desktop/run_native_characterization_recovery.ps1
+es byte a byte el usado por Dirección. Su adquisición de ExitCode y
+captura de ambas tuberías se verificaron con evidencia Windows ya
+existente; aquí sólo se ejecutan controles de verificación de datos.
+Antes de reutilizarlo, cotejar externamente los SHA del kit publicado y
+del runner corregido. No repetir la campaña mientras no cambien los
+insumos que delimitan la cualificación.

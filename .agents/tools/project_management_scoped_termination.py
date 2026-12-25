@@ -287,3 +287,44 @@ def verify_bridge_documentary(root, task, spec, receipt):
                     obj["routine_sha256"], key)
     else:
         require(False, key)
+
+
+def verify_native_cut_documentary(root, task, spec, receipt):
+    """Verifica decisiones documentales sin transferir los resultados de Windows."""
+    key = task["id"]
+    item = receipt["tasks"][key]
+    authority = audit.index_unique(json.loads(pinned(root, item["authority"]))["tasks"])[key]
+    require(not receipt["private_bytes_exported"] and not item["product"]
+            and spec["scope"] == "documentary_deliverable" and spec["boundary"] == item["boundary"]
+            and task["acceptance"] == item["criteria"] == authority["acceptance"]
+            and task["dependencies"] == item["dependencies"] == authority["dependencies"]
+            and json.loads(pinned(root, item["original"]))["state"] == "awaiting_review", key)
+    manifest = json.loads(pinned(root, item["manifest"]))
+    require(len(manifest["files"]) == len(item["files"]), key)
+    for entry in item["files"] + item["exact_sources"]:
+        pinned(root, entry)
+    if key.endswith(("D01-01", "D01-02")):
+        rows = json.loads(pinned(root, item["matrix"]))
+        require(Counter(x["level"] for x in rows) == {5: 130, 6: 34}
+                and len({(x["component"], x["token"]) for x in rows}) == 164, key)
+        if key.endswith("D01-02"):
+            prior = json.loads(pinned(root, item["private_prior_receipt"]))
+            require(not any(x["promotion"] for x in rows) and len(item["exact_sources"]) == 4
+                    and prior["exact_originals"]["research/worker02/inc-0017/native-obligations.json"] ==
+                    {"bytes": 9760, "sha256": "d9580ec6f8db868bbeb4d85dba2870851b5ea5cc472fd02a9e96a4c8c289c531"}, key)
+    elif key.endswith("D02-02"):
+        require(item["exact_sources"][0]["sha256"] ==
+                "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6", key)
+    elif key.endswith("D03-02"):
+        tracks = json.loads(pinned(root, item["exact_sources"][-1]))
+        require(len(tracks) == 6 and [x["language"] for x in tracks] ==
+                ["spa", "spa", "eng", "und", "fra", "por"] and len({x["pid"] for x in tracks}) == 6, key)
+    elif key.endswith("R02-02"):
+        require(len(item["exact_sources"]) == 3 and len(item["localizers"]) > 0, key)
+        for entry in item["localizers"]:
+            raw = audit.git(root, "show", f"{entry['source_revision']}:{entry['path']}")
+            a, z = entry["lines"]
+            require(audit.digest(raw) == entry["source_sha256"]
+                    and audit.digest(b"".join(raw.splitlines(keepends=True)[a-1:z])) == entry["routine_sha256"], key)
+    else:
+        require(False, key)

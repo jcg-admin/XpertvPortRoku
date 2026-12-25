@@ -1,0 +1,630 @@
+{
+  "record": "XPR-NATIVE-0007-FINAL-VERIFICATION",
+  "date": "2026-12-25",
+  "disposition": "NATIVE_CAMPAIGN_QUALIFIED_120_PASS_SCOPED",
+  "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+  "archive": {
+    "file": "native-0007-recovery-20261225-093207.zip",
+    "library_file_id": "libfile_e64214f7df088191a478559c2981732f",
+    "sha256": "1b078dc69270d5820c783ccc995e370acd92e1c3e4b2b703dd030988db16349f",
+    "bytes": 4298,
+    "matches_operator_report": true,
+    "zip_integrity": "PASS",
+    "files_expected": 7,
+    "files_verified": 7
+  },
+  "terminal_log": {
+    "file": "windows-log-20261225T093216.txt",
+    "library_file_id": "libfile_3800a1d4b0f48191bd93cbb18c2bb512",
+    "sha256": "2549df78840d0875f244ef85f7d77e68922cc7df4ffb6bb7bddd2c000f73355b"
+  },
+  "kit": {
+    "file": "xpr-windows-native-kit-0007.zip",
+    "library_file_id": "libfile_543119e6c3dc81919a453f5e531d590a",
+    "sha256": "80f98f489d4d5f544c3f0f00db89d6b46dbb03a7dbddb464bad7fa6630cf54c2",
+    "executable_sha256": "f0788f5ffa67aa42ab7021c757af048df2a748fb5a73145ade2ef25c3def892a",
+    "catalog_sha256": "3793030effa95216d9111c93572abe00b17f48cb62f55ced8f99f6d475e56a6e",
+    "runner_original_sha256": "49753601ab9c1b4f3d89381ea6598e823370aa85acde4a631faee1671d55c306",
+    "runner_recovery_sha256": "64c80327da9856b0dec326b6b75517793d5c216da209aedd5ddec63701ef3f99",
+    "runner_recovery_library_file_id": "libfile_83d0995736088191af641c6427a912e2"
+  },
+  "environment": {
+    "catalog_sha256": "3793030effa95216d9111c93572abe00b17f48cb62f55ced8f99f6d475e56a6e",
+    "expected_cases": 120,
+    "timeout_seconds": 300,
+    "os": {
+      "Caption": "Microsoft Windows 11 Home Single Language",
+      "Version": "10.0.26200",
+      "OSArchitecture": "64 bits"
+    },
+    "recovery_runner_sha256": "64c80327da9856b0dec326b6b75517793d5c216da209aedd5ddec63701ef3f99",
+    "executable_sha256": "f0788f5ffa67aa42ab7021c757af048df2a748fb5a73145ade2ef25c3def892a",
+    "revision": "305b00163b8f0f2301ce5935fa70f4d477ea2a3c",
+    "file_system": "NTFS",
+    "capture_method": "System.Diagnostics.Process",
+    "net48_release": 533509,
+    "original_runner_sha256": "49753601ab9c1b4f3d89381ea6598e823370aa85acde4a631faee1671d55c306"
+  },
+  "run_result": {
+    "timed_out": false,
+    "capture_method": "System.Diagnostics.Process",
+    "execution_capture": {
+      "elapsed_ms": 3568,
+      "timed_out": false,
+      "exited": true,
+      "exit_code": 0,
+      "capture_complete": true,
+      "capture_error": null,
+      "termination_error": null
+    },
+    "termination_error": null,
+    "verification_exit": 0,
+    "elapsed_ms": 3568,
+    "validator_capture": {
+      "elapsed_ms": 90,
+      "timed_out": false,
+      "exited": true,
+      "exit_code": 0,
+      "capture_complete": true,
+      "capture_error": null,
+      "termination_error": null
+    },
+    "execution_exit": 0
+  },
+  "files": {
+    "case-results.log": {
+      "bytes": 5268,
+      "sha256": "26bb51ddea77d570e3f137ebe5fb8c9c678b147deefa520d2df574fef2859524"
+    },
+    "case-validation-errors.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "environment.json": {
+      "bytes": 819,
+      "sha256": "3aa1ed5a986a3e13ad593f0db0b0492b51c1dcf3bbe31750415f5911a8b2a3f1"
+    },
+    "exit-code.txt": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "run-result.json": {
+      "bytes": 464,
+      "sha256": "6a94f8f36558e15f5e2ebcb62b98d4315bec2ddb2360f70905ad4a4544c78e1f"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 5214,
+      "sha256": "fbbe104c5186851ea8afb7f36f4fdde13f4b38e21ab8a2d4c3936b20179a6e01"
+    }
+  },
+  "case_results": {
+    "expected": 120,
+    "pass": 120,
+    "fail": 0,
+    "not_run": 0,
+    "missing": 0,
+    "duplicate": 0,
+    "unexpected": 0,
+    "exact_catalog_order": true,
+    "by_component": {
+      "Bridge": 35,
+      "Installer": 76,
+      "Harness": 9
+    },
+    "cases": [
+      {
+        "name": "Bridge language aliases",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge Latin Spanish priority",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge stable audio ordering",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge ambiguous audio",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge missing audio",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge six-track ordering",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer manifest version",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer duplicate version",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer missing version",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer noncanonical version key",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer manifest size",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer download exact limit",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer download excess",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer source syntax",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge owner and cancellation",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge time budget boundary",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge stale admission and SID",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge encoder argument divergence",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge language metadata overrides tag",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge hints classify unknown audio",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge classification priority and identity",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge unknown language remains unknown",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge audio count boundary",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge complete transcode arguments",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge HLS readiness boundaries",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge HLS replaced session identity",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer CRC reference vector",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer product exception is failure",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer sequence stale before write",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer sequence stale after write retains predecessor",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer current provisional becomes the selected package",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer missing provisional retirement is silent and idempotent",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer sequence replacement of selection during write",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer sequence collision preserves existing file",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer sequence consume verified snapshot",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer sequence absent or replaced authority",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer sequence pending retirement and retry",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer sequence manual and embedded provenance",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer sequence stale provisional retirement retry",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer close retries outstanding retirements",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer denied retirement resumes after reopening",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer retirement must preserve externally replaced path",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer recovery preserves same bytes with a different identity",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer recovers a selection abandoned before close",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer unconfirmed journal never authorizes deletion",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer second session must not retire the active owner",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer damaged journal record preserves unrelated files",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer native handle preserves replacement",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer locked stale provisional remains rejected on NTFS",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer native retirement treats a missing owned path idempotently",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer native handle retries after sharing violation",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge sequence cancelled before producer ready",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge sequence successor before ready preserves owner",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge sequence suppresses obsolete success",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge sequence cancellation during presentation suppresses success",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge sequence budget expires before response",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge sequence cancellation during probe prevents launch",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge sequence HLS replaced during read",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge sequence HLS epoch replaced during read",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge sequence delayed retirement preserves successor",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge response current owner and SID",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge response replaced owner",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge response wrong SID with same epoch",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge response cancellation",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge response expired budget",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge writer rejects stale before header",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge writer omits body after header revocation",
+        "result": "PASS"
+      },
+      {
+        "name": "Bridge writer sends current complete body",
+        "result": "PASS"
+      },
+      {
+        "name": "Harness missing directory",
+        "result": "PASS"
+      },
+      {
+        "name": "Harness missing file",
+        "result": "PASS"
+      },
+      {
+        "name": "Harness unreadable input",
+        "result": "PASS"
+      },
+      {
+        "name": "Harness wrong size",
+        "result": "PASS"
+      },
+      {
+        "name": "Harness wrong digest",
+        "result": "PASS"
+      },
+      {
+        "name": "Harness valid identity",
+        "result": "PASS"
+      },
+      {
+        "name": "Harness failure precedence",
+        "result": "PASS"
+      },
+      {
+        "name": "Harness failure before unavailable fixture",
+        "result": "PASS"
+      },
+      {
+        "name": "Harness consumer access denial is failure",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP stored",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP deflated",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP multiple",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP compressed-manifest",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP no-manifest",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP wrong-version",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP ambiguous-version",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP identity-mismatch",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP identity-size",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP crc",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP trailing",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP concatenated",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP local-name",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP truncated-eob",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP duplicate",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP ratio-over",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-stored-final",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-fixed-final",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-dynamic-final",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-mixed-blocks",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-empty-padding",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-stored-padding",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-empty-stored",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-stored-incomplete",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-stored-complement",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-nonfinal",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-reserved-block",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-fixed-truncated",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-dynamic-truncated",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-dynamic-trailing",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-empty-concatenated",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-size-understated",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-size-overstated",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-empty-without-eob",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer ZIP raw-distance-without-history",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer deflate bounded empty blocks",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer admission exact bounds",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer admission archive excess",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer admission expanded excess",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer admission entry excess",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer admission member excess",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer admission manifest excess",
+        "result": "PASS"
+      },
+      {
+        "name": "Installer native route validates downloaded consumption",
+        "result": "PASS"
+      }
+    ]
+  },
+  "previous_attempt": {
+    "library_file_id": "libfile_d03ac8b4076c81919062a0b6de3029a0",
+    "disposition": "PRESERVE_HISTORICAL_INCOMPLETE_RUN",
+    "stdout_byte_equal": true,
+    "observed_pass": 120,
+    "original_exit_code_unavailable": true,
+    "counted_in_current_campaign": false
+  },
+  "independent_validator_replay": {
+    "medium": "Linux .NET 8, parser-only replay of supplied Windows logs",
+    "execution_exit_argument": 0,
+    "validator_exit": 0,
+    "normalized_lines_equal": true,
+    "stderr_empty": true,
+    "log_sha256": "a004c5c428bb7472ce1a5b2a7575882028fe4455690a96c475d27ad9a22264d7",
+    "native_cases_executed_by_reviewer": 0
+  },
+  "scope": {
+    "native_windows_net48_qualification": "PASS_120_CASES_ON_NET_FRAMEWORK_RELEASE_533509_NTFS",
+    "automatic_case_validation": "PASS",
+    "aggregate_product_acceptance": false,
+    "bld07_promotion": false,
+    "physical_roku": false,
+    "ota_real": false,
+    "remote_push": false,
+    "adjudicate_tasks_against_original_criteria": true,
+    "historical_populations_not_additive": true
+  },
+  "runner_disposition": "Recovery runner passed in this Windows execution. Integrate under Git with regression coverage for exit code capture and bounded failure handling; retain original candidate and first incomplete attempt."
+}

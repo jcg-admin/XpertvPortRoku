@@ -14,7 +14,7 @@
       ],
       "title": "Retiro seguro por identidad y recuperación durable",
       "acceptance": "Preservar el archivo que reemplaza la ruta; acreditar renombre, acceso denegado, interrupción, reintento y recuperación con RED/GREEN.",
-      "next_action": "Ejecutar en Windows/NTFS el provisional obsoleto bloqueado, el reemplazo externo, el reintento y la ausencia idempotente; verificar FileShare.None, log con ruta y recuperación. La suite portable no cierra estos criterios."
+      "next_action": "Campaña 0007 acreditó cuatro controles NTFS: reemplazo, FileShare.None, ausencia idempotente y reintento. Cotejar solamente denegación ACL real y corte abrupto; no repetir los 120 casos ni inferir STA."
     },
     {
       "id": "XPR-COORD-OBL-D02-R02",
@@ -26,7 +26,7 @@
       ],
       "title": "Correlacionar sesiones Bridge y reproducción Roku",
       "acceptance": "Conciliar propietario, SID, época, STOP, cancelación, respuestas o segmentos tardíos, URL nueva y escritura en curso.",
-      "next_action": "Cualificar sockets y scheduler nativos: correlacionar STOP antes del SID y nueva época con respuesta del propietario vigente; no atribuir al replay cobertura física."
+      "next_action": "Preservar 22 casos de Bridge validados bajo arnés Windows. Cualificar socket y scheduler/STOP reales sólo con autorización y sin confundir los dobles con consumo nativo."
     },
     {
       "id": "XPR-COORD-OBL-PROFILES",
@@ -61,7 +61,7 @@
       ],
       "title": "Cualificación física Roku y nativa Windows/net48",
       "acceptance": "Evidencia de ejecución por plataforma aprobada; compilar o simular no acredita cualificación.",
-      "next_action": "Conectar un escritorio Windows autorizado con volumen NTFS y .NET Framework 4.8; usar arnés sin OTA, egreso ni dispositivos. Mantener NOT_RUN hasta ejecutar y comprobar."
+      "next_action": "La campaña Windows/net48 y NTFS 0007 quedó verificada. Separar cualificación física Roku y ejecución Windows STA específica (N04/N06/N07/N08); no repetir 0007 ni tratar la compilación como aceptación."
     }
   ]
 }

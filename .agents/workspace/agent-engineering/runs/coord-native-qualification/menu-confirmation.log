@@ -1,0 +1,20 @@
+Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.
+PASS {"actual":true,"expected":true,"label":"First stale confirmation consumed"}
+PASS {"actual":0,"expected":0,"label":"First producer replacement does not commit"}
+PASS {"actual":true,"expected":true,"label":"Second stale confirmation consumed"}
+PASS {"actual":0,"expected":0,"label":"Second producer replacement does not commit"}
+PASS {"actual":3,"expected":3,"label":"Each change redraws once"}
+PASS {"actual":true,"expected":true,"label":"Unloaded content confirmation consumed"}
+PASS {"actual":0,"expected":0,"label":"Stable intent cannot apply to missing content"}
+PASS {"actual":true,"expected":true,"label":"Stable confirmation is handled"}
+PASS {"actual":1,"expected":1,"label":"Only one stable choice is applied"}
+PASS {"actual":"producer-c","expected":"producer-c","label":"Latest exact identity applied"}
+FAILURES= 0

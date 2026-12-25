@@ -1,0 +1,17 @@
+{
+  "type": "static_assertions_and_python_exit_model_not_powershell_runtime",
+  "official_runner_sha256": "49753601ab9c1b4f3d89381ea6598e823370aa85acde4a631faee1671d55c306",
+  "recovery_runner_sha256": "64c80327da9856b0dec326b6b75517793d5c216da209aedd5ddec63701ef3f99",
+  "cases": {
+    "complete_pass": 0,
+    "primary_timeout": 124,
+    "capture_incomplete": 3,
+    "capture_error": 3,
+    "missing_exit": 3,
+    "validator_timeout": 125,
+    "wrong_primary_exit": 3,
+    "recorded_failure": 1,
+    "recorded_unavailable": 2
+  },
+  "native_executable_run": false
+}

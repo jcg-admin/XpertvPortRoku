@@ -85,7 +85,7 @@ def main():
                 assert type(got) is int and got == want, (cell.coordinate, got, want)
                 checked_formulas += 1
     errors = sum(c.data_type == "e" for ws in cached for row in ws.iter_rows() for c in row)
-    assert not errors and checked_formulas == 95
+    assert not errors and checked_formulas == 97
     print(json.dumps({
         "head": data["summary"]["requirements_audit"]["source_head"],
         "worksheets": len(sheets),

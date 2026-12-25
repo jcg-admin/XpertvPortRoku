@@ -72,6 +72,42 @@
       "prerequisite": "XPR-TSK-ASIS-R02-01",
       "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
       "criterion": "La evidencia de identidad y ciclo de sesión permite revisar las fronteras documentales; no autoriza HTTP ni STOP real."
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-02",
+      "prerequisite": "XPR-TSK-ASIS-D01-01",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "El expediente del predecesor cumple el criterio documental de entrada. No acredita la totalidad de la tarea dependiente ni ejecución física."
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-02",
+      "prerequisite": "XPR-TSK-ASIS-D03-01",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "El expediente del predecesor cumple el criterio documental de entrada. No acredita la totalidad de la tarea dependiente ni ejecución física."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "prerequisite": "XPR-TSK-ASIS-D01-02",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "El expediente del predecesor cumple el criterio documental de entrada. No acredita la totalidad de la tarea dependiente ni ejecución física."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "prerequisite": "XPR-TSK-ASIS-D02-02",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "El expediente del predecesor cumple el criterio documental de entrada. No acredita la totalidad de la tarea dependiente ni ejecución física."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "prerequisite": "XPR-TSK-ASIS-D03-02",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "El expediente del predecesor cumple el criterio documental de entrada. No acredita la totalidad de la tarea dependiente ni ejecución física."
+    },
+    {
+      "task": "XPR-TSK-ASIS-C04-01",
+      "prerequisite": "XPR-TSK-ASIS-R02-02",
+      "authority": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "criterion": "El expediente del predecesor cumple el criterio documental de entrada. No acredita la totalidad de la tarea dependiente ni ejecución física."
     }
   ]
 }

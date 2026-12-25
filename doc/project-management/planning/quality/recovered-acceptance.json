@@ -5266,6 +5266,366 @@
         "verdict": "accept",
         "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-R02-01"
       }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-01",
+      "disposition": "acceptance_granted",
+      "finding": "Se verificaron artefacto, token, firma y CIL en 164 identidades: 130 L5 y 34 L6 históricos, sin elevar niveles por compilación.",
+      "next_action": "No acredita equivalencia ni promoción L6; no se extrajo CIL adicional.",
+      "proof": {
+        "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-D01-01"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Preservar identificación artefacto/token/firma/CIL, 130 L5 y 34 L6 sin inferir equivalencia por compilación.",
+          "result": "met",
+          "observation": "Se verificaron artefacto, token, firma y CIL en 164 identidades: 130 L5 y 34 L6 históricos, sin elevar niveles por compilación."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Evidencias por SHA conciliadas independientemente; se preservan el historial y los límites."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D01-01",
+          "observation": "Se verificaron artefacto, token, firma y CIL en 164 identidades: 130 L5 y 34 L6 históricos, sin elevar niveles por compilación."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D01-01",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D01-01",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D01-01",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D01-01",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D01-01",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No acredita equivalencia ni promoción L6; no se extrajo CIL adicional.",
+      "dependency_resolved": false,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json",
+        "kind": "native_cut_documentary",
+        "sha256": "6f89da33563d746ccc9bb93e414a7862e40c91152635ba30afb915190c029b7e"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "verdict": "accept",
+        "scope": "documentary_deliverable",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D01-01"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-02",
+      "disposition": "acceptance_granted",
+      "finding": "Se separaron resultados portables, privados y nativos por criterio; 27 prioridades y 103 residuales L5 no adquieren cobertura. El mapa privado está atestiguado.",
+      "next_action": "No se reejecutan poblaciones, no hay promoción por compilación ni equivalencia privada.",
+      "proof": {
+        "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-D01-02"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Separar pruebas portables, privadas y nativas; no repetir poblaciones acreditadas ni promover L6 sin evidencia.",
+          "result": "met",
+          "observation": "Se separaron resultados portables, privados y nativos por criterio; 27 prioridades y 103 residuales L5 no adquieren cobertura. El mapa privado está atestiguado."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Evidencias por SHA conciliadas independientemente; se preservan el historial y los límites."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D01-02",
+          "observation": "Se separaron resultados portables, privados y nativos por criterio; 27 prioridades y 103 residuales L5 no adquieren cobertura. El mapa privado está atestiguado."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D01-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D01-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D01-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D01-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D01-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se reejecutan poblaciones, no hay promoción por compilación ni equivalencia privada.",
+      "dependency_resolved": true,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json",
+        "kind": "native_cut_documentary",
+        "sha256": "6f89da33563d746ccc9bb93e414a7862e40c91152635ba30afb915190c029b7e"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "verdict": "accept",
+        "scope": "documentary_deliverable",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D01-02"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-02",
+      "disposition": "acceptance_granted",
+      "finding": "Documentados admisión, efecto lógico, finalización y liberación: guardas antes y después de lectura, envío fuera del lock, retiro y finalización de mejor esfuerzo.",
+      "next_action": "No cambia protocolo. Socket, terminación efectiva, handles y borrado no garantizados.",
+      "proof": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-D02-02"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Separar admisión, efecto lógico, finalización y liberación; no modificar protocolo.",
+          "result": "met",
+          "observation": "Documentados admisión, efecto lógico, finalización y liberación: guardas antes y después de lectura, envío fuera del lock, retiro y finalización de mejor esfuerzo."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Evidencias por SHA conciliadas independientemente; se preservan el historial y los límites."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D02-02",
+          "observation": "Documentados admisión, efecto lógico, finalización y liberación: guardas antes y después de lectura, envío fuera del lock, retiro y finalización de mejor esfuerzo."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D02-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D02-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D02-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D02-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D02-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No cambia protocolo. Socket, terminación efectiva, handles y borrado no garantizados.",
+      "dependency_resolved": true,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json",
+        "kind": "native_cut_documentary",
+        "sha256": "6f89da33563d746ccc9bb93e414a7862e40c91152635ba30afb915190c029b7e"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "verdict": "accept",
+        "scope": "documentary_deliverable",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D02-02"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-02",
+      "disposition": "acceptance_granted",
+      "finding": "Preservadas seis pistas históricas con orden, idiomas y PID; se contrastaron fallback, presupuestos de sondeo y cancelación de mejor esfuerzo.",
+      "next_action": "No se ejecutaron FFmpeg, encoder físico ni Roku; no se retira Bridge.",
+      "proof": {
+        "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-D03-02"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Identificar seis pistas históricas, idiomas, fallback, cancelación y límites nativos; no retirar Bridge.",
+          "result": "met",
+          "observation": "Preservadas seis pistas históricas con orden, idiomas y PID; se contrastaron fallback, presupuestos de sondeo y cancelación de mejor esfuerzo."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Evidencias por SHA conciliadas independientemente; se preservan el historial y los límites."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D03-02",
+          "observation": "Preservadas seis pistas históricas con orden, idiomas y PID; se contrastaron fallback, presupuestos de sondeo y cancelación de mejor esfuerzo."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D03-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D03-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D03-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D03-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-D03-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No se ejecutaron FFmpeg, encoder físico ni Roku; no se retira Bridge.",
+      "dependency_resolved": true,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json",
+        "kind": "native_cut_documentary",
+        "sha256": "6f89da33563d746ccc9bb93e414a7862e40c91152635ba30afb915190c029b7e"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "verdict": "accept",
+        "scope": "documentary_deliverable",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-D03-02"
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-02",
+      "disposition": "acceptance_granted",
+      "finding": "Separados playing, consumo/restauración de intención, sucesor y STOP solicitado. Se cotejaron tres evidencias históricas y las rutinas.",
+      "next_action": "No acredita aplicación física de seek, terminación remota, ni cambios de protocolo o SceneGraph físico.",
+      "proof": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-02/findings.json",
+        "format": "json",
+        "checks": {
+          "task": "XPR-TSK-ASIS-R02-02"
+        }
+      },
+      "criteria": [
+        {
+          "criterion": "Distinguir playing, consumo/restauración de intención, STOP y sucesor; cambios de protocolo reservados.",
+          "result": "met",
+          "observation": "Separados playing, consumo/restauración de intención, sucesor y STOP solicitado. Se cotejaron tres evidencias históricas y las rutinas."
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "result": "met",
+          "observation": "Evidencias por SHA conciliadas independientemente; se preservan el historial y los límites."
+        }
+      ],
+      "gates": {
+        "criteria": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-R02-02",
+          "observation": "Separados playing, consumo/restauración de intención, sucesor y STOP solicitado. Se cotejaron tres evidencias históricas y las rutinas."
+        },
+        "regression": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-R02-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "custody": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-R02-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "documentation": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-R02-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "registers": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-R02-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        },
+        "independent_review": {
+          "result": "met",
+          "locator": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json#/tasks/XPR-TSK-ASIS-R02-02",
+          "observation": "Expediente exacto, autoridad y evidencia independiente cotejados."
+        }
+      },
+      "scope": "documentary_deliverable",
+      "authority": "XPR-COORD-01",
+      "boundary": "No acredita aplicación física de seek, terminación remota, ni cambios de protocolo o SceneGraph físico.",
+      "dependency_resolved": true,
+      "review_receipt": {
+        "path": ".agents/workspace/agent-engineering/runs/coord-native-qualification/documentary-decisions.json",
+        "kind": "native_cut_documentary",
+        "sha256": "6f89da33563d746ccc9bb93e414a7862e40c91152635ba30afb915190c029b7e"
+      },
+      "residuals_in_scope": [],
+      "acceptance_authority": {
+        "verdict": "accept",
+        "scope": "documentary_deliverable",
+        "locator": "doc/project-management/planning/quality/recovered-acceptance.json#/reviews/XPR-TSK-ASIS-R02-02"
+      }
     }
   ],
   "directed": []

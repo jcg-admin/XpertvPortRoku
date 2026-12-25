@@ -60,7 +60,7 @@ def apply(root, sheets, summary):
     sheets["Product Backlog"]["headers"].append("Requirements addressed")
     for key, row in backlog.items():
         row.append(" | ".join(sorted(requirements_by_pbi[key])) or None)
-    for req, pbi in {(req, pbi) for pbi, reqs in requirements_by_pbi.items() for req in reqs}:
+    for req, pbi in sorted((req, pbi) for pbi, reqs in requirements_by_pbi.items() for req in reqs):
         edges.append([pbi, "ADDRESSES", req, "documented_scope_projection", CONTROL])
     for key in ["R01-08", "R02-08", "R05-08", "D01-09", "D02-09", "D03-09", "Q01-07", "Q02-07"]:
         task = "XPR-TSK-ASIS-" + key
