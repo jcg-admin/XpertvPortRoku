@@ -299,6 +299,10 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual({name: (kit["prepared"], kit["executed"])
                           for name, kit in readiness["kits"].items()},
                          {"windows_d05": (2, 0), "roku_lan": (4, 0), "roku_component_lan": (2, 0)})
+        self.assertEqual(readiness["kits_not_run"], 2)
+        self.assertEqual(readiness["kits"]["windows_d05"]["reported_review"], 2)
+        self.assertEqual(readiness["kits"]["windows_d05"]["adjudicated"], 0)
+        self.assertEqual(sum(r[9] == "native_operator_report" for r in self.rows("Evidence Register")), 1)
         directed = self.rows("Directed Results")
         local_http = [row for row in directed if row[4] == "http_loopback_integration"]
         self.assertEqual(len(local_http), 3)

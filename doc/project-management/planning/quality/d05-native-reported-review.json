@@ -1,0 +1,14 @@
+{
+  "authority": "Dirección",
+  "source_message": "Sentinel_00f8510c80c4819188dafeb6870e3875",
+  "reported_at": "2026-12-25T15:09:47-06:00",
+  "published_base": "b199fb753f021d95b0ee24946a6e82eb382fc2c7",
+  "archive": "d05-native-results.zip",
+  "archive_received": false,
+  "platform": "Windows",
+  "execution": "reported_executed",
+  "reported_case_count": 2,
+  "reported_outcome": "REVIEW",
+  "independent_acceptance": false,
+  "new_run_authorized": false
+}

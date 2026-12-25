@@ -268,7 +268,7 @@ const expected_populations = {
   "Casos del kit sin ejecución nativa": model.summary.audit_populations.kit_cases - model.summary.audit_populations.kit_executed,
   "Controles Portal permanentes, no aditivos": model.summary.portal_continuation.permanent_pass,
   "Integraciones HTTP locales verificadas": model.summary.hybrid_readiness.local_http_integrations,
-  "Kits nativos preparados, no ejecutados": Object.keys(model.summary.hybrid_readiness.kits).length,
+  "Kits nativos preparados, no ejecutados": model.summary.hybrid_readiness.kits_not_run,
   "Dependencias históricas fuera de ruta": op.dependencies.mandatory_historical_excluded,
   "Resultados dirigidos por fase, no aditivos": model.summary.audit_populations.directed_phase_records,
 

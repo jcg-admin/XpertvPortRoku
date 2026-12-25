@@ -10,6 +10,8 @@ CONTROL = (".agents/workspace/product-characterization/runs/"
 C06 = "XPR-TSK-ASIS-C06-01"
 C02 = "XPR-PBI-ASIS-C02"
 LOCAL = "portal_permanent_control"
+D05_RETURN = "doc/project-management/planning/quality/d05-native-reported-review.json"
+D05_OBLIGATION = "XPR-COORD-OBL-D05"
 CASES = {
     "catalog-page-retry": {"network", "malformed", "missing", "stale"},
     "poster-provenance": {
@@ -108,7 +110,7 @@ def apply(root: Path, sheets, summary):
     board = next(row for row in sheets["Task Board"]["rows"] if row[0] == C06)
     board[19] = ("Ingeniería activa. Aviso VOD integrado; renovación local verificada. "
                  "Inicio y reproducción del canal completo aún sin cualificación física. "
-                 "D05 y Roku diagnóstico entregados, ejecución pendiente. "
+                 "D05 ejecutado según Dirección: dos REVIEW por adjudicar. Roku diagnóstico pendiente. "
                  "C01 y las 91 entradas siguen pendientes fuera de ruta crítica.")
     board[20] = " | ".join(filter(None, [board[20], log["path"]]))
     backlog = sheets["Product Backlog"]
@@ -151,3 +153,39 @@ def apply(root: Path, sheets, summary):
         "prepared": 2, "executed": 0, "archive": component_kit["name"],
     }
     summary["audit_populations"]["directed_phase_records"] += 1
+    record_d05_return(root, sheets, summary)
+
+
+def record_d05_return(root, sheets, summary):
+    """Separa el reporte del operador de la calificación de sus originales."""
+    report = audit.read(root, D05_RETURN)
+    if (report["authority"] != "Dirección" or not report["source_message"].startswith("Sentinel_")
+            or report["archive_received"] or report["independent_acceptance"]
+            or report["archive"] != "d05-native-results.zip" or report["new_run_authorized"]
+            or report["platform"] != "Windows" or report["execution"] != "reported_executed"
+            or report["reported_case_count"] != 2 or report["reported_outcome"] != "REVIEW"):
+        raise ValueError("Unexpected D05 operator report")
+    revision = report["published_base"]
+    audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
+    tracker = summary["hybrid_readiness"]["kits"]["windows_d05"]
+    tracker.update({"reported_executed": 2, "reported_review": 2, "adjudicated": 0})
+    summary["hybrid_readiness"]["kits_not_run"] = 2
+    d05 = next(row for row in sheets["Action Register"]["rows"] if row[0] == D05_OBLIGATION)
+    d05[7] = ("Dirección reportó dos REVIEW en Windows. Recuperar el expediente original, "
+              "verificar identidad, código de salida y observaciones ACL/corte. No repetir ni aceptar.")
+    d05[8] += " | " + D05_RETURN
+    archive = next(row for row in sheets["Evidence Register"]["rows"]
+                   if row[9] == "prepared_native_not_run" and row[1] == tracker["archive"])
+    archive[9] = "prepared_native_run_reported"
+    for row in sheets["Traceability Matrix"]["rows"]:
+        if row[0] == archive[2] and row[1] == "EVIDENCES":
+            row[3] = "prepared_native_run_reported"
+    raw = (root / D05_RETURN).read_bytes()
+    sheets["Evidence Register"]["rows"].append([
+        D05_OBLIGATION, "Windows D05 operator report (not original archive)",
+        D05_RETURN, audit.digest(raw), len(raw), report["authority"], revision,
+        "available", "reported_pending_adjudication", "native_operator_report", D05_RETURN,
+    ])
+    sheets["Traceability Matrix"]["rows"].append([
+        D05_RETURN, "EVIDENCES", D05_OBLIGATION, "native_operator_report", D05_RETURN,
+    ])
