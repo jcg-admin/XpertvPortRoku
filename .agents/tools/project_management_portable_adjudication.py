@@ -19,12 +19,23 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def successes(raw):
+def successes(raw, allow_br_json=False):
     """Lee resultados individuales sin contar mensajes del intérprete."""
     rows = []
     for line, text in enumerate(raw.decode().splitlines(), 1):
         if text.startswith("PASS ") and text[5:].startswith("{"):
-            case = json.loads(text[5:])
+            try:
+                case = json.loads(text[5:])
+            except json.JSONDecodeError:
+                if not allow_br_json:
+                    raise
+                # brs muestra de forma literal las comillas de una cadena JSON
+                # anidada. No evaluar el log; comparar ambas cadenas exactas.
+                observed, marker, remaining = text[5:].removeprefix('{"actual":').partition(',"expected":')
+                expected, tail, label = remaining.rpartition(',"label":')
+                require(bool(marker and tail and label.endswith("}") and observed == expected),
+                        f"Invalid BrightScript JSON-text assertion: {line}")
+                case = {"actual": observed, "expected": expected, "label": json.loads(label[:-1])}
             require(case["actual"] == case["expected"], f"Invalid local PASS: {line}")
             rows.append((line, case))
         require(not text.startswith("FAIL ") and text != "FAILURES= 1", "Observed local failure")
@@ -71,7 +82,7 @@ def apply(root, sheets, summary):
                          "NOT_RUN", "excluded"])
     pat_path = CONTINUATION + "pat-handover.log"
     pat = (root / pat_path).read_bytes()
-    pat_cases = successes(pat)
+    pat_cases = successes(pat, allow_br_json=True)
     base = receipt["management_base"]
     require(audit.digest(pat) == "e430a666c9e127feddf024c162f4781be944007acca8613122a948ed0e0b8352"
             and len(pat_cases) == 8 and b"FAILURES= 0" in pat

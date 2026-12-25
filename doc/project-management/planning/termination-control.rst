@@ -98,3 +98,24 @@ separada. Los 127 resultados son históricos. El cotejo estático preserva
 seis AST y evalúa dos cambios de instrumentación sin ejecutar consumidores.
 CST01–07 no se atribuyen y la propuesta no se activa. El vínculo O1 con
 REC-01/02 es contexto histórico de F-01/F-02, no aprobación de requisitos.
+
+Consolidación del alcance portable
+----------------------------------
+
+El incremento portable aporta cinco resultados Desktop de escritura en
+memoria y un mutante detectado. El replay Roku conserva 145 resultados
+R02 y 20 resultados R04, no aditivos; las 28 observaciones de duración
+no se contabilizan como PASS. Un ensayo R03 adicional verifica ocho
+aserciones de remapeo PAT/PMT con paquetes sintéticos, sin Roku físico.
+
+R04-02 se acepta sólo por el mapeo documental de inicio, nodo/generación,
+resultado y retiro. R04-01 conserva su adjudicación anterior. Se
+registran las relaciones de entrada ya satisfechas por entregas
+documentales; C04-01 aún depende de otras entregas. El criterio PBI de
+vistas coherentes se acredita en alcance de candidato, sin aceptar el
+PBI ni sustituir el operativo.
+
+Q03-07 conserva 40 localizadores cotejados, 11 pruebas sintéticas y un
+estado original válido bajo el esquema 0.2.0 con workflow 0.1.0. No se
+sustituye el estado ni se declara completa la revisión de código. El kit
+Windows coincide con las fuentes integradas y sigue NOT_RUN.
