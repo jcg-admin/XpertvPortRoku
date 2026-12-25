@@ -44,3 +44,31 @@ Ejecutar tests/roku/replay_sessions.sh con tools y results absolutos, destino de
 
 Evidencia reproducida por Coordinación sobre fuentes integradas, sin
 cualificación física ni promoción institucional.
+
+Pruebas dirigidas permanentes y loopback
+---------------------------------------
+
+Ejecutar con Node 22.16.0, el intérprete brs 0.45.0 fijado por el lock
+y Python 3.12, desde el repositorio:
+
+.. code-block:: sh
+
+   python -B tests/roku/run_product_probes.py --brs /ruta/al/brs
+   python -B tests/roku/run_hls_loopback.py --brs /ruta/al/brs --ffmpeg /ruta/al/ffmpeg
+
+La primera orden prueba cuatro casos del proveedor de inicio y ocho
+del aviso VOD con dobles de aplicación; usa los cuerpos productivos y
+no necesita expedientes históricos para ejecutarse. Con ``--suite`` y
+``--revision`` (commit completo) repite una preimagen RED.
+
+La segunda orden inicia un servidor con puerto efímero en
+``127.0.0.1``, sin DNS ni destinos externos. Entrega dos playlists
+solapadas a ManifestProxy, verifica el orden de los cuatro segmentos y
+los vuelve a recibir y decodificar. Los segmentos son un patrón visual
+sintético original, H.264 silencioso; sus hashes se cotejan al iniciar.
+FFmpeg se usa como verificador del laboratorio, no como requisito de
+reproducción del canal. En brs, HTTP usa el adaptador Python porque el
+intérprete no implementa roUrlTransfer ni roStreamSocket. No se afirma
+transporte SceneGraph, salida audiovisual física ni ejecución OTA.
+
+Estas suites no se agregan al recuento existente de 362.
