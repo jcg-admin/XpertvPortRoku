@@ -45,7 +45,7 @@ otra campaña sintética. Si falta autoridad, conservar una decisión
 concreta; no abrir una cadena indefinida de tareas auxiliares.
 
 Worker-01: corrección de ASIS-0007
-=================================
+==================================
 
 Esta sección prevalece sobre las obligaciones de crear nuevos módulos
 Python del despacho XPR-COORD-W01-ASIS-0007 v1.0.0. Se conservan el
@@ -82,7 +82,7 @@ R01-B, R03-A y R04-A siguen bajo Coordinación. Mantener los seis renombres
 candidatos, las 80 remisiones y las restricciones de publicación.
 
 Worker-02: ajuste de ASIS-0008
-=============================
+==============================
 
 Conservar todo avance efectivo realizado. D01-09 deja de exigir un nuevo
 lector manifest_locator_resolution.py y su suite test_locator_resolution.py

@@ -9,7 +9,7 @@ La historia de 108 tareas no se sobrescribe. No se registra reapertura
 cuando no hubo una decisión explícita que la justificara.
 
 Terminación adjudicada
-=====================
+======================
 
 Se aceptan en alcance documental D01-03, D05-01, D05-02, Q01-01, Q02-01,
 Q02-02 y Q02-03; y en alcance técnico de modelo D04-04, D05-04,
@@ -131,7 +131,7 @@ reproducción física. La instantánea 0007 conserva su propio corte y el
 incremento posterior se recupera por separado.
 
 Campaña Windows/net48 y NTFS del kit 0007
----------------------------------------
+-----------------------------------------
 
 La campaña comprobada ejecutó 120 casos PASS, cero FAIL y cero NOT_RUN
 (35 Bridge, 76 Installer y nueve de infraestructura). Se cotejaron los

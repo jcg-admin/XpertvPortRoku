@@ -31,7 +31,7 @@ con dobles. Pendiente cualificar callbacks, cambio de kit, resultados
 retrasados y cancelación nativa.
 
 Evolución 0.2.0 — Renovación y resultados retenidos
--------------------------------------------------
+---------------------------------------------------
 
 E10 reproduce registro y activación con nodos, registro y datos sintéticos.
 E11 inyecta explícitamente un resultado del registro retirado: la rutina

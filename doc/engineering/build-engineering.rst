@@ -168,7 +168,7 @@ D01--D05 y Q01--Q03. La ausencia de SDK bloquea compilaciones, no la
 preparación independiente de contratos, inventarios y empaquetado.
 
 BLD01/BLD04 · Evidencia de Worker-01
-----------------------------------
+------------------------------------
 
 Inc-0009: dos reproducciones por original, usando 72/72 blobs
 históricos y metadatos de cada ZIP original, DEFLATE nivel 6. ART-003
@@ -182,7 +182,7 @@ de Channel.zip; bsc/brs y PE pendientes. Ver :doc:`/engineering/reach` y
 ``research/worker01/inc-0009/package-results.json``.
 
 BLD01/BLD03/BLD06 · Conciliación PE y recurso CLR
-------------------------------------------------
+-------------------------------------------------
 
 Recepción coord-0016: W02 inc-0008, inc-0009 e inc-0010. La matriz
 PE/CLR y las cuatro declaraciones SDK-style se preservan como
@@ -222,7 +222,7 @@ XPR-BLD-RESOURCE-0001. No se identifica el entorno histórico exacto
 ni se acredita N4 integral, N5 o ejecución Roku.
 
 Conciliación del candidato unificado W03 (coord-0018)
-----------------------------------------------------
+-----------------------------------------------------
 
 Se recibieron inc-0006 a inc-0008, 74 altas. El candidato de 24 rutas
 se verificó con preimágenes y postimágenes exactas, en un clon aislado
@@ -237,7 +237,7 @@ resultados de npm dry-run y uv rechazado no acreditan instalación.
 X02 sigue P0; sin PE emitidos ni cualificación funcional nueva.
 
 Conciliación del verificador de salida W02 (coord-0019)
-------------------------------------------------------
+-------------------------------------------------------
 
 W02 inc-0011 recibido: 12 altas y una modificación documental,
 13 postimágenes. Diez contratos CLR PE32 reproducidos y arnés
@@ -284,7 +284,7 @@ R05: PID 257/263 e idioma spa conservados, ordinal invertido en
 remultiplexado; no acredita selección de SceneGraph. BLD07 y X02 abiertas.
 
 Recepción modular de W03 (coord-0021)
------------------------------------
+-------------------------------------
 
 Se recibieron 59 altas de inc-0009 y se comprobaron las 28 postimágenes
 propuestas en su referencia coord-0018. Se reprodujeron 68 contratos.
@@ -310,7 +310,7 @@ ni SceneGraph. Véase :doc:`/engineering/reach` y
 ``.agents/workspace/audio-equivalence/runs/audio-observation-inc-0012/audio-contracts.json``. X02 P0; BLD07 verificada localmente en coord-0021.
 
 Recepción concurrente W01/W02 (coord-0022)
------------------------------------------
+------------------------------------------
 
 W01 inc-0012 y W02 inc-0012 conservan su genealogía independiente.
 Se reproducen PMT y derivado de pista única, dos programas BRS preparados

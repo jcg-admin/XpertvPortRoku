@@ -17,8 +17,10 @@
  T --> B : host configurado, HTTP(S)
  P --> M : ruta TS HTTP observada
  I --> R : instalación ZIP / autenticación
- note right of I : Validaciones de identidad y admisión
-No equivalen a autoridad comprobada
+ note right of I
+   Validaciones de identidad y admisión
+   No equivalen a autoridad comprobada
+ end note
  note bottom of X : No se exponen destinos, claves ni credenciales
 note right of P
   Ruta de solicitud vigente y origen HTTP.

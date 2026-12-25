@@ -47,7 +47,7 @@ Sólo el evento vigente los cambia a 150. Esta prueba protege el estado
 del reproductor aun cuando la cancelación del transporte tarde.
 
 Incremento Worker-01: identidad de entidad
-----------------------------------------
+------------------------------------------
 
 Dos respuestas 206 de objetos distintos pueden compartir tamaño y PID.
 Una muestra con PTS 90000 y otra con PTS 8190000 produce 90 segundos aun

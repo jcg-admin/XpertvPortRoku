@@ -173,7 +173,7 @@ Q02-04: los diez registros históricos permanecen sustentados por sus manifiesto
 Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/evidence.json``. Adjudicación pendiente.
 
 Conciliación transversal de resultados candidatos
-------------------------------------------------
+-------------------------------------------------
 
 Control ``XPR-COORD-OPERATIONAL-REVIEW-0001``. Las 70 tareas recibidas
 conservan awaiting_review. Las 552 disposiciones de impacto documental

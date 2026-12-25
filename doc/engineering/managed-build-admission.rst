@@ -1,5 +1,5 @@
 Admisión de entradas y salidas administradas
-==========================================
+============================================
 
 XPR-W03-BUILD-0021-01, BLD03/BLD05 conciliadas en coord-0025.
 Los cuatro proyectos, propiedades, receta y staging pertenecen a W02.

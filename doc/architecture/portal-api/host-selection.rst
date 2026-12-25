@@ -33,7 +33,7 @@ cualificación experimental de la sonda. NET-RQ-02 y NET-RQ-06 permanecen
 candidatos; no se ha cambiado ninguna política de reintento.
 
 Evolución 0.2.0 — Transporte, resultado y preferencia
----------------------------------------------------
+-----------------------------------------------------
 
 E06 reproduce una respuesta de transporte admitida en un intento posterior,
 con código lógico no exitoso y preferencia ya registrada. E07 confirma que

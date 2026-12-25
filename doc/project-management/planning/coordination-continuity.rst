@@ -21,7 +21,7 @@ prevalece sobre las instrucciones de despacho anteriores, sin extender
 permisos de publicación, intervención externa ni OTA.
 
 Integración y custodia
----------------------
+----------------------
 
 * Roku: candidato eeff970cc62aa9134d4f416ade1135fcfe906dac integrado.
   352/352 aserciones locales y 11 suites reproducidas por Coordinación;

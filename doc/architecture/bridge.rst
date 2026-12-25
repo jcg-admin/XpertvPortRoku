@@ -66,7 +66,7 @@ Migración aislada Desktop D03
 Se materializaron 64 renombres exactos R100 en laboratorio y se conservaron 1 rutas por el filtro auténtico. Los consumidores históricos se preservan por revisión; los cambios de localizador y de manifiesto son propuestas, no cierre funcional. Se reprodujeron 9 casos por modo sin alterar expectativas. bridge_audio_resources.json conserva identidad del piloto D02. El campo JSON encoder y las variables C# siguen diferenciados. Spike reservado.
 
 Cualificación de consumidores D03
-================================
+=================================
 
 Se verificaron 65 rutas, 2 propuestas de consumidor y 75 controles puros.
 Las propuestas no acreditan ejecución histórica ni autorización de retirada.
@@ -104,7 +104,7 @@ Se propone resolver explícitamente los imports del sondeo de metadatos
 Bridge; no se ejecuta. D03-F01-SPIKE permanece reservado.
 
 Caracterización local dirigida CHARACTERIZATION-0004
----------------------------------------------------
+----------------------------------------------------
 
 La fuente candidata revalida época, SID y plazo antes de escribir
 el éxito de sesión y después del encabezado. HLS correlaciona época

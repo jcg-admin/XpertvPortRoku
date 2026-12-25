@@ -201,7 +201,7 @@ en ejecuciones más largas ni predicen el costo de Windows Forms.
    :language: text
 
 Incremento Worker-02 inc-0001: respuesta anterior al SID
-------------------------------------------------------
+--------------------------------------------------------
 
 La inspección de la base muestra que HandleSession publica activeSid y
 llama a SendJson posteriormente. HandleClient cierra la conexión ante
@@ -359,7 +359,7 @@ Migración aislada Desktop D02
 Se materializaron 40 renombres exactos R100 en laboratorio y se conservaron 2 rutas por el filtro auténtico. Los consumidores históricos se preservan por revisión; los cambios de localizador y de manifiesto son propuestas, no cierre funcional. Se reprodujeron 18 casos por modo sin alterar expectativas. Se reprodujo el piloto de 21 rutas; reconcile.py y test_callback_preparation.py conservan impedimentos concretos de topología.
 
 Cualificación de consumidores D02
-================================
+=================================
 
 Se verificaron 42 rutas, 3 propuestas de consumidor y 55 controles puros.
 Las propuestas no acreditan ejecución histórica ni autorización de retirada.

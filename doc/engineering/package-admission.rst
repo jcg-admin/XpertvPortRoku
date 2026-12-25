@@ -1,5 +1,5 @@
 Fachada de empaquetado y admisión experimental
-=============================================
+==============================================
 
 XPR-W03-BUILD-0021-01, propuesta independiente BLD04. La interfaz
 ``package_channel.py --historical NOMBRE --destination DESTINO`` delega

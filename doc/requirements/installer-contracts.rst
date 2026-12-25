@@ -65,7 +65,7 @@ comparación de versiones y tratamiento de errores de actualización.
 No se ejecutaron los instaladores, una actualización OTA ni un despliegue.
 
 Reverificación independiente de recurso y pendientes de ciclo de vida
--------------------------------------------------------------------
+---------------------------------------------------------------------
 
 El recurso CLR único del instalador histórico coincide byte a byte con
 XuperTV-vManguangua-fixed.zip. El CRC de todas las entradas pasó y el
@@ -120,7 +120,7 @@ Migración aislada Desktop D04
 Se materializaron 59 renombres exactos R100 en laboratorio y se conservaron 9 rutas por el filtro auténtico. Los consumidores históricos se preservan por revisión; los cambios de localizador y de manifiesto son propuestas, no cierre funcional. Se reprodujeron 18 casos por modo sin alterar expectativas. Se conservan AUT-01–07, 350/42 históricos y fail-closed; no se cambian presupuestos.
 
 Cualificación de consumidores D04
-================================
+=================================
 
 Se verificaron 68 rutas, 1 propuestas de consumidor y 67 controles puros.
 Las propuestas no acreditan ejecución histórica ni autorización de retirada.

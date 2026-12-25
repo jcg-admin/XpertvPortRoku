@@ -92,7 +92,7 @@ Se requiere .NET Framework con ZipArchive para compilar en Windows.
 .. literalinclude:: ../../research/runs/installer_versions.log
 
 Caracterización local dirigida CHARACTERIZATION-0004
----------------------------------------------------
+----------------------------------------------------
 
 D04 comprueba la sintaxis raw DEFLATE y el consumo exacto del miembro
 antes de la decodificación y CRC existentes. Los tres contraejemplos

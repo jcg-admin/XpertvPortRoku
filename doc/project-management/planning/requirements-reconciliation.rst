@@ -1,7 +1,7 @@
 .. _xpr-requirements-reconciliation:
 
 Conciliación de requisitos y trazabilidad
-========================================
+=========================================
 
 :Control: XPR-COORD-PROJECT-MANAGEMENT-AUDIT-0001.
 :Responsable: XPR-COORD-01.
@@ -81,7 +81,7 @@ T06/T07 y H04/H12/H13 comprueban las fronteras documentadas de
 REC-03 y REC-04, no la entrega efectiva ni la continuidad de PTS.
 
 Partición y alias históricos
----------------------------
+----------------------------
 
 La clasificación primaria es exclusiva. Un requisito funcional puede
 tener atributos de rendimiento o seguridad sin aparecer como requisito

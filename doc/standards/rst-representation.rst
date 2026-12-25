@@ -13,7 +13,7 @@ Propuesta de convención: título y etiqueta estables, metadatos de responsabili
 La presente vista propone consolidación documental; las obligaciones existentes citadas conservan su autoridad.
 
 Nomenclatura y localización
---------------------------
+---------------------------
 
 Los registros individuales emplean ``<id>-<nombre-descriptivo>.rst``, en
 minúsculas, inglés y kebab-case. El identificador interno y la etiqueta

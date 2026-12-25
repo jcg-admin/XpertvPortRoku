@@ -105,7 +105,7 @@ Se difiere la retirada de las otras 28. Las categorías de entrada son
 hipótesis que no excluyen construcción dinámica de nombres.
 
 BLD01/BLD04 · Identidad del canal empaquetado
--------------------------------------------
+---------------------------------------------
 
 XPR-W01-BUILD-0014-01, inc-0009. Los dos ZIP históricos se reproducen
 byte a byte desde blobs Git y metadatos recuperados de cada original,
@@ -152,7 +152,7 @@ sin ejecución del runtime. R01--R05, X02 y X03 permanecen abiertos;
 X01 deshabilitada. No se acredita N4 integral ni N5.
 
 BLD04 · Admisión independiente (inc-0011)
-----------------------------------------
+-----------------------------------------
 
 XPR-W01-BUILD-0017-01. La identidad del perfil y la revisión Git se
 fijan fuera de historical_builder.py según la adjudicación coord-0017.
@@ -214,7 +214,7 @@ diagnostic. No se atribuye a la revisión integrada nueva ni se verifica
 un nuevo PE. BLD07 abierta; no se repitieron construcciones históricas.
 
 Cualificación efectiva BUILD-0024-01 (inc-0013)
-----------------------------------------------
+-----------------------------------------------
 
 Coord-0024: Node 22.16.0/npm 10.9.2; 248 originales verificados,
 brs 0.45.0 (187 instancias) y bsc 0.73.9 (103) restaurados sin scripts
@@ -297,7 +297,7 @@ No se acredita Roku nativo, HTTP nativo, Windows Forms ni N4/N5.
 Consultar ``.agents/workspace/playback-lifecycle/runs/coord-0029/disposition.json``.
 
 Cualificación BUILD-0029-01 (inc-0015)
--------------------------------------
+--------------------------------------
 
 T06/T07: publicación inicial de inventarios de cero o una pista;
 recorrido de transporte y confirmación, RED 5/16 y GREEN/REFACTOR 16/16.

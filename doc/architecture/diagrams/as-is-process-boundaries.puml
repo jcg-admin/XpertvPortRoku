@@ -9,8 +9,10 @@
  B -> F : LaunchTranscode
  B --> T : respuesta de sesión
  T --> V : result (generation)
- note over V,T : OnBridgeSessionResult compara nodo y generación
-No acredita procedencia del evento playing
+ note over V,T
+   OnBridgeSessionResult compara nodo y generación
+   No acredita procedencia del evento playing
+ end note
  V -> T : retiro / stop según estado
  T -> B : operación stop
  B -> F : KillActiveStream (según propietario)

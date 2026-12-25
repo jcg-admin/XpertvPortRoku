@@ -1,6 +1,6 @@
-================================
+=================================
 Hito operativo integrado XPR 0005
-================================
+=================================
 
 El corte conserva la base operativa histórica y no promueve el candidato.
 El control es por cambios y resultados, no por calendario. Los campos

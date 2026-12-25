@@ -46,7 +46,7 @@ Quedan pendientes inventario efectivo por kit, procedencia de URLs dinámicas,
 política de destinos y cualificación nativa autorizada.
 
 Evolución 0.2.0 — Procedencia de destinos dinámicos
---------------------------------------------------
+---------------------------------------------------
 
 La matriz ``destination-provenance.json`` localiza 11 rutinas de Portal,
 sonda, OTA, imágenes y medios por revisión, SHA-256 y rango de líneas.

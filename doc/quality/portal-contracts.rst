@@ -39,7 +39,7 @@ completa, cambio de kit, CodecProbe y OTA. No se acredita seguridad integral
 ni disponibilidad de dominios externos.
 
 Evolución 0.2.0 — Poblaciones independientes
------------------------------------------
+--------------------------------------------
 
 Se preservan los 22 contratos históricos. La nueva población comprende
 E01–E31 (configuración, transporte, renovación y OTA) y E32–E38 (sonda e

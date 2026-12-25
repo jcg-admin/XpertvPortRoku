@@ -16,8 +16,7 @@ if (error durante intento VOD?) then (sí)
  if (formato incompatible?) then (sí)
   :TryNextVodVariant;
  else (no)
-  :Intentar URL siguiente;
-si se agota, TryNextVodVariant;
+  :Intentar URL siguiente\nsi se agota, TryNextVodVariant;
  endif
  if (variante siguiente disponible?) then (sí)
   :Retirar selección y programar timer;

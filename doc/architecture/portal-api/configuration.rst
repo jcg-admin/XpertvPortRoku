@@ -26,7 +26,7 @@ una mezcla alcanzable nativamente. La preferencia ``xuper_prefs.portal_host``
 no sustituye el kit ni concede autoridad. Véase :doc:`host-selection`.
 
 Evolución 0.2.0 — Coherencia de revisión
---------------------------------------
+----------------------------------------
 
 E01 confirma la solicitud estable; E02 inyecta tres lecturas de kit distintas.
 La ruta de construcción combina la revisión inicial, la del cuerpo y la

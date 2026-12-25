@@ -193,7 +193,7 @@ los 130 L5 y 34 L6, y las ocho brechas restantes de preparación de
 los métodos prioritarios. X01, X02 y X03 permanecen abiertas.
 
 Conciliación del recurso del Installer con Worker-01
----------------------------------------------------
+----------------------------------------------------
 
 D04 / BLD01 / BLD03 / BLD04. La confirmación de ``worker-01-inc-0009``
 se contrastó con los blobs históricos y con el registro
@@ -382,7 +382,7 @@ se ejecutan ni incorporan a Git. Se conservan 27 prioridades, 130 L5 y
 No se acredita N4 integral, N5 ni promoción canónica.
 
 Aprovisionamiento y ejecución efectiva (inc-0013)
-------------------------------------------------
+-------------------------------------------------
 
 XPR-W02-BUILD-0028-01. Desde el padre local inc-0012 se recuperó
 xpr-integrated-0026 (coord-0028) y se verificaron los originales SDK

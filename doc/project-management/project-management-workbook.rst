@@ -1,7 +1,7 @@
 .. _xpr-project-management-workbook:
 
 Libro de gestión y trazabilidad
-==============================
+===============================
 
 :Control: XPR-COORD-PROJECT-MANAGEMENT-0001, versión 1.0.0.
 :Assignment: XPR-COORD-A0001.

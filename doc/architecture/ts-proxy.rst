@@ -84,7 +84,7 @@ exactamente la salida esperada. También se contrastan rutas vigentes y
 obsoletas. Esto no mide rendimiento, latencia ni reproducción física.
 
 Incremento Worker-01: límites de evidencia
------------------------------------------
+------------------------------------------
 
 La inspección del código conserva el bind de loopback, cierre de intentos
 fallidos, ruta de solicitud vigente y cabeceras limitadas a la autoridad
@@ -95,7 +95,7 @@ lectura y escritura parcial, errores HTTP y cierre con reemplazo simultáneo.
 El arnés de regresión integrado no se ejecutó por falta de brs.
 
 Transiciones de inventario (inc-0014)
-------------------------------------
+-------------------------------------
 
 StreamAndPatch conserva el contexto de tarea al recibir tres bloques.
 La selección y CRC de la PMT emitida permanecen según la política

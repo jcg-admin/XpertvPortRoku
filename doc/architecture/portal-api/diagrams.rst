@@ -24,7 +24,7 @@ Véanse :doc:`/analysis/portal-session`, :doc:`host-selection` y
 :doc:`ota-session` para límites y trazabilidad.
 
 Evolución 0.2.0 — Cualificación de fuentes
-----------------------------------------
+------------------------------------------
 
 Se actualizan las tres fuentes UML existentes con las fronteras de revisión,
 notificaciones retenidas, selección OTA y procedencia de destinos.

@@ -1,5 +1,5 @@
 Poblaciones observadas y criterio de selección
-============================================
+==============================================
 
 Los indicadores vigentes derivan de
 ``quality/execution-populations.json`` y sus bitácoras Git congeladas.

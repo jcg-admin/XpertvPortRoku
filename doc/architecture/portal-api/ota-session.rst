@@ -26,7 +26,7 @@ cualificar monotonicidad, autenticidad, publicación y lectura de una misma
 revisión, además de los efectos de sesión, sin aprobar aún una política.
 
 Evolución 0.2.0 — Monotonicidad y persistencia
---------------------------------------------
+----------------------------------------------
 
 E19–E23 reproducen con archivos y registro simulados: un kit activo 12
 admite el 11 si el empaquetado es 10; se rechaza 9; los mismos bytes vuelven

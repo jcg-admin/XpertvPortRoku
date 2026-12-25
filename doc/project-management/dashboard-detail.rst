@@ -369,7 +369,7 @@ expediente verificable. W01 inc-0006, W02 inc-0007, W03 inc-0005 son los
 X01--X03 abiertas; N5 integral no acreditado, sin promoción canónica.
 
 Continuidad BLD01/BLD04 · Worker-01 inc-0009
-------------------------------------------
+--------------------------------------------
 
 Dos ZIP históricos reconstruidos byte a byte dos veces con metadatos
 originales y blobs históricos; dos empaquetados por revisión local e
@@ -442,7 +442,7 @@ candidato compartido de W03. No hay nuevos PE ni ejecución C#.
 X01 deshabilitada, X02 P0 y X03 abierta.
 
 Admisión histórica candidata W01 inc-0011
-----------------------------------------
+-----------------------------------------
 
 BLD04: 13 contratos, 19 regresiones, dos admisiones y cuatro controles
 negativos; target independiente propuesto. Identidad experimental
@@ -531,7 +531,7 @@ W01/W02 inc-0012; W03 inc-0010. X01 deshabilitada, X02 P0, X03 abierta.
 
 
 Worker-01 · BUILD-0024-01 (recepción verificada)
-----------------------------------------------
+------------------------------------------------
 
 Aprovisionamiento privado 248 originales, bsc/brs ejecutados. R01 contratos
 HLS y epochs satisfechos; R02 cuatro discrepancias candidato X01, guarda
