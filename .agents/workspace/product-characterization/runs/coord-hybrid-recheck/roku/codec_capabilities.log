@@ -1,0 +1,33 @@
+Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.
+PASS {"actual":true,"expected":true,"label":"Empty probe finishes"}
+PASS {"actual":true,"expected":true,"label":"Empty probe emits nothing"}
+PASS {"actual":"MPEG-2","expected":"MPEG-2","label":"Transport stream signature"}
+PASS {"actual":false,"expected":false,"label":"Recognized but unsupported"}
+PASS {"actual":true,"expected":true,"label":"Supported codec"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"AVC stream type"}
+PASS {"actual":true,"expected":true,"label":"AVC capability"}
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"HEVC stream type"}
+PASS {"actual":false,"expected":false,"label":"HEVC capability"}
+PASS {"actual":"","expected":"","label":"Audio has no video label"}
+PASS {"actual":"","expected":"","label":"Incomplete sample"}
+PASS {"actual":true,"expected":true,"label":"Unknown capability is indeterminate"}
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"HEVC entry"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"AVC sample entry"}
+PASS {"actual":"","expected":"","label":"Unknown sample entry"}
+PASS {"actual":"","expected":"","label":"Short entry not scanned"}
+PASS {"actual":"","expected":"","label":"PMT needs PAT"}
+PASS {"actual":"","expected":"","label":"Foreign PMT not classified"}
+PASS {"actual":"","expected":"","label":"Incomplete PMT withheld"}
+PASS {"actual":"","expected":"","label":"Wrong alignment ignored"}
+PASS {"actual":"MPEG-2","expected":"MPEG-2","label":"Realigned probe"}
+PASS {"actual":false,"expected":false,"label":"Realigned unsupported"}
+PASS {"actual":true,"expected":true,"label":"Realigned supported"}
+FAILURES= 0

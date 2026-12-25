@@ -72,3 +72,19 @@ intérprete no implementa roUrlTransfer ni roStreamSocket. No se afirma
 transporte SceneGraph, salida audiovisual física ni ejecución OTA.
 
 Estas suites no se agregan al recuento existente de 362.
+
+Portal y catálogo, sin contactar el Portal real
+-----------------------------------------------
+
+.. code-block:: sh
+
+   python -B tests/roku/run_portal_loopback.py --brs /ruta/al/brs
+
+El servidor HTTP escucha sólo en loopback y reproduce tres respuestas
+controladas: 403 con cuerpo exitoso, 200 malformado y 200 válido con los
+mismos bytes que el 403. El adaptador entrega la respuesta a los
+callbacks productivos de catálogo y parseo. Verifica nodo vigente y
+sección en vivo; un resultado retirado no cambia la caché. El diagnóstico
+ParseJSON del 200 malformado es esperado y se valida de manera estricta.
+No se acredita XuperTask nativo, renovación, autenticación ni el Portal
+real. Los controles son independientes de la campaña Roku vigente.

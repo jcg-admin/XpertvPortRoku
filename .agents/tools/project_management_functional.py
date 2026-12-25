@@ -9,7 +9,7 @@ import project_management_reconciliation as audit
 from project_management_populations import outcomes
 
 CONTROL = (".agents/workspace/product-characterization/runs/"
-           "coord-functional-recheck/functional-recheck.json")
+           "coord-hybrid-recheck/functional-recheck.json")
 
 
 def checked(root, entry):
@@ -53,6 +53,7 @@ def directed_rows(root, phase, duration):
 def apply(root: Path, sheets, summary):
     """Conserva poblaciones y asigna la comprobación reciente de Roku a su revisión."""
     receipt = audit.read(root, CONTROL)
+    checked(root, receipt["prior_evidence"])
     revision = receipt["source_revision"]
     audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
     if (not receipt["campaign_unchanged"] or receipt["instrumentation_counted"]
@@ -135,6 +136,8 @@ def apply(root: Path, sheets, summary):
         ("HLS and SRT variant substitution","characterization","PASS"): 12,
         ("VOD duration production flow","characterization","PASS"): 6,
         ("D05 mixed journal sweep","characterization","PASS"): 4,
+        ("VOD compatible variant prompt","red","FAIL"): 2,
+        ("VOD compatible variant prompt","green","PASS"): 8,
     }
     if any(authorities[key] != value for key, value in minimum.items()) or any(
             phase != "red" and status != "PASS" for _, phase, status in authorities):
@@ -149,6 +152,7 @@ def apply(root: Path, sheets, summary):
     sheets["Traceability Matrix"]["rows"].append([
         duration_log, "EXERCISES_SCOPE", "REC-04", "contradictory_etag_local_no_publish", CONTROL,
     ])
+    hybrid_readiness(root, sheets, summary, receipt, directed)
     summary["audit_populations"]["directed_phase_records"] = len(directed)
     summary["functional_recheck"] = {
         "revision": revision, "roku_regression_pass": count, "additional_campaign_cases": 0,
@@ -157,3 +161,84 @@ def apply(root: Path, sheets, summary):
         "brs_observed": source_census["brs_declarations_hit_by_regression"],
         "roku_physical": "NOT_RUN", "windows_native_new": "NOT_RUN",
     }
+
+
+def hybrid_readiness(root, sheets, summary, receipt, directed):
+    """Mantiene las integraciones reales locales y las entregas nativas en ámbitos distintos."""
+    scope = receipt["loopback"]
+    report = json.loads(checked(root, scope))
+    request_paths = ["/one.m3u8", "/two.m3u8", "/derived.m3u8",
+                     "/seg00.ts", "/seg01.ts", "/seg02.ts", "/seg03.ts"]
+    if (report["requests"] != [[path, "127.0.0.1", 200] for path in request_paths]
+            or report["decoded_segments"] != 4 or report["brs_assertions"] != 7
+            or report["source_sha256"] != audit.digest(
+                (root / "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs").read_bytes())):
+        raise ValueError("HLS local integration evidence differs")
+    path = scope["path"]
+    owner = "XPR-TSK-ASIS-C06-01"
+    directed.append(["HLS loopback", "ordered_manifest_delivery", "characterization", "PASS",
+                     "http_loopback_integration", "directed_nonadditive", receipt["source_revision"],
+                     path, scope["sha256"], "7 HTTP 200; 4 synthetic TS",
+                     "7 HTTP 200 on loopback; four decoded TS; seven BRS oracles",
+                     owner, CONTROL, "NOT_RUN", "excluded"])
+    sheets["Evidence Register"]["rows"].append([
+        owner, "HLS loopback", path, scope["sha256"], scope["bytes"], "XPR-COORD-01",
+        receipt["source_revision"], "available", "verified_local_scope", "http_loopback_integration", CONTROL,
+    ])
+    sheets["Traceability Matrix"]["rows"].append([path, "EXERCISES_SCOPE", owner, "http_loopback_integration", CONTROL])
+    portal_scope = receipt["portal_loopback"]
+    portal = json.loads(checked(root, portal_scope))
+    expected = [("/columns/reject", 403), ("/columns/malformed", 200), ("/columns/valid", 200)]
+    if ([(r["path"], r["status"]) for r in portal["requests"]] != expected
+            or any(r["ip"] != "127.0.0.1" for r in portal["requests"])
+            or portal["requests"][0]["sha256"] != portal["requests"][2]["sha256"]
+            or portal["pass_count"] != len(portal["cases"]) or portal["pass_count"] != 10 or portal["fail_count"]
+            or len({case["label"] for case in portal["cases"]}) != 10
+            or any(case["actual"] != case["expected"] for case in portal["cases"])
+            or set(portal["sources_sha256"]) != {"source/a7f19.brs", "components/17c82.brs"}
+            or any(audit.digest((root / "XuperTV Roku vmanguangua fixed" / path).read_bytes()) != digest
+                   for path, digest in portal["sources_sha256"].items())):
+        raise ValueError("Portal loopback production evidence differs")
+    path = portal_scope["path"]
+    portal_owner = "XPR-PBI-ASIS-C02"
+    directed.append(["Portal catalogue loopback", "http_status_and_current_node", "characterization", "PASS",
+                     "http_loopback_integration", "directed_nonadditive", receipt["source_revision"],
+                     path, portal_scope["sha256"], "403 valid-shaped, 200 malformed, 200 valid",
+                     "Three loopback requests; current catalogue and ten callback oracles",
+                     portal_owner, CONTROL, "NOT_RUN", "excluded"])
+    sheets["Evidence Register"]["rows"].append([
+        portal_owner, "Portal and catalogue loopback", path, portal_scope["sha256"], portal_scope["bytes"],
+        "XPR-COORD-01", receipt["source_revision"], "available", "verified_local_scope",
+        "http_loopback_integration", CONTROL,
+    ])
+    sheets["Traceability Matrix"]["rows"].append([
+        path, "EXERCISES_SCOPE", portal_owner, "http_loopback_no_renewal_or_native_transport", CONTROL,
+    ])
+    probes = checked(root, receipt["permanent_probes"]).decode().splitlines()
+    if (sum(line.startswith("PASS ") for line in probes) != 12
+            or probes.count("FAILURES= 0") != 2 or any(line.startswith("FAIL ") for line in probes)):
+        raise ValueError("Permanent suite is not verified")
+    native = receipt["native_kits"]
+    audit.git(root, "merge-base", "--is-ancestor", native["source_revision"], "HEAD")
+    if set(native["kits"]) != {"windows_d05", "roku_lan"}:
+        raise ValueError("Unexpected native qualification scopes")
+    readiness = {}
+    for name, kit in native["kits"].items():
+        proof = kit["proof"]
+        checked(root, proof)
+        expected_cases = ({"acl_denial", "abrupt_child_reopen"} if name == "windows_d05" else
+                          {"ROKU-LAN-HLS-VIDEO", "ROKU-LAN-HLS-AV", "ROKU-LAN-TS-AV", "ROKU-LAN-SUBRIP"})
+        if (set(kit["cases"]) != expected_cases or kit["execution"] != "NOT_RUN"
+                or not kit["custody_verified"] or not kit["library_file_id"].startswith("libfile_")
+                or not (len(kit["sha256"]) == 64 and kit["bytes"] > 0)):
+            raise ValueError(f"Preparation is not a native result: {name}")
+        sheets["Evidence Register"]["rows"].append([
+            kit["owner"], kit["archive"], proof["path"], kit["sha256"], kit["bytes"],
+            "XPR-COORD-01", native["source_revision"], "available", "custody_verified",
+            "prepared_native_not_run", CONTROL,
+        ])
+        sheets["Traceability Matrix"]["rows"].append([
+            proof["path"], "EVIDENCES", kit["owner"], "prepared_native_not_run", CONTROL,
+        ])
+        readiness[name] = {"prepared": len(expected_cases), "executed": 0, "archive": kit["archive"]}
+    summary["hybrid_readiness"] = {"local_http_integrations": 2, "kits": readiness, "permanent_pass": 12}

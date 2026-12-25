@@ -1,0 +1,17 @@
+{
+  "raw_sha256": {
+    "audio.log": "c8adecef5e0f6d3791622c3f772081dd514697599b792133c462f1105e328215",
+    "audio_language_priority.log": "07d322d9b4b5e54414e5faf9e782987783256ee64b7485ddba7dbd54674d5890",
+    "audio_ownership.log": "61df68a8624d9db5b9689bfc5418ed50561deb897e906137986709e97a2b272e",
+    "bridge_transport.log": "f92934fb4bb2f24273e0bb838d3285ae48af6c67d49662887e3365dc6f89f48e",
+    "channel.log": "8262d46311b784403935ece4ef6ce7dd9005f9fede965dda5d9721a5bf79bfeb",
+    "codec_capabilities.log": "0ce63366e0c80fdbe94ac88a3d5882870e2dc27396463c115a6af13427d3b5b1",
+    "manifest.log": "7ca462f88a5385765e5443e8af2315f2ed9bc184703462a3bb0c9b9a6a93e316",
+    "manifest_window.log": "6432305ec68e92fcd04b96f0a2671a5d7b1a71997f102b8aeafcf83f82140886",
+    "playback_transitions.log": "438288588eb49d8f524a6f6f3557946fdfe11633594605ced50ed2e04456b2a6",
+    "session_delivery.log": "e6f0f2fb3b7c309a7b42ef659cb294f7309b4d84f653c92fa4d249303a33b7c6",
+    "session_ownership.log": "bc470577739ad6711ca2641085663580c2a5584d3cc5d28df07b17610963b923",
+    "track_selection.log": "96dc46f3b7facdbf252392157752a80a9b1a2862600beba4b8719c9647403638"
+  },
+  "normalization": "Retira espacios terminales y rutas transitorias del compilador."
+}

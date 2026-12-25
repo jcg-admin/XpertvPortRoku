@@ -1,0 +1,16 @@
+SUITE startup-provider
+PASS {"actual":0,"expected":0,"label":"foreign provider with same category"}
+PASS {"actual":1,"expected":1,"label":"current provider recovery"}
+PASS {"actual":1,"expected":1,"label":"legacy record without provider marker"}
+PASS {"actual":0,"expected":0,"label":"locked recovered channel"}
+FAILURES= 0
+SUITE vod-cta
+PASS  CTA offers variant search
+PASS  catalog metadata not guaranteed
+PASS  warning does not start by itself
+PASS  confirm starts unchanged normal pipeline
+PASS  same content remains selected
+PASS  cancel does not start
+PASS  unknown capability does not suppress negotiation
+PASS  explicit bridge keeps normal pipeline
+FAILURES= 0

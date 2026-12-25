@@ -1,0 +1,54 @@
+Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.
+PASS {"actual":false,"expected":false,"label":"Wait for more tracks"}
+[XuperAudio] Auto-seleccionado Español track= local
+PASS {"actual":"local","expected":"local","label":"Prefer Mexican Spanish"}
+PASS {"actual":"original","expected":"original","label":"Do not auto pick twice"}
+PASS {"actual":"original","expected":"original","label":"Respect manual choice"}
+PASS {"actual":false,"expected":false,"label":"Retired content ignored"}
+PASS {"actual":"RUN","expected":"RUN","label":"First proxy requested"}
+PASS {"actual":1,"expected":1,"label":"Initial selection"}
+PASS {"actual":263,"expected":263,"label":"Initial selected PID"}
+PASS {"actual":true,"expected":true,"label":"Prior stop requested"}
+PASS {"actual":"STOP","expected":"STOP","label":"Prior control"}
+PASS {"actual":false,"expected":false,"label":"Replacement has new identity"}
+PASS {"actual":8,"expected":8,"label":"Owner keeps generation"}
+PASS {"actual":0,"expected":0,"label":"Owner target changes"}
+PASS {"actual":2,"expected":2,"label":"Serial advances on transfer"}
+PASS {"actual":263,"expected":263,"label":"Prior inventory still visible"}
+PASS {"actual":2,"expected":2,"label":"Old notification rejected"}
+PASS {"actual":2,"expected":2,"label":"Invalid index rejected"}
+PASS {"actual":0,"expected":0,"label":"Corrected index accepted"}
+PASS {"actual":270,"expected":270,"label":"New inventory admitted"}
+PASS {"actual":1,"expected":1,"label":"Old JSON rejected"}
+PASS {"actual":-1,"expected":-1,"label":"Inventory without selection"}
+PASS {"actual":0,"expected":0,"label":"Empty notification admitted"}
+PASS {"actual":0,"expected":0,"label":"Earlier generation ignored"}
+[XuperPlay] isLive= false  fmt= ts  codec=
+PASS {"actual":"http://proxy.invalid/next.ts","expected":"http://proxy.invalid/next.ts","label":"Current TS URL"}
+PASS {"actual":"ts","expected":"ts","label":"TS content format"}
+[XuperPlay] isLive= false  fmt= ts  codec=
+PASS {"actual":4,"expected":4,"label":"Repeated ready invokes play"}
+PASS {"actual":true,"expected":true,"label":"Stale error ignored"}
+[XuperTsProxy] Fallback directo error= timeout
+[XuperPlay] isLive= false  fmt= ts  codec=
+PASS {"actual":true,"expected":true,"label":"Failure requests stop"}
+PASS {"actual":true,"expected":true,"label":"Failure detaches owner"}
+PASS {"actual":true,"expected":true,"label":"Failure clears tracks"}
+PASS {"actual":-1,"expected":-1,"label":"Failure clears target"}
+PASS {"actual":false,"expected":false,"label":"Failure clears manual mode"}
+PASS {"actual":"http://media.invalid/first.ts","expected":"http://media.invalid/first.ts","label":"Direct fallback after failure"}
+PASS {"actual":5,"expected":5,"label":"Late ready cannot play"}
+PASS {"actual":800,"expected":800,"label":"Player classifies English"}
+PASS {"actual":50,"expected":50,"label":"Player prefers Spanish"}
+PASS {"actual":true,"expected":true,"label":"Selection delegated to proxy"}
+PASS {"actual":"American English / spa","expected":"American English / spa","label":"Proxy receives original hint"}
+PASS {"actual":-1,"expected":-1,"label":"Proxy gets automatic mode"}
+FAILURES= 0

@@ -237,7 +237,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(summary["native_0007"]["roku_r05_local_pass_separate"], 10)
         self.assertFalse(summary["native_0007"]["native_reexecuted"])
         directed = self.rows("Directed Results")
-        self.assertEqual(len(directed), 240)
+        self.assertEqual(len(directed), 258)
         self.assertEqual({r[-1] for r in directed}, {"excluded"})
         self.assertEqual(summary["portable_cut"]["roku_r02_replay"], 145)
         self.assertEqual(summary["portable_cut"]["roku_r03_new_scoped_pass"], 8)
@@ -276,6 +276,18 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(latest["additional_cases_counted"], 0)
         self.assertEqual(latest["windows_native"], "NOT_RUN")
         self.assertEqual(self.model["summary"]["coordination_activity_selection"]["activities"], 13)
+
+    def test_hybrid_separates_loopback_and_native_preparation(self):
+        readiness = self.model["summary"]["hybrid_readiness"]
+        self.assertEqual(readiness["local_http_integrations"], 2)
+        self.assertEqual(readiness["permanent_pass"], 12)
+        self.assertEqual({name: (kit["prepared"], kit["executed"])
+                          for name, kit in readiness["kits"].items()},
+                         {"windows_d05": (2, 0), "roku_lan": (4, 0)})
+        directed = self.rows("Directed Results")
+        local_http = [row for row in directed if row[4] == "http_loopback_integration"]
+        self.assertEqual(len(local_http), 2)
+        self.assertTrue(all(row[-2:] == ["NOT_RUN", "excluded"] for row in local_http))
 
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):
         cases = {r[0]: r for r in self.rows("Test Cases")
