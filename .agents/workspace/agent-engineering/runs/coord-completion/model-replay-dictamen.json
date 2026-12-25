@@ -1,0 +1,959 @@
+{
+  "revision": "ffe20d5aecb298f1431833b6449f534980549509",
+  "execution_register_sha256": "bb4c6a86b9ae20d7287b268533d2903b5bfa596e4cf3c3f938aa64dcccfc3e3f",
+  "tasks": [
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "runtime": "3.12.16",
+      "command": "python3 -I -B test_oracles.py",
+      "scope": "MODEL_ORACLE_ONLY",
+      "original_status": "awaiting_review",
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R01-01",
+        "XPR-TSK-ASIS-R01-02",
+        "XPR-TSK-ASIS-R01-03"
+      ],
+      "required_task_dependencies": [],
+      "criteria": [
+        "Construir y ejecutar una prueba de propiedades sobre pares de historias sintéticas con idéntica ventana y distinta identidad de instancia; variar orden, repetición, vacío y señal de procedencia ausente/presente. Comparar contra las seis parejas históricas sin repetir la suite. Control negativo: clasificador basado sólo en ventana/tiempo debe fallar al discriminar al menos una pareja. Separar identidad local y remota; no imponer 25 s ni inventar señal disponible.",
+        "Ejecutar los casos sintéticos y controles negativos; conservar comandos, versión Python, fixtures, resultados por caso y limitaciones. Resultados del modelo no constituyen ejecución del producto. Si un oráculo no se sostiene, preservar RED y continuar los demás.",
+        "No autoaceptar; entregar awaiting_review o impedimento específico."
+      ],
+      "state_register_path": "doc/project-management/planning/backlog/execution-register.json",
+      "input_sha256": {
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/documentation-impact.json": "2acdcb39806eb80e6d0e5d1f27af09219a0d3d05351a98816f99dd52d87b65e2",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/evidence.json": "3602dcbb8093da58779773f7ed70ab936740563674dd9208a1fbdddabe48176d",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/findings.json": "30a181f2977101072ced9ff174ebe66582cf774ad606fbd02c28ccc485986a3a",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/fixtures.json": "ed541336dd09badd11244b0cc7ed29cf004d5ad8a073383d90b985b3e295272f",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/proposal.diff": "e73e7a0ac130117fc0f9cfbd08d863e94bd3be74a98bebb9ac2022f6332379ff",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/qualification.rst": "99d7905861a262884821501fd5d482020ec5b2de771658f405f826c5f7812da6",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test.log": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test_oracles.py": "a7852837ea507136c5ef4a55138ee12fabebd994a3eba1e651f48b46159b87fa",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/execution-state.json": "c8b6a940a100ade44c783c92ac36b7cc87cc2a3ba48891faac74cd7d91f12a02"
+      },
+      "replay_output_sha256": "4f443ba53da4c6145339540129a4aa9902009413f903210c28009fd9c9bb0089",
+      "exact_results_match": true,
+      "counts": {
+        "PASS_MODEL": 5,
+        "NEGATIVE_REJECTED": 2
+      },
+      "cases": [
+        {
+          "id": "indistinguishable_pair",
+          "hypothesis": "Ventana, reloj y Task no identifican instancia.",
+          "expected": {
+            "same_projection": true,
+            "identity": "unknown"
+          },
+          "observed": {
+            "same_projection": true,
+            "identity": "unknown"
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "provenance_discriminant",
+          "hypothesis": "Un testigo hipotético distinto permite discriminar.",
+          "expected": {
+            "same_projection": true,
+            "identity": "different"
+          },
+          "observed": {
+            "same_projection": true,
+            "identity": "different"
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "missing_provenance",
+          "hypothesis": "Un testigo unilateral es insuficiente.",
+          "expected": {
+            "same_projection": true,
+            "identity": "unknown"
+          },
+          "observed": {
+            "same_projection": true,
+            "identity": "unknown"
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "same_window_different_instance",
+          "hypothesis": "Variar orden, duplicados, vacío, tiempo y Task preserva el contraejemplo.",
+          "expected": {
+            "pairs": 24,
+            "equal_without_provenance": 24,
+            "different_with_provenance": 24
+          },
+          "observed": {
+            "pairs": 24,
+            "equal_without_provenance": 24,
+            "different_with_provenance": 24
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "time_threshold_negative",
+          "hypothesis": "La misma instancia puede seguir vigente a 25 s.",
+          "expected": {
+            "same_projection": false,
+            "identity": "same"
+          },
+          "observed": {
+            "same_projection": false,
+            "identity": "same"
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "NEG_time_only",
+          "hypothesis": "El umbral 25 s debe fallar ante la misma instancia.",
+          "expected": {
+            "identity": "same"
+          },
+          "observed": {
+            "identity": "different"
+          },
+          "equal": false,
+          "verdict": "NEGATIVE_REJECTED"
+        },
+        {
+          "id": "NEG_window_only",
+          "hypothesis": "Ventana idéntica no garantiza misma instancia.",
+          "expected": {
+            "identity": "different"
+          },
+          "observed": {
+            "identity": "same"
+          },
+          "equal": false,
+          "verdict": "NEGATIVE_REJECTED"
+        }
+      ],
+      "historical_comparison": {
+        "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+        "path": "research/worker01/inc-0013/logs/epochs.log",
+        "sha256": "bfe39aa920f165a35da181b4ca407b37c8bb30acdb7b1f4623dbb956ca87b95f",
+        "pairs": [
+          {
+            "logical_seconds": 0,
+            "delay": "['90.ts', '91.ts']",
+            "restart": "['90.ts', '91.ts']",
+            "equal": true
+          },
+          {
+            "logical_seconds": 5,
+            "delay": "['90.ts', '91.ts']",
+            "restart": "['90.ts', '91.ts']",
+            "equal": true
+          },
+          {
+            "logical_seconds": 10,
+            "delay": "['90.ts', '91.ts']",
+            "restart": "['90.ts', '91.ts']",
+            "equal": true
+          },
+          {
+            "logical_seconds": 15,
+            "delay": "['90.ts', '91.ts']",
+            "restart": "['90.ts', '91.ts']",
+            "equal": true
+          },
+          {
+            "logical_seconds": 20,
+            "delay": "['90.ts', '91.ts']",
+            "restart": "['90.ts', '91.ts']",
+            "equal": true
+          },
+          {
+            "logical_seconds": 25,
+            "delay": "['90.ts', '91.ts', '92.ts']",
+            "restart": "['90.ts', '91.ts']",
+            "equal": false
+          }
+        ],
+        "historical_runner_executed": false
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "runtime": "3.12.16",
+      "command": "python3 -I -B test_oracles.py",
+      "scope": "MODEL_ORACLE_ONLY",
+      "original_status": "awaiting_review",
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R02-01",
+        "XPR-TSK-ASIS-R02-02",
+        "XPR-TSK-ASIS-R02-03"
+      ],
+      "required_task_dependencies": [],
+      "criteria": [
+        "Ejecutar doble de cola de resultados, host capturado H1/configuración H2, retiro con/sin SID y evento playing ajeno; registrar operación, nodo, generación, propietario, destino solicitado y efecto. Contrastar retiro sin SID (cero solicitud remota) y host capturado frente a fallback de configuración; comparar predicciones con rutinas autenticadas sin ejecutarlas. Control negativo: oráculo que sólo compara SID o HTTP 200 confunde al menos un caso. No enviar HTTP ni repetir B3.",
+        "Ejecutar los casos sintéticos y controles negativos; conservar comandos, versión Python, fixtures, resultados por caso y limitaciones. Resultados del modelo no constituyen ejecución del producto. Si un oráculo no se sostiene, preservar RED y continuar los demás.",
+        "No autoaceptar; entregar awaiting_review o impedimento específico."
+      ],
+      "state_register_path": "doc/project-management/planning/backlog/execution-register.json",
+      "input_sha256": {
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/documentation-impact.json": "b32a45c384e36738030fd77118db2db11e2e529403c424ae8cabb2039c121d10",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/evidence.json": "4281b67a8a2be8808ed60bff5fd4827eb14c5d7b745b4747007e4489f8a2f34e",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/findings.json": "1c70877fa6a2985419d7d19c8ba18bdd3fdcb9ca8204af40c76cf46cdb061f09",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/fixtures.json": "b7259d5d6e9ea4b95746318e11473fd39ec67e723f4f4b5e5a94a0479e880283",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/proposal.diff": "8f7d8f746bb4ee6a39ecc749086fcc1b00dea0342f2fefa826d269dca043e07c",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/qualification.rst": "ea83b0fe2ed9791360e44cecb8185aec54e9617f3310ad75f14f78e396c58966",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test-results.json": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test.log": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test_oracles.py": "0b1d1ce309b1f96f355bbfd7a9f68977bf7a871c3d5a9255a04cc2b8a2224d10",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/execution-state.json": "b43b42399dab93c457573e7baf6bdf33ed9fc7f4ef38813163d8d1234226cd66"
+      },
+      "replay_output_sha256": "f7bca302346d9ed92e806582378b245f303caa809456d4069e4dad3998262914",
+      "exact_results_match": true,
+      "counts": {
+        "PASS_MODEL": 6,
+        "NEGATIVE_REJECTED": 2
+      },
+      "cases": [
+        {
+          "id": "captured_host",
+          "hypothesis": "STOP usa host capturado aunque la configuración cambie.",
+          "expected": {
+            "requests": [
+              {
+                "action": "stop",
+                "host": "H1",
+                "sid": "s1"
+              }
+            ],
+            "effects": [],
+            "trace": [],
+            "stop_requested": true,
+            "pending_seek": 0,
+            "owner": null
+          },
+          "observed": {
+            "requests": [
+              {
+                "action": "stop",
+                "host": "H1",
+                "sid": "s1"
+              }
+            ],
+            "effects": [],
+            "trace": [],
+            "stop_requested": true,
+            "pending_seek": 0,
+            "owner": null
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "missing_host",
+          "hypothesis": "Sin host capturado usa configuración, sin ambos no pide STOP.",
+          "expected": {
+            "requests": [
+              {
+                "action": "stop",
+                "host": "H2",
+                "sid": "s1"
+              }
+            ],
+            "effects": [],
+            "trace": [],
+            "stop_requested": true,
+            "pending_seek": 0,
+            "owner": null
+          },
+          "observed": {
+            "requests": [
+              {
+                "action": "stop",
+                "host": "H2",
+                "sid": "s1"
+              }
+            ],
+            "effects": [],
+            "trace": [],
+            "stop_requested": true,
+            "pending_seek": 0,
+            "owner": null
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "retire_without_sid",
+          "hypothesis": "Retirar sin SID solicita STOP local, no remoto.",
+          "expected": {
+            "requests": [],
+            "effects": [],
+            "trace": [],
+            "stop_requested": true,
+            "pending_seek": 0,
+            "owner": null
+          },
+          "observed": {
+            "requests": [],
+            "effects": [],
+            "trace": [],
+            "stop_requested": true,
+            "pending_seek": 0,
+            "owner": null
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "late_result",
+          "hypothesis": "Resultado positivo en cola después del retiro no admite efecto.",
+          "expected": {
+            "requests": [
+              {
+                "action": "stop",
+                "host": "H1",
+                "sid": "s1"
+              }
+            ],
+            "effects": [],
+            "trace": [
+              {
+                "operation": "session-1",
+                "node": "A",
+                "generation": 8,
+                "owner": null,
+                "admitted": false
+              }
+            ],
+            "stop_requested": true,
+            "pending_seek": 0,
+            "owner": null
+          },
+          "observed": {
+            "requests": [
+              {
+                "action": "stop",
+                "host": "H1",
+                "sid": "s1"
+              }
+            ],
+            "effects": [],
+            "trace": [
+              {
+                "operation": "session-1",
+                "node": "A",
+                "generation": 8,
+                "owner": null,
+                "admitted": false
+              }
+            ],
+            "stop_requested": true,
+            "pending_seek": 0,
+            "owner": null
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "foreign_playing",
+          "hypothesis": "Playing ajeno inyectado consume seek del video actual; hipótesis acotada.",
+          "expected": {
+            "requests": [],
+            "effects": [
+              {
+                "seek_current_video": 31
+              }
+            ],
+            "trace": [],
+            "stop_requested": false,
+            "pending_seek": 0,
+            "owner": "B"
+          },
+          "observed": {
+            "requests": [],
+            "effects": [
+              {
+                "seek_current_video": 31
+              }
+            ],
+            "trace": [],
+            "stop_requested": false,
+            "pending_seek": 0,
+            "owner": "B"
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "missing_both_hosts",
+          "hypothesis": "Sin destinos no hay solicitud remota pese al SID.",
+          "expected": {
+            "requests": [],
+            "effects": [],
+            "trace": [],
+            "stop_requested": true,
+            "pending_seek": 0,
+            "owner": null
+          },
+          "observed": {
+            "requests": [],
+            "effects": [],
+            "trace": [],
+            "stop_requested": true,
+            "pending_seek": 0,
+            "owner": null
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "NEG_sid_only",
+          "hypothesis": "SID idéntico no prueba propietario vigente.",
+          "expected": {
+            "admitted": false
+          },
+          "observed": {
+            "admitted": true
+          },
+          "equal": false,
+          "verdict": "NEGATIVE_REJECTED"
+        },
+        {
+          "id": "NEG_http_only",
+          "hypothesis": "HTTP 200 histórico no acredita vigencia.",
+          "expected": {
+            "admitted": false
+          },
+          "observed": {
+            "admitted": true
+          },
+          "equal": false,
+          "verdict": "NEGATIVE_REJECTED"
+        }
+      ],
+      "authenticated_static_routines": {
+        "TryStartVodViaBridge": {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "lines": [
+            790,
+            826
+          ],
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "sha256": "745906e7620b79334bdbccba7724486ffac3a03f2c1ed6c09a308386306f085f",
+          "authenticated_tree": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "private_source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+          "private_source_present": false
+        },
+        "OnBridgeSessionResult": {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "lines": [
+            827,
+            850
+          ],
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "sha256": "7248d7dd5eebdd01bc1cbb4fd912cd4d237ea0cb2c2ffa3218b8cbc124ecb870",
+          "authenticated_tree": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "private_source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+          "private_source_present": false
+        },
+        "RunBridgeTask": {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+          "lines": [
+            5,
+            130
+          ],
+          "blob": "03d8cd818c4c59f35f099e60c9d91b8ffcd486f1",
+          "sha256": "f6a6cac81b920d30587c996b312104d3f1564b194b026b6a4a4ac58121214aca",
+          "authenticated_tree": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "private_source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+          "private_source_present": false
+        },
+        "RetireVodSelection": {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "lines": [
+            772,
+            789
+          ],
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "sha256": "1ad9744918e2b764fe8205548234a764219a90827926983376582b8c5d5674dd",
+          "authenticated_tree": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "private_source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+          "private_source_present": false
+        },
+        "StopPcBridge": {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "lines": [
+            851,
+            865
+          ],
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "sha256": "f0118741b53e8f6f187fb314260f17ff7dce62cc3bdcd25a4c593fa9f31bc3fd",
+          "authenticated_tree": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "private_source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+          "private_source_present": false
+        },
+        "SwitchVodVariantByIndex": {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "lines": [
+            2557,
+            2580
+          ],
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "sha256": "7475b19e7f8af56bbf736f4ae2cd6e8b6f3e9a7be815c1f2f24dcfa6a4ee11c8",
+          "authenticated_tree": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "private_source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+          "private_source_present": false
+        },
+        "OnVideoState": {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "lines": [
+            1851,
+            1947
+          ],
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "sha256": "bcc78fa5bd987d3685d7653684f22a13dead47117bc15d224dd0a69d1edfe69d",
+          "authenticated_tree": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "private_source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+          "private_source_present": false
+        },
+        "TryNextVodVariant": {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "lines": [
+            1079,
+            1103
+          ],
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "sha256": "514a583178b17f7961598000fbcf0e57afa0aacf9e47aa9b481e471e00ea4883",
+          "authenticated_tree": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "private_source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+          "private_source_present": false
+        },
+        "OnVodFallbackTimer": {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "lines": [
+            1104,
+            1110
+          ],
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "sha256": "87778d12a2d3ae8ad6bee4b136557470c683e104392ca45df60e899169ab85eb",
+          "authenticated_tree": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "private_source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+          "private_source_present": false
+        },
+        "LaunchVodStream": {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "lines": [
+            935,
+            972
+          ],
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "sha256": "17fcd2b7c56743df093664dc9db344e8bd29139cebdc675364305ade2cf12758",
+          "authenticated_tree": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "private_source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+          "private_source_present": false
+        },
+        "OnControlChanged": {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "lines": [
+            2017,
+            2058
+          ],
+          "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+          "sha256": "ee5e66b029b64483060ca5f379bdee188020f0012539821ee4984e2ec4bdad21",
+          "authenticated_tree": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+          "private_source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+          "private_source_present": false
+        }
+      }
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "runtime": "3.12.16",
+      "command": "python3 -I -B test_oracles.py",
+      "scope": "MODEL_ORACLE_ONLY",
+      "original_status": "awaiting_review",
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R03-01",
+        "XPR-TSK-ASIS-R03-02",
+        "XPR-TSK-ASIS-R03-03"
+      ],
+      "required_task_dependencies": [],
+      "criteria": [
+        "Ejecutar dobles de listener, cliente, sucesor y upstream con identificadores únicos y contadores separados para consumo, aceptación, publicación PMT, solicitud STOP, cierre solicitado y confirmación simulada. Incluir envío parcial, sucesor retenido y cierre fallido; control negativo: equiparar aceptación y entrega o STOP y cierre produce falso positivo. No abrir sockets ni afirmar fuga nativa.",
+        "Ejecutar los casos sintéticos y controles negativos; conservar comandos, versión Python, fixtures, resultados por caso y limitaciones. Resultados del modelo no constituyen ejecución del producto. Si un oráculo no se sostiene, preservar RED y continuar los demás.",
+        "No autoaceptar; entregar awaiting_review o impedimento específico."
+      ],
+      "state_register_path": "doc/project-management/planning/backlog/execution-register.json",
+      "input_sha256": {
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/documentation-impact.json": "acb38c7f5cb9006136c3e6dad27962e2ed27b57817a996c22529d06e71c07d95",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/evidence.json": "86223d2f0587ab55ace086a0f88f35055f8e8390a05007b7c241963ed5f3624e",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/findings.json": "34d487b9bb6f13017c16c33a681d8ddfecb5a6a3735e39d1b9278529c775fba7",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/fixtures.json": "a5e27e6cb1a8eb1f7bb369eb7bc0ecc1cd8220b86729545107003927ad8ed73a",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/proposal.diff": "ea9f033293649099aaa523f4a663078abe1d79fd5a9405527da1b39aafd6e3d7",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/qualification.rst": "2cb0002541c805d0a42381e97443bbdf5b4088509333b0dde614cf22e3daeb5b",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test-results.json": "c2cd4531f43c5588cf7aaa6ace3060c6141852c53b511c338aed5190901f95d6",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test.log": "c2cd4531f43c5588cf7aaa6ace3060c6141852c53b511c338aed5190901f95d6",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test_oracles.py": "3ecaffa200dfeb827891e17c67518ffc743ba9cbcd81d9a46ec1a7ff68eff067",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/execution-state.json": "34bca883e6d18ae51edfc9d11c42425dad60fa5bfbbbb3f1c02fd4175f20fc8b"
+      },
+      "replay_output_sha256": "b402aa7d846981da5af03d7955f979ca6d7787bc8d4eabaed8e6982dd6cd5cd9",
+      "exact_results_match": true,
+      "counts": {
+        "PASS_MODEL": 5,
+        "NEGATIVE_REJECTED": 2
+      },
+      "cases": [
+        {
+          "id": "partial_send",
+          "hypothesis": "Consumo 564 y aceptación 188 no son entrega confirmada.",
+          "expected": {
+            "consumed": 564,
+            "accepted": 188,
+            "published": 0,
+            "delivered": 0,
+            "stop_requests": 0,
+            "order": [
+              "consume",
+              "accept"
+            ],
+            "closes": {
+              "listener-L": [
+                0,
+                0
+              ],
+              "client-A": [
+                0,
+                0
+              ],
+              "successor-B": [
+                0,
+                0
+              ],
+              "upstream-U": [
+                0,
+                0
+              ]
+            }
+          },
+          "observed": {
+            "consumed": 564,
+            "accepted": 188,
+            "published": 0,
+            "delivered": 0,
+            "stop_requests": 0,
+            "order": [
+              "consume",
+              "accept"
+            ],
+            "closes": {
+              "listener-L": [
+                0,
+                0
+              ],
+              "client-A": [
+                0,
+                0
+              ],
+              "successor-B": [
+                0,
+                0
+              ],
+              "upstream-U": [
+                0,
+                0
+              ]
+            }
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "retained_successor",
+          "hypothesis": "STOP al retornar sucesor: cierre de A y listener sin cierre de B.",
+          "expected": {
+            "consumed": 0,
+            "accepted": 0,
+            "published": 0,
+            "delivered": 0,
+            "stop_requests": 1,
+            "order": [
+              "stop",
+              "close",
+              "close",
+              "close"
+            ],
+            "closes": {
+              "listener-L": [
+                1,
+                1
+              ],
+              "client-A": [
+                1,
+                1
+              ],
+              "successor-B": [
+                0,
+                0
+              ],
+              "upstream-U": [
+                1,
+                1
+              ]
+            }
+          },
+          "observed": {
+            "consumed": 0,
+            "accepted": 0,
+            "published": 0,
+            "delivered": 0,
+            "stop_requests": 1,
+            "order": [
+              "stop",
+              "close",
+              "close",
+              "close"
+            ],
+            "closes": {
+              "listener-L": [
+                1,
+                1
+              ],
+              "client-A": [
+                1,
+                1
+              ],
+              "successor-B": [
+                0,
+                0
+              ],
+              "upstream-U": [
+                1,
+                1
+              ]
+            }
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "stop_without_confirmation",
+          "hypothesis": "Solicitud STOP no acredita finalización.",
+          "expected": {
+            "consumed": 0,
+            "accepted": 0,
+            "published": 0,
+            "delivered": 0,
+            "stop_requests": 1,
+            "order": [
+              "stop"
+            ],
+            "closes": {
+              "listener-L": [
+                0,
+                0
+              ],
+              "client-A": [
+                0,
+                0
+              ],
+              "successor-B": [
+                0,
+                0
+              ],
+              "upstream-U": [
+                0,
+                0
+              ]
+            }
+          },
+          "observed": {
+            "consumed": 0,
+            "accepted": 0,
+            "published": 0,
+            "delivered": 0,
+            "stop_requests": 1,
+            "order": [
+              "stop"
+            ],
+            "closes": {
+              "listener-L": [
+                0,
+                0
+              ],
+              "client-A": [
+                0,
+                0
+              ],
+              "successor-B": [
+                0,
+                0
+              ],
+              "upstream-U": [
+                0,
+                0
+              ]
+            }
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "pmt_before_reject",
+          "hypothesis": "Publicación PMT previa al rechazo no acredita aceptación.",
+          "expected": {
+            "consumed": 188,
+            "accepted": 0,
+            "published": 1,
+            "delivered": 0,
+            "stop_requests": 0,
+            "order": [
+              "consume",
+              "publish",
+              "accept"
+            ],
+            "closes": {
+              "listener-L": [
+                0,
+                0
+              ],
+              "client-A": [
+                0,
+                0
+              ],
+              "successor-B": [
+                0,
+                0
+              ],
+              "upstream-U": [
+                0,
+                0
+              ]
+            }
+          },
+          "observed": {
+            "consumed": 188,
+            "accepted": 0,
+            "published": 1,
+            "delivered": 0,
+            "stop_requests": 0,
+            "order": [
+              "consume",
+              "publish",
+              "accept"
+            ],
+            "closes": {
+              "listener-L": [
+                0,
+                0
+              ],
+              "client-A": [
+                0,
+                0
+              ],
+              "successor-B": [
+                0,
+                0
+              ],
+              "upstream-U": [
+                0,
+                0
+              ]
+            }
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "close_failure",
+          "hypothesis": "Cierre solicitado del origen no es cierre confirmado.",
+          "expected": {
+            "consumed": 0,
+            "accepted": 0,
+            "published": 0,
+            "delivered": 0,
+            "stop_requests": 0,
+            "order": [
+              "close"
+            ],
+            "closes": {
+              "listener-L": [
+                0,
+                0
+              ],
+              "client-A": [
+                0,
+                0
+              ],
+              "successor-B": [
+                0,
+                0
+              ],
+              "upstream-U": [
+                1,
+                0
+              ]
+            }
+          },
+          "observed": {
+            "consumed": 0,
+            "accepted": 0,
+            "published": 0,
+            "delivered": 0,
+            "stop_requests": 0,
+            "order": [
+              "close"
+            ],
+            "closes": {
+              "listener-L": [
+                0,
+                0
+              ],
+              "client-A": [
+                0,
+                0
+              ],
+              "successor-B": [
+                0,
+                0
+              ],
+              "upstream-U": [
+                1,
+                0
+              ]
+            }
+          },
+          "equal": true,
+          "verdict": "PASS_MODEL"
+        },
+        {
+          "id": "NEG_accept_delivery",
+          "hypothesis": "Aceptación no equivale a entrega.",
+          "expected": {
+            "delivered": 0
+          },
+          "observed": {
+            "delivered": 188
+          },
+          "equal": false,
+          "verdict": "NEGATIVE_REJECTED"
+        },
+        {
+          "id": "NEG_stop_close",
+          "hypothesis": "STOP no equivale a cierre confirmado.",
+          "expected": {
+            "confirmed": false
+          },
+          "observed": {
+            "confirmed": true
+          },
+          "equal": false,
+          "verdict": "NEGATIVE_REJECTED"
+        }
+      ]
+    }
+  ]
+}

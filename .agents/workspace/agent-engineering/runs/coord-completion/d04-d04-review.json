@@ -1,0 +1,117 @@
+{
+  "acceptance_granted": false,
+  "families": {
+    "authority": 5,
+    "cleanup": 2,
+    "configuration": 1,
+    "distribution": 1,
+    "evidence": 1,
+    "identity": 2,
+    "manual": 1,
+    "provisional": 5
+  },
+  "new_independent_contract_cases": {
+    "checks": 768,
+    "rows": 384,
+    "sha256": "5227c709c5582414b236e0d579602a8022a53944c752493d65a095808fdd5980"
+  },
+  "original_input_hashes": {
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/documentation-impact.json": "a354a85ca9083cb4d6df42da18841886cdd849e24d355f485e38268f64c5d688",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/evidence.json": "bd3d81808f2ff489ed7e481ae8ae0bf57ecfa0b924a1014803ef8ef5f72f89bb",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/execution-state.json": "d455998e5978fc4cac92879756f9d9ac5f2f7ba59ac9ea5c9758e2513c1ad7bf",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/findings.json": "3ece5371f425effe51ed0391a965d611a24dc54819f45ec52f65a54c5c655c60",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/package-effect-matrix.json": "10a9421bd3cb915cf86cf35ceb383635e844a656df21b245e76a6f4139eb0024",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/patches/doc__requirements__installer-contracts.rst.patch": "f9c123ed4952034195c88ae1714bb18c5f89598e290d8a2c44b5bf9b359f98b6",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/qualification.rst": "668fe3bf848b446e51798214ea8fd6e82cec131bd176fd0cb61d75171b19f930",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/verification.json": "c7a3c3706116d361c402e359ac07e9c66b606663709053329dd0b338d20802e7",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/documentation-impact.json": "ae7eaaa35dfd905d0d8143ae09707a3398c38289bf60dc42da058c11ac32b7e5",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/evidence.json": "233ab35bbae850756bdb3fe3a7fadb62352d996751390f3ad3e75da38bcdd050",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/execution-state.json": "24edebb999bab183120e1c441b27579c8cd1cc38638b9fdb540daca2ac671de7",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/findings.json": "06aeee7bb532a6d0946c2fb79cb201390afa79fcc3c5424f5f457e605d1abf2d",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/fixtures.json": "70e9db0cc116e4c8105b6d8a81b3de99be9f09c3f775b8ae2a8720cc43ffc453",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/proposal.diff": "c33c97f12c640982097f0c6516a61356673d5623b8ea0cb21847bd6f53b0c8c4",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/qualification.rst": "130cdf014d3185c67e9f124e73cf8b20f102a04756e71435e8ea0e0192a4df71",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/synthetic-cases.json": "cf64206cd930a2ef87129bfd0e7b8fe4b3e96f10efeca0b1cfcd2ca70d48c062",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/green.json": "a2ea5e84173155ce5fc222ef2ebaa3961f4b289263660477c39b5b49c9ec7207",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/iteration1-fixtures.json": "56019586c4f480d4960d31f23fa8a19c1fbe640148039c4613fb8e841c3b9078",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/iteration1-green.json": "5a2a503ac787277ac80eb2e746cb557cd55d5a5ab5fd1cdb995c9acdd592dd0f",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/iteration1-models.py": "7c024bd4274507e52dcdd6913887570a8c246198805716a0e8655db0d3fae845",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/iteration1-red.json": "92aa24bf3be1cf7ce556ecfb0484b3acd1b09f4c2e00cd651b06d3f7afc423c6",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/models.py": "7105ec83b08bb2a399997ef6f659374eb12c3acfa92d52c8ae629a13d629c3e9",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/red.json": "3f958e07ae1abfa909e0246716f5def615675bbf97bbcf0eb8f094f385664fd5",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/run_cases.py": "ac947b2b2453f3ff554ff686528e4cc608662b70501cb6c084e7105a941fbb8a",
+    ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/verification.json": "80d5f99c2e4c2624e628e975b415413fe8473b95492f8bc9eb86c56479ae8c2f"
+  },
+  "prior_matrix": {
+    "authority_obligations": 7,
+    "boundaries": 8,
+    "findings": 6,
+    "sem05": {
+      "additional_candidate_relation": "NET-RQ-05/06; cooperative provider, finalization still open",
+      "concept": "Resource responsibility and finalization",
+      "evidence": [
+        "F09",
+        "F10",
+        "F13",
+        "F17",
+        "F19",
+        "AUT-01\u2013AUT-07",
+        "E14\u2013E31",
+        "M10\u2013M16"
+      ],
+      "id": "SEM-05",
+      "obligation": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization.",
+      "open": "SceneGraph and native sockets; STOP completion not demonstrated.",
+      "portal_evolution": "Renovaci\u00f3n, guarda, persistencia, publicaci\u00f3n l\u00f3gica y finalizaci\u00f3n; proveedor real pendiente.",
+      "state": "open"
+    }
+  },
+  "python": "3.12.16",
+  "recommendation": "completable_as_synthetic_model_scope_only",
+  "replay": {
+    "green": {
+      "command": [
+        "-E",
+        "-s",
+        "-B",
+        "tests/run_cases.py",
+        "green"
+      ],
+      "exit": 0,
+      "faults": [],
+      "passed": 18,
+      "sha256": "a20e7edf7f175f22bdca05b61b3a64777747f5663de4d11d9d46acfde920c93c",
+      "total": 18
+    },
+    "red": {
+      "command": [
+        "-E",
+        "-s",
+        "-B",
+        "tests/run_cases.py",
+        "red"
+      ],
+      "exit": 1,
+      "faults": [
+        2,
+        3,
+        4,
+        15,
+        16,
+        17,
+        18
+      ],
+      "passed": 11,
+      "sha256": "53db651b5409e4313208e23bc40e97b347e24714efc8658f186febe7de20a212",
+      "total": 18
+    }
+  },
+  "residual_outside_scope": [
+    "productive atomicity",
+    "real update authority",
+    "native Windows and OTA not run",
+    "unrecovered 350-campaign preimages remain historical"
+  ],
+  "review_revision": "ffe20d5aecb298f1431833b6449f534980549509",
+  "task": "XPR-TSK-ASIS-D04-04"
+}

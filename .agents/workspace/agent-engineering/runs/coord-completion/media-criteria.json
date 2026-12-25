@@ -1,0 +1,25 @@
+{
+  "product_revision": "b010ee7ab999ccb9a661de00bf87150fc0b9e497",
+  "checks": [
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "pbi": "XPR-PBI-ASIS-R04",
+      "requirement": "REC-04",
+      "authority": "doc/architecture/duration.rst",
+      "criterion": "Rechazar dos totales Content-Range visibles contradictorios antes de entregar datos.",
+      "evidence": "roku-range-green.json",
+      "evidence_sha256": "fd0b8da6a6b4f485b4c77c0add9b58bf38ce78a9604f2267c7d0f2525c48808d",
+      "boundary": "20 controles locales; no se acredita continuidad PTS ni red real."
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-01",
+      "pbi": "XPR-PBI-ASIS-D03",
+      "requirement": null,
+      "authority": "doc/requirements/audio-selection.rst",
+      "criterion": "Identificar mapeo de audio y conservar el orden original si el diagnóstico contiene índices repetidos.",
+      "evidence": "desktop-audio-evidence.json",
+      "evidence_sha256": "1034e06bbd027d3ed3da82391e66b0eb24397d3b6da9606807c0f76feb286884",
+      "boundary": "Nueve mapas y producto transcodificado de tonos; no acredita STA, hardware ni equivalencia histórica."
+    }
+  ]
+}

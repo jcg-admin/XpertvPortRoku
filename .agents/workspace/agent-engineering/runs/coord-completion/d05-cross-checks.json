@@ -1,0 +1,490 @@
+[
+  {
+    "control": {
+      "closed": false,
+      "effects": [
+        "first",
+        "second"
+      ],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": "A",
+      "queued": 0,
+      "retired": []
+    },
+    "events": [
+      {
+        "callback": "first",
+        "op": "queue",
+        "owner": "A"
+      },
+      {
+        "callback": "second",
+        "op": "queue",
+        "owner": "A"
+      },
+      {
+        "op": "retire"
+      },
+      {
+        "op": "drain"
+      },
+      {
+        "op": "drain"
+      }
+    ],
+    "green": {
+      "closed": false,
+      "effects": [],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "A"
+      ]
+    },
+    "negative": {
+      "closed": false,
+      "effects": [
+        "first",
+        "second"
+      ],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "A"
+      ]
+    },
+    "terminal": "retire"
+  },
+  {
+    "control": {
+      "closed": false,
+      "effects": [
+        "first",
+        "second"
+      ],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": "A",
+      "queued": 0,
+      "retired": []
+    },
+    "events": [
+      {
+        "callback": "first",
+        "op": "queue",
+        "owner": "A"
+      },
+      {
+        "callback": "second",
+        "op": "queue",
+        "owner": "A"
+      },
+      {
+        "op": "close"
+      },
+      {
+        "op": "drain"
+      },
+      {
+        "op": "drain"
+      }
+    ],
+    "green": {
+      "closed": true,
+      "effects": [],
+      "handles_modelled": 0,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "A"
+      ]
+    },
+    "negative": {
+      "closed": true,
+      "effects": [
+        "first",
+        "second"
+      ],
+      "handles_modelled": 2,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "A"
+      ]
+    },
+    "terminal": "close"
+  },
+  {
+    "control": {
+      "closed": false,
+      "effects": [
+        "second",
+        "first"
+      ],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": "A",
+      "queued": 0,
+      "retired": []
+    },
+    "events": [
+      {
+        "callback": "second",
+        "op": "queue",
+        "owner": "A"
+      },
+      {
+        "callback": "first",
+        "op": "queue",
+        "owner": "A"
+      },
+      {
+        "op": "retire"
+      },
+      {
+        "op": "drain"
+      },
+      {
+        "op": "drain"
+      }
+    ],
+    "green": {
+      "closed": false,
+      "effects": [],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "A"
+      ]
+    },
+    "negative": {
+      "closed": false,
+      "effects": [
+        "second",
+        "first"
+      ],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "A"
+      ]
+    },
+    "terminal": "retire"
+  },
+  {
+    "control": {
+      "closed": false,
+      "effects": [
+        "second",
+        "first"
+      ],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": "A",
+      "queued": 0,
+      "retired": []
+    },
+    "events": [
+      {
+        "callback": "second",
+        "op": "queue",
+        "owner": "A"
+      },
+      {
+        "callback": "first",
+        "op": "queue",
+        "owner": "A"
+      },
+      {
+        "op": "close"
+      },
+      {
+        "op": "drain"
+      },
+      {
+        "op": "drain"
+      }
+    ],
+    "green": {
+      "closed": true,
+      "effects": [],
+      "handles_modelled": 0,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "A"
+      ]
+    },
+    "negative": {
+      "closed": true,
+      "effects": [
+        "second",
+        "first"
+      ],
+      "handles_modelled": 2,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "A"
+      ]
+    },
+    "terminal": "close"
+  },
+  {
+    "control": {
+      "closed": false,
+      "effects": [
+        "first",
+        "second"
+      ],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": "B",
+      "queued": 0,
+      "retired": []
+    },
+    "events": [
+      {
+        "callback": "first",
+        "op": "queue",
+        "owner": "B"
+      },
+      {
+        "callback": "second",
+        "op": "queue",
+        "owner": "B"
+      },
+      {
+        "op": "retire"
+      },
+      {
+        "op": "drain"
+      },
+      {
+        "op": "drain"
+      }
+    ],
+    "green": {
+      "closed": false,
+      "effects": [],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "B"
+      ]
+    },
+    "negative": {
+      "closed": false,
+      "effects": [
+        "first",
+        "second"
+      ],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "B"
+      ]
+    },
+    "terminal": "retire"
+  },
+  {
+    "control": {
+      "closed": false,
+      "effects": [
+        "first",
+        "second"
+      ],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": "B",
+      "queued": 0,
+      "retired": []
+    },
+    "events": [
+      {
+        "callback": "first",
+        "op": "queue",
+        "owner": "B"
+      },
+      {
+        "callback": "second",
+        "op": "queue",
+        "owner": "B"
+      },
+      {
+        "op": "close"
+      },
+      {
+        "op": "drain"
+      },
+      {
+        "op": "drain"
+      }
+    ],
+    "green": {
+      "closed": true,
+      "effects": [],
+      "handles_modelled": 0,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "B"
+      ]
+    },
+    "negative": {
+      "closed": true,
+      "effects": [
+        "first",
+        "second"
+      ],
+      "handles_modelled": 2,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "B"
+      ]
+    },
+    "terminal": "close"
+  },
+  {
+    "control": {
+      "closed": false,
+      "effects": [
+        "second",
+        "first"
+      ],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": "B",
+      "queued": 0,
+      "retired": []
+    },
+    "events": [
+      {
+        "callback": "second",
+        "op": "queue",
+        "owner": "B"
+      },
+      {
+        "callback": "first",
+        "op": "queue",
+        "owner": "B"
+      },
+      {
+        "op": "retire"
+      },
+      {
+        "op": "drain"
+      },
+      {
+        "op": "drain"
+      }
+    ],
+    "green": {
+      "closed": false,
+      "effects": [],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "B"
+      ]
+    },
+    "negative": {
+      "closed": false,
+      "effects": [
+        "second",
+        "first"
+      ],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "B"
+      ]
+    },
+    "terminal": "retire"
+  },
+  {
+    "control": {
+      "closed": false,
+      "effects": [
+        "second",
+        "first"
+      ],
+      "handles_modelled": 1,
+      "native_closed": false,
+      "owner": "B",
+      "queued": 0,
+      "retired": []
+    },
+    "events": [
+      {
+        "callback": "second",
+        "op": "queue",
+        "owner": "B"
+      },
+      {
+        "callback": "first",
+        "op": "queue",
+        "owner": "B"
+      },
+      {
+        "op": "close"
+      },
+      {
+        "op": "drain"
+      },
+      {
+        "op": "drain"
+      }
+    ],
+    "green": {
+      "closed": true,
+      "effects": [],
+      "handles_modelled": 0,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "B"
+      ]
+    },
+    "negative": {
+      "closed": true,
+      "effects": [
+        "second",
+        "first"
+      ],
+      "handles_modelled": 2,
+      "native_closed": false,
+      "owner": null,
+      "queued": 0,
+      "retired": [
+        "B"
+      ]
+    },
+    "terminal": "close"
+  }
+]

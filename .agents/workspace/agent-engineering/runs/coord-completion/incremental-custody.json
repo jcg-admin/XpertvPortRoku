@@ -1,0 +1,71 @@
+{
+  "authority": "doc/project-management/planning/backlog/coordination-backlog.json",
+  "backlog_state_changed": false,
+  "bld07_changed": false,
+  "criterion": "Recuperar el último bundle desde Library sobre el padre y cotejar HEAD, árbol y fsck.",
+  "criterion_result": "completed_verified_for_this_increment",
+  "fsck_strict_exit": 0,
+  "git_gate_exit": 0,
+  "git_gate_output": [
+    "d658895d925e865d95decea79d8c7e10b52b6b00 Identidades y sintaxis correctas",
+    "b010ee7ab999ccb9a661de00bf87150fc0b9e497 Identidades y sintaxis correctas",
+    "56cac7409a4838da197ebaa5a6c7639be307c7f3 Identidades y sintaxis correctas",
+    "cc11036e473b1638629c7176a1c2439ae22bfafd Identidades y sintaxis correctas",
+    "ffe20d5aecb298f1431833b6449f534980549509 Identidades y sintaxis correctas",
+    "Revisión humana pendiente del inglés, imperativo, propósito y cambios."
+  ],
+  "new_product_authorization": false,
+  "pbi": "XPR-PLN-PBI-0008",
+  "remote_push_performed": false,
+  "restoration": {
+    "base": "172e43896b889b5833700216458be55353272f9f",
+    "base_library_id": "libfile_7375a8cca58c81918ae149d816bd31bf",
+    "external_object_store": false,
+    "head": "ffe20d5aecb298f1431833b6449f534980549509",
+    "out_of_order_rejected": true,
+    "snapshot_sha256": "e4976c618f0e9e586f2736a703c110db294803b18046ab7e0512262e09bf5f22",
+    "steps": [
+      {
+        "file": "xpr-post-0005-review-evidence.bundle",
+        "head": "d658895d925e865d95decea79d8c7e10b52b6b00",
+        "library_file_id": "libfile_b477428d27e08191875e0937bd21dbe9",
+        "parent": "172e43896b889b5833700216458be55353272f9f",
+        "sha256": "64f193a25a5c17f5fb714d80b7b7e64142b47ed48b1eabde8b34de5e26a620d2",
+        "tree": "671a84e9090130422720296f98c892faaf94cad0"
+      },
+      {
+        "file": "xpr-post-0005-media-corrections.bundle",
+        "head": "b010ee7ab999ccb9a661de00bf87150fc0b9e497",
+        "library_file_id": "libfile_29da687bc3408191abb5ae6f43f941b4",
+        "parent": "d658895d925e865d95decea79d8c7e10b52b6b00",
+        "sha256": "7eaa2420d2bd288a1372014f1f3140309559b106e06e728df1679cd9279fef49",
+        "tree": "7341136b4e5cccd7bdb48d5eb036da88bca463a8"
+      },
+      {
+        "file": "xpr-post-0005-audio-harness.bundle",
+        "head": "56cac7409a4838da197ebaa5a6c7639be307c7f3",
+        "library_file_id": "libfile_5c2191f1327c819185a6c1afe7b32c67",
+        "parent": "b010ee7ab999ccb9a661de00bf87150fc0b9e497",
+        "sha256": "ddd0117373f9132953c8a17c3a8ca7589f9e4178f23fe420efb09196f3af9567",
+        "tree": "64031e84de999c39a5f0a3ec1b6d5047f5a515c9"
+      },
+      {
+        "file": "xpr-post-0005-operating-adjudication.bundle",
+        "head": "cc11036e473b1638629c7176a1c2439ae22bfafd",
+        "library_file_id": "libfile_048f7295ff848191a36bbffc1eddb9d2",
+        "parent": "56cac7409a4838da197ebaa5a6c7639be307c7f3",
+        "sha256": "bd70cbbc58df705352a7712ba6f710e327babd30217696147a083f5912fb620a",
+        "tree": "99571e28acaf2289f40cbb04d9599e3b0f782bce"
+      },
+      {
+        "file": "xpr-post-0005-bridge-wire.bundle",
+        "head": "ffe20d5aecb298f1431833b6449f534980549509",
+        "library_file_id": "libfile_3cb43176cd288191befaaaf6df216867",
+        "parent": "cc11036e473b1638629c7176a1c2439ae22bfafd",
+        "sha256": "0767600339801025dea7021fe243c402505dd3447f2f84b2663191d62abf457c",
+        "tree": "66b34cc6ed6966d353c1a7f4bf38c9cc60070a34"
+      }
+    ],
+    "tree": "66b34cc6ed6966d353c1a7f4bf38c9cc60070a34"
+  }
+}

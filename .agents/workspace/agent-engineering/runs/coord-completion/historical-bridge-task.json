@@ -1,0 +1,327 @@
+{
+  "review_base": "ffe20d5aecb298f1431833b6449f534980549509",
+  "results_source": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json",
+  "results_sha256": "527f139ed88cb228d5ec0abe900d9896de3e7b9daaf55ebddc8f72a6f8cabaa5",
+  "test_source": "tests/roku/bridge_transport.brs",
+  "test_sha256": "72e1d14ccad68193397b3bf2d9941c4d492b25d08d4c437a9f9fa282bf610f2d",
+  "method": "Cotejo de responsabilidad técnica histórica, no conformidad ni ejecución vigente; no acredita HTTP real.",
+  "authority": "doc/project-management/planning/product-characterization.rst:75",
+  "state": "isolated_verified_pending_integration",
+  "cases": [
+    {
+      "id": "ROKU:bridge_transport:10",
+      "label": "No host before transport",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/0"
+    },
+    {
+      "id": "ROKU:bridge_transport:11",
+      "label": "Missing host generation",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/1"
+    },
+    {
+      "id": "ROKU:bridge_transport:12",
+      "label": "Transfer bound to port",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/2"
+    },
+    {
+      "id": "ROKU:bridge_transport:13",
+      "label": "Session endpoint",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/3"
+    },
+    {
+      "id": "ROKU:bridge_transport:14",
+      "label": "Seek in POST",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/4"
+    },
+    {
+      "id": "ROKU:bridge_transport:15",
+      "label": "Session deadline",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/5"
+    },
+    {
+      "id": "ROKU:bridge_transport:16",
+      "label": "Session success",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/6"
+    },
+    {
+      "id": "ROKU:bridge_transport:17",
+      "label": "Reply generation",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/7"
+    },
+    {
+      "id": "ROKU:bridge_transport:18",
+      "label": "Reply SID",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/8"
+    },
+    {
+      "id": "ROKU:bridge_transport:19",
+      "label": "Reply URL",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/9"
+    },
+    {
+      "id": "ROKU:bridge_transport:20",
+      "label": "Success never cancels",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/10"
+    },
+    {
+      "id": "ROKU:bridge_transport:21",
+      "label": "URL alone accepted",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/11"
+    },
+    {
+      "id": "ROKU:bridge_transport:22",
+      "label": "Missing SID becomes empty",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/12"
+    },
+    {
+      "id": "ROKU:bridge_transport:23",
+      "label": "URL required",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/13"
+    },
+    {
+      "id": "ROKU:bridge_transport:24",
+      "label": "Stop endpoint",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/14"
+    },
+    {
+      "id": "ROKU:bridge_transport:25",
+      "label": "Stop SID header",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/15"
+    },
+    {
+      "id": "ROKU:bridge_transport:26",
+      "label": "Stop POST body",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/16"
+    },
+    {
+      "id": "ROKU:bridge_transport:27",
+      "label": "Stop deadline",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/17"
+    },
+    {
+      "id": "ROKU:bridge_transport:28",
+      "label": "Stop confirms success",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/18"
+    },
+    {
+      "id": "ROKU:bridge_transport:29",
+      "label": "Empty SID omits header",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/19"
+    },
+    {
+      "id": "ROKU:bridge_transport:30",
+      "label": "Stop refusal",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/20"
+    },
+    {
+      "id": "ROKU:bridge_transport:31",
+      "label": "HTTP rejection",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/21"
+    },
+    {
+      "id": "ROKU:bridge_transport:32",
+      "label": "Unexpected event",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/22"
+    },
+    {
+      "id": "ROKU:bridge_transport:33",
+      "label": "Post refused",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/23"
+    },
+    {
+      "id": "ROKU:bridge_transport:34",
+      "label": "No wait after refusal",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/24"
+    },
+    {
+      "id": "ROKU:bridge_transport:35",
+      "label": "No cancel after refusal",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/25"
+    },
+    {
+      "id": "ROKU:bridge_transport:36",
+      "label": "session timeout",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/26"
+    },
+    {
+      "id": "ROKU:bridge_transport:37",
+      "label": "session timeout epoch",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/27"
+    },
+    {
+      "id": "ROKU:bridge_transport:38",
+      "label": "session cancel count",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/28"
+    },
+    {
+      "id": "ROKU:bridge_transport:39",
+      "label": "stop timeout",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/29"
+    },
+    {
+      "id": "ROKU:bridge_transport:40",
+      "label": "stop timeout epoch",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/30"
+    },
+    {
+      "id": "ROKU:bridge_transport:41",
+      "label": "stop cancel count",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/31"
+    },
+    {
+      "id": "ROKU:bridge_transport:42",
+      "label": "Rejected session error",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/32"
+    },
+    {
+      "id": "ROKU:bridge_transport:43",
+      "label": "Rejected session epoch",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/33"
+    },
+    {
+      "id": "ROKU:bridge_transport:44",
+      "label": "Rejected session status",
+      "original_result": "PASS",
+      "execution_revision": "13401af4dcfbc3466220d70611127476fc3837b3",
+      "subject": "XPR-TSK-ASIS-R02-08",
+      "pbi": "XPR-PBI-ASIS-R02",
+      "result_locator": ".agents/workspace/product-characterization/runs/roku-playback-ownership/case_results.json#/stages/green/suites/bridge_transport/cases/34"
+    }
+  ]
+}

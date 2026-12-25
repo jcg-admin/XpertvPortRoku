@@ -1,0 +1,138 @@
+{
+  "review_base": "ffe20d5aecb298f1431833b6449f534980549509",
+  "native_or_consumer_execution": false,
+  "tasks": {
+    "XPR-TSK-ASIS-Q01-01": {
+      "contract_sha256": "5d475dc88b18b0f816c5c0321e8c2fbcdc4518d6aee81607cb7e355aa881701a",
+      "authority": ".agents/workspace/agent-engineering/runs/coord-operational-review/dispatch_contracts/XPR-COORD-W03-ASIS-0001-task-contract.json",
+      "readiness": "historical_scope_verified_no_operational_dependencies",
+      "criteria": [
+        {
+          "criterion": "Trazar lock, inventario, identidad y consumo; no activar ni instalar por una comprobación.",
+          "status": "met_with_documentary_boundary"
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "status": "met_with_documentary_boundary"
+        }
+      ],
+      "historical_state": "awaiting_review",
+      "checksummed_evidence_files": 6,
+      "documentation_preimages": 6,
+      "patches_forward_and_reverse": [
+        "doc/engineering/toolchain.rst",
+        "doc/engineering/dependency-register.rst",
+        "doc/engineering/build-dependencies-detail.rst",
+        "doc/engineering/build-engineering.rst",
+        "doc/standards/configuration-management.rst",
+        "doc/quality/recovery-verification.rst"
+      ],
+      "evidence_locator": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-01/evidence.json",
+      "evidence_sha256": "b3a43e1d3f6e2874da22d786be91acfb5fe7b29cb6d265e68066fb879dfd3fee",
+      "disposition": "eligible_for_bounded_documentary_acceptance",
+      "finding": "287 identidades declaradas en ocho lotes, 35 ruedas del lock y 17 localizadores AST contrastados. CLI exige digest externo; API directa no acredita autoridad. 250/287 recepciones históricas, 37 y seis avisos pendientes.",
+      "boundary": "Trazabilidad documental únicamente. No se adquirió, instaló, activó o redistribuyó. Biblioteca X02 y autoridad de ejecución permanecen abiertas.",
+      "inventory_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+      "lock_sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+      "oracles_verified": [
+        287,
+        8,
+        35,
+        17
+      ],
+      "private_revision_boundary": "El lock y la disposición de recepción se probaron por igualdad SHA de bytes, no por resurrección de 3b138c2."
+    },
+    "XPR-TSK-ASIS-Q02-01": {
+      "contract_sha256": "5d475dc88b18b0f816c5c0321e8c2fbcdc4518d6aee81607cb7e355aa881701a",
+      "authority": ".agents/workspace/agent-engineering/runs/coord-operational-review/dispatch_contracts/XPR-COORD-W03-ASIS-0001-task-contract.json",
+      "readiness": "historical_scope_verified_no_operational_dependencies",
+      "criteria": [
+        {
+          "criterion": "Relacionar exacta 9b99313 y cinco artefactos por perfil con evidencia recuperable.",
+          "status": "met_with_documentary_boundary"
+        },
+        {
+          "criterion": "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda.",
+          "status": "met_with_documentary_boundary"
+        }
+      ],
+      "historical_state": "awaiting_review",
+      "checksummed_evidence_files": 5,
+      "documentation_preimages": 6,
+      "patches_forward_and_reverse": [
+        "doc/engineering/rebuild.rst",
+        "doc/engineering/build.rst",
+        "doc/engineering/operational-profiles.rst",
+        "doc/engineering/provenance.rst",
+        "doc/quality/qualification-register.rst"
+      ],
+      "evidence_locator": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-01/evidence.json",
+      "evidence_sha256": "378245445589e05243da9e2dff9964ad16aaf1717724692da4f0760c57f41016",
+      "disposition": "eligible_for_bounded_documentary_acceptance",
+      "historical_revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "historical_tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "historical_sources_per_profile": 79,
+      "supporting_documents": 8,
+      "artifact_records": 10,
+      "finding": "Dos perfiles ligados al árbol histórico exacto por fuente, manifiesto, sumas, SBOM y validación; los alias ZIP comparten identidad y los binarios de cada perfil mantienen sus diferencias.",
+      "boundary": "Aceptación de trazabilidad de los registros; cinco identidades registradas no equivalen a recuperación de binarios ni build actual."
+    },
+    "XPR-TSK-ASIS-Q02-03": {
+      "contract_sha256": "ae78b432db0d2d501de3ec065372c8cb8edc7221494fbbed2ed31cab8b2d388a",
+      "authority": ".agents/workspace/agent-engineering/runs/coord-as-is-continuation-0001/worker-03-residual-task-contract.json",
+      "readiness": "historical_scope_verified_no_operational_dependencies",
+      "criteria": [
+        {
+          "criterion": "Construir matriz de los cinco artefactos por perfil con hashes exactos, fuentes, registros y localizadores disponibles; búsqueda dirigida en objetos/archivos de custodia autorizados, no regenerar ni ejecutar EXE; distinguir ausencia local de inexistencia.",
+          "status": "met_with_documentary_boundary"
+        },
+        {
+          "criterion": "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada.",
+          "status": "met_with_documentary_boundary"
+        }
+      ],
+      "historical_state": "awaiting_review",
+      "checksummed_evidence_files": 6,
+      "documentation_preimages": 12,
+      "patches_forward_and_reverse": [
+        "doc/engineering/provenance.rst",
+        "doc/engineering/rebuild.rst",
+        "doc/quality/qualification-register.rst"
+      ],
+      "evidence_locator": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json",
+      "evidence_sha256": "9be5292352be2c5454d2f9e955e097dc216e31dcf3c8b4926aa3afa00076e425",
+      "disposition": "eligible_for_bounded_documentary_acceptance",
+      "five_identities": [
+        {
+          "bytes": 37376,
+          "sha256": "e8d35a41b408c2d6d20febb3ba7d74ce94596d3523ea6152f58eeea2bba75e0a"
+        },
+        {
+          "bytes": 39424,
+          "sha256": "78f8e1c95813692fb62759f55c5908be39160b96d0e4c307014f7417559ae39c"
+        },
+        {
+          "bytes": 1498878,
+          "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca"
+        },
+        {
+          "bytes": 1539584,
+          "sha256": "96e84a949df1d354b32dd2d708e6aa06375e055092f01b5c869c754400af6a8b"
+        },
+        {
+          "bytes": 1541120,
+          "sha256": "151eef6c47613b09d827c2852d39f147165147793510ef0a10adc2ca9b034bb7"
+        }
+      ],
+      "artifact_records": 10,
+      "negative_control_replayed": {
+        "locator": "repo:21c9c8415432e9fa060618cd4348eec351a61644:8ff78d9b412e67444394ac7e3023f897bae8c29a:XuperTV-Puente-PC.exe",
+        "size": 39424,
+        "sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "match": false
+      },
+      "finding": "Diez registros y cinco identidades reproducen las fuentes históricas. Un candidato del tamaño correcto se rechaza por SHA distinto.",
+      "boundary": "Se acepta la matriz y disposición de búsqueda histórica acotada, no la inexistencia de objetos, la recuperación de bytes, el build ni la ejecución. No se repitió la búsqueda amplia."
+    }
+  }
+}
