@@ -319,9 +319,13 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(readiness["permanent_pass"], 12)
         self.assertEqual({name: (kit["prepared"], kit["executed"])
                           for name, kit in readiness["kits"].items()},
-                         {"windows_d05": (2, 0), "roku_lan": (4, 0), "roku_component_lan": (2, 0),
+                         {"windows_d05": (2, 0), "roku_lan": (4, 4), "roku_component_lan": (2, 0),
+                          "roku_lan_followup": (4, 0),
                           "windows_d05_successor": (2, 2), "windows_d05_acl_flags": (1, 0)})
         self.assertEqual(readiness["kits_not_run"], 3)
+        self.assertEqual(readiness["kits"]["roku_lan"]["accepted"], 0)
+        self.assertEqual(self.model["summary"]["network_autonomy"]["criteria_native_pending"], 5)
+        self.assertEqual(self.model["summary"]["roku_physical_diagnostic"]["cases_open"], 4)
         self.assertEqual(readiness["kits"]["windows_d05"]["reported_review"], 2)
         self.assertEqual(readiness["kits"]["windows_d05"]["adjudicated"], 2)
         self.assertEqual(readiness["kits"]["windows_d05"]["case_disposition"],
@@ -421,6 +425,9 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual([metrics[key] for key in ("Tareas en revisión vigente",
             "Transiciones vigentes", "Pruebas sin disposición de trazabilidad", "Casos vigentes sin disposición")],
             [44, 116, 618, 0])
+        self.assertEqual([metrics[key] for key in (
+            "Roku físico: casos con reproducción visible",
+            "Roku físico: casos con criterio pendiente")], [4, 4])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()
