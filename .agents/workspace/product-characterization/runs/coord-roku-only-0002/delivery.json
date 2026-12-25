@@ -1,0 +1,35 @@
+{
+  "name": "XuperTV-Roku-only-candidate-0002.zip",
+  "source_revision": "23b44ab3bdda1ef16a176344748188010040b57f",
+  "sha256": "14f568c9d29763a9671a973aa23c12786750e82bd84a39840191c0ff7d257db3",
+  "bytes": 1369574,
+  "source_library_id": "libfile_e0ee8d6ec0f88191ab38afb2aa2cb31f",
+  "matrix_library_id": "libfile_08d84317d7bc8191b9347ed080d94097",
+  "matrix_sha256": "512416137868523f8e39ae2769777963b4bb913c6f2de391f7523b5aaa1f0f1c",
+  "evidence_sha256": {
+    "transition-red.log": "f3954bd34587cd36cc533d2301aca00e6ecfc158adfc5ce6b1a01b5b775b923a",
+    "transition-green.log": "16bc381de44283b1802f39bce5fd367d81b3e1eba25096372e03829106662838",
+    "previous-probes.log": "944d557285f39cd4aea5ce15397795886296f82fb0a56f25f6c320a13040f5a8",
+    "build-proof.json": "e2bcb53202bc0e4b3ca645520bc99863758583d2aefe7da804ed939eced48143"
+  },
+  "profile_version": "2.0.51",
+  "reproducible_builds": 2,
+  "roundtrip_verified": true,
+  "physical_cases": {
+    "RO-01": "NOT_RUN",
+    "RO-02": "NOT_RUN",
+    "RO-03": "NOT_RUN",
+    "RO-04": "NOT_RUN",
+    "RO-05": "NOT_RUN",
+    "RO-06": "NOT_RUN",
+    "RO-07": "NOT_RUN",
+    "RO-08": "NOT_RUN",
+    "RO-09": "NOT_RUN",
+    "RO-10": "NOT_RUN",
+    "RO-11": "NOT_RUN",
+    "RO-12": "NOT_RUN",
+    "RO-13": "NOT_RUN",
+    "RO-14": "NOT_RUN"
+  },
+  "acceptance": "not_granted"
+}

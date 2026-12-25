@@ -1,0 +1,24 @@
+{
+  "authority": "Dirección",
+  "message": "Sentinel_60eece19a0a4819192e325a1339518f2",
+  "deployment_revision": "1f813b6ecf6e06b3a727c749b42cf921138c6a34",
+  "package": "XuperTV-Roku-only-candidate-0001.zip",
+  "sha256": "6bd83430d1fb950a986580cbd81cd57e2ea5e2f22c41afad185a623008abfff8",
+  "profile_version": "2.0.50",
+  "platform": {"model": "Roku Express 3930RW", "os": "16.0.4", "build": 853},
+  "evidence_type": "direction_attestation",
+  "diagnostic_server": "stopped",
+  "installation": "observed",
+  "complete_functional_acceptance": false,
+  "criteria_autonomy_accepted": 0,
+  "partial_matrix": {
+    "RO-01": "Arranque y navegación observados; no se documentó el ciclo completo de reapertura.",
+    "RO-03": "Consulta de catálogo y búsqueda observadas; no se acreditaron paginación ni descarte de respuestas tardías.",
+    "RO-04": "Reproducción visual de TV en vivo; quedan audibilidad, continuidad y cambio entre canales.",
+    "RO-05": "Consulta de temporadas y episodios; quedan reproducción VOD compatible, pausa, seek y reanudación.",
+    "RO-12": "HEVC incompatible detectado, aviso de alternativa y rechazo posterior; no se acreditó una variante AVC compatible.",
+    "RO-13": "Acceso a Ajustes; quedan favoritos, historial y PIN."
+  },
+  "other_cases": "No acreditados con este expediente.",
+  "privacy": "Sin fotografías, videos, datos personales ni identificadores privados."
+}
