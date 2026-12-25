@@ -232,13 +232,14 @@ def hybrid_readiness(root, sheets, summary, receipt, directed):
                 or not kit["custody_verified"] or not kit["library_file_id"].startswith("libfile_")
                 or not (len(kit["sha256"]) == 64 and kit["bytes"] > 0)):
             raise ValueError(f"Preparation is not a native result: {name}")
+        archive = f"Library:{kit['library_file_id']}"
         sheets["Evidence Register"]["rows"].append([
-            kit["owner"], kit["archive"], f"Library:{kit['library_file_id']}", kit["sha256"], kit["bytes"],
+            kit["owner"], kit["archive"], archive, kit["sha256"], kit["bytes"],
             "XPR-COORD-01", native["source_revision"], "available", "custody_verified",
             "prepared_native_not_run", CONTROL,
         ])
         sheets["Traceability Matrix"]["rows"].append([
-            proof["path"], "EVIDENCES", kit["owner"], "prepared_native_not_run", CONTROL,
+            archive, "EVIDENCES", kit["owner"], "prepared_native_not_run", CONTROL,
         ])
         readiness[name] = {"prepared": len(expected_cases), "executed": 0, "archive": kit["archive"]}
     summary["hybrid_readiness"] = {"local_http_integrations": 2, "kits": readiness, "permanent_pass": 12}
