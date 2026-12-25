@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CHANNEL = "XuperTV Roku vmanguangua fixed"
 REFERENCE = "XuperTV-vManguangua-fixed.zip"
 PATCH = "build/roku-only/channel-profile.patch"
+SECOND_PROFILE = "build/roku-only/channel-profile-0002.patch"
 OMIT = {
     "components/03fa1.brs", "components/DebugScreen.xml", "rsc/intro.mp3",
     "components/Tasks/BridgeTask.brs", "components/Tasks/BridgeTask.xml",
@@ -80,7 +81,15 @@ def validate(stage, inventory):
             if ref.decode() not in inventory:
                 raise ValueError(f"Missing packaged resource in {path}: {ref!r}")
     manifest = (stage / "manifest").read_text(encoding="utf-8")
-    for line in ("build_version=50", "bs_const=CONST_DEBUG=false"):
+    version_lines = {line for line in manifest.splitlines() if line.startswith("build_version=")}
+    if version_lines not in ({"build_version=50"}, {"build_version=51"}):
+        raise ValueError("Unknown candidate profile version")
+    if version_lines == {"build_version=51"}:
+        for name in inventory:
+            if name.endswith((".brs", ".xml")) and re.search(
+                    r"puente[ -]pc|puente-pc\.exe", (stage / name).read_text(encoding="utf-8"), re.I):
+                raise ValueError(f"Desktop instruction left in {name}")
+    for line in (*version_lines, "bs_const=CONST_DEBUG=false"):
         if manifest.splitlines().count(line) != 1:
             raise ValueError(f"Invalid candidate manifest: {line}")
     if not (stage / "components/Tasks/XuperTask.xml").is_file():
@@ -89,7 +98,7 @@ def validate(stage, inventory):
         raise ValueError("Missing sideload entrypoint")
 
 
-def build(revision, output, bsc):
+def build(revision, output, bsc, profile="0001"):
     """Compara membresía, compila la entrega y construye con metadatos fijos."""
     reference = blob(revision, REFERENCE)
     with ZipFile(io.BytesIO(reference)) as book:
@@ -101,7 +110,7 @@ def build(revision, output, bsc):
                   exported.decode().split("\0") if path and admitted(path.removeprefix(CHANNEL + "/"))}
     if candidates != expected or OMIT - expected:
         raise ValueError(f"Unexpected runtime inventory: {sorted(candidates ^ expected)}")
-    patch = blob(revision, PATCH)
+    patch = blob(revision, PATCH if profile == "0001" else SECOND_PROFILE)
     with tempfile.TemporaryDirectory(prefix="xpr-roku-only-") as tmp:
         stage = Path(tmp)
         for name in sorted(inventory):
@@ -116,6 +125,9 @@ def build(revision, output, bsc):
                 raise ValueError(f"Candidate preimage changed: {changed.decode()}")
         subprocess.run(["git", "apply", "--unidiff-zero", "--whitespace=error", "-"], cwd=stage, input=patch, check=True)
         validate(stage, inventory)
+        wanted_build = "50" if profile == "0001" else "51"
+        if f"build_version={wanted_build}" not in (stage / "manifest").read_text().splitlines():
+            raise ValueError("Package version does not match the selected profile")
         version = subprocess.check_output([str(bsc), "--version"], text=True).strip()
         if version != "0.73.9":
             raise ValueError(f"Unexpected compiler: {version}")
@@ -148,13 +160,14 @@ def build(revision, output, bsc):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--profile", choices=("0001", "0002"), default="0001")
     parser.add_argument("--bsc", required=True, type=Path)
     parser.add_argument("--proof", required=True, type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     if not re.fullmatch("[a-f0-9]{40}", args.revision):
         parser.error("An exact Git commit is required")
-    proof = build(args.revision, args.output.resolve(), args.bsc.resolve(strict=True))
+    proof = build(args.revision, args.output.resolve(), args.bsc.resolve(strict=True), args.profile)
     args.proof.write_text(json.dumps(proof, indent=2) + "\n")
 
 
