@@ -32,3 +32,15 @@ class ScopedTerminationTest(unittest.TestCase):
         report["cases"][-1]["observed"] = report["cases"][-1]["expected"]
         with self.assertRaisesRegex(ValueError, "audio model"):
             termination.audio_model(report, report["cases"])
+
+
+    def test_bounded_search_does_not_close_missing_binaries(self):
+        directory = (ROOT / ".agents/workspace/agent-engineering/runs/coord-termination")
+        report = json.loads((directory / "q02-bounded-search-verification.json").read_bytes())
+        source = next((ROOT / ".agents/workspace/roku-build-reconstruction").rglob(
+            "artifact-search-new.json"))
+        original = json.loads(source.read_bytes())
+        termination.bounded_search(report, original)
+        report["exact_binary_obligation"] = "completed"
+        with self.assertRaisesRegex(ValueError, "bounded search"):
+            termination.bounded_search(report, original)

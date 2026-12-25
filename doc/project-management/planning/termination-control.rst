@@ -48,3 +48,30 @@ y el dictamen se incorporan aquí; no sus bytes, objetos o genealogía.
 
 No se restablecieron calendarios, no se alteró BLD07 ni el libro
 operativo, y no hubo push remoto, OTA real o promoción institucional.
+
+Adjudicación de referencia 6d0781c
+----------------------------------
+
+Se aceptaron siete entregables documentales (D04-01/02/03/08, D05-03,
+R04-03 y Q02-04) y el modelo aislado R05-04. La condición obligatoria D04-01
+se satisfizo antes de adjudicar D04-02. No se reescribieron los estados
+históricos ni se aceptó el producto. El Dashboard proyecta 22 aceptadas:
+16 documentales, seis de laboratorio y cero funcionales. El denominador
+sigue siendo 108 tareas; quedan 86 por aceptar, 63 en revisión.
+
+Se restauraron inc-0016 e inc-0017 en repositorio privado separado. Las
+identidades de dos informes inc-0018 se cotejaron desde su reubicación
+Git y el acta original de recepción. El intento de transferencia del
+bundle inc-0018 fue rechazado antes de descargar con 403 de alcance de
+adjuntos: no equivale a pérdida de custodia ni a recuperación local del
+bundle. No se exportaron objetos privados. Windows/net48, NTFS, STA,
+Roku físico, proveedor auténtico y promoción siguen fuera del cierre.
+
+La evidencia adicional de Build y Quality confirma la preparación sin
+activación de ambos perfiles y 27 controles de aprovisionamiento. No
+satisface por sí sola la admisión X02 ni los requisitos de consumidores
+históricos. Se preservaron las dependencias formales de la cartera.
+
+D04-08 termina la propuesta reversible, no la admisión ni el retiro.
+Q02-04 termina la búsqueda acotada, no la recuperación de los cinco
+artefactos exactos. Ambos residuales retienen su autoridad previa.
