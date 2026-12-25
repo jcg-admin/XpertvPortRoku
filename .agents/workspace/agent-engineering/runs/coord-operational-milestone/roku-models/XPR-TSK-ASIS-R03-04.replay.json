@@ -1,0 +1,353 @@
+{
+  "task": "XPR-TSK-ASIS-R03-04",
+  "classification": "MODEL_ORACLE_ONLY",
+  "python": "3.12.16",
+  "results": [
+    {
+      "id": "partial_send",
+      "hypothesis": "Consumo 564 y aceptación 188 no son entrega confirmada.",
+      "expected": {
+        "consumed": 564,
+        "accepted": 188,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 564,
+        "accepted": 188,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "retained_successor",
+      "hypothesis": "STOP al retornar sucesor: cierre de A y listener sin cierre de B.",
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop",
+          "close",
+          "close",
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            1,
+            1
+          ],
+          "client-A": [
+            1,
+            1
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            1
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop",
+          "close",
+          "close",
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            1,
+            1
+          ],
+          "client-A": [
+            1,
+            1
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            1
+          ]
+        }
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "stop_without_confirmation",
+      "hypothesis": "Solicitud STOP no acredita finalización.",
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "pmt_before_reject",
+      "hypothesis": "Publicación PMT previa al rechazo no acredita aceptación.",
+      "expected": {
+        "consumed": 188,
+        "accepted": 0,
+        "published": 1,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "publish",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 188,
+        "accepted": 0,
+        "published": 1,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "publish",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "close_failure",
+      "hypothesis": "Cierre solicitado del origen no es cierre confirmado.",
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            0
+          ]
+        }
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "NEG_accept_delivery",
+      "hypothesis": "Aceptación no equivale a entrega.",
+      "expected": {
+        "delivered": 0
+      },
+      "observed": {
+        "delivered": 188
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED"
+    },
+    {
+      "id": "NEG_stop_close",
+      "hypothesis": "STOP no equivale a cierre confirmado.",
+      "expected": {
+        "confirmed": false
+      },
+      "observed": {
+        "confirmed": true
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED"
+    }
+  ]
+}

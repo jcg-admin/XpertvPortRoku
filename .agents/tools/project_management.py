@@ -17,6 +17,7 @@ import project_management_reproduced
 import project_management_populations
 import project_management_audio
 import project_management_adjudication
+import project_management_scope
 import project_management_operational
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -146,6 +147,54 @@ def test_results(root):
                 evidence.append([path, row[0], owner, key, number + 1])
     return rows, evidence
 
+
+
+def historical_net48_compilation(report):
+    """Adjudica compilación por caso sin inferirla de NOT_RUN."""
+    cases = report["cases"]
+    counts = report["net48"]
+    executions = Counter(case["net48"] for case in cases)
+    if (counts["total"] != len(cases)
+            or executions != Counter(PASS=counts["passed"], FAIL=counts["failed"],
+                                     NOT_RUN=counts["not_run"])):
+        raise ValueError("Historical net48 execution population does not reconcile")
+    compiled = {
+        number for number, case in enumerate(cases)
+        if case.get("net48_reason", "").rsplit("; ", 1)[-1] == "compiled"
+    }
+    if len(compiled) != counts["compiled"]:
+        raise ValueError("Historical net48 compilation evidence does not reconcile")
+    return compiled
+
+
+def apply_historical_net48_compilation(root, sheets, summary):
+    """Anexa evidencia de compilación al final, sin cambiar las columnas existentes."""
+    report = load(root, DESKTOP)
+    compiled = historical_net48_compilation(report)
+    test_sheet = sheets["Test Cases"]
+    historical_cases = {
+        (f"net48:{number+1}", f"{DESKTOP}#/cases/{number}"): number
+        for number in range(len(report["cases"]))
+    }
+    observed = set()
+    test_sheet["headers"].append("Compilation evidence")
+    for row in test_sheet["rows"]:
+        key = row[0], row[6]
+        status = None
+        if row[1] == "Windows/net48" and row[13] == "historical":
+            if key not in historical_cases or key in observed:
+                raise ValueError("Unexpected historical net48 case identity")
+            observed.add(key)
+            if historical_cases[key] in compiled:
+                status = "compiled"
+        row.append(status)
+    if observed != historical_cases.keys():
+        raise ValueError("Historical net48 compilation cases missing from projection")
+    summary["historical_net48_compilation"] = {
+        "compiled": len(compiled),
+        "total": len(historical_cases),
+        "source": DESKTOP + "#/net48/compiled",
+    }
 
 def tracked_document_inventory(root):
     """Cuenta, clasifica y localiza cada archivo documental de la base."""
@@ -633,6 +682,8 @@ def build(root):
         sheets["Compliance Matrix"]["rows"].append([obligation, code, bound, authority])
     project_management_adjudication.apply(root, sheets, summary, registry)
     project_management_operational.apply(root, sheets, summary, registry)
+    apply_historical_net48_compilation(root, sheets, summary)
+    project_management_scope.apply(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
 
 

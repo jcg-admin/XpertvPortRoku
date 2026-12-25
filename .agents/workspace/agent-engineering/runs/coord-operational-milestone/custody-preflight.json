@@ -1,0 +1,171 @@
+{
+  "authority": "dea42692e2e05c8492ccd7365780d7a6afed00f7",
+  "bld07_changed": false,
+  "desktop": {
+    "consumers_executed": false,
+    "expected_package_not_regenerated": {
+      "bytes": 1498949,
+      "sha256": "42d0f79e4d4ad91bd4c6ed0b50539da3a4536f60b510e7d8c9760caad947649a"
+    },
+    "historical_inputs": {
+      "XuperTV-Instalador.exe": {
+        "git_blob": "fb738008500082a21d60ebce6a055b05233b0c5d",
+        "sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+        "size": 1519104
+      },
+      "XuperTV-Puente-PC.exe": {
+        "git_blob": "8ff78d9b412e67444394ac7e3023f897bae8c29a",
+        "sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "size": 39424
+      },
+      "XuperTV-v3-fixed.zip": {
+        "git_blob": "441cadfe34bf703926c8b4c86bb3d85e9463ed98",
+        "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+        "size": 1473212
+      },
+      "XuperTV-vManguangua-fixed.zip": {
+        "git_blob": "53873ff51e2208e7e31cdb3d153a3bb4b21a3382",
+        "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+        "size": 1480538
+      },
+      "research/runs/exec04/rebuild.json": {
+        "git_blob": "d577d638c414b2e53b8ba22dfaf44b18fed5b7d1",
+        "sha256": "f33f3d670c4457310f98b46206aaa2de304452fb7df1e48ee75c397dcae011e5",
+        "size": 132939
+      },
+      "research/runs/exec05/optimized.json": {
+        "git_blob": "301944f834a9fc9b3d10430be971d9c762020761",
+        "sha256": "e00f6a5539e71719ba28461d50dbfd04bca7856ff1f967635ba6de96fa87d3a9",
+        "size": 961
+      }
+    },
+    "inspect_pe": {
+      "destination_in_reference_or_authority": false,
+      "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+      "required_destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+      "sha256": "ca83eba29017b7b683ee2ee34137a5a52ed3b4410e9d4d4b9512e9cd8acc8ea9",
+      "size": 4413,
+      "source": "research/worker02/inspect_pe.py"
+    },
+    "package_report": {
+      "git_blob": "dc02f25c1206e99a118dda14a5ba3e1eb05ad5b3",
+      "sha256": "c4e74e8ee725c818861c33f87627f47f46645167c18166ee970903f840825a2d",
+      "size": 501180
+    },
+    "pinned_recipe_inputs": {
+      "build/candidates.py": {
+        "git_blob": "df90d9715b60b88e6d3609090a5cba857d6a3439",
+        "sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+        "size": 13694
+      },
+      "build/profile.json": {
+        "git_blob": "b4b7aa68be60079ad71df1534210437c353d252c",
+        "sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+        "size": 553
+      },
+      "research/packages.py": {
+        "git_blob": "890902e043d5fbbb9b969cd75dd5955d531e62ad",
+        "sha256": "fc578313633f0033fde853c4bd7338d28695759a0a3bb7e167e0b2a675e32399",
+        "size": 5442
+      }
+    },
+    "profiles": {
+      "diagnostic": "-optimize-",
+      "optimized": "-optimize+"
+    },
+    "runtime_closure_demonstrated": false,
+    "staged_source_path_count": 79
+  },
+  "operational_acceptance_claimed": false,
+  "quality": {
+    "XPR-TSK-ASIS-Q01-07": {
+      "consumers_executed": false,
+      "locators_verified": 115,
+      "reserved_operations_verified": [
+        {
+          "blob": "5a75dd39f67a5e991062d15b657912eb16ba7457",
+          "disposition": "reserved_pending_authorization",
+          "executed": false,
+          "mode": "100644",
+          "path": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+          "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+          "sha256": "166094ff310abd8f7852468d04152e073d62a26412e499d5c8d5d037711585e0"
+        },
+        {
+          "blob": "825319ed6e9ce92eb4640a8145135f85acf01954",
+          "disposition": "reserved_pending_authorization",
+          "executed": false,
+          "mode": "100644",
+          "path": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+          "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+          "sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf"
+        },
+        {
+          "blob": "0efb4a35f0fee99135f1963850852090056c0d39",
+          "disposition": "reserved_pending_authorization",
+          "executed": false,
+          "mode": "100644",
+          "path": "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py",
+          "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+          "sha256": "b4270d86b45ea1c7e658929a538bef1c1ebc36a29a370eb95e5a9652df0fc220"
+        },
+        {
+          "blob": "1d26b5f8ccbb021cf5953151657db6780c22a014",
+          "disposition": "reserved_pending_authorization",
+          "executed": false,
+          "mode": "100644",
+          "path": "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py",
+          "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+          "sha256": "cb2bfea43a56dd483ceeb1d025c01e27a18342c6ec853d0f42453852b18b3594"
+        },
+        {
+          "blob": "0a7f0df23d334fbd9de77601a6f0cf58f64fed46",
+          "disposition": "reserved_pending_authorization",
+          "executed": false,
+          "mode": "100644",
+          "path": "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt",
+          "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+          "sha256": "ea9944638a2005f3e0fa00f6e255598d9a6c3ae8377c5ba1922891bea675db7e"
+        },
+        {
+          "blob": "84ea8898ed8e21b2fa1ba7b1aae380b426f13313",
+          "disposition": "reserved_pending_authorization",
+          "executed": false,
+          "mode": "100644",
+          "path": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+          "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+          "sha256": "be1a089c4e83cb2dd73ee841907b1f2c6bff2396d8c841cba81642a68674d18d"
+        }
+      ]
+    },
+    "XPR-TSK-ASIS-Q02-07": {
+      "consumers_executed": false,
+      "locators_verified": 64,
+      "reserved_operations_verified": [
+        {
+          "blob": "cdc18a3e9e3754d77e3c8abf48504ee3505dd416",
+          "disposition": "reserved_pending_authorization",
+          "executed": false,
+          "mode": "100644",
+          "path": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+          "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+          "sha256": "9440ea4d8a8c3a0fea2842516762587f8a6ded3447c2aedc29e5195e5ebcbb0f"
+        },
+        {
+          "blob": "464b2027c5569468854f4d11beee80881c996080",
+          "disposition": "reserved_pending_authorization",
+          "executed": false,
+          "mode": "100644",
+          "path": "research/runs/worker-03/inc-0001/test_recover.py",
+          "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+          "sha256": "33b9d3e95f83d378ebffb357c2f58cb2960b88e998d5056d1f8c8a314ba4f301"
+        }
+      ]
+    }
+  },
+  "quality_parent": {
+    "bundle_sha256": "4afac4f6c46c054d1b529655baa2e69bfab106e4877018e42d8bc0ed4fb1b1ec",
+    "revision": "04f629059463b3e15582bb7e26e42b752c936b9b",
+    "tree": "718fa5b21b817d80b51a785323a9f623664bd78d"
+  }
+}

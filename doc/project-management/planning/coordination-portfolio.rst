@@ -60,21 +60,31 @@ Responsabilidades recurrentes propuestas
 
 * En cada incremento: validar poblaciones y Git Gate, publicar sólo
   bundles confirmados, comprobar huellas y poder recuperar el padre.
-* Semanal: revisar brechas nuevas de RTM, revisiones semánticas y vínculos
-  con evidencias vencidas o modificadas. Informar sólo desviaciones
-  accionables, no repetir el mismo estado.
-* Mensual: revisar anuncios oficiales de Roku, .NET, Node y dependencias
-  fijadas; informar compatibilidad y riesgos sin actualizar herramientas
-  automáticamente ni cambiar el perfil contractual.
+* Al cambiar requisitos, tareas, pruebas o evidencias: auditar el
+  diferencial de trazabilidad. Registrar denominador y alcance.
+* Al evaluar una dependencia, herramienta o perfil contractual, o recibir
+  un hallazgo de compatibilidad: contrastar fuentes oficiales con el
+  perfil fijado. No adoptar versiones automáticamente.
+* Al confirmar un cambio operativo, actualizar el Dashboard y conservar
+  la línea base. Al recibir un resultado auxiliar, cotejar evidencia y
+  límites antes de adjudicar. Al terminar una actividad o variar prioridad
+  o capacidad, volver a seleccionar trabajo ejecutable.
+* Un riesgo nuevo, un prerrequisito satisfecho o un impedimento activa la
+  revisión de los elementos enlazados. Conservar responsable, residual y
+  condición de cierre. No hay programaciones recurrentes de calendario.
 * Al conectar equipo o recibir evidencia nativa: verificar precondiciones
   y reconciliar el acta. Reservar confirmación para una ampliación de
   alcance, una excepción de autoridad o un bloqueo real.
 
-La ejecución actual se mantiene en el entorno propio, sin tareas
-separadas de ChatGPT/Codex ni Workers. Las capacidades preferidas son
-Git local, el generador y validadores, Activity para el estado y Library
-para la recuperación independiente. Usar un conector para consultar
-fuentes autorizadas y sólo en lectura si el repositorio no basta.
-Si más adelante hay un equipo conectado, evaluar el acceso concreto
-antes de operar. Una tarea Codex independiente consumiría límites
-compartidos y se informaría antes de iniciarla.
+Coordinación conserva las fuentes oficiales, la adjudicación y Git Gate.
+Se admiten auxiliares en laboratorios aislados sin restablecer los
+Assignments históricos. No se modifica BLD07 ni el libro operativo, no
+se realiza push remoto u OTA real y no se infiere cualificación nativa.
+Un corte confirmado conserva el comprobante y la próxima actividad
+ejecutable, y no equivale a detener el trabajo.
+
+Referencias metodológicas aplicadas: PMBOK octava edición, 4.5.3–4.5.6
+y 2.1.6.4/6/7; BABOK v3, 5.1–5.5 y 10.1/2/26/27. Se adapta el
+control por evento, el seguimiento individual hasta cierre y la
+selección de trabajo al liberar capacidad. El material de referencia
+no cambia la autoridad contractual de XPR.

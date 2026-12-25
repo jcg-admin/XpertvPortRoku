@@ -138,6 +138,29 @@
             },
             "minItems": 0,
             "uniqueItems": true
+          },
+          "refinement": {
+            "type": "object",
+            "required": [
+              "deliverables",
+              "trigger"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "deliverables": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 2,
+                "uniqueItems": true
+              },
+              "trigger": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
           }
         }
       },

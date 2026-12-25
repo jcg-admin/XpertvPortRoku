@@ -30,6 +30,19 @@ const has = (name, col, value) => `COUNTIF(${range(name, col)},"${value}")`;
 const profile = (name, status, population) => (
   `COUNTIFS(${range("Test Cases", "B")},"${name}",${range("Test Cases", "D")},"${status}",${range("Test Cases", "N")},"${population}")`
 );
+const columnFor = (name, heading) => {
+  let position = model.sheets[name].headers.indexOf(heading) + 1;
+  if (!position) throw new Error(`Missing workbook field: ${name} / ${heading}`);
+  let address = "";
+  while (position > 0) {
+    position -= 1;
+    address = String.fromCharCode(65 + position % 26) + address;
+    position = Math.floor(position / 26);
+  }
+  return address;
+};
+const compilationColumn = columnFor("Test Cases", "Compilation evidence");
+const taskStateColumn = columnFor("Task Board", "Current operational state");
 const metrics = [
   ["Tareas operativas", count("Task Board", "A"), "Una fila por ID único"],
   ["En revisión histórica", has("Task Board", "F", "review"), "No equivale a aceptación"],
@@ -59,7 +72,9 @@ const metrics = [
   ["Desktop vigente FAIL", profile("Desktop portable vigente", "FAIL", "current"), "Sólo la ejecución vigente"],
   ["Desktop histórico NOT_RUN", profile("Desktop portable", "NOT_RUN", "historical"), "No son fallas ni parte de la corrida vigente"],
   ["Windows/net48 histórico NOT_RUN", profile("Windows/net48", "NOT_RUN", "historical"), "Compilar no acredita ejecución"],
-  ["Windows/net48 históricos compilados", profile("Windows/net48", "NOT_RUN", "historical"), "Campaña histórica; no acredita ejecución"],
+  ["Windows/net48 históricos compilados",
+    `COUNTIFS(${range("Test Cases", "B")},"Windows/net48",${range("Test Cases", "N")},"historical",${range("Test Cases", compilationColumn)},"compiled")`,
+    `Compilación independiente de ejecución; denominador: ${model.summary.historical_net48_compilation.total} casos de la campaña histórica`],
   ["Pruebas sin disposición de trazabilidad", has("Test Cases", "L", "not_adjudicated"), "No equivale a faltar un requisito individual"],
   ["Candidatos únicos", count("Candidate Catalog", "A"), "Partición funcional/no funcional sin duplicados"],
   ["Atributos BABOK evaluados", count("NFR Attributes", "A"), "No equivale a requisitos aprobados"],
@@ -153,17 +168,31 @@ dashboard.getRangeByIndexes(first - 1, 1, metrics.length, 1).formulas =
   metrics.map(([, expression]) => [`=${expression}`]);
 dashboard.getRangeByIndexes(first - 1, 1, metrics.length, 1).setNumberFormat("0");
 dashboard.getRange("A5:C33").format.rowHeight = 22;
-dashboard.getRange("E5:F10").values = [
-  ["Flujo conciliado", "Tareas"], ["En revisión", null], ["En refinamiento", null],
-  ["En curso", null], ["Bloqueadas", null], ["Aceptadas", null],
+const chart_states = [
+  ["En revisión", "review"], ["En refinamiento", "refinement"],
+  ["En curso", "in_progress"], ["Bloqueadas", "blocked"], ["Aceptadas", "accepted"],
+  ["Bloqueadas por dependencia", "blocked_dependency"],
+  ["Revisión con residuales", "reviewed_residuals"],
+  ["Trabajo de laboratorio", "lab_work_verified"],
+  ["Cualificación documental", "documentary_qualification"],
+  ["Lista", "ready"],
+  ["En cualificación", "qualification"],
+  ["Integrada", "integrated"],
+  ["Liberada", "released"],
 ];
-dashboard.getRange("F6:F10").formulas = [[ "=B7" ], [ "=B8" ], [ "=B9" ], [ "=B10" ], [ "=B11" ]];
-dashboard.getRange("E5:F5").format.font.bold = true;
+const chart_last = 5 + chart_states.length;
+dashboard.getRange(`E5:G${chart_last}`).values = [
+  ["Flujo de tareas", "Histórico", "Vigente"], ...chart_states.map(([label]) => [label, null, null]),
+];
+dashboard.getRange(`F6:G${chart_last}`).formulas = chart_states.map(([, state]) => [
+  `=${has("Task Board", "F", state)}`, `=${has("Task Board", taskStateColumn, state)}`,
+]);
+dashboard.getRange("E5:G5").format.font.bold = true;
 dashboard.getRange("E:E").format.columnWidth = 21;
-const chart = dashboard.charts.add("bar", dashboard.getRange("E5:F10"));
-chart.title = "Línea base: tareas por flujo histórico";
-chart.setPosition("E12", "L26");
-// Resumen de gestión con cifras de la vista comparativa, no de la gráfica histórica.
+const chart = dashboard.charts.add("bar", dashboard.getRange(`E5:G${chart_last}`));
+chart.title = "Flujo de tareas: histórico y vigente";
+chart.setPosition(`E${chart_last + 2}`, "L27");
+// Resumen de gestión con cifras de la vista comparativa contra 0004.
 const comparison = model.sheets["Increment Comparison"].rows.map(
   ([label, denominator, baseline, current]) => [label, baseline, current, denominator]
 );
@@ -219,10 +248,20 @@ const expected_populations = {
   "Roku histórico PASS": historical["Roku local"].PASS,
   "Desktop histórico PASS": historical["Desktop portable"].PASS,
   "Desktop histórico FAIL": historical["Desktop portable"].FAIL,
+  "Windows/net48 histórico NOT_RUN": historical["Windows/net48"].NOT_RUN ?? 0,
+  "Windows/net48 históricos compilados": model.summary.historical_net48_compilation.compiled,
   "Replay cruzado no aditivo": Object.values(populations)
     .filter(entry => entry.selection === "overlap_not_additive")
     .reduce((total, entry) => total + entry.assertions, 0),
 };
+const chart_values = dashboard.getRange(`F6:G${chart_last}`).values;
+if (chart_values.some(([past, present], i) => {
+  const state = chart_states[i][1];
+  return past !== (op.historical[state] ?? 0) || present !== (op.states[state] ?? 0);
+}) || chart_values.reduce(([past, present], [left, right]) => [past + left, present + right], [0, 0])
+  .some(total => total !== model.summary.tasks)) {
+  throw new Error(`Dashboard chart populations do not reconcile: ${JSON.stringify(chart_values)}`);
+}
 if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
     Object.entries(expected_populations).some(([label, n]) => calculated[label] !== n)) {
   throw new Error(`Dashboard does not reconcile: ${JSON.stringify(computed)}`);

@@ -4,6 +4,8 @@ from collections import Counter
 import re
 
 import project_management_reconciliation as audit
+import project_management_lifecycle as lifecycle
+import project_management_documentary_gates as documentary
 
 CONTROL = "doc/project-management/planning/quality/coordination-adjudication.json"
 BOARD_SOURCE = "doc/project-management/planning/backlog/execution-register.json"
@@ -27,7 +29,9 @@ def apply(root, sheets, summary, original):
     """Exige autoridad, bytes de evidencia y criterio antes de cambiar una vista."""
     control = audit.read(root, CONTROL)
     tasks = audit.index_unique(original["tasks"])
-    reviews = audit.index_unique(control["reviews"], "task")
+    scoped = audit.read(root, lifecycle.CONTROL)
+    reviews = audit.index_unique([*control["reviews"], *scoped["reviews"]], "task")
+    reproduced = documentary.generate(root)
     board = {row[0]: row for row in sheets["Task Board"]["rows"]}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
     ledger = {row[0]: row for row in sheets["Operational RTM"]["rows"]}
@@ -63,6 +67,21 @@ def apply(root, sheets, summary, original):
             raise ValueError(f"Required task dependency cannot be assumed: {key}")
         r[14], r[19] = spec["disposition"], spec["next_action"]
         r[24] = "residuals_pending"
+        if spec["disposition"] in lifecycle.STAGES:
+            implemented = [entry["criterion"] for entry in spec.get("criteria", [])]
+            if implemented != task["acceptance"]:
+                raise ValueError(f"Incomplete task criteria: {key}")
+            if reproduced[key]["path"] != proof["path"]:
+                raise ValueError(f"Lifecycle adjudication does not reference replay: {key}")
+            for gate in spec["gates"].values():
+                path, _, reference = gate["locator"].partition("#")
+                if reference != key or audit.read(root, path)[key] != reproduced[key]:
+                    raise ValueError(f"Unreproduced lifecycle control: {key}")
+            r[23] = "entry_verified_for_documentary_review"
+            r[24] = "criterion_met_for_documentary_scope"
+            r[15] = " | ".join(
+                f"{entry['criterion']} → {entry['observation']}" for entry in spec["criteria"]
+            )
         execution[key][13] = spec["finding"]
         sheets["Audit Findings"]["rows"].append([
             key, "Independent historical review", spec["disposition"], spec["finding"],

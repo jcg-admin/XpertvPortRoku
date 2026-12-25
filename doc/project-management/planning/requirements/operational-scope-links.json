@@ -1,0 +1,68 @@
+{
+  "base": "dea42692e2e05c8492ccd7365780d7a6afed00f7",
+  "links": [
+    {
+      "requirement": "REC-03",
+      "task": "XPR-TSK-ASIS-R05-01",
+      "path": "doc/architecture/audio.rst",
+      "criterion": "GetAudioChoices distingue inventario TS desconocido",
+      "task_anchor": "XPR-TSK-ASIS-R05-01"
+    },
+    {
+      "requirement": "REC-03",
+      "task": "XPR-TSK-ASIS-R05-03",
+      "path": "doc/architecture/audio.rst",
+      "criterion": "Inventario desconocido/retendido/vacío",
+      "task_anchor": "Conciliación residual XPR-TSK-ASIS-R05-03"
+    },
+    {
+      "requirement": "REC-03",
+      "task": "XPR-TSK-ASIS-R05-04",
+      "path": "doc/architecture/audio.rst",
+      "criterion": "El doble diferencia inventario desconocido",
+      "task_anchor": "Cualificación sintética residual R05-04"
+    },
+    {
+      "requirement": "REC-03",
+      "task": "XPR-TSK-ASIS-R05-05",
+      "path": "doc/architecture/audio.rst",
+      "criterion": "Distingue desconocido de vacío",
+      "task_anchor": "XPR-TSK-ASIS-R05-05"
+    },
+    {
+      "requirement": "REC-04",
+      "task": "XPR-TSK-ASIS-R04-01",
+      "path": "doc/architecture/duration.rst",
+      "criterion": "ReadVodRange y VodRangeTotal comprueban 206",
+      "task_anchor": "XPR-TSK-ASIS-R04-01"
+    },
+    {
+      "requirement": "REC-04",
+      "task": "XPR-TSK-ASIS-R04-03",
+      "path": "doc/architecture/duration.rst",
+      "criterion": "H04/H12/H13 rechazan contradicción",
+      "task_anchor": "Conciliación residual XPR-TSK-ASIS-R04-03"
+    },
+    {
+      "requirement": "REC-05",
+      "task": "XPR-TSK-ASIS-D02-01",
+      "path": "doc/architecture/session-race.rst",
+      "criterion": "vigencia del dueño y admisión de efecto",
+      "task_anchor": "Observación documental XPR-TSK-ASIS-D02-01"
+    },
+    {
+      "requirement": "REC-06",
+      "task": "XPR-TSK-ASIS-D04-03",
+      "path": "doc/requirements/installer-contracts.rst",
+      "criterion": "Un ZIP válido no confiere autoridad.",
+      "task_anchor": "XPR-TSK-ASIS-D04-03"
+    },
+    {
+      "requirement": "REC-06",
+      "task": "XPR-TSK-ASIS-D04-04",
+      "path": "doc/requirements/installer-contracts.rst",
+      "criterion": "sintética vigente no admite el candidato OTA",
+      "task_anchor": "XPR-TSK-ASIS-D04-04"
+    }
+  ]
+}

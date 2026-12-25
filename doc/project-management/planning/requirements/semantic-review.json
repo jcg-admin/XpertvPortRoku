@@ -1311,6 +1311,90 @@
       "indexed_sha256": "dc9ac020f521ea9701b92b7eca1aaed0e061ecaa8971f98579361bf41b21f035",
       "disposition": "retained_historical",
       "basis": "El documento describía trece pruebas escritas y no ejecutadas. No debe invalidar la evidencia de campañas posteriores ni acreditarlas por inferencia."
+    },
+    {
+      "unit": "XPR-KU-00482",
+      "path": "doc/project-management/planning/product-characterization.rst",
+      "indexed_sha256": "18dc603c0a9dc2e431c6646ebe59a07b1b745718780ea5a4373f86c69396f3e3",
+      "disposition": "scope_boundary",
+      "basis": "Candidato sobre 744379d; no contiene decisión de aceptación funcional."
+    },
+    {
+      "unit": "XPR-KU-00483",
+      "path": "doc/project-management/planning/product-characterization.rst",
+      "indexed_sha256": "8e3944d9955544b0f01891c97053f00281b5486fd7ab789f45cc34d04e26865b",
+      "disposition": "scope_boundary",
+      "basis": "Roku-only por Developer Mode y Desktop como AS-IS; no reactiva Assignments históricos."
+    },
+    {
+      "unit": "XPR-KU-00484",
+      "path": "doc/project-management/planning/product-characterization.rst",
+      "indexed_sha256": "1aab13192c23f5bc5240d7e72c9677eb198005182ef117a3cc5e6faf95737d2e",
+      "disposition": "method_boundary",
+      "basis": "Los ejemplos aportan aislamiento y observación; no incorporan dependencias ni acreditan Rooibos."
+    },
+    {
+      "unit": "XPR-KU-00485",
+      "path": "doc/project-management/planning/product-characterization.rst",
+      "indexed_sha256": "22d5dc99a5fa1ec8c8d92b70b5fe3abb506b5b1fa64811600cb15296f9f4fd08",
+      "disposition": "known_test_boundary",
+      "basis": "Trece casos iniciales escritos, sin compilar ni ejecutar; no acreditan ejecutables distribuidos."
+    },
+    {
+      "unit": "XPR-KU-00486",
+      "path": "doc/project-management/planning/product-characterization.rst",
+      "indexed_sha256": "dce1b3a54333dfcea43734df12ff35d924c001ebcad01fab733e11bb43c38e95",
+      "disposition": "contract_boundary",
+      "basis": "Delimita fuentes y oráculos para ocho tareas dirigidas; Q03-07 es de revisión."
+    },
+    {
+      "unit": "XPR-KU-00487",
+      "path": "doc/project-management/planning/product-characterization.rst",
+      "indexed_sha256": "c8809d60f4475d20161f6bb6ef3268d2ed9d990edd059802975bdd68599e8bbb",
+      "disposition": "contract_boundary",
+      "basis": "La suficiencia de C04 condiciona C05 y C06; inventariar no autoriza promover TO-BE."
+    },
+    {
+      "unit": "XPR-KU-00488",
+      "path": "doc/project-management/planning/product-characterization.rst",
+      "indexed_sha256": "e9a1d68be3db5c487e228c3fc4032475e06847c4a6039f98d1cf533a5d27cbd1",
+      "disposition": "retained_historical",
+      "basis": "Treinta casos Desktop preparados y tres contraejemplos DEFLATE; SDK verificado no acredita Windows."
+    },
+    {
+      "unit": "XPR-KU-00489",
+      "path": "doc/project-management/planning/product-characterization.rst",
+      "indexed_sha256": "784c0ea767712e7ccec0e4aefa9463d32945b70a80bf6932d5f2b7c75adc841d",
+      "disposition": "retained_historical",
+      "basis": "Custodia condicionada W02-0002 de inc-0025/e22360e; no admite inc-0026."
+    },
+    {
+      "unit": "XPR-KU-00490",
+      "path": "doc/project-management/planning/product-characterization.rst",
+      "indexed_sha256": "bcf20927adabb16cd7433ffa156fd96f6dce05ec687fdb553f5e7102a37258ee",
+      "disposition": "contract_boundary",
+      "basis": "Ingeniería aislada no extiende permiso de publicación, OTA, trabajo G02 ni conexiones externas."
+    },
+    {
+      "unit": "XPR-KU-00491",
+      "path": "doc/project-management/planning/product-characterization.rst",
+      "indexed_sha256": "f00b53118ab3107e3fe491166d929e0dc99452b7ee1864b231767574cb0b8828",
+      "disposition": "retained_historical",
+      "basis": "Ejecución histórica: Desktop compilado 30 y NOT_RUN; Roku local 31 PASS, no físico."
+    },
+    {
+      "unit": "XPR-KU-00492",
+      "path": "doc/project-management/planning/product-characterization.rst",
+      "indexed_sha256": "1725a111ef2abf426a623e5f0c50551407316404bfdda10519d24816996be019",
+      "disposition": "retained_historical",
+      "basis": "Distingue NOT_RUN de FAIL por fixture; X02 287/287 históricos no acreditan aprovisionamiento."
+    },
+    {
+      "unit": "XPR-KU-00493",
+      "path": "doc/project-management/planning/product-characterization.rst",
+      "indexed_sha256": "1a16e9b675bd1b049a1a5b85d20a66a53afec59ae02c276bfc15d5d1b618537e",
+      "disposition": "retained_historical",
+      "basis": "57 net48 NOT_RUN y 9 Linux PASS; D02, D04, D05 no confieren ejecución del Spike D03."
     }
   ],
   "bounded_replay": {

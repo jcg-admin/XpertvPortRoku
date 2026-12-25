@@ -1,10 +1,13 @@
 """Comprueba la conciliación operacional y la proyección exportada."""
 
+import json
 import os
+import subprocess
 import sys
 import unittest
 from collections import Counter
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -44,7 +47,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(sum(row[14] == "dependency_pending" for row in tasks), 1)
         self.assertNotIn("accepted", {row[14] for row in tasks})
         self.assertTrue(all(row[24] == "residuals_pending" for row in tasks
-                            if row[14] != "pending_review"))
+                            if row[14] not in {"pending_review", "qualification_verified"}))
         self.assertEqual({row[12] for row in self.rows("Execution Register")}, {False})
 
     def test_result_profiles_do_not_sum_overlapping_runs(self):
@@ -57,6 +60,26 @@ class ProjectManagementTest(unittest.TestCase):
             "externally replaced path" in row[2] and row[3] == "FAIL"
             for row in self.rows("Test Cases")
         ))
+
+    def test_net48_build_and_execution_are_independent(self):
+        report = {
+            "net48": {"total": 2, "compiled": 1, "passed": 0, "failed": 0, "not_run": 2},
+            "cases": [
+                {"net48": "NOT_RUN", "net48_reason": "Unavailable; compiled"},
+                {"net48": "NOT_RUN", "net48_reason": "Unavailable; not compiled"},
+            ],
+        }
+        self.assertEqual(management.historical_net48_compilation(report), {0})
+        report["net48"]["compiled"] = 2
+        with self.assertRaisesRegex(ValueError, "compilation evidence"):
+            management.historical_net48_compilation(report)
+        columns = self.model["sheets"]["Test Cases"]["headers"]
+        compiled = [row for row in self.rows("Test Cases")
+                    if row[columns.index("Compilation evidence")] == "compiled"]
+        authority = self.model["summary"]["historical_net48_compilation"]
+        self.assertEqual(len(compiled), authority["compiled"])
+        self.assertEqual({(row[1], row[3], row[13]) for row in compiled},
+                         {("Windows/net48", "NOT_RUN", "historical")})
 
     def test_checked_endpoints_and_coverage_scope(self):
         tasks = {row[0] for row in self.rows("Task Board")}
@@ -100,9 +123,9 @@ class ProjectManagementTest(unittest.TestCase):
     def test_operational_adjudication_keeps_history_and_shares_linkage_denominator(self):
         op = self.model["summary"]["operational"]
         tasks = self.rows("Task Board")
-        self.assertEqual((op["historical"]["review"], op["states"]["review"]), (94, 82))
+        self.assertEqual((op["historical"]["review"], op["states"]["review"]), (94, 79))
         self.assertEqual(sum(op["states"].values()), 108)
-        self.assertEqual(len(self.rows("State Transitions")), 20)
+        self.assertEqual(len(self.rows("State Transitions")), 23)
         self.assertEqual(len([r for r in tasks if r[5] == "review"]), 94)
         pending = sum(r[11] == "not_adjudicated" for r in self.rows("Test Cases"))
         self.assertEqual(pending, 830)
@@ -120,6 +143,20 @@ class ProjectManagementTest(unittest.TestCase):
                             for r in self.rows("Traceability Matrix")))
         deps = [r for r in self.rows("Dependencies") if r[2] == "required"]
         self.assertTrue(all(r[4] == "required_completion_not_verified" for r in deps))
+
+    def test_scope_links_project_both_ways_without_granting_coverage(self):
+        summary = self.model["summary"]["trace_scope"]
+        self.assertEqual(summary["campaign_context_cases_reviewed"], 412)
+        self.assertEqual(summary["task_rows_with_requirements"], 10)
+        board = {r[0]: r for r in self.rows("Task Board")}
+        rtm = {r[0]: r for r in self.rows("Operational RTM")}
+        for task in board.values():
+            if task[22]:
+                for req in task[22].split(" | "):
+                    self.assertIn(task[0], rtm[req][6].split(" | "))
+                    self.assertIn(task[2], rtm[req][5].split(" | "))
+        self.assertEqual(self.model["summary"]["requirements_audit"]["original_review_cohort_remaining"],
+                         248)
 
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):
         cases = {r[0]: r for r in self.rows("Test Cases")
@@ -147,8 +184,21 @@ class ProjectManagementTest(unittest.TestCase):
     def test_exported_workbook(self):
         from openpyxl import load_workbook
 
-        path = Path(os.environ.get("XPR_WORKBOOK_PATH",
-            management.ROOT / management.MANAGEMENT / "project-management.xlsx"))
+        override = os.environ.get("XPR_WORKBOOK_PATH")
+        if override:
+            path = Path(override)
+        else:
+            directory = TemporaryDirectory(prefix="xpr-workbook-test-")
+            self.addCleanup(directory.cleanup)
+            build_dir = Path(directory.name)
+            model = build_dir / "model.json"
+            model.write_text(json.dumps(self.model, ensure_ascii=False), encoding="utf-8")
+            path = build_dir / "workbook.xlsx"
+            subprocess.run([
+                os.environ.get("CODEX_PRIMARY_RUNTIME_NODE", "node"),
+                str(management.ROOT / ".agents/tools/project_management_workbook.mjs"),
+                str(model), str(path),
+            ], check=True, timeout=180)
         with ZipFile(path) as archive:
             self.assertIsNone(archive.testzip())
         with path.open("rb") as stream:
@@ -158,11 +208,28 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(len(book["Task Board"].tables), 1)
         self.assertEqual(book["Task Board"].freeze_panes, "A6")
         self.assertEqual(len(book["Test Cases"].data_validations.dataValidation), 1)
-        self.assertTrue(book["Dashboard"]["B6"].value.startswith("=COUNTA"))
+        formulas = book["Dashboard"]
+        self.assertTrue(formulas["B6"].value.startswith("=COUNTA"))
+        self.assertIn('"compiled"', formulas["B34"].value)
+        self.assertNotIn('"NOT_RUN"', formulas["B34"].value)
+        self.assertIn('"NOT_RUN"', formulas["B33"].value)
+        self.assertEqual(len(formulas._charts), 1)
+        self.assertEqual(
+            {series.val.numRef.f.replace("'", "") for series in formulas._charts[0].series},
+            {"Dashboard!$F$6:$F$14", "Dashboard!$G$6:$G$14"},
+        )
         with path.open("rb") as stream:
             cached = load_workbook(stream, data_only=True)
         dashboard = cached["Dashboard"]
         self.assertEqual(dashboard["B6"].value, 108)
+        self.assertEqual(
+            (dashboard["F6"].value, dashboard["G6"].value),
+            (94, self.model["summary"]["operational"]["states"].get("review", 0)),
+        )
+        self.assertEqual([sum(dashboard[f"{col}{i}"].value for i in range(6, 19))
+                          for col in ("F", "G")], [108, 108])
+        self.assertEqual(dashboard["B34"].value,
+                         self.model["summary"]["historical_net48_compilation"]["compiled"])
         self.assertEqual(dashboard["B24"].value, 725)
         self.assertEqual([dashboard[f"B{row}"].value for row in range(29, 34)],
                          [362, 78, 0, 42, 113])
@@ -175,7 +242,7 @@ class ProjectManagementTest(unittest.TestCase):
         })
         self.assertEqual([metrics[key] for key in ("Tareas en revisión vigente",
             "Transiciones vigentes", "Pruebas sin disposición de trazabilidad", "Casos vigentes sin disposición")],
-            [82, 20, 830, 0])
+            [79, 23, 830, 0])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()

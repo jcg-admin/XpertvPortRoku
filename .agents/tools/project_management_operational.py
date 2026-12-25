@@ -5,6 +5,7 @@ import json
 
 import project_management_reconciliation as audit
 import project_management_characterizations as characterizations
+import project_management_lifecycle as lifecycle
 
 LEDGER = "doc/project-management/planning/quality/operational-transition-ledger.json"
 DECISIONS = "doc/project-management/planning/quality/coordination-adjudication.json"
@@ -32,12 +33,16 @@ def replay(baseline, events, justified):
             "lab_proposal_with_residual": "lab_work_verified",
             "documentary_verified_execution_reserved": "documentary_qualification",
         }
-        if proposal not in destinations or event["decision"] != proposal or event["to"] != destinations[proposal]:
+        code = proposal.get("disposition") if isinstance(proposal, dict) else proposal
+        destination = (lifecycle.assess_transition(key, states[key], code, proposal)
+                       if code in lifecycle.STAGES and isinstance(proposal, dict)
+                       else destinations.get(code))
+        if destination is None or event["decision"] != code or event["to"] != destination:
             raise ValueError(f"Unsupported operational state: {key}")
         seen.add((event["increment"], key))
         states[key] = event["to"]
         rows.append([ordinal, event["increment"], key, event["from"], event["to"],
-                     event["decision"], DECISIONS, LEDGER,
+                     event["decision"], event.get("decision_source", DECISIONS), LEDGER,
                      event.get("decision_revision"), event.get("decision_sha256")])
     return states, rows
 
@@ -97,7 +102,7 @@ def dependencies(sheets, states):
             "affected_tasks": sorted(affected)}
 
 
-def backlog(sheets):
+def backlog(root, sheets):
     """Concilia PBI, tareas y obligaciones por claves oficiales, no por títulos."""
     task_index = defaultdict(list)
     for row in sheets["Task Board"]["rows"]:
@@ -116,6 +121,9 @@ def backlog(sheets):
     }
     sheets["Product Backlog"]["headers"].extend(["Tasks in execution register", "Task count",
         "Direct obligations", "Decomposition assessment"])
+    refinements = audit.read(root, "doc/project-management/planning/backlog/coordination-backlog.json")
+    refinement_index = {item["id"]: item["refinement"] for item in refinements["items"]}
+    sheets["Product Backlog"]["headers"].extend(["Refinement deliverables", "Reassessment trigger"])
     unallocated = []
     for row in sheets["Product Backlog"]["rows"]:
         key, _, kind = row[:3]
@@ -123,8 +131,14 @@ def backlog(sheets):
         if kind == "coordination_pbi" and not task_index[key]:
             title = "Refinar criterios y tareas antes de habilitar ejecución; no existe vínculo explícito al registro."
             unallocated.append(key)
+        refined = refinement_index.get(key)
+        if kind == "coordination_pbi" and (not refined or len(refined["deliverables"]) != 2
+                                            or not refined["trigger"]):
+            raise ValueError(f"Incomplete PBI refinement: {key}")
         row.extend([" | ".join(task_index[key]) or None, len(task_index[key]),
-                    " | ".join(obligation_index[key]) or None, title])
+                    " | ".join(obligation_index[key]) or None, title,
+                    " | ".join(refined["deliverables"]) if refined else decompositions.get(key),
+                    refined["trigger"] if refined else None])
     return {"coordination_without_registered_tasks": unallocated,
             "product_pbi_requiring_additional_decomposition": sorted(decompositions),
             "tasks_linked_to_existing_pbi": sum(map(len, task_index.values()))}
@@ -143,23 +157,28 @@ def apply(root, sheets, summary, registry):
     baseline = {r[0]: r[5] for r in board}
     if set(baseline) != {t["id"] for t in registry["tasks"]} or len(board) != len(baseline):
         raise ValueError("Operational baseline does not cover all tasks")
-    decisions = {r["task"]: r["disposition"] for r in [*adjudication["reviews"], *adjudication["directed"]]}
+    staged = audit.read(root, lifecycle.CONTROL)
+    decisions = {r["task"]: r["disposition"] for r in
+                 [*adjudication["reviews"], *adjudication["directed"], *staged["reviews"]]}
     authorized = {}
     pinned = {}
     last_events = {}
     for event in control["events"]:
         revision = event["decision_revision"]
         digest = event["decision_sha256"]
-        cache_key = revision, digest
+        source = event.get("decision_source", DECISIONS)
+        if source not in {DECISIONS, lifecycle.CONTROL}:
+            raise ValueError(f"Unknown decision source: {source}")
+        cache_key = revision, digest, source
         if cache_key not in pinned:
             audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
-            raw = audit.git(root, "show", f"{revision}:{DECISIONS}")
+            raw = audit.git(root, "show", f"{revision}:{source}")
             if audit.digest(raw) != digest:
                 raise ValueError(f"Decision object differs: {revision}")
             frozen = json.loads(raw)
             pinned[cache_key] = audit.index_unique([*frozen["reviews"], *frozen["directed"]], "task")
         task = event["task"]
-        authorized[(event["sequence"], task)] = pinned[cache_key][task]["disposition"]
+        authorized[(event["sequence"], task)] = pinned[cache_key][task]
         last_events[task] = event["decision"]
     states, transition_rows = replay(baseline, control["events"], authorized)
     if last_events != decisions:
@@ -177,7 +196,7 @@ def apply(root, sheets, summary, registry):
     links["undisposed_after"] = dict(Counter(r[13] for r in test_rows if r[11] == "not_adjudicated"))
     links["without_individual_requirement"] = sum(not r[10] for r in test_rows)
     impacts = dependencies(sheets, states)
-    inventory = backlog(sheets)
+    inventory = backlog(root, sheets)
     before, after = links["undisposed_before"], links["undisposed_after"]
     baseline_metrics = control["baseline_comparison"]
     if sum(before.values()) != baseline_metrics["test_records_undisposed"] or (

@@ -1,0 +1,103 @@
+{
+  "task": "XPR-TSK-ASIS-R01-04",
+  "classification": "MODEL_ORACLE_ONLY",
+  "python": "3.12.16",
+  "results": [
+    {
+      "id": "indistinguishable_pair",
+      "hypothesis": "Ventana, reloj y Task no identifican instancia.",
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "provenance_discriminant",
+      "hypothesis": "Un testigo hipotético distinto permite discriminar.",
+      "expected": {
+        "same_projection": true,
+        "identity": "different"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "different"
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "missing_provenance",
+      "hypothesis": "Un testigo unilateral es insuficiente.",
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "same_window_different_instance",
+      "hypothesis": "Variar orden, duplicados, vacío, tiempo y Task preserva el contraejemplo.",
+      "expected": {
+        "pairs": 24,
+        "equal_without_provenance": 24,
+        "different_with_provenance": 24
+      },
+      "observed": {
+        "pairs": 24,
+        "equal_without_provenance": 24,
+        "different_with_provenance": 24
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "time_threshold_negative",
+      "hypothesis": "La misma instancia puede seguir vigente a 25 s.",
+      "expected": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "observed": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "NEG_time_only",
+      "hypothesis": "El umbral 25 s debe fallar ante la misma instancia.",
+      "expected": {
+        "identity": "same"
+      },
+      "observed": {
+        "identity": "different"
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED"
+    },
+    {
+      "id": "NEG_window_only",
+      "hypothesis": "Ventana idéntica no garantiza misma instancia.",
+      "expected": {
+        "identity": "different"
+      },
+      "observed": {
+        "identity": "same"
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED"
+    }
+  ]
+}

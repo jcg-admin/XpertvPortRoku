@@ -201,6 +201,39 @@
       "decision": "documentary_verified_execution_reserved",
       "decision_revision": "b1a26053fa75ae6fb79ac2767a839cc59c86fece",
       "decision_sha256": "311e91817032e073622c825c942b1f5bacf0a9a026530b625cb7d4477fbd3394"
+    },
+    {
+      "sequence": 21,
+      "increment": "documentary_qualification",
+      "task": "XPR-TSK-ASIS-D01-03",
+      "from": "review",
+      "to": "qualification",
+      "decision": "qualification_verified",
+      "decision_source": "doc/project-management/planning/quality/coordination-lifecycle-adjudication.json",
+      "decision_revision": "47601f7a3fb857e8f70aff46c5b25a3a0b923fef",
+      "decision_sha256": "d768b115ab70eae08823929239873c509a75f6dd6ffc82fc0ad9e3a9a656b7ad"
+    },
+    {
+      "sequence": 22,
+      "increment": "documentary_qualification",
+      "task": "XPR-TSK-ASIS-D02-03",
+      "from": "review",
+      "to": "qualification",
+      "decision": "qualification_verified",
+      "decision_source": "doc/project-management/planning/quality/coordination-lifecycle-adjudication.json",
+      "decision_revision": "47601f7a3fb857e8f70aff46c5b25a3a0b923fef",
+      "decision_sha256": "d768b115ab70eae08823929239873c509a75f6dd6ffc82fc0ad9e3a9a656b7ad"
+    },
+    {
+      "sequence": 23,
+      "increment": "documentary_qualification",
+      "task": "XPR-TSK-ASIS-D03-03",
+      "from": "review",
+      "to": "qualification",
+      "decision": "qualification_verified",
+      "decision_source": "doc/project-management/planning/quality/coordination-lifecycle-adjudication.json",
+      "decision_revision": "47601f7a3fb857e8f70aff46c5b25a3a0b923fef",
+      "decision_sha256": "d768b115ab70eae08823929239873c509a75f6dd6ffc82fc0ad9e3a9a656b7ad"
     }
   ],
   "baseline_model_sha256": "b8243e0806bffc230119916d29f80e97f0c8c20215ac5cb19df7d9a3de6b7e93",

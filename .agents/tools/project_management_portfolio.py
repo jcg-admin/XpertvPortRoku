@@ -35,6 +35,9 @@ def portfolio(model):
             "lab_work_verified": task[19],
             "documentary_qualification": task[19],
             "blocked_dependency": task[19],
+            "qualification": task[19],
+            "ready": "Ejecutar únicamente dentro del alcance y preparación adjudicados.",
+            "accepted": "Conservar el alcance de aceptación y comprobar integración separada.",
         }.get(state, "Conservar estado y comprobar autoridad antes de actuar.")
         rows.append(["retained_task", ident, topic, state, task[3], pbi, task[16],
                      task[15], action, task[21]])

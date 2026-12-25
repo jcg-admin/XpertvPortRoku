@@ -35,3 +35,4 @@ y referencian identificadores de planificación, sin redefinirlos.
    execution-populations
    coordination-portfolio
    directed-coordination-adjudication
+   operational-milestone
