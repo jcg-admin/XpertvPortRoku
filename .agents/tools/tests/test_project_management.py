@@ -237,7 +237,10 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(summary["native_0007"]["roku_r05_local_pass_separate"], 10)
         self.assertFalse(summary["native_0007"]["native_reexecuted"])
         directed = self.rows("Directed Results")
-        self.assertEqual(len(directed), 258)
+        legacy = [r for r in directed if r[4] != "portal_permanent_control"
+                  and r[0] != "VOD and SRT HTTP loopback"]
+        self.assertEqual(len(legacy), 258)
+        self.assertEqual(len(directed), 270)
         self.assertEqual({r[-1] for r in directed}, {"excluded"})
         self.assertEqual(summary["portable_cut"]["roku_r02_replay"], 145)
         self.assertEqual(summary["portable_cut"]["roku_r03_new_scoped_pass"], 8)

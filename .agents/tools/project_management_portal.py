@@ -71,6 +71,12 @@ def apply(root: Path, sheets, summary):
     for ref in [receipt["runner"], *receipt["fixtures"].values(),
                 receipt["historical_red"], *receipt["repeated_integrations"]]:
         checked(root, ref)
+    prior = Path(CONTROL).parent.parent / "coord-hybrid-recheck"
+    expected = [(prior / name).as_posix() for name in ("hls-loopback.json", "portal-loopback.json")]
+    repeated = receipt["repeated_integrations"]
+    if len(repeated) != 2 or any(checked(root, rep) != (root / original).read_bytes()
+                                 for rep, original in zip(repeated, expected)):
+        raise ValueError("Repeated integration should not expand the historical population")
     ids = []
     for ref in receipt["historic_portal"]:
         record = json.loads(checked(root, ref))
