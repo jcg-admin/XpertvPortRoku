@@ -166,3 +166,8 @@ prerrequisitos y no obtuvo aceptación.
 Diez controles aislados adicionales de Roku R05 discriminan la
 confirmación de la selección cuando cambian los identificadores
 visibles. No se suman a Roku 362 ni acreditan audio audible.
+
+D02-04 se acepta sólo como modelo aislado: RED 5/18, GREEN 18/18 y
+seis familias obligatorias reproducidas. No se ejecutó el protocolo.
+Los dos discriminantes restantes de D05 (ACL real y corte abrupto) se
+conservan con estado preparado sin ejecución, no iniciados ni cerrados.

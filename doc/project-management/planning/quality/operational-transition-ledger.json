@@ -927,6 +927,28 @@
       "decision_revision": "0f4e9c58e9acb984c781ed8045f66ce46352b79c",
       "decision_sha256": "8134fdfc12d38ab9bc05fa01254ff766e69a4f9f3432ac4fd426e9140cc0687a",
       "from": "qualification"
+    },
+    {
+      "sequence": 87,
+      "increment": "bridge_model_qualification",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "decision": "qualification_verified",
+      "from": "reviewed_residuals",
+      "to": "qualification",
+      "decision_source": "doc/project-management/planning/quality/recovered-qualification.json",
+      "decision_revision": "5bc26105f0c49a578cd422ce815639a71fc846e9",
+      "decision_sha256": "3e4d9f25008fd38f062db82743690323f73ff8eefec12c63c203a6da8aa67157"
+    },
+    {
+      "sequence": 88,
+      "increment": "bridge_model_acceptance",
+      "task": "XPR-TSK-ASIS-D02-04",
+      "decision": "acceptance_granted",
+      "from": "qualification",
+      "to": "accepted",
+      "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "decision_revision": "5bc26105f0c49a578cd422ce815639a71fc846e9",
+      "decision_sha256": "387a28b6256666009865e6052bca585a19df5b79e3d359041555f7df4808f7f5"
     }
   ],
   "baseline_model_sha256": "b8243e0806bffc230119916d29f80e97f0c8c20215ac5cb19df7d9a3de6b7e93",
