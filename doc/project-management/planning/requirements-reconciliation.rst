@@ -79,3 +79,25 @@ probó Roku OS o Windows. Las 29 filas son casos únicos con tres
 columnas de fase, no 87 ejecuciones independientes. Los oráculos
 T06/T07 y H04/H12/H13 comprueban las fronteras documentadas de
 REC-03 y REC-04, no la entrega efectiva ni la continuidad de PTS.
+
+Partición y alias históricos
+---------------------------
+
+La clasificación primaria es exclusiva. Un requisito funcional puede
+tener atributos de rendimiento o seguridad sin aparecer como requisito
+no funcional. References conserva las asociaciones de atributo, que no
+aumentan el denominador de requisitos ni de cobertura. Sólo los
+requisitos del catálogo entran en Coverage Report; las restricciones
+observadas y contratos recuperados conservan sus propias referencias y
+la unidad XPR-KU de la que proceden, en columnas separadas.
+
+En la edición congelada de la especificación complementaria,
+``NFR-SOURCE:19`` corresponde al proxy TS y
+``NFR-SOURCE:21`` al presupuesto compartido Bridge. La validación
+coteja el texto con el blob de origen y rechaza el intercambio aunque
+las dos líneas sigan siendo referencias válidas por formato.
+
+La cohorte original de 436 unidades se preserva por ID en
+``requirements/pending-unit-cohort.json``. Knowledge Unit Audit
+expone su pertenencia y disposición efectiva sin duplicar la vista ni
+confundir pendientes con cierres.

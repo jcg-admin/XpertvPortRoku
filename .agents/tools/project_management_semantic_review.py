@@ -43,6 +43,21 @@ def documentary_dispositions(root, knowledge, units):
     return control, results
 
 
+def preserve_original_cohort(root, knowledge):
+    """Reconcilia la cohorte original sin reconstruirla desde contadores."""
+    authority = "doc/project-management/planning/requirements/pending-unit-cohort.json"
+    record = audit.read(root, authority)
+    ids = record["units"]
+    if record["count"] != 436 or len(ids) != 436 or len(set(ids)) != 436:
+        raise ValueError("Original 436-unit population changed")
+    audit.git(root, "merge-base", "--is-ancestor", record["source_candidate"], "HEAD")
+    by_unit = {row[0]: row for row in knowledge}
+    if not set(ids) <= by_unit.keys():
+        raise ValueError("Missing preserved unit identity")
+    return [[key, by_unit[key][1], by_unit[key][2], by_unit[key][5],
+             by_unit[key][11], by_unit[key][12], authority] for key in ids]
+
+
 def compare_phases(data):
     """Conciliar las etapas por caso, sin contarlas como corridas independientes."""
     compared = {}

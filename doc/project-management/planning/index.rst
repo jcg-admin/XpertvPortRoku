@@ -29,4 +29,5 @@ y referencian identificadores de planificación, sin redefinirlos.
    product-value-control
    product-characterization
    coordination-continuity
+   continuity-loss-d05
    requirements-reconciliation

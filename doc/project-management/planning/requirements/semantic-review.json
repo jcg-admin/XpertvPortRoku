@@ -67,11 +67,39 @@
       "basis": "Se distinguen necesidades inferidas de usuarios y autoridad de Dirección; no hay entrevistas ni validación de negocio."
     },
     {
+      "unit": "XPR-KU-00031",
+      "path": "doc/architecture/bridge-flow.rst",
+      "indexed_sha256": "b2f5da1422a5cd23d181fe99d6ff438378ba8be7e3d5b88fafbe1555790895cc",
+      "disposition": "retained_historical",
+      "basis": "Los RID y assembly privado sólo identifican el ensamblado histórico; el puente original no se ejecutó y el SVG está pendiente."
+    },
+    {
+      "unit": "XPR-KU-00032",
+      "path": "doc/architecture/bridge-flow.rst",
+      "indexed_sha256": "0c84d05c253a4336c64ce28a40d54e79d0a1673cfad118843f2e64b346e6baa6",
+      "disposition": "contract_boundary",
+      "basis": "Generación, SID e instancia Process identifican hechos distintos. El acuse de paro no demuestra borrado ni plazo absoluto."
+    },
+    {
+      "unit": "XPR-KU-00033",
+      "path": "doc/architecture/bridge-flow.rst",
+      "indexed_sha256": "fddf0a48b0ff13339cccacb6e6731abe2748d9fe5c98921525e7de484ca6d6fa",
+      "disposition": "retained_historical",
+      "basis": "41 nombres generados y capturas se atribuyen a evidencias estáticas; no se acredita el bucle gráfico WinForms."
+    },
+    {
       "unit": "XPR-KU-00056",
       "path": "doc/analysis/catalog.rst",
       "indexed_sha256": "79c759a4f5e7961de684a4f4d22ab349f8bb86859c34959244eb626bc359cd1a",
       "disposition": "known_test_boundary",
       "basis": "F-01 conserva el contador ante error; F-02 recupera categorías una vez en sección vigente. Entrega y transporte simulados."
+    },
+    {
+      "unit": "XPR-KU-00057",
+      "path": "doc/architecture/deadline.rst",
+      "indexed_sha256": "f27aa2cb8e56fb1d40bfd3c8fa07f70c35fe2711a8d6e0eadb502206c6405007",
+      "disposition": "contract_boundary",
+      "basis": "El presupuesto compartido de 15 500 ms acota espera observada, no disco, inicio/cierre del sistema ni escritura de red."
     },
     {
       "unit": "XPR-KU-00074",
@@ -107,6 +135,13 @@
       "indexed_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
       "disposition": "known_test_boundary",
       "basis": "Las guardas de nodo y generación aíslan eventos obsoletos en el arnés. Igual prefijo HLS no distingue reinicio y retraso; sin umbral nuevo."
+    },
+    {
+      "unit": "XPR-KU-00086",
+      "path": "doc/architecture/installer.rst",
+      "indexed_sha256": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d",
+      "disposition": "known_test_boundary",
+      "basis": "WS10/T07 y D-01 prueban liberación y diagnóstico con dobles; no se prueba Digest, OTA real ni retención Windows."
     },
     {
       "unit": "XPR-KU-00087",
@@ -207,6 +242,48 @@
       "basis": "AS01/AS02 y AT05 separan selección/inventario y bytes aceptados. AT03 no demuestra atomicidad ni continuidad audible."
     },
     {
+      "unit": "XPR-KU-00177",
+      "path": "doc/standards/workspace-evolution-detail.rst",
+      "indexed_sha256": "0b1c87277478247abdab7256019539789b91429d8aab06fa036979834b8eb1d4",
+      "disposition": "method_boundary",
+      "basis": "BLD07 requiere identidad externa de política y revisión de almacenamiento comprobada. HEAD no autoautoriza ni equivale a X02."
+    },
+    {
+      "unit": "XPR-KU-00192",
+      "path": "doc/knowledge-base/foundations/evidence-and-identity.rst",
+      "indexed_sha256": "ef270681b1a49971302bd36d0c78eb32e11b62e596300868e24c479e5d65a6c1",
+      "disposition": "method_boundary",
+      "basis": "SHA/Git prueban bytes y genealogía, no firma, autenticidad productiva, autorización o custodia externa."
+    },
+    {
+      "unit": "XPR-KU-00194",
+      "path": "doc/knowledge-base/methodology/modular-knowledge.rst",
+      "indexed_sha256": "97f936354278f095785287b0d0258088b539a9170daab3f440a0a306c9cd5f10",
+      "disposition": "method_boundary",
+      "basis": "XPR-DOC identifica documento y XPR-KU unidad; mover ruta no acuña ID. Un cambio de significado exige sucesión explícita y registro."
+    },
+    {
+      "unit": "XPR-KU-00195",
+      "path": "doc/knowledge-base/methodology/state-model.rst",
+      "indexed_sha256": "0a2d2edee56712e23ea149e0db76c13c8536a0e8d9cdfde19b0a03081386980a",
+      "disposition": "method_boundary",
+      "basis": "Autorización, implementación, cualificación, vigencia y disponibilidad son dimensiones independientes; presencia no autoriza."
+    },
+    {
+      "unit": "XPR-KU-00196",
+      "path": "doc/knowledge-base/methodology/work-product-model.rst",
+      "indexed_sha256": "0a4fb0edaab49371945fdd36a6b790d6d1452fc637550729a0556d1e9c19e433",
+      "disposition": "method_boundary",
+      "basis": "Productos de trabajo tienen autoridad primaria separada; una vista derivada no duplica autoridad ni adjudica contrato."
+    },
+    {
+      "unit": "XPR-KU-00199",
+      "path": "doc/knowledge-base/traceability/semantic-relations.rst",
+      "indexed_sha256": "5afc29c90d6191f49fa2cbb7220f5f6f217246cdbfb6f4cad1562d1b1fa6122c",
+      "disposition": "method_boundary",
+      "basis": "La dirección DERIVES_FROM/REALIZES/VERIFIES/EVIDENCES/CONSTRAINS/SUPERSEDES es explícita; no inventar un enlace ausente."
+    },
+    {
       "unit": "XPR-KU-00201",
       "path": "doc/product/product-roadmap.rst",
       "indexed_sha256": "9731882bc915ab398c5b23f4092fb3a4daea50df883719a200b5cb51c14fb9a0",
@@ -233,6 +310,13 @@
       "indexed_sha256": "dc2e2a094a402bc6a3f89086662178b788edcda5ac1d2f5f09181839e066a0c8",
       "disposition": "method_boundary",
       "basis": "Cinco riesgos candidatos con consecuencia y control. No se atribuyen probabilidades; el riesgo de migración no equivale a problema material."
+    },
+    {
+      "unit": "XPR-KU-00270",
+      "path": "doc/standards/governance-detail.rst",
+      "indexed_sha256": "d79e5eb13957e7e4ca7f92bee299c42550a0c05ad7f59e5c37f0502ae42a7b90",
+      "disposition": "method_boundary",
+      "basis": "La autoridad G01 se aplica con identidad explícita, estilo Tim Pope y Git Gate; no confundir commit local con permiso remoto."
     },
     {
       "unit": "XPR-KU-00274",
@@ -368,6 +452,69 @@
       "basis": "UC-04 documenta REC-06; sin autoridad se rechaza, y no se presume OTA real por validación de ZIP."
     },
     {
+      "unit": "XPR-KU-00297",
+      "path": "doc/standards/configuration-management.rst",
+      "indexed_sha256": "65cb4b630d1bac5290fabc7d179afac4779dd49fae001e2aa69c2bf778332767",
+      "disposition": "method_boundary",
+      "basis": "Versión X.Y.Z expresa cambio de significado o presentación, no identidad Git ni cualificación. PlantUML evoluciona en ruta canónica."
+    },
+    {
+      "unit": "XPR-KU-00298",
+      "path": "doc/standards/engineering-mechanisms.rst",
+      "indexed_sha256": "2362a3b54fd1e4382cc37d54909a5907059214aa8b7bd445e69a9922a80d708b",
+      "disposition": "method_boundary",
+      "basis": "Un mecanismo documenta oráculo, entradas, resultados y límites. Dependencias y operaciones conservan autorizaciones separadas."
+    },
+    {
+      "unit": "XPR-KU-00299",
+      "path": "doc/standards/git-branches-commits-and-hooks.rst",
+      "indexed_sha256": "4593fd8c2203722e7f01df0f3f34742ff232ec99a742847a701ebfb5dfc3830e",
+      "disposition": "method_boundary",
+      "basis": "La vista resume G01 y conserva G02 histórico; no habilita origin o push en el entorno local."
+    },
+    {
+      "unit": "XPR-KU-00301",
+      "path": "doc/standards/references-and-external-research.rst",
+      "indexed_sha256": "2269bbe5d2ebd5d90b993c30b7560504d53a83147df5d9894be7478d347cd700",
+      "disposition": "method_boundary",
+      "basis": "Separar fuente original, cita, procedencia, inferencia y experimento. Una investigación externa no se convierte en autoridad XPR."
+    },
+    {
+      "unit": "XPR-KU-00302",
+      "path": "doc/standards/requirements-and-modeling.rst",
+      "indexed_sha256": "324d04648c9444c678c1520bd96e73eb7b0eca36ee047726aeaea121a20153f1",
+      "disposition": "method_boundary",
+      "basis": "Separar dominio, requisito, diseño y prueba. Un candidato necesita revisión, fuentes y límites; no se aprueba por inferencia."
+    },
+    {
+      "unit": "XPR-KU-00303",
+      "path": "doc/standards/rst-representation.rst",
+      "indexed_sha256": "d8ea70d49026247b59c7b8f4f155bfb0c0e84cd51309397f169f58d1480a30d8",
+      "disposition": "method_boundary",
+      "basis": "Nomenclatura y etiqueta persistente no dependen de ruta; PlantUML es autoridad de fuente y SVG exige render comprobado."
+    },
+    {
+      "unit": "XPR-KU-00304",
+      "path": "doc/standards/templates/flow-evidence.rst",
+      "indexed_sha256": "55897cc4465dd643dd915eba2bab451b395604a13b30a64880cc5cf159acbc42",
+      "disposition": "method_boundary",
+      "basis": "La plantilla de flujo exige participantes, excepciones, recursos y oráculo. Es metodología, no caso ejecutado."
+    },
+    {
+      "unit": "XPR-KU-00306",
+      "path": "doc/standards/templates/recovered-requirement.rst",
+      "indexed_sha256": "66077e1e8bfb8e29dc96c8f820cda3e45218b507791be93c9bbb639a1ffd2124",
+      "disposition": "method_boundary",
+      "basis": "La plantilla de requisito exige identidad, actor, criterio, autoridad y estados independientes; no declara requisitos nuevos."
+    },
+    {
+      "unit": "XPR-KU-00307",
+      "path": "doc/standards/verification-and-evidence.rst",
+      "indexed_sha256": "42c245d079a13484cc8e2ca1e2e189358813894319289cfc351dae0022f31f3b",
+      "disposition": "method_boundary",
+      "basis": "QG y BLD07 son independientes; RED y resultados negativos se preservan y no se autoriza política por revisión."
+    },
+    {
       "unit": "XPR-KU-00315",
       "path": "doc/analysis/portal-operations.rst",
       "indexed_sha256": "d7bb216d7631d7fe3da13bdcb4b6a97069b31bdf48daa7944486c11eedf9f551",
@@ -401,6 +548,13 @@
       "indexed_sha256": "29387a1e2a2bcb1e98eb2d766b8e0ba092717de60c5626b319cc2e7405f5f394",
       "disposition": "retained_historical",
       "basis": "Describe D05 de revisión Desktop privada: callbacks, efecto y cierre físico son distintos. No se extrapola al avance posterior."
+    },
+    {
+      "unit": "XPR-KU-00350",
+      "path": "doc/architecture/bridge-flow.rst",
+      "indexed_sha256": "fbc4b55d6cd6aef52ae9e266009b0392a1a37643e700f5a89c84a2508da1c072",
+      "disposition": "retained_historical",
+      "basis": "Los cruces generación Roku, época Bridge y SID no unifican autoridad. El resultado 200 puede haber perdido vigencia."
     },
     {
       "unit": "XPR-KU-00354",
@@ -445,6 +599,13 @@
       "basis": "La propuesta D02 requiere probar STOP obsoleto y medir cierre lógico y físico por separado. No se adjudica sobre este corte."
     },
     {
+      "unit": "XPR-KU-00386",
+      "path": "doc/standards/workspace-evolution-detail.rst",
+      "indexed_sha256": "969042e08a01f24faced035293e81ac0b8b33f65f69a3cc9f55e0d1e1207f9a5",
+      "disposition": "retained_historical",
+      "basis": "Custodia privada y publicación institucional son distintas; deben preservarse instrumentación y oráculos de origen."
+    },
+    {
       "unit": "XPR-KU-00391",
       "path": "doc/quality/qualification-register.rst",
       "indexed_sha256": "bd39c463da40f42c91a8743ab866d863f8ddd0eb2a94f157c0c8029ad9942f67",
@@ -464,6 +625,27 @@
       "indexed_sha256": "dd5ccdb256500400b110c1fec02a395ec2705cb024365637548ab47ae408d074",
       "disposition": "retained_historical",
       "basis": "CC08/CC19/CC34 son parciales; revisar XML y referencias no sustituye compilación aislada o activación legacy."
+    },
+    {
+      "unit": "XPR-KU-00394",
+      "path": "doc/standards/configuration-management.rst",
+      "indexed_sha256": "51a74bde87f71c5220c4a67ffd5823a6a0b3bc2b818ff8ea2949f38ca6b88fc4",
+      "disposition": "retained_historical",
+      "basis": "El hash de aprobación es precondición de CLI, no autoridad. La diferencia de procedencia por API queda pendiente."
+    },
+    {
+      "unit": "XPR-KU-00395",
+      "path": "doc/standards/rst-representation.rst",
+      "indexed_sha256": "b5b19ec6f1437b81d8f2e048c95875ffdc6804210be7e388cfda2569b5b46887",
+      "disposition": "retained_historical",
+      "basis": "Presencia de .puml no acredita render; requiere herramienta, salidas reproducidas y legibilidad verificadas."
+    },
+    {
+      "unit": "XPR-KU-00396",
+      "path": "doc/standards/verification-and-evidence.rst",
+      "indexed_sha256": "a8579b04aa16233a0b7c2ade46799ccbb487f1d5d5b01d12c27a25a1496b93e9",
+      "disposition": "retained_historical",
+      "basis": "Q03-01 preserva logs, SHA y alcance; un control no ejecutado no puede presentarse como PASS."
     },
     {
       "unit": "XPR-KU-00401",

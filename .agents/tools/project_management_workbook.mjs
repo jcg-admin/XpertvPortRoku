@@ -61,12 +61,14 @@ const metrics = [
   ["Windows/net48 NOT_RUN", profile("Windows/net48", "NOT_RUN"), "Compilar no acredita ejecución"],
   ["Windows/net48 compilados", profile("Windows/net48", "NOT_RUN"), "No acredita ejecución"],
   ["Pruebas y fronteras sin vínculo", has("Test Cases", "L", "not_adjudicated"), "No incluye contexto agrupado"],
-  ["Candidatos únicos", count("Candidate Catalog", "A"), "No sumar los candidatos mixtos entre hojas"],
+  ["Candidatos únicos", count("Candidate Catalog", "A"), "Partición funcional/no funcional sin duplicados"],
   ["Atributos BABOK evaluados", count("NFR Attributes", "A"), "No equivale a requisitos aprobados"],
   ["Unidades inventariadas", count("Knowledge Unit Audit", "A"), "No equivale a revisión semántica"],
   ["Unidades pendientes", has("Knowledge Unit Audit", "L", "*pending*"), "Revisión y conciliación semánticas pendientes"],
   ["Adjudicaciones documentales", has("Documentary Adjudications", "F", "reviewed_documentary"), "Sin aprobación de producto"],
   ["Casos históricos reverificados", count("Retained Phase Comparison", "A"), "No sumar RED, GREEN y REFACTOR"],
+  ["No funcionales candidatos", count("Non Functional Requirements", "A"), "Tipo primario no funcional"],
+  ["Asociaciones a atributos NFR", has("References", "A", "requirement_attribute"), "No son requisitos ni cobertura"],
   ["Vínculos candidatos por grupo", count("Campaign Context Links", "A"), "No equivale a verificación individual"],
 ];
 model.sheets.Dashboard.rows = metrics.map(([label, , basis]) => [label, null, basis]);

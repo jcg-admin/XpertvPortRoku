@@ -76,7 +76,8 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertGreaterEqual(coverage["historical_simulation"], 4)
         self.assertGreaterEqual(coverage["candidate_characterization"], 8)
         self.assertNotIn("not_qualified", coverage)
-        self.assertGreaterEqual(coverage["observed_constraint"], 11)
+        self.assertEqual(coverage["observed_constraint"], 0)
+        self.assertGreaterEqual(len(self.rows("Observed NFR Constraints")), 11)
 
     def test_reference_validation_rejects_duplicates(self):
         with self.assertRaisesRegex(ValueError, "Duplicate"):

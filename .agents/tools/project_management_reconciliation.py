@@ -331,8 +331,50 @@ def append_tables(root, sheets, units, table_rows, edges):
     return projection, use_case_by_req
 
 
+def observation_key(entry):
+    """Identifica una observación por su selector registrado, no por la fuente."""
+    return "NFR-OBS:" + entry["selector"]
+
+
+def validate_observation_aliases(root, catalog):
+    """Comprueba el texto de cada alias contra la edición que lo originó."""
+    index_unique(catalog["observations"], "selector")
+    aliases = index_unique(
+        [row for row in catalog["observations"] if row["legacy_alias"]], "legacy_alias"
+    )
+    documents = {}
+    for alias, row in aliases.items():
+        match = re.fullmatch(r"NFR-SOURCE:(\d+)", alias)
+        if not match:
+            raise ValueError(f"Invalid historical alias: {alias}")
+        path = row["path"]
+        if path not in documents:
+            documents[path] = git(root, "show", f"{catalog['baseline']}:{path}").decode().splitlines()
+        line = int(match[1])
+        if not (1 <= line <= len(documents[path])) or documents[path][line - 1].strip() != "* - " + row["anchor"]:
+            raise ValueError(f"Historical alias does not identify its observation: {alias}")
+    return aliases
+
+
+def validate_requirement_partition(functional, nonfunctional, coverage):
+    """Rechaza duplicados, identificadores de procedencia y coberturas ficticias."""
+    def unique(rows):
+        return index_unique([{"id": row[0]} for row in rows])
+    primary = unique(functional)
+    secondary = unique(nonfunctional)
+    if primary.keys() & secondary.keys():
+        raise ValueError("A requirement cannot appear in two primary views")
+    for group, kind in ((functional, "functional"), (nonfunctional, "nonfunctional")):
+        for row in group:
+            if row[2] != kind or row[0].startswith(("XPR-KU-", "NFR-OBS:", "NFR-SOURCE:")):
+                raise ValueError(f"Misclassified requirement identity: {row[0]}")
+    if unique(coverage).keys() != primary.keys() | secondary.keys():
+        raise ValueError("Coverage must contain exactly one row per canonical requirement")
+
+
 def requirements_catalog(root, catalog, units, sheets, edges):
     """Distingue identidad, tipo, criterio y estados de los requisitos."""
+    validate_observation_aliases(root, catalog)
     declarations = blocks(root, PORTAL, r"NET-RQ-\d+")
     declared = index_unique(catalog["requirements"])
     if declarations.keys() != declared.keys():
@@ -381,10 +423,12 @@ def requirements_catalog(root, catalog, units, sheets, edges):
             key, statement, entry["kind"], join_text(entry["attributes"]), entry["criterion"],
             pointer, current_revision(root, unit["path"]), unit["id"], *base_status,
         ]
-        if entry["kind"] != "nonfunctional":
+        if entry["kind"] == "functional":
             functional.append(row)
-        if entry["kind"] != "functional" or entry["attributes"]:
+        elif entry["kind"] == "nonfunctional":
             nfr.append(row)
+        else:
+            raise ValueError(f"Choose a primary requirement class: {key}")
         retained_coverage.append([
             key, entry["kind"], None, "portal_campaign_characterization",
             "candidate_characterization",
@@ -393,33 +437,32 @@ def requirements_catalog(root, catalog, units, sheets, edges):
         edges.append([key, "DERIVES_FROM", unit["id"], "declared_candidate", pointer])
     add(sheets, "Functional Requirements", header, functional)
     add(sheets, "Non Functional Requirements", header, nfr,
-        "Una fila mixta puede figurar en ambas vistas. No sumar hojas para contar requisitos únicos.")
-    canonical = functional + [row for row in nfr if row[2] == "nonfunctional"]
-    index_unique([{"id": row[0]} for row in canonical])
+        "Sólo requisitos cuyo tipo primario es no funcional; los atributos son asociaciones.")
+    canonical = functional + nfr
+    validate_requirement_partition(functional, nfr, retained_coverage)
     add(sheets, "Candidate Catalog", header, canonical)
+    sheets["References"]["rows"].extend([
+        "requirement_attribute", f"{row[0]} | {attribute}", row[5]
+    ] for row in canonical if row[3] for attribute in row[3].split(" | "))
     add(sheets, "Observed NFR Constraints", [
-        "Knowledge unit", "Attributed observation", "Type", "BABOK attributes", "Criterion",
-        "Unit of measure", "Source", "Source revision", "Legacy line reference",
-    ], [[entry["unit"], entry["anchor"], "observed_constraint", join_text(entry["attributes"]),
+        "Observation ID", "Attributed observation", "Type", "BABOK attributes", "Criterion",
+        "Unit of measure", "Source", "Source revision", "Legacy line reference", "Knowledge unit",
+    ], [[observation_key(entry), entry["anchor"], "observed_constraint", join_text(entry["attributes"]),
          entry["criterion"], entry["unit_of_measure"], locator, current_revision(root, entry["path"]),
-         entry["legacy_alias"]]
+         entry["legacy_alias"], entry["unit"]]
         for entry in catalog["observations"]
         for locator, _ in [location(root, entry["path"], entry["anchor"])]],
-        "No se acuña un requisito para cada línea. La unidad es persistente; la etiqueta histórica no es ID.")
-    for entry in catalog["observations"]:
-        pointer, _ = location(root, entry["path"], entry["anchor"])
-        retained_coverage.append([
-            entry["unit"], "observed_constraint", entry["anchor"], None,
-            "observed_constraint", entry["criterion"], pointer,
-        ])
+        "El selector registrado identifica la observación; XPR-KU es su procedencia.")
     sheets["Coverage Report"]["rows"] = retained_coverage
     contract_rows = []
     for entry in catalog["contracts"]:
         u = units[entry["unit"]]
-        contract_rows.append([u["id"], u["heading"], entry["kind"], join_text(entry["attributes"]),
-                              entry["criterion"], u["path"], u["source_revision"], "not_adjudicated"])
-    add(sheets, "Recovered Contracts", ["Knowledge unit", "Document heading", "Kind", "BABOK attributes",
-         "Criterion", "Source", "Authority revision", "Adjudication"], contract_rows)
+        contract_rows.append(["CONTRACT-REF:" + entry["label"], u["heading"], entry["kind"],
+                              join_text(entry["attributes"]), entry["criterion"], u["path"],
+                              u["source_revision"], "not_adjudicated", u["id"]])
+    index_unique([{"id": row[0]} for row in contract_rows])
+    add(sheets, "Recovered Contracts", ["Contract reference", "Document heading", "Kind", "BABOK attributes",
+         "Criterion", "Source", "Authority revision", "Adjudication", "Knowledge unit"], contract_rows)
     add(sheets, "NFR Attributes", ["Template attribute", "Applicability", "Rationale", "Source", "Template locator"],
         [[x["name"], x["status"], x["reason"], x["source"], catalog["template"]["source"]]
          for x in catalog["attributes"]])
@@ -584,15 +627,15 @@ def validate_reconciliation(root, sheets, table_rows):
     index_unique(catalog["observations"], "selector")
     index_unique(catalog["contracts"], "unit")
     from project_management_semantic_review import (
-        documentary_dispositions, retained_campaign,
+        documentary_dispositions, preserve_original_cohort, retained_campaign,
     )
 
     docs, knowledge, units, revision = knowledge_inventory(root, catalog)
     review_control, reviewed = documentary_dispositions(root, knowledge, units)
-    add(sheets, "Documentary Adjudications", [
-        "Unit", "Authority", "Reviewed SHA-256", "Previous disposition", "Review class",
-        "Effective disposition", "Review basis and limit", "Review source cut", "Review record",
-    ], reviewed, "La revisión del contenido no equivale a aprobación de producto.")
+    cohort = preserve_original_cohort(root, knowledge)
+    original_ids = {row[0] for row in cohort}
+    for row in knowledge:
+        row.append("original_pending_cohort" if row[0] in original_ids else "outside_original_cohort")
     probe = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor",
                             catalog["required_live_ancestor"], revision], check=False,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -605,7 +648,7 @@ def validate_reconciliation(root, sheets, table_rows):
         "Unit ID", "Document ID", "Source", "Heading", "Baseline revision", "Unit SHA-256",
         "Original first line", "Original last line", "Current first line", "Span relation",
         "Family", "Disposition", "Reason", "Source excerpt", "Authorization", "Implementation",
-        "Qualification", "Validity", "Availability", "Management record",
+        "Qualification", "Validity", "Availability", "Management record", "Review cohort",
     ], knowledge)
     edges = sheets["Traceability Matrix"]["rows"]
     initial_count = len(edges)
@@ -679,6 +722,8 @@ def validate_reconciliation(root, sheets, table_rows):
         "knowledge_dispositions": dict(Counter(r[11] for r in knowledge)),
         "imported_campaign_cases": len(cases) + retained["cases"],
         "retained_campaign_reverified": retained,
+        "original_review_cohort_preserved": len(cohort),
+        "original_review_cohort_remaining": sum("pending" in row[4] for row in cohort),
         "reviewed_documentary_this_batch": sum(row[5] == "reviewed_documentary" for row in reviewed),
         "pending_documentary_review": sum("pending" in row[11] for row in knowledge),
         "campaign_artifacts_censused": len(artifacts),

@@ -168,7 +168,7 @@
       "id": "NET-RQ-02",
       "path": "doc/requirements/portal-trust.rst",
       "anchor": "* NET-RQ-02:",
-      "kind": "mixed",
+      "kind": "functional",
       "attributes": [
         "Data Currency",
         "Reliability"
@@ -204,7 +204,7 @@
       "id": "NET-RQ-05",
       "path": "doc/requirements/portal-trust.rst",
       "anchor": "* NET-RQ-05:",
-      "kind": "mixed",
+      "kind": "functional",
       "attributes": [
         "Security",
         "Data Currency"
@@ -216,7 +216,7 @@
       "id": "NET-RQ-06",
       "path": "doc/requirements/portal-trust.rst",
       "anchor": "* NET-RQ-06:",
-      "kind": "mixed",
+      "kind": "functional",
       "attributes": [
         "Performance",
         "Reliability",
@@ -262,7 +262,7 @@
       ],
       "criterion": "Presupuesto compartido observado; no plazo del SO.",
       "unit_of_measure": "s",
-      "legacy_alias": "NFR-SOURCE:19"
+      "legacy_alias": "NFR-SOURCE:21"
     },
     {
       "unit": "XPR-KU-00290",
@@ -275,7 +275,7 @@
       ],
       "criterion": "Distinguir espera, tamaño e inactividad; no acreditar DNS/cancelación física.",
       "unit_of_measure": "s / KiB",
-      "legacy_alias": "NFR-SOURCE:21"
+      "legacy_alias": "NFR-SOURCE:19"
     },
     {
       "unit": "XPR-KU-00290",
