@@ -1,6 +1,7 @@
 """Proyecta enlaces simétricos sin tratar alcance documental como cobertura."""
 
 from collections import defaultdict
+import re
 
 import project_management_reconciliation as audit
 
@@ -51,7 +52,18 @@ def apply(root, sheets, summary):
         path = link["path"]
         task = link["task"]
         frozen = audit.git(root, "show", f"{authority['base']}:{path}")
-        if frozen != (root / path).read_bytes():
+        current = frozen
+        if render_revision := link.get("render_revision"):
+            audit.git(root, "merge-base", "--is-ancestor", render_revision, "HEAD")
+            current = audit.git(root, "show", f"{render_revision}:{path}")
+
+            def without_adornments(raw):
+                return [line for line in raw.splitlines()
+                        if not re.fullmatch(rb"([-~=^])\1{2,}", line)]
+
+            if without_adornments(current) != without_adornments(frozen):
+                raise ValueError(f"Render revision changed authority text: {path}")
+        if current != (root / path).read_bytes():
             raise ValueError(f"Documentary authority changed: {path}")
         loc, _ = audit.location(root, path, link["task_anchor"])
         if link["criterion"].encode() not in frozen:

@@ -34,35 +34,40 @@
       "task": "XPR-TSK-ASIS-R04-01",
       "path": "doc/architecture/duration.rst",
       "criterion": "ReadVodRange y VodRangeTotal comprueban 206",
-      "task_anchor": "XPR-TSK-ASIS-R04-01"
+      "task_anchor": "XPR-TSK-ASIS-R04-01",
+      "render_revision": "4ea77dd05584c43b5d09e8a60e33ba45a44175ba"
     },
     {
       "requirement": "REC-04",
       "task": "XPR-TSK-ASIS-R04-03",
       "path": "doc/architecture/duration.rst",
       "criterion": "H04/H12/H13 rechazan contradicción",
-      "task_anchor": "Conciliación residual XPR-TSK-ASIS-R04-03"
+      "task_anchor": "Conciliación residual XPR-TSK-ASIS-R04-03",
+      "render_revision": "4ea77dd05584c43b5d09e8a60e33ba45a44175ba"
     },
     {
       "requirement": "REC-05",
       "task": "XPR-TSK-ASIS-D02-01",
       "path": "doc/architecture/session-race.rst",
       "criterion": "vigencia del dueño y admisión de efecto",
-      "task_anchor": "Observación documental XPR-TSK-ASIS-D02-01"
+      "task_anchor": "Observación documental XPR-TSK-ASIS-D02-01",
+      "render_revision": "4ea77dd05584c43b5d09e8a60e33ba45a44175ba"
     },
     {
       "requirement": "REC-06",
       "task": "XPR-TSK-ASIS-D04-03",
       "path": "doc/requirements/installer-contracts.rst",
       "criterion": "Un ZIP válido no confiere autoridad.",
-      "task_anchor": "XPR-TSK-ASIS-D04-03"
+      "task_anchor": "XPR-TSK-ASIS-D04-03",
+      "render_revision": "4ea77dd05584c43b5d09e8a60e33ba45a44175ba"
     },
     {
       "requirement": "REC-06",
       "task": "XPR-TSK-ASIS-D04-04",
       "path": "doc/requirements/installer-contracts.rst",
       "criterion": "sintética vigente no admite el candidato OTA",
-      "task_anchor": "XPR-TSK-ASIS-D04-04"
+      "task_anchor": "XPR-TSK-ASIS-D04-04",
+      "render_revision": "4ea77dd05584c43b5d09e8a60e33ba45a44175ba"
     }
   ]
 }

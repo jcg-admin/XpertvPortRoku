@@ -1,0 +1,14 @@
+PASS {"actual":1,"expected":1,"label":"Compatible HLS routes direct with no Bridge host"}
+PASS {"actual":0,"expected":0,"label":"Retired SRT node cannot publish"}
+PASS {"actual":1,"expected":1,"label":"Current SRT node publishes"}
+PASS {"actual":"new","expected":"new","label":"Only current SRT text is selected"}
+PASS {"actual":true,"expected":true,"label":"Stale URL not cached"}
+PASS {"actual":false,"expected":false,"label":"Off only hides subtitles"}
+PASS {"actual":1,"expected":1,"label":"SRT handling does not restart media"}
+PASS {"actual":0,"expected":0,"label":"C04 never requested Bridge"}
+PASS {"actual":false,"expected":false,"label":"No Bridge fallback without configured host"}
+[XuperBridge] Pistas directas fallaron ( no direct alternatives ); intentando Puente PC
+PASS {"actual":true,"expected":true,"label":"Configured Bridge receives fallback after direct exhaustion"}
+PASS {"actual":1,"expected":1,"label":"Bridge fallback invoked only once"}
+PASS {"actual":false,"expected":false,"label":"No repeated fallback after Bridge use"}
+FAILURES= 0

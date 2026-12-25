@@ -16,6 +16,7 @@ import project_management_reconciliation
 import project_management_reproduced
 import project_management_populations
 import project_management_audio
+import project_management_autonomy
 import project_management_adjudication
 import project_management_catalog as catalog_history
 import project_management_coordination as coordination
@@ -701,6 +702,7 @@ def build(root):
     view_consistency.apply(root, sheets, summary)
     portable_adjudication.apply(root, sheets, summary)
     native_qualification.apply(root, sheets, summary)
+    project_management_autonomy.apply(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
 
 

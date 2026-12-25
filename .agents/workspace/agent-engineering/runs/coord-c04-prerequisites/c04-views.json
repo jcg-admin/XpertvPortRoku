@@ -1,0 +1,22 @@
+{
+  "authority": "doc/architecture/as-is-views.rst",
+  "task": "XPR-TSK-ASIS-C04-01",
+  "status": "prepared_not_started",
+  "remaining_required": "XPR-TSK-ASIS-Q03-02",
+  "views": [
+    ["logical", 14, "C02/R02/R05: consumidores e inventario", "Eventos y campos dinámicos"],
+    ["development", 32, "C03/Q02: fuentes, imports y artefactos", "Dependencias dinámicas no agotadas"],
+    ["process", 48, "R02/R03/D02/D05: intento, propietario y retiro", "Confirmación nativa de terminación"],
+    ["physical", 66, "Q01/Q02/D05: perfiles y arneses", "Topología y dispositivos físicos"],
+    ["data", 83, "R04/R05/D04: identidad, PTS y provisionales", "Continuidad y persistencia en uso real"],
+    ["behavior", 101, "R01–R05: fronteras y dobles; 12 casos independientes de autonomía", "Continuidad Live/VOD física"],
+    ["security", 119, "C02/D04/R03: autoridad, cabeceras y OTA separadas", "Identidad TLS y efecto real"],
+    ["build", 137, "Q01/Q02: perfiles originales y límites", "Aislamiento actual y contraste de catálogos Q03-01"],
+    ["traceability", 151, "C03: referencias, insumos y render estricto", "Q03-02 aún depende de Q03-01"]
+  ],
+  "downstream": {
+    "C05-01": ["C04-01"],
+    "C06-01": ["C01-01", "C05-01"]
+  },
+  "boundary": "Preparación bajo revisión independiente. No equivale a ejecución, aceptación integral ni autorización para transición institucional."
+}

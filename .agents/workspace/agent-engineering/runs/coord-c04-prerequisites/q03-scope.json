@@ -1,0 +1,15 @@
+{
+  "revision": "4ea77dd05584c43b5d09e8a60e33ba45a44175ba",
+  "tasks": ["XPR-TSK-ASIS-Q03-01", "XPR-TSK-ASIS-Q03-02"],
+  "controls": {
+    "xml": "PASS",
+    "resources": "PASS",
+    "structure": {"result": "FAIL", "tracked": 8704, "generated": 9129, "added": 2894, "removed": 2469, "files_changed": 6, "missing": 0},
+    "transports": {"result": "FAIL", "tracked": 428, "generated": 438, "added": 203, "removed": 193, "files_changed": 4, "required_detectors_missing": 0},
+    "build_isolation": "NOT_RUN",
+    "legacy_synthetic": {"clean": 8, "fail_under_inherited_node_options_before_fixture_fix": 2, "fixture_and_negative_controls_after_fix": 4, "real_activation": false},
+    "x02_verified": 30
+  },
+  "next_action": "Conciliar cambios de los catálogos por fuente y verificar aislamiento en un laboratorio contractual; no actualizar TSV por cantidad.",
+  "boundary": "Q03-02 conserva el requisito formal Q03-01 aun con insumos y render comprobados. No se promueve ningún artefacto."
+}

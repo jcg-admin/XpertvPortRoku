@@ -1,0 +1,13 @@
+test_env_inert_defaults (test_legacy_interfaces.Legacy.test_env_inert_defaults) ... ok
+test_legacy_provision_guidance (test_legacy_interfaces.Legacy.test_legacy_provision_guidance) ... ok
+test_no_prepare_activation (test_legacy_interfaces.Legacy.test_no_prepare_activation) ... ok
+test_node_legacy_guidance (test_legacy_interfaces.Legacy.test_node_legacy_guidance) ... ok
+test_node_path_substitution (test_legacy_interfaces.Legacy.test_node_path_substitution) ... ok
+test_real_path_activation_and_stale_variables (test_legacy_interfaces.Legacy.test_real_path_activation_and_stale_variables) ... ok
+test_recovery_build_requires_activation (test_legacy_interfaces.Legacy.test_recovery_build_requires_activation) ... ok
+test_selected_python_group (test_legacy_interfaces.Legacy.test_selected_python_group) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.559s
+
+OK

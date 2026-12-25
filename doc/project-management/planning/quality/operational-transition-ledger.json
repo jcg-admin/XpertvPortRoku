@@ -1081,6 +1081,50 @@
       "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
       "decision_revision": "dd41a8c29b571b3c02e5939762353cd8492a9853",
       "decision_sha256": "8e672438af1be4597958c85d85cfe9c39ace3f9df9a9f567d63483ee6fd9d430"
+    },
+    {
+      "sequence": 101,
+      "increment": "coordination_documentary_qualification",
+      "task": "XPR-TSK-ASIS-C02-01",
+      "decision": "qualification_verified",
+      "from": "in_progress",
+      "to": "qualification",
+      "decision_source": "doc/project-management/planning/quality/recovered-qualification.json",
+      "decision_revision": "7456f1a69fd9d7fecf36dfe58c53dfbdf0737a8d",
+      "decision_sha256": "59dfd8850587221fa2efbdfba9c19cf35d5e49801efc3b84f4b3191eb7fa978d"
+    },
+    {
+      "sequence": 102,
+      "increment": "coordination_documentary_acceptance",
+      "task": "XPR-TSK-ASIS-C02-01",
+      "decision": "acceptance_granted",
+      "from": "qualification",
+      "to": "accepted",
+      "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "decision_revision": "7456f1a69fd9d7fecf36dfe58c53dfbdf0737a8d",
+      "decision_sha256": "c0ce344a1894af4a11cedb8a02e12e73582ba0eb95c8907e674a800b7bcad9ac"
+    },
+    {
+      "sequence": 103,
+      "increment": "coordination_documentary_qualification",
+      "task": "XPR-TSK-ASIS-C03-01",
+      "decision": "qualification_verified",
+      "from": "in_progress",
+      "to": "qualification",
+      "decision_source": "doc/project-management/planning/quality/recovered-qualification.json",
+      "decision_revision": "7456f1a69fd9d7fecf36dfe58c53dfbdf0737a8d",
+      "decision_sha256": "59dfd8850587221fa2efbdfba9c19cf35d5e49801efc3b84f4b3191eb7fa978d"
+    },
+    {
+      "sequence": 104,
+      "increment": "coordination_documentary_acceptance",
+      "task": "XPR-TSK-ASIS-C03-01",
+      "decision": "acceptance_granted",
+      "from": "qualification",
+      "to": "accepted",
+      "decision_source": "doc/project-management/planning/quality/recovered-acceptance.json",
+      "decision_revision": "7456f1a69fd9d7fecf36dfe58c53dfbdf0737a8d",
+      "decision_sha256": "c0ce344a1894af4a11cedb8a02e12e73582ba0eb95c8907e674a800b7bcad9ac"
     }
   ],
   "baseline_model_sha256": "b8243e0806bffc230119916d29f80e97f0c8c20215ac5cb19df7d9a3de6b7e93",
