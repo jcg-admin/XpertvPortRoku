@@ -34,3 +34,15 @@ VodDurTask dentro de una escena de laboratorio. Se verificó localmente
 la medición de 71 s por PTS y dos cues SubRip después de cinco controles
 HTTP con recursos válidos. La ejecución física de esos dos componentes
 sigue NOT_RUN, sin inferir arranque, Video ni reproducción del canal.
+
+Dirección reportó el run D05 y aportó sus tres originales. La primera
+falla fue la comparación de la ACL restaurada del directorio del fixture,
+después de observar la denegación Win32 5 y preservar identidad y bytes.
+El caso de recuperación no quedó satisfecho; no se alcanzó el caso
+abrupto. No es evidencia de pérdida del archivo productivo. El siguiente
+paso es discriminar diferencia de descriptor, herencia y representación
+sin rebajar el criterio ni repetir automáticamente el kit.
+
+Python 3.14.11 (Linux): ocho controles del servidor diagnóstico y cinco
+del servidor de componentes pasaron en loopback. Este resultado no
+acredita el servidor Windows, la conectividad LAN ni la ejecución física.

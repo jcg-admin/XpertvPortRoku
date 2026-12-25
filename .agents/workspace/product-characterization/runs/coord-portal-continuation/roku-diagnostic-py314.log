@@ -1,0 +1,12 @@
+127.0.0.1 - - [25/Dec/2026 15:10:38] "GET /media/master.m3u8 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 15:10:38] "HEAD /media/av.ts HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 15:10:38] "GET /media/av.ts HTTP/1.1" 206 -
+127.0.0.1 - - [25/Dec/2026 15:10:38] "GET /media/av.ts HTTP/1.1" 416 -
+127.0.0.1 - - [25/Dec/2026 15:10:38] "GET /media/av.ts HTTP/1.1" 416 -
+127.0.0.1 - - [25/Dec/2026 15:10:38] code 404, message Not Found
+127.0.0.1 - - [25/Dec/2026 15:10:38] "GET / HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 15:10:38] code 404, message Not Found
+127.0.0.1 - - [25/Dec/2026 15:10:38] "GET /media/../serve_lan.py HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 15:10:38] code 403, message Forbidden
+127.0.0.1 - - [25/Dec/2026 15:10:38] "GET /media/master.m3u8 HTTP/1.1" 403 -
+PASS: ocho controles HTTP; sólo loopback.

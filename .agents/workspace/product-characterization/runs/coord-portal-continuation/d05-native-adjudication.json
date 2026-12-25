@@ -1,0 +1,68 @@
+{
+  "original_message": "Sentinel_8bbeba73c3d08191a2036813e9b57dec",
+  "original_library": "libfile_29abc0935ea0819190d28b64c82798dc",
+  "original_bytes": 1288,
+  "original_sha256": "1b99c156aeee0f4965938fc162a54115900080d6f8614a172f6e143688e871a5",
+  "originals": {
+    "execution.json": "9b19818bb2cc476f0f111bbdd4e1679b1f27a8bcf14093b11952d63bc8d3b84d",
+    "stderr.log": "4668fe6746f2476c8d3fca2564a37bc1103a2037cb56c5031716f0476036da8c",
+    "stdout.log": "e8ece876ade32932893743256a04938f4867e688a37e045126f09f9bfc4f23ac"
+  },
+  "run": {
+    "product_fixture_revision": "eb50561fb574a9afc49da09e70c25324618117fa",
+    "archive_sha256": "cf95e6595c4afd5304e7d2c509b041382393c420de9d7bc44cd5dd5fef48d5c3",
+    "executable_sha256": "fd7637fa53e4e1c624fe6eeb8be3a48b94923ea5817d6081d44b9d151b164525",
+    "dotnet_release": 533509,
+    "recorded_utc": "2026-12-25T21:06:56.481899+00:00",
+    "exit_code": 1,
+    "timed_out": false,
+    "stdout_sha256": "e8ece876ade32932893743256a04938f4867e688a37e045126f09f9bfc4f23ac",
+    "stderr_sha256": "4668fe6746f2476c8d3fca2564a37bc1103a2037cb56c5031716f0476036da8c",
+    "results": [
+      {
+        "id": "acl_denial",
+        "observed": "REVIEW",
+        "marker": "PASS ACL denial and recovery"
+      },
+      {
+        "id": "abrupt_child_reopen",
+        "observed": "REVIEW",
+        "marker": "PASS abrupt fixture interruption and recovery"
+      }
+    ],
+    "observation_validation": {
+      "acl_denial": false,
+      "abrupt_child_reopen": false
+    },
+    "requires_independent_adjudication": true,
+    "campaign_0007_reexecuted": false
+  },
+  "recorded_observations": [
+    {
+      "stage": "environment",
+      "filesystem": "NTFS",
+      "net48_release": 533509,
+      "scoped_fixture_only": true,
+      "campaign_0007_started": false
+    },
+    {
+      "case": "acl_denial",
+      "stage": "denied_reopen",
+      "win32_code": 5,
+      "pending_entries": 1,
+      "journal_entries": 1,
+      "diagnostic_basename": "owned.bin",
+      "identity_preserved": true,
+      "owned_sha256_before": "cc4d5322eee436390969fa3aae88353cfd9e1697688f39c3023378d57bb48c94",
+      "owned_sha256_while_denied": "cc4d5322eee436390969fa3aae88353cfd9e1697688f39c3023378d57bb48c94"
+    }
+  ],
+  "adjudication": {
+    "acl_denial": "native_denial_observed_recovery_not_verified",
+    "abrupt_child_reopen": "NOT_RUN",
+    "first_failure": "System.InvalidOperationException: Fixture directory ACL restoration",
+    "cause_of_dacl_mismatch": "not_determined",
+    "obligation_closed": false,
+    "repeat_authorized": false
+  }
+}

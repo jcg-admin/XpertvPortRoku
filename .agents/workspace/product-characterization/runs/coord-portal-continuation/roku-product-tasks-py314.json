@@ -1,0 +1,20 @@
+{
+  "loopback_http_pass": 5,
+  "production_helper_duration_seconds": 71,
+  "production_helper_srt_cues": [
+    {
+      "e": 2.5,
+      "s": 0.5,
+      "t": "LAB UNO"
+    },
+    {
+      "e": 5.5,
+      "s": 3,
+      "t": "LAB DOS"
+    }
+  ],
+  "native_scenegraph": "NOT_RUN",
+  "product_startup": "NOT_RUN",
+  "brs": "0.45.0",
+  "node": "v22.16.0"
+}

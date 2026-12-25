@@ -12,6 +12,7 @@ C02 = "XPR-PBI-ASIS-C02"
 LOCAL = "portal_permanent_control"
 D05_RETURN = "doc/project-management/planning/quality/d05-native-reported-review.json"
 D05_OBLIGATION = "XPR-COORD-OBL-D05"
+D05_ADJUDICATION = str(Path(CONTROL).with_name("d05-native-adjudication.json"))
 CASES = {
     "catalog-page-retry": {"network", "malformed", "missing", "stale"},
     "poster-provenance": {
@@ -110,7 +111,7 @@ def apply(root: Path, sheets, summary):
     board = next(row for row in sheets["Task Board"]["rows"] if row[0] == C06)
     board[19] = ("Ingeniería activa. Aviso VOD integrado; renovación local verificada. "
                  "Inicio y reproducción del canal completo aún sin cualificación física. "
-                 "D05 ejecutado según Dirección: dos REVIEW por adjudicar. Roku diagnóstico pendiente. "
+                 "D05: denegación nativa verificada, restauración no acreditada y corte no ejecutado. Roku diagnóstico pendiente. "
                  "C01 y las 91 entradas siguen pendientes fuera de ruta crítica.")
     board[20] = " | ".join(filter(None, [board[20], log["path"]]))
     backlog = sheets["Product Backlog"]
@@ -168,12 +169,12 @@ def record_d05_return(root, sheets, summary):
     revision = report["published_base"]
     audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
     tracker = summary["hybrid_readiness"]["kits"]["windows_d05"]
-    tracker.update({"reported_executed": 2, "reported_review": 2, "adjudicated": 0})
+    tracker.update({"runner_execution_reported": True, "reported_review": 2, "adjudicated": 2})
     summary["hybrid_readiness"]["kits_not_run"] = 2
     d05 = next(row for row in sheets["Action Register"]["rows"] if row[0] == D05_OBLIGATION)
-    d05[7] = ("Dirección reportó dos REVIEW en Windows. Recuperar el expediente original, "
-              "verificar identidad, código de salida y observaciones ACL/corte. No repetir ni aceptar.")
-    d05[8] += " | " + D05_RETURN
+    d05[7] = ("Win32 5 y archivo preservado. El arnés se detuvo al verificar la ACL del "
+              "directorio; corte abrupto NOT_RUN. Determinar la diferencia de DACL antes de repetir.")
+    d05[8] += " | " + D05_RETURN + " | " + D05_ADJUDICATION
     archive = next(row for row in sheets["Evidence Register"]["rows"]
                    if row[9] == "prepared_native_not_run" and row[1] == tracker["archive"])
     archive[9] = "prepared_native_run_reported"
@@ -189,3 +190,32 @@ def record_d05_return(root, sheets, summary):
     sheets["Traceability Matrix"]["rows"].append([
         D05_RETURN, "EVIDENCES", D05_OBLIGATION, "native_operator_report", D05_RETURN,
     ])
+
+    native = audit.read(root, D05_ADJUDICATION)
+    result = native["adjudication"]
+    run = native["run"]
+    observations = native["recorded_observations"]
+    if (run["archive_sha256"] != archive[3] or run["exit_code"] != 1 or run["timed_out"]
+            or native["originals"]["stdout.log"] != run["stdout_sha256"]
+            or native["originals"]["stderr.log"] != run["stderr_sha256"]
+            or [(r["id"], r["observed"]) for r in run["results"]] !=
+            [("acl_denial", "REVIEW"), ("abrupt_child_reopen", "REVIEW")]
+            or [r["stage"] for r in observations] != ["environment", "denied_reopen"]
+            or observations[0]["filesystem"] != "NTFS" or observations[1]["win32_code"] != 5
+            or not observations[1]["identity_preserved"]
+            or observations[1]["owned_sha256_before"] != observations[1]["owned_sha256_while_denied"]
+            or observations[1]["pending_entries"] != 1 or observations[1]["journal_entries"] != 1
+            or result["abrupt_child_reopen"] != "NOT_RUN"
+            or result["acl_denial"] != "native_denial_observed_recovery_not_verified"
+            or result["obligation_closed"] or result["repeat_authorized"]):
+        raise ValueError("D05 native partial evidence or disposition changed")
+    native_path = "Library:" + native["original_library"]
+    sheets["Evidence Register"]["rows"].append([
+        D05_OBLIGATION, "D05 native results originals", native_path, native["original_sha256"],
+        native["original_bytes"], "Dirección", run["product_fixture_revision"], "available",
+        "originals_checked_partial_scope", "native_partial_evidence", D05_ADJUDICATION,
+    ])
+    sheets["Traceability Matrix"]["rows"].append([
+        native_path, "EVIDENCES", D05_OBLIGATION, "native_partial_evidence", D05_ADJUDICATION,
+    ])
+    tracker["case_disposition"] = {key: result[key] for key in ("acl_denial", "abrupt_child_reopen")}
