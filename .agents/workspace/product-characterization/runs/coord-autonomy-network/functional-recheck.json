@@ -1,0 +1,579 @@
+{
+  "base": "63ded0740cc47101d268ea049c22f637c6503e0b",
+  "source_revision": "bc624a0563de65b57d13ba12019bb6e074bafdfd",
+  "source_census": {
+    "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/source-census.json",
+    "bytes": 98062,
+    "sha256": "fabf88753ca68e763cda3fb3bd57b6110f74a6a551644f355e671d7d1b63eebf"
+  },
+  "runtime": {
+    "node": "22.16.0",
+    "npm": "10.9.2",
+    "brs": "0.45.0",
+    "bsc": "0.73.9",
+    "node_tar_sha256": "f4cb75bb036f0d0eddf6b79d9596df1aaab9ddccd6a20bf489be5abe9467e84e",
+    "brs_lock": {
+      "path": "build/toolchain/brs/package-lock.json",
+      "sha256": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393",
+      "bytes": 78952
+    },
+    "bsc_lock": {
+      "path": "build/toolchain/bsc/package-lock.json",
+      "sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+      "bytes": 42239
+    }
+  },
+  "regression_profile": "local_channel_behavior_no_physical",
+  "campaign_unchanged": true,
+  "roku_physical": "NOT_RUN",
+  "windows_native_new": "NOT_RUN",
+  "compile": {
+    "log": {
+      "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/channel.log",
+      "bytes": 464,
+      "sha256": "b1c8cb3defdd623fc20a80bc4fd7614257b35692452d4015fba3dd16161aefae"
+    },
+    "exit": {
+      "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/channel.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "regression": {
+    "audio": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/audio.log",
+        "bytes": 1278,
+        "sha256": "c8adecef5e0f6d3791622c3f772081dd514697599b792133c462f1105e328215"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/audio.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 19
+    },
+    "audio_language_priority": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/audio_language_priority.log",
+        "bytes": 2105,
+        "sha256": "07d322d9b4b5e54414e5faf9e782987783256ee64b7485ddba7dbd54674d5890"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/audio_language_priority.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 10
+    },
+    "audio_ownership": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/audio_ownership.log",
+        "bytes": 3903,
+        "sha256": "3f4a930b8f12dca311efe6b4a43cb11c0e9282128b5ddb518794392111e6e9be"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/audio_ownership.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 39
+    },
+    "bridge_transport": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/bridge_transport.log",
+        "bytes": 3702,
+        "sha256": "f92934fb4bb2f24273e0bb838d3285ae48af6c67d49662887e3365dc6f89f48e"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/bridge_transport.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 35
+    },
+    "codec_capabilities": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/codec_capabilities.log",
+        "bytes": 2437,
+        "sha256": "0ce63366e0c80fdbe94ac88a3d5882870e2dc27396463c115a6af13427d3b5b1"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/codec_capabilities.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 23
+    },
+    "manifest": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/manifest.log",
+        "bytes": 1196,
+        "sha256": "7ca462f88a5385765e5443e8af2315f2ed9bc184703462a3bb0c9b9a6a93e316"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/manifest.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 12
+    },
+    "manifest_window": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/manifest_window.log",
+        "bytes": 6049,
+        "sha256": "6432305ec68e92fcd04b96f0a2671a5d7b1a71997f102b8aeafcf83f82140886"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/manifest_window.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 48
+    },
+    "playback_transitions": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/playback_transitions.log",
+        "bytes": 3703,
+        "sha256": "253abd123e785fc02ca8d674c77bd97a0e0996aa4d8ad3ce1e3c9af038b27dcd"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/playback_transitions.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 31
+    },
+    "session_delivery": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/session_delivery.log",
+        "bytes": 6959,
+        "sha256": "976e3b95cf78790b2c1a745d14ac1641fb7e7a90529d3d270533a014fe0b9270"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/session_delivery.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 64
+    },
+    "session_ownership": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/session_ownership.log",
+        "bytes": 4491,
+        "sha256": "5c865bbb52fdf3c66074214f544a4904f43ebe6939a40f08ce016710270aa140"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/session_ownership.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 46
+    },
+    "track_selection": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/track_selection.log",
+        "bytes": 3468,
+        "sha256": "96dc46f3b7facdbf252392157752a80a9b1a2862600beba4b8719c9647403638"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/replay/track_selection.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 35
+    }
+  },
+  "instrumentation": {
+    "audio": {
+      "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/instrumentation/audio.json",
+      "bytes": 437,
+      "sha256": "a0749e523f50fcee699bbad5131bd7b1b92c0be485b54b6e03c46ac1d555746b"
+    },
+    "audio_language_priority": {
+      "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/instrumentation/audio_language_priority.json",
+      "bytes": 928,
+      "sha256": "8a3d8f3bde1a775e26f145b69689806010df3f17a8c34ca0a3899554ebeab9f6"
+    },
+    "audio_ownership": {
+      "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/instrumentation/audio_ownership.json",
+      "bytes": 1567,
+      "sha256": "e547072f425cad2225c91ec9e9191e304ba681ca3981cf969820c3ccdaad720a"
+    },
+    "bridge_transport": {
+      "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/instrumentation/bridge_transport.json",
+      "bytes": 375,
+      "sha256": "928f5fee93feba273083cf8e294d2fdd0bb24c1dc3166898d29e1b97518fbdc3"
+    },
+    "codec_capabilities": {
+      "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/instrumentation/codec_capabilities.json",
+      "bytes": 491,
+      "sha256": "3a447c3e7fed8b22461894ac6f6578bc6f691522a62a864aa1f73ed2a18e850e"
+    },
+    "manifest": {
+      "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/instrumentation/manifest.json",
+      "bytes": 416,
+      "sha256": "3d9cf7d16033262e7767bd9dea41c00687a3b87cc0ce89d241ea25ddeaeed898"
+    },
+    "manifest_window": {
+      "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/instrumentation/manifest_window.json",
+      "bytes": 692,
+      "sha256": "655fefe7d6cdf3e39a20b9ccc70195ca00317bcf9e3e3f0aff69bdb4145279c4"
+    },
+    "playback_transitions": {
+      "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/instrumentation/playback_transitions.json",
+      "bytes": 1181,
+      "sha256": "6a0ddb01f6a7841c71cc79307257de438fa4f453edfce4e3e2ce0dd70fa46c20"
+    },
+    "session_delivery": {
+      "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/instrumentation/session_delivery.json",
+      "bytes": 1679,
+      "sha256": "8204b99535323bd3c48643066b63e41fe9f849ba0390d20c9cdec552d98bca24"
+    },
+    "session_ownership": {
+      "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/instrumentation/session_ownership.json",
+      "bytes": 1415,
+      "sha256": "b117f77c56b27edd2ece9f38e4cd4401734b166b64263e688d1b737f03de6122"
+    },
+    "track_selection": {
+      "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/instrumentation/track_selection.json",
+      "bytes": 1110,
+      "sha256": "43f926fe4eba2aecf4c4e6294568944a7ce0d99b14a644a51468901f1c32c7a0"
+    }
+  },
+  "instrumentation_counted": false,
+  "directed_phases": [
+    {
+      "label": "HEVC gate",
+      "class": "unit_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "63ded0740cc47101d268ea049c22f637c6503e0b",
+      "phase": "red",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-hevc-route-gate/red.log",
+        "sha256": "651af333c4f6c8df6f72816db8e51922845f61089684824e352d1be4b23ea295",
+        "bytes": 3179
+      }
+    },
+    {
+      "label": "HEVC gate",
+      "class": "unit_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "1016a5552c21ac9b491754f3cd8c5a3e91397130",
+      "phase": "green",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-hevc-route-gate/green.log",
+        "sha256": "b8cf29fa080fac036e748e45619c357a826e6b7177bbc4fc92b30971b44596ba",
+        "bytes": 2791
+      }
+    },
+    {
+      "label": "Bridge explicit preference",
+      "class": "unit_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "63ded0740cc47101d268ea049c22f637c6503e0b",
+      "phase": "red",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-bridge-preference/red.log",
+        "sha256": "243231117fcd747a47ab5014fb9048c76ee1d068caa769d617f119a0162b329a",
+        "bytes": 1215
+      }
+    },
+    {
+      "label": "Bridge explicit preference",
+      "class": "unit_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "1016a5552c21ac9b491754f3cd8c5a3e91397130",
+      "phase": "green",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-bridge-preference/green.log",
+        "sha256": "020f39385c4941000d880c907477f69fc9d3e924e6c96b11198578581e7fe5ae",
+        "bytes": 1164
+      }
+    },
+    {
+      "label": "VOD and preference composition",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "63ded0740cc47101d268ea049c22f637c6503e0b",
+      "phase": "red",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-hevc-route-gate/composed-red.log",
+        "sha256": "2fadf045231e743aed3a7500059749dc2f4df17bc1b3b5058922a0a3162d29aa",
+        "bytes": 2167
+      }
+    },
+    {
+      "label": "VOD and preference composition",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "1016a5552c21ac9b491754f3cd8c5a3e91397130",
+      "phase": "green",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-hevc-route-gate/composed-green.log",
+        "sha256": "c5fecf0620c57dba6b1c66b493c3fec61e4593c1ed72f53a5c0fb6b5f7e41102",
+        "bytes": 1732
+      }
+    },
+    {
+      "label": "Live categories envelope",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "63ded0740cc47101d268ea049c22f637c6503e0b",
+      "phase": "red",
+      "format": "jsonl",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-catalog-category-envelope/red.jsonl",
+        "sha256": "b7afa4f6a658ae0d01a6d38d22e8e7b7df2050189d40bc3c2eab86033d7904b1",
+        "bytes": 1122
+      }
+    },
+    {
+      "label": "Live categories envelope",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "5e80197195fccf464bd13a205e861b8c2263fe75",
+      "phase": "green",
+      "format": "jsonl",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-catalog-category-envelope/green.jsonl",
+        "sha256": "1726ea5de3c979319db0da3de74837af05810798bea37b9aafdd138dfbe1af19",
+        "bytes": 1009
+      }
+    },
+    {
+      "label": "Live startup provider",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "5e80197195fccf464bd13a205e861b8c2263fe75",
+      "phase": "red",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-live-startup-provider/red.log",
+        "sha256": "7e783230ce8c42d59921578431654e84ed35740f6af0b50dc1b4e8d9df6d13be",
+        "bytes": 301
+      }
+    },
+    {
+      "label": "Live startup provider",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "f2ffd57d2e944f28f021f06150cc932d9cd429d7",
+      "phase": "green",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-live-startup-provider/green.log",
+        "sha256": "7c9bb57430d67373abf0419133f596a0b3633cd78ddaa6a87c265d165e47ca47",
+        "bytes": 301
+      }
+    },
+    {
+      "label": "Live categories members",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "f2ffd57d2e944f28f021f06150cc932d9cd429d7",
+      "phase": "red",
+      "format": "jsonl",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-catalog-category-members/red.jsonl",
+        "sha256": "a97894884e0a60f161dd1adc175066ae1b25c99e3f14ea87642cf274e372e34b",
+        "bytes": 636
+      }
+    },
+    {
+      "label": "Live categories members",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "0b2048da7842ffdfefa93f91a2a3afcb476742a4",
+      "phase": "green",
+      "format": "jsonl",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-catalog-category-members/green.jsonl",
+        "sha256": "ce281b1ef98f0ced8697b0de7af666112e76862fd73387a07a249e12b2ed2ce5",
+        "bytes": 633
+      }
+    },
+    {
+      "label": "Bridge settings save",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "0b2048da7842ffdfefa93f91a2a3afcb476742a4",
+      "phase": "red",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-bridge-explicit-save/red.log",
+        "sha256": "ca40c9070b345c638e104d0200cca2372b79f156596bd4ecafa5cb50b9f3151e",
+        "bytes": 517
+      }
+    },
+    {
+      "label": "Bridge settings save",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "b1308ed953bd2e1297770bb66b039ca86d22f67b",
+      "phase": "green",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-bridge-explicit-save/green.log",
+        "sha256": "dd74649496271bb2ab613d7401091fef361282dbd346f850a88f5a57c3a6abab",
+        "bytes": 379
+      }
+    },
+    {
+      "label": "HLS and SRT variant substitution",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "9c591ce4d43799a86cbb8e2ea61932f21091d8b3",
+      "phase": "characterization",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-hls-srt-variant-switch/run.log",
+        "sha256": "fc30df58480b0a1b52c9215a6efa93b7c307d33a0e757ea723c1600b6ec3197c",
+        "bytes": 1161
+      }
+    },
+    {
+      "label": "VOD duration production flow",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-PBI-ASIS-R04",
+      "source_revision": "63ded0740cc47101d268ea049c22f637c6503e0b",
+      "phase": "characterization",
+      "format": "duration",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-duration-flow/stdout.log",
+        "sha256": "7df09efcfaa23f48fb9f8ed5054e729d1663fa4806766288c150a0a2e4428c1f",
+        "bytes": 146
+      }
+    },
+    {
+      "label": "D05 mixed journal sweep",
+      "class": "integration_with_doubles",
+      "scope_owner": "XPR-COORD-OBL-D05",
+      "source_revision": "63ded0740cc47101d268ea049c22f637c6503e0b",
+      "phase": "characterization",
+      "format": "lines",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-d05-journal-isolation/cases.log",
+        "sha256": "cd3138b0649ec4dab7a30b587be3cf036aaf1dcf68da053d0e105b8f0df244f9",
+        "bytes": 228
+      }
+    },
+    {
+      "label": "VOD compatible variant prompt",
+      "class": "unit_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "eb50561fb574a9afc49da09e70c25324618117fa",
+      "phase": "red",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-cta-draft/red.log",
+        "bytes": 331,
+        "sha256": "a417ee9d5cfe5bf3fa6aa66d2b0424090f921a17b63e58b16ed2d8ed090ce449"
+      }
+    },
+    {
+      "label": "VOD compatible variant prompt",
+      "class": "unit_with_doubles",
+      "scope_owner": "XPR-TSK-ASIS-C06-01",
+      "source_revision": "a5c9b9d1788bb38ab779972ef03b762a54e3a39e",
+      "phase": "green",
+      "format": "brs",
+      "input": {
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-cta-draft/green.log",
+        "bytes": 331,
+        "sha256": "23269a781c379f6c8c0bb82cc1c54df9bfb28fc0c08d6fb252e0a89a5583c272"
+      }
+    }
+  ],
+  "directed_counted_in_current": false,
+  "d05_mutation": {
+    "log": {
+      "path": ".agents/workspace/product-characterization/runs/coord-d05-journal-isolation/mutation.log",
+      "sha256": "0a156d783d0a7e498e9f7063ec07a735520c33fbb038fedbb0bede85b8531df2",
+      "bytes": 248
+    },
+    "exit": {
+      "path": ".agents/workspace/product-characterization/runs/coord-d05-journal-isolation/mutation.exit",
+      "sha256": "e726b440cc164001999e718b51780d80314709efe06e7857282377be9111127b",
+      "bytes": 4
+    },
+    "is_product_defect": false
+  },
+  "duration_scope": {
+    "path": ".agents/workspace/product-characterization/runs/coord-vod-duration-flow/receipt.json",
+    "sha256": "56bff895a0811f95065e73a115fbbe215663a0f6ac3667dd69af5b038c53dc08",
+    "bytes": 771
+  },
+  "prior_evidence": {
+    "path": ".agents/workspace/product-characterization/runs/coord-hybrid-recheck/functional-recheck.json",
+    "bytes": 23203,
+    "sha256": "3109b82822a0e645cd41fb3e1be9f8488bfcbc565853fe18e8a48281a5f3b520"
+  },
+  "loopback": {
+    "path": ".agents/workspace/product-characterization/runs/coord-hybrid-recheck/hls-loopback.json",
+    "bytes": 1165,
+    "sha256": "564904f2b2a2cfa1f56d2c90033b299b7f4fd6fb7bf46a077daa373de89db805"
+  },
+  "permanent_probes": {
+    "path": ".agents/workspace/product-characterization/runs/coord-hybrid-recheck/current.log",
+    "bytes": 669,
+    "sha256": "1f53db2794a2698f6059dd904e5d7b074d609c5de11872573aba373f7854284d"
+  },
+  "native_kits": {
+    "source_revision": "665d9fcec8a640778d98b36704a473b65de9f0fa",
+    "kits": {
+      "windows_d05": {
+        "archive": "xpr-d05-supplement-windows.zip",
+        "sha256": "cf95e6595c4afd5304e7d2c509b041382393c420de9d7bc44cd5dd5fef48d5c3",
+        "bytes": 41592,
+        "execution": "NOT_RUN",
+        "cases": [
+          "acl_denial",
+          "abrupt_child_reopen"
+        ],
+        "scope": "net48 en NTFS fijo, usuario ordinario; s\u00f3lo fixture y su hijo",
+        "owner": "XPR-COORD-OBL-D05",
+        "proof": {
+          "path": "tests/desktop/d05_supplement/build-evidence.txt",
+          "bytes": 372,
+          "sha256": "ec30db6c825c7e1a93565e9dd5a6cd8f85a05b146ea029fd7bce125f7af28f74"
+        },
+        "library_file_id": "libfile_21910aed65888191a3d3c8631b81f32e",
+        "custody_verified": true
+      },
+      "roku_lan": {
+        "archive": "xpr-roku-native-lan-kit.zip",
+        "sha256": "0d52e25b845afc21090a54b93dac02b00ce0a68e427b9d4e87265f636532c84c",
+        "bytes": 1005342,
+        "execution": "NOT_RUN",
+        "cases": [
+          "ROKU-LAN-HLS-VIDEO",
+          "ROKU-LAN-HLS-AV",
+          "ROKU-LAN-TS-AV",
+          "ROKU-LAN-SUBRIP"
+        ],
+        "scope": "Canal diagn\u00f3stico de plataforma Video, LAN aislada; sin Portal ni app productiva",
+        "owner": "XPR-TSK-ASIS-C06-01",
+        "proof": {
+          "path": "tests/roku/native_lan/media-manifest.json",
+          "bytes": 1837,
+          "sha256": "66c1ef2e715d5e0593a8e208bcd243d2a0ac84b3421f90ffee03d3f13ad9f734"
+        },
+        "library_file_id": "libfile_546aca1da66481918980f0863a10aca8",
+        "custody_verified": true
+      }
+    }
+  },
+  "portal_loopback": {
+    "path": ".agents/workspace/product-characterization/runs/coord-hybrid-recheck/portal-loopback.json",
+    "bytes": 2174,
+    "sha256": "a0a4f82e8e622424e7bc21ab7d6c887846a4eeb082479129f785913a7efb73a9"
+  },
+  "hybrid_scope_revision": "a5c9b9d1788bb38ab779972ef03b762a54e3a39e"
+}

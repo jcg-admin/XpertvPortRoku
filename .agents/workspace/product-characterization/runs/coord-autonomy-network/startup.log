@@ -1,0 +1,16 @@
+SOURCE init 19e2bc72e48cbe501ab3c4267accf87f750670f5906c5b3589ee70243e662bc5
+SOURCE PlayStartupIntro 8b786423c83371f47b173a83e033c71e328289b4e4f33de2f2259b9b607ef397
+SOURCE OnIntroTimeout f2336d42fd156a0b46c892ba516cef304fec1d65f1d86b431964f3f0aebdcbe9
+SOURCE FinishIntro 1e6dd9762eda30904f40fb4a6f3640bbbbd767798373f535641df555d742ec6c
+SOURCE TryEnterHome d56ec4377cb56cf4d37ab28035ec9261b3eb0e257c0b2956f6993f6c9d1c5766
+SOURCE ShowHome 45f99a45ecd8ed0037381b9c4d6deb39ba8f98c803b2de52708acfc1f4c32534
+SOURCE RegisterAccount 62cf964882dd4c3497f24daca36a7a3e9440a836882e29b5a2bb6a9361da2b95
+PASS  account-init
+PASS  account-ota-boundary
+PASS  account-home
+PASS  account-home-once
+PASS  no-account-init
+PASS  no-account-registration-boundary
+PASS  no-account-ota-boundary
+PASS  no-account-waits
+SUMMARY 8 PASS, 0 FAIL; revision bc624a0563de65b57d13ba12019bb6e074bafdfd; no native SceneGraph/HTTP/OTA execution

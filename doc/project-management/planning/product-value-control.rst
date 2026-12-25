@@ -144,3 +144,24 @@ sin reescritura y citar este control en el resultado. No repetir
 preflight ya acreditado si las identidades permanecen intactas. No
 considerar cantidad de código Python, pruebas, archivos o tareas como
 medida de avance funcional. No establecer STOP general.
+
+Decisión TO-BE: autonomía de red del canal
+=========================================
+
+Dirección autorizó XPR-REQ-TOBE-ROKU-AUTONOMY el 25 de diciembre de 2026.
+Complementa el diseño adjudicado de C05 y se implementa y verifica en
+C06; no modifica los resultados históricos descritos arriba.
+
+El dispositivo usa la red disponible. El canal autentica ante destinos
+autorizados, carga el catálogo y elige un stream que pueda reproducir
+directamente. Ante un cambio de red o dirección, vuelve a resolver y
+recupera la sesión que corresponda. Si el códec no es compatible,
+intenta una variante compatible o informa el impedimento, sin exigir
+un transcodificador externo.
+
+Loopback y LAN suministran respuestas y medios sintéticos. La IP
+privada del anfitrión de laboratorio no se incorpora al TO-BE. La
+instalación inicial por Developer Mode y los servicios de origen no
+equivalen a una dependencia de PC durante la reproducción. Se preserva
+la ruta AS-IS. El arranque productivo aislado y la validación física
+tienen puertas independientes; no se usa OTA real.

@@ -1,0 +1,47 @@
+Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.
+Warning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.
+PASS {"actual":"initial","expected":"initial","label":"Unarmed live state ignored"}
+PASS {"actual":0,"expected":0,"label":"Foreign proxy cannot play"}
+PASS {"actual":0,"expected":0,"label":"Old epoch cannot fall back"}
+PASS {"actual":0,"expected":0,"label":"False ready cannot play"}
+[XuperPlay] isLive= true  fmt= hls  codec=
+PASS {"actual":1,"expected":1,"label":"Live proxy starts once"}
+PASS {"actual":"http://127.0.0.1:8888/live.m3u8","expected":"http://127.0.0.1:8888/live.m3u8","label":"Local playlist URL"}
+PASS {"actual":"hls","expected":"hls","label":"Local playlist format"}
+PASS {"actual":"play","expected":"play","label":"Live control write"}
+PASS {"actual":true,"expected":true,"label":"Live buffering after play"}
+[XuperPlay] isLive= true  fmt= hls  codec=
+PASS {"actual":"http://direct.invalid/live.m3u8","expected":"http://direct.invalid/live.m3u8","label":"Direct fallback"}
+PASS {"actual":2,"expected":2,"label":"Fallback changes serial"}
+PASS {"actual":false,"expected":false,"label":"Disarmed on stop"}
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":"buffering","expected":"buffering","label":"Late live state ignored"}
+PASS {"actual":"initial","expected":"initial","label":"Early terminal stays internal"}
+PASS {"actual":"finished","expected":"finished","label":"Early terminal recorded"}
+PASS {"actual":false,"expected":false,"label":"Buffering lifts guard"}
+PASS {"actual":31,"expected":31,"label":"Buffering preserves seek"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":"PLAYBACK_PLAYING","expected":"PLAYBACK_PLAYING","label":"Playing state"}
+PASS {"actual":false,"expected":false,"label":"Playing ends spinner"}
+PASS {"actual":31,"expected":31,"label":"Applied pending position"}
+PASS {"actual":0,"expected":0,"label":"Seek consumed"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":-1,"expected":-1,"label":"Duplicate playing does not seek again"}
+PASS {"actual":true,"expected":true,"label":"Paused indicator"}
+PASS {"actual":"PLAYBACK_FINISHED","expected":"PLAYBACK_FINISHED","label":"Finished state"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":0,"expected":0,"label":"Foreign playing consumes seek"}
+PASS {"actual":31,"expected":31,"label":"Foreign playing writes current video"}
+PASS {"actual":13,"expected":13,"label":"VOD publishes live generation"}
+PASS {"actual":"PLAYBACK_CANCELLED","expected":"PLAYBACK_CANCELLED","label":"VOD cancellation"}
+PASS {"actual":"PLAYBACK_CANCELLED","expected":"PLAYBACK_CANCELLED","label":"Playing after stop ignored"}
+PASS {"actual":"stop","expected":"stop","label":"Player control still stopped"}
+PASS {"actual":"PLAYBACK_CANCELLED","expected":"PLAYBACK_CANCELLED","label":"Same video after stop ignored"}
+FAILURES= 0

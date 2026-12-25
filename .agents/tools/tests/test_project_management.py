@@ -237,14 +237,27 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(summary["native_0007"]["roku_r05_local_pass_separate"], 10)
         self.assertFalse(summary["native_0007"]["native_reexecuted"])
         directed = self.rows("Directed Results")
-        legacy = [r for r in directed if r[4] != "portal_permanent_control"
+        legacy = [r for r in directed if r[4] not in {"portal_permanent_control", "network_autonomy_local_scope"}
                   and r[0] != "VOD and SRT HTTP loopback"]
         self.assertEqual(len(legacy), 258)
-        self.assertEqual(len(directed), 280)
+        self.assertEqual(len(directed), 298)
         self.assertEqual({r[-1] for r in directed}, {"excluded"})
         self.assertEqual(summary["portable_cut"]["roku_r02_replay"], 145)
         self.assertEqual(summary["portable_cut"]["roku_r03_new_scoped_pass"], 8)
         self.assertTrue(all(r[-2] == "NOT_RUN" for r in directed))
+
+    def test_authorized_network_autonomy_is_not_product_acceptance(self):
+        from project_management_network_autonomy import KEY, read_authority
+        self.assertEqual([r[0] for r in self.rows("High Level Requirements")].count(KEY), 1)
+        self.assertNotIn(KEY, {r[0] for r in self.rows("Candidate Catalog")})
+        row = next(r for r in self.rows("Operational RTM") if r[0] == KEY)
+        self.assertEqual(row[-1], "not_granted")
+        self.assertIn("XPR-TSK-ASIS-C06-01", row[6])
+        scope = self.model["summary"]["network_autonomy"]
+        self.assertEqual((scope["criteria_native_pending"], scope["local_directed_pass"],
+                          scope["native"], scope["accepted"]), (5, 18, "NOT_RUN", False))
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            read_authority(management.ROOT, {KEY})
 
     def test_acceptance_views_separate_history_and_requirement_scope(self):
         execution = {r[0]: r for r in self.rows("Execution Register")}

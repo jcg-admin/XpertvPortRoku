@@ -16,6 +16,7 @@ import project_management_reconciliation
 import project_management_reproduced
 import project_management_populations
 import project_management_audio
+import project_management_network_autonomy
 import project_management_portal
 import project_management_functional
 import project_management_direction
@@ -709,6 +710,7 @@ def build(root):
     project_management_direction.apply(root, sheets, summary, project_management_direction.read_direction(root))
     project_management_functional.apply(root, sheets, summary)
     project_management_portal.apply(root, sheets, summary)
+    project_management_network_autonomy.apply(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
 
 

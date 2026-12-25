@@ -1,0 +1,4064 @@
+{
+  "source_revision": "bc624a0563de65b57d13ba12019bb6e074bafdfd",
+  "file_counts": {
+    "brs": 25,
+    "xml": 15,
+    "cs": 2
+  },
+  "production_sources": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/03fa1.brs",
+      "kind": "brs",
+      "sha256": "097cca911daaad98e6b65003e0fd6ba2cb5348586c672608ff81815766c7ae21",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnShown",
+          "line": 9,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Fill",
+          "line": 16,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Highlight",
+          "line": 51,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "onKeyEvent",
+          "line": 58,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Activate",
+          "line": 77,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "kind": "brs",
+      "sha256": "1ea7213de3944d395c2646eb6dc25133e6b788ea7eddc3429f0d294b7d7b4d72",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CountStarPress",
+          "line": 181,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnClockTick",
+          "line": 196,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "UpdateClock",
+          "line": 199,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnStart",
+          "line": 204,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnHalt",
+          "line": 222,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsVodSection",
+          "line": 226,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsLiveSection",
+          "line": 229,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PreviewBtnCount",
+          "line": 232,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SetGridError",
+          "line": 236,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LoadCategoriesForSection",
+          "line": 242,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LiveCategoryArray",
+          "line": 339,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnCategoriesResp",
+          "line": 346,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnCategoriesError",
+          "line": 386,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LoadVodPage",
+          "line": 392,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodPageResp",
+          "line": 408,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodPageError",
+          "line": 445,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "MaybeLoadMoreVod",
+          "line": 454,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LoadItemsForCurrentCategory",
+          "line": 463,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnItemsResp",
+          "line": 530,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodItemsResp",
+          "line": 556,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnItemsError",
+          "line": 579,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VisRows",
+          "line": 592,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "EnsureRowVisible",
+          "line": 597,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetCatId",
+          "line": 606,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LastLiveLoad",
+          "line": 611,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LiveProviderId",
+          "line": 618,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LiveStableId",
+          "line": 622,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FindLiveCategory",
+          "line": 628,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "StartLiveCategory",
+          "line": 642,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BeginLiveStartup",
+          "line": 652,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "TryNextStartupCategory",
+          "line": 680,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FindStartupChannel",
+          "line": 690,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ContinueLiveStartup",
+          "line": 711,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "TryStartupFallback",
+          "line": 735,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SavePendingLive",
+          "line": 748,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ContinueLiveResume",
+          "line": 768,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FavLoad",
+          "line": 782,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FavSave",
+          "line": 797,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FavItems",
+          "line": 802,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsChannelFav",
+          "line": 809,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsFavCat",
+          "line": 814,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "InjectFavCategory",
+          "line": 818,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RefreshFavCategoryLabel",
+          "line": 827,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ShowUiNotice",
+          "line": 842,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnUiNoticeHide",
+          "line": 853,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ShowFavToast",
+          "line": 857,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnFavToastHide",
+          "line": 867,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ToggleFavItem",
+          "line": 872,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HistoryItems",
+          "line": 907,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HistoryAdd",
+          "line": 918,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenderRail",
+          "line": 939,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenderHeader",
+          "line": 983,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SetHardwareIndicator",
+          "line": 1066,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenderHardwareSummary",
+          "line": 1075,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenderCategories",
+          "line": 1103,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenderLiveCategories",
+          "line": 1181,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CalculateFullPanelWidth",
+          "line": 1293,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenderFullLivePanel",
+          "line": 1323,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OpenFullLivePanel",
+          "line": 1501,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CloseFullLivePanel",
+          "line": 1518,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FullCategoryLoaded",
+          "line": 1524,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenderGrid",
+          "line": 1535,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ClearGridArea",
+          "line": 1570,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "MakeLiveBrowser",
+          "line": 1575,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "EnsureLiveChannelVisible",
+          "line": 1895,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "MakeStatusLabel",
+          "line": 1903,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "MakeLockedState",
+          "line": 1925,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "MakeNoHevcState",
+          "line": 1977,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "MakeErrorState",
+          "line": 1996,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "MakeEmptyState",
+          "line": 2058,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "MakeTileGrid",
+          "line": 2110,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ApplyTileCodecBadge",
+          "line": 2267,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "UrlHost",
+          "line": 2298,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RewriteUrlHost",
+          "line": 2312,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ExpandPosterFallbacks",
+          "line": 2328,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SetupPoster",
+          "line": 2369,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnPosterLoadStatus",
+          "line": 2400,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ImageUrlsForItem",
+          "line": 2432,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FirstImageUrl",
+          "line": 2468,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsLocked",
+          "line": 2474,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ItemCode",
+          "line": 2479,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodContentVersion",
+          "line": 2485,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodCodecKey",
+          "line": 2492,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodCodecForItem",
+          "line": 2497,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SaveVodCodec",
+          "line": 2507,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnDetectedVideoCodec",
+          "line": 2515,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsVodFilterContext",
+          "line": 2523,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodFilterLabel",
+          "line": 2529,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CycleVodFilter",
+          "line": 2535,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ApplyVodFilter",
+          "line": 2551,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ScheduleGridCodecProbe",
+          "line": 2596,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnGridCodecProbeTimer",
+          "line": 2605,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "StartGridCodecProbe",
+          "line": 2656,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnGridCodecProbeDone",
+          "line": 2673,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ProbeDetailItemCodec",
+          "line": 2696,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnCodecProbeResult",
+          "line": 2722,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnDetailCodecProbeResult",
+          "line": 2740,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnDetectedAudioFormat",
+          "line": 2757,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodAudioForItem",
+          "line": 2762,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodRawValue",
+          "line": 2769,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodTextValue",
+          "line": 2783,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodSynopsis",
+          "line": 2799,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodSecondaryLine",
+          "line": 2822,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "AddVodTag",
+          "line": 2836,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "AddVodTechnicalTags",
+          "line": 2852,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "EpisodeSeasonKey",
+          "line": 2876,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "EpisodeNumberText",
+          "line": 2879,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BuildVodSeasons",
+          "line": 2882,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OpenVodDetail",
+          "line": 2903,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodDetailResp",
+          "line": 2938,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodDetailError",
+          "line": 2968,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CloseVodDetail",
+          "line": 2983,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenderVodDetail",
+          "line": 3000,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenderVodErrorPanel",
+          "line": 3020,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenderVodPlayableDetail",
+          "line": 3102,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenderVodSeriesDetail",
+          "line": 3165,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OpenVodEpisodeDetail",
+          "line": 3271,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ReturnToVodSeriesDetail",
+          "line": 3282,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "StartVodDetailPlayback",
+          "line": 3289,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PlayVodDetail",
+          "line": 3297,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodDetailWarning",
+          "line": 3312,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HandleVodDetailKey",
+          "line": 3317,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HandleVodErrorKey",
+          "line": 3365,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsSeries",
+          "line": 3384,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OpenSeries",
+          "line": 3387,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnEpisodesResp",
+          "line": 3406,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ExitSeries",
+          "line": 3423,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OpenItem",
+          "line": 3438,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "DoOpenItem",
+          "line": 3473,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "StartVodPlayback",
+          "line": 3509,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ShowCodecWarning",
+          "line": 3547,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnCodecWarningButton",
+          "line": 3559,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnCodecWarningClosed",
+          "line": 3577,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PlayLiveItem",
+          "line": 3587,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "StopRecoveryTimers",
+          "line": 3648,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RecoveryCancel",
+          "line": 3654,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RecoveryWatch",
+          "line": 3660,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnRecoveryWatch",
+          "line": 3673,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RecoveryKey",
+          "line": 3682,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RecoveryEligible",
+          "line": 3688,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RecoveryQueue",
+          "line": 3697,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnRecoveryTransition",
+          "line": 3717,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnPlayerState",
+          "line": 3746,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ShowVodPlaybackError",
+          "line": 3797,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ClosePlayer",
+          "line": 3818,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PinLoad",
+          "line": 3852,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PinSave",
+          "line": 3856,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PinShowCreate",
+          "line": 3859,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnPinCreateChange",
+          "line": 3870,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnPinCreateButton",
+          "line": 3872,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnPinCreateClosed",
+          "line": 3915,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PinShowVerify",
+          "line": 3927,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnPinVerifyChange",
+          "line": 3943,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnPinVerifyButton",
+          "line": 3945,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnPinVerifyClosed",
+          "line": 3982,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PinScheduleReset",
+          "line": 3994,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnPinResetFire",
+          "line": 4006,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "UnlockAndOpenPending",
+          "line": 4019,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PinCancel",
+          "line": 4062,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PinShowError",
+          "line": 4083,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnErrorDlgClosed",
+          "line": 4092,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ClearHistoryMemory",
+          "line": 4101,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ClearFavoritesMemory",
+          "line": 4109,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ToggleFav",
+          "line": 4122,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SetSection",
+          "line": 4151,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "EnterContent",
+          "line": 4170,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "MaybeEnterPending",
+          "line": 4217,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ShowSearchDialog",
+          "line": 4223,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnSearchText",
+          "line": 4239,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnSearchButton",
+          "line": 4242,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnSearchClosed",
+          "line": 4247,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RunSearch",
+          "line": 4254,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnSearchResp",
+          "line": 4272,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnSearchErr",
+          "line": 4299,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsCatAdult",
+          "line": 4303,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ChooseCat",
+          "line": 4310,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "onKeyEvent",
+          "line": 4330,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RequestFullLiveChannel",
+          "line": 4334,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SelectFullLiveCategory",
+          "line": 4352,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ExitLiveFullscreen",
+          "line": 4384,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HandleFullLiveKey",
+          "line": 4393,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnPlayerMenuAction",
+          "line": 4514,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HandleRemoteKey",
+          "line": 4538,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Select_",
+          "line": 4609,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PinDispatch",
+          "line": 4693,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "MoveBack",
+          "line": 4703,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Move",
+          "line": 4737,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Max",
+          "line": 4899,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Min",
+          "line": 4903,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "kind": "brs",
+      "sha256": "1c5fab03f5a5dc7c2287011a126429dadca332af302173d09f37c0fcf334681f",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PlayStartupIntro",
+          "line": 36,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnIntroAudioState",
+          "line": 44,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnIntroTimeout",
+          "line": 51,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FinishIntro",
+          "line": 54,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "TryEnterHome",
+          "line": 68,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "onKeyEvent",
+          "line": 74,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnShowSettings",
+          "line": 82,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnSettingsAction",
+          "line": 89,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ShowSetup",
+          "line": 101,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ShowHome",
+          "line": 114,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnShowDebug",
+          "line": 122,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnDebugAction",
+          "line": 129,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CloseDebug",
+          "line": 143,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnSessionStale",
+          "line": 146,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RegisterAccount",
+          "line": 154,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnRenewSnToken",
+          "line": 169,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnRenewActive",
+          "line": 198,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnRenewError",
+          "line": 238,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenewFailed",
+          "line": 241,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnRetryTick",
+          "line": 261,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CheckOtaKit",
+          "line": 266,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnOtaDone",
+          "line": 278,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "kind": "brs",
+      "sha256": "38832e25d040e2e70422eae54299a6ba58c8f0d2f15b3a6fccac5d9703e46910",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnSettingsShown",
+          "line": 22,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RefreshBridgeLabel",
+          "line": 58,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CodecMarkColor",
+          "line": 66,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HighlightSettings",
+          "line": 71,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "onKeyEvent",
+          "line": 78,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ActivateSetting",
+          "line": 100,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OpenBridgeDialog",
+          "line": 129,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnBridgeDlgButton",
+          "line": 141,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnBridgeDlgClosed",
+          "line": 159,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CloseBridgeDlg",
+          "line": 164,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "TestBridgeConnection",
+          "line": 171,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnBridgePingResult",
+          "line": 184,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnConfirmChoice",
+          "line": 195,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnConfirmClosed",
+          "line": 207,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CloseConfirm",
+          "line": 212,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ClearLocalHistory",
+          "line": 218,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ClearLocalFavorites",
+          "line": 231,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OpenPin",
+          "line": 242,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnSettingsPinButton",
+          "line": 255,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RefreshParentalOptions",
+          "line": 304,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnSettingsPinClosed",
+          "line": 311,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CloseSettingsPin",
+          "line": 316,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SettingsPinScheduleReset",
+          "line": 322,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnSettingsPinResetFire",
+          "line": 332,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "kind": "brs",
+      "sha256": "644f0df59a372e30009d3bee5a77afc97ad6b32a789d95021578ac9d2fb4ca0f",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnFavoriteChanged",
+          "line": 148,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnStatusMessage",
+          "line": 159,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVideoFormat",
+          "line": 164,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnAudioFormat",
+          "line": 170,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnDisplayMode",
+          "line": 174,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnTransport",
+          "line": 199,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "NudgeSub",
+          "line": 224,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SeekBy",
+          "line": 231,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnChannelLogoChanged",
+          "line": 242,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodPosterUrlsChanged",
+          "line": 251,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ApplyVodCoverUrls",
+          "line": 254,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodCoverStatus",
+          "line": 268,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodContentSet",
+          "line": 281,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetCachedSlb",
+          "line": 387,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SaveCachedSlb",
+          "line": 396,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodSlbResp",
+          "line": 401,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodLicResp",
+          "line": 414,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ExtractVodLicense",
+          "line": 428,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodFirstStr",
+          "line": 485,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodTrackNumber",
+          "line": 496,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodTrackBitrate",
+          "line": 507,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodTrackHeight",
+          "line": 523,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodDurationOf",
+          "line": 537,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodCollectCdns",
+          "line": 566,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "AudioTokenPenalty",
+          "line": 603,
+          "instrumented_suites": [
+            "audio_ownership"
+          ]
+        },
+        {
+          "symbol": "VodVariantAudioTokens",
+          "line": 613,
+          "instrumented_suites": [
+            "audio_ownership"
+          ]
+        },
+        {
+          "symbol": "VodAudioPenalty",
+          "line": 626,
+          "instrumented_suites": [
+            "audio_ownership"
+          ]
+        },
+        {
+          "symbol": "VodVariantScore",
+          "line": 639,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "TryStartVod",
+          "line": 688,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RetireVodSelection",
+          "line": 792,
+          "instrumented_suites": [
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "TryStartVodViaBridge",
+          "line": 810,
+          "instrumented_suites": [
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "OnBridgeSessionResult",
+          "line": 847,
+          "instrumented_suites": [
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "StopPcBridge",
+          "line": 875,
+          "instrumented_suites": [
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "StreamFormatForUrl",
+          "line": 890,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PlayVodUrl",
+          "line": 902,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodHostPicked",
+          "line": 924,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PlayVodUrlAt",
+          "line": 947,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LaunchVodStream",
+          "line": 959,
+          "instrumented_suites": [
+            "audio_ownership"
+          ]
+        },
+        {
+          "symbol": "StartVodDurTask",
+          "line": 997,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "StopVodDurTask",
+          "line": 1008,
+          "instrumented_suites": [
+            "audio_ownership",
+            "playback_transitions",
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "OnVodDurDone",
+          "line": 1016,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "StartTsAudioProxy",
+          "line": 1030,
+          "instrumented_suites": [
+            "audio_ownership"
+          ]
+        },
+        {
+          "symbol": "StopTsProxy",
+          "line": 1049,
+          "instrumented_suites": [
+            "audio_ownership",
+            "playback_transitions",
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "OnTsProxyReady",
+          "line": 1059,
+          "instrumented_suites": [
+            "audio_ownership"
+          ]
+        },
+        {
+          "symbol": "OnTsProxyError",
+          "line": 1069,
+          "instrumented_suites": [
+            "audio_ownership"
+          ]
+        },
+        {
+          "symbol": "OnTsProxyTracks",
+          "line": 1082,
+          "instrumented_suites": [
+            "audio_ownership"
+          ]
+        },
+        {
+          "symbol": "TryNextVodVariant",
+          "line": 1103,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodFallbackTimer",
+          "line": 1128,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SingleLangName",
+          "line": 1135,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LangName",
+          "line": 1147,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnChannelCodeSet",
+          "line": 1165,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RetryLiveLicenseFallback",
+          "line": 1238,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsFormatError",
+          "line": 1252,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnStreamError",
+          "line": 1258,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodStreamError",
+          "line": 1267,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnSlbResp",
+          "line": 1274,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnLicResp",
+          "line": 1289,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "TryStartPlayback",
+          "line": 1311,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "StartLive",
+          "line": 1331,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnProxyReady",
+          "line": 1345,
+          "instrumented_suites": [
+            "playback_transitions"
+          ]
+        },
+        {
+          "symbol": "OnProxyError",
+          "line": 1355,
+          "instrumented_suites": [
+            "playback_transitions"
+          ]
+        },
+        {
+          "symbol": "BuildStreamRequests",
+          "line": 1365,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SignLiveAuthO3",
+          "line": 1426,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LivePairAdd",
+          "line": 1438,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LiveRotl",
+          "line": 1443,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LiveBitXor",
+          "line": 1457,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LiveSignO3",
+          "line": 1460,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "StreamHeaders",
+          "line": 1539,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HostOf",
+          "line": 1550,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVodUrlSet",
+          "line": 1556,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PlayUrl",
+          "line": 1579,
+          "instrumented_suites": [
+            "audio_ownership",
+            "playback_transitions",
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "CycleSub",
+          "line": 1622,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ResetSubContent",
+          "line": 1641,
+          "instrumented_suites": [
+            "playback_transitions",
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "SubOff",
+          "line": 1647,
+          "instrumented_suites": [
+            "audio_ownership",
+            "playback_transitions",
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "LoadSub",
+          "line": 1659,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnSrtParsed",
+          "line": 1674,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CurPos",
+          "line": 1694,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenderSubAt",
+          "line": 1699,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FlashAV",
+          "line": 1723,
+          "instrumented_suites": [
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "HideAV",
+          "line": 1733,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ShowOSD",
+          "line": 1736,
+          "instrumented_suites": [
+            "audio_ownership",
+            "playback_transitions",
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "UpdateClock",
+          "line": 1765,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SyncVodDurationFromVideo",
+          "line": 1770,
+          "instrumented_suites": [
+            "audio_ownership",
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "UpdateVodOsdMeta",
+          "line": 1777,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "UpdateVodProgress",
+          "line": 1829,
+          "instrumented_suites": [
+            "audio_ownership",
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "HideOSD",
+          "line": 1871,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnVideoState",
+          "line": 1875,
+          "instrumented_suites": [
+            "playback_transitions",
+            "session_delivery"
+          ]
+        },
+        {
+          "symbol": "OnAvailableAudioTracks",
+          "line": 1982,
+          "instrumented_suites": [
+            "audio_ownership"
+          ]
+        },
+        {
+          "symbol": "AutoSelectSpanishAudio",
+          "line": 1988,
+          "instrumented_suites": [
+            "audio_ownership",
+            "playback_transitions",
+            "session_delivery"
+          ]
+        },
+        {
+          "symbol": "OnPosition",
+          "line": 2030,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FmtTime",
+          "line": 2040,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnControlChanged",
+          "line": 2051,
+          "instrumented_suites": [
+            "playback_transitions",
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "SetVodPlaybackState",
+          "line": 2093,
+          "instrumented_suites": [
+            "playback_transitions",
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "ClearPlaybackError",
+          "line": 2097,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CapturePlaybackError",
+          "line": 2102,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OnPoke",
+          "line": 2110,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LoadPlayerPrefInt",
+          "line": 2114,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SavePlayerPrefInt",
+          "line": 2123,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ScreenFormats",
+          "line": 2129,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ApplyScreenFormat",
+          "line": 2139,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SubSizeConfigs",
+          "line": 2151,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ApplySubSize",
+          "line": 2159,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "OpenPlayerMenu",
+          "line": 2171,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ClosePlayerMenu",
+          "line": 2190,
+          "instrumented_suites": [
+            "playback_transitions",
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "FormatMenuText",
+          "line": 2203,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetActiveAudioTrackId",
+          "line": 2210,
+          "instrumented_suites": [
+            "audio_ownership"
+          ]
+        },
+        {
+          "symbol": "VodQualityShort",
+          "line": 2230,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodQualityOptionLabel",
+          "line": 2245,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodVariantLabel",
+          "line": 2261,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetAudioChoices",
+          "line": 2282,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetSubChoices",
+          "line": 2383,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetQualityChoices",
+          "line": 2429,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetSubCfgChoices",
+          "line": 2496,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetSubListForMode",
+          "line": 2519,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ActiveLabelOf",
+          "line": 2535,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BuildPlayerMenuRows",
+          "line": 2542,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SwitchVodVariantByIndex",
+          "line": 2591,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ApplyAudioChoice",
+          "line": 2616,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ApplySubChoice",
+          "line": 2639,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ApplySubItemChoice",
+          "line": 2664,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "QuickCycleRow",
+          "line": 2699,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "AudioKeyPart",
+          "line": 2723,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "AudioMenuKey",
+          "line": 2728,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HandleMenuKey",
+          "line": 2746,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RenderPlayerMenu",
+          "line": 2859,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+      "kind": "xml",
+      "sha256": "4f5cfce97762cd39ee466411c5328ab314142c5043d179b90f747aa7dbdaac57"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+      "kind": "xml",
+      "sha256": "70d58445225f8f64786858dfa14bb507076da275b30016a84d33f5df4eb54ece"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/MainScene.xml",
+      "kind": "xml",
+      "sha256": "9032302ae20e96e5c2496c42abb65e9cdb74c79d562b82f79cb29f07c09e297e"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/SettingsScreen.xml",
+      "kind": "xml",
+      "sha256": "67d2872d0f712937861f003ffaba8b83ee9423e55730ab0eb5e74d32602b0f41"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/SetupScreen.xml",
+      "kind": "xml",
+      "sha256": "2b2f99aded069ada7b2b1fe7b21e72c321dc269a69d521601668277c032732fc"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "kind": "brs",
+      "sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": [
+            "playback_transitions"
+          ]
+        },
+        {
+          "symbol": "RunProxy",
+          "line": 4,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ServeOne",
+          "line": 69,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "AccumulateAndBuild",
+          "line": 90,
+          "instrumented_suites": [
+            "manifest_window"
+          ]
+        },
+        {
+          "symbol": "IngestManifest",
+          "line": 142,
+          "instrumented_suites": [
+            "manifest",
+            "manifest_window"
+          ]
+        },
+        {
+          "symbol": "IsSegmentLine",
+          "line": 198,
+          "instrumented_suites": [
+            "manifest",
+            "manifest_window"
+          ]
+        },
+        {
+          "symbol": "AddSeg",
+          "line": 210,
+          "instrumented_suites": [
+            "manifest",
+            "manifest_window"
+          ]
+        },
+        {
+          "symbol": "SegKey",
+          "line": 239,
+          "instrumented_suites": [
+            "manifest",
+            "manifest_window"
+          ]
+        },
+        {
+          "symbol": "FetchManifest",
+          "line": 254,
+          "instrumented_suites": [
+            "manifest_window"
+          ]
+        },
+        {
+          "symbol": "SendManifest",
+          "line": 271,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/7be14.brs",
+      "kind": "brs",
+      "sha256": "e03bd94129c3629d4886131b89806fc3b09aa4458b62eb981641a51d6d1d3707",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Probe",
+          "line": 4,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "TryHead",
+          "line": 25,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "kind": "brs",
+      "sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RunSrt",
+          "line": 4,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BytesToUtf8",
+          "line": 31,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "EncodeUtf8",
+          "line": 54,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsValidUtf8",
+          "line": 66,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Cp1252",
+          "line": 87,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ParseSrt",
+          "line": 99,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ParseBlock",
+          "line": 112,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HmsToSec",
+          "line": 140,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "kind": "brs",
+      "sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "XuperTask",
+          "line": 4,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "XuperSaveHost",
+          "line": 70,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+      "kind": "brs",
+      "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": [
+            "session_delivery",
+            "session_ownership"
+          ]
+        },
+        {
+          "symbol": "RunBridgeTask",
+          "line": 5,
+          "instrumented_suites": [
+            "bridge_transport"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml",
+      "kind": "xml",
+      "sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "kind": "brs",
+      "sha256": "bf561106a779125b8b1b2a729c5842e1f69e00e37a806560aa6a52dcef41e4fd",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RunCodecProbe",
+          "line": 5,
+          "instrumented_suites": [
+            "codec_capabilities"
+          ]
+        },
+        {
+          "symbol": "ProbeCollectVodCdns",
+          "line": 39,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ProbeSingleItem",
+          "line": 75,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ProbeVariantBytes",
+          "line": 138,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ProbeHlsManifest",
+          "line": 167,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ProbeSupportsRange",
+          "line": 184,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FetchByteRange",
+          "line": 199,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "DetectCodecFromBytes",
+          "line": 228,
+          "instrumented_suites": [
+            "codec_capabilities"
+          ]
+        },
+        {
+          "symbol": "ParseMpegTsCodec",
+          "line": 250,
+          "instrumented_suites": [
+            "codec_capabilities"
+          ]
+        },
+        {
+          "symbol": "ProbeOp",
+          "line": 305,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "NewHttpReq",
+          "line": 342,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ProbeStreamHeaders",
+          "line": 355,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ProbeHostOf",
+          "line": 367,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.xml",
+      "kind": "xml",
+      "sha256": "6fdd220a3d916ab5cb18c1bf99b06ccfd3e5926bc48857c4cd3689324b938021"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+      "kind": "xml",
+      "sha256": "4d19122d028e6d9d20fc07b3bade5de40b0b2cd93a1304bcd92f126d3f1cee87"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs",
+      "kind": "brs",
+      "sha256": "460e00f769f6e4762e18b0aceac5cd2d0e3d46f81dcb84a2f1090cbe43289841",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RunOtaCheck",
+          "line": 5,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FetchOtaText",
+          "line": 65,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ParseManifestBuild",
+          "line": 88,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.xml",
+      "kind": "xml",
+      "sha256": "0b31ec188744b81f6285dc1fed1648a2b8d5e9356ba2115394a1bfb33dcff0ee"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ProbeTask.xml",
+      "kind": "xml",
+      "sha256": "6866b10f5141a6eb5825208dda93a98ea424ace66eb43ddfbb50e59c01daca91"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/SrtTask.xml",
+      "kind": "xml",
+      "sha256": "1794b2171b5fd27b124d5f6ddcd3b13fdb4f5e456de1d5eff1628f998288091c"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "kind": "brs",
+      "sha256": "05977b6a0f479e625788d4ba07b89704f488fdf8e3aceb6f3767ba0f41351bed",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": [
+            "audio_ownership"
+          ]
+        },
+        {
+          "symbol": "RunTsProxy",
+          "line": 5,
+          "instrumented_suites": [
+            "track_selection"
+          ]
+        },
+        {
+          "symbol": "ProxyWait",
+          "line": 89,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ValidProxyRequest",
+          "line": 99,
+          "instrumented_suites": [
+            "audio",
+            "track_selection"
+          ]
+        },
+        {
+          "symbol": "PendingProxyClient",
+          "line": 109,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ServeClient",
+          "line": 124,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ReadClientHeaders",
+          "line": 260,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ConnectUpstream",
+          "line": 291,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ReadUpstreamHeaders",
+          "line": 313,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BuildClientResponseHeaders",
+          "line": 408,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "StreamAndPatch",
+          "line": 454,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SendBytesNonBlocking",
+          "line": 533,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SendStringAll",
+          "line": 564,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ScanAndPatchChunk",
+          "line": 588,
+          "instrumented_suites": [
+            "track_selection"
+          ]
+        },
+        {
+          "symbol": "ParsePatPmtPid",
+          "line": 611,
+          "instrumented_suites": [
+            "track_selection"
+          ]
+        },
+        {
+          "symbol": "PatchPmtPacket",
+          "line": 639,
+          "instrumented_suites": [
+            "audio_language_priority",
+            "track_selection"
+          ]
+        },
+        {
+          "symbol": "ValidDescriptors",
+          "line": 762,
+          "instrumented_suites": [
+            "audio_language_priority",
+            "track_selection"
+          ]
+        },
+        {
+          "symbol": "IsAudioEs",
+          "line": 771,
+          "instrumented_suites": [
+            "audio_language_priority",
+            "track_selection"
+          ]
+        },
+        {
+          "symbol": "ExtractIso639Lang",
+          "line": 788,
+          "instrumented_suites": [
+            "audio_language_priority",
+            "track_selection"
+          ]
+        },
+        {
+          "symbol": "ProxyAudioPenalty",
+          "line": 804,
+          "instrumented_suites": [
+            "audio",
+            "audio_language_priority",
+            "track_selection"
+          ]
+        },
+        {
+          "symbol": "ParseAudioInfoTokens",
+          "line": 823,
+          "instrumented_suites": [
+            "audio",
+            "audio_language_priority"
+          ]
+        },
+        {
+          "symbol": "BuildMpeg2CrcTable",
+          "line": 835,
+          "instrumented_suites": [
+            "audio_language_priority",
+            "track_selection"
+          ]
+        },
+        {
+          "symbol": "ComputeMpeg2Crc32",
+          "line": 856,
+          "instrumented_suites": [
+            "audio_language_priority",
+            "track_selection"
+          ]
+        },
+        {
+          "symbol": "ParseHttpUrl",
+          "line": 872,
+          "instrumented_suites": [
+            "audio"
+          ]
+        },
+        {
+          "symbol": "IsDigitsOnly",
+          "line": 895,
+          "instrumented_suites": [
+            "audio"
+          ]
+        },
+        {
+          "symbol": "ParseLong",
+          "line": 904,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LongToInt",
+          "line": 915,
+          "instrumented_suites": [
+            "audio_language_priority",
+            "track_selection"
+          ]
+        },
+        {
+          "symbol": "LongToStr",
+          "line": 919,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml",
+      "kind": "xml",
+      "sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "kind": "brs",
+      "sha256": "d05a45f0ca8a8e59cbf64c8f7eb9c94a05e8ebd44d6293d476b385a857b3f3c7",
+      "declarations": [
+        {
+          "symbol": "init",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RunVodDur",
+          "line": 5,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FetchVodRange",
+          "line": 31,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ReadVodRange",
+          "line": 54,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodRangeTotal",
+          "line": 102,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodPtsSeconds",
+          "line": 121,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ExtractPtsFromTs",
+          "line": 129,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodVideoPts",
+          "line": 161,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml",
+      "kind": "xml",
+      "sha256": "c398ec85096ee8c6adbeeb283c875e5028a4956ee9851d71b1cb5b54f719efdd"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/XuperTask.xml",
+      "kind": "xml",
+      "sha256": "91dfc5edd522373ba27ea19cd1995abb6e7aaebbe840093e6d59cc1a8d4f0b9a"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml",
+      "kind": "xml",
+      "sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "kind": "cs",
+      "sha256": "2648982ff6a70c98c9da61dcde0ee89b16b41716708804f1c8ebba66fd3dc883",
+      "declarations": [
+        {
+          "symbol": "Main",
+          "line": 20,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BridgeForm",
+          "line": 68,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "InitializeUi",
+          "line": 75,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "MakeBtn",
+          "line": 169,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BeginSetup",
+          "line": 186,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "StartServer",
+          "line": 215,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "StopServer",
+          "line": 239,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ShutdownAll",
+          "line": 252,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "AcceptLoop",
+          "line": 259,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SanitizeIsoLang",
+          "line": 284,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ClassifyAudioTrack",
+          "line": 300,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "AudioMap",
+          "line": 318,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ProbeAudioTracks",
+          "line": 362,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HandleClient",
+          "line": 419,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HandleSession",
+          "line": 497,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CanStart",
+          "line": 621,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsCurrentOwner",
+          "line": 631,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsSessionBudgetAvailable",
+          "line": 636,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CanSendSessionResponse",
+          "line": 641,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CanReplaceSession",
+          "line": 648,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BuildVideoEncoderArguments",
+          "line": 656,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BuildTranscodeArguments",
+          "line": 673,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LaunchTranscode",
+          "line": 696,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsHlsReady",
+          "line": 778,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsHlsSessionCurrent",
+          "line": 786,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HandleHlsFile",
+          "line": 792,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsCurrentHlsOwner",
+          "line": 884,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "KillActiveStream",
+          "line": 893,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetBridgeTempRoot",
+          "line": 931,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CleanupOldTempDirs",
+          "line": 938,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ReadSharedText",
+          "line": 951,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ReadSharedBytes",
+          "line": 964,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ReadHttpRequest",
+          "line": 982,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SendJson",
+          "line": 1050,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SendText",
+          "line": 1055,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SendBytes",
+          "line": 1061,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BtnFirewall_Click",
+          "line": 1090,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "DetectLanIp",
+          "line": 1113,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FindFfmpeg",
+          "line": 1137,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "DetectEncoder",
+          "line": 1169,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SetStreamLabel",
+          "line": 1206,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Log",
+          "line": 1212,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "AppendLog",
+          "line": 1225,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "kind": "cs",
+      "sha256": "89b4d675b4b0f03dd577af968c8ad99c6c9ddeee9e4917fa74cf22df31fc32c2",
+      "declarations": [
+        {
+          "symbol": "ToString",
+          "line": 32,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PackageSelection",
+          "line": 60,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PackageSelection",
+          "line": 64,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Dispose",
+          "line": 69,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SamePath",
+          "line": 74,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SelectManual",
+          "line": 81,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SelectEmbedded",
+          "line": 94,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Replace",
+          "line": 99,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RetryRetirements",
+          "line": 106,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Publish",
+          "line": 117,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ReadSelected",
+          "line": 148,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VerifyIdentity",
+          "line": 164,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ReadAuthorizedBytes",
+          "line": 174,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Failed",
+          "line": 231,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Identify",
+          "line": 236,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Capture",
+          "line": 256,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Retire",
+          "line": 261,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Commit",
+          "line": 282,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RetirementJournal",
+          "line": 296,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Normalize",
+          "line": 303,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Open",
+          "line": 314,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Register",
+          "line": 322,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Read",
+          "line": 342,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Pending",
+          "line": 357,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Entries",
+          "line": 376,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Retry",
+          "line": 381,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Dispose",
+          "line": 403,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "MainForm",
+          "line": 453,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "InitializeUi",
+          "line": 472,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CreateCard",
+          "line": 684,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CreateStepBadge",
+          "line": 689,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CreateTextBox",
+          "line": 703,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CreateButton",
+          "line": 715,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Log",
+          "line": 731,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SetBusy",
+          "line": 741,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ConfigPath",
+          "line": 757,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "LoadSavedConfig",
+          "line": 763,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SaveConfig",
+          "line": 778,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ReadEmbeddedBuildVersion",
+          "line": 789,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HasEmbeddedZip",
+          "line": 815,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetPackageBytes",
+          "line": 820,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BtnBrowseZip_Click",
+          "line": 856,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "UpdateAuthority",
+          "line": 886,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "AdmissionLimits",
+          "line": 902,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RequireUpdate",
+          "line": 919,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsAdmittedUpdateSource",
+          "line": 924,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HasUpdateAuthority",
+          "line": 932,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ReadUpdateBytes",
+          "line": 944,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "DownloadUpdateBytes",
+          "line": 959,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "UpdateManifestVersion",
+          "line": 982,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ZipRange",
+          "line": 1008,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ZipU16",
+          "line": 1015,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ZipU32",
+          "line": 1021,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ZipName",
+          "line": 1028,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ReadZipDirectory",
+          "line": 1053,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "DeflateBoundary",
+          "line": 1192,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Verify",
+          "line": 1200,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Read",
+          "line": 1205,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "AddExpanded",
+          "line": 1214,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Huffman",
+          "line": 1228,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Build",
+          "line": 1230,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Decode",
+          "line": 1261,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CreateFixedLiterals",
+          "line": 1277,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CreateFixedDistances",
+          "line": 1287,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ReadDynamicTrees",
+          "line": 1296,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ScanCompressed",
+          "line": 1324,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Scan",
+          "line": 1342,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CreateUpdateCrcTable",
+          "line": 1374,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "UpdateCrc",
+          "line": 1387,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ValidateUpdatePackage",
+          "line": 1394,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VerifyUpdateIdentity",
+          "line": 1433,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CurrentUpdate",
+          "line": 1438,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RetireDownload",
+          "line": 1446,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PostPackage",
+          "line": 1451,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CheckGitHubUpdate",
+          "line": 1463,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BtnScan_Click",
+          "line": 1512,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "DiscoverRokus",
+          "line": 1544,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetLocalSubnets",
+          "line": 1629,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "QueryDeviceInfo",
+          "line": 1656,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetXmlTag",
+          "line": 1690,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ShowDeviceInfo",
+          "line": 1696,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BtnTest_Click",
+          "line": 1714,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BtnInstall_Click",
+          "line": 1773,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "FinishInstallError",
+          "line": 1873,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BtnLaunch_Click",
+          "line": 1885,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetDigestChallenge",
+          "line": 1912,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "TestDigestAuth",
+          "line": 1937,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PostPluginInstall",
+          "line": 1967,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "BuildDigestHeader",
+          "line": 2017,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ParseDigestParam",
+          "line": 2050,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Md5Hex",
+          "line": 2058,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ExtractRokuInstallResult",
+          "line": 2069,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Main",
+          "line": 2083,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "kind": "brs",
+      "sha256": "ec679f0c1f37dd57c545314277168d4b1878717327831a8a7f2462603c8157a9",
+      "declarations": [
+        {
+          "symbol": "Hardware_Decode",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Hardware_YesNo",
+          "line": 7,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Hardware_Mark",
+          "line": 12,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Hardware_CodecLabel",
+          "line": 17,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Hardware_CodecFromMetadata",
+          "line": 28,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Hardware_CodecSupported",
+          "line": 43,
+          "instrumented_suites": [
+            "codec_capabilities"
+          ]
+        },
+        {
+          "symbol": "Hardware_Detect",
+          "line": 51,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Hardware_Summary",
+          "line": 108,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Hardware_DetailText",
+          "line": 116,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CodecCache_CodeToLabel",
+          "line": 128,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CodecCache_LabelToCode",
+          "line": 136,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CodecCache_Load",
+          "line": 144,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CodecCache_Save",
+          "line": 174,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodFilterPref_Load",
+          "line": 197,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VodFilterPref_Save",
+          "line": 204,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PcBridge_DefaultHost",
+          "line": 210,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PcBridge_LoadHost",
+          "line": 213,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PcBridge_SaveHost",
+          "line": 222,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/64be0.brs",
+      "kind": "brs",
+      "sha256": "e100a798f6de84193aa5effeff3239724314550eb973d66dc7abeaaba2d94f4f",
+      "declarations": [
+        {
+          "symbol": "v4a38",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a39",
+          "line": 4,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a40",
+          "line": 11,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "kind": "brs",
+      "sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "declarations": [
+        {
+          "symbol": "v4a18",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a19",
+          "line": 2,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "q9",
+          "line": 3,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a20",
+          "line": 10,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a19_otaPaths",
+          "line": 15,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a21_parseHex",
+          "line": 18,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a19_otaPref",
+          "line": 28,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a19_setOtaPref",
+          "line": 35,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a21_readRawActive",
+          "line": 47,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a21_saveOta",
+          "line": 64,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a21_resetCache",
+          "line": 92,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a21_activeKv",
+          "line": 96,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a21",
+          "line": 101,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a22",
+          "line": 128,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a23",
+          "line": 131,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a24",
+          "line": 136,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a25",
+          "line": 142,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a26",
+          "line": 149,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a27",
+          "line": 154,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a28",
+          "line": 170,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a29",
+          "line": 177,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a30",
+          "line": 181,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a31",
+          "line": 184,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a32",
+          "line": 203,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a33",
+          "line": 217,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a34",
+          "line": 224,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a35",
+          "line": 240,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a36",
+          "line": 243,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a37",
+          "line": 254,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/8ce21.brs",
+      "kind": "brs",
+      "sha256": "a7bb40117ca105f1c4a06180f15458d9f06c734419ca7329143d9d8615957f4c",
+      "declarations": [
+        {
+          "symbol": "v4a16",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a17",
+          "line": 8,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "kind": "brs",
+      "sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "declarations": [
+        {
+          "symbol": "Q",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "JsonEsc",
+          "line": 4,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "AsInt",
+          "line": 13,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Api_PortalHosts",
+          "line": 18,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Api_HostFromUrl",
+          "line": 36,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Api_BasePathOf",
+          "line": 42,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Api_PreferredPortalHost",
+          "line": 48,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Api_SavePreferredPortalHost",
+          "line": 55,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Api_ClearPreferredPortalHost",
+          "line": 64,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Api_PortalHeaders",
+          "line": 71,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Api_BuildPortalUrls",
+          "line": 90,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Api_OpTask",
+          "line": 135,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Api_ParseOp",
+          "line": 149,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Api_LicenseGone",
+          "line": 172,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "kind": "brs",
+      "sha256": "8be09681de0ccaa9f11233360246b7d7deaacf5b66e1b426f2ea799a3907ca82",
+      "declarations": [
+        {
+          "symbol": "THEME_BG",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_SURFACE",
+          "line": 2,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_SURFACE2",
+          "line": 3,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_LINE",
+          "line": 4,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_RAIL",
+          "line": 5,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_TEXT",
+          "line": 6,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_MUTED",
+          "line": 7,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_MUTED2",
+          "line": 8,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_ACCENT",
+          "line": 9,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_ACCENT_LT",
+          "line": 10,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_ACCENT2",
+          "line": 11,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_LIVE",
+          "line": 12,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_GREEN",
+          "line": 13,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_GOLD",
+          "line": 14,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_ERR_BG",
+          "line": 15,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_ERR_LINE",
+          "line": 16,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "THEME_ERR_ICON",
+          "line": 17,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ThemeScaledSize",
+          "line": 18,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "ThemeFont",
+          "line": 23,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "TextW",
+          "line": 38,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RAIL_W_COLLAPSED",
+          "line": 42,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "RAIL_W_EXPANDED",
+          "line": 43,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Tern",
+          "line": 44,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "PROXY_PORT",
+          "line": 48,
+          "instrumented_suites": [
+            "playback_transitions"
+          ]
+        },
+        {
+          "symbol": "GRID_COLS",
+          "line": 49,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GRID_GAP",
+          "line": 50,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "TILE_W",
+          "line": 51,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CH_TILE_H",
+          "line": 52,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "POSTER_TILE_H",
+          "line": 53,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "TILE_LABEL_H",
+          "line": 54,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "VISIBLE_ROWS",
+          "line": 55,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/c31d8.brs",
+      "kind": "brs",
+      "sha256": "990b53682990e0b7bdb1c7c5e21f9ceb089f3ebe7c44ddcefd285db2609968fa",
+      "declarations": [
+        {
+          "symbol": "Brand_Author",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "Brand_Copyright",
+          "line": 4,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "kind": "brs",
+      "sha256": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481",
+      "declarations": [
+        {
+          "symbol": "BuildQueryString",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "EncodeUrl",
+          "line": 8,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetDeviceId",
+          "line": 21,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "GetAppVersion",
+          "line": 25,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "IsValidStr",
+          "line": 28,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "SafeStr",
+          "line": 31,
+          "instrumented_suites": [
+            "audio",
+            "audio_language_priority",
+            "audio_ownership",
+            "bridge_transport",
+            "session_delivery",
+            "session_ownership",
+            "track_selection"
+          ]
+        },
+        {
+          "symbol": "FormatClock12h",
+          "line": 35,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "CanPlayVod",
+          "line": 49,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "HevcDetalle",
+          "line": 53,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "kind": "brs",
+      "sha256": "0c6418edc62730b0d595f5da6fe135b85762ef3886351ccd8d63307e6e75723d",
+      "declarations": [
+        {
+          "symbol": "v4a01",
+          "line": 1,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a02",
+          "line": 2,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a03",
+          "line": 10,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a04",
+          "line": 20,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a05",
+          "line": 35,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a06",
+          "line": 51,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a07",
+          "line": 61,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a08",
+          "line": 75,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a09",
+          "line": 86,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a10",
+          "line": 89,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a11",
+          "line": 98,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a12",
+          "line": 117,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a13",
+          "line": 124,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a14",
+          "line": 135,
+          "instrumented_suites": []
+        },
+        {
+          "symbol": "v4a15",
+          "line": 148,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/f08ac.brs",
+      "kind": "brs",
+      "sha256": "45e3bec64f759622a5737dd2fbcc6fd80f48361127f6002c34413c1a98d9a20a",
+      "declarations": [
+        {
+          "symbol": "Help_Get",
+          "line": 1,
+          "instrumented_suites": []
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+      "kind": "brs",
+      "sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "declarations": [
+        {
+          "symbol": "Main",
+          "line": 1,
+          "instrumented_suites": []
+        }
+      ]
+    }
+  ],
+  "brs_declarations": 576,
+  "brs_declarations_hit_by_regression": 61,
+  "priority_behavior_symbols": {
+    "startup_catalog": [
+      "OnStart",
+      "OnCategoriesResp",
+      "BeginLiveStartup",
+      "OnVodPageResp"
+    ],
+    "session": [
+      "TryStartVodViaBridge",
+      "OnBridgeSessionResult",
+      "StopPcBridge"
+    ],
+    "direct_playback": [
+      "TryStartVod",
+      "PlayUrl",
+      "TryNextVodVariant",
+      "OnVideoState"
+    ],
+    "hls": [
+      "RunProxy",
+      "AccumulateAndBuild",
+      "IngestManifest"
+    ],
+    "codec": [
+      "Hardware_CodecSupported",
+      "Hardware_Decode",
+      "PcBridge_LoadHost"
+    ],
+    "audio": [
+      "PatchPmtPacket",
+      "HandleMenuKey",
+      "AutoSelectSpanishAudio"
+    ],
+    "subtitles": [
+      "OnSrtParsed",
+      "SubOff"
+    ],
+    "duration": [
+      "RunVodDur",
+      "FetchVodRange",
+      "ExtractPtsFromTs"
+    ],
+    "recovery": [
+      "RecoveryWatch",
+      "RecoveryQueue",
+      "OnRecoveryTransition"
+    ]
+  },
+  "limits": "Hits observe execution only; no branch, statement, physical or full functional coverage. Unobserved by this suite is not proof that no other tests exist. XML and C# populations are recorded separately; no BrightScript percentage is assigned to them."
+}

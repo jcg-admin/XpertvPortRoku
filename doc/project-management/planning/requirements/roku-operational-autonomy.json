@@ -1,0 +1,57 @@
+{
+  "id": "XPR-REQ-TOBE-ROKU-AUTONOMY",
+  "statement": "El canal Roku autentica, consulta el catálogo y reproduce contenido compatible mediante la conectividad del dispositivo, sin computadora externa, IP privada fija, Bridge, FFmpeg ni Installer durante la reproducción.",
+  "classification": "authorized_tobe_architectural_requirement",
+  "authority": {
+    "role": "Dirección",
+    "issued_at": "2026-12-25T15:36:09-06:00",
+    "message": "Sentinel_925b30c8178c8191b8369bce12debb90"
+  },
+  "identity_reconciliation": {
+    "baseline": "6f071398a1491cf68a77aa30ca0b7a304482a275",
+    "disposition": "No hay requisito equivalente con ID. REC y NET describen contratos recuperados; XPR-FEAT-ASIS-ROKU es una capacidad, no un requisito. Se asigna una sola identidad al requisito arquitectónico autorizado.",
+    "preserve_historical": true
+  },
+  "goal": "O1",
+  "capability": "XPR-FEAT-ASIS-ROKU",
+  "design": "doc/project-management/planning/product-value-control.rst",
+  "use_cases": ["UC-01", "UC-02"],
+  "related_pbi": ["XPR-PBI-ASIS-C05", "XPR-PBI-ASIS-C06"],
+  "execution_task": "XPR-TSK-ASIS-C06-01",
+  "qualification": "pending",
+  "acceptance": "not_granted",
+  "native": "NOT_RUN",
+  "criteria": [
+    {
+      "key": "without_computer",
+      "expected": "Con la computadora apagada y sin servicios Desktop accesibles, el Roku abre el canal, autentica con acceso autorizado, carga el catálogo y reproduce un stream compatible que proviene de un origen independiente. Video entra a playing y se verifican avance y audio; no hay solicitudes a Bridge, FFmpeg ni Installer.",
+      "local_scope": "partial_startup_and_playback_routing",
+      "native": "NOT_RUN"
+    },
+    {
+      "key": "no_bridge",
+      "expected": "Con Bridge no configurado y también con una preferencia histórica obsoleta, las variantes compatibles se reproducen directamente. No se inicia tarea Bridge ni se hace ping o petición a la IP antigua. El AS-IS no se retira por esta prueba.",
+      "local_scope": "partial_playback_routing",
+      "native": "NOT_RUN"
+    },
+    {
+      "key": "network_and_address_change",
+      "expected": "Repetir arranque, consulta y reproducción en dos redes con SSID y direcciones DHCP distintos, sin reconfigurar una IP privada fija ni reinstalar. Registrar el cambio con datos anonimizados y cotejar que el canal resuelva el destino autorizado.",
+      "local_scope": "not_executed",
+      "native": "NOT_RUN"
+    },
+    {
+      "key": "connectivity_recovery",
+      "expected": "Cortar y restablecer conectividad durante una consulta y durante reproducción. Mostrar impedimento recuperable, cercar callbacks retirados y reautenticar o retomar según la sesión vigente, sin duplicar reproducción ni requerir reinicio del canal o fallback Desktop.",
+      "local_scope": "partial_callback_ownership",
+      "native": "NOT_RUN"
+    },
+    {
+      "key": "incompatible_content",
+      "expected": "Con HEVC declarado incompatible y una alternativa AVC compatible, seleccionar AVC. Si no hay alternativa compatible, mostrar incompatibilidad sin ciclo de reintento ni transcodificador; capacidad desconocida no equivale a incompatibilidad confirmada.",
+      "local_scope": "partial_playback_routing",
+      "native": "NOT_RUN"
+    }
+  ],
+  "test_boundary": "Loopback y LAN suministran respuestas y medios de prueba, no dependencias productivas. No fijar LAN, SSID ni IP; no confundir instalación inicial, acceso a Portal, transporte nativo o decodificación física con resultados de laboratorio."
+}

@@ -162,7 +162,11 @@ def apply(root: Path, sheets, summary):
 def record_stale_guard(root, sheets, summary, receipt, revision):
     """Incorpora la entrada previa a renovar, separada del callback posterior."""
     record = receipt["session_stale_guard"]
-    for key in ("source", "runner", "fixture"):
+    source = record["source"]
+    original = audit.git(root, "show", f"{revision}:{source['path']}")
+    if len(original) != source["bytes"] or audit.digest(original) != source["sha256"]:
+        raise ValueError("Stale-session historical source differs")
+    for key in ("runner", "fixture"):
         checked(root, record[key])
     log = record["log"]
     lines = checked(root, log).decode().splitlines()

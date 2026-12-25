@@ -9,7 +9,7 @@ import project_management_reconciliation as audit
 from project_management_populations import outcomes
 
 CONTROL = (".agents/workspace/product-characterization/runs/"
-           "coord-hybrid-recheck/functional-recheck.json")
+           "coord-autonomy-network/functional-recheck.json")
 
 
 def checked(root, entry):
@@ -165,6 +165,8 @@ def apply(root: Path, sheets, summary):
 
 def hybrid_readiness(root, sheets, summary, receipt, directed):
     """Mantiene las integraciones reales locales y las entregas nativas en ámbitos distintos."""
+    inherited_revision = receipt["hybrid_scope_revision"]
+    audit.git(root, "merge-base", "--is-ancestor", inherited_revision, "HEAD")
     scope = receipt["loopback"]
     report = json.loads(checked(root, scope))
     request_paths = ["/one.m3u8", "/two.m3u8", "/derived.m3u8",
@@ -177,13 +179,13 @@ def hybrid_readiness(root, sheets, summary, receipt, directed):
     path = scope["path"]
     owner = "XPR-TSK-ASIS-C06-01"
     directed.append(["HLS loopback", "ordered_manifest_delivery", "characterization", "PASS",
-                     "http_loopback_integration", "directed_nonadditive", receipt["source_revision"],
+                     "http_loopback_integration", "directed_nonadditive", inherited_revision,
                      path, scope["sha256"], "7 HTTP 200; 4 synthetic TS",
                      "7 HTTP 200 on loopback; four decoded TS; seven BRS oracles",
                      owner, CONTROL, "NOT_RUN", "excluded"])
     sheets["Evidence Register"]["rows"].append([
         owner, "HLS loopback", path, scope["sha256"], scope["bytes"], "XPR-COORD-01",
-        receipt["source_revision"], "available", "verified_local_scope", "http_loopback_integration", CONTROL,
+        inherited_revision, "available", "verified_local_scope", "http_loopback_integration", CONTROL,
     ])
     sheets["Traceability Matrix"]["rows"].append([path, "EXERCISES_SCOPE", owner, "http_loopback_integration", CONTROL])
     portal_scope = receipt["portal_loopback"]
@@ -202,13 +204,13 @@ def hybrid_readiness(root, sheets, summary, receipt, directed):
     path = portal_scope["path"]
     portal_owner = "XPR-PBI-ASIS-C02"
     directed.append(["Portal catalogue loopback", "http_status_and_current_node", "characterization", "PASS",
-                     "http_loopback_integration", "directed_nonadditive", receipt["source_revision"],
+                     "http_loopback_integration", "directed_nonadditive", inherited_revision,
                      path, portal_scope["sha256"], "403 valid-shaped, 200 malformed, 200 valid",
                      "Three loopback requests; current catalogue and ten callback oracles",
                      portal_owner, CONTROL, "NOT_RUN", "excluded"])
     sheets["Evidence Register"]["rows"].append([
         portal_owner, "Portal and catalogue loopback", path, portal_scope["sha256"], portal_scope["bytes"],
-        "XPR-COORD-01", receipt["source_revision"], "available", "verified_local_scope",
+        "XPR-COORD-01", inherited_revision, "available", "verified_local_scope",
         "http_loopback_integration", CONTROL,
     ])
     sheets["Traceability Matrix"]["rows"].append([

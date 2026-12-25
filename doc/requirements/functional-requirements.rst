@@ -37,3 +37,13 @@ Identificadores REC son candidatos de especificación para trazabilidad, no requ
      - :doc:`/architecture/desktop-delta`; D04 candidato
 
 SK05, AT03, AT04 y AS01–AS03 son caracterizaciones que requieren adjudicar expectativas; no se presentan como nuevos requisitos aprobados.
+
+Requisito arquitectónico autorizado del TO-BE
+=============================================
+
+**XPR-REQ-TOBE-ROKU-AUTONOMY**: el canal autentica, consulta el catálogo y
+reproduce contenido compatible mediante la red disponible en el Roku.
+Durante la reproducción no requiere computadora externa, IP privada
+fija, Bridge, FFmpeg ni Installer. El registro estructurado
+roku-operational-autonomy.json conserva la decisión, sus cinco criterios
+y los vínculos con C05 y C06. La autorización no constituye aceptación.

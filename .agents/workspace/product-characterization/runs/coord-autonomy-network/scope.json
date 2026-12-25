@@ -1,0 +1,51 @@
+{
+  "current_revision": "bc624a0563de65b57d13ba12019bb6e074bafdfd",
+  "startup": {
+    "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/startup.log",
+    "bytes": 909,
+    "sha256": "75f3382778de83288bcce8bd339eb7525580470867b65fe1ac5f389345f5598f"
+  },
+  "startup_stderr": {
+    "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/startup.stderr",
+    "bytes": 162,
+    "sha256": "7a459944a0ac458b2458d3f73d76885ea35908b01c0437ccc9817c535724cc09"
+  },
+  "renewal_ownership": {
+    "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/renewal-ownership.log",
+    "bytes": 841,
+    "sha256": "9fef60d3e2169accfb878a7a208373be0910c994dd2f220fb0b32cf0f6f718c9"
+  },
+  "stale_recheck": {
+    "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/session-stale-recheck.log",
+    "bytes": 904,
+    "sha256": "04cf908cb3d2bb59a3e99b4fff4148ccb9ec6cca3b67ca3e4120894b5c290b2a"
+  },
+  "direct_routing_recheck": {
+    "path": ".agents/workspace/product-characterization/runs/coord-autonomy-network/direct-routing.log",
+    "bytes": 2791,
+    "sha256": "b8cf29fa080fac036e748e45619c357a826e6b7177bbc4fc92b30971b44596ba"
+  },
+  "startup_runner": {
+    "path": "tests/roku/run_startup_isolated.py",
+    "bytes": 2327,
+    "sha256": "bef3e15373621b4c4940ad981a423c46c038110a12ff55df8288302f06ae2aa5"
+  },
+  "startup_fixture": {
+    "path": "tests/roku/fixtures/product-probes/startup-isolated.brs",
+    "bytes": 2561,
+    "sha256": "3ee79e7598e4cab2f0002ba5df115d03fecb0b9d38a60f3ebee9e5db6b80d9a3"
+  },
+  "renewal_runner": {
+    "path": "tests/roku/run_renewal_ownership_probe.py",
+    "bytes": 2386,
+    "sha256": "b23c2a5adac623abbfd074240a3a4e125868f95cbf70eed96ddd7da8c68d8059"
+  },
+  "renewal_fixture": {
+    "path": "tests/roku/fixtures/product-probes/renewal-callback-ownership.brs",
+    "bytes": 1880,
+    "sha256": "819326b101511c39686552c5333d59e92864e7b1adfa67fe28431037750ef4ec"
+  },
+  "network_used": false,
+  "native_status": "NOT_RUN",
+  "new_campaign_cases": 0
+}
