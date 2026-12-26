@@ -16,6 +16,7 @@ Vistas de normativa existente y propuestas de representación; no sustituyen dec
    configuration-management
    engineering-mechanisms
    roku-naming
+   roku-source-responsibilities
    git-branches-commits-and-hooks
    references-and-external-research
    requirements-and-modeling

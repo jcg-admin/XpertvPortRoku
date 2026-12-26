@@ -22,9 +22,6 @@ function GetDeviceId() as String
     devInfo = CreateObject("roDeviceInfo")
     return devInfo.GetChannelClientId()
 end function
-function GetAppVersion() as String
-    return "1.0.0"
-end function
 function IsValidStr(s as Dynamic) as Boolean
     return s <> invalid and Type(s) = "String" and s <> ""
 end function
