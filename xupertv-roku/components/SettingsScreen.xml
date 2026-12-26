@@ -73,5 +73,11 @@
     <Label id="appVersion" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
       <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
+    <Label id="networkDiagnostic" translation="[190,1003]" width="1540" height="28" color="0xCBD5E1FF">
+      <Font role="font" uri="font:SystemFontFile" size="18" />
+    </Label>
+    <Label id="observabilityDiagnostic" translation="[190,1030]" width="1540" height="28" color="0x94A3B8FF">
+      <Font role="font" uri="font:SystemFontFile" size="18" />
+    </Label>
   </children>
 </component>

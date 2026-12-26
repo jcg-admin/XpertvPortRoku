@@ -22,6 +22,7 @@ end sub
 sub OnSettingsShown(event as Object)
     if event.GetData() <> true then return
     m.top.FindNode("appVersion").text = ReadAppTitleVersionLabel(CreateObject("roAppInfo"))
+    ShowConnectionSnapshot(CreateObject("roDeviceInfo"))
     hw = Hardware_Detect()
     name = SafeStr(hw.modelName)
     if name = "" then name = "Roku " + SafeStr(hw.model)
@@ -55,6 +56,18 @@ sub OnSettingsShown(event as Object)
     RefreshBridgeLabel()
     m.status.text = ""
     HighlightSettings()
+end sub
+sub ShowConnectionSnapshot(deviceInfo as Object)
+    status = "no disponible"
+    if deviceInfo <> invalid
+        if deviceInfo.GetInternetStatus()
+            status = "con conexión"
+        else
+            status = "sin conexión"
+        end if
+    end if
+    m.top.FindNode("networkDiagnostic").text = "Internet (estado guardado por Roku): " + status + "."
+    m.top.FindNode("observabilityDiagnostic").text = "Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor."
 end sub
 sub RefreshBridgeLabel()
     bh = PcBridge_LoadHost()
