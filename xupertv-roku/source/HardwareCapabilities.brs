@@ -179,8 +179,14 @@ sub CodecCache_Save(key as String, codecLabel as String)
     if reg = invalid then return
     data = invalid
     if reg.Exists("map") then data = ParseJSON(reg.Read("map"))
-    if data = invalid or data.items = invalid or data.order = invalid
+    if Type(data) <> "roAssociativeArray"
         data = { order: [], items: {} }
+    else if Type(data.items) <> "roAssociativeArray"
+        data = { order: [], items: {} }
+    else if Type(data.order) <> "roArray"
+        ' La antigüedad original no se puede reconstruir; conservar las entradas.
+        data.order = data.items.Keys()
+        data.order.Sort()
     end if
     if data.items[key] = code then return
     if data.items[key] = invalid
