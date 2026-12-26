@@ -1,0 +1,7 @@
+FAIL {"actual":5,"expected":4,"label":"Repeated native track has one selectable row"}
+FAIL {"actual":"cc-en","expected":"cc-es","label":"Quick cycle from English advances to Spanish"}
+PASS {"actual":"off","expected":"off","label":"Off is retained independently"}
+PASS {"actual":"srt","expected":"srt","label":"External SRT with the same language remains independent"}
+PASS {"actual":"English (CC):cc-en","expected":"English (CC):cc-en","label":"First native row keeps its display label and identity"}
+FAILURES= 2
+SUMMARY red 3 PASS 2 FAIL
