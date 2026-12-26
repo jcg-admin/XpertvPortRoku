@@ -21,7 +21,8 @@ class StrictTddReceiptTest(unittest.TestCase):
 
     def test_receipt_matches_current_source_and_four_behaviors(self):
         latest = next((self.root / item for item in
-                       (runtime.PAUSE_CONTINUITY_RECEIPT, runtime.LOCAL_CONTINUITY_RECEIPT,
+                       (runtime.PARALLEL_CONTINUITY_RECEIPT, runtime.PAUSE_CONTINUITY_RECEIPT,
+                        runtime.LOCAL_CONTINUITY_RECEIPT,
                         runtime.DIRECT_PLAY_RECEIPT, runtime.SEARCH_NATIVE_RECEIPT,
                         runtime.CATALOG_PLAYBACK_RECEIPT, runtime.PORTAL_ROUTING_RECEIPT)
                        if (self.root / item).is_file()), self.root / runtime.STRICT_TDD_RECEIPT)
@@ -60,6 +61,15 @@ class StrictTddReceiptTest(unittest.TestCase):
         receipt["migrations"].pop()
         with self.assertRaisesRegex(ValueError, "migration scope"):
             runtime.check_pause_continuity(self.root, receipt)
+
+    def test_rejects_inventory_change_without_integrated_migration(self):
+        if not (self.root / runtime.PARALLEL_CONTINUITY_RECEIPT).is_file():
+            self.skipTest("Parallel Continuity successor not present")
+        receipt = audit.read(self.root, runtime.PARALLEL_CONTINUITY_RECEIPT)
+        runtime.check_parallel_continuity(self.root, receipt)
+        receipt["remaining_python"] -= 1
+        with self.assertRaisesRegex(ValueError, "Unexpected migration"):
+            runtime.check_parallel_continuity(self.root, receipt)
 
     def test_rejects_duplicate_loopback_transport(self):
         if not (self.root / runtime.DIRECT_PLAY_RECEIPT).is_file():

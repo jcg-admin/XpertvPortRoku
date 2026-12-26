@@ -1,0 +1,117 @@
+{
+  "base_commit": "e941b4afbcf2226b1cf2572e01a77282ba52a9a5",
+  "base_source_revision": "7fbf5d464a6093778dd4cc606411ab3856cdd78d",
+  "source_revision": "07320b2473f75af871f5f62cea32a43c0d62b266",
+  "remaining_python": 51,
+  "physical": "NOT_RUN",
+  "package_generated": false,
+  "changed_paths": [
+    "xupertv-roku/components/MainScene.brs",
+    "xupertv-roku/components/SettingsScreen.brs",
+    "xupertv-roku/components/VideoPlayer.brs"
+  ],
+  "scopes": [
+    {
+      "scope": "video_playing_notice_current",
+      "label": "Playing viejo no usa el salto VOD",
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "red": {
+        "revision": "e0e6fd8b560dca91108d4b37dde72d0d4bc845d3",
+        "path": "build/roku-only/node/playing_notice.red.log",
+        "sha256": "33dca7e9d5df18e4fdb90ccac92595c32604c18e5e94997dcefc5b3b885920b9",
+        "pass": 3,
+        "fail": 3
+      },
+      "green": {
+        "revision": "4d8c08980687a6e268105cfe7c64d6630bd0e09c",
+        "path": "build/roku-only/node/playing_notice.green.log",
+        "sha256": "6102f0d94f847b461959a8bd7fe971275879a8009e349eecbcba96fe4c2a61f2",
+        "pass": 6,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "settings_ping_exit_owner",
+      "label": "Puente PC sólo indica éxito en Ajustes vigentes",
+      "green_product_paths": [
+        "xupertv-roku/components/SettingsScreen.brs"
+      ],
+      "red": {
+        "revision": "a9f41bce2fffcb4d5fbaff9749666d6ccd2411b3",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-settings-ping-exit/red.log",
+        "sha256": "46bea9be4a29b61691ded08688327af14c9ddb3fd12c23add50a2608be5c9867",
+        "pass": 3,
+        "fail": 4
+      },
+      "green": {
+        "revision": "57c18c0ed54560258e9e0bc6fd48c1ce11b910da",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-settings-ping-exit/green.log",
+        "sha256": "697c3bebab1b2ee60b6fb1a0f254f6dc570516f12562b607872c55d418bd6e34",
+        "pass": 7,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "portal_retry_timer_owner",
+      "label": "Sólo el temporizador vigente puede pedir reintento",
+      "green_product_paths": [
+        "xupertv-roku/components/MainScene.brs"
+      ],
+      "red": {
+        "revision": "f38a33bb526cf108fd28e693ebe40f365cabd916",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-portal-retry-owner/retry.red.log",
+        "sha256": "5e617e9f90024fee4fab9ffd5a280809589357d50411b95353bc18b891072103",
+        "pass": 1,
+        "fail": 3
+      },
+      "green": {
+        "revision": "6ee50f5c96a86d32a1de2e77c185a52cd1c1e36c",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-parallel-continuity/retry.green.log",
+        "sha256": "9ab743ff1de62b6550407d4520e265a633c190a80881979b33d23a9c1ad05efd",
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "caption_fractional_nudge",
+      "label": "SRT mantiene posición fraccionaria después de ajustar",
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "red": {
+        "revision": "c8be6c161a2e7f264ec23064a6edaa90d34b7c35",
+        "path": "build/roku-only/node/caption_clock.red.log",
+        "sha256": "57929edc9a42aec75a50e16b696f0191e379efcd00f8614b87e6005d529b481d",
+        "pass": 2,
+        "fail": 2
+      },
+      "green": {
+        "revision": "07320b2473f75af871f5f62cea32a43c0d62b266",
+        "path": "build/roku-only/node/caption_clock.green.log",
+        "sha256": "18815a67433b3dda5c665d4ab7e2f9ad40a585205f3c02005d9067437ea08032",
+        "pass": 4,
+        "fail": 0
+      }
+    }
+  ],
+  "evidence": {
+    "README.md": "c1757e3c4e11cadc04002b96fe6e360d4fbc9cdff268d68e613500a6e690bbd2",
+    "buffer_notice.log": "f7841b5a63dd2a2a380c873db28822153d231383bd597f64fdf48805adcde8a5",
+    "caption_clock.log": "18815a67433b3dda5c665d4ab7e2f9ad40a585205f3c02005d9067437ea08032",
+    "caption_switch.log": "b2da5228400dd889cffe80304e443ab0631ad5182239e67942ff0b09e4ff8353",
+    "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
+    "node.log": "53bcd54347f1e372abe20f11287036f2a6856fc016ddd56999f1884e802b5aaa",
+    "pause_notice.log": "df2247ca1021b69b3993bf0535ae890369725303c5ed2450443b0f71a289b43c",
+    "playing_notice.log": "6102f0d94f847b461959a8bd7fe971275879a8009e349eecbcba96fe4c2a61f2",
+    "python-guard.json": "d991e7275284141b51d2d9e2109895c607dbb007fd9e6a853179e23aa1247048",
+    "retry.green.log": "9ab743ff1de62b6550407d4520e265a633c190a80881979b33d23a9c1ad05efd",
+    "runtime-current.log": "beb9318a5f8e58b8ef49d158f0b907e551de1537fd8e41cb6c7664f791d83a8d",
+    "settings-return.log": "a827403187ba624ca807cbb9fb3815709d12fa0687a1c164cf1476827acea475",
+    "settings_bridge_lifecycle.log": "697c3bebab1b2ee60b6fb1a0f254f6dc570516f12562b607872c55d418bd6e34",
+    "settings_bridge_ownership.log": "31ddf75326f633e0bdc9a97343d27f0dc2c644207ecf054d32bf286067da8c7c",
+    "settings_codec_guidance.log": "fd2af7ce8aefce0a00e0dbb39ddbd27b42172a9affceba56cb7d075b92ced649",
+    "settings_storage.log": "9f331b9bbc241ffbe6eb8eb37ec2bab0d861656eb15402ec9e357ba214ee2dd3"
+  }
+}

@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+PARALLEL_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-parallel-continuity/receipt.json"
 PAUSE_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-pause-notice-successor/receipt.json"
 LOCAL_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-local-continuation/receipt.json"
 DIRECT_PLAY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-direct-play/receipt.json"
@@ -143,7 +144,8 @@ def verified_source_revision(root):
     revision = NAMING_BASELINE
     for locator in (NAMING_RECEIPT, UI_RECEIPT, STRICT_TDD_RECEIPT,
                     PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
-                    DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT):
+                    DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
+                    PARALLEL_CONTINUITY_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -152,7 +154,8 @@ def verified_source_revision(root):
         audit.git(root, "merge-base", "--is-ancestor", current, "HEAD")
         check_receipt_evidence(root, locator, receipt)
         if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
-                    DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT):
+                    DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
+                    PARALLEL_CONTINUITY_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -160,6 +163,8 @@ def verified_source_revision(root):
             check_local_continuity(root, receipt)
         if locator == PAUSE_CONTINUITY_RECEIPT:
             check_pause_continuity(root, receipt)
+        if locator == PARALLEL_CONTINUITY_RECEIPT:
+            check_parallel_continuity(root, receipt)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -348,3 +353,11 @@ def check_python_probe_relocations(root, receipt, bundle_locator, migrations):
             rows = tdd_observations(root, str(locator))
             if len(rows) != count or any(verdict != "PASS" for verdict, _ in rows):
                 raise ValueError("Incomplete replay of the session probe")
+
+def check_parallel_continuity(root, receipt):
+    """No atribuye al siguiente corte un traslado todavía no integrado."""
+    route_list = "build/roku-only/node/legacy_python_snapshot.json"
+    before = audit.git(root, "show", f"{receipt['base_commit']}:{route_list}")
+    after = audit.git(root, "show", f"{receipt['source_revision']}:{route_list}")
+    if before != after or len(json.loads(after)["paths"]) != receipt["remaining_python"]:
+        raise ValueError("Unexpected migration in parallel continuity")
