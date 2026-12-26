@@ -1,0 +1,7 @@
+PASS {"actual":true,"expected":true,"label":"New explicit VOD cannot inherit a deferred seek or subtitles"}
+PASS {"actual":true,"expected":true,"label":"New explicit VOD cannot recover with retired alternates"}
+PASS {"actual":true,"expected":true,"label":"New explicit VOD starts the intended native source"}
+PASS {"actual":1,"expected":1,"label":"New explicit VOD increments its owner generation"}
+FAIL {"actual":120,"expected":0,"label":"Explicit VOD cannot carry retired duration into ContentNode"}
+FAILURES= 1
+SUMMARY red-duration 4 PASS 1 FAIL

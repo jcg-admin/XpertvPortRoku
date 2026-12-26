@@ -13,8 +13,8 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
-  "Usage: node run_vod_direct_owner.mjs SOURCE BRS red|green");
+assert.ok(source && brs && ["red", "red-duration", "green"].includes(phase),
+  "Usage: node run_vod_direct_owner.mjs SOURCE BRS red|red-duration|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
@@ -34,10 +34,11 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 2 : 0;
-  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS"] : Array(4).fill("PASS"));
+  const fails = phase === "red" ? 3 : phase === "red-duration" ? 1 : 0;
+  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS", "FAIL"]
+    : phase === "red-duration" ? ["PASS", "PASS", "PASS", "PASS", "FAIL"] : Array(5).fill("PASS"));
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${4-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${5-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
