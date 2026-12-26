@@ -165,7 +165,7 @@ def execute_case(program, case, dotnet_release, invoke=subprocess.run):
               "acl_flag_comparison": {
                   row["target"]: explain_flags(row) for row in observations
                   if isinstance(row, dict) and row.get("stage") == "acl_restore_check"
-                  and row.get("target") in {"owned_file", "fixture_directory"}
+                  and row.get("target") in ("owned_file", "fixture_directory")
               }}
     return report, stdout, stderr
 

@@ -90,6 +90,21 @@ class FlagTest(TestCase):
                 self.assertEqual(report["observed"], "REVIEW")
                 self.assertFalse(report["observation_validation"])
 
+    def test_invalid_target_type_cannot_drop_the_report(self):
+        for malformed in ([], {}, 5):
+            with self.subTest(target=malformed):
+                rows = fixture()
+                rows[2]["target"] = malformed
+
+                def invoke(args, **kwargs):
+                    lines = ["OBS " + json.dumps(row) for row in rows] + [MARKERS[CASE]]
+                    return CompletedProcess(args, 0, "\n".join(lines).encode(), b"")
+
+                report, stdout, _ = execute_case(Path("synthetic.exe"), CASE, HOST, invoke)
+                self.assertEqual(report["observed"], "REVIEW")
+                self.assertEqual(report["stdout_sha256"], sha(stdout))
+                self.assertEqual(set(report["acl_flag_comparison"]), {"fixture_directory"})
+
     def test_each_flag_is_identified_without_passing(self):
         for flag in sorted(FLAG_FIELDS):
             with self.subTest(flag=flag):
