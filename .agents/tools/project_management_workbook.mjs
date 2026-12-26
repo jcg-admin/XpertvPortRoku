@@ -135,6 +135,8 @@ const metrics = [
   ["Roku-only HLS: defectos reproducidos en 0002", has("References", "A", "roku_only_hls_legacy_failure"), "Resultados RED de la clasificación previa; no se suman a GREEN"],
   ["Roku-only 0003: casos con observación parcial", has("References", "A", "roku_only_0003_observed_partial"), "Sólo actos observados por Dirección; VOD-005 no demuestra ausencia de AVC"],
   ["Roku: frentes de cualificación consolidada", has("References", "A", "roku_native_permanent_campaign"), "Incluye RO-14; no reabre la matriz de 0002 ni consolida ACL"],
+  ["Roku catálogo: defectos reproducidos en 0003", has("References", "A", "roku_catalog_baseline_fail"), "RED local, no atribuye indisponibilidad al Portal ni a HEVC"],
+  ["Roku catálogo: controles de recuperación local", has("References", "A", "roku_catalog_fixed_local"), "GREEN local de filtro; no acredita renovación o reproducción físicas"],
   ["Roku-only: casos físicos sin ejecutar", has("References", "A", "roku_only_product_not_run"), "Casos del candidato vigente sin evidencia; no incluye observaciones parciales ni campañas históricas"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
@@ -297,6 +299,8 @@ const expected_populations = {
   "Roku-only HLS: defectos reproducidos en 0002": model.summary.roku_only_hls.legacy_fail,
   "Roku-only 0003: casos con observación parcial": model.summary.roku_native_campaign.current_partial,
   "Roku: frentes de cualificación consolidada": model.summary.roku_native_campaign.groups,
+  "Roku catálogo: defectos reproducidos en 0003": model.summary.roku_catalog_recovery.legacy_fail,
+  "Roku catálogo: controles de recuperación local": model.summary.roku_catalog_recovery.local_pass,
   "Roku-only: casos físicos sin ejecutar": model.summary.roku_only_candidate.physical_not_run,
   "Roku físico: casos con criterio pendiente": model.summary.roku_physical_diagnostic.cases_open,
 

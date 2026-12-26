@@ -1,0 +1,33 @@
+PASS {"actual":"[1,1]","expected":"[1,1]","label":"timeout on page one starts one replacement"}
+PASS {"actual":2,"expected":2,"label":"retired task has two observers removed"}
+PASS {"actual":"STOP","expected":"STOP","label":"retired task receives stop"}
+PASS {"actual":"a","expected":"a","label":"replacement keeps original tag"}
+PASS {"actual":true,"expected":true,"label":"fallback uses a new source node"}
+PASS {"actual":"[]","expected":"[]","label":"late response cannot poison empty page"}
+PASS {"actual":"[1]","expected":"[1]","label":"successful retry installs data exactly once"}
+PASS {"actual":"[1,1]","expected":"[1,1]","label":"retries stop at two attempts"}
+PASS {"actual":"error","expected":"error","label":"exhausted first page unlocks error state"}
+PASS {"actual":1,"expected":1,"label":"exhausted first page records explicit retry target"}
+PASS {"actual":"[2,2]","expected":"[2,2]","label":"navigation cannot retry exhausted page"}
+PASS {"actual":"[1,2]|1|2","expected":"[1,2]|1|2","label":"valid items and selection preserved"}
+PASS {"actual":1,"expected":1,"label":"last committed page stays unchanged"}
+PASS {"actual":2,"expected":2,"label":"failed second page records explicit retry target"}
+PASS {"actual":"loading","expected":"loading","label":"navigation ignores old timeout"}
+PASS {"actual":"[1]","expected":"[1]","label":"navigation never starts old retry"}
+PASS {"actual":"[]","expected":"[]","label":"navigation ignores old response"}
+PASS {"actual":"[1]","expected":"[1]","label":"authorization status is not timeout retry"}
+PASS {"actual":false,"expected":false,"label":"authorization path releases busy"}
+PASS {"actual":"[1]","expected":"[1]","label":"malformed outcome is not timeout retry"}
+PASS {"actual":false,"expected":false,"label":"malformed outcome releases busy"}
+PASS {"actual":1,"expected":1,"label":"only validated session reason arms renewal"}
+PASS {"actual":"[1,1]","expected":"[1,1]","label":"renewal resumes pending page once"}
+PASS {"actual":"[1,1]","expected":"[1,1]","label":"repeated expiry cannot loop catalog"}
+PASS {"actual":1,"expected":1,"label":"repeated expiry opens explicit recovery"}
+PASS {"actual":1,"expected":1,"label":"renewed owner never requests a second renewal"}
+PASS {"actual":"[1]","expected":"[1]","label":"changed category never resumes expired request"}
+PASS {"actual":"STOP","expected":"STOP","label":"navigation stops owned catalog task"}
+PASS {"actual":false,"expected":false,"label":"navigation clears busy"}
+PASS {"actual":true,"expected":true,"label":"explicit action retries failed page"}
+PASS {"actual":"[1,2]","expected":"[1,2]","label":"explicit retry preserves items and appends only new page"}
+FAILURES= 0
+SUMMARY green 31 PASS 0 FAIL

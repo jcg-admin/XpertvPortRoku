@@ -1,0 +1,84 @@
+{
+  "physical_authorities": [
+    "Sentinel_af3e8c251454819180e1f27333a4ccb3",
+    "Sentinel_1d5bddb90f208191a8543fa78c0ec8e5"
+  ],
+  "candidate_version": "2.0.52",
+  "candidate_sha256": "2ba9418373c3c9be98d82ada554506f8a7e783268ab78b1803eff733fc4a7357",
+  "candidate_bytes": 1373232,
+  "installed": "reconfirmed_direction",
+  "reinstalled": false,
+  "live_catalog": "not_displayed_in_this_observation",
+  "visible_error": "filter página 1: timeout_20s",
+  "ecp": {
+    "device_info": "timeout",
+    "active_app": [
+      200
+    ],
+    "media_player": [
+      403
+    ],
+    "apps": [
+      403
+    ],
+    "launch_dev": [
+      200,
+      204
+    ]
+  },
+  "ports": {
+    "8060": "intermittent",
+    "8085": "intermittent"
+  },
+  "root_cause": {
+    "provider_availability": "unverified",
+    "hevc_causation": "unsupported",
+    "installation_causation": "unsupported"
+  },
+  "local_correction_scope": "filter_catalog_task_ownership_bounded_retry_and_confirmed_renewal",
+  "local_case_counts": {
+    "legacy_fail": 12,
+    "corrected_catalog_pass": 37,
+    "transport_pass": 9,
+    "startup_pass": 8,
+    "renewal_ownership_pass": 10,
+    "session_stale_pass": 10,
+    "portal_loopback_pass": 10,
+    "ui_legacy_fail": 9,
+    "ui_corrected_pass": 31,
+    "parser_legacy_fail": 3,
+    "parser_corrected_pass": 6
+  },
+  "local_build_only": true,
+  "native_correction_execution": "NOT_RUN",
+  "functional_acceptance": "not_granted",
+  "references": {
+    "Emby.Roku-master.zip": "8c157c931adcd8f8a6c77d87554bdd4154bec0ace53189c590510fed5e2d0431",
+    "SDK-Development-Guide-master.tar.gz": "8464e5db9a54f76304a61e4af0d5f57ab1ca397fb75e52a9a3aff024cb5a61b2",
+    "SceneGraphDeveloperExtensions-master.tar.gz": "0b127d103ea31c52867ba5f87c56f52944f0f999b64fe30f400f16289be99d7e",
+    "brs-testbed-master.zip": "9c89c0411fe80c97cda59749ffa78236d91d4344002b52444044e74bbdf87d7d",
+    "dd-sdk-roku-1.7.0.tar.gz": "27b23a45507821b26983475b1f4befc9b47469850e82babdfe44adde3fbe4530",
+    "dev-doc-v2.0.tar.gz": "aefa38bf32fe14e05dc840d79e8945ba846eb3bf3a34fcc23cc44bd645cf4aa2",
+    "dolby-audio-sample-master.tar.gz": "52c8328cabb63d56af6cfc9cd77493fddee696e226e4066aba05f9648248ef09",
+    "hello-world-master.tar.gz": "07f462ca8a640259da7147dac29da1ae2777cb80d0658dc5c79c5dcca2a36f31",
+    "maestro-roku-0.72.0.tar.gz": "11d5d14afc988dcd6d5266510efe8e204408565c87692c506405823710c1afee",
+    "multi-live-channel-master.tar.gz": "a345c0306acff7bd62032e8fe3d81c871a4378f4b64c422a985c84b0d8ceef6b",
+    "network-benchmark-master.zip": "f68ed651296e2d0dfd4c036a28ea580b8518e87b0a588de35174d27b6f79e769",
+    "playlet-0.48.11.tar.gz": "02a5a487d788aeecdbf9611cd994ff2bc290468f824faca2f4c8df6219a184ca",
+    "rooibos-6.0.0-alpha.59.tar.gz": "38d10f9d51a07490dec51890cb29f396fb57f501b588ced094ca49011ef93442",
+    "unit-testing-framework-master.tar.gz": "8f109902b66d3bdc36c3375b6fbab1a73233fa1a5bb7caf45b9e2a050a934b4f",
+    "videoplayer-channel-master.tar.gz": "141d50529941704f208ffbe5bbdcdc6eaa75c88ac2d166f914572d39902a635a"
+  },
+  "evidence_sha256": {
+    "catalog-green.log": "fed57509c336508548931f574b22f9c862de0088428f38dd7499de1fcf93c02d",
+    "catalog-red.log": "ed704fa9df15c1dd59b2e0edabfe14f98ea73dd99719ea395aebdc856b3c6af4",
+    "local-catalog.json": "f63a8b0b91bef3f2c1501b48efc60a9f778f96427c4f251d27db75d707c80970",
+    "parser-green.log": "182bffaaf16f1febe2660fdfbab94ec13c12876d8b756f8bc86b07f3ca87a742",
+    "parser-red.log": "0f4d210ef1014ecb82ebba571efbf8fc2615741997b202a4192ddef5a8e5215e",
+    "portal-loopback.json": "a0a4f82e8e622424e7bc21ab7d6c887846a4eeb082479129f785913a7efb73a9",
+    "renewal.log": "9fef60d3e2169accfb878a7a208373be0910c994dd2f220fb0b32cf0f6f718c9",
+    "session-stale.log": "04cf908cb3d2bb59a3e99b4fff4148ccb9ec6cca3b67ca3e4120894b5c290b2a",
+    "startup.log": "b44ae7faa6a90a1a8732ca46043baa7d95a4a6e35f95852e42edb6cc9a1e6891",
+    "transport.log": "ed0ef15b7316e24795d36653da22d70e0b8c01f0bdd58369da96e6566d4a834d"
+  }
+}

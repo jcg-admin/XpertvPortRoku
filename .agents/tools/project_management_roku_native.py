@@ -84,3 +84,70 @@ def apply(root, sheets, summary):
     summary["roku_native_campaign"] = {"current_partial": 4, "groups": len(GROUPS),
                                        "instrumented_profiles_pending": 1,
                                        "native_accepted": 0}
+
+
+CATALOG = ".agents/workspace/product-characterization/runs/coord-roku-catalog/"
+CATALOG_SOURCE = CATALOG + "receipt.json"
+
+
+def apply_catalog_finding(root, sheets, summary):
+    """No confunde launch/ECP con disponibilidad del Portal ni depuración de códecs."""
+    data = audit.read(root, CATALOG_SOURCE)
+    current = audit.read(root, HLS_DELIVERY)
+    local = audit.read(root, CATALOG + "local-catalog.json")
+    revision = local["source_revision"]
+    audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
+    counts = data["local_case_counts"]
+    if (data["candidate_sha256"] != current["sha256"] or data["candidate_version"] != "2.0.52"
+            or data["reinstalled"] is not False or data["ecp"]["launch_dev"] != [200, 204]
+            or data["functional_acceptance"] != "not_granted"
+            or data["native_correction_execution"] != "NOT_RUN" or not data["local_build_only"]
+            or data["root_cause"]["provider_availability"] != "unverified"
+            or len(data["references"]) != 15 or local["native"] != "NOT_RUN"):
+        raise ValueError("Unsupported attribution of Roku catalog timeout")
+    for name, digest in data["evidence_sha256"].items():
+        if audit.digest((root / (CATALOG + name)).read_bytes()) != digest:
+            raise ValueError("Catalog evidence changed")
+    for name, prefix, number in (("catalog-red.log", b"FAIL ", counts["ui_legacy_fail"]),
+                                 ("catalog-green.log", b"PASS ", counts["ui_corrected_pass"]),
+                                 ("parser-red.log", b"FAIL ", counts["parser_legacy_fail"]),
+                                 ("parser-green.log", b"PASS ", counts["parser_corrected_pass"]),
+                                 ("transport.log", b"PASS ", counts["transport_pass"])):
+        raw = (root / (CATALOG + name)).read_bytes()
+        if sum(row.startswith(prefix) for row in raw.splitlines()) != number:
+            raise ValueError("Incorrect Roku catalog result counts")
+
+    refs = sheets["References"]["rows"]
+    refs.append(["roku_catalog_local_fix_pending_physical", "filter página 1 | timeout_20s", CATALOG_SOURCE])
+    for name, category in (("catalog-red.log", "roku_catalog_baseline_fail"),
+                           ("parser-red.log", "roku_catalog_baseline_fail"),
+                           ("catalog-green.log", "roku_catalog_fixed_local"),
+                           ("parser-green.log", "roku_catalog_fixed_local")):
+        prefix = "FAIL " if category.endswith("_fail") else "PASS "
+        for line in (root / (CATALOG + name)).read_text().splitlines():
+            if line.startswith(prefix):
+                refs.append([category, line[len(prefix):], CATALOG + name])
+    sheets["Audit Findings"]["rows"].append([
+        KEY, "Filtro de catálogo: timeout y propiedad de resultados",
+        "fixed_local_pending_native", "0003 abre sin reinstalar; no se muestran canales en esta "
+        "observación. Se reproduce un defecto local de recuperación de filter, no la causa "
+        "de la indisponibilidad del proveedor ni del catálogo de vivo.",
+        CATALOG_SOURCE, "Revalidar RO-01 a RO-04 con evidencia separada del estado ECP y de la sesión.",
+    ])
+    sheets["Traceability Matrix"]["rows"].append([
+        CATALOG_SOURCE, "EXERCISES_SCOPE", KEY, "catalog_recovery_local_only", CATALOG_SOURCE,
+    ])
+    next_step = ("P0: C06 vigente. Arranque 0003 reconfirmado; comprobar autorización, renovación "
+                 "y catálogo por separado. Corrección de filter bajo prueba local, no instalada. "
+                 "403 ECP y VOD/Live no se adjudican como HEVC ni falla de instalación.")
+    row = next(item for item in sheets["Task Board"]["rows"] if item[0] == TASK)
+    row[19] = next_step
+    row[20] += " | " + CATALOG_SOURCE
+    backlog = sheets["Product Backlog"]
+    next(item for item in backlog["rows"] if item[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] = next_step
+    rtm = next(item for item in sheets["Operational RTM"]["rows"] if item[0] == KEY)
+    rtm[10] += " | " + CATALOG_SOURCE
+    rtm[12] += " Catálogo: timeout observado en 0003; corrección local sin aceptación nativa."
+    summary["roku_catalog_recovery"] = {"legacy_fail": 12, "local_pass": 37, "transport_pass": 9,
+                                         "native_accepted": 0}

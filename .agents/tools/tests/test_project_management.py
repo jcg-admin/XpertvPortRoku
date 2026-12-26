@@ -325,6 +325,9 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(readiness["kits_not_run"], 2)
         self.assertEqual(readiness["kits"]["roku_lan"]["accepted"], 0)
         self.assertEqual(readiness["kits"]["windows_d05_acl_flags"]["review"], 1)
+        self.assertEqual(self.model["summary"]["roku_catalog_recovery"],
+                         {"legacy_fail": 12, "local_pass": 37, "transport_pass": 9,
+                          "native_accepted": 0})
         self.assertEqual(self.model["summary"]["roku_only_hls"],
                          {"legacy_fail": 2, "local_pass": 35, "native_accepted": 0})
         self.assertEqual(self.model["summary"]["roku_only_candidate"],

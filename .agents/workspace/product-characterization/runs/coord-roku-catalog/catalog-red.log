@@ -1,0 +1,23 @@
+FAIL {"actual":"[1]","expected":"[1,1]","label":"timeout on page one starts one replacement"}
+FAIL {"actual":0,"expected":2,"label":"retired task has two observers removed"}
+FAIL {"actual":"RUN","expected":"STOP","label":"retired task receives stop"}
+PASS {"actual":"a","expected":"a","label":"replacement keeps original tag"}
+FAIL {"actual":false,"expected":true,"label":"fallback uses a new source node"}
+PASS {"actual":"[]","expected":"[]","label":"late response cannot poison empty page"}
+FAIL {"actual":"[]","expected":"[1]","label":"successful retry installs data exactly once"}
+FAIL {"actual":"[1]","expected":"[1,1]","label":"retries stop at two attempts"}
+PASS {"actual":"error","expected":"error","label":"exhausted first page unlocks error state"}
+FAIL {"actual":0,"expected":1,"label":"exhausted first page records explicit retry target"}
+PASS {"actual":"[2,2]","expected":"[2,2]","label":"navigation cannot retry exhausted page"}
+PASS {"actual":"[1,2]|1|2","expected":"[1,2]|1|2","label":"valid items and selection preserved"}
+PASS {"actual":1,"expected":1,"label":"last committed page stays unchanged"}
+FAIL {"actual":0,"expected":2,"label":"failed second page records explicit retry target"}
+FAIL {"actual":"error","expected":"loading","label":"navigation ignores old timeout"}
+PASS {"actual":"[1]","expected":"[1]","label":"navigation never starts old retry"}
+PASS {"actual":"[]","expected":"[]","label":"navigation ignores old response"}
+PASS {"actual":"[1]","expected":"[1]","label":"authorization status is not timeout retry"}
+PASS {"actual":false,"expected":false,"label":"authorization path releases busy"}
+PASS {"actual":"[1]","expected":"[1]","label":"malformed outcome is not timeout retry"}
+PASS {"actual":false,"expected":false,"label":"malformed outcome releases busy"}
+FAILURES= 9
+SUMMARY red 12 PASS 9 FAIL

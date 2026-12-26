@@ -1,0 +1,11 @@
+PASS {"actual":true,"expected":true,"label":"False signal does not consume marker"}
+PASS {"actual":0,"expected":0,"label":"False signal has no emitted check intent"}
+PASS {"actual":false,"expected":false,"label":"In-flight stale signal is consumed"}
+PASS {"actual":0,"expected":0,"label":"In-flight guard does not reread local validity"}
+PASS {"actual":0,"expected":0,"label":"In-flight guard does not start duplicate registration"}
+PASS {"actual":1,"expected":1,"label":"Idle guard reads invalid local state"}
+PASS {"actual":0,"expected":0,"label":"Invalid local state does not start renewal through stale signal"}
+PASS {"actual":1,"expected":1,"label":"Valid local state starts one renewal"}
+PASS {"actual":1,"expected":1,"label":"Second stale signal after starting stays single-flight"}
+PASS {"actual":4,"expected":4,"label":"Check intent is upstream of the guard; never executed by spy"}
+FAILURES= 0

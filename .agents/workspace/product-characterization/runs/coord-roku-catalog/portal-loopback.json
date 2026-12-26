@@ -1,0 +1,82 @@
+{
+  "sources_sha256": {
+    "source/a7f19.brs": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+    "components/17c82.brs": "1ea7213de3944d395c2646eb6dc25133e6b788ea7eddc3429f0d294b7d7b4d72"
+  },
+  "requests": [
+    {
+      "ip": "127.0.0.1",
+      "path": "/columns/reject",
+      "status": 403,
+      "sha256": "ac1a93c6f41d92c53a853dca636a5b9e50df4bb734f2c45780594c9583be773e"
+    },
+    {
+      "ip": "127.0.0.1",
+      "path": "/columns/malformed",
+      "status": 200,
+      "sha256": "4ef8d42427923d467b56e09f96c5139827ba311e57dc7b3530db6574e78cc5a2"
+    },
+    {
+      "ip": "127.0.0.1",
+      "path": "/columns/valid",
+      "status": 200,
+      "sha256": "ac1a93c6f41d92c53a853dca636a5b9e50df4bb734f2c45780594c9583be773e"
+    }
+  ],
+  "cases": [
+    {
+      "actual": 1,
+      "expected": 1,
+      "label": "HTTP 403 sends error path despite success-shaped payload"
+    },
+    {
+      "actual": "prior",
+      "expected": "prior",
+      "label": "403 cannot overwrite catalogue"
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "label": "HTTP 200 malformed triggers parse error"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "label": "Malformed response cannot load items"
+    },
+    {
+      "actual": "prior",
+      "expected": "prior",
+      "label": "Retired node cannot overwrite catalogue"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "label": "Retired node cannot load items"
+    },
+    {
+      "actual": "prior",
+      "expected": "prior",
+      "label": "Non-live navigation rejects live categories"
+    },
+    {
+      "actual": "new",
+      "expected": "new",
+      "label": "200 valid current node installs categories"
+    },
+    {
+      "actual": "new",
+      "expected": "new",
+      "label": "Catalogue cache is updated"
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "label": "Valid response causes one item load"
+    }
+  ],
+  "pass_count": 10,
+  "fail_count": 0,
+  "expected_malformed_diagnostic": "BRIGHTSCRIPT: ERROR: ParseJSON: Unexpected end of JSON input",
+  "scope": "HTTP loopback with adapter; productive parsing and callback identity; no Portal renewal or physical UI"
+}

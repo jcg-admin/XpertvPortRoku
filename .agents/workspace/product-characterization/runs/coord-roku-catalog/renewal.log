@@ -1,0 +1,11 @@
+PASS {"actual":0,"expected":0,"label":"Non-owner registration reaches no parser"}
+PASS {"actual":0,"expected":0,"label":"Outstanding registration bars activation stage"}
+PASS {"actual":1,"expected":1,"label":"Current registration reaches the inert parser once"}
+PASS {"actual":true,"expected":true,"label":"Current registration is consumed"}
+PASS {"actual":1,"expected":1,"label":"Duplicate registration is ignored"}
+PASS {"actual":1,"expected":1,"label":"Non-owner activation reaches no parser"}
+PASS {"actual":2,"expected":2,"label":"Current activation reaches the inert parser once"}
+PASS {"actual":true,"expected":true,"label":"Current activation is consumed"}
+PASS {"actual":2,"expected":2,"label":"Duplicate activation is ignored"}
+PASS {"actual":2,"expected":2,"label":"Only current callbacks signal inert parse failure"}
+FAILURES= 0
