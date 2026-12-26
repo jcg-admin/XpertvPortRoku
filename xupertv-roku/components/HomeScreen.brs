@@ -3724,7 +3724,10 @@ sub RecoveryCancel()
     m.player.statusMessage = ""
 end sub
 sub RecoveryWatch(kind as String, seconds as Integer)
-    if m.watchTimer <> invalid then m.watchTimer.control = "stop"
+    if m.watchTimer <> invalid
+        if kind = "buffering" and m.watchTimer.kind = kind and m.watchTimer.generation = m.recoveryGeneration then return
+        m.watchTimer.control = "stop"
+    end if
     t = CreateObject("roSGNode", "Timer")
     t.AddField("generation", "integer", false)
     t.AddField("kind", "string", false)
@@ -3747,6 +3750,10 @@ sub OnRecoveryWatch(event as Object)
         m.watchTimer = invalid
         t.control = "stop"
         return
+    end if
+    if t.kind = "buffering"
+        m.watchTimer = invalid
+        t.control = "stop"
     end if
     RecoveryQueue("timeout_" + SafeStr(t.kind))
 end sub
