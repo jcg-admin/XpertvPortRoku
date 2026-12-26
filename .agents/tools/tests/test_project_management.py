@@ -451,7 +451,7 @@ class ProjectManagementTest(unittest.TestCase):
             "Roku-only: candidatos completos entregados",
             "Roku-only: instalaciones confirmadas",
             "Roku-only 0001: casos con observación parcial",
-            "Roku-only: casos físicos sin ejecutar")], [3, 2, 6, 14])
+            "Roku-only: casos físicos sin ejecutar")], [4, 2, 6, 18])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()
