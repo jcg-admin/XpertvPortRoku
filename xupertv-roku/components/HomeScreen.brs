@@ -4221,7 +4221,14 @@ sub ToggleFav()
     end if
     RenderRail() : RenderCategories() : RenderGrid()
 end sub
+sub RetireCatalogItemTask()
+    previousTask = m.itemTask
+    m.itemTask = invalid
+    m.activeItemCacheKey = invalid
+    if previousTask <> invalid then previousTask.control = "STOP"
+end sub
 sub SetSection(i as Integer)
+    if i <> m.navIdx then RetireCatalogItemTask()
     if m.NAV[i].id <> "search" then RetireSearchTask()
     leavingLive = (IsLiveSection(m.NAV[m.navIdx].id) and not IsLiveSection(m.NAV[i].id))
     if m.NAV[m.navIdx].id = "vivo" and m.catIdx >= 0 and m.catIdx < m.categories.Count()
@@ -4249,6 +4256,7 @@ sub EnterContent()
             ShowSearchDialog()
             return
         else if target.id = "settings"
+            RetireCatalogItemTask()
             RetireSearchTask()
             m.navIdx = m.navCursor
             m.section = target.id
@@ -4338,6 +4346,7 @@ sub OnSearchClosed(event as Object)
     m.searchTargetIdx = invalid
     if not cancel and term <> invalid and Len(term) > 0
         if target <> invalid
+            if target <> m.navIdx then RetireCatalogItemTask()
             m.navIdx = target
             m.section = "search"
         end if

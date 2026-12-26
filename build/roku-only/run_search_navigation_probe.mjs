@@ -12,6 +12,9 @@ const code = ["EnterContent", "OnSearchClosed"].map((name) => {
   assert.ok(match, name);
   return match[0];
 });
+// Las preimágenes históricas todavía no tienen el retiro de catálogo.
+const retireCatalog = app.match(/^sub RetireCatalogItemTask\([^\n]*\)[\s\S]*?^end sub/im);
+if (retireCatalog) code.push(retireCatalog[0]);
 const base = new URL("../../tests/roku/", import.meta.url);
 const work = mkdtempSync(join(tmpdir(), "xpr-search-focus-"));
 try {
