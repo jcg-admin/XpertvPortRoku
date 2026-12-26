@@ -116,7 +116,9 @@ def main():
                          + int("roku_strict_tdd_local" in data["summary"])
                          + int("roku_portal_routing_local" in data["summary"])
                          + int("roku_catalog_playback_local" in data["summary"])
-                         + int("roku_search_native_local" in data["summary"]))
+                         + int("roku_search_native_local" in data["summary"])
+                         + int("roku_direct_play_tdd" in data["summary"])
+                         + int("roku_direct_play_loopback" in data["summary"]))
     assert not errors and checked_formulas == expected_formulas
     print(json.dumps({
         "head": data["summary"]["requirements_audit"]["source_head"],

@@ -1,0 +1,12 @@
+[XuperPlay] isLive= true  fmt= hls  codec= H.264/AVC
+PASS {"actual":"hls","expected":"hls","label":"hls goes to Video"}
+PASS {"actual":true,"expected":true,"label":"live flag"}
+PASS {"actual":"one","expected":"one","label":"hls receives its headers"}
+PASS {"actual":"play","expected":"play","label":"starts native playback"}
+[XuperPlay] isLive= false  fmt= mp4  codec= H.264/AVC
+PASS {"actual":"mp4","expected":"mp4","label":"mp4 goes to Video"}
+PASS {"actual":80,"expected":80,"label":"mp4 keeps vod duration"}
+PASS {"actual":0,"expected":0,"label":"mp4 does not inherit source headers"}
+PASS {"actual":true,"expected":true,"label":"mp4 uses a new agent"}
+FAILURES= 0
+SUMMARY 8 PASS 0 FAIL

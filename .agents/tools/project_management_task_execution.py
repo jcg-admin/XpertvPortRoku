@@ -4,7 +4,9 @@ from collections import Counter, defaultdict
 import re
 
 import project_management_reconciliation as audit
-from project_management_runtime_moves import CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT
+from project_management_runtime_moves import (
+    CATALOG_PLAYBACK_RECEIPT, DIRECT_PLAY_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT,
+)
 
 C06 = "XPR-TSK-ASIS-C06-01"
 DISPOSITION = {
@@ -31,6 +33,8 @@ def apply(root, sheets, summary):
                if (root / CATALOG_PLAYBACK_RECEIPT).is_file() else None)
     native = (audit.read(root, SEARCH_NATIVE_RECEIPT)
               if (root / SEARCH_NATIVE_RECEIPT).is_file() else None)
+    direct_play = (audit.read(root, DIRECT_PLAY_RECEIPT)
+                   if (root / DIRECT_PLAY_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -91,6 +95,15 @@ def apply(root, sheets, summary):
                             f"sin cambio de cualificación; {native['remaining_python']} rutas Python.")
                 following = ("Continuar navegación y reproducción, revisar selección de pistas "
                              "y verificar Git nativo en Windows sólo con entorno disponible.")
+            if direct_play:
+                revision = direct_play["source_revision"]
+                active = "DirectPlay y propiedad de solicitudes verificados localmente."
+                progress = ("Separación MP4/TS/HLS, cambios de fuente y pistas; cuatro transportes "
+                            "AVC/AAC sintéticos corroborados en HTTP local.")
+                pending = ("faltan decodificación y continuidad en Roku físico, "
+                           "contenido real autorizado y autonomía integral.")
+                following = ("Contrastar una fuente compatible y una incompatible con sus pistas "
+                             "declaradas; continuar TDD local sin liberar paquete.")
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,
                     blocker or None, following])

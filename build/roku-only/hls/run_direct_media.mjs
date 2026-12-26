@@ -66,13 +66,27 @@ try {
   assert.equal(classification.stderr,"");
   assert.deepEqual(classification.stdout.trim().split(/\r?\n/),cases.map(c=>c.format));
   for (const entry of cases) {
-    const {stdout} = await run(ffprobe,["-v","error","-show_entries","stream=codec_name,codec_type",
+    const {stdout} = await run(ffprobe,["-v","error","-show_entries",
+      "format=format_name:stream=codec_name,codec_type,channels,sample_rate",
       "-of","json",base+entry.path+"?fixture=1"],{timeout:20000});
-    assert.deepEqual(new Set(JSON.parse(stdout).streams.map(x=>x.codec_name)), new Set(["h264","aac"]));
+    const observed = JSON.parse(stdout);
+    const audio = observed.streams.filter(stream => stream.codec_type === "audio");
+    const video = observed.streams.filter(stream => stream.codec_type === "video");
+    assert.deepEqual(video.map(stream => stream.codec_name), ["h264"]);
+    assert.deepEqual(audio.map(stream => [stream.codec_name, stream.channels, stream.sample_rate]),
+      [["aac", 2, "48000"]]);
+    const container = entry.format === "ts" ? "mpegts" : entry.format;
+    assert.ok(observed.format.format_name.split(",").includes(container), entry.transport);
+    entry.observedContainer = container;
     await run(ffmpeg,["-nostdin","-v","error","-xerror","-i",base+entry.path+"?fixture=1",
       "-map","0:v:0","-map","0:a:0","-f","null","-"],{timeout:20000});
     entry.decode = "PASS";
   }
+  assert.ok(!files.get("/ts/index.m3u8").toString().includes("#EXT-X-MAP:"));
+  assert.ok(files.get("/fmp4/index.m3u8").toString().includes('#EXT-X-MAP:URI="init.mp4"'));
+  assert.equal(files.get("/ts/seg00.ts")[0], 0x47);
+  assert.equal(files.get("/fmp4/init.mp4").toString("ascii", 4, 8), "ftyp");
+  assert.ok(files.get("/fmp4/seg00.m4s").includes(Buffer.from("moof", "ascii")));
   for (const path of ["/ts/seg00.ts","/ts/seg01.ts","/fmp4/init.mp4","/fmp4/seg00.m4s","/fmp4/seg01.m4s"]) {
     assert.ok(requests.some(row=>row.path===path && row.status===200 && row.bytes>0),path);
   }

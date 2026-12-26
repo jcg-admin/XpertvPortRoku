@@ -1349,3 +1349,43 @@ def apply_search_native(root, sheets, summary):
         sheets["Traceability Matrix"]["rows"].append(
             [item["green"]["path"], "EXERCISES_SCOPE", KEY, "search_native_tdd_local", locator])
     summary["roku_search_native_local"] = len(receipt["scopes"])
+
+
+def apply_direct_play(root, sheets, summary):
+    """Proyecta los casos locales sin modificar resultados de Roku 0006."""
+    from project_management_runtime_moves import DIRECT_PLAY_RECEIPT, check_direct_play_outcomes
+
+    if not (root / DIRECT_PLAY_RECEIPT).is_file():
+        return
+    receipt = audit.read(root, DIRECT_PLAY_RECEIPT)
+    cases = check_direct_play_outcomes(root, receipt)
+    note = (" DirectPlay local: clasificación progresiva MP4/TS separada de HLS; "
+            "los segmentos HLS pueden ser TS o fMP4. El transporte HTTP y la decodificación "
+            "AVC/AAC sintética pasaron con FFmpeg solamente en laboratorio. "
+            "La selección BrightScript conserva fuentes indeterminadas y no hereda encabezados "
+            "del intento anterior. No se acredita render, CDN real ni compatibilidad física.")
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + DIRECT_PLAY_RECEIPT
+    rtm[12] += note
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += note
+    task[20] += " | " + DIRECT_PLAY_RECEIPT
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += note
+    for item in receipt["scopes"]:
+        sheets["References"]["rows"].append(["roku_direct_play_tdd", item["scope"], DIRECT_PLAY_RECEIPT])
+        sheets["Traceability Matrix"]["rows"].append(
+            [item["green"]["path"], "EXERCISES_SCOPE", KEY, "direct_play_tdd_local", DIRECT_PLAY_RECEIPT])
+    sheets["References"]["rows"].append(["roku_direct_play_tdd", "vod_unknown_capability", DIRECT_PLAY_RECEIPT])
+    sheets["Traceability Matrix"]["rows"].append([
+        receipt["vod_unknown"]["green_path"], "EXERCISES_SCOPE", KEY,
+        "direct_play_tdd_local", DIRECT_PLAY_RECEIPT])
+    loopback_locator = str(Path(DIRECT_PLAY_RECEIPT).with_name("media-loopback.json"))
+    for case in cases:
+        sheets["References"]["rows"].append(["roku_direct_play_loopback", case["transport"], loopback_locator])
+        sheets["Traceability Matrix"]["rows"].append(
+            [loopback_locator + "#" + case["transport"], "EXERCISES_SCOPE",
+             KEY, "direct_play_http_local", loopback_locator])
+    summary["roku_direct_play_tdd"] = len(receipt["scopes"]) + 1
+    summary["roku_direct_play_loopback"] = len(cases)

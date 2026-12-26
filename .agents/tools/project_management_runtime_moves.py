@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+DIRECT_PLAY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-direct-play/receipt.json"
 SEARCH_NATIVE_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-search-and-native/receipt.json"
 CATALOG_PLAYBACK_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-roku-catalog-playback/receipt.json"
 PORTAL_ROUTING_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-portal-routing/receipt.json"
@@ -139,7 +140,8 @@ def verified_source_revision(root):
         return None
     revision = NAMING_BASELINE
     for locator in (NAMING_RECEIPT, UI_RECEIPT, STRICT_TDD_RECEIPT,
-                    PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT):
+                    PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
+                    DIRECT_PLAY_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -147,8 +149,11 @@ def verified_source_revision(root):
         audit.git(root, "merge-base", "--is-ancestor", revision, current)
         audit.git(root, "merge-base", "--is-ancestor", current, "HEAD")
         check_receipt_evidence(root, locator, receipt)
-        if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT):
+        if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
+                    DIRECT_PLAY_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
+        if locator == DIRECT_PLAY_RECEIPT:
+            check_direct_play_outcomes(root, receipt)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -246,3 +251,42 @@ def check_strict_tdd(root, receipt, previous, locator=STRICT_TDD_RECEIPT):
             observations.append([label for _, label in rows])
         if red["fail"] < 1 or green["fail"] != 0 or observations[0] != observations[1]:
             raise ValueError("TDD phases must exercise the same behavior")
+
+def check_direct_play_outcomes(root, receipt):
+    """Justifica los ámbitos separados y registra abortos como tales."""
+    folder = (root / DIRECT_PLAY_RECEIPT).parent.relative_to(root)
+    loopback = audit.read(root, str(folder / "media-loopback.json"))
+    expected = {
+        "progressive_mp4": "mp4", "progressive_mpegts": "ts",
+        "hls_mpegts": "hls", "hls_fmp4": "hls",
+    }
+    cases = loopback["cases"]
+    if (len(cases) != len(expected) or {c["transport"]: c["format"] for c in cases} != expected
+            or any(c["decode"] != "PASS" for c in cases)
+            or not any(row["status"] == 404 for row in loopback["requests"])
+            or loopback["physical"] != "NOT_RUN" or loopback["native_video_node"] != "NOT_RUN"):
+        raise ValueError("Local DirectPlay transport campaign differs from its scope")
+    spec = receipt["vod_unknown"]
+    red, green = spec["red"], spec["green"]
+    for prior, later in ((receipt["base_commit"], red), (red, green), (green, receipt["source_revision"])):
+        audit.git(root, "merge-base", "--is-ancestor", prior, later)
+    product = revision_app(root, receipt["source_revision"])
+    if (audit.git(root, "diff", "--name-only", red + "^", red, "--", product)
+            or audit.git(root, "diff", "--name-only", green + "^", green, "--", product).decode().splitlines()
+            != [f"{product}/components/VideoPlayer.brs"]):
+        raise ValueError("VOD runtime abort evidence does not precede its product fix")
+    red_log = (root / spec["red_path"]).read_bytes()
+    green_log = (root / spec["green_path"]).read_bytes()
+    if (red_log != audit.git(root, "show", f"{red}:{spec['red_path']}")
+            or green_log != audit.git(root, "show", f"{green}:{spec['green_path']}")
+            or red_log.decode().splitlines() != [
+                "RED start unknown: Invalid cannot be negated (interpreter exit 0)",
+                "RED switch unknown: Invalid cannot be negated (interpreter exit 0)",
+                "PASS start explicit: 3/3", "PASS switch explicit: 2/2", "PASS switch supported: 2/2",
+            ]
+            or green_log.decode().splitlines() != [
+                "PASS start unknown: 3/3", "PASS switch unknown: 2/2",
+                "PASS start explicit: 3/3", "PASS switch explicit: 2/2", "PASS switch supported: 2/2",
+            ]):
+        raise ValueError("Incorrect accounting of VOD runtime aborts")
+    return cases

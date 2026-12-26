@@ -194,6 +194,14 @@ if (model.summary.roku_search_native_local) {
   metrics.push(["Roku: controles locales de búsqueda y reproducción nativa",
     has("References", "A", "roku_search_native_local"), "TDD local; Windows y Roku físico sin ejecutar"]);
 }
+if (model.summary.roku_direct_play_tdd) {
+  metrics.push(["Roku: comportamientos locales de DirectPlay y navegación",
+    has("References", "A", "roku_direct_play_tdd"), "BrightScript TDD; independiente de la campaña física"]);
+}
+if (model.summary.roku_direct_play_loopback) {
+  metrics.push(["Roku: transportes multimedia verificados en loopback",
+    has("References", "A", "roku_direct_play_loopback"), "Fixture AVC/AAC; HTTP real y FFmpeg de laboratorio; sin Roku"]);
+}
 model.sheets.Dashboard.rows = metrics.map(([label, , basis]) => [label, null, basis]);
 
 function populate(sheet, name, spec, ordinal) {
@@ -438,6 +446,12 @@ if (model.summary.roku_catalog_playback_local) {
 }
 if (model.summary.roku_search_native_local) {
   expected_populations["Roku: controles locales de búsqueda y reproducción nativa"] = model.summary.roku_search_native_local;
+}
+if (model.summary.roku_direct_play_tdd) {
+  expected_populations["Roku: comportamientos locales de DirectPlay y navegación"] = model.summary.roku_direct_play_tdd;
+}
+if (model.summary.roku_direct_play_loopback) {
+  expected_populations["Roku: transportes multimedia verificados en loopback"] = model.summary.roku_direct_play_loopback;
 }
 if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
     Object.entries(expected_populations).some(([label, n]) => calculated[label] !== n)) {

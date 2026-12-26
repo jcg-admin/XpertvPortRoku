@@ -1,0 +1,184 @@
+{
+  "base_commit": "bc6f379412032e315bc91b04eab0d15c389864e9",
+  "base_source_revision": "bf146fb38ae05544e3ab8e85b5810b0ceb66d458",
+  "source_revision": "bc520cfb09e181e90e677b878e7753181640d5cc",
+  "changed_paths": [
+    "xupertv-roku/components/HomeScreen.brs",
+    "xupertv-roku/components/Tasks/CodecProbeTask.brs",
+    "xupertv-roku/components/VideoPlayer.brs"
+  ],
+  "evidence": {
+    "README.md": "570c8a521a65f90cf4934e987d82b56bb10914e4d8b710502b7346e9f5d2cb13",
+    "active-audio.green.log": "8e735a1aad7634b3e8d832c677c8f4926da1997bc90a916508c957716a30fbf6",
+    "active-audio.red.log": "6ae2c04c7847bd7954338a07bdd63fb8e35179dca810b97e9837360e74a19813",
+    "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
+    "direct-format.log": "ef63b72db1081a6e88d41b23c245c2272b2707ab8488d21e3b75b1c05dde68e7",
+    "handoff-current.log": "bdd7219b888032cc43dc86b094d1eaebfbba7e35d733b925f7f7fe58f7a7672e",
+    "handoff.green.log": "bdd7219b888032cc43dc86b094d1eaebfbba7e35d733b925f7f7fe58f7a7672e",
+    "handoff.red.log": "52da5048882a6ff8a30755e3794cb2117a8b606503c0a1b9933760822c4df09d",
+    "media-loopback.json": "d4359c1a022dd254233d39b010942c90b8a02cdcb1c6c589e79c00d96e075b9a",
+    "node.log": "5e3a15dafc17da6b9e9587e8605bb9fd84b02d4e5113f516431573d7ca036457",
+    "python-guard.json": "5b108c31016d188ca12f98adb1d36b52fc30bfb39abd71c83ec24549bc2a58b8",
+    "runtime-current.log": "beb9318a5f8e58b8ef49d158f0b907e551de1537fd8e41cb6c7664f791d83a8d",
+    "vod-live-owner.green.log": "ee2178ea7324bfe8b635fa8c7a92a96bdda3af58a2479c2cc3a6616fb387dca9",
+    "vod-live-owner.red.log": "2d23220b272b988593116625b4cd0ef7e00ba16d0ab451ba64555ff7c0a370c2"
+  },
+  "package_generated": false,
+  "physical": "NOT_RUN",
+  "remaining_python": 54,
+  "scopes": [
+    {
+      "scope": "rail_catalog_owner",
+      "label": "Navegación cancela el catálogo anterior",
+      "red": {
+        "revision": "f115c0eca8afccc8eecd9b6ce92e51eca3c046f9",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-rail-successor/catalog-rail-red.log",
+        "sha256": "e8a08081f6b00162e16c13b0335d61a2318e312991b3a4fa327759c8eaba1d4c",
+        "pass": 5,
+        "fail": 3
+      },
+      "green": {
+        "revision": "fc0e29a051ad5fed9b129dc46b1f029de00b4fb9",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-rail-successor/catalog-rail-green.log",
+        "sha256": "b16a8a27521a2a216889fe90e0ce5a4ea6a343b160351dd35cda10c63a868e57",
+        "pass": 8,
+        "fail": 0
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ]
+    },
+    {
+      "scope": "video_http_source_owner",
+      "label": "Contexto HTTP por cada fuente del Video",
+      "red": {
+        "revision": "6e07ead07584c342aa75a00b345b7e299d2d018f",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-direct-play/handoff.red.log",
+        "sha256": "52da5048882a6ff8a30755e3794cb2117a8b606503c0a1b9933760822c4df09d",
+        "pass": 6,
+        "fail": 2
+      },
+      "green": {
+        "revision": "bc18536331d8dcb30ec585889622bda14e8c90fa",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-direct-play/handoff.green.log",
+        "sha256": "bdd7219b888032cc43dc86b094d1eaebfbba7e35d733b925f7f7fe58f7a7672e",
+        "pass": 8,
+        "fail": 0
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ]
+    },
+    {
+      "scope": "direct_vod_container",
+      "label": "Formato progresivo distinto de HLS",
+      "red": {
+        "revision": "56faca7538e9ae774bcc542a999b048b3a62ada8",
+        "path": "build/roku-only/node/direct_format.red.log",
+        "sha256": "349256ed0f314598c490b44dda0fc938f116ab63b45ff8003bedb707d041c3c9",
+        "pass": 2,
+        "fail": 2
+      },
+      "green": {
+        "revision": "0e457601fd3cb9e8ad703aa66e33c5dbb70cc192",
+        "path": "build/roku-only/node/direct_format.green.log",
+        "sha256": "ef63b72db1081a6e88d41b23c245c2272b2707ab8488d21e3b75b1c05dde68e7",
+        "pass": 4,
+        "fail": 0
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ]
+    },
+    {
+      "scope": "effective_audio_track",
+      "label": "Pista efectiva frente a solicitada",
+      "red": {
+        "revision": "22d8fcd2fe9d3984cf4d1d04a0e34586b1c565fb",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-direct-play/active-audio.red.log",
+        "sha256": "6ae2c04c7847bd7954338a07bdd63fb8e35179dca810b97e9837360e74a19813",
+        "pass": 2,
+        "fail": 2
+      },
+      "green": {
+        "revision": "f5fef4ad3574b0fe9adc66cde47a92358cb7cca2",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-direct-play/active-audio.green.log",
+        "sha256": "8e735a1aad7634b3e8d832c677c8f4926da1997bc90a916508c957716a30fbf6",
+        "pass": 4,
+        "fail": 0
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ]
+    },
+    {
+      "scope": "variant_probe_codec_evidence",
+      "label": "Sonda conserva procedencia de códec",
+      "red": {
+        "revision": "6b14394d63b834b1f5b4f816dd57481f9324c97f",
+        "path": ".agents/workspace/product-characterization/runs/coord-codec-variant-evidence/red.log",
+        "sha256": "62b8625c8325e81b8416cea479dba8240c144cc0939ae0334cbea9d0ef4b8316",
+        "pass": 4,
+        "fail": 6
+      },
+      "green": {
+        "revision": "cceeb57281284dc98b376d09ca7364190d20e721",
+        "path": ".agents/workspace/product-characterization/runs/coord-codec-variant-evidence/green.log",
+        "sha256": "2eb4976284689ebb08d547f1910df813e985fe348f515123717744e15fabef7e",
+        "pass": 10,
+        "fail": 0
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/Tasks/CodecProbeTask.brs"
+      ]
+    },
+    {
+      "scope": "variant_license_codec_evidence",
+      "label": "La ruta VOD no descarta por códec heredado",
+      "red": {
+        "revision": "ae886a550f1ec1ce925b998fdbf68d1cce5eeaa5",
+        "path": "build/roku-only/node/vod_license_codec.red.log",
+        "sha256": "21f128bd955c3bfa03dc3193fdfca68c9e59ad565fe1993e26776be7d7566d78",
+        "pass": 7,
+        "fail": 3
+      },
+      "green": {
+        "revision": "de3ba30b47e5e7bd166690e3be2a5510725ac646",
+        "path": "build/roku-only/node/vod_license_codec.green.log",
+        "sha256": "041a886394e2f2e309bcb0b3eec2f526505bac4b7b8469f867f8451a7ce521ea",
+        "pass": 10,
+        "fail": 0
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ]
+    },
+    {
+      "scope": "live_proxy_to_direct_vod",
+      "label": "Un callback Live no sustituye la fuente VOD",
+      "red": {
+        "revision": "788d3d4e5d8550b997c33eb5aa857672e2c421a3",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-direct-play/vod-live-owner.red.log",
+        "sha256": "2d23220b272b988593116625b4cd0ef7e00ba16d0ab451ba64555ff7c0a370c2",
+        "pass": 2,
+        "fail": 3
+      },
+      "green": {
+        "revision": "bc520cfb09e181e90e677b878e7753181640d5cc",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-direct-play/vod-live-owner.green.log",
+        "sha256": "ee2178ea7324bfe8b635fa8c7a92a96bdda3af58a2479c2cc3a6616fb387dca9",
+        "pass": 5,
+        "fail": 0
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ]
+    }
+  ],
+  "vod_unknown": {
+    "red": "c08d9d543695ba198e4d8bb562dd857075669101",
+    "green": "724f1aa767ba27ce655ec99043367c074fc217f6",
+    "red_path": "build/roku-only/node/vod_unknown.red.log",
+    "green_path": "build/roku-only/node/vod_unknown.green.log"
+  }
+}

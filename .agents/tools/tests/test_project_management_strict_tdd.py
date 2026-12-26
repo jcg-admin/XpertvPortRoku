@@ -4,6 +4,7 @@ from copy import deepcopy
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
@@ -20,7 +21,8 @@ class StrictTddReceiptTest(unittest.TestCase):
 
     def test_receipt_matches_current_source_and_four_behaviors(self):
         latest = next((self.root / item for item in
-                       (runtime.SEARCH_NATIVE_RECEIPT, runtime.CATALOG_PLAYBACK_RECEIPT, runtime.PORTAL_ROUTING_RECEIPT)
+                       (runtime.DIRECT_PLAY_RECEIPT, runtime.SEARCH_NATIVE_RECEIPT,
+                        runtime.CATALOG_PLAYBACK_RECEIPT, runtime.PORTAL_ROUTING_RECEIPT)
                        if (self.root / item).is_file()), self.root / runtime.STRICT_TDD_RECEIPT)
         wanted = (audit.read(self.root, str(latest.relative_to(self.root)))["source_revision"]
                   if latest.is_file() else self.proof["source_revision"])
@@ -39,6 +41,18 @@ class StrictTddReceiptTest(unittest.TestCase):
         receipt["scopes"][0]["green"]["pass"] += 1
         with self.assertRaisesRegex(ValueError, "outcome count"):
             runtime.check_strict_tdd(self.root, receipt, self.prior)
+
+    def test_rejects_duplicate_loopback_transport(self):
+        if not (self.root / runtime.DIRECT_PLAY_RECEIPT).is_file():
+            self.skipTest("DirectPlay successor not present")
+        receipt = audit.read(self.root, runtime.DIRECT_PLAY_RECEIPT)
+        path = Path(runtime.DIRECT_PLAY_RECEIPT).with_name("media-loopback.json")
+        loopback = audit.read(self.root, str(path))
+        self.assertEqual(len(runtime.check_direct_play_outcomes(self.root, receipt)), 4)
+        loopback["cases"][0] = deepcopy(loopback["cases"][1])
+        with patch.object(runtime.audit, "read", return_value=loopback):
+            with self.assertRaisesRegex(ValueError, "transport campaign"):
+                runtime.check_direct_play_outcomes(self.root, receipt)
 
 
 if __name__ == "__main__":
