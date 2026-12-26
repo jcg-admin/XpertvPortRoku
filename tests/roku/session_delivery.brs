@@ -88,6 +88,7 @@ function replace_playing_session(replies as Object) as Object
     TryStartVodViaBridge({urls: ["http://media.invalid/previous.ts"]})
     first = m.bridgeTask
     first.result = replies[1]
+    m.video.state = "playing"
     OnVideoState(field_event(m.video, "playing"))
     TryStartVodViaBridge({urls: ["http://media.invalid/current.ts"]})
     return {first: first, pending: m.bridgeTask}
@@ -112,6 +113,7 @@ sub check_video_during_replacement(replies as Object)
     owners.pending.result = replies[0]
     check_value("Successor SID after wait", "current", m.bridgeSid)
     check_value("Current session played once", 2, m.audioMenuPlaybackSerial)
+    m.video.state = "playing"
     OnVideoState(field_event(m.video, "playing"))
     state = m.top.vodPlaybackState
     check_value("Playing admitted after success", "PLAYBACK_PLAYING", state)
@@ -153,6 +155,7 @@ sub check_video_after_rejection(replies as Object)
     reply = ParseJson(FormatJson(replies[0]))
     reply.generation = retry.generation
     retry.result = reply
+    m.video.state = "playing"
     OnVideoState(field_event(m.video, "playing"))
     state = m.vodPlaybackState
     check_value("Retry starts fresh playback", "PLAYBACK_PLAYING", state)

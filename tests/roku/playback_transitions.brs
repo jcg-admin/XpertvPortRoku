@@ -44,6 +44,7 @@ sub check_video_states()
     OnVideoState(field_event(m.video, "buffering"))
     check_value("Buffering lifts guard", false, m.vodIgnoreTerminal)
     check_value("Buffering preserves seek", 31, m.pendingVodSeek)
+    m.video.state = "playing"
     OnVideoState(field_event(m.video, "playing"))
     check_value("Playing state", "PLAYBACK_PLAYING", m.top.vodPlaybackState)
     check_value("Playing ends spinner", false, m.spinner.visible)
@@ -65,6 +66,7 @@ sub check_late_playing()
     m.pendingVodSeek = 31
     retired = {state: "playing"}
     ' Contraste con el evento vigente. El handler recibe un emisor ajeno.
+    m.video.state = "playing"
     OnVideoState(field_event(retired, "playing"))
     check_value("Foreign playing consumes seek", 0, m.pendingVodSeek)
     check_value("Foreign playing writes current video", 31, m.video.seek)
