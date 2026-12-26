@@ -4,8 +4,14 @@ MAX_GAP_MS = 3500
 MIN_STATIONARY_MS = 3000
 
 
-def playback_windows(samples):
+def playback_windows(samples, console_timeline=()):
     """Agrupa estados observados; corta cuando falta visibilidad del reproductor."""
+    # El reloj es de recepción; sólo separa observaciones, no prueba causalidad.
+    boundaries = iter(sorted(row["elapsed_ms"] for row in console_timeline
+                             if row.get("kind") == "live_probe"
+                             and row.get("event") in ("source_start", "hidden")
+                             and type(row.get("elapsed_ms")) is int))
+    boundary = next(boundaries, None)
     windows = []
     window = None
     previous_ms = None
@@ -20,6 +26,11 @@ def playback_windows(samples):
             window = previous_ms = last_position = None
             seen_playing = False
             continue
+        while boundary is not None and boundary <= at:
+            if previous_ms is None or boundary >= previous_ms:
+                window = last_position = None
+                seen_playing = False
+            boundary = next(boundaries, None)
         state = player["state"]
         position = player.get("position_ms")
         if previous_ms is not None and not 0 < at - previous_ms <= MAX_GAP_MS:

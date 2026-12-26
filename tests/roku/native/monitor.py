@@ -63,7 +63,7 @@ def follow(ecp, console, version, seconds, *, observe_slot=False,
     rows, timeline = console.snapshot_since(start, min(deadline, clock()))
     return {"status": "observed_not_adjudicated", "interrupted": interrupted, "console_only": ecp is None,
             "media_query_stopped_403": media_forbidden, "slot_query_stopped_403": slot_forbidden,
-            "samples": samples, "playback_windows": playback_windows(samples),
+            "samples": samples, "playback_windows": playback_windows(samples, timeline),
             "console": rows, "console_timeline": timeline}
 
 
