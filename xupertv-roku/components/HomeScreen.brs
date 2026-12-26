@@ -3444,11 +3444,16 @@ sub OpenSeries(it as Object)
     m.gridState = "loading"
     m.sectionTitle.text = SafeStr(it.name)
     RenderHeader() : RenderGrid()
-    if m.itemTask <> invalid then m.itemTask.control = "STOP"
+    previousTask = m.itemTask
+    m.itemTask = invalid
+    m.activeItemCacheKey = invalid
+    m.episodeErrorSeriesId = ""
+    if previousTask <> invalid then previousTask.control = "STOP"
     m.itemTask = Api_OpTask("itemData", { contentId: m.seriesContentId })
     if m.itemTask = invalid
         SetGridError("itemData", "operation_unavailable") : return
     end if
+    m.episodeErrorSeriesId = m.seriesContentId
     m.itemTask.ObserveField("rawResp", "OnEpisodesResp")
     m.itemTask.ObserveField("error",   "OnItemsError")
     m.itemTask.control = "RUN"
@@ -3457,6 +3462,10 @@ sub OnEpisodesResp(event as Object)
     sender = event.GetRoSGNode()
     if m.seriesMode <> true or sender = invalid or m.itemTask = invalid then return
     if not m.itemTask.IsSameNode(sender) then return
+    if m.episodeErrorSeriesId = invalid or m.episodeErrorSeriesId = "" then return
+    if m.episodeErrorSeriesId <> m.seriesContentId then return
+    m.itemTask = invalid
+    m.episodeErrorSeriesId = ""
     data = Api_ParseOp(event.GetData())
     eps = []
     if data <> invalid
@@ -3476,6 +3485,7 @@ end sub
 sub ExitSeries()
     previousTask = m.itemTask
     m.itemTask = invalid
+    m.episodeErrorSeriesId = ""
     if previousTask <> invalid then previousTask.control = "STOP"
     m.seriesMode      = false
     m.seriesContentId = ""
