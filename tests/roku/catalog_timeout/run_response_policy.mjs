@@ -26,7 +26,8 @@ try {
   const result = spawnSync(resolve(brs), ["-r", temp, file], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stderr, "");
+  if (phase === "red") assert.equal(result.stderr, "");
+  else assert.match(result.stderr, /^BRIGHTSCRIPT: ERROR: ParseJSON: [^\n]+\n$/);
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((entry) => entry[1]);
   const expected = Array(12).fill("PASS");

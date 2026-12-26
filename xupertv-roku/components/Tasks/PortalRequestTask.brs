@@ -49,19 +49,30 @@ sub PortalRequestTask()
                 lastErr = "unexpected_event"
             else
                 code = msg.GetResponseCode()
-                ' Un rechazo explícito no se repite en otro origen.
-                if code = 401 or code = 403
+                ' Una respuesta terminal no se repite en otro origen.
+                if code = 401 or code = 403 or code = 404 or code = 429
                     m.top.error = "http_" + code.ToStr()
                     return
                 end if
                 if code = 200
                     resp = msg.GetString()
-                    if resp <> invalid and Left(resp.Trim(), 1) = "{"
-                        if i > 0 then XuperSaveHost(targetUrl)
-                        m.top.rawResp = resp
+                    parsed = invalid
+                    if resp <> invalid then parsed = ParseJSON(resp)
+                    if Type(parsed) <> "roAssociativeArray"
+                        m.top.error = "non_json_response"
                         return
                     end if
-                    lastErr = "non_json_response"
+                    resultCode = parsed.returnCode
+                    resultType = LCase(Type(resultCode))
+                    success = false
+                    if resultType = "string" or resultType = "rostring"
+                        success = resultCode = "0"
+                    else if resultType = "integer" or resultType = "roint" or resultType = "longinteger"
+                        success = resultCode = 0
+                    end if
+                    if i > 0 and success then XuperSaveHost(targetUrl)
+                    m.top.rawResp = resp
+                    return
                 else
                     lastErr = "http_" + code.ToStr()
                 end if
