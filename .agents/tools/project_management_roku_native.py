@@ -151,3 +151,74 @@ def apply_catalog_finding(root, sheets, summary):
     rtm[12] += " Catálogo: timeout observado en 0003; corrección local sin aceptación nativa."
     summary["roku_catalog_recovery"] = {"legacy_fail": 12, "local_pass": 37, "transport_pass": 9,
                                          "native_accepted": 0}
+
+
+CANDIDATE = ".agents/workspace/product-characterization/runs/coord-roku-only-0004/"
+CANDIDATE_RECEIPT = CANDIDATE + "delivery.json"
+
+
+def apply_catalog_candidate(root, sheets, summary):
+    """Admite 0004 a cualificación preservando el alcance histórico de 0003."""
+    data = audit.read(root, CANDIDATE_RECEIPT)
+    proof = audit.read(root, CANDIDATE + "build-proof.json")
+    revision = data["build_revision"]
+    audit.git(root, "merge-base", "--is-ancestor", data["baseline_revision"], revision)
+    audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
+    directed = {"catalog": 31, "parser": 6, "transport": 9,
+                "startup-routing": 34, "transition": 18, "variants": 35}
+    if (data["version"] != "2.0.54" or proof["source_revision"] != revision
+            or proof["candidate_sha256"] != data["sha256"]
+            or proof["candidate_bytes"] != data["bytes"] or len(proof["files"]) != 69
+            or proof["compiler_diagnostics"] != 0 or proof["native"] != "NOT_RUN"
+            or data["roundtrip_verified"] is not True or data["identical_builds"] != 2
+            or data["functional_acceptance"] != "not_granted"
+            or data["baseline_pass"] != 362 or len(data["baseline"]) != 11
+            or sum(item["pass"] for item in data["baseline"].values()) != 362
+            or any(item["fail"] for item in data["baseline"].values())
+            or data["physical_cases"] != {f"RO-{i:02}": "NOT_RUN" for i in range(1, 19)}
+            or set(data["directed"]) != set(directed)):
+        raise ValueError("Invalid Roku-only catalog candidate evidence")
+    for suite, count in directed.items():
+        item = data["directed"][suite]
+        raw = (root / (CANDIDATE + suite + ".pass.log")).read_bytes()
+        if (item != {"pass": count, "fail": 0, "additive": False, "sha256": audit.digest(raw)}
+                or len(raw.splitlines()) != count
+                or not all(line.startswith(b"PASS ") for line in raw.splitlines())):
+            raise ValueError("Incomplete Roku-only catalog candidate replay")
+
+    refs = sheets["References"]["rows"]
+    for row in refs:
+        if row[0] == "roku_only_product_not_run" and row[2] == HLS_DELIVERY:
+            row[0] = "roku_only_0003_no_physical_result"
+    refs.append(["roku_only_candidate_delivered", data["archive"], CANDIDATE_RECEIPT])
+    refs.extend(["roku_only_product_not_run", case, CANDIDATE_RECEIPT]
+                for case in data["physical_cases"])
+    deliverables = sheets["Deliverables"]["rows"]
+    next(row for row in deliverables if row[0] == "XuperTV-Roku-only-candidate-0003.zip")[
+        1] = "installed_historical_partial_rollback"
+    deliverables.append([data["archive"], "ready_for_manual_sideload_not_run",
+                         revision, CANDIDATE_RECEIPT, "product_candidate"])
+    locator = "Library:" + data["archive_library_file_id"]
+    sheets["Evidence Register"]["rows"].append([
+        TASK, data["archive"], locator, data["sha256"], data["bytes"], "XPR-COORD-01",
+        revision, "available", "custody_verified", "product_candidate_prepared", CANDIDATE_RECEIPT,
+    ])
+    sheets["Traceability Matrix"]["rows"].append([
+        locator, "EXERCISES_SCOPE", KEY, "catalog_candidate_native_not_run", CANDIDATE_RECEIPT,
+    ])
+    action = ("P0: cualificar 0004: arranque, reutilización y renovación de sesión, "
+              "Vivo/VOD, cambio de sección y reintentos. C06 activa. "
+              "0003 histórico y disponible para reversión; sin traslado de resultados.")
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] = action
+    task[20] += " | " + CANDIDATE_RECEIPT
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] = action
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + CANDIDATE_RECEIPT
+    rtm[12] = ("0003 histórico: cuatro observaciones parciales. 0004 listo para "
+               "cualificación: 18 casos NOT_RUN; sin aceptación de autonomía.")
+    summary["roku_only_candidate"].update(delivered=4, physical_not_run=18)
+    summary["roku_catalog_candidate"] = {"version": data["version"], "baseline_pass": 362,
+                                         "physical_not_run": 18, "native_accepted": 0}

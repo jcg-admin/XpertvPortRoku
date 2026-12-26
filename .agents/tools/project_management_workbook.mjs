@@ -133,11 +133,11 @@ const metrics = [
   ["Roku-only 0001: casos con observación parcial", has("References", "A", "roku_only_0001_observed_partial"), "Seis casos parciales; no confieren aceptación funcional"],
   ["Roku-only HLS: regresiones locales aprobadas", has("References", "A", "roku_only_hls_local_pass"), "Pruebas de 0003 con entradas controladas; no acreditan hardware"],
   ["Roku-only HLS: defectos reproducidos en 0002", has("References", "A", "roku_only_hls_legacy_failure"), "Resultados RED de la clasificación previa; no se suman a GREEN"],
-  ["Roku-only 0003: casos con observación parcial", has("References", "A", "roku_only_0003_observed_partial"), "Sólo actos observados por Dirección; VOD-005 no demuestra ausencia de AVC"],
+  ["Roku-only 0003: casos con observación parcial", has("References", "A", "roku_only_0003_observed_partial"), "Evidencia histórica de Dirección; no se transfiere a 0004"],
   ["Roku: frentes de cualificación consolidada", has("References", "A", "roku_native_permanent_campaign"), "Incluye RO-14; no reabre la matriz de 0002 ni consolida ACL"],
   ["Roku catálogo: defectos reproducidos en 0003", has("References", "A", "roku_catalog_baseline_fail"), "RED local, no atribuye indisponibilidad al Portal ni a HEVC"],
   ["Roku catálogo: controles de recuperación local", has("References", "A", "roku_catalog_fixed_local"), "GREEN local de filtro; no acredita renovación o reproducción físicas"],
-  ["Roku-only: casos físicos sin ejecutar", has("References", "A", "roku_only_product_not_run"), "Casos del candidato vigente sin evidencia; no incluye observaciones parciales ni campañas históricas"],
+  ["Roku-only: casos físicos sin ejecutar", has("References", "A", "roku_only_product_not_run"), "18 casos de 0004 sin evidencia física; no incluye campañas históricas"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
 

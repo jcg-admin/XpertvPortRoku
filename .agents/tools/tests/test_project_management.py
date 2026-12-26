@@ -331,7 +331,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(self.model["summary"]["roku_only_hls"],
                          {"legacy_fail": 2, "local_pass": 35, "native_accepted": 0})
         self.assertEqual(self.model["summary"]["roku_only_candidate"],
-                         {"delivered": 3, "physical_not_run": 14, "local_checks": 87, "native_accepted": 0,
+                         {"delivered": 4, "physical_not_run": 18, "local_checks": 87, "native_accepted": 0,
                           "physically_installed": 2, "observed_partial": 6})
         self.assertEqual(self.model["summary"]["network_autonomy"]["criteria_native_pending"], 5)
         self.assertEqual(self.model["summary"]["roku_physical_diagnostic"]["cases_open"], 4)
@@ -345,6 +345,16 @@ class ProjectManagementTest(unittest.TestCase):
         local_http = [row for row in directed if row[4] == "http_loopback_integration"]
         self.assertEqual(len(local_http), 3)
         self.assertTrue(all(row[-2:] == ["NOT_RUN", "excluded"] for row in local_http))
+
+    def test_roku_catalog_candidate_does_not_inherit_physical_results(self):
+        refs = self.rows("References")
+        active = [row for row in refs if row[0] == "roku_only_product_not_run"]
+        self.assertEqual({row[1] for row in active}, {f"RO-{i:02}" for i in range(1, 19)})
+        self.assertTrue(all("coord-roku-only-0004" in row[2] for row in active))
+        self.assertEqual(sum(row[0] == "roku_only_0003_observed_partial" for row in refs), 4)
+        current = self.model["summary"]["roku_catalog_candidate"]
+        self.assertEqual(current, {"baseline_pass": 362, "physical_not_run": 18,
+                                   "version": "2.0.54", "native_accepted": 0})
 
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):
         cases = {r[0]: r for r in self.rows("Test Cases")
