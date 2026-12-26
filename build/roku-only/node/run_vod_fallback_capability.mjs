@@ -25,6 +25,9 @@ const parts = [routine(player, "TryNextVodVariant"), routine(player, "OnVodFallb
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"),
   readFileSync(new URL("vod_fallback_capability_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+if (player.includes("FindNextDirectVodVariant(")) {
+  parts.push(routine(read("source/VodFallbackSelection.brs"), "FindNextDirectVodVariant"));
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-fallback-capability-"));
 try {
   mkdirSync(join(dir, "components"));
