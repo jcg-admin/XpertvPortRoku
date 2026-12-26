@@ -1626,6 +1626,7 @@ sub OnVodUrlSet(event as Object)
     m.vodVariants = []
     m.vodUrls = invalid
     m.vodUrlHeaders = invalid
+    m.vodDuration = 0
     m.vodUrlIdx = 0
     m.playingVod = false
     m.vodIgnoreTerminal = false
