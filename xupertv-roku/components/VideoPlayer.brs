@@ -1590,9 +1590,15 @@ function HostOf(mainAddr as String) as String
     if sp > 0 then h = Left(h, sp - 1)
     return h
 end function
+sub RetireProxyForVod()
+    proxyOwner = m.proxyTask
+    m.proxyTask = invalid
+    if proxyOwner <> invalid then proxyOwner.control = "STOP"
+end sub
 sub OnVodUrlSet(event as Object)
     url = event.GetData()
     if url = "" or url = invalid then return
+    RetireProxyForVod()
     ClosePlayerMenu()
     m.vodGen = m.vodGen + 1
     RetireVodSelection()
