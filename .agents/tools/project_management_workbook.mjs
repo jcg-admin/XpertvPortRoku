@@ -115,6 +115,9 @@ const metrics = [
   ...(model.sheets["Modular Backlog"] ? [[
     "Trabajo modular en cola", has("Modular Backlog", "H", "queued"),
     "Trabajo nuevo, no incluido en las 108 tareas históricas ni en las aceptaciones",
+  ], [
+    "Trabajo modular en curso", has("Modular Backlog", "H", "in_progress"),
+    "Requiere evidencia de ejecución; no acredita aceptación",
   ]] : []),
   ["Dependencias obligatorias resueltas", has("Dependencies", "E", "required_completion_verified"), "Aceptación explícita de la condición de entrada"],
   ["Casos del kit nativo candidato", has("Native Kit Catalog", "A", "kit_0006_candidate"), "Campaña Windows/NTFS separada; no se suma a 113 históricos"],
@@ -172,9 +175,6 @@ const metrics = [
 
 
 ];
-if (model.summary.modular_backlog) {
-  expected_populations["Trabajo modular en cola"] = model.summary.modular_backlog.queued;
-}
 if (model.summary.roku_naming_contract) {
   metrics.push(
     ["Roku: contrato de nombres verificado localmente", has("References", "A", "roku_naming_contract_local"), "Un expediente local; no implica cualificación física"],
@@ -466,6 +466,10 @@ if (model.summary.roku_direct_play_loopback) {
 }
 if (model.summary.roku_local_continuity_tdd) {
   expected_populations["Roku: controles de listas, registro y transporte"] = model.summary.roku_local_continuity_tdd;
+}
+if (model.summary.modular_backlog) {
+  expected_populations["Trabajo modular en cola"] = model.summary.modular_backlog.queued;
+  expected_populations["Trabajo modular en curso"] = model.summary.modular_backlog.in_progress;
 }
 if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
     Object.entries(expected_populations).some(([label, n]) => calculated[label] !== n)) {

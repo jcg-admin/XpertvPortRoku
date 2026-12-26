@@ -1,0 +1,132 @@
+{
+  "base_commit": "3d76c4045b8990593da17190d349fd2d57c51059",
+  "base_source_revision": "cfcc23756a9ba02bbf6ac53d1b369132796b0d8f",
+  "source_revision": "56823802385837d47cf147d7b6a3381d50af8c89",
+  "physical": "NOT_RUN",
+  "package_generated": false,
+  "remaining_python": 46,
+  "changed_paths": [
+    "xupertv-roku/components/VideoPlayer.brs",
+    "xupertv-roku/source/HardwareCapabilities.brs"
+  ],
+  "scopes": [
+    {
+      "scope": "short_vod_native_duration",
+      "label": "Usar la duración nativa corta para acotar el avance VOD",
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "red": {
+        "revision": "f680c2a03d5509019a024ff30ef10df65643741b",
+        "path": "build/roku-only/node/short_native_duration.red.log",
+        "sha256": "822498313abed33d579b4cfbba9c327001f5271013f3bfda5b470d311f4d8ee9",
+        "pass": 2,
+        "fail": 2
+      },
+      "green": {
+        "revision": "3e05c8c9254be69e36c6cde21acfa8a4de7fd55b",
+        "path": "build/roku-only/node/short_native_duration.green.log",
+        "sha256": "3d4d3aa3d8f72e9e73c342b094b5bf00bab56fdba52aecc4b4671e982b96b754",
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "mpeg2_ts_container_not_codec",
+      "label": "No inferir MPEG-2 video del contenedor MPEG-2 TS",
+      "green_product_paths": [
+        "xupertv-roku/source/HardwareCapabilities.brs"
+      ],
+      "red": {
+        "revision": "7502b9514845c1f7c641564e59858346803a462e",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-modular-playback/media-red.log",
+        "sha256": "ab471633ce4ce9abb3c8736bec08bb89b8220249731466a3e6d1e1c8e437222b",
+        "pass": 6,
+        "fail": 2
+      },
+      "green": {
+        "revision": "408869ec885822d85d3523c98b06869130551b00",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-modular-playback/media-green.log",
+        "sha256": "f0c5edcedee355bfe47e65726a8023d8fae0681310d764ed282546f1eed4c0dd",
+        "pass": 8,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "explicit_vod_source_ownership",
+      "label": "No heredar seek, subtítulos ni alternativas VOD anteriores",
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "red": {
+        "revision": "efdd6b14ca0f92e714f8f5b56cf4902a46a92d3c",
+        "path": "build/roku-only/node/vod_direct_owner.red.log",
+        "sha256": "67e4d863697ef021bc18ce5ee8572733a7ea8bd8237bf345d36e724fe4747c9c",
+        "pass": 2,
+        "fail": 2
+      },
+      "green": {
+        "revision": "189f2b64c8a810e9e94c2f4ad378d751ae844a1e",
+        "path": "build/roku-only/node/vod_direct_owner.green.log",
+        "sha256": "c70fc02533f8e3a44dcac2dbae38d536bdee2a10c7557a5826792787c7fba7b0",
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "explicit_vod_duration_ownership",
+      "label": "No entregar la duración retirada a una fuente VOD explícita",
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "red": {
+        "revision": "b69b3977c6082f9a753dd30fde728ae0741575e7",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-modular-playback/direct-duration-red.log",
+        "sha256": "671312c89f71e728688f59e9fa316fd59dc4391c61a8254685b5e6bce4002d46",
+        "pass": 4,
+        "fail": 1
+      },
+      "green": {
+        "revision": "e27bbfacb98c71b00a324669e91f593cf399ce5e",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-modular-playback/direct-duration-green.log",
+        "sha256": "15ad61aac290164542f78f71f5a39876ffb3407dc12b0026ac6febffd260fd6a",
+        "pass": 5,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "first_vod_replacement_error",
+      "label": "Recuperar un error actual antes del primer buffering",
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "red": {
+        "revision": "28e38cd852e765afd2953ad1539e51a652fba014",
+        "path": "build/roku-only/node/vod_first_error.red.log",
+        "sha256": "9a71d9a43be77abc8f464aeae39ad1f48bbbcb71982bd3bea3eeb0e4ffb05c5f",
+        "pass": 3,
+        "fail": 1
+      },
+      "green": {
+        "revision": "56823802385837d47cf147d7b6a3381d50af8c89",
+        "path": "build/roku-only/node/vod_first_error.green.log",
+        "sha256": "16f5427bc20270abb3b3b13d44fcd7b6fe8358a4f83aaa8990294e4df104f535",
+        "pass": 4,
+        "fail": 0
+      }
+    }
+  ],
+  "characterizations": [],
+  "evidence": {
+    "README.rst": "d8284b54c99956af4a5c440be26a4b83243fad24aa3c44f1fa933a773f02ccc3",
+    "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
+    "direct-duration-green.log": "15ad61aac290164542f78f71f5a39876ffb3407dc12b0026ac6febffd260fd6a",
+    "direct-duration-red.log": "671312c89f71e728688f59e9fa316fd59dc4391c61a8254685b5e6bce4002d46",
+    "direct-media-loopback.json": "09216dadeed9bfcce4d96825d92e6025311c92efbf0c9a4d787cd77b8c0bc2cb",
+    "media-green.log": "f0c5edcedee355bfe47e65726a8023d8fae0681310d764ed282546f1eed4c0dd",
+    "media-red.log": "ab471633ce4ce9abb3c8736bec08bb89b8220249731466a3e6d1e1c8e437222b",
+    "node.log": "b599da2c0682049b583815173bc81ff18639a4fff469bac464af16c10e5adf62",
+    "python-guard.json": "1531584cf928c0ef203819122cbfabce49a6efa78a1cb865b8a6e74955ddc1a4",
+    "runtime-current.log": "beb9318a5f8e58b8ef49d158f0b907e551de1537fd8e41cb6c7664f791d83a8d"
+  }
+}

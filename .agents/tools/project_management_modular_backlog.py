@@ -1,6 +1,7 @@
 """Proyecta el trabajo modular nuevo sin cambiar las poblaciones históricas."""
 
 import re
+from pathlib import PurePosixPath
 
 import project_management_reconciliation as audit
 
@@ -27,6 +28,12 @@ def validated_rows(plan, known_pbis, known_tasks):
                 or not all(isinstance(item.get(field), str) and item[field].strip()
                            for field in ("title", "entry", "done", "test", "residual"))):
             raise ValueError(f"Invalid modular task: {key}")
+        evidence = item["evidence"]
+        if (item["state"] != "queued" and not evidence
+                or any(not isinstance(path, str) or not path
+                       or PurePosixPath(path).is_absolute() or ".." in PurePosixPath(path).parts
+                       for path in evidence)):
+            raise ValueError(f"Invalid modular evidence: {key}")
         deps = item["dependencies"]
         if len(deps) != len(set(deps)) or any(dep not in records for dep in deps):
             raise ValueError(f"Invalid modular dependency: {key}")
@@ -49,7 +56,7 @@ def validated_rows(plan, known_pbis, known_tasks):
         visit(key)
     return [[key, item["product"], item["title"], item["pbi"], item["parent_task"], item["owner"],
              item["priority"], item["state"], item["entry"], item["done"], item["test"],
-             " | ".join(item["dependencies"]), item["residual"], item["acceptance"], SOURCE]
+             " | ".join(item["dependencies"]), item["residual"], item["acceptance"], " | ".join(item["evidence"]), SOURCE]
             for key, item in records.items()]
 
 
@@ -62,14 +69,19 @@ def apply(root, sheets, summary, known_pbis):
         raise ValueError("Historical task population changed")
     audit.git(root, "merge-base", "--is-ancestor", plan["starting_revision"], "HEAD")
     rows = validated_rows(plan, known_pbis, known_tasks)
+    for item in plan["items"]:
+        for path in item["evidence"]:
+            if not (root / path).is_file() or not (root / path).resolve().is_relative_to(root.resolve()):
+                raise ValueError(f"Missing modular evidence: {path}")
     sheets["Modular Backlog"] = {
         "headers": ["Work key", "Product", "Task", "PBI", "Historical parent task", "Owner",
                     "Priority", "State", "Entry criteria", "Done criteria", "Test",
-                    "Modular dependencies", "Residual", "Acceptance", "Source"],
+                    "Modular dependencies", "Residual", "Acceptance", "Evidence", "Source"],
         "rows": rows,
         "note": plan["quality_gate"],
     }
     summary["modular_backlog"] = {
         "total": len(rows), "queued": sum(row[7] == "queued" for row in rows),
+        "in_progress": sum(row[7] == "in_progress" for row in rows),
         "historical_task_count": len(known_tasks),
     }
