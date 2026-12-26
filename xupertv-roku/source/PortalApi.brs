@@ -15,23 +15,60 @@ function AsInt(v as Dynamic) as Integer
     if Type(v) = "String" or Type(v) = "roString" then return Int(Val(v))
     return Int(v)
 end function
-function Api_PortalHosts() as Object
-    k = v4a21()
-    if k <> invalid and k.hosts <> invalid and k.hosts.Count() > 0
-        return k.hosts
-    end if
+function Api_PortalInventory() as Object
     return [
-        "edastu.udigkkrc.com",
-        "brkhzs.udigkkrc.com",
-        "mptec.dhkrxuzcy.com",
-        "ftmrmy.jdfey0cd.com",
-        "fuxok.nguvmqhpk.com",
-        "eajmnp.hcgv1dt8.com",
-        "hinumz.a878kkoyc.com",
-        "krdwvd.swcaw7qx.com",
-        "osuhk.m3x8o50te.com",
-        "oogoy.f30c96w8.com"
+        {host:"edastu.udigkkrc.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
+        {host:"brkhzs.udigkkrc.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
+        {host:"mptec.dhkrxuzcy.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
+        {host:"ftmrmy.jdfey0cd.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
+        {host:"fuxok.nguvmqhpk.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
+        {host:"eajmnp.hcgv1dt8.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
+        {host:"hinumz.a878kkoyc.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
+        {host:"krdwvd.swcaw7qx.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
+        {host:"osuhk.m3x8o50te.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
+        {host:"oogoy.f30c96w8.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
+        {host:"vgwbm.uwfyobivh.com", source:"windows_reference", role:"portal_core", disposition:"candidate_only"}
+        {host:"rokbd.ysrkwctjg.com", source:"windows_reference", role:"portal_core", disposition:"candidate_only"}
     ]
+end function
+function Api_NormalizePortalHost(value as Dynamic) as String
+    if value = invalid then return ""
+    kind = Type(value)
+    if kind <> "String" and kind <> "roString" then return ""
+    host = LCase(value.Trim())
+    if host = "" or host.Len() > 253 then return ""
+    labels = host.Split(".")
+    if labels.Count() < 2 then return ""
+    allowed = "abcdefghijklmnopqrstuvwxyz0123456789-"
+    for each label in labels
+        if label = "" or label.Len() > 63 or Left(label, 1) = "-" or Right(label, 1) = "-" then return ""
+        for i = 1 to label.Len()
+            if Instr(1, allowed, Mid(label, i, 1)) = 0 then return ""
+        end for
+    end for
+    lastLabel = labels[labels.Count() - 1]
+    if Instr(1, "abcdefghijklmnopqrstuvwxyz", Left(lastLabel, 1)) = 0 then return ""
+    return host
+end function
+function Api_PortalHosts(config = invalid as Dynamic) as Object
+    if config = invalid then config = v4a21()
+    active = []
+    if config <> invalid and config.hosts <> invalid
+        if Type(config.hosts) <> "roArray" then return active
+        seen = {}
+        for each value in config.hosts
+            host = Api_NormalizePortalHost(value)
+            if host <> "" and seen[host] = invalid
+                active.Push(host)
+                seen[host] = true
+            end if
+        end for
+        return active
+    end if
+    for each entry in Api_PortalInventory()
+        if entry.disposition = "deployed_default" then active.Push(entry.host)
+    end for
+    return active
 end function
 function Api_HostFromUrl(u as String) as String
     s = SafeStr(u).Replace("https://", "").Replace("http://", "")
@@ -53,8 +90,13 @@ function Api_PreferredPortalHost() as String
     return ""
 end function
 sub Api_SavePreferredPortalHost(host as String)
-    h = SafeStr(host).Trim()
+    h = Api_NormalizePortalHost(host)
     if h = "" then return
+    allowed = false
+    for each candidate in Api_PortalHosts()
+        if candidate = h then allowed = true
+    end for
+    if not allowed then return
     reg = CreateObject("roRegistrySection", "xuper_prefs")
     if reg = invalid then return
     if reg.Exists("portal_host") and reg.Read("portal_host") = h then return
@@ -99,20 +141,20 @@ function Api_BuildPortalUrls(op as String, k as Object) as Object
     else if op = "vodRows" and SafeStr(entry.path) <> "/getNextColumns"
         paths.Push("/getNextColumns")
     end if
-    hostPool = Api_PortalHosts()
+    hostPool = Api_PortalHosts(k)
     validSet = {}
     for each h in hostPool
         validSet[h] = true
     end for
     orderedHosts = []
     seenHost = {}
-    pref = Api_PreferredPortalHost()
+    pref = Api_NormalizePortalHost(Api_PreferredPortalHost())
     if pref <> "" and validSet[pref] = true
         orderedHosts.Push(pref)
         seenHost[pref] = true
     end if
-    baseHost = Api_HostFromUrl(SafeStr(k.base))
-    if baseHost <> "" and seenHost[baseHost] = invalid
+    baseHost = Api_NormalizePortalHost(Api_HostFromUrl(SafeStr(k.base)))
+    if baseHost <> "" and validSet[baseHost] = true and seenHost[baseHost] = invalid
         orderedHosts.Push(baseHost)
         seenHost[baseHost] = true
     end if
@@ -127,9 +169,6 @@ function Api_BuildPortalUrls(op as String, k as Object) as Object
             urls.Push("https://" + h + basePath + opPath)
         end for
     end for
-    if orderedHosts.Count() > 0
-        urls.Push("http://" + orderedHosts[0] + basePath + paths[0])
-    end if
     return urls
 end function
 function Api_OpTask(op as String, args as Object) as Dynamic
