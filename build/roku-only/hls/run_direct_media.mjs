@@ -16,13 +16,16 @@ if (!brs) throw Error("Usage: run_direct_media.mjs BRS [FFMPEG FFPROBE]");
 const work = mkdtempSync(join(tmpdir(), "xpr-avc-direct-"));
 const requests = [];
 const files = new Map();
+const contentTypes = new Map();
 const server = createServer((req, res) => {
   const path = new URL(req.url, "http://127.0.0.1").pathname;
   const data = files.get(path);
   const status = req.method === "GET" && data ? 200 : 404;
   requests.push({path, status, bytes: status === 200 ? data.length : 0});
   if (status !== 200) return res.writeHead(status).end();
-  return res.writeHead(status, {"Content-Length":data.length}).end(data);
+  const headers = {"Content-Length": data.length};
+  if (contentTypes.has(path)) headers["Content-Type"] = contentTypes.get(path);
+  return res.writeHead(status, headers).end(data);
 });
 
 function generate(destination, options) {
@@ -174,10 +177,49 @@ try {
     restored: ptsSummary(restoredPts),
     restoredPtsIdentical: true,
   };
+  // Mantener URL y bytes, y variar sólo la declaración del servidor.
+  const directPath = "/direct.MP4";
+  const directBytes = files.get(directPath);
+  const directHash = digest(directBytes);
+  const inspectDirect = async (contentType) => {
+    contentTypes.set(directPath, contentType);
+    const response = await fetch(base + directPath);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("content-type"), contentType);
+    assert.equal(digest(Buffer.from(await response.arrayBuffer())), directHash);
+    return frameTimes(directPath);
+  };
+  const directPts = await inspectDirect("video/mp4");
+  assert.equal(directPts.length, 48);
+  assert.ok(directPts.every((value, i) => Number.isFinite(value) && (i === 0 || value > directPts[i - 1])));
+  assert.deepEqual(await inspectDirect("application/octet-stream"), directPts);
+  assert.deepEqual(await inspectDirect("video/mp2t"), directPts);
+
+  const directOutageStart = requests.length;
+  files.delete(directPath);
+  try {
+    await assert.rejects(frameTimes(directPath), error =>
+      Number.isInteger(error.code) && error.code !== 0 && /404 Not Found/.test(error.stderr));
+    assert.ok(requests.slice(directOutageStart).some(row =>
+      row.path === directPath && row.status === 404 && row.bytes === 0));
+  } finally {
+    files.set(directPath, directBytes);
+  }
+  assert.deepEqual(await inspectDirect("video/mp4"), directPts);
+  const directMp4Metadata = {
+    bodySha256: directHash,
+    correct: "video/mp4",
+    generic: "application/octet-stream",
+    contradictory: "video/mp2t",
+    framesWithBody: directPts.length,
+    ptsIdentical: true,
+    absentBody: {httpStatus: 404, ffprobe: "NONZERO_EXIT"},
+    restored: ptsSummary(directPts),
+  };
   const absent = await fetch(base+"/absent.ts");
   assert.equal(absent.status,404);
   await absent.arrayBuffer();
-  console.log(JSON.stringify({cases,requests,finalSegmentLoss,fmp4InitLoss,scope:"format_selection_and_real_loopback_decode",
+  console.log(JSON.stringify({cases,requests,finalSegmentLoss,fmp4InitLoss,directMp4Metadata,scope:"format_selection_and_real_loopback_decode",
     physical:"NOT_RUN", native_video_node:"NOT_RUN"},null,2));
 } finally {
   if (server.listening) await new Promise(done=>server.close(done));
