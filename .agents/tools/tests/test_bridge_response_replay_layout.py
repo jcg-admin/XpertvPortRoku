@@ -8,19 +8,21 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[3]
-LEGACY = "xupertv-roku/installer/XuperTvBridge.cs"
-CURRENT = "desktop/bridge/XuperTvBridge.cs"
-REPLAY = "tests/desktop/bridge_json_result"
 
 
 class BridgeResponseReplayLayoutTests(unittest.TestCase):
+    legacy = "xupertv-roku/installer/XuperTvBridge.cs"
+    current = "desktop/bridge/XuperTvBridge.cs"
+    entry = "tests/desktop/bridge_json_result"
+    component = "bridge"
+
     def setUp(self):
         lab = tempfile.TemporaryDirectory(prefix="bridge response test ")
         self.addCleanup(lab.cleanup)
         self.root = Path(lab.name).resolve()
         self.copy(".agents/tools/desktop_source_layout.py")
         for name in ("replay.py", "Replay.cs"):
-            self.copy(f"{REPLAY}/{name}")
+            self.copy(f"{self.entry}/{name}")
         self.sdk = self.root / "sdk"
         self.sdk.mkdir()
         dotnet = self.sdk / "dotnet"
@@ -39,19 +41,19 @@ class BridgeResponseReplayLayoutTests(unittest.TestCase):
     def replay(self, label):
         output = self.root / label
         result = subprocess.run(
-            [sys.executable, "-B", str(self.root / REPLAY / "replay.py"),
+            [sys.executable, "-B", str(self.root / self.entry / "replay.py"),
              str(self.sdk), str(output)],
             capture_output=True, text=True, timeout=15,
         )
         return result, output
 
     def test_layouts_preserve_extraction(self):
-        self.copy(LEGACY)
+        self.copy(self.legacy)
         legacy, legacy_out = self.replay("legacy")
         self.assertEqual(legacy.returncode, 0, legacy.stderr)
         self.assertEqual((legacy_out / "sdk-calls.log").read_text().splitlines(), ["called"] * 2)
-        (self.root / LEGACY).unlink()
-        self.copy(LEGACY, CURRENT)
+        (self.root / self.legacy).unlink()
+        self.copy(self.legacy, self.current)
         current, current_out = self.replay("current")
         self.assertEqual(current.returncode, 0, current.stderr)
         self.assertEqual((current_out / "sdk-calls.log").read_text().splitlines(), ["called"] * 2)
@@ -60,12 +62,19 @@ class BridgeResponseReplayLayoutTests(unittest.TestCase):
                          (current_out / "Declarations.cs").read_bytes())
 
     def test_duplicate_rejected_before_sdk(self):
-        self.copy(LEGACY)
-        self.copy(LEGACY, CURRENT)
+        self.copy(self.legacy)
+        self.copy(self.legacy, self.current)
         result, out = self.replay("duplicate")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Expected exactly one bridge source", result.stderr)
+        self.assertIn(f"Expected exactly one {self.component} source", result.stderr)
         self.assertFalse((out / "sdk-calls.log").exists())
+
+
+class InstallerManifestReplayLayoutTests(BridgeResponseReplayLayoutTests):
+    legacy = "xupertv-roku/installer/XuperTvInstaller.cs"
+    current = "desktop/installer/XuperTvInstaller.cs"
+    entry = "tests/desktop/d04_manifest_text"
+    component = "installer"
 
 
 if __name__ == "__main__":
