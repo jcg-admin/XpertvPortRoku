@@ -440,6 +440,7 @@ sub OnVodPageResp(event as Object)
     end if
     m.vodPage = m.pendingVodPage
     newItems = data.assetList
+    previousCount = m.rawItems.Count()
     if data <> invalid and data.totalSize <> invalid then m.vodTotal = data.totalSize
     ' Conserva el primero; no colapsa IDs con distinta capitalización.
     seenIds = {}
@@ -462,6 +463,8 @@ sub OnVodPageResp(event as Object)
     ApplyVodFilter(true)
     RenderHeader() : RenderGrid()
     MaybeEnterPending()
+    ' Sin avance no encadenamos otra petición automática; el cursor queda vigente.
+    if m.rawItems.Count() = previousCount then return
     if m.vodFilter <> "all" and m.items.Count() < (GRID_COLS() * 2) and m.rawItems.Count() < m.vodTotal
         if m.vodAutoFetchCount = invalid then m.vodAutoFetchCount = 0
         if m.vodAutoFetchCount < 25
