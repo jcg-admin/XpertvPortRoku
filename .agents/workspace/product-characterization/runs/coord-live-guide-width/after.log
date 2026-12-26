@@ -1,0 +1,10 @@
+PASS {"actual":460,"expected":460,"label":"Short channel rows keep channel minimum"}
+PASS {"actual":"channels:10","expected":"channels:10","label":"Channel width is cached by category identity"}
+PASS {"actual":460,"expected":460,"label":"Same category preserves cached width"}
+PASS {"actual":650,"expected":650,"label":"Another category measures and clamps long channels"}
+PASS {"actual":530,"expected":530,"label":"Heading can dominate width without rows"}
+PASS {"actual":390,"expected":390,"label":"Category panel uses its distinct minimum"}
+PASS {"actual":"sections","expected":"sections","label":"Category panel keeps its distinct cache key"}
+PASS {"actual":540,"expected":540,"label":"Long category labels clamp at their own maximum"}
+PASS {"actual":540,"expected":540,"label":"No category preserves the shared sections cache"}
+FAILURES= 0

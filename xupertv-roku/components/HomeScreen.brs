@@ -1349,27 +1349,14 @@ sub CalculateFullPanelWidth(mode as String)
         widthKey = "channels:" + GetCatId(m.categories[m.catIdx]).ToStr()
     end if
     if widthKey = m.fullPanelWidthKey then return
-    widest = 0
     if mode = "channels"
-        for each entry in m.items
-            w = TextW(SafeStr(entry.name), 17)
-            if w > widest then widest = w
-        end for
-        m.fullPanelWidth = widest + 196
+        heading = ""
         if m.catIdx >= 0 and m.catIdx < m.categories.Count()
-            headingWidth = TextW(UCase(CategoryDisplayName(m.categories[m.catIdx])), 25) + 60
-            if headingWidth > m.fullPanelWidth then m.fullPanelWidth = headingWidth
+            heading = CategoryDisplayName(m.categories[m.catIdx])
         end if
-        if m.fullPanelWidth < 460 then m.fullPanelWidth = 460
-        if m.fullPanelWidth > 650 then m.fullPanelWidth = 650
+        m.fullPanelWidth = MeasureLiveGuideWidth(m.items, heading, true)
     else
-        for each entry in m.categories
-            w = TextW(SafeStr(entry.name), 17)
-            if w > widest then widest = w
-        end for
-        m.fullPanelWidth = widest + 112
-        if m.fullPanelWidth < 390 then m.fullPanelWidth = 390
-        if m.fullPanelWidth > 540 then m.fullPanelWidth = 540
+        m.fullPanelWidth = MeasureLiveGuideWidth(m.categories, "", false)
     end if
     m.fullPanelWidthKey = widthKey
 end sub
