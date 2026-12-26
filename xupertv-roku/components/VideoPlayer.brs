@@ -225,10 +225,9 @@ sub OnTransport(event as Object)
             m.video.control = "pause"
             FlashAV("Pausa")
         end if
-    else if cmd = "seekfwd"
-        SeekBy(15)
-    else if cmd = "seekback"
-        SeekBy(-15)
+    else if cmd = "seekfwd" or cmd = "seekback"
+        if m.osdMode <> "vod" or m.video = invalid or m.video.content = invalid then return
+        if cmd = "seekfwd" then SeekBy(15) else SeekBy(-15)
     else if cmd = "sublater"
         NudgeSub(0.5)
     else if cmd = "subearlier"
