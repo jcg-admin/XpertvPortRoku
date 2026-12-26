@@ -2828,41 +2828,7 @@ function VodAudioForItem(it as Object, data as Dynamic) as String
     return ""
 end function
 function VodSynopsis(item as Object, data as Dynamic) as String
-    synKeys = ["synopsis", "summary", "description", "introduce", "introduction", "plot", "programDesc", "brief", "story", "remark"]
-    txt = VodTextValue(data, item, synKeys)
-    if txt = "" and m.vodDetailMode = "episode"
-        txt = VodTextValue(m.vodDetailSeriesData, m.vodDetailSeries, synKeys)
-    end if
-    if txt = ""
-        vp = VodTextValue(data, item, ["viewPoint"])
-        if Len(vp) > 12 then txt = vp
-    end if
-    if txt = ""
-        srcDir = VodTextValue(data, item, ["director"])
-        srcCast = VodTextValue(data, item, ["actorDisplay", "actors"])
-        if srcDir <> "" or srcCast <> ""
-            parts = []
-            if srcDir <> "" then parts.Push("Dirección: " + srcDir)
-            if srcCast <> "" then parts.Push("Reparto: " + srcCast)
-            txt = parts[0]
-            if parts.Count() > 1 then txt = txt + "  ·  " + parts[1]
-        end if
-    end if
-    return txt
-end function
-function VodSecondaryLine(item as Object, data as Dynamic) as String
-    out = ""
-    year = VodTextValue(data, item, ["releaseYear", "year", "premiereYear", "publishYear", "releaseTime"])
-    if Len(year) > 4 and Mid(year, 5, 1) = "-" then year = Left(year, 4)
-    genre = VodTextValue(data, item, ["genres", "genre", "genreName", "categoryName", "tags"])
-    duration = VodTextValue(data, item, ["duration", "timeLen", "totalTime", "playTime", "length"])
-    for each value in [year, genre, duration]
-        if value <> ""
-            if out <> "" then out = out + "  ·  "
-            out = out + value
-        end if
-    end for
-    return out
+    return BuildVodSynopsis(item, data, m.vodDetailMode = "episode", m.vodDetailSeries, m.vodDetailSeriesData)
 end function
 function AddVodTag(root as Object, text as String, x as Integer, y as Integer, bgColor = "0x1A2033E8" as String, txtColor = "0xE8EAF0FF" as String) as Integer
     if text = "" then return x
