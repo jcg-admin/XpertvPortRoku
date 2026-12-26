@@ -12,6 +12,14 @@ sys.path.insert(0, str(HERE.parent))
 from run_candidate_probes import routines, ROKU
 
 
+
+def proxy_routines(source):
+    """Incluye las dependencias presentes en el perfil, sin simular lógica."""
+    names = ["AccumulateAndBuild"]
+    if b"function NeedsNativeMediaLayout(" in source:
+        names.append("NeedsNativeMediaLayout")
+    return routines(source, *names)
+
 def run(program, fixture, count, brs):
     checker = (ROKU / "check_value.brs").read_bytes()
     with tempfile.TemporaryDirectory(prefix="xpr-hls-") as work:
@@ -45,7 +53,7 @@ def main():
                        "HlsCodecSupported", "HlsVariantUrl", "HlsSelectVariant")
     run(program, "variant_fixture.brs", 20, args.brs)
     run(routines(player, "TryStartVod", "StreamFormatForUrl", "OnVodHostPicked"), "player_fixture.brs", 11, args.brs)
-    run(program + routines(proxy, "AccumulateAndBuild"), "proxy_fixture.brs", 4, args.brs)
+    run(program + proxy_routines(proxy), "proxy_fixture.brs", 4, args.brs)
     print("SUMMARY HLS 35 PASS 0 FAIL")
 
 

@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE.parent))
 
 from run_candidate_probes import ROKU, routines
 from run_master_handoff_probe import load
+from run_variants import proxy_routines
 
 
 def main():
@@ -22,7 +23,7 @@ def main():
     player = routines(load(args.source, "components/5ac93.brs"), "OnProxyError",
                       "OnVodHostPicked", "LaunchVodStream", "VodVariantAudioTokens",
                       "AudioTokenPenalty", "VodAudioPenalty")
-    proxy = routines(load(args.source, "components/Tasks/68d2f.brs"), "AccumulateAndBuild")
+    proxy = proxy_routines(load(args.source, "components/Tasks/68d2f.brs"))
     selection = routines(load(args.source, "components/Tasks/7be14.brs"), "ProbeCompatibleHls")
     parser_source = load(args.source, "source/b540f.brs")
     safe_text = routines(load(args.source, "source/d29a3.brs"), "SafeStr")
