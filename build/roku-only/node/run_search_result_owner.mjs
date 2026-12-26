@@ -23,8 +23,8 @@ try {
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const rows = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
-  assert.equal(rows.length, 12);
-  assert.equal(rows.filter((m) => m === "FAIL").length, phase === "red" ? 10 : 0);
+  assert.equal(rows.length, 17);
+  assert.equal(rows.filter((m) => m === "FAIL").length, phase === "red" ? 2 : 0);
 } finally {
   rmSync(lab, {recursive:true, force:true});
 }

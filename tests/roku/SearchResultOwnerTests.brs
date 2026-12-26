@@ -9,6 +9,12 @@ function SearchFixtureMatch(other as Object) as Boolean
 end function
 function Api_ParseOp(value as String) as Object
     m.parseCount += 1
+    if value = "mixed_fixture"
+        return {resourceResult:{resourceList:[{title:"Pelicula"}, 17]}, seriesResult:{seriesList:[{title:"Serie"}]}}
+    end if
+    if value = "malformed_group"
+        return {resourceResult:{resourceList:[{title:"Pelicula"}]}, seriesResult:{seriesList:{bad:{title:"No es una lista"}}}}
+    end if
     return {resourceResult:{resourceList:[{title:value}]}}
 end function
 function IsLocked(result as Object) as Boolean
@@ -75,5 +81,15 @@ sub Main()
     OnSearchErr(ResultEvent(m.searchTask, "http_503"))
     check_value("Owned error still reports original code", "http_503", m.errorCode)
     check_value("Owned error consumes owner", true, m.searchTask = invalid)
+    ConfigureFixture("search")
+    OnSearchResp(ResultEvent(m.searchTask, "mixed_fixture"))
+    check_value("Search renders only objects", 2, m.items.Count())
+    check_value("Search preserves valid resource first", "Pelicula", m.items[0].title)
+    check_value("Search preserves valid series", "Serie", m.items[m.items.Count() - 1].title)
+
+    ConfigureFixture("search")
+    OnSearchResp(ResultEvent(m.searchTask, "malformed_group"))
+    check_value("Search retains resources if series list is malformed", 1, m.items.Count())
+    check_value("Search preserves valid sibling group", "Pelicula", m.items[0].title)
     print "FAILURES=";m.failures
 end sub
