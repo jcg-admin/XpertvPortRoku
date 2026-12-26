@@ -1,0 +1,34 @@
+sub Main()
+    m.failures = 0
+    endpoints = ["https://first.invalid/path", "https://next.invalid/path"]
+    good = "{""returnCode"":""0""}"
+    refused = "{""returnCode"":""not_available""}"
+    for each code in [404,429]
+        reset_net(endpoints,[code,code])
+        m.responses = ["",""]
+        PortalRequestTask()
+        check_value("One request on HTTP " + code.ToStr(), 1, m.sent.Count())
+        check_value("Status honored on HTTP " + code.ToStr(), "http_" + code.ToStr(), m.top.error)
+    end for
+    reset_net(endpoints,[200,503])
+    m.responses = ["{not-json", ""]
+    PortalRequestTask()
+    check_value("Malformed JSON is not emitted", "", m.top.rawResp)
+    check_value("Malformed JSON has terminal parse error", "non_json_response", m.top.error)
+    reset_net(endpoints,[200,503])
+    m.responses = [refused, ""]
+    PortalRequestTask()
+    check_value("Parseable provider refusal is propagated unchanged", refused, m.top.rawResp)
+    check_value("First provider envelope does not trigger alternate", 1, m.sent.Count())
+    reset_net(endpoints,[503,200])
+    m.responses = ["",good]
+    PortalRequestTask()
+    check_value("Transient 503 can reach alternate", good, m.top.rawResp)
+    check_value("Successful alternate can be preferred", 1, m.localSelection)
+    reset_net(endpoints,[0,200])
+    m.responses = ["",refused]
+    PortalRequestTask()
+    check_value("Timeout still cancels before alternate", true, m.sent[0].cancelled)
+    check_value("A refusing alternate cannot be preferred", 0, m.localSelection)
+    print "FAILURES="; m.failures.ToStr()
+end sub
