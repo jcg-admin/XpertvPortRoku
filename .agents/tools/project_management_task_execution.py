@@ -99,7 +99,8 @@ def apply(root, sheets, summary):
                 revision = direct_play["source_revision"]
                 active = "DirectPlay y propiedad de solicitudes verificados localmente."
                 progress = ("Separación MP4/TS/HLS, cambios de fuente y pistas; cuatro transportes "
-                            "AVC/AAC sintéticos corroborados en HTTP local.")
+                            f"AVC/AAC sintéticos corroborados en HTTP local; "
+                            f"{direct_play['remaining_python']} rutas Python.")
                 pending = ("faltan decodificación y continuidad en Roku físico, "
                            "contenido real autorizado y autonomía integral.")
                 following = ("Contrastar una fuente compatible y una incompatible con sus pistas "
