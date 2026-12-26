@@ -45,11 +45,14 @@ def checkout_errors(root, entries):
         except OSError:
             discrepancies.append({"parent": parent, "reason": "unreadable_or_missing_directory"})
             continue
+        observed = folded_names(actual)
         for child, (name, kind) in sorted(names.items()):
+            variants = sorted(other for other in observed[child.casefold()] if other != child)
             if child not in actual:
-                variants = sorted(other for other in actual if other.casefold() == child.casefold())
                 discrepancies.append({"path": name, "reason": "checkout_case_mismatch" if variants else
                                       "missing_entry", "observed": variants})
+            elif variants:
+                discrepancies.append({"path": name, "reason": "checkout_case_alias", "observed": variants})
             elif actual[child] != (kind in ("tree", "commit")):
                 discrepancies.append({"path": name, "reason": "checkout_entry_type_mismatch"})
     return discrepancies
