@@ -112,6 +112,7 @@ def verified_new_routes(root, prior):
     return current
 
 
+STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
 UI_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-scenegraph-ui/receipt.json"
 
 
@@ -134,7 +135,7 @@ def verified_source_revision(root):
     if not (root / NAMING_RECEIPT).is_file():
         return None
     revision = NAMING_BASELINE
-    for locator in (NAMING_RECEIPT, UI_RECEIPT):
+    for locator in (NAMING_RECEIPT, UI_RECEIPT, STRICT_TDD_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -142,6 +143,8 @@ def verified_source_revision(root):
         audit.git(root, "merge-base", "--is-ancestor", revision, current)
         audit.git(root, "merge-base", "--is-ancestor", current, "HEAD")
         check_receipt_evidence(root, locator, receipt)
+        if locator == STRICT_TDD_RECEIPT:
+            check_strict_tdd(root, receipt, revision)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -156,3 +159,75 @@ def verified_source_revision(root):
 def naming_baseline(root):
     """Distingue la evidencia histórica del árbol actual verificado."""
     return NAMING_BASELINE if verified_source_revision(root) else None
+
+
+def tdd_observations(root, locator):
+    """Cuenta casos etiquetados, sin confundir salida cero con aprobación."""
+    path = Path(locator)
+    if path.is_absolute() or ".." in path.parts:
+        raise ValueError("Unscoped TDD log")
+    rows = []
+    for line in (root / path).read_text().splitlines():
+        if line.startswith(("PASS {", "FAIL {")):
+            verdict, data = line.split(" ", 1)
+            rows.append((verdict, json.loads(data)["label"]))
+    if not rows or len({label for _, label in rows}) != len(rows):
+        raise ValueError("Incomplete or duplicate TDD observations")
+    return rows
+
+
+def check_strict_tdd(root, receipt, previous):
+    """Vincula fases cronológicas y el delta productivo exacto."""
+    if (receipt["base_source_revision"] != previous or receipt["physical"] != "NOT_RUN"
+            or receipt["package_generated"] is not False):
+        raise ValueError("TDD receipt does not extend the verified local source")
+    folder = (root / STRICT_TDD_RECEIPT).parent
+    compile_receipt = json.loads((folder / "compile.json").read_text())
+    guard = json.loads((folder / "python-guard.json").read_text())
+    regression = (folder / "runtime-current.log").read_text().splitlines()
+    if (compile_receipt["compile"] != "PASS" or compile_receipt["package_generated"] is not False
+            or compile_receipt["physical"] != "NOT_RUN" or len(regression) != 362
+            or not all(line.startswith("PASS ") and line[5:].strip() for line in regression)
+            or guard["python_count"] != receipt["remaining_python"] or guard["unexpected"] or guard["stale"]):
+        raise ValueError("Strict TDD campaign evidence does not reconcile")
+    source = receipt["source_revision"]
+    published = receipt["published_base"]
+    audit.git(root, "merge-base", "--is-ancestor", previous, published)
+    audit.git(root, "merge-base", "--is-ancestor", published, source)
+    tree = revision_app(root, source)
+    if audit.git(root, "diff", "--name-only", previous, published, "--", tree):
+        raise ValueError("Published baseline differs from the previous verified source")
+
+    raw = audit.git(root, "diff", "--name-only", "--no-renames", "-z", published, source, "--", tree)
+    changed = sorted(filter(None, raw.decode().split(chr(0))))
+    if not changed or changed != receipt["changed_paths"]:
+        raise ValueError("TDD product delta differs from its declared scope")
+    scopes = audit.index_unique(receipt["scopes"], "scope")
+    if not scopes:
+        raise ValueError("TDD receipt contains no verified behavior")
+    for spec in scopes.values():
+        red, green = spec["red"], spec["green"]
+        for parent, child in ((published, red["revision"]), (red["revision"], green["revision"]),
+                              (green["revision"], source)):
+            audit.git(root, "merge-base", "--is-ancestor", parent, child)
+        if (red["revision"] == green["revision"]
+                or audit.git(root, "diff", "--name-only", red["revision"] + "^", red["revision"], "--", tree)):
+            raise ValueError("RED must precede product changes")
+        red_bytes = audit.git(root, "show", f"{red['revision']}:{red['path']}")
+        if red_bytes != (root / red["path"]).read_bytes():
+            raise ValueError("RED log differs from the original test commit")
+        touched = audit.git(root, "diff", "--name-only", green["revision"] + "^",
+                            green["revision"], "--", tree).decode().splitlines()
+        if sorted(touched) != spec["green_product_paths"]:
+            raise ValueError("GREEN commit does not match the declared source")
+        observations = []
+        for phase in (red, green):
+            rows = tdd_observations(root, phase["path"])
+            if audit.digest((root / phase["path"]).read_bytes()) != phase["sha256"]:
+                raise ValueError("Changed strict TDD log")
+            if (sum(verdict == "PASS" for verdict, _ in rows) != phase["pass"]
+                    or sum(verdict == "FAIL" for verdict, _ in rows) != phase["fail"]):
+                raise ValueError("TDD outcome count differs")
+            observations.append([label for _, label in rows])
+        if red["fail"] < 1 or green["fail"] != 0 or observations[0] != observations[1]:
+            raise ValueError("TDD phases must exercise the same behavior")

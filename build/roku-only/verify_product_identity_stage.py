@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 from product_identity import NOTICE, NORMALIZED_SOURCES, PRODUCT, VERSION_SCRIPT, fields
@@ -96,6 +97,12 @@ def verify_checkout():
             ui_revision = json.loads(ui_proof.read_bytes())["source_revision"]
             git("merge-base", "--is-ancestor", successor, ui_revision)
             successor = ui_revision
+        strict_proof = proof_path.parent.parent / "coord-roku-strict-tdd/receipt.json"
+        if strict_proof.is_file():
+            sys.path.insert(0, str(HERE.parents[1] / ".agents/tools"))
+            from project_management_runtime_moves import verified_source_revision
+
+            successor = verified_source_revision(HERE.parents[1])
         git("merge-base", "--is-ancestor", authority, successor)
         git("merge-base", "--is-ancestor", successor, "HEAD")
 

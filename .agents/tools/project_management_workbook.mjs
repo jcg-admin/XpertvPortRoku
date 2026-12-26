@@ -178,6 +178,10 @@ if (model.summary.roku_scenegraph_ui_local) {
   metrics.push(["Roku: incrementos de interfaz verificados localmente",
     has("References", "A", "roku_scenegraph_ui_local"), "Expediente de modelo; no suma casos físicos ni de campaña"]);
 }
+if (model.summary.roku_strict_tdd_local) {
+  metrics.push(["Roku: comportamientos verificados con TDD",
+    has("References", "A", "roku_strict_tdd_local"), "Secuencia Git RED/GREEN; no aceptación física"]);
+}
 model.sheets.Dashboard.rows = metrics.map(([label, , basis]) => [label, null, basis]);
 
 function populate(sheet, name, spec, ordinal) {
@@ -410,6 +414,9 @@ if (model.summary.roku_naming_contract) {
 }
 if (model.summary.roku_scenegraph_ui_local) {
   expected_populations["Roku: incrementos de interfaz verificados localmente"] = model.summary.roku_scenegraph_ui_local;
+}
+if (model.summary.roku_strict_tdd_local) {
+  expected_populations["Roku: comportamientos verificados con TDD"] = model.summary.roku_strict_tdd_local;
 }
 if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
     Object.entries(expected_populations).some(([label, n]) => calculated[label] !== n)) {

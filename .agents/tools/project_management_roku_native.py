@@ -1139,15 +1139,17 @@ def apply_runtime_semantic_result(root, sheets, summary):
     next(row for row in backlog["rows"] if row[0] == PBI)[
         backlog["headers"].index("PBI outstanding condition")] += note
     summary["roku_legacy_python_paths"] = 59
-    from project_management_runtime_moves import NAMING_RECEIPT
+    from project_management_runtime_moves import NAMING_RECEIPT, STRICT_TDD_RECEIPT
     if (root / NAMING_RECEIPT).is_file():
         names = audit.read(root, NAMING_RECEIPT)
         count = names["remaining_python"]
         pending = audit.read(root, "build/roku-only/node/legacy_python_snapshot.json")["paths"]
-        if (count != len(pending) or count != 58 or names["physical"] != "NOT_RUN"
+        terminal = root / STRICT_TDD_RECEIPT
+        active_count = audit.read(root, STRICT_TDD_RECEIPT)["remaining_python"] if terminal.is_file() else count
+        if (active_count != len(pending) or count != 58 or names["physical"] != "NOT_RUN"
                 or names["regression_pass"] != 362 or names["directed_green"] != 38):
             raise ValueError("Invalid naming contract or Python migration result")
-        summary["roku_legacy_python_paths"] = count
+        summary["roku_legacy_python_paths"] = active_count
         summary["roku_naming_contract"] = {
             "revision": names["source_revision"], "local_regressions": 362, "directed": 38,
             "physical": "NOT_RUN",
@@ -1164,7 +1166,7 @@ def apply_runtime_semantic_result(root, sheets, summary):
             backlog["headers"].index("PBI outstanding condition")] += scope
         refs.extend([
             ["roku_naming_contract_local", names["source_revision"], NAMING_RECEIPT],
-            ["roku_remaining_python_paths", count, NAMING_RECEIPT],
+            ["roku_remaining_python_paths", active_count, STRICT_TDD_RECEIPT if terminal.is_file() else NAMING_RECEIPT],
         ])
         sheets["Traceability Matrix"]["rows"].append(
             [NAMING_RECEIPT, "EXERCISES_SCOPE", KEY, "naming_and_localized_ui_local", NAMING_RECEIPT])
@@ -1216,3 +1218,33 @@ def apply_scenegraph_ui(root, sheets, summary):
     sheets["Traceability Matrix"]["rows"].append(
         [UI_RECEIPT, "EXERCISES_SCOPE", KEY, proof["scope"], UI_RECEIPT])
     summary["roku_scenegraph_ui_local"] = 1
+
+
+def apply_strict_tdd(root, sheets, summary):
+    """Incorpora resultados locales sin modificar la campaña física ni C06."""
+    from project_management_runtime_moves import STRICT_TDD_RECEIPT, UI_RECEIPT, check_strict_tdd
+    if not (root / STRICT_TDD_RECEIPT).is_file():
+        return
+    receipt = audit.read(root, STRICT_TDD_RECEIPT)
+    check_strict_tdd(root, receipt, audit.read(root, UI_RECEIPT)["source_revision"])
+    count = len(receipt["scopes"])
+    labels = "; ".join(item["label"] for item in receipt["scopes"])
+    note = (f" TDD local después de ccc3dac: {labels}. Doce módulos source/ en PascalCase. "
+            "El acceso sigue siendo automático; no se agregan formularios ni solicitudes de credenciales. "
+            "C06 abierta: falta cualificación física; no se emite 0007 ni LAB.")
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + STRICT_TDD_RECEIPT
+    rtm[12] += note
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += note
+    task[20] += " | " + STRICT_TDD_RECEIPT
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += note
+    refs = sheets["References"]["rows"]
+    trace = sheets["Traceability Matrix"]["rows"]
+    for item in receipt["scopes"]:
+        refs.append(["roku_strict_tdd_local", item["scope"], STRICT_TDD_RECEIPT])
+        trace.append([item["green"]["path"], "EXERCISES_SCOPE", KEY,
+                      "strict_tdd_local", STRICT_TDD_RECEIPT])
+    summary["roku_strict_tdd_local"] = count

@@ -112,7 +112,8 @@ def main():
                          + int("roku_identity_source_records" in data["summary"])
                          + int("roku_legacy_python_paths" in data["summary"])
                          + 2 * int("roku_naming_contract" in data["summary"])
-                         + int("roku_scenegraph_ui_local" in data["summary"]))
+                         + int("roku_scenegraph_ui_local" in data["summary"])
+                         + int("roku_strict_tdd_local" in data["summary"]))
     assert not errors and checked_formulas == expected_formulas
     print(json.dumps({
         "head": data["summary"]["requirements_audit"]["source_head"],

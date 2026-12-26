@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,14 +15,18 @@ function routine(data, symbol) {
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green"].includes(phase),
   "Usage: node run_video_format_owner.mjs SOURCE BRS red|green");
-const read = (name) => readFileSync(join(source, name), "utf8");
+const read = (...names) => {
+  const available = names.map((name) => join(source, name)).filter(existsSync);
+  assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
+  return readFileSync(available[0], "utf8");
+};
 const player = read("components/VideoPlayer.brs");
 const parts = ["OnVideoFormat", "OnAudioFormat"].map((name) => routine(player, name));
 if (player.includes("function OwnsVideoFormatEvent(")) {
   parts.push(routine(player, "OwnsVideoFormatEvent"));
 }
-parts.push(routine(read("source/hardware_capabilities.brs"), "Hardware_CodecLabel"),
-  routine(read("source/channel_utilities.brs"), "SafeStr"),
+parts.push(routine(read("source/HardwareCapabilities.brs", "source/hardware_capabilities.brs"), "Hardware_CodecLabel"),
+  routine(read("source/ChannelUtilities.brs", "source/channel_utilities.brs"), "SafeStr"),
   readFileSync(new URL("video_format_owner_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-video-format-owner-"));
