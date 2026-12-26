@@ -1,0 +1,15 @@
+diff --git a/components/5ac93.brs b/components/5ac93.brs
+index 5aad651..9849cc6 100644
+--- a/components/5ac93.brs
++++ b/components/5ac93.brs
+@@ -283,0 +284 @@ sub OnVodContentSet(event as Object)
++    RetireProxyForVod()
+@@ -1523,0 +1525,6 @@ end function
++sub RetireProxyForVod()
++    previous = m.proxyTask
++    if previous = invalid then return
++    m.proxyTask = invalid
++    previous.control = "STOP"
++end sub
+@@ -1526,0 +1534 @@ sub OnVodUrlSet(event as Object)
++    RetireProxyForVod()
