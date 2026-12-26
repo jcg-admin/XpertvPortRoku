@@ -33,6 +33,35 @@ class LiveTraceTests(unittest.TestCase):
         self.assertEqual(result["physical_acceptance"], "not_adjudicated")
         self.assertEqual(result["installed_identity"], "not_established")
 
+    def test_buffer_and_download_do_not_establish_position_advance(self):
+        rows = [event("source_start", 0),
+                event("buffer", 100, state="buffering", buffer_pct=100, position_s=1),
+                event("download", 200, download_status=0, state="playing", position_s=20),
+                event("sample", 1000, state="playing", position_s=20),
+                event("sample", 2000, state="playing", position_s=20),
+                event("hidden", 3000)]
+        evidence = summarize(report(rows))["attempts"][0]["playback_observations"]
+        self.assertEqual(evidence, {"playing_state_observed": True, "peak_buffer_pct": 100,
+                                   "download_status_zero_count": 1, "playing_position_advances": 0})
+
+    def test_increment_cannot_cross_attempt_or_nonplaying_gap(self):
+        rows = [event("source_start", 0),
+                event("sample", 1000, state="playing", position_s=20),
+                event("sample", 2000, state="playing", position_s=21),
+                event("sample", 3000, state="paused", position_s=21),
+                event("sample", 4000, state="playing", position_s=25),
+                event("sample", 8001, state="playing", position_s=30),
+                event("sample", 8001, state="playing", position_s=31),
+                event("state_mismatch", 8500),
+                event("sample", 9000, state="playing", position_s=33),
+                event("hidden", 9500),
+                event("source_start", 0, attempt=2),
+                event("sample", 1000, attempt=2, state="playing", position_s=70),
+                event("hidden", 1500, attempt=2)]
+        first, second = summarize(report(rows))["attempts"]
+        self.assertEqual(first["playback_observations"]["playing_position_advances"], 1)
+        self.assertEqual(second["playback_observations"]["playing_position_advances"], 0)
+
     def test_missing_start_or_terminal_stays_review(self):
         for rows in ([event("sample", 1000)], [event("source_start", 5)],
                      [event("sample", 2000), event("hidden", 3000)]):

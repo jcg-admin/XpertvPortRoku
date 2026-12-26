@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from provenance import NativeError
+from timeline import MAX_GAP_MS
 
 LAB_VERSION = "2.0.154"
 MAX_REPORT_BYTES = 8 * 1024 * 1024
@@ -24,6 +25,33 @@ def lab_identity(report):
             or report.get("physical_acceptance") != "not_adjudicated"
             or report.get("artifact") != expected):
         raise NativeError("live_trace_identity_mismatch")
+
+
+def observe_playback(entry, row, event, elapsed):
+    """Separa actividad de descarga, estado y avance sin inferir cuadros."""
+    evidence = entry["playback_observations"]
+    if event == "download" and type(row.get("download_status")) is int and row["download_status"] == 0:
+        evidence["download_status_zero_count"] += 1
+    percentage = row.get("buffer_pct")
+    if event in ("sample", "buffer") and type(percentage) is int and 0 <= percentage <= 100:
+        prior = evidence["peak_buffer_pct"]
+        evidence["peak_buffer_pct"] = percentage if prior is None else max(prior, percentage)
+    state = row.get("state")
+    if event in ("sample", "state") and state == "playing":
+        evidence["playing_state_observed"] = True
+    if event in ("state_mismatch", "hidden", "limit") or (
+            event in ("sample", "state", "buffer") and state not in (None, "playing")):
+        entry["previous_playing_position"] = None
+    if event != "sample":
+        return
+    position = row.get("position_s")
+    previous = entry["previous_playing_position"]
+    if state != "playing" or type(position) is not int or not 0 <= position <= 31536000:
+        entry["previous_playing_position"] = None
+        return
+    if previous is not None and 0 < elapsed - previous[0] <= MAX_GAP_MS and position > previous[1]:
+        evidence["playing_position_advances"] += 1
+    entry["previous_playing_position"] = (elapsed, position)
 
 
 def summarize(report):
@@ -57,7 +85,12 @@ def summarize(report):
             if previous and attempt != previous + 1:
                 incomplete_prefix = True
             attempts[attempt] = {"attempt": attempt, "rows": 0, "started": event == "source_start",
-                                 "last_elapsed_ms": elapsed, "terminal": None}
+                                 "last_elapsed_ms": elapsed, "terminal": None,
+                                 "previous_playing_position": None,
+                                 "playback_observations": {
+                                     "playing_state_observed": False, "peak_buffer_pct": None,
+                                     "download_status_zero_count": 0, "playing_position_advances": 0,
+                                 }}
         entry = attempts[attempt]
         if (elapsed < entry["last_elapsed_ms"] or entry["terminal"] is not None
                 or (entry["rows"] and event == "source_start")):
@@ -72,6 +105,7 @@ def summarize(report):
             raise NativeError("live_trace_attempt_budget_invalid")
         if event in TERMINAL_EVENTS:
             entry["terminal"] = event
+        observe_playback(entry, row, event, elapsed)
         previous = attempt
     complete = bool(attempts) and not incomplete_prefix and all(
         item["started"] and item["terminal"] is not None for item in attempts.values()
@@ -79,6 +113,8 @@ def summarize(report):
     if (monitor.get("interrupted") is not False or services.get("console_connected") is not True
             or services.get("console_disconnected") is not False or len(rows) == MAX_CONSOLE_ROWS):
         complete = False
+    for item in attempts.values():
+        del item["previous_playing_position"]
     return {
         "trace": "bounded_trace_observed" if complete else "review_incomplete_trace",
         "attempts": list(attempts.values()),
