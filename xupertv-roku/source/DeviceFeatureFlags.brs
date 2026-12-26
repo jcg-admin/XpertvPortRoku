@@ -1,4 +1,4 @@
-function v4a38() as Boolean
+function IsOptionalDeviceBackendEnabled() as Boolean
     return false
 end function
 function v4a39() as String
@@ -8,9 +8,9 @@ function v4a39() as String
     if value = invalid then return ""
     return value.ToStr()
 end function
-function v4a40() as Object
+function ReadDeviceBackendFeatureState() as Object
     return {
-        enabled: v4a38(),
+        enabled: IsOptionalDeviceBackendEnabled(),
         mode: "legacy_compatible",
         backendConfigured: false
     }
