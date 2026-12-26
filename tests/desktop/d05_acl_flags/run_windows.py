@@ -73,24 +73,37 @@ def validate_observations(rows, dotnet_release, case):
     """Acredita la forma y consistencia del acta, no sustituye la revisión."""
     target = sha(bytes((14, 25, 36)))
     sentinel = sha(b"foreign")
-    keyed = {(r.get("case"), r["stage"], r.get("variant", r.get("target"))): r for r in rows}
+    observation_order = [(r.get("case"), r["stage"], r.get("variant", r.get("target"))) for r in rows]
+    keyed = dict(zip(observation_order, rows))
+    expected_order = [(None, "environment", None), (case, "denied_reopen", None),
+                      (case, "acl_restore_check", "owned_file"),
+                      (case, "acl_restore_check", "fixture_directory"),
+                      (case, "restored_recovery", None), (case, "cleanup", None)]
+
+    def exact_count(observation, key, expected):
+        value = observation.get(key)
+        return type(value) is int and value == expected
+
     env = keyed.get((None, "environment", None), {})
     if case not in MARKERS:
         raise ValueError("Unknown case")
     required = 6
-    valid = (len(keyed) == len(rows) == required and
+    valid = (len(keyed) == len(rows) == required and observation_order == expected_order and
+             type(env.get("net48_release")) is int and
              all(subject in (None, case) for subject, _, _ in keyed) and
              env == {"stage": "environment", "filesystem": "NTFS", "net48_release": dotnet_release,
                      "scoped_fixture_only": True, "campaign_0007_started": False})
     acl = keyed.get(("acl_denial", "denied_reopen", None), {})
     recovery = keyed.get(("acl_denial", "restored_recovery", None), {})
     cleanup = keyed.get(("acl_denial", "cleanup", None), {})
-    acl_verified = (acl.get("win32_code") == 5 and acl.get("pending_entries") == acl.get("journal_entries") == 1 and
+    acl_verified = (exact_count(acl, "win32_code", 5) and exact_count(acl, "pending_entries", 1) and
+                    exact_count(acl, "journal_entries", 1) and
                     acl.get("diagnostic_basename") == "owned.bin" and acl.get("identity_preserved") is True and
                     acl.get("owned_sha256_before") == acl.get("owned_sha256_while_denied") == target and
                     all(recovery.get(k) is True for k in ("file_acl_restored", "directory_acl_restored",
                         "owned_file_retired", "second_retry_silent", "sentinel_unchanged")) and
-                    recovery.get("pending_after_retry") == recovery.get("journal_entries_after_retry") == 0 and
+                    exact_count(recovery, "pending_after_retry", 0) and
+                    exact_count(recovery, "journal_entries_after_retry", 0) and
                     recovery.get("sentinel_sha256") == sentinel and cleanup.get("fixture_root_removed") is True)
     for resource in ("owned_file", "fixture_directory"):
         restore = keyed.get(("acl_denial", "acl_restore_check", resource), {})
@@ -100,12 +113,12 @@ def validate_observations(rows, dotnet_release, case):
         acl_verified &= (comparison["consistent"] and not comparison["changed"]
                          and restore.get("restoration_classification") == "exact_ordered_dacl_and_flags"
                          and restore.get("verified") is True
-                         and restore.get("introduced_explicit_rule_count") == 0
+                         and exact_count(restore, "introduced_explicit_rule_count", 0)
                          and restore.get("raw_ordered_dacl_equal") is True
                          and restore.get("dacl_flags_equal") is True
                          and type(restore.get("sddl_equal")) is bool
                          and type(initial_count) is int and initial_count >= 0
-                         and initial_count == restore.get("restored_dacl_count")
+                         and exact_count(restore, "restored_dacl_count", initial_count)
                          and isinstance(fingerprint, str) and re.fullmatch("[a-f0-9]{64}", fingerprint) is not None
                          and fingerprint == restore.get("restored_dacl_fingerprint"))
     return bool(valid and acl_verified)
@@ -132,7 +145,9 @@ def execute_case(program, case, dotnet_release, invoke=subprocess.run):
     except (ValueError, TypeError, KeyError, AttributeError):
         validated = False
     markers = [line for line in lines if line.startswith("PASS ")]
-    passed = exit_code == 0 and not timeout and not stderr and validated and markers == [MARKERS[case]]
+    outcome_lines = [line for line in lines if line.startswith(("OBS ", "PASS "))]
+    passed = (exit_code == 0 and not timeout and not stderr and validated and
+              markers == [MARKERS[case]] and outcome_lines[-1:] == markers)
     report = {"id": case, "observed": "PASS" if passed else "REVIEW",
               "exit_code": exit_code, "timed_out": timeout, "stdout_sha256": sha(stdout),
               "stderr_sha256": sha(stderr), "observation_validation": validated,

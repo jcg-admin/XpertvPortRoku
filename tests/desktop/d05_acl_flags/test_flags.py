@@ -49,6 +49,29 @@ class FlagTest(TestCase):
         rows[2]["sddl_equal"] = False
         self.assertTrue(validate_observations(rows, HOST, CASE))
 
+    def test_recovery_cannot_precede_denial(self):
+        rows = fixture()
+        rows[1], rows[4] = rows[4], rows[1]
+        self.assertFalse(validate_observations(rows, HOST, CASE))
+
+    def test_counters_require_json_integers(self):
+        for index, key, value in ((1, "pending_entries", True),
+                                  (2, "introduced_explicit_rule_count", False),
+                                  (4, "journal_entries_after_retry", False)):
+            with self.subTest(key=key):
+                rows = fixture()
+                rows[index][key] = value
+                self.assertFalse(validate_observations(rows, HOST, CASE))
+
+    def test_pass_marker_must_follow_all_observations(self):
+        observations = ["OBS " + json.dumps(row) for row in fixture()]
+        for lines, expected in (([MARKERS[CASE]] + observations, "REVIEW"),
+                                (observations + [MARKERS[CASE]], "PASS")):
+            def invoke(args, **kwargs):
+                return CompletedProcess(args, 0, "\n".join(lines).encode(), b"")
+            record, _, _ = execute_case(Path("synthetic.exe"), CASE, HOST, invoke)
+            self.assertEqual(record["observed"], expected)
+
     def test_each_flag_is_identified_without_passing(self):
         for flag in sorted(FLAG_FIELDS):
             with self.subTest(flag=flag):
