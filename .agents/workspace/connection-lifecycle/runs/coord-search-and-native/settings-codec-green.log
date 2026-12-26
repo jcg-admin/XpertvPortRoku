@@ -1,0 +1,4 @@
+PASS {"actual":"El Puente PC está desactivado. Si hay una variante H.264 compatible, puedes reproducirla sin PC.","expected":"El Puente PC está desactivado. Si hay una variante H.264 compatible, puedes reproducirla sin PC.","label":"Disabled Bridge suggests a compatible alternative"}
+PASS {"actual":"El Puente PC está configurado, pero su disponibilidad no se ha verificado.","expected":"El Puente PC está configurado, pero su disponibilidad no se ha verificado.","label":"Configured Bridge is not reported as available"}
+PASS {"actual":"","expected":"","label":"Unknown codec does not inherit prior Bridge guidance"}
+FAILURES= 0

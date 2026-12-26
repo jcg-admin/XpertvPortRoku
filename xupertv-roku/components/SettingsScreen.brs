@@ -39,9 +39,13 @@ sub OnSettingsShown(event as Object)
         m.codec.text = "Esta TV puede reproducir películas y series H.264/H.265 compatibles."
     else if hw.avc = true and hw.hevc = false
         m.codec.color = "0x34D399FF"
-        m.codec.text = "Esta TV reproduce H.264 directo. Para HEVC (H.265) usa el Puente PC."
+        m.codec.text = "H.264 compatible para reproducción directa. Perfil HEVC probado: no compatible."
         m.codec2.color = "0x56CCF2FF"
-        m.codec2.text = "Abre XuperTV-Puente-PC.exe en tu PC para ver películas y series HEVC en esta TV."
+        if PcBridge_LoadHost() = ""
+            m.codec2.text = "El Puente PC está desactivado. Si hay una variante H.264 compatible, puedes reproducirla sin PC."
+        else
+            m.codec2.text = "El Puente PC está configurado, pero su disponibilidad no se ha verificado."
+        end if
     else if hw.avc = invalid or hw.hevc = invalid
         m.codec.color = "0x94A3B8FF"
         m.codec.text = "No se pudo determinar la compatibilidad de video."
