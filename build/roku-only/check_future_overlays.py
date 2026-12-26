@@ -24,6 +24,8 @@ TRISTATE = "future-vod-tristate-overlay.patch"
 TRISTATE_PROBE = "run_vod_tristate_probe.py"
 WINDOW_READINESS = "future-live-window-readiness-overlay.patch"
 WINDOW_PROBE = "run_live_window_readiness_probe.py"
+VOD_ORIGIN = "future-vod-origin-response-overlay.patch"
+VOD_ORIGIN_PROBE = "hls/run_vod_origin_response.py"
 INDEX = re.compile(
     rb"(?m)^diff --git a/([^\n]+) b/([^\n]+)\nindex ([0-9a-f]{7,40})\.\.([0-9a-f]{7,40}) 100644$"
 )
@@ -94,7 +96,7 @@ def check(brs, bsc):
         if hashes(stage, inventory) != proof["files"]:
             raise ValueError("The staged tree does not match 0005 receipt")
         probes = ("run_video_failover_probe.py", "run_vod_codec_probe.py")
-        red = [run_probe(program, stage, brs, "red") for program in (*probes, WINDOW_PROBE)]
+        red = [run_probe(program, stage, brs, "red") for program in (*probes, WINDOW_PROBE, VOD_ORIGIN_PROBE)]
         patches = [blob(OVERLAY_REVISION, path) for path in OVERLAYS]
         try:
             apply_checked(stage, patches[1], inventory)
@@ -109,8 +111,11 @@ def check(brs, bsc):
         red.append(run_probe(TRISTATE_PROBE, stage, brs, "red"))
         applied.append(apply_checked(stage, (HERE / TRISTATE).read_bytes(), inventory))
         applied.append(apply_checked(stage, (HERE / WINDOW_READINESS).read_bytes(), inventory))
+        applied.append(apply_checked(stage, (HERE / VOD_ORIGIN).read_bytes(), inventory))
         prospective = hashes(stage, inventory)
-        if {p for p in inventory if prospective[p] != proof["files"][p]} != {"components/5ac93.brs", "components/Tasks/68d2f.brs"}:
+        changed = {p for p in inventory if prospective[p] != proof["files"][p]}
+        if changed != {"components/5ac93.brs", "components/Tasks/68d2f.brs",
+                       "components/Tasks/7be14.brs", "source/b540f.brs"}:
             raise ValueError("Unexpected future source delta")
         validate(stage, inventory)
         build = subprocess.run(
@@ -119,19 +124,27 @@ def check(brs, bsc):
             capture_output=True, text=True, check=True, timeout=45)
         if build.stderr or re.search(r"\b(?:warning|error) BS\d+", build.stdout, re.I):
             raise ValueError("Future source compiler diagnostics")
-        green = [run_probe(program, stage, brs, "green") for program in (*probes, WINDOW_PROBE, TRISTATE_PROBE)]
+        green = [run_probe(program, stage, brs, "green") for program in (*probes, WINDOW_PROBE, TRISTATE_PROBE, VOD_ORIGIN_PROBE)]
         comparison = subprocess.run(
             ["python3", "-B", str(HERE / "hls" / "run_live_vod.py"), str(stage), str(brs)],
             capture_output=True, text=True, check=True, timeout=30,
         )
         if comparison.stderr:
             raise ValueError("Unexpected Live/VOD comparison diagnostics")
+        hls = subprocess.run(
+            ["python3", "-B", str(HERE / "hls" / "run_variants.py"), str(stage), str(brs)],
+            capture_output=True, text=True, check=True, timeout=45,
+        )
+        if hls.stderr:
+            raise ValueError("Unexpected HLS regression diagnostics")
     return {"base": BASE, "receipt": BASE_RECEIPT, "overlay_revision": OVERLAY_REVISION,
             "members": len(inventory), "reverse_rejected": True,
             "ordered_git_blobs": applied, "future_player_sha256": prospective["components/5ac93.brs"],
             "future_proxy_sha256": prospective["components/Tasks/68d2f.brs"],
             "red": red, "green": green,
             "live_vod_hls": comparison.stdout.splitlines()[-1],
+            "hls_regression": hls.stdout.splitlines()[-1],
+            "future_changed_members": sorted(changed),
             "zip_generated": False, "native_execution": "NOT_RUN"}
 
 
