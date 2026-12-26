@@ -80,3 +80,17 @@ Roku Debug. No se adoptan sus dependencias ni sus agentes de dispositivo.
 La documentación primaria de [Roku Video](https://developer.roku.com/dev/docs/video)
 define los campos y la [guía de depuración](https://developer.roku.com/dev/docs/debugging-best-practices)
 distingue consola, errores y suspensión del depurador.
+
+## Paquete de ingeniería opcional (disposición posterior)
+
+Para preparar un ZIP diferenciado, `evaluate_live_profile.py` acepta
+`--output XuperTV-Roku-0004-LAB-C06.zip` y produce un recibo reproducible.
+Este modo cambia sólo `manifest` (nombre LAB y versión **2.0.154**) y
+`components/5ac93.brs` respecto al 0004 original. No incorpora código
+productivo nuevo, BLD07, RTA, Debug ni dependencias Node al canal.
+`0004 (2.0.54)` continúa siendo la referencia productiva y de reversión.
+`installed=false` y todos los casos físicos siguen **NOT_RUN** hasta
+autorización local. El modo sin `--output` conserva el flujo no empaquetado.
+
+Herramientas externas fijadas y pruebas aisladas:
+[`engineering_tools`](../engineering_tools/README.md).
