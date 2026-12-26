@@ -82,6 +82,7 @@ sub init()
     m.vodProbeAttempt = 0
     m.vodFallbackTimer = invalid
     m.vodIgnoreTerminal = false
+    m.vodSourceInstalled = false
     m.pendingVodSeek = 0
     m.preserveSubsOnPlay = false
     m.autoAudioPicked = false
@@ -1159,6 +1160,7 @@ function TryNextVodVariant(reason as String) as Boolean
         m.vodVariantIdx = nextIdx
         m.vodUrlIdx = 0
         m.vodIgnoreTerminal = true
+        m.vodSourceInstalled = false
         m.playingVod = false
         SetVodPlaybackState("PLAYBACK_LOADING")
         SetPlaybackUiState("loading")
@@ -1694,6 +1696,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     m.top.detectedVideoFormat = ""
     m.top.detectedAudioFormat = ""
     m.video.content = content
+    if not isLive then m.vodSourceInstalled = true
     SetPlaybackUiState("loading")
     m.video.control = "play"
     if not m.menuOpen then ShowOSD()
@@ -2000,9 +2003,8 @@ sub OnVideoState(event as Object)
     end if
     m.previousVideoState = state
     if m.osdMode = "vod" and m.vodIgnoreTerminal
-        if state = "error" or state = "finished" or state = "stopped" or state = "closed"
-            return
-        end if
+        if state = "error" and (m.vodSourceInstalled <> true or currentState <> "error") then return
+        if state = "finished" or state = "stopped" or state = "closed" then return
     end if
     if m.osdMode = "vod" and (state = "buffering" or state = "playing") then m.vodIgnoreTerminal = false
     if m.osdMode = "vod" and m.vodPlaybackState = "PLAYBACK_FAILED"
@@ -2714,6 +2716,7 @@ sub SwitchVodVariantByIndex(targetIdx as Integer)
     m.vodVariantIdx = targetIdx
     m.vodUrlIdx = 0
     m.vodIgnoreTerminal = true
+    m.vodSourceInstalled = false
     m.playingVod = false
     RetireVodSelection()
     if m.video <> invalid then m.video.control = "stop"
