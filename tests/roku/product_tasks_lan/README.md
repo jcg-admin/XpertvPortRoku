@@ -26,6 +26,11 @@ El arranque de laboratorio no incluye MainScene, Portal, Bridge ni OTA.
 
 La prueba local ejecutó parsers/PTS productivos con el contenido real de dos
 rangos HTTP loopback; el transporte SceneGraph físico sigue NOT_RUN.
+
+Para repetir únicamente la prueba local desde la raíz del repositorio:
+
+    python -B .agents/tools/roku/verify_product_tasks_loopback.py /path/to/brs
+
 BSC 0.73.9 validó las fuentes sin generar o publicar paquete. La repetición de Coordinación usó brs 0.45.0 y Node 22.16.0. No atribuya
 resultados a Portal, arranque productivo, Bridge u OTA.
 

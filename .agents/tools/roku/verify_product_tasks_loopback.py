@@ -1,4 +1,5 @@
 """Pruebas HTTP sólo loopback y parser/PTS reales con slices de fixture."""
+import importlib.util
 import json
 from pathlib import Path
 import subprocess
@@ -7,12 +8,14 @@ import tempfile
 from threading import Thread
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
-from lab import Handler, verified_bundle
 
-root = Path(__file__).resolve().parent
-_, assets = verified_bundle()
+root = Path(__file__).resolve().parents[3] / "tests" / "roku" / "product_tasks_lan"
+spec = importlib.util.spec_from_file_location("product_tasks_lab", root / "lab.py")
+lab = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(lab)
+_, assets = lab.verified_bundle()
 raw = assets["/media/duration.ts"][0]
-with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+with ThreadingHTTPServer(("127.0.0.1", 0), lab.Handler) as server:
     server.client = "127.0.0.1"
     server.assets = assets
     thread = Thread(target=server.serve_forever, daemon=True)
