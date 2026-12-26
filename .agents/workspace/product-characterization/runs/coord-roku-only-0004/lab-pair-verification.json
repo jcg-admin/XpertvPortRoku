@@ -1,0 +1,26 @@
+{
+  "product": {
+    "name": "XuperTV-Roku-only-candidate-0004.zip",
+    "sha256": "644a09c7e622588ace8fd47437b9d33d27b432af596f3f531a7cd3915416e380",
+    "version": "2.0.54",
+    "revision": "2085da3d88783ded6ab4c2595dfa8bb6e52f171f",
+    "receipt_revision": "66444c61dcca586c5894f378b7450dbfdb8f04e0",
+    "entries": 69
+  },
+  "laboratory": {
+    "name": "XuperTV-Roku-0004-LAB-C06.zip",
+    "sha256": "a3f8cecaacc514ae492649c3d8096f1b6f3d5a799f4b8a7d5b71ec7c4c1d3c57",
+    "version": "2.0.154",
+    "revision": "68137da0fd92690b2bf57e268c61407e6c405597",
+    "receipt_revision": "0bfded8a3d1aa4fdc08af6652bfd65429c090743",
+    "entries": 69
+  },
+  "changed_members": [
+    "components/5ac93.brs",
+    "manifest"
+  ],
+  "unchanged_members": 67,
+  "observer_sha256": "f3f023a8cfd180535897f9a88cdd1705bb036edf7e187ca1047c37187c757365",
+  "scope": "offline_packaging_only",
+  "native_execution": "NOT_RUN"
+}

@@ -359,3 +359,49 @@ def apply_parallel_qualification(root, sheets, summary):
     rtm[10] += " | " + PARALLEL_QUALIFICATION
     rtm[12] += action
     summary["parallel_qualification"] = {"engineering_profiles_ready": 1, "engineering_native_results": 0}
+
+
+PARALLEL_INCREMENTS = CANDIDATE + "parallel-increments.json"
+
+
+def apply_parallel_increments(root, sheets, summary):
+    """Acota las mejoras verificadas sin cambiar la adjudicación de sus obligaciones."""
+    records = audit.read(root, PARALLEL_INCREMENTS)
+    roku, desktop, quality = (records[name] for name in ("roku", "desktop", "build_quality"))
+    for increment in (roku, desktop, quality):
+        revision = increment["integrated_revision"]
+        audit.git(root, "merge-base", "--is-ancestor", records["base"], revision)
+        audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
+    proof_path = CANDIDATE + "lab-pair-verification.json"
+    proof = audit.read(root, proof_path)
+    if (any(records[name] is not False for name in
+            ("promoted", "physical_installation", "new_candidate_zip"))
+            or roku["assignment"] != TASK or roku["physical"] != "NOT_RUN"
+            or (roku["red_pass"], roku["green_pass"]) != (356, 362)
+            or desktop["acl_disposition"] != "REVIEW" or desktop["abrupt_disposition"] != "accepted_previously"
+            or desktop["local_pass"] != 7 or quality["local_pass"] != 35
+            or quality["physical"] != "NOT_RUN" or proof["native_execution"] != "NOT_RUN"
+            or proof["scope"] != "offline_packaging_only" or proof["unchanged_members"] != 67
+            or proof["changed_members"] != ["components/5ac93.brs", "manifest"]
+            or quality["proof_sha256"] != audit.digest((root / proof_path).read_bytes())):
+        raise ValueError("Unsupported scope for parallel qualification increments")
+
+    sheets["Traceability Matrix"]["rows"].extend([
+        [PARALLEL_INCREMENTS, "EXERCISES_SCOPE", KEY, "live_window_local_correction", PARALLEL_INCREMENTS],
+        [proof_path, "EXERCISES_SCOPE", KEY, "engineering_pair_offline_only", PARALLEL_INCREMENTS],
+    ])
+    refs = sheets["References"]["rows"]
+    refs.extend([
+        ["parallel_local_roku_live_window", roku["integrated_revision"], PARALLEL_INCREMENTS],
+        ["parallel_local_desktop_acl_validator", desktop["integrated_revision"], PARALLEL_INCREMENTS],
+        ["parallel_local_lab_pair", quality["integrated_revision"], proof_path],
+    ])
+    finding = next(row for row in sheets["Audit Findings"]["rows"]
+                   if row[0] == KEY and row[1] == "0004: se interrumpe la reproducción de Vivo")
+    finding[5] += (" Corrección local del refresco: una ventana con segmentos nuevos sale del "
+                   "bucle síncrono; sin latencia o continuidad acreditada en Roku.")
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[20] += " | " + PARALLEL_INCREMENTS
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + PARALLEL_INCREMENTS
+    rtm[12] += " Regresión Live integrada en fuentes; no forma parte de 0004 ni LAB ya entregados."

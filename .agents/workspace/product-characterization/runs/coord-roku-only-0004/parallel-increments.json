@@ -1,0 +1,30 @@
+{
+  "base": "f7a189ed0bcb0ff55ecc488667f64418c5f49611",
+  "roku": {
+    "assignment": "XPR-TSK-ASIS-C06-01",
+    "isolated_revision": "0e1e112c5f775627ff2edffdddc994038f570a34",
+    "integrated_revision": "6eb98a392c56c741e2e29afaa4c12ffed9ce5e8d",
+    "red_pass": 356,
+    "green_pass": 362,
+    "physical": "NOT_RUN",
+    "basis": "advance_after_validated_window_only"
+  },
+  "desktop": {
+    "assignment": "XPR-COORD-OBL-D05",
+    "isolated_revision": "6edbd0eed35f785d25defb4351fe97b63967ce0c",
+    "integrated_revision": "3bc7da239a1d29d386e91eaa3931f4caa6b80ba4",
+    "local_pass": 7,
+    "acl_disposition": "REVIEW",
+    "abrupt_disposition": "accepted_previously"
+  },
+  "build_quality": {
+    "assignment": "XPR-COORD-OBL-PROFILES",
+    "integrated_revision": "474238c6b16af1b9ed7cd7c2f4a0a5d11fb3b6fb",
+    "local_pass": 35,
+    "physical": "NOT_RUN",
+    "proof_sha256": "4e4cff746cc99aa82fcd8b6e3ef6d44f3d294652abbc27d52735446c099e8b2f"
+  },
+  "promoted": false,
+  "physical_installation": false,
+  "new_candidate_zip": false
+}
