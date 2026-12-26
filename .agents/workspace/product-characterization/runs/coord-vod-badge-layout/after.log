@@ -1,0 +1,9 @@
+PASS {"actual":true,"expected":true,"label":"Empty badge neither draws nor advances"}
+PASS {"actual":"Poster:Poster:Label","expected":"Poster:Poster:Label","label":"Badge layers use original SceneGraph node types"}
+PASS {"actual":114,"expected":114,"label":"Short badge keeps its minimum width and spacing"}
+PASS {"actual":true,"expected":true,"label":"Badge origin and border offset stay aligned"}
+PASS {"actual":true,"expected":true,"label":"Default badge palette remains unchanged"}
+PASS {"actual":true,"expected":true,"label":"Default badge text remains centered and bold"}
+PASS {"actual":281,"expected":281,"label":"Long badge widens with actual text measurement"}
+PASS {"actual":true,"expected":true,"label":"Custom colors affect only their original layers"}
+FAILURES= 0
