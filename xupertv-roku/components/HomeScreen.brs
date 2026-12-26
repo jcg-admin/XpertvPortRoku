@@ -4266,8 +4266,8 @@ sub EnterContent()
         else if target.id = "settings"
             RetireCatalogItemTask()
             RetireSearchTask()
-            m.navIdx = m.navCursor
-            m.section = target.id
+            ' Ajustes abre una pantalla modal; no toma propiedad del catálogo.
+            m.navCursor = m.navIdx
             RenderRail() : RenderHeader()
             scene = m.top.GetScene()
             if scene <> invalid then scene.showSettings = true
