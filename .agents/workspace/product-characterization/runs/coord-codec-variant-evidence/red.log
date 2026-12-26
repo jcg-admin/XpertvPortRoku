@@ -1,0 +1,11 @@
+FAIL {"actual":"H.265/HEVC","expected":"H.264/AVC","label":"Group HEVC cannot suppress AVC byte evidence codec"}
+FAIL {"actual":"","expected":"variant:ts","label":"Group HEVC cannot suppress AVC byte evidence probe transport hint"}
+FAIL {"actual":"H.264/AVC","expected":"H.265/HEVC","label":"Episode AVC cannot suppress HEVC byte evidence codec"}
+FAIL {"actual":"","expected":"variant:ts","label":"Episode AVC cannot suppress HEVC byte evidence probe transport hint"}
+FAIL {"actual":"H.265/HEVC","expected":"","label":"Unknown remains unknown without variant evidence codec"}
+FAIL {"actual":"","expected":"variant:ts","label":"Unknown remains unknown without variant evidence probe transport hint"}
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"Explicit variant HEVC is preserved codec"}
+PASS {"actual":"","expected":"","label":"Explicit variant HEVC is preserved probe transport hint"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"Explicit variant AVC is preserved codec"}
+PASS {"actual":"","expected":"","label":"Explicit variant AVC is preserved probe transport hint"}
+FAILURES= 6
