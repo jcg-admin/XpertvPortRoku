@@ -1,7 +1,7 @@
 /** Ejecuta agrupación productiva de temporadas con episodios sintéticos. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
-import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
@@ -17,8 +17,10 @@ function routine(path, name) {
   assert.ok(found, name);
   return found[0];
 }
-const program = ["BuildVodSeasons", "EpisodeSeasonKey", "VodTextValue", "VodRawValue"]
-  .map((name) => routine(home + ".brs", name));
+const metadata = "xupertv-roku/source/VodMetadataPresentation.brs";
+const metadataSource = existsSync(new URL(metadata, root)) ? metadata : home + ".brs";
+const program = ["BuildVodSeasons", "EpisodeSeasonKey"].map((name) => routine(home + ".brs", name));
+program.push(...["VodTextValue", "VodRawValue"].map((name) => routine(metadataSource, name)));
 program.push(routine("xupertv-roku/source/ChannelUtilities.brs", "SafeStr"));
 if (phase === "after") {
   assert.match(read(home + ".xml"), /uri="pkg:\/source\/VodSeasonPresentation\.brs"/);
