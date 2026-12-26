@@ -69,6 +69,8 @@ sub ResetScope()
     m.vodErrorActive = false
     m.vodDetailMode = "movie"
     m.codecWarningDlg = invalid
+    m.navIdx = 0
+    m.codecPendingSection = 0
     m.vodDetailWarning = invalid
     m.top = {SetFocus: fake_focus, hardwareInfo: {hevc: false}}
     m.vodDetailOverlay = {visible: true, GetChildren: fake_children, RemoveChildren: fake_remove}

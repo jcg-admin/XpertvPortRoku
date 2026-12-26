@@ -81,6 +81,7 @@ sub init()
     m.activeVodCodecKey = ""
     m.codecWarningDlg = invalid
     m.codecPendingIdx = -1
+    m.codecPendingSection = -1
     m.codecPendingKey = ""
     m.codecWarningAcceptedKey = ""
     m.errorDetail = ""
@@ -3633,7 +3634,9 @@ sub ShowCodecWarning(idx as Integer, codec as String, codecKey as String)
     dlg.title = "Compatibilidad de video"
     dlg.message = [codec + " fue identificado para este contenido, pero este Roku informó que no puede decodificarlo."]
     dlg.buttons = ["Intentar reproducir", "Cancelar"]
+    RetireCodecWarning()
     m.codecPendingIdx = idx
+    m.codecPendingSection = m.navIdx
     m.codecPendingKey = codecKey
     m.codecWarningDlg = dlg
     dlg.ObserveField("buttonSelected", "OnCodecWarningButton")
@@ -3645,28 +3648,37 @@ sub OnCodecWarningButton(event as Object)
     if dlg = invalid or m.codecWarningDlg = invalid then return
     if not dlg.isSameNode(m.codecWarningDlg) then return
     idx = m.codecPendingIdx
+    section = m.codecPendingSection
+    key = m.codecPendingKey
     accepted = (event.GetData() = 0)
-    dlg.UnobserveField("buttonSelected")
-    dlg.UnobserveField("wasClosed")
-    dlg.close = true
-    m.codecWarningDlg = invalid
-    m.codecPendingIdx = -1
-    if accepted
-        m.codecWarningAcceptedKey = m.codecPendingKey
-        DoOpenItem(idx)
-    else
-        m.top.SetFocus(true)
+    RetireCodecWarning()
+    if accepted and m.navIdx = section and idx >= 0 and idx < m.items.Count()
+        if key <> "" and VodCodecKey(m.items[idx]) = key
+            m.codecWarningAcceptedKey = key
+            OpenItem(idx)
+            m.codecWarningAcceptedKey = ""
+            return
+        end if
     end if
+    m.top.SetFocus(true)
 end sub
 sub OnCodecWarningClosed(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.codecWarningDlg = invalid then return
     if not dlg.isSameNode(m.codecWarningDlg) then return
-    dlg.UnobserveField("buttonSelected")
-    dlg.UnobserveField("wasClosed")
+    RetireCodecWarning()
+    m.top.SetFocus(true)
+end sub
+sub RetireCodecWarning()
+    dlg = m.codecWarningDlg
     m.codecWarningDlg = invalid
     m.codecPendingIdx = -1
-    m.top.SetFocus(true)
+    m.codecPendingSection = -1
+    m.codecPendingKey = ""
+    if dlg = invalid then return
+    dlg.UnobserveField("buttonSelected")
+    dlg.UnobserveField("wasClosed")
+    dlg.close = true
 end sub
 sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     if idx < 0 or idx >= m.items.Count() then return
