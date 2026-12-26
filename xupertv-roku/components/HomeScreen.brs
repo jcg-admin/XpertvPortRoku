@@ -4222,6 +4222,7 @@ sub ToggleFav()
     RenderRail() : RenderCategories() : RenderGrid()
 end sub
 sub SetSection(i as Integer)
+    if m.NAV[i].id <> "search" then RetireSearchTask()
     leavingLive = (IsLiveSection(m.NAV[m.navIdx].id) and not IsLiveSection(m.NAV[i].id))
     if m.NAV[m.navIdx].id = "vivo" and m.catIdx >= 0 and m.catIdx < m.categories.Count()
         if not IsCatAdult(m.categories[m.catIdx]) then m.savedLiveCatIdx = m.catIdx
@@ -4250,6 +4251,7 @@ sub EnterContent()
             ShowSearchDialog()
             return
         else if target.id = "settings"
+            RetireSearchTask()
             m.navIdx = m.navCursor
             m.section = target.id
             RenderRail() : RenderHeader()
@@ -4336,7 +4338,22 @@ sub OnSearchClosed(event as Object)
     m.top.SetFocus(true)   ' devolver el foco a HomeScreen tras cerrar el teclado
     if not cancel and term <> invalid and Len(term) > 0 then RunSearch(term)
 end sub
+sub RetireSearchTask()
+    previousTask = m.searchTask
+    m.searchTask = invalid
+    if previousTask <> invalid then previousTask.control = "STOP"
+end sub
+function TakeOwnedSearchTask(event as Object) as Boolean
+    if m.NAV[m.navIdx].id <> "search" then return false
+    sender = event.GetRoSGNode()
+    if sender = invalid or m.searchTask = invalid then return false
+    if not m.searchTask.IsSameNode(sender) then return false
+    m.searchTask = invalid
+    return true
+end function
 sub RunSearch(term as String)
+    if m.NAV[m.navIdx].id <> "search" then return
+    RetireSearchTask()
     m.lastSearch = term
     m.region = "grid"
     m.gridIdx = 0
@@ -4345,7 +4362,6 @@ sub RunSearch(term as String)
     m.gridState = "loading"
     m.sectionTitle.text = "Buscar: " + term
     RenderHeader() : RenderRail() : RenderGrid()
-    if m.searchTask <> invalid then m.searchTask.control = "STOP"
     m.searchTask = Api_OpTask("search", { value: term, page: 1 })
     if m.searchTask = invalid
         SetGridError("search", "operation_unavailable") : return
@@ -4355,6 +4371,7 @@ sub RunSearch(term as String)
     m.searchTask.control = "RUN"
 end sub
 sub OnSearchResp(event as Object)
+    if not TakeOwnedSearchTask(event) then return
     raw = event.GetData()
     data = Api_ParseOp(raw)
     if data = invalid
@@ -4382,6 +4399,7 @@ sub OnSearchResp(event as Object)
     RenderHeader() : RenderGrid()
 end sub
 sub OnSearchErr(event as Object)
+    if not TakeOwnedSearchTask(event) then return
     if Api_LicenseGone(event.GetData()) then return
     SetGridError("search", event.GetData())
 end sub
