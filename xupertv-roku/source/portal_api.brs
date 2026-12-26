@@ -139,7 +139,7 @@ function Api_OpTask(op as String, args as Object) as Dynamic
     if body = "" then return invalid
     urls = Api_BuildPortalUrls(op, k)
     if urls.Count() = 0 then return invalid
-    t = createObject("roSGNode", "XuperTask")
+    t = createObject("roSGNode", "PortalRequestTask")
     t.url     = urls[0]
     t.urls    = urls
     t.headers = Api_PortalHeaders(k)

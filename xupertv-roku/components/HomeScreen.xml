@@ -17,7 +17,7 @@
   <script type="text/brightscript" uri="pkg:/source/portal_api.brs" />
   <script type="text/brightscript" uri="pkg:/source/portal_session_state.brs" />
   <script type="text/brightscript" uri="pkg:/source/portal_identity_helpers.brs" />
-  <script type="text/brightscript" uri="pkg:/components/home_screen.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen.brs" />
   <children>
     <Rectangle id="background" width="1920" height="1080" color="0x06070BFF" />
     <Group id="content" translation="[300,0]">

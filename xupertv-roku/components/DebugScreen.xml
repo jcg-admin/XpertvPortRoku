@@ -10,7 +10,7 @@
   <script type="text/brightscript" uri="pkg:/source/portal_api.brs" />
   <script type="text/brightscript" uri="pkg:/source/portal_session_state.brs" />
   <script type="text/brightscript" uri="pkg:/source/portal_identity_helpers.brs" />
-  <script type="text/brightscript" uri="pkg:/components/debug_screen.brs" />
+  <script type="text/brightscript" uri="pkg:/components/DebugScreen.brs" />
   <script type="text/brightscript" uri="pkg:/source/app_identity.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x040814F5" />

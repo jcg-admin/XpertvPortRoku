@@ -7,7 +7,7 @@
   <script type="text/brightscript" uri="pkg:/source/hardware_capabilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/protocol_and_parental_controls.brs" />
   <script type="text/brightscript" uri="pkg:/source/visual_theme.brs" />
-  <script type="text/brightscript" uri="pkg:/components/settings_screen.brs" />
+  <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
   <script type="text/brightscript" uri="pkg:/source/app_identity.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x050914FF" />

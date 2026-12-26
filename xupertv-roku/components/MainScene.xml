@@ -12,7 +12,7 @@
   <script type="text/brightscript" uri="pkg:/source/portal_session_state.brs" />
   <script type="text/brightscript" uri="pkg:/source/portal_identity_helpers.brs" />
   <script type="text/brightscript" uri="pkg:/source/device_feature_flags.brs" />
-  <script type="text/brightscript" uri="pkg:/components/main_scene.brs" />
+  <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
   <children>
     <Rectangle id="background" width="1920" height="1080" color="0x040814FF" />
     <SetupScreen    id="setupScreen"    visible="true" />

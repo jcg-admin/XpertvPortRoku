@@ -1,7 +1,7 @@
 sub init()
-    m.top.functionName = "XuperTask"
+    m.top.functionName = "PortalRequestTask"
 end sub
-sub XuperTask()
+sub PortalRequestTask()
     cand = []
     if m.top.urls <> invalid and m.top.urls.Count() > 0
         for each u in m.top.urls

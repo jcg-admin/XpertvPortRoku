@@ -8,7 +8,8 @@ import subprocess
 import tempfile
 
 from product_identity import NOTICE, NORMALIZED_SOURCES, PRODUCT, VERSION_SCRIPT, fields
-from product_identity import identity, normalize_source, verify
+from product_identity import component_paths, identity, normalize_source, verify
+from component_names import project
 from build_candidate import blob, git
 from run_diagnostics_profile import stage_diagnostics
 from check_future_overlays import apply_checked
@@ -28,6 +29,17 @@ def rename_remaining(files, profile=False):
 
 ADDITIONS = (VERSION_SCRIPT, NOTICE, "components/AppIdentityLabel.xml", "components/app_identity_label.brs")
 
+
+def addition(name):
+    matches = [PRODUCT / route for route in component_paths(name) if (PRODUCT / route).is_file()]
+    if len(matches) != 1:
+        raise ValueError(f"Missing or ambiguous product identity addition: {name}")
+    data = matches[0].read_bytes()
+    if name == "components/AppIdentityLabel.xml":
+        data = data.replace(b"pkg:/components/AppIdentityLabel.brs", b"pkg:/components/app_identity_label.brs")
+    return data
+
+
 def stage_identity(stage, include_fixes=True):
     """Aplica la identidad sobre un árbol reclasificado sin alterar el original."""
     with tempfile.TemporaryDirectory(prefix="xpr-product-identity-input-") as directory:
@@ -42,8 +54,8 @@ def stage_identity(stage, include_fixes=True):
         if name in NORMALIZED_SOURCES else data
         for name, data in original.items()
     }
-    expected.update({name: (PRODUCT / name).read_bytes() for name in ADDITIONS})
-    renamed = rename_remaining(expected, profile=True)
+    expected.update({name: addition(name) for name in ADDITIONS})
+    renamed = project(rename_remaining(expected, profile=True))
     for name, data in renamed.items():
         path = stage / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -80,8 +92,8 @@ def verify_checkout():
         identity[name] = expected
         if name in NORMALIZED_SOURCES:
             changed[name] = {"before": sha256(data).hexdigest(), "after": sha256(expected).hexdigest()}
-    identity.update({name: (PRODUCT / name).read_bytes() for name in ADDITIONS})
-    if current != rename_remaining(identity):
+    identity.update({name: addition(name) for name in ADDITIONS})
+    if current != project(rename_remaining(identity)):
         raise ValueError("Unrelated change in canonical root")
     return {"revision": revision, "moved_files": len(before),
             "identity_sources": changed, "added": sorted(ADDITIONS)}

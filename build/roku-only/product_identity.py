@@ -101,12 +101,18 @@ NORMALIZED_SOURCES = (
 )
 
 
-def stamp(tree):
-    """Proyecta el contrato de versión sin crear ningún artefacto instalable."""
+def component_paths(relative):
+    from component_names import alternatives
+
     route_file = HERE / "semantic/runtime_source_moves.json"
     aliases = json.loads(route_file.read_bytes()) if route_file.is_file() else {}
+    return alternatives(aliases, relative)
+
+
+def stamp(tree):
+    """Proyecta el contrato de versión sin crear ningún artefacto instalable."""
     for relative in NORMALIZED_SOURCES:
-        candidates = {relative, aliases.get(relative, relative)}
+        candidates = component_paths(relative)
         selected = [tree / name for name in candidates if (tree / name).is_file()]
         if not selected and relative in ("components/DebugScreen.xml", "components/03fa1.brs"):
             continue  # El perfil Roku-only deliberadamente omite Debug.
@@ -121,7 +127,8 @@ def verify(tree):
     text = (tree / "manifest").read_text()
     if text != render_manifest(text):
         raise ValueError("The manifest differs from canonical product identity")
-    if not all((tree / name).is_file() for name in (VERSION_SCRIPT, NOTICE, "components/AppIdentityLabel.xml", "components/app_identity_label.brs")):
+    if not all(sum((tree / option).is_file() for option in component_paths(name)) == 1
+               for name in (VERSION_SCRIPT, NOTICE, "components/AppIdentityLabel.xml", "components/AppIdentityLabel.brs")):
         raise ValueError("Missing runtime identity function or historical notice")
 
 

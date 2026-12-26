@@ -41,7 +41,7 @@
   <script type="text/brightscript" uri="pkg:/source/portal_api.brs" />
   <script type="text/brightscript" uri="pkg:/source/portal_session_state.brs" />
   <script type="text/brightscript" uri="pkg:/source/portal_identity_helpers.brs" />
-  <script type="text/brightscript" uri="pkg:/components/video_player.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer.brs" />
   <children>
     <Rectangle id="playerBg" width="1920" height="1080" color="0x000000FF" />
     <Group id="videoFrame" clippingRect="[0, 0, 1920, 1080]">

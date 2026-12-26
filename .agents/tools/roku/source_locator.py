@@ -5,13 +5,19 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[3]
 MOVES = json.loads((ROOT / "build/roku-only/semantic/runtime_source_moves.json").read_bytes())
+COMPONENT_FILES = json.loads((ROOT / "build/roku-only/semantic/component_names.json").read_bytes())["files"]
 APP_ROOTS = ("xupertv-roku", "XuperTV Roku vmanguangua fixed")
 
 
 def alternatives(path):
-    target = MOVES.get(path, path)
-    old = next((name for name, new in MOVES.items() if new == target), target)
-    return tuple(dict.fromkeys((target, old)))
+    group = {path}
+    edges = (*MOVES.items(), *COMPONENT_FILES.items())
+    while True:
+        neighbors = {candidate for left, right in edges if left in group or right in group
+                     for candidate in (left, right)}
+        if neighbors <= group:
+            return tuple(sorted(group))
+        group.update(neighbors)
 
 
 def current(root, path):

@@ -912,7 +912,7 @@ sub PlayVodUrl()
     if SafeStr(variant.codec) <> "" then m.top.detectedVideoCodec = SafeStr(variant.codec)
     if m.probeTask <> invalid then m.probeTask.control = "STOP"
     m.vodProbeAttempt = m.vodProbeAttempt + 1
-    m.probeTask = createObject("roSGNode", "ProbeTask")
+    m.probeTask = createObject("roSGNode", "VodProbeTask")
     m.probeTask.generation = m.vodGen
     m.probeTask.attempt = m.vodProbeAttempt
     m.probeTask.ObserveField("okUrl", "OnVodHostPicked")
@@ -1666,7 +1666,7 @@ sub LoadSub(url as String)
         RenderSubAt(CurPos())
         return
     end if
-    m.srtTask = CreateObject("roSGNode", "SrtTask")
+    m.srtTask = CreateObject("roSGNode", "SubtitleTask")
     m.srtTask.ObserveField("cues", "OnSrtParsed")
     m.srtTask.url = url
     m.srtTask.control = "RUN"

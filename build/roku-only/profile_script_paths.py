@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
+from component_names import alternatives
+
 
 SCRIPT_ALIASES = json.loads(
     (Path(__file__).resolve().parent / "semantic/runtime_source_moves.json").read_bytes()
@@ -11,8 +13,7 @@ SCRIPT_ALIASES = json.loads(
 
 def read_script(source, historical):
     """Exige un solo miembro histórico o vigente; nunca busca por basename."""
-    current = SCRIPT_ALIASES.get(historical, historical)
-    allowed = {historical, current}
+    allowed = alternatives(SCRIPT_ALIASES, historical)
     if source.is_dir():
         matches = [key for key in allowed if (source / key).is_file()]
         if len(matches) != 1:
@@ -24,7 +25,7 @@ def read_script(source, historical):
 
 def read_archive_script(archive, historical):
     """Conserva validación de identidad del ZIP a cargo del llamador."""
-    allowed = {historical, SCRIPT_ALIASES.get(historical, historical)}
+    allowed = alternatives(SCRIPT_ALIASES, historical)
     matches = [key for key in archive.namelist() if key in allowed]
     if len(matches) != 1:
         raise ValueError(f"Missing or ambiguous script: {historical}")
