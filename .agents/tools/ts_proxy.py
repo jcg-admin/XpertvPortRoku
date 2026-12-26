@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "xupertv-roku/components/Tasks/TsAudioProxy.brs"
+LANGUAGE_POLICY = ROOT / "xupertv-roku/source/TsAudioLanguagePolicy.brs"
 BRS = os.getenv("BRS", ROOT.parent / ".xpr/node_modules/.bin/brs")
 
 
@@ -110,7 +111,7 @@ def verify(tmp):
     }
     src = SOURCE.read_text()
     code = src[src.index("function ValidProxyRequest"):src.index("function PendingProxyClient")]
-    code += src[src.index("function StreamAndPatch"):] + MOCK
+    code += src[src.index("function StreamAndPatch"):] + LANGUAGE_POLICY.read_text() + MOCK
     # brs carece de roByteArray. Sustituir solamente la reserva del búfer.
     code = code.replace('workBuf = CreateObject("roByteArray")', "workBuf = []")
     for name, data in cases.items():
@@ -156,7 +157,8 @@ end sub
                           crc="0376e6e7", reads=[189, 190, 0], max_send=17, skip=7,
                           input_sha256=hashlib.sha256(raw).hexdigest(),
                           output_sha256=hashlib.sha256(patched).hexdigest(),
-                          source_sha256=hashlib.sha256(src.encode()).hexdigest()), indent=2))
+                          source_sha256=hashlib.sha256(src.encode()).hexdigest(),
+                          language_policy_sha256=hashlib.sha256(LANGUAGE_POLICY.read_bytes()).hexdigest()), indent=2))
 
 
 if __name__ == "__main__":

@@ -17,9 +17,13 @@ bsc="$tools/bsc/node_modules/.bin/bsc"
 # Proyecta la ruta actual al ejecutar la receta archivada sin editarla.
 run_archived_recipe() {
     local recipe=$1
+    local policy_expression='s|^$|&|'
+    if [[ -f "$channel/source/TsAudioLanguagePolicy.brs" ]]; then
+        policy_expression='s|"$tasks/TsAudioProxy.brs"|"$channel/source/TsAudioLanguagePolicy.brs" "$tasks/TsAudioProxy.brs"|g'
+    fi
     if [[ -f "$channel/components/Tasks/ManifestProxy.brs" ]]; then
         [[ ! -e "$channel/components/Tasks/68d2f.brs" ]] || return 1
-        bash <(sed -e 's|/68d2f[.]brs|/ManifestProxy.brs|g' -e 's|/XuperTV Roku vmanguangua fixed|/xupertv-roku|g' -e 's|/source/d29a3[.]brs|/source/ChannelUtilities.brs|g' "$recipe")
+        bash <(sed -e 's|/68d2f[.]brs|/ManifestProxy.brs|g' -e 's|/XuperTV Roku vmanguangua fixed|/xupertv-roku|g' -e 's|/source/d29a3[.]brs|/source/ChannelUtilities.brs|g' -e "$policy_expression" "$recipe")
     else
         bash "$recipe"
     fi
