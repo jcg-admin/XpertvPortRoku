@@ -1,0 +1,5 @@
+FAIL {"actual":6,"expected":4,"label":"Keep only distinct identifiable rows and preserve anonymous rows"}
+FAIL {"actual":"first,duplicate,case,new","expected":"first,case,new,anonymous","label":"Preserve first occurrence and keep case-distinct ID"}
+PASS {"actual":true,"expected":true,"label":"Valid page advances and leaves loading state"}
+PASS {"actual":7,"expected":7,"label":"Current grid selection survives append"}
+FAILURES= 2
