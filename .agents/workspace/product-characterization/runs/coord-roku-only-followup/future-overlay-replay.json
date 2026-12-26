@@ -1,0 +1,49 @@
+{
+  "base": "43fa86a169fc6efc3cb42c77629d9429129bea0d",
+  "receipt": "89f72f5bf65d76cf77471db64ee1303d09791e8e",
+  "overlay_revision": "c190c8a8ba8052043aed61eee5cc7b95e24eeb40",
+  "members": 69,
+  "reverse_rejected": true,
+  "ordered_git_blobs": [
+    {
+      "components/5ac93.brs": {
+        "before": "fab9c7adb274ed1d0a376ae99c997f18102ba32e",
+        "after": "450a28fa76bf03efc1cd531d203560f1b23ee769"
+      }
+    },
+    {
+      "components/5ac93.brs": {
+        "before": "450a28fa76bf03efc1cd531d203560f1b23ee769",
+        "after": "e9bafddb9e71dcda9ad31ba1211b67514100daa7"
+      }
+    },
+    {
+      "components/5ac93.brs": {
+        "before": "e9bafddb9e71dcda9ad31ba1211b67514100daa7",
+        "after": "cd7cc1250b789d4684fb7f46faf17a45b0b273fb"
+      }
+    },
+    {
+      "components/Tasks/68d2f.brs": {
+        "before": "f334a41759c73340545711217e680e205dd9f6c1",
+        "after": "955f5cf1dc73818e8c9905acf909606bffcdb93f"
+      }
+    }
+  ],
+  "future_player_sha256": "8f0b8bc339b41402aec1c5d54255145835d166155829bb43fb6821e5d6e146ba",
+  "future_proxy_sha256": "243968dd62bb6d7a8f12fc0321f9710eab4498991e6c5428a3875dbf042e2b59",
+  "red": [
+    "SUMMARY red 3 PASS 3 FAIL",
+    "SUMMARY red 10 PASS 5 FAIL",
+    "SUMMARY red 3 PASS 3 FAIL",
+    "SUMMARY red Invalid runtime error; interpreter exit 0"
+  ],
+  "green": [
+    "SUMMARY green 6 PASS 0 FAIL",
+    "SUMMARY green 15 PASS 0 FAIL",
+    "SUMMARY green 6 PASS 0 FAIL",
+    "SUMMARY green 3 PASS 0 FAIL"
+  ],
+  "zip_generated": false,
+  "native_execution": "NOT_RUN"
+}

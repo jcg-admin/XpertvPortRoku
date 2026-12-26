@@ -1,0 +1,24 @@
+diff --git a/components/Tasks/68d2f.brs b/components/Tasks/68d2f.brs
+index f334a41..955f5cf 100644
+--- a/components/Tasks/68d2f.brs
++++ b/components/Tasks/68d2f.brs
+@@ -110 +109,0 @@ function AccumulateAndBuild() as String
+-                gotAny = true
+@@ -113,4 +112,9 @@ function AccumulateAndBuild() as String
+-                if idx <> m.candIdx
+-                    m.candIdx = idx
+-                    m.srcUrl = curUrl
+-                    m.headers = curHeaders
++                ' Una cabecera sola no establece una ventana durante el arranque.
++                if m.segmentOrigin = curUrl and m.segKeys.Count() > 0 then gotAny = true
++                if m.nextIdx > nextBefore
++                    if idx <> m.candIdx
++                        m.candIdx = idx
++                        m.srcUrl = curUrl
++                        m.headers = curHeaders
++                    end if
++                    exit for
+@@ -118,3 +121,0 @@ function AccumulateAndBuild() as String
+-                ' Una ventana con segmentos nuevos no requiere más consultas síncronas.
+-                ' Si no avanzó, se conserva el presupuesto de refresco existente.
+-                if m.nextIdx > nextBefore then exit for

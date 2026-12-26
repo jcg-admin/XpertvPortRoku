@@ -32,3 +32,24 @@ No hay cambio a la configuración de BLD07 ni a un perfil publicado.
 La verificación nativa sigue separada: origen autorizado que funcionó o falló,
 primer cuadro, primer audio y continuidad; cambio de canal y ruta Home
 se observan por separado. Autonomía sin computadora y VOD siguen pendientes.
+
+Contrastes adicionales
+----------------------
+
+Una cabecera HLS sin segmentos no prepara una ventana reproducible. La
+regresión del origen alterno comprueba el listener, admite segmentos válidos
+y verifica que el origen activo avance; no interpreta una respuesta HTTP
+como playing ni observa decodificación. El guard de VOD compara
+explícitamente con false: capacidad desconocida no equivale a incompatibilidad.
+El intérprete puede devolver código cero ante Invalid; se comprueban el
+diagnóstico, las aserciones y el resumen, no sólo el código de salida.
+
+Ejecutar el verificador de los cuatro overlays, orden e identidades sin ZIP
+ni instalación desde la raíz del repositorio::
+
+    python -B build/roku-only/check_future_overlays.py /ruta/al/brs /ruta/al/bsc
+
+El verificador coteja el perfil fuente con el recibo Git de 0005, ejecuta
+los controles RED/GREEN y compila la fuente futura. El caso de retorno cero
+con excepción RED se comprueba antes de aplicar el guard triestado. La
+validación física permanece NOT_RUN para estas correcciones futuras.

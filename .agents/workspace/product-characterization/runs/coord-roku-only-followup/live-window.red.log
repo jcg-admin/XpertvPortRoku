@@ -1,0 +1,8 @@
+PASS {"actual":1,"expected":1,"label":"Listener readiness requests local playback"}
+PASS {"actual":null,"expected":null,"label":"Listener readiness did not seek a manifest yet"}
+FAIL {"actual":3,"expected":4,"label":"Header-only origin does not prevent alternate request"}
+FAIL {"actual":false,"expected":true,"label":"First playable window comes from alternate"}
+FAIL {"actual":0,"expected":1,"label":"Alternate becomes active only with usable media"}
+PASS {"actual":1,"expected":1,"label":"Window readiness does not synthesize a playing callback"}
+FAILURES= 3
+SUMMARY red 3 PASS 3 FAIL

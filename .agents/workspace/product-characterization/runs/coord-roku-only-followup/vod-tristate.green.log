@@ -1,0 +1,9 @@
+PROGRAM_SHA256=3ab1def5cb60d864602d0c6a11268ba019e17831c680d3e30d282ef095ed7ea2
+INTERPRETER_EXIT=0
+[XuperVOD] variant code= AV1  codec= AV1  fmt= mp4  audio= spa  q= 1080  score= 160
+[XuperVOD] variant code= AV1  codec= AV1  fmt= ts  audio= spa  q= 1080  score= 660
+PASS {"actual":"AV1","expected":"AV1","label":"unknown_av1_hevc_false selected"}
+PASS {"actual":1,"expected":1,"label":"unknown_av1_hevc_false direct"}
+PASS {"actual":0,"expected":0,"label":"unknown_av1_hevc_false bridge"}
+FAILURES= 0
+SUMMARY green 3 PASS 0 FAIL
