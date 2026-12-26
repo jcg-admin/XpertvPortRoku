@@ -162,13 +162,22 @@ sub OnStatusMessage(event as Object)
     m.liveStatusLabel.text = msg
     m.liveStatus.visible = (msg <> "" and m.top.displayMode = "fullscreen")
 end sub
+function OwnsVideoFormatEvent(event as Object, field as String) as Boolean
+    if m.video = invalid or m.video.content = invalid then return false
+    src = event.GetRoSGNode()
+    if src = invalid then return false
+    if not src.IsSameNode(m.video) then return false
+    return SafeStr(event.GetData()) = SafeStr(m.video[field])
+end function
 sub OnVideoFormat(event as Object)
+    if not OwnsVideoFormatEvent(event, "videoFormat") then return
     raw = SafeStr(event.GetData())
     m.top.detectedVideoFormat = raw
     codec = Hardware_CodecLabel(raw)
     if codec <> "" and not m.bridgeUsed then m.top.detectedVideoCodec = codec
 end sub
 sub OnAudioFormat(event as Object)
+    if not OwnsVideoFormatEvent(event, "audioFormat") then return
     raw = SafeStr(event.GetData())
     if raw <> "" then m.top.detectedAudioFormat = raw
 end sub
