@@ -6,6 +6,7 @@ from pathlib import Path
 
 import functional_coverage_audit as coverage
 import project_management_reconciliation as audit
+from project_management_roku_native import C06_ALIASES, checked_component_aliases
 from project_management_populations import outcomes
 
 CONTROL = (".agents/workspace/product-characterization/runs/"
@@ -78,8 +79,25 @@ def apply(root: Path, sheets, summary):
     source_census = json.loads(checked(root, receipt["source_census"]))
     if source_census != coverage.census(root, revision, traces):
         raise ValueError("Functional source census and trace do not reconcile")
+    moves = [(new, old, xml) for new, old, xml, rev in checked_component_aliases(
+        root, audit.read(root, C06_ALIASES)) if rev]
+    aliases = {old: new for new, old, _ in moves}
+    consumers = {xml: (new, old) for new, old, xml in moves}
     for source in source_census["production_sources"]:
-        if audit.digest((root / source["path"]).read_bytes()) != source["sha256"]:
+        original = source["path"]
+        current_path = aliases.get(original, original)
+        if original in aliases and (root / original).exists():
+            raise ValueError(f"Ambiguous current source path: {original}")
+        actual = (root / current_path).read_bytes()
+        if original in consumers:
+            new, old = consumers[original]
+            prefix = "XuperTV Roku vmanguangua fixed/"
+            target = ("pkg:/" + new.removeprefix(prefix)).encode()
+            previous = ("pkg:/" + old.removeprefix(prefix)).encode()
+            if actual.count(target) != 1 or previous in actual:
+                raise ValueError(f"Unverified current script reference: {original}")
+            actual = actual.replace(target, previous)
+        if audit.digest(actual) != source["sha256"]:
             raise ValueError(f"Current product source differs from tested tree: {source['path']}")
     by_suite = {}
     for row in sheets["Test Cases"]["rows"]:
