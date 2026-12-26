@@ -1,0 +1,10 @@
+FAIL {"actual":false,"expected":true,"label":"Account identity never rendered"}
+FAIL {"actual":false,"expected":true,"label":"Device identifier never rendered, including prefixes"}
+FAIL {"actual":false,"expected":true,"label":"Serial never rendered, including prefixes"}
+FAIL {"actual":false,"expected":true,"label":"Portal identifier never rendered"}
+FAIL {"actual":false,"expected":true,"label":"Freeform OTA diagnostics never rendered"}
+PASS {"actual":true,"expected":true,"label":"Channel version remains usable"}
+PASS {"actual":true,"expected":true,"label":"Known kit mode and version remain usable"}
+PASS {"actual":true,"expected":true,"label":"Device model remains usable"}
+PASS {"actual":true,"expected":true,"label":"Known codec remains usable"}
+FAILURES= 5
