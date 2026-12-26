@@ -1,0 +1,8 @@
+PASS {"actual":"rendered","expected":"rendered","label":"Effective track wins over a different selection"}
+PASS {"actual":"rendered_legacy","expected":"rendered_legacy","label":"Effective compatibility-field identity wins"}
+PASS {"actual":"effective","expected":"effective","label":"Track field wins over other native identity fields"}
+PASS {"actual":"fallback-track-name","expected":"fallback-track-name","label":"TrackName wins when Track is empty"}
+PASS {"actual":"fallback-id","expected":"fallback-id","label":"Id is used if other native identity fields are absent"}
+PASS {"actual":"requested","expected":"requested","label":"Selected identity is fallback before effective report"}
+PASS {"actual":"","expected":"","label":"No Video node has no active track"}
+FAILURES= 0

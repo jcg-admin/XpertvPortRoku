@@ -3,13 +3,17 @@ import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join, resolve} from "node:path";
+import {dirname, join, resolve} from "node:path";
 
 const [interpreter, file, phase] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
 const code = readFileSync(file, "utf8");
 const bodies = [code.match(/^function GetActiveAudioTrackId\(\)[\s\S]*?^end function/m)?.[0]];
 assert.ok(bodies.every(Boolean));
+if (code.includes("ResolveEffectiveNativeAudioTrack(")) {
+  const source = join(dirname(resolve(file)), "../source/NativeAudioTracks.brs");
+  bodies.push(readFileSync(source, "utf8"));
+}
 const root = mkdtempSync(join(tmpdir(), "xpr-active-audio-track-"));
 try {
   writeFileSync(join(root, "manifest"), "title=Local settings model\nmajor_version=1\n");
@@ -25,7 +29,7 @@ try {
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
-  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS"] : Array(4).fill("PASS"));
+  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(7).fill("PASS"));
 } finally {
   rmSync(root, {recursive: true, force: true});
 }
