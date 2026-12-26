@@ -108,3 +108,23 @@ dispositivo en modo consola: Dirección debe confirmar que está ejecutando
 LAB C06 2.0.154. No use su monitor durante la verificación de autonomía
 con la computadora apagada. Para revertir use el ZIP original 2.0.54
 verificado, no borre el registro ni actualice BLD07.
+
+## Comprobar la traza después de la ejecución supervisada
+
+    py -3 -B .\tests\roku\native\verify_live_trace.py "$out\results.json"
+
+Esta revisión offline coteja el expediente con el recibo de LAB C06 y
+verifica el orden, el inicio, el final y el presupuesto de marcas de cada
+intento. Use un expediente separado por ejecución del canal; si vuelve a
+abrir la aplicación, inicie otro monitor. Conserve como incertidumbre
+una consola desconectada, una traza parcial o un intento retirado antes
+de su marca terminal. `review_incomplete_trace` no significa que falló
+la reproducción. Incluso `bounded_trace_observed` no prueba el ZIP
+instalado ni el audio, la imagen o la continuidad física. La observación
+directa de Dirección y el resultado del Roku son necesarios para adjudicar.
+
+En `monitor.console`, `elapsed_ms` de `live_probe` es relativo al
+inicio del intento. En `monitor.console_timeline`, `elapsed_ms` para
+esas marcas sigue siendo relativo al intento y `monitor_elapsed_ms`
+es relativo al inicio de la captura. Use el reloj de captura para
+cotejar el segundo del primer cuadro, último audio o pantalla negra.
