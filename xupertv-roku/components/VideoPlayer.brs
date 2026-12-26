@@ -1624,6 +1624,13 @@ sub OnVodUrlSet(event as Object)
     m.vodGen = m.vodGen + 1
     RetireVodSelection()
     m.vodVariants = []
+    m.vodUrls = invalid
+    m.vodUrlHeaders = invalid
+    m.vodUrlIdx = 0
+    m.playingVod = false
+    m.vodIgnoreTerminal = false
+    m.pendingVodSeek = 0
+    m.preserveSubsOnPlay = false
     m.vodVariantIdx = 0
     m.autoAudioPicked = false
     m.manualAudioSet = false
