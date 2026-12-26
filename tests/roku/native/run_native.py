@@ -73,8 +73,11 @@ def main():
         ecp = None if args.console_only else Ecp(host)
         if not args.console_only:
             report["services"] = {"ecp_8060": local_port(host, 8060),
-                                  "console_8085": local_port(host, 8085),
                                   "installer_80": local_port(host, 80)}
+            # El mismo 8085 admite una sola conexión: no abrir una sonda
+            # previa cuando va a iniciar el lector de consola.
+            if args.mode == "check":
+                report["services"]["console_8085"] = local_port(host, 8085)
         if args.mode == "monitor":
             from monitor import capture_disposition, follow
             with Console(host) as console:
@@ -82,6 +85,8 @@ def main():
                                            observe_slot=args.observe_slot)
                 report["services"]["console_connected"] = console.connected.is_set()
                 report["services"]["console_disconnected"] = console.lost
+                report["services"]["console_8085"] = report["services"]["console_connected"]
+                report["services"]["console_connect_issue"] = console.connect_issue
             reason, code = capture_disposition(report["monitor"], report["services"])
             report["monitor"]["capture_reason"] = reason
             report["monitor"]["capture_status"] = "observed" if code == 0 else "REVIEW"
@@ -144,6 +149,8 @@ def main():
             report["setup_console"] = console.since(startup_start)
             report["services"]["console_connected"] = console.connected.is_set()
             report["services"]["console_disconnected"] = console.lost
+            report["services"]["console_8085"] = report["services"]["console_connected"]
+            report["services"]["console_connect_issue"] = console.connect_issue
     except NativeError as exc:
         report["setup_reason"] = str(exc)
     except (KeyboardInterrupt, EOFError):

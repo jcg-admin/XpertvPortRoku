@@ -128,3 +128,25 @@ inicio del intento. En `monitor.console_timeline`, `elapsed_ms` para
 esas marcas sigue siendo relativo al intento y `monitor_elapsed_ms`
 es relativo al inicio de la captura. Use el reloj de captura para
 cotejar el segundo del primer cuadro, último audio o pantalla negra.
+
+### Si hay imagen y audio pero no hay consola
+
+Un intervalo observado directamente no es un PASS automatizado. El
+monitor guarda el expediente aunque falle la captura y distingue:
+
+- Código de salida `2`: no se estableció la conexión. Se conserva el
+  motivo de transporte saneado si está disponible (`connect_timeout`,
+  `connect_refused` o `connect_unavailable`).
+- Código `3`: conexión sin eventos saneados, pérdida de conexión o
+  interrupción. Se conserva lo capturado y el diagnóstico JUnit queda
+  **omitido**, no aprobado. No se reconecta dentro de la misma captura.
+- Código `0`: captura con eventos, sin afirmar reproducción ni identidad
+  instalada por sí sola. No añade casos físicos a JUnit.
+
+El modo monitor abre un solo lector de 8085 y no hace una conexión
+preliminar a ese puerto. La [documentación de Roku](https://developer.roku.com/dev/docs/rsg-sdk-standing-docs-runtime-and-debugging-rk-logs)
+indica que el dispositivo admite una conexión por puerto. Antes de una
+captura nueva, cierra otros clientes de consola tuyos, si los hay. No
+interrumpas una sesión ajena ni reinstales el canal por una falla de captura.
+La limitación es una explicación posible, no comprobada en el episodio
+de Dirección.

@@ -1,11 +1,14 @@
 """Prueba la salida JSON/JUnit del monitor sin conexiones ni reloj real."""
 import contextlib
+from unittest.mock import call
 import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+
+from telemetry import Console
 import xml.etree.ElementTree as ET
 
 import monitor
@@ -13,18 +16,20 @@ import run_native
 
 
 class MonitorCaptureTests(unittest.TestCase):
-    def invoke(self, *, connected, disconnected, rows, interrupted):
+    def invoke(self, *, connected, disconnected, rows, interrupted, mixed=False):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp) / "evidence"
-            argv = ["runner", "monitor", "--console-only", "--archive", "simulated.zip",
+            argv = ["runner", "monitor", "--archive", "simulated.zip",
                     "--version", "2.0.154", "--out", str(out)]
+            if not mixed:
+                argv.append("--console-only")
             model = {"console": rows, "interrupted": interrupted,
                      "status": "observed_not_adjudicated", "samples": []}
             stderr = io.StringIO()
             with (patch("sys.argv", argv),
                   patch.object(run_native, "identify", return_value=({}, b"")),
                   patch.object(run_native, "local_target", return_value="unused"),
-                  patch.object(run_native, "local_port") as ports,
+                  patch.object(run_native, "local_port", return_value=True) as ports,
                   patch.object(run_native, "Ecp") as ecp,
                   patch.object(run_native, "Console") as console,
                   patch.object(monitor, "follow", return_value=model),
@@ -32,9 +37,13 @@ class MonitorCaptureTests(unittest.TestCase):
                 client = console.return_value.__enter__.return_value
                 client.connected.is_set.return_value = connected
                 client.lost = disconnected
+                client.connect_issue = None if connected else "connect_refused"
                 code = run_native.main()
-                ports.assert_not_called()
-                ecp.assert_not_called()
+                if mixed:
+                    self.assertEqual(ports.call_args_list, [call("unused", 8060), call("unused", 80)])
+                else:
+                    ports.assert_not_called()
+                    ecp.assert_not_called()
             return (code, json.loads((out / "results.json").read_bytes()),
                     ET.parse(out / "junit.xml").getroot(), stderr.getvalue())
 
@@ -72,3 +81,21 @@ class MonitorCaptureTests(unittest.TestCase):
         self.assertEqual(data["monitor"]["capture_status"], "observed")
         self.assertEqual(data["physical_acceptance"], "not_adjudicated")
         self.assertEqual(suite.get("tests"), "0")
+
+    def test_mixed_mode_does_not_preflight_console(self):
+        code, data, _, _ = self.invoke(connected=False, disconnected=False,
+                                       rows=[], interrupted=False, mixed=True)
+        self.assertEqual(code, 2)
+        self.assertIs(data["services"]["console_8085"], False)
+        self.assertEqual(data["services"]["console_connect_issue"], "connect_refused")
+
+    def test_connect_issue_never_contains_original_exception(self):
+        for error, reason in ((TimeoutError("private"), "connect_timeout"),
+                              (ConnectionRefusedError("private"), "connect_refused"),
+                              (OSError("private"), "connect_unavailable")):
+            with self.subTest(reason=reason), patch("telemetry.socket.create_connection", side_effect=error):
+                console = Console("192.168.1.2")
+                console._listen()
+                self.assertFalse(console.connected.is_set())
+                self.assertFalse(console.lost)
+                self.assertEqual(console.connect_issue, reason)

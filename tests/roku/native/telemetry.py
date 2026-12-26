@@ -156,6 +156,7 @@ class Console:
         self.stop = threading.Event()
         self.connected = threading.Event()
         self.lost = False
+        self.connect_issue = None
         self.lock = threading.Lock()
         self.thread = threading.Thread(target=self._listen, daemon=True)
 
@@ -212,5 +213,12 @@ class Console:
                                         self.events.append((time.monotonic(), row))
                             buf = b""
                             dropping = False
-        except OSError:
+        except OSError as exc:
             self.lost = self.connected.is_set()
+            if not self.lost:
+                if isinstance(exc, TimeoutError):
+                    self.connect_issue = "connect_timeout"
+                elif isinstance(exc, ConnectionRefusedError):
+                    self.connect_issue = "connect_refused"
+                else:
+                    self.connect_issue = "connect_unavailable"
