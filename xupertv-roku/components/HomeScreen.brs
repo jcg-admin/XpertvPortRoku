@@ -546,6 +546,9 @@ sub LoadItemsForCurrentCategory()
     m.itemTask.control = "RUN"
 end sub
 sub OnItemsResp(event as Object)
+    sender = event.GetRoSGNode()
+    if sender = invalid or m.itemTask = invalid then return
+    if not m.itemTask.IsSameNode(sender) then return
     raw = event.GetData()
     data = Api_ParseOp(raw)
     if data = invalid
