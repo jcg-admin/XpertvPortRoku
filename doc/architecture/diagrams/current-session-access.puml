@@ -1,0 +1,35 @@
+@startuml
+title Acceso automático y contexto del Portal / vista estática ccc3dac
+actor "Persona usuaria" as User
+participant "Canal Roku" as App
+participant "Session Manager\n(responsabilidad de MainScene)" as Session
+database "Contexto persistente interno" as Local
+participant "Portal del proveedor" as Portal
+
+User -> App : abre el canal
+App -> Session : prepara el acceso
+Session -> Local : comprueba contexto persistido
+alt contexto local válido
+  Local --> Session : contexto disponible
+else contexto ausente o no válido
+  Session -> Portal : prepara contexto interno automáticamente
+  Portal --> Session : respuesta del proveedor
+  opt respuesta vigente válida
+    Session -> Local : conserva contexto actualizado
+  end
+end
+opt acceso disponible
+  Session --> App : permite continuar a Home
+end
+opt evento de contexto vencido con renovación admisible
+  App -> Session : notifica la necesidad de renovación
+  Session -> Portal : solicita renovación sin duplicar la que está activa
+  Portal --> Session : respuesta del proveedor
+  opt respuesta vigente válida
+    Session -> Local : actualiza contexto persistente
+    Session --> App : notifica renovación
+  end
+end
+note over User,App : Sin pantalla de inicio de sesión ni solicitud de credenciales.
+note over Session,Portal : Vista estática; no acredita acceso ni renovación en Roku físico.
+@enduml

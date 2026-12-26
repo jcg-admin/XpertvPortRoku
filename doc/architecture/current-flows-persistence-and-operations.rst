@@ -31,6 +31,26 @@ Flujos, persistencia y operación vigentes
   existe también construcción histórica separada en build/.
   :doc:`/engineering/build`.
 
+Gestión de sesión: acceso automático
+-------------------------------------
+
+En el corte ``ccc3dac``, el Session Manager es una responsabilidad lógica
+de MainScene, no un componente nuevo ni una pantalla de inicio de sesión.
+Al arrancar, el canal reutiliza el contexto local válido. Si no está
+disponible, prepara automáticamente el contexto interno del proveedor;
+la pantalla de arranque informa el estado y no pide usuario, contraseña
+ni credenciales. Si el Portal señala que el contexto requiere renovación,
+MainScene la coordina y evita iniciar otra si ya existe una en curso.
+Una respuesta vigente válida actualiza el contexto persistente y permite
+continuar o retomar Home. El Portal sigue siendo una frontera externa;
+«automático» no significa ausencia de validación del proveedor.
+
+Localizadores de esa vista: ``xupertv-roku/components/MainScene.brs:1–34``
+(arranque), ``:146–169`` (evento y preparación automática) y ``:198–236``
+(aplicación de respuesta y persistencia). Fuente de la vista vigente:
+``diagrams/current-session-access.puml``. No declara una renovación
+verificada en Roku ni modifica los diagramas AS-IS congelados.
+
 Las fuentes PlantUML AS-IS están en ``diagrams/as-is-vod-selection.puml``,
 ``diagrams/as-is-playback-sequence.puml``, ``diagrams/as-is-vod-state.puml``
 y ``diagrams/as-is-build-install.puml``. Los diagramas candidatos
