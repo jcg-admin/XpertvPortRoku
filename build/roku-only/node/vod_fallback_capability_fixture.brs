@@ -1,0 +1,50 @@
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value.ToStr()
+end function
+sub RetireVodSelection()
+end sub
+sub SetVodPlaybackState(value as String)
+end sub
+sub SetPlaybackUiState(value as String)
+end sub
+function PcBridge_LoadHost() as String
+    return ""
+end function
+sub TryStartVodViaBridge(variant as Object)
+end sub
+sub PlayVodUrl()
+    m.launched = m.vodVariantIdx
+end sub
+function TimerOwner() as Object
+    return m.node
+end function
+sub ResetFixture(variants as Object)
+    m.vodVariants = variants
+    m.vodVariantIdx = 0
+    if m.vodFallbackTimer <> invalid then m.vodFallbackTimer.control = "stop"
+    m.vodFallbackTimer = invalid
+    m.launched = -1
+end sub
+sub Init()
+    m.failures = 0
+    m.hardwareInfo = {av1:false, avc:true, mpeg2:false}
+    m.bridgeUsed = false
+    ResetFixture([{codec:"H.264/AVC"}, {codec:"AV1"}, {codec:"H.264/AVC"}])
+    result = TryNextVodVariant("format")
+    check_value("Known unsupported AV1 is skipped for compatible AVC", 2, m.vodVariantIdx)
+    OnVodFallbackTimer({node:m.vodFallbackTimer, GetRoSGNode:TimerOwner})
+    check_value("Current fallback timer launches the selected AVC", 2, m.launched)
+    ResetFixture([{codec:"H.264/AVC"}, {codec:"MPEG-2"}])
+    result = TryNextVodVariant("hosts_agotados")
+    check_value("Unsupported-only remainder does not schedule direct playback", false, result)
+    ResetFixture([{codec:"H.264/AVC"}, {codec:""}, {codec:"H.264/AVC"}])
+    result = TryNextVodVariant("format")
+    check_value("Unclassified variant remains eligible", 1, m.vodVariantIdx)
+    m.hardwareInfo = {avc:true}
+    ResetFixture([{codec:"H.264/AVC"}, {codec:"AV1"}])
+    result = TryNextVodVariant("format")
+    check_value("Missing hardware probe evidence does not reject explicit codec", true, result)
+    check_value("Unknown capability retains original candidate order", 1, m.vodVariantIdx)
+    print "FAILURES="; m.failures.ToStr()
+end sub
