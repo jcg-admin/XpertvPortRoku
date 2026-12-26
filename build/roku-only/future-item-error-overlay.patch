@@ -1,0 +1,23 @@
+diff --git a/components/17c82.brs b/components/17c82.brs
+index 4c52db0..a4ce81a 100644
+--- a/components/17c82.brs
++++ b/components/17c82.brs
+@@ -597,0 +598 @@ sub LoadItemsForCurrentCategory()
++    m.episodeErrorSeriesId = ""
+@@ -664,0 +666,14 @@ sub OnItemsError(event as Object)
++    src = event.GetRoSGNode()
++    if src = invalid or m.itemTask = invalid then return
++    if not src.IsSameNode(m.itemTask) then return
++    if m.episodeErrorSeriesId <> invalid and m.episodeErrorSeriesId <> ""
++        if not m.seriesMode or m.seriesContentId <> m.episodeErrorSeriesId then return
++        m.episodeErrorSeriesId = ""
++        m.activeItemCacheKey = ""
++    else
++        if m.catIdx < 0 or m.catIdx >= m.categories.Count() then return
++        key = m.activeItemCacheKey
++        if key = invalid or key = "" then return
++        if key <> m.NAV[m.navIdx].id + ":" + GetCatId(m.categories[m.catIdx]).ToStr() then return
++        m.activeItemCacheKey = ""
++    end if
+@@ -3521,0 +3537 @@ sub OpenSeries(it as Object)
++    m.episodeErrorSeriesId = m.seriesContentId
