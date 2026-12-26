@@ -6,7 +6,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-APP = "XuperTV Roku vmanguangua fixed/"
+from project_management_source_paths import revision_app
+
+APP = "xupertv-roku/"
 BASE = "69f16dbf8b92c69e951904a8552827864980c98d"
 BRS = shutil.which("brs") or ROOT.parent / ".xpr/node_modules/.bin/brs"
 SOURCES = {
@@ -127,7 +129,7 @@ EXPECTED = ["network 1223 [1,2,3]", "malformed 1223 [1,2,3]", "missing 1223 [1,2
 def run(revision):
     blocks = []
     for file, names in SOURCES.items():
-        source = (subprocess.check_output(["git", "show", revision + ":" + APP + file],
+        source = (subprocess.check_output(["git", "show", revision + ":" + revision_app(ROOT, revision) + "/" + file],
                                           cwd=ROOT, text=True) if revision
                   else (ROOT / APP / file).read_text())
         for name in names.split():

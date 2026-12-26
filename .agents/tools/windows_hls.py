@@ -6,9 +6,11 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from project_management_source_paths import HISTORICAL_APP
+
 ROOT = Path(__file__).resolve().parents[2]
-PROXY = ROOT / "XuperTV Roku vmanguangua fixed/components/Tasks/manifest_proxy.brs"
-HISTORICAL_PROXY = PROXY.with_name("68d2f.brs")
+PROXY = ROOT / "xupertv-roku/components/Tasks/manifest_proxy.brs"
+HISTORICAL_PROXY = ROOT / HISTORICAL_APP / "components/Tasks/68d2f.brs"
 BRS = ROOT.parent / ".xpr/node_modules/.bin/brs"
 BASE = "69f16dbf8b92c69e951904a8552827864980c98d"
 MARK = "#EXT-X-DISCONTINUITY"

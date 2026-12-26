@@ -11,6 +11,7 @@ C06 = "XPR-TSK-ASIS-C06-01"
 C02 = "XPR-PBI-ASIS-C02"
 LOCAL = "portal_permanent_control"
 D05_RETURN = "doc/project-management/planning/quality/d05-native-reported-review.json"
+HISTORIC_RUNNERS = "8f440de92ddc04540d2ea39280980178bc1acc2f"
 D05_OBLIGATION = "XPR-COORD-OBL-D05"
 D05_ADJUDICATION = str(Path(CONTROL).with_name("d05-native-adjudication.json"))
 CASES = {
@@ -29,9 +30,13 @@ CASES = {
 }
 
 
-def checked(root, ref):
+def checked(root, ref, revision=None):
     """Comprueba que la evidencia corresponda al recibo."""
-    raw = (root / ref["path"]).read_bytes()
+    if revision is None:
+        raw = (root / ref["path"]).read_bytes()
+    else:
+        audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
+        raw = audit.git(root, "show", f"{revision}:{ref['path']}")
     if (len(raw), audit.digest(raw)) != (ref["bytes"], ref["sha256"]):
         raise ValueError("Changed Portal continuation evidence")
     return raw
@@ -71,7 +76,8 @@ def apply(root: Path, sheets, summary):
         raise ValueError("Portal continuation is not native qualification")
     if set(receipt["fixtures"]) != set(CASES):
         raise ValueError("Missing permanent Portal fixture")
-    for ref in [receipt["runner"], *receipt["fixtures"].values(),
+    checked(root, receipt["runner"], HISTORIC_RUNNERS)
+    for ref in [*receipt["fixtures"].values(),
                 receipt["historical_red"], *receipt["repeated_integrations"]]:
         checked(root, ref)
     prior = Path(CONTROL).parent.parent / "coord-hybrid-recheck"
@@ -166,8 +172,8 @@ def record_stale_guard(root, sheets, summary, receipt, revision):
     original = audit.git(root, "show", f"{revision}:{source['path']}")
     if len(original) != source["bytes"] or audit.digest(original) != source["sha256"]:
         raise ValueError("Stale-session historical source differs")
-    for key in ("runner", "fixture"):
-        checked(root, record[key])
+    checked(root, record["runner"], HISTORIC_RUNNERS)
+    checked(root, record["fixture"])
     log = record["log"]
     lines = checked(root, log).decode().splitlines()
     rows = [json.loads(line[5:]) for line in lines if line.startswith("PASS ")]

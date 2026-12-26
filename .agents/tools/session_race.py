@@ -146,6 +146,6 @@ def run(source, original, harness=RACE):
 
 
 if __name__ == "__main__":
-    run(subprocess.check_output(["git", "show", BASE+":"+SOURCE.relative_to(ROOT).as_posix()],
+    run(subprocess.check_output(["git", "show", BASE+":"+SOURCE.relative_to(ROOT).as_posix().replace("xupertv-roku", "XuperTV Roku vmanguangua fixed", 1)],
                                 cwd=ROOT, text=True), True)
     run(SOURCE.read_text(), False)

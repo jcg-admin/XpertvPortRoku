@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 from urllib.request import ProxyHandler, build_opener
 
 HERE = Path(__file__).resolve().parent
-APP = HERE.parents[1] / "XuperTV Roku vmanguangua fixed"
+APP = HERE.parents[1] / "xupertv-roku"
 FIXTURES = HERE / "fixtures/hls-loopback"
 NAMES = [f"seg{i:02d}.ts" for i in range(4)]
 CASES = {

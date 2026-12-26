@@ -108,7 +108,8 @@ def main():
                          + 3 * int("roku_consolidated_0006" in data["summary"])
                          + 4 * int("c06_evidence_classification" in data["summary"])
                          + int("roku_diagnostics_source_gates" in data["summary"])
-                         + 2 * int("c06_component_aliases" in data["summary"]))
+                         + 2 * int("c06_component_aliases" in data["summary"])
+                         + int("roku_identity_source_records" in data["summary"]))
     assert not errors and checked_formulas == expected_formulas
     print(json.dumps({
         "head": data["summary"]["requirements_audit"]["source_head"],

@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs"
+SOURCE = ROOT / "xupertv-roku/installer/XuperTvBridge.cs"
 FIXTURE = r"""
 using System;
 using System.IO;

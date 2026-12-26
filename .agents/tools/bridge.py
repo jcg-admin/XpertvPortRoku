@@ -4,8 +4,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from project_management_source_paths import HISTORICAL_APP
+
 ROOT = Path(__file__).resolve().parents[2]
-APP = Path("XuperTV Roku vmanguangua fixed")
+APP = Path("xupertv-roku")
 TASK = APP / "components/Tasks/BridgeTask.brs"
 BRS = ROOT.parent / ".xpr/node_modules/.bin/brs"
 CASES = [
@@ -89,7 +91,7 @@ sub Main()
 
 
 if __name__ == "__main__":
-    old = subprocess.check_output(["git", "show", "69f16db:" + str(TASK)], cwd=ROOT, text=True)
+    old = subprocess.check_output(["git", "show", "69f16db:" + str(TASK).replace("xupertv-roku", HISTORICAL_APP, 1)], cwd=ROOT, text=True)
     for label, source, expected in [("69f16db", old, list(range(6))), ("actual", (ROOT/TASK).read_text(), [])]:
         failed = simulate(source)
         print(label, len(CASES), "casos, índices fallidos", failed)

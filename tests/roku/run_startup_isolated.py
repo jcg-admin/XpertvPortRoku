@@ -9,7 +9,7 @@ import tempfile
 repo = Path(__file__).resolve().parents[2]
 brs = Path(sys.argv[1]).resolve()
 rev = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
-source = "XuperTV Roku vmanguangua fixed/components/29bd4.brs"
+source = "xupertv-roku/components/29bd4.brs"
 data = subprocess.check_output(["git", "-C", str(repo), "show", f"{rev}:{source}"])
 names = ("init", "PlayStartupIntro", "OnIntroTimeout", "FinishIntro", "TryEnterHome", "ShowHome", "RegisterAccount")
 pieces = []

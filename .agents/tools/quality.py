@@ -6,7 +6,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-APP = "XuperTV Roku vmanguangua fixed/"
+from project_management_source_paths import revision_app
+
+APP = "xupertv-roku/"
 BASE = "60dde2aeaad7579c85d13ed84d5016ab170926f2"
 BRS = shutil.which("brs") or ROOT.parent / ".xpr/node_modules/.bin/brs"
 # brs 0.45 devuelve Integer al leer "540" con Val y rechaza ese retorno
@@ -30,7 +32,7 @@ CASES = [
 def read(path, revision):
     if revision:
         return subprocess.check_output(
-            ["git", "show", revision + ":" + APP + path], cwd=ROOT, text=True)
+            ["git", "show", revision + ":" + revision_app(ROOT, revision) + "/" + path], cwd=ROOT, text=True)
     return (ROOT / APP / path).read_text(encoding="utf-8")
 
 

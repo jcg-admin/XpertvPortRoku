@@ -11,7 +11,7 @@ fixtures=$(realpath "$2")
 mkdir -p "$3"
 out=$(realpath "$3")
 cd "$(dirname "$0")/../.."
-source='XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs'
+source='xupertv-roku/installer/XuperTvInstaller.cs'
 # El archivo productivo es unitario por compatibilidad con consumidores csc.
 # Extraer literalmente sus declaraciones independientes, sin reescribir cuerpos.
 {
@@ -24,7 +24,7 @@ source='XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs'
     printf '%s\n' '}}'
 } > "$out/ProductDeclarations.cs"
 # Predicados de Bridge utilizados en la frontera de respuesta; no se simula Form.
-bridge='XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs'
+bridge='xupertv-roku/installer/XuperTvBridge.cs'
 {
     printf '%s\n' 'using System;' 'using System.IO;' 'using System.Text;' 'namespace XuperTvBridge { internal static class BridgeForm {'
     awk '/^        private static bool IsCurrentOwner/{copy=1} /^        private static string BuildVideoEncoderArguments/{copy=0} copy' "$bridge"

@@ -8,7 +8,7 @@ unset NODE_OPTIONS NODE_PATH
 export tools results
 runs="$PWD/.agents/workspace/product-characterization/runs"
 receipts="$runs/w01-characterization-execution/receipts"
-channel="$PWD/XuperTV Roku vmanguangua fixed"
+channel="$PWD/xupertv-roku"
 tests="$PWD/tests/roku"
 brs="$tools/brs/node_modules/.bin/brs"
 bsc="$tools/bsc/node_modules/.bin/bsc"
@@ -19,7 +19,7 @@ run_archived_recipe() {
     local recipe=$1
     if [[ -f "$channel/components/Tasks/manifest_proxy.brs" ]]; then
         [[ ! -e "$channel/components/Tasks/68d2f.brs" ]] || return 1
-        bash <(sed 's|/68d2f[.]brs|/manifest_proxy.brs|g' "$recipe")
+        bash <(sed -e 's|/68d2f[.]brs|/manifest_proxy.brs|g' -e 's|/XuperTV Roku vmanguangua fixed|/xupertv-roku|g' "$recipe")
     else
         bash "$recipe"
     fi

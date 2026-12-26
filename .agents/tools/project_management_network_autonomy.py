@@ -34,9 +34,10 @@ def read_authority(root, existing):
     return r
 
 
-def checked(root, entry):
+def checked(root, entry, revision=None):
     """Rechaza evidencia de un archivo que no sea el observado."""
-    raw = (root / entry["path"]).read_bytes()
+    raw = ((root / entry["path"]).read_bytes() if revision is None
+           else audit.git(root, "show", f"{revision}:{entry['path']}"))
     if len(raw) != entry["bytes"] or audit.digest(raw) != entry["sha256"]:
         raise ValueError("Network autonomy evidence changed")
     return raw.decode()
@@ -70,7 +71,11 @@ def apply(root: Path, sheets, summary):
     audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
     if scope["network_used"] or scope["new_campaign_cases"] or scope["native_status"] != "NOT_RUN":
         raise ValueError("Autonomy was not exercised on native networking")
-    for key in ("startup_runner", "startup_fixture", "renewal_runner", "renewal_fixture"):
+    runner_revision = "8f440de92ddc04540d2ea39280980178bc1acc2f"
+    audit.git(root, "merge-base", "--is-ancestor", runner_revision, "HEAD")
+    for key in ("startup_runner", "renewal_runner"):
+        checked(root, scope[key], runner_revision)
+    for key in ("startup_fixture", "renewal_fixture"):
         checked(root, scope[key])
     startup = checked(root, scope["startup"])
     startup_rows = [(i, re.fullmatch(r"PASS\s+([\w-]+)", line))

@@ -30,7 +30,7 @@ TESTED = {"Bridge": [4,29,51,52,53,60,61,62,74,76], "Installer":[21,22,23,24,39,
 
 
 def read(label, path):
-    return subprocess.check_output(["git","show",REVS[label]+":"+path],cwd=ROOT)
+    return subprocess.check_output(["git","show",REVS[label]+":"+path.replace("xupertv-roku", "XuperTV Roku vmanguangua fixed", 1)],cwd=ROOT)
 
 
 def fragment(source, name):

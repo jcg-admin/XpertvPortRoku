@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 
-APP = "XuperTV Roku vmanguangua fixed/"
+from project_management_source_paths import APP_ROOTS, app_relative
 BRS = re.compile(r"^\s*(?:sub|function)\s+(\w+)\s*\(", re.I)
 CS = re.compile(r"^\s*(?:public|private|protected|internal)\s+"
                 r"(?:(?:static|virtual|override|sealed|async)\s+)*"
@@ -32,7 +32,11 @@ def census(repo, revision, traces):
         return subprocess.check_output(["git", "-C", str(repo), *args])
 
     records = []
-    files = git("ls-tree", "-r", "--name-only", "-z", revision, APP).decode().split("\0")
+    roots = git("ls-tree", "--name-only", "-z", revision, "--", *APP_ROOTS).decode().split("\0")
+    roots = [name for name in roots if name]
+    if len(roots) != 1:
+        raise ValueError(f"Expected exactly one application root in {revision}: {roots}")
+    files = git("ls-tree", "-r", "--name-only", "-z", revision, "--", roots[0]).decode().split("\0")
     for path in files:
         extension = Path(path).suffix
         if extension not in {".brs", ".xml", ".cs"}:
@@ -47,7 +51,7 @@ def census(repo, revision, traces):
                 if not match:
                     continue
                 symbol = match.group(1)
-                rel = path.removeprefix(APP)
+                rel = app_relative(path)
                 suites = [suite for suite, report in sorted(traces.items())
                           if symbol.lower() in {n.lower() for n in report.get(rel, {}).get("functions", {})}]
                 declarations.append({"symbol": symbol, "line": number, "instrumented_suites": suites})

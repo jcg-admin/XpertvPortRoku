@@ -8,7 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[1] / "XuperTV Roku vmanguangua fixed/components/29bd4.brs"
+SOURCE = HERE.parents[1] / "xupertv-roku/components/29bd4.brs"
 FIXTURE = HERE / "fixtures/product-probes/renewal-callback-ownership.brs"
 
 

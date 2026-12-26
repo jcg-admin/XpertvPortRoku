@@ -10,7 +10,7 @@ casos. El intérprete brs 0.45.0 no equivale a un Roku físico.
 Desde la raíz del repositorio, con el toolchain local recuperado::
 
     tools=/mnt/data/xpr-local-tools
-    channel='XuperTV Roku vmanguangua fixed'
+    channel='xupertv-roku'
     brs="$tools/brs/node_modules/.bin/brs"
     "$brs" -r "$PWD/$channel" \
       "$channel/source/d29a3.brs" \

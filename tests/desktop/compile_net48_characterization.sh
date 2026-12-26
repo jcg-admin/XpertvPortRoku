@@ -20,6 +20,6 @@ done
     -main:XpertvPortRoku.Tests.DesktopCharacterization \
     "-out:$out/DesktopCharacterization.exe" "${refs[@]}" \
     tests/desktop/*.cs \
-    "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs" \
-    "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs" > "$out/compile.log" 2>&1
+    "xupertv-roku/installer/XuperTvBridge.cs" \
+    "xupertv-roku/installer/XuperTvInstaller.cs" > "$out/compile.log" 2>&1
 sha256sum "$out/DesktopCharacterization.exe" > "$out/identity.sha256"

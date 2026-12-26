@@ -7,8 +7,10 @@ import subprocess
 import tempfile
 import zipfile
 
+from project_management_source_paths import HISTORICAL_APP
+
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = Path("XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs")
+SOURCE = Path("xupertv-roku/installer/XuperTvInstaller.cs")
 BASE = "69f16dbf8b92c69e951904a8552827864980c98d"
 
 HARNESS = r"""
@@ -141,7 +143,7 @@ def main():
     parser.add_argument("--baseline", action="store_true")
     parser.add_argument("--versions", action="store_true")
     args = parser.parse_args()
-    source = (subprocess.check_output(["git", "show", f"{BASE}:{SOURCE}"], cwd=ROOT).decode()
+    source = (subprocess.check_output(["git", "show", BASE + ":" + str(SOURCE).replace("xupertv-roku", HISTORICAL_APP, 1)], cwd=ROOT).decode()
               if args.baseline else (ROOT / SOURCE).read_text())
     print(BASE if args.baseline else "árbol de trabajo", flush=True)
     methods = "\n".join(line for line in source.splitlines()

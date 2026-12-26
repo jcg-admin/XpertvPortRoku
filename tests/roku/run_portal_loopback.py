@@ -12,7 +12,7 @@ from urllib.error import HTTPError
 from urllib.request import ProxyHandler, build_opener
 
 HERE = Path(__file__).resolve().parent
-APP = HERE.parents[1] / "XuperTV Roku vmanguangua fixed"
+APP = HERE.parents[1] / "xupertv-roku"
 GOOD = b'{"returnCode":"0","data":{"childColumnList":[{"title":"new"}]}}'
 FIXTURES = {"reject": (403, GOOD), "malformed": (200, b'{"returnCode":'), "valid": (200, GOOD)}
 SYMBOLS = {"source/a7f19.brs": ["Api_ParseOp", "Api_LicenseGone"],

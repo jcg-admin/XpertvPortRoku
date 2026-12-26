@@ -1,6 +1,8 @@
 """Integra pruebas portables sin sumar replays ni adjudicar el producto."""
 
 from collections import Counter
+from project_management_source_paths import current_path
+
 import json
 
 import project_management_reconciliation as audit
@@ -86,7 +88,7 @@ def apply(root, sheets, summary):
     base = receipt["management_base"]
     require(audit.digest(pat) == "e430a666c9e127feddf024c162f4781be944007acca8613122a948ed0e0b8352"
             and len(pat_cases) == 8 and b"FAILURES= 0" in pat
-            and audit.git(root, "show", f"{base}:{PROXY}") == (root / PROXY).read_bytes(),
+            and audit.git(root, "show", f"{base}:{PROXY}") == current_path(root, PROXY).read_bytes(),
             "R03 product source or local evidence changed")
     for line, case in pat_cases:
         directed.append(["Roku / remapeo PAT-PMT", case["label"], "scoped_green", "PASS",

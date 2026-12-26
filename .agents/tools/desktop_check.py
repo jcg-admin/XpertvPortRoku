@@ -9,8 +9,10 @@ from zipfile import ZipFile
 
 import dnfile
 
+from project_management_source_paths import HISTORICAL_APP
+
 ROOT = Path(__file__).resolve().parents[2]
-APP = ROOT / "XuperTV Roku vmanguangua fixed"
+APP = ROOT / "xupertv-roku"
 
 
 def check(condition, message):
@@ -21,7 +23,7 @@ def check(condition, message):
 def read(path):
     # B-02 compara la publicación histórica con las fuentes del mismo árbol.
     base = "69f16dbf8b92c69e951904a8552827864980c98d"
-    data = subprocess.check_output(["git", "show", base + ":" + path.relative_to(ROOT).as_posix()],
+    data = subprocess.check_output(["git", "show", base + ":" + path.relative_to(ROOT).as_posix().replace("xupertv-roku", HISTORICAL_APP, 1)],
                                    cwd=ROOT)
     print(path.name, len(data), hashlib.sha256(data).hexdigest())
     return data

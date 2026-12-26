@@ -1,4 +1,4 @@
- """Prueba propiedad y consumo de respuestas de episodios."""
+"""Prueba propiedad y consumo de respuestas de episodios."""
 
 import argparse
 from pathlib import Path

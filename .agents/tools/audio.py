@@ -8,8 +8,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from project_management_source_paths import HISTORICAL_APP
+
 ROOT = Path(__file__).resolve().parents[2]
-APP = ROOT / "XuperTV Roku vmanguangua fixed"
+APP = ROOT / "xupertv-roku"
 BRS = ROOT.parent / ".xpr/node_modules/.bin/brs"
 
 
@@ -87,7 +89,7 @@ def arguments(original, tmp=None):
         with tempfile.TemporaryDirectory() as folder:
             return current_arguments(source, Path(folder))
     src = run(ROOT, "git", "show", "69f16dbf8b92c69e951904a8552827864980c98d:" +
-              str(path.relative_to(ROOT))).decode()
+              str(path.relative_to(ROOT)).replace("xupertv-roku", HISTORICAL_APP, 1)).decode()
     method = src.split("private bool LaunchTranscode(", 1)[1].split("ProcessStartInfo psi", 1)[0]
     encoder, = re.findall(r'vEncArgs = (".*libx264.*");', method)
     output, = re.findall(r'("-map .*") \+\s+("-f hls .*")', method)
@@ -142,7 +144,7 @@ def bridge(tmp):
 def channel(tmp, fixed):
     path = APP / "components/5ac93.brs"
     player = path.read_text() if fixed else run(
-        ROOT, "git", "show", "69f16dbf8b92c69e951904a8552827864980c98d:" + str(path.relative_to(ROOT))
+        ROOT, "git", "show", "69f16dbf8b92c69e951904a8552827864980c98d:" + str(path.relative_to(ROOT)).replace("xupertv-roku", HISTORICAL_APP, 1)
     ).decode()
     functions = []
     for name in ("SafeStr", "Hardware_CodecSupported", "AudioTokenPenalty", "VodAudioPenalty",

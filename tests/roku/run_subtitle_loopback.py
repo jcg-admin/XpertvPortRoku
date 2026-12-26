@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 from threading import Thread
 
-APP = "XuperTV Roku vmanguangua fixed/"
+APP_ROOTS = ("XuperTV Roku vmanguangua fixed/", "xupertv-roku/")
 SOURCES = {
     ("components/Tasks/subtitle_task.brs", "components/Tasks/8f036.brs"): ("ParseSrt", "ParseBlock", "HmsToSec"),
     ("components/5ac93.brs",): ("RenderSubAt",),
@@ -60,7 +60,7 @@ def program(repo, revision, body):
     for candidates, names in SOURCES.items():
         files = subprocess.check_output(
             ["git", "-C", str(repo), "ls-tree", "-r", "--name-only", "-z", revision,
-             "--", *(APP + path for path in candidates)]
+             "--", *(app + path for app in APP_ROOTS for path in candidates)]
         ).decode().split("\0")
         selected = [path for path in files if path]
         if len(selected) != 1:

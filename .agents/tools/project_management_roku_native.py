@@ -1003,3 +1003,45 @@ def apply_component_aliases(root, sheets, summary):
         proof, "EXERCISES_SCOPE", KEY, "offline_component_rename_characterization", proof])
     verified = sum(bool(revision) for _, _, _, revision in aliases)
     summary["c06_component_aliases"] = {"planned": len(aliases) - verified, "verified": verified}
+
+
+
+def apply_product_identity(root, sheets, summary):
+    """Vincula la migración de identidad sin transferir aceptación física."""
+    from project_management_source_paths import current_path
+
+    proof = ".agents/workspace/product-characterization/runs/coord-roku-product-identity/profile.json"
+    record = audit.read(root, proof)
+    checkout = record["checkout"]
+    moved = checkout["revision"]
+    historical = "XuperTV Roku vmanguangua fixed"
+    active = "xupertv-roku"
+    if (record["version"] != {"title": "XuperTV", "major_version": "2",
+                             "minor_version": "0", "build_version": "56"}
+            or record["physical"] != "NOT_RUN" or record["package_generated"] is not False
+            or record["compile"] != "PASS" or checkout["moved_files"] != 79):
+        raise ValueError("Unsupported identity migration evidence")
+    audit.git(root, "merge-base", "--is-ancestor", moved, "HEAD")
+    files = audit.git(root, "ls-tree", "-r", "--name-only", "-z", moved, "--", active)
+    files = [path for path in files.decode().split("\0") if path]
+    old = audit.git(root, "ls-tree", "-r", "--name-only", "-z", moved + "^", "--", historical)
+    expected = {p.removeprefix(historical + "/") for p in old.decode().split("\0") if p}
+    allow = checkout["identity_sources"]
+    if {p.removeprefix(active + "/") for p in files} != expected or len(files) != 79:
+        raise ValueError("Root move must preserve the historical source inventory")
+    for relative, pair in allow.items():
+        logical = active + "/" + relative
+        if (relative not in expected
+                or audit.digest(audit.git(root, "show", f"{moved}:{logical}")) != pair["before"]
+                or audit.digest(current_path(root, logical).read_bytes()) != pair["after"]):
+            raise ValueError(f"Identity source hash differs: {relative}")
+    if audit.digest((root / active / "NOTICE.txt").read_bytes()) != record["notice_sha256"]:
+        raise ValueError("Historical product attribution changed")
+    sheets["References"]["rows"].append(["roku_product_identity_source", "XuperTV 2.0.56 / xupertv-roku", proof])
+    sheets["Traceability Matrix"]["rows"].append([
+        proof, "EXERCISES_SCOPE", KEY, "identity_source_only_not_physical_acceptance", proof,
+    ])
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + proof
+    rtm[12] += " Raíz xupertv-roku e identidad visible verificadas en fuentes; no se emite candidato."
+    summary["roku_identity_source_records"] = 1

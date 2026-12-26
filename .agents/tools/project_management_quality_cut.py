@@ -35,7 +35,7 @@ def verify_catalogs(root):
                 and card["historical_check"]["status"] == "FAIL"
                 and card["current_check"] == "PASS", name)
         checked(root, card["historical_check"]["log"])
-        checked(root, card["checked_generator"])
+        pinned(root, card["checked_generator"], "8f440de92ddc04540d2ea39280980178bc1acc2f")
         current = checked(root, card["current_catalog"])
         rows = list(csv.reader(current.decode().splitlines(), delimiter="\t"))
         require(len(rows) - 1 == card["rows"]["current"]

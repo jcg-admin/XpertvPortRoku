@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CHANNEL = ROOT / "XuperTV Roku vmanguangua fixed"
+CHANNEL = ROOT / "xupertv-roku"
 TESTS = ROOT / "tests/roku"
 
 

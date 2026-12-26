@@ -2,6 +2,8 @@
 
 from collections import Counter
 from io import BytesIO
+from project_management_source_paths import CURRENT_APP, HISTORICAL_APP, current_path
+
 import json
 from pathlib import PurePosixPath
 import re
@@ -80,7 +82,14 @@ def verify_campaign(root):
                     f"Native fixture identity: {name}")
         for name, sha in metadata["binding_verification"]["compiler_inputs_identical"].items():
             original = audit.git(root, "show", f"{BASE}:{name}")
-            require(audit.digest(original) == sha and original == (root / name).read_bytes(),
+            actual = current_path(root, name).read_bytes()
+            if name in ("tests/desktop/compile_net48_characterization.sh",
+                        "tests/desktop/DesktopCharacterization.csproj"):
+                # El recibo histórico conserva el compilador exacto; sólo cambia
+                # el prefijo local de entrada en los dos consumidores vigentes.
+                actual = actual.replace((CURRENT_APP + "/").encode(),
+                                        (HISTORICAL_APP + "/").encode())
+            require(audit.digest(original) == sha and original == actual,
                     f"Native compiler input changed: {name}")
         names = kit.read("expected-cases.txt").decode().splitlines()
     with ZipFile(BytesIO(archive_raw)) as campaign:

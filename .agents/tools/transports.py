@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-APP = Path(__file__).resolve().parents[2] / "XuperTV Roku vmanguangua fixed"
+APP = Path(__file__).resolve().parents[2] / "xupertv-roku"
 BRS = re.compile(r"^\s*(?:sub|function)\s+(\w+)\s*\(", re.I)
 CS = re.compile(r"^\s*(?:public|private|protected|internal)\s+(?:(?:static|override|async)\s+)*(?:[\w<>\[\],]+\s+)?(\w+)\s*\(")
 CREATE = re.compile(r'CreateObject\("((?:roUrlTransfer|roStreamSocket|roSocketAddress|roMessagePort))"\s*\)|'

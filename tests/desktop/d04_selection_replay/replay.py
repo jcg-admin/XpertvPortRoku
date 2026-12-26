@@ -18,7 +18,7 @@ def main():
     sdk = args.sdk.resolve(strict=True)
     output = args.output.resolve()
     output.mkdir()
-    src = ROOT / "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs"
+    src = ROOT / "xupertv-roku/installer/XuperTvInstaller.cs"
     original = src.read_bytes()
     text = original.decode("utf-8-sig")
     start = text.index("    internal sealed class PackageSelection<")

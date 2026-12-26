@@ -48,7 +48,7 @@ Para reproducir la compilación desde la raíz del repositorio en Bash::
 
     tools=/mnt/data/xpr-local-tools
     refs="$tools/net48/build/.NETFramework/v4.8"
-    channel='XuperTV Roku vmanguangua fixed'
+    channel='xupertv-roku'
     out=/mnt/data/xpr-characterization-run
     mkdir -p "$out"
     export DOTNET_ROOT="$tools/sdk"

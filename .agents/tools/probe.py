@@ -5,8 +5,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from project_management_source_paths import HISTORICAL_APP
+
 ROOT = Path(__file__).resolve().parents[2]
-APP = Path("XuperTV Roku vmanguangua fixed")
+APP = Path("xupertv-roku")
 TASK = APP / "components/Tasks/CodecProbeTask.brs"
 BRS = ROOT.parent / ".xpr/node_modules/.bin/brs"
 BASE = "69f16dbf8b92c69e951904a8552827864980c98d"
@@ -92,7 +94,7 @@ sub Main()
 def simulate(revision):
     def read(path):
         if revision:
-            return subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=ROOT, text=True)
+            return subprocess.check_output(["git", "show", revision + ":" + path.as_posix().replace("xupertv-roku", HISTORICAL_APP, 1)], cwd=ROOT, text=True)
         return (ROOT / path).read_text(encoding="utf-8")
 
     code = []

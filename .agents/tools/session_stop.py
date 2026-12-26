@@ -92,7 +92,7 @@ STOP = r"""
 
 def read(path, original):
     if original:
-        return subprocess.check_output(["git", "show", BASE+":"+str(path)], cwd=ROOT, text=True)
+        return subprocess.check_output(["git", "show", BASE+":"+str(path).replace("xupertv-roku", "XuperTV Roku vmanguangua fixed", 1)], cwd=ROOT, text=True)
     return (ROOT/path).read_text()
 
 

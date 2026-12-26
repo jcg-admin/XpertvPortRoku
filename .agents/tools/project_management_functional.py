@@ -1,6 +1,8 @@
 """Proyecta evidencia local por revisión, sin convertirla en prueba física."""
 
 from collections import Counter
+from project_management_source_paths import app_relative, current_path
+
 import json
 from pathlib import Path
 
@@ -13,6 +15,10 @@ CONTROL = (".agents/workspace/product-characterization/runs/"
            "coord-autonomy-network/functional-recheck.json")
 CURRENT = (".agents/workspace/product-characterization/runs/"
            "coord-roku-live-window/current-recheck.json")
+
+
+PRODUCT_IDENTITY = (".agents/workspace/product-characterization/runs/"
+                    "coord-roku-product-identity/profile.json")
 
 
 def checked(root, entry):
@@ -83,21 +89,25 @@ def apply(root: Path, sheets, summary):
         root, audit.read(root, C06_ALIASES)) if rev]
     aliases = {old: new for new, old, _ in moves}
     consumers = {xml: (new, old) for new, old, xml in moves}
+    identity = audit.read(root, PRODUCT_IDENTITY)
+    display_only = identity["checkout"]["identity_sources"]
     for source in source_census["production_sources"]:
         original = source["path"]
-        current_path = aliases.get(original, original)
-        if original in aliases and (root / original).exists():
+        current_locator = aliases.get(original, original)
+        if original in aliases and current_path(root, original).exists():
             raise ValueError(f"Ambiguous current source path: {original}")
-        actual = (root / current_path).read_bytes()
+        actual = current_path(root, current_locator).read_bytes()
         if original in consumers:
             new, old = consumers[original]
-            prefix = "XuperTV Roku vmanguangua fixed/"
-            target = ("pkg:/" + new.removeprefix(prefix)).encode()
-            previous = ("pkg:/" + old.removeprefix(prefix)).encode()
+            target = ("pkg:/" + app_relative(new)).encode()
+            previous = ("pkg:/" + app_relative(old)).encode()
             if actual.count(target) != 1 or previous in actual:
                 raise ValueError(f"Unverified current script reference: {original}")
             actual = actual.replace(target, previous)
-        if audit.digest(actual) != source["sha256"]:
+        observed = audit.digest(actual)
+        allowed = display_only.get(app_relative(original), {})
+        expected = source["sha256"]
+        if observed != expected and not (allowed.get("before") == expected and allowed.get("after") == observed):
             raise ValueError(f"Current product source differs from tested tree: {source['path']}")
     by_suite = {}
     for row in sheets["Test Cases"]["rows"]:
@@ -203,7 +213,7 @@ def hybrid_readiness(root, sheets, summary, receipt, directed):
     if (report["requests"] != [[path, "127.0.0.1", 200] for path in request_paths]
             or report["decoded_segments"] != 4 or report["brs_assertions"] != 7
             or report["source_sha256"] != audit.digest(
-                (root / "XuperTV Roku vmanguangua fixed/components/Tasks/manifest_proxy.brs").read_bytes())):
+                current_path(root, "XuperTV Roku vmanguangua fixed/components/Tasks/manifest_proxy.brs").read_bytes())):
         raise ValueError("HLS local integration evidence differs")
     path = scope["path"]
     owner = "XPR-TSK-ASIS-C06-01"
@@ -227,7 +237,7 @@ def hybrid_readiness(root, sheets, summary, receipt, directed):
             or len({case["label"] for case in portal["cases"]}) != 10
             or any(case["actual"] != case["expected"] for case in portal["cases"])
             or set(portal["sources_sha256"]) != {"source/a7f19.brs", "components/17c82.brs"}
-            or any(audit.digest((root / "XuperTV Roku vmanguangua fixed" / path).read_bytes()) != digest
+            or any(audit.digest(current_path(root, "XuperTV Roku vmanguangua fixed/" + path).read_bytes()) != digest
                    for path, digest in portal["sources_sha256"].items())):
         raise ValueError("Portal loopback production evidence differs")
     path = portal_scope["path"]

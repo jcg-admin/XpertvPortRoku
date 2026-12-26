@@ -15,7 +15,7 @@ from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
 HERE = Path(__file__).resolve().parent
-SOURCE = (HERE.parents[1] / "XuperTV Roku vmanguangua fixed"
+SOURCE = (HERE.parents[1] / "xupertv-roku"
           / "components/Tasks/CodecProbeTask.brs")
 PREFIX_BYTES = 65536
 SOURCES = {"avc.ts": ("h264", "libx264"), "hevc.ts": ("hevc", "libx265"),

@@ -1,3 +1,5 @@
+from project_management_source_paths import HISTORICAL_APP
+
 """Contraste A/B/C de tres cuerpos puros revisados. Sólo compila en custodia."""
 from pathlib import Path
 import os
@@ -10,7 +12,7 @@ from rebuild import recover
 
 BASE = "69e04d3ae9c519274817bb598262a2339b47e17e"
 CURRENT = "8d59c27ed385af220010ad872e6efe502d9154a1"
-APP = "XuperTV Roku vmanguangua fixed/installer/XuperTv"
+APP = "xupertv-roku/installer/XuperTv"
 AUDITED = [
     ("Bridge", "SanitizeIsoLang", "0600000c", "58838a1060841bad636f3af07a3f73c1fedb559f1fb0aef8414c76437fc23790"),
     ("Installer", "GetXmlTag", "06000026", "23d0f837a44d6c972357aef77398e7d015492822e7a3ef78db133da9e7cae19a"),
@@ -43,7 +45,7 @@ def member(key, name, token, expected, revision):
         require(sha(path) == expected, "Cuerpo no revisado")
         raw = path.read_text()
         return raw[raw.index("private "):]
-    source = subprocess.check_output(["git","show",revision+":"+APP+key+".cs"],cwd=ROOT,text=True)
+    source = subprocess.check_output(["git","show",revision+":"+APP.replace("xupertv-roku", HISTORICAL_APP, 1)+key+".cs"],cwd=ROOT,text=True)
     line = next(line for line in source.splitlines() if "private " in line and " "+name+"(" in line)
     start = source.index(line)
     return source[start:source.index("\n        }",start)+10]
@@ -71,7 +73,7 @@ def run(folder, label, revision):
 if __name__ == "__main__":
     os.umask(0o077)
     folder = Path(tempfile.mkdtemp(prefix="pure-",dir=PRIVATE))
-    original = subprocess.check_output(["git","show",BASE+":"+APP+"Bridge.cs"],cwd=ROOT,text=True)
+    original = subprocess.check_output(["git","show",BASE+":"+APP.replace("xupertv-roku", HISTORICAL_APP, 1)+"Bridge.cs"],cwd=ROOT,text=True)
     require("SanitizeIsoLang" not in original,"Revisar presencia en A")
     a,b,c = [run(folder,k,r) for k,r in zip("ABC",[BASE,None,CURRENT])]
     require(len(a)==len(b)==len(c)==25,"Controles incompletos")

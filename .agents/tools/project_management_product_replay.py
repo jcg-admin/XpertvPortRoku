@@ -5,6 +5,7 @@ from pathlib import Path
 
 import project_management_reconciliation as audit
 from project_management_populations import outcomes
+from project_management_source_paths import current_path
 
 ROOT = ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/"
 RECEIPT = ROOT + "independent-product-regression.json"
@@ -16,7 +17,7 @@ def apply(root, sheets, summary):
     receipt = audit.read(root, RECEIPT)
     for path in receipt["changed_paths"]:
         expected = audit.git(root, "show", f"{REVISION}:{path}")
-        if expected != (root / path).read_bytes():
+        if expected != current_path(root, path).read_bytes():
             raise ValueError(f"Product changes invalidate the replay: {path}")
     records = sheets["Test Cases"]
     records["headers"].extend(["Latest checked revision", "Latest checked result"])
