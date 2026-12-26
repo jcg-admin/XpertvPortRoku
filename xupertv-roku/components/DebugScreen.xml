@@ -3,15 +3,15 @@
   <interface>
     <field id="action" type="string" alwaysNotify="true" />
   </interface>
-  <script type="text/brightscript" uri="pkg:/source/channel_utilities.brs" />
-  <script type="text/brightscript" uri="pkg:/source/hardware_capabilities.brs" />
-  <script type="text/brightscript" uri="pkg:/source/visual_theme.brs" />
-  <script type="text/brightscript" uri="pkg:/source/protocol_and_parental_controls.brs" />
-  <script type="text/brightscript" uri="pkg:/source/portal_api.brs" />
-  <script type="text/brightscript" uri="pkg:/source/portal_session_state.brs" />
-  <script type="text/brightscript" uri="pkg:/source/portal_identity_helpers.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/HardwareCapabilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/VisualTheme.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ProtocolAndParentalControls.brs" />
+  <script type="text/brightscript" uri="pkg:/source/PortalApi.brs" />
+  <script type="text/brightscript" uri="pkg:/source/PortalSessionState.brs" />
+  <script type="text/brightscript" uri="pkg:/source/PortalIdentityHelpers.brs" />
   <script type="text/brightscript" uri="pkg:/components/DebugScreen.brs" />
-  <script type="text/brightscript" uri="pkg:/source/app_identity.brs" />
+  <script type="text/brightscript" uri="pkg:/source/AppTitleVersionLabel.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x040814F5" />
     <Label text="Diagn&#x00F3;stico XuperTV" color="0x56CCF2FF" translation="[260, 114]">

@@ -8,6 +8,9 @@ NAMES = json.loads(
 )
 FILES = NAMES["files"]
 TYPES = NAMES["types"]
+SOURCE_FILES = json.loads(
+    (Path(__file__).resolve().parent / "semantic/source_names.json").read_bytes()
+)
 
 
 def project(files):
@@ -31,7 +34,7 @@ def rewrite(name, data):
 
 def alternatives(aliases, path):
     """Enumera todos los nombres explícitos de una ruta, sin buscar por basename."""
-    edges = (*aliases.items(), *FILES.items())
+    edges = (*aliases.items(), *FILES.items(), *SOURCE_FILES.items())
     group = {path}
     while True:
         neighbors = {candidate for left, right in edges if left in group or right in group

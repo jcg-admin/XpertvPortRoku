@@ -6,11 +6,11 @@
     <field id="probeResult" type="assocarray" alwaysNotify="true" />
     <field id="done" type="boolean" alwaysNotify="true" />
   </interface>
-  <script type="text/brightscript" uri="pkg:/source/channel_utilities.brs" />
-  <script type="text/brightscript" uri="pkg:/source/protocol_and_parental_controls.brs" />
-  <script type="text/brightscript" uri="pkg:/source/portal_api.brs" />
-  <script type="text/brightscript" uri="pkg:/source/portal_session_state.brs" />
-  <script type="text/brightscript" uri="pkg:/source/portal_identity_helpers.brs" />
-  <script type="text/brightscript" uri="pkg:/source/hardware_capabilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ProtocolAndParentalControls.brs" />
+  <script type="text/brightscript" uri="pkg:/source/PortalApi.brs" />
+  <script type="text/brightscript" uri="pkg:/source/PortalSessionState.brs" />
+  <script type="text/brightscript" uri="pkg:/source/PortalIdentityHelpers.brs" />
+  <script type="text/brightscript" uri="pkg:/source/HardwareCapabilities.brs" />
   <script type="text/brightscript" uri="pkg:/components/Tasks/CodecProbeTask.brs" />
 </component>

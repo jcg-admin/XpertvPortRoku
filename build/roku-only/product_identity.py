@@ -88,7 +88,7 @@ def normalize_source(relative, text):
     if relative == "components/DebugScreen.xml":
         return add_script(text)
     if relative == "components/03fa1.brs":
-        if "AppVersionLabel(ai)" not in text:
+        if not any(hook in text for hook in ("AppVersionLabel(ai)", "ReadAppTitleVersionLabel(ai)")):
             text = replace_once(text, r'(?m)^    t = t \+ "Version del canal:.*$',
                                 '    t = t + "Versión del canal: " + AppVersionLabel(ai) + Chr(10)')
         return text
@@ -111,6 +111,10 @@ def component_paths(relative):
 
 def stamp(tree):
     """Proyecta el contrato de versión sin crear ningún artefacto instalable."""
+    if (tree / "source/AppTitleVersionLabel.brs").is_file():
+        manifest = tree / "manifest"
+        manifest.write_text(render_manifest(manifest.read_text()))
+        return
     for relative in NORMALIZED_SOURCES:
         candidates = component_paths(relative)
         selected = [tree / name for name in candidates if (tree / name).is_file()]

@@ -13,7 +13,7 @@ Desde la raíz del repositorio, con el toolchain local recuperado::
     channel='xupertv-roku'
     brs="$tools/brs/node_modules/.bin/brs"
     "$brs" -r "$PWD/$channel" \
-      "$channel/source/channel_utilities.brs" \
+      "$channel/source/ChannelUtilities.brs" \
       "$channel/components/Tasks/TsAudioProxy.brs" \
       tests/roku/TsAudioProxyTests.brs
     "$brs" -r "$PWD/$channel" \

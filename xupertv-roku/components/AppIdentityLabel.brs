@@ -1,3 +1,3 @@
 sub init()
-    m.top.text = AppVersionLabel(CreateObject("roAppInfo"))
+    m.top.text = ReadAppTitleVersionLabel(CreateObject("roAppInfo"))
 end sub

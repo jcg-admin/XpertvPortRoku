@@ -7,6 +7,6 @@
     <field id="headers" type="assocarray" />
     <field id="duration" type="integer" value="0" alwaysNotify="true" />
   </interface>
-  <script type="text/brightscript" uri="pkg:/source/channel_utilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
   <script type="text/brightscript" uri="pkg:/components/Tasks/VodDurTask.brs" />
 </component>

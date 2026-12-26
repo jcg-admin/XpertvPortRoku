@@ -31,7 +31,7 @@ sub Fill()
     if Len(drm) > 10 then drm = Left(drm, 10) + "..."
     t = ""
     t = t + "Equipo (drmId):     " + drm + Chr(10)
-    t = t + "Versión del canal: " + AppVersionLabel(ai) + Chr(10)
+    t = t + "Versión del canal: " + ReadAppTitleVersionLabel(ai) + Chr(10)
     t = t + "Modo:               " + modo + Chr(10)
     t = t + "Cuenta (userId):    " + SafeStr(s.userId) + Chr(10)
     t = t + "Serie (sn):         " + sn + Chr(10)

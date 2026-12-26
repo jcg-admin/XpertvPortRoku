@@ -8,8 +8,8 @@ import subprocess
 import tempfile
 
 from product_identity import NOTICE, NORMALIZED_SOURCES, PRODUCT, VERSION_SCRIPT, fields
-from product_identity import component_paths, identity, normalize_source, verify
-from component_names import project
+from product_identity import identity, normalize_source, verify
+from component_names import FILES, project
 from build_candidate import blob, git
 from run_diagnostics_profile import stage_diagnostics
 from check_future_overlays import apply_checked
@@ -31,13 +31,12 @@ ADDITIONS = (VERSION_SCRIPT, NOTICE, "components/AppIdentityLabel.xml", "compone
 
 
 def addition(name):
-    matches = [PRODUCT / route for route in component_paths(name) if (PRODUCT / route).is_file()]
-    if len(matches) != 1:
-        raise ValueError(f"Missing or ambiguous product identity addition: {name}")
-    data = matches[0].read_bytes()
+    revision = "454655aeee938eecaeaed1e96145414e6f77a545"
+    data = blob(revision, "xupertv-roku/" + FILES.get(name, name))
     if name == "components/AppIdentityLabel.xml":
         data = data.replace(b"pkg:/components/AppIdentityLabel.brs", b"pkg:/components/app_identity_label.brs")
     return data
+
 
 
 def stage_identity(stage, include_fixes=True):

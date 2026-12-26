@@ -1,4 +1,4 @@
-function AppVersionLabel(appInfo as Object) as String
+function ReadAppTitleVersionLabel(appInfo as Object) as String
     if appInfo = invalid then return "Aplicación"
     title = appInfo.GetTitle()
     version = appInfo.GetVersion()

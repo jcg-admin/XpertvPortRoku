@@ -5,16 +5,19 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
-from component_names import FILES, TYPES
+from component_names import FILES, SOURCE_FILES, TYPES
 from verify_semantic_routes import check_references, load_tree
 
 
 def verify(root):
     files = load_tree(root)
     check_references(files)
-    stale = FILES.keys() & files.keys()
+    stale = (FILES.keys() | SOURCE_FILES.keys()) & files.keys()
     if stale:
         raise ValueError(f"Legacy component paths: {sorted(stale)}")
+    if any(not re.fullmatch(r"[A-Z][A-Za-z0-9]*", Path(name).stem)
+           for name in files if name.endswith(".brs")):
+        raise ValueError("Product BrightScript paths must use PascalCase")
     components = {}
     for name, raw in files.items():
         if not name.startswith("components/") or not name.endswith(".xml"):

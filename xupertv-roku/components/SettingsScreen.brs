@@ -21,7 +21,7 @@ sub init()
 end sub
 sub OnSettingsShown(event as Object)
     if event.GetData() <> true then return
-    m.top.FindNode("appVersion").text = AppVersionLabel(CreateObject("roAppInfo"))
+    m.top.FindNode("appVersion").text = ReadAppTitleVersionLabel(CreateObject("roAppInfo"))
     hw = Hardware_Detect()
     name = SafeStr(hw.modelName)
     if name = "" then name = "Roku " + SafeStr(hw.model)

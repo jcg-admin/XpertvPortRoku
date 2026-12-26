@@ -13,6 +13,6 @@
     <field id="selectedAudioIdx" type="integer" value="-1" />
     <field id="error" type="string" alwaysNotify="true" />
   </interface>
-  <script type="text/brightscript" uri="pkg:/source/channel_utilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
   <script type="text/brightscript" uri="pkg:/components/Tasks/TsAudioProxy.brs" />
 </component>
