@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="PlaybackStatusOverlay" extends="Group">
+  <interface>
+    <field id="message" type="string" alias="statusLabel.text" />
+  </interface>
+  <children>
+    <Rectangle width="480" height="50" color="0x101010D9" />
+    <Label id="statusLabel" width="480" height="50" horizAlign="center" vertAlign="center" color="0xFFFFFFFF">
+      <Font role="font" uri="font:MediumSystemFontFile" size="24" />
+    </Label>
+  </children>
+</component>

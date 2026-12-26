@@ -183,8 +183,7 @@
       </Label>
     </Group>
     <Group id="playerMenu" visible="false" />
-    <BusySpinner id="spinner"
-      translation="[920, 490]"
-      visible="true" />
+    <LoadingIndicator id="spinner" translation="[920, 490]" visible="false" />
+    <PlaybackStatusOverlay id="playbackStatus" translation="[720, 590]" visible="false" />
   </children>
 </component>

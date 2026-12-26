@@ -4,6 +4,7 @@ sub init()
     m.playerBg    = m.top.FindNode("playerBg")
     m.playerMenu  = m.top.FindNode("playerMenu")
     m.spinner     = m.top.FindNode("spinner")
+    m.playbackStatus = m.top.FindNode("playbackStatus")
     m.osd         = m.top.FindNode("osd")
     m.liveOsd     = m.top.FindNode("liveOsd")
     m.liveOsdLogo = m.top.FindNode("liveOsdLogo")
@@ -186,6 +187,7 @@ sub OnDisplayMode(event as Object)
         m.liveOsd.visible = false
         m.liveStatus.visible = false
         m.spinner.translation = [832, 410]
+        if m.playbackStatus <> invalid then m.playbackStatus.translation = [622, 510]
     else
         m.playerBg.translation = [0, 0]
         m.playerBg.width = 1920
@@ -194,6 +196,7 @@ sub OnDisplayMode(event as Object)
         ApplyScreenFormat()
         m.liveStatus.visible = (SafeStr(m.top.statusMessage) <> "")
         m.spinner.translation = [920, 490]
+        if m.playbackStatus <> invalid then m.playbackStatus.translation = [720, 590]
     end if
 end sub
 sub OnTransport(event as Object)
@@ -302,7 +305,7 @@ sub OnVodContentSet(event as Object)
     m.nativeSubTrack = ""
     m.top.detectedVideoCodec = ""
     m.liveOsd.visible = false
-    m.spinner.visible = true
+    SetPlaybackUiState("loading")
     m.osdTitle.text    = m.top.channelName
     catTxt = SafeStr(m.top.channelCategory).Trim()
     if catTxt = "" then catTxt = "VOD"
@@ -362,6 +365,7 @@ sub OnVodContentSet(event as Object)
     else
         slb = Api_OpTask("slbInfo", {})
         if slb = invalid
+            SetPlaybackUiState("error")
             m.top.state = "error"
             return
         end if
@@ -374,6 +378,7 @@ sub OnVodContentSet(event as Object)
     end if
     lic = Api_OpTask(op, args)
     if lic = invalid
+        SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
@@ -404,6 +409,7 @@ sub OnVodSlbResp(event as Object)
     data = Api_ParseOp(event.GetData())
     if data = invalid or data.cdn_list = invalid
         m.slbCacheData = invalid
+        SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
@@ -416,6 +422,7 @@ sub OnVodLicResp(event as Object)
     if src = invalid or src.generation <> m.vodGen then return
     lic = ExtractVodLicense(Api_ParseOp(event.GetData()))
     if lic = invalid
+        SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
@@ -689,12 +696,14 @@ sub TryStartVod()
     if m.slbDataVod = invalid or m.vodLicense = invalid then return
     k = v4a21()
     if k = invalid
+        SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
     cdns = VodCollectCdns(m.slbDataVod)
     if cdns.Count() = 0
         m.slbCacheData = invalid
+        SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
@@ -757,11 +766,13 @@ sub TryStartVod()
         m.bestBridgeVariant = invalid
         m.playingVod = false
         SetVodPlaybackState("PLAYBACK_FAILED")
+        SetPlaybackUiState("nocodec")
         m.top.state = "nocodec"
         return
     end if
     if playable.Count() = 0
         print "[XuperVOD] No playable variants found"
+        SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
@@ -812,6 +823,7 @@ sub TryStartVodViaBridge(variant as Object)
     host = PcBridge_LoadHost()
     if host = "" or variant = invalid
         SetVodPlaybackState("PLAYBACK_FAILED")
+        SetPlaybackUiState("nocodec")
         m.top.state = "nocodec"
         return
     end if
@@ -820,7 +832,7 @@ sub TryStartVodViaBridge(variant as Object)
     m.bridgeSessionHost = host
     m.playingVod = false
     m.playingBridge = false
-    m.spinner.visible = true
+    SetPlaybackUiState("loading")
     SetVodPlaybackState("PLAYBACK_LOADING")
     FlashAV("Conectando con Puente PC (" + host + ")...")
     seekStart = 0
@@ -855,7 +867,7 @@ sub OnBridgeSessionResult(event as Object)
     if res.ok = true and SafeStr(res.playUrl) <> ""
         m.bridgeSid = SafeStr(res.sid)
         m.bridgeSessionHost = session_owner.bridgeHost
-        m.spinner.visible = false
+        SetPlaybackUiState("none")
         m.playingBridge = true
         enc = SafeStr(res.encoder)
         if enc = "" then enc = "H.264"
@@ -865,11 +877,12 @@ sub OnBridgeSessionResult(event as Object)
         return
     end if
     print "[XuperBridge] Error: "; SafeStr(res.error)
-    m.spinner.visible = false
+    SetPlaybackUiState("none")
     m.playingBridge = false
     SetVodPlaybackState("PLAYBACK_FAILED")
     m.top.lastErrorCode = -1005
     m.top.lastErrorMessage = "Puente PC no disponible. Verifica que esté conectado e inténtalo de nuevo."
+    SetPlaybackUiState("nocodec")
     m.top.state = "nocodec"
 end sub
 sub StopPcBridge()
@@ -901,6 +914,7 @@ function StreamFormatForUrl(url as String) as String
 end function
 sub PlayVodUrl()
     if m.vodVariants = invalid or m.vodVariantIdx < 0 or m.vodVariantIdx >= m.vodVariants.Count()
+        SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
@@ -929,6 +943,7 @@ sub OnVodHostPicked(event as Object)
     m.probeTask = invalid
     url = SafeStr(event.GetData())
     if url = ""
+        SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
@@ -940,12 +955,13 @@ sub OnVodHostPicked(event as Object)
     if m.vodUrlHeaders <> invalid and m.vodUrlIdx < m.vodUrlHeaders.Count() and m.vodUrlHeaders[m.vodUrlIdx] <> invalid
         h = m.vodUrlHeaders[m.vodUrlIdx]
     end if
-    m.spinner.visible = false
+    SetPlaybackUiState("none")
     m.playingVod = true
     LaunchVodStream(url, h, m.vodVariants[m.vodVariantIdx].format)
 end sub
 sub PlayVodUrlAt(idx as Integer)
     if m.vodUrls = invalid or idx < 0 or idx >= m.vodUrls.Count()
+        SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
@@ -1110,7 +1126,7 @@ function TryNextVodVariant(reason as String) as Boolean
         m.vodIgnoreTerminal = true
         m.playingVod = false
         SetVodPlaybackState("PLAYBACK_LOADING")
-        m.spinner.visible = true
+        SetPlaybackUiState("loading")
         m.vodFallbackTimer = CreateObject("roSGNode", "Timer")
         m.vodFallbackTimer.duration = 0.25
         m.vodFallbackTimer.repeat = false
@@ -1183,7 +1199,7 @@ sub OnChannelCodeSet(event as Object)
     m.osdMode = "live"
     m.top.detectedVideoCodec = ""
     m.osd.visible = false
-    m.spinner.visible = true
+    SetPlaybackUiState("loading")
     backHint = m.top.FindNode("backHint")
     if backHint <> invalid then backHint.text = "OK Menú   ·   Atrás salir"
     m.liveOsdTitle.text = m.top.channelName
@@ -1212,6 +1228,7 @@ sub OnChannelCodeSet(event as Object)
         slb = Api_OpTask("slbInfo", {})
         if slb = invalid
             m.top.stateGeneration = m.liveGen
+            SetPlaybackUiState("error")
             m.top.state = "error"
             return
         end if
@@ -1225,6 +1242,7 @@ sub OnChannelCodeSet(event as Object)
     lic = Api_OpTask("startPlayLive", { channelCode: channelCode, columnId: columnId })
     if lic = invalid
         m.top.stateGeneration = m.liveGen
+        SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
@@ -1260,15 +1278,17 @@ sub OnStreamError(event as Object)
     if src = invalid then return
     if src.generation <> m.liveGen then return
     if m.licTask <> invalid and src.isSameNode(m.licTask) and RetryLiveLicenseFallback() then return
-    m.spinner.visible = false
+    SetPlaybackUiState("none")
     m.top.stateGeneration = m.liveGen
+    SetPlaybackUiState("error")
     m.top.state = "error"
 end sub
 sub OnVodStreamError(event as Object)
     src = event.GetRoSGNode()
     if src = invalid or src.generation <> m.vodGen then return
-    m.spinner.visible = false
+    SetPlaybackUiState("none")
     m.playingVod = false
+    SetPlaybackUiState("error")
     m.top.state = "error"
 end sub
 sub OnSlbResp(event as Object)
@@ -1279,6 +1299,7 @@ sub OnSlbResp(event as Object)
     if data = invalid or data.cdn_list = invalid
         m.slbCacheData = invalid
         m.top.stateGeneration = m.liveGen
+        SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
@@ -1294,6 +1315,7 @@ sub OnLicResp(event as Object)
     if data = invalid or data.liveAddressList = invalid or data.liveAddressList.Count() = 0
         if RetryLiveLicenseFallback() then return
         m.top.stateGeneration = m.liveGen
+        SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
@@ -1311,10 +1333,11 @@ end sub
 sub TryStartPlayback()
     if m.slbData = invalid or m.liveAddr = invalid then return
     reqs = BuildStreamRequests(m.slbData, m.liveAddr)
-    m.spinner.visible = false
+    SetPlaybackUiState("none")
     if reqs = invalid or reqs.Count() = 0
         m.slbCacheData = invalid
         m.top.stateGeneration = m.liveGen
+        SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
@@ -1616,6 +1639,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     if m.top.displayMode = "fullscreen" then ApplyScreenFormat()
     m.audioMenuPlaybackSerial = m.audioMenuPlaybackSerial + 1
     m.video.content = content
+    SetPlaybackUiState("loading")
     m.video.control = "play"
     if not m.menuOpen then ShowOSD()
 end sub
@@ -1915,13 +1939,14 @@ sub OnVideoState(event as Object)
         m.playingVod = false
         if TryNextVodVariant("format") then return
         SetVodPlaybackState("PLAYBACK_FAILED")
+        SetPlaybackUiState("nocodec")
         m.top.state = "nocodec"
         return
     end if
     if state = "error" and m.playingVod = true and m.vodUrls <> invalid
         m.vodUrlIdx = m.vodUrlIdx + 1
         if m.vodUrlIdx < m.vodUrls.Count()
-            m.spinner.visible = true
+            SetPlaybackUiState("loading")
             PlayVodUrlAt(m.vodUrlIdx)
             return
         end if
@@ -1934,7 +1959,7 @@ sub OnVideoState(event as Object)
             nextLiveHeaders = m.liveBackupHeaders.Shift()
         end if
         if nextLiveUrl <> invalid and nextLiveUrl <> ""
-            m.spinner.visible = true
+            SetPlaybackUiState("loading")
             PlayUrl(nextLiveUrl, nextLiveHeaders)
             return
         end if
@@ -1973,12 +1998,28 @@ sub OnVideoState(event as Object)
     end if
     m.top.stateGeneration = m.liveGen
     m.top.state = state
-    if state = "playing"
-        m.spinner.visible = false
+    SetPlaybackUiState(state)
+end sub
+
+sub SetPlaybackUiState(state as String)
+    busy = state = "loading" or state = "buffering"
+    if m.spinner <> invalid then m.spinner.visible = busy
+    status = ""
+    if state = "loading"
+        status = "Preparando reproducción…"
     else if state = "buffering"
-        m.spinner.visible = true
+        status = "Cargando contenido…"
+    else if state = "error"
+        status = "No se pudo reproducir"
+    else if state = "nocodec"
+        status = "Formato incompatible"
+    end if
+    if m.playbackStatus <> invalid
+        m.playbackStatus.message = status
+        m.playbackStatus.visible = status <> ""
     end if
 end sub
+
 sub OnAvailableAudioTracks(event as Object)
     ' Una notificación en cola puede llegar después de retirar el contenido.
     if m.video = invalid or m.video.content = invalid then return
@@ -2050,6 +2091,7 @@ function FmtTime(s as Integer) as String
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        SetPlaybackUiState("none")
         ClosePlayerMenu()
         m.pendingVodSeek = 0
         m.preserveSubsOnPlay = false
@@ -2601,7 +2643,7 @@ sub SwitchVodVariantByIndex(targetIdx as Integer)
     RetireVodSelection()
     if m.video <> invalid then m.video.control = "stop"
     SetVodPlaybackState("PLAYBACK_LOADING")
-    m.spinner.visible = true
+    SetPlaybackUiState("loading")
     hevcOk = (m.hardwareInfo <> invalid and m.hardwareInfo.hevc = true)
     vSel = m.vodVariants[targetIdx]
     if SafeStr(vSel.codec) <> "" then m.top.detectedVideoCodec = SafeStr(vSel.codec)
