@@ -23,6 +23,7 @@ LIVE_CONSOLIDATION = (
     "build/roku-only/future-live-watch-overlay.patch",
     "build/roku-only/future-live-proxy-owner-overlay.patch",
     "build/roku-only/future-vod-live-owner-overlay.patch",
+    "build/roku-only/future-position-owner-overlay.patch",
 )
 CONSOLIDATED_IDENTITY = "build/roku-only/channel-identity-0005.patch"
 OMIT = {
