@@ -566,6 +566,9 @@ sub OnItemsResp(event as Object)
     sender = event.GetRoSGNode()
     if sender = invalid or m.itemTask = invalid then return
     if not m.itemTask.IsSameNode(sender) then return
+    cacheKey = m.activeItemCacheKey
+    m.itemTask = invalid
+    m.activeItemCacheKey = invalid
     raw = event.GetData()
     data = Api_ParseOp(raw)
     if data = invalid
@@ -579,8 +582,8 @@ sub OnItemsResp(event as Object)
         if data.list <> invalid and items.Count() = 0 then items = data.list
     end if
     m.items     = items
-    if m.activeItemCacheKey <> invalid and m.activeItemCacheKey <> ""
-        m.itemCache[m.activeItemCacheKey] = items
+    if cacheKey <> invalid and cacheKey <> ""
+        m.itemCache[cacheKey] = items
     end if
     m.gridIdx   = 0
     m.rowOffset = 0
@@ -618,6 +621,8 @@ sub OnItemsError(event as Object)
     sender = event.GetRoSGNode()
     if sender = invalid or m.itemTask = invalid then return
     if not m.itemTask.IsSameNode(sender) then return
+    m.itemTask = invalid
+    m.activeItemCacheKey = invalid
     if Api_LicenseGone(event.GetData()) then return
     if m.startupActive
         if TryNextStartupCategory() then return
