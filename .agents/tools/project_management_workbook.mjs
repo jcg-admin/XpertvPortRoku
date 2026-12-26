@@ -153,6 +153,10 @@ const metrics = [
   ["Roku 0005: NOT_RUN reportados (acta preliminar)", `SUMIF(${range("References", "A")},"roku_only_0005_reported_not_run",${range("References", "B")})`, "No se reasignan como casos de 0004"],
   ["Roku 0006: frentes incluidos", has("References", "A", "selected_in_0006_local"), "Alcance técnico; no acredita criterios físicos"],
   ["Roku 0006: campaña física NOT_RUN", has("References", "A", "roku_only_0006_physical_not_run"), "Una campaña; no se cuenta como un caso ni se hereda 0005"],
+  ["C06: expedientes unitarios", has("References", "A", "c06_evidence_unit"), "Expedientes; no sumar a campañas"],
+  ["C06: expedientes de integración", has("References", "A", "c06_evidence_integration"), "Expedientes; no sumar a campañas"],
+  ["C06: expedientes funcionales de modelo", has("References", "A", "c06_evidence_functional_model"), "No son Roku físico"],
+  ["C06: actas físicas agregadas 0005", has("References", "A", "c06_evidence_physical_aggregate_0005"), "Acta agregada; no acredita casos individuales"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
 
@@ -332,6 +336,10 @@ const expected_populations = {
   "Roku 0005: NOT_RUN reportados (acta preliminar)": model.summary.roku_consolidated_0005.reported_not_run,
   "Roku 0006: frentes incluidos": model.summary.roku_consolidated_0006.fronts_in_candidate,
   "Roku 0006: campaña física NOT_RUN": model.summary.roku_consolidated_0006.physical_campaigns_not_run,
+  "C06: expedientes unitarios": model.summary.c06_evidence_classification.unit,
+  "C06: expedientes de integración": model.summary.c06_evidence_classification.integration,
+  "C06: expedientes funcionales de modelo": model.summary.c06_evidence_classification.functional_model,
+  "C06: actas físicas agregadas 0005": model.summary.c06_evidence_classification.physical_aggregate_0005,
   "Roku físico: casos con criterio pendiente": model.summary.roku_physical_diagnostic.cases_open,
 
   "Tareas iniciadas con evidencia histórica": model.summary.completion_control.historically_started ?? 0,

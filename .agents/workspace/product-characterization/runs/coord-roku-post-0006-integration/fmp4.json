@@ -1,0 +1,75 @@
+{
+  "checks": "PASS",
+  "http_requests": [
+    [
+      "/stream.m3u8",
+      200
+    ],
+    [
+      "/stream.m3u8",
+      200
+    ],
+    [
+      "/stream.m4s",
+      200
+    ],
+    [
+      "/stream.m4s",
+      206
+    ],
+    [
+      "/stream.m4s",
+      206
+    ],
+    [
+      "/stream.m4s",
+      206
+    ],
+    [
+      "/stream.m4s",
+      206
+    ],
+    [
+      "/stream.m4s",
+      206
+    ],
+    [
+      "/stream.m4s",
+      416
+    ],
+    [
+      "/stream.m4s",
+      416
+    ],
+    [
+      "/missing.m4s",
+      404
+    ]
+  ],
+  "ranges": [
+    [
+      0,
+      826
+    ],
+    [
+      826,
+      16437
+    ],
+    [
+      17263,
+      15955
+    ],
+    [
+      33218,
+      18510
+    ],
+    [
+      51728,
+      18552
+    ]
+  ],
+  "media_sha256": "1019bab209ae001bcc804bcce1f233790f946587bcc93b8869cc68ac201118f7",
+  "decode": "PASS",
+  "productive_delegation": "PASS",
+  "device": "NOT_RUN"
+}

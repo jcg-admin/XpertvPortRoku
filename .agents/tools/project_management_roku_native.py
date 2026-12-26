@@ -779,3 +779,67 @@ def apply_c06_candidate(root, sheets, summary):
         "engineering_only_fronts": sum(not row["overlays"] for row in fronts.values()),
         "physical_campaigns_not_run": 1,
     }
+
+
+POST_0006 = (".agents/workspace/product-characterization/runs/"
+             "coord-roku-post-0006-integration/")
+POST_0006_CLASSES = {
+    "integration": {"codec.json", "fmp4.json", "subtitles.txt"},
+    "functional_model": {"item-error.log"},
+}
+
+
+def c06_evidence_classes(scope, physical):
+    """Clasifica expedientes por objeto probado, no por el número de aserciones."""
+    followup = CONSOLIDATED.replace("coord-roku-only-0005/", "coord-roku-only-followup/")
+    source = {path for front in scope["fronts"] for path in front["evidence"]}
+    if len(source) != sum(len(front["evidence"]) for front in scope["fronts"]):
+        raise ValueError("Repeated C06 evidence in multiple fronts")
+    groups = {
+        "unit": {followup + "subtitle.green.log"},
+        "integration": {followup + "live-segment-origin-http.json"},
+        "functional_model": {followup + name for name in (
+            "layout.green.log", "live-state.green.log", "vod-tristate.green.log",
+            "catalog.green.log", "lab-launch-render-replay.json", "vod-origin.green.log")}
+        | {CONSOLIDATED.replace("0005/", "0006/") + "archive-regressions.log"},
+    }
+    flattened = [path for paths in groups.values() for path in paths]
+    if set(flattened) != source or len(flattened) != len(source):
+        raise ValueError("Missing or overlapping C06 evidence classification")
+    if (scope["physical_execution"] != "NOT_RUN" or scope["acceptance"] != "not_granted"
+            or physical["physical_acceptance"] != "not_granted"
+            or physical["individual_case_mapping_verified"] is not False):
+        raise ValueError("Unqualified C06 evidence cannot certify physical cases")
+    return {**groups, "physical_aggregate_0005": {CONSOLIDATED_PHYSICAL}}
+
+
+def apply_c06_evidence_classes(root, sheets, summary):
+    """Proyecta una partición no aditiva y mantiene separado el cambio de paquete."""
+    scope = audit.read(root, C06_SCOPE)
+    physical = audit.read(root, CONSOLIDATED_PHYSICAL)
+    classes = c06_evidence_classes(scope, physical)
+    followup = audit.read(root, POST_0006 + "receipt.json")
+    expected = set().union(*POST_0006_CLASSES.values())
+    if (set(followup["evidence"]) != expected or
+            any(followup[key] != "NOT_RUN" for key in ("physical_execution", "provider_execution"))):
+        raise ValueError("Unexpected post-0006 evidence scope")
+    audit.git(root, "merge-base", "--is-ancestor", followup["base_revision"], "HEAD")
+    for name, checksum in followup["evidence"].items():
+        if audit.digest((root / (POST_0006 + name)).read_bytes()) != checksum:
+            raise ValueError(f"Post-0006 evidence bytes differ: {name}")
+    for category, names in POST_0006_CLASSES.items():
+        classes[category].update(POST_0006 + name for name in names)
+    refs = sheets["References"]["rows"]
+    for category, paths in classes.items():
+        for path in sorted(paths):
+            refs.append(["c06_evidence_" + category, path, path])
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[12] += (" La evidencia local de 0006 se separa en unidad, integración y conducta "
+                "funcional de modelo. El acta agregada física pertenece sólo a 0005; "
+                "no verifica casos individuales ni sustituye el NOT_RUN de 0006. "
+                "El seguimiento local prueba MPEG-TS AVC/HEVC/AAC, fMP4 por rangos y SRT por "
+                "HTTP, además de errores tardíos de catálogo en modelo. "
+                "No se ejecutaron el proveedor ni las interfaces físicas de Roku.")
+    summary["c06_evidence_classification"] = {
+        key: len(paths) for key, paths in classes.items()
+    }
