@@ -95,6 +95,8 @@ sub init()
     m.menuSubItems = []
     m.menuAudioKey = ""
     m.menuAudioDirty = false
+    m.menuSubtitleKey = ""
+    m.menuSubtitleDirty = false
     m.audioMenuPlaybackSerial = 0
     m.screenModeIdx = LoadPlayerPrefInt("screen_mode", 0, 0, 4)
     m.subSizeIdx    = LoadPlayerPrefInt("sub_size", 1, 0, 2)
@@ -2292,6 +2294,8 @@ function ClosePlayerMenu(dummy = "" as Dynamic) as Boolean
     m.menuSubMode = ""
     m.menuAudioKey = ""
     m.menuAudioDirty = false
+    m.menuSubtitleKey = ""
+    m.menuSubtitleDirty = false
     m.top.menuOpen = false
     return true
 end function
@@ -2842,6 +2846,21 @@ function AudioMenuKey(items as Object) as String
     return key
 end function
 
+function SubtitleMenuKey(items as Object) as String
+    key = AudioKeyPart(m.audioMenuPlaybackSerial) + AudioKeyPart(m.liveGen) + AudioKeyPart(m.vodGen)
+    for each item in items
+        key = key + AudioKeyPart(item.kind) + AudioKeyPart(item.trackId)
+        key = key + AudioKeyPart(item.idx) + AudioKeyPart(item.label) + AudioKeyPart(item.url)
+    end for
+    return key
+end function
+
+sub RememberSubtitleMenu()
+    currentKey = SubtitleMenuKey(m.menuSubItems)
+    if m.menuSubtitleKey <> invalid and m.menuSubtitleKey <> "" and m.menuSubtitleKey <> currentKey then m.menuSubtitleDirty = true
+    m.menuSubtitleKey = currentKey
+end sub
+
 function HandleMenuKey(key as String) as Boolean
     if not m.menuOpen then return false
     if key = "options"
@@ -2864,6 +2883,14 @@ function HandleMenuKey(key as String) as Boolean
             end if
             if m.video = invalid or m.video.content = invalid then return true
         end if
+        if m.menuSubMode = "subs" and key = "OK"
+            if m.video = invalid or m.video.content = invalid then return true
+            if m.menuSubtitleDirty = true or m.menuSubtitleKey <> SubtitleMenuKey(m.menuSubItems)
+                RenderPlayerMenu()
+                m.menuSubtitleDirty = false
+                return true
+            end if
+        end if
         if m.menuSubItems.Count() = 0
             m.menuSubMode = ""
             RenderPlayerMenu()
@@ -2880,11 +2907,13 @@ function HandleMenuKey(key as String) as Boolean
             m.menuSubCursor = (m.menuSubCursor - 1 + m.menuSubItems.Count()) mod m.menuSubItems.Count()
             RenderPlayerMenu()
             m.menuAudioDirty = false
+            m.menuSubtitleDirty = false
             return true
         else if key = "down"
             m.menuSubCursor = (m.menuSubCursor + 1) mod m.menuSubItems.Count()
             RenderPlayerMenu()
             m.menuAudioDirty = false
+            m.menuSubtitleDirty = false
             return true
         else if key = "OK"
             chosen = m.menuSubItems[m.menuSubCursor]
@@ -2976,6 +3005,10 @@ sub RenderPlayerMenu()
     if m.menuSubMode <> "audio"
         m.menuAudioKey = ""
         m.menuAudioDirty = false
+    end if
+    if m.menuSubMode <> "subs"
+        m.menuSubtitleKey = ""
+        m.menuSubtitleDirty = false
     end if
     MAIN_W = 810
     SUB_W  = 590
@@ -3071,6 +3104,9 @@ sub RenderPlayerMenu()
             currentKey = AudioMenuKey(m.menuSubItems)
             if m.menuAudioKey <> "" and m.menuAudioKey <> currentKey then m.menuAudioDirty = true
             m.menuAudioKey = currentKey
+        end if
+        if m.menuSubMode = "subs"
+            RememberSubtitleMenu()
         end if
         SUB_X = PANEL_X + MAIN_W + GAP_X
         VISIBLE_SUB = 7

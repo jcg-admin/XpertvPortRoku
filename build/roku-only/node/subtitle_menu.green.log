@@ -1,0 +1,6 @@
+PASS {"actual":"","expected":"","label":"Stale confirm must not select a replacement subtitle ID"}
+PASS {"actual":"","expected":"","label":"Stale confirm must not cross playback attempts with equal tracks"}
+PASS {"actual":"A","expected":"A","label":"Explicit re-confirmation selects current subtitle"}
+PASS {"actual":"B","expected":"B","label":"Stable rendered subtitle selects on first confirm"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
