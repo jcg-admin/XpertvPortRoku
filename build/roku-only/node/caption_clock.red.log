@@ -1,0 +1,7 @@
+RED: CurPos rejected the two fractional playhead samples
+FAIL {"actual":"","expected":"fractional","label":"Remote caption sync keeps fractional playhead"}
+FAIL {"actual":"","expected":"fractional","label":"Shadow tracks exact same caption"}
+PASS {"actual":"","expected":"","label":"Next offset clears ended cue"}
+PASS {"actual":1,"expected":1,"label":"Remote nudge retains selected offset"}
+FAILURES= 2
+SUMMARY red 2 PASS 2 FAIL
