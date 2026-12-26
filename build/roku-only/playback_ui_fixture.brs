@@ -42,13 +42,16 @@ sub Main()
     m.playingVod = false
     m.playStartedAt = 0
     m.liveGen = 1
-    m.spinner = {visible:false}
+    m.spinner = {visible:false,control:"stop"}
     m.playbackStatus = {message:"",visible:false}
     m.video = {state:"buffering",errorCode:-1}
     m.top = {}
     OnVideoState({GetData:state_data,data:"buffering"})
     check_value("Current buffering activates spinner", true, m.spinner.visible)
     check_value("Current buffering shows a status without numeric progress", "Cargando contenido…", m.playbackStatus.message)
+    check_value("Buffering starts the native animation", "start", m.spinner.control)
+    OnVideoState({GetData:state_data,data:"stopped"})
+    check_value("Retired stop preserves current overlay", "Cargando contenido…", m.playbackStatus.message)
     m.video.state = "error"
     OnVideoState({GetData:state_data,data:"error"})
     check_value("Terminal error hides spinner", false, m.spinner.visible)
@@ -62,5 +65,6 @@ sub Main()
     m.video.state = "stopped"
     OnVideoState({GetData:state_data,data:"stopped"})
     check_value("Stop clears previously active spinner", false, m.spinner.visible)
+    check_value("Stop halts the native animation", "stop", m.spinner.control)
     print "FAILURES="; m.failures.ToStr()
 end sub

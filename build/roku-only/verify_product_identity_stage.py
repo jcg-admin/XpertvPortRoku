@@ -92,6 +92,11 @@ def verify_checkout():
         receipt = json.loads(proof_path.read_bytes())
         authority = "454655aeee938eecaeaed1e96145414e6f77a545"
         successor = receipt["source_revision"]
+        ui_proof = (proof_path.parent.parent / "coord-roku-scenegraph-ui/receipt.json")
+        if ui_proof.is_file():
+            ui_revision = json.loads(ui_proof.read_bytes())["source_revision"]
+            git("merge-base", "--is-ancestor", successor, ui_revision)
+            successor = ui_revision
         git("merge-base", "--is-ancestor", authority, successor)
         git("merge-base", "--is-ancestor", successor, "HEAD")
 

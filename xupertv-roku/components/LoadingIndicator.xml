@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="LoadingIndicator" extends="Group">
+  <interface>
+    <field id="control" type="string" alias="busySpinner.control" />
+  </interface>
   <children>
-    <BusySpinner />
+    <BusySpinner id="busySpinner" uri="theme:ActionHudSpinner" control="stop" />
   </children>
 </component>

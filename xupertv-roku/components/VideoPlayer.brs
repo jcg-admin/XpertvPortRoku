@@ -834,7 +834,7 @@ sub TryStartVodViaBridge(variant as Object)
     m.playingBridge = false
     SetPlaybackUiState("loading")
     SetVodPlaybackState("PLAYBACK_LOADING")
-    FlashAV("Conectando con Puente PC (" + host + ")...")
+    FlashAV("Conectando con Puente PC…")
     seekStart = 0
     if m.pendingVodSeek <> invalid and m.pendingVodSeek > 0
         seekStart = m.pendingVodSeek
@@ -1908,6 +1908,10 @@ sub OnVideoState(event as Object)
         end if
     end if
     state = event.GetData()
+    ' No dejes que un final en cola oculte una reproducción nueva.
+    if state = "stopped" or state = "closed" or state = "finished"
+        if m.video.state <> invalid and m.video.state <> state then return
+    end if
     if state = "error"
         print "[XuperVideo] state=error mode="; m.osdMode; " errCode="; m.video.errorCode
     else if state = "playing"
@@ -2003,7 +2007,14 @@ end sub
 
 sub SetPlaybackUiState(state as String)
     busy = state = "loading" or state = "buffering"
-    if m.spinner <> invalid then m.spinner.visible = busy
+    if m.spinner <> invalid
+        m.spinner.visible = busy
+        if busy
+            m.spinner.control = "start"
+        else
+            m.spinner.control = "stop"
+        end if
+    end if
     status = ""
     if state = "loading"
         status = "Preparando reproducción…"

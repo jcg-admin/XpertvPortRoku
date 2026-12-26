@@ -30,9 +30,9 @@ def main():
     print(result.stdout, end="")
     outcomes = [line.split()[0] for line in result.stdout.splitlines()
                 if line.startswith(("PASS ", "FAIL "))]
-    expected = ["PASS", "FAIL", "FAIL", "FAIL", "PASS", "PASS", "FAIL"]
+    expected = ["PASS", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "PASS", "PASS", "FAIL", "PASS"]
     if args.expected == "green":
-        expected = ["PASS"] * 7
+        expected = ["PASS"] * 10
     if result.stderr or outcomes != expected:
         raise SystemExit(f"Unexpected playback UI results: {outcomes}; {result.stderr}")
     print(f"SUMMARY playback_ui {outcomes.count('PASS')} PASS {outcomes.count('FAIL')} FAIL")
