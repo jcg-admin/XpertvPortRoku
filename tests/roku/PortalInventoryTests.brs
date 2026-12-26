@@ -42,6 +42,8 @@ sub Main()
     check_value("Retired preference and unlisted base are ignored", "https://two.invalid/api/portalCore/getNextColumns", Api_BuildPortalUrls("columns", config)[0])
     config.hosts = ["vgwbm.uwfyobivh.com"]
     check_value("Explicit authorized selection can admit a candidate", 1, Api_BuildPortalUrls("columns", config).Count())
+    malformed = ParseJSON("{""hosts"":null,""ops"":{""columns"":{""path"":""/getNextColumns""}}}")
+    check_value("Explicit null allowlist does not enable defaults", 0, Api_BuildPortalUrls("columns", malformed).Count())
     config.hosts = []
     check_value("Explicit empty allowlist does not enable defaults", 0, Api_BuildPortalUrls("columns", config).Count())
     m.fixtureConfig = {hosts:["other.invalid"],ops:{columns:{path:"/getNextColumns"}}}

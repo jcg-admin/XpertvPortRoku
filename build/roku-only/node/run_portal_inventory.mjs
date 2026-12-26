@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [interpreter, path, phase] = process.argv.slice(2);
-assert.ok(["red", "green"].includes(phase));
+assert.ok(["red", "green", "null-red"].includes(phase));
 const source = readFileSync(path, "utf8");
 const symbols = ["Api_PortalHosts", "Api_BuildPortalUrls", "Api_HostFromUrl", "Api_BasePathOf"];
 const hasInventory = source.includes("function Api_PortalInventory(");
@@ -44,11 +44,11 @@ try {
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]);
-  assert.equal(outcomes.length, 11);
+  assert.equal(outcomes.length, 12);
   const count = outcomes.filter((mark) => mark === "FAIL").length;
-  assert.equal(count, phase === "red" ? 10 : 0);
+  assert.equal(count, phase === "red" ? 11 : phase === "null-red" ? 1 : 0);
   assert.equal([...result.stdout.matchAll(/^FAILURES=\s*(\d+)$/gm)][0]?.[1], String(count));
-  console.log("SUMMARY portal_inventory " + (11 - count) + " PASS " + count + " FAIL");
+  console.log("SUMMARY portal_inventory " + (12 - count) + " PASS " + count + " FAIL");
 } finally {
   rmSync(lab, {recursive: true, force: true});
 }
