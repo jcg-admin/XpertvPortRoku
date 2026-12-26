@@ -1,0 +1,20 @@
+{
+  "scope": "offline_compiler_control",
+  "red": {
+    "profile": "--no-project",
+    "observation": "BrighterScript attempted to resolve the missing plugin declared in the synthetic source-root configuration",
+    "physical": "NOT_RUN"
+  },
+  "green": {
+    "profile": "explicit_temporary_project",
+    "test_cases": 6,
+    "real_compiler_cases": 2,
+    "staging_written": false,
+    "package_generated": false,
+    "deploy": false,
+    "physical": "NOT_RUN"
+  },
+  "npm_ci_offline_from_existing_cache": "PASS",
+  "lock_readback": "byte_identical",
+  "desktop_csharp_python_references": 0
+}

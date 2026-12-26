@@ -1045,3 +1045,30 @@ def apply_product_identity(root, sheets, summary):
     rtm[10] += " | " + proof
     rtm[12] += " Raíz xupertv-roku e identidad visible verificadas en fuentes; no se emite candidato."
     summary["roku_identity_source_records"] = 1
+
+
+
+def apply_build_architecture(root, sheets, summary):
+    """Conserva compilación, inventario y liberación como hechos separados."""
+    run = ".agents/workspace/product-characterization/runs/coord-roku-build-architecture/"
+    compile_receipt = run + "node-compile.json"
+    inventory_receipt = run + "active-inventory.json"
+    profile = audit.read(root, compile_receipt)
+    inventory = audit.read(root, inventory_receipt)
+    audit.git(root, "merge-base", "--is-ancestor", inventory["revision"], "HEAD")
+    expected = audit.git(root, "ls-tree", "-r", "--name-only", "-z", inventory["revision"], "--", "build/")
+    files = {row["path"] for row in inventory["entries"] if row["presence"] == "tracked_at_revision"}
+    if (files != {name for name in expected.decode().split("\0") if name}
+            or profile["compile"] != "PASS" or profile["physical"] != "NOT_RUN"
+            or any(profile[key] is not False for key in ("package_generated", "staging_written", "deploy"))
+            or profile["lock_sha256"] != audit.digest((root / "build/toolchain/bsc/package-lock.json").read_bytes())):
+        raise ValueError("Incorrect build architecture receipt or qualification scope")
+    sheets["References"]["rows"].extend([
+        ["roku_node_source_compile", "Node 22.16.0 / BSC 0.73.9, sin empaquetado", compile_receipt],
+        ["roku_build_inventory_snapshot", "Clasificación de construcción por revisión", inventory_receipt],
+    ])
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + compile_receipt + " | " + inventory_receipt
+    rtm[12] += (" Validación con Node/BSC, sin Python en el runtime. "
+                "Compilación e inventario no admiten liberación ni reemplazan pruebas BrightScript.")
+    summary["roku_source_compile_control"] = 1
