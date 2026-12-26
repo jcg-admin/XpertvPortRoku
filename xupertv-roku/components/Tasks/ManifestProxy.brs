@@ -5,7 +5,7 @@ sub RunProxy()
     srcUrl  = m.top.srcUrl
     headers = m.top.headers
     if srcUrl = "" or srcUrl = invalid
-        m.top.error = "sin_url"
+        m.top.error = "missing_url"
         return
     end if
     mp = CreateObject("roMessagePort")
@@ -17,7 +17,7 @@ sub RunProxy()
     listener.NotifyReadable(true)
     listener.Listen(4)
     if not listener.eOK()
-        m.top.error = "socket_fallo"
+        m.top.error = "socket_bind_failed"
         return
     end if
     m.top.ready = true

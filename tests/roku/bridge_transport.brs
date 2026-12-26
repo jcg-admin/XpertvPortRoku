@@ -86,7 +86,7 @@ sub check_start_reply()
     check_value("Missing SID becomes empty", "", m.top.result.sid)
     prepare_request("session", 200, FormatJson({ok: true, sid: "alone"}))
     RunBridgeTask()
-    check_value("URL required", "transcode_fallo", m.top.result.error)
+    check_value("URL required", "transcode_failed", m.top.result.error)
 end sub
 
 sub check_stop_reply()
@@ -105,7 +105,7 @@ sub check_stop_reply()
     RunBridgeTask()
     has_sid = _brs_.testData.headers.DoesExist(header)
     check_value("Empty SID omits header", false, has_sid)
-    check_value("Stop refusal", "respuesta_invalida", m.top.result.error)
+    check_value("Stop refusal", "invalid_response", m.top.result.error)
 end sub
 
 sub check_transport_failures()
@@ -115,11 +115,11 @@ sub check_transport_failures()
     prepare_request("session", 200, "")
     _brs_.testData.reply.synthetic_kind = "roOtherEvent"
     RunBridgeTask()
-    check_value("Unexpected event", "evento_inesperado", m.top.result.error)
+    check_value("Unexpected event", "unexpected_event", m.top.result.error)
     prepare_request("session", 200, "")
     _brs_.testData.accept_post = false
     RunBridgeTask()
-    check_value("Post refused", "async_fallo", m.top.result.error)
+    check_value("Post refused", "async_request_failed", m.top.result.error)
     check_value("No wait after refusal", 0, _brs_.testData.deadline)
     check_value("No cancel after refusal", 0, _brs_.testData.cancels)
     for each action in ["session", "stop"]
@@ -185,7 +185,7 @@ sub Main()
     prepare_request("session", 200, "")
     m.top.bridgeHost = "  "
     RunBridgeTask()
-    check_value("No host before transport", "sin_host", m.top.result.error)
+    check_value("No host before transport", "missing_host", m.top.result.error)
     check_value("Missing host generation", 17, m.top.result.generation)
     _brs_.testData.original_type = Type
     _brs_.mockComponent("roUrlTransfer", {

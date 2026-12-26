@@ -5,14 +5,16 @@ import re
 import subprocess
 import tempfile
 
+from roku.source_locator import current
+
 root = Path(__file__).resolve().parents[2]
-app = next(root.glob("Xuper*/source")).parent
-intro = (app / "components/29bd4.brs").read_text().split("sub PlayStartupIntro()")[1].split("end sub")[0]
+app = root / "xupertv-roku"
+intro = current(app, "components/29bd4.brs").read_text().split("sub PlayStartupIntro()")[1].split("end sub")[0]
 assert "duration = 0.5" in intro and "OnIntroTimeout" in intro and "introAudio" not in intro
 
 
 def extract(module, name):
-    code = (app / "source" / (module + ".brs")).read_text()
+    code = current(app, f"source/{module}.brs").read_text()
     return re.search(r"(?ms)^function " + name + r"\(.*?^end function", code)[0] + "\n"
 
 

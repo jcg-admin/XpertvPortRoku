@@ -38,16 +38,16 @@ sub init()
     ]
     m.VOD_GENRES = [
         { name: "Todas",     tag: "" }
-        { name: "Accion",    tag: "Acción" }
+        { name: "Accion", displayName: "Acción",    tag: "Acción" }
         { name: "Drama",     tag: "Drama" }
         { name: "Aventuras", tag: "Aventuras" }
         { name: "Crimen",    tag: "Crimen" }
-        { name: "Sci-Fi",    tag: "Ciencia ficción" }
+        { name: "Sci-Fi", displayName: "Ciencia ficción",    tag: "Ciencia ficción" }
         { name: "Comedia",   tag: "Comedia" }
         { name: "Romance",   tag: "Romántico" }
-        { name: "Animacion", tag: "Animación" }
+        { name: "Animacion", displayName: "Animación", tag: "Animación" }
         { name: "Familia",   tag: "Familia" }
-        { name: "Fantasia",  tag: "Fantastico" }
+        { name: "Fantasia", displayName: "Fantasía",  tag: "Fantastico" }
         { name: "Suspenso",  tag: "Suspenso" }
         { name: "Horror",    tag: "Horror" }
         { name: "Misterio",  tag: "Misterio" }
@@ -234,7 +234,13 @@ function PreviewBtnCount() as Integer
     return 2
 end function
 sub SetGridError(context as String, detail as Dynamic)
-    m.errorDetail = context + ": " + SafeStr(detail)
+    message = SafeStr(detail)
+    if message = "missing_url" then message = "No se configuró la dirección del servicio."
+    if message = "no_response" then message = "El servicio no respondió."
+    if message = "async_request_failed" then message = "No se pudo iniciar la solicitud."
+    if message = "unexpected_event" then message = "El servicio devolvió un evento inesperado."
+    if message = "non_json_response" then message = "El servicio devolvió una respuesta inválida."
+    m.errorDetail = context + ": " + message
     if m.errorDetail = context + ": " then m.errorDetail = context + ": error desconocido"
     m.gridState = "error"
     RenderGrid()
@@ -1018,7 +1024,7 @@ sub RenderHeader()
     else if nav.id = "settings"
         m.sectionTitle.text = "Configuración"
     else if m.categories.Count() > 0 and not m.seriesMode
-        m.sectionTitle.text = SafeStr(m.categories[m.catIdx].name)
+        m.sectionTitle.text = CategoryDisplayName(m.categories[m.catIdx])
     else if not m.seriesMode
         m.sectionTitle.text = nav.label
     end if
@@ -1042,7 +1048,7 @@ sub RenderHeader()
     else if IsLiveSection(nav.id)
         catTxt = ""
         if nav.id = "vivo" and m.catIdx >= 0 and m.catIdx < m.categories.Count()
-            catTxt = SafeStr(m.categories[m.catIdx].name) + "  ·  "
+            catTxt = CategoryDisplayName(m.categories[m.catIdx]) + "  ·  "
         end if
         favCount = m.favList.Count()
         favTxt = Tern(favCount > 0 and nav.id = "vivo", "  ·  " + favCount.ToStr() + " en Favoritos", "")
@@ -1100,6 +1106,11 @@ sub RenderHardwareSummary()
         m.hardwareCompat1.text = "Los perfiles H.264 y HEVC probados no son compatibles con este Roku."
     end if
 end sub
+function CategoryDisplayName(category as Object) as String
+    label = SafeStr(category.displayName)
+    if label <> "" then return label
+    return SafeStr(category.name)
+end function
 sub RenderCategories()
     m.catRow.RemoveChildren(m.catRow.GetChildren(-1, 0))
     m.liveCatOverlay.RemoveChildren(m.liveCatOverlay.GetChildren(-1, 0))
@@ -1120,7 +1131,7 @@ sub RenderCategories()
     AVAIL_W = 1520
     widths = []
     for i = 0 to m.categories.Count() - 1
-        label = SafeStr(m.categories[i].name)
+        label = CategoryDisplayName(m.categories[i])
         widths.Push(TextW(label, FS) + 46)
     end for
     shift = 0
@@ -1133,7 +1144,7 @@ sub RenderCategories()
     end if
     x = shift
     for i = 0 to m.categories.Count() - 1
-        label = SafeStr(m.categories[i].name)
+        label = CategoryDisplayName(m.categories[i])
         w = widths[i]
         if x + w > -50 and x < AVAIL_W + 50
             chip = m.catRow.CreateChild("Group")
@@ -1261,7 +1272,7 @@ sub RenderLiveCategories()
             textX = 48
         end if
         label = row.CreateChild("Label")
-        label.text = SafeStr(cat.name)
+        label.text = CategoryDisplayName(cat)
         label.font = ThemeFont(19, focused or selected or isFavEntry)
         if focused and isFavEntry
             label.color = "0x060B18FF"
@@ -1304,7 +1315,7 @@ sub CalculateFullPanelWidth(mode as String)
         end for
         m.fullPanelWidth = widest + 196
         if m.catIdx >= 0 and m.catIdx < m.categories.Count()
-            headingWidth = TextW(UCase(SafeStr(m.categories[m.catIdx].name)), 25) + 60
+            headingWidth = TextW(UCase(CategoryDisplayName(m.categories[m.catIdx])), 25) + 60
             if headingWidth > m.fullPanelWidth then m.fullPanelWidth = headingWidth
         end if
         if m.fullPanelWidth < 460 then m.fullPanelWidth = 460
@@ -1353,7 +1364,7 @@ sub RenderFullLivePanel()
     title.font = ThemeFont(25, true) : title.color = THEME_TEXT()
     title.ellipsisText = "..."
     if m.fullPanelMode = "channels" and m.catIdx >= 0 and m.catIdx < m.categories.Count()
-        title.text = UCase(SafeStr(m.categories[m.catIdx].name))
+        title.text = UCase(CategoryDisplayName(m.categories[m.catIdx]))
     else
         title.text = "CATEGORÍAS"
     end if
@@ -1634,7 +1645,7 @@ sub MakeLiveBrowser()
     if IsValidStr(SafeStr(it._favCategoryName)) and (m.NAV[m.navIdx].id = "favs" or (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsFavCat(m.categories[m.catIdx])))
         catTagTxt = UCase(SafeStr(it._favCategoryName))
     else if m.catIdx >= 0 and m.catIdx < m.categories.Count()
-        catTagTxt = UCase(SafeStr(m.categories[m.catIdx].name))
+        catTagTxt = UCase(CategoryDisplayName(m.categories[m.catIdx]))
     end if
     catTag = preview.CreateChild("Label")
     catTag.text = catTagTxt

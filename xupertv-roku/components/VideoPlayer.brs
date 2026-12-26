@@ -869,7 +869,7 @@ sub OnBridgeSessionResult(event as Object)
     m.playingBridge = false
     SetVodPlaybackState("PLAYBACK_FAILED")
     m.top.lastErrorCode = -1005
-    m.top.lastErrorMessage = "Puente PC no disponible (" + SafeStr(res.error) + ")"
+    m.top.lastErrorMessage = "Puente PC no disponible. Verifica que esté conectado e inténtalo de nuevo."
     m.top.state = "nocodec"
 end sub
 sub StopPcBridge()

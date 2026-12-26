@@ -12,7 +12,7 @@ sub PortalRequestTask()
         cand.Push(m.top.url)
     end if
     if cand.Count() = 0
-        m.top.error = "sin_url"
+        m.top.error = "missing_url"
         return
     end if
 
@@ -22,7 +22,7 @@ sub PortalRequestTask()
     if maxTry > 6 then maxTry = 6
     timeoutMs = 20000
     if maxTry > 1 then timeoutMs = 11000
-    lastErr = "sin_respuesta"
+    lastErr = "no_response"
 
     for i = 0 to maxTry - 1
         targetUrl = cand[i]
@@ -39,14 +39,14 @@ sub PortalRequestTask()
         port = CreateObject("roMessagePort")
         req.SetMessagePort(port)
         if not req.AsyncPostFromString(body)
-            lastErr = "async_fallo"
+            lastErr = "async_request_failed"
         else
             msg = wait(timeoutMs, port)
             if msg = invalid
                 req.AsyncCancel()
                 lastErr = "timeout_" + Int(timeoutMs / 1000).ToStr() + "s"
             else if type(msg) <> "roUrlEvent"
-                lastErr = "evento_inesperado"
+                lastErr = "unexpected_event"
             else
                 code = msg.GetResponseCode()
                 if code = 200
@@ -56,7 +56,7 @@ sub PortalRequestTask()
                         m.top.rawResp = resp
                         return
                     end if
-                    lastErr = "respuesta_no_json"
+                    lastErr = "non_json_response"
                 else
                     lastErr = "http_" + code.ToStr()
                 end if

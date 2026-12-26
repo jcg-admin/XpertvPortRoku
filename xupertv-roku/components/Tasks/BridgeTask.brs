@@ -7,7 +7,7 @@ sub RunBridgeTask()
     act = LCase(SafeStr(m.top.action))
     host = SafeStr(m.top.bridgeHost).Trim()
     if host = ""
-        m.top.result = { ok: false, generation: gen, error: "sin_host" }
+        m.top.result = { ok: false, generation: gen, error: "missing_host" }
         return
     end if
     if Left(host, 7) <> "http://" and Left(host, 8) <> "https://"
@@ -23,7 +23,7 @@ sub RunBridgeTask()
     if act = "ping"
         req.SetUrl(baseUrl + "/ping")
         if not req.AsyncGetToString()
-            m.top.result = { ok: false, generation: gen, error: "async_fallo" }
+            m.top.result = { ok: false, generation: gen, error: "async_request_failed" }
             return
         end if
         msg = wait(2000, port)
@@ -38,7 +38,7 @@ sub RunBridgeTask()
         end if
         data = ParseJSON(msg.GetString())
         if data = invalid or data.ok <> true
-            m.top.result = { ok: false, generation: gen, error: "respuesta_invalida" }
+            m.top.result = { ok: false, generation: gen, error: "invalid_response" }
             return
         end if
         m.top.result = {
@@ -58,7 +58,7 @@ sub RunBridgeTask()
             if sid <> "" then req.AddHeader("X-XuperTV-Sid", sid)
         end if
         if not req.AsyncPostFromString("{}")
-            m.top.result = { ok: false, generation: gen, error: "async_fallo" }
+            m.top.result = { ok: false, generation: gen, error: "async_request_failed" }
             return
         end if
         msg = wait(1200, port)
@@ -68,7 +68,7 @@ sub RunBridgeTask()
             return
         end if
         if type(msg) <> "roUrlEvent"
-            m.top.result = { ok: false, generation: gen, error: "evento_inesperado" }
+            m.top.result = { ok: false, generation: gen, error: "unexpected_event" }
             return
         end if
         code = msg.GetResponseCode()
@@ -78,7 +78,7 @@ sub RunBridgeTask()
         end if
         data = ParseJSON(msg.GetString())
         if type(data) <> "roAssociativeArray" or data.ok <> true
-            m.top.result = { ok: false, generation: gen, error: "respuesta_invalida" }
+            m.top.result = { ok: false, generation: gen, error: "invalid_response" }
             return
         end if
         m.top.result = { ok: true, generation: gen }
@@ -91,7 +91,7 @@ sub RunBridgeTask()
         body = "{}"
         if m.top.payload <> invalid then body = FormatJson(m.top.payload)
         if not req.AsyncPostFromString(body)
-            m.top.result = { ok: false, generation: gen, error: "async_fallo" }
+            m.top.result = { ok: false, generation: gen, error: "async_request_failed" }
             return
         end if
         msg = wait(18000, port)
@@ -101,7 +101,7 @@ sub RunBridgeTask()
             return
         end if
         if type(msg) <> "roUrlEvent"
-            m.top.result = { ok: false, generation: gen, error: "evento_inesperado" }
+            m.top.result = { ok: false, generation: gen, error: "unexpected_event" }
             return
         end if
         code = msg.GetResponseCode()
@@ -111,7 +111,7 @@ sub RunBridgeTask()
         end if
         data = ParseJSON(msg.GetString())
         if data = invalid or data.ok <> true or SafeStr(data.playUrl) = ""
-            errStr = "transcode_fallo"
+            errStr = "transcode_failed"
             if data <> invalid and SafeStr(data.error) <> "" then errStr = SafeStr(data.error)
             m.top.result = { ok: false, generation: gen, error: errStr }
             return
@@ -126,5 +126,5 @@ sub RunBridgeTask()
         return
     end if
 
-    m.top.result = { ok: false, generation: gen, error: "accion_desconocida" }
+    m.top.result = { ok: false, generation: gen, error: "unknown_action" }
 end sub
