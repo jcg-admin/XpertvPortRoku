@@ -9,7 +9,9 @@ const [interpreter, path, phase] = process.argv.slice(2);
 assert.ok(["red", "green", "null-red"].includes(phase));
 const source = readFileSync(path, "utf8");
 const symbols = ["Api_PortalHosts", "Api_BuildPortalUrls", "Api_HostFromUrl", "Api_BasePathOf"];
+const hasDefaults = source.includes("function Api_DefaultPortalHosts(");
 const hasInventory = source.includes("function Api_PortalInventory(");
+if (hasDefaults) symbols.push("Api_DefaultPortalHosts", "Api_NormalizePortalHost");
 if (hasInventory) {
   symbols.push("Api_PortalInventory", "Api_NormalizePortalHost");
 }
@@ -20,7 +22,22 @@ const bodies = symbols.map((symbol) => {
 });
 const tests = new URL("../../../tests/roku/", import.meta.url);
 let fixture = readFileSync(new URL("PortalInventoryTests.brs", tests), "utf8");
-if (hasInventory) {
+if (hasDefaults) {
+  const docPath = new URL("../../../doc/engineering/portal-host-inventory.json", import.meta.url);
+  const inventory = JSON.parse(readFileSync(docPath, "utf8"));
+  const aliases = new Map(inventory.map((row, index) => [row.host, "fixture-" + (index + 1) + ".invalid"]));
+  const defaultsIndex = symbols.indexOf("Api_DefaultPortalHosts");
+  bodies[defaultsIndex] = bodies[defaultsIndex].replace(/"([a-z0-9.-]+)"/g, (_match, host) => {
+    assert.ok(aliases.has(host), "Undocumented runtime default");
+    return JSON.stringify(aliases.get(host));
+  });
+  const rows = inventory.map((row) => "        {host:" + JSON.stringify(aliases.get(row.host))
+    + ", disposition:" + JSON.stringify(row.disposition) + "}");
+  bodies.push(["function FixtureInventory() as Object", "    return [", ...rows, "    ]", "end function"].join("\n"));
+  const candidate = inventory.find((row) => row.disposition === "candidate_only");
+  assert.ok(candidate);
+  fixture = fixture.replace(JSON.stringify(candidate.host), JSON.stringify(aliases.get(candidate.host)));
+} else if (hasInventory) {
   fixture = fixture.replace("FixtureInventory()", "Api_PortalInventory()");
 } else {
   bodies.push([

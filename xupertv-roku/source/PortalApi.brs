@@ -15,20 +15,18 @@ function AsInt(v as Dynamic) as Integer
     if Type(v) = "String" or Type(v) = "roString" then return Int(Val(v))
     return Int(v)
 end function
-function Api_PortalInventory() as Object
+function Api_DefaultPortalHosts() as Object
     return [
-        {host:"edastu.udigkkrc.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
-        {host:"brkhzs.udigkkrc.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
-        {host:"mptec.dhkrxuzcy.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
-        {host:"ftmrmy.jdfey0cd.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
-        {host:"fuxok.nguvmqhpk.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
-        {host:"eajmnp.hcgv1dt8.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
-        {host:"hinumz.a878kkoyc.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
-        {host:"krdwvd.swcaw7qx.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
-        {host:"osuhk.m3x8o50te.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
-        {host:"oogoy.f30c96w8.com", source:"roku_existing", role:"portal_core", disposition:"deployed_default"}
-        {host:"vgwbm.uwfyobivh.com", source:"windows_reference", role:"portal_core", disposition:"candidate_only"}
-        {host:"rokbd.ysrkwctjg.com", source:"windows_reference", role:"portal_core", disposition:"candidate_only"}
+        "edastu.udigkkrc.com"
+        "brkhzs.udigkkrc.com"
+        "mptec.dhkrxuzcy.com"
+        "ftmrmy.jdfey0cd.com"
+        "fuxok.nguvmqhpk.com"
+        "eajmnp.hcgv1dt8.com"
+        "hinumz.a878kkoyc.com"
+        "krdwvd.swcaw7qx.com"
+        "osuhk.m3x8o50te.com"
+        "oogoy.f30c96w8.com"
     ]
 end function
 function Api_NormalizePortalHost(value as Dynamic) as String
@@ -65,10 +63,7 @@ function Api_PortalHosts(config = invalid as Dynamic) as Object
         end for
         return active
     end if
-    for each entry in Api_PortalInventory()
-        if entry.disposition = "deployed_default" then active.Push(entry.host)
-    end for
-    return active
+    return Api_DefaultPortalHosts()
 end function
 function Api_HostFromUrl(u as String) as String
     s = SafeStr(u).Replace("https://", "").Replace("http://", "")

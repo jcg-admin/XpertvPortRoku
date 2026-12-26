@@ -8,24 +8,33 @@ import { join, resolve } from "node:path";
 
 const [interpreter, file] = process.argv.slice(2);
 const source = readFileSync(file, "utf8");
-const names = ["Api_PortalInventory", "Api_PortalHosts", "Api_NormalizePortalHost",
+const names = ["Api_DefaultPortalHosts", "Api_PortalHosts", "Api_NormalizePortalHost",
   "Api_BuildPortalUrls", "Api_HostFromUrl", "Api_BasePathOf"];
 const bodies = names.map((name) => {
   const found = [...source.matchAll(new RegExp("^function " + name + "\\([^\\n]*\\n[\\s\\S]*?^end function\\r?$", "gm"))];
   assert.equal(found.length, 1, name);
   return found[0][0];
 });
-const inventoryRows = [...bodies[0].matchAll(/\{host:"([^"]+)", source:"([^"]+)", role:"([^"]+)", disposition:"([^"]+)"\}/g)];
-assert.equal(inventoryRows.length, 12, "Documentary inventory cardinality");
-assert.equal(new Set(inventoryRows.map((row) => row[1])).size, 12, "Documentary host identity");
-assert.equal(inventoryRows.filter((row) => row[4] === "candidate_only").length, 2, "Documentary candidate cardinality");
-const defaultOrder = inventoryRows.filter((row) => row[4] === "deployed_default").map((row) => row[1]);
+const docPath = new URL("../../../doc/engineering/portal-host-inventory.json", import.meta.url);
+const inventory = JSON.parse(readFileSync(docPath, "utf8"));
+assert.equal(inventory.length, 12, "Documentary inventory cardinality");
+assert.equal(new Set(inventory.map((row) => row.host)).size, 12, "Documentary host identity");
+assert.equal(inventory.filter((row) => row.disposition === "candidate_only" &&
+  row.role === "portal_core" && row.source === "windows_reference").length, 2, "Documentary candidate cardinality");
+const docDefaults = inventory.filter((row) => row.disposition === "deployed_default" &&
+  row.role === "portal_core" && row.source === "roku_existing").map((row) => row.host);
+const defaultOrder = [...bodies[0].matchAll(/^\s*"([a-z0-9.-]+)"\s*$/gm)].map((row) => row[1]);
 assert.equal(defaultOrder.length, 10, "Authorized fallback cardinality");
-console.log("Authorized default order SHA-256: " + createHash("sha256").update(JSON.stringify(defaultOrder)).digest("hex"));
+const digest = (hosts) => createHash("sha256").update(JSON.stringify(hosts)).digest("hex");
+const expectedOrder = "dea0534a2c452db43ba089b0a8e0218589a57e95422c2f122b59daf905655681";
+assert.equal(digest(defaultOrder), expectedOrder, "Runtime fallback order changed");
+assert.equal(digest(docDefaults), expectedOrder, "Documentary fallback order changed");
+console.log("Authorized default order SHA-256: " + expectedOrder);
 
 let alias = 0;
-bodies[0] = bodies[0].replace(/host:"[^"]+"/g, () => 'host:"fixture-' + (++alias) + '.invalid"');
-assert.equal(alias, 12);
+bodies[0] = bodies[0].replace(/^(\s*)"[a-z0-9.-]+"(\s*)$/gm,
+  (_row, indent, whitespace) => indent + '"fixture-' + (++alias) + '.invalid"' + whitespace);
+assert.equal(alias, 10);
 const tests = new URL("../../../tests/roku/", import.meta.url);
 const read = (name) => readFileSync(new URL(name, tests), "utf8");
 const lab = mkdtempSync(join(tmpdir(), "xpr-portal-inventory-boundary-"));
