@@ -915,6 +915,8 @@ sub StopPcBridge()
 end sub
 function StreamFormatForUrl(url as String) as String
     path = LCase(url)
+    fragmentPos = Instr(1, path, "#")
+    if fragmentPos > 0 then path = Left(path, fragmentPos - 1)
     queryPos = Instr(1, path, "?")
     if queryPos > 0 then path = Left(path, queryPos - 1)
     if Right(path, 5) = ".m3u8" then return "hls"
@@ -1610,7 +1612,7 @@ sub OnVodUrlSet(event as Object)
     if m.vodCoverPoster <> invalid then m.vodCoverPoster.uri = SafeStr(m.top.channelLogo)
     m.liveBadge.visible = false
     m.liveBadgeLbl.visible = false
-    PlayUrl(url, invalid, false)
+    PlayUrl(url, invalid, false, StreamFormatForUrl(url))
 end sub
 sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "hls" as String)
     if m.video.state = "error" or m.video.state = "finished"
