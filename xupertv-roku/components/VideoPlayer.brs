@@ -238,7 +238,7 @@ sub OnTransport(event as Object)
 end sub
 sub NudgeSub(delta as Float)
     m.subOffset = m.subOffset + delta
-    RenderSubAt(CurPos())
+    RenderSubAt(SubtitlePosition())
     sign = "+"
     if m.subOffset < 0 then sign = ""
     FlashAV("Sub sync: " + sign + Str(m.subOffset).Trim() + "s")
@@ -1713,7 +1713,7 @@ sub LoadSub(url as String)
     if cached <> invalid
         m.subCues = cached
         m.subGroup.visible = true
-        RenderSubAt(CurPos())
+        RenderSubAt(SubtitlePosition())
         return
     end if
     m.srtTask = CreateObject("roSGNode", "SubtitleTask")
@@ -1739,14 +1739,19 @@ sub OnSrtParsed(event as Object)
         return
     end if
     m.subGroup.visible = true
-    RenderSubAt(CurPos())
+    RenderSubAt(SubtitlePosition())
 end sub
 function CurPos() as Integer
     p = m.video.position
     if p = invalid then return 0
     return p
 end function
-sub RenderSubAt(posn as Integer)
+function SubtitlePosition() as Dynamic
+    position = m.video.position
+    if position = invalid then return 0
+    return position
+end function
+sub RenderSubAt(posn as Dynamic)
     if m.subLangIdx < 0 or m.subCues.Count() = 0 then return
     look = posn - m.subOffset
     if look < 0 then look = 0
@@ -2776,7 +2781,7 @@ sub ApplySubItemChoice(subMode as String, it as Object)
             NudgeSub(it.delta)
         else if it.kind = "syncReset"
             m.subOffset = 0.0
-            RenderSubAt(CurPos())
+            RenderSubAt(SubtitlePosition())
             FlashAV("Sub sync: 0.0s")
         else if it.kind = "subsize"
             m.subSizeIdx = it.idx
