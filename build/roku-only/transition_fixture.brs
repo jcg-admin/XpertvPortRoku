@@ -12,8 +12,11 @@ end function
 function event_data() as Integer
     return m.choice
 end function
+function event_field() as String
+    return "buttonSelected"
+end function
 function synthetic_event(node as Object, choice as Integer) as Object
-    return {node: node, choice: choice, GetData: event_data, GetRoSGNode: event_node}
+    return {node: node, choice: choice, GetData: event_data, GetRoSGNode: event_node, GetField: event_field}
 end function
 sub fake_focus(focus as Boolean)
     m.focused = focus

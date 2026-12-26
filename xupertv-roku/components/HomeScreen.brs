@@ -3031,6 +3031,7 @@ sub OnVodDetailError(event as Object)
     RenderVodDetail()
 end sub
 sub CloseVodDetail()
+    RetireVodDetailWarning()
     if m.detailTask <> invalid then m.detailTask.control = "STOP"
     m.detailTask = invalid
     if m.detailProbeTask <> invalid
@@ -3352,17 +3353,34 @@ sub PlayVodDetail()
         dlg.title = "Compatibilidad de video"
         dlg.message = ["El catálogo o historial indica " + codec + ", que este Roku no admite. Podemos buscar otra variante; no se garantiza que exista."]
         dlg.buttons = ["Buscar variante compatible", "Cancelar"]
+        RetireVodDetailWarning()
         m.vodDetailWarning = dlg
         dlg.ObserveField("buttonSelected", "OnVodDetailWarning")
+        dlg.ObserveField("wasClosed", "OnVodDetailWarning")
         m.top.GetScene().dialog = dlg
         return
     end if
     StartVodDetailPlayback()
 end sub
 sub OnVodDetailWarning(event as Object)
-    if event.GetData() = 0 then StartVodDetailPlayback()
-    if m.vodDetailWarning <> invalid then m.vodDetailWarning.UnobserveField("buttonSelected")
+    dlg = event.GetRoSGNode()
+    if dlg = invalid or m.vodDetailWarning = invalid then return
+    if not dlg.IsSameNode(m.vodDetailWarning) then return
+    accepted = (event.GetField() = "buttonSelected" and event.GetData() = 0)
+    RetireVodDetailWarning()
+    if accepted
+        StartVodDetailPlayback()
+    else
+        m.top.SetFocus(true)
+    end if
+end sub
+sub RetireVodDetailWarning()
+    dlg = m.vodDetailWarning
     m.vodDetailWarning = invalid
+    if dlg = invalid then return
+    dlg.UnobserveField("buttonSelected")
+    dlg.UnobserveField("wasClosed")
+    dlg.close = true
 end sub
 function HandleVodDetailKey(key as String) as Boolean
     if m.vodErrorActive then return HandleVodErrorKey(key)

@@ -72,6 +72,8 @@ def assemble(suite, revision=None):
     for path, routine_names in SUITES[suite][1].items():
         raw = (current(ROOT / APP, path).read_bytes() if revision is None
                else revision_bytes(ROOT, revision, path))
+        if suite == "vod-cta" and b"sub RetireVodDetailWarning(" in raw:
+            routine_names = [*routine_names, "RetireVodDetailWarning"]
         for routine in routine_names:
             regex = rb"^(function|sub) " + routine.encode() + rb"\(.*?^end \1\r?(?:\n|$)"
             matches = list(re.finditer(regex, raw, re.M | re.S))

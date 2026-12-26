@@ -12,8 +12,19 @@ end function
 sub Ignore(f as String, cb = "" as String)
 end sub
 function FakeDialog() as Object
-    return {ObserveField:Ignore, UnobserveField:Ignore}
+    return {ObserveField:Ignore, UnobserveField:Ignore, IsSameNode:FakeSame, id:"warning"}
 end function
+function FakeSame(other as Object) as Boolean
+    return m.id = other.id
+end function
+function FakeNode() as Object
+    return m.dlg
+end function
+function FakeField() as String
+    return "buttonSelected"
+end function
+sub FakeFocus(value as Boolean)
+end sub
 function FakeScene() as Object
     return {}
 end function
@@ -40,7 +51,7 @@ sub Setup(codec as String, capable as Dynamic, host as String)
     m.vodDetailMode = "movie"
     m.vodDetailOverlay = {}
     m.vodDetailWarning = invalid
-    m.top = {GetScene:FakeScene,hardwareInfo:{hevc:capable}}
+    m.top = {GetScene:FakeScene,SetFocus:FakeFocus,hardwareInfo:{hevc:capable}}
     m.calls=0
     m.itemId=""
     m.host=host
@@ -52,12 +63,12 @@ sub Main()
     CheckResult("CTA offers variant search","Buscar variante compatible",m.vodDetailWarning.buttons[0])
     CheckResult("catalog metadata not guaranteed",true,Instr(1,m.vodDetailWarning.message[0],"no se garantiza")>0)
     CheckResult("warning does not start by itself",0,m.calls)
-    OnVodDetailWarning({GetData:FakeChoice,choice:0})
+    OnVodDetailWarning({GetData:FakeChoice,GetRoSGNode:FakeNode,GetField:FakeField,dlg:m.vodDetailWarning,choice:0})
     CheckResult("confirm starts unchanged normal pipeline",1,m.calls)
     CheckResult("same content remains selected","same-content",m.itemId)
     Setup("HEVC",false,"")
     PlayVodDetail()
-    OnVodDetailWarning({GetData:FakeChoice,choice:1})
+    OnVodDetailWarning({GetData:FakeChoice,GetRoSGNode:FakeNode,GetField:FakeField,dlg:m.vodDetailWarning,choice:1})
     CheckResult("cancel does not start",0,m.calls)
     Setup("HEVC",invalid,"")
     PlayVodDetail()
