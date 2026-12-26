@@ -81,5 +81,10 @@ class InstallerSelectionReplayLayoutTests(InstallerManifestReplayLayoutTests):
     entry = "tests/desktop/d04_selection_replay"
 
 
+@unittest.skipUnless(Path("/proc/self/fd").is_dir(), "replay requires Linux procfs")
+class BridgeReadLifetimeReplayLayoutTests(BridgeResponseReplayLayoutTests):
+    entry = "tests/desktop/bridge_read_lifetime"
+
+
 if __name__ == "__main__":
     unittest.main()
