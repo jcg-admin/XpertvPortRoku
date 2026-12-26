@@ -64,3 +64,16 @@ def follow(ecp, console, version, seconds, *, observe_slot=False,
             "media_query_stopped_403": media_forbidden, "slot_query_stopped_403": slot_forbidden,
             "samples": samples, "playback_windows": playback_windows(samples),
             "console": console.since(start), "console_timeline": console.timed_since(start)}
+
+
+def capture_disposition(monitor, services):
+    """Distingue captura utilizable de aceptación física, que no se decide aquí."""
+    if monitor["interrupted"]:
+        return "console_capture_interrupted", 3
+    if not services["console_connected"]:
+        return "console_connection_not_established", 2
+    if services["console_disconnected"]:
+        return "console_connection_lost", 3
+    if not monitor["console"]:
+        return "no_sanitized_console_events_captured", 3
+    return "console_events_observed", 0

@@ -76,14 +76,21 @@ def main():
                                   "console_8085": local_port(host, 8085),
                                   "installer_80": local_port(host, 80)}
         if args.mode == "monitor":
-            from monitor import follow
+            from monitor import capture_disposition, follow
             with Console(host) as console:
                 report["monitor"] = follow(ecp, console, args.version, args.seconds,
                                            observe_slot=args.observe_slot)
                 report["services"]["console_connected"] = console.connected.is_set()
                 report["services"]["console_disconnected"] = console.lost
+            reason, code = capture_disposition(report["monitor"], report["services"])
+            report["monitor"]["capture_reason"] = reason
+            report["monitor"]["capture_status"] = "observed" if code == 0 else "REVIEW"
+            if code == 2:
+                report["setup_reason"] = reason
             emit(args.out, report)
-            return 0
+            if code:
+                print(f"Monitor sin evidencia suficiente: {reason}", file=sys.stderr)
+            return code
         if not report["services"]["ecp_8060"]:
             raise NativeError("ecp_port_unavailable")
         report["services"]["ecp_query"] = True

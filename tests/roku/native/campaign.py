@@ -209,6 +209,10 @@ def emit(out, report):
     """JUnit separa fallo observado de REVIEW y NOT_RUN."""
     out.mkdir(exist_ok=False, parents=True)
     rows = report["cases"]
+    # La captura no es un caso físico. Exponga REVIEW sin contabilizar PASS.
+    if report.get("mode") == "monitor" and report.get("monitor", {}).get("capture_status") == "REVIEW":
+        rows = [*rows, {"case": "monitor-console-capture", "task": report["task"],
+                        "status": "REVIEW", "reason": report["monitor"]["capture_reason"]}]
     suite = ET.Element("testsuite", {"name": "roku-native-c06", "tests": str(len(rows)),
                        "failures": str(sum(row["status"] == "FAIL" for row in rows)),
                        "skipped": str(sum(row["status"] in {"REVIEW", "NOT_RUN"} for row in rows)),
