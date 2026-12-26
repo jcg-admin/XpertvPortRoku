@@ -1828,7 +1828,7 @@ sub ShowOSD()
         if m.video <> invalid and m.video.duration <> invalid then vdLog = m.video.duration
         print "[XuperOSD] pos="; CurPos(); " vodDur="; m.vodDuration; " videoDur="; vdLog; " cover="; SafeStr(m.vodCoverPoster.uri)
     end if
-    if m.osdTimer <> invalid then m.osdTimer.control = "stop"
+    RetireOsdTimer()
     if m.osdMode = "vod" and m.video <> invalid and m.video.state = "paused"
         return
     end if
@@ -1944,7 +1944,15 @@ sub UpdateVodProgress(posn as Dynamic)
         if m.vodTotalLbl <> invalid then m.vodTotalLbl.text = "--:--"
     end if
 end sub
+sub RetireOsdTimer()
+    previousTimer = m.osdTimer
+    m.osdTimer = invalid
+    if previousTimer <> invalid then previousTimer.control = "stop"
+end sub
 sub HideOSD(event as Object)
+    timer = event.GetRoSGNode()
+    if timer = invalid or m.osdTimer = invalid then return
+    if not timer.IsSameNode(m.osdTimer) then return
     m.osd.visible = false
     m.liveOsd.visible = false
 end sub
@@ -2296,7 +2304,7 @@ function OpenPlayerMenu(mode = "" as String) as Boolean
     m.top.menuOpen = true
     m.osd.visible = false
     m.liveOsd.visible = false
-    if m.osdTimer <> invalid then m.osdTimer.control = "stop"
+    RetireOsdTimer()
     RenderPlayerMenu()
     return true
 end function
