@@ -53,7 +53,7 @@ end function
 function Api_PortalHosts(config = invalid as Dynamic) as Object
     if config = invalid then config = v4a21()
     active = []
-    if config <> invalid and config.hosts <> invalid
+    if config <> invalid and config.DoesExist("hosts")
         if Type(config.hosts) <> "roArray" then return active
         seen = {}
         for each value in config.hosts
