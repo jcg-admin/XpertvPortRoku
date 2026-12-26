@@ -1,0 +1,21 @@
+{
+  "assignment": "XPR-TSK-ASIS-C06-01",
+  "variant": "future_overlay_only",
+  "isolated_revision": "f978824469dd4144dd23dfe954b2f6b343752a37",
+  "tested_stage_ancestor": "7b295f451bd2ff3135e037f41bef21b934a60ab1",
+  "overlay": "build/roku-only/future-live-watch-overlay.patch",
+  "overlay_sha256": "d3c446dec4979b99a2917f1c55611012b009551a067615fc5628aeb1f31b7b3e",
+  "red": {
+    "pass": 3,
+    "fail": 3,
+    "sha256": "a4dc8be6fe3da574d0d0560221e643f9eedf49d0bc712e5a0d9df4cf6080df78"
+  },
+  "green": {
+    "pass": 6,
+    "fail": 0,
+    "sha256": "71d17d2cd3af5a071a2521d3e916fc0a8800624ae97e9f949356e2af8da001f9"
+  },
+  "compiler": "BrighterScript 0.73.9",
+  "native": "NOT_RUN",
+  "zip_generated": false
+}

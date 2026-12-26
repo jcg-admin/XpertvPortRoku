@@ -1,0 +1,11 @@
+diff --git a/components/17c82.brs b/components/17c82.brs
+index 4da305c..d4f5d0a 100644
+--- a/components/17c82.brs
++++ b/components/17c82.brs
+@@ -3769 +3769,5 @@ sub RecoveryWatch(kind as String, seconds as Integer)
+-    if m.watchTimer <> invalid then m.watchTimer.control = "stop"
++    if m.watchTimer <> invalid
++        ' Repetir buffering no renueva el plazo del intento vigente.
++        if kind = "buffering" and m.watchTimer.kind = kind and m.watchTimer.generation = m.recoveryGeneration then return
++        m.watchTimer.control = "stop"
++    end if
