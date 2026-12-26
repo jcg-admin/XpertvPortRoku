@@ -2043,6 +2043,9 @@ end sub
 sub OnAvailableAudioTracks(event as Object)
     ' Una notificación en cola puede llegar después de retirar el contenido.
     if m.video = invalid or m.video.content = invalid then return
+    src = event.GetRoSGNode()
+    if src = invalid then return
+    if not src.IsSameNode(m.video) then return
     AutoSelectSpanishAudio()
     if m.menuOpen then RenderPlayerMenu()
 end sub

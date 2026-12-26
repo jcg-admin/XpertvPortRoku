@@ -1,0 +1,6 @@
+PASS {"actual":0,"expected":0,"label":"Retired Video cannot trigger current track selection"}
+PASS {"actual":0,"expected":0,"label":"Ownerless notification cannot redraw current audio menu"}
+PASS {"actual":1,"expected":1,"label":"Current Video can apply track selection"}
+PASS {"actual":1,"expected":1,"label":"Current Video can redraw audio menu"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
