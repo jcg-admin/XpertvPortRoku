@@ -27,6 +27,8 @@ def main():
     cli.add_argument("--plan", type=Path)
     cli.add_argument("--case", action="append", choices=sorted(MATRIX))
     cli.add_argument("--out", type=Path)
+    cli.add_argument("--console-only", action="store_true",
+                     help="En monitor, escucha BrightScript sin consultar ECP")
     cli.add_argument("--observe-slot", action="store_true",
                      help="En monitor, consulta si ECP lista el slot dev, sin interactuar")
     cli.add_argument("--install", action="store_true",
@@ -37,6 +39,8 @@ def main():
     cli.add_argument("--interactive", action="store_true",
                      help="Pregunta por punto inicial y observaciones sin guardar texto libre")
     args = cli.parse_args()
+    if args.console_only and (args.mode != "monitor" or args.observe_slot):
+        cli.error("--console-only requiere monitor y excluye --observe-slot")
     if args.observe_slot and args.mode != "monitor":
         cli.error("--observe-slot requiere monitor")
     if args.install and (args.mode != "run" or not args.allow_replace or args.attest_installed):
@@ -66,10 +70,11 @@ def main():
             return 0
         plan = load_plan(args.plan) if args.plan else {}
         host = local_target(os.environ.get("XPR_ROKU_IP", ""))
-        ecp = Ecp(host)
-        report["services"] = {"ecp_8060": local_port(host, 8060),
-                              "console_8085": local_port(host, 8085),
-                              "installer_80": local_port(host, 80)}
+        ecp = None if args.console_only else Ecp(host)
+        if not args.console_only:
+            report["services"] = {"ecp_8060": local_port(host, 8060),
+                                  "console_8085": local_port(host, 8085),
+                                  "installer_80": local_port(host, 80)}
         if args.mode == "monitor":
             from monitor import follow
             with Console(host) as console:

@@ -1,0 +1,20 @@
+{
+  "archive": {
+    "name": "XuperTV-Roku-only-candidate-0004.zip",
+    "sha256": "644a09c7e622588ace8fd47437b9d33d27b432af596f3f531a7cd3915416e380",
+    "version": "2.0.54",
+    "revision": "2085da3d88783ded6ab4c2595dfa8bb6e52f171f",
+    "receipt_revision": "66444c61dcca586c5894f378b7450dbfdb8f04e0",
+    "entries": 69
+  },
+  "changed_temporary_members": [
+    "components/5ac93.brs"
+  ],
+  "temporary_player_sha256": "8399ea5131485b7eef1b25a444c802dea545cdcfe27ecd65d2539e082ac675e9",
+  "compiler": "0.73.9",
+  "interpreter": "0.45.0",
+  "fixture_pass": 16,
+  "native_execution": "NOT_RUN",
+  "package_generated": false,
+  "installed": false
+}

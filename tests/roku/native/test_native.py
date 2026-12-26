@@ -189,6 +189,46 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(parse_line("[XuperVideo] state=playing mode= live audioFormat= private"),
                          {"kind": "live_player_event", "state": "playing"})
 
+    def test_monitor_abandons_forbidden_queries_without_losing_console(self):
+        clock = SimulatedClock()
+        ecp, console = Mock(), Mock()
+        ecp.active.return_value = {"development_slot": True, "version": "2.0.54"}
+        ecp.media.side_effect = NativeError("ecp_http_403")
+        ecp.has_development_slot.side_effect = NativeError("ecp_http_403")
+        console.since.return_value = []
+        console.timed_since.return_value = [{"kind": "runtime_error", "elapsed_ms": 250}]
+        result = follow(ecp, console, "2.0.54", 8, observe_slot=True, clock=clock,
+                        sleep=clock.sleep, output=lambda *_a, **_k: None)
+        self.assertTrue(result["media_query_stopped_403"])
+        self.assertTrue(result["slot_query_stopped_403"])
+        ecp.media.assert_called_once()
+        ecp.has_development_slot.assert_called_once()
+        self.assertEqual(ecp.active.call_count, 8)
+        self.assertEqual(result["console_timeline"], console.timed_since.return_value)
+        self.assertEqual(result["playback_windows"], [])
+
+    def test_console_only_does_not_claim_device_or_player_state(self):
+        clock = SimulatedClock()
+        console = Mock()
+        console.since.return_value = []
+        console.timed_since.return_value = []
+        result = follow(None, console, "2.0.54", 2, clock=clock, sleep=clock.sleep,
+                        output=lambda *_a, **_k: None)
+        self.assertTrue(result["console_only"])
+        self.assertTrue(all(row["expected_app_foreground"] is None for row in result["samples"]))
+        self.assertEqual(result["playback_windows"], [])
+
+    def test_live_profile_parser_omits_urls_and_unowned_state(self):
+        row = parse_line('XPR_NATIVE_LIVE {"kind":"download","attempt":2,"elapsed_ms":500,'
+                         '"state":"playing","download_status":0,"segment_seq":15,"url":"private"}')
+        self.assertEqual(row, {"kind": "live_probe", "event": "download", "attempt": 2,
+                               "elapsed_ms": 500, "state": "playing",
+                               "download_status": 0, "segment_seq": 15})
+        row = parse_line('XPR_NATIVE_LIVE {"kind":"state_mismatch","attempt":1,"elapsed_ms":20,'
+                         '"state":"playing","position_s":100}')
+        self.assertEqual(set(row), {"kind", "event", "attempt", "elapsed_ms"})
+        self.assertIsNone(parse_line('XPR_NATIVE_LIVE {"kind":"state","attempt":true,"elapsed_ms":1}'))
+
     def test_status_is_not_promoted_without_human_or_machine_evidence(self):
         ecp, console = Mock(), Mock()
         with patch.object(campaign, "automate", return_value=({"playback": True}, [], None)):

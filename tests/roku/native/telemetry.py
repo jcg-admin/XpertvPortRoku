@@ -14,6 +14,8 @@ CAUSES = {"declared", "hardware", "quality", "external_group", "origin",
 
 def parse_line(line):
     """No devuelve texto crudo, URLs, mediaCode, serial, headers ni rutas."""
+    if line.startswith("XPR_NATIVE_LIVE "):
+        return live_probe_line(line.removeprefix("XPR_NATIVE_LIVE "))
     kinds = ("CAPABILITY", "ASSERT", "VIDEO", "NOTICE")
     for key in kinds:
         prefix = "XPR_NATIVE_" + key + " "
@@ -89,6 +91,36 @@ def parse_line(line):
     if re.search(r"Xuper(?:VOD|Video).*\bVOD-005\b", line):
         return {"kind": "incompatible_notice"}
     return None
+
+
+def live_probe_line(payload):
+    """Conserva sólo campos del perfil temporal, sin datos del proveedor."""
+    try:
+        raw = json.loads(payload)
+    except ValueError:
+        return None
+    kinds = ("source_start", "state", "state_mismatch", "sample", "buffer",
+             "download", "shown", "hidden", "limit")
+    if not isinstance(raw, dict) or raw.get("kind") not in kinds:
+        return None
+    result = {"kind": "live_probe", "event": raw["kind"]}
+    for field, low, high in (("attempt", 1, 2147483647), ("elapsed_ms", 0, 120000)):
+        if type(raw.get(field)) is not int or not low <= raw[field] <= high:
+            return None
+        result[field] = raw[field]
+    if raw["kind"] in ("source_start", "state_mismatch", "shown", "hidden", "limit"):
+        return result
+    if raw.get("state") in ("none", "buffering", "playing", "paused", "finished",
+                            "stopped", "error", "stopping"):
+        result["state"] = raw["state"]
+    for field, low, high in (("position_s", 0, 31536000), ("error_code", -999999999, 999999999),
+                             ("buffer_pct", 0, 100), ("download_status", -999999999, 999999999),
+                             ("segment_seq", 0, 2147483647)):
+        if type(raw.get(field)) is int and low <= raw[field] <= high:
+            result[field] = raw[field]
+    if type(raw.get("underrun")) is bool:
+        result["underrun"] = raw["underrun"]
+    return result
 
 
 class Console:

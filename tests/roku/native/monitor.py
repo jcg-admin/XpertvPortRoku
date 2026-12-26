@@ -25,29 +25,33 @@ def follow(ecp, console, version, seconds, *, observe_slot=False,
     samples = []
     interrupted = False
     next_slot = start
+    media_forbidden = False
+    slot_forbidden = False
     try:
         while clock() < deadline:
             sample = {"elapsed_ms": int((clock() - start) * 1000)}
             try:
-                foreground = sample_foreground(ecp, version)
+                foreground = sample_foreground(ecp, version) if ecp is not None else "not_queried"
             except NativeError as exc:
                 foreground = "unavailable"
                 sample["foreground_issue"] = str(exc)
             sample["foreground"] = foreground
-            sample["expected_app_foreground"] = (None if foreground == "unavailable"
+            sample["expected_app_foreground"] = (None if foreground in {"unavailable", "not_queried"}
                                                  else foreground == "expected")
-            if foreground == "expected":
+            if foreground == "expected" and not media_forbidden:
                 try:
                     sample["player"] = ecp.media()
                     sample["media_elapsed_ms"] = int((clock() - start) * 1000)
                 except NativeError as exc:
                     sample["player_issue"] = str(exc)
-            if observe_slot and clock() >= next_slot and clock() < deadline:
+                    media_forbidden = str(exc) == "ecp_http_403"
+            if observe_slot and ecp is not None and not slot_forbidden and clock() >= next_slot and clock() < deadline:
                 try:
                     sample["dev_slot"] = "listed" if ecp.has_development_slot() else "not_listed"
                 except NativeError as exc:
                     sample["dev_slot"] = "unavailable"
                     sample["slot_issue"] = str(exc)
+                    slot_forbidden = str(exc) == "ecp_http_403"
                 finally:
                     next_slot = clock() + 5
             # No se retienen XML ni trazas originales. Se limita a una hora/3600 filas.
@@ -56,6 +60,7 @@ def follow(ecp, console, version, seconds, *, observe_slot=False,
             sleep(min(1, max(0, deadline - clock())))
     except KeyboardInterrupt:
         interrupted = True
-    return {"status": "observed_not_adjudicated", "interrupted": interrupted,
+    return {"status": "observed_not_adjudicated", "interrupted": interrupted, "console_only": ecp is None,
+            "media_query_stopped_403": media_forbidden, "slot_query_stopped_403": slot_forbidden,
             "samples": samples, "playback_windows": playback_windows(samples),
             "console": console.since(start), "console_timeline": console.timed_since(start)}
