@@ -44,7 +44,7 @@ sub Main()
     m.playStartedAt = 0
     m.liveGen = 11
     m.spinner = {}
-    m.video = {errorCode:-3}
+    m.video = {errorCode:-3,state:"error"}
     m.top = {}
     m.lastDirectUrl = "http://primary.invalid/live.m3u8"
     m.streamHeaders = {fixture:"primary"}

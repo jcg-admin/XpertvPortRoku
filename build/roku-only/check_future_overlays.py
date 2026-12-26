@@ -26,6 +26,10 @@ WINDOW_READINESS = "future-live-window-readiness-overlay.patch"
 WINDOW_PROBE = "run_live_window_readiness_probe.py"
 VOD_ORIGIN = "future-vod-origin-response-overlay.patch"
 VOD_ORIGIN_PROBE = "hls/run_vod_origin_response.py"
+SEGMENT_ORIGIN = "future-live-segment-origin-overlay.patch"
+SEGMENT_PROBE = "hls/run_segment_origin.py"
+LIVE_STATE = "future-live-state-overlay.patch"
+LIVE_STATE_PROBE = "run_live_state_probe.py"
 INDEX = re.compile(
     rb"(?m)^diff --git a/([^\n]+) b/([^\n]+)\nindex ([0-9a-f]{7,40})\.\.([0-9a-f]{7,40}) 100644$"
 )
@@ -112,6 +116,10 @@ def check(brs, bsc):
         applied.append(apply_checked(stage, (HERE / TRISTATE).read_bytes(), inventory))
         applied.append(apply_checked(stage, (HERE / WINDOW_READINESS).read_bytes(), inventory))
         applied.append(apply_checked(stage, (HERE / VOD_ORIGIN).read_bytes(), inventory))
+        red.extend(run_probe(program, stage, brs, "red") for program in
+                   (SEGMENT_PROBE, LIVE_STATE_PROBE))
+        for patch in (SEGMENT_ORIGIN, LIVE_STATE):
+            applied.append(apply_checked(stage, (HERE / patch).read_bytes(), inventory))
         prospective = hashes(stage, inventory)
         changed = {p for p in inventory if prospective[p] != proof["files"][p]}
         if changed != {"components/5ac93.brs", "components/Tasks/68d2f.brs",
@@ -124,7 +132,9 @@ def check(brs, bsc):
             capture_output=True, text=True, check=True, timeout=45)
         if build.stderr or re.search(r"\b(?:warning|error) BS\d+", build.stdout, re.I):
             raise ValueError("Future source compiler diagnostics")
-        green = [run_probe(program, stage, brs, "green") for program in (*probes, WINDOW_PROBE, TRISTATE_PROBE, VOD_ORIGIN_PROBE)]
+        green = [run_probe(program, stage, brs, "green") for program in
+                 (*probes, WINDOW_PROBE, TRISTATE_PROBE, VOD_ORIGIN_PROBE,
+                  SEGMENT_PROBE, LIVE_STATE_PROBE)]
         comparison = subprocess.run(
             ["python3", "-B", str(HERE / "hls" / "run_live_vod.py"), str(stage), str(brs)],
             capture_output=True, text=True, check=True, timeout=30,
