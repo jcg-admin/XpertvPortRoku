@@ -7,7 +7,19 @@
     "red_pass": 356,
     "green_pass": 362,
     "physical": "NOT_RUN",
-    "basis": "advance_after_validated_window_only"
+    "basis": "advance_after_validated_window_only",
+    "master_handoff": {
+      "revision": "7b295f4",
+      "scope": "future_roku_overlay_only",
+      "red_fail": 2,
+      "green_pass": 10,
+      "integrated_variant_pass": 35,
+      "physical": "NOT_RUN",
+      "logs": {
+        "master-handoff-red.log": "8646b13e92903a8900397871bcd1558798ca0494f3fadc85100c9a74ee946afa",
+        "master-handoff-green.log": "014f3e25a95b4ccbcfc33f6c96e186eb3d6849aa79d73f147161bab9c64f2a4e"
+      }
+    }
   },
   "desktop": {
     "assignment": "XPR-COORD-OBL-D05",

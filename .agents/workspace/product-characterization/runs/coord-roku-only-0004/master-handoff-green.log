@@ -1,0 +1,12 @@
+PASS {"actual":"","expected":"","label":"Master not proxied as a segment list"}
+PASS {"actual":4,"expected":4,"label":"Primary retried before alternate master"}
+PASS {"actual":"alternate","expected":"alternate","label":"Alternate request retains its own headers"}
+PASS {"actual":"master_hls_directo","expected":"master_hls_directo","label":"Master handoff signal"}
+PASS {"actual":1,"expected":1,"label":"Master handoff plays once"}
+PASS {"actual":"http://alternate.invalid/live.m3u8","expected":"http://alternate.invalid/live.m3u8","label":"Direct player receives encountered master"}
+PASS {"actual":"alternate","expected":"alternate","label":"Direct player receives encounter-specific headers"}
+PASS {"actual":1,"expected":1,"label":"Retired node and generation cannot play"}
+PASS {"actual":"http://primary.invalid/live.m3u8","expected":"http://primary.invalid/live.m3u8","label":"Ordinary proxy failure still plays primary"}
+PASS {"actual":"primary","expected":"primary","label":"Ordinary proxy failure retains primary headers"}
+FAILURES= 0
+SUMMARY green 10 PASS 0 FAIL

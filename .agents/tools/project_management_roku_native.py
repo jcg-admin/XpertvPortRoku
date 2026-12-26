@@ -386,6 +386,22 @@ def apply_parallel_increments(root, sheets, summary):
             or quality["proof_sha256"] != audit.digest((root / proof_path).read_bytes())):
         raise ValueError("Unsupported scope for parallel qualification increments")
 
+    handoff = roku["master_handoff"]
+    audit.git(root, "merge-base", "--is-ancestor", handoff["revision"], "HEAD")
+    if (handoff["scope"] != "future_roku_overlay_only" or handoff["physical"] != "NOT_RUN"
+            or (handoff["red_fail"], handoff["green_pass"], handoff["integrated_variant_pass"]) != (2, 10, 35)
+            or set(handoff["logs"]) != {"master-handoff-red.log", "master-handoff-green.log"}):
+        raise ValueError("Unsupported scope for Roku master handoff")
+    for phase, prefix, count in (("red", b"FAIL ", 2), ("green", b"PASS ", 10)):
+        name = f"master-handoff-{phase}.log"
+        raw = (root / (CANDIDATE + name)).read_bytes()
+        if (audit.digest(raw) != handoff["logs"][name]
+                or sum(line.startswith(prefix) for line in raw.splitlines()) != count):
+            raise ValueError("Incorrect Roku master handoff evidence")
+        sheets["Traceability Matrix"]["rows"].append([
+            CANDIDATE + name, "EXERCISES_SCOPE", KEY, f"local_master_handoff_{phase}", PARALLEL_INCREMENTS,
+        ])
+
     sheets["Traceability Matrix"]["rows"].extend([
         [PARALLEL_INCREMENTS, "EXERCISES_SCOPE", KEY, "live_window_local_correction", PARALLEL_INCREMENTS],
         [proof_path, "EXERCISES_SCOPE", KEY, "engineering_pair_offline_only", PARALLEL_INCREMENTS],
@@ -399,7 +415,8 @@ def apply_parallel_increments(root, sheets, summary):
     finding = next(row for row in sheets["Audit Findings"]["rows"]
                    if row[0] == KEY and row[1] == "0004: se interrumpe la reproducción de Vivo")
     finding[5] += (" Corrección local del refresco: una ventana con segmentos nuevos sale del "
-                   "bucle síncrono; sin latencia o continuidad acreditada en Roku.")
+                   "bucle síncrono; el overlay conserva la URL y las cabeceras del master alterno. "
+                   "No hay latencia o continuidad acreditada en Roku.")
     task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
     task[20] += " | " + PARALLEL_INCREMENTS
     rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)

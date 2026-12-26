@@ -3,10 +3,12 @@ function FetchManifest(url as String, headers as Object) as String
 end function
 sub IngestManifest(body as String, origin as String)
     m.ingested = m.ingested + 1
+    if m.nextIdx = 0 then m.nextIdx = 1
 end sub
 sub Main()
     m.failures = 0
     m.ingested = 0
+    m.nextIdx = 0
     m.candIdx = 0
     m.candUrls = ["https://origin.invalid/live.m3u8"]
     m.candHeaders = [{}]
