@@ -1,0 +1,11 @@
+{
+  "scope": "bright_script_source_compile",
+  "compile": "PASS",
+  "node": "22.16.0",
+  "brighterscript": "0.73.9",
+  "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+  "package_generated": false,
+  "staging_written": false,
+  "deploy": false,
+  "physical": "NOT_RUN"
+}

@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+RESPONSIBILITY_SPLIT_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-responsibility-split/receipt.json"
 P0_PLAYBACK_PORTAL_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-p0-portal-directplay/receipt.json"
 PLAYBACK_BOUNDARIES_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-playback-boundaries/receipt.json"
 PLAYER_COMPOSITION_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-player-composition/receipt.json"
@@ -152,7 +153,8 @@ def verified_source_revision(root):
                     PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
-                    SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT):
+                    SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
+                    RESPONSIBILITY_SPLIT_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -190,6 +192,8 @@ def verified_source_revision(root):
             covered.update(path for spec in receipt["characterizations"] for path in spec["product_paths"])
             if covered != set(receipt["changed_paths"]):
                 raise ValueError("P0 product changes lack directed evidence")
+        if locator == RESPONSIBILITY_SPLIT_RECEIPT:
+            check_characterized_split(root, receipt, revision)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -229,8 +233,8 @@ def tdd_observations(root, locator, allow_repeated_labels=False, legacy_envelope
     return rows
 
 
-def check_strict_tdd(root, receipt, previous, locator=STRICT_TDD_RECEIPT):
-    """Vincula fases cronológicas y el delta productivo exacto."""
+def check_local_source_profile(root, receipt, previous, locator):
+    """Verifica el delta exacto y el perímetro de una ejecución local."""
     if (receipt["base_source_revision"] != previous or receipt["physical"] != "NOT_RUN"
             or receipt["package_generated"] is not False):
         raise ValueError("TDD receipt does not extend the verified local source")
@@ -255,6 +259,12 @@ def check_strict_tdd(root, receipt, previous, locator=STRICT_TDD_RECEIPT):
     changed = sorted(filter(None, raw.decode().split(chr(0))))
     if not changed or changed != receipt["changed_paths"]:
         raise ValueError("TDD product delta differs from its declared scope")
+    return published, source, tree
+
+
+def check_strict_tdd(root, receipt, previous, locator=STRICT_TDD_RECEIPT):
+    """Vincula fases cronológicas y el delta productivo exacto."""
+    published, source, tree = check_local_source_profile(root, receipt, previous, locator)
     scopes = audit.index_unique(receipt["scopes"], "scope")
     if not scopes:
         raise ValueError("TDD receipt contains no verified behavior")
@@ -510,3 +520,21 @@ def check_player_composition(root, receipt):
     if (transport["loopback_http_pass"] != 5 or transport["native_scenegraph"] != "NOT_RUN"
             or transport["product_startup"] != "NOT_RUN"):
         raise ValueError("Product task loopback evidence overstates qualification")
+
+
+def check_characterized_split(root, receipt, previous):
+    """No convierte un resultado anterior equivalente en una falla RED."""
+    check_local_source_profile(root, receipt, previous, RESPONSIBILITY_SPLIT_RECEIPT)
+    if receipt["scopes"]:
+        raise ValueError("Behavior-preserving split cannot claim RED/GREEN cases")
+    check_parallel_continuity(root, receipt)
+    check_semantic_characterizations(root, receipt, {
+        "settings_identity_view": 3,
+        "vod_metadata_text": 8,
+        "vod_display_copy": 9,
+        "native_audio_identity": 7,
+        "portal_response_policy": 41,
+    })
+    covered = {path for item in receipt["characterizations"] for path in item["product_paths"]}
+    if covered != set(receipt["changed_paths"]):
+        raise ValueError("Product changes lack characterization")

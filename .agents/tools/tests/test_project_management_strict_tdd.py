@@ -21,7 +21,7 @@ class StrictTddReceiptTest(unittest.TestCase):
 
     def test_receipt_matches_current_source_and_four_behaviors(self):
         latest = next((self.root / item for item in
-                       (runtime.P0_PLAYBACK_PORTAL_RECEIPT, runtime.PLAYBACK_BOUNDARIES_RECEIPT, runtime.PLAYER_COMPOSITION_RECEIPT, runtime.SEMANTIC_WAVE_RECEIPT, runtime.CATALOG_CONTEXT_RECEIPT, runtime.MENUS_RECOVERY_RECEIPT,
+                       (runtime.RESPONSIBILITY_SPLIT_RECEIPT, runtime.P0_PLAYBACK_PORTAL_RECEIPT, runtime.PLAYBACK_BOUNDARIES_RECEIPT, runtime.PLAYER_COMPOSITION_RECEIPT, runtime.SEMANTIC_WAVE_RECEIPT, runtime.CATALOG_CONTEXT_RECEIPT, runtime.MENUS_RECOVERY_RECEIPT,
                         runtime.PARALLEL_CONTINUITY_RECEIPT,
                         runtime.PAUSE_CONTINUITY_RECEIPT,
                         runtime.LOCAL_CONTINUITY_RECEIPT,
@@ -107,6 +107,16 @@ class StrictTddReceiptTest(unittest.TestCase):
         receipt["remaining_python"] += 1
         with self.assertRaisesRegex(ValueError, "migration inventory"):
             runtime.check_player_composition(self.root, receipt)
+
+    def test_rejects_false_tdd_credit_for_an_equivalent_split(self):
+        if not (self.root / runtime.RESPONSIBILITY_SPLIT_RECEIPT).is_file():
+            self.skipTest("Responsibility split not present")
+        receipt = audit.read(self.root, runtime.RESPONSIBILITY_SPLIT_RECEIPT)
+        previous = audit.read(self.root, runtime.P0_PLAYBACK_PORTAL_RECEIPT)["source_revision"]
+        runtime.check_characterized_split(self.root, receipt, previous)
+        receipt["scopes"] = [{"scope": "not_a_demonstrated_failure"}]
+        with self.assertRaisesRegex(ValueError, "cannot claim RED/GREEN"):
+            runtime.check_characterized_split(self.root, receipt, previous)
 
     def test_rejects_duplicate_loopback_transport(self):
         if not (self.root / runtime.DIRECT_PLAY_RECEIPT).is_file():
