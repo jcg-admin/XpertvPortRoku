@@ -1848,7 +1848,7 @@ sub SyncVodDurationFromVideo()
     st = SafeStr(m.video.state)
     if st <> "playing" and st <> "paused" then return
     vd = m.video.duration
-    if vd <> invalid and vd > 60 then m.vodDuration = Int(vd)
+    if vd <> invalid and vd > 0 then m.vodDuration = Int(vd)
 end sub
 sub UpdateVodOsdMeta()
     if m.vodCoverPoster <> invalid and SafeStr(m.vodCoverPoster.uri) = ""
