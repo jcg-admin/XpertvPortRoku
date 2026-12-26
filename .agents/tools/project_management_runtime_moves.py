@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+LOCAL_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-local-continuation/receipt.json"
 DIRECT_PLAY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-direct-play/receipt.json"
 SEARCH_NATIVE_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-search-and-native/receipt.json"
 CATALOG_PLAYBACK_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-roku-catalog-playback/receipt.json"
@@ -141,7 +142,7 @@ def verified_source_revision(root):
     revision = NAMING_BASELINE
     for locator in (NAMING_RECEIPT, UI_RECEIPT, STRICT_TDD_RECEIPT,
                     PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
-                    DIRECT_PLAY_RECEIPT):
+                    DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -150,10 +151,12 @@ def verified_source_revision(root):
         audit.git(root, "merge-base", "--is-ancestor", current, "HEAD")
         check_receipt_evidence(root, locator, receipt)
         if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
-                    DIRECT_PLAY_RECEIPT):
+                    DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
+        if locator == LOCAL_CONTINUITY_RECEIPT:
+            check_local_continuity(root, receipt)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -290,3 +293,24 @@ def check_direct_play_outcomes(root, receipt):
             ]):
         raise ValueError("Incorrect accounting of VOD runtime aborts")
     return cases
+
+def check_local_continuity(root, receipt):
+    """Valida que el traslado sólo retire la ruta ejercitada del inventario."""
+    old_relative = "run_session_stale_probe.py"
+    old_path = f"tests/roku/{old_relative}"
+    new_path = ".agents/tools/roku/run_session_stale_probe.py"
+    route_list = "build/roku-only/node/legacy_python_snapshot.json"
+    revision = receipt["source_revision"]
+    prior = receipt["base_commit"]
+    before = json.loads(audit.git(root, "show", f"{prior}:{route_list}"))["paths"]
+    after = json.loads(audit.git(root, "show", f"{revision}:{route_list}"))["paths"]
+    if (old_relative not in before or [path for path in before if path != old_relative] != after
+            or len(after) != receipt["remaining_python"] or not (root / new_path).is_file()
+            or (root / old_path).exists()):
+        raise ValueError("Python migration scope does not reconcile")
+    locator = Path(LOCAL_CONTINUITY_RECEIPT).with_name("session-stale.log")
+    baseline_log = locator.with_name("session-stale-before.log")
+    rows = tdd_observations(root, str(locator))
+    if (len(rows) != 10 or any(verdict != "PASS" for verdict, _ in rows)
+            or (root / locator).read_bytes() != (root / baseline_log).read_bytes()):
+        raise ValueError("Missing successful replay of the moved session probe")

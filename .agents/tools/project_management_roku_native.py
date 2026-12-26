@@ -1143,12 +1143,15 @@ def apply_runtime_semantic_result(root, sheets, summary):
     summary["roku_legacy_python_paths"] = 59
     from project_management_runtime_moves import NAMING_RECEIPT, STRICT_TDD_RECEIPT
     from project_management_runtime_moves import CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT
-    from project_management_runtime_moves import SEARCH_NATIVE_RECEIPT
+    from project_management_runtime_moves import (
+        DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, SEARCH_NATIVE_RECEIPT,
+    )
     if (root / NAMING_RECEIPT).is_file():
         names = audit.read(root, NAMING_RECEIPT)
         count = names["remaining_python"]
         pending = audit.read(root, "build/roku-only/node/legacy_python_snapshot.json")["paths"]
-        latest = next((item for item in (SEARCH_NATIVE_RECEIPT, CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT)
+        latest = next((item for item in (LOCAL_CONTINUITY_RECEIPT, DIRECT_PLAY_RECEIPT, SEARCH_NATIVE_RECEIPT,
+                                        CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT)
                        if (root / item).is_file()), STRICT_TDD_RECEIPT)
         terminal = root / latest
         active_count = audit.read(root, latest)["remaining_python"] if terminal.is_file() else count
@@ -1389,3 +1392,33 @@ def apply_direct_play(root, sheets, summary):
              KEY, "direct_play_http_local", loopback_locator])
     summary["roku_direct_play_tdd"] = len(receipt["scopes"]) + 1
     summary["roku_direct_play_loopback"] = len(cases)
+
+def apply_local_continuity(root, sheets, summary):
+    """Muestra alcance local sin recalificar el candidato físico."""
+    from project_management_runtime_moves import LOCAL_CONTINUITY_RECEIPT
+
+    locator = LOCAL_CONTINUITY_RECEIPT
+    if not (root / locator).is_file():
+        return
+    receipt = audit.read(root, locator)
+    note = (" C06 local: Ajustes no confirma borrados rechazados por el registro; un listado "
+            "activo que queda vacío devuelve el foco al carril. Video ignora la pausa de "
+            "contenido retirado o terminal. Se conservó el oráculo de sesión tras el traslado. "
+            "No se acreditó persistencia ni reproducción en hardware.")
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + locator
+    rtm[12] += note
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += note
+    task[20] += " | " + locator
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += note
+    for scope in receipt["scopes"]:
+        sheets["References"]["rows"].append(["roku_local_continuity_tdd", scope["scope"], locator])
+        sheets["Traceability Matrix"]["rows"].append(
+            [scope["green"]["path"], "EXERCISES_SCOPE", KEY, "continuity_tdd_local", locator])
+    migrated_log = str(Path(locator).with_name("session-stale.log"))
+    sheets["Traceability Matrix"]["rows"].append(
+        [migrated_log, "EXERCISES_SCOPE", KEY, "migrated_session_guard_local", locator])
+    summary["roku_local_continuity_tdd"] = len(receipt["scopes"])

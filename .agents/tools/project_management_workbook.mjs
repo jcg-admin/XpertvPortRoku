@@ -202,6 +202,10 @@ if (model.summary.roku_direct_play_loopback) {
   metrics.push(["Roku: transportes multimedia verificados en loopback",
     has("References", "A", "roku_direct_play_loopback"), "Fixture AVC/AAC; HTTP real y FFmpeg de laboratorio; sin Roku"]);
 }
+if (model.summary.roku_local_continuity_tdd) {
+  metrics.push(["Roku: controles de listas, registro y transporte",
+    has("References", "A", "roku_local_continuity_tdd"), "BrightScript local; sin aceptación física"]);
+}
 model.sheets.Dashboard.rows = metrics.map(([label, , basis]) => [label, null, basis]);
 
 function populate(sheet, name, spec, ordinal) {
@@ -452,6 +456,9 @@ if (model.summary.roku_direct_play_tdd) {
 }
 if (model.summary.roku_direct_play_loopback) {
   expected_populations["Roku: transportes multimedia verificados en loopback"] = model.summary.roku_direct_play_loopback;
+}
+if (model.summary.roku_local_continuity_tdd) {
+  expected_populations["Roku: controles de listas, registro y transporte"] = model.summary.roku_local_continuity_tdd;
 }
 if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
     Object.entries(expected_populations).some(([label, n]) => calculated[label] !== n)) {
