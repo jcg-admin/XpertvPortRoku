@@ -1616,13 +1616,14 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     if m.video.state = "error" or m.video.state = "finished"
         m.video.control = "stop"
     end if
+    ' Cada fuente usa su propio contexto HTTP, incluso sin encabezados.
+    agent = CreateObject("roHttpAgent")
+    agent.SetCertificatesFile("common:/certs/ca-bundle.crt")
     if headers <> invalid
-        agent = CreateObject("roHttpAgent")
-        agent.SetCertificatesFile("common:/certs/ca-bundle.crt")
         agent.InitClientCertificates()
         agent.SetHeaders(headers)
-        m.video.SetHttpAgent(agent)
     end if
+    m.video.SetHttpAgent(agent)
     content = CreateObject("roSGNode", "ContentNode")
     content.url          = url
     content.streamformat = fmt
