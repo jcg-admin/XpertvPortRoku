@@ -728,3 +728,54 @@ def apply_consolidated_physical(root, sheets, summary):
     rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
     rtm[10] += " | " + CONSOLIDATED_PHYSICAL
     rtm[12] += action
+
+
+C06_SCOPE = "doc/project-management/planning/quality/c06-candidate-scope.json"
+
+
+def apply_c06_candidate(root, sheets, summary):
+    """Separa el alcance técnico del nuevo ZIP de cualquier resultado físico."""
+    scope = audit.read(root, C06_SCOPE)
+    revision = scope["evidence_revision"]
+    audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
+    proof_path = scope["candidate_proof"]
+    proof = audit.read(root, proof_path)
+    reg = audit.read(root, "tests/roku/native/packages.json")["2.0.56"]
+    if (scope["task"] != TASK or scope["physical_execution"] != "NOT_RUN"
+            or scope["acceptance"] != "not_granted" or proof["native"] != "NOT_RUN"
+            or reg["proof_path"] != proof_path or reg["revision"] != proof["source_revision"]
+            or reg["sha256"] != proof["candidate_sha256"]
+            or audit.git(root, "show", f"{reg['receipt_revision']}:{proof_path}")
+            != (root / proof_path).read_bytes()):
+        raise ValueError("Roku 0006 evidence has no supported physical disposition")
+    fronts = audit.index_unique(scope["fronts"], "name")
+    mapped = [item for row in fronts.values() for item in row["overlays"]]
+    if len(mapped) != len(set(mapped)) or set(mapped) != set(proof["ordered_overlays"]):
+        raise ValueError("Roku 0006 overlay scope does not match its build")
+    for name, row in fronts.items():
+        relation = "selected_in_0006_local" if row["overlays"] else "engineering_evidence_only"
+        if not row["evidence"]:
+            raise ValueError("Roku 0006 front has no evidence")
+        for path, digest in row["evidence"].items():
+            raw = audit.git(root, "show", f"{revision}:{path}")
+            if audit.digest(raw) != digest or raw != (root / path).read_bytes():
+                raise ValueError(f"Changed C06 local evidence: {path}")
+            sheets["Traceability Matrix"]["rows"].append([path, "EXERCISES_SCOPE", KEY, relation, C06_SCOPE])
+        sheets["References"]["rows"].append([relation, name, C06_SCOPE])
+    text = (" 0006 construido y verificado localmente; físico NOT_RUN. "
+            "Los resultados de 0005 y LAB no se transfieren.")
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += text
+    task[20] += " | " + C06_SCOPE
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += text
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + C06_SCOPE
+    rtm[12] += text
+    sheets["References"]["rows"].append(["roku_only_0006_physical_not_run", "2.0.56", proof_path])
+    summary["roku_consolidated_0006"] = {
+        "fronts_in_candidate": sum(bool(row["overlays"]) for row in fronts.values()),
+        "engineering_only_fronts": sum(not row["overlays"] for row in fronts.values()),
+        "physical_campaigns_not_run": 1,
+    }

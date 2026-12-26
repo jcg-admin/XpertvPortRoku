@@ -1,0 +1,56 @@
+{
+  "task": "XPR-TSK-ASIS-C06-01",
+  "evidence_revision": "57cd24a33ccfc0c07f23d73464e579d211856ed9",
+  "candidate_proof": ".agents/workspace/product-characterization/runs/coord-roku-only-0006/build-proof.json",
+  "physical_execution": "NOT_RUN",
+  "acceptance": "not_granted",
+  "fronts": [
+    {
+      "name": "Live y SceneGraph",
+      "evidence": {
+        ".agents/workspace/product-characterization/runs/coord-roku-only-followup/layout.green.log": "acbd3516db11acdb4e4fd93c44122137bce6cf64127bbc23b659589b11b0ba7b",
+        ".agents/workspace/product-characterization/runs/coord-roku-only-followup/live-segment-origin-http.json": "3c1a4baf6341ffc9797af20320ab87d8dd3af140db73a30b4cb6255330d94329",
+        ".agents/workspace/product-characterization/runs/coord-roku-only-followup/live-state.green.log": "6d492eb27c1c4e46e50fee8cd51127ce9622623277dea5a296ba9e50353902fa"
+      },
+      "overlays": [
+        "build/roku-only/future-video-failover-overlay.patch",
+        "build/roku-only/future-live-window-readiness-overlay.patch",
+        "build/roku-only/future-live-segment-origin-overlay.patch",
+        "build/roku-only/future-live-state-overlay.patch",
+        "build/roku-only/future-live-opaque-segment-overlay.patch",
+        "build/roku-only/future-live-media-layout-overlay.patch"
+      ]
+    },
+    {
+      "name": "VOD",
+      "evidence": {
+        ".agents/workspace/product-characterization/runs/coord-roku-only-followup/subtitle.green.log": "91bbd3fbaade04c6f0f325377b1f8600b11fbfbd7a94f9e442107359a2a072ba",
+        ".agents/workspace/product-characterization/runs/coord-roku-only-followup/vod-origin.green.log": "43a85ccfb630fc9233a4dbad1d295a156d1ffd840b69e023b33d7811312f314e",
+        ".agents/workspace/product-characterization/runs/coord-roku-only-followup/vod-tristate.green.log": "8edd5515605329bd9f26aa360cd8c909f360645ad208da049df066b2c0d6efb1"
+      },
+      "overlays": [
+        "build/roku-only/future-vod-codec-overlay.patch",
+        "build/roku-only/future-vod-tristate-overlay.patch",
+        "build/roku-only/future-vod-origin-response-overlay.patch",
+        "build/roku-only/future-subtitle-time-overlay.patch"
+      ]
+    },
+    {
+      "name": "Autonomía y catálogo",
+      "evidence": {
+        ".agents/workspace/product-characterization/runs/coord-roku-only-followup/catalog.green.log": "6ef830979af3b4a466011be8ac89b3fadba605031f7d3ded22f9b96fd04289fc"
+      },
+      "overlays": [
+        "build/roku-only/future-channel-list-overlay.patch"
+      ]
+    },
+    {
+      "name": "Build y LAB",
+      "evidence": {
+        ".agents/workspace/product-characterization/runs/coord-roku-only-0006/archive-regressions.log": "68961312ea74ddbd858c6b641f601f58614e0cbf9bdbdb6e87f6f506deee4b84",
+        ".agents/workspace/product-characterization/runs/coord-roku-only-followup/lab-launch-render-replay.json": "33eca290fb7522be9964283d2d6a69725c120d06cb914d7b6725ed1c9991012e"
+      },
+      "overlays": []
+    }
+  ]
+}

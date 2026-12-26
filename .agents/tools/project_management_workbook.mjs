@@ -151,6 +151,8 @@ const metrics = [
   ["Roku 0005: PASS reportados (acta preliminar)", `SUMIF(${range("References", "A")},"roku_only_0005_reported_pass",${range("References", "B")})`, "No equivale a aceptación individual"],
   ["Roku 0005: FAIL reportados (acta preliminar)", `SUMIF(${range("References", "A")},"roku_only_0005_reported_fail",${range("References", "B")})`, "Fallas informadas; causa y casos individuales sin adjudicar"],
   ["Roku 0005: NOT_RUN reportados (acta preliminar)", `SUMIF(${range("References", "A")},"roku_only_0005_reported_not_run",${range("References", "B")})`, "No se reasignan como casos de 0004"],
+  ["Roku 0006: frentes incluidos", has("References", "A", "selected_in_0006_local"), "Alcance técnico; no acredita criterios físicos"],
+  ["Roku 0006: campaña física NOT_RUN", has("References", "A", "roku_only_0006_physical_not_run"), "Una campaña; no se cuenta como un caso ni se hereda 0005"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
 
@@ -328,6 +330,8 @@ const expected_populations = {
   "Roku 0005: PASS reportados (acta preliminar)": model.summary.roku_consolidated_0005.reported_pass,
   "Roku 0005: FAIL reportados (acta preliminar)": model.summary.roku_consolidated_0005.reported_fail,
   "Roku 0005: NOT_RUN reportados (acta preliminar)": model.summary.roku_consolidated_0005.reported_not_run,
+  "Roku 0006: frentes incluidos": model.summary.roku_consolidated_0006.fronts_in_candidate,
+  "Roku 0006: campaña física NOT_RUN": model.summary.roku_consolidated_0006.physical_campaigns_not_run,
   "Roku físico: casos con criterio pendiente": model.summary.roku_physical_diagnostic.cases_open,
 
   "Tareas iniciadas con evidencia histórica": model.summary.completion_control.historically_started ?? 0,
