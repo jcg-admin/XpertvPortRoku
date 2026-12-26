@@ -1,5 +1,6 @@
 sub check_live_owner()
     prepare_player("live")
+    m.video.state = "buffering"
     OnVideoState(field_event(m.video, "buffering"))
     check_value("Unarmed live state ignored", "initial", m.top.state)
     m.proxyTask = CreateObject("roSGNode", "ManifestProxy")
@@ -20,6 +21,7 @@ sub check_live_owner()
     check_value("Local playlist URL", expected, m.video.content.url)
     check_value("Local playlist format", "hls", m.video.content.streamformat)
     check_value("Live control write", "play", m.video.control)
+    m.video.state = "buffering"
     OnVideoState(field_event(m.video, "buffering"))
     check_value("Live buffering after play", true, m.spinner.visible)
     OnProxyError(field_event(m.proxyTask, "timeout"))
@@ -38,6 +40,7 @@ sub check_video_states()
     OnVideoState(field_event(m.video, "finished"))
     check_value("Early terminal stays internal", "initial", m.top.state)
     check_value("Early terminal recorded", "finished", m.previousVideoState)
+    m.video.state = "buffering"
     OnVideoState(field_event(m.video, "buffering"))
     check_value("Buffering lifts guard", false, m.vodIgnoreTerminal)
     check_value("Buffering preserves seek", 31, m.pendingVodSeek)
@@ -49,6 +52,7 @@ sub check_video_states()
     m.video.seek = -1
     OnVideoState(field_event(m.video, "playing"))
     check_value("Duplicate playing does not seek again", -1, m.video.seek)
+    m.video.state = "paused"
     OnVideoState(field_event(m.video, "paused"))
     check_value("Paused indicator", true, m.uiPaused)
     m.video.state = "finished"
