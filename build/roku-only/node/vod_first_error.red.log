@@ -1,0 +1,10 @@
+[XuperVideo] state=error mode= vod  errCode= invalid
+PASS {"actual":0,"expected":0,"label":"Old Video error before a replacement is installed is ignored"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+[XuperVideo] state=error mode= vod  errCode= invalid
+FAIL {"actual":0,"expected":1,"label":"Replacement error before buffering starts its next origin"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+PASS {"actual":0,"expected":0,"label":"Discrepant late error cannot consume replacement alternate"}
+PASS {"actual":"buffering","expected":"buffering","label":"Transient stopped remains suppressed during replacement"}
+FAILURES= 1
+SUMMARY red 3 PASS 1 FAIL
