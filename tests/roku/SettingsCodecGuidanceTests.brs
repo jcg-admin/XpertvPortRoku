@@ -16,7 +16,7 @@ function ReadAppTitleVersionLabel(info as Object) as String
     return "XuperTV fixture"
 end function
 function Hardware_Detect() as Object
-    return {modelName:"Fixture", avc:true, hevc:m.hevc}
+    return {modelName:"Fixture", avc:m.avc, hevc:m.hevc}
 end function
 function Hardware_Mark(value as Dynamic) as String
     return "fixture"
@@ -40,6 +40,7 @@ end sub
 sub RefreshBridgeLabel()
 end sub
 function PcBridge_LoadHost() as String
+    m.hostReads++
     return m.host
 end function
 sub Main()
@@ -56,7 +57,9 @@ sub Main()
     m.bgs = [{},{},{},{},{}]
     m.status = {}
     m.device = invalid
+    m.avc = true
     m.hevc = false
+    m.hostReads = 0
     m.host = ""
     OnSettingsShown({GetData:FixtureVisibility,shown:true})
     check_value("Disabled Bridge suggests a compatible alternative", "El Puente PC está desactivado. Si hay una variante H.264 compatible, puedes reproducirla sin PC.", m.codec2.text)
@@ -66,5 +69,19 @@ sub Main()
     m.hevc = invalid
     OnSettingsShown({GetData:FixtureVisibility,shown:true})
     check_value("Unknown codec does not inherit prior Bridge guidance", "", m.codec2.text)
+    if m.checkFullPolicy = true
+        check_value("Unknown support keeps its neutral color", "0x94A3B8FF", m.codec.color)
+        m.hevc = true
+        OnSettingsShown({GetData:FixtureVisibility,shown:true})
+        check_value("Two supported codecs stay in the positive state", true, m.codec.color = "0x34D399FF" and m.codec2.text = "")
+        m.avc = false
+        m.hevc = false
+        OnSettingsShown({GetData:FixtureVisibility,shown:true})
+        check_value("Two unsupported codecs stay in the warning state", true, m.codec.color = "0xFF5A6EFF" and m.codec2.text = "")
+        m.avc = invalid
+        OnSettingsShown({GetData:FixtureVisibility,shown:true})
+        check_value("Unknown AVC remains distinct from a rejection", "0x94A3B8FF", m.codec.color)
+        check_value("Only AVC without HEVC needs Bridge guidance", 2, m.hostReads)
+    end if
     print "FAILURES=";m.failures
 end sub

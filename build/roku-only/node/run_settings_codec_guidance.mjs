@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [interpreter, file, phase] = process.argv.slice(2);
-assert.ok(["red", "green"].includes(phase));
+assert.ok(["red", "green", "characterize"].includes(phase));
 const code = readFileSync(file, "utf8");
 const bodies = [code.match(/^sub OnSettingsShown\([^(\r\n]*\)[\s\S]*?^end sub/m)?.[0]];
 if (code.includes("sub ShowConnectionSnapshot(")) {
@@ -20,7 +20,8 @@ try {
   writeFileSync(script, [
     ...bodies.map((body) => body.replaceAll('CreateObject("roDeviceInfo")', "FixtureNetwork()")),
     ...["SettingsCodecGuidanceTests.brs", "check_value.brs"].map((path) =>
-      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")),
+      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkFullPolicy = " + (phase === "characterize"))),
   ].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", root, script], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
@@ -28,7 +29,7 @@ try {
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
-  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "PASS"] : ["PASS", "PASS", "PASS"]);
+  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "PASS"] : Array(phase === "characterize" ? 8 : 3).fill("PASS"));
 } finally {
   rmSync(root, {recursive: true, force: true});
 }
