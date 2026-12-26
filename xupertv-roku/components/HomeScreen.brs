@@ -314,13 +314,6 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         return
     end if
     if IsVodSection(nav.id)
-        if not CanPlayVod()
-            m.categories = []
-            m.items = []
-            m.gridState = "nohevc"
-            RenderHeader() : RenderCategories() : RenderGrid()
-            return
-        end if
         m.categories = m.VOD_GENRES
         m.catIdx = Tern(nav.id = "anime", 8, 0)
         RenderHeader() : RenderCategories()
@@ -3543,11 +3536,6 @@ sub OpenItem(idx as Integer)
     nav = m.NAV[m.navIdx]
     vodContext = IsVodSection(nav.id) or nav.id = "search"
     if nav.id = "history" then vodContext = SafeStr(it._historyKind) = "vod"
-    if vodContext and not CanPlayVod()
-        m.gridState = "nohevc"
-        RenderGrid()
-        return
-    end if
     if vodContext and not m.seriesMode
         OpenVodDetail(it)
         return
