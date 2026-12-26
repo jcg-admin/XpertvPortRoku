@@ -1,0 +1,7 @@
+PASS {"actual":8888,"expected":8888,"label":"Manifest listener requests configured port"}
+PASS {"actual":"socket_bind_failed","expected":"socket_bind_failed","label":"Inert bind failure preserves normal error"}
+PASS {"actual":"http://127.0.0.1:8888/live.m3u8","expected":"http://127.0.0.1:8888/live.m3u8","label":"Player uses the same port and unchanged loopback path"}
+PASS {"actual":"synthetic","expected":"synthetic","label":"Player preserves headers"}
+PASS {"actual":1,"expected":1,"label":"Foreign proxy cannot open playback"}
+PASS {"actual":1,"expected":1,"label":"Unready proxy cannot open playback"}
+FAILURES= 0

@@ -45,7 +45,6 @@ function Tern(cond as Boolean, a as Dynamic, b as Dynamic) as Dynamic
     if cond then return a
     return b
 end function
-function PROXY_PORT() as Integer : return 8888 : end function
 function GRID_COLS()     as Integer : return 5   : end function
 function GRID_GAP()      as Integer : return 22  : end function
 function TILE_W()        as Integer : return 282 : end function
