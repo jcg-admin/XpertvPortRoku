@@ -1,6 +1,7 @@
 /** Verifica transportes AVC/AAC sintéticos y la selección productiva de formato. */
 import assert from "node:assert/strict";
 import { execFile, execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -95,18 +96,18 @@ try {
   const finalPath = "/ts/seg01.ts";
   const playlist = files.get(playlistPath);
   const finalBytes = files.get(finalPath);
-  const frameTimes = async () => {
+  const frameTimes = async (path) => {
     const process = await run(ffprobe, ["-v", "error", "-select_streams", "v:0",
       "-show_frames", "-show_entries", "frame=best_effort_timestamp_time", "-of", "json",
-      base + playlistPath], {timeout:20000});
+      base + path], {timeout:20000});
     return JSON.parse(process.stdout).frames.map(frame => Number(frame.best_effort_timestamp_time));
   };
   const completeStart = requests.length;
-  const fullPts = await frameTimes();
+  const fullPts = await frameTimes(playlistPath);
   const completeRequests = requests.slice(completeStart);
   const missingStart = requests.length;
   files.delete(finalPath);
-  const missingPts = await frameTimes();
+  const missingPts = await frameTimes(playlistPath);
   const missingRequests = requests.slice(missingStart);
   assert.ok(files.get(playlistPath).equals(playlist));
   assert.ok(completeRequests.some(row => row.path === finalPath && row.status === 200 && row.bytes === finalBytes.length));
@@ -126,10 +127,57 @@ try {
     missing: {frames: missingPts.length, firstPts: missingPts[0], lastPts: missingPts.at(-1)},
     prefixPtsIdentical: true,
   };
+  // Mantener lista y segmentos; retirar sólo el init declarado por EXT-X-MAP.
+  const fmp4Playlist = "/fmp4/index.m3u8";
+  const fmp4Init = "/fmp4/init.mp4";
+  const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
+  const members = [fmp4Playlist, fmp4Init, "/fmp4/seg00.m4s", "/fmp4/seg01.m4s"];
+  const fmp4Hashes = Object.fromEntries(members.map(path => [path, digest(files.get(path))]));
+  const observeFmp4 = async () => {
+    const start = requests.length;
+    const pts = await frameTimes(fmp4Playlist);
+    for (const path of members) {
+      assert.ok(requests.slice(start).some(row =>
+        row.path === path && row.status === 200 && row.bytes === files.get(path).length), path);
+    }
+    return pts;
+  };
+  const intactPts = await observeFmp4();
+  assert.equal(intactPts.length, 48);
+  assert.ok(intactPts.every((value, i) => Number.isFinite(value) && (i === 0 || value > intactPts[i - 1])));
+
+  const initBytes = files.get(fmp4Init);
+  const outageStart = requests.length;
+  files.delete(fmp4Init);
+  try {
+    await assert.rejects(frameTimes(fmp4Playlist), error =>
+      Number.isInteger(error.code) && error.code !== 0 && /404 Not Found/.test(error.stderr));
+    const outage = requests.slice(outageStart);
+    assert.ok(outage.some(row => row.path === fmp4Playlist && row.status === 200));
+    assert.ok(outage.some(row => row.path === fmp4Init && row.status === 404 && row.bytes === 0));
+    assert.ok(outage.every(row => row.path === fmp4Init || row.status === 200));
+    for (const path of members.filter(path => path !== fmp4Init)) {
+      assert.equal(digest(files.get(path)), fmp4Hashes[path]);
+    }
+  } finally {
+    files.set(fmp4Init, initBytes);
+  }
+
+  const restoredPts = await observeFmp4();
+  assert.equal(digest(files.get(fmp4Init)), fmp4Hashes[fmp4Init]);
+  assert.deepEqual(restoredPts, intactPts);
+  const ptsSummary = (pts) => ({frames: pts.length, firstPts: pts[0], lastPts: pts.at(-1)});
+  const fmp4InitLoss = {
+    memberSha256: fmp4Hashes,
+    complete: ptsSummary(intactPts),
+    missing: {member: fmp4Init, httpStatus: 404, ffprobe: "NONZERO_EXIT"},
+    restored: ptsSummary(restoredPts),
+    restoredPtsIdentical: true,
+  };
   const absent = await fetch(base+"/absent.ts");
   assert.equal(absent.status,404);
   await absent.arrayBuffer();
-  console.log(JSON.stringify({cases,requests,finalSegmentLoss,scope:"format_selection_and_real_loopback_decode",
+  console.log(JSON.stringify({cases,requests,finalSegmentLoss,fmp4InitLoss,scope:"format_selection_and_real_loopback_decode",
     physical:"NOT_RUN", native_video_node:"NOT_RUN"},null,2));
 } finally {
   if (server.listening) await new Promise(done=>server.close(done));
