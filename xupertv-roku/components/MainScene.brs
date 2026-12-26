@@ -271,6 +271,11 @@ sub RenewFailed(why as String)
     m.retryTimer.control = "start"
 end sub
 sub OnRetryTick(event as Object)
+    if m.renewing = true or m.retryTimer = invalid then return
+    owner = event.GetRoSGNode()
+    if owner = invalid then return
+    if not m.retryTimer.IsSameNode(owner) then return
+    m.retryTimer = invalid
     if v4a26() then return
     m.setupScreen.status = "Conectando con XuperTV..."
     RegisterAccount()
