@@ -26,6 +26,14 @@ LIVE_CONSOLIDATION = (
     "build/roku-only/future-position-owner-overlay.patch",
 )
 CONSOLIDATED_IDENTITY = "build/roku-only/channel-identity-0005.patch"
+FUTURE_PIN = "27cc5147bb133208c1c690df898219b1dfb3ee8b"
+FUTURE_OVERLAYS = tuple("build/roku-only/future-" + name + "-overlay.patch" for name in (
+    "video-failover", "vod-codec", "vod-tristate", "live-window-readiness",
+    "vod-origin-response", "live-segment-origin", "live-state", "live-opaque-segment",
+    "live-media-layout", "subtitle-time", "channel-list",
+))
+FUTURE_FORBIDDEN = re.compile(rb"XPR_(?:NATIVE|LAB)_|Xpr(?:Live|ObserveLaunch|ArmLive|AttachLive)|LAB[ _-]+C06", re.I)
+
 OMIT = {
     "components/03fa1.brs", "components/DebugScreen.xml", "rsc/intro.mp3",
     "components/Tasks/BridgeTask.brs", "components/Tasks/BridgeTask.xml",
@@ -92,7 +100,7 @@ def validate(stage, inventory):
                 raise ValueError(f"Missing packaged resource in {path}: {ref!r}")
     manifest = (stage / "manifest").read_text(encoding="utf-8")
     version_lines = {line for line in manifest.splitlines() if line.startswith("build_version=")}
-    if version_lines not in ({"build_version=50"}, {"build_version=51"}, {"build_version=52"}, {"build_version=53"}, {"build_version=54"}, {"build_version=55"}):
+    if version_lines not in ({"build_version=50"}, {"build_version=51"}, {"build_version=52"}, {"build_version=53"}, {"build_version=54"}, {"build_version=55"}, {"build_version=56"}):
         raise ValueError("Unknown candidate profile version")
     if version_lines != {"build_version=50"}:
         for name in inventory:
@@ -108,8 +116,39 @@ def validate(stage, inventory):
         raise ValueError("Missing sideload entrypoint")
 
 
+def stage_future(stage, inventory):
+    """Aplica sólo el lote admitido y conserva el hash de cada parche."""
+    from check_future_overlays import BASE, BASE_RECEIPT, PROOF, apply_checked, hashes
+
+    proof = json.loads(blob(BASE_RECEIPT, PROOF))
+    if proof["source_revision"] != BASE or hashes(stage, inventory) != proof["files"]:
+        raise ValueError("Future profile base differs from the verified source receipt")
+    pin = FUTURE_PIN
+    patches = [blob(pin, path) for path in FUTURE_OVERLAYS]
+    for data in patches:
+        apply_checked(stage, data, inventory)
+    for name, replacements in {
+        "manifest": ((b"subtitle=Candidato Roku-only 0005 (", b"subtitle=Candidato Roku-only 0006 ("),
+                     (b"\nbuild_version=55\n", b"\nbuild_version=56\n")),
+        "components/SettingsScreen.xml": ((b'text="Candidato Roku-only 0005 ', b'text="Candidato Roku-only 0006 '),),
+    }.items():
+        path = stage / name
+        content = path.read_bytes()
+        for before, after in replacements:
+            if content.count(before) != 1:
+                raise ValueError("Unexpected 0005 identity")
+            content = content.replace(before, after)
+        path.write_bytes(content)
+    for name in inventory:
+        if (name == "manifest" or name.endswith((".brs", ".xml"))) and FUTURE_FORBIDDEN.search((stage / name).read_bytes()):
+            raise ValueError("Laboratory instrumentation in future product")
+    return {path: sha(data) for path, data in zip(FUTURE_OVERLAYS, patches, strict=True)}
+
+
 def build(revision, output, bsc, profile="0001"):
     """Compara membresía, compila la entrega y construye con metadatos fijos."""
+    if profile == "0006":
+        git("merge-base", "--is-ancestor", FUTURE_PIN, revision)
     reference = blob(revision, REFERENCE)
     with ZipFile(io.BytesIO(reference)) as book:
         origin = named_members(book)
@@ -120,11 +159,11 @@ def build(revision, output, bsc, profile="0001"):
                   exported.decode().split("\0") if path and admitted(path.removeprefix(CHANNEL + "/"))}
     if candidates != expected or OMIT - expected:
         raise ValueError(f"Unexpected runtime inventory: {sorted(candidates ^ expected)}")
-    patch = blob(revision, {"0001": PATCH, "0002": SECOND_PROFILE, "0003": HLS_PROFILE, "0003-native": NATIVE_PROFILE, "0003-catalog": HLS_PROFILE, "0004": HLS_PROFILE, "0005": HLS_PROFILE}[profile])
+    patch = blob(revision, {"0001": PATCH, "0002": SECOND_PROFILE, "0003": HLS_PROFILE, "0003-native": NATIVE_PROFILE, "0003-catalog": HLS_PROFILE, "0004": HLS_PROFILE, "0005": HLS_PROFILE, "0006": HLS_PROFILE}[profile])
     patches = [patch]
-    if profile in {"0003-catalog", "0004", "0005"}:
+    if profile in {"0003-catalog", "0004", "0005", "0006"}:
         patches.append(blob(revision, CATALOG_RECOVERY))
-    if profile == "0005":
+    if profile in {"0005", "0006"}:
         patches.extend(blob(revision, path) for path in (*LIVE_CONSOLIDATION, CONSOLIDATED_IDENTITY))
     with tempfile.TemporaryDirectory(prefix="xpr-roku-only-") as tmp:
         stage = Path(tmp)
@@ -144,11 +183,12 @@ def build(revision, output, bsc, profile="0001"):
             path = stage / "components/5ac93.brs"
             device_tests = blob(revision, "tests/roku/native/device_assertions.brs")
             path.write_bytes(path.read_bytes() + b"\n" + device_tests)
+        future_patches = stage_future(stage, inventory) if profile == "0006" else None
         validate(stage, inventory)
         if profile == "0005" and any(b"XPR_NATIVE_" in (stage / name).read_bytes()
                                      for name in inventory if name.endswith(".brs")):
             raise ValueError("Laboratory instrumentation in production candidate")
-        wanted_build = {"0001": "50", "0002": "51", "0003": "52", "0003-native": "53", "0003-catalog": "54", "0004": "54", "0005": "55"}[profile]
+        wanted_build = {"0001": "50", "0002": "51", "0003": "52", "0003-native": "53", "0003-catalog": "54", "0004": "54", "0005": "55", "0006": "56"}[profile]
         if f"build_version={wanted_build}" not in (stage / "manifest").read_text().splitlines():
             raise ValueError("Package version does not match the selected profile")
         version = subprocess.check_output([str(bsc), "--version"], text=True).strip()
@@ -177,13 +217,17 @@ def build(revision, output, bsc, profile="0001"):
         "brighterscript": version, "node": subprocess.check_output(["node", "--version"], text=True).strip(),
         "compiler_diagnostics": 0, "native": "NOT_RUN", "network": False,
     }
+    if future_patches is not None:
+        proof["overlay_revision"] = FUTURE_PIN
+        proof["ordered_overlays"] = list(future_patches)
+        proof["overlay_sha256"] = future_patches
     return proof
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True)
-    parser.add_argument("--profile", choices=("0001", "0002", "0003", "0003-native", "0003-catalog", "0004", "0005"), default="0001")
+    parser.add_argument("--profile", choices=("0001", "0002", "0003", "0003-native", "0003-catalog", "0004", "0005", "0006"), default="0001")
     parser.add_argument("--bsc", required=True, type=Path)
     parser.add_argument("--proof", required=True, type=Path)
     parser.add_argument("output", type=Path)
