@@ -1,0 +1,5 @@
+FAIL {"actual":false,"expected":true,"label":"Current category success renders and retires"}
+FAIL {"actual":"failed","expected":"ready","label":"Queued error cannot replace already available categories"}
+FAIL {"actual":2,"expected":1,"label":"Duplicate success cannot parse again"}
+FAIL {"actual":false,"expected":true,"label":"Current failure reports once and retires"}
+FAILURES= 4

@@ -1,0 +1,35 @@
+/** Ejecuta el consumo de categorías Live con dobles locales. */
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join, resolve} from "node:path";
+
+const [interpreter, file, phase] = process.argv.slice(2);
+assert.ok(["red", "green"].includes(phase));
+const code = readFileSync(file, "utf8");
+const bodies = [
+  code.match(/^sub OnCategoriesResp\(event as Object\)[\s\S]*?^end sub/m)?.[0],
+  code.match(/^sub OnCategoriesError\(event as Object\)[\s\S]*?^end sub/m)?.[0],
+  code.match(/^function LiveCategoryArray\(value as Dynamic\)[\s\S]*?^end function/m)?.[0],
+];
+assert.ok(bodies.every(Boolean));
+const root = mkdtempSync(join(tmpdir(), "xpr-live-categories-owner-"));
+try {
+  writeFileSync(join(root, "manifest"), "title=Local Live categories model\nmajor_version=1\n");
+  const script = join(root, "Test.brs");
+  writeFileSync(script, [
+    ...bodies,
+    ...["LiveCategoriesOwnerTests.brs", "check_value.brs"].map((path) =>
+      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")),
+  ].join("\n"));
+  const result = spawnSync(resolve(interpreter), ["-r", root, script], {encoding: "utf8", timeout: 15000});
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  console.log(result.stdout.trim());
+  const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
+  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "FAIL", "FAIL"] : Array(4).fill("PASS"));
+} finally {
+  rmSync(root, {recursive: true, force: true});
+}
