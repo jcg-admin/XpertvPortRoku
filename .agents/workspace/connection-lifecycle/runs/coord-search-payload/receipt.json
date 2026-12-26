@@ -1,7 +1,7 @@
 {
   "base_commit": "be1f2d053a298019ac1eb2449e4ce84ae43b4545",
   "base_source_revision": "04dccba1a7de762ededf319b4e72d2ddb144bd0a",
-  "source_revision": "baaa11d30fff674eefc3cd96a5e6798ed30c42c1",
+  "source_revision": "cfcc23756a9ba02bbf6ac53d1b369132796b0d8f",
   "physical": "NOT_RUN",
   "package_generated": false,
   "remaining_python": 46,
@@ -50,6 +50,27 @@
         "path": "build/roku-only/node/osd_timer_owner.green.log",
         "sha256": "52b76ebe5e38611119e1157f3aa4cfcc6df61dfe6c2ac76bfe2083a1b17bafff",
         "pass": 4,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "live_channel_list_shape",
+      "label": "El catálogo Vivo conserva datos válidos sin contaminar la caché",
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ],
+      "red": {
+        "revision": "ed5cf4baec87a0cc1ac3ef41017800b3a7dffe56",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-channel-schema/red.log",
+        "sha256": "19641112461326f2b2d4629909f5f75268f272d8c653d6956ffe46779e9788fa",
+        "pass": 7,
+        "fail": 6
+      },
+      "green": {
+        "revision": "cfcc23756a9ba02bbf6ac53d1b369132796b0d8f",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-channel-schema/green.log",
+        "sha256": "4908657f2188216fe672c599e58127b070620ecf558b7c15e7b9eee4713f1ce8",
+        "pass": 13,
         "fail": 0
       }
     }

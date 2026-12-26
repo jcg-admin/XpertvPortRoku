@@ -204,8 +204,8 @@ def apply(root, sheets, summary):
                             "cualificación física pendiente.")
             if search_overlay:
                 revision = search_overlay["source_revision"]
-                active = "Búsqueda, controles de reproducción e intentos Portal verificados localmente."
-                progress = ("Dos correcciones RED/GREEN y una extracción equivalente; "
+                active = "Búsqueda, Vivo, controles de reproducción y Portal verificados localmente."
+                progress = (f"{len(search_overlay['scopes'])} correcciones RED/GREEN y una extracción equivalente; "
                             "cualificación física pendiente.")
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,

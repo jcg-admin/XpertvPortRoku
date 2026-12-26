@@ -1511,7 +1511,7 @@ def apply_parallel_continuity(root, sheets, summary):
          "candidatos. Ajustes y la geometría de categorías no dependen "
          "del flujo de reproducción. Sin aceptación física."),
         (SEARCH_OVERLAY_RECEIPT,
-         " C06 local: Búsqueda conserva resultados válidos y el control parental; "
+         " C06 local: Búsqueda conserva resultados válidos y control parental; Vivo valida la caché; "
          "los temporizadores retirados no ocultan el OSD vigente. El intento "
          "Portal conserva la política de espera y cancelación. Sin aceptación física."),
     )
