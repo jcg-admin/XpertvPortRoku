@@ -479,6 +479,10 @@ sub MaybeLoadMoreVod()
     end if
 end sub
 sub LoadItemsForCurrentCategory()
+    previousTask = m.itemTask
+    m.itemTask = invalid
+    m.activeItemCacheKey = invalid
+    if previousTask <> invalid then previousTask.control = "STOP"
     nav = m.NAV[m.navIdx]
     if m.categories.Count() = 0
         m.rawItems  = []
@@ -535,7 +539,6 @@ sub LoadItemsForCurrentCategory()
     end if
     m.gridState = "loading"
     RenderGrid()
-    if m.itemTask <> invalid then m.itemTask.control = "STOP"
     m.activeItemCacheKey = cacheKey
     m.itemTask = Api_OpTask("channels", { columnId: GetCatId(cat) })
     if m.itemTask = invalid
