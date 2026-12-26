@@ -234,14 +234,26 @@ function PreviewBtnCount() as Integer
     return 2
 end function
 sub SetGridError(context as String, detail as Dynamic)
-    message = SafeStr(detail)
-    if message = "missing_url" then message = "No se configuró la dirección del servicio."
-    if message = "no_response" then message = "El servicio no respondió."
-    if message = "async_request_failed" then message = "No se pudo iniciar la solicitud."
-    if message = "unexpected_event" then message = "El servicio devolvió un evento inesperado."
-    if message = "non_json_response" then message = "El servicio devolvió una respuesta inválida."
-    m.errorDetail = context + ": " + message
-    if m.errorDetail = context + ": " then m.errorDetail = context + ": error desconocido"
+    section = "Catálogo"
+    if context = "columns" then section = "Categorías"
+    if context = "channelList" then section = "Canales"
+    if context = "itemData" then section = "Detalles"
+    if context = "search" then section = "Búsqueda"
+
+    code = SafeStr(detail)
+    message = "No se pudo cargar. Vuelve a intentarlo."
+    if code = "missing_url" or code = "operation_unavailable"
+        message = "Servicio no disponible. Vuelve a intentarlo más tarde."
+    else if code = "no_response" or code = "timeout_11s" or code = "timeout_20s"
+        message = "El servicio no respondió. Revisa tu conexión y vuelve a intentarlo."
+    else if code = "async_request_failed"
+        message = "No se pudo iniciar la solicitud. Revisa tu conexión y vuelve a intentarlo."
+    else if code = "unexpected_event" or code = "non_json_response" or code = "invalid_response" or code = "invalid_list"
+        message = "El servicio devolvió datos inválidos. Vuelve a intentarlo más tarde."
+    else if code = "http_401" or code = "http_403"
+        message = "El servicio no permitió el acceso. Verifica tu sesión."
+    end if
+    m.errorDetail = section + ": " + message
     m.gridState = "error"
     RenderGrid()
 end sub
@@ -336,7 +348,7 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
     RenderHeader() : RenderCategories() : RenderGrid()
     m.catTask = Api_OpTask("columns", { columnId: nav.rootCol })
     if m.catTask = invalid
-        SetGridError("columns", "operación ausente en kit") : return
+        SetGridError("columns", "operation_unavailable") : return
     end if
     m.catTask.ObserveField("rawResp", "OnCategoriesResp")
     m.catTask.ObserveField("error",   "OnCategoriesError")
@@ -357,12 +369,12 @@ sub OnCategoriesResp(event as Object)
     data = Api_ParseOp(raw, status)
     if data = invalid
         m.retryColumns = status.renewing and not m.columnsRetried
-        SetGridError("columns", "respuesta inválida: " + Left(SafeStr(raw), 220))
+        SetGridError("columns", "invalid_response")
         return
     end if
     cats = []
     if Type(data) <> "roAssociativeArray"
-        SetGridError("columns", "respuesta inválida")
+        SetGridError("columns", "invalid_response")
         return
     end if
     hasChildren = LiveCategoryArray(data.childColumnList)
@@ -370,7 +382,7 @@ sub OnCategoriesResp(event as Object)
     if hasChildren then cats = data.childColumnList
     if hasList and cats.Count() = 0 then cats = data.list
     if not hasChildren and not hasList and (data.childColumnList <> invalid or data.list <> invalid)
-        SetGridError("columns", "lista inválida")
+        SetGridError("columns", "invalid_list")
         return
     end if
     nav = m.NAV[m.navIdx]
@@ -404,7 +416,7 @@ sub LoadVodPage(page as Integer)
     m.itemTask = Api_OpTask("filter", { columnId: nav.vodCol, tag: SafeStr(cat.tag), page: page })
     if m.itemTask = invalid
         m.vodLoadingMore = false
-        if m.items.Count() = 0 then m.gridState = "error" : RenderGrid()
+        if m.items.Count() = 0 then SetGridError("filter", "operation_unavailable")
         return
     end if
     m.itemTask.ObserveField("rawResp", "OnVodPageResp")
@@ -418,12 +430,12 @@ sub OnVodPageResp(event as Object)
     data = Api_ParseOp(raw)
     if data = invalid
         m.vodLoadingMore = false
-        if m.rawItems.Count() = 0 then SetGridError("filter", "respuesta inválida: " + Left(SafeStr(raw), 220))
+        if m.rawItems.Count() = 0 then SetGridError("filter", "invalid_response")
         return
     end if
     if type(data.assetList) <> "roArray"
         m.vodLoadingMore = false
-        if m.rawItems.Count() = 0 then SetGridError("filter", "lista inválida")
+        if m.rawItems.Count() = 0 then SetGridError("filter", "invalid_list")
         return
     end if
     m.vodPage = m.pendingVodPage
@@ -454,7 +466,7 @@ sub OnVodPageError(event as Object)
     if Api_LicenseGone(event.GetData()) then return
     m.vodLoadingMore = false
     if m.rawItems.Count() = 0
-        SetGridError("filter página " + m.pendingVodPage.ToStr(), event.GetData())
+        SetGridError("filter", event.GetData())
     end if
 end sub
 sub MaybeLoadMoreVod()
@@ -527,7 +539,7 @@ sub LoadItemsForCurrentCategory()
     m.activeItemCacheKey = cacheKey
     m.itemTask = Api_OpTask("channels", { columnId: GetCatId(cat) })
     if m.itemTask = invalid
-        SetGridError("channelList", "operación ausente en kit") : return
+        SetGridError("channelList", "operation_unavailable") : return
     end if
     m.itemTask.ObserveField("rawResp", "OnItemsResp")
     m.itemTask.ObserveField("error",   "OnItemsError")
@@ -537,7 +549,7 @@ sub OnItemsResp(event as Object)
     raw = event.GetData()
     data = Api_ParseOp(raw)
     if data = invalid
-        SetGridError("channelList", "respuesta inválida: " + Left(SafeStr(raw), 220))
+        SetGridError("channelList", "invalid_response")
         return
     end if
     items = []
@@ -3408,7 +3420,7 @@ sub OpenSeries(it as Object)
     if m.itemTask <> invalid then m.itemTask.control = "STOP"
     m.itemTask = Api_OpTask("itemData", { contentId: m.seriesContentId })
     if m.itemTask = invalid
-        SetGridError("itemData", "operación ausente en kit") : return
+        SetGridError("itemData", "operation_unavailable") : return
     end if
     m.itemTask.ObserveField("rawResp", "OnEpisodesResp")
     m.itemTask.ObserveField("error",   "OnItemsError")
@@ -4274,7 +4286,7 @@ sub RunSearch(term as String)
     if m.searchTask <> invalid then m.searchTask.control = "STOP"
     m.searchTask = Api_OpTask("search", { value: term, page: 1 })
     if m.searchTask = invalid
-        SetGridError("search", "operación ausente en kit") : return
+        SetGridError("search", "operation_unavailable") : return
     end if
     m.searchTask.ObserveField("rawResp", "OnSearchResp")
     m.searchTask.ObserveField("error",   "OnSearchErr")
@@ -4284,7 +4296,7 @@ sub OnSearchResp(event as Object)
     raw = event.GetData()
     data = Api_ParseOp(raw)
     if data = invalid
-        SetGridError("search", "respuesta inválida: " + Left(SafeStr(raw), 220))
+        SetGridError("search", "invalid_response")
         return
     end if
     items = []
