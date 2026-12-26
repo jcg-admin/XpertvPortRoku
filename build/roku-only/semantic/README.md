@@ -21,7 +21,7 @@ Desde la raíz, con brs 0.45.0 y BrighterScript 0.73.9:
 
 ```sh
 python -B build/roku-only/run_semantic_stage.py "$(command -v brs)" "$(command -v bsc)"
-python -B tests/roku/run_subtitle_loopback.py --brs "$(command -v brs)"
+python -B .agents/tools/roku/run_subtitle_loopback.py --brs "$(command -v brs)"
 python -B -m unittest discover -s build/roku-only -p test_verify_semantic_routes.py
 ```
 

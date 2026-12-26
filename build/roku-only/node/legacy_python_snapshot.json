@@ -59,7 +59,6 @@
     "run_renewal_ownership_probe.py",
     "run_session_stale_probe.py",
     "run_startup_isolated.py",
-    "run_subtitle_loopback.py",
     "run_vod_duration_owner.py"
   ]
 }

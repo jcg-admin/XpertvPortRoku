@@ -5,13 +5,11 @@ from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
-import sys
 import re
 import subprocess
 import tempfile
 from threading import Thread
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".agents/tools/roku"))
 from source_locator import revision_bytes
 SOURCES = {
     ("components/Tasks/subtitle_task.brs", "components/Tasks/8f036.brs"): ("ParseSrt", "ParseBlock", "HmsToSec"),
@@ -86,7 +84,7 @@ end sub
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--brs", required=True, type=Path)
-    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[3])
     parser.add_argument("--revision", default="HEAD")
     args = parser.parse_args()
     brs = args.brs.resolve(strict=True)
