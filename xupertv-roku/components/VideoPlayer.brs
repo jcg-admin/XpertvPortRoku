@@ -180,8 +180,7 @@ sub OnVideoFormat(event as Object)
 end sub
 sub OnAudioFormat(event as Object)
     if not OwnsVideoFormatEvent(event, "audioFormat") then return
-    raw = SafeStr(event.GetData())
-    if raw <> "" then m.top.detectedAudioFormat = raw
+    m.top.detectedAudioFormat = SafeStr(event.GetData())
 end sub
 sub OnDisplayMode(event as Object)
     mode = SafeStr(event.GetData())
