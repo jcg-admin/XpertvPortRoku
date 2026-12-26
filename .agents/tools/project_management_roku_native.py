@@ -595,3 +595,69 @@ def apply_lab_channel_switch(root, sheets, summary):
     rtm[10] += " | " + LAB_CHANNEL_SWITCH
     rtm[12] += action
     summary["parallel_qualification"].update(engineering_native_results=3, engineering_native_accepted=0)
+
+
+CONSOLIDATED = ".agents/workspace/product-characterization/runs/coord-roku-only-0005/"
+CONSOLIDATED_RECEIPT = CONSOLIDATED + "receipt.json"
+
+
+def apply_consolidated_0005(root, sheets, summary):
+    """Registra el nuevo ZIP sin transferir observaciones de 0004 o LAB."""
+    data = audit.read(root, CONSOLIDATED_RECEIPT)
+    native_entry = audit.read(root, "tests/roku/native/packages.json")["2.0.55"]
+    proof = audit.read(root, native_entry["proof_path"])
+    audit.git(root, "merge-base", "--is-ancestor", native_entry["receipt_revision"], "HEAD")
+    if (data["version"] != "2.0.55" or native_entry["name"] != data["name"]
+            or data["source_revision"] != native_entry["revision"]
+            or data["source_revision"] != proof["source_revision"]
+            or data["sha256"] != native_entry["sha256"] or data["sha256"] != proof["candidate_sha256"]
+            or data["bytes"] != proof["candidate_bytes"] or len(proof["files"]) != 69
+            or data["reproducible_builds"] != 2 or data["library_roundtrip_verified"] is not True
+            or data["physical"] != "NOT_RUN" or data["installed"] is not False
+            or data["directed_added_to_current"] is not False
+            or data["prior_physical_results_carried_over"] is not False
+            or data["underlying_regression_pass"] != 362 or proof["compiler_diagnostics"] != 0):
+        raise ValueError("Incomplete or overclaimed Roku-only 0005 evidence")
+    suites = {"catalog": 31, "hls": 35, "master_handoff": 10, "parser": 6, "position_owner": 6,
+              "proxy_owner": 7, "startup-routing": 34, "transition": 18, "transport": 9,
+              "vod_live_owner": 5, "watch": 6}
+    if set(data["directed_assertions"]) != set(suites):
+        raise ValueError("Wrong Roku-only 0005 suite population")
+    for name, expected in suites.items():
+        got = data["directed_assertions"][name]
+        raw = (root / (CONSOLIDATED + name + ".pass.log")).read_bytes()
+        if (got != {"passed": expected, "sha256": audit.digest(raw)}
+                or len(raw.splitlines()) != expected or not all(line.startswith(b"PASS ") for line in raw.splitlines())):
+            raise ValueError("Changed Roku-only 0005 local evidence")
+
+    sheets["References"]["rows"].extend([
+        ["roku_only_candidate_delivered", data["name"], CONSOLIDATED_RECEIPT],
+        ["roku_only_0005_physical_pending", data["version"], CONSOLIDATED_RECEIPT],
+    ])
+    sheets["Deliverables"]["rows"].append([
+        data["name"], "production_candidate_ready_not_run", data["source_revision"],
+        CONSOLIDATED_RECEIPT, "product_candidate",
+    ])
+    locator = "Library:" + data["archive_library_file_id"]
+    sheets["Evidence Register"]["rows"].append([
+        TASK, data["name"], locator, data["sha256"], data["bytes"], "XPR-COORD-01",
+        data["source_revision"], "available", "custody_verified", "product_candidate_prepared", CONSOLIDATED_RECEIPT,
+    ])
+    sheets["Traceability Matrix"]["rows"].append([
+        locator, "EXERCISES_SCOPE", KEY, "production_candidate_physical_not_run", CONSOLIDATED_RECEIPT,
+    ])
+    action = (" 0005 2.0.55 consolidado y disponible para cualificación separada. "
+              "Contrastar fuentes autorizadas que funcionaron o fallaron, transición manual y Live→VOD. "
+              "No transfiere resultados de 0004 ni LAB; 0004 sigue como referencia de reversión.")
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += action
+    task[20] += " | " + CONSOLIDATED_RECEIPT
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += action
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + CONSOLIDATED_RECEIPT
+    rtm[12] += action
+    summary["roku_only_candidate"]["delivered"] = 5
+    summary["roku_consolidated_0005"] = {"physical_pending": 1, "directed_local_assertions": 167,
+                                         "native_accepted": 0}

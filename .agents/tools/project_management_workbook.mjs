@@ -146,6 +146,7 @@ const metrics = [
   ["Roku LAB: episodios físicos reportados", has("References", "A", "roku_lab_reported_episode"), "Tres corridas distintas, sin transferir aceptación a 0004"],
   ["Roku LAB: continuidad observada manualmente", has("References", "A", "roku_lab_positive_manual_continuity"), "Una ventana de 90 s, un canal; sin aprobación automatizada"],
   ["Roku LAB: corridas sin consola", has("References", "A", "roku_lab_console_unavailable"), "Disponibilidad de captura; no indica falla audiovisual"],
+  ["Roku 0005: candidatos pendientes de cualificación", has("References", "A", "roku_only_0005_physical_pending"), "Candidato separado; no se transfieren los resultados de 0004 o LAB"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
 
@@ -318,6 +319,7 @@ const expected_populations = {
   "Roku LAB: episodios físicos reportados": model.summary.parallel_qualification.engineering_native_results,
   "Roku LAB: continuidad observada manualmente": model.summary.parallel_qualification.manual_continuity_windows,
   "Roku LAB: corridas sin consola": model.summary.parallel_qualification.console_unavailable_reports,
+  "Roku 0005: candidatos pendientes de cualificación": model.summary.roku_consolidated_0005.physical_pending,
   "Roku físico: casos con criterio pendiente": model.summary.roku_physical_diagnostic.cases_open,
 
   "Tareas iniciadas con evidencia histórica": model.summary.completion_control.historically_started ?? 0,

@@ -331,7 +331,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(self.model["summary"]["roku_only_hls"],
                          {"legacy_fail": 2, "local_pass": 35, "native_accepted": 0})
         self.assertEqual(self.model["summary"]["roku_only_candidate"],
-                         {"delivered": 4, "physical_not_run": 14, "local_checks": 87, "native_accepted": 0,
+                         {"delivered": 5, "physical_not_run": 14, "local_checks": 87, "native_accepted": 0,
                           "physically_installed": 3, "observed_partial": 6})
         self.assertEqual(self.model["summary"]["network_autonomy"]["criteria_native_pending"], 5)
         self.assertEqual(self.model["summary"]["roku_physical_diagnostic"]["cases_open"], 4)
@@ -387,6 +387,13 @@ class ProjectManagementTest(unittest.TestCase):
         deliverables = {row[0]: row[1] for row in self.rows("Deliverables")}
         self.assertEqual(deliverables["XuperTV-Roku-0004-LAB-C06.zip"], "engineering_profile_mixed_physical_observations")
         self.assertEqual(deliverables["XuperTV-Roku-only-candidate-0004.zip"], "installed_physical_fail_open")
+
+    def test_consolidated_package_does_not_inherit_native_results(self):
+        self.assertEqual(self.model["summary"]["roku_consolidated_0005"],
+                         {"physical_pending": 1, "directed_local_assertions": 167, "native_accepted": 0})
+        self.assertEqual(self.model["summary"]["roku_catalog_candidate"]["physical_not_run"], 14)
+        self.assertEqual(self.model["summary"]["functional_recheck"]["roku_regression_pass"], 362)
+        self.assertEqual(sum(r[0] == "roku_only_0005_physical_pending" for r in self.rows("References")), 1)
 
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):
         cases = {r[0]: r for r in self.rows("Test Cases")
@@ -483,7 +490,7 @@ class ProjectManagementTest(unittest.TestCase):
             "Roku-only: candidatos completos entregados",
             "Roku-only: instalaciones confirmadas",
             "Roku-only 0001: casos con observación parcial",
-            "Roku-only: casos físicos sin ejecutar")], [4, 3, 6, 14])
+            "Roku-only: casos físicos sin ejecutar")], [5, 3, 6, 14])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()
