@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 
 const [brs, source, phase="green"] = process.argv.slice(2);
-assert.ok(["red","green"].includes(phase));
+assert.ok(["red","progress-red","green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const bodies = ["OnVodPageResp"].map(name => {
   const match = app.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "im"));
@@ -25,7 +25,9 @@ try {
   assert.equal(outcome.stderr,"");
   console.log(outcome.stdout.trim());
   const actual = [...outcome.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row=>row[1]);
-  assert.deepEqual(actual, phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS"] : Array(4).fill("PASS"));
+  const expected = phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS", "FAIL", "FAIL", "PASS"]
+    : phase === "progress-red" ? ["PASS", "PASS", "PASS", "PASS", "FAIL", "PASS", "PASS"] : Array(7).fill("PASS");
+  assert.deepEqual(actual, expected);
 } finally {
   rmSync(temp,{recursive:true,force:true});
 }

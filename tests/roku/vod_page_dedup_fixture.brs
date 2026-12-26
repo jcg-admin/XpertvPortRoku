@@ -27,6 +27,7 @@ end sub
 sub MaybeEnterPending()
 end sub
 sub MaybeLoadMoreVod()
+    m.autoCalls = m.autoCalls + 1
 end sub
 function GRID_COLS() as Integer
     return 5
@@ -52,5 +53,15 @@ sub Main()
     check_value("Preserve first occurrence and keep case-distinct ID", "first,case,new,anonymous", m.rawItems[0].name + "," + m.rawItems[1].name + "," + m.rawItems[2].name + "," + m.rawItems[3].name)
     check_value("Valid page advances and leaves loading state", true, m.vodPage = 2 and not m.vodLoadingMore)
     check_value("Current grid selection survives append", 7, m.gridIdx)
+    m.vodFilter = "avc"
+    m.autoCalls = 0
+    m.vodAutoFetchCount = 0
+    m.vodLoadingMore = true
+    m.pendingVodPage = 3
+    duplicate = {assetList:[{contentId:"A"}, {contentId:"B"}], totalSize:100}
+    OnVodPageResp({task:m.itemTask, payload:duplicate, GetRoSGNode:Owner, GetData:GetData})
+    check_value("Duplicate-only page does not auto-request again", 0, m.autoCalls)
+    check_value("Duplicate-only page preserves previous rows and settles", true, m.rawItems.Count() = 4 and not m.vodLoadingMore)
+    check_value("Duplicate-only page keeps cursor advancement for later navigation", 3, m.vodPage)
     print "FAILURES="; m.failures.ToStr()
 end sub
