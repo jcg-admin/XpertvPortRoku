@@ -1169,64 +1169,49 @@ sub RenderCategories()
     CHIP_H  = 48
     FS      = 17
     AVAIL_W = 1520
-    widths = []
-    for i = 0 to m.categories.Count() - 1
-        label = CategoryDisplayName(m.categories[i])
-        widths.Push(TextW(label, FS) + 46)
-    end for
-    shift = 0
-    if m.catIdx > 0
-        endX = 0
-        for i = 0 to m.catIdx
-            endX = endX + widths[i] + 12
-        end for
-        if endX > AVAIL_W - 40 then shift = AVAIL_W - endX - 40
-    end if
-    x = shift
-    for i = 0 to m.categories.Count() - 1
-        label = CategoryDisplayName(m.categories[i])
-        w = widths[i]
-        if x + w > -50 and x < AVAIL_W + 50
-            chip = m.catRow.CreateChild("Group")
-            chip.translation = [x, 4]
-            focused  = (m.region = "cats") and (i = m.catIdx)
-            selected = (i = m.catIdx)
-            if focused
-                ring = chip.CreateChild("Poster")
-                ring.uri = "pkg:/images/ui/focus_ring.9.png"
-                ring.width = w + 8
-                ring.height = CHIP_H + 8
-                ring.translation = [-4, -4]
-                ring.blendColor = "0xD8B4FEFF"
-            else
-                borderChip = chip.CreateChild("Poster")
-                borderChip.uri = "pkg:/images/ui/pill_white.9.png"
-                borderChip.width = w + 2
-                borderChip.height = CHIP_H + 2
-                borderChip.translation = [-1, -1]
-                borderChip.blendColor = Tern(selected, "0xD8B4FE66", "0xFFFFFF2A")
-            end if
-            bg = chip.CreateChild("Poster")
-            bg.uri = "pkg:/images/ui/pill_white.9.png"
-            bg.width  = w
-            bg.height = CHIP_H
-            if focused
-                bg.blendColor = THEME_ACCENT()
-            else if selected
-                bg.blendColor = "0x2E1065EA"
-            else
-                bg.blendColor = "0x161B26D4"
-            end if
-            txt = chip.CreateChild("Label")
-            txt.text = label
-            txt.font = ThemeFont(FS, focused or selected)
-            txt.color = Tern(focused or selected, "0xFFFFFFFF", "0xCBD5E1FF")
-            txt.width = w
-            txt.height = CHIP_H
-            txt.horizAlign = "center"
-            txt.vertAlign = "center"
+    for each placement in BuildCategoryRailLayout(m.categories, m.catIdx, FS, AVAIL_W, CategoryDisplayName)
+        i = placement.index
+        label = placement.label
+        x = placement.x
+        w = placement.width
+        chip = m.catRow.CreateChild("Group")
+        chip.translation = [x, 4]
+        focused  = (m.region = "cats") and (i = m.catIdx)
+        selected = (i = m.catIdx)
+        if focused
+            ring = chip.CreateChild("Poster")
+            ring.uri = "pkg:/images/ui/focus_ring.9.png"
+            ring.width = w + 8
+            ring.height = CHIP_H + 8
+            ring.translation = [-4, -4]
+            ring.blendColor = "0xD8B4FEFF"
+        else
+            borderChip = chip.CreateChild("Poster")
+            borderChip.uri = "pkg:/images/ui/pill_white.9.png"
+            borderChip.width = w + 2
+            borderChip.height = CHIP_H + 2
+            borderChip.translation = [-1, -1]
+            borderChip.blendColor = Tern(selected, "0xD8B4FE66", "0xFFFFFF2A")
         end if
-        x = x + w + 12
+        bg = chip.CreateChild("Poster")
+        bg.uri = "pkg:/images/ui/pill_white.9.png"
+        bg.width  = w
+        bg.height = CHIP_H
+        if focused
+            bg.blendColor = THEME_ACCENT()
+        else if selected
+            bg.blendColor = "0x2E1065EA"
+        else
+            bg.blendColor = "0x161B26D4"
+        end if
+        txt = chip.CreateChild("Label")
+        txt.text = label
+        txt.font = ThemeFont(FS, focused or selected)
+        txt.color = Tern(focused or selected, "0xFFFFFFFF", "0xCBD5E1FF")
+        txt.width = w
+        txt.height = CHIP_H
+        txt.horizAlign = "center"
+        txt.vertAlign = "center"
     end for
 end sub
 sub RenderLiveCategories()
