@@ -8,7 +8,7 @@ const [brs, source, phase = "green"] = process.argv.slice(2);
 assert.ok(["green", "red"].includes(phase));
 const app = readFileSync(source, "utf8");
 const code = ["OnVodDetailResp", "OnVodDetailError", ...(phase === "green" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
-  const match = app.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "im"));
+  const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
   assert.ok(match, name);
   return match[0];
 });

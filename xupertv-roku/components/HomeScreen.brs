@@ -2951,7 +2951,24 @@ sub BuildVodSeasons(episodes as Object)
     if m.vodDetailSeasonIdx >= groups.Count() then m.vodDetailSeasonIdx = 0
     m.vodDetailEpisodeIdx = 0
 end sub
+function TakeVodDetailTask(event as Object) as Boolean
+    task = m.detailTask
+    source = event.GetRoSGNode()
+    if task = invalid or source = invalid then return false
+    if not source.IsSameNode(task) then return false
+    RetireVodDetailTask()
+    return true
+end function
+sub RetireVodDetailTask()
+    task = m.detailTask
+    m.detailTask = invalid
+    if task = invalid then return
+    task.UnobserveField("rawResp")
+    task.UnobserveField("error")
+    task.control = "STOP"
+end sub
 sub OpenVodDetail(item as Object)
+    RetireVodDetailTask()
     m.vodDetailItem = item
     m.vodDetailData = invalid
     m.vodDetailSeries = invalid
@@ -2975,7 +2992,6 @@ sub OpenVodDetail(item as Object)
     m.vodDetailOverlay.visible = true
     RenderVodDetail()
     ProbeDetailItemCodec(item, false, "")
-    if m.detailTask <> invalid then m.detailTask.control = "STOP"
     m.detailTask = Api_OpTask("itemData", { contentId: SafeStr(item.contentId), itemType: m.vodDetailReqType })
     if m.detailTask = invalid
         m.vodDetailLoading = false
@@ -2987,11 +3003,11 @@ sub OpenVodDetail(item as Object)
     m.detailTask.control = "RUN"
 end sub
 sub OnVodDetailResp(event as Object)
+    if not TakeVodDetailTask(event) then return
     data = Api_ParseOp(event.GetData())
     if data = invalid and m.vodDetailTypeFlipped <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
         m.vodDetailTypeFlipped = true
         m.vodDetailReqType = Tern(m.vodDetailReqType = "0", "1", "0")
-        if m.detailTask <> invalid then m.detailTask.control = "STOP"
         m.detailTask = Api_OpTask("itemData", { contentId: SafeStr(m.vodDetailItem.contentId), itemType: m.vodDetailReqType })
         if m.detailTask <> invalid
             m.detailTask.ObserveField("rawResp", "OnVodDetailResp")
@@ -3017,9 +3033,9 @@ sub OnVodDetailResp(event as Object)
     RenderVodDetail()
 end sub
 sub OnVodDetailError(event as Object)
+    if not TakeVodDetailTask(event) then return
     if m.vodDetailRetried <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
         m.vodDetailRetried = true
-        if m.detailTask <> invalid then m.detailTask.control = "STOP"
         m.detailTask = Api_OpTask("itemData", { contentId: SafeStr(m.vodDetailItem.contentId), itemType: SafeStr(m.vodDetailReqType) })
         if m.detailTask <> invalid
             m.detailTask.ObserveField("rawResp", "OnVodDetailResp")
@@ -3033,8 +3049,7 @@ sub OnVodDetailError(event as Object)
 end sub
 sub CloseVodDetail()
     RetireVodDetailWarning()
-    if m.detailTask <> invalid then m.detailTask.control = "STOP"
-    m.detailTask = invalid
+    RetireVodDetailTask()
     if m.detailProbeTask <> invalid
         m.detailProbeTask.UnobserveField("probeResult")
         m.detailProbeTask.control = "STOP"
