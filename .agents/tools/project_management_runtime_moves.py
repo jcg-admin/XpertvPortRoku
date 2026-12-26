@@ -112,24 +112,47 @@ def verified_new_routes(root, prior):
     return current
 
 
-def naming_baseline(root):
-    """Distingue la evidencia anterior de la revisión actual verificada."""
+UI_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-scenegraph-ui/receipt.json"
+
+
+def check_receipt_evidence(root, locator, receipt):
+    """Impide rutas fuera del expediente y coteja los bytes recibidos."""
+    evidence_root = (root / locator).parent
+    if not receipt["evidence"]:
+        raise ValueError("Missing source profile evidence")
+    for name, digest in receipt["evidence"].items():
+        relative = Path(name)
+        evidence = evidence_root / relative
+        if (relative.is_absolute() or ".." in relative.parts
+                or not evidence.resolve().is_relative_to(evidence_root.resolve())
+                or audit.digest(evidence.read_bytes()) != digest):
+            raise ValueError(f"Source profile evidence differs: {name}")
+
+
+def verified_source_revision(root):
+    """Acepta sólo una línea de revisiones verificadas que concilie el árbol activo."""
     if not (root / NAMING_RECEIPT).is_file():
         return None
-    receipt = audit.read(root, NAMING_RECEIPT)
-    revision = receipt["source_revision"]
-    audit.git(root, "merge-base", "--is-ancestor", NAMING_BASELINE, revision)
-    audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
+    revision = NAMING_BASELINE
+    for locator in (NAMING_RECEIPT, UI_RECEIPT):
+        if not (root / locator).is_file():
+            continue
+        receipt = audit.read(root, locator)
+        current = receipt["source_revision"]
+        audit.git(root, "merge-base", "--is-ancestor", revision, current)
+        audit.git(root, "merge-base", "--is-ancestor", current, "HEAD")
+        check_receipt_evidence(root, locator, receipt)
+        revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
-    expected = {item for item in inventory.decode().split("\0") if item}
+    expected = {item for item in inventory.decode().split("\\0") if item}
     actual = {p.relative_to(root).as_posix() for p in (root / tree).rglob("*") if p.is_file()}
     if expected != actual or any((root / name).read_bytes() != audit.git(root, "show", f"{revision}:{name}")
                                  for name in expected):
-        raise ValueError("Current product source differs from the naming contract receipt")
-    for name, digest in receipt["evidence"].items():
-        relative = Path(name)
-        evidence = (root / NAMING_RECEIPT).parent / relative
-        if relative.is_absolute() or ".." in relative.parts or audit.digest(evidence.read_bytes()) != digest:
-            raise ValueError("Naming contract evidence differs")
-    return NAMING_BASELINE
+        raise ValueError("Current product source differs from the verified source receipts")
+    return revision
+
+
+def naming_baseline(root):
+    """Distingue la evidencia histórica del árbol actual verificado."""
+    return NAMING_BASELINE if verified_source_revision(root) else None

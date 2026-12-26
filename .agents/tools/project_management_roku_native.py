@@ -1168,3 +1168,51 @@ def apply_runtime_semantic_result(root, sheets, summary):
         ])
         sheets["Traceability Matrix"]["rows"].append(
             [NAMING_RECEIPT, "EXERCISES_SCOPE", KEY, "naming_and_localized_ui_local", NAMING_RECEIPT])
+
+
+def apply_scenegraph_ui(root, sheets, summary):
+    """Registra el primer incremento local sin trasladar aceptación al dispositivo."""
+    from project_management_runtime_moves import UI_RECEIPT
+    if not (root / UI_RECEIPT).is_file():
+        return
+    proof = audit.read(root, UI_RECEIPT)
+    if (proof["scope"] != "local_bright_script_scenegraph_model"
+            or proof["physical"] != "NOT_RUN" or proof["package_generated"] is not False
+            or proof["directed_pass"] != {"catalog": 12, "focus": 8, "playback": 10}
+            or proof["core_regression_pass"] != 362):
+        raise ValueError("SceneGraph UI evidence exceeds its verified scope")
+    folder = (root / UI_RECEIPT).parent
+    expected = {
+        "catalog-green.log": (12, 0), "catalog-red.log": (0, 4),
+        "playback-ui-green.log": (10, 0), "playback-ui-red.log": (4, 6),
+        "search-focus-green.log": (8, 0), "search-focus-red.log": (0, 8),
+        "regression-summary.log": (362, 0),
+    }
+    if not expected.keys() <= proof["evidence"].keys():
+        raise ValueError("SceneGraph UI evidence is incomplete")
+    for name, counts in expected.items():
+        lines = (folder / name).read_text().splitlines()
+        observed = tuple(sum(line.startswith(mark) for line in lines)
+                         for mark in ("PASS ", "FAIL "))
+        if observed != counts:
+            raise ValueError(f"Unexpected UI verification population: {name}")
+    note = (" Interfaz SceneGraph: indicador nativo de carga, buffering y errores; "
+            "el fin tardío no oculta la reproducción actual. Catálogo: mensaje depurado "
+            "y filas válidas conservadas. Sólo el teclado vigente devuelve el foco. "
+            "30 comprobaciones dirigidas no aditivas y 362 regresiones locales; "
+            "sin aceptación física. Pendientes diálogo accionable, recuperación, "
+            "progreso real y observación de navegación en hardware.")
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + UI_RECEIPT
+    rtm[12] += note
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += note
+    task[20] += " | " + UI_RECEIPT
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += note
+    sheets["References"]["rows"].append(
+        ["roku_scenegraph_ui_local", proof["source_revision"], UI_RECEIPT])
+    sheets["Traceability Matrix"]["rows"].append(
+        [UI_RECEIPT, "EXERCISES_SCOPE", KEY, proof["scope"], UI_RECEIPT])
+    summary["roku_scenegraph_ui_local"] = 1

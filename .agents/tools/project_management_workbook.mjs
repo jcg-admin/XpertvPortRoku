@@ -174,6 +174,10 @@ if (model.summary.roku_naming_contract) {
     ["Roku: rutas Python aún en tests", 'SUMIF(' + range("References", "A") + ',"roku_remaining_python_paths",' + range("References", "B") + ')', "Incluye rutas en custodia; no son casos de prueba"],
   );
 }
+if (model.summary.roku_scenegraph_ui_local) {
+  metrics.push(["Roku: incrementos de interfaz verificados localmente",
+    has("References", "A", "roku_scenegraph_ui_local"), "Expediente de modelo; no suma casos físicos ni de campaña"]);
+}
 model.sheets.Dashboard.rows = metrics.map(([label, , basis]) => [label, null, basis]);
 
 function populate(sheet, name, spec, ordinal) {
@@ -403,6 +407,9 @@ if (chart_values.some(([past, present], i) => {
 if (model.summary.roku_naming_contract) {
   expected_populations["Roku: contrato de nombres verificado localmente"] = 1;
   expected_populations["Roku: rutas Python aún en tests"] = model.summary.roku_legacy_python_paths;
+}
+if (model.summary.roku_scenegraph_ui_local) {
+  expected_populations["Roku: incrementos de interfaz verificados localmente"] = model.summary.roku_scenegraph_ui_local;
 }
 if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
     Object.entries(expected_populations).some(([label, n]) => calculated[label] !== n)) {

@@ -1,0 +1,6 @@
+SUITE session-renewal
+PASS {"actual":"1 renewed false true","expected":"1 renewed false true","label":"renewed callback consumes signal and replaces task"}
+PASS {"actual":"ready 0","expected":"ready 0","label":"retired task error preserves catalogue"}
+PASS {"actual":"ready 0","expected":"ready 0","label":"off-section error preserves catalogue"}
+PASS {"actual":"error 1","expected":"error 1","label":"active task error renders once"}
+FAILURES= 0

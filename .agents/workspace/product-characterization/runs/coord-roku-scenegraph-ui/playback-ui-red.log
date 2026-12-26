@@ -1,0 +1,14 @@
+PASS {"actual":true,"expected":true,"label":"Current buffering activates spinner"}
+FAIL {"actual":"","expected":"Cargando contenido…","label":"Current buffering shows a status without numeric progress"}
+FAIL {"actual":"stop","expected":"start","label":"Buffering starts the native animation"}
+FAIL {"actual":"","expected":"Cargando contenido…","label":"Retired stop preserves current overlay"}
+[XuperVideo] state=error mode= live  errCode= -1
+FAIL {"actual":true,"expected":false,"label":"Terminal error hides spinner"}
+FAIL {"actual":"","expected":"No se pudo reproducir","label":"Terminal error shows the current status"}
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":false,"expected":false,"label":"Playing removes overlay"}
+PASS {"actual":"","expected":"","label":"Playing clears old text"}
+FAIL {"actual":true,"expected":false,"label":"Stop clears previously active spinner"}
+PASS {"actual":"stop","expected":"stop","label":"Stop halts the native animation"}
+FAILURES= 6
+SUMMARY playback_ui 4 PASS 6 FAIL

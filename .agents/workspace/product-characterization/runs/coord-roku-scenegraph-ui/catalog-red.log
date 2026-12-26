@@ -1,0 +1,6 @@
+SUITE catalog-error-copy
+FAIL {"actual":"columns: SYNTHETIC_PRIVATE_RESPONSE=DO_NOT_DISPLAY","expected":"Categorías: No se pudo cargar. Vuelve a intentarlo.","label":"malformed provider copy is private"}
+FAIL {"actual":"filter: timeout_11s","expected":"Catálogo: El servicio no respondió. Revisa tu conexión y vuelve a intentarlo.","label":"timeout has next action"}
+FAIL {"actual":"search: http_403","expected":"Búsqueda: El servicio no permitió el acceso. Verifica tu sesión.","label":"authorization has next action"}
+FAIL {"actual":"SYNTHETIC_PRIVATE_CONTEXT: invalid_response","expected":"Catálogo: El servicio devolvió datos inválidos. Vuelve a intentarlo más tarde.","label":"untrusted context is not echoed"}
+FAILURES= 4

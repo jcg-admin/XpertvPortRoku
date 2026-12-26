@@ -1,0 +1,9 @@
+FAIL {"actual":"stale","expected":"current","label":"Retired text does not mutate active query"}
+FAIL {"actual":true,"expected":false,"label":"Retired button neither cancels nor closes active dialog"}
+FAIL {"actual":2,"expected":0,"label":"Retired closure does not submit or focus"}
+FAIL {"actual":false,"expected":true,"label":"Retired closure preserves active owner"}
+FAIL {"actual":2,"expected":1,"label":"Active closure restores focus once"}
+FAIL {"actual":2,"expected":1,"label":"Active closure submits latest query once"}
+FAIL {"actual":0,"expected":3,"label":"Active closure removed all observers"}
+FAIL {"actual":2,"expected":1,"label":"Active cancellation restores focus without search"}
+FAILURES= 8
