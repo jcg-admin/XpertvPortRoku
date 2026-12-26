@@ -82,9 +82,7 @@ end function
 sub OnShowSettings(event as Object)
     if event.GetData() <> true then return
     m.top.showSettings = false
-    m.homeScreen.halt = true
-    m.settingsScreen.visible = true
-    m.settingsScreen.SetFocus(true)
+    ShowOverlayFromHome(m.homeScreen, m.settingsScreen)
 end sub
 sub OnSettingsAction(event as Object)
     action = SafeStr(event.GetData())
@@ -93,9 +91,7 @@ sub OnSettingsAction(event as Object)
     else if action = "favoritesCleared"
         m.homeScreen.CallFunc("ClearFavoritesMemory")
     else if action = "close"
-        m.settingsScreen.visible = false
-        m.homeScreen.visible = true
-        m.homeScreen.SetFocus(true)
+        ReturnFromOverlay(m.settingsScreen, m.homeScreen)
     end if
 end sub
 sub ShowSetup()
@@ -122,9 +118,7 @@ end sub
 sub OnShowDebug(event as Object)
     if event.GetData() <> true then return
     m.top.showDebug = false
-    m.homeScreen.halt = true          ' que no siga sonando nada de fondo
-    m.debugScreen.visible = true
-    m.debugScreen.SetFocus(true)
+    ShowOverlayFromHome(m.homeScreen, m.debugScreen)
 end sub
 sub OnDebugAction(event as Object)
     action = SafeStr(event.GetData())

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 const [brs, source, sceneSource, phase = "green"] = process.argv.slice(2);
 assert.ok(["green", "red"].includes(phase));
 const app = readFileSync(source, "utf8");
@@ -16,6 +16,9 @@ const scene = readFileSync(sceneSource, "utf8");
 const close = scene.match(/^sub OnSettingsAction\([^\n]*\)[\s\S]*?^end sub/im);
 assert.ok(close);
 code.push(close[0]);
+if (close[0].includes("ReturnFromOverlay(")) {
+  code.push(readFileSync(join(dirname(sceneSource), "../source/SceneOverlayNavigation.brs"), "utf8"));
+}
 const base = new URL("../../tests/roku/", import.meta.url);
 const work = mkdtempSync(join(tmpdir(), "xpr-settings-return-"));
 try {
