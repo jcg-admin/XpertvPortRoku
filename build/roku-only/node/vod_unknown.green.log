@@ -1,0 +1,5 @@
+PASS start unknown: 3/3
+PASS switch unknown: 2/2
+PASS start explicit: 3/3
+PASS switch explicit: 2/2
+PASS switch supported: 2/2

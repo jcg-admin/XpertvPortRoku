@@ -806,7 +806,7 @@ sub TryStartVod()
     m.bestBridgeVariant = playable[0]
     hevcOk = (m.hardwareInfo <> invalid and m.hardwareInfo.hevc = true)
     bestSupported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[0].codec))
-    if not hevcOk and (playable[0].score >= 20000 or not bestSupported) and bridgeHost <> ""
+    if not hevcOk and bestSupported <> invalid and (playable[0].score >= 20000 or bestSupported = false) and bridgeHost <> ""
         print "[XuperBridge] Sin pista H.264 nativa; usando Puente PC"
         TryStartVodViaBridge(playable[0])
         return
@@ -2685,7 +2685,8 @@ sub SwitchVodVariantByIndex(targetIdx as Integer)
     vSel = m.vodVariants[targetIdx]
     if SafeStr(vSel.codec) <> "" then m.top.detectedVideoCodec = SafeStr(vSel.codec)
     UpdateVodOsdMeta()
-    if not hevcOk and (vSel.score >= 20000 or not Hardware_CodecSupported(m.hardwareInfo, SafeStr(vSel.codec))) and PcBridge_LoadHost() <> ""
+    supported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(vSel.codec))
+    if not hevcOk and supported <> invalid and (vSel.score >= 20000 or supported = false) and PcBridge_LoadHost() <> ""
         TryStartVodViaBridge(vSel)
     else
         PlayVodUrl()
