@@ -926,7 +926,7 @@ function StreamFormatForUrl(url as String) as String
     if queryPos > 0 then path = Left(path, queryPos - 1)
     authorityStart = 0
     schemePos = Instr(1, path, "://")
-    if schemePos > 0 then authorityStart = schemePos + 3
+    if schemePos > 1 and Instr(1, path, "/") = schemePos + 1 then authorityStart = schemePos + 3
     if Left(path, 2) = "//" then authorityStart = 3
     if authorityStart > 0
         pathStart = Instr(authorityStart, path, "/")
