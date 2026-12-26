@@ -150,8 +150,13 @@ class Console:
     def timed_since(self, earliest):
         """Alinea categorías saneadas con el reloj monotónico del monitor."""
         with self.lock:
-            return [dict(event, elapsed_ms=int((instant - earliest) * 1000))
-                    for instant, event in self.events if instant >= earliest]
+            return [
+                dict(event, attempt_elapsed_ms=event["elapsed_ms"],
+                     elapsed_ms=int((instant - earliest) * 1000))
+                if event.get("kind") == "live_probe" else
+                dict(event, elapsed_ms=int((instant - earliest) * 1000))
+                for instant, event in self.events if instant >= earliest
+            ]
 
     def _listen(self):
         try:
