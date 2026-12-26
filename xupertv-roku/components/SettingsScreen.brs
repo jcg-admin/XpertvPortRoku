@@ -251,10 +251,8 @@ sub CloseConfirm(dlg as Object)
 end sub
 sub ClearLocalHistory()
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    for each key in ["history", "searchHistory", "lastSearch", "continueWatching", "playbackPositions", "watchProgress"]
-        if reg.Exists(key) then reg.Delete(key)
-    end for
-    if reg.Flush()
+    keys = ["history", "searchHistory", "lastSearch", "continueWatching", "playbackPositions", "watchProgress"]
+    if DeleteLocalKeys(reg, keys)
         m.status.color = "0x34D399FF"
         m.status.text = "Historial eliminado correctamente. Tus canales favoritos se mantuvieron intactos."
         m.top.action = "historyCleared"
@@ -264,8 +262,7 @@ sub ClearLocalHistory()
 end sub
 sub ClearLocalFavorites()
     reg = CreateObject("roRegistrySection", "jglcustoms")
-    if reg.Exists("favorites") then reg.Delete("favorites")
-    if reg.Flush()
+    if DeleteLocalKeys(reg, ["favorites"])
         m.status.color = "0x34D399FF"
         m.status.text = "Lista de canales favoritos vaciada correctamente."
         m.top.action = "favoritesCleared"
@@ -273,6 +270,18 @@ sub ClearLocalFavorites()
         m.status.color = "0xFF5A6EFF" : m.status.text = "No se pudo vaciar la lista de favoritos."
     end if
 end sub
+function DeleteLocalKeys(reg as Object, keys as Object) as Boolean
+    if reg = invalid then return false
+    allDeleted = true
+    for each key in keys
+        if reg.Exists(key)
+            if not reg.Delete(key) then allDeleted = false
+        end if
+    end for
+    ' Un flush correcto no confirma que cada clave haya sido eliminada.
+    persisted = reg.Flush()
+    return allDeleted and persisted
+end function
 sub OpenPin(stage as String, title as String, message as String)
     wait = v4a13()
     if wait > 0
