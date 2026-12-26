@@ -124,6 +124,7 @@ class NativeTests(unittest.TestCase):
         ecp.active.return_value = {"development_slot": True, "version": "2.0.52"}
         ecp.media.return_value = media_fields(parse_xml(SAMPLE))
         console.since.return_value = []
+        console.timed_since.return_value = []
         records = []
         result = follow(ecp, console, "2.0.52", 3, clock=clock, sleep=clock.sleep,
                         output=lambda line, **_: records.append(line))
@@ -141,6 +142,7 @@ class NativeTests(unittest.TestCase):
         ecp.has_development_slot.side_effect = [True, True]
         ecp.media.side_effect = NativeError("ecp_http_403")
         console.since.return_value = []
+        console.timed_since.return_value = []
         result = follow(ecp, console, "2.0.54", 8, observe_slot=True, clock=clock,
                         sleep=clock.sleep, output=lambda *_a, **_k: None)
         seen = result["samples"]
@@ -158,6 +160,7 @@ class NativeTests(unittest.TestCase):
                                   {"development_slot": True, "version": "2.0.52"}]
         ecp.has_development_slot.side_effect = NativeError("ecp_http_403")
         console.since.return_value = []
+        console.timed_since.return_value = []
         seen = follow(ecp, console, "2.0.54", 2, observe_slot=True, clock=clock,
                       sleep=clock.sleep, output=lambda *_a, **_k: None)["samples"]
         self.assertIsNone(seen[0]["expected_app_foreground"])

@@ -1,0 +1,56 @@
+"""Pruebas de cronología local sin acceso a Roku, vídeos ni red."""
+import unittest
+
+from telemetry import Console, parse_line
+from timeline import playback_windows
+
+
+def point(ms, state, position=None, error=None):
+    return {"media_elapsed_ms": ms, "player": {"state": state, "position_ms": position,
+                                             "error_code": error}}
+
+
+class TimelineTests(unittest.TestCase):
+    def test_startup_buffer_and_rebuffer_are_different(self):
+        windows = playback_windows([
+            point(0, "buffering"), point(1000, "playing", 0),
+            point(2000, "playing", 1000), point(3000, "buffering"),
+            point(4000, "error", error=-3),
+        ])
+        self.assertEqual([entry["state"] for entry in windows],
+                         ["buffering", "playing", "buffering", "error"])
+        self.assertEqual(windows[0]["context"], "no_prior_playing_observed")
+        self.assertEqual(windows[2]["context"], "after_playing_observed")
+        self.assertEqual(windows[1]["advances"], 1)
+        self.assertEqual(windows[3]["last_error_code"], -3)
+
+    def test_permission_loss_and_version_change_never_bridge_windows(self):
+        windows = playback_windows([
+            point(1000, "playing", 22), {"foreground": "other"},
+            point(2000, "playing", 22), {"player_issue": "ecp_http_403"},
+            point(3000, "buffering"), point(8000, "buffering"),
+        ])
+        self.assertEqual(len(windows), 4)
+        self.assertEqual(windows[2]["context"], "no_prior_playing_observed")
+
+    def test_equal_position_is_an_observation_not_a_result(self):
+        same = playback_windows([point(i, "playing", 9) for i in (0, 1000, 2000, 3000)])
+        self.assertTrue(same[0]["same_position_observed"])
+        missing = playback_windows([point(i, "playing", p) for i, p in
+                                    ((0, 9), (1000, None), (2000, 9), (3000, 9))])
+        self.assertFalse(missing[0]["same_position_observed"])
+        reset = playback_windows([point(0, "playing", 7), point(1000, "playing", 3)])
+        self.assertEqual(reset[0]["position_resets"], 1)
+
+    def test_console_aligns_sanitized_event_not_exception_body(self):
+        console = Console("192.168.1.2")
+        console.events.append((19.0, {"kind": "old"}))
+        sanitized = parse_line("Runtime Error: debug text https://private.invalid/value")
+        console.events.append((20.25, sanitized))
+        self.assertEqual(console.timed_since(20),
+                         [{"kind": "runtime_error", "elapsed_ms": 250}])
+        self.assertEqual(console.since(20), [{"kind": "runtime_error"}])
+
+
+if __name__ == "__main__":
+    unittest.main()

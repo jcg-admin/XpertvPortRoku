@@ -115,6 +115,12 @@ class Console:
         with self.lock:
             return [event for instant, event in self.events if instant >= earliest]
 
+    def timed_since(self, earliest):
+        """Alinea categorías saneadas con el reloj monotónico del monitor."""
+        with self.lock:
+            return [dict(event, elapsed_ms=int((instant - earliest) * 1000))
+                    for instant, event in self.events if instant >= earliest]
+
     def _listen(self):
         try:
             with socket.create_connection((self.host, 8085), timeout=1.5) as conn:

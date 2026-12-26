@@ -225,3 +225,10 @@ reinstale ni altere la cuenta. El probe local conserva una ventana
 previa durante respuestas vacías y verifica que una ventana posterior
 agrega sólo el segmento nuevo. Usa transporte simulado: no valida
 descarga sostenida ni vigencia de fuentes del Roku físico.
+
+El monitor agrega `playback_windows`, con inicio y fin de las muestras,
+conteo de avances y posición constante observada, y `console_timeline`,
+con tiempo relativo de marcas depuradas. Las ventanas se cortan ante
+pérdida de observación. Véase [evaluación de referencias](engineering-references.md)
+para los límites de ECP, RTA y Roku Debug; no se requiere instalar ninguna
+de esas dos herramientas.

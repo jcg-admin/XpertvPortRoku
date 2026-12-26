@@ -5,6 +5,7 @@ import time
 
 from campaign import app_matches
 from provenance import NativeError
+from timeline import playback_windows
 
 
 def sample_foreground(ecp, version):
@@ -38,6 +39,7 @@ def follow(ecp, console, version, seconds, *, observe_slot=False,
             if foreground == "expected":
                 try:
                     sample["player"] = ecp.media()
+                    sample["media_elapsed_ms"] = int((clock() - start) * 1000)
                 except NativeError as exc:
                     sample["player_issue"] = str(exc)
             if observe_slot and clock() >= next_slot and clock() < deadline:
@@ -55,4 +57,5 @@ def follow(ecp, console, version, seconds, *, observe_slot=False,
     except KeyboardInterrupt:
         interrupted = True
     return {"status": "observed_not_adjudicated", "interrupted": interrupted,
-            "samples": samples, "console": console.since(start)}
+            "samples": samples, "playback_windows": playback_windows(samples),
+            "console": console.since(start), "console_timeline": console.timed_since(start)}
