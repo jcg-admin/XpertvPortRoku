@@ -1986,7 +1986,7 @@ sub OnVideoState(event as Object)
     else if state = "playing" or state = "stopped" or state = "closed" or state = "finished"
         if currentState <> invalid and currentState <> state then return
     end if
-    if state = "error" and m.osdMode = "vod" and currentState <> invalid and currentState <> state then return
+    if state = "error" and currentState <> invalid and currentState <> state then return
     if state = "error"
         print "[XuperVideo] state=error mode="; m.osdMode; " errCode="; m.video.errorCode
     else if state = "playing"
