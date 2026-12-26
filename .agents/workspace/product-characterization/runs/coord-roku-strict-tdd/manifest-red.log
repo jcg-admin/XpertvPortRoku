@@ -1,0 +1,6 @@
+FAIL {"actual":"XuperTV 7.8.90","expected":"Título alterno 7.8.90","label":"Use both native manifest fields"}
+FAIL {"actual":"XuperTV","expected":"Título alterno","label":"Missing version retains manifest title"}
+FAIL {"actual":"XuperTV","expected":"Aplicación","label":"Missing metadata does not invent a product"}
+FAIL {"actual":"XuperTV","expected":"Aplicación","label":"Missing SDK object does not invent a product"}
+FAILURES= 4
+SUMMARY manifest_title_version 0 PASS 4 FAIL
