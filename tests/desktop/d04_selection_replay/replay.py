@@ -1,0 +1,54 @@
+"""Compila declaraciones literales del instalador; no inicia conexiones ni procesos del producto."""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+
+
+def main():
+    cli = argparse.ArgumentParser()
+    cli.add_argument("sdk", type=Path)
+    cli.add_argument("output", type=Path)
+    cli.add_argument("--mutant", action="store_true")
+    args = cli.parse_args()
+    sdk = args.sdk.resolve(strict=True)
+    output = args.output.resolve()
+    output.mkdir()
+    src = ROOT / "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs"
+    original = src.read_bytes()
+    text = original.decode("utf-8-sig")
+    start = text.index("    internal sealed class PackageSelection<")
+    stop = text.index("    public class MainForm : Form", start)
+    fragment = text[start:stop]
+    if args.mutant:
+        original_guard = "if (!SamePath(Path, path) || !object.ReferenceEquals(Authority, authority) ||"
+        if fragment.count(original_guard) != 1:
+            raise ValueError("Could not apply exact original mutation")
+        fragment = fragment.replace(original_guard, "if (")
+    declarations = output / "Declarations.cs"
+    declarations.write_text(
+        "using System; using System.IO; using System.Text; using System.Collections.Generic; "
+        "using System.Security.Cryptography; using System.Runtime.InteropServices; "
+        "using Microsoft.Win32.SafeHandles; namespace XuperTvInstaller {\n"
+        + fragment + "}"
+    )
+    config = output / "Replay.runtimeconfig.json"
+    config.write_text('{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"8.0.34"}}}')
+    paths = sdk / "packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0"
+    cmd = [str(sdk/"dotnet"), str(sdk/"sdk/8.0.428/Roslyn/bincore/csc.dll"),
+           "-nologo", "-nostdlib+", "-target:exe", "-deterministic+", "-langversion:5",
+           f"-out:{output/'Replay.dll'}", *("-r:"+str(p) for p in sorted(paths.glob("*.dll"))),
+           str(declarations), str(HERE/"Replay.cs")]
+    env = dict(os.environ, DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(output/"home"),
+               DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
+    subprocess.run(cmd, env=env, check=True, timeout=30)
+    print("Installer_sha256=" + hashlib.sha256(original).hexdigest(), flush=True)
+    return subprocess.run([str(sdk/"dotnet"), str(output/"Replay.dll")], env=env, timeout=15).returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
