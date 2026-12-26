@@ -145,7 +145,7 @@ def verified_source_revision(root):
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
-    expected = {item for item in inventory.decode().split("\\0") if item}
+    expected = {item for item in inventory.decode().split("\0") if item}
     actual = {p.relative_to(root).as_posix() for p in (root / tree).rglob("*") if p.is_file()}
     if expected != actual or any((root / name).read_bytes() != audit.git(root, "show", f"{revision}:{name}")
                                  for name in expected):
