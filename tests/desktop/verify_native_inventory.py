@@ -21,7 +21,7 @@ def main():
               str(args.executable.resolve())]
     catalog = subprocess.check_output(prefix + ["--list-native-cases"], timeout=30)
     expected = catalog.decode().splitlines()
-    if not expected or len(expected) != len(set(expected)):
+    if not expected or any(not name.strip() for name in expected) or len(expected) != len(set(expected)):
         raise ValueError("Empty or duplicate native inventory")
     path = args.output / "expected-cases.txt"
     path.write_bytes(catalog)
