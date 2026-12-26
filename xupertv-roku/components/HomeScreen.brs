@@ -4561,6 +4561,13 @@ sub ExitLiveFullscreen()
     m.rail.visible = true
     m.top.SetFocus(true)
 end sub
+sub ShowFullLiveCategories()
+    m.fullPanelMode = "categories"
+    CalculateFullPanelWidth("categories")
+    m.fullPanelWaiting = false
+    m.fullPanelCursor = m.catIdx
+    RenderFullLivePanel()
+end sub
 function HandleFullLiveKey(key as String) as Boolean
     if m.player.menuOpen = true
         return m.player.CallFunc("HandleMenuKey", key)
@@ -4609,11 +4616,7 @@ function HandleFullLiveKey(key as String) as Boolean
             if m.fullPanelMode = "channels" and m.catIdx >= 0 and m.catIdx < m.categories.Count()
                 m.fullPanelPositions[GetCatId(m.categories[m.catIdx]).ToStr()] = m.fullPanelCursor
             end if
-            m.fullPanelMode = "categories"
-            CalculateFullPanelWidth("categories")
-            m.fullPanelWaiting = false
-            m.fullPanelCursor = m.catIdx
-            RenderFullLivePanel()
+            ShowFullLiveCategories()
         else
             CloseFullLivePanel()
         end if
@@ -4637,11 +4640,7 @@ function HandleFullLiveKey(key as String) as Boolean
             RenderFullLivePanel()
         else if m.NAV[m.navIdx].id = "vivo"
             m.fullPanelPositions[GetCatId(m.categories[m.catIdx]).ToStr()] = m.fullPanelCursor
-            m.fullPanelMode = "categories"
-            CalculateFullPanelWidth("categories")
-            m.fullPanelWaiting = false
-            m.fullPanelCursor = m.catIdx
-            RenderFullLivePanel()
+            ShowFullLiveCategories()
         end if
     else if key = "right" and m.fullPanelMode = "categories"
         SelectFullLiveCategory()
