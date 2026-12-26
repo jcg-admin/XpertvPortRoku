@@ -26,8 +26,6 @@ def main():
                     "ShowVodPlaybackError", "PlayVodDetail")
     if b"sub ClearPlaybackWarning()" in source:
         body += routines(source, "ClearPlaybackWarning")
-    if b"sub RetireVodDetailWarning()" in source:
-        body += routines(source, "RetireVodDetailWarning")
     fixture = (HERE / "transition_fixture.brs").read_bytes()
     checker = (ROKU / "check_value.brs").read_bytes()
     with tempfile.TemporaryDirectory() as directory:
