@@ -14,35 +14,25 @@ sub OnShown(event as Object)
     Highlight()
 end sub
 sub Fill()
-    di = CreateObject("roDeviceInfo")
     ai = CreateObject("roAppInfo")
-    s  = v4a25()
     k  = v4a21()
     otaSrc = "paquete local"
     if k <> invalid and SafeStr(k._source) = "ota" then otaSrc = "GitHub OTA"
     kitV = ""
     if k <> invalid and k.kitVersion <> invalid then kitV = " v" + AsInt(k.kitVersion).ToStr()
-    otaTxt = SafeStr(m.top.GetScene().otaInfo)
     modo = "auto-activado (" + otaSrc + kitV + ")"
-    if otaTxt <> "" then modo = modo + " · " + otaTxt
-    sn = SafeStr(s.sn)
-    if Len(sn) > 12 then sn = Left(sn, 12) + "..."
-    drm = SafeStr(s.drmId)
-    if Len(drm) > 10 then drm = Left(drm, 10) + "..."
-    t = ""
-    t = t + "Equipo (drmId):     " + drm + Chr(10)
-    t = t + "Versión del canal: " + ReadAppTitleVersionLabel(ai) + Chr(10)
+    t = "Versión del canal: " + ReadAppTitleVersionLabel(ai) + Chr(10)
     t = t + "Modo:               " + modo + Chr(10)
-    t = t + "Cuenta (userId):    " + SafeStr(s.userId) + Chr(10)
-    t = t + "Serie (sn):         " + sn + Chr(10)
-    t = t + "Portal:             " + SafeStr(s.portalCode) + Chr(10)
     home = m.top.GetScene().FindNode("homeScreen")
     hw = invalid
     currentFormat = ""
     if home <> invalid
         hw = home.hardwareInfo
         player = home.FindNode("player")
-        if player <> invalid then currentFormat = SafeStr(player.detectedVideoFormat)
+        if player <> invalid and SafeStr(player.detectedVideoFormat) <> ""
+            currentFormat = Hardware_CodecLabel(player.detectedVideoFormat)
+            if currentFormat = "" then currentFormat = "No determinado"
+        end if
     end if
     if hw = invalid then hw = Hardware_Detect()
     t = t + Hardware_DetailText(hw, currentFormat)
