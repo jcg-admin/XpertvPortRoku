@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+SEMANTIC_WAVE_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-semantic-wave/receipt.json"
 CATALOG_CONTEXT_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-catalog-context/receipt.json"
 MENUS_RECOVERY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-menus-recovery/receipt.json"
 PARALLEL_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-parallel-continuity/receipt.json"
@@ -147,7 +148,8 @@ def verified_source_revision(root):
     for locator in (NAMING_RECEIPT, UI_RECEIPT, STRICT_TDD_RECEIPT,
                     PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-                    PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT):
+                    PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
+                    SEMANTIC_WAVE_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -157,7 +159,8 @@ def verified_source_revision(root):
         check_receipt_evidence(root, locator, receipt)
         if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-                    PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT):
+                    PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
+                    SEMANTIC_WAVE_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -169,6 +172,9 @@ def verified_source_revision(root):
             check_parallel_continuity(root, receipt)
         if locator == CATALOG_CONTEXT_RECEIPT:
             check_catalog_context(root, receipt)
+        if locator == SEMANTIC_WAVE_RECEIPT:
+            check_parallel_continuity(root, receipt)
+            check_semantic_characterizations(root, receipt)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -397,3 +403,38 @@ def check_catalog_context(root, receipt):
         if (before_log != after_log or outcomes.count("PASS") != passes
                 or outcomes.count("FAIL") != fails):
             raise ValueError("Catalog context replay scope differs")
+
+def check_semantic_characterizations(root, receipt):
+    """Distingue caracterización equivalente de una regresión RED/GREEN."""
+    specs = audit.index_unique(receipt["characterizations"], "scope")
+    counts = {"vod_catalog_without_generic_gate": 9, "secondary_theme_surface": 2,
+              "device_backend_flag_names": 5, "portal_inventory_boundary": 6}
+    if set(counts) != set(specs):
+        raise ValueError("Insufficient semantic characterization scope")
+    source = receipt["source_revision"]
+    base = receipt["base_commit"]
+    for key, spec in specs.items():
+        before, after = spec["before"], spec["after"]
+        for prior, current in ((base, before["revision"]), (before["revision"], after["revision"]),
+                               (after["revision"], source)):
+            audit.git(root, "merge-base", "--is-ancestor", prior, current)
+        before_paths = audit.git(root, "diff", "--name-only", before["revision"] + "^",
+                                 before["revision"], "--", "xupertv-roku")
+        after_paths = audit.git(root, "diff", "--name-only", after["revision"] + "^",
+                                after["revision"], "--", "xupertv-roku").decode().splitlines()
+        if before_paths or sorted(after_paths) != sorted(spec["product_paths"]):
+            raise ValueError("Unexpected product scope for semantic refactor")
+        outputs = []
+        for phase in (before, after):
+            path = Path(phase["path"])
+            if path.is_absolute() or ".." in path.parts:
+                raise ValueError("Unscoped semantic characterization")
+            raw = (root / path).read_bytes()
+            if (audit.digest(raw) != phase["sha256"]
+                    or raw != audit.git(root, "show", f"{phase['revision']}:{path}")
+                    or sum(line.startswith(b"PASS ") for line in raw.splitlines()) != counts[key]
+                    or any(line.startswith(b"FAIL ") for line in raw.splitlines())):
+                raise ValueError("Invalid semantic characterization evidence")
+            outputs.append(raw)
+        if outputs[0] != outputs[1]:
+            raise ValueError("The semantic refactor changed observed behavior")

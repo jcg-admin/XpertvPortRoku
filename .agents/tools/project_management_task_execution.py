@@ -7,7 +7,7 @@ import project_management_reconciliation as audit
 from project_management_runtime_moves import (
     CATALOG_CONTEXT_RECEIPT, CATALOG_PLAYBACK_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
     MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-    PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT,
+    PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
 )
 
 C06 = "XPR-TSK-ASIS-C06-01"
@@ -47,6 +47,8 @@ def apply(root, sheets, summary):
                 if (root / MENUS_RECOVERY_RECEIPT).is_file() else None)
     catalog_context = (audit.read(root, CATALOG_CONTEXT_RECEIPT)
                        if (root / CATALOG_CONTEXT_RECEIPT).is_file() else None)
+    semantic = (audit.read(root, SEMANTIC_WAVE_RECEIPT)
+                if (root / SEMANTIC_WAVE_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -142,6 +144,12 @@ def apply(root, sheets, summary):
                 revision = catalog_context["source_revision"]
                 active = "Seguimiento de catálogo, reproducción y traslado de ejecutores verificado localmente."
                 progress = (f"{len(catalog_context['scopes'])} comportamientos del corte; "
+                            f"inventario vigente: {summary['roku_legacy_python_paths']} rutas Python.")
+            if semantic:
+                revision = semantic["source_revision"]
+                active = "Refactor semántico y catálogo VOD caracterizados en laboratorio."
+                progress = (f"{len(semantic['scopes'])} correcciones TDD; "
+                            f"{len(semantic['characterizations'])} refactors caracterizados; "
                             f"inventario vigente: {summary['roku_legacy_python_paths']} rutas Python.")
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,

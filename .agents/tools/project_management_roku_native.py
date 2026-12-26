@@ -1145,14 +1145,14 @@ def apply_runtime_semantic_result(root, sheets, summary):
     from project_management_runtime_moves import CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT
     from project_management_runtime_moves import (
         CATALOG_CONTEXT_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
-        MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT,
+        MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, SEMANTIC_WAVE_RECEIPT,
         PAUSE_CONTINUITY_RECEIPT, SEARCH_NATIVE_RECEIPT,
     )
     if (root / NAMING_RECEIPT).is_file():
         names = audit.read(root, NAMING_RECEIPT)
         count = names["remaining_python"]
         pending = audit.read(root, "build/roku-only/node/legacy_python_snapshot.json")["paths"]
-        latest = next((item for item in (CATALOG_CONTEXT_RECEIPT, MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
+        latest = next((item for item in (SEMANTIC_WAVE_RECEIPT, CATALOG_CONTEXT_RECEIPT, MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
                                         DIRECT_PLAY_RECEIPT, SEARCH_NATIVE_RECEIPT,
                                         CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT)
                        if (root / item).is_file()), STRICT_TDD_RECEIPT)
@@ -1457,7 +1457,7 @@ def apply_pause_continuity(root, sheets, summary):
 def apply_parallel_continuity(root, sheets, summary):
     """Extiende la evidencia de C06 sin autorizar entrega física."""
     from project_management_runtime_moves import (
-        CATALOG_CONTEXT_RECEIPT, MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT,
+        CATALOG_CONTEXT_RECEIPT, MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, SEMANTIC_WAVE_RECEIPT,
     )
 
     updates = (
@@ -1475,6 +1475,12 @@ def apply_parallel_continuity(root, sheets, summary):
          "queda vacía; seek no actúa tras salir de VOD. Los ejecutores "
          "históricos trasladados conservan perfiles y resultados. "
          "Sin cualificación física."),
+        (SEMANTIC_WAVE_RECEIPT,
+         " C06 local: catálogo separado de compatibilidad por episodio; "
+         "se retiraron datos privados del diagnóstico y el ejemplo fijo "
+         "de Puente. Se caracteriza el tema, flags y separación del inventario de Portal. "
+         "Se valida la lista de subtítulos antes de confirmar y no se infiere HEVC por error genérico. "
+         "Sin aceptación física."),
     )
     for locator, note in updates:
         if (root / locator).is_file():
@@ -1495,3 +1501,7 @@ def apply_continuity_outcome(root, sheets, summary, locator, note):
         sheets["Traceability Matrix"]["rows"].append(
             [scope["green"]["path"], "EXERCISES_SCOPE", KEY, "continuity_tdd_local", locator])
     summary["roku_local_continuity_tdd"] = summary.get("roku_local_continuity_tdd", 0) + len(receipt["scopes"])
+    for scope in receipt.get("characterizations", ()):
+        sheets["References"]["rows"].append(["roku_semantic_characterization", scope["scope"], locator])
+        sheets["Traceability Matrix"]["rows"].append(
+            [scope["after"]["path"], "EXERCISES_SCOPE", KEY, "characterization_local", locator])
