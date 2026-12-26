@@ -1,0 +1,6 @@
+FAIL {"actual":false,"expected":true,"label":"Bridge example does not expose a concrete address"}
+PASS {"actual":true,"expected":true,"label":"Bridge example explains address and port"}
+PASS {"actual":"","expected":"","label":"A new setting leaves the input blank"}
+PASS {"actual":"bridge-fixture.invalid:4567","expected":"bridge-fixture.invalid:4567","label":"Opening an existing setting retains its value"}
+PASS {"actual":0,"expected":0,"label":"Opening settings does not save or ping"}
+FAILURES= 1
