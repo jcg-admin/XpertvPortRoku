@@ -1,0 +1,56 @@
+"""Compila declaraciones literales de Bridge; no inicia conexiones ni procesos del producto."""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+
+
+def main():
+    cli = argparse.ArgumentParser()
+    cli.add_argument("sdk", type=Path)
+    cli.add_argument("output", type=Path)
+    cli.add_argument("--mutant", action="store_true")
+    args = cli.parse_args()
+    sdk = args.sdk.resolve(strict=True)
+    output = args.output.resolve()
+    output.mkdir()
+    src = ROOT / "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs"
+    original = src.read_bytes()
+    text = original.decode("utf-8-sig")
+    def extract(start, stop):
+        return text[text.index(start):text.index(stop)]
+    fragment = extract("        private static bool IsCurrentOwner",
+                       "        private static string BuildVideoEncoderArguments") + extract(
+                       "        private static bool SendJson",
+                       "        private static Dictionary<string, string> ToStrDict") + extract(
+                       "        private static bool IsHlsSessionCurrent", "        private static string GetBridgeTempRoot") + extract(
+                       "        private static string ReadSharedText", "        private static bool ReadHttpRequest")
+    if args.mutant:
+        old = "            if (current != null && !current()) return false;"
+        if fragment.count(old) != 2:
+            raise ValueError("Could not apply exact original mutation")
+        last = fragment.rindex(old)
+        fragment = fragment[:last] + fragment[last:].replace(old, "", 1)
+    declarations = output / "Declarations.cs"
+    declarations.write_text("using System; using System.IO; using System.Text; using System.Diagnostics; using System.Threading;\n"
+                            "internal sealed partial class Replay {\n" + fragment + "}\n")
+    config = output / "Replay.runtimeconfig.json"
+    config.write_text('{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"8.0.34"}}}')
+    paths = sdk / "packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0"
+    cmd = [str(sdk/"dotnet"), str(sdk/"sdk/8.0.428/Roslyn/bincore/csc.dll"),
+           "-nologo", "-nostdlib+", "-target:exe", "-deterministic+", "-langversion:5",
+           f"-out:{output/'Replay.dll'}", *("-r:"+str(p) for p in sorted(paths.glob("*.dll"))),
+           str(declarations), str(HERE/"Replay.cs")]
+    env = dict(os.environ, DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(output/"home"),
+               DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
+    subprocess.run(cmd, env=env, check=True, timeout=30)
+    print("Bridge_sha256=" + hashlib.sha256(original).hexdigest(), flush=True)
+    return subprocess.run([str(sdk/"dotnet"), str(output/"Replay.dll")], env=env, timeout=15).returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
