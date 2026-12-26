@@ -244,7 +244,7 @@ sub SetGridError(context as String, detail as Dynamic)
     message = "No se pudo cargar. Vuelve a intentarlo."
     if code = "missing_url" or code = "operation_unavailable"
         message = "Servicio no disponible. Vuelve a intentarlo más tarde."
-    else if code = "no_response" or code = "timeout_11s" or code = "timeout_20s"
+    else if code = "transport_error" or code = "no_response" or code = "timeout_11s" or code = "timeout_20s"
         message = "El servicio no respondió. Revisa tu conexión y vuelve a intentarlo."
     else if code = "async_request_failed"
         message = "No se pudo iniciar la solicitud. Revisa tu conexión y vuelve a intentarlo."

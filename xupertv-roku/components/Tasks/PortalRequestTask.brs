@@ -46,7 +46,9 @@ sub PortalRequestTask()
                 req.AsyncCancel()
                 lastErr = "timeout_" + Int(timeoutMs / 1000).ToStr() + "s"
             else if type(msg) <> "roUrlEvent"
-                lastErr = "unexpected_event"
+                req.AsyncCancel()
+                m.top.error = "unexpected_event"
+                return
             else
                 code = msg.GetResponseCode()
                 if code = 200
@@ -69,7 +71,11 @@ sub PortalRequestTask()
                     m.top.rawResp = resp
                     return
                 else
-                    lastErr = "http_" + code.ToStr()
+                    if code <= 0
+                        lastErr = "transport_error"
+                    else
+                        lastErr = "http_" + code.ToStr()
+                    end if
                     ' Sólo fallas transitorias explícitas admiten otro origen.
                     transient = code <= 0 or code = 408 or code = 502 or code = 503 or code = 504
                     if not transient

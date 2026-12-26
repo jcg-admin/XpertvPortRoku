@@ -1,0 +1,9 @@
+PASS {"actual":"transport_error","expected":"transport_error","label":"Transport failure is not an HTTP or DNS verdict"}
+PASS {"actual":2,"expected":2,"label":"Two authorized origins tried after transport errors"}
+PASS {"actual":"unexpected_event","expected":"unexpected_event","label":"Unrelated event is distinct from a timeout"}
+PASS {"actual":1,"expected":1,"label":"Unrelated event does not authorize alternate"}
+PASS {"actual":true,"expected":true,"label":"Transfer is canceled on unrelated event"}
+PASS {"actual":6,"expected":6,"label":"Unavailable origins have a six attempt cap"}
+PASS {"actual":"http_503","expected":"http_503","label":"Exhausted 503 keeps a real HTTP status"}
+FAILURES= 0
+SUMMARY boundary-green 7/7
