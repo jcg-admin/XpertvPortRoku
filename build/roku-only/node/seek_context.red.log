@@ -1,0 +1,6 @@
+FAIL {"actual":1,"expected":0,"label":"Delayed VOD seek does not reach a Live source"}
+FAIL {"actual":1,"expected":0,"label":"Withdrawn content ignores queued VOD seeks"}
+PASS {"actual":15,"expected":15,"label":"Current paused VOD receives seek forward"}
+PASS {"actual":-15,"expected":-15,"label":"Current playing VOD receives seek backward"}
+FAILURES= 2
+SUMMARY red 2 PASS 2 FAIL
