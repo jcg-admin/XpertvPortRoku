@@ -6,11 +6,12 @@ import subprocess
 import sys
 import tempfile
 
-repo = Path(__file__).resolve().parents[2]
+from source_locator import revision_bytes
+
+repo = Path(__file__).resolve().parents[3]
 brs = Path(sys.argv[1]).resolve()
 rev = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
-source = "xupertv-roku/components/main_scene.brs"
-data = subprocess.check_output(["git", "-C", str(repo), "show", f"{rev}:{source}"])
+data = revision_bytes(repo, rev, "components/MainScene.brs")
 names = ("init", "PlayStartupIntro", "OnIntroTimeout", "FinishIntro", "TryEnterHome", "ShowHome", "RegisterAccount")
 pieces = []
 for name in names:
@@ -18,7 +19,7 @@ for name in names:
     match, = re.findall(pattern, data)
     pieces.append(match)
     print("SOURCE", name, hashlib.sha256(match).hexdigest())
-fixture = Path(__file__).resolve().parent.joinpath("fixtures/product-probes/startup-isolated.brs").read_bytes()
+fixture = repo.joinpath("tests/roku/fixtures/product-probes/startup-isolated.brs").read_bytes()
 expected = {
     "account-init", "account-ota-boundary", "account-home", "account-home-once",
     "no-account-init", "no-account-registration-boundary", "no-account-ota-boundary",
