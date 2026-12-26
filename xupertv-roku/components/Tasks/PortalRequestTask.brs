@@ -61,6 +61,11 @@ sub PortalRequestTask()
                     end if
                     resultCode = parsed.returnCode
                     resultType = LCase(Type(resultCode))
+                    ' Sólo los sobres estructuralmente válidos llegan al consumidor.
+                    if resultCode = invalid or resultType = "roarray" or resultType = "roassociativearray"
+                        m.top.error = "invalid_response"
+                        return
+                    end if
                     success = false
                     if resultType = "string" or resultType = "rostring"
                         success = resultCode = "0"
