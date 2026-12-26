@@ -2555,6 +2555,16 @@ function VodCodecForItem(it as Object) as String
     if id <> "" and m.vodCodecCache[id] <> invalid then return SafeStr(m.vodCodecCache[id])
     return ""
 end function
+function VodCodecForPreflight(it as Object) as String
+    if it = invalid then return ""
+    fromApi = Hardware_CodecFromMetadata(it)
+    if fromApi <> "" then return fromApi
+    id = ItemCode(it)
+    version = VodContentVersion(it)
+    if id = "" or version = "" then return ""
+    ' La pista por ID sin versión se conserva sólo como indicio en catálogo.
+    return SafeStr(m.vodCodecCache[id + "|" + version])
+end function
 sub SaveVodCodec(key as String, itemId as String, codec as String)
     if codec = "" then return
     if key <> "" then m.vodCodecCache[key] = codec
@@ -3362,7 +3372,7 @@ sub StartVodDetailPlayback()
     StartVodPlayback(it, seriesPlayback, seriesId)
 end sub
 sub PlayVodDetail()
-    codec = VodCodecForItem(m.vodDetailItem)
+    codec = VodCodecForPreflight(m.vodDetailItem)
     supported = Hardware_CodecSupported(m.top.hardwareInfo, codec)
     if codec <> "" and supported = false and PcBridge_LoadHost() = ""
         dlg = CreateObject("roSGNode", "StandardMessageDialog")
@@ -3546,7 +3556,7 @@ sub OpenItem(idx as Integer)
         return
     end if
     if vodContext
-        codec = VodCodecForItem(it)
+        codec = VodCodecForPreflight(it)
         codecKey = VodCodecKey(it)
         supported = Hardware_CodecSupported(m.top.hardwareInfo, codec)
         if codec <> "" and supported = false and m.codecWarningAcceptedKey <> codecKey and PcBridge_LoadHost() = ""
