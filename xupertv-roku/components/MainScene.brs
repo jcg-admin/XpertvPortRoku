@@ -261,14 +261,19 @@ sub RenewFailed(why as String)
         if m.retryDelay > 60 then m.retryDelay = 60
     end if
     m.setupScreen.status = "Sin conexion. Reintentando en " + m.retryDelay.ToStr() + " s..."
-    if m.retryTimer = invalid
-        m.retryTimer = CreateObject("roSGNode", "Timer")
-        m.retryTimer.repeat = false
-        m.retryTimer.ObserveField("fire", "OnRetryTick")
+    previousTimer = m.retryTimer
+    m.retryTimer = invalid
+    if previousTimer <> invalid
+        previousTimer.UnobserveField("fire")
+        previousTimer.control = "stop"
     end if
-    m.retryTimer.control = "stop"
-    m.retryTimer.duration = m.retryDelay
-    m.retryTimer.control = "start"
+    ' Cada programación tiene un dueño distinto, aunque quede un evento en cola.
+    timer = CreateObject("roSGNode", "Timer")
+    timer.repeat = false
+    timer.ObserveField("fire", "OnRetryTick")
+    timer.duration = m.retryDelay
+    m.retryTimer = timer
+    timer.control = "start"
 end sub
 sub OnRetryTick(event as Object)
     if m.renewing = true or m.retryTimer = invalid then return
