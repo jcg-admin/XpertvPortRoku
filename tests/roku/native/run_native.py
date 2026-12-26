@@ -27,6 +27,8 @@ def main():
     cli.add_argument("--plan", type=Path)
     cli.add_argument("--case", action="append", choices=sorted(MATRIX))
     cli.add_argument("--out", type=Path)
+    cli.add_argument("--observe-slot", action="store_true",
+                     help="En monitor, consulta si ECP lista el slot dev, sin interactuar")
     cli.add_argument("--install", action="store_true",
                      help="Solicita confirmación local y contraseña antes del único POST")
     cli.add_argument("--allow-replace", action="store_true")
@@ -35,6 +37,8 @@ def main():
     cli.add_argument("--interactive", action="store_true",
                      help="Pregunta por punto inicial y observaciones sin guardar texto libre")
     args = cli.parse_args()
+    if args.observe_slot and args.mode != "monitor":
+        cli.error("--observe-slot requiere monitor")
     if args.install and (args.mode != "run" or not args.allow_replace or args.attest_installed):
         cli.error("--install requiere run y --allow-replace; no combine con --attest-installed")
     if args.allow_replace and not args.install:
@@ -66,6 +70,15 @@ def main():
         report["services"] = {"ecp_8060": local_port(host, 8060),
                               "console_8085": local_port(host, 8085),
                               "installer_80": local_port(host, 80)}
+        if args.mode == "monitor":
+            from monitor import follow
+            with Console(host) as console:
+                report["monitor"] = follow(ecp, console, args.version, args.seconds,
+                                           observe_slot=args.observe_slot)
+                report["services"]["console_connected"] = console.connected.is_set()
+                report["services"]["console_disconnected"] = console.lost
+            emit(args.out, report)
+            return 0
         if not report["services"]["ecp_8060"]:
             raise NativeError("ecp_port_unavailable")
         report["services"]["ecp_query"] = True
@@ -76,14 +89,6 @@ def main():
             raise
         if args.mode == "check":
             print(json.dumps(report, indent=2))
-            return 0
-        if args.mode == "monitor":
-            from monitor import follow
-            with Console(host) as console:
-                report["monitor"] = follow(ecp, console, args.version, args.seconds)
-                report["services"]["console_connected"] = console.connected.is_set()
-                report["services"]["console_disconnected"] = console.lost
-            emit(args.out, report)
             return 0
         cases = list(dict.fromkeys(args.case or list(MATRIX)))
         with Console(host) as console:

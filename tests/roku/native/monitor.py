@@ -7,21 +7,47 @@ from campaign import app_matches
 from provenance import NativeError
 
 
-def follow(ecp, console, version, seconds, *, clock=time.monotonic, sleep=time.sleep, output=print):
+def sample_foreground(ecp, version):
+    """Distingue primer plano de versión no verificable, sin registrar app ajena."""
+    active = ecp.active()
+    if not active["development_slot"]:
+        return "other"
+    if app_matches(active, version):
+        return "expected"
+    return "version_unavailable" if active["version"] is None else "different_version"
+
+
+def follow(ecp, console, version, seconds, *, observe_slot=False,
+           clock=time.monotonic, sleep=time.sleep, output=print):
     start = clock()
     deadline = start + seconds
     samples = []
     interrupted = False
+    next_slot = start
     try:
         while clock() < deadline:
             sample = {"elapsed_ms": int((clock() - start) * 1000)}
             try:
-                active = ecp.active()
-                sample["expected_app_foreground"] = app_matches(active, version)
-                if sample["expected_app_foreground"]:
-                    sample["player"] = ecp.media()
+                foreground = sample_foreground(ecp, version)
             except NativeError as exc:
-                sample["issue"] = str(exc)
+                foreground = "unavailable"
+                sample["foreground_issue"] = str(exc)
+            sample["foreground"] = foreground
+            sample["expected_app_foreground"] = (None if foreground == "unavailable"
+                                                 else foreground == "expected")
+            if foreground == "expected":
+                try:
+                    sample["player"] = ecp.media()
+                except NativeError as exc:
+                    sample["player_issue"] = str(exc)
+            if observe_slot and clock() >= next_slot and clock() < deadline:
+                try:
+                    sample["dev_slot"] = "listed" if ecp.has_development_slot() else "not_listed"
+                except NativeError as exc:
+                    sample["dev_slot"] = "unavailable"
+                    sample["slot_issue"] = str(exc)
+                finally:
+                    next_slot = clock() + 5
             # No se retienen XML ni trazas originales. Se limita a una hora/3600 filas.
             samples.append(sample)
             output(json.dumps(sample, ensure_ascii=False), flush=True)

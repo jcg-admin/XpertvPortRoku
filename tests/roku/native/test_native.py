@@ -132,6 +132,60 @@ class NativeTests(unittest.TestCase):
         ecp.launch.assert_not_called()
         self.assertNotIn("private", json.dumps(records))
 
+    def test_monitor_separates_foreground_and_slot_without_relaunch(self):
+        clock = SimulatedClock()
+        ecp, console = Mock(), Mock()
+        dev = {"development_slot": True, "version": "2.0.54"}
+        other = {"development_slot": False, "version": None}
+        ecp.active.side_effect = [dev] + [other] * 6 + [dev]
+        ecp.has_development_slot.side_effect = [True, True]
+        ecp.media.side_effect = NativeError("ecp_http_403")
+        console.since.return_value = []
+        result = follow(ecp, console, "2.0.54", 8, observe_slot=True, clock=clock,
+                        sleep=clock.sleep, output=lambda *_a, **_k: None)
+        seen = result["samples"]
+        self.assertEqual(seen[0]["player_issue"], "ecp_http_403")
+        self.assertEqual(seen[5]["foreground"], "other")
+        self.assertEqual(seen[5]["dev_slot"], "listed")
+        self.assertEqual(seen[7]["foreground"], "expected")
+        ecp.press.assert_not_called()
+        ecp.launch.assert_not_called()
+
+    def test_monitor_carries_uncertainty_from_each_endpoint(self):
+        clock = SimulatedClock()
+        ecp, console = Mock(), Mock()
+        ecp.active.side_effect = [NativeError("ecp_transport_unavailable"),
+                                  {"development_slot": True, "version": "2.0.52"}]
+        ecp.has_development_slot.side_effect = NativeError("ecp_http_403")
+        console.since.return_value = []
+        seen = follow(ecp, console, "2.0.54", 2, observe_slot=True, clock=clock,
+                      sleep=clock.sleep, output=lambda *_a, **_k: None)["samples"]
+        self.assertIsNone(seen[0]["expected_app_foreground"])
+        self.assertEqual(seen[0]["dev_slot"], "unavailable")
+        self.assertEqual(seen[0]["slot_issue"], "ecp_http_403")
+        self.assertEqual(seen[1]["foreground"], "different_version")
+        ecp.media.assert_not_called()
+
+    def test_active_requires_valid_shape_but_slot_listing_is_independent(self):
+        ecp = Ecp("192.168.1.2")
+        with patch.object(ecp, "_call", side_effect=[
+                b"<error/>", b'<active-app><app id="dev" version="2.0.54"/></active-app>',
+                b'<apps><app id="other">Private</app></apps>', b"<error/>"]):
+            with self.assertRaisesRegex(NativeError, "unexpected_active_app_response"):
+                ecp.active()
+            self.assertEqual(ecp.active(), {"development_slot": True, "version": "2.0.54"})
+            self.assertFalse(ecp.has_development_slot())
+            with self.assertRaisesRegex(NativeError, "unexpected_apps_response"):
+                ecp.has_development_slot()
+
+    def test_console_keeps_live_state_format_and_numeric_code_only(self):
+        self.assertEqual(parse_line("[XuperPlay] isLive= true fmt= hls codec= private"),
+                         {"kind": "live_play_intent", "format": "hls"})
+        self.assertEqual(parse_line("[XuperVideo] state=error mode= live errCode= -3 private"),
+                         {"kind": "live_player_event", "state": "error", "error_code": -3})
+        self.assertEqual(parse_line("[XuperVideo] state=playing mode= live audioFormat= private"),
+                         {"kind": "live_player_event", "state": "playing"})
+
     def test_status_is_not_promoted_without_human_or_machine_evidence(self):
         ecp, console = Mock(), Mock()
         with patch.object(campaign, "automate", return_value=({"playback": True}, [], None)):

@@ -1,9 +1,9 @@
 # C06: cualificación permanente del canal completo Roku-only
 
 **Estado:** herramientas verificadas localmente; ejecución física a cargo de
-Dirección. Roku-only 0003 (2.0.52) sigue siendo el candidato vigente. 0001 y
-0002 son históricos; 0002 se retira de cualificación activa. RO-14 sigue
-pendiente en la campaña vigente, no se vuelve a ejecutar sobre 0002.
+Dirección. Roku-only 0004 (2.0.54) es el candidato vigente. 0001 a
+0003 son históricos. Los ejemplos anteriores se conservan como referencia
+para sus revisiones; para 0004 use la sección Live y Home al final.
 
 ## Qué verifica cada capa
 
@@ -141,3 +141,47 @@ de soporte el 31-ene-2027.
 - [Development Application Installer](https://developer.roku.com/dev/docs/developer-setup)
 - [Método de instalación en muestra oficial](https://github.com/rokudev/trickplay-samples/blob/master/app.mk)
 - [Deprecaciones de Roku](https://developer.roku.com/dev/docs/deprecated-apis)
+
+## Roku-only 0004: separar Home, slot y reproducción Live
+
+0004 (2.0.54) es el candidato vigente. 0003 queda como antecedente y
+reversión, y 2.0.53 es un perfil instrumentado histórico; no reinstale
+ninguno sólo para ejecutar este contraste. Use el ZIP 0004 original:
+
+    $zip = Read-Host 'Ruta local del ZIP 0004'
+    $env:XPR_ROKU_IP = Read-Host 'IPv4 privada del Roku de prueba'
+    $run = Join-Path $env:TEMP ("xpr-0004-live-home-" + [guid]::NewGuid())
+    py -3 -B .\tests\roku\native\run_native.py monitor --archive "$zip" --version 2.0.54 --observe-slot --seconds 180 --out "$run"
+
+1. Abra 0004 y deje el catálogo en primer plano. Dentro de la ventana del
+   monitor, seleccione un canal autorizado y anote el segundo relativo
+   del intento, si hubo primer cuadro y si el audio fue audible. No anote
+   el nombre del canal, la URL ni los datos de la cuenta.
+2. Oprima **Home** una vez. Anote el segundo y si la ficha sigue visible;
+   revise también el final de la cuadrícula. La documentación de
+   [modo desarrollador de Roku](https://developer.roku.com/dev/docs/developer-setup)
+   señala que el canal de desarrollo se muestra al final por omisión.
+3. Si la ficha aparece, reabra desde ella. Si falta, registre que esa
+   vía está bloqueada; verifique en el instalador sólo si el slot
+   sigue ocupado, **sin subir, borrar ni reinstalar**. Si se autoriza un
+   relanzamiento independiente de la ficha, úselo como observación
+   separada. Registre si volvió al catálogo sin pedir datos; no provoque
+   vencimientos, borre el registro o escriba credenciales para esta prueba.
+
+`foreground`, `dev_slot` y `player` proceden de consultas ECP
+separadas. `not_listed` significa sólo que un listado válido no incluyó
+`dev`; no prueba borrado. Un HTTP 403, timeout o XML no esperado queda
+`unavailable`, nunca `not_listed`. Un fallo de media-player no cambia
+la observación de primer plano. La salida conserva exclusivamente
+estados, formatos, posiciones y códigos permitidos; la salida de
+consola original no se guarda. El monitor no envía comandos, no concede
+PASS y funciona aunque un endpoint falle inicialmente.
+
+Referencia: [consultas ECP de Roku](https://developer.roku.com/dev/docs/rsg-sdk-mcp-ecp)
+y [nodo Video](https://developer.roku.com/dev/docs/video). Un intento
+`live_play_intent` sólo demuestra la orden al nodo Video; un
+`live_player_event` y el avance de posición son observaciones distintas.
+El formato HLS no identifica un códec ni la causa de una falla. Los
+resultados de Home tampoco acreditan reutilización o renovación de
+sesión; anote estos criterios por separado. Devuelva sólo `results.json`
+y sus observaciones depuradas.

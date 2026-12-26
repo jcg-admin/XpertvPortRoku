@@ -1,0 +1,13 @@
+PASS {"actual":1,"expected":1,"label":"media response creates a playable window"}
+PASS {"actual":3,"expected":3,"label":"media first success nevertheless triggers three requests"}
+PASS {"actual":true,"expected":true,"label":"media window survives subsequent empty responses"}
+PASS {"actual":"master_hls_directo","expected":"master_hls_directo","label":"mixed master delegates native handling"}
+PASS {"actual":"","expected":"","label":"mixed master is not served as a segment window"}
+PASS {"actual":1,"expected":1,"label":"mixed master does not probe the alternate"}
+PASS {"actual":true,"expected":true,"label":"empty primary uses the alternate after three attempts"}
+PASS {"actual":1,"expected":1,"label":"alternate media updates active origin"}
+PASS {"actual":1,"expected":1,"label":"alternate media yields one segment"}
+PASS {"actual":true,"expected":true,"label":"alternate master is reached after empty primary"}
+PASS {"actual":"master_hls_directo","expected":"master_hls_directo","label":"alternate master emits a generic direct fallback"}
+PASS {"actual":0,"expected":0,"label":"alternate master does not change the active origin"}
+FAILURES= 0

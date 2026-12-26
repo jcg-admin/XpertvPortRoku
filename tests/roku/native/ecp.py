@@ -100,7 +100,9 @@ class Ecp:
     def active(self):
         root = parse_xml(self._call("GET", "/query/active-app"))
         app = root.find("app")
-        if app is None or app.get("id") != "dev":
+        if root.tag != "active-app" or app is None or not app.get("id"):
+            raise NativeError("unexpected_active_app_response")
+        if app.get("id") != "dev":
             return {"development_slot": False, "version": None}
         version = app.get("version") or ""
         return {"development_slot": True,

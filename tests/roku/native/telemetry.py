@@ -61,6 +61,18 @@ def parse_line(line):
         match = re.search(r"\bcodec=\s*(H\.264/AVC|H\.265/HEVC|AV1|VP9)\s+fmt=\s*(hls|mp4|ts|dash|mkv)\b", line)
         if match:
             return {"kind": "metadata_hint", "codec": match[1], "format": match[2]}
+    if line.startswith(("[XuperPlay]", "[XuperVideo]")):
+        live_play = re.match(r"^\[XuperPlay\] isLive=\s*true\s+fmt=\s*(hls|mp4|ts|dash|mkv)\b",
+                             line, re.I)
+        if live_play:
+            return {"kind": "live_play_intent", "format": live_play[1].lower()}
+        live_state = re.match(r"^\[XuperVideo\] state=(playing|error) mode=\s*live\b", line)
+        if live_state:
+            event = {"kind": "live_player_event", "state": live_state[1]}
+            err = re.search(r"\berrCode=\s*(-?\d{1,9})(?=\s|$)", line)
+            if live_state[1] == "error" and err:
+                event["error_code"] = int(err[1])
+            return event
     if line.startswith("[XuperPlay]"):
         match = re.search(r"\bfmt=\s*(hls|mp4|ts|dash|mkv)\b", line)
         if match:
