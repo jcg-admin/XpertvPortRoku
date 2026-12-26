@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join, resolve} from "node:path";
+import {dirname, join, resolve} from "node:path";
 
 const [interpreter, file, phase] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
@@ -14,6 +14,9 @@ if (code.includes("sub ShowConnectionSnapshot(")) {
 }
 if (code.includes("sub RetireBridgePing(")) {
   bodies.push(code.match(/^sub RetireBridgePing\(\)[\s\S]*?^end sub/m)?.[0]);
+}
+if (code.includes("BuildSettingsCodecGuidance(")) {
+  bodies.push(readFileSync(join(dirname(file), "../source/SettingsCodecPresentation.brs"), "utf8"));
 }
 assert.ok(bodies.every(Boolean));
 const root = mkdtempSync(join(tmpdir(), "xpr-settings-connection-"));
