@@ -2814,6 +2814,10 @@ end function
 
 function HandleMenuKey(key as String) as Boolean
     if not m.menuOpen then return false
+    if key = "options"
+        ClosePlayerMenu()
+        return true
+    end if
     m.menuRows = BuildPlayerMenuRows()
     if m.menuRows.Count() = 0 then return true
     if m.menuCursor >= m.menuRows.Count() then m.menuCursor = m.menuRows.Count() - 1
@@ -2866,7 +2870,7 @@ function HandleMenuKey(key as String) as Boolean
     end if
 
     curRow = m.menuRows[m.menuCursor]
-    if key = "back" or key = "options"
+    if key = "back"
         ClosePlayerMenu()
         return true
     else if key = "up"
