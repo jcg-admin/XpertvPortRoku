@@ -2089,8 +2089,12 @@ sub AutoSelectSpanishAudio()
     end if
 end sub
 sub OnPosition(event as Object)
+    if m.video = invalid or m.video.content = invalid then return
+    src = event.GetRoSGNode()
+    if src = invalid then return
+    if not src.IsSameNode(m.video) then return
     posn = event.GetData()
-    if posn = invalid then posn = 0
+    if posn = invalid or posn <> m.video.position then return
     if m.autoAudioPicked <> true and m.manualAudioSet <> true and posn < 15
         AutoSelectSpanishAudio()
     end if
