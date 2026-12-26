@@ -9,6 +9,9 @@ function SearchFixtureMatch(other as Object) as Boolean
 end function
 function Api_ParseOp(value as String) as Object
     m.parseCount += 1
+    if value = "blocked_rows"
+        return {resourceResult:{resourceList:[{title:"Pelicula"}, {title:"Bloqueado", isLock:true}]}, seriesResult:{seriesList:[{title:"Restringida", restricted:"1"}, {title:"Serie"}]}}
+    end if
     if value = "mixed_fixture"
         return {resourceResult:{resourceList:[{title:"Pelicula"}, 17]}, seriesResult:{seriesList:[{title:"Serie"}]}}
     end if
@@ -16,9 +19,6 @@ function Api_ParseOp(value as String) as Object
         return {resourceResult:{resourceList:[{title:"Pelicula"}]}, seriesResult:{seriesList:{bad:{title:"No es una lista"}}}}
     end if
     return {resourceResult:{resourceList:[{title:value}]}}
-end function
-function IsLocked(result as Object) as Boolean
-    return false
 end function
 function Api_LicenseGone(code as String) as Boolean
     m.licenseChecks += 1
@@ -91,5 +91,10 @@ sub Main()
     OnSearchResp(ResultEvent(m.searchTask, "malformed_group"))
     check_value("Search retains resources if series list is malformed", 1, m.items.Count())
     check_value("Search preserves valid sibling group", "Pelicula", m.items[0].title)
+    ConfigureFixture("search")
+    OnSearchResp(ResultEvent(m.searchTask, "blocked_rows"))
+    check_value("Search preserves parental exclusions across groups", 2, m.items.Count())
+    check_value("Allowed movie still precedes allowed series", "Pelicula", m.items[0].title)
+    check_value("Allowed series follows directly", "Serie", m.items[1].title)
     print "FAILURES=";m.failures
 end sub
