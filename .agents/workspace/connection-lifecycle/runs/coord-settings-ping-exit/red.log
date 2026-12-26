@@ -1,0 +1,8 @@
+PASS {"actual":true,"expected":true,"label":"Explicit Probar still starts one ping"}
+FAIL {"actual":false,"expected":true,"label":"Back retires ping before requesting close"}
+FAIL {"actual":"✓ Puente PC conectado en fixture.invalid:8787 (codificador: fixture). Listo para películas HEVC.","expected":"","label":"Retired ping cannot update reopened Settings"}
+FAIL {"actual":"✓ Puente PC conectado en fixture.invalid:8787 (codificador: fixture). Listo para películas HEVC.","expected":"previous","label":"Hidden screen ignores result before observer runs"}
+FAIL {"actual":false,"expected":true,"label":"External hide retires the current ping"}
+PASS {"actual":"0x34D399FF","expected":"0x34D399FF","label":"Current visible ping still succeeds"}
+PASS {"actual":true,"expected":true,"label":"Completed current ping has one owner"}
+FAILURES= 4
