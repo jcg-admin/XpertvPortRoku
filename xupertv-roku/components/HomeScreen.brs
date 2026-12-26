@@ -4175,7 +4175,11 @@ sub ClearHistoryMemory()
     if m.NAV[m.navIdx].id = "history"
         m.items = []
         m.gridIdx = 0 : m.rowOffset = 0 : m.gridState = "empty"
-        RenderHeader() : RenderGrid()
+        if m.region = "grid" or m.region = "grid_fav" or m.region = "preview"
+            m.region = "nav"
+            m.navCursor = m.navIdx
+        end if
+        RenderRail() : RenderHeader() : RenderGrid()
     end if
     m.lastSearch = invalid
 end sub
@@ -4189,6 +4193,10 @@ sub ClearFavoritesMemory()
         if m.player.visible and not m.liveFullscreen then ClosePlayer()
         m.items = []
         m.gridIdx = 0 : m.rowOffset = 0 : m.gridState = "empty"
+        if m.region = "grid" or m.region = "grid_fav" or m.region = "preview"
+            m.region = "nav"
+            m.navCursor = m.navIdx
+        end if
     end if
     RenderRail() : RenderHeader() : RenderGrid()
 end sub
