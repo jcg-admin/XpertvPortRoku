@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const [source, brs, phase] = process.argv.slice(2);
+assert.ok(source && brs && phase === "characterize");
+const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
+let body = readFileSync(join(source, "components/Tasks/PortalRequestTask.brs"), "utf8")
+  .match(/^sub PortalRequestTask\(\)[\s\S]*?^end sub\r?$/m)[0];
+for (const [before, after] of [
+  ['CreateObject("roUrlTransfer")', "SyntheticTransfer()"],
+  ['CreateObject("roMessagePort")', "{}"],
+  ["wait(timeoutMs, port)", "WaitControlled(timeoutMs, port)"],
+  ['type(msg) <> "roUrlEvent"', "msg.syntheticUrlEvent <> true"],
+]) {
+  assert.equal(body.split(before).length, 2, before);
+  body = body.replace(before, after);
+}
+const responsePolicy = body.includes("ClassifyPortalEnvelope(")
+  ? readFileSync(join(source, "source/PortalResponsePolicy.brs"), "utf8")
+  : "";
+const support = here("transport_fixture.brs").split("sub Main()")[0]
+  .replace('response:"{}"', "response:m.responses[ix]")
+  .replace("if n = 0 then return invalid", "if n = 0 then return invalid\n    if n = -999 then return {}");
+const temp = mkdtempSync(join(tmpdir(), "xpr-portal-terminal-"));
+try {
+  const file = join(temp, "probe.brs");
+  writeFileSync(file, [body, responsePolicy, support, here("attempt_budget_fixture.brs"), here("../check_value.brs")].join("\n"));
+  const result = spawnSync(resolve(brs), ["-r", temp, file], {encoding: "utf8", timeout: 15000});
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  process.stdout.write(result.stdout);
+  const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((entry) => entry[1]);
+  const expected = Array(8).fill("PASS");
+  assert.deepEqual(outcomes, expected);
+  assert.match(result.stdout, /^FAILURES=\s*0\s*$/m);
+  console.log("SUMMARY " + phase + " " + outcomes.filter((status) => status === "PASS").length + "/" + expected.length);
+} finally {
+  rmSync(temp, {recursive: true, force: true});
+}
