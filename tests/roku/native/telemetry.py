@@ -98,10 +98,20 @@ def parse_line(line):
 
 
 
+def unique_json_object(pairs):
+    """Rechaza claves repetidas en metadatos de ciclo de vida."""
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError("duplicate_console_field")
+        fields[key] = value
+    return fields
+
+
 def lab_lifecycle_line(payload):
     """La ruta y la razón son observaciones; no adjudican menú ni instalación."""
     try:
-        raw = json.loads(payload)
+        raw = json.loads(payload, object_pairs_hook=unique_json_object)
     except ValueError:
         return None
     if not isinstance(raw, dict):
