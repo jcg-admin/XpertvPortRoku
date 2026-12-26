@@ -4342,29 +4342,28 @@ sub OnSearchResp(event as Object)
     if not TakeOwnedSearchTask(event) then return
     raw = event.GetData()
     data = Api_ParseOp(raw)
-    if data = invalid
+    if Type(data) <> "roAssociativeArray"
         SetGridError("search", "invalid_response")
         return
     end if
     items = []
-    if data <> invalid and data.resourceResult <> invalid and data.resourceResult.resourceList <> invalid
-        items = data.resourceResult.resourceList
-    end if
-    if data <> invalid and data.seriesResult <> invalid and data.seriesResult.seriesList <> invalid
-        for each s in data.seriesResult.seriesList
-            items.Push(s)
-        end for
-    end if
-    safeItems = []
-    for each result in items
-        if not IsLocked(result) then safeItems.Push(result)
-    end for
-    items = safeItems
+    AppendSearchRows(items, data.resourceResult, "resourceList")
+    AppendSearchRows(items, data.seriesResult, "seriesList")
     m.rawItems = items
     m.gridIdx = 0
     m.rowOffset = 0
     ApplyVodFilter(false)
     RenderHeader() : RenderGrid()
+end sub
+sub AppendSearchRows(items as Object, group as Dynamic, listField as String)
+    if Type(group) <> "roAssociativeArray" then return
+    rows = group[listField]
+    if Type(rows) <> "roArray" then return
+    for each row in rows
+        if Type(row) = "roAssociativeArray"
+            if not IsLocked(row) then items.Push(row)
+        end if
+    end for
 end sub
 sub OnSearchErr(event as Object)
     if not TakeOwnedSearchTask(event) then return

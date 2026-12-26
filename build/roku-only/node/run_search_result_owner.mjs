@@ -8,8 +8,8 @@ import {join, resolve} from "node:path";
 const [interpreter, path, phase] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
 const source = readFileSync(path, "utf8");
-const nodes = [...source.matchAll(/^(?:sub|function) (?:OnSearchResp|OnSearchErr|TakeOwnedSearchTask)\([^\r\n]*\)[\s\S]*?^end (?:sub|function)/gm)];
-assert.equal(nodes.length, source.includes("function TakeOwnedSearchTask(") ? 3 : 2);
+const nodes = [...source.matchAll(/^(?:sub|function) (?:OnSearchResp|OnSearchErr|TakeOwnedSearchTask|AppendSearchRows)\([^\r\n]*\)[\s\S]*?^end (?:sub|function)/gm)];
+assert.equal(nodes.length, phase === "green" ? 4 : 3);
 const lab = mkdtempSync(join(tmpdir(), "xpr-search-result-"));
 try {
   const fixtureRoot = new URL("../../../tests/roku/", import.meta.url);
