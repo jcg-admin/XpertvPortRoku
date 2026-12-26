@@ -1,0 +1,13 @@
+.F...
+======================================================================
+FAIL: test_extra_untracked_case_alias_is_rejected (test_git_checkout_case.GitCheckoutCaseTest.test_extra_untracked_case_alias_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/1bde86cb56c7/xpr-autonomy/next-episodes-watch/build/roku-only/tests/test_git_checkout_case.py", line 71, in test_extra_untracked_case_alias_is_rejected
+    self.assertFalse(inspect(self.root)["ok"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.198s
+
+FAILED (failures=1)

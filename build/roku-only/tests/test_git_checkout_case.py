@@ -62,6 +62,14 @@ class GitCheckoutCaseTest(unittest.TestCase):
         (self.root / "Menu.brs").rename(self.root / "menu.brs")
         self.assertFalse(inspect(self.root)["ok"])
 
+    def test_extra_untracked_case_alias_is_rejected(self):
+        self.add_file("Menu.brs")
+        self.commit()
+        self.add_file("menu.brs")
+        if len([p for p in self.root.iterdir() if p.name.casefold() == "menu.brs"]) < 2:
+            self.skipTest("This fixture requires an FS supporting both spellings")
+        self.assertFalse(inspect(self.root)["ok"])
+
     def test_two_step_case_only_rename_is_verifiable(self):
         self.add_file("Menu.brs")
         self.commit()
