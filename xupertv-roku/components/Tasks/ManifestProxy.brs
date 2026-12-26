@@ -166,7 +166,7 @@ sub IngestManifest(body as String, origin as String)
                 declaredDisc = true
             else if Left(ln, 22) = "#EXT-X-MEDIA-SEQUENCE:"
                 sourceSeq = Mid(ln, 23).ToInt()
-            else if ln = "#EXT-X-GAP"
+            else if ln = "#EXT-X-GAP" or Left(ln, 17) = "#EXT-X-BYTERANGE:"
                 pending = pending + ln + Chr(10)
             else if Left(ln, 7) = "#EXTM3U" or Left(ln, 7) = "#EXT-X-"
                 if not sawSeg
