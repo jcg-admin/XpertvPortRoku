@@ -207,9 +207,6 @@ sub VodFilterPref_Save(mode as String)
     reg.Write("vod_filter", mode)
     reg.Flush()
 end sub
-function PcBridge_DefaultHost() as String
-    return "192.168.0.37:8787"
-end function
 function PcBridge_LoadHost() as String
     reg = CreateObject("roRegistrySection", "xuper_prefs")
     if reg <> invalid and reg.Exists("pc_bridge_host")
