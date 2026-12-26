@@ -30,5 +30,16 @@ sub Main()
     PortalRequestTask()
     check_value("Timeout still cancels before alternate", true, m.sent[0].cancelled)
     check_value("A refusing alternate cannot be preferred", 0, m.localSelection)
+    for each code in [408,502,504,-1]
+        reset_net(endpoints,[code,200])
+        m.responses = ["",good]
+        PortalRequestTask()
+        check_value("Retry permits transport status " + code.ToStr(), good, m.top.rawResp)
+    end for
+    reset_net(endpoints,[500,500])
+    m.responses = ["",""]
+    PortalRequestTask()
+    check_value("Unlisted HTTP 500 emits only one request", 1, m.sent.Count())
+    check_value("Unlisted HTTP 500 preserves its status", "http_500", m.top.error)
     print "FAILURES="; m.failures.ToStr()
 end sub

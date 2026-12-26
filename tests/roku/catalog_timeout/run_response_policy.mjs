@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "allowlist-red"].includes(phase));
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 let body = readFileSync(join(source, "components/Tasks/PortalRequestTask.brs"), "utf8")
   .match(/^sub PortalRequestTask\(\)[\s\S]*?^end sub\r?$/m)[0];
@@ -30,10 +30,11 @@ try {
   else assert.match(result.stderr, /^BRIGHTSCRIPT: ERROR: ParseJSON: [^\n]+\n$/);
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((entry) => entry[1]);
-  const expected = Array(12).fill("PASS");
+  const expected = Array(18).fill("PASS");
   if (phase === "red") expected[0] = expected[2] = expected[4] = expected[5] = expected[11] = "FAIL";
+  if (phase === "allowlist-red") expected[16] = "FAIL";
   assert.deepEqual(outcomes, expected);
-  console.log(`SUMMARY ${phase} ${outcomes.filter((status) => status === "PASS").length}/12`);
+  console.log(`SUMMARY ${phase} ${outcomes.filter((status) => status === "PASS").length}/18`);
 } finally {
   rmSync(temp, {recursive: true, force: true});
 }
