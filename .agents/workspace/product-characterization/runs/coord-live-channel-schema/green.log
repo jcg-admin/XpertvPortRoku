@@ -1,0 +1,14 @@
+PASS {"actual":"good","expected":"good","label":"Invalid primary can fall back to a valid alias"}
+PASS {"actual":"roArray","expected":"roArray","label":"Only valid alias rows enter cache"}
+PASS {"actual":"channelList:invalid_list","expected":"channelList:invalid_list","label":"Present unusable aliases report invalid list"}
+PASS {"actual":true,"expected":true,"label":"Invalid list does not pollute cache"}
+PASS {"actual":true,"expected":true,"label":"Invalid list preserves previous rows and focus"}
+PASS {"actual":true,"expected":true,"label":"Valid empty alias remains cacheable despite malformed secondary"}
+PASS {"actual":true,"expected":true,"label":"Explicitly empty result remains cacheable"}
+PASS {"actual":"","expected":"","label":"Explicitly empty result is not an error"}
+PASS {"actual":true,"expected":true,"label":"Absent aliases still mean cacheable empty result"}
+PASS {"actual":"","expected":"","label":"Absent aliases still are not an error"}
+PASS {"actual":"first","expected":"first","label":"First valid nonempty alias still wins"}
+PASS {"actual":true,"expected":true,"label":"Retired response remains unparsed and preserves cache"}
+PASS {"actual":true,"expected":true,"label":"Retired response preserves visible rows and focus"}
+FAILURES= 0

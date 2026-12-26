@@ -104,8 +104,8 @@ sub Main()
 
     m.parseCount = 0
     m.focusEffects = 0
-    OnItemsResp({owner:active, value:{channelList:["new_item"]}, GetRoSGNode:EventNode, GetData:EventData})
-    check_value("Active category is rendered and cached", "new_item", m.itemCache.new_category[0])
+    OnItemsResp({owner:active, value:{channelList:[{id:"new_item"}]}, GetRoSGNode:EventNode, GetData:EventData})
+    check_value("Active category is rendered and cached", "new_item", m.itemCache.new_category[0].id)
     check_value("Active response drives pending focus once", 1, m.focusEffects)
     CheckLocalCategory(false, "cached")
     CheckLocalCategory(true, "favorite")

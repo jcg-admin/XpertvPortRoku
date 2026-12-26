@@ -575,11 +575,28 @@ sub OnItemsResp(event as Object)
         SetGridError("channelList", "invalid_response")
         return
     end if
+    if Type(data) <> "roAssociativeArray"
+        SetGridError("channelList", "invalid_response")
+        return
+    end if
     items = []
-    if data <> invalid
-        if data.channelList <> invalid then items = data.channelList
-        if data.liveList <> invalid and items.Count() = 0 then items = data.liveList
-        if data.list <> invalid and items.Count() = 0 then items = data.list
+    foundAlias = false
+    foundList = false
+    for each key in ["channelList", "liveList", "list"]
+        candidate = data[key]
+        if candidate <> invalid
+            foundAlias = true
+            ' Categorías y canales usan registros de catálogo con la misma forma.
+            if LiveCategoryArray(candidate)
+                foundList = true
+                items = candidate
+                if items.Count() > 0 then exit for
+            end if
+        end if
+    end for
+    if foundAlias and not foundList
+        SetGridError("channelList", "invalid_list")
+        return
     end if
     m.items     = items
     if cacheKey <> invalid and cacheKey <> ""

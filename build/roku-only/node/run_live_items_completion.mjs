@@ -10,6 +10,8 @@ assert.ok(["red", "green"].includes(phase));
 const source = readFileSync(path, "utf8");
 const nodes = [...source.matchAll(/^sub (?:OnItemsResp|OnItemsError)\([^(\r\n]*\)[\s\S]*?^end sub/gm)];
 assert.equal(nodes.length, 2);
+const shape = source.match(/^function LiveCategoryArray\([^\r\n]*\)[\s\S]*?^end function/m);
+if (shape) nodes.push(shape);
 const lab = mkdtempSync(join(tmpdir(), "xpr-live-catalog-error-"));
 try {
   const fixtureRoot = new URL("../../../tests/roku/", import.meta.url);
