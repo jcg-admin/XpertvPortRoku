@@ -117,8 +117,7 @@ function ProbeSingleItem(k as Object, cdns as Object, item as Object) as String
                 if mediaCode <> "" and license <> "" and seen[mediaCode] = invalid
                     seen[mediaCode] = true
                     metaCodec = Hardware_CodecFromMetadata(mv)
-                    if metaCodec = "" then metaCodec = Hardware_CodecFromMetadata(tm)
-                    if metaCodec = "" then metaCodec = Hardware_CodecFromMetadata(ep)
+                    ' El códec de grupo o episodio no demuestra el de una variante.
                     if metaCodec = "H.264/AVC" then return "H.264/AVC"
                     if metaCodec <> "" and detectedFallback = "" then detectedFallback = metaCodec
 
