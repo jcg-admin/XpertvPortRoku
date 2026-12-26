@@ -28,36 +28,32 @@ sub PortalRequestTask()
         req.InitClientCertificates()
         port = CreateObject("roMessagePort")
         req.SetMessagePort(port)
-        if not req.AsyncPostFromString(body)
-            lastErr = "async_request_failed"
+        attempt = RunPortalTransferAttempt(req, port, body, timeoutMs)
+        if attempt.errorCode <> ""
+            lastErr = attempt.errorCode
+            if not attempt.mayRetry
+                m.top.error = lastErr
+                return
+            end if
         else
-            msg = wait(timeoutMs, port)
-            if msg = invalid
-                req.AsyncCancel()
-                lastErr = PortalAttemptTimeoutError(timeoutMs)
-            else if type(msg) <> "roUrlEvent"
-                req.AsyncCancel()
-                m.top.error = "unexpected_event"
+            msg = attempt.message
+            code = msg.GetResponseCode()
+            if code = 200
+                resp = msg.GetString()
+                envelope = ClassifyPortalEnvelope(resp)
+                if envelope.errorCode <> ""
+                    m.top.error = envelope.errorCode
+                    return
+                end if
+                if i > 0 and envelope.successful then XuperSaveHost(targetUrl)
+                m.top.rawResp = resp
                 return
             else
-                code = msg.GetResponseCode()
-                if code = 200
-                    resp = msg.GetString()
-                    envelope = ClassifyPortalEnvelope(resp)
-                    if envelope.errorCode <> ""
-                        m.top.error = envelope.errorCode
-                        return
-                    end if
-                    if i > 0 and envelope.successful then XuperSaveHost(targetUrl)
-                    m.top.rawResp = resp
+                failure = ClassifyPortalHttpFailure(code)
+                lastErr = failure.errorCode
+                if not failure.mayRetry
+                    m.top.error = lastErr
                     return
-                else
-                    failure = ClassifyPortalHttpFailure(code)
-                    lastErr = failure.errorCode
-                    if not failure.mayRetry
-                        m.top.error = lastErr
-                        return
-                    end if
                 end if
             end if
         end if
@@ -65,6 +61,22 @@ sub PortalRequestTask()
 
     m.top.error = lastErr
 end sub
+
+function RunPortalTransferAttempt(req as Object, port as Object, body as Dynamic, timeoutMs as Integer) as Object
+    if not req.AsyncPostFromString(body)
+        return {errorCode: "async_request_failed", mayRetry: true}
+    end if
+    msg = wait(timeoutMs, port)
+    if msg = invalid
+        req.AsyncCancel()
+        return {errorCode: PortalAttemptTimeoutError(timeoutMs), mayRetry: true}
+    end if
+    if type(msg) <> "roUrlEvent"
+        req.AsyncCancel()
+        return {errorCode: "unexpected_event", mayRetry: false}
+    end if
+    return {errorCode: "", message: msg}
+end function
 
 sub XuperSaveHost(targetUrl as String)
     s = targetUrl.Replace("https://", "").Replace("http://", "")

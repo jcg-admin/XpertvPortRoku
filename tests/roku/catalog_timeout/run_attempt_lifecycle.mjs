@@ -7,8 +7,13 @@ import { join, resolve } from "node:path";
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && phase === "characterize");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
-let body = readFileSync(join(source, "components/Tasks/PortalRequestTask.brs"), "utf8")
-  .match(/^sub PortalRequestTask\(\)[\s\S]*?^end sub\r?$/m)[0];
+const task = readFileSync(join(source, "components/Tasks/PortalRequestTask.brs"), "utf8");
+let body = task.match(/^sub PortalRequestTask\(\)[\s\S]*?^end sub\r?$/m)[0];
+if (body.includes("RunPortalTransferAttempt(")) {
+  const attempt = task.match(/^function RunPortalTransferAttempt\([^\n]*\n[\s\S]*?^end function\r?$/m);
+  assert.ok(attempt, "Missing Portal attempt lifecycle");
+  body += "\n" + attempt[0];
+}
 for (const [before, after] of [
   ['CreateObject("roUrlTransfer")', "SyntheticTransfer()"],
   ['CreateObject("roMessagePort")', "{}"],
