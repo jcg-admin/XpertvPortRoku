@@ -4,10 +4,10 @@
 0003-catalog aplica una segunda capa al perfil completo sólo para
 validación local (manifest 2.0.54); no publica ni instala.
 
-- **replay_transport.py**: ejecuta XuperTask del ZIP exacto, incluyendo
+- **run_catalog_timeout_transport.py**: ejecuta XuperTask del ZIP exacto, incluyendo
   ramas de autorización HTTP, espera y AsyncCancel. Sólo dobla el reloj,
   el puerto, roUrlTransfer y cualquier persistencia de host. Cero red.
-- **replay.py**: usa los manejadores de la interfaz del ZIP o del árbol
+- **run_catalog_timeout.py**: usa los manejadores de la interfaz del ZIP o del árbol
   de producto. El evento y el proveedor se sustituyen por dobles.
   RED demuestra los límites del código existente; GREEN valida
   una repetición automática por timeout, luego una acción explícita,
@@ -25,11 +25,11 @@ validación local (manifest 2.0.54); no publica ni instala.
 
 Desde la raíz y con los perfiles brs 0.45.0 y BrighterScript 0.73.9:
 
-    python -B tests/roku/catalog_timeout/replay_transport.py XuperTV-Roku-only-candidate-0003.zip /path/to/brs
-    python -B tests/roku/catalog_timeout/replay.py XuperTV-Roku-only-candidate-0003.zip /path/to/brs --expected red
+    python -B .agents/tools/roku/run_catalog_timeout_transport.py XuperTV-Roku-only-candidate-0003.zip /path/to/brs
+    python -B .agents/tools/roku/run_catalog_timeout.py XuperTV-Roku-only-candidate-0003.zip /path/to/brs --expected red
     python -B build/roku-only/build_candidate.py --revision FULL_COMMIT --profile 0003-catalog --bsc /path/to/bsc --proof proof.json local-only.zip
-    python -B tests/roku/catalog_timeout/replay.py local-only.zip /path/to/brs --expected green
-    python -B tests/roku/catalog_timeout/replay_parser.py local-only.zip /path/to/brs --expected green
+    python -B .agents/tools/roku/run_catalog_timeout.py local-only.zip /path/to/brs --expected green
+    python -B .agents/tools/roku/run_catalog_timeout_parser.py local-only.zip /path/to/brs --expected green
 
 Las pruebas de sesión, arranque y portal controlado siguen por separado.
 Sólo los resultados posteriores sobre el Roku pueden confirmar la causa

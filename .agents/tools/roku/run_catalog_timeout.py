@@ -3,13 +3,12 @@ import argparse
 from pathlib import Path
 import re
 import subprocess
-import sys
 import tempfile
 from zipfile import ZipFile
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / ".agents/tools/roku"))
 from source_locator import alternatives, current
+
+HERE = Path(__file__).resolve().parents[3] / "tests" / "roku" / "catalog_timeout"
 
 PRODUCT = "components/17c82.brs"
 

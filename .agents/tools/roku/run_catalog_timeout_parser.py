@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from replay import HERE, load, routines, run
+from run_catalog_timeout import HERE, load, routines, run
 
 
 def main():

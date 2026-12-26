@@ -2,9 +2,6 @@
   "schema": "xpr_roku_legacy_python_v1",
   "baseline": "fe49da2b4548585c6268ec88b155fea9f5ed0db5",
   "paths": [
-    "catalog_timeout/replay.py",
-    "catalog_timeout/replay_parser.py",
-    "catalog_timeout/replay_transport.py",
     "native/campaign.py",
     "native/catalog.py",
     "native/ecp.py",
