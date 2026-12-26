@@ -6,7 +6,7 @@
     "playback": 10
   },
   "evidence": {
-    "catalog-green.log": "bc04470cda5012777419d39029b9f01b8388dd83f821e320c1592646e1f6d362",
+    "catalog-green.log": "0157c3a912d28469d268ca9c991492ce1c78afa018f65038228381e4e68c7d86",
     "catalog-red.log": "36ee4740c12e65a71d232274def7a7810232174e89851eaae3f032f8d92862ea",
     "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
     "component-contract.log": "7262a05b836569e48028ec4341458b004129e611efbb8e789e001afe9034fe83",
