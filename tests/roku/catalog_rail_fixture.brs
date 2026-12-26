@@ -1,0 +1,93 @@
+function SourceOf()
+    return m.source
+end function
+function SameDialog(other)
+    return m.id = other.id
+end function
+sub Unobserve(field)
+end sub
+sub CountFocus(enabled)
+    m.focusCount = m.focusCount + 1
+end sub
+sub ShowSearchDialog()
+    m.searchDlg = {id:"search", IsSameNode:SameDialog, UnobserveField:Unobserve}
+end sub
+sub RenderRail()
+end sub
+sub RenderHeader()
+end sub
+sub RenderCategories()
+end sub
+sub RenderGrid()
+end sub
+sub RunSearch(term)
+    m.submitted = term
+end sub
+sub CloseSearch(text, cancel)
+    m.searchText = text
+    m.searchCancel = cancel
+    OnSearchClosed({source:m.searchDlg, GetRoSGNode:SourceOf})
+end sub
+function IsLiveSection(id as String) as Boolean
+    return id = "vivo"
+end function
+function IsCatAdult(category as Object) as Boolean
+    return false
+end function
+function Tern(condition as Boolean, yes as Dynamic, no as Dynamic) as Dynamic
+    if condition then return yes
+    return no
+end function
+function FixtureScene() as Object
+    return m.scene
+end function
+sub ClosePlayer()
+end sub
+sub LoadCategoriesForSection()
+end sub
+
+sub ArmCatalogFixture()
+    m.NAV = [{id:"vivo"}, {id:"history"}, {id:"search"}, {id:"settings"}]
+    m.region = "nav"
+    m.navIdx = 0
+    m.section = "vivo"
+    m.catIdx = 0
+    m.categories = [{id:10}]
+    m.player = {visible:false}
+    m.top = {focusCount:0, SetFocus:CountFocus, GetScene:FixtureScene, scene:{showSettings:false}}
+    m.savedLiveCatIdx = 0
+    m.liveSessionChannelId = ""
+    m.itemTask = {control:"RUN"}
+    m.searchTask = {control:"RUN"}
+    m.activeItemCacheKey = "old-live"
+    m.submitted = ""
+end sub
+
+sub Main()
+    m.failures = 0
+    ArmCatalogFixture()
+    outgoing = m.itemTask
+    SetSection(1)
+    check_value("History relinquishes catalog ownership", true, m.itemTask = invalid and outgoing.control = "STOP" and m.activeItemCacheKey = invalid)
+    check_value("History preserves its own navigation behavior", "history", m.section)
+
+    ArmCatalogFixture()
+    outgoing = m.itemTask
+    m.navCursor = 2
+    EnterContent()
+    CloseSearch("ignored", true)
+    check_value("Cancel Search leaves Live item and section alone", true, m.itemTask <> invalid and outgoing.control = "RUN" and m.section = "vivo")
+    EnterContent()
+    CloseSearch("accepted", false)
+    check_value("Confirmed Search relinquishes catalog ownership", true, m.itemTask = invalid and outgoing.control = "STOP" and m.activeItemCacheKey = invalid)
+    check_value("Confirmed Search still submits its term", "accepted", m.submitted)
+    check_value("Catalog retirement does not stop unrelated search task", "RUN", m.searchTask.control)
+
+    ArmCatalogFixture()
+    outgoing = m.itemTask
+    m.navCursor = 3
+    EnterContent()
+    check_value("Settings relinquishes catalog ownership", true, m.itemTask = invalid and outgoing.control = "STOP" and m.activeItemCacheKey = invalid)
+    check_value("Settings opens and retains its existing search retirement", true, m.top.scene.showSettings and m.searchTask = invalid)
+    print "FAILURES=";m.failures
+end sub
