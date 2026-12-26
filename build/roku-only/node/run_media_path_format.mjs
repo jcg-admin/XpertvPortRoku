@@ -13,16 +13,18 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
-  "Usage: node run_media_path_format.mjs SOURCE BRS red|green");
+assert.ok(source && brs && ["red", "green", "path-red", "path-green"].includes(phase),
+  "Usage: node run_media_path_format.mjs SOURCE BRS red|green|path-red|path-green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
+const pathMode = phase.startsWith("path-");
 const parts = [routine(player, "OnVodUrlSet"), routine(player, "StreamFormatForUrl"),
-  readFileSync(new URL("media_path_format_fixture.brs", import.meta.url), "utf8"),
+  readFileSync(new URL(pathMode ? "media_relative_path_fixture.brs" : "media_path_format_fixture.brs",
+    import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-media-path-format-"));
 try {
@@ -34,10 +36,13 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 2 : 0;
-  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS", "PASS"] : Array(5).fill("PASS"));
+  const fails = phase === "red" ? 2 : phase === "path-red" ? 1 : 0;
+  const expected = pathMode
+    ? [phase === "path-red" ? "FAIL" : "PASS", "PASS", "PASS"]
+    : phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS", "PASS"] : Array(5).fill("PASS");
+  assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${5-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${expected.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
