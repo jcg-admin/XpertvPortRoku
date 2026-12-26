@@ -7,7 +7,7 @@ import project_management_reconciliation as audit
 from project_management_runtime_moves import (
     CATALOG_CONTEXT_RECEIPT, CATALOG_PLAYBACK_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
     MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-    RESPONSIBILITY_SPLIT_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
+    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, RESPONSIBILITY_SPLIT_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
 )
 
 C06 = "XPR-TSK-ASIS-C06-01"
@@ -57,6 +57,8 @@ def apply(root, sheets, summary):
           if (root / P0_PLAYBACK_PORTAL_RECEIPT).is_file() else None)
     split = (audit.read(root, RESPONSIBILITY_SPLIT_RECEIPT)
              if (root / RESPONSIBILITY_SPLIT_RECEIPT).is_file() else None)
+    route = (audit.read(root, ATTEMPTS_AND_MEDIA_PATH_RECEIPT)
+             if (root / ATTEMPTS_AND_MEDIA_PATH_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -184,6 +186,12 @@ def apply(root, sheets, summary):
                 active = "Separaciones de Portal, audio, ficha VOD y Ajustes verificadas localmente."
                 progress = (f"{len(split['characterizations'])} alcances caracterizados antes y después; "
                             "sin sumar aprobaciones físicas ni casos a la campaña de 362.")
+            if route:
+                revision = route["source_revision"]
+                active = "Formato DirectPlay, presupuesto Portal y navegación verificados localmente."
+                progress = (f"{len(route['scopes'])} correcciones RED/GREEN, "
+                            f"{len(route['characterizations'])} extracciones equivalentes; "
+                            "cualificación física pendiente.")
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,
                     blocker or None, following])

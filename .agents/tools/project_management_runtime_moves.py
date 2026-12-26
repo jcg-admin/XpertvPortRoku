@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+ATTEMPTS_AND_MEDIA_PATH_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-attempts-and-media-path/receipt.json"
 RESPONSIBILITY_SPLIT_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-responsibility-split/receipt.json"
 P0_PLAYBACK_PORTAL_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-p0-portal-directplay/receipt.json"
 PLAYBACK_BOUNDARIES_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-playback-boundaries/receipt.json"
@@ -154,7 +155,7 @@ def verified_source_revision(root):
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
-                    RESPONSIBILITY_SPLIT_RECEIPT):
+                    RESPONSIBILITY_SPLIT_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -165,7 +166,8 @@ def verified_source_revision(root):
         if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
-                    SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT):
+                    SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
+                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -194,6 +196,8 @@ def verified_source_revision(root):
                 raise ValueError("P0 product changes lack directed evidence")
         if locator == RESPONSIBILITY_SPLIT_RECEIPT:
             check_characterized_split(root, receipt, revision)
+        if locator == ATTEMPTS_AND_MEDIA_PATH_RECEIPT:
+            check_attempts_and_media_path(root, receipt)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -538,3 +542,15 @@ def check_characterized_split(root, receipt, previous):
     covered = {path for item in receipt["characterizations"] for path in item["product_paths"]}
     if covered != set(receipt["changed_paths"]):
         raise ValueError("Product changes lack characterization")
+
+
+def check_attempts_and_media_path(root, receipt):
+    """Distingue los defectos de formato de las extracciones equivalentes."""
+    check_parallel_continuity(root, receipt)
+    check_semantic_characterizations(root, receipt, {
+        "overlay_focus_navigation": 9, "vod_badge_layout": 8, "portal_attempt_budget": 8,
+    })
+    cover = {path for item in receipt["characterizations"] for path in item["product_paths"]}
+    cover.update(path for item in receipt["scopes"] for path in item["green_product_paths"])
+    if cover != set(receipt["changed_paths"]):
+        raise ValueError("Attempt or media path delta lacks directed evidence")
