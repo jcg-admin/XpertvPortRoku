@@ -1,0 +1,9 @@
+[XuperVideo] state=error mode= live  errCode= -3
+PASS {"actual":"http://alternate.invalid/live.m3u8","expected":"http://alternate.invalid/live.m3u8","label":"Video error takes the alternate route"}
+PASS {"actual":"alternate","expected":"alternate","label":"Video alternate retains its own request headers"}
+PASS {"actual":"STOP","expected":"STOP","label":"Video failover stops former proxy"}
+PASS {"actual":1,"expected":1,"label":"Former proxy cannot relaunch after Video failover"}
+PASS {"actual":"http://alternate.invalid/live.m3u8","expected":"http://alternate.invalid/live.m3u8","label":"The current route remains the alternate"}
+PASS {"actual":0,"expected":0,"label":"Alternate removed from retry list"}
+FAILURES= 0
+SUMMARY green 6 PASS 0 FAIL

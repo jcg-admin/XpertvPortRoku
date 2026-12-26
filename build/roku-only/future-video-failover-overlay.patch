@@ -1,0 +1,9 @@
+diff --git a/components/5ac93.brs b/components/5ac93.brs
+index fab9c7a..450a28f 100644
+--- a/components/5ac93.brs
++++ b/components/5ac93.brs
+@@ -1912,0 +1913,4 @@ sub OnVideoState(event as Object)
++            ' La ruta directa toma propiedad antes de retirar el proxy.
++            previousProxy = m.proxyTask
++            m.proxyTask = invalid
++            if previousProxy <> invalid then previousProxy.control = "STOP"
