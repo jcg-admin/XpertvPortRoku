@@ -376,11 +376,15 @@ class ProjectManagementTest(unittest.TestCase):
         refs = self.rows("References")
         self.assertEqual(sum(row[0] == "roku_0004_lab_ready_not_run" for row in refs), 1)
         self.assertEqual(sum(row[0] == "roku_0004_lab_install_authorized" for row in refs), 1)
+        self.assertEqual(sum(row[0] == "roku_lab_reported_startup_failure" for row in refs), 1)
+        self.assertEqual(sum(row[0] == "roku_lab_positive_manual_continuity" for row in refs), 1)
+        self.assertEqual(sum(row[0] == "roku_lab_console_unavailable" for row in refs), 1)
         self.assertEqual(self.model["summary"]["parallel_qualification"],
-                         {"engineering_profiles_ready": 1, "engineering_native_results": 1,
-                          "engineering_install_authorizations": 1, "engineering_native_accepted": 0})
+                         {"engineering_profiles_ready": 1, "engineering_native_results": 2,
+                          "engineering_install_authorizations": 1, "engineering_native_accepted": 0,
+                          "manual_continuity_windows": 1, "console_unavailable_reports": 1})
         deliverables = {row[0]: row[1] for row in self.rows("Deliverables")}
-        self.assertEqual(deliverables["XuperTV-Roku-0004-LAB-C06.zip"], "engineering_profile_observed_startup_failure")
+        self.assertEqual(deliverables["XuperTV-Roku-0004-LAB-C06.zip"], "engineering_profile_mixed_physical_observations")
         self.assertEqual(deliverables["XuperTV-Roku-only-candidate-0004.zip"], "installed_physical_fail_open")
 
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):

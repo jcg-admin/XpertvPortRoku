@@ -143,7 +143,9 @@ const metrics = [
   ["Roku-only 0004: criterios bloqueados", has("References", "A", "roku_only_criterion_blocked"), "Reapertura desde menú; es un criterio de RO-01, no un caso adicional"],
   ["Roku LAB: instalaciones autorizadas", has("References", "A", "roku_0004_lab_install_authorized"), "Autorización supervisada de Dirección; no prueba instalación ni resultado"],
   ["Roku LAB: perfiles de ingeniería registrados", has("References", "A", "roku_0004_lab_ready_not_run"), "No se suma a los candidatos ni a los 18 casos de 0004"],
-  ["Roku LAB: episodios físicos reportados", has("References", "A", "roku_lab_reported_startup_failure"), "Reporte agregado de LAB; no equivale a aceptación ni a casos de 0004"],
+  ["Roku LAB: episodios físicos reportados", has("References", "A", "roku_lab_reported_episode"), "Dos corridas distintas sin transferencia de aceptación a 0004"],
+  ["Roku LAB: continuidad observada manualmente", has("References", "A", "roku_lab_positive_manual_continuity"), "Una ventana de 90 s, un canal; sin aprobación automatizada"],
+  ["Roku LAB: corridas sin consola", has("References", "A", "roku_lab_console_unavailable"), "Disponibilidad de captura; no indica falla audiovisual"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
 
@@ -314,6 +316,8 @@ const expected_populations = {
   "Roku LAB: instalaciones autorizadas": model.summary.parallel_qualification.engineering_install_authorizations,
   "Roku LAB: perfiles de ingeniería registrados": model.summary.parallel_qualification.engineering_profiles_ready,
   "Roku LAB: episodios físicos reportados": model.summary.parallel_qualification.engineering_native_results,
+  "Roku LAB: continuidad observada manualmente": model.summary.parallel_qualification.manual_continuity_windows,
+  "Roku LAB: corridas sin consola": model.summary.parallel_qualification.console_unavailable_reports,
   "Roku físico: casos con criterio pendiente": model.summary.roku_physical_diagnostic.cases_open,
 
   "Tareas iniciadas con evidencia histórica": model.summary.completion_control.historically_started ?? 0,

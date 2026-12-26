@@ -1,0 +1,22 @@
+{
+  "source": "Sentinel_baba9136a96c81919d5c4a0b7218bfe5",
+  "scope": "direction_audiovisual_observation_with_report_summary",
+  "version": "2.0.154",
+  "archive_sha256": "a3f8cecaacc514ae492649c3d8096f1b6f3d5a799f4b8a7d5b71ec7c4c1d3c57",
+  "scenario": "uninterrupted_live_observed",
+  "seconds": 90,
+  "sample_count": 90,
+  "picture_observed": true,
+  "audio_observed": true,
+  "interruption_observed": false,
+  "channel_change_observed": false,
+  "monitor_interrupted": false,
+  "console_connected": false,
+  "console_events": 0,
+  "console_timeline_events": 0,
+  "junit_tests": 0,
+  "automated_acceptance": "not_adjudicated",
+  "continuity_disposition": "positive_observation_within_interval",
+  "watchdog_fix_in_installed_profile": false,
+  "cause": "unverified"
+}

@@ -459,7 +459,10 @@ def apply_lab_startup_observation(root, sheets, summary):
         raise ValueError("Unsupported LAB startup timing or acceptance assertion")
     audit.git(root, "merge-base", "--is-ancestor", report["published_ref_reported_by_direction"], "HEAD")
 
-    sheets["References"]["rows"].append(["roku_lab_reported_startup_failure", report["version"], LAB_OBSERVATION])
+    sheets["References"]["rows"].extend([
+        ["roku_lab_reported_startup_failure", report["version"], LAB_OBSERVATION],
+        ["roku_lab_reported_episode", "startup_buffering", LAB_OBSERVATION],
+    ])
     deliverables = sheets["Deliverables"]["rows"]
     next(row for row in deliverables if row[0] == "XuperTV-Roku-0004-LAB-C06.zip")[
         1] = "engineering_profile_observed_startup_failure"
@@ -486,3 +489,57 @@ def apply_lab_startup_observation(root, sheets, summary):
     rtm[10] += " | " + LAB_OBSERVATION
     rtm[12] += action
     summary["parallel_qualification"].update(engineering_native_results=1, engineering_native_accepted=0)
+
+
+LAB_CONTINUITY = CANDIDATE + "lab-90s-observation.json"
+
+
+def apply_lab_continuity_observation(root, sheets, summary):
+    """Acredita la ventana manual sin aprobar automatización, cambios de canal o C06."""
+    report = audit.read(root, LAB_CONTINUITY)
+    authority = audit.read(root, PARALLEL_QUALIFICATION)["lab_installation_authorization"]
+    if (report["scope"] != "direction_audiovisual_observation_with_report_summary"
+            or report["version"] != authority["version"] or report["archive_sha256"] != authority["sha256"]
+            or report["scenario"] != "uninterrupted_live_observed"
+            or (report["seconds"], report["sample_count"]) != (90, 90)
+            or report["picture_observed"] is not True or report["audio_observed"] is not True
+            or any(report[key] is not False for key in ("interruption_observed", "channel_change_observed",
+                   "monitor_interrupted", "console_connected", "watchdog_fix_in_installed_profile"))
+            or (report["console_events"], report["console_timeline_events"], report["junit_tests"]) != (0, 0, 0)
+            or report["continuity_disposition"] != "positive_observation_within_interval"
+            or report["automated_acceptance"] != "not_adjudicated" or report["cause"] != "unverified"):
+        raise ValueError("Unsupported LAB continuity or console scope")
+    refs = sheets["References"]["rows"]
+    refs.extend([
+        ["roku_lab_positive_manual_continuity", "90 s | imagen y audio | un solo canal", LAB_CONTINUITY],
+        ["roku_lab_reported_episode", "manual_continuity", LAB_CONTINUITY],
+        ["roku_lab_console_unavailable", "90 muestras | sin conexión ni eventos | 0 JUnit", LAB_CONTINUITY],
+    ])
+    deliverables = sheets["Deliverables"]["rows"]
+    next(row for row in deliverables if row[0] == "XuperTV-Roku-0004-LAB-C06.zip")[
+        1] = "engineering_profile_mixed_physical_observations"
+    sheets["Traceability Matrix"]["rows"].append([
+        LAB_CONTINUITY, "EXERCISES_SCOPE", KEY, "physical_continuity_observed_not_automated", LAB_CONTINUITY,
+    ])
+    sheets["Audit Findings"]["rows"].append([
+        KEY, "LAB 2.0.154: captura BrightScript no disponible en segunda corrida", "open",
+        "Dirección observó imagen y audio continuos durante 90 s de un canal; monitor no interrumpido, "
+        "90 muestras, sin conexión de consola, sin eventos y sin casos JUnit. "
+        "No se establece causa de la indisponibilidad.",
+        LAB_CONTINUITY, "Separar un nuevo contraste de conexión de la evidencia audiovisual. "
+        "No atribuir el resultado al cambio de temporizador, que no está instalado.",
+    ])
+    action = (" Segunda corrida LAB: continuidad manual positiva de 90 s en un canal; sin consola "
+              "ni JUnit ejecutado. Se conserva el fallo anterior de arranque. "
+              "No se acredita cambio de canal, aprobación automatizada ni C06.")
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += action
+    task[20] += " | " + LAB_CONTINUITY
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += action
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + LAB_CONTINUITY
+    rtm[12] += action
+    summary["parallel_qualification"].update(engineering_native_results=2, engineering_native_accepted=0,
+                                             manual_continuity_windows=1, console_unavailable_reports=1)
