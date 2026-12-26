@@ -2213,7 +2213,7 @@ function LoadPlayerPrefInt(key as String, defVal as Integer, minVal as Integer, 
     reg = CreateObject("roRegistrySection", "xuper_prefs")
     raw = SafeStr(reg.Read(key)).Trim()
     if raw = "" then return defVal
-    v = AsInt(raw)
+    v = CoerceInteger(raw)
     if v < minVal or v > maxVal then return defVal
     return v
 end function

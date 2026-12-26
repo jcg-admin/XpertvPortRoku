@@ -930,14 +930,14 @@ function ToggleFavItem(it as Object) as Boolean
     else
         copy = ParseJSON(FormatJson(it))
         if copy = invalid then return false
-        if copy._favColumnId = invalid or AsInt(copy._favColumnId) <= 0
+        if copy._favColumnId = invalid or CoerceInteger(copy._favColumnId) <= 0
             colId = 76182
             catNm = "TV en vivo"
             if m.catIdx >= 0 and m.catIdx < m.categories.Count() and not IsFavCat(m.categories[m.catIdx])
                 colId = GetCatId(m.categories[m.catIdx])
                 catNm = SafeStr(m.categories[m.catIdx].name)
-            else if it._historyColumnId <> invalid and AsInt(it._historyColumnId) > 0
-                colId = AsInt(it._historyColumnId)
+            else if it._historyColumnId <> invalid and CoerceInteger(it._historyColumnId) > 0
+                colId = CoerceInteger(it._historyColumnId)
             end if
             copy["_favColumnId"] = colId
             copy["_favCategoryName"] = catNm
@@ -3715,10 +3715,10 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
         if IsFavCat(m.categories[m.catIdx]) then inFavContext = true
     end if
     if columnId <= 0
-        if it._favColumnId <> invalid and AsInt(it._favColumnId) > 0
-            columnId = AsInt(it._favColumnId)
-        else if it._historyColumnId <> invalid and AsInt(it._historyColumnId) > 0
-            columnId = AsInt(it._historyColumnId)
+        if it._favColumnId <> invalid and CoerceInteger(it._favColumnId) > 0
+            columnId = CoerceInteger(it._favColumnId)
+        else if it._historyColumnId <> invalid and CoerceInteger(it._historyColumnId) > 0
+            columnId = CoerceInteger(it._historyColumnId)
         else
             columnId = 76182
         end if

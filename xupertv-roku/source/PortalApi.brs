@@ -10,7 +10,7 @@ function JsonEsc(s as String) as String
     out = out.Replace(Chr(9), " ")
     return out
 end function
-function AsInt(v as Dynamic) as Integer
+function CoerceInteger(v as Dynamic) as Integer
     if v = invalid then return 0
     if Type(v) = "String" or Type(v) = "roString" then return Int(Val(v))
     return Int(v)

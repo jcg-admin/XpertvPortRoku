@@ -19,7 +19,7 @@ sub Fill()
     otaSrc = "paquete local"
     if k <> invalid and SafeStr(k._source) = "ota" then otaSrc = "GitHub OTA"
     kitV = ""
-    if k <> invalid and k.kitVersion <> invalid then kitV = " v" + AsInt(k.kitVersion).ToStr()
+    if k <> invalid and k.kitVersion <> invalid then kitV = " v" + CoerceInteger(k.kitVersion).ToStr()
     modo = "auto-activado (" + otaSrc + kitV + ")"
     t = "Versión del canal: " + ReadAppTitleVersionLabel(ai) + Chr(10)
     t = t + "Modo:               " + modo + Chr(10)

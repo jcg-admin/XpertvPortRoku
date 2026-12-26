@@ -48,13 +48,13 @@ function v4a21_readRawActive() as String
     pkgRaw = SafeStr(ReadAsciiFile(v4a19())).Trim()
     pkgKit = v4a21_parseHex(pkgRaw)
     pkgVer = 0
-    if pkgKit <> invalid and pkgKit.kitVersion <> invalid then pkgVer = AsInt(pkgKit.kitVersion)
+    if pkgKit <> invalid and pkgKit.kitVersion <> invalid then pkgVer = CoerceInteger(pkgKit.kitVersion)
     p = v4a19_otaPref("ota_path")
     if p <> ""
         otaRaw = SafeStr(ReadAsciiFile(p)).Trim()
         if otaRaw <> ""
             otaKit = v4a21_parseHex(otaRaw)
-            if otaKit <> invalid and AsInt(otaKit.kitVersion) >= pkgVer
+            if otaKit <> invalid and CoerceInteger(otaKit.kitVersion) >= pkgVer
                 return otaRaw
             end if
         end if
@@ -67,8 +67,8 @@ function v4a21_saveOta(rawHex as String) as Object
     if otaKit = invalid then return { ok: false, updated: false, kit: invalid }
     pkgKit = v4a21_parseHex(SafeStr(ReadAsciiFile(v4a19())))
     pkgVer = 0
-    if pkgKit <> invalid and pkgKit.kitVersion <> invalid then pkgVer = AsInt(pkgKit.kitVersion)
-    if AsInt(otaKit.kitVersion) < pkgVer
+    if pkgKit <> invalid and pkgKit.kitVersion <> invalid then pkgVer = CoerceInteger(pkgKit.kitVersion)
+    if CoerceInteger(otaKit.kitVersion) < pkgVer
         return { ok: false, updated: false, kit: invalid }
     end if
     curRaw = v4a21_readRawActive()
@@ -103,13 +103,13 @@ function v4a21() as Dynamic
     if m.kitCache <> invalid and SafeStr(m.kitCacheGen) = curGen then return m.kitCache
     pkgKit = v4a21_parseHex(SafeStr(ReadAsciiFile(v4a19())))
     pkgVer = 0
-    if pkgKit <> invalid and pkgKit.kitVersion <> invalid then pkgVer = AsInt(pkgKit.kitVersion)
+    if pkgKit <> invalid and pkgKit.kitVersion <> invalid then pkgVer = CoerceInteger(pkgKit.kitVersion)
     p = v4a19_otaPref("ota_path")
     if p <> ""
         otaRaw = SafeStr(ReadAsciiFile(p)).Trim()
         if otaRaw <> ""
             otaKit = v4a21_parseHex(otaRaw)
-            if otaKit <> invalid and AsInt(otaKit.kitVersion) >= pkgVer
+            if otaKit <> invalid and CoerceInteger(otaKit.kitVersion) >= pkgVer
                 otaKit._source = "ota"
                 m.kitCache = otaKit
                 m.kitCacheGen = curGen
@@ -196,7 +196,7 @@ function v4a31(args as Object) as Object
         if args[k] <> invalid then vals[k] = JsonEsc(SafeStr(args[k]))
     end for
     for each k in v4a30()
-        if args[k] <> invalid then vals[k] = AsInt(args[k]).ToStr()
+        if args[k] <> invalid then vals[k] = CoerceInteger(args[k]).ToStr()
     end for
     return vals
 end function

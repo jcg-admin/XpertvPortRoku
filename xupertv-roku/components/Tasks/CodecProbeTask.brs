@@ -76,7 +76,7 @@ function ProbeSingleItem(k as Object, cdns as Object, item as Object) as String
     contentId = SafeStr(item.contentId)
     if contentId = "" then return ""
     seriesContentId = SafeStr(item.seriesContentId)
-    columnId = AsInt(item.columnId)
+    columnId = CoerceInteger(item.columnId)
     if columnId <= 0 then columnId = 87026
 
     if item.isSeries = true and seriesContentId = ""

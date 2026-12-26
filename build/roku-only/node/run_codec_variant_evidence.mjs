@@ -22,7 +22,7 @@ try {
   writeFileSync(entry, [
     extract("xupertv-roku/components/Tasks/CodecProbeTask.brs", "ProbeSingleItem"),
     extract("xupertv-roku/source/ChannelUtilities.brs", "SafeStr"),
-    extract("xupertv-roku/source/PortalApi.brs", "AsInt"),
+    extract("xupertv-roku/source/PortalApi.brs", "CoerceInteger"),
     extract(capabilities, "Hardware_CodecLabel"),
     extract(capabilities, "Hardware_CodecFromMetadata"),
     ...["CodecVariantEvidenceTests.brs", "check_value.brs"].map(

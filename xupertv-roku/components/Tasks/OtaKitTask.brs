@@ -14,7 +14,7 @@ sub RunOtaCheck()
     if curKit <> invalid
         if IsValidStr(SafeStr(curKit.otaUrl)) then otaUrl = SafeStr(curKit.otaUrl).Trim()
         if IsValidStr(SafeStr(curKit.manifestUrl)) then manUrl = SafeStr(curKit.manifestUrl).Trim()
-        curKitVer = AsInt(curKit.kitVersion)
+        curKitVer = CoerceInteger(curKit.kitVersion)
     end if
 
     ts = CreateObject("roDateTime").AsSeconds().ToStr()
@@ -30,7 +30,7 @@ sub RunOtaCheck()
     if rawHex <> ""
         res = v4a21_saveOta(rawHex)
         if res.ok = true
-            outKitVer = AsInt(res.kit.kitVersion)
+            outKitVer = CoerceInteger(res.kit.kitVersion)
             kitUpdated = (res.updated = true)
             newKv = SafeStr(res.kit.kv)
             if newKv <> "" and newKv <> curKv
@@ -91,7 +91,7 @@ function ParseManifestBuild(txt as String) as Integer
     for each ln in lines
         t = ln.Trim()
         if Left(t, 14) = "build_version="
-            return AsInt(Mid(t, 15))
+            return CoerceInteger(Mid(t, 15))
         end if
     end for
     return 0

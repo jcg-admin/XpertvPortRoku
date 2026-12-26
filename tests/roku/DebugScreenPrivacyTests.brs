@@ -10,7 +10,7 @@ end function
 function v4a21() as Object
     return {_source:"ota", kitVersion:7}
 end function
-function AsInt(value as Dynamic) as Integer
+function CoerceInteger(value as Dynamic) as Integer
     return value
 end function
 function SafeStr(value as Dynamic) as String
