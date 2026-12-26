@@ -45,7 +45,7 @@ modifican. No se realizó una prueba física de persistencia.
 
 ```sh
 python -B build/roku-only/product_identity.py
-python -B build/roku-only/verify_product_identity_stage.py "$(command -v bsc)"
+python -B build/roku-only/verify_product_identity_stage.py --toolchain /ruta/al/toolchain-bsc
 python -B -m unittest discover -s build/roku-only -p test_channel_identity.py
 ```
 

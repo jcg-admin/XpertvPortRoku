@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { compilerArgs, flags, validatePolicy, verifyLock } from "./compile_sources.mjs";
+
+const policy = JSON.parse(readFileSync(new URL("compile-profile.json", import.meta.url), "utf8"));
+const locked = readFileSync(new URL("../../toolchain/bsc/package-lock.json", import.meta.url));
+
+test("Validation cannot opt into packaging, staging, deployment or plugins", () => {
+  validatePolicy(policy);
+  for (const key of ["createPackage", "copyToStaging", "deploy", "plugins", "extends", "host"]) {
+    assert.throws(() => validatePolicy({ ...policy, [key]: true }), /disabled/);
+  }
+});
+
+test("Compiler flags explicitly ignore other projects and do not write outputs", () => {
+  assert.deepEqual(compilerArgs("/isolated/bsconfig.json"), [
+    "--project", "/isolated/bsconfig.json", "--create-package=false", "--copy-to-staging=false", "--deploy=false",
+    "--diagnostic-level=warn", "--noColor",
+  ]);
+});
+
+test("CLI cannot accept a deploy or additional compiler switch", () => {
+  assert.throws(() => flags(["--toolchain", ".", "--deploy"]), /Unknown option/);
+  assert.throws(() => flags([]), /locked BSC/);
+  assert.equal(flags(["--toolchain", ".", "--source", "test-app"]).source, "test-app");
+});
+
+test("BrighterScript lock must match byte for byte", () => {
+  assert.equal(verifyLock(locked, Buffer.from(locked)), "0.73.9");
+  assert.throws(() => verifyLock(locked, Buffer.concat([locked, Buffer.from("\n")])), /differs/);
+});

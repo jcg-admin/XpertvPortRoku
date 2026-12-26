@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+const toolchain = process.env.XPR_BSC_TOOLCHAIN;
+const runner = fileURLToPath(new URL("compile_sources.mjs", import.meta.url));
+
+function sourceFixture(program, fn) {
+  const root = mkdtempSync(join(tmpdir(), "xpr-source-compile-fixture-"));
+  try {
+    mkdirSync(join(root, "source"));
+    mkdirSync(join(root, "components"));
+    writeFileSync(join(root, "manifest"), "title=Fixture\nmajor_version=1\nminor_version=0\nbuild_version=0\n");
+    writeFileSync(join(root, "source/main.brs"), program);
+    // Si se leyera una configuración no autorizada, fallaría al cargar el plugin.
+    writeFileSync(join(root, "bsconfig.json"), '{"plugins":["./nonexistent-plugin.js"]}');
+    const before = readdirSync(root).sort();
+    const output = spawnSync(process.execPath, [runner, "--toolchain", resolve(toolchain), "--source", root], {
+      encoding: "utf8", timeout: 25_000,
+    });
+    if (output.error) throw output.error;
+    fn(output);
+    assert.deepEqual(readdirSync(root).sort(), before, "Source validation wrote output into the fixture");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
+test("Real BSC compiles BrightScript without reading local plugins or creating artifacts",
+  { skip: !toolchain && "Set XPR_BSC_TOOLCHAIN to the locked installation" }, () => {
+    sourceFixture("sub Main()\n    print \"fixture\"\nend sub\n", (result) => {
+      assert.equal(result.status, 0, result.stderr);
+      const receipt = JSON.parse(result.stdout);
+      assert.equal(receipt.compile, "PASS");
+      assert.equal(receipt.package_generated || receipt.staging_written || receipt.deploy, false);
+    });
+  });
+
+test("Real BSC rejects broken BrightScript without proceeding to packaging",
+  { skip: !toolchain && "Set XPR_BSC_TOOLCHAIN to the locked installation" }, () => {
+    sourceFixture("sub Main(\n", (result) => {
+      assert.equal(result.status, 2);
+      assert.match(result.stderr, /\bBS\d{4}\b/);
+      assert.equal(result.stdout, "");
+    });
+  });

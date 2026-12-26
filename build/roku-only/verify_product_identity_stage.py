@@ -4,7 +4,6 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
-import re
 import subprocess
 import tempfile
 
@@ -32,6 +31,8 @@ def stage_identity(stage):
     verify(stage)
     active = load_tree(stage)
     check_references(active)
+    if any(Path(name).suffix in {".py", ".mjs", ".ts", ".js"} for name in active):
+        raise ValueError("Engineering scripts must not enter the Roku runtime inventory")
     expected = {
         name: normalize_source(name, data.decode()).encode()
         if name in NORMALIZED_SOURCES else data
@@ -73,25 +74,28 @@ def verify_checkout():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("bsc", type=Path)
+    parser.add_argument("--toolchain", required=True, type=Path)
     args = parser.parse_args()
     verify(PRODUCT)
     checkout = verify_checkout()
-    compiler = args.bsc.resolve(strict=True)
+    toolchain = args.toolchain.resolve(strict=True)
     with tempfile.TemporaryDirectory(prefix="xpr-product-identity-stage-") as directory:
         stage = Path(directory)
         original, active = stage_identity(stage)
         result = subprocess.run(
-            [str(compiler), "--no-project", "--create-package=false", "--copy-to-staging=false",
-             "--deploy=false", "--diagnostic-level=warn", "--noColor"],
-            cwd=stage, check=True, capture_output=True, text=True, timeout=45)
-        if result.stderr or re.search(r"\b(?:warning|error) BS\d+", result.stdout, re.I):
-            raise ValueError(f"Unexpected compilation output: {result.stdout}\n{result.stderr}")
+            ["node", str(Path(__file__).resolve().parent / "node/compile_sources.mjs"),
+             "--source", str(stage), "--toolchain", str(toolchain)],
+            check=True, capture_output=True, text=True, timeout=150)
+        compiler = json.loads(result.stdout)
+        if (result.stderr or compiler["compile"] != "PASS" or compiler["package_generated"]
+                or compiler["deploy"] or compiler["staging_written"]):
+            raise ValueError("Node compiler control did not verify the source-only profile")
     print(json.dumps({
         "version": identity(), "baseline_members": len(original), "normalized_members": len(active),
         "manifest_sha256": sha256(active["manifest"]).hexdigest(),
         "notice_sha256": sha256(active[NOTICE]).hexdigest(), "compile": "PASS",
         "physical": "NOT_RUN", "package_generated": False, "checkout": checkout,
+        "compiler_control": compiler,
     }, indent=2))
 
 

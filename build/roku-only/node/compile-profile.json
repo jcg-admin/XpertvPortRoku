@@ -1,0 +1,8 @@
+{
+  "schema": "xpr_roku_source_compile_v1",
+  "purpose": "source_validation",
+  "node": "22.16.0",
+  "createPackage": false,
+  "copyToStaging": false,
+  "deploy": false
+}
