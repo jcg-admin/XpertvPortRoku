@@ -436,3 +436,53 @@ def apply_parallel_increments(root, sheets, summary):
     rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
     rtm[10] += " | " + PARALLEL_INCREMENTS
     rtm[12] += " Regresión Live integrada en fuentes; no forma parte de 0004 ni LAB ya entregados."
+
+
+LAB_OBSERVATION = CANDIDATE + "lab-45s-observation.json"
+
+
+def apply_lab_startup_observation(root, sheets, summary):
+    """Separa el episodio de arranque LAB de la pantalla negra posterior de 0004."""
+    report = audit.read(root, LAB_OBSERVATION)
+    authority = audit.read(root, PARALLEL_QUALIFICATION)["lab_installation_authorization"]
+    if (report["scope"] != "direction_aggregate_not_raw_trace"
+            or report["version"] != authority["version"] or report["archive_sha256"] != authority["sha256"]
+            or report["scenario"] != "startup_buffering_before_playing"
+            or (report["seconds"], report["events"], report["hls_attempts"], report["buffering_events"]) != (45, 122, 6, 43)
+            or report["maximum_buffer_percent_each_attempt"] != [33] * report["hls_attempts"]
+            or report["stopped_transitions"] + report["unfinished_attempts"] != report["hls_attempts"]
+            or (report["stopped_transitions"], report["unfinished_attempts"]) != (5, 1)
+            or report["console_connected"] is not True or report["position_advanced"] is not False
+            or report["playing_events_observed"] or report["explicit_error_events_observed"]
+            or report["raw_event_times_available"] is not False or report["cause"] != "unverified"
+            or report["physical_acceptance"] != "not_granted"):
+        raise ValueError("Unsupported LAB startup timing or acceptance assertion")
+    audit.git(root, "merge-base", "--is-ancestor", report["published_ref_reported_by_direction"], "HEAD")
+
+    sheets["References"]["rows"].append(["roku_lab_reported_startup_failure", report["version"], LAB_OBSERVATION])
+    deliverables = sheets["Deliverables"]["rows"]
+    next(row for row in deliverables if row[0] == "XuperTV-Roku-0004-LAB-C06.zip")[
+        1] = "engineering_profile_observed_startup_failure"
+    sheets["Traceability Matrix"]["rows"].append([
+        LAB_OBSERVATION, "EXERCISES_SCOPE", KEY, "startup_failure_reported_in_lab", LAB_OBSERVATION,
+    ])
+    sheets["Audit Findings"]["rows"].append([
+        KEY, "LAB 2.0.154: Vivo no supera buffering inicial", "open",
+        "Dirección: 45 s, 122 eventos, seis intentos HLS, 43 marcas de buffering, máximo 33%, "
+        "posición sin avanzar, cinco stopped y un intento abierto. Sin playing ni error explícito.",
+        LAB_OBSERVATION, "Correlacionar arma/vencimiento, stop explícito y ruta PlayUrl. "
+        "No confundir los intentos de fuente con cambios de canal.",
+    ])
+    action = (" LAB 2.0.154 reportado en dispositivo: no empezó a reproducir, separado de la "
+              "pantalla negra tras inicio en 0004. Diagnosticar por generación y origen del stop. "
+              "Causa sin confirmar; no se concede aceptación.")
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += action
+    task[20] += " | " + LAB_OBSERVATION
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += action
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + LAB_OBSERVATION
+    rtm[12] += action
+    summary["parallel_qualification"].update(engineering_native_results=1, engineering_native_accepted=0)

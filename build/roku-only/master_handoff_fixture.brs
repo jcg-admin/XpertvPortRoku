@@ -42,7 +42,9 @@ sub Main()
     OnProxyError({GetRoSGNode: event_node, GetData: event_data, node: {id: "retired",generation: 2,isSameNode:same_node}, reason: m.top.error})
     OnProxyError({GetRoSGNode: event_node, GetData: event_data, node: {id: "active",generation: 1,isSameNode:same_node}, reason: m.top.error})
     check_value("Retired node and generation cannot play", 1, m.plays.Count())
-    OnProxyError({GetRoSGNode: event_node, GetData: event_data, node: m.top, reason: "socket_fallo"})
+    ' Un callback ordinario corresponde a un proxy nuevo, no al ya retirado.
+    m.proxyTask = {id: "ordinary", generation: 2, isSameNode: same_node}
+    OnProxyError({GetRoSGNode: event_node, GetData: event_data, node: m.proxyTask, reason: "socket_fallo"})
     check_value("Ordinary proxy failure still plays primary", m.primary, m.plays[1].url)
     check_value("Ordinary proxy failure retains primary headers", "primary", m.plays[1].marker)
     print "FAILURES="; m.failures.ToStr()

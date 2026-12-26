@@ -14,6 +14,8 @@ CAUSES = {"declared", "hardware", "quality", "external_group", "origin",
 
 def parse_line(line):
     """No devuelve texto crudo, URLs, mediaCode, serial, headers ni rutas."""
+    if line.startswith("XPR_NATIVE_CAUSE "):
+        return live_cause_line(line.removeprefix("XPR_NATIVE_CAUSE "))
     if line.startswith("XPR_NATIVE_LIVE "):
         return live_probe_line(line.removeprefix("XPR_NATIVE_LIVE "))
     kinds = ("CAPABILITY", "ASSERT", "VIDEO", "NOTICE")
@@ -91,6 +93,29 @@ def parse_line(line):
     if re.search(r"Xuper(?:VOD|Video).*\bVOD-005\b", line):
         return {"kind": "incompatible_notice"}
     return None
+
+
+def live_cause_line(payload):
+    """Sólo admite causas instrumentadas y correladores locales."""
+    try:
+        raw = json.loads(payload)
+    except ValueError:
+        return None
+    phases = ("stop_channel_change", "stop_player_control", "stop_terminal_reset",
+              "play_proxy_ready", "play_proxy_error_direct", "play_video_alternate",
+              "arm_startup", "arm_buffering", "fire_startup", "fire_buffering",
+              "queue_timeout_startup", "queue_timeout_buffering", "queue_codec",
+              "queue_error", "queue_interrupted", "retry_channel", "advance_channel",
+              "stop_recovery_exhausted", "stop_close_view")
+    if not isinstance(raw, dict) or raw.get("phase") not in phases:
+        return None
+    row = {"kind": "live_cause", "phase": raw["phase"]}
+    for name in ("generation", "attempt"):
+        value = raw.get(name)
+        if type(value) is not int or not 0 <= value <= 2147483647:
+            return None
+        row[name] = value
+    return row
 
 
 def live_probe_line(payload):

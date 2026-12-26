@@ -377,10 +377,10 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(sum(row[0] == "roku_0004_lab_ready_not_run" for row in refs), 1)
         self.assertEqual(sum(row[0] == "roku_0004_lab_install_authorized" for row in refs), 1)
         self.assertEqual(self.model["summary"]["parallel_qualification"],
-                         {"engineering_profiles_ready": 1, "engineering_native_results": 0,
-                          "engineering_install_authorizations": 1})
+                         {"engineering_profiles_ready": 1, "engineering_native_results": 1,
+                          "engineering_install_authorizations": 1, "engineering_native_accepted": 0})
         deliverables = {row[0]: row[1] for row in self.rows("Deliverables")}
-        self.assertEqual(deliverables["XuperTV-Roku-0004-LAB-C06.zip"], "engineering_profile_authorized_not_run")
+        self.assertEqual(deliverables["XuperTV-Roku-0004-LAB-C06.zip"], "engineering_profile_observed_startup_failure")
         self.assertEqual(deliverables["XuperTV-Roku-only-candidate-0004.zip"], "installed_physical_fail_open")
 
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):

@@ -1,0 +1,22 @@
+{
+  "input": {
+    "name": "XuperTV-Roku-0004-LAB-C06.zip",
+    "sha256": "a3f8cecaacc514ae492649c3d8096f1b6f3d5a799f4b8a7d5b71ec7c4c1d3c57",
+    "version": "2.0.154",
+    "revision": "68137da0fd92690b2bf57e268c61407e6c405597",
+    "receipt_revision": "0bfded8a3d1aa4fdc08af6652bfd65429c090743",
+    "entries": 69
+  },
+  "staged_changes": {
+    "components/5ac93.brs": {
+      "before": "8399ea5131485b7eef1b25a444c802dea545cdcfe27ecd65d2539e082ac675e9",
+      "after": "47c6af38bf7c240fd7ab4d0f6df5164a73d3c4b5772e95dd369048d784aba8b4"
+    },
+    "components/17c82.brs": {
+      "before": "094f0990dc2f43f25d1343cf88a49295606354f96638968640f3579a867403b1",
+      "after": "502e6feac654aa85c3717b1521112f7a14287936239facfef70d131cc0ee81ca"
+    }
+  },
+  "installed": false,
+  "packaged": false
+}

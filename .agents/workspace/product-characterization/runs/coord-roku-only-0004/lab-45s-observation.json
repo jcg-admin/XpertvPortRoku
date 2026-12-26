@@ -1,0 +1,22 @@
+{
+  "source": "Sentinel_2e2d8ffb4f5c8191b871a101730c321c",
+  "scope": "direction_aggregate_not_raw_trace",
+  "published_ref_reported_by_direction": "f7a189ed0bcb0ff55ecc488667f64418c5f49611",
+  "version": "2.0.154",
+  "archive_sha256": "a3f8cecaacc514ae492649c3d8096f1b6f3d5a799f4b8a7d5b71ec7c4c1d3c57",
+  "scenario": "startup_buffering_before_playing",
+  "seconds": 45,
+  "console_connected": true,
+  "events": 122,
+  "hls_attempts": 6,
+  "buffering_events": 43,
+  "maximum_buffer_percent_each_attempt": [33, 33, 33, 33, 33, 33],
+  "position_advanced": false,
+  "stopped_transitions": 5,
+  "unfinished_attempts": 1,
+  "playing_events_observed": 0,
+  "explicit_error_events_observed": 0,
+  "raw_event_times_available": false,
+  "cause": "unverified",
+  "physical_acceptance": "not_granted"
+}

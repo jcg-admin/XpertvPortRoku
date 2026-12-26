@@ -1,0 +1,9 @@
+PASS {"actual":1,"expected":1,"label":"Owned ready starts proxy route once"}
+PASS {"actual":"http://primary.invalid/live.m3u8","expected":"http://primary.invalid/live.m3u8","label":"Terminal handoff starts direct route"}
+FAIL {"actual":"RUN","expected":"STOP","label":"Terminal task is stopped"}
+FAIL {"actual":4,"expected":2,"label":"Retired terminal and ready callbacks cannot launch"}
+FAIL {"actual":"http://127.0.0.1:8765/live.m3u8","expected":"http://primary.invalid/live.m3u8","label":"Last route remains the selected direct route"}
+PASS {"actual":4,"expected":4,"label":"Old node cannot affect replacement in same generation"}
+PASS {"actual":5,"expected":5,"label":"Owned replacement can start proxy route"}
+FAILURES= 3
+SUMMARY red 4 PASS 3 FAIL

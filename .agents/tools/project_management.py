@@ -725,6 +725,7 @@ def build(root):
     project_management_roku_native.apply_catalog_candidate(root, sheets, summary)
     project_management_roku_native.apply_catalog_physical_observation(root, sheets, summary)
     project_management_roku_native.apply_parallel_qualification(root, sheets, summary)
+    project_management_roku_native.apply_lab_startup_observation(root, sheets, summary)
     project_management_roku_native.apply_parallel_increments(root, sheets, summary)
     project_management_d05_flags.apply_flags_result(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
