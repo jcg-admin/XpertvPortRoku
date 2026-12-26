@@ -1,0 +1,65 @@
+function match_proxy(other as Object) as Boolean
+    return m.id = other.id
+end function
+function source_node() as Object
+    return m.node
+end function
+function state_data() as String
+    return m.data
+end function
+sub PlayUrl(url as String, headers as Object)
+    m.routes.Push({url:url, selected:headers.fixture})
+end sub
+function IsFormatError() as Boolean
+    return false
+end function
+sub CapturePlaybackError()
+end sub
+function TryNextVodVariant(reason as String) as Boolean
+    return false
+end function
+sub SetVodPlaybackState(state as String)
+    m.vodPlaybackState = state
+end sub
+sub PlayVodUrlAt(index as Integer)
+end sub
+sub AutoSelectSpanishAudio()
+end sub
+sub UpdateVodOsdMeta()
+end sub
+function CurPos() as Integer
+    return 0
+end function
+sub UpdateVodProgress(position as Integer)
+end sub
+sub RenderPlayerMenu()
+end sub
+sub ShowOSD()
+end sub
+sub Main()
+    m.failures = 0
+    m.osdMode = "vod"
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.vodIgnoreTerminal = false
+    m.menuOpen = false
+    m.vodGen = 11
+    m.liveGen = 11
+    m.playStartedAt = 0
+    m.playingVod = true
+    m.osd = {visible:false}
+    m.spinner = {visible:true}
+    m.video = {state:"buffering",seek:0}
+    m.top = {state:"buffering"}
+    m.pendingVodSeek = 32
+    OnVideoState({GetData:state_data,data:"playing"})
+    check_value("Queued playing does not consume pending VOD seek", 32, m.pendingVodSeek)
+    check_value("Queued playing does not hide current loading spinner", true, m.spinner.visible)
+    check_value("Queued playing does not publish playback", "PLAYBACK_LOADING", m.vodPlaybackState)
+    m.pendingVodSeek = 32
+    m.video.state = "playing"
+    OnVideoState({GetData:state_data,data:"playing"})
+    check_value("Current playing applies pending seek", 32, m.video.seek)
+    check_value("Current playing retires pending seek", 0, m.pendingVodSeek)
+    check_value("Current playing publishes playback", "PLAYBACK_PLAYING", m.vodPlaybackState)
+    print "FAILURES="; m.failures.ToStr()
+end sub
