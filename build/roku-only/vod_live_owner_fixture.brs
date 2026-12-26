@@ -10,7 +10,7 @@ end function
 function route_data() as Dynamic
     return m.data
 end function
-sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean)
+sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "hls" as String)
     m.routes.Push({uri:url, live:isLive})
 end sub
 sub ClosePlayerMenu()

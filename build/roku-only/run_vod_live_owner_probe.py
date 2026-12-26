@@ -22,6 +22,8 @@ def main():
     symbols = ["OnVodUrlSet", "OnProxyReady", "OnProxyError"]
     if b"sub RetireProxyForVod()" in source:
         symbols.append("RetireProxyForVod")
+    if b"StreamFormatForUrl(url)" in routines(source, "OnVodUrlSet"):
+        symbols.append("StreamFormatForUrl")
     player = routines(source, *symbols)
     with tempfile.TemporaryDirectory(prefix="xpr-proxy-owner-") as tmp:
         stage = Path(tmp)

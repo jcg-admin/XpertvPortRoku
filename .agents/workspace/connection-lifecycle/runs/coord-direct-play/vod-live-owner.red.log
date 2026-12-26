@@ -1,0 +1,7 @@
+PASS {"actual":"http://vod.invalid/video.m3u8","expected":"http://vod.invalid/video.m3u8","label":"VOD starts on the requested route"}
+PASS {"actual":false,"expected":false,"label":"VOD starts as non-live"}
+FAIL {"actual":"RUN","expected":"STOP","label":"Former live proxy is stopped on VOD entry"}
+FAIL {"actual":3,"expected":1,"label":"Former live callbacks cannot relaunch playback"}
+FAIL {"actual":"http://live.invalid/stream.m3u8","expected":"http://vod.invalid/video.m3u8","label":"VOD remains as the latest selected route"}
+FAILURES= 3
+SUMMARY red 2 PASS 3 FAIL
