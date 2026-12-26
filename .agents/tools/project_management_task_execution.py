@@ -7,7 +7,7 @@ import project_management_reconciliation as audit
 from project_management_runtime_moves import (
     CATALOG_CONTEXT_RECEIPT, CATALOG_PLAYBACK_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
     MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-    PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
+    P0_PLAYBACK_PORTAL_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
 )
 
 C06 = "XPR-TSK-ASIS-C06-01"
@@ -53,6 +53,8 @@ def apply(root, sheets, summary):
               if (root / PLAYER_COMPOSITION_RECEIPT).is_file() else None)
     boundary = (audit.read(root, PLAYBACK_BOUNDARIES_RECEIPT)
                 if (root / PLAYBACK_BOUNDARIES_RECEIPT).is_file() else None)
+    p0 = (audit.read(root, P0_PLAYBACK_PORTAL_RECEIPT)
+          if (root / P0_PLAYBACK_PORTAL_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -170,6 +172,11 @@ def apply(root, sheets, summary):
                 progress = ("Formato desconocido no conserva datos anteriores; "
                             "seis controles equivalentes del proxy; "
                             f"{summary['roku_legacy_python_paths']} rutas Python restantes.")
+            if p0:
+                revision = p0["source_revision"]
+                active = "Transporte Portal, DirectPlay VOD y presentación de temporadas verificados localmente."
+                progress = ("Dos correcciones cronológicas y una extracción caracterizada; "
+                            "conserva los 362 controles de regresión sin sumar casos dirigidos.")
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,
                     blocker or None, following])
