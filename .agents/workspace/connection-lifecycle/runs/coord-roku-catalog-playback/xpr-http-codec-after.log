@@ -1,0 +1,44 @@
+{
+  "scope": "local_http_integration_brs_codec_not_native_video",
+  "source_sha256": "692c05c5cb174f86d2b3700e0929cce3f5075ed25966c1c9000ab1bc4b88595d",
+  "cases": [
+    "AVC MPEG-TS",
+    "HEVC MPEG-TS",
+    "AAC MPEG-TS has no video codec",
+    "short transfer has no video codec"
+  ],
+  "http": [
+    {
+      "fixture": "avc.ts",
+      "status": 206,
+      "bytes": 65536,
+      "sha256": "07c18f3f0f27e90239d5cbb8457227ecf97b5720e519b6074f281f8e16e0a6b1"
+    },
+    {
+      "fixture": "hevc.ts",
+      "status": 206,
+      "bytes": 45684,
+      "sha256": "fac1b43c8461d92b572d5c1c6bccf0c3f0218c2b96ffb79f51e53edb2bce8856"
+    },
+    {
+      "fixture": "audio.ts",
+      "status": 206,
+      "bytes": 4888,
+      "sha256": "9b0ea73e1c8a3c8f29187dbe03d38862e8dc33a70c2a7f6b8fde37d8036a82bb"
+    },
+    {
+      "fixture": "short.ts",
+      "status": 206,
+      "bytes": 188,
+      "sha256": "f9501eddbe99dcb75e6414e32ac4e4b2b59cdc347eaa23b1e5c426507c567b59"
+    },
+    {
+      "fixture": "missing.ts",
+      "status": 404
+    },
+    {
+      "fixture": "avc.ts",
+      "status": 416
+    }
+  ]
+}

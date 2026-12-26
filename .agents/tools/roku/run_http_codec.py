@@ -14,7 +14,7 @@ from threading import Thread
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[3] / "tests/roku"
 SOURCE = (HERE.parents[1] / "xupertv-roku"
           / "components/Tasks/CodecProbeTask.brs")
 PREFIX_BYTES = 65536
