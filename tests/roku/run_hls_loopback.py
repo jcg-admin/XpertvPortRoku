@@ -9,6 +9,7 @@ import re
 import subprocess
 import tempfile
 from threading import Thread
+from urllib.error import HTTPError
 from urllib.request import ProxyHandler, build_opener
 
 HERE = Path(__file__).resolve().parent
@@ -30,7 +31,7 @@ def playlist(names, sequence):
     return (text + "".join(f"#EXTINF:2.0,\n{name}\n" for name in names)).encode()
 
 
-def run(brs, decoder):
+def run(brs, decoder, *, missing_third_segment=False):
     """Prueba la composición en BRS; el adaptador Python ejerce el HTTP."""
     media = {name: (FIXTURES / name).read_bytes() for name in NAMES}
     original = {name: digest for digest, name in
@@ -40,9 +41,14 @@ def run(brs, decoder):
     bodies = {"/" + name: raw for name, raw in media.items()}
     bodies.update({"/one.m3u8": playlist(NAMES[:2], 0), "/two.m3u8": playlist(NAMES[1:], 1)})
     requests = []
+    failed_path = "/" + NAMES[2] if missing_third_segment else None
 
     class FixtureHandler(BaseHTTPRequestHandler):
         def do_GET(self):
+            if self.path == failed_path:
+                requests.append([self.path, self.client_address[0], 404])
+                self.send_error(404)
+                return
             data = bodies.get(self.path)
             if data is None:
                 self.send_error(404)
@@ -94,26 +100,44 @@ def run(brs, decoder):
         bodies["/derived.m3u8"] = emitted.encode()
         if get("/derived.m3u8") != emitted.encode():
             raise ValueError("Different playlist delivered")
+        decoded = 0
+        stop = None
         for name in NAMES:
-            data = get("/" + name)
+            try:
+                data = get("/" + name)
+            except HTTPError as error:
+                if "/" + name != failed_path or error.code != 404:
+                    raise
+                stop = "segment_transfer"
+                break
             if data != media[name] or len(data) % 188:
                 raise ValueError(f"Invalid delivered TS: {name}")
             subprocess.run([str(decoder), "-nostdin", "-hide_banner", "-v", "error",
                             "-f", "mpegts", "-i", "pipe:0", "-map", "0:v:0", "-f", "null", "-"],
                            input=data, timeout=15, check=True)
+            decoded += 1
         expected = [[path, "127.0.0.1", 200] for path in
                     ["/one.m3u8", "/two.m3u8", "/derived.m3u8", *("/" + name for name in NAMES)]]
+        if missing_third_segment:
+            expected = expected[:-1]
+            expected[-1][2] = 404
+            if decoded != 2 or stop != "segment_transfer":
+                raise ValueError("Injected segment failure not observed")
         if requests != expected:
             raise ValueError(f"Incomplete loopback transcript: {requests}")
-        return {
+        report = {
             "source_sha256": sha256((APP / "components/Tasks/68d2f.brs").read_bytes()).hexdigest(),
             "requests": requests, "segment_sha256": original,
             "playlist_sha256": sha256(emitted.encode()).hexdigest(),
             "decoder": re.match(r"ffmpeg version ([^\s]+)", subprocess.check_output(
                 [str(decoder), "-version"], text=True)).group(1),
-            "decoded_segments": len(NAMES), "brs_assertions": len(labels),
+            "decoded_segments": decoded, "brs_assertions": len(labels),
             "scope": "Python loopback plus productive BRS assembly; not native transport or playback",
         }
+        if stop:
+            report["stop"] = stop
+            report["injected_http_status"] = 404
+        return report
     finally:
         handler.shutdown()
         handler.server_close()
@@ -124,8 +148,10 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--brs", required=True, type=Path)
     cli.add_argument("--ffmpeg", required=True, type=Path)
+    cli.add_argument("--missing-third-segment", action="store_true")
     args = cli.parse_args()
-    print(json.dumps(run(args.brs.resolve(strict=True), args.ffmpeg.resolve(strict=True)), indent=2))
+    print(json.dumps(run(args.brs.resolve(strict=True), args.ffmpeg.resolve(strict=True),
+                         missing_third_segment=args.missing_third_segment), indent=2))
 
 
 if __name__ == "__main__":

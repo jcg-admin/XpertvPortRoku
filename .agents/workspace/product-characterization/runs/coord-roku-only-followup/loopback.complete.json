@@ -1,0 +1,51 @@
+{
+  "source_sha256": "08350f06656b046ccb08c3c3f57f9f3ae46567d763d361c49d22c10e092404da",
+  "requests": [
+    [
+      "/one.m3u8",
+      "127.0.0.1",
+      200
+    ],
+    [
+      "/two.m3u8",
+      "127.0.0.1",
+      200
+    ],
+    [
+      "/derived.m3u8",
+      "127.0.0.1",
+      200
+    ],
+    [
+      "/seg00.ts",
+      "127.0.0.1",
+      200
+    ],
+    [
+      "/seg01.ts",
+      "127.0.0.1",
+      200
+    ],
+    [
+      "/seg02.ts",
+      "127.0.0.1",
+      200
+    ],
+    [
+      "/seg03.ts",
+      "127.0.0.1",
+      200
+    ]
+  ],
+  "segment_sha256": {
+    "seg00.ts": "d581d148a0f1329884af03488493b5da4aa7dd237ecaad82eb5f87d40f4104c9",
+    "seg01.ts": "3957ef56c2a8e641addd9ccb0113e2d2cc9a18330e8d4e0353136ee3c0b224fd",
+    "seg02.ts": "84ea97dbc0bc1341a49d58e08be05ea65104caee1e7215d90d6b18ca3961abf7",
+    "seg03.ts": "f3c15b5442fe89349e0c4c512edb6174daad73d41ffe7ef40cec96af604c183e"
+  },
+  "playlist_sha256": "1d8a7a259e8919a67082c9dc5e71aa545403d38df29a31f9d535db526613f24c",
+  "decoder": "7.1.6-0+deb13u1",
+  "decoded_segments": 4,
+  "brs_assertions": 7,
+  "scope": "Python loopback plus productive BRS assembly; not native transport or playback"
+}
