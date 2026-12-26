@@ -1,6 +1,6 @@
 function THEME_BG()          as String : return "0x06070BFF" : end function
 function THEME_SURFACE()     as String : return "0x121624EB" : end function
-function THEME_SURFACE2()    as String : return "0x1B2136F2" : end function
+function ThemeSecondarySurfaceColor()    as String : return "0x1B2136F2" : end function
 function THEME_LINE()        as String : return "0xFFFFFF30" : end function
 function THEME_RAIL()        as String : return "0x101422E8" : end function
 function THEME_TEXT()        as String : return "0xF8FAFCFF" : end function
