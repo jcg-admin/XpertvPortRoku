@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+CATALOG_CONTEXT_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-catalog-context/receipt.json"
 MENUS_RECOVERY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-menus-recovery/receipt.json"
 PARALLEL_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-parallel-continuity/receipt.json"
 PAUSE_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-pause-notice-successor/receipt.json"
@@ -146,7 +147,7 @@ def verified_source_revision(root):
     for locator in (NAMING_RECEIPT, UI_RECEIPT, STRICT_TDD_RECEIPT,
                     PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-                    PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT):
+                    PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -156,7 +157,7 @@ def verified_source_revision(root):
         check_receipt_evidence(root, locator, receipt)
         if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-                    PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT):
+                    PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -166,6 +167,8 @@ def verified_source_revision(root):
             check_pause_continuity(root, receipt)
         if locator in (PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT):
             check_parallel_continuity(root, receipt)
+        if locator == CATALOG_CONTEXT_RECEIPT:
+            check_catalog_context(root, receipt)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -362,3 +365,35 @@ def check_parallel_continuity(root, receipt):
     after = audit.git(root, "show", f"{receipt['source_revision']}:{route_list}")
     if before != after or len(json.loads(after)["paths"]) != receipt["remaining_python"]:
         raise ValueError("Unexpected migration in parallel continuity")
+
+def check_catalog_context(root, receipt):
+    """Conserva las ejecuciones activas y las históricas como perfiles distintos."""
+    route_list = "build/roku-only/node/legacy_python_snapshot.json"
+    removed = {
+        "live_watch/replay.py": "run_live_watch_replay.py",
+        "catalog_timeout/replay.py": "run_catalog_timeout.py",
+        "catalog_timeout/replay_parser.py": "run_catalog_timeout_parser.py",
+        "catalog_timeout/replay_transport.py": "run_catalog_timeout_transport.py",
+    }
+    before = json.loads(audit.git(root, "show", f"{receipt['base_commit']}:{route_list}"))["paths"]
+    after = json.loads(audit.git(root, "show", f"{receipt['source_revision']}:{route_list}"))["paths"]
+    if (not set(removed).issubset(before) or after != [name for name in before if name not in removed]
+            or len(after) != receipt["remaining_python"]):
+        raise ValueError("Catalog context migration inventory differs")
+    for old, new in removed.items():
+        if (root / "tests/roku" / old).exists() or not (root / ".agents/tools/roku" / new).is_file():
+            raise ValueError("Catalog context migration paths differ")
+    folder = (root / CATALOG_CONTEXT_RECEIPT).parent
+    expected = {
+        "watch-archive-green": (6, 0), "watch-archive-red": (3, 3),
+        "watch-active-green": (8, 0), "watch-active-red": (4, 4),
+        "catalog-green": (31, 0), "catalog-red": (12, 9), "catalog-parser-green": (6, 0),
+        "catalog-parser-red": (3, 3), "catalog-transport": (9, 0),
+    }
+    for name, (passes, fails) in expected.items():
+        before_log = (folder / f"{name}.before.log").read_bytes()
+        after_log = (folder / f"{name}.after.log").read_bytes()
+        outcomes = re.findall(r"(?m)^(PASS|FAIL) \{", after_log.decode())
+        if (before_log != after_log or outcomes.count("PASS") != passes
+                or outcomes.count("FAIL") != fails):
+            raise ValueError("Catalog context replay scope differs")

@@ -1,0 +1,86 @@
+{
+  "base_revision": "c6046abd620e40c43496de82fdecb779f2eb34ac",
+  "move_revision": "16a3bc661985e0896b720db074ba55d86944a5f4",
+  "scope": "Offline directory replay only; no native execution, packaging, or remote.",
+  "profiles": {
+    "0003": {
+      "source_revision": "257aa7718494bb218dabd0641a2d7803e91d13e0",
+      "git_tree": "b09a50b7a51d8aeb9113eab197f91581e919fe2c",
+      "source_receipt": ".agents/workspace/product-characterization/runs/coord-roku-only-0003/build-proof.json",
+      "source_receipt_sha256": "daeeccfb6567c5f4a05a1f86446fed1ce7c893a4e206cb99223b6551f8755993",
+      "package_sha256_from_receipt": "2ba9418373c3c9be98d82ada554506f8a7e783268ab78b1803eff733fc4a7357",
+      "package_bytes_from_receipt": 1373232,
+      "package_read_or_rebuilt": false,
+      "reference_blob_sha256_verified": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+      "ordered_profile_patches": [
+        "build/roku-only/channel-profile-0003.patch"
+      ],
+      "profile_sha256_verified": "1aebff8450249857dd2b6d7724a48c4cb7778d3f7669093d0536f519c54b9796",
+      "members_verified": 69,
+      "member_manifest_sha256": "dc638096c11e7352ea8ce62eab233712c8b151ffe4b290f49ae853199c3d8285"
+    },
+    "0003-catalog": {
+      "source_revision": "72485f6781f2b00276f584e87e1a76a0cc15a84f",
+      "git_tree": "42f357e7265c6b18d645bc7a0c9486fd51e6535e",
+      "source_receipt": ".agents/workspace/product-characterization/runs/coord-roku-catalog/local-catalog.json",
+      "source_receipt_sha256": "f63a8b0b91bef3f2c1501b48efc60a9f778f96427c4f251d27db75d707c80970",
+      "package_sha256_from_receipt": "644a09c7e622588ace8fd47437b9d33d27b432af596f3f531a7cd3915416e380",
+      "package_bytes_from_receipt": 1373974,
+      "package_read_or_rebuilt": false,
+      "reference_blob_sha256_verified": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+      "ordered_profile_patches": [
+        "build/roku-only/channel-profile-0003.patch",
+        "build/roku-only/catalog-recovery.patch"
+      ],
+      "profile_sha256_verified": "2afccb767083d414599412420e0081f9d2007c7f25c8279b9c005df535b0bfaa",
+      "members_verified": 69,
+      "member_manifest_sha256": "0e6a59580699e453aab88138537294974616d0c676001af7f68f0dd1db170986"
+    }
+  },
+  "paired_logs": {
+    "catalog.green": {
+      "before_sha256": "fed57509c336508548931f574b22f9c862de0088428f38dd7499de1fcf93c02d",
+      "after_sha256": "fed57509c336508548931f574b22f9c862de0088428f38dd7499de1fcf93c02d",
+      "summary": "SUMMARY green 31 PASS 0 FAIL"
+    },
+    "catalog.red": {
+      "before_sha256": "ed704fa9df15c1dd59b2e0edabfe14f98ea73dd99719ea395aebdc856b3c6af4",
+      "after_sha256": "ed704fa9df15c1dd59b2e0edabfe14f98ea73dd99719ea395aebdc856b3c6af4",
+      "summary": "SUMMARY red 12 PASS 9 FAIL"
+    },
+    "parser.green": {
+      "before_sha256": "182bffaaf16f1febe2660fdfbab94ec13c12876d8b756f8bc86b07f3ca87a742",
+      "after_sha256": "182bffaaf16f1febe2660fdfbab94ec13c12876d8b756f8bc86b07f3ca87a742",
+      "summary": "SUMMARY parser green 6 PASS 0 FAIL"
+    },
+    "parser.red": {
+      "before_sha256": "0f4d210ef1014ecb82ebba571efbf8fc2615741997b202a4192ddef5a8e5215e",
+      "after_sha256": "0f4d210ef1014ecb82ebba571efbf8fc2615741997b202a4192ddef5a8e5215e",
+      "summary": "SUMMARY parser red 3 PASS 3 FAIL"
+    },
+    "transport": {
+      "before_sha256": "ed0ef15b7316e24795d36653da22d70e0b8c01f0bdd58369da96e6566d4a834d",
+      "after_sha256": "ed0ef15b7316e24795d36653da22d70e0b8c01f0bdd58369da96e6566d4a834d",
+      "summary": "SUMMARY transport 9 PASS; fake clock and no network"
+    }
+  },
+  "historic_unchanged_locators": [
+    ".agents/workspace/product-characterization/runs/coord-roku-runtime-semantic/python-classification-aa05e97.json",
+    ".agents/workspace/product-characterization/runs/coord-roku-runtime-semantic/python-classification-aa05e97.md",
+    ".agents/workspace/product-characterization/runs/coord-roku-runtime-semantic/python-strict.json"
+  ],
+  "active_cli_consumer": "tests/roku/catalog_timeout/README.md",
+  "active_removed_path_consumers": 0,
+  "guard_before": {
+    "mode": "legacy_snapshot",
+    "python_count": 50,
+    "unexpected": [],
+    "stale": []
+  },
+  "guard_after": {
+    "mode": "legacy_snapshot",
+    "python_count": 47,
+    "unexpected": [],
+    "stale": []
+  }
+}

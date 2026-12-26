@@ -1,0 +1,8 @@
+PASS {"actual":true,"expected":true,"label":"default behavior signals recognized session expiry"}
+PASS {"actual":true,"expected":true,"label":"default status exposes renewal in progress"}
+FAIL {"actual":true,"expected":false,"label":"retaken page may suppress a second renewal"}
+FAIL {"actual":true,"expected":false,"label":"suppressed renewal is not reported as pending"}
+FAIL {"actual":true,"expected":false,"label":"unclassified provider code does not request renewal"}
+PASS {"actual":"[1]","expected":"[1]","label":"valid catalog accepted regardless of renewal flag"}
+FAILURES= 3
+SUMMARY parser red 3 PASS 3 FAIL

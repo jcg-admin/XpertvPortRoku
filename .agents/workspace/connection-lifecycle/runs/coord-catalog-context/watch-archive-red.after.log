@@ -1,0 +1,8 @@
+FAIL {"actual":"stop","expected":"start","label":"Duplicate buffering does not stop the original timer"}
+FAIL {"actual":0,"expected":1,"label":"Original buffering deadline still queues recovery"}
+FAIL {"actual":"","expected":"timeout_buffering","label":"Original deadline has buffering reason"}
+PASS {"actual":"stop","expected":"stop","label":"A timer of an older generation is retired"}
+PASS {"actual":0,"expected":0,"label":"Retired generation cannot queue recovery"}
+PASS {"actual":"stop","expected":"stop","label":"A different class of watchdog may be replaced"}
+FAILURES= 3
+SUMMARY red 3 PASS 3 FAIL

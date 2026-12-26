@@ -1144,14 +1144,15 @@ def apply_runtime_semantic_result(root, sheets, summary):
     from project_management_runtime_moves import NAMING_RECEIPT, STRICT_TDD_RECEIPT
     from project_management_runtime_moves import CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT
     from project_management_runtime_moves import (
-        DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT,
+        CATALOG_CONTEXT_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
+        MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT,
         PAUSE_CONTINUITY_RECEIPT, SEARCH_NATIVE_RECEIPT,
     )
     if (root / NAMING_RECEIPT).is_file():
         names = audit.read(root, NAMING_RECEIPT)
         count = names["remaining_python"]
         pending = audit.read(root, "build/roku-only/node/legacy_python_snapshot.json")["paths"]
-        latest = next((item for item in (MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
+        latest = next((item for item in (CATALOG_CONTEXT_RECEIPT, MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
                                         DIRECT_PLAY_RECEIPT, SEARCH_NATIVE_RECEIPT,
                                         CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT)
                        if (root / item).is_file()), STRICT_TDD_RECEIPT)
@@ -1455,7 +1456,9 @@ def apply_pause_continuity(root, sheets, summary):
 
 def apply_parallel_continuity(root, sheets, summary):
     """Extiende la evidencia de C06 sin autorizar entrega física."""
-    from project_management_runtime_moves import MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT
+    from project_management_runtime_moves import (
+        CATALOG_CONTEXT_RECEIPT, MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT,
+    )
 
     updates = (
         (PARALLEL_CONTINUITY_RECEIPT,
@@ -1466,6 +1469,12 @@ def apply_parallel_continuity(root, sheets, summary):
          " C06 local: buffering duplicado no aplaza el watchdog. El aviso de "
          "VOD actúa sólo si es el vigente; el nuevo plazo de Portal tiene "
          "temporizador propio. Sin cualificación física."),
+        (CATALOG_CONTEXT_RECEIPT,
+         " C06 local: menús y tareas de catálogo validan dueño, sección y "
+         "contexto vigente. Live prueba otra fuente si la ventana inicial "
+         "queda vacía; seek no actúa tras salir de VOD. Los ejecutores "
+         "históricos trasladados conservan perfiles y resultados. "
+         "Sin cualificación física."),
     )
     for locator, note in updates:
         if (root / locator).is_file():

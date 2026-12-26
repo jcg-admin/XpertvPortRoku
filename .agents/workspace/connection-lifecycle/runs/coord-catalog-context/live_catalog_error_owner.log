@@ -1,0 +1,12 @@
+PASS {"actual":"ready","expected":"ready","label":"Retired Live task preserves ready catalog"}
+PASS {"actual":0,"expected":0,"label":"Retired Live task never inspects license"}
+PASS {"actual":0,"expected":0,"label":"Retired Live task cannot restart category selection"}
+PASS {"actual":0,"expected":0,"label":"Retired Live task cannot alter full panel"}
+PASS {"actual":0,"expected":0,"label":"Local cache or favorites cannot trigger license handling"}
+PASS {"actual":"ready","expected":"ready","label":"Local rows remain available after retired error"}
+PASS {"actual":"http_503","expected":"http_503","label":"Current origin still reports its error"}
+PASS {"actual":1,"expected":1,"label":"Current failure still runs startup recovery decision"}
+PASS {"actual":false,"expected":false,"label":"Current failure still releases the waiting panel"}
+PASS {"actual":1,"expected":1,"label":"Current license outcome retains its original branch"}
+PASS {"actual":"ready","expected":"ready","label":"Current handled license outcome leaves grid unchanged"}
+FAILURES= 0
