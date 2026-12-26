@@ -1,7 +1,7 @@
 /** Compila BrightScript de producción sin staging, ZIP ni despliegue. */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { lstatSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -65,18 +65,38 @@ function invoke(compiler, args, cwd) {
   return result.stdout.trim();
 }
 
+export function validateSourceRoot(path) {
+  const source = realpathSync(path);
+  const manifest = lstatSync(join(source, "manifest"));
+  const sourceDir = lstatSync(join(source, "source"));
+  const components = lstatSync(join(source, "components"));
+  if ([manifest, sourceDir, components].some((entry) => entry.isSymbolicLink())) {
+    throw new Error("Symbolic links are not admitted in the Roku source tree");
+  }
+  if (!manifest.isFile() || !sourceDir.isDirectory() || !components.isDirectory()) {
+    throw new Error("Expected a complete Roku source root");
+  }
+  const pending = ["source", "components"];
+  while (pending.length) {
+    const current = pending.pop();
+    for (const entry of readdirSync(join(source, current), { withFileTypes: true })) {
+      if (entry.isSymbolicLink()) {
+        throw new Error("Symbolic links are not admitted in the Roku source tree");
+      }
+      if (entry.isDirectory()) pending.push(join(current, entry.name));
+      else if (!entry.isFile()) throw new Error("Unexpected Roku source file type");
+    }
+  }
+  return source;
+}
+
 export function compileSources(options) {
   const policy = JSON.parse(readFileSync(profile, "utf8"));
   validatePolicy(policy);
   if (process.versions.node !== policy.node) {
     throw new Error(`Expected Node ${policy.node}; found ${process.versions.node}`);
   }
-  const source = realpathSync(options.source);
-  if (!statSync(join(source, "manifest")).isFile()
-      || !statSync(join(source, "source")).isDirectory()
-      || !statSync(join(source, "components")).isDirectory()) {
-    throw new Error("Expected a complete Roku source root");
-  }
+  const source = validateSourceRoot(options.source);
   const toolchain = realpathSync(options.toolchain);
   const lock = readFileSync(publishedLock);
   const compilerVersion = verifyLock(lock, readFileSync(join(toolchain, "package-lock.json")));

@@ -3,6 +3,8 @@ import argparse
 from xml.etree import ElementTree
 from hashlib import sha256
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".agents/tools/roku"))
+from source_locator import alternatives
 import re
 import subprocess
 import sys
@@ -25,7 +27,9 @@ def run(archive, brs, expected_sha):
         allowed = {"pkg:/components/Tasks/68d2f.brs", "pkg:/components/Tasks/manifest_proxy.brs"}
         (uri,) = [script.get("uri") for script in manifest.findall("script") if script.get("uri") in allowed]
         proxy = book.read(uri.removeprefix("pkg:/"))
-        parser = book.read("source/b540f.brs")
+        (parser_member,) = [name for name in book.namelist()
+                            if name in alternatives("source/b540f.brs")]
+        parser = book.read(parser_member)
     program = b"\n".join((
         routines(proxy, "AccumulateAndBuild", "IngestManifest", "IsSegmentLine", "AddSeg", "SegKey"),
         routines(parser, "HlsAttributes", "HlsVideoCodec", "HlsParseVariants", "HlsCatalogLabel"),

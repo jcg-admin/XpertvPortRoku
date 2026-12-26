@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from profile_script_paths import read_script
 from run_candidate_probes import ROKU, routines
 
 HERE = Path(__file__).resolve().parent
@@ -14,7 +15,7 @@ def main():
     cli.add_argument("stage", type=Path)
     cli.add_argument("brs", type=Path)
     args = cli.parse_args()
-    player = (args.stage / "components/5ac93.brs").read_bytes()
+    player = read_script(args.stage, "components/5ac93.brs")
     body = routines(player, "BeginPlaybackObservation", "EndPlaybackObservation",
                     "PlaybackObservationState", "PlaybackObservationFormat",
                     "PlaybackObservationNumber", "OnPlaybackObservation")

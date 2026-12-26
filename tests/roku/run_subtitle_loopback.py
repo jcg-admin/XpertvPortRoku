@@ -5,12 +5,14 @@ from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import sys
 import re
 import subprocess
 import tempfile
 from threading import Thread
 
-APP_ROOTS = ("XuperTV Roku vmanguangua fixed/", "xupertv-roku/")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".agents/tools/roku"))
+from source_locator import revision_bytes
 SOURCES = {
     ("components/Tasks/subtitle_task.brs", "components/Tasks/8f036.brs"): ("ParseSrt", "ParseBlock", "HmsToSec"),
     ("components/5ac93.brs",): ("RenderSubAt",),
@@ -58,16 +60,7 @@ def program(repo, revision, body):
     """Conserva las rutinas productivas y sustituye sólo los nodos visuales."""
     blocks = []
     for candidates, names in SOURCES.items():
-        files = subprocess.check_output(
-            ["git", "-C", str(repo), "ls-tree", "-r", "--name-only", "-z", revision,
-             "--", *(app + path for app in APP_ROOTS for path in candidates)]
-        ).decode().split("\0")
-        selected = [path for path in files if path]
-        if len(selected) != 1:
-            raise ValueError(f"Missing or ambiguous source: {candidates[0]}")
-        source = subprocess.check_output(
-            ["git", "-C", str(repo), "show", f"{revision}:{selected[0]}"]
-        )
+        source = revision_bytes(repo, revision, candidates[0])
         for name in names:
             expression = rb"^(sub|function) " + name.encode() + rb"\(.*?^end \1\b"
             (match,) = re.finditer(expression, source, re.M | re.S)

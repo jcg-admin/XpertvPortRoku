@@ -4,12 +4,16 @@ from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import sys
 import re
 import subprocess
 from tempfile import TemporaryDirectory
 from threading import Thread
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, build_opener
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".agents/tools/roku"))
+from source_locator import current
 
 HERE = Path(__file__).resolve().parent
 APP = HERE.parents[1] / "xupertv-roku"
@@ -23,7 +27,7 @@ def compose():
     """Extrae las funciones de parseo y recepción sin modificar sus cuerpos."""
     code = []
     for path, symbols in SYMBOLS.items():
-        data = (APP / path).read_bytes()
+        data = current(APP, path).read_bytes()
         for symbol in symbols:
             expr = rb"^(function|sub) " + symbol.encode() + rb"\(.*?^end \1\r?(?:\n|$)"
             matches = list(re.finditer(expr, data, re.M | re.S))
@@ -92,7 +96,7 @@ def run(brs):
         if len(requests) != 3 or requests[0]["sha256"] != requests[2]["sha256"]:
             raise ValueError("403 and 200 must use the same successful-shaped body")
         return {
-            "sources_sha256": {p: sha256((APP / p).read_bytes()).hexdigest() for p in SYMBOLS},
+            "sources_sha256": {p: sha256(current(APP, p).read_bytes()).hexdigest() for p in SYMBOLS},
             "requests": requests, "cases": cases, "pass_count": len(cases), "fail_count": 0,
             "expected_malformed_diagnostic": expected_diagnostic,
             "scope": "HTTP loopback with adapter; productive parsing and callback identity; no Portal renewal or physical UI",

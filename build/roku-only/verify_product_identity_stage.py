@@ -8,38 +8,52 @@ import subprocess
 import tempfile
 
 from product_identity import NOTICE, NORMALIZED_SOURCES, PRODUCT, VERSION_SCRIPT, fields
-from product_identity import identity, normalize_source, stamp, verify
+from product_identity import identity, normalize_source, verify
 from build_candidate import blob, git
 from run_diagnostics_profile import stage_diagnostics
+from check_future_overlays import apply_checked
 from verify_semantic_routes import TASK_MOVES, check_references, load_tree, migrated
+
+HERE = Path(__file__).resolve().parent
+FULL_MOVES = json.loads((HERE / "semantic/runtime_source_moves.json").read_bytes())
+FINAL_MOVES = {old: new for old, new in FULL_MOVES.items() if old not in TASK_MOVES}
+
+
+def rename_remaining(files, profile=False):
+    """Mantiene la etapa histórica; renombra sólo tras aplicar sus transformaciones."""
+    aliases = dict(FINAL_MOVES)
+    if profile and "components/03fa1.brs" not in files:
+        aliases.pop("components/03fa1.brs")  # Ausente por el perfil histórico Roku-only.
+    return migrated(files, aliases)
 
 ADDITIONS = (VERSION_SCRIPT, NOTICE, "components/AppIdentityLabel.xml", "components/app_identity_label.brs")
 
-def stage_identity(stage):
+def stage_identity(stage, include_fixes=True):
     """Aplica la identidad sobre un árbol reclasificado sin alterar el original."""
     with tempfile.TemporaryDirectory(prefix="xpr-product-identity-input-") as directory:
         base = Path(directory)
         stage_diagnostics(base)
+        if include_fixes:
+            apply_checked(base, (HERE / "future-video-terminal-overlay.patch").read_bytes(),
+                          set(load_tree(base)))
         original = migrated(load_tree(base), TASK_MOVES)
-    for name, data in original.items():
-        path = stage / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
-    for name in ADDITIONS:
-        (stage / name).write_bytes((PRODUCT / name).read_bytes())
-    stamp(stage)
-    verify(stage)
-    active = load_tree(stage)
-    check_references(active)
-    if any(Path(name).suffix in {".py", ".mjs", ".ts", ".js"} for name in active):
-        raise ValueError("Engineering scripts must not enter the Roku runtime inventory")
     expected = {
         name: normalize_source(name, data.decode()).encode()
         if name in NORMALIZED_SOURCES else data
         for name, data in original.items()
     }
     expected.update({name: (PRODUCT / name).read_bytes() for name in ADDITIONS})
-    if active != expected:
+    renamed = rename_remaining(expected, profile=True)
+    for name, data in renamed.items():
+        path = stage / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    verify(stage)
+    active = load_tree(stage)
+    check_references(active)
+    if any(Path(name).suffix in {".py", ".mjs", ".ts", ".js"} for name in active):
+        raise ValueError("Engineering scripts must not enter the Roku runtime inventory")
+    if active != renamed:
         raise ValueError("Unrelated change in runtime identity staging")
     old = fields(original["manifest"].decode())
     new = fields(active["manifest"].decode())
@@ -59,15 +73,16 @@ def verify_checkout():
     before = {path.removeprefix(prefix): blob(revision, path)
               for path in names.split("\0") if path}
     current = load_tree(PRODUCT)
-    if set(current) != {*before, *ADDITIONS}:
-        raise ValueError("Unexpected source membership after identity normalization")
     changed = {}
+    identity = {}
     for name, data in before.items():
         expected = normalize_source(name, data.decode()).encode() if name in NORMALIZED_SOURCES else data
-        if current[name] != expected:
-            raise ValueError(f"Unrelated change in canonical root: {name}")
+        identity[name] = expected
         if name in NORMALIZED_SOURCES:
             changed[name] = {"before": sha256(data).hexdigest(), "after": sha256(expected).hexdigest()}
+    identity.update({name: (PRODUCT / name).read_bytes() for name in ADDITIONS})
+    if current != rename_remaining(identity):
+        raise ValueError("Unrelated change in canonical root")
     return {"revision": revision, "moved_files": len(before),
             "identity_sources": changed, "added": sorted(ADDITIONS)}
 

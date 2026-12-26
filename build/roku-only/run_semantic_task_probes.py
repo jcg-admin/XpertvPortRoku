@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from profile_script_paths import read_script
 from run_candidate_probes import ROKU, routines
 
 HERE = Path(__file__).resolve().parent
@@ -34,7 +35,7 @@ def main():
     brs = args.brs.resolve(strict=True)
     subtitle = (args.stage / args.subtitle).read_bytes()
     vod_probe = (args.stage / args.vod_probe).read_bytes()
-    hls = (args.stage / args.hls_parser).read_bytes()
+    hls = read_script(args.stage, args.hls_parser)
     run(brs, [routines(subtitle, "BytesToUtf8", "EncodeUtf8", "IsValidUtf8", "Cp1252",
                        "ParseSrt", "ParseBlock", "HmsToSec")], HERE / "subtitle_task_fixture.brs", 5)
     run(brs, [routines(vod_probe, "ProbeCompatibleHls"), hls], HERE / "vod_probe_task_fixture.brs", 7)

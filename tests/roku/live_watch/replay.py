@@ -4,9 +4,12 @@ import argparse
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / ".agents/tools/roku"))
+from source_locator import current
 
 
 def main():
@@ -15,7 +18,7 @@ def main():
     parser.add_argument("brs", type=Path)
     parser.add_argument("--expected", choices=("red", "green"), required=True)
     args = parser.parse_args()
-    source = (args.channel / "components/17c82.brs").read_bytes()
+    source = current(args.channel, "components/17c82.brs").read_bytes()
     routines = []
     for name in (b"RecoveryWatch", b"OnRecoveryWatch"):
         match, = re.findall(rb"(?ms)^sub " + name + rb"\([^\n]*\n.*?^end sub\r?\n", source)

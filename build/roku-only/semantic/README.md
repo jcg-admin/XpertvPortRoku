@@ -14,7 +14,7 @@ ni nombres de campos públicos:
 Los commits de movimiento sólo cambian nombres e imports. Pruebas,
 documentación y evidencia quedan en otro commit. Los AS-IS antiguos y
 receipts de 0006 conservan exactamente las rutas de su revisión original.
-El inventario registra otras 15 rutas para seguimiento; no las contabiliza
+Este primer corte inventarió 15 rutas adicionales; no las contabilizó
 como renombradas ni traslada resultados a otros componentes.
 
 Desde la raíz, con brs 0.45.0 y BrighterScript 0.73.9:
@@ -32,3 +32,18 @@ se comparan antes/después, no se suman. El SRT de HTTP loopback además
 comprueba posiciones, retroceso y limpieza. El transporte Roku y la
 reproducción sólo se verifican en dispositivo. Por el Quality Gate no se
 genera ZIP, LAB ni se solicita ejecución física.
+
+## Segundo corte: 19 rutas con nombres descriptivos
+
+El commit de movimiento `fe49da2` completa las 15 rutas restantes sin
+cambiar los cuerpos BrightScript. El mapa único del árbol vigente es
+`runtime_source_moves.json`. Los extractores seleccionan una ruta exacta
+del árbol o archivo histórico elegido; no buscan por nombre base ni
+aceptan rutas ambiguas. Se conserva la primera evidencia de cuatro rutas
+como un corte histórico, no como una segunda población de pruebas.
+
+La composición productiva aplica overlays sobre las rutas fijadas de
+0006 y luego normaliza identidad y nombres. Sólo el árbol local
+resultante se valida con Node/BSC. No se reescriben recibos ni se crea un
+candidato. Los resultados de compilación y dobles SceneGraph no acreditan
+reproducción física.

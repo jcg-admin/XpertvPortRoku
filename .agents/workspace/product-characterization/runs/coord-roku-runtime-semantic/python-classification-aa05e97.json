@@ -1,0 +1,1135 @@
+{
+  "revision": "aa05e975f379a530308d76c42055a58ccae10047",
+  "count": 60,
+  "files": [
+    {
+      "path": "tests/roku/catalog_timeout/replay.py",
+      "sha256": "01bb9ff5638f0587608e4eddc2e388137c5e72e01ec2f591c54a7165305f3758",
+      "category": "historical_replay_dual_mode",
+      "proposed_destination": ".agents/tools/roku/replay/catalog_timeout/replay.py",
+      "intent": "Extrae las rutinas ejecutables reales del ZIP o del directorio productivo.",
+      "imports": [
+        "argparse",
+        "pathlib",
+        "re",
+        "subprocess",
+        "tempfile",
+        "zipfile"
+      ],
+      "exact_path_consumers": [
+        "tests/roku/catalog_timeout/README.md"
+      ],
+      "uses_relative_locations": true,
+      "migration_gate": "Keep pinned original branch and evidence identity; pass checked fixture and revision explicitly."
+    },
+    {
+      "path": "tests/roku/catalog_timeout/replay_parser.py",
+      "sha256": "a52947a9689569cbf36f28e282ea54b35c97372b84ea7c181b111be057a74a9d",
+      "category": "historical_replay_dual_mode",
+      "proposed_destination": ".agents/tools/roku/replay/catalog_timeout/replay_parser.py",
+      "intent": "Repite el parser existente con escenas inertes y códigos de sesión ficticios.",
+      "imports": [
+        "argparse",
+        "pathlib",
+        "replay"
+      ],
+      "exact_path_consumers": [
+        "tests/roku/catalog_timeout/README.md"
+      ],
+      "uses_relative_locations": false,
+      "migration_gate": "Keep pinned original branch and evidence identity; pass checked fixture and revision explicitly."
+    },
+    {
+      "path": "tests/roku/catalog_timeout/replay_transport.py",
+      "sha256": "80e732f32459043b2a26d9c200c017dc3aa1e885ee4ad8f5d3e378b0f3030a67",
+      "category": "historical_replay_dual_mode",
+      "proposed_destination": ".agents/tools/roku/replay/catalog_timeout/replay_transport.py",
+      "intent": "Repite XuperTask con reloj/transferencias falsos; conserva sus ramas reales.",
+      "imports": [
+        "argparse",
+        "pathlib",
+        "replay",
+        "xml.etree"
+      ],
+      "exact_path_consumers": [
+        "tests/roku/catalog_timeout/README.md"
+      ],
+      "uses_relative_locations": false,
+      "migration_gate": "Keep pinned original branch and evidence identity; pass checked fixture and revision explicitly."
+    },
+    {
+      "path": "tests/roku/live_watch/replay.py",
+      "sha256": "ef7fd32527ffbae487f3b80ecfcb5a4cafad6838471aabf4de851e0b4be974f0",
+      "category": "historical_replay_dual_mode",
+      "proposed_destination": ".agents/tools/roku/replay/live_watch/replay.py",
+      "intent": "Prueba el plazo de buffering productivo sin Roku ni espera real.",
+      "imports": [
+        "argparse",
+        "pathlib",
+        "re",
+        "subprocess",
+        "tempfile"
+      ],
+      "exact_path_consumers": [
+        "tests/roku/live_watch/README.md"
+      ],
+      "uses_relative_locations": true,
+      "migration_gate": "Keep pinned original branch and evidence identity; pass checked fixture and revision explicitly."
+    },
+    {
+      "path": "tests/roku/native/campaign.py",
+      "sha256": "d8dafcb9bb7bdda37d81946e2e2cde241d1f2380fa3f3a8dcaba4531f7ce88d0",
+      "category": "native_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/campaign.py",
+      "intent": "Ejecuta una matriz de teclas supervisada y emite evidencia sin datos crudos.",
+      "imports": [
+        "catalog",
+        "ecp",
+        "json",
+        "pathlib",
+        "provenance",
+        "time",
+        "timeline",
+        "xml.etree"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move native host suite atomically; split product execution evidence from host logic and preserve operator instructions/arguments."
+    },
+    {
+      "path": "tests/roku/native/catalog.py",
+      "sha256": "d8bb6c92e83fc434ea75d9a939dc0882fc027f41e25b3097da2fb874a2750da7",
+      "category": "native_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/catalog.py",
+      "intent": "Matriz versionada de expectativas por caso, separada de secuencias locales.",
+      "imports": [],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move native host suite atomically; split product execution evidence from host logic and preserve operator instructions/arguments."
+    },
+    {
+      "path": "tests/roku/native/ecp.py",
+      "sha256": "91a7d6c2a793ff2b485719222490e8e511dd4c50dc15fdeab6687741f5b23ad3",
+      "category": "native_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/ecp.py",
+      "intent": "Cliente ECP LAN limitado a un equipo de prueba y a rutas oficiales previstas.",
+      "imports": [
+        "http.client",
+        "ipaddress",
+        "provenance",
+        "re",
+        "socket",
+        "xml.etree"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move native host suite atomically; split product execution evidence from host logic and preserve operator instructions/arguments."
+    },
+    {
+      "path": "tests/roku/native/evaluate_live_profile.py",
+      "sha256": "aacca343d54b38b06a40884cc1a19cbc2aa954aafdc0698ecbdd293693cc0aa9",
+      "category": "native_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/evaluate_live_profile.py",
+      "intent": "Compila en un directorio temporal el perfil aislado derivado de 0004.",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "io",
+        "json",
+        "pathlib",
+        "provenance",
+        "re",
+        "subprocess",
+        "tempfile",
+        "zipfile"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Move native host suite atomically; split product execution evidence from host logic and preserve operator instructions/arguments."
+    },
+    {
+      "path": "tests/roku/native/installer.py",
+      "sha256": "bf88f5b2d33f9f29020fd6d8ce1f3f8c566cc965ebdc0323610ff53f879619d4",
+      "category": "native_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/installer.py",
+      "intent": "Cliente LAN para el instalador de desarrollo; no borra ni reintenta.",
+      "imports": [
+        "html.parser",
+        "http.client",
+        "ipaddress",
+        "math",
+        "re",
+        "secrets",
+        "urllib.error",
+        "urllib.request"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move native host suite atomically; split product execution evidence from host logic and preserve operator instructions/arguments."
+    },
+    {
+      "path": "tests/roku/native/lab_signals/verify.py",
+      "sha256": "60dec9fe450423f837fe1551ecfd7e085f5150f80280dfacc7506ae91d7ec3e5",
+      "category": "receipt_sensitive_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/lab_signals/verify.py",
+      "intent": "Verifica señales opt-in de la aplicación completa, sin crear un paquete.",
+      "imports": [
+        "argparse",
+        "check_future_overlays",
+        "evaluate_live_profile",
+        "hashlib",
+        "json",
+        "live_profile.position_info_stage",
+        "pathlib",
+        "re",
+        "subprocess",
+        "sys",
+        "telemetry",
+        "tempfile"
+      ],
+      "exact_path_consumers": [
+        "tests/roku/native/lab_signals/README.md"
+      ],
+      "uses_relative_locations": true,
+      "migration_gate": "Pin legacy evidence paths and revisions; migrate active tool only after old receipt replay."
+    },
+    {
+      "path": "tests/roku/native/lifecycle.py",
+      "sha256": "d714a4dde77a66c28c1309c3fbd7c853ee657ca5320be93108cd94643e35081d",
+      "category": "native_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/lifecycle.py",
+      "intent": "Clasifica evidencia de Home existente sin enviar teclas ni inferir desinstalación.",
+      "imports": [
+        "argparse",
+        "json",
+        "pathlib"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move native host suite atomically; split product execution evidence from host logic and preserve operator instructions/arguments."
+    },
+    {
+      "path": "tests/roku/native/live_causes/stage.py",
+      "sha256": "bdcf5167731ca41e69d4f785bc34b2d372163871565d1fcff7e622b4f1891b4b",
+      "category": "receipt_sensitive_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/live_causes/stage.py",
+      "intent": "Prepara sólo en staging las marcas causales del LAB original; no empaqueta.",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "io",
+        "json",
+        "pathlib",
+        "provenance",
+        "re",
+        "sys",
+        "zipfile"
+      ],
+      "exact_path_consumers": [
+        "tests/roku/native/live_causes/README.md"
+      ],
+      "uses_relative_locations": true,
+      "migration_gate": "Pin legacy evidence paths and revisions; migrate active tool only after old receipt replay."
+    },
+    {
+      "path": "tests/roku/native/live_profile/position_info_stage.py",
+      "sha256": "ab054071711e403772f7b0b288cb879272a5e5afd80998afc1cb6254e9f2a9c2",
+      "category": "receipt_sensitive_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/live_profile/position_info_stage.py",
+      "intent": "Compone el observador LAB opt-in; no crea ZIP ni escribe el perfil base.",
+      "imports": [
+        "pathlib"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Pin legacy evidence paths and revisions; migrate active tool only after old receipt replay."
+    },
+    {
+      "path": "tests/roku/native/monitor.py",
+      "sha256": "f6f5c8af1c1108906912e5fb9684a5d9e72cddad7921783447fffb30a7f13ebb",
+      "category": "native_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/monitor.py",
+      "intent": "Observa el canal instalado mientras Dirección navega; no envía teclas.",
+      "imports": [
+        "campaign",
+        "json",
+        "provenance",
+        "time",
+        "timeline"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move native host suite atomically; split product execution evidence from host logic and preserve operator instructions/arguments."
+    },
+    {
+      "path": "tests/roku/native/provenance.py",
+      "sha256": "dfc2a78abce721a3d8ec414b36a57008199d99aaa2f32bdc736579f72d540f12",
+      "category": "native_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/provenance.py",
+      "intent": "Valida el ZIP y su comprobante Git antes de contactar al dispositivo.",
+      "imports": [
+        "hashlib",
+        "io",
+        "json",
+        "pathlib",
+        "re",
+        "stat",
+        "subprocess",
+        "zipfile"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Move native host suite atomically; split product execution evidence from host logic and preserve operator instructions/arguments."
+    },
+    {
+      "path": "tests/roku/native/run_brs_replay.py",
+      "sha256": "a090f4f49f1dfb5209caccf778771c55f8dfdabcca064fa068297d69a90a8c58",
+      "category": "native_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/run_brs_replay.py",
+      "intent": "Repite de forma local el oráculo puro de telemetría con el ZIP exacto.",
+      "imports": [
+        "argparse",
+        "pathlib",
+        "provenance",
+        "run_candidate_probes",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "zipfile"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Move native host suite atomically; split product execution evidence from host logic and preserve operator instructions/arguments."
+    },
+    {
+      "path": "tests/roku/native/run_native.py",
+      "sha256": "eeb676740bd88e7aeb7e0eb28500bee24a391a160c2a5d05efbf7e1ab01c3cce",
+      "category": "native_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/run_native.py",
+      "intent": "Ejecuta la matriz de desarrollo únicamente desde una LAN autorizada.",
+      "imports": [
+        "argparse",
+        "campaign",
+        "catalog",
+        "datetime",
+        "ecp",
+        "getpass",
+        "installer",
+        "json",
+        "monitor",
+        "os",
+        "pathlib",
+        "provenance",
+        "sys",
+        "telemetry",
+        "time",
+        "warnings"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move native host suite atomically; split product execution evidence from host logic and preserve operator instructions/arguments."
+    },
+    {
+      "path": "tests/roku/native/telemetry.py",
+      "sha256": "087f4b9c67c510d042fc06a9c1ffffc743569d39cce0c7e1594a5977715b3535",
+      "category": "native_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/telemetry.py",
+      "intent": "Captura sólo campos permitidos; un original de consola nunca se persiste.",
+      "imports": [
+        "collections",
+        "json",
+        "re",
+        "socket",
+        "threading",
+        "time"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move native host suite atomically; split product execution evidence from host logic and preserve operator instructions/arguments."
+    },
+    {
+      "path": "tests/roku/native/test_campaign_continuity.py",
+      "sha256": "358fc5744f871c48526461b7ef7c73073b26786774438d653f09b66ad52595f4",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_campaign_continuity.py",
+      "intent": "Prueba que el avance no atraviesa muestras perdidas de Video.",
+      "imports": [
+        "campaign",
+        "provenance",
+        "test_native",
+        "unittest"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/test_console_partial.py",
+      "sha256": "40a78243ee6890e22ee82e0d82da5adaf7832906044d65d3ca9f46dc16b84b88",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_console_partial.py",
+      "intent": "Un JSON descartado no debe interrumpir la captura posterior.",
+      "imports": [
+        "telemetry",
+        "unittest",
+        "unittest.mock"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/test_installer.py",
+      "sha256": "da38567ef07373d0ebb90dda8bf68ae19f21dce1ffd2eb39605eb60014bddf60",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_installer.py",
+      "intent": "",
+      "imports": [
+        "email.message",
+        "installer",
+        "io",
+        "unittest",
+        "unittest.mock",
+        "urllib.error"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/test_lab_pair.py",
+      "sha256": "e301e29bd3c89cfd3f6e1b4ed9e036ff192e4484b07d89e29b3d6b7b8a30c24c",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_lab_pair.py",
+      "intent": "Prueba controles que detectan mutaciones del par LAB C06.",
+      "imports": [
+        "evaluate_live_profile",
+        "io",
+        "provenance",
+        "unittest",
+        "verify_lab_pair",
+        "zipfile"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/test_lab_signals.py",
+      "sha256": "af933e9ff26e32b30027a8a4fc500ea9453c61d298dbef003bb08d004f1e2f68",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_lab_signals.py",
+      "intent": "Prueba que el colector no retiene parámetros privados ni adjudica Home.",
+      "imports": [
+        "telemetry",
+        "unittest"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/test_lifecycle.py",
+      "sha256": "9b1fdcc292c3d98847ea68e718d98cb0fb5df52660c17c0f47c633a8f38e2796",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_lifecycle.py",
+      "intent": "Ejercita exclusivamente respuestas de monitor sintéticas.",
+      "imports": [
+        "lifecycle",
+        "unittest"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/test_lifecycle_report.py",
+      "sha256": "06d2231eb212f498b3f4e3e5d262383078475c4938c71aa3e96fe0e338f81056",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_lifecycle_report.py",
+      "intent": "Reproduce el reporte del monitor mediante un transporte simulado.",
+      "imports": [
+        "campaign",
+        "contextlib",
+        "io",
+        "json",
+        "lifecycle",
+        "monitor",
+        "pathlib",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/test_live_causes.py",
+      "sha256": "7b35f5484ef22a9ffe556199ad5b1f577d5b6f139e473dc6312c44114a482ff5",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_live_causes.py",
+      "intent": "Prueba marcas causales y límites sin red ni dispositivo.",
+      "imports": [
+        "importlib.util",
+        "pathlib",
+        "telemetry",
+        "unittest"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/test_live_trace.py",
+      "sha256": "e265174249a78dbe5b1b56f7652717f394b0ee047b22e117466d8a69d970eb39",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_live_trace.py",
+      "intent": "Casos sintéticos del revisor de evidencia LAB, sin dispositivo.",
+      "imports": [
+        "copy",
+        "json",
+        "pathlib",
+        "provenance",
+        "telemetry",
+        "unittest",
+        "verify_live_trace"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/test_monitor_attempt.py",
+      "sha256": "e1f8688d85f41be501585f6afcd19c8e47f4e9a886ba7bcb9d29905d9cbe1ff1",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_monitor_attempt.py",
+      "intent": "Una marca de intento impide sumar posiciones de distintos orígenes.",
+      "imports": [
+        "monitor",
+        "unittest",
+        "unittest.mock"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/test_monitor_capture.py",
+      "sha256": "d6c49d521b107e7804357ed2e9eab3ae28d0cc23d814a98ee3cdaf7fa61f37cc",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_monitor_capture.py",
+      "intent": "Prueba la salida JSON/JUnit del monitor sin conexiones ni reloj real.",
+      "imports": [
+        "contextlib",
+        "io",
+        "json",
+        "monitor",
+        "pathlib",
+        "run_native",
+        "telemetry",
+        "tempfile",
+        "unittest",
+        "unittest.mock",
+        "xml.etree.ElementTree"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/test_native.py",
+      "sha256": "5e73112558d52911449a5537045bfd3bdf183a55c2eace053f8f0d0728d4b14c",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_native.py",
+      "intent": "Prueba estados, privacidad y recuperación sin Roku ni red.",
+      "imports": [
+        "campaign",
+        "ecp",
+        "json",
+        "monitor",
+        "pathlib",
+        "provenance",
+        "telemetry",
+        "tempfile",
+        "unittest",
+        "unittest.mock",
+        "xml.etree"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/test_product_pair.py",
+      "sha256": "6bdfdb29644a8a8de02897e656ac1b6c2817277cf6ef987db7dd15a88722c268",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_product_pair.py",
+      "intent": "Verifica el delta productivo y los rechazos de contaminación LAB.",
+      "imports": [
+        "provenance",
+        "unittest",
+        "verify_product_pair"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/test_timeline.py",
+      "sha256": "118ea92381f678e28960283ef9240c23877b040ad6dd739aa3201b44dd3ac8c4",
+      "category": "host_tool_test",
+      "proposed_destination": ".agents/tools/roku/native/test_timeline.py",
+      "intent": "Pruebas de cronología local sin acceso a Roku, vídeos ni red.",
+      "imports": [
+        "telemetry",
+        "timeline",
+        "unittest"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Move together with target modules; preserve fixture lookup and host CLI compatibility."
+    },
+    {
+      "path": "tests/roku/native/timeline.py",
+      "sha256": "2416fd3f96321f0dd7cfa4e6601c31a673e770dc912a839547ecc1f7536141cc",
+      "category": "receipt_sensitive_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/timeline.py",
+      "intent": "Resume observaciones de ECP sin inferir continuidad entre muestras.",
+      "imports": [],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Pin legacy evidence paths and revisions; migrate active tool only after old receipt replay."
+    },
+    {
+      "path": "tests/roku/native/verify_lab_pair.py",
+      "sha256": "11a94fdef82a529774e1ef69abf9a25d1c924880e430e7429c6b0f54bd74ed79",
+      "category": "receipt_sensitive_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/verify_lab_pair.py",
+      "intent": "Comprueba ZIP LAB C06 y su reversión 0004 sin conectar con Roku.",
+      "imports": [
+        "argparse",
+        "evaluate_live_profile",
+        "hashlib",
+        "io",
+        "json",
+        "pathlib",
+        "provenance",
+        "zipfile"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Pin legacy evidence paths and revisions; migrate active tool only after old receipt replay."
+    },
+    {
+      "path": "tests/roku/native/verify_live_trace.py",
+      "sha256": "56e526662bb4fa9f59a88a2f8e4e014fa4254a5f6a7b6e1234267481818c5e4b",
+      "category": "native_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/verify_live_trace.py",
+      "intent": "Revisa únicamente el alcance de una traza saneada LAB C06 ya capturada.",
+      "imports": [
+        "argparse",
+        "json",
+        "pathlib",
+        "provenance",
+        "timeline"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Move native host suite atomically; split product execution evidence from host logic and preserve operator instructions/arguments."
+    },
+    {
+      "path": "tests/roku/native/verify_product_pair.py",
+      "sha256": "0d753d07458365055a8710e870905875a2c11ba4b3a8c1d5e1a0768b71f82bbf",
+      "category": "receipt_sensitive_host_tool",
+      "proposed_destination": ".agents/tools/roku/native/verify_product_pair.py",
+      "intent": "Verifica sin red las identidades y diferencias productivas 0004–0005.",
+      "imports": [
+        "argparse",
+        "io",
+        "json",
+        "pathlib",
+        "provenance",
+        "re",
+        "zipfile"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Pin legacy evidence paths and revisions; migrate active tool only after old receipt replay."
+    },
+    {
+      "path": "tests/roku/native_lan/build_channel.py",
+      "sha256": "1defc67c9ecd9cb83e404416b1565c1b7d2203241a543d5ccbb19b28e9df7d29",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/native_lan/build_channel.py",
+      "intent": "Empaqueta fuentes diagnósticas; no hace sideload ni comunica con el Roku.",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "pathlib",
+        "serve_lan",
+        "zipfile"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/native_lan/pack_roku_results.py",
+      "sha256": "aeffbf404756a797695d54f73e0a3227f08821a068fada5128f3376c9a65d4c5",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/native_lan/pack_roku_results.py",
+      "intent": "Empaqueta un acta Roku y bitácoras, sin conceder aceptación automática.",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "json",
+        "pathlib",
+        "re",
+        "zipfile"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/native_lan/serve_lan.py",
+      "sha256": "97eb67107c45bbf5eb393d2e73c04b8022759aa64609f6b4b125915cf50839f9",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/native_lan/serve_lan.py",
+      "intent": "Sirve sólo fixtures congelados a un cliente IPv4 privado explícito.",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "http.server",
+        "ipaddress",
+        "json",
+        "pathlib",
+        "re",
+        "urllib.parse"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/native_lan/verify_server.py",
+      "sha256": "7d3099088cf00eea69cf2225006f6f8ba76dff66cff1475a567e678094fa136f",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/native_lan/verify_server.py",
+      "intent": "Verifica rutas y rangos con un servidor efímero exclusivamente loopback.",
+      "imports": [
+        "http.client",
+        "http.server",
+        "serve_lan",
+        "threading"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/native_lan_followup/build_channel.py",
+      "sha256": "1defc67c9ecd9cb83e404416b1565c1b7d2203241a543d5ccbb19b28e9df7d29",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/native_lan_followup/build_channel.py",
+      "intent": "Empaqueta fuentes diagnósticas; no hace sideload ni comunica con el Roku.",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "pathlib",
+        "serve_lan",
+        "zipfile"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/native_lan_followup/build_pair.py",
+      "sha256": "3b17883c6a8886db192693b3c40f7b14a9286cbb0417c998a6ac3226c36326f4",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/native_lan_followup/build_pair.py",
+      "intent": "Construye un par HLS que difiere sólo en la señalización/transporte AAC.",
+      "imports": [
+        "collections",
+        "hashlib",
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/native_lan_followup/pack_roku_results.py",
+      "sha256": "15c0c0e2d234fd7a2379ecf6ecc74fb6b98763939ffbed0b54e9a44cd7418979",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/native_lan_followup/pack_roku_results.py",
+      "intent": "Empaqueta un acta Roku y bitácoras, sin conceder aceptación automática.",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "json",
+        "pathlib",
+        "re",
+        "zipfile"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/native_lan_followup/serve_lan.py",
+      "sha256": "3676519877b585fdead0071d05e221066d9ec9e9289bbff774cdc110782a44e3",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/native_lan_followup/serve_lan.py",
+      "intent": "Sirve sólo fixtures congelados a un cliente IPv4 privado explícito.",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "http.server",
+        "ipaddress",
+        "json",
+        "pathlib",
+        "re",
+        "time",
+        "urllib.parse"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/native_lan_followup/verify_kit.py",
+      "sha256": "570f95867345ced84e46b6c4c790909e1f036636611c93f759ea73dfcc5a5a1c",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/native_lan_followup/verify_kit.py",
+      "intent": "Verifica el conjunto exacto de bytes incluido en el kit de Dirección.",
+      "imports": [
+        "hashlib",
+        "pathlib"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/native_lan_followup/verify_range.py",
+      "sha256": "5c1e424d5172c1bbbba1e9bcb71ec4a4be9280ea8b5f22e7f1db3c98bacf0b8a",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/native_lan_followup/verify_range.py",
+      "intent": "Contrasta los bytes servidos y la reconstrucción TS en loopback.",
+      "imports": [
+        "hashlib",
+        "http.client",
+        "http.server",
+        "json",
+        "pathlib",
+        "serve_lan",
+        "sys",
+        "threading"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/native_lan_followup/verify_server.py",
+      "sha256": "9f254d3c605a53bce2763e779b3df98ecf77d3ca74a5b03a7d23c7fa7369d4fd",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/native_lan_followup/verify_server.py",
+      "intent": "Verifica rutas y rangos con un servidor efímero exclusivamente loopback.",
+      "imports": [
+        "http.client",
+        "http.server",
+        "json",
+        "serve_lan",
+        "threading"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/product_tasks_lan/lab.py",
+      "sha256": "13dc014a31c34ca52bb627482375786a7725152a63d02939519c4b22a8b146ed",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/product_tasks_lan/lab.py",
+      "intent": "Genera ZIP local o sirve dos fixtures por IP privada explícita.",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "http.server",
+        "ipaddress",
+        "json",
+        "pathlib",
+        "re",
+        "zipfile"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/product_tasks_lan/pack_results.py",
+      "sha256": "72cd3c9bd88701091bedb67fb83c6c7904cd162a6839cdeced573fffdfc23823",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/product_tasks_lan/pack_results.py",
+      "intent": "Empaqueta bitácoras y resultados manuales; no los adelanta ni los valida físicamente.",
+      "imports": [
+        "argparse",
+        "json",
+        "pathlib",
+        "re",
+        "zipfile"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/product_tasks_lan/verify_local.py",
+      "sha256": "157daa2d8a0ec325c192ff3cee0118ef6ac6542170cb59b1568c624bc70ffd75",
+      "category": "custodied_lab",
+      "proposed_destination": ".agents/tools/roku/labs/product_tasks_lan/verify_local.py",
+      "intent": "Pruebas HTTP sólo loopback y parser/PTS reales con slices de fixture.",
+      "imports": [
+        "http.client",
+        "http.server",
+        "json",
+        "lab",
+        "pathlib",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "threading"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Only migrate active successor as a complete kit; preserve the historical embedded paths, assets, package hashes and commands."
+    },
+    {
+      "path": "tests/roku/run_hls_loopback.py",
+      "sha256": "36ca5b65274941fcc5efd11b1c9a259ea450eeaed78f99ae1efb0afd17f33309",
+      "category": "active_loopback_runner",
+      "proposed_destination": ".agents/tools/roku/run_hls_loopback.py",
+      "intent": "Regresión de manifiesto productivo con HTTP real y MPEG-TS sintético.",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "http.server",
+        "json",
+        "pathlib",
+        "re",
+        "subprocess",
+        "tempfile",
+        "threading",
+        "urllib.error",
+        "urllib.request"
+      ],
+      "exact_path_consumers": [
+        ".agents/workspace/product-characterization/runs/coord-roku-only-followup/c06-vod-origin-transport.rst",
+        "tests/roku/README.rst"
+      ],
+      "uses_relative_locations": true,
+      "migration_gate": "Coordination owns move. Preserve public synthetic fixtures, no change to historical receipt paths; replay positive and missing-segment cases."
+    },
+    {
+      "path": "tests/roku/run_http_codec.py",
+      "sha256": "9837f1ddc949dcfe9a1b3aacb2f15c73fa495b1d9f293f6a89d61e06100ebf67",
+      "category": "active_host_runner",
+      "proposed_destination": ".agents/tools/roku/run_http_codec.py",
+      "intent": "Transfiere MPEG-TS real por HTTP y clasifica los bytes en BrightScript.",
+      "imports": [
+        "argparse",
+        "contextlib",
+        "hashlib",
+        "http",
+        "http.server",
+        "json",
+        "pathlib",
+        "re",
+        "subprocess",
+        "tempfile",
+        "threading",
+        "urllib.error",
+        "urllib.request"
+      ],
+      "exact_path_consumers": [
+        ".agents/workspace/product-characterization/runs/coord-roku-post-0006-integration/README.md"
+      ],
+      "uses_relative_locations": true,
+      "migration_gate": "Retarget fixture/root references explicitly and rerun declared case population; preserve old command and receipt provenance."
+    },
+    {
+      "path": "tests/roku/run_live_source_probe.py",
+      "sha256": "5ffab7c27ef5b07e74863b38a7cd852137f6c5bf37deed8137593869ecb9c70e",
+      "category": "active_host_runner",
+      "proposed_destination": ".agents/tools/roku/run_live_source_probe.py",
+      "intent": "Caracteriza la ruta Live de una aplicación Roku verificada, sin red.",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "pathlib",
+        "re",
+        "run_candidate_probes",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "xml.etree",
+        "zipfile"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": true,
+      "migration_gate": "Retarget fixture/root references explicitly and rerun declared case population; preserve old command and receipt provenance."
+    },
+    {
+      "path": "tests/roku/run_portal_loopback.py",
+      "sha256": "0835e0731c882505c17cf3a9a65db3830779a29a50138ab4a68b82e58d0add6f",
+      "category": "active_host_runner",
+      "proposed_destination": ".agents/tools/roku/run_portal_loopback.py",
+      "intent": "Ejercita respuestas HTTP de un Portal ficticio y callbacks productivos.",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "http.server",
+        "json",
+        "pathlib",
+        "re",
+        "subprocess",
+        "tempfile",
+        "threading",
+        "urllib.error",
+        "urllib.request"
+      ],
+      "exact_path_consumers": [
+        "tests/roku/README.rst"
+      ],
+      "uses_relative_locations": true,
+      "migration_gate": "Retarget fixture/root references explicitly and rerun declared case population; preserve old command and receipt provenance."
+    },
+    {
+      "path": "tests/roku/run_product_probes.py",
+      "sha256": "23f56798c8c66e7428357c81b5fc7702ff8409830d8b4eb7d113b258d9c3f1bd",
+      "category": "active_host_runner",
+      "proposed_destination": ".agents/tools/roku/run_product_probes.py",
+      "intent": "Ejecuta regresiones dirigidas desde sus archivos productivos.",
+      "imports": [
+        "argparse",
+        "json",
+        "pathlib",
+        "re",
+        "subprocess",
+        "tempfile"
+      ],
+      "exact_path_consumers": [
+        ".agents/workspace/product-characterization/runs/coord-portal-continuation/receipt.json",
+        "tests/roku/README.rst"
+      ],
+      "uses_relative_locations": true,
+      "migration_gate": "Retarget fixture/root references explicitly and rerun declared case population; preserve old command and receipt provenance."
+    },
+    {
+      "path": "tests/roku/run_renewal_ownership_probe.py",
+      "sha256": "5cd3b49547747edbd29963b4e2c0768be9b535edc0b84fc43071de1587b75755",
+      "category": "active_host_runner",
+      "proposed_destination": ".agents/tools/roku/run_renewal_ownership_probe.py",
+      "intent": "Prueba callbacks de renovación sin iniciar Portal ni OTA.",
+      "imports": [
+        "argparse",
+        "json",
+        "pathlib",
+        "re",
+        "subprocess",
+        "tempfile"
+      ],
+      "exact_path_consumers": [
+        ".agents/workspace/product-characterization/runs/coord-autonomy-network/scope.json"
+      ],
+      "uses_relative_locations": true,
+      "migration_gate": "Retarget fixture/root references explicitly and rerun declared case population; preserve old command and receipt provenance."
+    },
+    {
+      "path": "tests/roku/run_session_stale_probe.py",
+      "sha256": "948863e9ceb44b39326a46dd6f9ad023b4e6a4c63fc5e50b53f0d7987c280b59",
+      "category": "active_host_runner",
+      "proposed_destination": ".agents/tools/roku/run_session_stale_probe.py",
+      "intent": "Prueba transición de sesión sin iniciar Portal ni OTA.",
+      "imports": [
+        "argparse",
+        "json",
+        "pathlib",
+        "re",
+        "subprocess",
+        "tempfile"
+      ],
+      "exact_path_consumers": [
+        ".agents/workspace/product-characterization/runs/coord-portal-continuation/receipt.json"
+      ],
+      "uses_relative_locations": true,
+      "migration_gate": "Retarget fixture/root references explicitly and rerun declared case population; preserve old command and receipt provenance."
+    },
+    {
+      "path": "tests/roku/run_startup_isolated.py",
+      "sha256": "61da71c99eacbba7f8ec62ae326d95bf2f20021df2a99bda3a7f76500ce0d221",
+      "category": "active_host_runner",
+      "proposed_destination": ".agents/tools/roku/run_startup_isolated.py",
+      "intent": "Ejecuta exclusivamente estado de arranque; no incluye código de transporte.",
+      "imports": [
+        "hashlib",
+        "pathlib",
+        "re",
+        "subprocess",
+        "sys",
+        "tempfile"
+      ],
+      "exact_path_consumers": [
+        ".agents/workspace/product-characterization/runs/coord-autonomy-network/scope.json"
+      ],
+      "uses_relative_locations": true,
+      "migration_gate": "Retarget fixture/root references explicitly and rerun declared case population; preserve old command and receipt provenance."
+    },
+    {
+      "path": "tests/roku/run_subtitle_loopback.py",
+      "sha256": "9548bd11a03d33e28bfb49df945ac2ff365d7fe3fe3b010ba87aa8e54771bed5",
+      "category": "active_host_runner",
+      "proposed_destination": ".agents/tools/roku/run_subtitle_loopback.py",
+      "intent": "Ejercita subtítulos sintéticos por HTTP local y render por posición.",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "http.client",
+        "http.server",
+        "json",
+        "pathlib",
+        "re",
+        "subprocess",
+        "tempfile",
+        "threading"
+      ],
+      "exact_path_consumers": [
+        ".agents/workspace/product-characterization/runs/coord-roku-post-0006-integration/README.md",
+        "build/roku-only/semantic/README.md"
+      ],
+      "uses_relative_locations": true,
+      "migration_gate": "Retarget fixture/root references explicitly and rerun declared case population; preserve old command and receipt provenance."
+    },
+    {
+      "path": "tests/roku/run_vod_duration_owner.py",
+      "sha256": "9161fbc0bd2b41801ef245a6f975444db35883a182df4d7141936c95e0c0033c",
+      "category": "active_host_runner",
+      "proposed_destination": ".agents/tools/roku/run_vod_duration_owner.py",
+      "intent": "Comprueba el callback de duración, sin alterar el ejecutor Portal custodiado.",
+      "imports": [
+        "argparse",
+        "pathlib",
+        "run_product_probes"
+      ],
+      "exact_path_consumers": [],
+      "uses_relative_locations": false,
+      "migration_gate": "Retarget fixture/root references explicitly and rerun declared case population; preserve old command and receipt provenance."
+    }
+  ]
+}

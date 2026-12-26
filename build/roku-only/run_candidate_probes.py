@@ -8,6 +8,7 @@ import tempfile
 from zipfile import ZipFile
 
 from build_candidate import ROOT, named_members, validate
+from profile_script_paths import read_archive_script
 
 PLAYER = "components/5ac93.brs"
 SCENE = "components/29bd4.brs"
@@ -32,9 +33,9 @@ def program_sources(zip_path):
         names = named_members(archive)
         archive.extractall(directory)
         validate(Path(directory), names)
-        a = archive.read(SCENE)
-        b = archive.read(PLAYER)
-        c = archive.read(PREFS)
+        a = read_archive_script(archive, SCENE)
+        b = read_archive_script(archive, PLAYER)
+        c = read_archive_script(archive, PREFS)
     startup = (ROKU / "fixtures/product-probes/startup-isolated.brs").read_bytes()
     startup = startup.replace(b"m.otaCalls = 1 and m.otaForce = false", b"m.otaCalls = 0")
     startup = routines(a, "init", "PlayStartupIntro", "OnIntroTimeout", "FinishIntro",

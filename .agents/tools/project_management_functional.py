@@ -2,6 +2,7 @@
 
 from collections import Counter
 from project_management_source_paths import app_relative, current_path
+import project_management_runtime_moves as runtime_moves
 
 import json
 from pathlib import Path
@@ -15,10 +16,6 @@ CONTROL = (".agents/workspace/product-characterization/runs/"
            "coord-autonomy-network/functional-recheck.json")
 CURRENT = (".agents/workspace/product-characterization/runs/"
            "coord-roku-live-window/current-recheck.json")
-
-
-PRODUCT_IDENTITY = (".agents/workspace/product-characterization/runs/"
-                    "coord-roku-product-identity/profile.json")
 
 
 def checked(root, entry):
@@ -85,25 +82,13 @@ def apply(root: Path, sheets, summary):
     source_census = json.loads(checked(root, receipt["source_census"]))
     if source_census != coverage.census(root, revision, traces):
         raise ValueError("Functional source census and trace do not reconcile")
-    moves = [(new, old, xml) for new, old, xml, rev in checked_component_aliases(
-        root, audit.read(root, C06_ALIASES)) if rev]
-    aliases = {old: new for new, old, _ in moves}
-    consumers = {xml: (new, old) for new, old, xml in moves}
-    identity = audit.read(root, PRODUCT_IDENTITY)
-    display_only = identity["checkout"]["identity_sources"]
+    prior_moves = [entry for entry in checked_component_aliases(
+        root, audit.read(root, C06_ALIASES)) if entry[-1]]
+    moves, consumers = runtime_moves.routes(root, prior_moves)
+    display_only = runtime_moves.visual_identity(root)
     for source in source_census["production_sources"]:
         original = source["path"]
-        current_locator = aliases.get(original, original)
-        if original in aliases and current_path(root, original).exists():
-            raise ValueError(f"Ambiguous current source path: {original}")
-        actual = current_path(root, current_locator).read_bytes()
-        if original in consumers:
-            new, old = consumers[original]
-            target = ("pkg:/" + app_relative(new)).encode()
-            previous = ("pkg:/" + app_relative(old)).encode()
-            if actual.count(target) != 1 or previous in actual:
-                raise ValueError(f"Unverified current script reference: {original}")
-            actual = actual.replace(target, previous)
+        actual = runtime_moves.sources(root, moves, consumers, original)
         observed = audit.digest(actual)
         allowed = display_only.get(app_relative(original), {})
         expected = source["sha256"]
@@ -190,7 +175,7 @@ def apply(root: Path, sheets, summary):
     sheets["Traceability Matrix"]["rows"].append([
         duration_log, "EXERCISES_SCOPE", "REC-04", "contradictory_etag_local_no_publish", CONTROL,
     ])
-    hybrid_readiness(root, sheets, summary, receipt, directed)
+    hybrid_readiness(root, sheets, summary, receipt, directed, moves)
     summary["audit_populations"]["directed_phase_records"] = len(directed)
     summary["functional_recheck"] = {
         "revision": revision, "roku_regression_pass": count, "additional_campaign_cases": 0,
@@ -201,7 +186,7 @@ def apply(root: Path, sheets, summary):
     }
 
 
-def hybrid_readiness(root, sheets, summary, receipt, directed):
+def hybrid_readiness(root, sheets, summary, receipt, directed, moves):
     """Mantiene las integraciones reales locales y las entregas nativas en ámbitos distintos."""
     inherited_revision = receipt["hybrid_scope_revision"]
     audit.git(root, "merge-base", "--is-ancestor", inherited_revision, "HEAD")
@@ -237,7 +222,7 @@ def hybrid_readiness(root, sheets, summary, receipt, directed):
             or len({case["label"] for case in portal["cases"]}) != 10
             or any(case["actual"] != case["expected"] for case in portal["cases"])
             or set(portal["sources_sha256"]) != {"source/a7f19.brs", "components/17c82.brs"}
-            or any(audit.digest(current_path(root, "XuperTV Roku vmanguangua fixed/" + path).read_bytes()) != digest
+            or any(audit.digest(current_path(root, "XuperTV Roku vmanguangua fixed/" + moves.get(path, path)).read_bytes()) != digest
                    for path, digest in portal["sources_sha256"].items())):
         raise ValueError("Portal loopback production evidence differs")
     path = portal_scope["path"]

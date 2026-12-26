@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 from zipfile import ZipFile
 
+from profile_script_paths import read_archive_script
 from run_candidate_probes import ROKU, routines
 
 HERE = Path(__file__).resolve().parent
@@ -19,8 +20,8 @@ def main():
     cli.add_argument("--expected", choices=("red", "green"), required=True)
     args = cli.parse_args()
     with ZipFile(args.archive) as archive:
-        source = archive.read("components/17c82.brs")
-        help_routine = routines(archive.read("source/f08ac.brs"), "Help_Get")
+        source = read_archive_script(archive, "components/17c82.brs")
+        help_routine = routines(read_archive_script(archive, "source/f08ac.brs"), "Help_Get")
     body = routines(source, "OnVodDetailWarning", "CloseVodDetail", "OnCodecWarningButton",
                     "ShowVodPlaybackError", "PlayVodDetail")
     if b"sub ClearPlaybackWarning()" in source:

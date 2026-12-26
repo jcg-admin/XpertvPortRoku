@@ -3,18 +3,25 @@ import argparse
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / ".agents/tools/roku"))
+from source_locator import alternatives, current
+
 PRODUCT = "components/17c82.brs"
 
 
 def load(root, name):
     if root.is_dir():
-        return (root / name).read_bytes()
+        return current(root, name).read_bytes()
     with ZipFile(root) as package:
-        return package.read(name)
+        matches = [member for member in package.namelist() if member in alternatives(name)]
+        if len(matches) != 1:
+            raise ValueError(f"Missing or ambiguous archive source: {name}")
+        return package.read(matches[0])
 
 
 def routines(source, names):

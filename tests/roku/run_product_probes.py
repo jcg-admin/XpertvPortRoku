@@ -1,14 +1,17 @@
 """Ejecuta regresiones dirigidas desde sus archivos productivos."""
 import argparse
 from pathlib import Path
+import sys
 import re
 import subprocess
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".agents/tools/roku"))
+from source_locator import current, revision_bytes
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 APP = "xupertv-roku/"
-HISTORICAL_APP = "XuperTV Roku vmanguangua fixed/"
 SUITES = {
     "poster-provenance": (3, {
         "components/17c82.brs": ["UrlHost", "RewriteUrlHost", "ExpandPosterFallbacks"],
@@ -62,18 +65,9 @@ def assemble(suite, revision=None):
     output = []
     if suite != "vod-cta":
         output.append((HERE / "check_value.brs").read_bytes())
-    prefix = APP
-    if revision is not None:
-        candidates = subprocess.check_output(
-            ["git", "-C", str(ROOT), "ls-tree", "--name-only", revision, "--",
-             APP.rstrip("/"), HISTORICAL_APP.rstrip("/")]
-        ).decode().splitlines()
-        (name,) = candidates
-        prefix = name + "/"
     for path, routine_names in SUITES[suite][1].items():
-        name = prefix + path
-        raw = ((ROOT / name).read_bytes() if revision is None else subprocess.check_output(
-            ["git", "-C", str(ROOT), "show", f"{revision}:{name}"]))
+        raw = (current(ROOT / APP, path).read_bytes() if revision is None
+               else revision_bytes(ROOT, revision, path))
         for routine in routine_names:
             regex = rb"^(function|sub) " + routine.encode() + rb"\(.*?^end \1\r?(?:\n|$)"
             matches = list(re.finditer(regex, raw, re.M | re.S))

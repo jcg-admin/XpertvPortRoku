@@ -993,6 +993,18 @@ def apply_component_aliases(root, sheets, summary):
                 "variante/origen; ManifestProxy: ventana HLS y segmentos; XuperTask: transporte "
                 "controlado de Portal; SrtTask: análisis de marcas y SRT por "
                 "HTTP loopback. La evidencia del entorno no acredita reproducción física.")
+    import project_management_runtime_moves as runtime_moves
+
+    extension = runtime_moves.verified_new_routes(root, [entry for entry in aliases if entry[-1]])
+    for old, new in sorted(extension.items()):
+        sheets["References"]["rows"].append([
+            "c06_runtime_route_rename_verified", f"{new} → {old} | {runtime_moves.MOVE_REVISION}",
+            runtime_moves.MOVES,
+        ])
+    if extension:
+        rtm[12] += (" 15 rutas adicionales con identidad de bytes y referencias XML verificadas "
+                    "contra el commit de traslado. No se agregan casos ni se acredita aceptación.")
+    summary["roku_additional_runtime_route_moves"] = len(extension)
     proof = ".agents/workspace/product-characterization/runs/coord-roku-semantic-tasks/profile.json"
     results = audit.read(root, proof)
     verified = sum(bool(revision) for _, _, _, revision in aliases)
@@ -1010,6 +1022,11 @@ def apply_product_identity(root, sheets, summary):
     """Vincula la migración de identidad sin transferir aceptación física."""
     from project_management_source_paths import current_path
 
+    import project_management_runtime_moves as runtime_moves
+
+    prior = [entry for entry in checked_component_aliases(
+        root, audit.read(root, C06_ALIASES)) if entry[-1]]
+    moves, consumers = runtime_moves.routes(root, prior)
     proof = ".agents/workspace/product-characterization/runs/coord-roku-product-identity/profile.json"
     record = audit.read(root, proof)
     checkout = record["checkout"]
@@ -1026,14 +1043,15 @@ def apply_product_identity(root, sheets, summary):
     files = [path for path in files.decode().split("\0") if path]
     old = audit.git(root, "ls-tree", "-r", "--name-only", "-z", moved + "^", "--", historical)
     expected = {p.removeprefix(historical + "/") for p in old.decode().split("\0") if p}
-    allow = checkout["identity_sources"]
+    allow = runtime_moves.visual_identity(root)
     if {p.removeprefix(active + "/") for p in files} != expected or len(files) != 79:
         raise ValueError("Root move must preserve the historical source inventory")
     for relative, pair in allow.items():
         logical = active + "/" + relative
         if (relative not in expected
                 or audit.digest(audit.git(root, "show", f"{moved}:{logical}")) != pair["before"]
-                or audit.digest(current_path(root, logical).read_bytes()) != pair["after"]):
+                or audit.digest(runtime_moves.sources(root, moves, consumers, logical))
+                != pair["after"]):
             raise ValueError(f"Identity source hash differs: {relative}")
     if audit.digest((root / active / "NOTICE.txt").read_bytes()) != record["notice_sha256"]:
         raise ValueError("Historical product attribution changed")
@@ -1072,3 +1090,52 @@ def apply_build_architecture(root, sheets, summary):
     rtm[12] += (" Validación con Node/BSC, sin Python en el runtime. "
                 "Compilación e inventario no admiten liberación ni reemplazan pruebas BrightScript.")
     summary["roku_source_compile_control"] = 1
+
+
+
+def apply_runtime_semantic_result(root, sheets, summary):
+    """Registra administración de rutas y corrección sin sumar campañas."""
+    run = ".agents/workspace/product-characterization/runs/coord-roku-runtime-semantic/"
+    source = run + "hls-migration.json"
+    proof = audit.read(root, source)
+    classification = audit.read(root, run + "python-classification-aa05e97.json")
+    snapshot = audit.read(root, run + "python-snapshot.json")
+    if (proof["scope"] != "relocation_only_not_behavior" or proof["physical"] != "NOT_RUN"
+            or proof["baseline_python"] != 60 or proof["remaining_python"] != 59
+            or proof["strict_zero_pass"] is not False or len(classification["files"]) != 60
+            or snapshot["python_count"] != 59 or snapshot["unexpected"] or snapshot["stale"]):
+        raise ValueError("Unsupported Python runner migration")
+    if (root / proof["from"]).exists() or not (root / proof["to"]).is_file():
+        raise ValueError("HLS executor did not migrate")
+    for label in ("positive", "negative"):
+        original = (root / (run + f"hls-before-{label}.json")).read_bytes()
+        after = (root / (run + f"hls-after-{label}.json")).read_bytes()
+        if original != after or proof["reports"][label] != {
+            "sha256": audit.digest(after), "bytes": len(after),
+        }:
+            raise ValueError("HLS migration changes the fixture outcome")
+    callbacks = run + "runtime-regressions.log"
+    lines = (root / callbacks).read_text().splitlines()
+    if not {"SUMMARY red 2 PASS 2 FAIL", "SUMMARY green 4 PASS 0 FAIL",
+            "SUMMARY catalogue_revisit 8 PASS 0 FAIL"} <= set(lines):
+        raise ValueError("Incomplete productive callback or catalogue evidence")
+    refs = sheets["References"]["rows"]
+    refs.extend([
+        ["roku_python_migration_snapshot", "59 rutas; inventario temporal, no cero", source],
+        ["roku_current_terminal_callbacks", "RED/GREEN local en el perfil productivo", callbacks],
+    ])
+    for path, scope in ((source, "hls_relocation_exact"), (callbacks, "local_scenegraph_model")):
+        sheets["Traceability Matrix"]["rows"].append([path, "EXERCISES_SCOPE", KEY, scope, path])
+    note = (" Se verificaron 19 rutas semánticas; callbacks terminales desfasados corregidos "
+            "en el perfil productivo de fuentes, no en el ZIP 0006. El catálogo reabierto "
+            "conserva el dueño de su página. Traslado HLS equivalente: 59 rutas Python pendientes.")
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + source + " | " + callbacks
+    rtm[12] += note
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += note
+    task[20] += " | " + callbacks
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += note
+    summary["roku_legacy_python_paths"] = 59

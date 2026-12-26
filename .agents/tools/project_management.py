@@ -736,6 +736,7 @@ def build(root):
     project_management_roku_native.apply_component_aliases(root, sheets, summary)
     project_management_roku_native.apply_product_identity(root, sheets, summary)
     project_management_roku_native.apply_build_architecture(root, sheets, summary)
+    project_management_roku_native.apply_runtime_semantic_result(root, sheets, summary)
     project_management_roku_native.apply_physical_0006(root, sheets, summary)
     project_management_roku_native.apply_native_diagnostics_cut(root, sheets, summary)
     project_management_d05_flags.apply_flags_result(root, sheets, summary)

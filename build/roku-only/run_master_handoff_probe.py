@@ -7,16 +7,14 @@ import subprocess
 import tempfile
 from zipfile import ZipFile
 
+from profile_script_paths import read_script
 from run_candidate_probes import ROKU, routines
 
 HERE = Path(__file__).resolve().parent
 
 
 def load(source, name):
-    if source.is_dir():
-        return (source / name).read_bytes()
-    with ZipFile(source) as archive:
-        return archive.read(name)
+    return read_script(source, name)
 
 
 def load_named_task(source, current, historical):
@@ -37,7 +35,7 @@ def main():
     cli.add_argument("brs", type=Path)
     cli.add_argument("--expected", choices=("red", "green"), required=True)
     args = cli.parse_args()
-    proxy = load(args.source, "components/Tasks/68d2f.brs")
+    proxy = load_named_task(args.source, "components/Tasks/manifest_proxy.brs", "components/Tasks/68d2f.brs")
     proxy, count = re.subn(rb"(?ms)^function FetchManifest\([^\n]*\n.*?^end function\r?\n", b"", proxy)
     if count != 1:
         raise ValueError("Cannot replace transport boundary")
