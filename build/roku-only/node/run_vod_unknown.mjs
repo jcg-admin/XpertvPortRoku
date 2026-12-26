@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+function routine(data, name) {
+  const matches = [...data.matchAll(new RegExp(`^(sub|function) ${name}\\([^\\n]*\\n[\\s\\S]*?^end \\1\\r?$`, "gmi"))];
+  assert.equal(matches.length, 1, name);
+  return matches[0][0];
+}
+
+const [source, brs, phase] = process.argv.slice(2);
+assert.ok(source && brs && ["red", "green"].includes(phase));
+const read = (name) => readFileSync(join(source, name), "utf8");
+const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
+const player = read("components/VideoPlayer.brs");
+let support = here("../../../.agents/workspace/product-characterization/runs/coord-hevc-route-gate/doubles.brs")
+  .split("sub Main()")[0];
+support = support.replace(routine(support, "Hardware_CodecSupported"),
+  routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"))
+  .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1}");
+const parts = ["TryStartVod", "VodVariantScore", "SwitchVodVariantByIndex"].map((name) => routine(player, name));
+const cases = [
+  ["start unknown", 'm.av1 = invalid\nRouteCase("start unknown", false, "bridge.invalid",[Variant("AV1")],"AV1",1,0)', 3, true],
+  ["switch unknown", 'SwitchCase("switch unknown", invalid, 1, 0)', 2, true],
+  ["start explicit", 'm.av1 = false\nRouteCase("start explicit", false, "bridge.invalid",[Variant("AV1")],"AV1",0,1)', 3, false],
+  ["switch explicit", 'SwitchCase("switch explicit", false, 0, 1)', 2, false],
+  ["switch supported", 'SwitchCase("switch supported", true, 1, 0)', 2, false],
+];
+const dir = mkdtempSync(join(tmpdir(), "xpr-vod-unknown-"));
+try {
+  for (const [name, body, count, oldError] of cases) {
+    const file = join(dir, "probe.brs");
+    writeFileSync(file, [...parts, support, here("vod_unknown_fixture.brs"),
+      here("../../../tests/roku/check_value.brs"),
+      `sub Main()\nm.failures = 0\n${body}\nprint "FAILURES=";m.failures.ToStr()\nend sub`].join("\n"));
+    const r = spawnSync(resolve(brs), ["-r", dir, file], {encoding:"utf8",timeout:15000});
+    assert.ifError(r.error);
+    assert.equal(r.status, 0, r.stderr);
+    if (phase === "red" && oldError) {
+      assert.match(r.stderr, /Attempting to NOT non-boolean value\.\s+value type: Invalid/);
+      assert.doesNotMatch(r.stdout, /FAILURES=/);
+      console.log(`RED ${name}: Invalid cannot be negated (interpreter exit 0)`);
+    } else {
+      assert.equal(r.stderr, "");
+      assert.equal([...r.stdout.matchAll(/^PASS \{/gm)].length, count, r.stdout);
+      assert.match(r.stdout, /FAILURES= 0\s*$/);
+      console.log(`PASS ${name}: ${count}/${count}`);
+    }
+  }
+} finally {
+  rmSync(dir, {recursive:true,force:true});
+}
