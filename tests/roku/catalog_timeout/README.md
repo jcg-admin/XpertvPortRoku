@@ -29,6 +29,7 @@ Desde la raíz y con los perfiles brs 0.45.0 y BrighterScript 0.73.9:
     python -B tests/roku/catalog_timeout/replay.py XuperTV-Roku-only-candidate-0003.zip /path/to/brs --expected red
     python -B build/roku-only/build_candidate.py --revision FULL_COMMIT --profile 0003-catalog --bsc /path/to/bsc --proof proof.json local-only.zip
     python -B tests/roku/catalog_timeout/replay.py local-only.zip /path/to/brs --expected green
+    python -B tests/roku/catalog_timeout/replay_parser.py local-only.zip /path/to/brs --expected green
 
 Las pruebas de sesión, arranque y portal controlado siguen por separado.
 Sólo los resultados posteriores sobre el Roku pueden confirmar la causa

@@ -25,6 +25,8 @@ function event_for(src as Object, payload as Dynamic) as Object
 end function
 function Api_ParseOp(raw as String, status = invalid as Dynamic) as Dynamic
     if raw = "session_expired"
+        if status <> invalid and status.allowRenew = false then return invalid
+        m.renewSignals = m.renewSignals + 1
         if status <> invalid then status.renewing = true
         return invalid
     end if
@@ -73,6 +75,7 @@ sub reset_catalog()
     m.vodTotal = 0
     m.vodLoadingMore = false
     m.vodPageTask = invalid
+    m.renewSignals = 0
     m.vodRenewWaitPage = 0
     m.vodFailedPage = 0
     m.gridState = "loading"

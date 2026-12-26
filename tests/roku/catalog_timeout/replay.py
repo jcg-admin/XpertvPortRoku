@@ -53,7 +53,7 @@ def main():
     expected_count = 21
     if args.expected == "green":
         fixture = fixture.replace(b"    ' EXTENDED_CATALOG_TESTS", (HERE / "extended_fixture.brs").read_bytes())
-        expected_count += 9
+        expected_count += 10
     checker = (HERE.parent / "check_value.brs").read_bytes()
     result = run(args.brs, b"\n".join((routines(content, names), checker,
                                     fixture)))

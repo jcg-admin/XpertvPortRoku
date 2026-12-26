@@ -12,6 +12,7 @@
     ResumeVodPageAfterRenewal()
     check_value("repeated expiry cannot loop catalog", "[1,1]", FormatJson(m.starts))
     check_value("repeated expiry opens explicit recovery", 1, m.vodFailedPage)
+    check_value("renewed owner never requests a second renewal", 1, m.renewSignals)
 
     reset_catalog()
     LoadVodPage(1)

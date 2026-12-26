@@ -1,5 +1,5 @@
 diff --git a/components/17c82.brs b/components/17c82.brs
-index 1a565ef..45fb8f0 100644
+index 1a565ef..4da305c 100644
 --- a/components/17c82.brs
 +++ b/components/17c82.brs
 @@ -88,0 +89,4 @@ sub init()
@@ -109,7 +109,7 @@ index 1a565ef..45fb8f0 100644
 +    if not OwnedVodPageEvent(event) then return
 +    page = m.pendingVodPage
 +    RetireVodPage()
-+    status = {renewing:false}
++    status = {renewing:false, allowRenew:not m.vodRenewRetried}
 +    data = Api_ParseOp(event.GetData(), status)
 @@ -402,2 +477,6 @@ sub OnVodPageResp(event as Object)
 -        m.vodLoadingMore = false
@@ -181,3 +181,9 @@ index 78a6bde..1a0fbb0 100644
 @@ -5 +5 @@ minor_version=0
 -build_version=52
 +build_version=54
+diff --git a/source/a7f19.brs b/source/a7f19.brs
+index bbc9e4c..1d257ac 100644
+--- a/source/a7f19.brs
++++ b/source/a7f19.brs
+@@ -153,0 +154 @@ function Api_ParseOp(rawResp as String, status = invalid as Dynamic) as Dynamic
++        if status <> invalid and status.allowRenew = false then return invalid
