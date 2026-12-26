@@ -13,7 +13,9 @@ def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("sdk", type=Path)
     cli.add_argument("output", type=Path)
-    cli.add_argument("--mutant", action="store_true")
+    mutations = cli.add_mutually_exclusive_group()
+    mutations.add_argument("--mutant", action="store_true")
+    mutations.add_argument("--reverse-audio-ties", action="store_true")
     args = cli.parse_args()
     sdk = args.sdk.resolve(strict=True)
     output = args.output.resolve()
@@ -30,6 +32,11 @@ def main():
         if fragment.count(old) != 1:
             raise ValueError("Could not apply exact original mutation")
         fragment = fragment.replace(old, "")
+    if args.reverse_audio_ties:
+        old = "a.Index.CompareTo(b.Index)"
+        if fragment.count(old) != 1:
+            raise ValueError("Could not apply exact audio tie mutation")
+        fragment = fragment.replace(old, "b.Index.CompareTo(a.Index)")
     declarations = output / "Declarations.cs"
     declarations.write_text("using System; using System.IO; using System.Text; using System.Collections.Generic; using System.Text.RegularExpressions;\n"
                             "internal static partial class Replay {\n" + fragment + "}\n")

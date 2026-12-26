@@ -18,6 +18,12 @@ internal static partial class Replay
         Check(baseline == "-map 0:a:1? -disposition:a:0 default -metadata:s:a:0 language=spa" +
             " -map 0:a:0? -disposition:a:1 0 -metadata:s:a:1 language=eng",
             "Sparse indices map physical audio ordinals and keep declared priority");
+        const string tied = "Stream #0:2(eng): Audio: aac\nStream #0:4(es-MX): Audio: aac\n" +
+            "Stream #0:9(eng): Audio: aac\n";
+        Check(AudioMap(tied, "") == "-map 0:a:1? -disposition:a:0 default -metadata:s:a:0 language=spa" +
+            " -map 0:a:0? -disposition:a:1 0 -metadata:s:a:1 language=eng" +
+            " -map 0:a:2? -disposition:a:2 0 -metadata:s:a:2 language=eng",
+            "Tied tracks retain their original audio ordinal order");
         Check(AudioMap(english + video + spanish, "") == baseline,
             "Video language metadata cannot relabel the previous audio stream");
         Check(AudioMap(english + spanish + subtitle, "") == baseline,
