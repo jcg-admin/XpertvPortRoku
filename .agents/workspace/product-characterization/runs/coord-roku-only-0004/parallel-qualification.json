@@ -1,0 +1,24 @@
+{
+  "authority_message": "Sentinel_88fa0fddf9cc8191b5f1b28a2ff66fc7",
+  "ownership": "XPR-COORD-01",
+  "physical_candidate": "2.0.54",
+  "lab_package": "XuperTV-Roku-0004-LAB-C06.zip",
+  "lab_library_file_id": "libfile_670dbeb914e48191a92ccc317751b375",
+  "lab_registered_version": "2.0.154",
+  "lab_physical": "NOT_RUN",
+  "authority_to_install": "Direction",
+  "last_monitor": {
+    "scope": "reported_by_direction_on_0004",
+    "samples": 33,
+    "expected_foreground": 25,
+    "foreground_unavailable": 8,
+    "media_forbidden": 23,
+    "media_transport_unavailable": 2,
+    "media_states": 0
+  },
+  "parallel_fronts": {
+    "roku": "XPR-TSK-ASIS-C06-01",
+    "desktop": "XPR-COORD-OBL-D05",
+    "build_quality": "XPR-COORD-OBL-PROFILES"
+  }
+}

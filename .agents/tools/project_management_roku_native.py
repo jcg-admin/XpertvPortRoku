@@ -296,3 +296,66 @@ def apply_catalog_physical_observation(root, sheets, summary):
     summary["roku_only_candidate"].update(physically_installed=3, physical_not_run=14)
     summary["roku_catalog_candidate"].update(physical_not_run=14, physical_fail=2, physical_review=2)
     summary["roku_catalog_physical"] = {"failed_cases": 2, "partial_cases": 2, "blocked_criteria": 1}
+
+
+PARALLEL_QUALIFICATION = CANDIDATE + "parallel-qualification.json"
+
+
+def apply_parallel_qualification(root, sheets, summary):
+    """Vincula el laboratorio sin contarlo como candidato o mérito físico."""
+    record = audit.read(root, PARALLEL_QUALIFICATION)
+    packages = audit.read(root, "tests/roku/native/packages.json")
+    lab = packages[record["lab_registered_version"]]
+    evidence = audit.read(root, lab["proof_path"])
+    original = packages[record["physical_candidate"]]
+    monitor = record["last_monitor"]
+    audit.git(root, "merge-base", "--is-ancestor", lab["receipt_revision"], "HEAD")
+    if (record["lab_package"] != lab["name"]
+            or record["lab_registered_version"] != "2.0.154"
+            or record["physical_candidate"] != "2.0.54"
+            or record["lab_physical"] != "NOT_RUN"
+            or record["authority_to_install"] != "Direction"
+            or evidence["native_execution"] != "NOT_RUN" or evidence["installed"] is not False
+            or evidence["engineering_only"] is not True or evidence["reproducible_builds"] != 2
+            or evidence["archive"]["sha256"] != original["sha256"]
+            or evidence["candidate_sha256"] != lab["sha256"]
+            or evidence["source_revision"] != lab["revision"]
+            or monitor["samples"] != monitor["expected_foreground"] + monitor["foreground_unavailable"]
+            or monitor["expected_foreground"] != monitor["media_forbidden"] + monitor["media_transport_unavailable"]
+            or monitor["media_states"] != 0):
+        raise ValueError("Unsupported Roku lab readiness or physical attribution")
+
+    sheets["References"]["rows"].append([
+        "roku_0004_lab_ready_not_run", lab["name"], PARALLEL_QUALIFICATION,
+    ])
+    sheets["Deliverables"]["rows"].append([
+        lab["name"], "engineering_profile_ready_not_run", lab["revision"],
+        PARALLEL_QUALIFICATION, "native_tooling",
+    ])
+    locator = "Library:" + record["lab_library_file_id"]
+    sheets["Evidence Register"]["rows"].append([
+        TASK, lab["name"], locator, lab["sha256"], evidence["candidate_bytes"], record["ownership"],
+        lab["revision"], "available", "custody_verified", "instrumented_profile_not_run", PARALLEL_QUALIFICATION,
+    ])
+    sheets["Traceability Matrix"]["rows"].append([
+        locator, "EXERCISES_SCOPE", KEY, "native_tooling_not_run", PARALLEL_QUALIFICATION,
+    ])
+    sheets["Audit Findings"]["rows"].append([
+        KEY, "0004: el monitor no obtuvo estados del reproductor", "open",
+        "Dirección: 33 muestras; 25 app al frente, 8 sin respuesta. Media: 23 HTTP 403 y "
+        "2 fallas de transporte. No prueba falla del proveedor ni estado de Video.",
+        PARALLEL_QUALIFICATION, "Cotejar Video en BrightScript con el perfil LAB y observación audiovisual.",
+    ])
+    action = (" LAB C06 2.0.154 disponible, no instalado ni ejecutado. RO-04 exige cronología "
+              "de pantalla negra y recuperación en Roku; RO-01 y RO-02 siguen separados. "
+              "No bloquea el trabajo de reproducción, Desktop D05 o regresión Build/Quality.")
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += action
+    task[20] += " | " + PARALLEL_QUALIFICATION
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += action
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + PARALLEL_QUALIFICATION
+    rtm[12] += action
+    summary["parallel_qualification"] = {"engineering_profiles_ready": 1, "engineering_native_results": 0}
