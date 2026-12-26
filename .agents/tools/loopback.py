@@ -6,8 +6,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from desktop_source_layout import desktop_source_path
+
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "xupertv-roku/installer/XuperTvBridge.cs"
+SOURCE = desktop_source_path(ROOT, "bridge")
 FIXTURE = r"""
 using System;
 using System.IO;

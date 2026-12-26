@@ -1,0 +1,27 @@
+"""Localiza fuentes activas sin modificar localizadores de recibos Git."""
+
+from pathlib import Path
+
+
+_SOURCE_PATHS = {
+    "bridge": ("desktop/bridge/XuperTvBridge.cs", "xupertv-roku/installer/XuperTvBridge.cs"),
+    "installer": (
+        "desktop/installer/XuperTvInstaller.cs",
+        "xupertv-roku/installer/XuperTvInstaller.cs",
+    ),
+}
+
+
+def desktop_source_path(root: Path, component: str) -> Path:
+    """Admite un solo archivo explícito para el componente solicitado."""
+    if component not in _SOURCE_PATHS:
+        raise ValueError(f"Unknown Desktop component: {component}")
+    root = root.resolve(strict=True)
+    paths = [root / relative for relative in _SOURCE_PATHS[component]]
+    present = [path for path in paths if path.exists() or path.is_symlink()]
+    if len(present) != 1:
+        raise ValueError(f"Expected exactly one {component} source")
+    path = present[0]
+    if not path.is_file() or path.resolve(strict=True) != path:
+        raise ValueError(f"Expected a regular in-tree {component} source")
+    return path

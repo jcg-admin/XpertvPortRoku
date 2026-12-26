@@ -68,4 +68,3 @@ class DesktopSourceLayoutTests(unittest.TestCase):
         self.assertEqual(module.desktop_source_path(self.root, "installer"), expected)
         with self.assertRaisesRegex(ValueError, "Unknown Desktop component"):
             module.desktop_source_path(self.root, "../bridge")
-

@@ -1,0 +1,6 @@
+test_ambiguous_bridge_rejected (test_desktop_source_layout.DesktopSourceLayoutTests.test_ambiguous_bridge_rejected) ... ok
+test_copy_does_not_qualify_as_bridge (test_desktop_source_layout.DesktopSourceLayoutTests.test_copy_does_not_qualify_as_bridge) ... ok
+test_installer_locator_is_component_specific (test_desktop_source_layout.DesktopSourceLayoutTests.test_installer_locator_is_component_specific) ... ok
+test_legacy_bridge (test_desktop_source_layout.DesktopSourceLayoutTests.test_legacy_bridge) ... ok
+test_standalone_bridge (test_desktop_source_layout.DesktopSourceLayoutTests.test_standalone_bridge) ... ok
+OK
