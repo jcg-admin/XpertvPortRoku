@@ -54,6 +54,25 @@ function Hardware_CodecSupported(info as Object, codecLabel as String) as Dynami
     if codecLabel = "AV1" then return info.av1
     return invalid
 end function
+function Hardware_DescribeDeclaredMedia(data as Dynamic, info as Object) as Object
+    container = ""
+    protocol = ""
+    if data <> invalid and GetInterface(data, "ifAssociativeArray") <> invalid
+        format = LCase(SafeStr(data.videoFormat).Trim())
+        compact = format.Replace("-", "").Replace("_", "").Replace(" ", "")
+        if compact = "ts" or compact = "mpegts" or compact = "mpeg2ts" or compact = "mpeg2transportstream"
+            container = "mpeg-ts"
+        else if compact = "mp4" or compact = "fmp4"
+            container = compact
+        else if format = "hls" or format = "m3u8"
+            protocol = "hls"
+        end if
+    end if
+    codec = Hardware_CodecFromMetadata(data)
+    ' La capacidad de la familia no acredita el perfil, el transporte ni la reproducción.
+    return {container: container, protocol: protocol, codec: codec,
+            codecCapability: Hardware_CodecSupported(info, codec)}
+end function
 function Hardware_Detect() as Object
     di = CreateObject("roDeviceInfo")
     if di = invalid then return { modelName: "Roku no determinado", model: "", videoMode: "No determinado" }

@@ -1,0 +1,7 @@
+PASS {"actual":true,"expected":true,"label":"TS container does not establish protocol or codec"}
+PASS {"actual":true,"expected":true,"label":"HLS protocol does not establish its underlying container"}
+PASS {"actual":true,"expected":true,"label":"A declared MP4 does not override negative codec capability"}
+PASS {"actual":true,"expected":true,"label":"No hardware evidence keeps declared codec capability unknown"}
+PASS {"actual":true,"expected":true,"label":"Unknown container and unknown codec capability are independent"}
+PASS {"actual":true,"expected":true,"label":"Missing declaration leaves all fields unknown"}
+FAILURES= 0

@@ -25,6 +25,8 @@ try {
     extract("xupertv-roku/source/PortalApi.brs", "CoerceInteger"),
     extract(capabilities, "Hardware_CodecLabel"),
     extract(capabilities, "Hardware_CodecFromMetadata"),
+    extract(capabilities, "Hardware_CodecSupported"),
+    extract(capabilities, "Hardware_DescribeDeclaredMedia"),
     ...["CodecVariantEvidenceTests.brs", "check_value.brs"].map(
       (name) => readFileSync(new URL("tests/roku/" + name, root), "utf8")),
   ].join("\n"));
