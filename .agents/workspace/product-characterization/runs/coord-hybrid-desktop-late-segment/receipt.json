@@ -1,0 +1,19 @@
+{
+  "assignment": "XPR-COORD-OBL-D02-R02",
+  "integrated_revision": "43419c3",
+  "isolated_revision": "9281c642ac233aae08d08821e83436f69f114959",
+  "scope": "portable_actual_source_with_in_memory_transport_and_cleanup_double",
+  "green": {
+    "pass": 3,
+    "fail": 0,
+    "sha256": "8c4454ba2e61276d2522e704fac1bcfac599820c493ca9af28b441ae5672524a"
+  },
+  "mutation_control": {
+    "failed_as_expected": true,
+    "sha256": "ef6b5b0a73c3ab08b972865d14796653a39afdb1934ec3050a94722194dab5c4"
+  },
+  "native_socket": "NOT_RUN",
+  "native_scheduler": "NOT_RUN",
+  "windows": "NOT_RUN",
+  "roku_physical": "NOT_RUN"
+}

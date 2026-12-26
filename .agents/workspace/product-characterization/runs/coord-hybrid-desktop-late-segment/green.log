@@ -1,0 +1,4 @@
+Bridge_sha256=2648982ff6a70c98c9da61dcde0ee89b16b41716708804f1c8ebba66fd3dc883
+PASS STOP during segment header suppresses retired bytes
+PASS Delayed STOP cleanup preserves successor directory
+PASS Reused SID delivers only successor segment
