@@ -1,0 +1,369 @@
+diff --git a/components/17c82.brs b/components/17c82.brs
+index d55b195694c6f339231a230fa3166c3dd0cf0d5e..8ab6cd7bad18b4497db74f4c639f4d476e6dd8c6 100644
+--- a/components/17c82.brs
++++ b/components/17c82.brs
+@@ -346,11 +346,13 @@ sub OnCategoriesResp(event as Object)
+     data = Api_ParseOp(raw, status)
+     if data = invalid
+         m.retryColumns = status.renewing and not m.columnsRetried
++        DiagnosticsEmit("catalog", "invalid_response", 0, -1)
+         SetGridError("columns", "respuesta inválida: " + Left(SafeStr(raw), 220))
+         return
+     end if
+     cats = []
+     if Type(data) <> "roAssociativeArray"
++        DiagnosticsEmit("catalog", "invalid_response", 0, -1)
+         SetGridError("columns", "respuesta inválida")
+         return
+     end if
+@@ -359,6 +361,7 @@ sub OnCategoriesResp(event as Object)
+     if hasChildren then cats = data.childColumnList
+     if hasList and cats.Count() = 0 then cats = data.list
+     if not hasChildren and not hasList and (data.childColumnList <> invalid or data.list <> invalid)
++        DiagnosticsEmit("catalog", "invalid_response", 0, -1)
+         SetGridError("columns", "lista inválida")
+         return
+     end if
+@@ -366,6 +369,7 @@ sub OnCategoriesResp(event as Object)
+     if nav.id = "vivo" then cats = InjectFavCategory(cats)
+     m.catCache[nav.id] = cats
+     m.categories = cats
++    DiagnosticsEmit("catalog", "ok", 0, -1)
+     RefreshFavCategoryLabel()
+     if nav.id = "vivo" and m.startupActive
+         BeginLiveStartup()
+@@ -382,6 +386,7 @@ sub OnCategoriesError(event as Object)
+     if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return
+     if m.NAV[m.navIdx].id <> "vivo" then return
+     if Api_LicenseGone(event.GetData()) then return
++    DiagnosticsEmit("catalog", "transport_error", 0, -1)
+     SetGridError("columns", event.GetData())
+ end sub
+ function VodPageContext() as String
+@@ -436,6 +441,12 @@ function RetryFailedVodPage() as Boolean
+ end function
+ sub RecordVodPageFailure(page as Integer, detail as String)
+     m.vodFailedPage = page
++    reason = "invalid_response"
++    if detail = "timeout_20s" or detail = "timeout_11s" then reason = "timeout"
++    if detail = "operación ausente" then reason = "unavailable"
++    if detail = "solicitud no completada" then reason = "transport_error"
++    if m.rawItems.Count() > 0 then reason = "partial"
++    DiagnosticsEmit("catalog", reason, 0, -1)
+     if m.rawItems.Count() = 0
+         SetGridError("filter página " + page.ToStr(), detail)
+     else
+@@ -495,6 +506,7 @@ sub OnVodPageResp(event as Object)
+         m.rawItems.Push(a)
+     end for
+     m.vodLoadingMore = false
++    if m.vodTotal <> invalid and m.rawItems.Count() < m.vodTotal then DiagnosticsEmit("catalog", "partial", 0, -1) else DiagnosticsEmit("catalog", "ok", 0, -1)
+     ApplyVodFilter(true)
+     RenderHeader() : RenderGrid()
+     MaybeEnterPending()
+@@ -619,6 +631,7 @@ sub OnItemsResp(event as Object)
+     raw = event.GetData()
+     data = Api_ParseOp(raw)
+     if data = invalid
++        DiagnosticsEmit("catalog_live", "invalid_response", 0, -1)
+         SetGridError("channelList", "respuesta inválida: " + Left(SafeStr(raw), 220))
+         return
+     end if
+@@ -630,6 +643,7 @@ sub OnItemsResp(event as Object)
+     end if
+     m.items     = items
+     m.itemCache[key] = items
++    DiagnosticsEmit("catalog_live", "ok", 0, -1)
+     m.gridIdx   = 0
+     m.rowOffset = 0
+     m.gridState = Tern(items.Count() > 0, "ready", "empty")
+@@ -678,6 +692,19 @@ sub OnItemsError(event as Object)
+         m.activeItemCacheKey = ""
+     end if
+     if Api_LicenseGone(event.GetData()) then return
++    outcome = "transport_error"
++    if m.NAV[m.navIdx].id = "vivo"
++        ' Sólo parcial si hay datos de otra categoría ya observados.
++        for each cacheKey in m.itemCache
++            if Left(cacheKey, 5) = "vivo:" and m.itemCache[cacheKey].Count() > 0
++                outcome = "partial"
++                exit for
++            end if
++        end for
++        DiagnosticsEmit("catalog_live", outcome, 0, -1)
++    else
++        DiagnosticsEmit("catalog", outcome, 0, -1)
++    end if
+     if m.startupActive
+         if TryNextStartupCategory() then return
+         m.startupActive = false
+diff --git a/components/29bd4.brs b/components/29bd4.brs
+index 27764c3e0580c961e31712c9a9da72d5da99966d..73ca29481120a905a24e73c30cb95d5b23433a16 100644
+--- a/components/29bd4.brs
++++ b/components/29bd4.brs
+@@ -119,12 +119,17 @@ sub OnSessionStale(event as Object)
+     if not v4a26() then return
+     RegisterAccount()
+ end sub
++function AuthDiagnosticKind() as String
++    if m.enteredHome = true then return "renewal"
++    return "authentication"
++end function
+ sub RegisterAccount()
+     m.renewing = true
+     v4a27()
+     m.fp = v4a34()
+     t = Api_OpTask("snToken", m.fp)
+     if t = invalid
++        DiagnosticsEmit(AuthDiagnosticKind(), "unavailable", 0, -1)
+         RenewFailed("sin plantilla de alta")
+         return
+     end if
+@@ -142,6 +147,7 @@ sub OnRenewSnToken(event as Object)
+     m.regTask = invalid
+     data = Api_ParseOp(event.GetData())
+     if data = invalid or not IsValidStr(data.snToken)
++        DiagnosticsEmit(AuthDiagnosticKind(), "invalid_response", 0, -1)
+         RenewFailed("snToken sin token")
+         return
+     end if
+@@ -154,6 +160,7 @@ sub OnRenewSnToken(event as Object)
+     m.newSnToken = data.snToken
+     t = Api_OpTask("active", { snToken: m.newSnToken, sn: m.newSn })
+     if t = invalid
++        DiagnosticsEmit(AuthDiagnosticKind(), "unavailable", 0, -1)
+         RenewFailed("sin plantilla de activacion")
+         return
+     end if
+@@ -172,6 +179,7 @@ sub OnRenewActive(event as Object)
+     m.actTask = invalid
+     data = Api_ParseOp(event.GetData())
+     if data = invalid or not IsValidStr(data.userId)
++        DiagnosticsEmit(AuthDiagnosticKind(), "invalid_response", 0, -1)
+         RenewFailed("active sin userId")
+         return
+     end if
+@@ -195,6 +203,7 @@ sub OnRenewActive(event as Object)
+     m.renewing = false
+     if m.retryTimer <> invalid then m.retryTimer.control = "stop"
+     m.authDone = true
++    DiagnosticsEmit(AuthDiagnosticKind(), "ok", 0, -1)
+     m.homeScreen.sessionRenewed = m.enteredHome
+     if m.enteredHome
+         ShowHome()
+diff --git a/components/41e70.brs b/components/41e70.brs
+index edf2679863bfbb349f17c466fad0df6eca7cb20d..277abc5bf9e65c448206342bc54ce262ee8bfd34 100644
+--- a/components/41e70.brs
++++ b/components/41e70.brs
+@@ -5,8 +5,8 @@ sub init()
+     m.avcMark = m.top.FindNode("avcMark")
+     m.hevcMark = m.top.FindNode("hevcMark")
+     m.status = m.top.FindNode("status")
+-    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3")]
+-    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3")]
++    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt5")]
++    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg5")]
+     m.idx = 0
+     m.confirmAction = ""
+     m.pinDlg = invalid
+@@ -15,6 +15,7 @@ sub init()
+     m.pinResetTimer = invalid
+     m.pinResetDlg = invalid
+     m.pinResetMessage = ""
++    SetupSettingsDiagnostics()
+     m.top.ObserveField("visible", "OnSettingsShown")
+ end sub
+ sub OnSettingsShown(event as Object)
+@@ -56,7 +57,7 @@ function CodecMarkColor(value as Dynamic) as String
+     return "0xFF5A6EFF"
+ end function
+ sub HighlightSettings()
+-    for i = 0 to 3
++    for i = 0 to m.labels.Count() - 1
+         active = (i = m.idx and m.labels[i].visible)
+         m.bgs[i].color = Tern(active, THEME_ACCENT(), "0x0D162BFF")
+         m.labels[i].color = Tern(active, "0xFFFFFFFF", "0xE2E8F0FF")
+@@ -75,10 +76,10 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
+     end if
+     if key = "down"
+         nxt = m.idx + 1
+-        while nxt <= 3 and not m.labels[nxt].visible
++        while nxt < m.labels.Count() and not m.labels[nxt].visible
+             nxt = nxt + 1
+         end while
+-        if nxt <= 3 then m.idx = nxt : HighlightSettings()
++        if nxt < m.labels.Count() then m.idx = nxt : HighlightSettings()
+         return true
+     end if
+     if key = "OK" then ActivateSetting() : return true
+@@ -107,6 +108,8 @@ sub ActivateSetting()
+         m.top.GetScene().dialog = dlg
+     else if m.idx = 2 and not v4a10()
+         OpenPin("create1", "Crear PIN +18", "Escribe un PIN numérico de 4 dígitos.")
++    else if m.idx = m.labels.Count() - 1
++        OpenSettingsDiagnostics()
+     else
+         OpenPin("current", "Cambiar PIN +18", "Escribe el PIN actual.")
+     end if
+diff --git a/components/HomeScreen.xml b/components/HomeScreen.xml
+index fe09bf713677bd73644b89200ed1681ab7b212d9..17f3c7753f589691acef731920063e82e4d38fbc 100644
+--- a/components/HomeScreen.xml
++++ b/components/HomeScreen.xml
+@@ -9,6 +9,7 @@
+     <function name="ClearHistoryMemory" />
+     <function name="ClearFavoritesMemory" />
+   </interface>
++  <script type="text/brightscript" uri="pkg:/source/diagnostics.brs" />
+   <script type="text/brightscript" uri="pkg:/source/d29a3.brs" />
+   <script type="text/brightscript" uri="pkg:/source/19d6e.brs" />
+   <script type="text/brightscript" uri="pkg:/source/f08ac.brs" />
+diff --git a/components/MainScene.xml b/components/MainScene.xml
+index d4d4e8616b478851098ca24102615e3ba53e7691..a726ca30fd7a0446269123ea0f8bbc3d9f83615d 100644
+--- a/components/MainScene.xml
++++ b/components/MainScene.xml
+@@ -4,6 +4,7 @@
+     <field id="sessionStale" type="boolean" alwaysNotify="true" />
+     <field id="showSettings" type="boolean" alwaysNotify="true" />
+   </interface>
++  <script type="text/brightscript" uri="pkg:/source/diagnostics.brs" />
+   <script type="text/brightscript" uri="pkg:/source/d29a3.brs" />
+   <script type="text/brightscript" uri="pkg:/source/e4b72.brs" />
+   <script type="text/brightscript" uri="pkg:/source/a7f19.brs" />
+diff --git a/components/SettingsScreen.xml b/components/SettingsScreen.xml
+index f38aa4dac3ad2b33e48bee2b9342733f7f817794..8fb2ecc4bff49c360447a953f541f8079ad3ef45 100644
+--- a/components/SettingsScreen.xml
++++ b/components/SettingsScreen.xml
+@@ -7,6 +7,8 @@
+   <script type="text/brightscript" uri="pkg:/source/19d6e.brs" />
+   <script type="text/brightscript" uri="pkg:/source/e4b72.brs" />
+   <script type="text/brightscript" uri="pkg:/source/b540f.brs" />
++  <script type="text/brightscript" uri="pkg:/source/diagnostics.brs" />
++  <script type="text/brightscript" uri="pkg:/components/settings_diagnostics.brs" />
+   <script type="text/brightscript" uri="pkg:/components/41e70.brs" />
+   <children>
+     <Rectangle width="1920" height="1080" color="0x050914FF" />
+@@ -59,13 +61,17 @@
+     </Label>
+ 
+ 
+-    <Label id="status" translation="[190,878]" width="1540" height="62" color="0x94A3B8FF" wrap="true">
++    <Rectangle id="optBg5" translation="[190,870]" width="1540" height="58" color="0x0D162BFF" />
++    <Label id="opt5" text="   Diagnóstico de conexión y reproducción" translation="[190,870]" width="1540" height="58" vertAlign="center" color="0xFFFFFFFF">
++      <Font role="font" uri="font:BoldSystemFontFile" size="26" />
++    </Label>
++    <Label id="status" translation="[190,935]" width="1540" height="58" color="0x94A3B8FF" wrap="true">
+       <Font role="font" uri="font:SystemFontFile" size="22" />
+     </Label>
+-    <Label text="Arriba/Abajo elegir   &#x00B7;   OK confirmar   &#x00B7;   Atr&#x00E1;s regresar" translation="[190,965]" color="0x64748BFF">
++    <Label text="Arriba/Abajo elegir   &#x00B7;   OK confirmar   &#x00B7;   Atr&#x00E1;s regresar" translation="[190,1010]" color="0x64748BFF">
+       <Font role="font" uri="font:BoldSystemFontFile" size="20" />
+     </Label>
+-    <Label text="Candidato Roku-only 0006 &#x00B7; Edici&#x00F3;n Manguangua (by wastrike)" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
++    <Label text="Candidato Roku-only 0006 &#x00B7; Edici&#x00F3;n Manguangua (by wastrike)" translation="[830,1010]" width="900" horizAlign="right" color="0x56CCF2B3">
+       <Font role="font" uri="font:BoldSystemFontFile" size="20" />
+     </Label>
+   </children>
+diff --git a/components/Tasks/9c751.brs b/components/Tasks/9c751.brs
+index 083971a1054a2e58906577c2864dee7a43dcbee0..07d28f8cab64a8f48eea2e24d55059be803f54fc 100644
+--- a/components/Tasks/9c751.brs
++++ b/components/Tasks/9c751.brs
+@@ -12,6 +12,7 @@ sub XuperTask()
+         cand.Push(m.top.url)
+     end if
+     if cand.Count() = 0
++        DiagnosticsEmit("http", "unavailable", 0, -1)
+         m.top.error = "sin_url"
+         return
+     end if
+@@ -24,6 +25,7 @@ sub XuperTask()
+     if maxTry > 1 then timeoutMs = 11000
+     lastErr = "sin_respuesta"
+ 
++    timer = CreateObject("roTimespan")
+     for i = 0 to maxTry - 1
+         targetUrl = cand[i]
+         req = CreateObject("roUrlTransfer")
+@@ -38,14 +40,18 @@ sub XuperTask()
+         req.InitClientCertificates()
+         port = CreateObject("roMessagePort")
+         req.SetMessagePort(port)
++        timer.Mark()
+         if not req.AsyncPostFromString(body)
++            DiagnosticsEmit("http", "transport_error", 0, timer.TotalMilliseconds())
+             lastErr = "async_fallo"
+         else
+             msg = wait(timeoutMs, port)
+             if msg = invalid
+                 req.AsyncCancel()
++                DiagnosticsEmit("http", "timeout", 0, timer.TotalMilliseconds())
+                 lastErr = "timeout_" + Int(timeoutMs / 1000).ToStr() + "s"
+             else if type(msg) <> "roUrlEvent"
++                DiagnosticsEmit("http", "transport_error", 0, timer.TotalMilliseconds())
+                 lastErr = "evento_inesperado"
+             else
+                 code = msg.GetResponseCode()
+@@ -53,11 +59,17 @@ sub XuperTask()
+                     resp = msg.GetString()
+                     if resp <> invalid and Left(resp.Trim(), 1) = "{"
+                         if i > 0 then XuperSaveHost(targetUrl)
++                        DiagnosticsEmit("http", "ok", 200, timer.TotalMilliseconds())
+                         m.top.rawResp = resp
+                         return
+                     end if
++                    DiagnosticsEmit("http", "invalid_response", 200, timer.TotalMilliseconds())
+                     lastErr = "respuesta_no_json"
+                 else
++                    outcome = DiagnosticsHttpOutcome(code, "finished")
++                    ' Este endpoint espera exactamente 200; otro éxito HTTP no es un resultado de aplicación.
++                    if outcome = "ok" then outcome = "invalid_response"
++                    DiagnosticsEmit("http", outcome, code, timer.TotalMilliseconds())
+                     lastErr = "http_" + code.ToStr()
+                 end if
+             end if
+diff --git a/components/Tasks/XuperTask.xml b/components/Tasks/XuperTask.xml
+index 55ad6c29038b791fb1511f40228117ef44107da6..6e2e4ac487817904ca0a3cd4acf212eb290a7632 100644
+--- a/components/Tasks/XuperTask.xml
++++ b/components/Tasks/XuperTask.xml
+@@ -1 +1,2 @@
+-<?xml version="1.0" encoding="utf-8" ?><component name="XuperTask" extends="Task"><interface><field id="generation" type="integer" /><field id="url"     type="string" /><field id="urls"    type="array" /><field id="headers" type="assocarray" /><field id="body"    type="string" /><field id="rawResp" type="string" alwaysNotify="true" /><field id="error"   type="string" alwaysNotify="true" /></interface><script type="text/brightscript" uri="pkg:/components/Tasks/9c751.brs" /></component>
++<?xml version="1.0" encoding="utf-8" ?><component name="XuperTask" extends="Task"><interface><field id="generation" type="integer" /><field id="url"     type="string" /><field id="urls"    type="array" /><field id="headers" type="assocarray" /><field id="body"    type="string" /><field id="rawResp" type="string" alwaysNotify="true" /><field id="error"   type="string" alwaysNotify="true" /></interface><script type="text/brightscript" uri="pkg:/source/diagnostics.brs" />
++  <script type="text/brightscript" uri="pkg:/components/Tasks/9c751.brs" /></component>
+diff --git a/source/main.brs b/source/main.brs
+index bed3cfb2940a3ee5a5913afb2a5ed61e4286a1c0..351b3f91a9d48e3c3777227d96b1b5fbad39ce4e 100644
+--- a/source/main.brs
++++ b/source/main.brs
+@@ -3,12 +3,34 @@ sub Main()
+     screen = CreateObject("roSGScreen")
+     m.port = CreateObject("roMessagePort")
+     screen.setMessagePort(m.port)
++    m.global = screen.GetGlobalNode()
++    m.global.AddField("xprDiagnosticEvent", "assocarray", true)
++    device = CreateObject("roDeviceInfo")
++    if device <> invalid
++        device.SetMessagePort(m.port)
++        device.EnableInternetStatusEvent(true)
++        device.EnableLinkStatusEvent(true)
++    end if
+     scene = screen.CreateScene("MainScene")
++    if device <> invalid
++        DiagnosticsEmitNetwork(device.GetConnectionType(), device.GetInternetStatus())
++    end if
+     screen.show()
+     while true
+         msg = wait(0, m.port)
+         if type(msg) = "roSGScreenEvent" and msg.isScreenClosed()
+             exit while
++        else if type(msg) = "roDeviceInfoEvent"
++            changes = msg.GetInfo()
++            if type(changes) = "roAssociativeArray"
++                if changes.internetStatus <> invalid or changes.linkStatus <> invalid
++                    DiagnosticsEmitNetwork(device.GetConnectionType(), device.GetInternetStatus())
++                end if
++            end if
+         end if
+     end while
++    if device <> invalid
++        device.EnableInternetStatusEvent(false)
++        device.EnableLinkStatusEvent(false)
++    end if
+ end sub
