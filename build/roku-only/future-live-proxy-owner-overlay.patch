@@ -1,0 +1,20 @@
+diff --git a/components/5ac93.brs b/components/5ac93.brs
+index db73d2d..5aad651 100644
+--- a/components/5ac93.brs
++++ b/components/5ac93.brs
+@@ -1318,0 +1319,2 @@ sub OnProxyError(event as Object)
++    directUrl = m.lastDirectUrl
++    directHeaders = m.streamHeaders
+@@ -1322,2 +1324,2 @@ sub OnProxyError(event as Object)
+-            PlayUrl(route.url, route.headers)
+-            return
++            directUrl = route.url
++            directHeaders = route.headers
+@@ -1326,3 +1328,4 @@ sub OnProxyError(event as Object)
+-    if m.lastDirectUrl <> invalid and m.lastDirectUrl <> ""
+-        PlayUrl(m.lastDirectUrl, m.streamHeaders)
+-    end if
++    ' Retirar al dueño antes de detenerlo o iniciar la ruta directa.
++    m.proxyTask = invalid
++    src.control = "STOP"
++    if directUrl <> invalid and directUrl <> "" then PlayUrl(directUrl, directHeaders)
