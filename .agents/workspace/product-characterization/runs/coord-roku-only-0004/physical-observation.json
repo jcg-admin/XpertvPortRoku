@@ -2,7 +2,9 @@
   "authority_messages": [
     "Sentinel_09861b82aebc8191afebfe2766dae3c3",
     "Sentinel_75c11897d1688191973baa0546b8d6b5",
-    "Sentinel_ed119cfad66c81919a808443780f455d"
+    "Sentinel_ed119cfad66c81919a808443780f455d",
+    "Sentinel_2945947f523c8191851241064e459b02",
+    "Sentinel_0c23a1be8c688191b0303a011a0bc68e"
   ],
   "source": "direction_observed_not_rerun",
   "version": "2.0.54",
@@ -16,13 +18,13 @@
         "home_tile_persistence": "FAIL",
         "reopen_from_home": "BLOCKED",
         "package_persists_after_home": "PASS",
-        "ecp_reopen_after_home": "PENDING"
+        "ecp_reopen_after_home": "PASS"
       }
     },
     "RO-02": {
-      "status": "NOT_RUN",
+      "status": "REVIEW",
       "criteria": {
-        "session_reuse": "PENDING",
+        "session_reuse": "PASS",
         "session_renewal": "PENDING"
       }
     },
@@ -38,11 +40,18 @@
     "RO-04": {
       "status": "FAIL",
       "criteria": {
-        "live_playback": "FAIL"
+        "live_initial_picture_one_channel": "PASS",
+        "live_initial_audio_one_channel": "PASS",
+        "live_audiovisual_continuity_black_screen": "FAIL"
       }
     }
   },
   "live_root_cause": "unverified",
   "functional_acceptance": "not_granted",
-  "package_after_home": "installed_confirmed_by_direction_in_development_installer"
+  "package_after_home": "installed_confirmed_by_direction_in_development_installer",
+  "ecp_reopen": {
+    "http_status": 200,
+    "app_opened": true,
+    "reinstalled": false
+  }
 }

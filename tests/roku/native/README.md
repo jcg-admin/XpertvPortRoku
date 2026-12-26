@@ -198,3 +198,30 @@ El formato HLS no identifica un códec ni la causa de una falla. Los
 resultados de Home tampoco acreditan reutilización o renovación de
 sesión; anote estos criterios por separado. Devuelva sólo `results.json`
 y sus observaciones depuradas.
+
+### Pantalla negra después del primer cuadro
+
+Dirección observó que 0004 abre por ECP sin reinstalación y reutiliza la
+sesión sin pedir credenciales. En un canal hubo imagen y audio iniciales
+y, segundos después, pantalla negra. La renovación no se calificó.
+
+Con la app ya abierta, ejecute el monitor sin automatizar el cambio de
+canal. Anote el tiempo relativo del primer cuadro, del último audio
+audible y de la pantalla negra; si es posible, observe muestras antes y
+después del fallo. Registre si la app siguió en primer plano y si la
+posición avanzó durante la pantalla negra. No infiera un código cuando
+el campo no esté disponible:
+
+| Patrón observado | Alcance |
+| --- | --- |
+| `playing` con avance durante pantalla negra | La posición avanza; no prueba cuadro visible ni sonido. |
+| `buffering` o posición estancada | Señal para contrastar transferencia o fuente, no diagnóstico de red. |
+| `stopped`, `closed` o `error` | Registrar orden relativo y código, si se conoce; no confundir con cambio de canal. |
+| Falla de `query/media-player` | Límite de observabilidad ECP. No es respuesta del proveedor. |
+
+Para contrastar recuperación, use un canal de prueba autorizado y
+registre si vuelve espontáneamente o sólo al cambiar y volver. No
+reinstale ni altere la cuenta. El probe local conserva una ventana
+previa durante respuestas vacías y verifica que una ventana posterior
+agrega sólo el segmento nuevo. Usa transporte simulado: no valida
+descarga sostenida ni vigencia de fuentes del Roku físico.

@@ -35,7 +35,7 @@ def run(archive, brs, expected_sha):
         target.write_bytes(program)
         result = subprocess.run([str(brs), "-r", path, str(target)], capture_output=True,
                                 text=True, check=True, timeout=30)
-    if (result.stderr or len(re.findall(r"(?m)^PASS ", result.stdout)) != 12
+    if (result.stderr or len(re.findall(r"(?m)^PASS ", result.stdout)) != 18
             or re.search(r"(?m)^FAIL ", result.stdout)
             or result.stdout.splitlines()[-1:] != ["FAILURES= 0"]):
         raise ValueError(result.stdout + result.stderr)

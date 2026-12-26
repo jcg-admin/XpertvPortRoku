@@ -331,7 +331,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(self.model["summary"]["roku_only_hls"],
                          {"legacy_fail": 2, "local_pass": 35, "native_accepted": 0})
         self.assertEqual(self.model["summary"]["roku_only_candidate"],
-                         {"delivered": 4, "physical_not_run": 15, "local_checks": 87, "native_accepted": 0,
+                         {"delivered": 4, "physical_not_run": 14, "local_checks": 87, "native_accepted": 0,
                           "physically_installed": 3, "observed_partial": 6})
         self.assertEqual(self.model["summary"]["network_autonomy"]["criteria_native_pending"], 5)
         self.assertEqual(self.model["summary"]["roku_physical_diagnostic"]["cases_open"], 4)
@@ -352,19 +352,25 @@ class ProjectManagementTest(unittest.TestCase):
                   for row in refs if row[0] in {"roku_only_product_not_run",
                   "roku_only_product_fail", "roku_only_product_review"}}
         self.assertEqual(set(states), {f"RO-{i:02}" for i in range(1, 19)})
-        self.assertEqual(Counter(states.values()), {"not_run": 15, "fail": 2, "review": 1})
-        self.assertEqual(states["RO-02"], "not_run")
+        self.assertEqual(Counter(states.values()), {"not_run": 14, "fail": 2, "review": 2})
+        self.assertEqual(states["RO-02"], "review")
         self.assertEqual(states["RO-03"], "review")
         self.assertEqual(sum(row[0] == "roku_only_criterion_blocked" for row in refs), 1)
         self.assertIn(("roku_only_criterion_pass", "RO-01 | package_persists_after_home"),
                       {(row[0], row[1]) for row in refs})
-        self.assertIn(("roku_only_criterion_pending", "RO-01 | ecp_reopen_after_home"),
+        self.assertIn(("roku_only_criterion_pass", "RO-01 | ecp_reopen_after_home"),
                       {(row[0], row[1]) for row in refs})
+        criteria = {(row[0], row[1]) for row in refs}
+        self.assertIn(("roku_only_criterion_pass", "RO-02 | session_reuse"), criteria)
+        self.assertIn(("roku_only_criterion_pending", "RO-02 | session_renewal"), criteria)
+        self.assertIn(("roku_only_criterion_pass", "RO-04 | live_initial_picture_one_channel"), criteria)
+        self.assertIn(("roku_only_criterion_pass", "RO-04 | live_initial_audio_one_channel"), criteria)
+        self.assertIn(("roku_only_criterion_fail", "RO-04 | live_audiovisual_continuity_black_screen"), criteria)
         self.assertEqual(sum(row[0] == "roku_only_0003_observed_partial" for row in refs), 4)
         current = self.model["summary"]["roku_catalog_candidate"]
-        self.assertEqual(current, {"baseline_pass": 362, "physical_not_run": 15,
+        self.assertEqual(current, {"baseline_pass": 362, "physical_not_run": 14,
                                    "version": "2.0.54", "native_accepted": 0,
-                                   "physical_fail": 2, "physical_review": 1})
+                                   "physical_fail": 2, "physical_review": 2})
 
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):
         cases = {r[0]: r for r in self.rows("Test Cases")
@@ -461,7 +467,7 @@ class ProjectManagementTest(unittest.TestCase):
             "Roku-only: candidatos completos entregados",
             "Roku-only: instalaciones confirmadas",
             "Roku-only 0001: casos con observación parcial",
-            "Roku-only: casos físicos sin ejecutar")], [4, 3, 6, 15])
+            "Roku-only: casos físicos sin ejecutar")], [4, 3, 6, 14])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()

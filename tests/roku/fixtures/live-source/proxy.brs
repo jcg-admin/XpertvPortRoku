@@ -60,5 +60,20 @@ sub Main()
     check_value("alternate master is reached after empty primary", true, m.requests[3] = m.candUrls[1])
     check_value("alternate master emits a generic direct fallback", "master_hls_directo", m.top.error)
     check_value("alternate master does not change the active origin", 0, m.candIdx)
+    reset_source()
+    m.responses = [media, "", ""]
+    original = AccumulateAndBuild()
+    m.responses = ["", "", "", "", "", ""]
+    during_loss = AccumulateAndBuild()
+    check_value("complete transport loss preserves the cached playlist", original, during_loss)
+    check_value("complete transport loss does not advance local sequence", 0, m.servedSeq)
+    check_value("lost refresh requests both known sources", 9, m.requests.Count())
+    newer = "#EXTM3U" + lf + "#EXT-X-TARGETDURATION:2" + lf + "#EXT-X-MEDIA-SEQUENCE:15" + lf
+    newer = newer + "#EXTINF:2," + lf + "seg15.ts" + lf + "#EXTINF:2," + lf + "seg16.ts" + lf
+    m.responses = [newer, newer, ""]
+    recovered = AccumulateAndBuild()
+    check_value("recovery adds only the new segment despite repeated responses", 2, m.servedN)
+    check_value("recovery publishes the newly available segment", true, Instr(1, recovered, "seg16.ts") > 0)
+    check_value("recovery retains a contiguous local sequence", 0, m.servedSeq)
     print "FAILURES="; m.failures
 end sub

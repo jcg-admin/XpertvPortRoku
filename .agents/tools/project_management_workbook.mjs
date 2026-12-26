@@ -139,7 +139,7 @@ const metrics = [
   ["Roku catálogo: controles de recuperación local", has("References", "A", "roku_catalog_fixed_local"), "GREEN local de filtro; no acredita renovación o reproducción físicas"],
   ["Roku-only: casos físicos sin ejecutar", has("References", "A", "roku_only_product_not_run"), "De los 18 casos vigentes de 0004; sin campañas históricas"],
   ["Roku-only 0004: casos FAIL", has("References", "A", "roku_only_product_fail"), "RO-01 y RO-04; el PASS de instalación no cambia el estado del caso"],
-  ["Roku-only 0004: casos parciales", has("References", "A", "roku_only_product_review"), "RO-03; carga de catálogos sin criterios completos"],
+  ["Roku-only 0004: casos parciales", has("References", "A", "roku_only_product_review"), "RO-02 y RO-03; sesión reutilizada y catálogos visibles, sin criterios completos"],
   ["Roku-only 0004: criterios bloqueados", has("References", "A", "roku_only_criterion_blocked"), "Reapertura desde menú; es un criterio de RO-01, no un caso adicional"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
