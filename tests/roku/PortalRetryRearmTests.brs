@@ -1,0 +1,50 @@
+sub FixtureObserve(field as String, callback as String)
+    m.observer = callback
+end sub
+sub FixtureUnobserve(field as String)
+    m.observer = ""
+end sub
+function SameTimer(other as Object) as Boolean
+    return m.fixtureId = other.fixtureId
+end function
+function FixtureNewTimer() as Object
+    m.lastId = m.lastId + 1
+    return {fixtureId:m.lastId, IsSameNode:SameTimer, ObserveField:FixtureObserve, UnobserveField:FixtureUnobserve}
+end function
+function EventSource() as Object
+    return m.timer
+end function
+function v4a26() as Boolean
+    return m.hasContext
+end function
+sub CheckOtaKit(forceRenew as Boolean)
+end sub
+sub RegisterAccount()
+    m.started = m.started + 1
+end sub
+sub Main()
+    m.failures = 0
+    m.started = 0
+    m.lastId = 0
+    m.hasContext = false
+    m.setupScreen = {}
+    RenewFailed("fixture")
+    old = m.retryTimer
+    check_value("Backoff starts at five seconds", 5, old.duration)
+    RenewFailed("fixture")
+    current = m.retryTimer
+    check_value("Replacement doubles the backoff", 10, current.duration)
+    check_value("Previous schedule is stopped and has a distinct owner", true, old.control = "stop" and old.fixtureId <> current.fixtureId)
+    OnRetryTick({timer:old, GetRoSGNode:EventSource})
+    check_value("Queued old fire cannot launch early", 0, m.started)
+    m.started = 0
+    m.retryTimer = current
+    OnRetryTick({timer:current, GetRoSGNode:EventSource})
+    check_value("Current schedule starts one registration", 1, m.started)
+    for each delay in [20,40,60,60]
+        RenewFailed("fixture")
+    end for
+    check_value("Backoff remains capped at sixty seconds", 60, m.retryTimer.duration)
+    check_value("Retry cap retains non-repeating timer", false, m.retryTimer.repeat)
+    print "FAILURES=";m.failures
+end sub
