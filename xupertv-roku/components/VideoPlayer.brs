@@ -1663,6 +1663,9 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     if isLive then m.acceptLiveVideoEvents = true
     if m.top.displayMode = "fullscreen" then ApplyScreenFormat()
     m.audioMenuPlaybackSerial = m.audioMenuPlaybackSerial + 1
+    ' Cada fuente debe aportar sus propias observaciones de Video.
+    m.top.detectedVideoFormat = ""
+    m.top.detectedAudioFormat = ""
     m.video.content = content
     SetPlaybackUiState("loading")
     m.video.control = "play"
