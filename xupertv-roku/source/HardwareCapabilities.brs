@@ -204,6 +204,7 @@ sub CodecCache_Save(key as String, codecLabel as String)
     if reg = invalid then return
     data = invalid
     if reg.Exists("map") then data = ParseJSON(reg.Read("map"))
+    orderRepaired = false
     if Type(data) <> "roAssociativeArray"
         data = { order: [], items: {} }
     else if Type(data.items) <> "roAssociativeArray"
@@ -212,8 +213,9 @@ sub CodecCache_Save(key as String, codecLabel as String)
         ' La antigüedad original no se puede reconstruir; conservar las entradas.
         data.order = data.items.Keys()
         data.order.Sort()
+        orderRepaired = true
     end if
-    if data.items[key] = code then return
+    if data.items[key] = code and not orderRepaired then return
     if data.items[key] = invalid
         data.order.Push(key)
         while data.order.Count() > 200
