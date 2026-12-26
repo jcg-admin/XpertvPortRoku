@@ -20,7 +20,7 @@ def resolved(formula, sheets, dash):
     link = re.fullmatch(r"=(B\d+)", formula)
     if link:
         return resolved(dash[link.group(1)].value, sheets, dash)
-    call = re.fullmatch(r"=(COUNTA|COUNTBLANK|COUNTIF|COUNTIFS)\((.*)\)", formula)
+    call = re.fullmatch(r"=(COUNTA|COUNTBLANK|COUNTIF|COUNTIFS|SUMIF)\((.*)\)", formula)
     if not call:
         raise ValueError(f"Unexpected dashboard formula: {formula}")
     name, raw = call.groups()
@@ -48,6 +48,12 @@ def resolved(formula, sheets, dash):
         return sum(value is not None for value in ranges[0])
     if name == "COUNTBLANK":
         return sum(value is None for value in ranges[0])
+    if name == "SUMIF":
+        keys, amounts = ranges
+        pattern, = patterns
+        return sum(amount for key, amount in zip(keys, amounts, strict=True)
+                   if key is not None and fnmatch.fnmatchcase(str(key).casefold(), pattern)
+                   and type(amount) is int)
     assert len(ranges) == len(patterns)
     return sum(all(value is not None and fnmatch.fnmatchcase(str(value).casefold(), pattern)
                    for value, pattern in zip(items, patterns))
