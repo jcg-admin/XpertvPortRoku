@@ -13,6 +13,18 @@
       "new": "XuperTV Roku vmanguangua fixed/components/Tasks/subtitle_task.brs",
       "xml": "XuperTV Roku vmanguangua fixed/components/Tasks/SrtTask.xml",
       "verified_revision": "ccaef63adf02d1c631cf9bce81d979f157781869"
+    },
+    {
+      "old": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "new": "XuperTV Roku vmanguangua fixed/components/Tasks/manifest_proxy.brs",
+      "xml": "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+      "verified_revision": "cbebe04353bdd08068304ecd9c78a8e92b92c375"
+    },
+    {
+      "old": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "new": "XuperTV Roku vmanguangua fixed/components/Tasks/portal_request_task.brs",
+      "xml": "XuperTV Roku vmanguangua fixed/components/Tasks/XuperTask.xml",
+      "verified_revision": "cbebe04353bdd08068304ecd9c78a8e92b92c375"
     }
   ]
 }

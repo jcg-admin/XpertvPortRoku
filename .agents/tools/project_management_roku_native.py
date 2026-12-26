@@ -990,11 +990,13 @@ def apply_component_aliases(root, sheets, summary):
         sheets["References"]["rows"].append([category, f"{new} → {old} | {source}", C06_ALIASES])
     rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
     rtm[12] += (" Alias de componentes no aditivos en Referencias. ProbeTask: selección de "
-                "variante/origen y clasificación local; SrtTask: análisis de marcas y SRT por "
+                "variante/origen; ManifestProxy: ventana HLS y segmentos; XuperTask: transporte "
+                "controlado de Portal; SrtTask: análisis de marcas y SRT por "
                 "HTTP loopback. La evidencia del entorno no acredita reproducción física.")
     proof = ".agents/workspace/product-characterization/runs/coord-roku-semantic-tasks/profile.json"
     results = audit.read(root, proof)
-    if results["renamed_files"] != 2 or results["physical"] != "NOT_RUN" or results["package_generated"] is not False:
+    verified = sum(bool(revision) for _, _, _, revision in aliases)
+    if results["renamed_files"] != verified or results["physical"] != "NOT_RUN" or results["package_generated"] is not False:
         raise ValueError("Unsupported semantic migration evidence")
     rtm[10] += " | " + proof
     sheets["Traceability Matrix"]["rows"].append([

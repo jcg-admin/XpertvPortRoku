@@ -15,7 +15,8 @@ if __name__ == "__main__":
     stop.client(False)
     for path in ("components/Tasks/68d2f.brs", "components/Tasks/BridgeTask.brs"):
         relative = str(stop.APP / path)
-        blobs = [subprocess.check_output(["git", "rev-parse", ref + ":" + relative],
+        blobs = [subprocess.check_output(["git", "rev-parse", ref + ":" + (relative.replace("68d2f.brs", "manifest_proxy.brs")
+                                                        if ref == "HEAD" else relative)],
                                          cwd=stop.ROOT, text=True).strip() for ref in (C, "HEAD")]
         assert blobs[0] == blobs[1]
         print(path, blobs[0])

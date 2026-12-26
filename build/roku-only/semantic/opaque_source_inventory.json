@@ -466,7 +466,8 @@
       "risks": [
         "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
       ],
-      "state": "inventoried"
+      "state": "verified_rename",
+      "verified_revision": "cbebe04353bdd08068304ecd9c78a8e92b92c375"
     },
     {
       "old_path": "XuperTV Roku vmanguangua fixed/components/Tasks/7be14.brs",
@@ -604,7 +605,8 @@
       "risks": [
         "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
       ],
-      "state": "inventoried"
+      "state": "verified_rename",
+      "verified_revision": "cbebe04353bdd08068304ecd9c78a8e92b92c375"
     },
     {
       "old_path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",

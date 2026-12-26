@@ -1,5 +1,6 @@
 """Repite XuperTask con reloj/transferencias falsos; conserva sus ramas reales."""
 import argparse
+from xml.etree import ElementTree
 from pathlib import Path
 
 from replay import HERE, load, routines, run
@@ -10,7 +11,10 @@ def main():
     cli.add_argument("source", type=Path)
     cli.add_argument("brs", type=Path)
     args = cli.parse_args()
-    code = routines(load(args.source, "components/Tasks/9c751.brs"), ["XuperTask"])
+    manifest = ElementTree.fromstring(load(args.source, "components/Tasks/XuperTask.xml"))
+    allowed = {"pkg:/components/Tasks/9c751.brs", "pkg:/components/Tasks/portal_request_task.brs"}
+    (uri,) = [script.get("uri") for script in manifest.findall("script") if script.get("uri") in allowed]
+    code = routines(load(args.source, uri.removeprefix("pkg:/")), ["XuperTask"])
     adapters = {
         b'CreateObject("roUrlTransfer")': b"SyntheticTransfer()",
         b'CreateObject("roMessagePort")': b"{}",

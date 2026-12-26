@@ -17,7 +17,7 @@ Desde la raíz del repositorio, con el toolchain local recuperado::
       "$channel/components/Tasks/TsAudioProxy.brs" \
       tests/roku/TsAudioProxyTests.brs
     "$brs" -r "$PWD/$channel" \
-      "$channel/components/Tasks/68d2f.brs" \
+      "$channel/components/Tasks/manifest_proxy.brs" \
       tests/roku/ManifestProxyTests.brs
 
 Cada ejecución debe terminar con código cero, 19 o 12 líneas PASS,

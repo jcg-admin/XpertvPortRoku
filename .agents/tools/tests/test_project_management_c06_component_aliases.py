@@ -18,9 +18,11 @@ class ComponentAliasesTests(unittest.TestCase):
 
     def test_rename_preserves_sources_and_xml(self):
         rows = list(native.checked_component_aliases(ROOT, self.record))
-        self.assertEqual(len(rows), 2)
-        self.assertTrue(all(revision == "ccaef63adf02d1c631cf9bce81d979f157781869"
-                            for _, _, _, revision in rows))
+        self.assertEqual(len(rows), 4)
+        self.assertEqual({revision for _, _, _, revision in rows}, {
+            "ccaef63adf02d1c631cf9bce81d979f157781869",
+            "cbebe04353bdd08068304ecd9c78a8e92b92c375",
+        })
 
     def test_unsupported_verified_claim_is_rejected(self):
         record = deepcopy(self.record)

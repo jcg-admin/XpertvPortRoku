@@ -23,7 +23,9 @@ def main():
     player = routines(load(args.source, "components/5ac93.brs"), "OnProxyError",
                       "OnVodHostPicked", "LaunchVodStream", "VodVariantAudioTokens",
                       "AudioTokenPenalty", "VodAudioPenalty")
-    proxy = proxy_routines(load(args.source, "components/Tasks/68d2f.brs"))
+    proxy = proxy_routines(load_named_task(
+        args.source, "components/Tasks/manifest_proxy.brs", "components/Tasks/68d2f.brs"
+    ))
     selection = routines(load_named_task(
         args.source, "components/Tasks/vod_probe_task.brs", "components/Tasks/7be14.brs"
     ), "ProbeCompatibleHls")

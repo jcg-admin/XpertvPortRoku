@@ -5,6 +5,8 @@ import re
 import xml.etree.ElementTree as ET
 
 TASK_MOVES = {
+    "components/Tasks/68d2f.brs": "components/Tasks/manifest_proxy.brs",
+    "components/Tasks/9c751.brs": "components/Tasks/portal_request_task.brs",
     "components/Tasks/7be14.brs": "components/Tasks/vod_probe_task.brs",
     "components/Tasks/8f036.brs": "components/Tasks/subtitle_task.brs",
 }

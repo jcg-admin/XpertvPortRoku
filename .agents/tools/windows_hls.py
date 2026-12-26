@@ -7,7 +7,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PROXY = ROOT / "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs"
+PROXY = ROOT / "XuperTV Roku vmanguangua fixed/components/Tasks/manifest_proxy.brs"
+HISTORICAL_PROXY = PROXY.with_name("68d2f.brs")
 BRS = ROOT.parent / ".xpr/node_modules/.bin/brs"
 BASE = "69f16dbf8b92c69e951904a8552827864980c98d"
 MARK = "#EXT-X-DISCONTINUITY"
@@ -121,7 +122,7 @@ def main():
     parser.add_argument("--expect-fixed", action="store_true", help="Compatibilidad. Es el modo predeterminado.")
     args = parser.parse_args()
     revision = "9bdfecd59c96db14960fd4b2ce21806301ef6874" if args.before_identity else BASE
-    source = (subprocess.check_output(["git", "show", f"{revision}:{PROXY.relative_to(ROOT)}"], cwd=ROOT)
+    source = (subprocess.check_output(["git", "show", f"{revision}:{HISTORICAL_PROXY.relative_to(ROOT)}"], cwd=ROOT)
               if args.historical or args.before_identity else PROXY.read_bytes())
     tests = list(cases())[:23] if args.historical else list(cases())
     print("SHA-256", PROXY.relative_to(ROOT), hashlib.sha256(source).hexdigest())

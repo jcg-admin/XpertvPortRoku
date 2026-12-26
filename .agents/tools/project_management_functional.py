@@ -203,7 +203,7 @@ def hybrid_readiness(root, sheets, summary, receipt, directed):
     if (report["requests"] != [[path, "127.0.0.1", 200] for path in request_paths]
             or report["decoded_segments"] != 4 or report["brs_assertions"] != 7
             or report["source_sha256"] != audit.digest(
-                (root / "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs").read_bytes())):
+                (root / "XuperTV Roku vmanguangua fixed/components/Tasks/manifest_proxy.brs").read_bytes())):
         raise ValueError("HLS local integration evidence differs")
     path = scope["path"]
     owner = "XPR-TSK-ASIS-C06-01"

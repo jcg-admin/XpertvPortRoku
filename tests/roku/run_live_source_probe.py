@@ -1,5 +1,6 @@
 """Caracteriza la ruta Live de una aplicación Roku verificada, sin red."""
 import argparse
+from xml.etree import ElementTree
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -20,7 +21,10 @@ def run(archive, brs, expected_sha):
     if subprocess.check_output([str(brs), "--version"], text=True).strip() != "0.45.0":
         raise ValueError("Expected brs 0.45.0")
     with ZipFile(archive) as book:
-        proxy = book.read("components/Tasks/68d2f.brs")
+        manifest = ElementTree.fromstring(book.read("components/Tasks/ManifestProxy.xml"))
+        allowed = {"pkg:/components/Tasks/68d2f.brs", "pkg:/components/Tasks/manifest_proxy.brs"}
+        (uri,) = [script.get("uri") for script in manifest.findall("script") if script.get("uri") in allowed]
+        proxy = book.read(uri.removeprefix("pkg:/"))
         parser = book.read("source/b540f.brs")
     program = b"\n".join((
         routines(proxy, "AccumulateAndBuild", "IngestManifest", "IsSegmentLine", "AddSeg", "SegKey"),

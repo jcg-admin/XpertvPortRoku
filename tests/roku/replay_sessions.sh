@@ -14,12 +14,21 @@ brs="$tools/brs/node_modules/.bin/brs"
 bsc="$tools/bsc/node_modules/.bin/bsc"
 [[ $("$brs" --version) = 0.45.0 && $("$bsc" --version) = 0.73.9 ]]
 
-# Reutiliza las dos formas de ejecución del despacho.
+# Proyecta la ruta actual al ejecutar la receta archivada sin editarla.
+run_archived_recipe() {
+    local recipe=$1
+    if [[ -f "$channel/components/Tasks/manifest_proxy.brs" ]]; then
+        [[ ! -e "$channel/components/Tasks/68d2f.brs" ]] || return 1
+        bash <(sed 's|/68d2f[.]brs|/manifest_proxy.brs|g' "$recipe")
+    else
+        bash "$recipe"
+    fi
+}
 if [[ ${coverage:-off} = on ]]; then
     export collector="$receipts/hits.cjs"
-    bash "$receipts/coverage.sh"
+    run_archived_recipe "$receipts/coverage.sh"
 else
-    bash "$receipts/replay.sh"
+    run_archived_recipe "$receipts/replay.sh"
 fi
 
 host="$results/session_delivery"
