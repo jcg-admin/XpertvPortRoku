@@ -3913,11 +3913,6 @@ sub OnPlayerState(event as Object)
     end if
 end sub
 sub ShowVodPlaybackError(formatError as Boolean)
-    if formatError and m.lastVodPlaybackItem <> invalid and m.top.hardwareInfo <> invalid and m.top.hardwareInfo.hevc = false
-        if VodCodecForItem(m.lastVodPlaybackItem) = ""
-            SaveVodCodec(VodCodecKey(m.lastVodPlaybackItem), ItemCode(m.lastVodPlaybackItem), "H.265/HEVC")
-        end if
-    end if
     m.vodErrorFormat = formatError
     m.vodErrorCode = Tern(formatError, "VOD-005", "VOD-002")
     m.vodErrorChoice = 0
