@@ -20,12 +20,20 @@ function video_has_field(field as String) as Boolean
     return m.DoesExist(field)
 end function
 
-' El video y la vista sólo reciben escrituras. No se llama a init ni a red.
+function fixture_video_is_same_node(other as Object) as Boolean
+    if other = invalid then return false
+    return m.fixtureNodeId = other.fixtureNodeId
+end function
+
+' El nodo simula identidad SceneGraph además de sus campos; no inicia red.
 sub prepare_player(mode as String)
     m.top.displayMode = "embedded"
     m.top.state = "initial"
     m.top.detectedVideoCodec = ""
-    m.video = {control: "stop", state: "none", HasField: video_has_field}
+    if m.fixtureVideoSerial = invalid then m.fixtureVideoSerial = 0
+    m.fixtureVideoSerial += 1
+    m.video = {control: "stop", state: "none", HasField: video_has_field,
+               fixtureNodeId: m.fixtureVideoSerial, IsSameNode: fixture_video_is_same_node}
     m.video.availableAudioTracks = []
     m.video.audioTrack = ""
     m.video.seek = -1
