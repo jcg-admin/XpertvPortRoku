@@ -2285,10 +2285,6 @@ end function
 
 function GetActiveAudioTrackId() as String
     if m.video = invalid then return ""
-    if m.video.HasField("audioTrack")
-        atId = SafeStr(m.video.audioTrack)
-        if atId <> "" then return atId
-    end if
     if m.video.HasField("currentAudioTrack")
         cat = m.video.currentAudioTrack
         if type(cat) = "roString" or type(cat) = "String"
@@ -2299,6 +2295,11 @@ function GetActiveAudioTrackId() as String
             if tid = "" then tid = SafeStr(cat.Id)
             if tid <> "" then return tid
         end if
+    end if
+    ' Si Roku aún no informó la pista reproducida, conservar la selección.
+    if m.video.HasField("audioTrack")
+        atId = SafeStr(m.video.audioTrack)
+        if atId <> "" then return atId
     end if
     return ""
 end function
