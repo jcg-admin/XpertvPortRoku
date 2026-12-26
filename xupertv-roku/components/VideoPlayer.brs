@@ -1935,6 +1935,7 @@ sub OnVideoState(event as Object)
     end if
     state = event.GetData()
     if state = "paused" and m.video.state <> "paused" then return
+    if state = "buffering" and m.video.state <> "buffering" then return
     ' No dejes que un final en cola oculte una reproducción nueva.
     if state = "stopped" or state = "closed" or state = "finished"
         if m.video.state <> invalid and m.video.state <> state then return
