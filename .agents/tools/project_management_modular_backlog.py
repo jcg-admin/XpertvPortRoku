@@ -19,6 +19,9 @@ def validated_rows(plan, known_pbis, known_tasks):
     records = audit.index_unique(plan["items"], "key")
     if not records:
         raise ValueError("Empty modular backlog")
+    expanded = "scope_revision" in plan
+    workstreams = {item.get("group") for item in records.values() if item.get("kind") == "workstream"}
+    extra_groups = {"architecture"}
     for key, item in records.items():
         if (not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)+", key)
                 or item.get("product") not in PRODUCTS or item.get("owner") != OWNER
@@ -28,6 +31,16 @@ def validated_rows(plan, known_pbis, known_tasks):
                 or not all(isinstance(item.get(field), str) and item[field].strip()
                            for field in ("title", "entry", "done", "test", "residual"))):
             raise ValueError(f"Invalid modular task: {key}")
+        if expanded and (
+            item.get("kind") not in {"workstream", "increment"}
+            or item.get("group") not in (workstreams | extra_groups)
+            or item.get("executor") != OWNER
+            or item.get("executor_scope") not in {"assigned", "owner_pending_assignment"}
+            or not all(isinstance(item.get(field), str) and item[field].strip()
+                       for field in ("context", "disposition"))
+            or (item["state"] == "in_progress") != (item.get("executor_scope") == "assigned")
+        ):
+            raise ValueError(f"Invalid modular ownership or scope: {key}")
         evidence = item["evidence"]
         if (item["state"] != "queued" and not evidence
                 or any(not isinstance(path, str) or not path
@@ -56,7 +69,9 @@ def validated_rows(plan, known_pbis, known_tasks):
         visit(key)
     return [[key, item["product"], item["title"], item["pbi"], item["parent_task"], item["owner"],
              item["priority"], item["state"], item["entry"], item["done"], item["test"],
-             " | ".join(item["dependencies"]), item["residual"], item["acceptance"], " | ".join(item["evidence"]), SOURCE]
+             " | ".join(item["dependencies"]), item["residual"], item["acceptance"], " | ".join(item["evidence"]), SOURCE,
+             item.get("kind", "increment"), item.get("group"), item.get("executor", item["owner"]),
+             item.get("executor_scope"), item.get("disposition"), item.get("context")]
             for key, item in records.items()]
 
 
@@ -68,20 +83,26 @@ def apply(root, sheets, summary, known_pbis):
     if len(known_tasks) != plan["historical_task_count"]:
         raise ValueError("Historical task population changed")
     audit.git(root, "merge-base", "--is-ancestor", plan["starting_revision"], "HEAD")
+    if plan.get("scope_revision"):
+        audit.git(root, "merge-base", "--is-ancestor", plan["scope_revision"], "HEAD")
     rows = validated_rows(plan, known_pbis, known_tasks)
     for item in plan["items"]:
-        for path in item["evidence"]:
+        for path in item["evidence"] + ([item["context"]] if item.get("context") else []):
             if not (root / path).is_file() or not (root / path).resolve().is_relative_to(root.resolve()):
                 raise ValueError(f"Missing modular evidence: {path}")
     sheets["Modular Backlog"] = {
         "headers": ["Work key", "Product", "Task", "PBI", "Historical parent task", "Owner",
                     "Priority", "State", "Entry criteria", "Done criteria", "Test",
-                    "Modular dependencies", "Residual", "Acceptance", "Evidence", "Source"],
+                    "Modular dependencies", "Residual", "Acceptance", "Evidence", "Source", "Planning kind",
+                    "Workstream", "Executor", "Execution assignment", "Disposition", "Context"],
         "rows": rows,
         "note": plan["quality_gate"],
     }
     summary["modular_backlog"] = {
-        "total": len(rows), "queued": sum(row[7] == "queued" for row in rows),
-        "in_progress": sum(row[7] == "in_progress" for row in rows),
+        "total": len(rows),
+        "workstreams": sum(row[16] == "workstream" for row in rows),
+        "increments": sum(row[16] == "increment" for row in rows),
+        "queued": sum(row[16] == "increment" and row[7] == "queued" for row in rows),
+        "in_progress": sum(row[16] == "increment" and row[7] == "in_progress" for row in rows),
         "historical_task_count": len(known_tasks),
     }

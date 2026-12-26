@@ -752,6 +752,9 @@ def build(root):
     import project_management_task_execution
 
     project_management_task_execution.apply(root, sheets, summary)
+    import project_management_remaining_work
+
+    project_management_remaining_work.apply(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
 
 

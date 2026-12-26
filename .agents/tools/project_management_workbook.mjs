@@ -113,12 +113,24 @@ const metrics = [
   ["Criterios de PBI pendientes", has("PBI Criteria", "J", "pending"), "Incluye evidencia parcial, no equivale a falta de actividad"],
   ["Entregables descompuestos de coordinación", count("Coordination Work", "A"), "Separados del registro histórico de 108 tareas"],
   ...(model.sheets["Modular Backlog"] ? [[
-    "Trabajo modular en cola", has("Modular Backlog", "H", "queued"),
+    "Trabajo modular en cola", model.summary.modular_backlog.workstreams
+      ? `COUNTIFS(${range("Modular Backlog","H")},"queued",${range("Modular Backlog","Q")},"increment")`
+      : has("Modular Backlog", "H", "queued"),
     "Trabajo nuevo, no incluido en las 108 tareas históricas ni en las aceptaciones",
   ], [
-    "Trabajo modular en curso", has("Modular Backlog", "H", "in_progress"),
+    "Trabajo modular en curso", model.summary.modular_backlog.workstreams
+      ? `COUNTIFS(${range("Modular Backlog","H")},"in_progress",${range("Modular Backlog","Q")},"increment")`
+      : has("Modular Backlog", "H", "in_progress"),
     "Requiere evidencia de ejecución; no acredita aceptación",
   ]] : []),
+  ...(model.sheets["Remaining Work"] ? [
+    ["Histórico sin aceptación", has("Remaining Work", "A", "historical_open"),
+      "Sólo tareas de la población histórica de 108, no incluye las aceptadas"],
+    ["Incrementos modulares registrados", has("Remaining Work", "A", "modular_increment"),
+      "No incluye los frentes de seguimiento ni implica aceptación"],
+    ["Obligaciones en cualificación", has("Remaining Work", "A", "qualification_scope"),
+      "Identidades de Action Register; no sumar con el backlog"],
+  ] : []),
   ["Dependencias obligatorias resueltas", has("Dependencies", "E", "required_completion_verified"), "Aceptación explícita de la condición de entrada"],
   ["Casos del kit nativo candidato", has("Native Kit Catalog", "A", "kit_0006_candidate"), "Campaña Windows/NTFS separada; no se suma a 113 históricos"],
   ["Casos del kit sin ejecución nativa", `COUNTIFS(${range("Native Kit Catalog", "A")},"kit_0006_candidate",${range("Native Kit Catalog", "F")},"NOT_RUN")`, "El kit compilado no cuenta como ejecución"],
@@ -470,6 +482,11 @@ if (model.summary.roku_local_continuity_tdd) {
 if (model.summary.modular_backlog) {
   expected_populations["Trabajo modular en cola"] = model.summary.modular_backlog.queued;
   expected_populations["Trabajo modular en curso"] = model.summary.modular_backlog.in_progress;
+}
+if (model.summary.remaining_work) {
+  expected_populations["Histórico sin aceptación"] = model.summary.remaining_work.historical_open;
+  expected_populations["Incrementos modulares registrados"] = model.summary.remaining_work.modular_increments;
+  expected_populations["Obligaciones en cualificación"] = model.summary.remaining_work.qualification_scopes;
 }
 if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
     Object.entries(expected_populations).some(([label, n]) => calculated[label] !== n)) {
