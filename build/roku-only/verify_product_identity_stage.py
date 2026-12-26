@@ -84,7 +84,25 @@ def verify_checkout():
     names = git("ls-tree", "-r", "--name-only", "-z", revision, "--", prefix).decode()
     before = {path.removeprefix(prefix): blob(revision, path)
               for path in names.split("\0") if path}
+    proof_path = (HERE.parents[1] / ".agents/workspace/product-characterization/runs/"
+                  "coord-roku-naming-contract/receipt.json")
+    authority = None
     current = load_tree(PRODUCT)
+    if proof_path.is_file():
+        receipt = json.loads(proof_path.read_bytes())
+        authority = "454655aeee938eecaeaed1e96145414e6f77a545"
+        successor = receipt["source_revision"]
+        git("merge-base", "--is-ancestor", authority, successor)
+        git("merge-base", "--is-ancestor", successor, "HEAD")
+
+        def tree_at(commit):
+            entries = git("ls-tree", "-r", "--name-only", "-z", commit, "--", prefix).decode()
+            return {entry.removeprefix(prefix): blob(commit, entry)
+                    for entry in entries.split("\0") if entry}
+
+        if current != tree_at(successor):
+            raise ValueError("Current source differs from the integrated naming receipt")
+        current = tree_at(authority)
     changed = {}
     identity = {}
     for name, data in before.items():
@@ -95,8 +113,11 @@ def verify_checkout():
     identity.update({name: addition(name) for name in ADDITIONS})
     if current != project(rename_remaining(identity)):
         raise ValueError("Unrelated change in canonical root")
-    return {"revision": revision, "moved_files": len(before),
-            "identity_sources": changed, "added": sorted(ADDITIONS)}
+    result = {"revision": revision, "moved_files": len(before),
+              "identity_sources": changed, "added": sorted(ADDITIONS)}
+    if authority is not None:
+        result["identity_only_revision"] = authority
+    return result
 
 
 def main():

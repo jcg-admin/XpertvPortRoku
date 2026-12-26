@@ -1,10 +1,14 @@
 """Proyecta rutas de ejecución sin recatalogar evidencia histórica."""
 
+from pathlib import Path
 import json
 import re
 
 import project_management_reconciliation as audit
-from project_management_source_paths import HISTORICAL_APP, app_relative, current_path
+from project_management_source_paths import HISTORICAL_APP, app_relative, current_path, revision_app
+
+NAMING_BASELINE = "69a48df9a95c779652c1e588a9632bfeff833018"
+NAMING_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-naming-contract/receipt.json"
 
 MOVES = "build/roku-only/semantic/runtime_source_moves.json"
 INVENTORY = "build/roku-only/semantic/opaque_source_inventory.json"
@@ -56,11 +60,16 @@ def normalize_imports(raw, moves):
     return raw
 
 
-def sources(root, moves, consumers, historical):
+def sources(root, moves, consumers, historical, *, revision=None):
     """Lee el archivo reubicado y reconstituye las referencias declaradas."""
     relative = app_relative(historical)
     locator = f"{HISTORICAL_APP}/{moves.get(relative, relative)}"
-    return normalize_imports(current_path(root, locator).read_bytes(), consumers.get(relative, {}))
+    if revision is None:
+        raw = current_path(root, locator).read_bytes()
+    else:
+        location = f"{revision_app(root, revision)}/{app_relative(locator)}"
+        raw = audit.git(root, "show", f"{revision}:{location}")
+    return normalize_imports(raw, consumers.get(relative, {}))
 
 
 def visual_identity(root):
@@ -101,3 +110,26 @@ def verified_new_routes(root, prior):
             if before != normalize_imports(after, selected):
                 raise ValueError(f"New route commit changes XML beyond imports: {xml}")
     return current
+
+
+def naming_baseline(root):
+    """Distingue la evidencia anterior de la revisión actual verificada."""
+    if not (root / NAMING_RECEIPT).is_file():
+        return None
+    receipt = audit.read(root, NAMING_RECEIPT)
+    revision = receipt["source_revision"]
+    audit.git(root, "merge-base", "--is-ancestor", NAMING_BASELINE, revision)
+    audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
+    tree = revision_app(root, revision)
+    inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
+    expected = {item for item in inventory.decode().split("\0") if item}
+    actual = {p.relative_to(root).as_posix() for p in (root / tree).rglob("*") if p.is_file()}
+    if expected != actual or any((root / name).read_bytes() != audit.git(root, "show", f"{revision}:{name}")
+                                 for name in expected):
+        raise ValueError("Current product source differs from the naming contract receipt")
+    for name, digest in receipt["evidence"].items():
+        relative = Path(name)
+        evidence = (root / NAMING_RECEIPT).parent / relative
+        if relative.is_absolute() or ".." in relative.parts or audit.digest(evidence.read_bytes()) != digest:
+            raise ValueError("Naming contract evidence differs")
+    return NAMING_BASELINE

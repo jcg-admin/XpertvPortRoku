@@ -5,11 +5,11 @@ import re
 import subprocess
 import sys
 import tempfile
-from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from run_candidate_probes import routines, ROKU
+from profile_script_paths import read_script
 
 
 
@@ -40,15 +40,9 @@ def main():
     cli.add_argument("input", type=Path)
     cli.add_argument("brs", type=Path)
     args = cli.parse_args()
-    if args.input.is_dir():
-        source = (args.input / "source/b540f.brs").read_bytes()
-        player = (args.input / "components/5ac93.brs").read_bytes()
-        proxy = (args.input / "components/Tasks/68d2f.brs").read_bytes()
-    else:
-        with ZipFile(args.input) as archive:
-            source = archive.read("source/b540f.brs")
-            player = archive.read("components/5ac93.brs")
-            proxy = archive.read("components/Tasks/68d2f.brs")
+    source = read_script(args.input, "source/b540f.brs")
+    player = read_script(args.input, "components/5ac93.brs")
+    proxy = read_script(args.input, "components/Tasks/68d2f.brs")
     program = routines(source, "HlsAttributes", "HlsVideoCodec", "HlsParseVariants", "HlsCatalogLabel",
                        "HlsCodecSupported", "HlsVariantUrl", "HlsSelectVariant")
     run(program, "variant_fixture.brs", 20, args.brs)

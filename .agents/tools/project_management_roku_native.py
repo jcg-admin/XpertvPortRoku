@@ -1050,7 +1050,7 @@ def apply_product_identity(root, sheets, summary):
         logical = active + "/" + relative
         if (relative not in expected
                 or audit.digest(audit.git(root, "show", f"{moved}:{logical}")) != pair["before"]
-                or audit.digest(runtime_moves.sources(root, moves, consumers, logical))
+                or audit.digest(runtime_moves.sources(root, moves, consumers, logical, revision=runtime_moves.naming_baseline(root)))
                 != pair["after"]):
             raise ValueError(f"Identity source hash differs: {relative}")
     if audit.digest((root / active / "NOTICE.txt").read_bytes()) != record["notice_sha256"]:
@@ -1139,3 +1139,32 @@ def apply_runtime_semantic_result(root, sheets, summary):
     next(row for row in backlog["rows"] if row[0] == PBI)[
         backlog["headers"].index("PBI outstanding condition")] += note
     summary["roku_legacy_python_paths"] = 59
+    from project_management_runtime_moves import NAMING_RECEIPT
+    if (root / NAMING_RECEIPT).is_file():
+        names = audit.read(root, NAMING_RECEIPT)
+        count = names["remaining_python"]
+        pending = audit.read(root, "build/roku-only/node/legacy_python_snapshot.json")["paths"]
+        if (count != len(pending) or count != 58 or names["physical"] != "NOT_RUN"
+                or names["regression_pass"] != 362 or names["directed_green"] != 38):
+            raise ValueError("Invalid naming contract or Python migration result")
+        summary["roku_legacy_python_paths"] = count
+        summary["roku_naming_contract"] = {
+            "revision": names["source_revision"], "local_regressions": 362, "directed": 38,
+            "physical": "NOT_RUN",
+        }
+        scope = (" Convención vigente: 10 scripts PascalCase y tres tipos coordinados; códigos "
+                 "internos en inglés, interfaz en español y tags del proveedor intactos. "
+                 "Regresión local 362/362; 38 controles dirigidos no aditivos. "
+                 "Ejecutor HTTP de subtítulos reubicado sin modificar resultados: 58 rutas Python.")
+        rtm[10] += " | " + NAMING_RECEIPT
+        rtm[12] += scope
+        task[19] += scope
+        task[20] += " | " + NAMING_RECEIPT
+        next(row for row in backlog["rows"] if row[0] == PBI)[
+            backlog["headers"].index("PBI outstanding condition")] += scope
+        refs.extend([
+            ["roku_naming_contract_local", names["source_revision"], NAMING_RECEIPT],
+            ["roku_remaining_python_paths", count, NAMING_RECEIPT],
+        ])
+        sheets["Traceability Matrix"]["rows"].append(
+            [NAMING_RECEIPT, "EXERCISES_SCOPE", KEY, "naming_and_localized_ui_local", NAMING_RECEIPT])

@@ -1,0 +1,6 @@
+FAIL {"actual":"sin_host","expected":"missing_host","label":"Missing Bridge host has internal English code"}
+PASS {"actual":19,"expected":19,"label":"Bridge result retains caller generation"}
+FAIL {"actual":"sin_url","expected":"missing_url","label":"Missing Portal URL has internal English code"}
+FAIL {"actual":"sin_url","expected":"missing_url","label":"Missing manifest URL has internal English code"}
+FAILURES= 3
+SUMMARY internal_errors 1 PASS 3 FAIL

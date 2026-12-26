@@ -5,7 +5,6 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-from zipfile import ZipFile
 
 from profile_script_paths import read_script
 from run_candidate_probes import ROKU, routines
@@ -19,14 +18,9 @@ def load(source, name):
 
 def load_named_task(source, current, historical):
     """Selecciona una ruta de la revisión explícita sin aceptar duplicados."""
-    if source.is_dir():
-        names = [path for path in (current, historical) if (source / path).is_file()]
-    else:
-        with ZipFile(source) as archive:
-            names = [name for name in archive.namelist() if name in (current, historical)]
-    if len(names) != 1:
-        raise ValueError(f"Missing or ambiguous task source: {current}")
-    return load(source, names[0])
+    if current == historical:
+        raise ValueError("Expected distinct current and historical task locators")
+    return load(source, historical)
 
 
 def main():

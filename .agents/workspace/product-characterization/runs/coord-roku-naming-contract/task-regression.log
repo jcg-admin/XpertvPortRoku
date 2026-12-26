@@ -1,0 +1,15 @@
+PASS {"actual":2,"expected":2,"label":"Reversed cue excluded"}
+PASS {"actual":250,"expected":250,"label":"Subsecond start preserved"}
+PASS {"actual":750,"expected":750,"label":"Subsecond end preserved"}
+PASS {"actual":"Alpha","expected":"Alpha","label":"Markup projected as plain subtitle"}
+PASS {"actual":"Bravo","expected":"Bravo","label":"Last cue works without trailing newline"}
+FAILURES= 0
+PASS {"actual":1,"expected":1,"label":"Malformed first response does not stop fallback"}
+PASS {"actual":"first|second","expected":"first|second","label":"Alternate keeps its own request metadata"}
+PASS {"actual":"http://synthetic.invalid/alternate/child.m3u8","expected":"http://synthetic.invalid/alternate/child.m3u8","label":"Explicit AVC resolved on alternate base"}
+PASS {"actual":"selected","expected":"selected","label":"Alternate is selected"}
+PASS {"actual":"transport_unverified","expected":"transport_unverified","label":"Malformed plus HEVC does not establish incompatibility"}
+PASS {"actual":"","expected":"","label":"Unverified failure does not launch a route"}
+PASS {"actual":"incompatible","expected":"incompatible","label":"All explicit HEVC rejections establish incompatibility"}
+FAILURES= 0
+SUMMARY semantic_task_probes 12 PASS 0 FAIL

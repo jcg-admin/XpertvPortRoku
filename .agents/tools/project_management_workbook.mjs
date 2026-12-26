@@ -168,6 +168,12 @@ const metrics = [
 
 
 ];
+if (model.summary.roku_naming_contract) {
+  metrics.push(
+    ["Roku: contrato de nombres verificado localmente", has("References", "A", "roku_naming_contract_local"), "Un expediente local; no implica cualificación física"],
+    ["Roku: rutas Python aún en tests", 'SUMIF(' + range("References", "A") + ',"roku_remaining_python_paths",' + range("References", "B") + ')', "Incluye rutas en custodia; no son casos de prueba"],
+  );
+}
 model.sheets.Dashboard.rows = metrics.map(([label, , basis]) => [label, null, basis]);
 
 function populate(sheet, name, spec, ordinal) {
@@ -393,6 +399,10 @@ if (chart_values.some(([past, present], i) => {
 }) || chart_values.reduce(([past, present], [left, right]) => [past + left, present + right], [0, 0])
   .some(total => total !== model.summary.tasks)) {
   throw new Error(`Dashboard chart populations do not reconcile: ${JSON.stringify(chart_values)}`);
+}
+if (model.summary.roku_naming_contract) {
+  expected_populations["Roku: contrato de nombres verificado localmente"] = 1;
+  expected_populations["Roku: rutas Python aún en tests"] = model.summary.roku_legacy_python_paths;
 }
 if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
     Object.entries(expected_populations).some(([label, n]) => calculated[label] !== n)) {

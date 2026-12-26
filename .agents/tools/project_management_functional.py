@@ -1,7 +1,7 @@
 """Proyecta evidencia local por revisión, sin convertirla en prueba física."""
 
 from collections import Counter
-from project_management_source_paths import app_relative, current_path
+from project_management_source_paths import app_relative, current_path, revision_app
 import project_management_runtime_moves as runtime_moves
 
 import json
@@ -86,9 +86,10 @@ def apply(root: Path, sheets, summary):
         root, audit.read(root, C06_ALIASES)) if entry[-1]]
     moves, consumers = runtime_moves.routes(root, prior_moves)
     display_only = runtime_moves.visual_identity(root)
+    comparison_revision = runtime_moves.naming_baseline(root)
     for source in source_census["production_sources"]:
         original = source["path"]
-        actual = runtime_moves.sources(root, moves, consumers, original)
+        actual = runtime_moves.sources(root, moves, consumers, original, revision=comparison_revision)
         observed = audit.digest(actual)
         allowed = display_only.get(app_relative(original), {})
         expected = source["sha256"]
@@ -197,8 +198,8 @@ def hybrid_readiness(root, sheets, summary, receipt, directed, moves):
                      "/seg00.ts", "/seg01.ts", "/seg02.ts", "/seg03.ts"]
     if (report["requests"] != [[path, "127.0.0.1", 200] for path in request_paths]
             or report["decoded_segments"] != 4 or report["brs_assertions"] != 7
-            or report["source_sha256"] != audit.digest(
-                current_path(root, "XuperTV Roku vmanguangua fixed/components/Tasks/manifest_proxy.brs").read_bytes())):
+            or report["source_sha256"] != audit.digest(audit.git(
+                root, "show", f"{hls_revision}:{revision_app(root, hls_revision)}/components/Tasks/68d2f.brs"))):
         raise ValueError("HLS local integration evidence differs")
     path = scope["path"]
     owner = "XPR-TSK-ASIS-C06-01"
@@ -222,7 +223,7 @@ def hybrid_readiness(root, sheets, summary, receipt, directed, moves):
             or len({case["label"] for case in portal["cases"]}) != 10
             or any(case["actual"] != case["expected"] for case in portal["cases"])
             or set(portal["sources_sha256"]) != {"source/a7f19.brs", "components/17c82.brs"}
-            or any(audit.digest(current_path(root, "XuperTV Roku vmanguangua fixed/" + moves.get(path, path)).read_bytes()) != digest
+            or any(audit.digest(audit.git(root, "show", f"{inherited_revision}:{revision_app(root, inherited_revision)}/{path}")) != digest
                    for path, digest in portal["sources_sha256"].items())):
         raise ValueError("Portal loopback production evidence differs")
     path = portal_scope["path"]

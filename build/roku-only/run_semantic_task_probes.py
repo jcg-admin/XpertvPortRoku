@@ -33,8 +33,8 @@ def main():
     cli.add_argument("--hls-parser", default="source/b540f.brs")
     args = cli.parse_args()
     brs = args.brs.resolve(strict=True)
-    subtitle = (args.stage / args.subtitle).read_bytes()
-    vod_probe = (args.stage / args.vod_probe).read_bytes()
+    subtitle = read_script(args.stage, args.subtitle)
+    vod_probe = read_script(args.stage, args.vod_probe)
     hls = read_script(args.stage, args.hls_parser)
     run(brs, [routines(subtitle, "BytesToUtf8", "EncodeUtf8", "IsValidUtf8", "Cp1252",
                        "ParseSrt", "ParseBlock", "HmsToSec")], HERE / "subtitle_task_fixture.brs", 5)

@@ -1,0 +1,63 @@
+{
+  "version": {
+    "title": "XuperTV",
+    "major_version": "2",
+    "minor_version": "0",
+    "build_version": "56"
+  },
+  "baseline_members": 71,
+  "normalized_members": 75,
+  "manifest_sha256": "7cdfd909566d31b9173eec7d4e70b68e6a1705abc99956dc5727299058498c9d",
+  "notice_sha256": "a5f0b518cabf92bd6eebc379684562b5193efbe76bb1041ef72e9d9bb9c1e5e3",
+  "compile": "PASS",
+  "physical": "NOT_RUN",
+  "package_generated": false,
+  "checkout": {
+    "revision": "af91fc30203e163a63917184abdee2f9275f9fd2",
+    "moved_files": 79,
+    "identity_sources": {
+      "components/03fa1.brs": {
+        "before": "097cca911daaad98e6b65003e0fd6ba2cb5348586c672608ff81815766c7ae21",
+        "after": "9bc747de27ff4e557a5ab8c326fc2a5b5c01c9c33c381f18d6dd777d5d31c954"
+      },
+      "components/41e70.brs": {
+        "before": "38832e25d040e2e70422eae54299a6ba58c8f0d2f15b3a6fccac5d9703e46910",
+        "after": "91889cab1a44c35c0365c2a3013282249a9c3be88609d52fab612f3d89e5150d"
+      },
+      "components/DebugScreen.xml": {
+        "before": "4f5cfce97762cd39ee466411c5328ab314142c5043d179b90f747aa7dbdaac57",
+        "after": "685bf030b79c98afc297fd8b12d3fa554eadd5e2b66dfa105403eb2bfba1b111"
+      },
+      "components/HomeScreen.xml": {
+        "before": "70d58445225f8f64786858dfa14bb507076da275b30016a84d33f5df4eb54ece",
+        "after": "ac12c2ecf70bf733000f5f27424ccdfd320ac168b7b1c1e9314c0be57f8eb418"
+      },
+      "components/SettingsScreen.xml": {
+        "before": "67d2872d0f712937861f003ffaba8b83ee9423e55730ab0eb5e74d32602b0f41",
+        "after": "2d594b0c70e8a25ca5d805235c217bd2ae4d8d7afbf9b620b87bd04d961498c0"
+      },
+      "manifest": {
+        "before": "81ae37c8097107cc4c6b0f79f677e4beb0c8fb3ef47cecaa8549edfb9600c782",
+        "after": "7cdfd909566d31b9173eec7d4e70b68e6a1705abc99956dc5727299058498c9d"
+      }
+    },
+    "added": [
+      "NOTICE.txt",
+      "components/AppIdentityLabel.xml",
+      "components/app_identity_label.brs",
+      "source/app_identity.brs"
+    ],
+    "identity_only_revision": "454655aeee938eecaeaed1e96145414e6f77a545"
+  },
+  "compiler_control": {
+    "scope": "bright_script_source_compile",
+    "compile": "PASS",
+    "node": "22.16.0",
+    "brighterscript": "0.73.9",
+    "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+    "package_generated": false,
+    "staging_written": false,
+    "deploy": false,
+    "physical": "NOT_RUN"
+  }
+}
