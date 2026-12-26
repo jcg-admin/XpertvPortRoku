@@ -102,6 +102,7 @@ sub init()
     m.adultPendingIdx = -1
     m.adultPendingCat = -1
     m.pinDlg          = invalid
+    m.pinErrorDlg     = invalid
     m.pinMode         = ""
     m.pinEntry1       = ""
     m.pinEntry2       = ""
@@ -4140,17 +4141,19 @@ sub PinShowError(msg as String)
     dlg.title   = "PIN incorrecto"
     dlg.message = msg
     dlg.buttons = ["OK"]
+    m.pinErrorDlg = dlg
     dlg.ObserveField("wasClosed", "OnErrorDlgClosed")
     dlg.ObserveField("buttonSelected", "OnErrorDlgClosed")
     m.top.GetScene().dialog = dlg
 end sub
 sub OnErrorDlgClosed(event as Object)
     dlg = event.GetRoSGNode()
-    if dlg <> invalid
-        dlg.UnobserveField("wasClosed")
-        dlg.UnobserveField("buttonSelected")
-        dlg.close = true
-    end if
+    if dlg = invalid or m.pinErrorDlg = invalid then return
+    if not dlg.IsSameNode(m.pinErrorDlg) then return
+    m.pinErrorDlg = invalid
+    dlg.UnobserveField("wasClosed")
+    dlg.UnobserveField("buttonSelected")
+    dlg.close = true
     PinCancel()
 end sub
 sub ClearHistoryMemory()

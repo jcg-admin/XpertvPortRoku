@@ -1,0 +1,7 @@
+PASS {"actual":0,"expected":0,"label":"retired error cannot restore focus"}
+PASS {"actual":false,"expected":false,"label":"retired error cannot close its old view"}
+PASS {"actual":0,"expected":0,"label":"missing event source cannot restore focus"}
+PASS {"actual":1,"expected":1,"label":"current error restores focus once"}
+PASS {"actual":2,"expected":2,"label":"current dialog releases both observers"}
+PASS {"actual":1,"expected":1,"label":"duplicate event cannot steal focus"}
+FAILURES= 0
