@@ -2721,6 +2721,7 @@ sub ApplySubChoice(it as Object)
     else if it.kind = "srt"
         m.nativeSubTrack = ""
         if m.video.HasField("globalCaptionMode") then m.video.globalCaptionMode = "Off"
+        if m.video.HasField("subtitleTrack") then m.video.subtitleTrack = ""
         m.subLangIdx = it.idx
         FlashAV("Subtítulos: " + SafeStr(it.label))
         LoadSub(SafeStr(it.url))
