@@ -100,17 +100,19 @@ function AccumulateAndBuild() as String
         for attempt = 1 to MAX_TRIES
             body = FetchManifest(curUrl, curHeaders)
             if body <> ""
-                gotAny = true
                 nextBefore = m.nextIdx
                 IngestManifest(body, curUrl)
-                if idx <> m.candIdx
-                    m.candIdx = idx
-                    m.srcUrl = curUrl
-                    m.headers = curHeaders
+                if m.nextIdx > nextBefore
+                    gotAny = true
+                    if idx <> m.candIdx
+                        m.candIdx = idx
+                        m.srcUrl = curUrl
+                        m.headers = curHeaders
+                    end if
+                    exit for
                 end if
-                ' Una ventana con segmentos nuevos no requiere más consultas síncronas.
-                ' Si no avanzó, se conserva el presupuesto de refresco existente.
-                if m.nextIdx > nextBefore then exit for
+                ' No fijar un origen vacío durante el arranque.
+                if idx = m.candIdx and m.segKeys.Count() > 0 then gotAny = true
             end if
         end for
         if gotAny then exit for
