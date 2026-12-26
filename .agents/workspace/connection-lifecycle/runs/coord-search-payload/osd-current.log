@@ -1,0 +1,6 @@
+PASS {"actual":true,"expected":true,"label":"Retired VOD timer cannot hide a newly displayed OSD"}
+PASS {"actual":false,"expected":false,"label":"Current VOD timer can hide its overlay"}
+PASS {"actual":false,"expected":false,"label":"Current Live timer still hides its overlay"}
+PASS {"actual":false,"expected":false,"label":"Current owner keeps its original expiry behavior"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL

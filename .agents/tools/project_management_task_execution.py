@@ -7,7 +7,7 @@ import project_management_reconciliation as audit
 from project_management_runtime_moves import (
     CATALOG_CONTEXT_RECEIPT, CATALOG_PLAYBACK_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
     MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-    VOD_CAPABILITY_PRESENTATION_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT, RESPONSIBILITY_SPLIT_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
+    SEARCH_OVERLAY_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT, RESPONSIBILITY_SPLIT_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
 )
 
 C06 = "XPR-TSK-ASIS-C06-01"
@@ -61,6 +61,8 @@ def apply(root, sheets, summary):
              if (root / ATTEMPTS_AND_MEDIA_PATH_RECEIPT).is_file() else None)
     capability = (audit.read(root, VOD_CAPABILITY_PRESENTATION_RECEIPT)
                   if (root / VOD_CAPABILITY_PRESENTATION_RECEIPT).is_file() else None)
+    search_overlay = (audit.read(root, SEARCH_OVERLAY_RECEIPT)
+                      if (root / SEARCH_OVERLAY_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -199,6 +201,11 @@ def apply(root, sheets, summary):
                 active = "Fallback VOD, entrada Portal y presentación verificadas localmente."
                 progress = (f"{len(capability['scopes'])} corrección RED/GREEN, "
                             f"{len(capability['characterizations'])} extracciones equivalentes; "
+                            "cualificación física pendiente.")
+            if search_overlay:
+                revision = search_overlay["source_revision"]
+                active = "Búsqueda, controles de reproducción e intentos Portal verificados localmente."
+                progress = ("Dos correcciones RED/GREEN y una extracción equivalente; "
                             "cualificación física pendiente.")
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,

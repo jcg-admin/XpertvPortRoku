@@ -1,0 +1,89 @@
+{
+  "base_commit": "be1f2d053a298019ac1eb2449e4ce84ae43b4545",
+  "base_source_revision": "04dccba1a7de762ededf319b4e72d2ddb144bd0a",
+  "source_revision": "baaa11d30fff674eefc3cd96a5e6798ed30c42c1",
+  "physical": "NOT_RUN",
+  "package_generated": false,
+  "remaining_python": 46,
+  "changed_paths": [
+    "xupertv-roku/components/HomeScreen.brs",
+    "xupertv-roku/components/Tasks/PortalRequestTask.brs",
+    "xupertv-roku/components/VideoPlayer.brs"
+  ],
+  "scopes": [
+    {
+      "scope": "search_result_rows",
+      "label": "Búsqueda descarta filas inválidas y conserva resultados válidos",
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ],
+      "red": {
+        "revision": "36298f95642c694074b146d46e20cbc6224890e9",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-search-payload/search-payload-red.log",
+        "sha256": "6eb7970229631dd1968e91bc25220e9e80317f013a751f4a3586eb772473ea4f",
+        "pass": 15,
+        "fail": 2
+      },
+      "green": {
+        "revision": "b2d636981f6940ac27853c4dbf7d78186cf74d75",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-search-payload/search-payload-green.log",
+        "sha256": "d8b79c6446cffa5c2346c65c0cd027dc6ba3d37c70c1ef409619f6a21b57dd77",
+        "pass": 17,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "playback_osd_timer_owner",
+      "label": "Los temporizadores retirados no ocultan los controles vigentes",
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "red": {
+        "revision": "7c53a49c2d47c7936cdcf3f2d7ef2da1b136a959",
+        "path": "build/roku-only/node/osd_timer_owner.red.log",
+        "sha256": "5b131771da78ad3d1b966d727987caa546f91ca21e649232fe383c50085d542b",
+        "pass": 3,
+        "fail": 1
+      },
+      "green": {
+        "revision": "4931d515fee13017f765bc165e4254d464fb1fae",
+        "path": "build/roku-only/node/osd_timer_owner.green.log",
+        "sha256": "52b76ebe5e38611119e1157f3aa4cfcc6df61dfe6c2ac76bfe2083a1b17bafff",
+        "pass": 4,
+        "fail": 0
+      }
+    }
+  ],
+  "characterizations": [
+    {
+      "scope": "portal_attempt_lifecycle",
+      "product_paths": [
+        "xupertv-roku/components/Tasks/PortalRequestTask.brs"
+      ],
+      "before": {
+        "revision": "621df1a860a35b9fed902e0bc8812f0ce4490375",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-search-payload/portal-attempt-before.log",
+        "sha256": "96aff8e9f5b07d4a94c1f94bd49fe09de49b23540aa8ce9362d2c6551a616fb2"
+      },
+      "after": {
+        "revision": "7bb6203a72c31a4b2fb98d6a5e75332fc72eb905",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-search-payload/portal-attempt-after.log",
+        "sha256": "96aff8e9f5b07d4a94c1f94bd49fe09de49b23540aa8ce9362d2c6551a616fb2"
+      }
+    }
+  ],
+  "evidence": {
+    "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
+    "desktop-layout.log": "3d3c3ce38ecdc904c4507e204c3d6e720b4efd2f4ecb9e997fd03e6bb6f50716",
+    "node.log": "71ad4118fbf7e511c83f94142375c042cc0091680fa65137ae19ecbaaea3fb45",
+    "osd-current.log": "52b76ebe5e38611119e1157f3aa4cfcc6df61dfe6c2ac76bfe2083a1b17bafff",
+    "portal-attempt-after.log": "96aff8e9f5b07d4a94c1f94bd49fe09de49b23540aa8ce9362d2c6551a616fb2",
+    "portal-attempt-before.log": "96aff8e9f5b07d4a94c1f94bd49fe09de49b23540aa8ce9362d2c6551a616fb2",
+    "portal-current.log": "96aff8e9f5b07d4a94c1f94bd49fe09de49b23540aa8ce9362d2c6551a616fb2",
+    "python-guard.json": "1531584cf928c0ef203819122cbfabce49a6efa78a1cb865b8a6e74955ddc1a4",
+    "runtime-current.log": "beb9318a5f8e58b8ef49d158f0b907e551de1537fd8e41cb6c7664f791d83a8d",
+    "search-parental.log": "9cec8d9ee226a20a018f1a0038c423ee97862c1f7a4541a28b2384146e40e2e6",
+    "search-payload-green.log": "d8b79c6446cffa5c2346c65c0cd027dc6ba3d37c70c1ef409619f6a21b57dd77",
+    "search-payload-red.log": "6eb7970229631dd1968e91bc25220e9e80317f013a751f4a3586eb772473ea4f"
+  }
+}
