@@ -1934,12 +1934,12 @@ sub OnVideoState(event as Object)
         end if
     end if
     state = event.GetData()
-    if state = "paused" and m.video.state <> "paused" then return
-    if state = "buffering" and m.video.state <> "buffering" then return
-    if state = "playing" and m.video.state <> invalid and m.video.state <> "playing" then return
-    ' No dejes que un final en cola oculte una reproducción nueva.
-    if state = "stopped" or state = "closed" or state = "finished"
-        if m.video.state <> invalid and m.video.state <> state then return
+    currentState = m.video.state
+    ' Un aviso en cola no debe proyectar otro estado sobre el Video actual.
+    if state = "paused" or state = "buffering"
+        if currentState <> state then return
+    else if state = "playing" or state = "stopped" or state = "closed" or state = "finished"
+        if currentState <> invalid and currentState <> state then return
     end if
     if state = "error"
         print "[XuperVideo] state=error mode="; m.osdMode; " errCode="; m.video.errorCode
