@@ -8,6 +8,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from roku.source_locator import current
+
 from project_management_source_paths import HISTORICAL_APP
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -143,14 +145,14 @@ def bridge(tmp):
 
 def channel(tmp, fixed):
     path = APP / "components/5ac93.brs"
-    player = path.read_text() if fixed else run(
+    player = current(APP, "components/5ac93.brs").read_text() if fixed else run(
         ROOT, "git", "show", "69f16dbf8b92c69e951904a8552827864980c98d:" + str(path.relative_to(ROOT)).replace("xupertv-roku", HISTORICAL_APP, 1)
     ).decode()
     functions = []
     for name in ("SafeStr", "Hardware_CodecSupported", "AudioTokenPenalty", "VodAudioPenalty",
                  "VodVariantScore", "AutoSelectSpanishAudio"):
         source = {"SafeStr": "source/d29a3.brs", "Hardware_CodecSupported": "source/19d6e.brs"}.get(name)
-        code = (APP / source).read_text() if source else player
+        code = current(APP, source).read_text() if source else player
         match, = re.findall(rf"^(?:function|sub) {name}\(.*?^end (?:function|sub)\b", code, re.M | re.S)
         functions.append(match)
     functions.append("""

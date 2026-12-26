@@ -1,6 +1,8 @@
 """Prueba del menú BrightScript con grupos de audio HLS sintéticos."""
 import json
 from pathlib import Path
+
+from roku.source_locator import current, revision_bytes
 import re
 import tempfile
 
@@ -92,7 +94,7 @@ end sub
 def evaluate(tmp, source, fixture, revision):
     methods = []
     for name in ["SafeStr", *NAMES]:
-        text = (APP / "source/d29a3.brs").read_text() if name == "SafeStr" else source
+        text = current(APP, "source/d29a3.brs").read_text() if name == "SafeStr" else source
         piece, = re.findall(rf"^(?:function|sub) {name}\(.*?^end (?:function|sub)\b", text, re.M | re.S)
         methods.append(piece)
     (tmp / "selector.brs").write_text("\n".join(methods) + PROGRAM.replace("FIXTURE", json.dumps(fixture)))
@@ -124,9 +126,9 @@ def main(tmp):
         fixture.append({field: "T" + str(len(fixture) + 1), "Language": lang})
     check(len(fixture) == 6, fixture)
     print("brs", run(tmp, BRS, "--version").decode().strip())
-    before = run(ROOT, "git", "show", f"{BASE}:{PLAYER.relative_to(ROOT)}").decode()
+    before = revision_bytes(ROOT, BASE, "components/5ac93.brs").decode()
     old = evaluate(tmp, before, fixture, BASE)
-    new = evaluate(tmp, PLAYER.read_text(), fixture, "actual")
+    new = evaluate(tmp, current(APP, "components/5ac93.brs").read_text(), fixture, "actual")
     check(old == ["missing", "duplicate", "stopped"] and not new, (old, new))
 
 

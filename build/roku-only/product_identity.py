@@ -103,10 +103,16 @@ NORMALIZED_SOURCES = (
 
 def stamp(tree):
     """Proyecta el contrato de versión sin crear ningún artefacto instalable."""
+    route_file = HERE / "semantic/runtime_source_moves.json"
+    aliases = json.loads(route_file.read_bytes()) if route_file.is_file() else {}
     for relative in NORMALIZED_SOURCES:
-        path = tree / relative
-        if relative in ("components/DebugScreen.xml", "components/03fa1.brs") and not path.exists():
-            continue
+        candidates = {relative, aliases.get(relative, relative)}
+        selected = [tree / name for name in candidates if (tree / name).is_file()]
+        if not selected and relative in ("components/DebugScreen.xml", "components/03fa1.brs"):
+            continue  # El perfil Roku-only deliberadamente omite Debug.
+        if len(selected) != 1:
+            raise ValueError(f"Missing or ambiguous identity source: {relative}")
+        path = selected[0]
         path.write_text(normalize_source(relative, path.read_text()))
 
 

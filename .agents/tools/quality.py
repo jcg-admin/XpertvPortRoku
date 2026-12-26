@@ -5,9 +5,9 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-from project_management_source_paths import revision_app
+from roku.source_locator import current, revision_bytes
 
+ROOT = Path(__file__).resolve().parents[2]
 APP = "xupertv-roku/"
 BASE = "60dde2aeaad7579c85d13ed84d5016ab170926f2"
 BRS = shutil.which("brs") or ROOT.parent / ".xpr/node_modules/.bin/brs"
@@ -31,9 +31,8 @@ CASES = [
 
 def read(path, revision):
     if revision:
-        return subprocess.check_output(
-            ["git", "show", revision + ":" + revision_app(ROOT, revision) + "/" + path], cwd=ROOT, text=True)
-    return (ROOT / APP / path).read_text(encoding="utf-8")
+        return revision_bytes(ROOT, revision, path).decode()
+    return current(ROOT / APP, path).read_text(encoding="utf-8")
 
 
 def extract(source, name):

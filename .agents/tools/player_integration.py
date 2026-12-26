@@ -2,6 +2,8 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+
+from roku.source_locator import current
 import re
 import tempfile
 
@@ -103,11 +105,11 @@ EXPECTED = [["-", 0, True], ["-", 0, True], ["local", 1, 2],
 
 
 def main():
-    player = (APP / "components/5ac93.brs").read_text()
-    print("5ac93.brs SHA-256", sha256(player.encode()).hexdigest())
+    player = current(APP, "components/5ac93.brs").read_text()
+    print("video_player.brs SHA-256", sha256(player.encode()).hexdigest())
     code = []
     for name in ["SafeStr", *NAMES]:
-        src = (APP / "source/d29a3.brs").read_text() if name == "SafeStr" else player
+        src = current(APP, "source/d29a3.brs").read_text() if name == "SafeStr" else player
         method, = re.findall(rf"^(?:function|sub) {name}\(.*?^end (?:function|sub)\b",
                              src, re.M | re.S)
         code.append(method)

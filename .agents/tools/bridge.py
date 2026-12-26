@@ -4,6 +4,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from roku.source_locator import current
+
 from project_management_source_paths import HISTORICAL_APP
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,7 +37,7 @@ def simulate(source):
     code = code.replace('CreateObject("roMessagePort")', '0')
     code = code.replace('wait(', 'MockWait(').replace('type(msg)', 'msg.kind')
     code = code.replace('msg.GetResponseCode()', 'msg.code').replace('msg.GetString()', 'msg.body')
-    safe = (ROOT / APP / "source/d29a3.brs").read_text().split("function SafeStr(", 1)[1]
+    safe = current(ROOT / APP, "source/d29a3.brs").read_text().split("function SafeStr(", 1)[1]
     code += "\nfunction SafeStr(" + safe.split("end function", 1)[0] + "end function\n"
     code += """
 function MockWait(ms, port)

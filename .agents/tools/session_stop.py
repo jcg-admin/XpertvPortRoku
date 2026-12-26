@@ -1,6 +1,8 @@
 """Compara rechazo por nodo, cabecera producida por brs y retiro HTTP real."""
 import json
 from pathlib import Path
+
+from roku.source_locator import current
 import subprocess
 import tempfile
 
@@ -93,7 +95,7 @@ STOP = r"""
 def read(path, original):
     if original:
         return subprocess.check_output(["git", "show", BASE+":"+str(path).replace("xupertv-roku", "XuperTV Roku vmanguangua fixed", 1)], cwd=ROOT, text=True)
-    return (ROOT/path).read_text()
+    return current(ROOT / APP, Path(path).relative_to(APP).as_posix()).read_text()
 
 
 def client(original):

@@ -5,6 +5,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from roku.source_locator import current
+
 from project_management_source_paths import HISTORICAL_APP
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -95,7 +97,7 @@ def simulate(revision):
     def read(path):
         if revision:
             return subprocess.check_output(["git", "show", revision + ":" + path.as_posix().replace("xupertv-roku", HISTORICAL_APP, 1)], cwd=ROOT, text=True)
-        return (ROOT / path).read_text(encoding="utf-8")
+        return current(ROOT / APP, path.relative_to(APP).as_posix()).read_text(encoding="utf-8")
 
     code = []
     for path, names in [(TASK, ["ProbeHlsManifest", "ProbeSupportsRange", "FetchByteRange", "ProbeOp"]),
