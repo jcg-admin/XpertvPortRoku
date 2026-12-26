@@ -441,8 +441,22 @@ sub OnVodPageResp(event as Object)
     m.vodPage = m.pendingVodPage
     newItems = data.assetList
     if data <> invalid and data.totalSize <> invalid then m.vodTotal = data.totalSize
-    for each a in newItems
-        m.rawItems.Push(a)
+    ' Conserva el primero; no colapsa IDs con distinta capitalización.
+    seenIds = {}
+    seenIds.SetModeCaseSensitive()
+    for each item in m.rawItems
+        if Type(item) = "roAssociativeArray"
+            contentId = SafeStr(item.contentId)
+            if contentId <> "" then seenIds[contentId] = true
+        end if
+    end for
+    for each item in newItems
+        contentId = ""
+        if Type(item) = "roAssociativeArray" then contentId = SafeStr(item.contentId)
+        if contentId = "" or not seenIds.DoesExist(contentId)
+            m.rawItems.Push(item)
+            if contentId <> "" then seenIds[contentId] = true
+        end if
     end for
     m.vodLoadingMore = false
     ApplyVodFilter(true)
