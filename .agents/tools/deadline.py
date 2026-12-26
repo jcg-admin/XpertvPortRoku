@@ -7,16 +7,19 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from desktop_source_layout import desktop_source_path
 from project_management_source_paths import HISTORICAL_APP
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "xupertv-roku"
 SDK = shutil.which("dotnet") or "/tmp/xpr-csharp/dotnet"
 BASE = "69f16dbf8b92c69e951904a8552827864980c98d"
-source = APP / "installer/XuperTvBridge.cs"
 historical = "--baseline" in sys.argv
-CS = (subprocess.check_output(["git", "show", BASE + ":" + source.relative_to(ROOT).as_posix().replace("xupertv-roku", HISTORICAL_APP, 1)],
-                              cwd=ROOT, text=True) if historical else source.read_text())
+if historical:
+    locator = f"{HISTORICAL_APP}/installer/XuperTvBridge.cs"
+    CS = subprocess.check_output(["git", "show", f"{BASE}:{locator}"], cwd=ROOT, text=True)
+else:
+    CS = desktop_source_path(ROOT, "bridge").read_text()
 ROKU = (APP / "components/Tasks/BridgeTask.brs").read_text()
 CLIENT = int(re.search(r"msg = wait\((\d+), port\)", ROKU.split('if act = "session"')[1])[1])
 
