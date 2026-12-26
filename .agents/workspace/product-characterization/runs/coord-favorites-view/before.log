@@ -1,0 +1,11 @@
+PASS {"actual":0,"expected":0,"label":"Dedicated Favorites ignores live categories clear"}
+PASS {"actual":0,"expected":0,"label":"Dedicated Favorites ignores live categories toggle"}
+PASS {"actual":0,"expected":0,"label":"Live Favorites replaces grid clear"}
+PASS {"actual":0,"expected":0,"label":"Live Favorites replaces grid toggle"}
+PASS {"actual":1,"expected":1,"label":"Ordinary Live category preserves grid clear"}
+PASS {"actual":1,"expected":1,"label":"Ordinary Live category preserves grid toggle"}
+PASS {"actual":1,"expected":1,"label":"Out-of-range category does not own Favorites clear"}
+PASS {"actual":1,"expected":1,"label":"Out-of-range category does not own Favorites toggle"}
+PASS {"actual":1,"expected":1,"label":"History does not inherit Live Favorites clear"}
+PASS {"actual":1,"expected":1,"label":"History does not inherit Live Favorites toggle"}
+FAILURES= 0
