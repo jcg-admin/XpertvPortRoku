@@ -1,0 +1,11 @@
+sub Main()
+    XprObserveLaunch({source:"homescreen",lastExitOrTerminationReason:"EXIT_USER_NAV"})
+    XprObserveLaunch({source:"external-control",lastExitOrTerminationReason:"EXIT_BRIGHTSCRIPT_CRASH"})
+    XprObserveLaunch({source:"auto-run-dev",lastExitOrTerminationReason:"EXIT_UNKNOWN"})
+    XprObserveLaunch({source:"private-example",lastExitOrTerminationReason:"FUTURE_PRIVATE",contentId:"private-id"})
+    XprObserveLaunch({})
+    XprObserveLaunch(invalid)
+    XprObserveLaunch({source:3,lastExitOrTerminationReason:["private"]})
+    XprObserveLaunch({source:"external-control",lastExitOrTerminationReason:"EXIT_AM_LOWRESOURCE"})
+    XprObserveLaunch({source:"external-control",lastExitOrTerminationReason:"EXIT_BRIGHTSCRIPT_TIMEOUT"})
+end sub

@@ -14,6 +14,8 @@ CAUSES = {"declared", "hardware", "quality", "external_group", "origin",
 
 def parse_line(line):
     """No devuelve texto crudo, URLs, mediaCode, serial, headers ni rutas."""
+    if line.startswith("XPR_LAB_LIFECYCLE "):
+        return lab_lifecycle_line(line.removeprefix("XPR_LAB_LIFECYCLE "))
     if line.startswith("XPR_NATIVE_CAUSE "):
         return live_cause_line(line.removeprefix("XPR_NATIVE_CAUSE "))
     if line.startswith("XPR_NATIVE_LIVE "):
@@ -95,6 +97,24 @@ def parse_line(line):
     return None
 
 
+
+def lab_lifecycle_line(payload):
+    """La ruta y la razón son observaciones; no adjudican menú ni instalación."""
+    try:
+        raw = json.loads(payload)
+    except ValueError:
+        return None
+    if not isinstance(raw, dict):
+        return None
+    source, reason = raw.get("launch_source"), raw.get("previous_exit")
+    if (source not in ("home", "home_menu", "external_control", "developer_autorun",
+                       "debug_server", "absent", "unrecognized")
+            or reason not in ("user_navigation", "brightscript_crash", "os_unknown",
+                              "user_or_system_shutdown", "resource_exit",
+                              "brightscript_timeout", "absent", "unrecognized")):
+        return None
+    return {"kind": "lab_lifecycle", "launch_source": source, "previous_exit": reason}
+
 def live_cause_line(payload):
     """Sólo admite causas instrumentadas y correladores locales."""
     try:
@@ -145,6 +165,10 @@ def live_probe_line(payload):
             result[field] = raw[field]
     if type(raw.get("underrun")) is bool:
         result["underrun"] = raw["underrun"]
+    if raw["kind"] == "sample" and result.get("state") == "playing":
+        for field in ("audio_render_advanced", "video_render_advanced"):
+            if type(raw.get(field)) is bool:
+                result[field] = raw[field]
     return result
 
 
