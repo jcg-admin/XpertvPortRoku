@@ -2,15 +2,7 @@ sub init()
     m.top.functionName = "PortalRequestTask"
 end sub
 sub PortalRequestTask()
-    cand = []
-    if m.top.urls <> invalid and m.top.urls.Count() > 0
-        for each u in m.top.urls
-            if u <> invalid and Type(u) = "String" and u <> "" then cand.Push(u)
-        end for
-    end if
-    if cand.Count() = 0 and m.top.url <> invalid and m.top.url <> ""
-        cand.Push(m.top.url)
-    end if
+    cand = ReadPortalRequestCandidates(m.top.urls, m.top.url)
     if cand.Count() = 0
         m.top.error = "missing_url"
         return
