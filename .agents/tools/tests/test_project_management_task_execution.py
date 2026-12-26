@@ -28,7 +28,8 @@ class TaskExecutionCutoffTest(unittest.TestCase):
         self.assertEqual(row["Acceptance scope"], None)
         self.assertIn("cualificación pendiente", row["Effective disposition"])
         self.assertIn("no bloquea ingeniería local", row["Blocker at cutoff"])
-        self.assertIn("56 rutas Python", row["Verified progress at cutoff"])
+        count = self.model["summary"]["roku_legacy_python_paths"]
+        self.assertIn(f"{count} rutas Python", row["Verified progress at cutoff"])
 
     def test_historical_progress_is_not_claimed_as_active(self):
         row = self.rows["XPR-TSK-ASIS-C01-01"]

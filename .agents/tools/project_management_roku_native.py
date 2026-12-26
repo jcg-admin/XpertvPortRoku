@@ -1141,13 +1141,14 @@ def apply_runtime_semantic_result(root, sheets, summary):
     next(row for row in backlog["rows"] if row[0] == PBI)[
         backlog["headers"].index("PBI outstanding condition")] += note
     summary["roku_legacy_python_paths"] = 59
-    from project_management_runtime_moves import NAMING_RECEIPT, PORTAL_ROUTING_RECEIPT, STRICT_TDD_RECEIPT
+    from project_management_runtime_moves import NAMING_RECEIPT, STRICT_TDD_RECEIPT
+    from project_management_runtime_moves import CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT
     if (root / NAMING_RECEIPT).is_file():
         names = audit.read(root, NAMING_RECEIPT)
         count = names["remaining_python"]
         pending = audit.read(root, "build/roku-only/node/legacy_python_snapshot.json")["paths"]
-        latest = (PORTAL_ROUTING_RECEIPT if (root / PORTAL_ROUTING_RECEIPT).is_file()
-                  else STRICT_TDD_RECEIPT)
+        latest = next((item for item in (CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT)
+                       if (root / item).is_file()), STRICT_TDD_RECEIPT)
         terminal = root / latest
         active_count = audit.read(root, latest)["remaining_python"] if terminal.is_file() else count
         if (active_count != len(pending) or count != 58 or names["physical"] != "NOT_RUN"
@@ -1288,3 +1289,31 @@ def apply_portal_routing(root, sheets, summary):
         sheets["References"]["rows"].append(["roku_portal_routing_local", spec["scope"], locator])
         sheets["Traceability Matrix"]["rows"].append(
             [spec["green"]["path"], "EXERCISES_SCOPE", KEY, "portal_controlled_transport", locator])
+
+
+def apply_catalog_playback(root, sheets, summary):
+    """Extiende C06 con el corte local de catálogo y controles Roku."""
+    from project_management_runtime_moves import CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT
+    from project_management_runtime_moves import check_strict_tdd
+    locator = CATALOG_PLAYBACK_RECEIPT
+    if not (root / locator).is_file():
+        return
+    receipt = audit.read(root, locator)
+    check_strict_tdd(root, receipt, audit.read(root, PORTAL_ROUTING_RECEIPT)["source_revision"], locator)
+    count = len(receipt["scopes"])
+    scope = (" Catálogo VOD sin duplicados y sin avance automático ante una página sin filas nuevas. "
+             "Se cercan errores Live y respuestas de episodios retiradas. Video descarta avisos de "
+             "nodos retirados; Ajustes respeta la desactivación del Bridge opcional. "
+             "Una lista Portal nula no habilita valores predeterminados. Pruebas locales; "
+             "no se acredita reproducción física ni disponibilidad del Portal.")
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + locator
+    rtm[12] += scope
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += scope
+    task[20] += " | " + locator
+    for case in receipt["scopes"]:
+        sheets["References"]["rows"].append(["roku_catalog_playback_local", case["scope"], locator])
+        sheets["Traceability Matrix"]["rows"].append(
+            [case["green"]["path"], "EXERCISES_SCOPE", KEY, "catalog_playback_tdd_local", locator])
+    summary["roku_catalog_playback_local"] = count

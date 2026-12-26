@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+CATALOG_PLAYBACK_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-roku-catalog-playback/receipt.json"
 PORTAL_ROUTING_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-portal-routing/receipt.json"
 UI_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-scenegraph-ui/receipt.json"
 
@@ -136,7 +137,8 @@ def verified_source_revision(root):
     if not (root / NAMING_RECEIPT).is_file():
         return None
     revision = NAMING_BASELINE
-    for locator in (NAMING_RECEIPT, UI_RECEIPT, STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT):
+    for locator in (NAMING_RECEIPT, UI_RECEIPT, STRICT_TDD_RECEIPT,
+                    PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -144,7 +146,7 @@ def verified_source_revision(root):
         audit.git(root, "merge-base", "--is-ancestor", revision, current)
         audit.git(root, "merge-base", "--is-ancestor", current, "HEAD")
         check_receipt_evidence(root, locator, receipt)
-        if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT):
+        if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         revision = current
     tree = revision_app(root, revision)

@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 import re
 
 import project_management_reconciliation as audit
-from project_management_runtime_moves import PORTAL_ROUTING_RECEIPT
+from project_management_runtime_moves import CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT
 
 C06 = "XPR-TSK-ASIS-C06-01"
 DISPOSITION = {
@@ -27,6 +27,8 @@ def apply(root, sheets, summary):
     if not (root / PORTAL_ROUTING_RECEIPT).is_file():
         return
     portal = audit.read(root, PORTAL_ROUTING_RECEIPT)
+    catalog = (audit.read(root, CATALOG_PLAYBACK_RECEIPT)
+               if (root / CATALOG_PLAYBACK_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -73,6 +75,13 @@ def apply(root, sheets, summary):
                        "no bloquea ingeniería local autorizada.")
             following = ("Controlar paginación/reintentos sin duplicados y estados separados del "
                          "reproductor; migrar el siguiente auxiliar preservando sus resultados.")
+            if catalog:
+                revision = catalog["source_revision"]
+                active = "Catálogo, Video, Portal y prueba de autonomía: verificación local terminada."
+                progress = (f"{len(catalog['scopes'])} ciclos TDD de navegación y propiedad; "
+                            f"{catalog['remaining_python']} rutas Python restantes.")
+                following = ("Validar menú y foco, y contrastar recuperación Live/VOD ante interrupciones "
+                             "con casos locales, sin cualificación física.")
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,
                     blocker or None, following])
