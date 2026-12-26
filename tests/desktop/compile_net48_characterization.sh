@@ -9,6 +9,8 @@ reference=$(realpath "$2")
 mkdir -p "$3"
 out=$(realpath "$3")
 cd "$(dirname "$0")/../.."
+source=$(python3 -B .agents/tools/desktop_source_layout.py "$PWD" installer)
+bridge=$(python3 -B .agents/tools/desktop_source_layout.py "$PWD" bridge)
 export DOTNET_ROOT="$sdk" DOTNET_CLI_HOME="$out/home"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
 refs=()
@@ -20,6 +22,6 @@ done
     -main:XpertvPortRoku.Tests.DesktopCharacterization \
     "-out:$out/DesktopCharacterization.exe" "${refs[@]}" \
     tests/desktop/*.cs \
-    "xupertv-roku/installer/XuperTvBridge.cs" \
-    "xupertv-roku/installer/XuperTvInstaller.cs" > "$out/compile.log" 2>&1
+    "$bridge" \
+    "$source" > "$out/compile.log" 2>&1
 sha256sum "$out/DesktopCharacterization.exe" > "$out/identity.sha256"

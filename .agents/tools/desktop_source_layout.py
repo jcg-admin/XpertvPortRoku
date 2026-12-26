@@ -1,5 +1,6 @@
 """Localiza fuentes activas sin modificar localizadores de recibos Git."""
 
+import argparse
 from pathlib import Path
 
 
@@ -25,3 +26,14 @@ def desktop_source_path(root: Path, component: str) -> Path:
     if not path.is_file() or path.resolve(strict=True) != path:
         raise ValueError(f"Expected a regular in-tree {component} source")
     return path
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("component", choices=tuple(_SOURCE_PATHS))
+    arguments = parser.parse_args()
+    try:
+        print(desktop_source_path(arguments.root, arguments.component))
+    except (OSError, ValueError) as error:
+        parser.exit(2, f"{error}\n")
