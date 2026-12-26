@@ -366,6 +366,7 @@ end function
 sub OnCategoriesResp(event as Object)
     if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return
     if m.NAV[m.navIdx].id <> "vivo" then return
+    m.catTask = invalid
     raw = event.GetData()
     status = {renewing: false}
     data = Api_ParseOp(raw, status)
@@ -406,6 +407,7 @@ end sub
 sub OnCategoriesError(event as Object)
     if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return
     if m.NAV[m.navIdx].id <> "vivo" then return
+    m.catTask = invalid
     if Api_LicenseGone(event.GetData()) then return
     SetGridError("columns", event.GetData())
 end sub
