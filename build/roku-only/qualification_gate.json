@@ -1,0 +1,22 @@
+{
+  "schema": "xpr_roku_qualification_gate_v1",
+  "baseline": {
+    "version": "2.0.56",
+    "revision": "4461f37f3e20b7ef3779315a1ab74ec24ca538c5",
+    "sha256": "7d69b86a8c9c05b3f614fc5fede616d5ba8973588c89743668ebca637a988a95"
+  },
+  "entry": ["baseline_preserved", "bounded_functional_scope", "target_revision_pinned"],
+  "exit": {
+    "functional_red_green": "productive_behavior_regression",
+    "functional_loopback": "real_media_integration",
+    "source_delta": "reproducible_offline_integration"
+  },
+  "incidental_not_sufficient": ["unit", "compilation", "observability", "workbook"],
+  "admission": null,
+  "acceptance": {
+    "packaging": "direction_authorization_required",
+    "supervised_lab": "direction_authorization_required",
+    "physical_request": "direction_authorization_required",
+    "physical_results": "native_execution_and_separate_adjudication_required"
+  }
+}

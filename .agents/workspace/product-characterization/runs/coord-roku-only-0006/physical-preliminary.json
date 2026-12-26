@@ -1,0 +1,27 @@
+{
+  "authority": "Dirección",
+  "message": "Sentinel_20bd447898208191a69704eaeb0797a0",
+  "version": "2.0.56",
+  "archive_sha256": "7d69b86a8c9c05b3f614fc5fede616d5ba8973588c89743668ebca637a988a95",
+  "source_revision": "4461f37f3e20b7ef3779315a1ab74ec24ca538c5",
+  "scope": "physical_reported_partial_not_individual_cases",
+  "observations": {
+    "startup": "observed_positive",
+    "session_reused": "observed_positive_not_renewal",
+    "movie_catalog": "observed_positive",
+    "series_catalog": "observed_positive",
+    "live": "partial_sports_only_other_failures_reported",
+    "live_switch": "failed_reported",
+    "vod": "not_achieved_compatibility_unconfirmed",
+    "home": "presence_confirmed",
+    "relaunch": "confirmed",
+    "session_retained": "confirmed_not_renewal"
+  },
+  "icmp": {
+    "scope": "pc_to_roku_external_no_causality",
+    "closed": {"lost": 2, "sent": 30, "average_ms": 47, "max_ms": 132},
+    "attempting_playback": {"lost": 5, "sent": 30, "average_ms": 816, "max_ms": 2880}
+  },
+  "individual_case_mapping_verified": false,
+  "physical_acceptance": "not_granted"
+}

@@ -762,7 +762,7 @@ def apply_c06_candidate(root, sheets, summary):
                 raise ValueError(f"Changed C06 local evidence: {path}")
             sheets["Traceability Matrix"]["rows"].append([path, "EXERCISES_SCOPE", KEY, relation, C06_SCOPE])
         sheets["References"]["rows"].append([relation, name, C06_SCOPE])
-    text = (" 0006 construido y verificado localmente; físico NOT_RUN. "
+    text = (" 0006 construido y verificado localmente; físico NOT_RUN al entregar. "
             "Los resultados de 0005 y LAB no se transfieren.")
     task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
     task[19] += text
@@ -843,3 +843,101 @@ def apply_c06_evidence_classes(root, sheets, summary):
     summary["c06_evidence_classification"] = {
         key: len(paths) for key, paths in classes.items()
     }
+
+
+PHYSICAL_0006 = ".agents/workspace/product-characterization/runs/coord-roku-only-0006/physical-preliminary.json"
+
+
+def apply_physical_0006(root, sheets, summary):
+    """Incorpora un acta parcial sin poblar una campaña individual."""
+    report = audit.read(root, PHYSICAL_0006)
+    package = audit.read(root, "tests/roku/native/packages.json")["2.0.56"]
+    if (report["message"] != "Sentinel_20bd447898208191a69704eaeb0797a0"
+            or report["authority"] != "Dirección" or report["version"] != "2.0.56"
+            or report["archive_sha256"] != package["sha256"]
+            or report["source_revision"] != package["revision"]
+            or report["scope"] != "physical_reported_partial_not_individual_cases"
+            or report["individual_case_mapping_verified"] is not False
+            or report["physical_acceptance"] != "not_granted"
+            or report["observations"] != {
+                "startup": "observed_positive", "session_reused": "observed_positive_not_renewal",
+                "movie_catalog": "observed_positive", "series_catalog": "observed_positive",
+                "live": "partial_sports_only_other_failures_reported", "live_switch": "failed_reported",
+                "vod": "not_achieved_compatibility_unconfirmed", "home": "presence_confirmed",
+                "relaunch": "confirmed", "session_retained": "confirmed_not_renewal"}
+            or report["icmp"] != {
+                "scope": "pc_to_roku_external_no_causality",
+                "closed": {"lost": 2, "sent": 30, "average_ms": 47, "max_ms": 132},
+                "attempting_playback": {"lost": 5, "sent": 30, "average_ms": 816, "max_ms": 2880}}):
+        raise ValueError("Unsupported physical report for Roku 0006")
+    refs = sheets["References"]["rows"]
+    historical_ref, = [row for row in refs if row[0] == "roku_only_0006_physical_not_run"]
+    historical_ref[0] = "roku_only_0006_preparation_not_run"
+    refs.append(["roku_only_0006_physical_reported", "2.0.56", PHYSICAL_0006])
+    data = (root / PHYSICAL_0006).read_bytes()
+    sheets["Evidence Register"]["rows"].append([
+        TASK, "Acta física parcial 0006 sin casos individuales", PHYSICAL_0006, audit.digest(data),
+        len(data), "Dirección", package["revision"], "available", "direction_attestation",
+        "physical_summary_not_individual_acceptance", PHYSICAL_0006,
+    ])
+    sheets["Traceability Matrix"]["rows"].append([
+        PHYSICAL_0006, "EXERCISES_SCOPE", KEY, "physical_0006_partial_no_acceptance", PHYSICAL_0006,
+    ])
+    note = (" 0006: inicio, catálogos y reapertura observados; sesión reutilizada, no renovada. "
+            "Vivo parcial en deportes; reproducción y cambio de canal fallidos. VOD no conseguido, "
+            "compatibilidad no confirmada. ICMP PC–Roku externo sin atribución causal. "
+            "Casos individuales y aceptación C06 sin acreditar.")
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += note
+    task[20] += " | " + PHYSICAL_0006
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += note
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + PHYSICAL_0006
+    rtm[12] += note
+    summary["roku_consolidated_0006"].update(
+        physical_campaigns_not_run=0, physical_partial_reports=1,
+    )
+
+NATIVE_DIAGNOSTIC_RUN = ".agents/workspace/product-characterization/runs/coord-roku-native-diagnostics/"
+QUALITY_GATE = "build/roku-only/qualification_gate.json"
+
+
+def apply_native_diagnostics_cut(root, sheets, summary):
+    """Vincula ingeniería verificada sin reclasificar el acta física 0006."""
+    profile_path = NATIVE_DIAGNOSTIC_RUN + "profile.json"
+    http_path = NATIVE_DIAGNOSTIC_RUN + "http.json"
+    profile = audit.read(root, profile_path)
+    http = audit.read(root, http_path)
+    gate = audit.read(root, QUALITY_GATE)
+    cases = http["cases"]
+    if (profile["compile"] != "PASS" or profile["physical"] != "NOT_RUN"
+            or profile["package_generated"] is not False or profile["observer_cases"] != 14
+            or profile["model_cases"] != 14 or len(cases) != 7
+            or sum(row["requests"] for row in cases) != 12 or gate["admission"] is not None
+            or gate["baseline"]["version"] != "2.0.56"):
+        raise ValueError("Unsupported Roku diagnostic or quality gate scope")
+    summary["roku_diagnostics_source_gates"] = 1
+    refs = sheets["References"]["rows"]
+    refs.extend([
+        ["roku_diagnostics_functional_model", "BrightScript/SceneGraph local", profile_path],
+        ["roku_diagnostics_http_integration", "HTTP real loopback", http_path],
+        ["roku_diagnostics_source_gate", "Liberación suspendida por Dirección", QUALITY_GATE],
+    ])
+    for path, disposition in ((profile_path, "local_functional_model"),
+                              (http_path, "local_http_integration"),
+                              (QUALITY_GATE, "release_suspended")):
+        sheets["Traceability Matrix"]["rows"].append([path, "EXERCISES_SCOPE", KEY, disposition, path])
+    note = (" Diagnóstico nativo en Ajustes verificado en fuentes: modelo BrightScript y HTTP "
+            "real en poblaciones separadas, sin aceptación nativa. Gate activo: 0006 se conserva, "
+            "sin nuevos ZIP/LAB ni solicitudes físicas hasta autorización de Dirección.")
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + profile_path + " | " + http_path + " | " + QUALITY_GATE
+    rtm[12] += note
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += note
+    task[20] += " | " + QUALITY_GATE
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += note
