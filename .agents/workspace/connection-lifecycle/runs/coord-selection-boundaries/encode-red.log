@@ -1,0 +1,5 @@
+FAIL {"actual":"MPEG-2","expected":"","label":"A transport container in the encoding field is not a codec"}
+FAIL {"actual":"MPEG-2","expected":"H.264/AVC","label":"A container in the encoding field cannot obscure explicit AVC"}
+PASS {"actual":"MPEG-2","expected":"MPEG-2","label":"Explicit MPEG-2 encoding remains valid evidence"}
+PASS {"actual":"","expected":"","label":"Unknown encoding does not infer a codec from fragmented MP4"}
+FAILURES= 2
