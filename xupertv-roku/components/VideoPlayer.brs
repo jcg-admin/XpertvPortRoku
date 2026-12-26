@@ -286,15 +286,18 @@ sub ApplyVodCoverUrls(urls as Dynamic)
     end if
 end sub
 sub OnVodCoverStatus(event as Object)
+    if m.vodCoverPoster = invalid then return
+    src = event.GetRoSGNode()
+    if src = invalid then return
+    if not src.IsSameNode(m.vodCoverPoster) then return
     st = SafeStr(event.GetData())
-    print "[XuperCover] status="; st; " uri="; SafeStr(m.vodCoverPoster.uri)
-    if st <> "failed" then return
+    if st <> "failed" or m.vodCoverPoster.loadStatus <> st then return
     if m.vodCoverUrls = invalid or m.vodCoverUrls.Count() = 0 then return
     nextIdx = m.vodCoverIdx + 1
     if nextIdx < m.vodCoverUrls.Count()
         m.vodCoverIdx = nextIdx
         u = SafeStr(m.vodCoverUrls[nextIdx])
-        print "[XuperCover] fallback idx="; nextIdx; " uri="; u
+        print "[XuperCover] fallback idx="; nextIdx
         m.vodCoverPoster.uri = u
     end if
 end sub
