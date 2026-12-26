@@ -1,0 +1,128 @@
+{
+  "cases": [
+    {
+      "path": "/direct.MP4",
+      "format": "mp4",
+      "transport": "progressive_mp4",
+      "decode": "PASS"
+    },
+    {
+      "path": "/ts/index.m3u8",
+      "format": "hls",
+      "transport": "hls_mpegts",
+      "decode": "PASS"
+    },
+    {
+      "path": "/fmp4/index.m3u8",
+      "format": "hls",
+      "transport": "hls_fmp4",
+      "decode": "PASS"
+    },
+    {
+      "path": "/progressive.ts",
+      "format": "ts",
+      "transport": "progressive_mpegts",
+      "decode": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/direct.MP4",
+      "status": 200,
+      "bytes": 34933
+    },
+    {
+      "path": "/direct.MP4",
+      "status": 200,
+      "bytes": 34933
+    },
+    {
+      "path": "/ts/index.m3u8",
+      "status": 200,
+      "bytes": 167
+    },
+    {
+      "path": "/ts/seg00.ts",
+      "status": 200,
+      "bytes": 21056
+    },
+    {
+      "path": "/ts/seg01.ts",
+      "status": 200,
+      "bytes": 20680
+    },
+    {
+      "path": "/ts/index.m3u8",
+      "status": 200,
+      "bytes": 167
+    },
+    {
+      "path": "/ts/seg00.ts",
+      "status": 200,
+      "bytes": 21056
+    },
+    {
+      "path": "/ts/seg01.ts",
+      "status": 200,
+      "bytes": 20680
+    },
+    {
+      "path": "/fmp4/index.m3u8",
+      "status": 200,
+      "bytes": 195
+    },
+    {
+      "path": "/fmp4/init.mp4",
+      "status": 200,
+      "bytes": 1353
+    },
+    {
+      "path": "/fmp4/seg00.m4s",
+      "status": 200,
+      "bytes": 17046
+    },
+    {
+      "path": "/fmp4/seg01.m4s",
+      "status": 200,
+      "bytes": 16452
+    },
+    {
+      "path": "/fmp4/index.m3u8",
+      "status": 200,
+      "bytes": 195
+    },
+    {
+      "path": "/fmp4/init.mp4",
+      "status": 200,
+      "bytes": 1353
+    },
+    {
+      "path": "/fmp4/seg00.m4s",
+      "status": 200,
+      "bytes": 17046
+    },
+    {
+      "path": "/fmp4/seg01.m4s",
+      "status": 200,
+      "bytes": 16452
+    },
+    {
+      "path": "/progressive.ts",
+      "status": 200,
+      "bytes": 47376
+    },
+    {
+      "path": "/progressive.ts",
+      "status": 200,
+      "bytes": 47376
+    },
+    {
+      "path": "/absent.ts",
+      "status": 404,
+      "bytes": 0
+    }
+  ],
+  "scope": "format_selection_and_real_loopback_decode",
+  "physical": "NOT_RUN",
+  "native_video_node": "NOT_RUN"
+}

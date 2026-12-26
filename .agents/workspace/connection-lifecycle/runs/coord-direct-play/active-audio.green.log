@@ -1,0 +1,5 @@
+PASS {"actual":"rendered","expected":"rendered","label":"Effective track wins over a different selection"}
+PASS {"actual":"rendered_legacy","expected":"rendered_legacy","label":"Effective compatibility-field identity wins"}
+PASS {"actual":"requested","expected":"requested","label":"Selected identity is fallback before effective report"}
+PASS {"actual":"","expected":"","label":"No Video node has no active track"}
+FAILURES= 0
