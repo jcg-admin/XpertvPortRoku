@@ -94,3 +94,17 @@ autorización local. El modo sin `--output` conserva el flujo no empaquetado.
 
 Herramientas externas fijadas y pruebas aisladas:
 [`engineering_tools`](../engineering_tools/README.md).
+
+Después de recibir y autorizar la instalación, compruebe primero el
+paquete sin contactar el Roku:
+
+    py -3 -B .\tests\roku\native\run_native.py verify --archive "$lab" --version 2.0.154
+
+Tras el sideload **manual a cargo de Dirección** y sólo en el Roku de
+laboratorio, use `monitor --console-only --archive "$lab" --version 2.0.154
+--seconds 90 --out "$out"` y capture las marcas visuales y de audio junto
+con `results.json`. El monitor no instala ni confirma la versión en el
+dispositivo en modo consola: Dirección debe confirmar que está ejecutando
+LAB C06 2.0.154. No use su monitor durante la verificación de autonomía
+con la computadora apagada. Para revertir use el ZIP original 2.0.54
+verificado, no borre el registro ni actualice BLD07.
