@@ -6,13 +6,13 @@
     <field id="showSettings" type="boolean" alwaysNotify="true" />
     <field id="otaInfo" type="string" value="" />
   </interface>
-  <script type="text/brightscript" uri="pkg:/source/d29a3.brs" />
-  <script type="text/brightscript" uri="pkg:/source/e4b72.brs" />
-  <script type="text/brightscript" uri="pkg:/source/a7f19.brs" />
-  <script type="text/brightscript" uri="pkg:/source/72ab4.brs" />
-  <script type="text/brightscript" uri="pkg:/source/8ce21.brs" />
-  <script type="text/brightscript" uri="pkg:/source/64be0.brs" />
-  <script type="text/brightscript" uri="pkg:/components/29bd4.brs" />
+  <script type="text/brightscript" uri="pkg:/source/channel_utilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/protocol_and_parental_controls.brs" />
+  <script type="text/brightscript" uri="pkg:/source/portal_api.brs" />
+  <script type="text/brightscript" uri="pkg:/source/portal_session_state.brs" />
+  <script type="text/brightscript" uri="pkg:/source/portal_identity_helpers.brs" />
+  <script type="text/brightscript" uri="pkg:/source/device_feature_flags.brs" />
+  <script type="text/brightscript" uri="pkg:/components/main_scene.brs" />
   <children>
     <Rectangle id="background" width="1920" height="1080" color="0x040814FF" />
     <SetupScreen    id="setupScreen"    visible="true" />
