@@ -8,6 +8,7 @@
   <script type="text/brightscript" uri="pkg:/source/e4b72.brs" />
   <script type="text/brightscript" uri="pkg:/source/b540f.brs" />
   <script type="text/brightscript" uri="pkg:/components/41e70.brs" />
+  <script type="text/brightscript" uri="pkg:/source/app_identity.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x050914FF" />
     <Rectangle width="6" height="44" translation="[170,68]" color="0x0EA5E9FF" />
@@ -69,7 +70,7 @@
     <Label text="Arriba/Abajo elegir   &#x00B7;   OK confirmar   &#x00B7;   Atr&#x00E1;s regresar" translation="[190,965]" color="0x64748BFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
-    <Label text="Compilaci&#x00F3;n v49 &#x00B7; Edici&#x00F3;n Manguangua (by wastrike)" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
+    <Label id="appVersion" text="XuperTV" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
       <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
   </children>

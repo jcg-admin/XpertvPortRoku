@@ -1,0 +1,10 @@
+XuperTV — historical attribution
+
+The earlier source manifest used:
+  Edición Manguangua (by wastrike)
+
+The earlier source/c31d8.brs records:
+  Copyright 2026 XuperTV
+
+Both statements are preserved as they appear in the source history.
+This notice does not claim a transfer of ownership or a new license.

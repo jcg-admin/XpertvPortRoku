@@ -11,6 +11,7 @@
   <script type="text/brightscript" uri="pkg:/source/72ab4.brs" />
   <script type="text/brightscript" uri="pkg:/source/8ce21.brs" />
   <script type="text/brightscript" uri="pkg:/components/03fa1.brs" />
+  <script type="text/brightscript" uri="pkg:/source/app_identity.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x040814F5" />
     <Label text="Diagn&#x00F3;stico XuperTV" color="0x56CCF2FF" translation="[260, 114]">
