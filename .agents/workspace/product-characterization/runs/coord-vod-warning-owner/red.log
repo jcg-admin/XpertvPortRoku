@@ -1,0 +1,8 @@
+FAIL {"actual":1,"expected":0,"label":"Retired dialog does not start current selection"}
+FAIL {"actual":false,"expected":true,"label":"Retired dialog does not discard current warning"}
+FAIL {"actual":2,"expected":1,"label":"Owner confirmation starts once"}
+PASS {"actual":true,"expected":true,"label":"Owner confirmation consumes warning"}
+FAIL {"actual":false,"expected":true,"label":"Dismissal restores focus without playback"}
+FAIL {"actual":false,"expected":true,"label":"Leaving detail closes its warning"}
+FAIL {"actual":1,"expected":0,"label":"Leaving detail prevents queued confirmation"}
+FAILURES= 6
