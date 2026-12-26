@@ -2094,9 +2094,7 @@ sub AutoSelectSpanishAudio()
     varTokens = invalid
     for i = 0 to at.Count() - 1
         t = at[i]
-        tid = SafeStr(t.Track)
-        if tid = "" then tid = SafeStr(t.TrackName)
-        if tid = "" then tid = SafeStr(t.Id)
+        tid = NativeAudioTrackId(t)
         lang = SafeStr(t.Language)
         tName = SafeStr(t.Name)
         desc = SafeStr(t.Description)
@@ -2311,24 +2309,7 @@ function FormatMenuText(s as String, px as Integer, bold as Boolean) as Object
 end function
 
 function GetActiveAudioTrackId() as String
-    if m.video = invalid then return ""
-    if m.video.HasField("currentAudioTrack")
-        cat = m.video.currentAudioTrack
-        if type(cat) = "roString" or type(cat) = "String"
-            if cat <> "" then return cat
-        else if type(cat) = "roAssociativeArray"
-            tid = SafeStr(cat.Track)
-            if tid = "" then tid = SafeStr(cat.TrackName)
-            if tid = "" then tid = SafeStr(cat.Id)
-            if tid <> "" then return tid
-        end if
-    end if
-    ' Si Roku aún no informó la pista reproducida, conservar la selección.
-    if m.video.HasField("audioTrack")
-        atId = SafeStr(m.video.audioTrack)
-        if atId <> "" then return atId
-    end if
-    return ""
+    return ResolveEffectiveNativeAudioTrack(m.video)
 end function
 
 function VodQualityShort(v as Object) as String
@@ -2393,9 +2374,7 @@ function GetAudioChoices() as Object
         matchedAny = false
         idx = 0
         for each t in at
-            tid = SafeStr(t.Track)
-            if tid = "" then tid = SafeStr(t.TrackName)
-            if tid = "" then tid = SafeStr(t.Id)
+            tid = NativeAudioTrackId(t)
             ' El ciclo rápido debe avanzar a una identidad distinta y seleccionable.
             duplicate = false
             for each choice in items

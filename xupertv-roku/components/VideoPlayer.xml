@@ -43,6 +43,7 @@
   <script type="text/brightscript" uri="pkg:/source/PortalApi.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalSessionState.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalIdentityHelpers.brs" />
+  <script type="text/brightscript" uri="pkg:/source/NativeAudioTracks.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer.brs" />
   <children>
     <Rectangle id="playerBg" width="1920" height="1080" color="0x000000FF" />
