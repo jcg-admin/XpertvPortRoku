@@ -213,7 +213,10 @@ sub OnTransport(event as Object)
     if cmd = "cyclesub"
         CycleSub()
     else if cmd = "playpause"
-        if m.video.state = "paused"
+        if m.video = invalid or m.video.content = invalid then return
+        state = m.video.state
+        if state = "error" or state = "stopped" or state = "stopping" or state = "finished" or state = "closed" then return
+        if state = "paused"
             m.uiPaused = false
             m.video.control = "resume"
             FlashAV("Reproduciendo")
