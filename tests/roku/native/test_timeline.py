@@ -33,6 +33,21 @@ class TimelineTests(unittest.TestCase):
         self.assertEqual(len(windows), 4)
         self.assertEqual(windows[2]["context"], "no_prior_playing_observed")
 
+    def test_invalid_clock_or_stale_payload_breaks_observation(self):
+        bad_rows = (
+            {"player": {"state": "playing"}},
+            point(True, "playing", 9),
+            point(-1, "playing", 9),
+            dict(point(1000, "playing", 9), foreground="other"),
+            dict(point(1000, "playing", 9), player_issue="ecp_http_403"),
+        )
+        for bad in bad_rows:
+            with self.subTest(bad=bad):
+                windows = playback_windows([point(0, "playing", 9), bad,
+                                            point(2000, "buffering")])
+                self.assertEqual(windows[0]["samples"], 1)
+                self.assertEqual(windows[-1]["context"], "no_prior_playing_observed")
+
     def test_equal_position_is_an_observation_not_a_result(self):
         same = playback_windows([point(i, "playing", 9) for i in (0, 1000, 2000, 3000)])
         self.assertTrue(same[0]["same_position_observed"])

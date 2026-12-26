@@ -1,0 +1,54 @@
+..EFFFF..
+======================================================================
+ERROR: test_invalid_clock_or_stale_payload_breaks_observation (test_timeline.TimelineTests.test_invalid_clock_or_stale_payload_breaks_observation) (bad={'player': {'state': 'playing'}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-native-tests>/test_timeline.py", line 46, in test_invalid_clock_or_stale_payload_breaks_observation
+    windows = playback_windows([point(0, "playing", 9), bad,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-native-tests>/timeline.py", line 20, in playback_windows
+    at = sample["media_elapsed_ms"]
+         ~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'media_elapsed_ms'
+
+======================================================================
+FAIL: test_invalid_clock_or_stale_payload_breaks_observation (test_timeline.TimelineTests.test_invalid_clock_or_stale_payload_breaks_observation) (bad={'media_elapsed_ms': True, 'player': {'state': 'playing', 'position_ms': 9, 'error_code': None}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-native-tests>/test_timeline.py", line 48, in test_invalid_clock_or_stale_payload_breaks_observation
+    self.assertEqual(windows[0]["samples"], 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_invalid_clock_or_stale_payload_breaks_observation (test_timeline.TimelineTests.test_invalid_clock_or_stale_payload_breaks_observation) (bad={'media_elapsed_ms': -1, 'player': {'state': 'playing', 'position_ms': 9, 'error_code': None}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-native-tests>/test_timeline.py", line 49, in test_invalid_clock_or_stale_payload_breaks_observation
+    self.assertEqual(windows[-1]["context"], "no_prior_playing_observed")
+AssertionError: 'after_playing_observed' != 'no_prior_playing_observed'
+- after_playing_observed
+? ^^^^
++ no_prior_playing_observed
+? ^^^^^^^
+
+
+======================================================================
+FAIL: test_invalid_clock_or_stale_payload_breaks_observation (test_timeline.TimelineTests.test_invalid_clock_or_stale_payload_breaks_observation) (bad={'media_elapsed_ms': 1000, 'player': {'state': 'playing', 'position_ms': 9, 'error_code': None}, 'foreground': 'other'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-native-tests>/test_timeline.py", line 48, in test_invalid_clock_or_stale_payload_breaks_observation
+    self.assertEqual(windows[0]["samples"], 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_invalid_clock_or_stale_payload_breaks_observation (test_timeline.TimelineTests.test_invalid_clock_or_stale_payload_breaks_observation) (bad={'media_elapsed_ms': 1000, 'player': {'state': 'playing', 'position_ms': 9, 'error_code': None}, 'player_issue': 'ecp_http_403'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-native-tests>/test_timeline.py", line 48, in test_invalid_clock_or_stale_payload_breaks_observation
+    self.assertEqual(windows[0]["samples"], 1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=4, errors=1)

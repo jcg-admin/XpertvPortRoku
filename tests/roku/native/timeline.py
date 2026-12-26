@@ -13,11 +13,13 @@ def playback_windows(samples):
     last_position = None
     for sample in samples:
         player = sample.get("player")
-        if not player or player.get("state") in (None, "unknown"):
+        at = sample.get("media_elapsed_ms")
+        if (not player or player.get("state") in (None, "unknown")
+                or type(at) is not int or at < 0 or sample.get("player_issue")
+                or sample.get("foreground", "expected") != "expected"):
             window = previous_ms = last_position = None
             seen_playing = False
             continue
-        at = sample["media_elapsed_ms"]
         state = player["state"]
         position = player.get("position_ms")
         if previous_ms is not None and not 0 < at - previous_ms <= MAX_GAP_MS:
