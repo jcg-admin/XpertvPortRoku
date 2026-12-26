@@ -7,7 +7,7 @@ import project_management_reconciliation as audit
 from project_management_runtime_moves import (
     CATALOG_CONTEXT_RECEIPT, CATALOG_PLAYBACK_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
     MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-    PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
+    PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
 )
 
 C06 = "XPR-TSK-ASIS-C06-01"
@@ -49,6 +49,8 @@ def apply(root, sheets, summary):
                        if (root / CATALOG_CONTEXT_RECEIPT).is_file() else None)
     semantic = (audit.read(root, SEMANTIC_WAVE_RECEIPT)
                 if (root / SEMANTIC_WAVE_RECEIPT).is_file() else None)
+    player = (audit.read(root, PLAYER_COMPOSITION_RECEIPT)
+              if (root / PLAYER_COMPOSITION_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -151,6 +153,15 @@ def apply(root, sheets, summary):
                 progress = (f"{len(semantic['scopes'])} correcciones TDD; "
                             f"{len(semantic['characterizations'])} refactors caracterizados; "
                             f"inventario vigente: {summary['roku_legacy_python_paths']} rutas Python.")
+            if player:
+                revision = player["source_revision"]
+                active = "Reproducción, caché VOD, reloj y navegación verificados localmente."
+                progress = (f"{len(player['scopes'])} correcciones con casos RED/GREEN, "
+                            f"un aborto reproducido y corregido y "
+                            f"{len(player['characterizations'])} refactors caracterizados; "
+                            f"{summary['roku_legacy_python_paths']} rutas Python restantes.")
+                following = ("Contrastar procedencia del códec por fuente y continuar "
+                             "la separación de responsabilidades. Sin liberar paquete.")
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,
                     blocker or None, following])

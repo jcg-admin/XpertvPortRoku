@@ -21,7 +21,7 @@ class StrictTddReceiptTest(unittest.TestCase):
 
     def test_receipt_matches_current_source_and_four_behaviors(self):
         latest = next((self.root / item for item in
-                       (runtime.SEMANTIC_WAVE_RECEIPT, runtime.CATALOG_CONTEXT_RECEIPT, runtime.MENUS_RECOVERY_RECEIPT,
+                       (runtime.PLAYER_COMPOSITION_RECEIPT, runtime.SEMANTIC_WAVE_RECEIPT, runtime.CATALOG_CONTEXT_RECEIPT, runtime.MENUS_RECOVERY_RECEIPT,
                         runtime.PARALLEL_CONTINUITY_RECEIPT,
                         runtime.PAUSE_CONTINUITY_RECEIPT,
                         runtime.LOCAL_CONTINUITY_RECEIPT,
@@ -90,6 +90,23 @@ class StrictTddReceiptTest(unittest.TestCase):
         receipt["characterizations"][0]["after"]["sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "characterization evidence"):
             runtime.check_semantic_characterizations(self.root, receipt)
+
+    def test_rejects_invented_codec_abort_evidence(self):
+        if not (self.root / runtime.PLAYER_COMPOSITION_RECEIPT).is_file():
+            self.skipTest("Player composition successor not present")
+        receipt = audit.read(self.root, runtime.PLAYER_COMPOSITION_RECEIPT)
+        runtime.check_player_composition(self.root, receipt)
+        receipt["codec_abort"]["red"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "Codec storage log differs"):
+            runtime.check_player_composition(self.root, receipt)
+
+    def test_rejects_unverified_product_task_migration(self):
+        if not (self.root / runtime.PLAYER_COMPOSITION_RECEIPT).is_file():
+            self.skipTest("Player composition successor not present")
+        receipt = audit.read(self.root, runtime.PLAYER_COMPOSITION_RECEIPT)
+        receipt["remaining_python"] += 1
+        with self.assertRaisesRegex(ValueError, "migration inventory"):
+            runtime.check_player_composition(self.root, receipt)
 
     def test_rejects_duplicate_loopback_transport(self):
         if not (self.root / runtime.DIRECT_PLAY_RECEIPT).is_file():

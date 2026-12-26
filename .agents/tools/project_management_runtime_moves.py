@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+PLAYER_COMPOSITION_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-player-composition/receipt.json"
 SEMANTIC_WAVE_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-semantic-wave/receipt.json"
 CATALOG_CONTEXT_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-catalog-context/receipt.json"
 MENUS_RECOVERY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-menus-recovery/receipt.json"
@@ -149,7 +150,7 @@ def verified_source_revision(root):
                     PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
-                    SEMANTIC_WAVE_RECEIPT):
+                    SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -160,7 +161,7 @@ def verified_source_revision(root):
         if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
-                    SEMANTIC_WAVE_RECEIPT):
+                    SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -175,6 +176,8 @@ def verified_source_revision(root):
         if locator == SEMANTIC_WAVE_RECEIPT:
             check_parallel_continuity(root, receipt)
             check_semantic_characterizations(root, receipt)
+        if locator == PLAYER_COMPOSITION_RECEIPT:
+            check_player_composition(root, receipt)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -404,10 +407,10 @@ def check_catalog_context(root, receipt):
                 or outcomes.count("FAIL") != fails):
             raise ValueError("Catalog context replay scope differs")
 
-def check_semantic_characterizations(root, receipt):
+def check_semantic_characterizations(root, receipt, counts=None):
     """Distingue caracterización equivalente de una regresión RED/GREEN."""
     specs = audit.index_unique(receipt["characterizations"], "scope")
-    counts = {"vod_catalog_without_generic_gate": 9, "secondary_theme_surface": 2,
+    counts = counts if counts is not None else {"vod_catalog_without_generic_gate": 9, "secondary_theme_surface": 2,
               "device_backend_flag_names": 5, "portal_inventory_boundary": 6}
     if set(counts) != set(specs):
         raise ValueError("Insufficient semantic characterization scope")
@@ -438,3 +441,60 @@ def check_semantic_characterizations(root, receipt):
             outputs.append(raw)
         if outputs[0] != outputs[1]:
             raise ValueError("The semantic refactor changed observed behavior")
+
+
+def check_player_composition(root, receipt):
+    """Coteja el refactor, el aborto previo y la migración sin hardware."""
+    check_semantic_characterizations(root, receipt, {
+        "hardware_support_text": 4, "integer_conversion_name": 6,
+        "clock_display": 5, "favorites_view": 10, "live_guide_focus": 10,
+    })
+    base, source = receipt["base_commit"], receipt["source_revision"]
+    red, green = (receipt["codec_abort"][phase] for phase in ("red", "green"))
+    product = "xupertv-roku"
+    for earlier, later in ((base, red["revision"]), (red["revision"], green["revision"]),
+                           (green["revision"], source)):
+        audit.git(root, "merge-base", "--is-ancestor", earlier, later)
+    if (audit.git(root, "diff", "--name-only", red["revision"] + "^", red["revision"], "--", product)
+            or audit.git(root, "diff", "--name-only", green["revision"] + "^",
+                         green["revision"], "--", product).decode().splitlines()
+            != [f"{product}/source/HardwareCapabilities.brs"]):
+        raise ValueError("Codec cache phases have an unexpected product delta")
+    covered = {path for scope in receipt["scopes"] for path in scope["green_product_paths"]}
+    covered.update(path for item in receipt["characterizations"] for path in item["product_paths"])
+    covered.add(f"{product}/source/HardwareCapabilities.brs")
+    if covered != set(receipt["changed_paths"]):
+        raise ValueError("Player composition changed paths lack directed evidence")
+    logs = []
+    for phase in (red, green):
+        path = phase["path"]
+        if Path(path).parent != Path(PLAYER_COMPOSITION_RECEIPT).parent:
+            raise ValueError("Unscoped codec storage evidence")
+        raw = (root / path).read_bytes()
+        if (audit.digest(raw) != phase["sha256"]
+                or raw != audit.git(root, "show", f"{phase['revision']}:{path}")):
+            raise ValueError("Codec storage log differs from Git")
+        logs.append(raw.splitlines())
+    failed, repaired = logs
+    if (len(failed) != 3 or failed[:2] != repaired[:2]
+            or b"'Push' is not a function" not in failed[-1]
+            or len(repaired) != 5 or not all(line.startswith(b"PASS ") for line in repaired[:4])
+            or repaired[-1] != b"FAILURES= 0"):
+        raise ValueError("Codec storage abort or repair evidence differs")
+    route_list = "build/roku-only/node/legacy_python_snapshot.json"
+    before = json.loads(audit.git(root, "show", f"{base}:{route_list}"))["paths"]
+    after = json.loads(audit.git(root, "show", f"{source}:{route_list}"))["paths"]
+    old = "product_tasks_lan/verify_local.py"
+    if (old not in before or after != [path for path in before if path != old]
+            or len(after) != receipt["remaining_python"]
+            or (root / "tests/roku" / old).exists()
+            or not (root / ".agents/tools/roku/verify_product_tasks_loopback.py").is_file()):
+        raise ValueError("Product task verifier migration inventory differs")
+    folder = (root / PLAYER_COMPOSITION_RECEIPT).parent
+    for extension in ("json", "http.normalized"):
+        if (folder / f"before.{extension}").read_bytes() != (folder / f"after.{extension}").read_bytes():
+            raise ValueError("Product task verifier outputs differ")
+    transport = json.loads((folder / "after.json").read_text())
+    if (transport["loopback_http_pass"] != 5 or transport["native_scenegraph"] != "NOT_RUN"
+            or transport["product_startup"] != "NOT_RUN"):
+        raise ValueError("Product task loopback evidence overstates qualification")
