@@ -4,7 +4,6 @@ from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
-import sys
 import re
 import subprocess
 from tempfile import TemporaryDirectory
@@ -12,11 +11,11 @@ from threading import Thread
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, build_opener
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".agents/tools/roku"))
 from source_locator import current
 
-HERE = Path(__file__).resolve().parent
-APP = HERE.parents[1] / "xupertv-roku"
+ROOT = Path(__file__).resolve().parents[3]
+HERE = ROOT / "tests/roku"
+APP = ROOT / "xupertv-roku"
 GOOD = b'{"returnCode":"0","data":{"childColumnList":[{"title":"new"}]}}'
 FIXTURES = {"reject": (403, GOOD), "malformed": (200, b'{"returnCode":'), "valid": (200, GOOD)}
 SYMBOLS = {"source/a7f19.brs": ["Api_ParseOp", "Api_LicenseGone"],

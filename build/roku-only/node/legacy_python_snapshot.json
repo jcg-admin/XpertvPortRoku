@@ -54,7 +54,6 @@
     "product_tasks_lan/verify_local.py",
     "run_http_codec.py",
     "run_live_source_probe.py",
-    "run_portal_loopback.py",
     "run_renewal_ownership_probe.py",
     "run_session_stale_probe.py",
     "run_startup_isolated.py",

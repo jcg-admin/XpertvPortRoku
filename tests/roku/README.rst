@@ -78,7 +78,7 @@ Portal y catálogo, sin contactar el Portal real
 
 .. code-block:: sh
 
-   python -B tests/roku/run_portal_loopback.py --brs /ruta/al/brs
+   python -B .agents/tools/roku/run_portal_loopback.py --brs /ruta/al/brs
 
 El servidor HTTP escucha sólo en loopback y reproduce tres respuestas
 controladas: 403 con cuerpo exitoso, 200 malformado y 200 válido con los
