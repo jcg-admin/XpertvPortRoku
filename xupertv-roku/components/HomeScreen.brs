@@ -2108,7 +2108,7 @@ sub MakeErrorState()
 end sub
 sub MakeEmptyState()
     nav = m.NAV[m.navIdx]
-    isFavEmpty = (nav.id = "favs" or (nav.id = "vivo" and m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsFavCat(m.categories[m.catIdx])))
+    isFavEmpty = IsViewingFavorites(nav.id)
     g = m.gridArea.CreateChild("Group")
     g.translation = [0, 170]
     badge = g.CreateChild("Rectangle")
@@ -4225,12 +4225,15 @@ sub ClearHistoryMemory()
     end if
     m.lastSearch = invalid
 end sub
+function IsViewingFavorites(sectionId as String) as Boolean
+    return (sectionId = "favs" or (sectionId = "vivo" and m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsFavCat(m.categories[m.catIdx])))
+end function
 sub ClearFavoritesMemory()
     m.favList = []
     m.favs = {}
     RefreshFavCategoryLabel()
     if m.player.visible then m.player.isFavorite = false
-    inFavList = (m.NAV[m.navIdx].id = "favs" or (m.NAV[m.navIdx].id = "vivo" and m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsFavCat(m.categories[m.catIdx])))
+    inFavList = IsViewingFavorites(m.NAV[m.navIdx].id)
     if inFavList
         if m.player.visible and not m.liveFullscreen then ClosePlayer()
         m.items = []
@@ -4255,7 +4258,7 @@ sub ToggleFav()
         m.player.isFavorite = added
     end if
     ShowUiNotice(Tern(added, "Agregado a Favoritos: " + SafeStr(it.name), "Quitado de Favoritos: " + SafeStr(it.name)))
-    viewingFavs = (navId = "favs" or (navId = "vivo" and m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsFavCat(m.categories[m.catIdx])))
+    viewingFavs = IsViewingFavorites(navId)
     if viewingFavs
         m.items = FavItems()
         if m.items.Count() = 0

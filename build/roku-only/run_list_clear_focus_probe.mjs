@@ -7,8 +7,8 @@ import { join, resolve } from "node:path";
 const [brs, source, phase = "green"] = process.argv.slice(2);
 assert.ok(["green", "red"].includes(phase));
 const app = readFileSync(source, "utf8");
-const code = ["ClearHistoryMemory", "ClearFavoritesMemory"].map((name) => {
-  const match = app.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "im"));
+const code = ["ClearHistoryMemory", "ClearFavoritesMemory", ...(app.includes("function IsViewingFavorites(") ? ["IsViewingFavorites"] : [])].map((name) => {
+  const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
   assert.ok(match, name);
   return match[0];
 });
