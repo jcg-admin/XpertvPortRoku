@@ -1,0 +1,11 @@
+FAIL {"actual":1,"expected":0,"label":"Retired series node is not parsed"}
+FAIL {"actual":"Episodio vigente","expected":"Episodios visibles","label":"Retired series node cannot replace current episodes"}
+FAIL {"actual":0,"expected":2,"label":"Retired series node keeps current selection"}
+FAIL {"actual":"RUN","expected":"STOP","label":"Exiting series stops the outgoing task"}
+FAIL {"actual":false,"expected":true,"label":"Exiting series invalidates task ownership"}
+FAIL {"actual":"Episodio vigente","expected":"Catálogo anterior","label":"Response after exiting cannot overwrite saved catalog"}
+FAIL {"actual":0,"expected":3,"label":"Response after exiting cannot reset restored selection"}
+PASS {"actual":1,"expected":1,"label":"Current series response is still parsed"}
+PASS {"actual":"Episodio vigente","expected":"Episodio vigente","label":"Current series response installs episodes"}
+PASS {"actual":"fixture-poster","expected":"fixture-poster","label":"Current episodes inherit series poster when needed"}
+FAILURES= 7
