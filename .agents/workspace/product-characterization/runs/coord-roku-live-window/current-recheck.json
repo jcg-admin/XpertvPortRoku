@@ -1,0 +1,228 @@
+{
+  "supersedes_functional_source": "bc624a0563de65b57d13ba12019bb6e074bafdfd",
+  "source_revision": "14bd14b770a031a4f6865ef1ef8b26e389941089",
+  "source_census": {
+    "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/source-census.json",
+    "bytes": 98062,
+    "sha256": "ff1051cd25f4af588b345207e22b1d4938c74dfabff3e251d5da562998327b64"
+  },
+  "compile": {
+    "log": {
+      "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/channel.log",
+      "bytes": 343,
+      "sha256": "505888ca35b9b05ff25d0d117cd46d598b4765864ea66631edeea54cf0581256"
+    },
+    "exit": {
+      "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/channel.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "regression": {
+    "audio": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/audio.log",
+        "bytes": 1278,
+        "sha256": "c8adecef5e0f6d3791622c3f772081dd514697599b792133c462f1105e328215"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/audio.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 19
+    },
+    "audio_language_priority": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/audio_language_priority.log",
+        "bytes": 2105,
+        "sha256": "07d322d9b4b5e54414e5faf9e782987783256ee64b7485ddba7dbd54674d5890"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/audio_language_priority.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 10
+    },
+    "audio_ownership": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/audio_ownership.log",
+        "bytes": 3903,
+        "sha256": "3f4a930b8f12dca311efe6b4a43cb11c0e9282128b5ddb518794392111e6e9be"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/audio_ownership.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 39
+    },
+    "bridge_transport": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/bridge_transport.log",
+        "bytes": 3702,
+        "sha256": "f92934fb4bb2f24273e0bb838d3285ae48af6c67d49662887e3365dc6f89f48e"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/bridge_transport.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 35
+    },
+    "codec_capabilities": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/codec_capabilities.log",
+        "bytes": 2437,
+        "sha256": "0ce63366e0c80fdbe94ac88a3d5882870e2dc27396463c115a6af13427d3b5b1"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/codec_capabilities.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 23
+    },
+    "manifest": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/manifest.log",
+        "bytes": 1196,
+        "sha256": "7ca462f88a5385765e5443e8af2315f2ed9bc184703462a3bb0c9b9a6a93e316"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/manifest.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 12
+    },
+    "manifest_window": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/manifest_window.log",
+        "bytes": 6049,
+        "sha256": "2bc9ed87666d9a2456f53d03d2866b234e6e2cd5e1281ba03e5f437677f8505b"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/manifest_window.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 48
+    },
+    "playback_transitions": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/playback_transitions.log",
+        "bytes": 3703,
+        "sha256": "253abd123e785fc02ca8d674c77bd97a0e0996aa4d8ad3ce1e3c9af038b27dcd"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/playback_transitions.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 31
+    },
+    "session_delivery": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/session_delivery.log",
+        "bytes": 6959,
+        "sha256": "976e3b95cf78790b2c1a745d14ac1641fb7e7a90529d3d270533a014fe0b9270"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/session_delivery.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 64
+    },
+    "session_ownership": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/session_ownership.log",
+        "bytes": 4491,
+        "sha256": "5c865bbb52fdf3c66074214f544a4904f43ebe6939a40f08ce016710270aa140"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/session_ownership.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 46
+    },
+    "track_selection": {
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/track_selection.log",
+        "bytes": 3468,
+        "sha256": "96dc46f3b7facdbf252392157752a80a9b1a2862600beba4b8719c9647403638"
+      },
+      "exit": {
+        "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/replay/track_selection.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "cases": 35
+    }
+  },
+  "instrumentation": {
+    "audio": {
+      "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/instrumentation/audio.json",
+      "bytes": 437,
+      "sha256": "a0749e523f50fcee699bbad5131bd7b1b92c0be485b54b6e03c46ac1d555746b"
+    },
+    "audio_language_priority": {
+      "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/instrumentation/audio_language_priority.json",
+      "bytes": 928,
+      "sha256": "8a3d8f3bde1a775e26f145b69689806010df3f17a8c34ca0a3899554ebeab9f6"
+    },
+    "audio_ownership": {
+      "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/instrumentation/audio_ownership.json",
+      "bytes": 1567,
+      "sha256": "e547072f425cad2225c91ec9e9191e304ba681ca3981cf969820c3ccdaad720a"
+    },
+    "bridge_transport": {
+      "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/instrumentation/bridge_transport.json",
+      "bytes": 375,
+      "sha256": "928f5fee93feba273083cf8e294d2fdd0bb24c1dc3166898d29e1b97518fbdc3"
+    },
+    "codec_capabilities": {
+      "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/instrumentation/codec_capabilities.json",
+      "bytes": 491,
+      "sha256": "3a447c3e7fed8b22461894ac6f6578bc6f691522a62a864aa1f73ed2a18e850e"
+    },
+    "manifest": {
+      "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/instrumentation/manifest.json",
+      "bytes": 416,
+      "sha256": "d324385b3510d85c4757cec68f0648fd2107b770079ccdeb4a958fe4060a6b5c"
+    },
+    "manifest_window": {
+      "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/instrumentation/manifest_window.json",
+      "bytes": 700,
+      "sha256": "c6f7f9269181b1ea0b8586f1a6d3decbf58a6f702c9560f39888f6d087666619"
+    },
+    "playback_transitions": {
+      "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/instrumentation/playback_transitions.json",
+      "bytes": 1181,
+      "sha256": "6a0ddb01f6a7841c71cc79307257de438fa4f453edfce4e3e2ce0dd70fa46c20"
+    },
+    "session_delivery": {
+      "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/instrumentation/session_delivery.json",
+      "bytes": 1679,
+      "sha256": "8204b99535323bd3c48643066b63e41fe9f849ba0390d20c9cdec552d98bca24"
+    },
+    "session_ownership": {
+      "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/instrumentation/session_ownership.json",
+      "bytes": 1415,
+      "sha256": "b117f77c56b27edd2ece9f38e4cd4401734b166b64263e688d1b737f03de6122"
+    },
+    "track_selection": {
+      "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/instrumentation/track_selection.json",
+      "bytes": 1110,
+      "sha256": "43f926fe4eba2aecf4c4e6294568944a7ce0d99b14a644a51468901f1c32c7a0"
+    }
+  },
+  "loopback": {
+    "path": ".agents/workspace/product-characterization/runs/coord-roku-live-window/hls-loopback.json",
+    "bytes": 1165,
+    "sha256": "8230ce647909297078f09ec970dff0915ef0c0782da6fa74999d29a9dc7a5220"
+  }
+}

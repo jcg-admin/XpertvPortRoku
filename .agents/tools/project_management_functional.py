@@ -10,6 +10,8 @@ from project_management_populations import outcomes
 
 CONTROL = (".agents/workspace/product-characterization/runs/"
            "coord-autonomy-network/functional-recheck.json")
+CURRENT = (".agents/workspace/product-characterization/runs/"
+           "coord-roku-live-window/current-recheck.json")
 
 
 def checked(root, entry):
@@ -54,6 +56,14 @@ def apply(root: Path, sheets, summary):
     """Conserva poblaciones y asigna la comprobación reciente de Roku a su revisión."""
     receipt = audit.read(root, CONTROL)
     checked(root, receipt["prior_evidence"])
+    current = audit.read(root, CURRENT)
+    historical_revision = receipt["source_revision"]
+    if (current["supersedes_functional_source"] != historical_revision
+            or set(current) != {"supersedes_functional_source", "source_revision",
+                               "source_census", "compile", "regression", "instrumentation", "loopback"}):
+        raise ValueError("Incorrect superseding Roku regression receipt")
+    audit.git(root, "merge-base", "--is-ancestor", historical_revision, current["source_revision"])
+    receipt.update({key: value for key, value in current.items() if key != "supersedes_functional_source"})
     revision = receipt["source_revision"]
     audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
     if (not receipt["campaign_unchanged"] or receipt["instrumentation_counted"]
@@ -168,6 +178,7 @@ def hybrid_readiness(root, sheets, summary, receipt, directed):
     inherited_revision = receipt["hybrid_scope_revision"]
     audit.git(root, "merge-base", "--is-ancestor", inherited_revision, "HEAD")
     scope = receipt["loopback"]
+    hls_revision = receipt["source_revision"]
     report = json.loads(checked(root, scope))
     request_paths = ["/one.m3u8", "/two.m3u8", "/derived.m3u8",
                      "/seg00.ts", "/seg01.ts", "/seg02.ts", "/seg03.ts"]
@@ -179,15 +190,15 @@ def hybrid_readiness(root, sheets, summary, receipt, directed):
     path = scope["path"]
     owner = "XPR-TSK-ASIS-C06-01"
     directed.append(["HLS loopback", "ordered_manifest_delivery", "characterization", "PASS",
-                     "http_loopback_integration", "directed_nonadditive", inherited_revision,
+                     "http_loopback_integration", "directed_nonadditive", hls_revision,
                      path, scope["sha256"], "7 HTTP 200; 4 synthetic TS",
                      "7 HTTP 200 on loopback; four decoded TS; seven BRS oracles",
-                     owner, CONTROL, "NOT_RUN", "excluded"])
+                     owner, CURRENT, "NOT_RUN", "excluded"])
     sheets["Evidence Register"]["rows"].append([
         owner, "HLS loopback", path, scope["sha256"], scope["bytes"], "XPR-COORD-01",
-        inherited_revision, "available", "verified_local_scope", "http_loopback_integration", CONTROL,
+        hls_revision, "available", "verified_local_scope", "http_loopback_integration", CURRENT,
     ])
-    sheets["Traceability Matrix"]["rows"].append([path, "EXERCISES_SCOPE", owner, "http_loopback_integration", CONTROL])
+    sheets["Traceability Matrix"]["rows"].append([path, "EXERCISES_SCOPE", owner, "http_loopback_integration", CURRENT])
     portal_scope = receipt["portal_loopback"]
     portal = json.loads(checked(root, portal_scope))
     expected = [("/columns/reject", 403), ("/columns/malformed", 200), ("/columns/valid", 200)]
