@@ -2501,10 +2501,13 @@ function GetSubChoices() as Object
     if m.video <> invalid then st = m.video.availableSubtitleTracks
     if st <> invalid and st.Count() > 0
         nIdx = 0
+        nativeTrackIds = CreateObject("roAssociativeArray")
+        nativeTrackIds.SetModeCaseSensitive()
         for each t in st
             tid = SafeStr(t.TrackName)
             if tid = "" then tid = SafeStr(t.Track)
-            if tid <> ""
+            if tid <> "" and not nativeTrackIds.DoesExist(tid)
+                nativeTrackIds[tid] = true
                 desc = SafeStr(t.Description)
                 if desc = "" then desc = SafeStr(t.Name)
                 lang = SafeStr(t.Language)
