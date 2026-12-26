@@ -1,0 +1,142 @@
+{
+  "archive": "XuperTV-Roku-only-candidate-0004.zip",
+  "version": "2.0.54",
+  "baseline_revision": "ad582da33d79b96bde5d0b383dc80c0f645cc7e5",
+  "build_revision": "2085da3d88783ded6ab4c2595dfa8bb6e52f171f",
+  "sha256": "644a09c7e622588ace8fd47437b9d33d27b432af596f3f531a7cd3915416e380",
+  "bytes": 1373974,
+  "archive_library_file_id": "libfile_fb6ed292a2208191ae044d614d4ceab1",
+  "matrix_library_file_id": "libfile_083f244d39dc8191b1e7b02158bc11c6",
+  "roundtrip_verified": true,
+  "identical_builds": 2,
+  "changed_members": [
+    "components/17c82.brs",
+    "manifest",
+    "source/a7f19.brs"
+  ],
+  "baseline_pass": 362,
+  "baseline": {
+    "audio": {
+      "pass": 19,
+      "fail": 0,
+      "pass_records_sha256": "13e98d7d1163a78b91594b358338299eaeb3cfd9a9666eb390d462566e24ff77"
+    },
+    "manifest": {
+      "pass": 12,
+      "fail": 0,
+      "pass_records_sha256": "aae844c27842c8bacfdb8a44599583b384113661026ef35c6c786867c89c9351"
+    },
+    "manifest_window": {
+      "pass": 48,
+      "fail": 0,
+      "pass_records_sha256": "fd014e77467f9227402e8340541e417337a9c4d946c94f2423d7a332f3b8e9d8"
+    },
+    "playback_transitions": {
+      "pass": 31,
+      "fail": 0,
+      "pass_records_sha256": "a1a272087fa63d22920bb7311a109ce8bcd644f143614c9c0580daaeeb43db60"
+    },
+    "bridge_transport": {
+      "pass": 35,
+      "fail": 0,
+      "pass_records_sha256": "e316a62d7fd72adc2dd44b0bbab3f2b6738accea8d596150f094baa0b66d39c2"
+    },
+    "session_ownership": {
+      "pass": 46,
+      "fail": 0,
+      "pass_records_sha256": "06eaaf18f92ff691fa2954f0fdbc44df8bae00bb76436ccd246cff066d038ae6"
+    },
+    "session_delivery": {
+      "pass": 64,
+      "fail": 0,
+      "pass_records_sha256": "3bc77f1bfc06a11c13aeaeabc6cf16faff813f1e9c118f4828a1ba22f1345dd4"
+    },
+    "audio_ownership": {
+      "pass": 39,
+      "fail": 0,
+      "pass_records_sha256": "097591e49e9c37a2b9552847c55cc438e3b75bc304de0c60cda4574a1bb07f4d"
+    },
+    "track_selection": {
+      "pass": 35,
+      "fail": 0,
+      "pass_records_sha256": "5a5366a59c50bd44bdbee727894402e1cf60e9c85a526bd74a6ab079ec6e7f24"
+    },
+    "codec_capabilities": {
+      "pass": 23,
+      "fail": 0,
+      "pass_records_sha256": "e0becbdfedd1e6e50d46f1b2ac2c43a13b575d33dd924915d0fe7f5e5d01d11c"
+    },
+    "audio_language_priority": {
+      "pass": 10,
+      "fail": 0,
+      "pass_records_sha256": "99be02cd7682daa98d78f74f10b31af1c032cb14f7a92e13008fac24c1a8d7b3"
+    }
+  },
+  "directed": {
+    "catalog": {
+      "pass": 31,
+      "fail": 0,
+      "additive": false,
+      "sha256": "485174757f06da6b14abef4d0d17a62277681a7c3116cd644fd61e625f595aeb"
+    },
+    "parser": {
+      "pass": 6,
+      "fail": 0,
+      "additive": false,
+      "sha256": "e24d81c86dc545692b8da34456b9719903c897252918f9bb364b2aadd211ad84"
+    },
+    "transport": {
+      "pass": 9,
+      "fail": 0,
+      "additive": false,
+      "sha256": "53bb5ffda8c834a32794e4ef04bd1d0433052f9562ebf1ec522c989a3b7c71a5"
+    },
+    "startup-routing": {
+      "pass": 34,
+      "fail": 0,
+      "additive": false,
+      "sha256": "99080b590865a4227337047c28574f2306baff2bf8a67fdfbd0a7eeccf1821e0"
+    },
+    "transition": {
+      "pass": 18,
+      "fail": 0,
+      "additive": false,
+      "sha256": "effd70099ff876fafc1d4aefc84453a482423dfd07e58069816e97496f1e4fc5"
+    },
+    "variants": {
+      "pass": 35,
+      "fail": 0,
+      "additive": false,
+      "sha256": "21733e19b369e98a3f7fda4308a9bdf88d3deb506bd48cf48df9ff21972fd227"
+    }
+  },
+  "physical_cases": {
+    "RO-01": "NOT_RUN",
+    "RO-02": "NOT_RUN",
+    "RO-03": "NOT_RUN",
+    "RO-04": "NOT_RUN",
+    "RO-05": "NOT_RUN",
+    "RO-06": "NOT_RUN",
+    "RO-07": "NOT_RUN",
+    "RO-08": "NOT_RUN",
+    "RO-09": "NOT_RUN",
+    "RO-10": "NOT_RUN",
+    "RO-11": "NOT_RUN",
+    "RO-12": "NOT_RUN",
+    "RO-13": "NOT_RUN",
+    "RO-14": "NOT_RUN",
+    "RO-15": "NOT_RUN",
+    "RO-16": "NOT_RUN",
+    "RO-17": "NOT_RUN",
+    "RO-18": "NOT_RUN"
+  },
+  "functional_acceptance": "not_granted",
+  "connectivity_attestation": {
+    "source": "Sentinel_09a95984ea848191909318dbfec17992",
+    "scope": "reported_by_direction_with_app_closed",
+    "roku_loss_percent": 30,
+    "router_loss_percent": 0,
+    "app_open": "NOT_RUN",
+    "catalog_root_cause": "unverified"
+  }
+}
