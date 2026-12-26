@@ -1,0 +1,41 @@
+/** Ejecuta agrupación productiva de temporadas con episodios sintéticos. */
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join, resolve} from "node:path";
+
+const [interpreter, phase] = process.argv.slice(2);
+assert.ok(["before", "after"].includes(phase));
+const root = new URL("../../../", import.meta.url);
+const read = (name) => readFileSync(new URL(name, root), "utf8");
+const home = "xupertv-roku/components/HomeScreen";
+const projection = "xupertv-roku/source/VodSeasonPresentation.brs";
+function routine(path, name) {
+  const found = read(path).match(new RegExp("^(sub|function) " + name
+    + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
+  assert.ok(found, name);
+  return found[0];
+}
+const program = ["BuildVodSeasons", "EpisodeSeasonKey", "VodTextValue", "VodRawValue"]
+  .map((name) => routine(home + ".brs", name));
+program.push(routine("xupertv-roku/source/ChannelUtilities.brs", "SafeStr"));
+if (phase === "after") {
+  assert.match(read(home + ".xml"), /uri="pkg:\/source\/VodSeasonPresentation\.brs"/);
+  program.push(routine(projection, "BuildVodSeasonGroups"));
+}
+const lab = mkdtempSync(join(tmpdir(), "xpr-season-presentation-"));
+try {
+  writeFileSync(join(lab, "manifest"), "title=Season presentation\nmajor_version=1\n");
+  const entry = join(lab, "Test.brs");
+  writeFileSync(entry, [...program, read("tests/roku/VodSeasonsTests.brs"),
+    read("tests/roku/check_value.brs")].join("\n"));
+  const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  console.log(result.stdout.trim());
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(10).fill("PASS"));
+} finally {
+  rmSync(lab, {recursive: true, force: true});
+}
