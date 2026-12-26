@@ -38,6 +38,49 @@ end sub
 sub ContinueLiveResume()
 end sub
 
+function IsFavCat(cat as Object) as Boolean
+    return cat.favorite
+end function
+function FavItems() as Object
+    return ["favorite"]
+end function
+function IsVodSection(section as String) as Boolean
+    return false
+end function
+function GetCatId(cat as Object) as Integer
+    return cat.id
+end function
+function Api_OpTask(operation as String, args as Object) as Dynamic
+    m.networkCalls = m.networkCalls + 1
+    return invalid
+end function
+sub LoadVodPage(page as Integer)
+end sub
+sub ClosePlayer()
+end sub
+
+sub CheckLocalCategory(favorite as Boolean, expected as String)
+    m.NAV = [{id:"live"}]
+    m.navIdx = 0
+    m.categories = [{id:23, favorite:favorite}]
+    m.catIdx = 0
+    m.itemCache = {"live:23":["cached"]}
+    m.activeItemCacheKey = "old_category"
+    m.parseCount = 0
+    m.focusEffects = 0
+    m.networkCalls = 0
+    old = {id:"inflight", IsSameNode:SameNode, control:"RUN"}
+    m.itemTask = old
+    LoadItemsForCurrentCategory()
+    check_value("Local category renders immediately", expected, m.items[0])
+    check_value("Local category starts no HTTP task", 0, m.networkCalls)
+    check_value("Local category stops the outgoing task", "STOP", old.control)
+    check_value("Local category clears outgoing ownership", true, m.itemTask = invalid and m.activeItemCacheKey = invalid)
+    OnItemsResp({owner:old, value:{channelList:["late"]}, GetRoSGNode:EventNode, GetData:EventData})
+    check_value("Late response leaves local rows and focus", true, m.items[0] = expected and m.focusEffects = 1)
+    check_value("Late response is not parsed or cached", true, m.parseCount = 0 and m.itemCache.old_category = invalid)
+end sub
+
 sub Main()
     m.failures = 0
     m.parseCount = 0
@@ -64,5 +107,7 @@ sub Main()
     OnItemsResp({owner:active, value:{channelList:["new_item"]}, GetRoSGNode:EventNode, GetData:EventData})
     check_value("Active category is rendered and cached", "new_item", m.itemCache.new_category[0])
     check_value("Active response drives pending focus once", 1, m.focusEffects)
+    CheckLocalCategory(false, "cached")
+    CheckLocalCategory(true, "favorite")
     print "FAILURES="; m.failures.ToStr()
 end sub
