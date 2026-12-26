@@ -20,5 +20,13 @@
     "roku": "XPR-TSK-ASIS-C06-01",
     "desktop": "XPR-COORD-OBL-D05",
     "build_quality": "XPR-COORD-OBL-PROFILES"
+  },
+  "lab_installation_authorization": {
+    "source": "Sentinel_f34771dbca848191b94f141e19d53538",
+    "by": "Direction",
+    "mode": "supervised_physical_installation",
+    "version": "2.0.154",
+    "sha256": "a3f8cecaacc514ae492649c3d8096f1b6f3d5a799f4b8a7d5b71ec7c4c1d3c57",
+    "installation_confirmed": false
   }
 }

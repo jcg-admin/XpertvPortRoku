@@ -141,6 +141,7 @@ const metrics = [
   ["Roku-only 0004: casos FAIL", has("References", "A", "roku_only_product_fail"), "RO-01 y RO-04; el PASS de instalación no cambia el estado del caso"],
   ["Roku-only 0004: casos parciales", has("References", "A", "roku_only_product_review"), "RO-02 y RO-03; sesión reutilizada y catálogos visibles, sin criterios completos"],
   ["Roku-only 0004: criterios bloqueados", has("References", "A", "roku_only_criterion_blocked"), "Reapertura desde menú; es un criterio de RO-01, no un caso adicional"],
+  ["Roku LAB: instalaciones autorizadas", has("References", "A", "roku_0004_lab_install_authorized"), "Autorización supervisada de Dirección; no prueba instalación ni resultado"],
   ["Roku LAB: perfiles listos sin prueba física", has("References", "A", "roku_0004_lab_ready_not_run"), "No se suma a los candidatos ni a los 18 casos de 0004"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
@@ -309,6 +310,7 @@ const expected_populations = {
   "Roku-only 0004: casos FAIL": model.summary.roku_catalog_physical.failed_cases,
   "Roku-only 0004: casos parciales": model.summary.roku_catalog_physical.partial_cases,
   "Roku-only 0004: criterios bloqueados": model.summary.roku_catalog_physical.blocked_criteria,
+  "Roku LAB: instalaciones autorizadas": model.summary.parallel_qualification.engineering_install_authorizations,
   "Roku LAB: perfiles listos sin prueba física": model.summary.parallel_qualification.engineering_profiles_ready,
   "Roku físico: casos con criterio pendiente": model.summary.roku_physical_diagnostic.cases_open,
 

@@ -309,12 +309,21 @@ def apply_parallel_qualification(root, sheets, summary):
     evidence = audit.read(root, lab["proof_path"])
     original = packages[record["physical_candidate"]]
     monitor = record["last_monitor"]
+    authorization = record["lab_installation_authorization"]
     audit.git(root, "merge-base", "--is-ancestor", lab["receipt_revision"], "HEAD")
     if (record["lab_package"] != lab["name"]
             or record["lab_registered_version"] != "2.0.154"
             or record["physical_candidate"] != "2.0.54"
             or record["lab_physical"] != "NOT_RUN"
             or record["authority_to_install"] != "Direction"
+            or authorization != {
+                "source": "Sentinel_f34771dbca848191b94f141e19d53538",
+                "by": "Direction",
+                "mode": "supervised_physical_installation",
+                "version": record["lab_registered_version"],
+                "sha256": lab["sha256"],
+                "installation_confirmed": False,
+            }
             or evidence["native_execution"] != "NOT_RUN" or evidence["installed"] is not False
             or evidence["engineering_only"] is not True or evidence["reproducible_builds"] != 2
             or evidence["archive"]["sha256"] != original["sha256"]
@@ -328,8 +337,11 @@ def apply_parallel_qualification(root, sheets, summary):
     sheets["References"]["rows"].append([
         "roku_0004_lab_ready_not_run", lab["name"], PARALLEL_QUALIFICATION,
     ])
+    sheets["References"]["rows"].append([
+        "roku_0004_lab_install_authorized", authorization["source"], PARALLEL_QUALIFICATION,
+    ])
     sheets["Deliverables"]["rows"].append([
-        lab["name"], "engineering_profile_ready_not_run", lab["revision"],
+        lab["name"], "engineering_profile_authorized_not_run", lab["revision"],
         PARALLEL_QUALIFICATION, "native_tooling",
     ])
     locator = "Library:" + record["lab_library_file_id"]
@@ -346,7 +358,8 @@ def apply_parallel_qualification(root, sheets, summary):
         "2 fallas de transporte. No prueba falla del proveedor ni estado de Video.",
         PARALLEL_QUALIFICATION, "Cotejar Video en BrightScript con el perfil LAB y observación audiovisual.",
     ])
-    action = (" LAB C06 2.0.154 disponible, no instalado ni ejecutado. RO-04 exige cronología "
+    action = (" LAB C06 2.0.154 autorizado por Dirección para instalación supervisada, sin acta de "
+              "instalación ni ejecución. RO-04 exige cronología "
               "de pantalla negra y recuperación en Roku; RO-01 y RO-02 siguen separados. "
               "No bloquea el trabajo de reproducción, Desktop D05 o regresión Build/Quality.")
     task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
@@ -358,7 +371,8 @@ def apply_parallel_qualification(root, sheets, summary):
     rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
     rtm[10] += " | " + PARALLEL_QUALIFICATION
     rtm[12] += action
-    summary["parallel_qualification"] = {"engineering_profiles_ready": 1, "engineering_native_results": 0}
+    summary["parallel_qualification"] = {"engineering_profiles_ready": 1, "engineering_native_results": 0,
+                                         "engineering_install_authorizations": 1}
 
 
 PARALLEL_INCREMENTS = CANDIDATE + "parallel-increments.json"
