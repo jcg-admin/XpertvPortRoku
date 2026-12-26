@@ -120,11 +120,19 @@ def check(brs, bsc):
         if build.stderr or re.search(r"\b(?:warning|error) BS\d+", build.stdout, re.I):
             raise ValueError("Future source compiler diagnostics")
         green = [run_probe(program, stage, brs, "green") for program in (*probes, WINDOW_PROBE, TRISTATE_PROBE)]
+        comparison = subprocess.run(
+            ["python3", "-B", str(HERE / "hls" / "run_live_vod.py"), str(stage), str(brs)],
+            capture_output=True, text=True, check=True, timeout=30,
+        )
+        if comparison.stderr:
+            raise ValueError("Unexpected Live/VOD comparison diagnostics")
     return {"base": BASE, "receipt": BASE_RECEIPT, "overlay_revision": OVERLAY_REVISION,
             "members": len(inventory), "reverse_rejected": True,
             "ordered_git_blobs": applied, "future_player_sha256": prospective["components/5ac93.brs"],
             "future_proxy_sha256": prospective["components/Tasks/68d2f.brs"],
-            "red": red, "green": green, "zip_generated": False, "native_execution": "NOT_RUN"}
+            "red": red, "green": green,
+            "live_vod_hls": comparison.stdout.splitlines()[-1],
+            "zip_generated": False, "native_execution": "NOT_RUN"}
 
 
 if __name__ == "__main__":
