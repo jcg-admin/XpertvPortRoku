@@ -29,12 +29,9 @@ function Hardware_CodecFromMetadata(data as Dynamic) as String
     if data = invalid or GetInterface(data, "ifAssociativeArray") = invalid then return ""
     for each key in ["encodeFormat", "videoCodec", "video_codec", "vCodec", "videoEncoding", "videoCoding", "codec", "videoFormat"]
         value = data[key]
-        containerOnly = false
-        if key = "videoFormat"
-            compact = LCase(SafeStr(value)).Replace("-", "").Replace("_", "").Replace(" ", "")
-            ' MPEG-2 Transport Stream identifica el contenedor, no el códec.
-            containerOnly = (compact = "mpeg2ts" or compact = "mpeg2transportstream")
-        end if
+        compact = LCase(SafeStr(value)).Replace("-", "").Replace("_", "").Replace(" ", "")
+        ' MPEG-2 Transport Stream identifica el contenedor, aun en un campo de códec.
+        containerOnly = (compact = "mpeg2ts" or compact = "mpeg2transportstream")
         if not containerOnly
             label = Hardware_CodecLabel(value)
             if label <> "" then return label
