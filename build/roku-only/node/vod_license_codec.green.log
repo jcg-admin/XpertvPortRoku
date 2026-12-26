@@ -1,0 +1,15 @@
+PASS {"actual":"","expected":"","label":"Group HEVC is not variant evidence"}
+PASS {"actual":"","expected":"","label":"Episode HEVC is not variant evidence"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"Explicit AVC overrides parent HEVC"}
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"Explicit HEVC remains evidence"}
+PASS {"actual":4,"expected":4,"label":"Provider variant duplicates are coalesced"}
+PASS {"actual":"720|spa|mp4","expected":"720|spa|mp4","label":"Dimensions audio and container survive"}
+[XuperVOD] variant code= avc  codec= H.264/AVC  fmt= ts  audio=   q= 720p  score= 300
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"known AVC selected"}
+PASS {"actual":1,"expected":1,"label":"known AVC direct"}
+PASS {"actual":0,"expected":0,"label":"known AVC bridge"}
+[XuperVOD] variant code= unknown  codec=   fmt= mp4  audio= spa  q= 720p  score= 310
+[XuperVOD] variant code= unknown  codec=   fmt= ts  audio= spa  q= 720p  score= 810
+PASS {"actual":1,"expected":1,"label":"Unclassified playable candidate is not suppressed"}
+FAILURES= 0
+SUMMARY green 10/10

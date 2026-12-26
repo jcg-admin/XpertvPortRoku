@@ -474,8 +474,7 @@ function ExtractVodLicense(data as Object) as Dynamic
                 if mediaCode <> "" and license <> "" and seen[mediaCode] = invalid
                     seen[mediaCode] = true
                     codec = Hardware_CodecFromMetadata(mv)
-                    if codec = "" then codec = Hardware_CodecFromMetadata(tm)
-                    if codec = "" then codec = Hardware_CodecFromMetadata(ep)
+                    ' La capacidad se decide con evidencia de esta variante.
                     itemDuration = VodDurationOf(mv, ep)
                     if duration = 0 and itemDuration > 0 then duration = itemDuration
                     rawEnc = LCase(SafeStr(mv.encodeFormat))
