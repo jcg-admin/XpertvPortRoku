@@ -60,10 +60,11 @@ def follow(ecp, console, version, seconds, *, observe_slot=False,
             sleep(min(1, max(0, deadline - clock())))
     except KeyboardInterrupt:
         interrupted = True
+    rows, timeline = console.snapshot_since(start, min(deadline, clock()))
     return {"status": "observed_not_adjudicated", "interrupted": interrupted, "console_only": ecp is None,
             "media_query_stopped_403": media_forbidden, "slot_query_stopped_403": slot_forbidden,
             "samples": samples, "playback_windows": playback_windows(samples),
-            "console": console.since(start), "console_timeline": console.timed_since(start)}
+            "console": rows, "console_timeline": timeline}
 
 
 def capture_disposition(monitor, services):

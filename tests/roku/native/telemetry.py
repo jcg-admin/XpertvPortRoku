@@ -175,14 +175,25 @@ class Console:
 
     def timed_since(self, earliest):
         """Alinea categorías saneadas con el reloj monotónico del monitor."""
+        return self.snapshot_since(earliest)[1]
+
+    def snapshot_since(self, earliest, latest=None):
+        """Proyecta ambas vistas de un solo corte de recepción."""
         with self.lock:
-            return [
-                dict(event, attempt_elapsed_ms=event["elapsed_ms"],
-                     elapsed_ms=int((instant - earliest) * 1000))
-                if event.get("kind") == "live_probe" else
-                dict(event, elapsed_ms=int((instant - earliest) * 1000))
-                for instant, event in self.events if instant >= earliest
+            entries = [
+                (instant, dict(event)) for instant, event in self.events
+                if instant >= earliest and (latest is None or instant <= latest)
             ]
+        console = []
+        timeline = []
+        for instant, event in entries:
+            console.append(event)
+            timed = dict(event)
+            if event.get("kind") == "live_probe":
+                timed["attempt_elapsed_ms"] = event["elapsed_ms"]
+            timed["elapsed_ms"] = int((instant - earliest) * 1000)
+            timeline.append(timed)
+        return console, timeline
 
     def _listen(self):
         try:

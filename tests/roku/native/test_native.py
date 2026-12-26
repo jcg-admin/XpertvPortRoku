@@ -123,8 +123,7 @@ class NativeTests(unittest.TestCase):
         ecp, console = Mock(), Mock()
         ecp.active.return_value = {"development_slot": True, "version": "2.0.52"}
         ecp.media.return_value = media_fields(parse_xml(SAMPLE))
-        console.since.return_value = []
-        console.timed_since.return_value = []
+        console.snapshot_since.return_value = ([], [])
         records = []
         result = follow(ecp, console, "2.0.52", 3, clock=clock, sleep=clock.sleep,
                         output=lambda line, **_: records.append(line))
@@ -141,8 +140,7 @@ class NativeTests(unittest.TestCase):
         ecp.active.side_effect = [dev] + [other] * 6 + [dev]
         ecp.has_development_slot.side_effect = [True, True]
         ecp.media.side_effect = NativeError("ecp_http_403")
-        console.since.return_value = []
-        console.timed_since.return_value = []
+        console.snapshot_since.return_value = ([], [])
         result = follow(ecp, console, "2.0.54", 8, observe_slot=True, clock=clock,
                         sleep=clock.sleep, output=lambda *_a, **_k: None)
         seen = result["samples"]
@@ -159,8 +157,7 @@ class NativeTests(unittest.TestCase):
         ecp.active.side_effect = [NativeError("ecp_transport_unavailable"),
                                   {"development_slot": True, "version": "2.0.52"}]
         ecp.has_development_slot.side_effect = NativeError("ecp_http_403")
-        console.since.return_value = []
-        console.timed_since.return_value = []
+        console.snapshot_since.return_value = ([], [])
         seen = follow(ecp, console, "2.0.54", 2, observe_slot=True, clock=clock,
                       sleep=clock.sleep, output=lambda *_a, **_k: None)["samples"]
         self.assertIsNone(seen[0]["expected_app_foreground"])
@@ -195,8 +192,9 @@ class NativeTests(unittest.TestCase):
         ecp.active.return_value = {"development_slot": True, "version": "2.0.54"}
         ecp.media.side_effect = NativeError("ecp_http_403")
         ecp.has_development_slot.side_effect = NativeError("ecp_http_403")
-        console.since.return_value = []
-        console.timed_since.return_value = [{"kind": "runtime_error", "elapsed_ms": 250}]
+        event = {"kind": "runtime_error"}
+        timeline = [dict(event, elapsed_ms=250)]
+        console.snapshot_since.return_value = ([event], timeline)
         result = follow(ecp, console, "2.0.54", 8, observe_slot=True, clock=clock,
                         sleep=clock.sleep, output=lambda *_a, **_k: None)
         self.assertTrue(result["media_query_stopped_403"])
@@ -204,14 +202,17 @@ class NativeTests(unittest.TestCase):
         ecp.media.assert_called_once()
         ecp.has_development_slot.assert_called_once()
         self.assertEqual(ecp.active.call_count, 8)
-        self.assertEqual(result["console_timeline"], console.timed_since.return_value)
+        self.assertEqual(result["console_timeline"], timeline)
+        self.assertEqual(result["console"], [event])
+        console.snapshot_since.assert_called_once()
+        console.timed_since.assert_not_called()
+        console.since.assert_not_called()
         self.assertEqual(result["playback_windows"], [])
 
     def test_console_only_does_not_claim_device_or_player_state(self):
         clock = SimulatedClock()
         console = Mock()
-        console.since.return_value = []
-        console.timed_since.return_value = []
+        console.snapshot_since.return_value = ([], [])
         result = follow(None, console, "2.0.54", 2, clock=clock, sleep=clock.sleep,
                         output=lambda *_a, **_k: None)
         self.assertTrue(result["console_only"])

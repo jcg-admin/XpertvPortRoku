@@ -72,6 +72,23 @@ class LiveTraceTests(unittest.TestCase):
             data["services"]["console_disconnected"] = disconnected
             self.assertEqual(summarize(data)["trace"], "review_incomplete_trace")
 
+    def test_atomic_snapshot_keeps_clocks_and_capture_cutoff(self):
+        console = Console("unused")
+        console.events.extend([
+            (9.0, event("sample", 1)),
+            (10.5, event("sample", 880, attempt=14)),
+            (11.0, event("source_start", 0, attempt=15)),
+            (11.25, event("sample", 200, attempt=15)),
+            (12.0, event("sample", 1000, attempt=15)),
+        ])
+        raw, timeline = console.snapshot_since(10, 11.5)
+        self.assertEqual([r["elapsed_ms"] for r in raw], [880, 0, 200])
+        self.assertEqual([r["elapsed_ms"] for r in timeline], [500, 1000, 1250])
+        self.assertEqual([r["attempt_elapsed_ms"] for r in timeline], [880, 0, 200])
+        self.assertEqual([r["attempt"] for r in timeline], [14, 15, 15])
+        raw[0]["elapsed_ms"] = 42
+        self.assertEqual(console.since(10)[0]["elapsed_ms"], 880)
+
     def test_timeline_preserves_both_clocks(self):
         console = Console("unused")
         console.events.append((12.5, event("sample", 20, attempt=2)))
