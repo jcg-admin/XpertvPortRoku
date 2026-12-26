@@ -1,0 +1,42 @@
+/** Ejecuta texto productivo de ficha VOD con registros sintéticos. */
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join, resolve} from "node:path";
+
+const [interpreter, phase] = process.argv.slice(2);
+assert.ok(["before", "after"].includes(phase));
+const root = new URL("../../../", import.meta.url);
+const read = (name) => readFileSync(new URL(name, root), "utf8");
+const home = "xupertv-roku/components/HomeScreen";
+const projection = "xupertv-roku/source/VodMetadataPresentation.brs";
+function routine(path, name) {
+  const found = read(path).match(new RegExp("^(sub|function) " + name
+    + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
+  assert.ok(found, name);
+  return found[0];
+}
+const owner = phase === "before" ? home + ".brs" : projection;
+const program = [routine(home + ".brs", "VodSynopsis"), routine(owner, "VodSecondaryLine")];
+program.push(...["VodRawValue", "VodTextValue"].map((name) => routine(projection, name)));
+program.push(routine("xupertv-roku/source/ChannelUtilities.brs", "SafeStr"));
+if (phase === "after") {
+  assert.match(read(home + ".xml"), /uri="pkg:\/source\/VodMetadataPresentation\.brs"/);
+  program.push(routine(projection, "BuildVodSynopsis"));
+}
+const lab = mkdtempSync(join(tmpdir(), "xpr-vod-display-copy-"));
+try {
+  writeFileSync(join(lab, "manifest"), "title=VOD display copy\nmajor_version=1\n");
+  const entry = join(lab, "Test.brs");
+  writeFileSync(entry, [...program, read("tests/roku/VodDisplayCopyTests.brs"),
+    read("tests/roku/check_value.brs")].join("\n"));
+  const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  console.log(result.stdout.trim());
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(9).fill("PASS"));
+} finally {
+  rmSync(lab, {recursive: true, force: true});
+}
