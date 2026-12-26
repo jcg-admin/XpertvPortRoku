@@ -246,7 +246,11 @@ sub SeekBy(secs as Integer)
     target = posn + secs
     if target < 0 then target = 0
     SyncVodDurationFromVideo()
-    if m.vodDuration > 0 and target > m.vodDuration - 2 then target = m.vodDuration - 2
+    if m.vodDuration > 0
+        lastSafePosition = m.vodDuration - 2
+        if lastSafePosition < 0 then lastSafePosition = 0
+        if target > lastSafePosition then target = lastSafePosition
+    end if
     m.video.seek = target
     UpdateVodProgress(target)
     FlashAV(Tern(secs > 0, "Avance +", "Retroceso -") + Abs(secs).ToStr() + "s")
