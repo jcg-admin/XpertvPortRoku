@@ -4245,9 +4245,7 @@ sub EnterContent()
     if m.region = "nav" and m.navCursor <> m.navIdx
         target = m.NAV[m.navCursor]
         if target.id = "search"
-            m.navIdx = m.navCursor
-            m.section = target.id
-            RenderRail() : RenderHeader()
+            m.searchTargetIdx = m.navCursor
             ShowSearchDialog()
             return
         else if target.id = "settings"
@@ -4336,7 +4334,15 @@ sub OnSearchClosed(event as Object)
     dlg.UnobserveField("buttonSelected")
     dlg.UnobserveField("wasClosed")
     m.top.SetFocus(true)   ' devolver el foco a HomeScreen tras cerrar el teclado
-    if not cancel and term <> invalid and Len(term) > 0 then RunSearch(term)
+    target = m.searchTargetIdx
+    m.searchTargetIdx = invalid
+    if not cancel and term <> invalid and Len(term) > 0
+        if target <> invalid
+            m.navIdx = target
+            m.section = "search"
+        end if
+        RunSearch(term)
+    end if
 end sub
 sub RetireSearchTask()
     previousTask = m.searchTask
