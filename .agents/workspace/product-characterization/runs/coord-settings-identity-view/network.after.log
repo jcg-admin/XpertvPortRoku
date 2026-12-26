@@ -1,0 +1,6 @@
+PASS {"actual":"Internet (estado guardado por Roku): con conexión.","expected":"Internet (estado guardado por Roku): con conexión.","label":"Online means cached Roku status only"}
+PASS {"actual":"Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor.","expected":"Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor.","label":"Other layers are explicitly not observed"}
+PASS {"actual":"Internet (estado guardado por Roku): sin conexión.","expected":"Internet (estado guardado por Roku): sin conexión.","label":"Offline stays distinct from Portal failure"}
+PASS {"actual":"Internet (estado guardado por Roku): no disponible.","expected":"Internet (estado guardado por Roku): no disponible.","label":"Missing device state is not offline"}
+PASS {"actual":"Internet (estado guardado por Roku): no disponible.","expected":"Internet (estado guardado por Roku): no disponible.","label":"Hidden settings retain last displayed snapshot"}
+FAILURES= 0

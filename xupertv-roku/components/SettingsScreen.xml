@@ -8,7 +8,6 @@
   <script type="text/brightscript" uri="pkg:/source/ProtocolAndParentalControls.brs" />
   <script type="text/brightscript" uri="pkg:/source/VisualTheme.brs" />
   <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
-  <script type="text/brightscript" uri="pkg:/source/AppTitleVersionLabel.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x050914FF" />
     <Rectangle width="6" height="44" translation="[170,68]" color="0x0EA5E9FF" />
@@ -70,9 +69,9 @@
     <Label text="Arriba/Abajo elegir   &#x00B7;   OK confirmar   &#x00B7;   Atr&#x00E1;s regresar" translation="[190,965]" color="0x64748BFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
-    <Label id="appVersion" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
+    <AppIdentityLabel id="appVersion" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
       <Font role="font" uri="font:BoldSystemFontFile" size="20" />
-    </Label>
+    </AppIdentityLabel>
     <Label id="networkDiagnostic" translation="[190,1003]" width="1540" height="28" color="0xCBD5E1FF">
       <Font role="font" uri="font:SystemFontFile" size="18" />
     </Label>

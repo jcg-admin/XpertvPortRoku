@@ -24,7 +24,6 @@ sub OnSettingsShown(event as Object)
         if m.top.visible <> true then RetireBridgePing()
         return
     end if
-    m.top.FindNode("appVersion").text = ReadAppTitleVersionLabel(CreateObject("roAppInfo"))
     ShowConnectionSnapshot(CreateObject("roDeviceInfo"))
     hw = Hardware_Detect()
     name = SafeStr(hw.modelName)
