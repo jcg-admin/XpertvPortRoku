@@ -27,6 +27,7 @@ WINDOW_PROBE = "run_live_window_readiness_probe.py"
 VOD_ORIGIN = "future-vod-origin-response-overlay.patch"
 VOD_ORIGIN_PROBE = "hls/run_vod_origin_response.py"
 SEGMENT_ORIGIN = "future-live-segment-origin-overlay.patch"
+OPAQUE_SEGMENT = "future-live-opaque-segment-overlay.patch"
 SEGMENT_PROBE = "hls/run_segment_origin.py"
 LIVE_STATE = "future-live-state-overlay.patch"
 LIVE_STATE_PROBE = "run_live_state_probe.py"
@@ -120,6 +121,8 @@ def check(brs, bsc):
                    (SEGMENT_PROBE, LIVE_STATE_PROBE))
         for patch in (SEGMENT_ORIGIN, LIVE_STATE):
             applied.append(apply_checked(stage, (HERE / patch).read_bytes(), inventory))
+        red.append(run_probe(SEGMENT_PROBE, stage, brs, "uri_only"))
+        applied.append(apply_checked(stage, (HERE / OPAQUE_SEGMENT).read_bytes(), inventory))
         prospective = hashes(stage, inventory)
         changed = {p for p in inventory if prospective[p] != proof["files"][p]}
         if changed != {"components/5ac93.brs", "components/Tasks/68d2f.brs",

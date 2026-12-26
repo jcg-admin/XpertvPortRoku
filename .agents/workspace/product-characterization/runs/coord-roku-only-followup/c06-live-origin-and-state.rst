@@ -36,3 +36,19 @@ los controles HLS 35/35 y la comparación Live/VOD 15/15 como poblaciones
 separadas. 0005 sigue vigente sin transferir resultados de laboratorio;
 continúan abiertos la continuidad audiovisual física, VOD, Home y
 autonomía. No se ejecutó BLD07, OTA, instalación ni publicación remota.
+
+Verificación adicional del transporte de segmentos
+---------------------------------------------------
+
+Con dos servidores HTTP de loopback en puertos distintos, la referencia
+anterior se resolvió al proxy y produjo HTTP 404. Con la corrección,
+llegó al origen con el query propio del segmento y devolvió HTTP 200
+con los bytes exactos del TS sintético previsto. Consulta
+live-segment-origin-http.json. Python sirve y solicita por HTTP; la
+playlist es salida de BrightScript productivo.
+
+Una URI sin extensión declarada con EXTINF no se interpretaba como un
+segmento. Con secuencia explícita se verificaron tres regresiones:
+preservar la URI opaca, respetar mayúsculas y conservar el número de
+segmentos admitidos. Antes del overlay opaco fallaban las tres;
+combinado 12/12, sin cambiar el perfil distribuido.

@@ -1,0 +1,14 @@
+diff --git a/components/Tasks/68d2f.brs b/components/Tasks/68d2f.brs
+index 1c79548..5938d14 100644
+--- a/components/Tasks/68d2f.brs
++++ b/components/Tasks/68d2f.brs
+@@ -160,0 +161 @@ sub IngestManifest(body as String, origin as String)
++    expectSegment = false
+@@ -164 +165,3 @@ sub IngestManifest(body as String, origin as String)
+-        if IsSegmentLine(ln)
++        if Left(ln, 8) = "#EXTINF:" then expectSegment = true
++        if IsSegmentLine(ln) or (expectSegment and ln <> "" and Left(ln, 1) <> "#")
++            expectSegment = false
+@@ -199 +202 @@ sub IngestManifest(body as String, origin as String)
+-            else if IsSegmentLine(ln)
++            else if segmentUrls[lineIndex] <> ""

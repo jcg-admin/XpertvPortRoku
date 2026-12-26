@@ -27,5 +27,14 @@ sub Main()
     IngestManifest(unsafe, primary)
     check_value("Ambiguous reference cannot change the emitted window", local, AccumulateAndBuild())
     check_value("Ambiguous reference cannot promote a different origin", alternate, m.segmentOrigin)
+    reset_window()
+    opaque = "#EXTM3U" + nl + "#EXT-X-MEDIA-SEQUENCE:32" + nl
+    opaque = opaque + duration + "OpaqueResource?segment=a" + nl
+    opaque = opaque + duration + "#EXT-X-GAP" + nl + "opaqueResource?segment=b" + nl
+    IngestManifest(opaque, primary)
+    resolved = AccumulateAndBuild()
+    check_value("Explicit segment URI can be an opaque name", true, Instr(1, resolved, "https://first.invalid/feeds/hd/OpaqueResource?segment=a" + nl) > 0)
+    check_value("Opaque paths keep the original case", true, Instr(1, resolved, "https://first.invalid/feeds/hd/opaqueResource?segment=b" + nl) > 0)
+    check_value("Opaque names count as distinct sequence entries", 2, m.servedN)
     print "FAILURES="; m.failures.ToStr()
 end sub

@@ -1,0 +1,36 @@
+{
+  "status": {
+    "old": 404,
+    "overlay": 200
+  },
+  "origin_requests": [
+    [
+      "/feed/index.m3u8?manifest=only",
+      200
+    ],
+    [
+      "/feed/index.m3u8?manifest=only",
+      200
+    ],
+    [
+      "/feed/seg00.ts?segment=one",
+      200
+    ]
+  ],
+  "proxy_requests": [
+    [
+      "/live.m3u8",
+      200
+    ],
+    [
+      "/seg00.ts?segment=one",
+      404
+    ],
+    [
+      "/live.m3u8",
+      200
+    ]
+  ],
+  "segment_sha256": "d581d148a0f1329884af03488493b5da4aa7dd237ecaad82eb5f87d40f4104c9",
+  "scope": "BRS manifest production; Python HTTP adapter; no native playback"
+}

@@ -1,0 +1,14 @@
+PASS {"actual":true,"expected":true,"label":"Relative segment resolves against upstream path"}
+PASS {"actual":true,"expected":true,"label":"Root path resolves against upstream authority"}
+PASS {"actual":true,"expected":true,"label":"Absolute CDN segment remains absolute"}
+PASS {"actual":true,"expected":true,"label":"Alternate segment keeps its own base"}
+PASS {"actual":0,"expected":0,"label":"Manifest query is not inherited"}
+PASS {"actual":4,"expected":4,"label":"Replay and origin switch preserve sequence count"}
+PASS {"actual":1,"expected":1,"label":"One discontinuity separates origins"}
+PASS {"actual":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-DISCONTINUITY-SEQUENCE:0\n#EXTINF:2,\nhttps://first.invalid/feeds/parts/a.ts?segment=one\n#EXTINF:2,\nhttps://first.invalid/global/b.ts\n#EXTINF:2,\nhttps://media.invalid/static/c.ts\n#EXT-X-DISCONTINUITY\n#EXTINF:2,\nhttps://second.invalid/alt/d.ts\n","expected":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-DISCONTINUITY-SEQUENCE:0\n#EXTINF:2,\nhttps://first.invalid/feeds/parts/a.ts?segment=one\n#EXTINF:2,\nhttps://first.invalid/global/b.ts\n#EXTINF:2,\nhttps://media.invalid/static/c.ts\n#EXT-X-DISCONTINUITY\n#EXTINF:2,\nhttps://second.invalid/alt/d.ts\n","label":"Ambiguous reference cannot change the emitted window"}
+PASS {"actual":"https://second.invalid/alt/window.m3u8","expected":"https://second.invalid/alt/window.m3u8","label":"Ambiguous reference cannot promote a different origin"}
+FAIL {"actual":false,"expected":true,"label":"Explicit segment URI can be an opaque name"}
+FAIL {"actual":false,"expected":true,"label":"Opaque paths keep the original case"}
+FAIL {"actual":0,"expected":2,"label":"Opaque names count as distinct sequence entries"}
+FAILURES= 3
+SUMMARY uri_only 9 PASS 3 FAIL

@@ -18,7 +18,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("brs", type=Path)
-    parser.add_argument("--expected", choices=("red", "green"), required=True)
+    parser.add_argument("--expected", choices=("red", "uri_only", "green"), required=True)
     args = parser.parse_args()
     proxy = load(args.source, "components/Tasks/68d2f.brs")
     parser_source = load(args.source, "source/b540f.brs")
@@ -34,8 +34,11 @@ def main():
     print(result.stdout, end="")
     checks = re.findall(r"(?m)^(PASS|FAIL) \{", result.stdout)
     expected = ["FAIL", "FAIL", "PASS", "FAIL", "PASS", "PASS", "PASS", "FAIL", "FAIL"]
+    expected += ["FAIL"] * 3
+    if args.expected == "uri_only":
+        expected = ["PASS"] * 9 + ["FAIL"] * 3
     if args.expected == "green":
-        expected = ["PASS"] * 9
+        expected = ["PASS"] * 12
     fails = expected.count("FAIL")
     if (result.returncode or result.stderr or checks != expected
             or result.stdout.splitlines().count(f"FAILURES= {fails}") != 1):
