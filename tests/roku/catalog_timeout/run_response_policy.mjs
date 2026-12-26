@@ -22,13 +22,16 @@ const boundary = phase.startsWith("boundary-");
 const responsePolicy = body.includes("ClassifyPortalEnvelope(")
   ? readFileSync(join(source, "source/PortalResponsePolicy.brs"), "utf8")
   : "";
+const attemptBudget = body.includes("PlanPortalAttemptBudget(")
+  ? readFileSync(join(source, "source/PortalAttemptBudget.brs"), "utf8")
+  : "";
 const support = here("transport_fixture.brs").split("sub Main()")[0]
   .replace('response:"{}"', "response:m.responses[ix]")
   .replace("if n = 0 then return invalid", "if n = 0 then return invalid\n    if n = -999 then return {}");
 const temp = mkdtempSync(join(tmpdir(), "xpr-portal-terminal-"));
 try {
   const file = join(temp, "probe.brs");
-  writeFileSync(file, [body, responsePolicy, support, here(boundary ? "transport_boundary_fixture.brs" : "response_policy_fixture.brs"), here("../check_value.brs")].join("\n"));
+  writeFileSync(file, [body, responsePolicy, attemptBudget, support, here(boundary ? "transport_boundary_fixture.brs" : "response_policy_fixture.brs"), here("../check_value.brs")].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", temp, file], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);

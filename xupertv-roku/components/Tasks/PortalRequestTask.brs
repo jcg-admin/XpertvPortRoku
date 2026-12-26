@@ -18,13 +18,11 @@ sub PortalRequestTask()
 
     headers = m.top.headers
     body = m.top.body
-    maxTry = cand.Count()
-    if maxTry > 6 then maxTry = 6
-    timeoutMs = 20000
-    if maxTry > 1 then timeoutMs = 11000
+    budget = PlanPortalAttemptBudget(cand.Count())
+    timeoutMs = budget.timeoutMs
     lastErr = "no_response"
 
-    for i = 0 to maxTry - 1
+    for i = 0 to budget.attemptLimit - 1
         targetUrl = cand[i]
         req = CreateObject("roUrlTransfer")
         req.SetUrl(targetUrl)
@@ -44,7 +42,7 @@ sub PortalRequestTask()
             msg = wait(timeoutMs, port)
             if msg = invalid
                 req.AsyncCancel()
-                lastErr = "timeout_" + Int(timeoutMs / 1000).ToStr() + "s"
+                lastErr = PortalAttemptTimeoutError(timeoutMs)
             else if type(msg) <> "roUrlEvent"
                 req.AsyncCancel()
                 m.top.error = "unexpected_event"
