@@ -236,6 +236,18 @@ sub OnRenewActive(event as Object)
     end if
 end sub
 sub OnRenewError(event as Object)
+    if m.renewing <> true then return
+    source = event.GetRoSGNode()
+    if source = invalid then return
+    ' La primera etapa vigente invalida errores de activaciones anteriores.
+    if m.regTask <> invalid
+        if not m.regTask.IsSameNode(source) then return
+        m.regTask = invalid
+    else
+        if m.actTask = invalid then return
+        if not m.actTask.IsSameNode(source) then return
+        m.actTask = invalid
+    end if
     RenewFailed(SafeStr(event.GetData()))
 end sub
 sub RenewFailed(why as String)

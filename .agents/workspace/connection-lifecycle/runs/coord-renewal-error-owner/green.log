@@ -1,0 +1,9 @@
+PASS {"actual":0,"expected":0,"label":"retired registration ignored"}
+PASS {"actual":0,"expected":0,"label":"retired activation ignored"}
+PASS {"actual":0,"expected":0,"label":"activation ignored while registration owns renewal"}
+PASS {"actual":0,"expected":0,"label":"inactive renewal ignored"}
+PASS {"actual":0,"expected":0,"label":"missing source ignored"}
+PASS {"actual":1,"expected":1,"label":"current registration fails once"}
+PASS {"actual":1,"expected":1,"label":"current activation fails once"}
+PASS {"actual":1,"expected":1,"label":"duplicate activation error ignored"}
+FAILURES= 0
