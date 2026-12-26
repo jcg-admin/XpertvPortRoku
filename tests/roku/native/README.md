@@ -1,9 +1,11 @@
 # C06: cualificación permanente del canal completo Roku-only
 
 **Estado:** herramientas verificadas localmente; ejecución física a cargo de
-Dirección. Roku-only 0004 (2.0.54) es el candidato vigente. 0001 a
-0003 son históricos. Los ejemplos anteriores se conservan como referencia
-para sus revisiones; para 0004 use la sección Live y Home al final.
+Dirección. **Roku-only 0005 (2.0.55)** es el candidato físico vigente
+ya instalado y con identidad validada por Dirección. 0004 se conserva
+como antecedente y reversión manual; 0001 a 0003 son históricos. Los
+ejemplos de esas revisiones no son instrucciones para repetirlos.
+Consulte primero [el seguimiento de 0005](#roku-only-0005-seguimiento-de-c06).
 
 ## Qué verifica cada capa
 
@@ -142,11 +144,40 @@ de soporte el 31-ene-2027.
 - [Método de instalación en muestra oficial](https://github.com/rokudev/trickplay-samples/blob/master/app.mk)
 - [Deprecaciones de Roku](https://developer.roku.com/dev/docs/deprecated-apis)
 
+## Roku-only 0005: seguimiento de C06
+
+La campaña preliminar de 0005 informó 3 PASS, 5 FAIL y 3 NOT_RUN.
+No identificó los casos individuales de ese total. El arranque informado
+no completa RO-01. Los síntomas de Vivo y cambio de canal no asignan
+un resultado individual a RO-04. El mosaico ausente bloquea la reapertura
+**desde el menú** y no demuestra desinstalación; no se suman esos
+criterios a los once resultados. Tampoco se hereda la reapertura ECP
+observada en 0004. No vuelva a instalar ni inicie otra campaña completa.
+
+**Contraste acotado, sólo bajo control de Dirección y sobre la versión ya
+instalada:**
+
+| Observación | Qué anotar por separado |
+| --- | --- |
+| Vivo, una fuente autorizada de referencia y una que mostró la falla | Primer cuadro visible, primer audio audible, intervalo observado y si hubo interrupción; el estado o la posición de Video no sustituyen cuadro ni audio. |
+| Un cambio manual de canal | Tiempo relativo de la acción, intento posterior, primer cuadro/audio o interrupción; no clasificar cambios manuales como reintentos automáticos. |
+| VOD AVC conocido | Apertura, inicio, continuidad, pausa/reanudación y búsqueda cuando el escenario lo permita. Si no consta el material, dejar pendiente; no transferir el resultado de Vivo. |
+| Home, fuera de una reproducción | Primer plano antes/después, mosaico visible/ausente, presencia del slot si puede observarse, reapertura desde el menú o vía alternativa por separado. HTTP 403 no es borrado. |
+| Autonomía | Sesión y catálogo en dispositivo, reproducción con la computadora apagada y una fuente que no dependa de ella. No usar el servidor de un fixture ni el monitor de PC para acreditar independencia. |
+
+El contraste local puede compartir una fuente HLS sintética entre Vivo y
+VOD para observar selección y entrega al reproductor. Respuesta HTTP,
+ventana con segmentos, orden de arranque, estado playing y continuidad
+audiovisual son criterios distintos. Las correcciones locales posteriores
+no estaban en el 0005 que ejecutó Dirección y no prueban su causa física.
+Use sólo marcas relativas y descriptores genéricos; no devuelva identidad
+del medio, datos de cuenta, IP, medios ni consola sin depurar.
+
 ## Roku-only 0004: separar Home, slot y reproducción Live
 
-0004 (2.0.54) es el candidato vigente. 0003 queda como antecedente y
-reversión, y 2.0.53 es un perfil instrumentado histórico; no reinstale
-ninguno sólo para ejecutar este contraste. Use el ZIP 0004 original:
+Ejemplo conservado únicamente para reconstruir la cualificación histórica
+de 0004 (2.0.54). 0003 y el perfil instrumentado 2.0.53 son antecedentes;
+no reinstale ninguna de esas versiones para continuar C06.
 
     $zip = Read-Host 'Ruta local del ZIP 0004'
     $env:XPR_ROKU_IP = Read-Host 'IPv4 privada del Roku de prueba'
