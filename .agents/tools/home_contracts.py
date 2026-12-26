@@ -19,7 +19,7 @@ def extract(module, name):
 
 
 program = "".join(extract(*key) for key in [
-    ("d29a3", "FormatClock12h"), ("d29a3", "SafeStr"), ("a7f19", "JsonEsc"), ("72ab4", "v4a32")])
+    ("ClockDisplay", "FormatClock12h"), ("d29a3", "SafeStr"), ("a7f19", "JsonEsc"), ("72ab4", "v4a32")])
 program += '''
 function Hours()
     return m.h

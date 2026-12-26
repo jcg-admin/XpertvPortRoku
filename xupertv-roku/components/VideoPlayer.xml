@@ -35,6 +35,7 @@
     <function name="HandleMenuKey" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ClockDisplay.brs" />
   <script type="text/brightscript" uri="pkg:/source/VisualTheme.brs" />
   <script type="text/brightscript" uri="pkg:/source/HardwareCapabilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/ProtocolAndParentalControls.brs" />
