@@ -1,0 +1,5 @@
+FAIL {"actual":false,"expected":true,"label":"First explicit range stays attached to its segment"}
+FAIL {"actual":false,"expected":true,"label":"Second explicit range stays attached to repeated URI"}
+PASS {"actual":2,"expected":2,"label":"Repeated URI still produces two sequenced entries"}
+PASS {"actual":true,"expected":true,"label":"Retained window still contains the normalized sequence header"}
+FAILURES= 2
