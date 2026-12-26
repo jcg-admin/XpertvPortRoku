@@ -77,5 +77,9 @@ class InstallerManifestReplayLayoutTests(BridgeResponseReplayLayoutTests):
     component = "installer"
 
 
+class InstallerSelectionReplayLayoutTests(InstallerManifestReplayLayoutTests):
+    entry = "tests/desktop/d04_selection_replay"
+
+
 if __name__ == "__main__":
     unittest.main()
