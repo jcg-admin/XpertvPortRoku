@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+PLAYBACK_BOUNDARIES_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-playback-boundaries/receipt.json"
 PLAYER_COMPOSITION_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-player-composition/receipt.json"
 SEMANTIC_WAVE_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-semantic-wave/receipt.json"
 CATALOG_CONTEXT_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-catalog-context/receipt.json"
@@ -150,7 +151,7 @@ def verified_source_revision(root):
                     PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
-                    SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT):
+                    SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -161,7 +162,7 @@ def verified_source_revision(root):
         if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
-                    SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT):
+                    SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -178,6 +179,9 @@ def verified_source_revision(root):
             check_semantic_characterizations(root, receipt)
         if locator == PLAYER_COMPOSITION_RECEIPT:
             check_player_composition(root, receipt)
+        if locator == PLAYBACK_BOUNDARIES_RECEIPT:
+            check_parallel_continuity(root, receipt)
+            check_semantic_characterizations(root, receipt, {"manifest_proxy_endpoint": 6})
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)

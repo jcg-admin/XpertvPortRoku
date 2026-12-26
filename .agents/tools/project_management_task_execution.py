@@ -7,7 +7,7 @@ import project_management_reconciliation as audit
 from project_management_runtime_moves import (
     CATALOG_CONTEXT_RECEIPT, CATALOG_PLAYBACK_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
     MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-    PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
+    PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
 )
 
 C06 = "XPR-TSK-ASIS-C06-01"
@@ -51,6 +51,8 @@ def apply(root, sheets, summary):
                 if (root / SEMANTIC_WAVE_RECEIPT).is_file() else None)
     player = (audit.read(root, PLAYER_COMPOSITION_RECEIPT)
               if (root / PLAYER_COMPOSITION_RECEIPT).is_file() else None)
+    boundary = (audit.read(root, PLAYBACK_BOUNDARIES_RECEIPT)
+                if (root / PLAYBACK_BOUNDARIES_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -162,6 +164,12 @@ def apply(root, sheets, summary):
                             f"{summary['roku_legacy_python_paths']} rutas Python restantes.")
                 following = ("Contrastar procedencia del códec por fuente y continuar "
                              "la separación de responsabilidades. Sin liberar paquete.")
+            if boundary:
+                revision = boundary["source_revision"]
+                active = "Observador de audio, proxy interno y composición del reloj verificados localmente."
+                progress = ("Formato desconocido no conserva datos anteriores; "
+                            "seis controles equivalentes del proxy; "
+                            f"{summary['roku_legacy_python_paths']} rutas Python restantes.")
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,
                     blocker or None, following])

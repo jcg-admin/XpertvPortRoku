@@ -1145,14 +1145,14 @@ def apply_runtime_semantic_result(root, sheets, summary):
     from project_management_runtime_moves import CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT
     from project_management_runtime_moves import (
         CATALOG_CONTEXT_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
-        MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PLAYER_COMPOSITION_RECEIPT, SEMANTIC_WAVE_RECEIPT,
+        MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, SEMANTIC_WAVE_RECEIPT,
         PAUSE_CONTINUITY_RECEIPT, SEARCH_NATIVE_RECEIPT,
     )
     if (root / NAMING_RECEIPT).is_file():
         names = audit.read(root, NAMING_RECEIPT)
         count = names["remaining_python"]
         pending = audit.read(root, "build/roku-only/node/legacy_python_snapshot.json")["paths"]
-        latest = next((item for item in (PLAYER_COMPOSITION_RECEIPT, SEMANTIC_WAVE_RECEIPT, CATALOG_CONTEXT_RECEIPT, MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
+        latest = next((item for item in (PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, SEMANTIC_WAVE_RECEIPT, CATALOG_CONTEXT_RECEIPT, MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
                                         DIRECT_PLAY_RECEIPT, SEARCH_NATIVE_RECEIPT,
                                         CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT)
                        if (root / item).is_file()), STRICT_TDD_RECEIPT)
@@ -1457,7 +1457,7 @@ def apply_pause_continuity(root, sheets, summary):
 def apply_parallel_continuity(root, sheets, summary):
     """Extiende la evidencia de C06 sin autorizar entrega física."""
     from project_management_runtime_moves import (
-        CATALOG_CONTEXT_RECEIPT, MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PLAYER_COMPOSITION_RECEIPT, SEMANTIC_WAVE_RECEIPT,
+        CATALOG_CONTEXT_RECEIPT, MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, SEMANTIC_WAVE_RECEIPT,
     )
 
     updates = (
@@ -1487,6 +1487,10 @@ def apply_parallel_continuity(root, sheets, summary):
          "ya no dispara avisos previos de películas o episodios. El reloj, "
          "Favoritos y guía Live conservan conducta. Ejecutor de tareas "
          "reubicado con cinco controles HTTP equivalentes. Sin aceptación física."),
+        (PLAYBACK_BOUNDARIES_RECEIPT,
+         " C06 local: al limpiar Video el formato de audio vuelve a desconocido. "
+         "El proxy conserva su conexión loopback y ya no depende del tema. "
+         "Se verifican ambos imports del reloj. Sin aceptación física."),
     )
     for locator, note in updates:
         if (root / locator).is_file():
