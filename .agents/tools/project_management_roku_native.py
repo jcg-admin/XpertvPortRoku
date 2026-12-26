@@ -235,11 +235,14 @@ def apply_catalog_physical_observation(root, sheets, summary):
     states = {case: row["status"] for case, row in cases.items()}
     if (data["source"] != "direction_observed_not_rerun"
             or data["version"] != build["version"] or data["archive_sha256"] != build["sha256"]
-            or data["home_slot_removal"] != "unverified" or data["live_root_cause"] != "unverified"
+            or data["package_after_home"] != "installed_confirmed_by_direction_in_development_installer"
+            or data["live_root_cause"] != "unverified"
             or data["functional_acceptance"] != "not_granted"
             or states != {"RO-01": "FAIL", "RO-02": "NOT_RUN", "RO-03": "REVIEW", "RO-04": "FAIL"}
             or cases["RO-01"]["criteria"] != {"installation": "PASS", "initial_startup": "PASS",
-                                              "home_tile_persistence": "FAIL", "reopen_from_home": "BLOCKED"}
+                                              "home_tile_persistence": "FAIL", "reopen_from_home": "BLOCKED",
+                                              "package_persists_after_home": "PASS",
+                                              "ecp_reopen_after_home": "PENDING"}
             or cases["RO-02"]["criteria"] != {"session_reuse": "PENDING", "session_renewal": "PENDING"}
             or cases["RO-03"]["criteria"] != {"live_catalog": "PASS", "movie_catalog": "PASS",
                                               "series_catalog": "PASS", "paging_search_section_change": "PENDING"}
@@ -266,15 +269,16 @@ def apply_catalog_physical_observation(root, sheets, summary):
     findings = sheets["Audit Findings"]["rows"]
     findings.extend([
         [KEY, "0004: XuperTV deja de verse tras Home", "open", "RO-01: arranque sí; ícono no; "
-         "reapertura desde menú bloqueada. No se ha demostrado que se haya borrado el slot.", PHYSICAL_OBSERVATION,
-         "Observar slot listado y primer plano por separado; reabrir sin reinstalar si procede."],
+         "reapertura desde menú bloqueada. El instalador confirma paquete presente; reapertura ECP pendiente.",
+         PHYSICAL_OBSERVATION, "Observar primer plano tras relanzamiento ECP sin reinstalar, si procede."],
         [KEY, "0004: falla la reproducción de Vivo", "open", "RO-04: catálogo disponible. "
          "Sin atribución a proveedor, HEVC, red o sesión; los catálogos no acreditan salida audiovisual.",
          PHYSICAL_OBSERVATION, "Cotejar intento de reproducción, estado de Video, avance y código de error."],
     ])
     action = ("P0 C06 / 0004: RO-01/04 FAIL; reapertura desde menú BLOCKED por ícono ausente. "
               "RO-03 REVIEW: Vivo, películas y series cargan; no se acredita paginación o cambios. "
-              "RO-02: reutilización y renovación pendientes. Sin reinstalar para aislar salida y slot.")
+              "El instalador confirma 0004 presente; reapertura ECP pendiente. "
+              "RO-02: reutilización y renovación pendientes. Mantener 0004 sin reinstalar.")
     task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
     task[19] = action
     task[20] += " | " + PHYSICAL_OBSERVATION

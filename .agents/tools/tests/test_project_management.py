@@ -356,6 +356,10 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(states["RO-02"], "not_run")
         self.assertEqual(states["RO-03"], "review")
         self.assertEqual(sum(row[0] == "roku_only_criterion_blocked" for row in refs), 1)
+        self.assertIn(("roku_only_criterion_pass", "RO-01 | package_persists_after_home"),
+                      {(row[0], row[1]) for row in refs})
+        self.assertIn(("roku_only_criterion_pending", "RO-01 | ecp_reopen_after_home"),
+                      {(row[0], row[1]) for row in refs})
         self.assertEqual(sum(row[0] == "roku_only_0003_observed_partial" for row in refs), 4)
         current = self.model["summary"]["roku_catalog_candidate"]
         self.assertEqual(current, {"baseline_pass": 362, "physical_not_run": 15,

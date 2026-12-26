@@ -153,6 +153,11 @@ ninguno sólo para ejecutar este contraste. Use el ZIP 0004 original:
     $run = Join-Path $env:TEMP ("xpr-0004-live-home-" + [guid]::NewGuid())
     py -3 -B .\tests\roku\native\run_native.py monitor --archive "$zip" --version 2.0.54 --observe-slot --seconds 180 --out "$run"
 
+Dirección confirmó que el instalador sigue mostrando 0004 después de
+Home, aunque la ficha no se ve. La pérdida del paquete no explica el
+episodio. El monitor sigue siendo de sólo lectura; compare primero el
+ciclo Home sin reproducción para no confundirlo con un error de Video.
+
 1. Abra 0004 y deje el catálogo en primer plano. Dentro de la ventana del
    monitor, seleccione un canal autorizado y anote el segundo relativo
    del intento, si hubo primer cuadro y si el audio fue audible. No anote
@@ -165,7 +170,15 @@ ninguno sólo para ejecutar este contraste. Use el ZIP 0004 original:
    vía está bloqueada; verifique en el instalador sólo si el slot
    sigue ocupado, **sin subir, borrar ni reinstalar**. Si se autoriza un
    relanzamiento independiente de la ficha, úselo como observación
-   separada. Registre si volvió al catálogo sin pedir datos; no provoque
+   separada. Si Dirección decide usar ECP, ejecute el relanzamiento una
+   sola vez en otra consola local y compruebe después, en el monitor, la
+   versión en primer plano. HTTP 200/204 sólo acredita la respuesta al
+   comando, no que el Roku haya mostrado la aplicación:
+
+       $url = "http://${env:XPR_ROKU_IP}:8060/launch/dev"
+       (Invoke-WebRequest -Method Post -Uri "$url" -TimeoutSec 4).StatusCode
+
+   Registre si volvió al catálogo sin pedir datos; no provoque
    vencimientos, borre el registro o escriba credenciales para esta prueba.
 
 `foreground`, `dev_slot` y `player` proceden de consultas ECP

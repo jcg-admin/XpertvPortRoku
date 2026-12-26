@@ -1,7 +1,8 @@
 {
   "authority_messages": [
     "Sentinel_09861b82aebc8191afebfe2766dae3c3",
-    "Sentinel_75c11897d1688191973baa0546b8d6b5"
+    "Sentinel_75c11897d1688191973baa0546b8d6b5",
+    "Sentinel_ed119cfad66c81919a808443780f455d"
   ],
   "source": "direction_observed_not_rerun",
   "version": "2.0.54",
@@ -13,7 +14,9 @@
         "installation": "PASS",
         "initial_startup": "PASS",
         "home_tile_persistence": "FAIL",
-        "reopen_from_home": "BLOCKED"
+        "reopen_from_home": "BLOCKED",
+        "package_persists_after_home": "PASS",
+        "ecp_reopen_after_home": "PENDING"
       }
     },
     "RO-02": {
@@ -39,7 +42,7 @@
       }
     }
   },
-  "home_slot_removal": "unverified",
   "live_root_cause": "unverified",
-  "functional_acceptance": "not_granted"
+  "functional_acceptance": "not_granted",
+  "package_after_home": "installed_confirmed_by_direction_in_development_installer"
 }
