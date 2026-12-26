@@ -7,7 +7,7 @@ o intento mantienen la lógica de reemplazo.
 
 En un árbol temporal, aplique primero `channel-profile-0003.patch` y
 `catalog-recovery.patch` de la revisión integrada. Antes del cambio,
-ejecute `python -B tests/roku/live_watch/replay.py STAGE BRS --expected red`.
+ejecute `python -B .agents/tools/roku/run_live_watch_replay.py STAGE BRS --expected red`.
 Compruebe que el blob de `components/17c82.brs` empieza por `4da305c`
 y aplique `build/roku-only/future-live-watch-overlay.patch` desde STAGE
 con `git apply --unidiff-zero --whitespace=error`; repita con

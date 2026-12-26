@@ -5,7 +5,6 @@
     "catalog_timeout/replay.py",
     "catalog_timeout/replay_parser.py",
     "catalog_timeout/replay_transport.py",
-    "live_watch/replay.py",
     "native/campaign.py",
     "native/catalog.py",
     "native/ecp.py",

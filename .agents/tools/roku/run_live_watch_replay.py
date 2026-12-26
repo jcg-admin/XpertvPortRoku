@@ -4,11 +4,9 @@ import argparse
 from pathlib import Path
 import re
 import subprocess
-import sys
 import tempfile
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / ".agents/tools/roku"))
+HERE = Path(__file__).resolve().parents[3] / "tests/roku/live_watch"
 from source_locator import current
 
 
