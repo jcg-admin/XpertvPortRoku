@@ -741,6 +741,7 @@ def build(root):
     project_management_roku_native.apply_strict_tdd(root, sheets, summary)
     project_management_roku_native.apply_portal_routing(root, sheets, summary)
     project_management_roku_native.apply_catalog_playback(root, sheets, summary)
+    project_management_roku_native.apply_search_native(root, sheets, summary)
     project_management_roku_native.apply_physical_0006(root, sheets, summary)
     project_management_roku_native.apply_native_diagnostics_cut(root, sheets, summary)
     project_management_d05_flags.apply_flags_result(root, sheets, summary)

@@ -1,0 +1,6 @@
+PASS {"actual":"100|0|-1","expected":"100|0|-1","label":"retired node cannot change duration"}
+PASS {"actual":"100|0|-1","expected":"100|0|-1","label":"old generation cannot change duration"}
+PASS {"actual":"100|0|-1","expected":"100|0|-1","label":"boundary duration cannot change OSD"}
+PASS {"actual":"61|1|22","expected":"61|1|22","label":"owned callback updates open VOD OSD"}
+PASS {"actual":"150|1|22","expected":"150|1|22","label":"hidden OSD does not refresh"}
+FAILURES= 0

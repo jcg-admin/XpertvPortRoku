@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 import re
 
 import project_management_reconciliation as audit
-from project_management_runtime_moves import CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT
+from project_management_runtime_moves import CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT
 
 C06 = "XPR-TSK-ASIS-C06-01"
 DISPOSITION = {
@@ -29,6 +29,8 @@ def apply(root, sheets, summary):
     portal = audit.read(root, PORTAL_ROUTING_RECEIPT)
     catalog = (audit.read(root, CATALOG_PLAYBACK_RECEIPT)
                if (root / CATALOG_PLAYBACK_RECEIPT).is_file() else None)
+    native = (audit.read(root, SEARCH_NATIVE_RECEIPT)
+              if (root / SEARCH_NATIVE_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -82,6 +84,13 @@ def apply(root, sheets, summary):
                             f"{catalog['remaining_python']} rutas Python restantes.")
                 following = ("Validar menú y foco, y contrastar recuperación Live/VOD ante interrupciones "
                              "con casos locales, sin cualificación física.")
+            if native:
+                revision = native["source_revision"]
+                active = "Búsqueda, episodios, reproducción y revisión Git verificadas localmente."
+                progress = (f"{len(native['scopes'])} ciclos TDD del corte; 12 entradas PortalCore "
+                            f"sin cambio de cualificación; {native['remaining_python']} rutas Python.")
+                following = ("Continuar navegación y reproducción, revisar selección de pistas "
+                             "y verificar Git nativo en Windows sólo con entorno disponible.")
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,
                     blocker or None, following])

@@ -1143,11 +1143,12 @@ def apply_runtime_semantic_result(root, sheets, summary):
     summary["roku_legacy_python_paths"] = 59
     from project_management_runtime_moves import NAMING_RECEIPT, STRICT_TDD_RECEIPT
     from project_management_runtime_moves import CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT
+    from project_management_runtime_moves import SEARCH_NATIVE_RECEIPT
     if (root / NAMING_RECEIPT).is_file():
         names = audit.read(root, NAMING_RECEIPT)
         count = names["remaining_python"]
         pending = audit.read(root, "build/roku-only/node/legacy_python_snapshot.json")["paths"]
-        latest = next((item for item in (CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT)
+        latest = next((item for item in (SEARCH_NATIVE_RECEIPT, CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT)
                        if (root / item).is_file()), STRICT_TDD_RECEIPT)
         terminal = root / latest
         active_count = audit.read(root, latest)["remaining_python"] if terminal.is_file() else count
@@ -1317,3 +1318,34 @@ def apply_catalog_playback(root, sheets, summary):
         sheets["Traceability Matrix"]["rows"].append(
             [case["green"]["path"], "EXERCISES_SCOPE", KEY, "catalog_playback_tdd_local", locator])
     summary["roku_catalog_playback_local"] = count
+
+
+def apply_search_native(root, sheets, summary):
+    """Proyecta evidencia local sin declarar cualificación Windows ni Roku."""
+    from project_management_runtime_moves import SEARCH_NATIVE_RECEIPT, CATALOG_PLAYBACK_RECEIPT
+    from project_management_runtime_moves import check_strict_tdd
+    locator = SEARCH_NATIVE_RECEIPT
+    if not (root / locator).is_file():
+        return
+    receipt = audit.read(root, locator)
+    check_strict_tdd(root, receipt, audit.read(root, CATALOG_PLAYBACK_RECEIPT)["source_revision"], locator)
+    compatibility = audit.read(root, str(Path(locator).with_name("git-checkout-case.json")))
+    if (compatibility["ok"] is not True or compatibility["windows_native"] != "NOT_RUN"
+            or compatibility["revision"] != receipt["source_revision"]):
+        raise ValueError("Git checkout scope must be locally verified without Windows qualification")
+    scope = (" Búsqueda conserva su propietario y la sección anterior al cancelar. "
+             "Episodios se consumen una vez; buffering obsoleto no reinicia. "
+             "El salto temporal en VOD corto no emite posiciones negativas. "
+             "Git verificado localmente con controles de capitalización y renombre en dos pasos. "
+             "Windows nativo, Portal real y Roku físico siguen NOT_RUN.")
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + locator
+    rtm[12] += scope
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += scope
+    task[20] += " | " + locator
+    for item in receipt["scopes"]:
+        sheets["References"]["rows"].append(["roku_search_native_local", item["scope"], locator])
+        sheets["Traceability Matrix"]["rows"].append(
+            [item["green"]["path"], "EXERCISES_SCOPE", KEY, "search_native_tdd_local", locator])
+    summary["roku_search_native_local"] = len(receipt["scopes"])

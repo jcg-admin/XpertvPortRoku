@@ -1,0 +1,191 @@
+{
+  "base_commit": "a4af319fee89cbd9ba3ce99c52d852035dd59f40",
+  "base_source_revision": "c7a8515c75711a23af185c3372238e3f5923d085",
+  "changed_paths": [
+    "xupertv-roku/components/HomeScreen.brs",
+    "xupertv-roku/components/SettingsScreen.brs",
+    "xupertv-roku/components/VideoPlayer.brs"
+  ],
+  "evidence": {
+    "caption-current.log": "b2da5228400dd889cffe80304e443ab0631ad5182239e67942ff0b09e4ff8353",
+    "catalog-regressions.log": "42b160eeab3e21b8703bd730ae64e3ac70745cd21888849aa6e5b8beead754ce",
+    "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
+    "component-contract.log": "7262a05b836569e48028ec4341458b004129e611efbb8e789e001afe9034fe83",
+    "duration-current.log": "b59ceffca6eb5403f417ce04c67957083aa30bc35773b372035ae53322765f2d",
+    "episodes.log": "20d1fe27d1e16d276fd2b13e4a8d8c36d6f92f3a9a8f647a6797ad259078118a",
+    "git-alias-green.log": "f010cf87913a580c224a887384dafa23b0c8b7059738c2860b34cade95b49ee3",
+    "git-alias-red.log": "f65ce4bfa83255d53f45dd0969b6612248e1908126bd9896545682bfe20dc5cf",
+    "git-case-green.log": "6ab39938f67488ed9e492475282e9538789e28f2b2b0ddc9abc7e5ba5779ad83",
+    "git-case-red.log": "8cf4fa3bb31bcbbc0fedce8071ec940b2c6b31221812bd2af292e9337a2b6bdc",
+    "git-checkout-case.json": "89ce131387027b1bffe5f157ef77266b4a243269faac26b34fdf7dd0199697b4",
+    "python-guard.json": "5b108c31016d188ca12f98adb1d36b52fc30bfb39abd71c83ec24549bc2a58b8",
+    "runtime-current.log": "beb9318a5f8e58b8ef49d158f0b907e551de1537fd8e41cb6c7664f791d83a8d",
+    "search-current.log": "8b5c087903972ff4d9817ceddda5963612e90edbdc3004514a73326bc960c1f6",
+    "search-focus.log": "c04d1a8c867b639859a5838f1c194dff141d5744f4a60fb12b37a9b613423b99",
+    "search-green.log": "8b5c087903972ff4d9817ceddda5963612e90edbdc3004514a73326bc960c1f6",
+    "search-navigation-regression.log": "355be7f9ed8406f754c7bc60968d96c38219e6c7dcd6daed9de2c6c64b1d3cd0",
+    "search-red.log": "412fecdefd5a56b50f8cf6b5d0f3dbccb2e556b70846ce1bdcbe179354846243",
+    "seek-current.log": "44528c3a70d52c5af8cde5772405ec644f9fc797d6ee73843794e167f4181045",
+    "settings-bridge.log": "31ddf75326f633e0bdc9a97343d27f0dc2c644207ecf054d32bf286067da8c7c",
+    "settings-codec-current.log": "fd2af7ce8aefce0a00e0dbb39ddbd27b42172a9affceba56cb7d075b92ced649",
+    "settings-codec-green.log": "fd2af7ce8aefce0a00e0dbb39ddbd27b42172a9affceba56cb7d075b92ced649",
+    "settings-codec-red.log": "90b37128e30bdf9960600665ec64c1a0e40f7a9a2f2ac3b59f0e8008d77311fd",
+    "settings-connection.log": "04cd6e14916d4692becda564c8ab6719a561809adaed73e8ecc9ebd495b522b0",
+    "watchdog.log": "fcb67e54d7d86a241b1fe445e95bf2ec4e556884af32146ebad0de6fbba6c653",
+    "xpr-duration-after.log": "b59ceffca6eb5403f417ce04c67957083aa30bc35773b372035ae53322765f2d",
+    "xpr-duration-before.log": "b59ceffca6eb5403f417ce04c67957083aa30bc35773b372035ae53322765f2d"
+  },
+  "package_generated": false,
+  "physical": "NOT_RUN",
+  "remaining_python": 54,
+  "scopes": [
+    {
+      "green": {
+        "fail": 0,
+        "pass": 4,
+        "path": "build/roku-only/node/watch_terminal.green.log",
+        "revision": "d492be323c9bede5dd0c5d90981d8fb9f215e364",
+        "sha256": "fcb67e54d7d86a241b1fe445e95bf2ec4e556884af32146ebad0de6fbba6c653"
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ],
+      "label": "temporizador de buffering respeta pausa o detención",
+      "red": {
+        "fail": 2,
+        "pass": 2,
+        "path": "build/roku-only/node/watch_terminal.red.log",
+        "revision": "ba7cfa872dba5f0f7690db815325aea5464cda08",
+        "sha256": "d036d26c4975482892f5433b9704ac386fa089eaca0409f20ebfd5c99a409abc"
+      },
+      "scope": "buffering_watchdog_current"
+    },
+    {
+      "green": {
+        "fail": 0,
+        "pass": 5,
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-episodes-watch-successor/episode-ownership-green.log",
+        "revision": "b71b09d0638001592c223e502d074e4ab2e0d0b3",
+        "sha256": "20d1fe27d1e16d276fd2b13e4a8d8c36d6f92f3a9a8f647a6797ad259078118a"
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ],
+      "label": "episodios de la serie vigente una vez",
+      "red": {
+        "fail": 3,
+        "pass": 2,
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-episodes-watch-successor/episode-ownership-red.log",
+        "revision": "f4054f53be9c5afdd764956df9460d64c3d975fe",
+        "sha256": "e78f77940a90b7d00c03597b1791b68d5cb6b9b417abeaa85c43a3e4871020c2"
+      },
+      "scope": "episode_result_once"
+    },
+    {
+      "green": {
+        "fail": 0,
+        "pass": 12,
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-search-and-native/search-green.log",
+        "revision": "e3c5a3a30bb18b24ed5233be4064d19296acf290",
+        "sha256": "8b5c087903972ff4d9817ceddda5963612e90edbdc3004514a73326bc960c1f6"
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ],
+      "label": "resultados sólo para la búsqueda activa",
+      "red": {
+        "fail": 10,
+        "pass": 2,
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-search-and-native/search-red.log",
+        "revision": "759293d13cd3077f12f88fd15c69053302e8abfb",
+        "sha256": "412fecdefd5a56b50f8cf6b5d0f3dbccb2e556b70846ce1bdcbe179354846243"
+      },
+      "scope": "active_search_owner"
+    },
+    {
+      "green": {
+        "fail": 0,
+        "pass": 4,
+        "path": "build/roku-only/node/finite_seek.green.log",
+        "revision": "db1f2cf9b9f2727869d785b25e9de5fd1b8a7e23",
+        "sha256": "44528c3a70d52c5af8cde5772405ec644f9fc797d6ee73843794e167f4181045"
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "label": "salto no negativo en VOD corto",
+      "red": {
+        "fail": 2,
+        "pass": 2,
+        "path": "build/roku-only/node/finite_seek.red.log",
+        "revision": "9ebeb55c5db58288c23a6b6c00e220b33adfce68",
+        "sha256": "2fe09323f2a56499bff781a49070436e1430a2e4b777aaefb8711343eb731eb0"
+      },
+      "scope": "finite_short_seek"
+    },
+    {
+      "green": {
+        "fail": 0,
+        "pass": 7,
+        "path": ".agents/workspace/product-characterization/runs/coord-search-navigation/green.log",
+        "revision": "9daeb6f1fbe27b40d1e376fa5c751182b143ae93",
+        "sha256": "355be7f9ed8406f754c7bc60968d96c38219e6c7dcd6daed9de2c6c64b1d3cd0"
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ],
+      "label": "cancelar búsqueda conserva sección y foco",
+      "red": {
+        "fail": 3,
+        "pass": 4,
+        "path": ".agents/workspace/product-characterization/runs/coord-search-navigation/red.log",
+        "revision": "8434a7d87e5c518474b7d37d6e51451518ad1671",
+        "sha256": "7b4ef8a1f759fa0809f3e1e5c562b31e521d659df327f68aa439e54634f47ade"
+      },
+      "scope": "cancel_search_navigation"
+    },
+    {
+      "green": {
+        "fail": 0,
+        "pass": 3,
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-search-and-native/settings-codec-green.log",
+        "revision": "b47c4721968ec21f5d1b951486c0e4d8c2d1ccb9",
+        "sha256": "fd2af7ce8aefce0a00e0dbb39ddbd27b42172a9affceba56cb7d075b92ced649"
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/SettingsScreen.brs"
+      ],
+      "label": "configurar Puente PC no demuestra disponibilidad",
+      "red": {
+        "fail": 2,
+        "pass": 1,
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-search-and-native/settings-codec-red.log",
+        "revision": "4432883178961ae142ceb837d2ed1bfb062af35c",
+        "sha256": "90b37128e30bdf9960600665ec64c1a0e40f7a9a2f2ac3b59f0e8008d77311fd"
+      },
+      "scope": "settings_codec_guidance"
+    },
+    {
+      "green": {
+        "fail": 0,
+        "pass": 4,
+        "path": "build/roku-only/node/caption_switch.green.log",
+        "revision": "417844c3a892977fc8565f985c087c8b827eea1d",
+        "sha256": "b2da5228400dd889cffe80304e443ab0631ad5182239e67942ff0b09e4ff8353"
+      },
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "label": "selección SRT limpia pista nativa",
+      "red": {
+        "fail": 1,
+        "pass": 3,
+        "path": "build/roku-only/node/caption_switch.red.log",
+        "revision": "7f87c0dd450fa50e86e7b7075440d9f76dc58b11",
+        "sha256": "32821cf8323f68cd3aab38ea69eb33fb5ca6b8332a3d6a4cd9d65951c8dab0ca"
+      },
+      "scope": "srt_native_track_selection"
+    }
+  ],
+  "source_revision": "bf146fb38ae05544e3ab8e85b5810b0ceb66d458"
+}

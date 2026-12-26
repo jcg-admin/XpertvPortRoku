@@ -190,6 +190,10 @@ if (model.summary.roku_catalog_playback_local) {
   metrics.push(["Roku: controles locales de catálogo y reproducción",
     has("References", "A", "roku_catalog_playback_local"), "Comportamientos TDD; no prueba física de Live/VOD"]);
 }
+if (model.summary.roku_search_native_local) {
+  metrics.push(["Roku: controles locales de búsqueda y reproducción nativa",
+    has("References", "A", "roku_search_native_local"), "TDD local; Windows y Roku físico sin ejecutar"]);
+}
 model.sheets.Dashboard.rows = metrics.map(([label, , basis]) => [label, null, basis]);
 
 function populate(sheet, name, spec, ordinal) {
@@ -431,6 +435,9 @@ if (model.summary.roku_portal_routing_local) {
 }
 if (model.summary.roku_catalog_playback_local) {
   expected_populations["Roku: controles locales de catálogo y reproducción"] = model.summary.roku_catalog_playback_local;
+}
+if (model.summary.roku_search_native_local) {
+  expected_populations["Roku: controles locales de búsqueda y reproducción nativa"] = model.summary.roku_search_native_local;
 }
 if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
     Object.entries(expected_populations).some(([label, n]) => calculated[label] !== n)) {

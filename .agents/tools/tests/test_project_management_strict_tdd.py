@@ -20,7 +20,7 @@ class StrictTddReceiptTest(unittest.TestCase):
 
     def test_receipt_matches_current_source_and_four_behaviors(self):
         latest = next((self.root / item for item in
-                       (runtime.CATALOG_PLAYBACK_RECEIPT, runtime.PORTAL_ROUTING_RECEIPT)
+                       (runtime.SEARCH_NATIVE_RECEIPT, runtime.CATALOG_PLAYBACK_RECEIPT, runtime.PORTAL_ROUTING_RECEIPT)
                        if (self.root / item).is_file()), self.root / runtime.STRICT_TDD_RECEIPT)
         wanted = (audit.read(self.root, str(latest.relative_to(self.root)))["source_revision"]
                   if latest.is_file() else self.proof["source_revision"])
