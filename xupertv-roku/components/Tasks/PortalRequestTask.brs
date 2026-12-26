@@ -49,6 +49,11 @@ sub PortalRequestTask()
                 lastErr = "unexpected_event"
             else
                 code = msg.GetResponseCode()
+                ' Un rechazo explícito no se repite en otro origen.
+                if code = 401 or code = 403
+                    m.top.error = "http_" + code.ToStr()
+                    return
+                end if
                 if code = 200
                     resp = msg.GetString()
                     if resp <> invalid and Left(resp.Trim(), 1) = "{"
