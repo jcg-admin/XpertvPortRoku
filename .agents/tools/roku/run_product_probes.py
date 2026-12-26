@@ -1,16 +1,14 @@
 """Ejecuta regresiones dirigidas desde sus archivos productivos."""
 import argparse
 from pathlib import Path
-import sys
 import re
 import subprocess
 import tempfile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".agents/tools/roku"))
 from source_locator import current, revision_bytes
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = Path(__file__).resolve().parents[3]
+HERE = ROOT / "tests/roku"
 APP = "xupertv-roku/"
 SUITES = {
     "catalog-error-copy": (4, {

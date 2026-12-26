@@ -53,7 +53,7 @@ y Python 3.12, desde el repositorio:
 
 .. code-block:: sh
 
-   python -B tests/roku/run_product_probes.py --brs /ruta/al/brs
+   python -B .agents/tools/roku/run_product_probes.py --brs /ruta/al/brs
    python -B .agents/tools/roku/run_hls_loopback.py --brs /ruta/al/brs --ffmpeg /ruta/al/ffmpeg
 
 La primera orden prueba cuatro casos del proveedor de inicio y ocho
