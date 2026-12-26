@@ -319,11 +319,14 @@ function ProbeOp(k as Object, op as String, args as Object) as Dynamic
             msg = wait(6500, port)
             if msg = invalid
                 req.AsyncCancel()
-            else if type(msg) = "roUrlEvent" and msg.GetResponseCode() = 200
-                outer = ParseJSON(msg.GetString())
-                if outer <> invalid
+            else if type(msg) = "roUrlEvent"
+                status = msg.GetResponseCode()
+                if status = 200
+                    raw = msg.GetString()
+                    if raw = invalid or Left(raw.Trim(), 1) <> "{" then return invalid
+                    outer = ParseJSON(raw)
+                    if Type(outer) <> "roAssociativeArray" or SafeStr(outer.returnCode) <> "0" then return invalid
                     if i > 0 then Api_SavePreferredPortalHost(Api_HostFromUrl(targetUrl))
-                    if SafeStr(outer.returnCode) <> "0" then return invalid
                     if Type(outer.data) = "String" or Type(outer.data) = "roString"
                         if outer.data <> ""
                             plain = v4a05(outer.data, k.key)
@@ -333,6 +336,9 @@ function ProbeOp(k as Object, op as String, args as Object) as Dynamic
                     end if
                     return outer.data
                 end if
+                if status > 0 and status <> 408 and status <> 502 and status <> 503 and status <> 504 then return invalid
+            else
+                return invalid
             end if
         end if
     end for
