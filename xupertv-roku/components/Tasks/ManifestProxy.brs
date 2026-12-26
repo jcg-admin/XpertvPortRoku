@@ -155,6 +155,9 @@ sub IngestManifest(body as String, origin as String)
     sourceSeq = -1
     sourceDisc = 0
     transition = false
+    rangeTag = ""
+    previousRangeEnd = invalid
+    previousRangeUri = ""
     for each raw in lines
         ln = raw
         if Right(ln, 1) = Chr(13) then ln = Left(ln, Len(ln) - 1)
@@ -166,7 +169,10 @@ sub IngestManifest(body as String, origin as String)
                 declaredDisc = true
             else if Left(ln, 22) = "#EXT-X-MEDIA-SEQUENCE:"
                 sourceSeq = Mid(ln, 23).ToInt()
-            else if ln = "#EXT-X-GAP" or Left(ln, 17) = "#EXT-X-BYTERANGE:"
+            else if Left(ln, 17) = "#EXT-X-BYTERANGE:"
+                rangeTag = ln
+                pending = pending + ln + Chr(10)
+            else if ln = "#EXT-X-GAP"
                 pending = pending + ln + Chr(10)
             else if Left(ln, 7) = "#EXTM3U" or Left(ln, 7) = "#EXT-X-"
                 if not sawSeg
@@ -176,6 +182,34 @@ sub IngestManifest(body as String, origin as String)
                 sawSeg = true
                 block = pending + ln + Chr(10)
                 pending = ""
+                rangeEnd = invalid
+                if rangeTag <> ""
+                    rangeText = Mid(rangeTag, 18)
+                    separator = Instr(1, rangeText, "@")
+                    if separator > 0
+                        rangeLength = HlsSafeRangeInteger(Left(rangeText, separator - 1))
+                        rangeOffset = HlsSafeRangeInteger(Mid(rangeText, separator + 1))
+                    else
+                        rangeLength = HlsSafeRangeInteger(rangeText)
+                        rangeOffset = invalid
+                        if ln = previousRangeUri and not transition then rangeOffset = previousRangeEnd
+                    end if
+                    if rangeLength <> invalid and rangeLength > 0 and rangeOffset <> invalid
+                        rangeEnd = CDbl(rangeLength) + CDbl(rangeOffset)
+                        if rangeEnd <= 2147483647
+                            rangeEnd = CInt(rangeEnd)
+                            if separator = 0
+                                explicitTag = rangeTag + "@" + rangeOffset.ToStr()
+                                block = block.Replace(rangeTag + Chr(10), explicitTag + Chr(10))
+                            end if
+                        else
+                            rangeEnd = invalid
+                        end if
+                    end if
+                end if
+                previousRangeEnd = rangeEnd
+                previousRangeUri = ln
+                rangeTag = ""
                 key = SegKey(ln)
                 if sourceSeq >= 0 or key <> ""
                     switching = m.segmentOrigin <> origin and m.nextIdx > 0
@@ -201,6 +235,16 @@ sub IngestManifest(body as String, origin as String)
         if declaredDisc then m.emitDiscSeq = true
     end if
 end sub
+function HlsSafeRangeInteger(raw as String) as Dynamic
+    if Len(raw) = 0 or Len(raw) > 10 then return invalid
+    for digitIndex = 1 to Len(raw)
+        digit = Asc(Mid(raw, digitIndex, 1))
+        if digit < 48 or digit > 57 then return invalid
+    end for
+    numeric = Val(raw)
+    if numeric > 2147483647 then return invalid
+    return CInt(numeric)
+end function
 function IsSegmentLine(ln as String) as Boolean
     if Left(ln, 1) = "#" then return false
     if ln = "" then return false
