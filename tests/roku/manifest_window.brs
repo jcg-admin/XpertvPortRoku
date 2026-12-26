@@ -149,7 +149,7 @@ sub check_origin_failover()
     })
     first = AccumulateAndBuild()
     check_value("Primary playlist", head + "0" + nl + "main.ts" + nl, first)
-    check_value("Primary usable window returns immediately", 1, fixture.urls.Count())
+    check_value("Primary read count", 1, fixture.urls.Count())
     check_value("Primary repeated segment once", 1, m.nextIdx)
     check_value("Primary header sent", "primary", fixture.headers[0])
     fixture.first = "unavailable"
