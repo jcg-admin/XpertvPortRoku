@@ -34,6 +34,7 @@ end sub
 sub check_video_states()
     prepare_player("vod")
     m.pendingVodSeek = 31
+    m.video.state = "finished"
     OnVideoState(field_event(m.video, "finished"))
     check_value("Early terminal stays internal", "initial", m.top.state)
     check_value("Early terminal recorded", "finished", m.previousVideoState)
@@ -50,6 +51,7 @@ sub check_video_states()
     check_value("Duplicate playing does not seek again", -1, m.video.seek)
     OnVideoState(field_event(m.video, "paused"))
     check_value("Paused indicator", true, m.uiPaused)
+    m.video.state = "finished"
     OnVideoState(field_event(m.video, "finished"))
     check_value("Finished state", "PLAYBACK_FINISHED", m.vodPlaybackState)
 end sub
