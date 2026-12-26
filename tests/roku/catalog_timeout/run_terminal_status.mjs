@@ -18,7 +18,8 @@ for (const [before, after] of [
   assert.equal(body.split(before).length, 2, before);
   body = body.replace(before, after);
 }
-const support = here("transport_fixture.brs").split("sub Main()")[0];
+const support = here("transport_fixture.brs").split("sub Main()")[0]
+  .replace('response:"{}"', 'response:"{""returnCode"":0}"');
 const temp = mkdtempSync(join(tmpdir(), "xpr-portal-terminal-"));
 try {
   const file = join(temp, "probe.brs");

@@ -12,6 +12,6 @@ sub Main()
     PortalRequestTask()
     check_value("Timeout still cancels the expired transfer", true, m.sent[0].cancelled)
     check_value("Timeout retains bounded alternate budget", "[11000,11000]", FormatJson(m.waits))
-    check_value("Timeout fallback still delivers ordinary valid response", "{}", m.top.rawResp)
+    check_value("Timeout fallback still delivers ordinary valid response", "{""returnCode"":0}", m.top.rawResp)
     print "FAILURES="; m.failures.ToStr()
 end sub
