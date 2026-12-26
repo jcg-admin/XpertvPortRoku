@@ -4,7 +4,7 @@ function Hardware_Decode(di as Object, spec as Object) as Dynamic
     if answer = invalid or answer.result = invalid then return invalid
     return (answer.result = true)
 end function
-function Hardware_YesNo(value as Dynamic) as String
+function HardwareSupportStatusText(value as Dynamic) as String
     if value = invalid then return "No determinado"
     if value = true then return "Sí"
     return "No"
@@ -118,10 +118,10 @@ function Hardware_DetailText(info as Object, currentFormat as String) as String
     t = "Modelo:             " + SafeStr(info.modelName) + " [" + SafeStr(info.model) + "]" + Chr(10)
     t = t + "Modelo específico:  " + SafeStr(info.modelNumber) + "   Tipo: " + SafeStr(info.modelType) + Chr(10)
     t = t + "Roku OS:            " + SafeStr(info.os) + "   Salida: " + SafeStr(info.videoMode) + Chr(10)
-    t = t + "H.264: 720p " + Hardware_YesNo(info.avc720) + " · 1080p " + Hardware_YesNo(info.avc1080) + Chr(10)
-    t = t + "HEVC Main: 1080p " + Hardware_YesNo(info.hevcMain1080) + " · 4K " + Hardware_YesNo(info.hevcMain4k) + Chr(10)
-    t = t + "HEVC Main 10: " + Hardware_YesNo(info.hevcMain10) + "   MPEG-2: " + Hardware_YesNo(info.mpeg2) + "   AV1: " + Hardware_YesNo(info.av1) + Chr(10)
-    t = t + "HDR10: " + Hardware_YesNo(info.hdr10) + " · HDR10+: " + Hardware_YesNo(info.hdr10Plus) + " · HLG: " + Hardware_YesNo(info.hlg) + " · Dolby Vision: " + Hardware_YesNo(info.dolbyVision) + Chr(10)
+    t = t + "H.264: 720p " + HardwareSupportStatusText(info.avc720) + " · 1080p " + HardwareSupportStatusText(info.avc1080) + Chr(10)
+    t = t + "HEVC Main: 1080p " + HardwareSupportStatusText(info.hevcMain1080) + " · 4K " + HardwareSupportStatusText(info.hevcMain4k) + Chr(10)
+    t = t + "HEVC Main 10: " + HardwareSupportStatusText(info.hevcMain10) + "   MPEG-2: " + HardwareSupportStatusText(info.mpeg2) + "   AV1: " + HardwareSupportStatusText(info.av1) + Chr(10)
+    t = t + "HDR10: " + HardwareSupportStatusText(info.hdr10) + " · HDR10+: " + HardwareSupportStatusText(info.hdr10Plus) + " · HLG: " + HardwareSupportStatusText(info.hlg) + " · Dolby Vision: " + HardwareSupportStatusText(info.dolbyVision) + Chr(10)
     if currentFormat = "" then currentFormat = "No determinado (sin reproducción activa)"
     return t + "Formato detectado del video actual: " + currentFormat
 end function
