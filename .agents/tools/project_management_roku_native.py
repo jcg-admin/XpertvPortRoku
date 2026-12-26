@@ -1,5 +1,7 @@
 """Consolida la campaña física del canal completo sin trasladar veredictos."""
 
+from pathlib import Path
+
 import project_management_reconciliation as audit
 from project_management_roku_candidate import HLS_DELIVERY, KEY, PBI, TASK
 
@@ -1139,13 +1141,15 @@ def apply_runtime_semantic_result(root, sheets, summary):
     next(row for row in backlog["rows"] if row[0] == PBI)[
         backlog["headers"].index("PBI outstanding condition")] += note
     summary["roku_legacy_python_paths"] = 59
-    from project_management_runtime_moves import NAMING_RECEIPT, STRICT_TDD_RECEIPT
+    from project_management_runtime_moves import NAMING_RECEIPT, PORTAL_ROUTING_RECEIPT, STRICT_TDD_RECEIPT
     if (root / NAMING_RECEIPT).is_file():
         names = audit.read(root, NAMING_RECEIPT)
         count = names["remaining_python"]
         pending = audit.read(root, "build/roku-only/node/legacy_python_snapshot.json")["paths"]
-        terminal = root / STRICT_TDD_RECEIPT
-        active_count = audit.read(root, STRICT_TDD_RECEIPT)["remaining_python"] if terminal.is_file() else count
+        latest = (PORTAL_ROUTING_RECEIPT if (root / PORTAL_ROUTING_RECEIPT).is_file()
+                  else STRICT_TDD_RECEIPT)
+        terminal = root / latest
+        active_count = audit.read(root, latest)["remaining_python"] if terminal.is_file() else count
         if (active_count != len(pending) or count != 58 or names["physical"] != "NOT_RUN"
                 or names["regression_pass"] != 362 or names["directed_green"] != 38):
             raise ValueError("Invalid naming contract or Python migration result")
@@ -1166,7 +1170,7 @@ def apply_runtime_semantic_result(root, sheets, summary):
             backlog["headers"].index("PBI outstanding condition")] += scope
         refs.extend([
             ["roku_naming_contract_local", names["source_revision"], NAMING_RECEIPT],
-            ["roku_remaining_python_paths", active_count, STRICT_TDD_RECEIPT if terminal.is_file() else NAMING_RECEIPT],
+            ["roku_remaining_python_paths", active_count, latest if terminal.is_file() else NAMING_RECEIPT],
         ])
         sheets["Traceability Matrix"]["rows"].append(
             [NAMING_RECEIPT, "EXERCISES_SCOPE", KEY, "naming_and_localized_ui_local", NAMING_RECEIPT])
@@ -1248,3 +1252,39 @@ def apply_strict_tdd(root, sheets, summary):
         trace.append([item["green"]["path"], "EXERCISES_SCOPE", KEY,
                       "strict_tdd_local", STRICT_TDD_RECEIPT])
     summary["roku_strict_tdd_local"] = count
+
+
+def apply_portal_routing(root, sheets, summary):
+    """Expone el avance local sin acreditar red externa ni reproducción."""
+    from project_management_runtime_moves import PORTAL_ROUTING_RECEIPT, STRICT_TDD_RECEIPT
+    from project_management_runtime_moves import check_strict_tdd
+    locator = PORTAL_ROUTING_RECEIPT
+    if not (root / locator).is_file():
+        return
+    receipt = audit.read(root, locator)
+    prior = audit.read(root, STRICT_TDD_RECEIPT)["source_revision"]
+    check_strict_tdd(root, receipt, prior, locator)
+    report = audit.read(root, str(Path(locator).with_name("network-scope.json")))
+    if (report != {"default_routes": 10, "candidate_only": 2, "provider_live": "NOT_RUN",
+                   "dns_live": "NOT_RUN", "physical": "NOT_RUN"}):
+        raise ValueError("Portal routing report exceeds validated scope")
+    count = len(receipt["scopes"])
+    summary["roku_portal_routing_local"] = count
+    note = (f" {count} comportamientos Portal/catálogo/Ajustes verificados mediante TDD local. "
+            "Inventario PortalCore: 10 rutas predeterminadas más 2 candidatas sin habilitar "
+            "de forma predeterminada. Rechazo no se reintenta; fallas transitorias tienen "
+            "límite. Ajustes muestra el indicador guardado por Roku, no acredita DNS, acceso "
+            "al proveedor ni reproducción. C06 abierta; no hay prueba contra servicio real.")
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + locator
+    rtm[12] += note
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += note
+    task[20] += " | " + locator
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += note
+    for spec in receipt["scopes"]:
+        sheets["References"]["rows"].append(["roku_portal_routing_local", spec["scope"], locator])
+        sheets["Traceability Matrix"]["rows"].append(
+            [spec["green"]["path"], "EXERCISES_SCOPE", KEY, "portal_controlled_transport", locator])

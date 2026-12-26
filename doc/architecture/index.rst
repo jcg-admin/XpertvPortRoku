@@ -20,6 +20,7 @@ materializado por esta actualización.
    as-is-code-baseline
    as-is-views
    current-flows-persistence-and-operations
+   portal-routing
    design-vocabulary
    target-architecture-and-evolution
    decisions/index

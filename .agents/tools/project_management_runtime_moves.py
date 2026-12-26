@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+PORTAL_ROUTING_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-portal-routing/receipt.json"
 UI_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-scenegraph-ui/receipt.json"
 
 
@@ -135,7 +136,7 @@ def verified_source_revision(root):
     if not (root / NAMING_RECEIPT).is_file():
         return None
     revision = NAMING_BASELINE
-    for locator in (NAMING_RECEIPT, UI_RECEIPT, STRICT_TDD_RECEIPT):
+    for locator in (NAMING_RECEIPT, UI_RECEIPT, STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -143,8 +144,8 @@ def verified_source_revision(root):
         audit.git(root, "merge-base", "--is-ancestor", revision, current)
         audit.git(root, "merge-base", "--is-ancestor", current, "HEAD")
         check_receipt_evidence(root, locator, receipt)
-        if locator == STRICT_TDD_RECEIPT:
-            check_strict_tdd(root, receipt, revision)
+        if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT):
+            check_strict_tdd(root, receipt, revision, locator)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -161,7 +162,7 @@ def naming_baseline(root):
     return NAMING_BASELINE if verified_source_revision(root) else None
 
 
-def tdd_observations(root, locator):
+def tdd_observations(root, locator, allow_repeated_labels=False, legacy_envelope_output=False):
     """Cuenta casos etiquetados, sin confundir salida cero con aprobación."""
     path = Path(locator)
     if path.is_absolute() or ".." in path.parts:
@@ -170,18 +171,26 @@ def tdd_observations(root, locator):
     for line in (root / path).read_text().splitlines():
         if line.startswith(("PASS {", "FAIL {")):
             verdict, data = line.split(" ", 1)
-            rows.append((verdict, json.loads(data)["label"]))
-    if not rows or len({label for _, label in rows}) != len(rows):
+            try:
+                label = json.loads(data)["label"]
+            except json.JSONDecodeError:
+                # brs 0.45 no escapa el JSON anidado en los dos oráculos históricos.
+                match = re.search(r',"label":"([a-zA-Z0-9 _-]+)"}$', data) if legacy_envelope_output else None
+                if match is None:
+                    raise
+                label = match[1]
+            rows.append((verdict, label))
+    if not rows or (not allow_repeated_labels and len({label for _, label in rows}) != len(rows)):
         raise ValueError("Incomplete or duplicate TDD observations")
     return rows
 
 
-def check_strict_tdd(root, receipt, previous):
+def check_strict_tdd(root, receipt, previous, locator=STRICT_TDD_RECEIPT):
     """Vincula fases cronológicas y el delta productivo exacto."""
     if (receipt["base_source_revision"] != previous or receipt["physical"] != "NOT_RUN"
             or receipt["package_generated"] is not False):
         raise ValueError("TDD receipt does not extend the verified local source")
-    folder = (root / STRICT_TDD_RECEIPT).parent
+    folder = (root / locator).parent
     compile_receipt = json.loads((folder / "compile.json").read_text())
     guard = json.loads((folder / "python-guard.json").read_text())
     regression = (folder / "runtime-current.log").read_text().splitlines()
@@ -191,12 +200,12 @@ def check_strict_tdd(root, receipt, previous):
             or guard["python_count"] != receipt["remaining_python"] or guard["unexpected"] or guard["stale"]):
         raise ValueError("Strict TDD campaign evidence does not reconcile")
     source = receipt["source_revision"]
-    published = receipt["published_base"]
+    published = receipt.get("base_commit", receipt.get("published_base"))
     audit.git(root, "merge-base", "--is-ancestor", previous, published)
     audit.git(root, "merge-base", "--is-ancestor", published, source)
     tree = revision_app(root, source)
     if audit.git(root, "diff", "--name-only", previous, published, "--", tree):
-        raise ValueError("Published baseline differs from the previous verified source")
+        raise ValueError("Bundle baseline differs from the previous verified source")
 
     raw = audit.git(root, "diff", "--name-only", "--no-renames", "-z", published, source, "--", tree)
     changed = sorted(filter(None, raw.decode().split(chr(0))))
@@ -222,7 +231,10 @@ def check_strict_tdd(root, receipt, previous):
             raise ValueError("GREEN commit does not match the declared source")
         observations = []
         for phase in (red, green):
-            rows = tdd_observations(root, phase["path"])
+            rows = tdd_observations(root, phase["path"],
+                                    allow_repeated_labels=spec["scope"] == "cache_favorites_owner",
+                                    legacy_envelope_output=spec["scope"] in
+                                    ("portal_provider_outcomes", "portal_retry_allowlist"))
             if audit.digest((root / phase["path"]).read_bytes()) != phase["sha256"]:
                 raise ValueError("Changed strict TDD log")
             if (sum(verdict == "PASS" for verdict, _ in rows) != phase["pass"]

@@ -739,9 +739,13 @@ def build(root):
     project_management_roku_native.apply_runtime_semantic_result(root, sheets, summary)
     project_management_roku_native.apply_scenegraph_ui(root, sheets, summary)
     project_management_roku_native.apply_strict_tdd(root, sheets, summary)
+    project_management_roku_native.apply_portal_routing(root, sheets, summary)
     project_management_roku_native.apply_physical_0006(root, sheets, summary)
     project_management_roku_native.apply_native_diagnostics_cut(root, sheets, summary)
     project_management_d05_flags.apply_flags_result(root, sheets, summary)
+    import project_management_task_execution
+
+    project_management_task_execution.apply(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
 
 

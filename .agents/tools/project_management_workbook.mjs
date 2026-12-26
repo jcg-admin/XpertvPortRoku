@@ -182,6 +182,10 @@ if (model.summary.roku_strict_tdd_local) {
   metrics.push(["Roku: comportamientos verificados con TDD",
     has("References", "A", "roku_strict_tdd_local"), "Secuencia Git RED/GREEN; no aceptación física"]);
 }
+if (model.summary.roku_portal_routing_local) {
+  metrics.push(["Roku: casos de diseño Portal y catálogo verificados",
+    has("References", "A", "roku_portal_routing_local"), "Comportamientos locales; no mide disponibilidad del proveedor"]);
+}
 model.sheets.Dashboard.rows = metrics.map(([label, , basis]) => [label, null, basis]);
 
 function populate(sheet, name, spec, ordinal) {
@@ -417,6 +421,9 @@ if (model.summary.roku_scenegraph_ui_local) {
 }
 if (model.summary.roku_strict_tdd_local) {
   expected_populations["Roku: comportamientos verificados con TDD"] = model.summary.roku_strict_tdd_local;
+}
+if (model.summary.roku_portal_routing_local) {
+  expected_populations["Roku: casos de diseño Portal y catálogo verificados"] = model.summary.roku_portal_routing_local;
 }
 if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
     Object.entries(expected_populations).some(([label, n]) => calculated[label] !== n)) {

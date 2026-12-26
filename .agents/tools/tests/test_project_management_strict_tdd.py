@@ -19,7 +19,10 @@ class StrictTddReceiptTest(unittest.TestCase):
         self.prior = audit.read(self.root, runtime.UI_RECEIPT)["source_revision"]
 
     def test_receipt_matches_current_source_and_four_behaviors(self):
-        self.assertEqual(runtime.verified_source_revision(self.root), self.proof["source_revision"])
+        latest = self.root / runtime.PORTAL_ROUTING_RECEIPT
+        wanted = (audit.read(self.root, runtime.PORTAL_ROUTING_RECEIPT)["source_revision"]
+                  if latest.is_file() else self.proof["source_revision"])
+        self.assertEqual(runtime.verified_source_revision(self.root), wanted)
         self.assertEqual(len(self.proof["scopes"]), 4)
 
     def test_rejects_claim_of_red_on_green_revision(self):

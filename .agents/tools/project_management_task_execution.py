@@ -1,0 +1,80 @@
+"""Concilia visibilidad efectiva sin adjudicar registros históricos."""
+
+from collections import Counter, defaultdict
+import re
+
+import project_management_reconciliation as audit
+from project_management_runtime_moves import PORTAL_ROUTING_RECEIPT
+
+C06 = "XPR-TSK-ASIS-C06-01"
+DISPOSITION = {
+    "accepted": ("cerrada en su alcance", "ninguna nueva ejecución registrada"),
+    "review": ("pendiente de revisión", "sin ejecución nueva verificada"),
+    "reviewed_residuals": ("abierta con residuales", "sin ejecución nueva verificada"),
+    "lab_work_verified": ("modelo verificado; pendiente residual", "laboratorio histórico verificado"),
+    "documentary_qualification": ("documental; operación reservada", "sin ejecución reservada"),
+    "in_progress": ("abierta; sin ejecución actual demostrada", "sin ejecución nueva verificada"),
+    "blocked": ("espera dependencia o puerta", "sin ejecución nueva verificada"),
+}
+HEADERS = (
+    "Effective disposition", "Work at cutoff", "Verified progress at cutoff",
+    "Evidence Git revision", "Pending at cutoff", "Blocker at cutoff", "Next expected increment",
+)
+
+
+def apply(root, sheets, summary):
+    """Amplía Task Board; conserva estado original, aceptación y propietarios."""
+    if not (root / PORTAL_ROUTING_RECEIPT).is_file():
+        return
+    portal = audit.read(root, PORTAL_ROUTING_RECEIPT)
+    board = sheets["Task Board"]
+    indices = {header: i for i, header in enumerate(board["headers"])}
+    execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
+    history = audit.git(root, "log", "--format=%H", "HEAD").decode().splitlines()
+    rank = {revision: i for i, revision in enumerate(history)}
+    evidence = defaultdict(list)
+    for row in sheets["Evidence Register"]["rows"]:
+        if row[6] in rank and re.fullmatch(r"[0-9a-f]{40}", row[6]) and row[8] == "verified_bytes":
+            evidence[row[0]].append(row)
+    dispositions = Counter()
+    for row in board["rows"]:
+        def value(header):
+            return row[indices[header]]
+
+        ident = value("Task ID")
+        state = value("Current operational state")
+        disposition, active = DISPOSITION.get(state, ("abierta; estado sin inferir", "sin ejecución nueva verificada"))
+        authority = value("Completion authority")
+        commits = sorted(evidence[ident], key=lambda item: rank[item[6]])
+        latest = commits[0] if commits else None
+        revision = authority if authority in rank else latest[6] if latest else None
+        if authority in rank:
+            progress = "Decisión de alcance registrada; consultar aceptación y criterio de terminación."
+        elif latest:
+            progress = "Bytes verificados: " + str(latest[1]) + "; no equivale a veredicto."
+        else:
+            progress = "Sin avance individual verificable adicional en este corte."
+        pending = value("Pending criteria or limits") or execution[ident][5] or value("Residual obligations")
+        blocker = value("Verified impediment") or value("Reported blockers")
+        if state == "blocked" and not blocker:
+            blocker = value("Dependencies") or "Dependencia sin resolución registrada."
+        following = value("Next action")
+        if state == "accepted":
+            following = "Ningún incremento para el alcance aceptado; conservar reservas de producto."
+        if ident == C06:
+            disposition = "ingeniería local verificada; cualificación pendiente"
+            active = "Portal, caché/Favoritos y Ajustes: verificación local terminada en este corte."
+            revision = portal["source_revision"]
+            progress = (f"{len(portal['scopes'])} ciclos TDD vinculados; 12 dominios inventariados "
+                        "sin habilitar por defecto los dos candidatos; 56 rutas Python.")
+            pending = ("No se ha comprobado disponibilidad real de PortalCore o contenido. "
+                       "Siguen pendientes el catálogo completo y la cualificación Roku.")
+            blocker = ("Quality Gate para cualificación o nuevo artefacto físico; "
+                       "no bloquea ingeniería local autorizada.")
+            following = ("Controlar paginación/reintentos sin duplicados y estados separados del "
+                         "reproductor; migrar el siguiente auxiliar preservando sus resultados.")
+        dispositions[disposition] += 1
+        row.extend([disposition, active, progress, revision, pending or None,
+                    blocker or None, following])
+    board["headers"].extend(HEADERS)
+    summary["task_execution_at_cutoff"] = dict(dispositions)
