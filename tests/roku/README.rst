@@ -13,7 +13,7 @@ Desde la raíz del repositorio, con el toolchain local recuperado::
     channel='xupertv-roku'
     brs="$tools/brs/node_modules/.bin/brs"
     "$brs" -r "$PWD/$channel" \
-      "$channel/source/d29a3.brs" \
+      "$channel/source/channel_utilities.brs" \
       "$channel/components/Tasks/TsAudioProxy.brs" \
       tests/roku/TsAudioProxyTests.brs
     "$brs" -r "$PWD/$channel" \
@@ -54,7 +54,7 @@ y Python 3.12, desde el repositorio:
 .. code-block:: sh
 
    python -B tests/roku/run_product_probes.py --brs /ruta/al/brs
-   python -B tests/roku/run_hls_loopback.py --brs /ruta/al/brs --ffmpeg /ruta/al/ffmpeg
+   python -B .agents/tools/roku/run_hls_loopback.py --brs /ruta/al/brs --ffmpeg /ruta/al/ffmpeg
 
 La primera orden prueba cuatro casos del proveedor de inicio y ocho
 del aviso VOD con dobles de aplicación; usa los cuerpos productivos y
@@ -88,3 +88,24 @@ sección en vivo; un resultado retirado no cambia la caché. El diagnóstico
 ParseJSON del 200 malformado es esperado y se valida de manera estricta.
 No se acredita XuperTask nativo, renovación, autenticación ni el Portal
 real. Los controles son independientes de la campaña Roku vigente.
+
+Separación progresiva de herramientas
+------------------------------------
+
+El ejecutor HTTP reutilizable ahora está en
+``.agents/tools/roku/run_hls_loopback.py``; el fixture sintético y las
+aserciones BrightScript permanecen en ``tests/roku/fixtures/hls-loopback/``.
+La reproducción positiva y la de segmento ausente tienen resultados
+byte por byte iguales antes y después de mover el ejecutor. El traslado
+no califica transporte nativo ni reproducción física.
+
+La clasificación individual de los 60 archivos está en el expediente
+``coord-roku-runtime-semantic``. Se distinguen los ejecutores activos
+de los kits en custodia. Los expedientes congelados se consultan en su
+revisión, no se reescriben para seguir una ruta vigente.
+
+En cada cambio ejecutar
+``node build/roku-only/node/guard_roku_python.mjs``. Comprueba la lista
+temporal de 59 rutas, rechaza altas y también excepciones que ya no
+existen. ``--no-python`` exige cero archivos y falla mientras haya rutas
+por migrar. La prueba mide Python en el árbol de pruebas, no el runtime.
