@@ -1,0 +1,98 @@
+test_continuous_short_advances_can_accumulate (test_campaign_continuity.CampaignContinuityTest.test_continuous_short_advances_can_accumulate) ... ok
+test_exact_observation_limit_preserves_two_samples (test_campaign_continuity.CampaignContinuityTest.test_exact_observation_limit_preserves_two_samples) ... ok
+test_gap_past_the_observation_limit_cuts_the_window (test_campaign_continuity.CampaignContinuityTest.test_gap_past_the_observation_limit_cuts_the_window) ... FAIL
+test_position_regression_resets_even_above_first_position (test_campaign_continuity.CampaignContinuityTest.test_position_regression_resets_even_above_first_position) ... FAIL
+test_temporary_failed_queries_cut_the_window (test_campaign_continuity.CampaignContinuityTest.test_temporary_failed_queries_cut_the_window) ...
+  test_temporary_failed_queries_cut_the_window (test_campaign_continuity.CampaignContinuityTest.test_temporary_failed_queries_cut_the_window) (issue='ecp_transport_unavailable') ... FAIL
+  test_temporary_failed_queries_cut_the_window (test_campaign_continuity.CampaignContinuityTest.test_temporary_failed_queries_cut_the_window) (issue='ecp_http_502') ... FAIL
+  test_temporary_failed_queries_cut_the_window (test_campaign_continuity.CampaignContinuityTest.test_temporary_failed_queries_cut_the_window) (issue='ecp_http_503') ... FAIL
+
+======================================================================
+FAIL: test_gap_past_the_observation_limit_cuts_the_window (test_campaign_continuity.CampaignContinuityTest.test_gap_past_the_observation_limit_cuts_the_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-native-tests>/test_campaign_continuity.py", line 34, in test_gap_past_the_observation_limit_cuts_the_window
+    self.verify_advance([(0, 100), (3.001, 650), (0, 1200)], 650, 1200)
+  File "<isolated-native-tests>/test_campaign_continuity.py", line 23, in verify_advance
+    self.assertEqual((observed["first_ms"], observed["last"]["position_ms"]), (first, last))
+AssertionError: Tuples differ: (100, 650) != (650, 1200)
+
+First differing element 0:
+100
+650
+
+- (100, 650)
++ (650, 1200)
+
+======================================================================
+FAIL: test_position_regression_resets_even_above_first_position (test_campaign_continuity.CampaignContinuityTest.test_position_regression_resets_even_above_first_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-native-tests>/test_campaign_continuity.py", line 40, in test_position_regression_resets_even_above_first_position
+    self.verify_advance([(0, 100), (0, 450), (0, 350), (0, 650), (0, 900)], 350, 900)
+  File "<isolated-native-tests>/test_campaign_continuity.py", line 23, in verify_advance
+    self.assertEqual((observed["first_ms"], observed["last"]["position_ms"]), (first, last))
+AssertionError: Tuples differ: (100, 650) != (350, 900)
+
+First differing element 0:
+100
+350
+
+- (100, 650)
++ (350, 900)
+
+======================================================================
+FAIL: test_temporary_failed_queries_cut_the_window (test_campaign_continuity.CampaignContinuityTest.test_temporary_failed_queries_cut_the_window) (issue='ecp_transport_unavailable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-native-tests>/test_campaign_continuity.py", line 31, in test_temporary_failed_queries_cut_the_window
+    self.verify_advance([(0, 100), (0, issue), (0, 650), (0, 1200)], 650, 1200)
+  File "<isolated-native-tests>/test_campaign_continuity.py", line 23, in verify_advance
+    self.assertEqual((observed["first_ms"], observed["last"]["position_ms"]), (first, last))
+AssertionError: Tuples differ: (100, 650) != (650, 1200)
+
+First differing element 0:
+100
+650
+
+- (100, 650)
++ (650, 1200)
+
+======================================================================
+FAIL: test_temporary_failed_queries_cut_the_window (test_campaign_continuity.CampaignContinuityTest.test_temporary_failed_queries_cut_the_window) (issue='ecp_http_502')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-native-tests>/test_campaign_continuity.py", line 31, in test_temporary_failed_queries_cut_the_window
+    self.verify_advance([(0, 100), (0, issue), (0, 650), (0, 1200)], 650, 1200)
+  File "<isolated-native-tests>/test_campaign_continuity.py", line 23, in verify_advance
+    self.assertEqual((observed["first_ms"], observed["last"]["position_ms"]), (first, last))
+AssertionError: Tuples differ: (100, 650) != (650, 1200)
+
+First differing element 0:
+100
+650
+
+- (100, 650)
++ (650, 1200)
+
+======================================================================
+FAIL: test_temporary_failed_queries_cut_the_window (test_campaign_continuity.CampaignContinuityTest.test_temporary_failed_queries_cut_the_window) (issue='ecp_http_503')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-native-tests>/test_campaign_continuity.py", line 31, in test_temporary_failed_queries_cut_the_window
+    self.verify_advance([(0, 100), (0, issue), (0, 650), (0, 1200)], 650, 1200)
+  File "<isolated-native-tests>/test_campaign_continuity.py", line 23, in verify_advance
+    self.assertEqual((observed["first_ms"], observed["last"]["position_ms"]), (first, last))
+AssertionError: Tuples differ: (100, 650) != (650, 1200)
+
+First differing element 0:
+100
+650
+
+- (100, 650)
++ (650, 1200)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=5)

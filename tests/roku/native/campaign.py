@@ -7,6 +7,7 @@ from xml.etree import ElementTree as ET
 from catalog import MATRIX, PROMPTS, REQUIREMENT, TASK
 from ecp import KEYS
 from provenance import NativeError
+from timeline import MAX_GAP_MS
 
 WAIT_LIMIT = 25
 POLL = 0.5
@@ -63,26 +64,37 @@ def wait_for(sample, predicate, *, timeout=WAIT_LIMIT, clock=time.monotonic, sle
     raise NativeError(last_error or "condition_timeout")
 
 
-def position_advances(sample, *, wait=wait_for):
-    """Exige avance dentro de un tramo de reproducción continua."""
-    previous = None
+def position_advances(sample, *, wait=wait_for, clock=time.monotonic):
+    """Exige avance dentro de un tramo continuo de observación."""
+    first = last = sampled_at = None
+
+    def reset():
+        nonlocal first, last, sampled_at
+        first = last = sampled_at = None
+
+    def observe():
+        try:
+            return sample()
+        except NativeError:
+            reset()
+            raise
 
     def check(value):
-        nonlocal previous
+        nonlocal first, last, sampled_at
         position = value["position_ms"]
         if value["state"] == "error":
             raise NativeError("native_player_error")
         if value["state"] != "playing" or position is None:
-            previous = None
+            reset()
             return False
-        if previous is not None and position - previous >= 500:
-            return True
-        if previous is None or position < previous:
-            previous = position
-        return False
+        now = clock()
+        if sampled_at is None or not 0 < (now - sampled_at) * 1000 <= MAX_GAP_MS or position < last:
+            first = position
+        last, sampled_at = position, now
+        return position - first >= 500
 
-    final = wait(sample, check)
-    return {"first_ms": previous, "last": final}
+    final = wait(observe, check)
+    return {"first_ms": first, "last": final}
 
 
 def summarized_player(ecp, version):
@@ -130,12 +142,12 @@ def automate(case_id, keys, ecp, console, version, *, waiting=wait_for,
     result = {}
     reason = None
     if oracle in {"advance", "transport", "avc_selection", "hls_delegation"}:
-        result["playback"] = position_advances(media, wait=waiting)
+        result["playback"] = position_advances(media, wait=waiting, clock=clock)
     if oracle == "transport":
         leased_press(ecp, version, "Play")
         result["pause"] = waiting(media, lambda p: p["state"] == "paused")
         leased_press(ecp, version, "Play")
-        result["resume"] = position_advances(media, wait=waiting)
+        result["resume"] = position_advances(media, wait=waiting, clock=clock)
         # El seek es dependiente de la fuente, controles y estado del player.
     events = console.since(started)
     if oracle == "avc_selection":
