@@ -19,6 +19,21 @@ sub Main()
     m.first = header + head + "#EXTINF:6," + lf + "#EXT-X-BYTERANGE:400@500" + lf + "synthetic.ts" + lf
     body = AccumulateAndBuild()
     check_value("Explicit ranges remain intact without eviction", true, Instr(1, body, head + retainedFirst) > 0)
+    ResetWindow()
+    differentResource = "#EXTINF:6," + lf + "#EXT-X-BYTERANGE:400" + lf + "other.ts" + lf
+    m.first = header + head + differentResource
+    body = AccumulateAndBuild()
+    check_value("Different URI cannot supply an implicit offset", true, Instr(1, body, differentResource) > 0)
+    ResetWindow()
+    m.first = header + head + "#EXT-X-DISCONTINUITY" + lf + implicitRange
+    body = AccumulateAndBuild()
+    check_value("No range offset is inferred across a discontinuity", true, Instr(1, body, implicitRange) > 0)
+    ResetWindow()
+    m.first = header + head
+    body = AccumulateAndBuild()
+    m.first = header.Replace(":42",":43") + implicitRange
+    body = AccumulateAndBuild()
+    check_value("A prior playlist cannot supply an implicit offset", true, Instr(1, body, implicitRange) > 0)
     print "FAILURES="; m.failures
 end sub
 sub ResetWindow()

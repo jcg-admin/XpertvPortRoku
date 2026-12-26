@@ -26,7 +26,7 @@ try {
     assert.equal(run.stderr, "");
     process.stdout.write(run.stdout);
     const checks = [...run.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-    assert.deepEqual(checks, phase === "red" ? ["FAIL","PASS","PASS","PASS"] : Array(4).fill("PASS"));
+    assert.deepEqual(checks, phase === "red" ? ["FAIL","PASS","PASS","PASS","PASS","PASS","PASS"] : Array(7).fill("PASS"));
     assert.match(run.stdout, new RegExp(`FAILURES= ${phase === "red" ? 1 : 0}\\s*$`));
 } finally {
     rmSync(dir, { recursive: true, force: true });
