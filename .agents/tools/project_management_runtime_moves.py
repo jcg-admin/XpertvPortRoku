@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+PAUSE_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-pause-notice-successor/receipt.json"
 LOCAL_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-local-continuation/receipt.json"
 DIRECT_PLAY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-direct-play/receipt.json"
 SEARCH_NATIVE_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-search-and-native/receipt.json"
@@ -142,7 +143,7 @@ def verified_source_revision(root):
     revision = NAMING_BASELINE
     for locator in (NAMING_RECEIPT, UI_RECEIPT, STRICT_TDD_RECEIPT,
                     PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
-                    DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT):
+                    DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -151,12 +152,14 @@ def verified_source_revision(root):
         audit.git(root, "merge-base", "--is-ancestor", current, "HEAD")
         check_receipt_evidence(root, locator, receipt)
         if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
-                    DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT):
+                    DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
         if locator == LOCAL_CONTINUITY_RECEIPT:
             check_local_continuity(root, receipt)
+        if locator == PAUSE_CONTINUITY_RECEIPT:
+            check_pause_continuity(root, receipt)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -295,22 +298,53 @@ def check_direct_play_outcomes(root, receipt):
     return cases
 
 def check_local_continuity(root, receipt):
-    """Valida que el traslado sólo retire la ruta ejercitada del inventario."""
-    old_relative = "run_session_stale_probe.py"
-    old_path = f"tests/roku/{old_relative}"
-    new_path = ".agents/tools/roku/run_session_stale_probe.py"
+    """Valida el traslado del oráculo de sesión."""
+    check_python_probe_relocations(root, receipt, LOCAL_CONTINUITY_RECEIPT,
+                                   {"run_session_stale_probe.py": ("session-stale", 10, False)})
+
+
+def check_pause_continuity(root, receipt):
+    """Valida sólo las migraciones reproducidas del corte."""
+    expected = {"run_renewal_ownership_probe.py": ("renewal", 10, False),
+                "run_startup_isolated.py": ("startup", 8, True)}
+    names = audit.index_unique(receipt["migrations"], "script")
+    if {name: entry["log_stem"] for name, entry in names.items()} != {
+            name: spec[0] for name, spec in expected.items()}:
+        raise ValueError("Invalid migration scope")
+    check_python_probe_relocations(root, receipt, PAUSE_CONTINUITY_RECEIPT, expected)
+
+
+def check_python_probe_relocations(root, receipt, bundle_locator, migrations):
+    """Concilia inventarios, revisiones y resultados antes y después de cada traslado."""
     route_list = "build/roku-only/node/legacy_python_snapshot.json"
     revision = receipt["source_revision"]
     prior = receipt["base_commit"]
     before = json.loads(audit.git(root, "show", f"{prior}:{route_list}"))["paths"]
     after = json.loads(audit.git(root, "show", f"{revision}:{route_list}"))["paths"]
-    if (old_relative not in before or [path for path in before if path != old_relative] != after
-            or len(after) != receipt["remaining_python"] or not (root / new_path).is_file()
-            or (root / old_path).exists()):
+    if (not set(migrations) <= set(before)
+            or [path for path in before if path not in migrations] != after
+            or len(after) != receipt["remaining_python"]):
         raise ValueError("Python migration scope does not reconcile")
-    locator = Path(LOCAL_CONTINUITY_RECEIPT).with_name("session-stale.log")
-    baseline_log = locator.with_name("session-stale-before.log")
-    rows = tdd_observations(root, str(locator))
-    if (len(rows) != 10 or any(verdict != "PASS" for verdict, _ in rows)
-            or (root / locator).read_bytes() != (root / baseline_log).read_bytes()):
-        raise ValueError("Missing successful replay of the moved session probe")
+    for name, (stem, count, startup) in migrations.items():
+        old = f"tests/roku/{name}"
+        new = f".agents/tools/roku/{name}"
+        if not (root / new).is_file() or (root / old).exists():
+            raise ValueError("Python migration scope does not reconcile")
+        if not stem or any(char not in "abcdefghijklmnopqrstuvwxyz0123456789-" for char in stem):
+            raise ValueError("Unscoped migration log")
+        locator = Path(bundle_locator).with_name(stem + ".log")
+        baseline_log = locator.with_name(stem + "-before.log")
+        observed = (root / locator).read_bytes()
+        if observed != (root / baseline_log).read_bytes():
+            raise ValueError("The relocated probe changed its observations")
+        if startup:
+            output = observed.decode()
+            cases = re.findall(r"(?m)^PASS  ([a-z-]+)$", output)
+            fingerprints = re.findall(r"(?m)^SOURCE \w+ [0-9a-f]{64}$", output)
+            if (len(cases) != count or len(set(cases)) != count or len(fingerprints) != 7
+                    or re.search(r"(?m)^FAIL ", output)):
+                raise ValueError("Incomplete replay of the startup probe")
+        else:
+            rows = tdd_observations(root, str(locator))
+            if len(rows) != count or any(verdict != "PASS" for verdict, _ in rows):
+                raise ValueError("Incomplete replay of the session probe")

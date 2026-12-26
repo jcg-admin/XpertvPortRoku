@@ -1,0 +1,105 @@
+{
+  "base_commit": "6fee4104ff3a1777e445a395f793c0145731fd1d",
+  "base_source_revision": "c49870132f618936e449bbb1afa0ed0cfdfcdfa3",
+  "source_revision": "7fbf5d464a6093778dd4cc606411ab3856cdd78d",
+  "remaining_python": 51,
+  "physical": "NOT_RUN",
+  "package_generated": false,
+  "changed_paths": [
+    "xupertv-roku/components/HomeScreen.brs",
+    "xupertv-roku/components/VideoPlayer.brs"
+  ],
+  "migrations": [
+    {
+      "script": "run_renewal_ownership_probe.py",
+      "log_stem": "renewal"
+    },
+    {
+      "script": "run_startup_isolated.py",
+      "log_stem": "startup"
+    }
+  ],
+  "scopes": [
+    {
+      "scope": "video_pause_notice_current",
+      "label": "La pausa en cola no oculta la carga vigente",
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "red": {
+        "revision": "3d9ebdc63ac0712e05eca49a88a39edb10f5d1fd",
+        "path": "build/roku-only/node/pause_notice.red.log",
+        "sha256": "04ee692183c85a73556b8d41877c06c94eacfe38cb61516c21add90faec46d93",
+        "pass": 2,
+        "fail": 2
+      },
+      "green": {
+        "revision": "63113825d8b747dbbb68829a9c8eb3ba8cbf5146",
+        "path": "build/roku-only/node/pause_notice.green.log",
+        "sha256": "df2247ca1021b69b3993bf0535ae890369725303c5ed2450443b0f71a289b43c",
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "video_buffer_notice_current",
+      "label": "Una carga pasada no oculta la reproducción vigente",
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "red": {
+        "revision": "42d439c370e0397e79db35114fd312d10dd76b5f",
+        "path": "build/roku-only/node/buffer_notice.red.log",
+        "sha256": "d6943423249cbed2cb2a82d2023d6806d0c78322592b6fa12b99f4057188e623",
+        "pass": 2,
+        "fail": 2
+      },
+      "green": {
+        "revision": "acc0339d54d999f15a05b4ea52e5c121941752ab",
+        "path": "build/roku-only/node/buffer_notice.green.log",
+        "sha256": "f7841b5a63dd2a2a380c873db28822153d231383bd597f64fdf48805adcde8a5",
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "settings_modal_catalog_owner",
+      "label": "Ajustes conserva el catálogo activo",
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ],
+      "red": {
+        "revision": "0a76b104d437db0fb0e634f7016cb618485b4f10",
+        "path": ".agents/workspace/product-characterization/runs/coord-settings-return/red.log",
+        "sha256": "4a0fccc04d74b9e593a91567ad85cbeaeb53cb22a86a3e10530854849ab1be8d",
+        "pass": 6,
+        "fail": 4
+      },
+      "green": {
+        "revision": "89532adc7258a759d7875c3e62d340662d947c38",
+        "path": ".agents/workspace/product-characterization/runs/coord-settings-return/green.log",
+        "sha256": "a827403187ba624ca807cbb9fb3815709d12fa0687a1c164cf1476827acea475",
+        "pass": 10,
+        "fail": 0
+      }
+    }
+  ],
+  "evidence": {
+    "README.md": "820d30559f5156f5d8b0bc078110d392f8d88c29c54f2f6542c582b8d50b7b96",
+    "buffer.log": "f7841b5a63dd2a2a380c873db28822153d231383bd597f64fdf48805adcde8a5",
+    "catalog_rail.log": "b16a8a27521a2a216889fe90e0ce5a4ea6a343b160351dd35cda10c63a868e57",
+    "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
+    "list_clear_focus.log": "770302d51f91a40af3cd1a6f67ffdd838b486ccbfc495d1760e696021d31685e",
+    "node.log": "b1c05010a37afb2a5e2a741e97d0195694a4dad9441caed05e31e23541c8a58f",
+    "pause.log": "df2247ca1021b69b3993bf0535ae890369725303c5ed2450443b0f71a289b43c",
+    "python-guard.json": "d991e7275284141b51d2d9e2109895c607dbb007fd9e6a853179e23aa1247048",
+    "renewal-before.log": "9fef60d3e2169accfb878a7a208373be0910c994dd2f220fb0b32cf0f6f718c9",
+    "renewal.log": "9fef60d3e2169accfb878a7a208373be0910c994dd2f220fb0b32cf0f6f718c9",
+    "runtime-current.log": "beb9318a5f8e58b8ef49d158f0b907e551de1537fd8e41cb6c7664f791d83a8d",
+    "search_focus.log": "c04d1a8c867b639859a5838f1c194dff141d5744f4a60fb12b37a9b613423b99",
+    "search_navigation.log": "355be7f9ed8406f754c7bc60968d96c38219e6c7dcd6daed9de2c6c64b1d3cd0",
+    "settings-return.log": "a827403187ba624ca807cbb9fb3815709d12fa0687a1c164cf1476827acea475",
+    "startup-before.log": "5b6774424c732867ba5767d8bcb4567ee458edf4a0569edf132702a58d481f3b",
+    "startup.log": "5b6774424c732867ba5767d8bcb4567ee458edf4a0569edf132702a58d481f3b"
+  }
+}

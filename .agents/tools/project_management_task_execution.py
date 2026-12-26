@@ -6,7 +6,7 @@ import re
 import project_management_reconciliation as audit
 from project_management_runtime_moves import (
     CATALOG_PLAYBACK_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
-    PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT,
+    PAUSE_CONTINUITY_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT,
 )
 
 C06 = "XPR-TSK-ASIS-C06-01"
@@ -38,6 +38,8 @@ def apply(root, sheets, summary):
                    if (root / DIRECT_PLAY_RECEIPT).is_file() else None)
     continuity = (audit.read(root, LOCAL_CONTINUITY_RECEIPT)
                   if (root / LOCAL_CONTINUITY_RECEIPT).is_file() else None)
+    pause = (audit.read(root, PAUSE_CONTINUITY_RECEIPT)
+             if (root / PAUSE_CONTINUITY_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -112,6 +114,11 @@ def apply(root, sheets, summary):
                 revision = continuity["source_revision"]
                 active = "Borrado local, foco y transporte de Video verificados."
                 progress = (f"{len(continuity['scopes'])} comportamientos verificados; "
+                            f"inventario vigente: {summary['roku_legacy_python_paths']} rutas Python.")
+            if pause:
+                revision = pause["source_revision"]
+                active = "Notificaciones tardías y ejecutores verificados en laboratorio."
+                progress = (f"{len(pause['scopes'])} comportamientos verificados en el corte; "
                             f"inventario vigente: {summary['roku_legacy_python_paths']} rutas Python.")
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,

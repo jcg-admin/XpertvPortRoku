@@ -21,7 +21,8 @@ class StrictTddReceiptTest(unittest.TestCase):
 
     def test_receipt_matches_current_source_and_four_behaviors(self):
         latest = next((self.root / item for item in
-                       (runtime.LOCAL_CONTINUITY_RECEIPT, runtime.DIRECT_PLAY_RECEIPT, runtime.SEARCH_NATIVE_RECEIPT,
+                       (runtime.PAUSE_CONTINUITY_RECEIPT, runtime.LOCAL_CONTINUITY_RECEIPT,
+                        runtime.DIRECT_PLAY_RECEIPT, runtime.SEARCH_NATIVE_RECEIPT,
                         runtime.CATALOG_PLAYBACK_RECEIPT, runtime.PORTAL_ROUTING_RECEIPT)
                        if (self.root / item).is_file()), self.root / runtime.STRICT_TDD_RECEIPT)
         wanted = (audit.read(self.root, str(latest.relative_to(self.root)))["source_revision"]
@@ -50,6 +51,15 @@ class StrictTddReceiptTest(unittest.TestCase):
         receipt["remaining_python"] -= 1
         with self.assertRaisesRegex(ValueError, "migration scope"):
             runtime.check_local_continuity(self.root, receipt)
+
+    def test_rejects_missing_directed_probe_migration(self):
+        if not (self.root / runtime.PAUSE_CONTINUITY_RECEIPT).is_file():
+            self.skipTest("Pause Continuity successor not present")
+        receipt = audit.read(self.root, runtime.PAUSE_CONTINUITY_RECEIPT)
+        runtime.check_pause_continuity(self.root, receipt)
+        receipt["migrations"].pop()
+        with self.assertRaisesRegex(ValueError, "migration scope"):
+            runtime.check_pause_continuity(self.root, receipt)
 
     def test_rejects_duplicate_loopback_transport(self):
         if not (self.root / runtime.DIRECT_PLAY_RECEIPT).is_file():

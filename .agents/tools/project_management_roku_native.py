@@ -1144,13 +1144,13 @@ def apply_runtime_semantic_result(root, sheets, summary):
     from project_management_runtime_moves import NAMING_RECEIPT, STRICT_TDD_RECEIPT
     from project_management_runtime_moves import CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT
     from project_management_runtime_moves import (
-        DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, SEARCH_NATIVE_RECEIPT,
+        DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT, SEARCH_NATIVE_RECEIPT,
     )
     if (root / NAMING_RECEIPT).is_file():
         names = audit.read(root, NAMING_RECEIPT)
         count = names["remaining_python"]
         pending = audit.read(root, "build/roku-only/node/legacy_python_snapshot.json")["paths"]
-        latest = next((item for item in (LOCAL_CONTINUITY_RECEIPT, DIRECT_PLAY_RECEIPT, SEARCH_NATIVE_RECEIPT,
+        latest = next((item for item in (PAUSE_CONTINUITY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, DIRECT_PLAY_RECEIPT, SEARCH_NATIVE_RECEIPT,
                                         CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT)
                        if (root / item).is_file()), STRICT_TDD_RECEIPT)
         terminal = root / latest
@@ -1422,3 +1422,31 @@ def apply_local_continuity(root, sheets, summary):
     sheets["Traceability Matrix"]["rows"].append(
         [migrated_log, "EXERCISES_SCOPE", KEY, "migrated_session_guard_local", locator])
     summary["roku_local_continuity_tdd"] = len(receipt["scopes"])
+
+def apply_pause_continuity(root, sheets, summary):
+    """Identifica el siguiente alcance local sin calificar el dispositivo."""
+    from project_management_runtime_moves import PAUSE_CONTINUITY_RECEIPT
+
+    locator = PAUSE_CONTINUITY_RECEIPT
+    if not (root / locator).is_file():
+        return
+    receipt = audit.read(root, locator)
+    note = (" C06 local: el estado vigente del reproductor tiene prioridad sobre "
+            "pausa y buffering tardíos. Ajustes no toma el catálogo de Historial "
+            "ni de Búsqueda. Se preservan los oráculos de los ejecutores "
+            "trasladados. Las pruebas del modelo no acreditan resultados en Roku físico.")
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + locator
+    rtm[12] += note
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += note
+    task[20] += " | " + locator
+    for scope in receipt["scopes"]:
+        sheets["References"]["rows"].append(["roku_local_continuity_tdd", scope["scope"], locator])
+        sheets["Traceability Matrix"]["rows"].append(
+            [scope["green"]["path"], "EXERCISES_SCOPE", KEY, "continuity_tdd_local", locator])
+    for migration in receipt["migrations"]:
+        log = str(Path(locator).with_name(migration["log_stem"] + ".log"))
+        sheets["Traceability Matrix"]["rows"].append(
+            [log, "EXERCISES_SCOPE", KEY, "migrated_session_guard_local", locator])
+    summary["roku_local_continuity_tdd"] = summary.get("roku_local_continuity_tdd", 0) + len(receipt["scopes"])

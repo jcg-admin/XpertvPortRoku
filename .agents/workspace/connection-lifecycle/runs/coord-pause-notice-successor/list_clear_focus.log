@@ -1,0 +1,9 @@
+PASS {"actual":"nav","expected":"nav","label":"Cleared History returns selection to rail"}
+PASS {"actual":1,"expected":1,"label":"History rail highlights active section"}
+PASS {"actual":0,"expected":0,"label":"History no longer has rows"}
+PASS {"actual":"nav","expected":"nav","label":"Cleared Favorites returns selection to rail"}
+PASS {"actual":0,"expected":0,"label":"Favorites no longer has rows"}
+PASS {"actual":"cats","expected":"cats","label":"Live category selection stays usable"}
+PASS {"actual":2,"expected":2,"label":"Existing rail choice remains unchanged"}
+PASS {"actual":1,"expected":1,"label":"Other grids retain content"}
+FAILURES= 0
