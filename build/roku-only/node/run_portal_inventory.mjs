@@ -1,0 +1,54 @@
+/** Prueba composición de inventario y rutas sin efectos de red. */
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const [interpreter, path, phase] = process.argv.slice(2);
+assert.ok(["red", "green"].includes(phase));
+const source = readFileSync(path, "utf8");
+const symbols = ["Api_PortalHosts", "Api_BuildPortalUrls", "Api_HostFromUrl", "Api_BasePathOf"];
+const hasInventory = source.includes("function Api_PortalInventory(");
+if (hasInventory) {
+  symbols.push("Api_PortalInventory", "Api_NormalizePortalHost");
+}
+const bodies = symbols.map((symbol) => {
+  const matches = [...source.matchAll(new RegExp("^function " + symbol + "\\([^\\n]*\\n[\\s\\S]*?^end function\\r?$", "gm"))];
+  assert.equal(matches.length, 1, symbol);
+  return matches[0][0];
+});
+const tests = new URL("../../../tests/roku/", import.meta.url);
+let fixture = readFileSync(new URL("PortalInventoryTests.brs", tests), "utf8");
+if (hasInventory) {
+  fixture = fixture.replace("FixtureInventory()", "Api_PortalInventory()");
+} else {
+  bodies.push([
+    "function FixtureInventory() as Object",
+    "    rows = []",
+    "    for each host in Api_PortalHosts()",
+    '        rows.Push({host:host, disposition:"deployed_default"})',
+    "    end for",
+    "    return rows",
+    "end function",
+  ].join("\n"));
+}
+const lab = mkdtempSync(join(tmpdir(), "xpr-portal-inventory-"));
+try {
+  writeFileSync(join(lab, "manifest"), "title=Portal route model\nmajor_version=1\n");
+  const entry = join(lab, "Probe.brs");
+  writeFileSync(entry, [...bodies, fixture, readFileSync(new URL("check_value.brs", tests), "utf8")].join("\n"));
+  const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding: "utf8", timeout: 15000});
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  console.log(result.stdout.trim());
+  const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]);
+  assert.equal(outcomes.length, 11);
+  const count = outcomes.filter((mark) => mark === "FAIL").length;
+  assert.equal(count, phase === "red" ? 10 : 0);
+  assert.equal([...result.stdout.matchAll(/^FAILURES=\s*(\d+)$/gm)][0]?.[1], String(count));
+  console.log("SUMMARY portal_inventory " + (11 - count) + " PASS " + count + " FAIL");
+} finally {
+  rmSync(lab, {recursive: true, force: true});
+}
