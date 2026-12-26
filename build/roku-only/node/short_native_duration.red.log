@@ -1,0 +1,6 @@
+FAIL {"actual":45,"expected":38,"label":"Short current Video duration bounds VOD forward seek"}
+FAIL {"actual":70,"expected":58,"label":"Sixty-second current Video overrides old duration"}
+PASS {"actual":63,"expected":63,"label":"Unknown duration retains an existing VOD bound"}
+PASS {"actual":45,"expected":45,"label":"Buffering does not claim a new authoritative duration"}
+FAILURES= 2
+SUMMARY red 2 PASS 2 FAIL
