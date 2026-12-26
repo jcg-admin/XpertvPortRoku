@@ -1,0 +1,6 @@
+PASS {"actual":"old-en","expected":"old-en","label":"Retired content cannot change audio selection"}
+PASS {"actual":false,"expected":false,"label":"Retired content cannot latch audio selection"}
+PASS {"actual":0,"expected":0,"label":"Retired content cannot render subtitles"}
+PASS {"actual":"new-es","expected":"new-es","label":"Current content may select Spanish"}
+PASS {"actual":true,"expected":true,"label":"Current content latches audio selection"}
+PASS {"actual":1,"expected":1,"label":"Current content can render subtitles"}

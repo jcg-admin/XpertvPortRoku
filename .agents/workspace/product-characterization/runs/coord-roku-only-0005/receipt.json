@@ -1,0 +1,63 @@
+{
+  "version": "2.0.55",
+  "name": "XuperTV-Roku-only-candidate-0005.zip",
+  "source_revision": "43fa86a169fc6efc3cb42c77629d9429129bea0d",
+  "sha256": "2cb08f4f31a0b211040f01ce5ff9991544c82b0692ae64c07e2b885c9e1e5a2a",
+  "bytes": 1374346,
+  "archive_library_file_id": "libfile_a6bdded5694881919427973c771aaf3a",
+  "guide_library_file_id": "libfile_bda2e57a5a148191a012327e05baa39a",
+  "reproducible_builds": 2,
+  "library_roundtrip_verified": true,
+  "physical": "NOT_RUN",
+  "installed": false,
+  "consolidated_from": "Roku-only 0004 source and separately verified Live/VOD corrections",
+  "prior_physical_results_carried_over": false,
+  "directed_assertions": {
+    "catalog": {
+      "passed": 31,
+      "sha256": "485174757f06da6b14abef4d0d17a62277681a7c3116cd644fd61e625f595aeb"
+    },
+    "hls": {
+      "passed": 35,
+      "sha256": "21733e19b369e98a3f7fda4308a9bdf88d3deb506bd48cf48df9ff21972fd227"
+    },
+    "master_handoff": {
+      "passed": 10,
+      "sha256": "1b6ba971d40a3fa9861c3a1b88f74100df21acf82b6d9a3e1ccd5c351cd5f841"
+    },
+    "parser": {
+      "passed": 6,
+      "sha256": "e24d81c86dc545692b8da34456b9719903c897252918f9bb364b2aadd211ad84"
+    },
+    "position_owner": {
+      "passed": 6,
+      "sha256": "d43673e10af8d0875a987d68f937609f37523e7a661b90b4c82ca8901481325b"
+    },
+    "proxy_owner": {
+      "passed": 7,
+      "sha256": "806592150cff8860e030bd0c7ea91fc917d433bf91cf2d82822142c60feb62a6"
+    },
+    "startup-routing": {
+      "passed": 34,
+      "sha256": "99080b590865a4227337047c28574f2306baff2bf8a67fdfbd0a7eeccf1821e0"
+    },
+    "transition": {
+      "passed": 18,
+      "sha256": "effd70099ff876fafc1d4aefc84453a482423dfd07e58069816e97496f1e4fc5"
+    },
+    "transport": {
+      "passed": 9,
+      "sha256": "53bb5ffda8c834a32794e4ef04bd1d0433052f9562ebf1ec522c989a3b7c71a5"
+    },
+    "vod_live_owner": {
+      "passed": 5,
+      "sha256": "aba8007d457f5c4d63e53387b926eeb8ed3da7b0000e75671f5841e4a42ce725"
+    },
+    "watch": {
+      "passed": 6,
+      "sha256": "ee8f1183e5479a1e6b2bab6e8d10550c52c0ed71f55f20f6c9a9d38884be1b98"
+    }
+  },
+  "directed_added_to_current": false,
+  "underlying_regression_pass": 362
+}

@@ -1,0 +1,9 @@
+PASS {"actual":"[20000]","expected":"[20000]","label":"single transport waits twenty seconds by contract"}
+PASS {"actual":true,"expected":true,"label":"expired transfer cancelled"}
+PASS {"actual":"timeout_20s","expected":"timeout_20s","label":"timeout marker originates in transfer task"}
+PASS {"actual":"[11000,11000]","expected":"[11000,11000]","label":"multi endpoint uses eleven second per attempt budgets"}
+PASS {"actual":true,"expected":true,"label":"only expired attempt cancelled"}
+PASS {"actual":"{}","expected":"{}","label":"successful alternate response delivered"}
+PASS {"actual":"","expected":"","label":"success does not expose stale timeout"}
+PASS {"actual":"http_403","expected":"http_403","label":"provider HTTP status distinct from timeout"}
+PASS {"actual":false,"expected":false,"label":"HTTP response is not transport expiry"}

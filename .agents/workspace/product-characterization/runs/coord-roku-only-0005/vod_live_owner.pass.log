@@ -1,0 +1,5 @@
+PASS {"actual":"http://vod.invalid/video.m3u8","expected":"http://vod.invalid/video.m3u8","label":"VOD starts on the requested route"}
+PASS {"actual":false,"expected":false,"label":"VOD starts as non-live"}
+PASS {"actual":"STOP","expected":"STOP","label":"Former live proxy is stopped on VOD entry"}
+PASS {"actual":1,"expected":1,"label":"Former live callbacks cannot relaunch playback"}
+PASS {"actual":"http://vod.invalid/video.m3u8","expected":"http://vod.invalid/video.m3u8","label":"VOD remains as the latest selected route"}
