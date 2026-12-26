@@ -53,37 +53,18 @@ sub PortalRequestTask()
                 code = msg.GetResponseCode()
                 if code = 200
                     resp = msg.GetString()
-                    parsed = invalid
-                    if resp <> invalid then parsed = ParseJSON(resp)
-                    if Type(parsed) <> "roAssociativeArray"
-                        m.top.error = "non_json_response"
+                    envelope = ClassifyPortalEnvelope(resp)
+                    if envelope.errorCode <> ""
+                        m.top.error = envelope.errorCode
                         return
                     end if
-                    resultCode = parsed.returnCode
-                    resultType = LCase(Type(resultCode))
-                    ' Sólo los sobres estructuralmente válidos llegan al consumidor.
-                    if resultCode = invalid or resultType = "roarray" or resultType = "roassociativearray"
-                        m.top.error = "invalid_response"
-                        return
-                    end if
-                    success = false
-                    if resultType = "string" or resultType = "rostring"
-                        success = resultCode = "0"
-                    else if resultType = "integer" or resultType = "roint" or resultType = "longinteger"
-                        success = resultCode = 0
-                    end if
-                    if i > 0 and success then XuperSaveHost(targetUrl)
+                    if i > 0 and envelope.successful then XuperSaveHost(targetUrl)
                     m.top.rawResp = resp
                     return
                 else
-                    if code <= 0
-                        lastErr = "transport_error"
-                    else
-                        lastErr = "http_" + code.ToStr()
-                    end if
-                    ' Sólo fallas transitorias explícitas admiten otro origen.
-                    transient = code <= 0 or code = 408 or code = 502 or code = 503 or code = 504
-                    if not transient
+                    failure = ClassifyPortalHttpFailure(code)
+                    lastErr = failure.errorCode
+                    if not failure.mayRetry
                         m.top.error = lastErr
                         return
                     end if

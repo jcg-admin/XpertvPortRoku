@@ -18,12 +18,15 @@ for (const [before, after] of [
   assert.equal(body.split(before).length, 2, before);
   body = body.replace(before, after);
 }
+const responsePolicy = body.includes("ClassifyPortalEnvelope(")
+  ? readFileSync(join(source, "source/PortalResponsePolicy.brs"), "utf8")
+  : "";
 const support = here("transport_fixture.brs").split("sub Main()")[0]
   .replace('response:"{}"', 'response:"{""returnCode"":0}"');
 const temp = mkdtempSync(join(tmpdir(), "xpr-portal-terminal-"));
 try {
   const file = join(temp, "probe.brs");
-  writeFileSync(file, [body, support, here("terminal_status_fixture.brs"), here("../check_value.brs")].join("\n"));
+  writeFileSync(file, [body, responsePolicy, support, here("terminal_status_fixture.brs"), here("../check_value.brs")].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", temp, file], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
