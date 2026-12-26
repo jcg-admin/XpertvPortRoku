@@ -33,5 +33,12 @@
     "revision": "43fa86a169fc6efc3cb42c77629d9429129bea0d",
     "receipt_revision": "89f72f5bf65d76cf77471db64ee1303d09791e8e",
     "proof_path": ".agents/workspace/product-characterization/runs/coord-roku-only-0005/build-proof.json"
+  },
+  "2.0.56": {
+    "name": "XuperTV-Roku-only-candidate-0006.zip",
+    "sha256": "7d69b86a8c9c05b3f614fc5fede616d5ba8973588c89743668ebca637a988a95",
+    "revision": "4461f37f3e20b7ef3779315a1ab74ec24ca538c5",
+    "receipt_revision": "bee98e91baf69a7dcfc8f2db29858bf9ab9d5535",
+    "proof_path": ".agents/workspace/product-characterization/runs/coord-roku-only-0006/build-proof.json"
   }
 }
