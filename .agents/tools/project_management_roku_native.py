@@ -784,7 +784,7 @@ def apply_c06_candidate(root, sheets, summary):
 POST_0006 = (".agents/workspace/product-characterization/runs/"
              "coord-roku-post-0006-integration/")
 POST_0006_CLASSES = {
-    "integration": {"codec.json", "fmp4.json", "subtitles.txt"},
+    "integration": {"codec.json", "fmp4.json", "mixed.json", "subtitles.txt"},
     "functional_model": {"item-error.log"},
 }
 
@@ -837,8 +837,8 @@ def apply_c06_evidence_classes(root, sheets, summary):
     rtm[12] += (" La evidencia local de 0006 se separa en unidad, integración y conducta "
                 "funcional de modelo. El acta agregada física pertenece sólo a 0005; "
                 "no verifica casos individuales ni sustituye el NOT_RUN de 0006. "
-                "El seguimiento local prueba MPEG-TS AVC/HEVC/AAC, fMP4 por rangos y SRT por "
-                "HTTP, además de errores tardíos de catálogo en modelo. "
+                "El seguimiento local prueba MPEG-TS AVC/HEVC/AAC, variantes HLS mixtas, fMP4 "
+                "por rangos y SRT por HTTP, además de callbacks tardíos de catálogo y episodios en modelo. "
                 "No se ejecutaron el proveedor ni las interfaces físicas de Roku.")
     summary["c06_evidence_classification"] = {
         key: len(paths) for key, paths in classes.items()

@@ -32,6 +32,11 @@ def main():
         print(run_probe(PROBE, stage, brs, "red"))
         apply_checked(stage, (HERE / PATCH).read_bytes(), inventory)
         print(run_probe(PROBE, stage, brs, "green"))
+        episode_probe = "run_episode_owner_probe.py"
+        print(run_probe(episode_probe, stage, brs, "red"))
+        apply_checked(stage, (HERE / "future-episode-owner-overlay.patch").read_bytes(), inventory)
+        print(run_probe(episode_probe, stage, brs, "green"))
+        print(run_probe(PROBE, stage, brs, "green"))
         validate(stage, inventory)
         result = subprocess.run(
             [str(bsc), "--no-project", "--create-package=false", "--copy-to-staging=false",

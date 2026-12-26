@@ -1,0 +1,14 @@
+diff --git a/components/17c82.brs b/components/17c82.brs
+index a4ce81a..d55b195 100644
+--- a/components/17c82.brs
++++ b/components/17c82.brs
+@@ -3536,0 +3537 @@ sub OpenSeries(it as Object)
++    m.activeItemCacheKey = ""
+@@ -3542,0 +3544,7 @@ sub OnEpisodesResp(event as Object)
++    src = event.GetRoSGNode()
++    if src = invalid or m.itemTask = invalid then return
++    if not src.IsSameNode(m.itemTask) then return
++    if not m.seriesMode then return
++    if m.episodeErrorSeriesId = invalid or m.episodeErrorSeriesId = "" then return
++    if m.episodeErrorSeriesId <> m.seriesContentId then return
++    m.episodeErrorSeriesId = ""
