@@ -129,7 +129,7 @@ const metrics = [
   ["Resultados dirigidos por fase, no aditivos", count("Directed Results", "A"), "Fases y controles de alcance acotado; no se suman a campañas vigentes"],
   ["Roku físico: casos con reproducción visible", has("References", "A", "roku_diagnostic_visual"), "Cuatro casos de un canal diagnóstico; no acredita audio, subtítulos ni autonomía"],
   ["Roku-only: candidatos completos entregados", has("References", "A", "roku_only_candidate_delivered"), "ZIP verificable de producto; no equivale a instalación ni aceptación"],
-  ["Roku-only: instalaciones confirmadas", has("References", "A", "roku_only_installed"), "Instalaciones observadas de 0001 y 0003; no confieren aceptación"],
+  ["Roku-only: instalaciones confirmadas", has("References", "A", "roku_only_installed"), "Instalaciones observadas de 0001, 0003 y 0004; no confieren aceptación"],
   ["Roku-only 0001: casos con observación parcial", has("References", "A", "roku_only_0001_observed_partial"), "Seis casos parciales; no confieren aceptación funcional"],
   ["Roku-only HLS: regresiones locales aprobadas", has("References", "A", "roku_only_hls_local_pass"), "Pruebas de 0003 con entradas controladas; no acreditan hardware"],
   ["Roku-only HLS: defectos reproducidos en 0002", has("References", "A", "roku_only_hls_legacy_failure"), "Resultados RED de la clasificación previa; no se suman a GREEN"],
@@ -137,7 +137,10 @@ const metrics = [
   ["Roku: frentes de cualificación consolidada", has("References", "A", "roku_native_permanent_campaign"), "Incluye RO-14; no reabre la matriz de 0002 ni consolida ACL"],
   ["Roku catálogo: defectos reproducidos en 0003", has("References", "A", "roku_catalog_baseline_fail"), "RED local, no atribuye indisponibilidad al Portal ni a HEVC"],
   ["Roku catálogo: controles de recuperación local", has("References", "A", "roku_catalog_fixed_local"), "GREEN local de filtro; no acredita renovación o reproducción físicas"],
-  ["Roku-only: casos físicos sin ejecutar", has("References", "A", "roku_only_product_not_run"), "18 casos de 0004 sin evidencia física; no incluye campañas históricas"],
+  ["Roku-only: casos físicos sin ejecutar", has("References", "A", "roku_only_product_not_run"), "De los 18 casos vigentes de 0004; sin campañas históricas"],
+  ["Roku-only 0004: casos FAIL", has("References", "A", "roku_only_product_fail"), "RO-01 y RO-04; el PASS de instalación no cambia el estado del caso"],
+  ["Roku-only 0004: casos parciales", has("References", "A", "roku_only_product_review"), "RO-03; carga de catálogos sin criterios completos"],
+  ["Roku-only 0004: criterios bloqueados", has("References", "A", "roku_only_criterion_blocked"), "Reapertura desde menú; es un criterio de RO-01, no un caso adicional"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
 
@@ -302,6 +305,9 @@ const expected_populations = {
   "Roku catálogo: defectos reproducidos en 0003": model.summary.roku_catalog_recovery.legacy_fail,
   "Roku catálogo: controles de recuperación local": model.summary.roku_catalog_recovery.local_pass,
   "Roku-only: casos físicos sin ejecutar": model.summary.roku_only_candidate.physical_not_run,
+  "Roku-only 0004: casos FAIL": model.summary.roku_catalog_physical.failed_cases,
+  "Roku-only 0004: casos parciales": model.summary.roku_catalog_physical.partial_cases,
+  "Roku-only 0004: criterios bloqueados": model.summary.roku_catalog_physical.blocked_criteria,
   "Roku físico: casos con criterio pendiente": model.summary.roku_physical_diagnostic.cases_open,
 
   "Tareas iniciadas con evidencia histórica": model.summary.completion_control.historically_started ?? 0,

@@ -1,0 +1,45 @@
+{
+  "authority_messages": [
+    "Sentinel_09861b82aebc8191afebfe2766dae3c3",
+    "Sentinel_75c11897d1688191973baa0546b8d6b5"
+  ],
+  "source": "direction_observed_not_rerun",
+  "version": "2.0.54",
+  "archive_sha256": "644a09c7e622588ace8fd47437b9d33d27b432af596f3f531a7cd3915416e380",
+  "cases": {
+    "RO-01": {
+      "status": "FAIL",
+      "criteria": {
+        "installation": "PASS",
+        "initial_startup": "PASS",
+        "home_tile_persistence": "FAIL",
+        "reopen_from_home": "BLOCKED"
+      }
+    },
+    "RO-02": {
+      "status": "NOT_RUN",
+      "criteria": {
+        "session_reuse": "PENDING",
+        "session_renewal": "PENDING"
+      }
+    },
+    "RO-03": {
+      "status": "REVIEW",
+      "criteria": {
+        "live_catalog": "PASS",
+        "movie_catalog": "PASS",
+        "series_catalog": "PASS",
+        "paging_search_section_change": "PENDING"
+      }
+    },
+    "RO-04": {
+      "status": "FAIL",
+      "criteria": {
+        "live_playback": "FAIL"
+      }
+    }
+  },
+  "home_slot_removal": "unverified",
+  "live_root_cause": "unverified",
+  "functional_acceptance": "not_granted"
+}

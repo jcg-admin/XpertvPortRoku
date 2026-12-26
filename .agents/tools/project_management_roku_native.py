@@ -222,3 +222,68 @@ def apply_catalog_candidate(root, sheets, summary):
     summary["roku_only_candidate"].update(delivered=4, physical_not_run=18)
     summary["roku_catalog_candidate"] = {"version": data["version"], "baseline_pass": 362,
                                          "physical_not_run": 18, "native_accepted": 0}
+
+
+PHYSICAL_OBSERVATION = CANDIDATE + "physical-observation.json"
+
+
+def apply_catalog_physical_observation(root, sheets, summary):
+    """Adjudica dentro de la campaña existente, sin sumar criterios como casos."""
+    data = audit.read(root, PHYSICAL_OBSERVATION)
+    build = audit.read(root, CANDIDATE_RECEIPT)
+    cases = data["cases"]
+    states = {case: row["status"] for case, row in cases.items()}
+    if (data["source"] != "direction_observed_not_rerun"
+            or data["version"] != build["version"] or data["archive_sha256"] != build["sha256"]
+            or data["home_slot_removal"] != "unverified" or data["live_root_cause"] != "unverified"
+            or data["functional_acceptance"] != "not_granted"
+            or states != {"RO-01": "FAIL", "RO-02": "NOT_RUN", "RO-03": "REVIEW", "RO-04": "FAIL"}
+            or cases["RO-01"]["criteria"] != {"installation": "PASS", "initial_startup": "PASS",
+                                              "home_tile_persistence": "FAIL", "reopen_from_home": "BLOCKED"}
+            or cases["RO-02"]["criteria"] != {"session_reuse": "PENDING", "session_renewal": "PENDING"}
+            or cases["RO-03"]["criteria"] != {"live_catalog": "PASS", "movie_catalog": "PASS",
+                                              "series_catalog": "PASS", "paging_search_section_change": "PENDING"}
+            or cases["RO-04"]["criteria"] != {"live_playback": "FAIL"}):
+        raise ValueError("Unsupported physical disposition for Roku-only 0004")
+    refs = sheets["References"]["rows"]
+    active = [row for row in refs if row[0] == "roku_only_product_not_run"
+              and row[2] == CANDIDATE_RECEIPT]
+    if len(active) != 18 or {row[1] for row in active} != set(build["physical_cases"]):
+        raise ValueError("Roku-only 0004 physical case population changed")
+    for row in active:
+        if row[1] in cases:
+            row[0] = "roku_only_product_" + states[row[1]].lower()
+            row[2] = PHYSICAL_OBSERVATION
+    refs.append(["roku_only_installed", build["archive"], PHYSICAL_OBSERVATION])
+    for case, outcome in cases.items():
+        refs.extend(["roku_only_criterion_" + status.lower(), case + " | " + criterion,
+                     PHYSICAL_OBSERVATION] for criterion, status in outcome["criteria"].items())
+    deliverables = sheets["Deliverables"]["rows"]
+    next(row for row in deliverables if row[0] == build["archive"])[1] = "installed_physical_fail_open"
+    sheets["Traceability Matrix"]["rows"].append([
+        PHYSICAL_OBSERVATION, "EXERCISES_SCOPE", KEY, "direction_observed_active_candidate", PHYSICAL_OBSERVATION,
+    ])
+    findings = sheets["Audit Findings"]["rows"]
+    findings.extend([
+        [KEY, "0004: XuperTV deja de verse tras Home", "open", "RO-01: arranque sí; ícono no; "
+         "reapertura desde menú bloqueada. No se ha demostrado que se haya borrado el slot.", PHYSICAL_OBSERVATION,
+         "Observar slot listado y primer plano por separado; reabrir sin reinstalar si procede."],
+        [KEY, "0004: falla la reproducción de Vivo", "open", "RO-04: catálogo disponible. "
+         "Sin atribución a proveedor, HEVC, red o sesión; los catálogos no acreditan salida audiovisual.",
+         PHYSICAL_OBSERVATION, "Cotejar intento de reproducción, estado de Video, avance y código de error."],
+    ])
+    action = ("P0 C06 / 0004: RO-01/04 FAIL; reapertura desde menú BLOCKED por ícono ausente. "
+              "RO-03 REVIEW: Vivo, películas y series cargan; no se acredita paginación o cambios. "
+              "RO-02: reutilización y renovación pendientes. Sin reinstalar para aislar salida y slot.")
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] = action
+    task[20] += " | " + PHYSICAL_OBSERVATION
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] = action
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + PHYSICAL_OBSERVATION
+    rtm[12] = action + " No se concede aceptación física ni de autonomía."
+    summary["roku_only_candidate"].update(physically_installed=3, physical_not_run=15)
+    summary["roku_catalog_candidate"].update(physical_not_run=15, physical_fail=2, physical_review=1)
+    summary["roku_catalog_physical"] = {"failed_cases": 2, "partial_cases": 1, "blocked_criteria": 1}

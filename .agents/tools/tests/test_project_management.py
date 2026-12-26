@@ -331,8 +331,8 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(self.model["summary"]["roku_only_hls"],
                          {"legacy_fail": 2, "local_pass": 35, "native_accepted": 0})
         self.assertEqual(self.model["summary"]["roku_only_candidate"],
-                         {"delivered": 4, "physical_not_run": 18, "local_checks": 87, "native_accepted": 0,
-                          "physically_installed": 2, "observed_partial": 6})
+                         {"delivered": 4, "physical_not_run": 15, "local_checks": 87, "native_accepted": 0,
+                          "physically_installed": 3, "observed_partial": 6})
         self.assertEqual(self.model["summary"]["network_autonomy"]["criteria_native_pending"], 5)
         self.assertEqual(self.model["summary"]["roku_physical_diagnostic"]["cases_open"], 4)
         self.assertEqual(readiness["kits"]["windows_d05"]["reported_review"], 2)
@@ -348,13 +348,19 @@ class ProjectManagementTest(unittest.TestCase):
 
     def test_roku_catalog_candidate_does_not_inherit_physical_results(self):
         refs = self.rows("References")
-        active = [row for row in refs if row[0] == "roku_only_product_not_run"]
-        self.assertEqual({row[1] for row in active}, {f"RO-{i:02}" for i in range(1, 19)})
-        self.assertTrue(all("coord-roku-only-0004" in row[2] for row in active))
+        states = {row[1]: row[0].removeprefix("roku_only_product_")
+                  for row in refs if row[0] in {"roku_only_product_not_run",
+                  "roku_only_product_fail", "roku_only_product_review"}}
+        self.assertEqual(set(states), {f"RO-{i:02}" for i in range(1, 19)})
+        self.assertEqual(Counter(states.values()), {"not_run": 15, "fail": 2, "review": 1})
+        self.assertEqual(states["RO-02"], "not_run")
+        self.assertEqual(states["RO-03"], "review")
+        self.assertEqual(sum(row[0] == "roku_only_criterion_blocked" for row in refs), 1)
         self.assertEqual(sum(row[0] == "roku_only_0003_observed_partial" for row in refs), 4)
         current = self.model["summary"]["roku_catalog_candidate"]
-        self.assertEqual(current, {"baseline_pass": 362, "physical_not_run": 18,
-                                   "version": "2.0.54", "native_accepted": 0})
+        self.assertEqual(current, {"baseline_pass": 362, "physical_not_run": 15,
+                                   "version": "2.0.54", "native_accepted": 0,
+                                   "physical_fail": 2, "physical_review": 1})
 
     def test_followup_does_not_promote_native_or_expand_requirement_count(self):
         cases = {r[0]: r for r in self.rows("Test Cases")
@@ -451,7 +457,7 @@ class ProjectManagementTest(unittest.TestCase):
             "Roku-only: candidatos completos entregados",
             "Roku-only: instalaciones confirmadas",
             "Roku-only 0001: casos con observación parcial",
-            "Roku-only: casos físicos sin ejecutar")], [4, 2, 6, 18])
+            "Roku-only: casos físicos sin ejecutar")], [4, 3, 6, 15])
         self.assertFalse(any(
             cell.data_type == "e"
             for sheet in cached for cell in sheet._cells.values()
