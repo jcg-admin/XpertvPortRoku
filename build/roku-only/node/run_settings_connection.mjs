@@ -12,6 +12,9 @@ const bodies = [code.match(/^sub OnSettingsShown\([^(\r\n]*\)[\s\S]*?^end sub/m)
 if (code.includes("sub ShowConnectionSnapshot(")) {
   bodies.push(code.match(/^sub ShowConnectionSnapshot\([^(\r\n]*\)[\s\S]*?^end sub/m)?.[0]);
 }
+if (code.includes("sub RetireBridgePing(")) {
+  bodies.push(code.match(/^sub RetireBridgePing\(\)[\s\S]*?^end sub/m)?.[0]);
+}
 assert.ok(bodies.every(Boolean));
 const root = mkdtempSync(join(tmpdir(), "xpr-settings-connection-"));
 try {
