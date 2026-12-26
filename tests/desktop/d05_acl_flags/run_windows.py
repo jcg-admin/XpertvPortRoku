@@ -123,6 +123,16 @@ def validate_observations(rows, dotnet_release, case):
                          and fingerprint == restore.get("restored_dacl_fingerprint"))
     return bool(valid and acl_verified)
 
+def reject_duplicate_keys(pairs):
+    """Rechaza observaciones ambiguas incluso en objetos anidados."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate observation key")
+        result[key] = value
+    return result
+
+
 def execute_case(program, case, dotnet_release, invoke=subprocess.run):
     """Un problema de un proceso no invalida el resultado del otro."""
     timeout = False
@@ -140,7 +150,8 @@ def execute_case(program, case, dotnet_release, invoke=subprocess.run):
     lines = stdout.decode("utf-8", "replace").splitlines()
     observations = []
     try:
-        observations = [json.loads(line[4:]) for line in lines if line.startswith("OBS ")]
+        observations = [json.loads(line[4:], object_pairs_hook=reject_duplicate_keys)
+                        for line in lines if line.startswith("OBS ")]
         validated = validate_observations(observations, dotnet_release, case)
     except (ValueError, TypeError, KeyError, AttributeError):
         validated = False

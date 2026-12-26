@@ -72,6 +72,24 @@ class FlagTest(TestCase):
             record, _, _ = execute_case(Path("synthetic.exe"), CASE, HOST, invoke)
             self.assertEqual(record["observed"], expected)
 
+    def test_duplicate_json_keys_cannot_supply_acceptance(self):
+        original = ["OBS " + json.dumps(row) for row in fixture()]
+        for index, marker, duplicate in (
+            (1, '"win32_code": 5', '"win32_code": 32, "win32_code": 5'),
+            (2, '"present": true', '"present": false, "present": true'),
+        ):
+            with self.subTest(index=index):
+                lines = list(original)
+                lines[index] = lines[index].replace(marker, duplicate, 1)
+                self.assertNotEqual(lines, original)
+
+                def invoke(args, **kwargs):
+                    return CompletedProcess(args, 0, "\n".join(lines + [MARKERS[CASE]]).encode(), b"")
+
+                report, _, _ = execute_case(Path("synthetic.exe"), CASE, HOST, invoke)
+                self.assertEqual(report["observed"], "REVIEW")
+                self.assertFalse(report["observation_validation"])
+
     def test_each_flag_is_identified_without_passing(self):
         for flag in sorted(FLAG_FIELDS):
             with self.subTest(flag=flag):
