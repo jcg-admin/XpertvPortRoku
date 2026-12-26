@@ -1,0 +1,8 @@
+FAIL {"actual":"avc","expected":"","label":"A retired node cannot label Video"}
+FAIL {"actual":"H.265/HEVC","expected":"","label":"Queued format differing from Video cannot label current content"}
+FAIL {"actual":"ac3","expected":"","label":"Queued audio cannot label current content"}
+FAIL {"actual":"aac","expected":"","label":"Withdrawn content cannot acquire audio format"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"Current video retains codec projection"}
+PASS {"actual":"aac","expected":"aac","label":"Current audio retains format projection"}
+FAILURES= 4
+SUMMARY red 2 PASS 4 FAIL
