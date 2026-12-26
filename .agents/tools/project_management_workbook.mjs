@@ -112,6 +112,10 @@ const metrics = [
   ["Criterios de PBI cumplidos por alcance", has("PBI Criteria", "D", "met_bounded"), "No acredita aceptación del PBI"],
   ["Criterios de PBI pendientes", has("PBI Criteria", "J", "pending"), "Incluye evidencia parcial, no equivale a falta de actividad"],
   ["Entregables descompuestos de coordinación", count("Coordination Work", "A"), "Separados del registro histórico de 108 tareas"],
+  ...(model.sheets["Modular Backlog"] ? [[
+    "Trabajo modular en cola", has("Modular Backlog", "H", "queued"),
+    "Trabajo nuevo, no incluido en las 108 tareas históricas ni en las aceptaciones",
+  ]] : []),
   ["Dependencias obligatorias resueltas", has("Dependencies", "E", "required_completion_verified"), "Aceptación explícita de la condición de entrada"],
   ["Casos del kit nativo candidato", has("Native Kit Catalog", "A", "kit_0006_candidate"), "Campaña Windows/NTFS separada; no se suma a 113 históricos"],
   ["Casos del kit sin ejecución nativa", `COUNTIFS(${range("Native Kit Catalog", "A")},"kit_0006_candidate",${range("Native Kit Catalog", "F")},"NOT_RUN")`, "El kit compilado no cuenta como ejecución"],
@@ -168,6 +172,9 @@ const metrics = [
 
 
 ];
+if (model.summary.modular_backlog) {
+  expected_populations["Trabajo modular en cola"] = model.summary.modular_backlog.queued;
+}
 if (model.summary.roku_naming_contract) {
   metrics.push(
     ["Roku: contrato de nombres verificado localmente", has("References", "A", "roku_naming_contract_local"), "Un expediente local; no implica cualificación física"],

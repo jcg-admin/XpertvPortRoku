@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 
 import project_management_reconciliation as audit
+import project_management_modular_backlog
 
 BACKLOG = "doc/project-management/planning/backlog/"
 PRODUCT = BACKLOG + "product-backlog.json"
@@ -100,6 +101,7 @@ def apply(root, sheets, summary):
         "rows": work_rows,
         "note": "Descomposición de coordinación, no altera las 108 tareas históricas ni emite despachos.",
     }
+    project_management_modular_backlog.apply(root, sheets, summary, known)
     reviewed = individual_criteria(root, sources, known, projection)
     summary_status = {}
     criteria = []
