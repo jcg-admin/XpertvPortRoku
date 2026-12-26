@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: Real BSC compiles BrightScript without reading local plugins or creating artifacts
+ok 1 - Real BSC compiles BrightScript without reading local plugins or creating artifacts
+  ---
+  duration_ms: 1386.725579
+  type: 'test'
+  ...
+# Subtest: Real BSC rejects broken BrightScript without proceeding to packaging
+ok 2 - Real BSC rejects broken BrightScript without proceeding to packaging
+  ---
+  duration_ms: 1118.690471
+  type: 'test'
+  ...
+# Subtest: source roots reject linked external sources, components, and manifests
+ok 3 - source roots reject linked external sources, components, and manifests
+  ---
+  duration_ms: 3.935654
+  type: 'test'
+  ...
+# Subtest: Validation cannot opt into packaging, staging, deployment or plugins
+ok 4 - Validation cannot opt into packaging, staging, deployment or plugins
+  ---
+  duration_ms: 4.587323
+  type: 'test'
+  ...
+# Subtest: Compiler flags explicitly ignore other projects and do not write outputs
+ok 5 - Compiler flags explicitly ignore other projects and do not write outputs
+  ---
+  duration_ms: 3.767758
+  type: 'test'
+  ...
+# Subtest: CLI cannot accept a deploy or additional compiler switch
+ok 6 - CLI cannot accept a deploy or additional compiler switch
+  ---
+  duration_ms: 6.021318
+  type: 'test'
+  ...
+# Subtest: BrighterScript lock must match byte for byte
+ok 7 - BrighterScript lock must match byte for byte
+  ---
+  duration_ms: 3.166603
+  type: 'test'
+  ...
+# Subtest: pinned paths are admitted, any untracked Python is rejected
+ok 8 - pinned paths are admitted, any untracked Python is rejected
+  ---
+  duration_ms: 3.826346
+  type: 'test'
+  ...
+# Subtest: removing a legacy test requires removing its exception
+ok 9 - removing a legacy test requires removing its exception
+  ---
+  duration_ms: 0.829746
+  type: 'test'
+  ...
+# Subtest: strict rejects all Python and passes a clean tree
+ok 10 - strict rejects all Python and passes a clean tree
+  ---
+  duration_ms: 0.557872
+  type: 'test'
+  ...
+# Subtest: malformed and duplicate exceptions fail closed
+ok 11 - malformed and duplicate exceptions fail closed
+  ---
+  duration_ms: 0.857627
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2610.547406

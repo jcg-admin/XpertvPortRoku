@@ -6,7 +6,8 @@ import re
 import project_management_reconciliation as audit
 from project_management_runtime_moves import (
     CATALOG_PLAYBACK_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
-    PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT,
+    MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
+    PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT,
 )
 
 C06 = "XPR-TSK-ASIS-C06-01"
@@ -42,6 +43,8 @@ def apply(root, sheets, summary):
              if (root / PAUSE_CONTINUITY_RECEIPT).is_file() else None)
     parallel = (audit.read(root, PARALLEL_CONTINUITY_RECEIPT)
                 if (root / PARALLEL_CONTINUITY_RECEIPT).is_file() else None)
+    recovery = (audit.read(root, MENUS_RECOVERY_RECEIPT)
+                if (root / MENUS_RECOVERY_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -127,6 +130,12 @@ def apply(root, sheets, summary):
                 active = "Video, subtítulos, Ajustes y temporizador de Portal verificados en laboratorio."
                 progress = (f"{len(parallel['scopes'])} comportamientos verificados en el corte; "
                             f"inventario vigente: {summary['roku_legacy_python_paths']} rutas Python.")
+            if recovery:
+                revision = recovery["source_revision"]
+                active = "Plazo de buffering, aviso VOD y rearme del Portal verificados localmente."
+                progress = (f"{summary['roku_local_continuity_tdd']} comportamientos locales "
+                            f"conciliados en los cortes de continuidad; inventario vigente: "
+                            f"{summary['roku_legacy_python_paths']} rutas Python.")
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,
                     blocker or None, following])

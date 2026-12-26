@@ -1,0 +1,90 @@
+{
+  "base_commit": "d4e715003712fb5a3b8828309122fb867c6658d2",
+  "base_source_revision": "07320b2473f75af871f5f62cea32a43c0d62b266",
+  "source_revision": "9a7bb57b1bf98400fb7a081f4b19cd893c856a9a",
+  "remaining_python": 51,
+  "physical": "NOT_RUN",
+  "package_generated": false,
+  "changed_paths": [
+    "xupertv-roku/components/HomeScreen.brs",
+    "xupertv-roku/components/MainScene.brs"
+  ],
+  "scopes": [
+    {
+      "scope": "live_buffer_deadline_current",
+      "label": "Repetir buffering conserva el plazo",
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ],
+      "red": {
+        "revision": "fc3012a4e22b58c0ed0f701df395be5698a21b6b",
+        "path": "build/roku-only/node/active_watch.red.log",
+        "sha256": "cd37518e1249717f48974b31e9129b007812b37cd18c4bd2bcb19c988c5fd69d",
+        "pass": 4,
+        "fail": 4
+      },
+      "green": {
+        "revision": "2b02524c516781be6a90bbd5d12d6ff655fa6ad4",
+        "path": "build/roku-only/node/active_watch.green.log",
+        "sha256": "bc3bed2dac6eef7be13e349536d050acc7ab44aa5f6e41d40f1f919a800d1f36",
+        "pass": 8,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "vod_warning_dialog_owner",
+      "label": "Sólo el aviso propio actúa sobre VOD",
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ],
+      "red": {
+        "revision": "00e7d88540044d8bb2be6009993e8fcc75ee9c50",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-warning-owner/red.log",
+        "sha256": "9f3eda6db5d8eed708717a693c37041ae70a4493dee4a16552671d61a409e2ee",
+        "pass": 1,
+        "fail": 6
+      },
+      "green": {
+        "revision": "756bfff3fcaa0d1b20f2d972e5d4e8d24f1f2a25",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-warning-owner/green.log",
+        "sha256": "95828b4b8a270bd102643142ad1be9a8b361d0ecb6d28a5470d3642403af8142",
+        "pass": 7,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "portal_rearm_timer_owner",
+      "label": "Cada programación tiene un temporizador propio",
+      "green_product_paths": [
+        "xupertv-roku/components/MainScene.brs"
+      ],
+      "red": {
+        "revision": "02eda29b639614dc1703ae39e428388dd0481122",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-retry-rearm/rearm.red.log",
+        "sha256": "0e2b055c021f4a99273e0084cfad7f89bbb2add04f1d6dc379b69e915812601e",
+        "pass": 5,
+        "fail": 2
+      },
+      "green": {
+        "revision": "9a7bb57b1bf98400fb7a081f4b19cd893c856a9a",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-retry-rearm/rearm.green.log",
+        "sha256": "d6dc24896c44017817e88ffa62a15d04b59bc82ef58fc89f02302eadbbec33a1",
+        "pass": 7,
+        "fail": 0
+      }
+    }
+  ],
+  "evidence": {
+    "README.md": "d1c1aa1a7d4aac8a64b01941578015299cb4a53d5a40f16dc3ac7091c2e99341",
+    "active-watch.log": "bc3bed2dac6eef7be13e349536d050acc7ab44aa5f6e41d40f1f919a800d1f36",
+    "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
+    "node.log": "4dc2c702d40cb3c7d9e1a4dac42fca1b1c6b5ea8e3467225284d8059b5ace97d",
+    "python-guard.json": "d991e7275284141b51d2d9e2109895c607dbb007fd9e6a853179e23aa1247048",
+    "retry-owner.log": "9ab743ff1de62b6550407d4520e265a633c190a80881979b33d23a9c1ad05efd",
+    "retry-rearm.log": "d6dc24896c44017817e88ffa62a15d04b59bc82ef58fc89f02302eadbbec33a1",
+    "runtime-current.log": "beb9318a5f8e58b8ef49d158f0b907e551de1537fd8e41cb6c7664f791d83a8d",
+    "vod-cta.log": "a4185466d57ef2c552e745a5c16a92b381870688696c523e992d6a795b4cd412",
+    "vod-warning.log": "95828b4b8a270bd102643142ad1be9a8b361d0ecb6d28a5470d3642403af8142",
+    "watch-terminal.log": "fcb67e54d7d86a241b1fe445e95bf2ec4e556884af32146ebad0de6fbba6c653"
+  }
+}

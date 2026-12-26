@@ -1144,14 +1144,14 @@ def apply_runtime_semantic_result(root, sheets, summary):
     from project_management_runtime_moves import NAMING_RECEIPT, STRICT_TDD_RECEIPT
     from project_management_runtime_moves import CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT
     from project_management_runtime_moves import (
-        DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT,
+        DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT,
         PAUSE_CONTINUITY_RECEIPT, SEARCH_NATIVE_RECEIPT,
     )
     if (root / NAMING_RECEIPT).is_file():
         names = audit.read(root, NAMING_RECEIPT)
         count = names["remaining_python"]
         pending = audit.read(root, "build/roku-only/node/legacy_python_snapshot.json")["paths"]
-        latest = next((item for item in (PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
+        latest = next((item for item in (MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
                                         DIRECT_PLAY_RECEIPT, SEARCH_NATIVE_RECEIPT,
                                         CATALOG_PLAYBACK_RECEIPT, PORTAL_ROUTING_RECEIPT)
                        if (root / item).is_file()), STRICT_TDD_RECEIPT)
@@ -1455,15 +1455,26 @@ def apply_pause_continuity(root, sheets, summary):
 
 def apply_parallel_continuity(root, sheets, summary):
     """Extiende la evidencia de C06 sin autorizar entrega física."""
-    from project_management_runtime_moves import PARALLEL_CONTINUITY_RECEIPT
+    from project_management_runtime_moves import MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT
 
-    locator = PARALLEL_CONTINUITY_RECEIPT
-    if not (root / locator).is_file():
-        return
+    updates = (
+        (PARALLEL_CONTINUITY_RECEIPT,
+         " C06 local: playing atrasado no consume un salto VOD; el reloj SRT "
+         "mantiene fracciones. Ajustes retira su prueba de Puente al salir "
+         "y un temporizador ajeno no inicia registro. Sin cualificación física."),
+        (MENUS_RECOVERY_RECEIPT,
+         " C06 local: buffering duplicado no aplaza el watchdog. El aviso de "
+         "VOD actúa sólo si es el vigente; el nuevo plazo de Portal tiene "
+         "temporizador propio. Sin cualificación física."),
+    )
+    for locator, note in updates:
+        if (root / locator).is_file():
+            apply_continuity_outcome(root, sheets, summary, locator, note)
+
+
+def apply_continuity_outcome(root, sheets, summary, locator, note):
+    """Conserva la procedencia por corte en ambas vistas locales."""
     receipt = audit.read(root, locator)
-    note = (" C06 local: playing atrasado no consume un salto VOD; el reloj SRT "
-            "mantiene fracciones. Ajustes retira su prueba de Puente al salir "
-            "y un temporizador ajeno no inicia registro. Sin cualificación física.")
     rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
     rtm[10] += " | " + locator
     rtm[12] += note

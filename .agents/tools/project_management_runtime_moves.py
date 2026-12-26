@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+MENUS_RECOVERY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-menus-recovery/receipt.json"
 PARALLEL_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-parallel-continuity/receipt.json"
 PAUSE_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-pause-notice-successor/receipt.json"
 LOCAL_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-local-continuation/receipt.json"
@@ -145,7 +146,7 @@ def verified_source_revision(root):
     for locator in (NAMING_RECEIPT, UI_RECEIPT, STRICT_TDD_RECEIPT,
                     PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-                    PARALLEL_CONTINUITY_RECEIPT):
+                    PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -155,7 +156,7 @@ def verified_source_revision(root):
         check_receipt_evidence(root, locator, receipt)
         if locator in (STRICT_TDD_RECEIPT, PORTAL_ROUTING_RECEIPT, CATALOG_PLAYBACK_RECEIPT, SEARCH_NATIVE_RECEIPT,
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-                    PARALLEL_CONTINUITY_RECEIPT):
+                    PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -163,7 +164,7 @@ def verified_source_revision(root):
             check_local_continuity(root, receipt)
         if locator == PAUSE_CONTINUITY_RECEIPT:
             check_pause_continuity(root, receipt)
-        if locator == PARALLEL_CONTINUITY_RECEIPT:
+        if locator in (PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT):
             check_parallel_continuity(root, receipt)
         revision = current
     tree = revision_app(root, revision)

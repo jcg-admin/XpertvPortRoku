@@ -21,7 +21,8 @@ class StrictTddReceiptTest(unittest.TestCase):
 
     def test_receipt_matches_current_source_and_four_behaviors(self):
         latest = next((self.root / item for item in
-                       (runtime.PARALLEL_CONTINUITY_RECEIPT, runtime.PAUSE_CONTINUITY_RECEIPT,
+                       (runtime.MENUS_RECOVERY_RECEIPT, runtime.PARALLEL_CONTINUITY_RECEIPT,
+                        runtime.PAUSE_CONTINUITY_RECEIPT,
                         runtime.LOCAL_CONTINUITY_RECEIPT,
                         runtime.DIRECT_PLAY_RECEIPT, runtime.SEARCH_NATIVE_RECEIPT,
                         runtime.CATALOG_PLAYBACK_RECEIPT, runtime.PORTAL_ROUTING_RECEIPT)
