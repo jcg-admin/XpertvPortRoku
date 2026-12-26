@@ -2941,22 +2941,7 @@ function EpisodeNumberText(ep as Object) as String
     return VodTextValue(ep, invalid, ["episodeNumber", "episode", "episodeNum", "episodeNo", "seriesEpisode"])
 end function
 sub BuildVodSeasons(episodes as Object)
-    groups = []
-    positions = {}
-    for each ep in episodes
-        key = EpisodeSeasonKey(ep)
-        mapKey = key
-        if mapKey = "" then mapKey = "__episodes"
-        idxValue = positions[mapKey]
-        if idxValue = invalid
-            label = "Episodios"
-            if key <> "" then label = "Temporada " + key
-            groups.Push({ key: key, name: label, episodes: [] })
-            idxValue = groups.Count() - 1
-            positions[mapKey] = idxValue
-        end if
-        groups[idxValue].episodes.Push(ep)
-    end for
+    groups = BuildVodSeasonGroups(episodes, EpisodeSeasonKey)
     m.vodDetailSeasons = groups
     if m.vodDetailSeasonIdx >= groups.Count() then m.vodDetailSeasonIdx = 0
     m.vodDetailEpisodeIdx = 0
