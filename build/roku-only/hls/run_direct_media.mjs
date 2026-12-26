@@ -90,10 +90,46 @@ try {
   for (const path of ["/ts/seg00.ts","/ts/seg01.ts","/fmp4/init.mp4","/fmp4/seg00.m4s","/fmp4/seg01.m4s"]) {
     assert.ok(requests.some(row=>row.path===path && row.status===200 && row.bytes>0),path);
   }
+  // Misma ventana y códec; se retira únicamente el último recurso HTTP.
+  const playlistPath = "/ts/index.m3u8";
+  const finalPath = "/ts/seg01.ts";
+  const playlist = files.get(playlistPath);
+  const finalBytes = files.get(finalPath);
+  const frameTimes = async () => {
+    const process = await run(ffprobe, ["-v", "error", "-select_streams", "v:0",
+      "-show_frames", "-show_entries", "frame=best_effort_timestamp_time", "-of", "json",
+      base + playlistPath], {timeout:20000});
+    return JSON.parse(process.stdout).frames.map(frame => Number(frame.best_effort_timestamp_time));
+  };
+  const completeStart = requests.length;
+  const fullPts = await frameTimes();
+  const completeRequests = requests.slice(completeStart);
+  const missingStart = requests.length;
+  files.delete(finalPath);
+  const missingPts = await frameTimes();
+  const missingRequests = requests.slice(missingStart);
+  assert.ok(files.get(playlistPath).equals(playlist));
+  assert.ok(completeRequests.some(row => row.path === finalPath && row.status === 200 && row.bytes === finalBytes.length));
+  assert.ok(missingRequests.some(row => row.path === finalPath && row.status === 404 && row.bytes === 0));
+  for (const trace of [completeRequests, missingRequests]) {
+    assert.ok(trace.some(row => row.path === playlistPath && row.status === 200 && row.bytes === playlist.length));
+    assert.ok(trace.some(row => row.path === "/ts/seg00.ts" && row.status === 200));
+  }
+  assert.equal(fullPts.length, 48);
+  assert.equal(missingPts.length, 24);
+  assert.ok(fullPts.every((point, i) => Number.isFinite(point) && (i === 0 || point > fullPts[i - 1])));
+  assert.deepEqual(missingPts, fullPts.slice(0, 24));
+  files.set(finalPath, finalBytes);
+  const finalSegmentLoss = {
+    failure: "http_404", verifiedVideoCodec: "h264", playlistUnchanged: true,
+    complete: {frames: fullPts.length, firstPts: fullPts[0], lastPts: fullPts.at(-1)},
+    missing: {frames: missingPts.length, firstPts: missingPts[0], lastPts: missingPts.at(-1)},
+    prefixPtsIdentical: true,
+  };
   const absent = await fetch(base+"/absent.ts");
   assert.equal(absent.status,404);
   await absent.arrayBuffer();
-  console.log(JSON.stringify({cases,requests,scope:"format_selection_and_real_loopback_decode",
+  console.log(JSON.stringify({cases,requests,finalSegmentLoss,scope:"format_selection_and_real_loopback_decode",
     physical:"NOT_RUN", native_video_node:"NOT_RUN"},null,2));
 } finally {
   if (server.listening) await new Promise(done=>server.close(done));
