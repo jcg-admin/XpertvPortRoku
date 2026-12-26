@@ -324,7 +324,7 @@ index caa055d..edf2679 100644
 -    end if
 -end sub
 diff --git a/components/5ac93.brs b/components/5ac93.brs
-index c412afb..4fc1c03 100644
+index c412afb..db73d2d 100644
 --- a/components/5ac93.brs
 +++ b/components/5ac93.brs
 @@ -259 +259 @@ sub ApplyVodCoverUrls(urls as Dynamic)
@@ -471,6 +471,14 @@ index c412afb..4fc1c03 100644
 +    LaunchVodStream(m.vodUrls[idx], h, fmt)
 @@ -1122 +1080,0 @@ function TryNextVodVariant(reason as String) as Boolean
 -        print "[XuperBridge] Pistas directas fallaron ("; reason; "); intentando Puente PC"
+@@ -1360,0 +1319,7 @@ sub OnProxyError(event as Object)
++    if event.GetData() = "master_hls_directo"
++        route = src.masterRoute
++        if route <> invalid and route.url <> invalid and route.url <> ""
++            PlayUrl(route.url, route.headers)
++            return
++        end if
++    end if
 diff --git a/components/MainScene.xml b/components/MainScene.xml
 index 03dfd8d..d4d4e86 100644
 --- a/components/MainScene.xml
@@ -494,13 +502,14 @@ index 0d92943..9e468c4 100644
 -    <Label text="Compilaci&#x00F3;n v49 &#x00B7; Edici&#x00F3;n Manguangua (by wastrike)" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
 +    <Label text="Candidato Roku-only 0003 &#x00B7; Edici&#x00F3;n Manguangua (by wastrike)" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
 diff --git a/components/Tasks/68d2f.brs b/components/Tasks/68d2f.brs
-index 77cd70d..e14a157 100644
+index 5cd977c..f334a41 100644
 --- a/components/Tasks/68d2f.brs
 +++ b/components/Tasks/68d2f.brs
-@@ -102,0 +103,6 @@ function AccumulateAndBuild() as String
+@@ -102,0 +103,7 @@ function AccumulateAndBuild() as String
 +                manifest = HlsParseVariants(body)
 +                if manifest.kind = "master"
 +                    ' El proxy de ventana sólo acepta listas de segmentos.
++                    m.top.masterRoute = {url: curUrl, headers: curHeaders}
 +                    m.top.error = "master_hls_directo"
 +                    return ""
 +                end if
@@ -609,6 +618,13 @@ index 6cc4aac..ca9efd4 100644
 @@ -15 +15 @@
 -  <script type="text/brightscript" uri="pkg:/components/Tasks/CodecProbeTask.brs" />
 +  <script type="text/brightscript" uri="pkg:/source/b540f.brs" /><script type="text/brightscript" uri="pkg:/components/Tasks/CodecProbeTask.brs" />
+diff --git a/components/Tasks/ManifestProxy.xml b/components/Tasks/ManifestProxy.xml
+index 65a81d8..3880745 100644
+--- a/components/Tasks/ManifestProxy.xml
++++ b/components/Tasks/ManifestProxy.xml
+@@ -1 +1 @@
+-<?xml version="1.0" encoding="utf-8" ?><component name="ManifestProxy" extends="Task"><interface><field id="generation" type="integer" /><field id="srcUrl"  type="string" /><field id="headers" type="assocarray" /><field id="fallbackUrls" type="array" /><field id="fallbackHeaders" type="array" /><field id="ready"   type="boolean" alwaysNotify="true" /><field id="error"   type="string"  alwaysNotify="true" /></interface><script type="text/brightscript" uri="pkg:/source/b540f.brs" /><script type="text/brightscript" uri="pkg:/components/Tasks/68d2f.brs" /></component>
++<?xml version="1.0" encoding="utf-8" ?><component name="ManifestProxy" extends="Task"><interface><field id="generation" type="integer" /><field id="srcUrl"  type="string" /><field id="headers" type="assocarray" /><field id="fallbackUrls" type="array" /><field id="fallbackHeaders" type="array" /><field id="ready"   type="boolean" alwaysNotify="true" /><field id="masterRoute" type="assocarray" /><field id="error"   type="string"  alwaysNotify="true" /></interface><script type="text/brightscript" uri="pkg:/source/b540f.brs" /><script type="text/brightscript" uri="pkg:/components/Tasks/68d2f.brs" /></component>
 diff --git a/components/Tasks/ProbeTask.xml b/components/Tasks/ProbeTask.xml
 index 1e89ea6..792b9f1 100644
 --- a/components/Tasks/ProbeTask.xml
