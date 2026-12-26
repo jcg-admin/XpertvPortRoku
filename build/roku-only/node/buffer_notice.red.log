@@ -1,0 +1,6 @@
+FAIL {"actual":"buffering","expected":"playing","label":"Queued buffering cannot replace current Live playback"}
+FAIL {"actual":true,"expected":false,"label":"Queued buffering cannot raise a false loading indicator"}
+PASS {"actual":"buffering","expected":"buffering","label":"Current buffering remains visible to the scene"}
+PASS {"actual":true,"expected":true,"label":"Current buffering still shows its loading indicator"}
+FAILURES= 2
+SUMMARY red 2 PASS 2 FAIL
