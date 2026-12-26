@@ -20,7 +20,10 @@ sub init()
     m.top.ObserveField("visible", "OnSettingsShown")
 end sub
 sub OnSettingsShown(event as Object)
-    if event.GetData() <> true then return
+    if event.GetData() <> true
+        if m.top.visible <> true then RetireBridgePing()
+        return
+    end if
     m.top.FindNode("appVersion").text = ReadAppTitleVersionLabel(CreateObject("roAppInfo"))
     ShowConnectionSnapshot(CreateObject("roDeviceInfo"))
     hw = Hardware_Detect()
@@ -95,7 +98,11 @@ sub HighlightSettings()
 end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
-    if key = "back" then m.top.action = "close" : return true
+    if key = "back"
+        RetireBridgePing()
+        m.top.action = "close"
+        return true
+    end if
     if key = "up"
         nxt = m.idx - 1
         while nxt >= 0 and not m.labels[nxt].visible
@@ -208,6 +215,7 @@ sub TestBridgeConnection()
     t.control = "RUN"
 end sub
 sub OnBridgePingResult(event as Object)
+    if m.top.visible <> true then return
     task = m.bridgePingTask
     if task = invalid then return
     source = event.GetRoSGNode()

@@ -34,7 +34,7 @@ sub RefreshBridgeLabel()
 end sub
 sub Main()
     m.failures = 0
-    m.top = {SetFocus:FixtureFocus}
+    m.top = {visible:true, SetFocus:FixtureFocus}
     m.status = {text:"pendiente"}
     m.configured = "fixture.invalid:8787"
     pending = FixturePing(1, m.configured)
