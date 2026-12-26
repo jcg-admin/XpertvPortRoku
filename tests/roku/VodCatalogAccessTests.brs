@@ -50,6 +50,11 @@ function VodCodecForItem(item as Object) as String
     return item.codec
 end function
 
+' El oráculo de acceso inyecta evidencia explícita, no un mapa persistido.
+function VodCodecForPreflight(item as Object) as String
+    return VodCodecForItem(item)
+end function
+
 function VodCodecKey(item as Object) as String
     return item.contentId
 end function
