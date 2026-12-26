@@ -1,6 +1,10 @@
 """Pruebas de la proyección histórica tras la migración de rutas."""
 
 import unittest
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from project_management_runtime_moves import normalize_imports, unique_object
 
