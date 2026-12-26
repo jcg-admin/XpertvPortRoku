@@ -49,11 +49,6 @@ sub PortalRequestTask()
                 lastErr = "unexpected_event"
             else
                 code = msg.GetResponseCode()
-                ' Una respuesta terminal no se repite en otro origen.
-                if code = 401 or code = 403 or code = 404 or code = 429
-                    m.top.error = "http_" + code.ToStr()
-                    return
-                end if
                 if code = 200
                     resp = msg.GetString()
                     parsed = invalid
@@ -75,6 +70,12 @@ sub PortalRequestTask()
                     return
                 else
                     lastErr = "http_" + code.ToStr()
+                    ' Sólo fallas transitorias explícitas admiten otro origen.
+                    transient = code <= 0 or code = 408 or code = 502 or code = 503 or code = 504
+                    if not transient
+                        m.top.error = lastErr
+                        return
+                    end if
                 end if
             end if
         end if
