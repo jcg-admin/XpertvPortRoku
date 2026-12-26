@@ -101,12 +101,16 @@ function AccumulateAndBuild() as String
             body = FetchManifest(curUrl, curHeaders)
             if body <> ""
                 gotAny = true
+                nextBefore = m.nextIdx
                 IngestManifest(body, curUrl)
                 if idx <> m.candIdx
                     m.candIdx = idx
                     m.srcUrl = curUrl
                     m.headers = curHeaders
                 end if
+                ' Una ventana con segmentos nuevos no requiere más consultas síncronas.
+                ' Si no avanzó, se conserva el presupuesto de refresco existente.
+                if m.nextIdx > nextBefore then exit for
             end if
         end for
         if gotAny then exit for
