@@ -1,0 +1,4 @@
+PASS {"actual":"XuperTV 2.0.56","expected":"XuperTV 2.0.56","label":"Settings renders manifest title and version"}
+PASS {"actual":"Aplicación 2.0.56","expected":"Aplicación 2.0.56","label":"Settings renders the same title fallback"}
+PASS {"actual":"XuperTV","expected":"XuperTV","label":"Settings omits an unavailable version"}
+FAILURES= 0
