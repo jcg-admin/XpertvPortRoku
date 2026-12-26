@@ -601,6 +601,9 @@ sub OnVodItemsResp(event as Object)
     RenderHeader() : RenderGrid()
 end sub
 sub OnItemsError(event as Object)
+    sender = event.GetRoSGNode()
+    if sender = invalid or m.itemTask = invalid then return
+    if not m.itemTask.IsSameNode(sender) then return
     if Api_LicenseGone(event.GetData()) then return
     if m.startupActive
         if TryNextStartupCategory() then return
