@@ -35,6 +35,8 @@ MEDIA_LAYOUT = "future-live-media-layout-overlay.patch"
 MEDIA_LAYOUT_PROBE = "hls/run_media_layout.py"
 SUBTITLE_TIME = "future-subtitle-time-overlay.patch"
 SUBTITLE_TIME_PROBE = "run_subtitle_time_probe.py"
+CHANNEL_LIST = "future-channel-list-overlay.patch"
+CHANNEL_LIST_PROBE = "run_channel_list_probe.py"
 INDEX = re.compile(
     rb"(?m)^diff --git a/([^\n]+) b/([^\n]+)\nindex ([0-9a-f]{7,40})\.\.([0-9a-f]{7,40}) 100644$"
 )
@@ -131,9 +133,11 @@ def check(brs, bsc):
         applied.append(apply_checked(stage, (HERE / MEDIA_LAYOUT).read_bytes(), inventory))
         red.append(run_probe(SUBTITLE_TIME_PROBE, stage, brs, "red"))
         applied.append(apply_checked(stage, (HERE / SUBTITLE_TIME).read_bytes(), inventory))
+        red.append(run_probe(CHANNEL_LIST_PROBE, stage, brs, "red"))
+        applied.append(apply_checked(stage, (HERE / CHANNEL_LIST).read_bytes(), inventory))
         prospective = hashes(stage, inventory)
         changed = {p for p in inventory if prospective[p] != proof["files"][p]}
-        if changed != {"components/5ac93.brs", "components/Tasks/68d2f.brs",
+        if changed != {"components/17c82.brs", "components/5ac93.brs", "components/Tasks/68d2f.brs",
                        "components/Tasks/7be14.brs", "source/b540f.brs"}:
             raise ValueError("Unexpected future source delta")
         validate(stage, inventory)
@@ -145,7 +149,7 @@ def check(brs, bsc):
             raise ValueError("Future source compiler diagnostics")
         green = [run_probe(program, stage, brs, "green") for program in
                  (*probes, WINDOW_PROBE, TRISTATE_PROBE, VOD_ORIGIN_PROBE,
-                  SEGMENT_PROBE, LIVE_STATE_PROBE, MEDIA_LAYOUT_PROBE, SUBTITLE_TIME_PROBE)]
+                  SEGMENT_PROBE, LIVE_STATE_PROBE, MEDIA_LAYOUT_PROBE, SUBTITLE_TIME_PROBE, CHANNEL_LIST_PROBE)]
         comparison = subprocess.run(
             ["python3", "-B", str(HERE / "hls" / "run_live_vod.py"), str(stage), str(brs)],
             capture_output=True, text=True, check=True, timeout=30,

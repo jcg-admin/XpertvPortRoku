@@ -1,0 +1,20 @@
+diff --git a/components/17c82.brs b/components/17c82.brs
+index d4f5d0a..4c52db0 100644
+--- a/components/17c82.brs
++++ b/components/17c82.brs
+@@ -607,0 +608,10 @@ sub OnItemsResp(event as Object)
++    src = event.GetRoSGNode()
++    if src = invalid or m.itemTask = invalid then return
++    if not src.IsSameNode(m.itemTask) then return
++    if m.catIdx < 0 or m.catIdx >= m.categories.Count() then return
++    key = m.activeItemCacheKey
++    if key = invalid or key = "" then return
++    nav = m.NAV[m.navIdx]
++    if key <> nav.id + ":" + GetCatId(m.categories[m.catIdx]).ToStr() then return
++    ' Consumir antes de procesar para no instalar respuestas duplicadas.
++    m.activeItemCacheKey = ""
+@@ -621,3 +631 @@ sub OnItemsResp(event as Object)
+-    if m.activeItemCacheKey <> invalid and m.activeItemCacheKey <> ""
+-        m.itemCache[m.activeItemCacheKey] = items
+-    end if
++    m.itemCache[key] = items

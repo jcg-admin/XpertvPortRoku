@@ -9,6 +9,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 APP = "XuperTV Roku vmanguangua fixed/"
 SUITES = {
+    "vod-duration-owner": (5, {"components/5ac93.brs": ["OnVodDurDone"]}),
     "poster-provenance": (3, {
         "components/17c82.brs": ["UrlHost", "RewriteUrlHost", "ExpandPosterFallbacks"],
         "source/d29a3.brs": ["SafeStr"],
@@ -35,6 +36,11 @@ SUITES = {
     ),
 }
 LABELS = {
+    "vod-duration-owner": {
+        "retired node cannot change duration", "old generation cannot change duration",
+        "boundary duration cannot change OSD", "owned callback updates open VOD OSD",
+        "hidden OSD does not refresh",
+    },
     "poster-provenance": {
         "E36 public poster origin ordering",
         "E37 other poster paths do not change origin",

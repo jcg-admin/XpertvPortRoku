@@ -1,0 +1,6 @@
+FAIL {"actual":["retired"],"expected":null,"label":"Replaced response cannot poison active cache"}
+FAIL {"actual":"out-of-context","expected":"cached","label":"Cached route cannot be replaced by pending response"}
+PASS {"actual":"current","expected":"current","label":"Owned response fills current cache"}
+FAIL {"actual":"duplicate","expected":"current","label":"Already consumed owner cannot redraw"}
+FAILURES= 3
+SUMMARY red 1 PASS 3 FAIL
