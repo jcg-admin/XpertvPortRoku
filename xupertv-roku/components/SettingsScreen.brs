@@ -164,6 +164,7 @@ sub OnBridgeDlgButton(event as Object)
         RefreshBridgeLabel()
         TestBridgeConnection()
     else if idx = 1
+        RetireBridgePing()
         PcBridge_SaveHost("off")
         RefreshBridgeLabel()
         m.status.color = "0x94A3B8FF"
@@ -182,12 +183,19 @@ sub CloseBridgeDlg(dlg as Object)
     m.bridgeDlg = invalid
     m.top.SetFocus(true)
 end sub
+sub RetireBridgePing()
+    task = m.bridgePingTask
+    m.bridgePingTask = invalid
+    if task = invalid then return
+    task.UnobserveField("result")
+    task.control = "STOP"
+end sub
 sub TestBridgeConnection()
+    RetireBridgePing()
     host = PcBridge_LoadHost()
     if host = "" then return
     m.status.color = "0x56CCF2FF"
     m.status.text = "Probando conexión con Puente PC (" + host + ")..."
-    if m.bridgePingTask <> invalid then m.bridgePingTask.control = "STOP"
     t = CreateObject("roSGNode", "BridgeTask")
     t.action = "ping"
     t.bridgeHost = host
@@ -196,14 +204,22 @@ sub TestBridgeConnection()
     t.control = "RUN"
 end sub
 sub OnBridgePingResult(event as Object)
+    task = m.bridgePingTask
+    if task = invalid then return
+    source = event.GetRoSGNode()
+    if source = invalid then return
+    if not task.IsSameNode(source) then return
+    host = PcBridge_LoadHost()
+    RetireBridgePing()
+    if host = "" or host <> task.bridgeHost then return
     res = event.GetData()
     if res <> invalid and res.ok = true
         enc = SafeStr(res.encoder)
         m.status.color = "0x34D399FF"
-        m.status.text = "✓ Puente PC conectado en " + PcBridge_LoadHost() + " (codificador: " + enc + "). Listo para películas HEVC."
+        m.status.text = "✓ Puente PC conectado en " + host + " (codificador: " + enc + "). Listo para películas HEVC."
     else
         m.status.color = "0xFF5A6EFF"
-        m.status.text = "No responde el Puente PC en " + PcBridge_LoadHost() + ". Abre XuperTV-Puente-PC.exe en tu PC (y permite puerto 8787 en Firewall)."
+        m.status.text = "No responde el Puente PC en " + host + ". Abre XuperTV-Puente-PC.exe en tu PC (y permite puerto 8787 en Firewall)."
     end if
 end sub
 sub OnConfirmChoice(event as Object)
