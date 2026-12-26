@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+SELECTION_BOUNDARIES_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-selection-boundaries/receipt.json"
 MODULAR_PLAYBACK_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-modular-playback/receipt.json"
 SEARCH_OVERLAY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-search-payload/receipt.json"
 VOD_CAPABILITY_PRESENTATION_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-vod-capability-and-presentation/receipt.json"
@@ -159,7 +160,7 @@ def verified_source_revision(root):
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
                     RESPONSIBILITY_SPLIT_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT,
-                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT):
+                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -171,7 +172,7 @@ def verified_source_revision(root):
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
-                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT):
+                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -210,6 +211,11 @@ def verified_source_revision(root):
             check_mixed_characterization(root, receipt, {"portal_attempt_lifecycle": 6})
         if locator == MODULAR_PLAYBACK_RECEIPT:
             check_mixed_characterization(root, receipt, {})
+        if locator == SELECTION_BOUNDARIES_RECEIPT:
+            check_mixed_characterization(root, receipt, {
+                "live_guide_width": 9, "vod_fallback_selection": 6, "declared_media_consumers": 32
+            })
+            check_selection_loopback(root, locator)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -571,3 +577,27 @@ def check_mixed_characterization(root, receipt, counts):
     cover.update(path for item in receipt["scopes"] for path in item["green_product_paths"])
     if cover != set(receipt["changed_paths"]):
         raise ValueError("Mixed product delta lacks directed evidence")
+
+
+
+def check_selection_loopback(root, locator):
+    """No confunde el contraste de transporte ni su denominador con Roku."""
+    folder = (root / locator).parent.relative_to(root)
+    report = audit.read(root, str(folder / "direct-media-loopback.json"))
+    formats = {"progressive_mp4": "mp4", "progressive_mpegts": "ts",
+               "hls_mpegts": "hls", "hls_fmp4": "hls"}
+    cases = audit.index_unique(report["cases"], "transport")
+    if ({key: item["format"] for key, item in cases.items()} != formats
+            or any(item["decode"] != "PASS" for item in cases.values())
+            or report["physical"] != "NOT_RUN" or report["native_video_node"] != "NOT_RUN"):
+        raise ValueError("Selection transport evidence differs")
+    fmp4, mp4 = report["fmp4InitLoss"], report["directMp4Metadata"]
+    missing = {"httpStatus": 404, "ffprobe": "NONZERO_EXIT"}
+    if (fmp4["missing"] != dict(missing, member="/fmp4/init.mp4")
+            or fmp4["complete"] != fmp4["restored"] or fmp4["restoredPtsIdentical"] is not True
+            or fmp4["restored"]["frames"] != 48 or mp4["absentBody"] != missing
+            or mp4["framesWithBody"] != mp4["restored"]["frames"] or mp4["framesWithBody"] != 48
+            or mp4["ptsIdentical"] is not True
+            or (mp4["correct"], mp4["generic"], mp4["contradictory"])
+            != ("video/mp4", "application/octet-stream", "video/mp2t")):
+        raise ValueError("Selection change controls differ")

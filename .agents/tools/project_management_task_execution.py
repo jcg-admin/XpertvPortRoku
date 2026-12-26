@@ -7,7 +7,7 @@ import project_management_reconciliation as audit
 from project_management_runtime_moves import (
     CATALOG_CONTEXT_RECEIPT, CATALOG_PLAYBACK_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
     MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-    MODULAR_PLAYBACK_RECEIPT, SEARCH_OVERLAY_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT, RESPONSIBILITY_SPLIT_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
+    SELECTION_BOUNDARIES_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SEARCH_OVERLAY_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT, RESPONSIBILITY_SPLIT_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
 )
 
 C06 = "XPR-TSK-ASIS-C06-01"
@@ -65,6 +65,8 @@ def apply(root, sheets, summary):
                       if (root / SEARCH_OVERLAY_RECEIPT).is_file() else None)
     modular_playback = (audit.read(root, MODULAR_PLAYBACK_RECEIPT)
                         if (root / MODULAR_PLAYBACK_RECEIPT).is_file() else None)
+    selection_boundaries = (audit.read(root, SELECTION_BOUNDARIES_RECEIPT)
+                            if (root / SELECTION_BOUNDARIES_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -214,6 +216,11 @@ def apply(root, sheets, summary):
                 active = "Recuperación y selección de fuentes con pruebas locales dirigidas."
                 progress = (f"{len(modular_playback['scopes'])} correcciones RED/GREEN; "
                             "pruebas físicas todavía no ejecutadas.")
+            if selection_boundaries:
+                revision = selection_boundaries["source_revision"]
+                active = "Selección, guía Vivo y recuperación verificadas en el entorno local."
+                progress = ("Evidencia dirigida separada del transporte y de la prueba física; "
+                            "sin aceptación nativa.")
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,
                     blocker or None, following])

@@ -26,8 +26,8 @@ class ModularBacklogTest(unittest.TestCase):
         rows = self.rows()
         self.assertEqual(len(rows), 8)
         self.assertEqual({row[1] for row in rows}, {"roku", "desktop"})
-        self.assertEqual(sum(row[7] == "queued" for row in rows), 6)
-        self.assertEqual(sum(row[7] == "in_progress" for row in rows), 2)
+        self.assertEqual(sum(row[7] == "queued" for row in rows), 4)
+        self.assertEqual(sum(row[7] == "in_progress" for row in rows), 4)
         self.assertEqual({row[13] for row in rows}, {"not_granted"})
 
     def test_rejects_reported_progress_without_evidence(self):

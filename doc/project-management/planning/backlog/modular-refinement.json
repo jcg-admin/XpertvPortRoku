@@ -21,7 +21,8 @@
       "residual": "Cualificación de continuidad en Roku físico pendiente del Quality Gate.",
       "acceptance": "not_granted",
       "evidence": [
-        "build/roku-only/node/vod_first_error.green.log"
+        "build/roku-only/node/vod_first_error.green.log",
+        "build/roku-only/node/live_current_error.green.log"
       ]
     },
     {
@@ -41,7 +42,9 @@
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-modular-playback/direct-media-loopback.json",
-        ".agents/workspace/connection-lifecycle/runs/coord-modular-playback/media-green.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-modular-playback/media-green.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-selection-boundaries/declared-contract.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-selection-boundaries/direct-media-loopback.json"
       ]
     },
     {
@@ -106,14 +109,16 @@
       "parent_task": "XPR-TSK-ASIS-C06-01",
       "owner": "XPR-COORD-01",
       "priority": "P1",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [],
       "entry": "Caracterizar foco, selección y cancelación con nodos sintéticos.",
       "done": "Componentes livianos reutilizables para estado, errores y foco; conservar interfaz es-MX sin exponer datos privados.",
       "test": "BrightScript sobre componentes productivos: Atrás, restauración del foco, reintento y eventos retirados.",
       "residual": "No sustituye cualificación de control remoto en Roku físico.",
       "acceptance": "not_granted",
-      "evidence": []
+      "evidence": [
+        ".agents/workspace/product-characterization/runs/coord-live-guide-width/after.log"
+      ]
     },
     {
       "key": "desktop-source-layout",
@@ -123,14 +128,16 @@
       "parent_task": "XPR-TSK-ASIS-D02-02",
       "owner": "XPR-COORD-01",
       "priority": "P2",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [],
       "entry": "Inventario de consumidores activos y prueba del proyecto net48 con ambas disposiciones en laboratorio.",
       "done": "Un localizador estricto por consumidor, salida equivalente y rechazo de rutas ambiguas sin alterar BLD07 ni evidencias históricas.",
       "test": "Ejecutar compilación real para cada disposición y regresiones portables; calificar Windows/net48 cuando Dirección lo autorice.",
       "residual": "El movimiento no se considera ejecutado por pruebas con SDK simulado.",
       "acceptance": "not_granted",
-      "evidence": []
+      "evidence": [
+        ".agents/workspace/connection-lifecycle/runs/coord-selection-boundaries/desktop-layout.log"
+      ]
     },
     {
       "key": "desktop-optional-boundaries",
