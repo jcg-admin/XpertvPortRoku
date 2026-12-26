@@ -19,6 +19,18 @@ def load(source, name):
         return archive.read(name)
 
 
+def load_named_task(source, current, historical):
+    """Selecciona una ruta de la revisión explícita sin aceptar duplicados."""
+    if source.is_dir():
+        names = [path for path in (current, historical) if (source / path).is_file()]
+    else:
+        with ZipFile(source) as archive:
+            names = [name for name in archive.namelist() if name in (current, historical)]
+    if len(names) != 1:
+        raise ValueError(f"Missing or ambiguous task source: {current}")
+    return load(source, names[0])
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("source", type=Path)

@@ -941,3 +941,63 @@ def apply_native_diagnostics_cut(root, sheets, summary):
     backlog = sheets["Product Backlog"]
     next(row for row in backlog["rows"] if row[0] == PBI)[
         backlog["headers"].index("PBI outstanding condition")] += note
+
+
+C06_ALIASES = "doc/project-management/planning/quality/c06-component-aliases.json"
+
+
+def checked_component_aliases(root, record):
+    """Comprueba identidades de ruta; no modifica resultados o fuentes históricas."""
+    from pathlib import PurePosixPath
+
+    base = record["baseline"]
+    audit.git(root, "merge-base", "--is-ancestor", base, "HEAD")
+    if record["scope"] != "rename_only_not_behavior":
+        raise ValueError("Component aliases cannot transfer acceptance")
+    components = audit.index_unique(record["components"], "new")
+    if not components or len({row["old"] for row in components.values()}) != len(components):
+        raise ValueError("Duplicate component alias")
+    prefix = "XuperTV Roku vmanguangua fixed/"
+    for new, row in components.items():
+        old, xml, revision = row["old"], row["xml"], row["verified_revision"]
+        paths = (old, new, xml)
+        if (len(set(paths)) != 3 or any(not p.startswith(prefix + "components/Tasks/")
+                or PurePosixPath(p).as_posix() != p or ".." in PurePosixPath(p).parts
+                for p in paths) or old in components):
+            raise ValueError("Unsafe or ambiguous component alias")
+        old_bytes = audit.git(root, "show", f"{base}:{old}")
+        original_xml = audit.git(root, "show", f"{base}:{xml}")
+        old_uri, new_uri = [("pkg:/" + p.removeprefix(prefix)).encode() for p in (old, new)]
+        if original_xml.count(old_uri) != 1 or new_uri in original_xml:
+            raise ValueError("Wrong historical component consumer")
+        if revision:
+            audit.git(root, "merge-base", "--is-ancestor", base, revision)
+            audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
+            if (audit.git(root, "show", f"{revision}:{new}") != old_bytes
+                    or audit.git(root, "show", f"{revision}:{xml}")
+                    != original_xml.replace(old_uri, new_uri)
+                    or audit.git(root, "ls-tree", "-r", "--name-only", revision, "--", old)):
+                raise ValueError("Verified rename does not preserve source or consumer identity")
+        yield new, old, xml, revision
+
+
+def apply_component_aliases(root, sheets, summary):
+    """Proyecta cambios previstos y verificados, sin sumar cobertura."""
+    aliases = list(checked_component_aliases(root, audit.read(root, C06_ALIASES)))
+    for new, old, xml, revision in aliases:
+        category = "c06_component_rename_verified" if revision else "c06_component_rename_planned"
+        source = f"{revision}:{xml}" if revision else "sin archivo nuevo verificado"
+        sheets["References"]["rows"].append([category, f"{new} → {old} | {source}", C06_ALIASES])
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[12] += (" Alias de componentes no aditivos en Referencias. ProbeTask: selección de "
+                "variante/origen y clasificación local; SrtTask: análisis de marcas y SRT por "
+                "HTTP loopback. La evidencia del entorno no acredita reproducción física.")
+    proof = ".agents/workspace/product-characterization/runs/coord-roku-semantic-tasks/profile.json"
+    results = audit.read(root, proof)
+    if results["renamed_files"] != 2 or results["physical"] != "NOT_RUN" or results["package_generated"] is not False:
+        raise ValueError("Unsupported semantic migration evidence")
+    rtm[10] += " | " + proof
+    sheets["Traceability Matrix"]["rows"].append([
+        proof, "EXERCISES_SCOPE", KEY, "offline_component_rename_characterization", proof])
+    verified = sum(bool(revision) for _, _, _, revision in aliases)
+    summary["c06_component_aliases"] = {"planned": len(aliases) - verified, "verified": verified}

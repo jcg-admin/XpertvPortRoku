@@ -733,6 +733,7 @@ def build(root):
     project_management_roku_native.apply_parallel_increments(root, sheets, summary)
     project_management_roku_native.apply_c06_candidate(root, sheets, summary)
     project_management_roku_native.apply_c06_evidence_classes(root, sheets, summary)
+    project_management_roku_native.apply_component_aliases(root, sheets, summary)
     project_management_roku_native.apply_physical_0006(root, sheets, summary)
     project_management_roku_native.apply_native_diagnostics_cut(root, sheets, summary)
     project_management_d05_flags.apply_flags_result(root, sheets, summary)

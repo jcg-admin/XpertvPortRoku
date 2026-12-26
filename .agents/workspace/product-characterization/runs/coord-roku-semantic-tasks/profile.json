@@ -1,0 +1,11 @@
+{
+  "preimage_files": 71,
+  "renamed_files": 2,
+  "inventory": 71,
+  "compile": "PASS",
+  "package_generated": false,
+  "physical": "NOT_RUN",
+  "task_probe_transcript": "SUMMARY semantic_task_probes 12 PASS 0 FAIL",
+  "live_vod_transcript": "SUMMARY live_vod_hls 15 PASS 0 FAIL",
+  "vod_origin_transcript": "SUMMARY vod_origin green 12 PASS 0 FAIL"
+}

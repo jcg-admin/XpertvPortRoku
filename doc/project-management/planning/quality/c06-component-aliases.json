@@ -1,0 +1,18 @@
+{
+  "baseline": "0a26b67d60c36ee3c3b17793d111d262cea8cf99",
+  "scope": "rename_only_not_behavior",
+  "components": [
+    {
+      "old": "XuperTV Roku vmanguangua fixed/components/Tasks/7be14.brs",
+      "new": "XuperTV Roku vmanguangua fixed/components/Tasks/vod_probe_task.brs",
+      "xml": "XuperTV Roku vmanguangua fixed/components/Tasks/ProbeTask.xml",
+      "verified_revision": "ccaef63adf02d1c631cf9bce81d979f157781869"
+    },
+    {
+      "old": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "new": "XuperTV Roku vmanguangua fixed/components/Tasks/subtitle_task.brs",
+      "xml": "XuperTV Roku vmanguangua fixed/components/Tasks/SrtTask.xml",
+      "verified_revision": "ccaef63adf02d1c631cf9bce81d979f157781869"
+    }
+  ]
+}

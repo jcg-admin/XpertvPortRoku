@@ -12,8 +12,8 @@ from threading import Thread
 
 APP = "XuperTV Roku vmanguangua fixed/"
 SOURCES = {
-    "components/Tasks/8f036.brs": ("ParseSrt", "ParseBlock", "HmsToSec"),
-    "components/5ac93.brs": ("RenderSubAt",),
+    ("components/Tasks/subtitle_task.brs", "components/Tasks/8f036.brs"): ("ParseSrt", "ParseBlock", "HmsToSec"),
+    ("components/5ac93.brs",): ("RenderSubAt",),
 }
 SUBTITLES = b"1\n00:00:01,000 --> 00:00:03,000\nALFA\n\n2\n00:00:06,000 --> 00:00:08,000\nBETA\n"
 
@@ -57,8 +57,17 @@ def download_fixture():
 def program(repo, revision, body):
     """Conserva las rutinas productivas y sustituye sólo los nodos visuales."""
     blocks = []
-    for path, names in SOURCES.items():
-        source = subprocess.check_output(["git", "-C", str(repo), "show", f"{revision}:{APP}{path}"])
+    for candidates, names in SOURCES.items():
+        files = subprocess.check_output(
+            ["git", "-C", str(repo), "ls-tree", "-r", "--name-only", "-z", revision,
+             "--", *(APP + path for path in candidates)]
+        ).decode().split("\0")
+        selected = [path for path in files if path]
+        if len(selected) != 1:
+            raise ValueError(f"Missing or ambiguous source: {candidates[0]}")
+        source = subprocess.check_output(
+            ["git", "-C", str(repo), "show", f"{revision}:{selected[0]}"]
+        )
         for name in names:
             expression = rb"^(sub|function) " + name.encode() + rb"\(.*?^end \1\b"
             (match,) = re.finditer(expression, source, re.M | re.S)

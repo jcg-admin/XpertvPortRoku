@@ -1,0 +1,1054 @@
+{
+  "revision": "0a26b67d60c36ee3c3b17793d111d262cea8cf99",
+  "opaque_file_count": 19,
+  "entries": [
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/components/03fa1.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/components/debug_screen.brs",
+      "blob": "de3547f0214f116641f26a46a3f1aa4796bc562c",
+      "sha256": "097cca911daaad98e6b65003e0fd6ba2cb5348586c672608ff81815766c7ae21",
+      "owner": "DebugScreen",
+      "responsibility": "Menú de depuración y acciones de interfaz.",
+      "key_functions": [
+        "init",
+        "OnShown",
+        "Fill",
+        "Highlight",
+        "onKeyEvent",
+        "Activate"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/flows-detail.rst",
+          "line": 26
+        },
+        {
+          "path": "doc/architecture/network.rst",
+          "line": 52
+        },
+        {
+          "path": "doc/architecture/ota.rst",
+          "line": 15
+        }
+      ],
+      "management_and_other_references": [
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/components/home_screen.brs",
+      "blob": "20fba1759b339a3529af85768d06a8d26152026e",
+      "sha256": "1ea7213de3944d395c2646eb6dc25133e6b788ea7eddc3429f0d294b7d7b4d72",
+      "owner": "HomeScreen",
+      "responsibility": "Navegación, catálogo, paginación, selección y arranque Live.",
+      "key_functions": [
+        "init",
+        "CountStarPress",
+        "OnClockTick",
+        "UpdateClock",
+        "OnStart",
+        "OnHalt",
+        "IsVodSection",
+        "IsLiveSection",
+        "PreviewBtnCount",
+        "SetGridError",
+        "LoadCategoriesForSection",
+        "LiveCategoryArray"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 23
+        },
+        {
+          "path": "doc/architecture/flows-detail.rst",
+          "line": 20
+        },
+        {
+          "path": "doc/architecture/media.rst",
+          "line": 4
+        },
+        {
+          "path": "doc/architecture/network.rst",
+          "line": 6
+        }
+      ],
+      "management_and_other_references": [
+        "doc/analysis/catalog.rst",
+        "doc/analysis/portal-operations.rst",
+        "doc/project-management/planning/backlog/product-backlog.json",
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/components/main_scene.brs",
+      "blob": "ce210d813a3c2c3efab2c2498bb36620615cb0c7",
+      "sha256": "1c5fab03f5a5dc7c2287011a126429dadca332af302173d09f37c0fcf334681f",
+      "owner": "MainScene",
+      "responsibility": "Arranque, entrada Home y callbacks de cuenta/renovación.",
+      "key_functions": [
+        "init",
+        "PlayStartupIntro",
+        "OnIntroAudioState",
+        "OnIntroTimeout",
+        "FinishIntro",
+        "TryEnterHome",
+        "onKeyEvent",
+        "OnShowSettings",
+        "OnSettingsAction",
+        "ShowSetup",
+        "ShowHome",
+        "OnShowDebug"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/MainScene.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 180
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 182
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 184
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 186
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 188
+        },
+        {
+          "path": "doc/architecture/flows-detail.rst",
+          "line": 16
+        },
+        {
+          "path": "doc/architecture/network.rst",
+          "line": 6
+        },
+        {
+          "path": "doc/architecture/ota.rst",
+          "line": 14
+        },
+        {
+          "path": "doc/architecture/ota.rst",
+          "line": 119
+        }
+      ],
+      "management_and_other_references": [
+        "doc/analysis/catalog.rst",
+        "doc/analysis/portal-operations.rst",
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/components/settings_screen.brs",
+      "blob": "caa055df86ff1b7b7669c9a19ae597b1467f9404",
+      "sha256": "38832e25d040e2e70422eae54299a6ba58c8f0d2f15b3a6fccac5d9703e46910",
+      "owner": "SettingsScreen",
+      "responsibility": "Preferencias y controles de interfaz; configuración de Bridge.",
+      "key_functions": [
+        "init",
+        "OnSettingsShown",
+        "RefreshBridgeLabel",
+        "CodecMarkColor",
+        "HighlightSettings",
+        "onKeyEvent",
+        "ActivateSetting",
+        "OpenBridgeDialog",
+        "OnBridgeDlgButton",
+        "OnBridgeDlgClosed",
+        "CloseBridgeDlg",
+        "TestBridgeConnection"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/SettingsScreen.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 24
+        },
+        {
+          "path": "doc/architecture/flows-detail.rst",
+          "line": 24
+        }
+      ],
+      "management_and_other_references": [
+        "doc/project-management/planning/backlog/product-backlog.json",
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/components/video_player.brs",
+      "blob": "c412afbed6a42728ddb389dded982d91445cfced",
+      "sha256": "644f0df59a372e30009d3bee5a77afc97ad6b32a789d95021578ac9d2fb4ca0f",
+      "owner": "VideoPlayer",
+      "responsibility": "Reproducción Live/VOD, estado, cambios de fuente, audio, subtítulos y OSD.",
+      "key_functions": [
+        "init",
+        "OnFavoriteChanged",
+        "OnStatusMessage",
+        "OnVideoFormat",
+        "OnAudioFormat",
+        "OnDisplayMode",
+        "OnTransport",
+        "NudgeSub",
+        "SeekBy",
+        "OnChannelLogoChanged",
+        "OnVodPosterUrlsChanged",
+        "ApplyVodCoverUrls"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 190
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 192
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 194
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 196
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 198
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 200
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 202
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 204
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 206
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 208
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 210
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 212
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 214
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 25
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 56
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 109
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 110
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 111
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 112
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 113
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 160
+        },
+        {
+          "path": "doc/architecture/audio.rst",
+          "line": 72
+        },
+        {
+          "path": "doc/architecture/bridge-flow.rst",
+          "line": 33
+        },
+        {
+          "path": "doc/architecture/bridge.rst",
+          "line": 5
+        },
+        {
+          "path": "doc/architecture/duration.rst",
+          "line": 4
+        },
+        {
+          "path": "doc/architecture/flows-detail.rst",
+          "line": 22
+        },
+        {
+          "path": "doc/architecture/media.rst",
+          "line": 4
+        },
+        {
+          "path": "doc/architecture/player-integration.rst",
+          "line": 6
+        },
+        {
+          "path": "doc/architecture/player-integration.rst",
+          "line": 117
+        },
+        {
+          "path": "doc/architecture/selector.rst",
+          "line": 21
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "line": 120
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "line": 136
+        },
+        {
+          "path": "doc/architecture/ts-proxy.rst",
+          "line": 5
+        },
+        {
+          "path": "doc/engineering/reach.rst",
+          "line": 25
+        },
+        {
+          "path": "doc/quality/quality-detail.rst",
+          "line": 5
+        },
+        {
+          "path": "doc/requirements/subtitle-contracts.rst",
+          "line": 6
+        }
+      ],
+      "management_and_other_references": [
+        "doc/analysis/portal-operations.rst",
+        "doc/project-management/planning/backlog/product-backlog.json",
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json",
+        "doc/project-management/succession/baseline.rst"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/components/Tasks/manifest_proxy.brs",
+      "blob": "5cd977cfe4bcf0c48fb3652b5cc7ad2bc8f162e9",
+      "sha256": "08350f06656b046ccb08c3c3f57f9f3ae46567d763d361c49d22c10e092404da",
+      "owner": "ManifestProxy",
+      "responsibility": "Reconstrucción de ventanas HLS y servicio local de manifiestos.",
+      "key_functions": [
+        "init",
+        "RunProxy",
+        "ServeOne",
+        "AccumulateAndBuild",
+        "IngestManifest",
+        "IsSegmentLine",
+        "AddSeg",
+        "SegKey",
+        "FetchManifest",
+        "SendManifest"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 226
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 228
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 230
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 41
+        },
+        {
+          "path": "doc/architecture/media.rst",
+          "line": 4
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "line": 29
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "line": 111
+        },
+        {
+          "path": "doc/engineering/reach.rst",
+          "line": 50
+        },
+        {
+          "path": "doc/quality/experiments/windows-hls.rst",
+          "line": 30
+        }
+      ],
+      "management_and_other_references": [
+        "doc/analysis/epochs-detail.rst",
+        "doc/project-management/planning/backlog/product-backlog.json",
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json",
+        "doc/project-management/succession/baseline.rst"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/components/Tasks/7be14.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/components/Tasks/vod_probe_task.brs",
+      "blob": "fde3e58a297bc3659c01319997a1b04531441162",
+      "sha256": "e03bd94129c3629d4886131b89806fc3b09aa4458b62eb981641a51d6d1d3707",
+      "owner": "ProbeTask",
+      "responsibility": "Sondeo HEAD y metadatos de una fuente VOD, distinto de CodecProbeTask y VodDurTask.",
+      "key_functions": [
+        "init",
+        "Probe",
+        "TryHead"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/ProbeTask.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/media.rst",
+          "line": 19
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "line": 23
+        }
+      ],
+      "management_and_other_references": [
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names.",
+        "Check native/lab copy and runner paths, retaining historical provenance; do not claim device retest."
+      ],
+      "state": "verified_rename",
+      "verified_revision": "ccaef63adf02d1c631cf9bce81d979f157781869"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/components/Tasks/subtitle_task.brs",
+      "blob": "fb1f49a50a1603a83b1b940dbcfbd305c2e2bdf6",
+      "sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "owner": "SrtTask",
+      "responsibility": "Carga de SubRip, decodificación de texto y conversión a cues.",
+      "key_functions": [
+        "init",
+        "RunSrt",
+        "BytesToUtf8",
+        "EncodeUtf8",
+        "IsValidUtf8",
+        "Cp1252",
+        "ParseSrt",
+        "ParseBlock",
+        "HmsToSec"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/SrtTask.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 42
+        },
+        {
+          "path": "doc/architecture/media.rst",
+          "line": 22
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "line": 35
+        },
+        {
+          "path": "doc/requirements/subtitle-contracts.rst",
+          "line": 6
+        }
+      ],
+      "management_and_other_references": [
+        "doc/project-management/planning/backlog/product-backlog.json",
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names.",
+        "Check native/lab copy and runner paths, retaining historical provenance; do not claim device retest."
+      ],
+      "state": "verified_rename",
+      "verified_revision": "ccaef63adf02d1c631cf9bce81d979f157781869"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/components/Tasks/portal_request_task.brs",
+      "blob": "083971a1054a2e58906577c2864dee7a43dcbee0",
+      "sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "owner": "XuperTask",
+      "responsibility": "Transporte Portal y manejo de resultados por tarea.",
+      "key_functions": [
+        "init",
+        "XuperTask",
+        "XuperSaveHost"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/XuperTask.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 240
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 26
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 127
+        },
+        {
+          "path": "doc/architecture/network.rst",
+          "line": 6
+        },
+        {
+          "path": "doc/architecture/portal-api/host-selection.rst",
+          "line": 14
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "line": 17
+        }
+      ],
+      "management_and_other_references": [
+        "doc/project-management/planning/backlog/product-backlog.json",
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/source/hardware_capabilities.brs",
+      "blob": "68c55007a19e54f2d425a40a64f7b62a46adc9dc",
+      "sha256": "ec679f0c1f37dd57c545314277168d4b1878717327831a8a7f2462603c8157a9",
+      "owner": "SceneGraph consumers",
+      "responsibility": "Perfiles y consulta de capacidades de reproducción.",
+      "key_functions": [
+        "Hardware_Decode",
+        "Hardware_YesNo",
+        "Hardware_Mark",
+        "Hardware_CodecLabel",
+        "Hardware_CodecFromMetadata",
+        "Hardware_CodecSupported",
+        "Hardware_Detect",
+        "Hardware_Summary",
+        "Hardware_DetailText",
+        "CodecCache_CodeToLabel",
+        "CodecCache_LabelToCode",
+        "CodecCache_Load"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/SettingsScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.xml",
+        "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 168
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 170
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 172
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 174
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 94
+        },
+        {
+          "path": "doc/architecture/portal-api/external-destinations.rst",
+          "line": 39
+        }
+      ],
+      "management_and_other_references": [
+        "doc/project-management/planning/backlog/product-backlog.json",
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json",
+        "doc/project-management/succession/baseline.rst"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/source/64be0.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/source/device_feature_flags.brs",
+      "blob": "dc5666bd1b7e7d7c88a71b6f6a8256b7642dec22",
+      "sha256": "e100a798f6de84193aa5effeff3239724314550eb973d66dc7abeaaba2d94f4f",
+      "owner": "SceneGraph consumers",
+      "responsibility": "Indicadores de activación y atributos de dispositivo.",
+      "key_functions": [
+        "v4a38",
+        "v4a39",
+        "v4a40"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/MainScene.xml"
+      ],
+      "documentation_locators": [],
+      "management_and_other_references": [
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names.",
+        "Rename file/import only; keep protocol, authorization, OTA and private handling behavior and identifiers untouched."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/source/portal_session_state.brs",
+      "blob": "63a86770ba1834df1e5736fdb9e7601896583293",
+      "sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "owner": "SceneGraph consumers",
+      "responsibility": "Estado y persistencia de sesión, selección de configuración y kit.",
+      "key_functions": [
+        "v4a18",
+        "v4a19",
+        "q9",
+        "v4a20",
+        "v4a19_otaPaths",
+        "v4a21_parseHex",
+        "v4a19_otaPref",
+        "v4a19_setOtaPref",
+        "v4a21_readRawActive",
+        "v4a21_saveOta",
+        "v4a21_resetCache",
+        "v4a21_activeKv"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/MainScene.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.xml",
+        "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 91
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 92
+        },
+        {
+          "path": "doc/architecture/flows-detail.rst",
+          "line": 42
+        },
+        {
+          "path": "doc/architecture/network.rst",
+          "line": 6
+        },
+        {
+          "path": "doc/architecture/ota.rst",
+          "line": 78
+        },
+        {
+          "path": "doc/architecture/portal-api/configuration.rst",
+          "line": 8
+        }
+      ],
+      "management_and_other_references": [
+        "doc/project-management/planning/backlog/product-backlog.json",
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names.",
+        "Rename file/import only; keep protocol, authorization, OTA and private handling behavior and identifiers untouched."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/source/8ce21.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/source/portal_identity_helpers.brs",
+      "blob": "f6b24f96988e3894bd9229436d66c023916589f2",
+      "sha256": "a7bb40117ca105f1c4a06180f15458d9f06c734419ca7329143d9d8615957f4c",
+      "owner": "SceneGraph consumers",
+      "responsibility": "Auxiliares de identidad del protocolo. No alterar sus cuerpos.",
+      "key_functions": [
+        "v4a16",
+        "v4a17"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/MainScene.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.xml",
+        "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml"
+      ],
+      "documentation_locators": [],
+      "management_and_other_references": [
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names.",
+        "Rename file/import only; keep protocol, authorization, OTA and private handling behavior and identifiers untouched."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/source/portal_api.brs",
+      "blob": "bbc9e4c92690b20495ae8ef33fe8480976e3cd21",
+      "sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "owner": "SceneGraph consumers",
+      "responsibility": "Operaciones Portal, serialización y despacho de tareas.",
+      "key_functions": [
+        "Q",
+        "JsonEsc",
+        "AsInt",
+        "Api_PortalHosts",
+        "Api_HostFromUrl",
+        "Api_BasePathOf",
+        "Api_PreferredPortalHost",
+        "Api_SavePreferredPortalHost",
+        "Api_ClearPreferredPortalHost",
+        "Api_PortalHeaders",
+        "Api_BuildPortalUrls",
+        "Api_OpTask"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/MainScene.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.xml",
+        "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 176
+        },
+        {
+          "path": "doc/architecture/as-is-code-baseline.rst",
+          "line": 178
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 40
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "line": 93
+        },
+        {
+          "path": "doc/architecture/flows-detail.rst",
+          "line": 44
+        },
+        {
+          "path": "doc/architecture/network.rst",
+          "line": 6
+        },
+        {
+          "path": "doc/architecture/ota.rst",
+          "line": 122
+        },
+        {
+          "path": "doc/architecture/portal-api/external-destinations.rst",
+          "line": 8
+        },
+        {
+          "path": "doc/architecture/portal-api/host-selection.rst",
+          "line": 8
+        },
+        {
+          "path": "doc/quality/quality-detail.rst",
+          "line": 4
+        }
+      ],
+      "management_and_other_references": [
+        "doc/analysis/catalog.rst",
+        "doc/project-management/planning/backlog/product-backlog.json",
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json",
+        "doc/project-management/succession/baseline.rst"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/source/visual_theme.brs",
+      "blob": "f486980592be7297c04fda552439ccf5165d8181",
+      "sha256": "8be09681de0ccaa9f11233360246b7d7deaacf5b66e1b426f2ea799a3907ca82",
+      "owner": "SceneGraph consumers",
+      "responsibility": "Constantes de tema visual.",
+      "key_functions": [
+        "THEME_BG",
+        "THEME_SURFACE",
+        "THEME_SURFACE2",
+        "THEME_LINE",
+        "THEME_RAIL",
+        "THEME_TEXT",
+        "THEME_MUTED",
+        "THEME_MUTED2",
+        "THEME_ACCENT",
+        "THEME_ACCENT_LT",
+        "THEME_ACCENT2",
+        "THEME_LIVE"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/SettingsScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+        "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/media.rst",
+          "line": 10
+        }
+      ],
+      "management_and_other_references": [
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/source/c31d8.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/source/brand_attribution.brs",
+      "blob": "be77fbbd0b1493778156594ad6bfa8c1ca09a104",
+      "sha256": "990b53682990e0b7bdb1c7c5e21f9ceb089f3ebe7c44ddcefd285db2609968fa",
+      "owner": "SceneGraph consumers",
+      "responsibility": "Atribución del producto.",
+      "key_functions": [
+        "Brand_Author",
+        "Brand_Copyright"
+      ],
+      "xml_imports": [],
+      "documentation_locators": [],
+      "management_and_other_references": [
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/source/channel_utilities.brs",
+      "blob": "9e12916a82f193d9121a652882441e5d1732991b",
+      "sha256": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481",
+      "owner": "SceneGraph consumers",
+      "responsibility": "Conversión, cadenas, dispositivo y utilitarios de capacidades.",
+      "key_functions": [
+        "BuildQueryString",
+        "EncodeUrl",
+        "GetDeviceId",
+        "GetAppVersion",
+        "IsValidStr",
+        "SafeStr",
+        "FormatClock12h",
+        "CanPlayVod",
+        "HevcDetalle"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/MainScene.xml",
+        "XuperTV Roku vmanguangua fixed/components/SettingsScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml",
+        "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml"
+      ],
+      "documentation_locators": [
+        {
+          "path": "doc/architecture/flows-detail.rst",
+          "line": 52
+        }
+      ],
+      "management_and_other_references": [
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/source/protocol_and_parental_controls.brs",
+      "blob": "319dc4e6afcb3468ade6933cf00e5ab0657d6f35",
+      "sha256": "0c6418edc62730b0d595f5da6fe135b85762ef3886351ccd8d63307e6e75723d",
+      "owner": "SceneGraph consumers",
+      "responsibility": "Utilidades de protocolo y control parental; no alterar sus cuerpos.",
+      "key_functions": [
+        "v4a01",
+        "v4a02",
+        "v4a03",
+        "v4a04",
+        "v4a05",
+        "v4a06",
+        "v4a07",
+        "v4a08",
+        "v4a09",
+        "v4a10",
+        "v4a11",
+        "v4a12"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/MainScene.xml",
+        "XuperTV Roku vmanguangua fixed/components/SettingsScreen.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.xml",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.xml",
+        "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml"
+      ],
+      "documentation_locators": [],
+      "management_and_other_references": [
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names.",
+        "Rename file/import only; keep protocol, authorization, OTA and private handling behavior and identifiers untouched."
+      ],
+      "state": "inventoried"
+    },
+    {
+      "old_path": "XuperTV Roku vmanguangua fixed/source/f08ac.brs",
+      "proposed_path": "XuperTV Roku vmanguangua fixed/source/help_content.brs",
+      "blob": "4811f17c59e7ed0705e64d20419db2f8fa931cf8",
+      "sha256": "45e3bec64f759622a5737dd2fbcc6fd80f48361127f6002c34413c1a98d9a20a",
+      "owner": "SceneGraph consumers",
+      "responsibility": "Contenido de ayuda.",
+      "key_functions": [
+        "Help_Get"
+      ],
+      "xml_imports": [
+        "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml"
+      ],
+      "documentation_locators": [],
+      "management_and_other_references": [
+        "doc/project-management/planning/quality/completion-acceptance.json",
+        "doc/project-management/planning/quality/completion-qualification.json"
+      ],
+      "risks": [
+        "Update pkg:/ imports and exact source extractors; preserve archived reports, frozen baseline references, hashes and component names."
+      ],
+      "state": "inventoried"
+    }
+  ]
+}

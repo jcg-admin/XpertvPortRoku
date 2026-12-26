@@ -11,7 +11,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from run_candidate_probes import ROKU, routines
-from run_master_handoff_probe import load
+from run_master_handoff_probe import load, load_named_task
 
 RED_LABELS = {
     "non-HLS body tries the alternate with its own headers",
@@ -29,7 +29,9 @@ def main():
     cli.add_argument("brs", type=Path)
     cli.add_argument("--expected", choices=("red", "green"), required=True)
     args = cli.parse_args()
-    task = routines(load(args.source, "components/Tasks/7be14.brs"), "ProbeCompatibleHls")
+    task = routines(load_named_task(
+        args.source, "components/Tasks/vod_probe_task.brs", "components/Tasks/7be14.brs"
+    ), "ProbeCompatibleHls")
     with tempfile.TemporaryDirectory(prefix="xpr-vod-origin-") as tmp:
         stage = Path(tmp)
         (stage / "manifest").write_text("title=VOD origin response probe\nmajor_version=1\n")

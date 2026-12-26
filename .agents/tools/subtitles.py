@@ -199,7 +199,7 @@ end sub
 
 
 def transport(ref):
-    code = extract(source("Tasks/8f036.brs", ref), "RunSrt")
+    code = extract(source("Tasks/8f036.brs" if ref else "Tasks/subtitle_task.brs", ref), "RunSrt")
     return (code.replace('CreateObject("roUrlTransfer")', 'MockTransfer()')
                 .replace('CreateObject("roByteArray")', 'MockBytes()')
                 .replace("DeleteFile(tmp)", "RecordDelete(tmp)")
