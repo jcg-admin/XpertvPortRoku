@@ -1,0 +1,183 @@
+diff --git a/components/17c82.brs b/components/17c82.brs
+index 1a565ef..45fb8f0 100644
+--- a/components/17c82.brs
++++ b/components/17c82.brs
+@@ -88,0 +89,4 @@ sub init()
++    m.vodPageTask = invalid
++    m.vodPageOrigin = ""
++    m.vodFailedPage = 0
++    m.vodRenewWaitPage = 0
+@@ -198,0 +203,2 @@ sub OnStart(event as Object)
++            else
++                ResumeVodPageAfterRenewal()
+@@ -230,0 +237 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
++    ResetVodPageRoute()
+@@ -380 +387,62 @@ end sub
+-sub LoadVodPage(page as Integer)
++function VodPageContext() as String
++    if m.navIdx < 0 or m.navIdx >= m.NAV.Count() then return ""
++    nav = m.NAV[m.navIdx]
++    if not IsVodSection(nav.id) or m.seriesMode then return ""
++    if m.catIdx < 0 or m.catIdx >= m.categories.Count() then return ""
++    cat = m.categories[m.catIdx]
++    return nav.id + "|" + SafeStr(nav.vodCol) + "|" + m.catIdx.ToStr() + "|" + SafeStr(cat.tag)
++end function
++function OwnedVodPageEvent(event as Object) as Boolean
++    src = event.GetRoSGNode()
++    if m.vodLoadingMore <> true or m.vodPageTask = invalid or src = invalid then return false
++    return m.vodPageTask.IsSameNode(src) and m.vodPageOrigin = VodPageContext()
++end function
++sub RetireVodPage()
++    task = m.vodPageTask
++    m.vodPageTask = invalid
++    m.vodLoadingMore = false
++    if task = invalid then return
++    if m.itemTask <> invalid and m.itemTask.IsSameNode(task) then m.itemTask = invalid
++    task.UnobserveField("rawResp")
++    task.UnobserveField("error")
++    task.control = "STOP"
++end sub
++sub ResetVodPageRoute()
++    RetireVodPage()
++    m.vodFailedPage = 0
++    m.vodRenewWaitPage = 0
++    m.vodPageOrigin = ""
++end sub
++sub ResumeVodPageAfterRenewal()
++    page = m.vodRenewWaitPage
++    m.vodRenewWaitPage = 0
++    if page = invalid or page < 1 or m.vodLoadingMore then return
++    if m.vodPageOrigin = "" or m.vodPageOrigin <> VodPageContext() then return
++    LoadVodPage(page, m.vodPageRetried, true)
++end sub
++function RetryFailedVodPage() as Boolean
++    if m.vodFailedPage = invalid or m.vodFailedPage < 1 then return false
++    if m.vodPageOrigin = "" or m.vodPageOrigin <> VodPageContext() then return false
++    if m.vodLoadingMore then return true
++    page = m.vodFailedPage
++    m.vodFailedPage = 0
++    m.errorDetail = ""
++    if page = 1 and m.rawItems.Count() = 0
++        m.gridState = "loading"
++        RenderGrid()
++    end if
++    LoadVodPage(page)
++    return true
++end function
++sub RecordVodPageFailure(page as Integer, detail as String)
++    m.vodFailedPage = page
++    if m.rawItems.Count() = 0
++        SetGridError("filter página " + page.ToStr(), detail)
++    else
++        ShowUiNotice("No se cargó la página " + page.ToStr() + ". Opciones para reintentar")
++    end if
++end sub
++sub LoadVodPage(page as Integer, retrying = false as Boolean, renewed = false as Boolean)
++    context = VodPageContext()
++    if context = "" or page < 1 then return
++    RetireVodPage()
+@@ -382 +450,5 @@ sub LoadVodPage(page as Integer)
+-    m.vodLoadingMore = true
++    m.vodPageOrigin = context
++    m.vodPageRetried = retrying
++    m.vodRenewRetried = renewed
++    m.vodRenewWaitPage = 0
++    m.vodFailedPage = 0
+@@ -386,4 +458,5 @@ sub LoadVodPage(page as Integer)
+-    m.itemTask = Api_OpTask("filter", { columnId: nav.vodCol, tag: SafeStr(cat.tag), page: page })
+-    if m.itemTask = invalid
+-        m.vodLoadingMore = false
+-        if m.items.Count() = 0 then m.gridState = "error" : RenderGrid()
++    task = Api_OpTask("filter", { columnId: nav.vodCol, tag: SafeStr(cat.tag), page: page })
++    m.itemTask = task
++    m.vodPageTask = task
++    if task = invalid
++        RecordVodPageFailure(page, "operación ausente")
+@@ -392,3 +465,4 @@ sub LoadVodPage(page as Integer)
+-    m.itemTask.ObserveField("rawResp", "OnVodPageResp")
+-    m.itemTask.ObserveField("error",   "OnVodPageError")
+-    m.itemTask.control = "RUN"
++    m.vodLoadingMore = true
++    task.ObserveField("rawResp", "OnVodPageResp")
++    task.ObserveField("error", "OnVodPageError")
++    task.control = "RUN"
+@@ -397,4 +471,5 @@ sub OnVodPageResp(event as Object)
+-    if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
+-    if not IsVodSection(m.NAV[m.navIdx].id) then return
+-    raw = event.GetData()
+-    data = Api_ParseOp(raw)
++    if not OwnedVodPageEvent(event) then return
++    page = m.pendingVodPage
++    RetireVodPage()
++    status = {renewing:false}
++    data = Api_ParseOp(event.GetData(), status)
+@@ -402,2 +477,6 @@ sub OnVodPageResp(event as Object)
+-        m.vodLoadingMore = false
+-        if m.rawItems.Count() = 0 then SetGridError("filter", "respuesta inválida: " + Left(SafeStr(raw), 220))
++        if status.renewing and not m.vodRenewRetried
++            m.vodRenewWaitPage = page
++            if m.rawItems.Count() > 0 then ShowUiNotice("Renovando la sesión")
++            return
++        end if
++        RecordVodPageFailure(page, "respuesta no utilizable")
+@@ -406,3 +485,2 @@ sub OnVodPageResp(event as Object)
+-    if type(data.assetList) <> "roArray"
+-        m.vodLoadingMore = false
+-        if m.rawItems.Count() = 0 then SetGridError("filter", "lista inválida")
++    if Type(data.assetList) <> "roArray"
++        RecordVodPageFailure(page, "lista inválida")
+@@ -411 +489,3 @@ sub OnVodPageResp(event as Object)
+-    m.vodPage = m.pendingVodPage
++    m.vodPage = page
++    m.vodFailedPage = 0
++    m.errorDetail = ""
+@@ -434,6 +514,13 @@ sub OnVodPageError(event as Object)
+-    if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
+-    if not IsVodSection(m.NAV[m.navIdx].id) then return
+-    if Api_LicenseGone(event.GetData()) then return
+-    m.vodLoadingMore = false
+-    if m.rawItems.Count() = 0
+-        SetGridError("filter página " + m.pendingVodPage.ToStr(), event.GetData())
++    if not OwnedVodPageEvent(event) then return
++    page = m.pendingVodPage
++    alreadyRetried = m.vodPageRetried
++    detail = SafeStr(event.GetData())
++    RetireVodPage()
++    if detail = "timeout_20s" or detail = "timeout_11s"
++        if not alreadyRetried
++            if m.rawItems.Count() > 0 then ShowUiNotice("Reintentando la página " + page.ToStr())
++            LoadVodPage(page, true, m.vodRenewRetried)
++            return
++        end if
++        RecordVodPageFailure(page, detail)
++        return
+@@ -440,0 +528 @@ sub OnVodPageError(event as Object)
++    RecordVodPageFailure(page, "solicitud no completada")
+@@ -445 +533 @@ sub MaybeLoadMoreVod()
+-    if m.vodLoadingMore = true then return
++    if m.vodLoadingMore = true or m.vodFailedPage > 0 or m.vodRenewWaitPage > 0 then return
+@@ -451,0 +540 @@ sub LoadItemsForCurrentCategory()
++    ResetVodPageRoute()
+@@ -3409,0 +3499 @@ sub OpenSeries(it as Object)
++    ResetVodPageRoute()
+@@ -4186,0 +4277 @@ sub EnterContent()
++            ResetVodPageRoute()
+@@ -4192,0 +4284 @@ sub EnterContent()
++            ResetVodPageRoute()
+@@ -4267,0 +4360 @@ sub RunSearch(term as String)
++    ResetVodPageRoute()
+@@ -4593,0 +4687 @@ function HandleRemoteKey(key as String) as Boolean
++        if m.region = "grid" and RetryFailedVodPage() then return true
+@@ -4700 +4794 @@ sub Select_()
+-            LoadItemsForCurrentCategory()
++            if not RetryFailedVodPage() then LoadItemsForCurrentCategory()
+diff --git a/manifest b/manifest
+index 78a6bde..1a0fbb0 100644
+--- a/manifest
++++ b/manifest
+@@ -2 +2 @@ title=XuperTV
+-subtitle=Candidato Roku-only 0003 · Edición Manguangua (by wastrike)
++subtitle=Candidato Roku-only 0003 (catálogo local) · Edición Manguangua (by wastrike)
+@@ -5 +5 @@ minor_version=0
+-build_version=52
++build_version=54

@@ -18,6 +18,7 @@ PATCH = "build/roku-only/channel-profile.patch"
 SECOND_PROFILE = "build/roku-only/channel-profile-0002.patch"
 HLS_PROFILE = "build/roku-only/channel-profile-0003.patch"
 NATIVE_PROFILE = "build/roku-only/channel-profile-0003-native.patch"
+CATALOG_RECOVERY = "build/roku-only/catalog-recovery.patch"
 OMIT = {
     "components/03fa1.brs", "components/DebugScreen.xml", "rsc/intro.mp3",
     "components/Tasks/BridgeTask.brs", "components/Tasks/BridgeTask.xml",
@@ -84,7 +85,7 @@ def validate(stage, inventory):
                 raise ValueError(f"Missing packaged resource in {path}: {ref!r}")
     manifest = (stage / "manifest").read_text(encoding="utf-8")
     version_lines = {line for line in manifest.splitlines() if line.startswith("build_version=")}
-    if version_lines not in ({"build_version=50"}, {"build_version=51"}, {"build_version=52"}, {"build_version=53"}):
+    if version_lines not in ({"build_version=50"}, {"build_version=51"}, {"build_version=52"}, {"build_version=53"}, {"build_version=54"}):
         raise ValueError("Unknown candidate profile version")
     if version_lines != {"build_version=50"}:
         for name in inventory:
@@ -112,26 +113,30 @@ def build(revision, output, bsc, profile="0001"):
                   exported.decode().split("\0") if path and admitted(path.removeprefix(CHANNEL + "/"))}
     if candidates != expected or OMIT - expected:
         raise ValueError(f"Unexpected runtime inventory: {sorted(candidates ^ expected)}")
-    patch = blob(revision, {"0001": PATCH, "0002": SECOND_PROFILE, "0003": HLS_PROFILE, "0003-native": NATIVE_PROFILE}[profile])
+    patch = blob(revision, {"0001": PATCH, "0002": SECOND_PROFILE, "0003": HLS_PROFILE, "0003-native": NATIVE_PROFILE, "0003-catalog": HLS_PROFILE}[profile])
+    patches = [patch]
+    if profile == "0003-catalog":
+        patches.append(blob(revision, CATALOG_RECOVERY))
     with tempfile.TemporaryDirectory(prefix="xpr-roku-only-") as tmp:
         stage = Path(tmp)
         for name in sorted(inventory):
             path = stage / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(blob(revision, f"{CHANNEL}/{name}"))
-        for changed, before in re.findall(
-                rb"(?m)^diff --git a/([^\n]+) b/[^\n]+\nindex ([a-f0-9]+)\.\.", patch):
-            observed = subprocess.check_output(
-                ["git", "hash-object", str(stage / changed.decode())], text=True).strip()
-            if not observed.startswith(before.decode()):
-                raise ValueError(f"Candidate preimage changed: {changed.decode()}")
-        subprocess.run(["git", "apply", "--unidiff-zero", "--whitespace=error", "-"], cwd=stage, input=patch, check=True)
+        for patch_part in patches:
+            for changed, before in re.findall(
+                    rb"(?m)^diff --git a/([^\n]+) b/[^\n]+\nindex ([a-f0-9]+)\.\.", patch_part):
+                observed = subprocess.check_output(
+                    ["git", "hash-object", str(stage / changed.decode())], text=True).strip()
+                if not observed.startswith(before.decode()):
+                    raise ValueError(f"Candidate preimage changed: {changed.decode()}")
+            subprocess.run(["git", "apply", "--unidiff-zero", "--whitespace=error", "-"], cwd=stage, input=patch_part, check=True)
         if profile == "0003-native":
             path = stage / "components/5ac93.brs"
             device_tests = blob(revision, "tests/roku/native/device_assertions.brs")
             path.write_bytes(path.read_bytes() + b"\n" + device_tests)
         validate(stage, inventory)
-        wanted_build = {"0001": "50", "0002": "51", "0003": "52", "0003-native": "53"}[profile]
+        wanted_build = {"0001": "50", "0002": "51", "0003": "52", "0003-native": "53", "0003-catalog": "54"}[profile]
         if f"build_version={wanted_build}" not in (stage / "manifest").read_text().splitlines():
             raise ValueError("Package version does not match the selected profile")
         version = subprocess.check_output([str(bsc), "--version"], text=True).strip()
@@ -154,7 +159,7 @@ def build(revision, output, bsc, profile="0001"):
                 raise ValueError("Candidate ZIP inventory changed")
             files = {name: sha(book.read(name)) for name in sorted(inventory)}
     proof = {
-        "source_revision": revision, "profile_sha256": sha(patch),
+        "source_revision": revision, "profile_sha256": sha(b"\n".join(patches)),
         "reference_sha256": sha(reference), "candidate_sha256": sha(output.read_bytes()),
         "candidate_bytes": output.stat().st_size, "files": files, "excluded": sorted(OMIT),
         "brighterscript": version, "node": subprocess.check_output(["node", "--version"], text=True).strip(),
@@ -166,7 +171,7 @@ def build(revision, output, bsc, profile="0001"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True)
-    parser.add_argument("--profile", choices=("0001", "0002", "0003", "0003-native"), default="0001")
+    parser.add_argument("--profile", choices=("0001", "0002", "0003", "0003-native", "0003-catalog"), default="0001")
     parser.add_argument("--bsc", required=True, type=Path)
     parser.add_argument("--proof", required=True, type=Path)
     parser.add_argument("output", type=Path)
