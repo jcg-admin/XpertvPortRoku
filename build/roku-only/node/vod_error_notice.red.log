@@ -1,0 +1,8 @@
+[XuperVideo] state=error mode= vod  errCode= invalid
+FAIL {"actual":1,"expected":0,"label":"Late Video error cannot advance current DirectPlay origin"}
+FAIL {"actual":1,"expected":0,"label":"Late Video error cannot restart current buffering"}
+[XuperVideo] state=error mode= vod  errCode= invalid
+PASS {"actual":1,"expected":1,"label":"Current error advances to the available alternate"}
+PASS {"actual":1,"expected":1,"label":"Current error launches alternate once"}
+FAILURES= 2
+SUMMARY red 2 PASS 2 FAIL
