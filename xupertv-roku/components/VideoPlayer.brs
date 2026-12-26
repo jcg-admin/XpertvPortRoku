@@ -1148,6 +1148,12 @@ end sub
 function TryNextVodVariant(reason as String) as Boolean
     nextIdx = m.vodVariantIdx + 1
     if m.vodVariants = invalid then return false
+    ' Sólo descartar alternativas con incompatibilidad comprobada.
+    while nextIdx < m.vodVariants.Count()
+        codec = SafeStr(m.vodVariants[nextIdx].codec)
+        if Hardware_CodecSupported(m.hardwareInfo, codec) <> false then exit while
+        nextIdx = nextIdx + 1
+    end while
     if nextIdx < m.vodVariants.Count()
         RetireVodSelection()
         m.vodVariantIdx = nextIdx
