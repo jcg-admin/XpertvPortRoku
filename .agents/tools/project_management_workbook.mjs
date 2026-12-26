@@ -147,6 +147,10 @@ const metrics = [
   ["Roku LAB: continuidad observada manualmente", has("References", "A", "roku_lab_positive_manual_continuity"), "Una ventana de 90 s, un canal; sin aprobación automatizada"],
   ["Roku LAB: corridas sin consola", has("References", "A", "roku_lab_console_unavailable"), "Disponibilidad de captura; no indica falla audiovisual"],
   ["Roku 0005: candidatos pendientes de cualificación", has("References", "A", "roku_only_0005_physical_pending"), "Candidato separado; no se transfieren los resultados de 0004 o LAB"],
+  ["Roku 0005: casos del acta preliminar", `SUMIF(${range("References", "A")},"roku_only_0005_reported_total",${range("References", "B")})`, "Denominador de la campaña informada, distinto de 0004 y LAB"],
+  ["Roku 0005: PASS reportados (acta preliminar)", `SUMIF(${range("References", "A")},"roku_only_0005_reported_pass",${range("References", "B")})`, "No equivale a aceptación individual"],
+  ["Roku 0005: FAIL reportados (acta preliminar)", `SUMIF(${range("References", "A")},"roku_only_0005_reported_fail",${range("References", "B")})`, "Fallas informadas; causa y casos individuales sin adjudicar"],
+  ["Roku 0005: NOT_RUN reportados (acta preliminar)", `SUMIF(${range("References", "A")},"roku_only_0005_reported_not_run",${range("References", "B")})`, "No se reasignan como casos de 0004"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],
 
 
@@ -320,6 +324,10 @@ const expected_populations = {
   "Roku LAB: continuidad observada manualmente": model.summary.parallel_qualification.manual_continuity_windows,
   "Roku LAB: corridas sin consola": model.summary.parallel_qualification.console_unavailable_reports,
   "Roku 0005: candidatos pendientes de cualificación": model.summary.roku_consolidated_0005.physical_pending,
+  "Roku 0005: casos del acta preliminar": model.summary.roku_consolidated_0005.reported_total,
+  "Roku 0005: PASS reportados (acta preliminar)": model.summary.roku_consolidated_0005.reported_pass,
+  "Roku 0005: FAIL reportados (acta preliminar)": model.summary.roku_consolidated_0005.reported_fail,
+  "Roku 0005: NOT_RUN reportados (acta preliminar)": model.summary.roku_consolidated_0005.reported_not_run,
   "Roku físico: casos con criterio pendiente": model.summary.roku_physical_diagnostic.cases_open,
 
   "Tareas iniciadas con evidencia histórica": model.summary.completion_control.historically_started ?? 0,

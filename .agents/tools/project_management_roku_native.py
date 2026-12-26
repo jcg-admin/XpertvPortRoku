@@ -661,3 +661,70 @@ def apply_consolidated_0005(root, sheets, summary):
     summary["roku_only_candidate"]["delivered"] = 5
     summary["roku_consolidated_0005"] = {"physical_pending": 1, "directed_local_assertions": 167,
                                          "native_accepted": 0}
+
+
+CONSOLIDATED_PHYSICAL = CONSOLIDATED + "physical-preliminary.json"
+
+
+def consolidated_physical_counts(report, package):
+    """Valida el acta agregada sin convertirla en casos individuales."""
+    counts = report["reported_counts"]
+    observations = report["observations"]
+    if (report["scope"] != "direction_reported_preliminary_aggregate"
+            or report["version"] != package["version"]
+            or report["candidate_sha256"] != package["sha256"]
+            or report["authority_message"] != "Sentinel_0a554581b7148191b14402d01933ec91"
+            or report["artifact_identity_authority"] != "Sentinel_7652cfbfab188191971772b75406b2d6"
+            or report["installed_and_started_reported"] is not True
+            or counts != {"PASS": 3, "FAIL": 5, "NOT_RUN": 3}
+            or any(type(value) is not int for value in counts.values())
+            or observations != {"live_playback": "failed_reported", "live_channel_switch": "failed_reported",
+                                "home_tile": "not_visible_reported", "menu_relaunch": "BLOCKED",
+                                "vod_qualification": "pending"}
+            or report["individual_case_mapping_verified"] is not False
+            or report["prior_results_carried_over"] is not False
+            or report["physical_acceptance"] != "not_granted"):
+        raise ValueError("Unsupported Roku-only 0005 preliminary adjudication")
+    return {"reported_pass": counts["PASS"], "reported_fail": counts["FAIL"],
+            "reported_not_run": counts["NOT_RUN"], "reported_total": sum(counts.values())}
+
+
+def apply_consolidated_physical(root, sheets, summary):
+    """Separa identidad de ZIP, ejecución física informada y aceptación."""
+    report = audit.read(root, CONSOLIDATED_PHYSICAL)
+    package = audit.read(root, CONSOLIDATED_RECEIPT)
+    counts = consolidated_physical_counts(report, package)
+    summary["roku_consolidated_0005"].update(counts)
+    refs = sheets["References"]["rows"]
+    refs.append(["roku_only_0005_direction_reported", "3 PASS · 5 FAIL · 3 NOT_RUN", CONSOLIDATED_PHYSICAL])
+    refs.extend([f"roku_only_0005_{key}", value, CONSOLIDATED_PHYSICAL] for key, value in counts.items())
+    delivered = next(row for row in sheets["Deliverables"]["rows"] if row[0] == package["name"])
+    delivered[1] = "installed_physical_preliminary_fail_open"
+    raw = (root / CONSOLIDATED_PHYSICAL).read_bytes()
+    sheets["Evidence Register"]["rows"].append([
+        TASK, "Roku-only 0005: acta física preliminar", CONSOLIDATED_PHYSICAL, audit.digest(raw), len(raw),
+        "Dirección", package["source_revision"], "available", "direction_attestation",
+        "physical_summary_not_individual_acceptance", CONSOLIDATED_PHYSICAL,
+    ])
+    sheets["Traceability Matrix"]["rows"].append([
+        CONSOLIDATED_PHYSICAL, "EXERCISES_SCOPE", KEY, "physical_report_no_acceptance", CONSOLIDATED_PHYSICAL,
+    ])
+    sheets["Audit Findings"]["rows"].extend([
+        [KEY, "0005: Vivo y cambio de canal", "open", "Dirección informó fallas de reproducción y transición.",
+         CONSOLIDATED_PHYSICAL, "Contrastar fuentes Live controladas; monitorear Video, transferencia y orden de eventos."],
+        [KEY, "0005: visibilidad después de Home", "open",
+         "Mosaico ausente; reapertura desde el menú BLOCKED. No acredita desinstalación.",
+         CONSOLIDATED_PHYSICAL, "Distinguir mosaico, primer plano, slot de desarrollo y ruta de reapertura."],
+    ])
+    action = (" 0005 2.0.55: Dirección verificó la identidad del ZIP e informó arranque y 11 resultados "
+              "agregados, sin correspondencia individual acreditada. VOD y autonomía siguen pendientes. "
+              "Separar Live, cambios de canal, visibilidad tras Home y reapertura bloqueada; sin traslado de resultados.")
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += action
+    task[20] += " | " + CONSOLIDATED_PHYSICAL
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += action
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + CONSOLIDATED_PHYSICAL
+    rtm[12] += action

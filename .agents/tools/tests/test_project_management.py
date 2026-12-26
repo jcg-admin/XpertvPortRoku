@@ -390,7 +390,8 @@ class ProjectManagementTest(unittest.TestCase):
 
     def test_consolidated_package_does_not_inherit_native_results(self):
         self.assertEqual(self.model["summary"]["roku_consolidated_0005"],
-                         {"physical_pending": 1, "directed_local_assertions": 167, "native_accepted": 0})
+                         {"physical_pending": 1, "directed_local_assertions": 167, "native_accepted": 0,
+                          "reported_pass": 3, "reported_fail": 5, "reported_not_run": 3, "reported_total": 11})
         self.assertEqual(self.model["summary"]["roku_catalog_candidate"]["physical_not_run"], 14)
         self.assertEqual(self.model["summary"]["functional_recheck"]["roku_regression_pass"], 362)
         self.assertEqual(sum(r[0] == "roku_only_0005_physical_pending" for r in self.rows("References")), 1)
