@@ -924,6 +924,15 @@ function StreamFormatForUrl(url as String) as String
     if fragmentPos > 0 then path = Left(path, fragmentPos - 1)
     queryPos = Instr(1, path, "?")
     if queryPos > 0 then path = Left(path, queryPos - 1)
+    authorityStart = 0
+    schemePos = Instr(1, path, "://")
+    if schemePos > 0 then authorityStart = schemePos + 3
+    if Left(path, 2) = "//" then authorityStart = 3
+    if authorityStart > 0
+        pathStart = Instr(authorityStart, path, "/")
+        if pathStart = 0 then return "hls"
+        path = Mid(path, pathStart)
+    end if
     if Right(path, 5) = ".m3u8" then return "hls"
     if Right(path, 4) = ".mpd" then return "dash"
     if Right(path, 4) = ".mp4" or Right(path, 4) = ".m4v" then return "mp4"
