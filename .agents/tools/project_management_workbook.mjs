@@ -143,7 +143,7 @@ const metrics = [
   ["Roku-only 0004: criterios bloqueados", has("References", "A", "roku_only_criterion_blocked"), "Reapertura desde menú; es un criterio de RO-01, no un caso adicional"],
   ["Roku LAB: instalaciones autorizadas", has("References", "A", "roku_0004_lab_install_authorized"), "Autorización supervisada de Dirección; no prueba instalación ni resultado"],
   ["Roku LAB: perfiles de ingeniería registrados", has("References", "A", "roku_0004_lab_ready_not_run"), "No se suma a los candidatos ni a los 18 casos de 0004"],
-  ["Roku LAB: episodios físicos reportados", has("References", "A", "roku_lab_reported_episode"), "Dos corridas distintas sin transferencia de aceptación a 0004"],
+  ["Roku LAB: episodios físicos reportados", has("References", "A", "roku_lab_reported_episode"), "Tres corridas distintas, sin transferir aceptación a 0004"],
   ["Roku LAB: continuidad observada manualmente", has("References", "A", "roku_lab_positive_manual_continuity"), "Una ventana de 90 s, un canal; sin aprobación automatizada"],
   ["Roku LAB: corridas sin consola", has("References", "A", "roku_lab_console_unavailable"), "Disponibilidad de captura; no indica falla audiovisual"],
   ["Roku físico: casos con criterio pendiente", has("References", "A", "roku_diagnostic_open"), "Carga HLS sin audio, audio en HLS/TS y visualización SubRip"],

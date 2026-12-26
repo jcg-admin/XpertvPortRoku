@@ -1,0 +1,27 @@
+{
+  "source": "Sentinel_f453492eee948191811b5c567fa6526b",
+  "manual_changes_source": "Sentinel_d684c9260f2c81919757663c49c239b0",
+  "scope": "direction_lab_aggregate_after_manual_channel_changes",
+  "version": "2.0.154",
+  "archive_sha256": "a3f8cecaacc514ae492649c3d8096f1b6f3d5a799f4b8a7d5b71ec7c4c1d3c57",
+  "seconds": 30,
+  "events_brightscript": 139,
+  "console_connected": true,
+  "monitor_interrupted": false,
+  "black_screen_after_channel_change": true,
+  "manual_channel_changes_occurred": true,
+  "per_attempt_trigger_known": false,
+  "reported_playing": {"attempt": 14, "position_start_s": 61, "position_end_s": 82},
+  "after_playing": [
+    {"attempt": 15, "buffer_percent": 100, "position_s": 0, "last_state": "stopped"},
+    {"attempt": 16, "buffer_percent": 33, "position_s": null, "last_state": "stopped"},
+    {"attempt": 17, "buffer_percent": 13, "position_s": null, "last_state": "stopped"},
+    {"attempt": 18, "buffer_percent": 97, "position_s": 0, "last_state": "stopped"},
+    {"attempt": 19, "buffer_percent": 33, "position_s": null, "last_state": "unfinished"}
+  ],
+  "successful_download_events": 7,
+  "explicit_video_errors_observed": 0,
+  "time_aligned_raw_events_available": false,
+  "watchdog_fix_in_installed_profile": false,
+  "automated_acceptance": "not_adjudicated"
+}

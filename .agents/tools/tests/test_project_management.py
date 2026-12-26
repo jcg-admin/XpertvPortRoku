@@ -379,8 +379,9 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(sum(row[0] == "roku_lab_reported_startup_failure" for row in refs), 1)
         self.assertEqual(sum(row[0] == "roku_lab_positive_manual_continuity" for row in refs), 1)
         self.assertEqual(sum(row[0] == "roku_lab_console_unavailable" for row in refs), 1)
+        self.assertEqual(sum(row[0] == "roku_lab_buffered_without_playing" for row in refs), 1)
         self.assertEqual(self.model["summary"]["parallel_qualification"],
-                         {"engineering_profiles_ready": 1, "engineering_native_results": 2,
+                         {"engineering_profiles_ready": 1, "engineering_native_results": 3,
                           "engineering_install_authorizations": 1, "engineering_native_accepted": 0,
                           "manual_continuity_windows": 1, "console_unavailable_reports": 1})
         deliverables = {row[0]: row[1] for row in self.rows("Deliverables")}

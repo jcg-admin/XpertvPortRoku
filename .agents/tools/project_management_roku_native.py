@@ -543,3 +543,55 @@ def apply_lab_continuity_observation(root, sheets, summary):
     rtm[12] += action
     summary["parallel_qualification"].update(engineering_native_results=2, engineering_native_accepted=0,
                                              manual_continuity_windows=1, console_unavailable_reports=1)
+
+
+LAB_CHANNEL_SWITCH = CANDIDATE + "lab-channel-switch-observation.json"
+
+
+def apply_lab_channel_switch(root, sheets, summary):
+    """Adjudica señales acotadas sin atribuir automáticamente los reintentos."""
+    report = audit.read(root, LAB_CHANNEL_SWITCH)
+    authority = audit.read(root, PARALLEL_QUALIFICATION)["lab_installation_authorization"]
+    later = [(item["attempt"], item["buffer_percent"], item["position_s"], item["last_state"])
+             for item in report["after_playing"]]
+    if (report["version"] != authority["version"] or report["archive_sha256"] != authority["sha256"]
+            or report["scope"] != "direction_lab_aggregate_after_manual_channel_changes"
+            or (report["seconds"], report["events_brightscript"]) != (30, 139)
+            or report["manual_channel_changes_occurred"] is not True
+            or report["black_screen_after_channel_change"] is not True
+            or report["console_connected"] is not True
+            or any(report[key] is not False for key in ("monitor_interrupted", "per_attempt_trigger_known",
+                   "time_aligned_raw_events_available", "watchdog_fix_in_installed_profile"))
+            or report["reported_playing"] != {"attempt": 14, "position_start_s": 61, "position_end_s": 82}
+            or later != [(15, 100, 0, "stopped"), (16, 33, None, "stopped"), (17, 13, None, "stopped"),
+                         (18, 97, 0, "stopped"), (19, 33, None, "unfinished")]
+            or report["successful_download_events"] != 7 or report["explicit_video_errors_observed"] != 0
+            or report["automated_acceptance"] != "not_adjudicated"):
+        raise ValueError("Unsupported LAB channel switch scope")
+    sheets["References"]["rows"].extend([
+        ["roku_lab_reported_episode", "channel_switch", LAB_CHANNEL_SWITCH],
+        ["roku_lab_buffered_without_playing", "97% y 100% | posición cero", LAB_CHANNEL_SWITCH],
+    ])
+    sheets["Traceability Matrix"]["rows"].append([
+        LAB_CHANNEL_SWITCH, "EXERCISES_SCOPE", KEY, "channel_switch_playing_not_established", LAB_CHANNEL_SWITCH,
+    ])
+    sheets["Audit Findings"]["rows"].append([
+        KEY, "LAB 2.0.154: cambio de canal con buffering sin playing", "open",
+        "Intento 14 avanzó de 61 a 82 s. Tras cambios manuales, los intentos 15–19 no acreditaron "
+        "playing; 97% y 100% con posición cero. Siete descargas con código 0 no acreditan decodificación.",
+        LAB_CHANNEL_SWITCH, "Conservar relojes de intento y captura; no clasificar las cinco "
+        "aperturas como reintentos automáticos ni adjudicar causa física.",
+    ])
+    action = (" Tercera corrida LAB: fallo de transición tras cambios manuales, con buffering "
+              "alto sin playing. No prueba quién originó cada apertura ni la eficacia física "
+              "de las correcciones locales.")
+    task = next(row for row in sheets["Task Board"]["rows"] if row[0] == TASK)
+    task[19] += action
+    task[20] += " | " + LAB_CHANNEL_SWITCH
+    backlog = sheets["Product Backlog"]
+    next(row for row in backlog["rows"] if row[0] == PBI)[
+        backlog["headers"].index("PBI outstanding condition")] += action
+    rtm = next(row for row in sheets["Operational RTM"]["rows"] if row[0] == KEY)
+    rtm[10] += " | " + LAB_CHANNEL_SWITCH
+    rtm[12] += action
+    summary["parallel_qualification"].update(engineering_native_results=3, engineering_native_accepted=0)

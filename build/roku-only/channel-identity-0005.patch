@@ -1,0 +1,17 @@
+diff --git a/manifest b/manifest
+index 1a0fbb0..c9974fc 100644
+--- a/manifest
++++ b/manifest
+@@ -2 +2 @@
+-subtitle=Candidato Roku-only 0003 (catálogo local) · Edición Manguangua (by wastrike)
++subtitle=Candidato Roku-only 0005 (catálogo local) · Edición Manguangua (by wastrike)
+@@ -5 +5 @@
+-build_version=54
++build_version=55
+diff --git a/components/SettingsScreen.xml b/components/SettingsScreen.xml
+index 9e468c4..f67fae5 100644
+--- a/components/SettingsScreen.xml
++++ b/components/SettingsScreen.xml
+@@ -68 +68 @@
+-    <Label text="Candidato Roku-only 0003 &#x00B7; Edici&#x00F3;n Manguangua (by wastrike)" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
++    <Label text="Candidato Roku-only 0005 &#x00B7; Edici&#x00F3;n Manguangua (by wastrike)" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
