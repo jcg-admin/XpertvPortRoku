@@ -3733,6 +3733,11 @@ sub OnRecoveryWatch(event as Object)
     if not t.isSameNode(m.watchTimer) then return
     if t.generation <> m.recoveryGeneration then return
     if m.recoveryState <> "LOADING" and m.recoveryState <> "PLAYING" then return
+    if t.kind = "buffering" and m.player.state <> "buffering"
+        m.watchTimer = invalid
+        t.control = "stop"
+        return
+    end if
     RecoveryQueue("timeout_" + SafeStr(t.kind))
 end sub
 function RecoveryKey(idx as Integer) as String
