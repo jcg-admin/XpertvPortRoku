@@ -1,19 +1,20 @@
 """Caracteriza la ruta Live de una aplicación Roku verificada, sin red."""
 import argparse
-from xml.etree import ElementTree
 from hashlib import sha256
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".agents/tools/roku"))
-from source_locator import alternatives
 import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from xml.etree import ElementTree
 from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "build/roku-only"))
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / ".agents/tools/roku"))
+sys.path.insert(0, str(ROOT / "build/roku-only"))
 from run_candidate_probes import routines  # noqa: E402
+from source_locator import alternatives  # noqa: E402
 
 
 def run(archive, brs, expected_sha):
