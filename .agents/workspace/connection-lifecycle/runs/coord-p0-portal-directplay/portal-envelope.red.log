@@ -1,0 +1,9 @@
+FAIL {"actual":false,"expected":true,"label":"Missing code is terminal without publishing"}
+FAIL {"actual":false,"expected":true,"label":"Object code is terminal without publishing"}
+FAIL {"actual":false,"expected":true,"label":"Array code is terminal without publishing"}
+PASS {"actual":true,"expected":true,"label":"Scalar application refusal is unchanged"}
+PASS {"actual":1,"expected":1,"label":"Application refusal remains terminal"}
+PASS {"actual":true,"expected":true,"label":"Valid envelope after transient transport still delivers"}
+PASS {"actual":1,"expected":1,"label":"Existing preference change remains bounded"}
+FAILURES= 3
+SUMMARY red 4/7
