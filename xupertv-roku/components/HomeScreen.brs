@@ -4260,17 +4260,29 @@ sub ShowSearchDialog()
     m.top.GetScene().dialog = dlg
 end sub
 sub OnSearchText(event as Object)
+    dlg = event.GetRoSGNode()
+    if dlg = invalid or m.searchDlg = invalid then return
+    if not dlg.isSameNode(m.searchDlg) then return
     m.searchText = SafeStr(event.GetData())
 end sub
 sub OnSearchButton(event as Object)
+    dlg = event.GetRoSGNode()
+    if dlg = invalid or m.searchDlg = invalid then return
+    if not dlg.isSameNode(m.searchDlg) then return
     idx = event.GetData()
     if idx = 1 then m.searchCancel = true   ' "Cancelar"
-    if m.searchDlg <> invalid then m.searchDlg.close = true
+    dlg.close = true
 end sub
 sub OnSearchClosed(event as Object)
+    dlg = event.GetRoSGNode()
+    if dlg = invalid or m.searchDlg = invalid then return
+    if not dlg.isSameNode(m.searchDlg) then return
     term = m.searchText
     cancel = m.searchCancel
     m.searchDlg = invalid
+    dlg.UnobserveField("text")
+    dlg.UnobserveField("buttonSelected")
+    dlg.UnobserveField("wasClosed")
     m.top.SetFocus(true)   ' devolver el foco a HomeScreen tras cerrar el teclado
     if not cancel and term <> invalid and Len(term) > 0 then RunSearch(term)
 end sub
