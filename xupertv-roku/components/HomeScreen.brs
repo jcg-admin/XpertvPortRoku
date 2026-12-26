@@ -3436,6 +3436,9 @@ sub OpenSeries(it as Object)
     m.itemTask.control = "RUN"
 end sub
 sub OnEpisodesResp(event as Object)
+    sender = event.GetRoSGNode()
+    if m.seriesMode <> true or sender = invalid or m.itemTask = invalid then return
+    if not m.itemTask.IsSameNode(sender) then return
     data = Api_ParseOp(event.GetData())
     eps = []
     if data <> invalid
@@ -3453,6 +3456,9 @@ sub OnEpisodesResp(event as Object)
     RenderHeader() : RenderGrid()
 end sub
 sub ExitSeries()
+    previousTask = m.itemTask
+    m.itemTask = invalid
+    if previousTask <> invalid then previousTask.control = "STOP"
     m.seriesMode      = false
     m.seriesContentId = ""
     if m.savedGrid <> invalid
