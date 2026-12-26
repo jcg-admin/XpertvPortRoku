@@ -7,8 +7,11 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[1] / "xupertv-roku/components/main_scene.brs"
+from source_locator import current
+
+ROOT = Path(__file__).resolve().parents[3]
+HERE = ROOT / "tests/roku"
+SOURCE = current(ROOT / "xupertv-roku", "components/MainScene.brs")
 FIXTURE = HERE / "fixtures/product-probes/renewal-callback-ownership.brs"
 
 
