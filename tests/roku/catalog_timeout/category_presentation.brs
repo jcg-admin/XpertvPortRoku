@@ -33,6 +33,6 @@ sub Main()
     check_value("Index preserves legacy name", "Fantasia", m.categories[10].name)
     check_value("Provider category label unchanged", "Categoría original", CategoryDisplayName({ name: "Categoría original" }))
     SetGridError("Catálogo", "non_json_response")
-    check_value("Visible localized error", "Catálogo: El servicio devolvió una respuesta inválida.", m.errorDetail)
+    check_value("Visible localized error", "Catálogo: El servicio devolvió datos inválidos. Vuelve a intentarlo más tarde.", m.errorDetail)
     print "FAILURES="; m.failures
 end sub
