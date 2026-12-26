@@ -52,3 +52,20 @@ no exporta el objeto, URL, ruta, título, cabecera o identificador del usuario.
 Si Dirección dispone del `results.json` depurado ya capturado, no se
 necesita repetir esa prueba para alinear tiempos existentes. La instrumentación
 nueva debe cualificarse antes de empaquetar; no altera el LAB instalado.
+
+## Segunda observación de Dirección
+
+En otra corrida del LAB original, Dirección observó **90 s de imagen y
+audio sin interrupción en un canal**, 90 muestras de monitor, pero
+sin conexión a la consola, sin eventos internos y sin casos JUnit
+ejecutados. Es evidencia manual positiva de esos 90 s. No acredita cambio
+de canal, no explica el episodio de arranque anterior y no se atribuye al
+watchdog futuro, ausente en el paquete instalado.
+
+La capa futura de transición Live→VOD retira el proxy Live antes de
+cualquiera de las dos entradas VOD, después de la capa de propiedad
+Live que ya se validó. La regresión reproduce un callback de Live que
+pisaba el VOD directo; no se imputa a ninguna de las pruebas físicas
+Live. La ruta VOD por identificador se compiló, sin ejecutar el
+flujo de proveedor. La prueba es local y deliberadamente causal en
+el código, no una inferencia desde los segundos observados.
