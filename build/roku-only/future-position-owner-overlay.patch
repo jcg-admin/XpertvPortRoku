@@ -1,0 +1,6 @@
+diff --git a/components/5ac93.brs b/components/5ac93.brs
+index 9849cc6..fab9c7a 100644
+--- a/components/5ac93.brs
++++ b/components/5ac93.brs
+@@ -2006,0 +2007 @@ sub OnPosition(event as Object)
++    if m.video = invalid or m.video.content = invalid then return
