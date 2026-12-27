@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / ".agents/tools"))
 from desktop_source_layout import desktop_source_path
 VERSION = re.compile(r"(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2}")
 OWNED_BRIDGE_SOURCE = "xupertv-desktop/bridge/XuperTvBridge.cs"
-BRIDGE_AUDIO_MAPPING = "BridgeAudioMapping.cs"
+BRIDGE_COMPANION_SOURCES = ("BridgeAudioMapping.cs", "BridgeEncoderArguments.cs")
 EXPECTED = "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
 
 
@@ -74,7 +74,7 @@ def source_plan(root):
         raise ValueError(f"Missing or indirect Desktop project: {project.relative_to(root)}")
     sources = (path,)
     if path.relative_to(root).as_posix() == OWNED_BRIDGE_SOURCE:
-        sources += (path.with_name(BRIDGE_AUDIO_MAPPING),)
+        sources += tuple(path.with_name(name) for name in BRIDGE_COMPANION_SOURCES)
     version = verify_compile_input(project, sources)
     for source in sources:
         if not source.is_file() or source.resolve(strict=True) != source:
