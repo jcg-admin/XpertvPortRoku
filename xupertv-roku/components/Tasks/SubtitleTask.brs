@@ -180,6 +180,6 @@ function ParseBlock(block as Dynamic, lineRx as Object, tsRx as Object, tagRx as
     if txt = "" then return invalid
     return { s: startS, e: endS, t: txt }
 end function
-function HmsToSec(h as String, mn as String, s as String, ms as String) as Float
-    return Val(h) * 3600.0 + Val(mn) * 60.0 + Val(s) + Val(ms) / 1000.0
+function HmsToSec(h as String, mn as String, s as String, fractionDigits as String) as Float
+    return Val(h) * 3600.0 + Val(mn) * 60.0 + Val(s) + Val("0." + fractionDigits)
 end function
