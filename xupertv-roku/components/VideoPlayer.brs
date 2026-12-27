@@ -1585,6 +1585,7 @@ end sub
 
 
 sub OnPosition(event as Object)
+    if m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
     if m.video = invalid or m.video.content = invalid then return
     src = event.GetRoSGNode()
     if src = invalid then return
