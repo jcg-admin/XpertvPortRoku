@@ -1919,6 +1919,11 @@ sub OnControlChanged(event as Object)
         RetireVodWatchdog()
         SetPlaybackUiState("none")
         ClosePlayerMenu()
+        if m.osdMode = "vod"
+            m.vodVariants = []
+            m.tsSelectable = false
+            m.tsAudioTracks = invalid
+        end if
         m.vodRetryProgress = invalid
         m.vodRetrySeek = invalid
         m.pendingVodSeek = 0

@@ -1,0 +1,11 @@
+PASS {"actual":true,"expected":true,"label":"Non-stop command preserves current feedback"}
+PASS {"actual":true,"expected":true,"label":"Stop still clears video and advances both generations"}
+PASS {"actual":false,"expected":false,"label":"Stop clears on-screen feedback"}
+PASS {"actual":true,"expected":true,"label":"Stop detaches and retires the feedback timer"}
+PASS {"actual":true,"expected":true,"label":"Stop hides both playback OSDs immediately"}
+PASS {"actual":true,"expected":true,"label":"Stop detaches the OSD timer observer"}
+PASS {"actual":true,"expected":true,"label":"Queued old OSD fire cannot hide a newly shown overlay"}
+PASS {"actual":true,"expected":true,"label":"Stop retires the prior title's offered variants and TS tracks"}
+PASS {"actual":0,"expected":0,"label":"A retired quality choice cannot reopen a stopped title"}
+FAILURES= 0
+SUMMARY data-green 9 PASS 0 FAIL
