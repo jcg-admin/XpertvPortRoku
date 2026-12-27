@@ -1,0 +1,48 @@
+PASS {"actual":"vod:Movie title,live:Live title","expected":"vod:Movie title,live:Live title","label":"A movie cannot evict a channel with the same identifier"}
+PASS {"actual":"live:Live updated,vod:Movie title","expected":"live:Live updated,vod:Movie title","label":"Revisiting a channel replaces only that channel record"}
+PASS {"actual":"vod:Watched again","expected":"vod:Watched again","label":"Rewatching the same VOD item does not duplicate it"}
+PASS {"actual":true,"expected":true,"label":"History remains newest-first and capped at ten"}
+PASS {"actual":2,"expected":2,"label":"Ignore non-record entries in saved history"}
+PASS {"actual":"First,Second","expected":"First,Second","label":"Keep valid neighboring history rows in order"}
+FAIL {"actual":"vod:Second anonymous movie","expected":"vod:Second anonymous movie,vod:First anonymous movie","label":"Unidentified films are not assumed to be the same entry"}
+FAILURES= 1
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    'PASS',
+    'PASS',
+    'PASS',
+    'PASS',
+    'PASS',
+    'PASS',
++   'FAIL'
+-   'PASS'
+  ]
+
+    at file:///tmp/xpr-history-empty-key.vdBXPW/build/roku-only/node/run_history_list_identity.mjs:40:10
+    at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'PASS', 'PASS',
+    'PASS', 'PASS',
+    'PASS', 'PASS',
+    'FAIL'
+  ],
+  expected: [
+    'PASS', 'PASS',
+    'PASS', 'PASS',
+    'PASS', 'PASS',
+    'PASS'
+  ],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v22.16.0
