@@ -40,7 +40,7 @@ sub init()
     m.vodSubs     = []
     m.subTracks   = []
     m.subCues     = []
-    m.subCache    = {}
+    m.subCache    = CreateSubtitleCache()
     m.subLangIdx  = -1        ' -1 = apagado
     m.subCueIdx   = 0         ' cursor: última cue mostrada
     m.subOffset   = 2.0

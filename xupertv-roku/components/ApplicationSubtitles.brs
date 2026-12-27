@@ -17,10 +17,16 @@ sub CycleSub()
         LoadSub(SafeStr(sub_.url))
     end if
 end sub
+function CreateSubtitleCache() as Object
+    cache = {}
+    ' La ruta y la consulta identifican el recurso con su capitalización.
+    cache.SetModeCaseSensitive()
+    return cache
+end function
 sub ResetSubContent()
     SubOff()
     m.subLangIdx = -1
-    m.subCache = {}
+    m.subCache = CreateSubtitleCache()
     m.vodSubs = []
 end sub
 sub SubOff()

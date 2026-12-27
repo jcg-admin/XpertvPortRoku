@@ -15,6 +15,7 @@ const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "startup-red", "startup-green", "url-red", "url-green"].includes(phase), "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
 const subtitles = readFileSync(join(source, "components/ApplicationSubtitles.brs"), "utf8");
 const parts = [
+  ...(subtitles.includes("function CreateSubtitleCache(") ? [routine(subtitles, "CreateSubtitleCache")] : []),
   ...["OnSrtParsed", "SubOff", "LoadSub", "ResetSubContent", "SubtitlePosition", "RenderSubAt"]
     .map((name) => routine(subtitles, name).replace('CreateObject("roSGNode", "SubtitleTask")', "CreateFixtureSubtitleTask()")),
   `function CheckSubtitleStartup() as Boolean\nreturn ${phase.startsWith("startup-")}\nend function`,
