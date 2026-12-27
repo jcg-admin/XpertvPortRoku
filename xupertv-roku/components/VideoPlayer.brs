@@ -1511,6 +1511,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     end if
     ' Sólo se pueden identificar avisos encolados antes del cambio de fuente.
     if m.videoStateHasNoticeEpoch = true or m.audioTracksHaveNoticeEpoch = true then m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
+    m.vodPreviousNativeDuration = m.video.duration
     m.video.content = content
     if not isLive then m.vodSourceInstalled = true
     SetPlaybackUiState("loading")
