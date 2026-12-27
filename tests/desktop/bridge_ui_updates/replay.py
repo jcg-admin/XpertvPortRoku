@@ -21,6 +21,14 @@ def main():
     companion = bridge / "BridgeUiUpdates.cs"
     source = (companion if companion.is_file() else bridge / "XuperTvBridge.cs").read_text(encoding="utf-8-sig")
     methods = source[source.index("        private void SetStreamLabel("):source.rindex("\n    }")]
+    main_source = (bridge / "XuperTvBridge.cs").read_text(encoding="utf-8-sig")
+    start = main_source.index("        private void StopServer()")
+    stop = main_source.index("        private void ShutdownAll()", start)
+    methods += "\n" + main_source[start:stop]
+    if "        private void PresentStoppedServer()" in source:
+        start = source.index("        private void PresentStoppedServer()")
+        stop = source.index("        private void SetStreamLabel(", start)
+        methods += "\n" + source[start:stop]
     program = output / "UiUpdates.cs"
     program.write_text("using System;\ninternal sealed partial class Replay {\n" + methods + "\n}\n",
                        encoding="utf-8")
