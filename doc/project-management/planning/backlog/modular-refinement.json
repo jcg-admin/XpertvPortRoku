@@ -410,6 +410,8 @@
       "residual": "Falta vigencia y reconciliación de procedencia entre observación local y CDN.",
       "acceptance": "not_granted",
       "evidence": [
+        ".agents/workspace/product-characterization/runs/coord-codec-edition-badge/red.log",
+        ".agents/workspace/product-characterization/runs/coord-codec-edition-badge/green.log",
         ".agents/workspace/connection-lifecycle/runs/coord-codec-cache-order-repair/green.log",
         ".agents/workspace/connection-lifecycle/runs/coord-codec-cache-read-shape/green.log"
       ],
@@ -714,7 +716,9 @@
         ".agents/workspace/product-characterization/runs/coord-catalog-viewport/after.log",
         ".agents/workspace/product-characterization/runs/coord-grid-direction/after.log",
         ".agents/workspace/connection-lifecycle/runs/coord-favorite-toast-owner/green.log",
-        ".agents/workspace/product-characterization/runs/coord-settings-options/after.log"
+        ".agents/workspace/product-characterization/runs/coord-settings-options/after.log",
+        "build/roku-only/node/video_layout_module.before.log",
+        "build/roku-only/node/video_layout_module.after.log"
       ],
       "context": "xupertv-roku/source/SceneOverlayNavigation.brs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"
@@ -787,7 +791,8 @@
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-integral-backlog/inventory.json",
         ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/naming-inventory.json",
-        ".agents/workspace/build-engineering/runs/coord-vod-active-fixture-names/equivalence.log"
+        ".agents/workspace/build-engineering/runs/coord-vod-active-fixture-names/equivalence.log",
+        ".agents/workspace/build-engineering/runs/coord-vod-seek-live-error-fixture-names/equivalence.log"
       ],
       "context": "doc/engineering/semantic-baseline.rst",
       "disposition": "avance verificable local; el criterio integral permanece abierto"
@@ -902,7 +907,10 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-hls-file-reads/lifetime-negative.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-hls-file-reads/preflight.json",
         ".agents/workspace/build-engineering/runs/coord-bridge-retired-session/before.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-retired-session/after.log"
+        ".agents/workspace/build-engineering/runs/coord-bridge-retired-session/after.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-dispose-producer/before.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-dispose-producer/after.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-dispose-producer/preflight.json"
       ],
       "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"

@@ -52,7 +52,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        seis fixtures de transporte conservaron su comportamiento en
        23 controles equivalentes. Tres fixtures VOD vigentes se
        renombraron sin cambiar sus bytes; 27 controles conservaron
-       la salida. La preparación reconoce un solo
+       la salida. Los fixtures de posicionamiento VOD con duración
+       finita y errores Live también pasaron a PascalCase: ocho
+       resultados equivalentes, sin ampliar cobertura. La preparación reconoce un solo
        sitio de loopback Live en la ruta versionada correspondiente y
        rechaza sitios duplicados y otros literales privados: 15/15 y
        validación real de preparación, sin generar ZIP. Un control
@@ -131,6 +133,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        ambos estados: RED 9/11; GREEN 11/11. Si el catálogo está
        cargando o en error, terminar la sonda de códec no oculta
        ese estado: RED 6/8; GREEN 8/8. Una respuesta diferida no
+       Los resultados de sonda sólo pintan directamente el indicador
+       de la edición exacta (RED 6/9; GREEN 9/9). No cambió el uso
+       de pistas históricas ni la política de compatibilidad.
        abre la ruta sólo resaltada (5/5), y un temporizador retirado
        no borra un aviso de filtro vigente (RED 1/4; GREEN 4/4).
      - Confirmar catálogo Live/VOD, selección y retorno de foco con control
@@ -177,6 +182,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        ``NativeAudioPreference.brs`` separa la observación de pistas
        nativas y la selección automática de idioma: 12 controles
        equivalentes, sin acreditar audibilidad física.
+       ``VideoViewportLayout.brs`` separa geometría, formato y zoom:
+       ocho controles equivalentes, con dobles de campos SceneGraph.
+       No acredita la geometría en pantalla física.
        ``TsAudioPlayback.brs`` separa la propiedad del proxy, el manejo
        de pistas y la alternativa directa: ocho controles equivalentes
        sin verificar transporte ni reproducción físicos.
@@ -258,6 +266,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        La rutina productiva de retiro también rechaza las épocas de
        admisión STOP y productor retiradas ante un sucesor con el
        mismo SID: diez controles preservados y dos dirigidos (12/12).
+       La separación posterior de la liberación del productor conservó
+       los mismos 12 resultados portables byte por byte, sin cambiar
+       la propiedad, los límites del bloqueo ni el orden de limpieza.
        No se usó el parser HTTP ni Windows.
        La verificación fuera de línea de Restore y ResolveReferences
        reunió siete fuentes y 12 referencias, sin generar el EXE.
