@@ -1,0 +1,13 @@
+[XuperBridge] Playing HLS enc= H.264
+PASS {"actual":true,"expected":true,"label":"Response installs Bridge and releases its request"}
+FAIL {"actual":false,"expected":true,"label":"Install timeout requests one stop on the installed host and SID"}
+FAIL {"actual":false,"expected":true,"label":"Timeout ends local Bridge ownership"}
+FAIL {"actual":0,"expected":1,"label":"Duplicate fire cannot send a second Bridge stop"}
+[XuperBridge] Playing HLS enc= H.264
+PASS {"actual":true,"expected":true,"label":"Successor installs separately from the unobserved old stop result"}
+PASS {"actual":true,"expected":true,"label":"Direct timeout does not start Bridge stop"}
+[XuperBridge] Playing HLS enc= H.264
+PASS {"actual":true,"expected":true,"label":"Live callback cannot stop an installed Bridge"}
+[XuperBridge] Playing HLS enc= H.264
+PASS {"actual":0,"expected":0,"label":"Missing host cannot issue an unscoped stop"}
+FAILURES= 3
