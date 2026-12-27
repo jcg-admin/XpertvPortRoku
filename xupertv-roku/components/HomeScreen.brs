@@ -592,6 +592,10 @@ sub LoadItemsForCurrentCategory()
     m.itemTask = Api_OpTask("channels", { columnId: GetCatId(cat) })
     if m.itemTask = invalid
         m.activeItemCacheKey = invalid
+        if nav.id = "vivo" and m.startupActive = true
+            if TryNextStartupCategory() then return
+            m.startupActive = false
+        end if
         if m.fullPanelWaiting = true
             m.fullPanelWaiting = false
             m.fullPanelMode = "categories"
