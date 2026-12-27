@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [brs, source, phase] = process.argv.slice(2);
-assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "green"].includes(phase));
+assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "filtered-red", "green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
   "ApplyVodFilter", "EnsureRowVisible", "EnterContent", "RetireCatalogItemTask"];
@@ -31,7 +31,7 @@ const check = readFileSync(new URL("../../../tests/roku/check_value.brs", import
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-partial-"));
 try {
   const program = join(dir, "Probe.brs");
-  const settingsCases = ["settings-red", "green"].includes(phase);
+  const settingsCases = ["settings-red", "filtered-red", "green"].includes(phase);
   const executableFixture = settingsCases ? fixture : fixture.replace("    CheckSettingsPagination()", "");
   writeFileSync(program, [...blocks, executableFixture, check].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding:"utf8", timeout:15000});
@@ -42,8 +42,8 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
   assert.deepEqual(outcomes, phase === "red" ?
     ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS","FAIL","FAIL"] :
-    phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : phase === "settings-red" ? [...Array(12).fill("PASS"), "PASS", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "FAIL"] :
-    Array(19).fill("PASS"));
+    phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : phase === "settings-red" ? [...Array(12).fill("PASS"), "PASS", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "FAIL", "FAIL", "FAIL"] :
+    phase === "filtered-red" ? [...Array(19).fill("PASS"), "FAIL", "PASS"] : Array(21).fill("PASS"));
   const fails = outcomes.filter(result => result === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));
   console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);

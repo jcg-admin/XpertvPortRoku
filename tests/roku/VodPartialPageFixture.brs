@@ -169,4 +169,12 @@ sub CheckSettingsPagination()
     m.pendingVodPage = 1
     OpenSettingsFromCatalog()
     check_value("Settings cancels an initial load without leaving a spinner", true, m.gridState = "error" and m.region = "grid" and not m.vodLoadingMore and m.vodFailedPage = 1)
+
+    PreparePage()
+    m.items = []
+    m.vodFilter = "only_hevc"
+    m.gridState = "loading"
+    OpenSettingsFromCatalog()
+    check_value("Settings stops filtered loading with no visible rows", "empty", m.gridState)
+    check_value("Settings preserves filtered rows and their retry page", true, m.rawItems.Count() = 2 and m.vodFilter = "only_hevc" and m.vodFailedPage = 2 and not m.vodLoadingMore)
 end sub
