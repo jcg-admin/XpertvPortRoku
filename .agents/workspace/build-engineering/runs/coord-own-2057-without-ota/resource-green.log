@@ -1,0 +1,11 @@
+PASS {"actual":"pkg:current","expected":"pkg:current","label":"Clean load uses installed package"}
+PASS {"actual":0,"expected":0,"label":"Clean load never consults legacy preferences"}
+PASS {"actual":"pkg:current","expected":"pkg:current","label":"Manual update ignores higher-version legacy resource"}
+PASS {"actual":"pkg:/fixture.dat","expected":"pkg:/fixture.dat","label":"Manual update reads only bundled bytes"}
+PASS {"actual":true,"expected":true,"label":"Manual update leaves unrelated and legacy preferences untouched"}
+PASS {"actual":"pkg:/fixture.dat","expected":"pkg:/fixture.dat","label":"Legacy generation cannot invalidate installed resource cache"}
+PASS {"actual":true,"expected":true,"label":"Missing bundled resource never falls back to legacy"}
+PASS {"actual":"pkg:/fixture.dat","expected":"pkg:/fixture.dat","label":"Missing bundled resource touches no legacy path"}
+PASS {"actual":0,"expected":0,"label":"Missing bundled resource leaves registry untouched"}
+FAILURES= 0
+SUMMARY green 9 PASS 0 FAIL

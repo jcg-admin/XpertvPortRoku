@@ -1,0 +1,6 @@
+PASS {"actual":1,"expected":1,"label":"Cold startup enters the existing automatic activation once"}
+PASS {"actual":false,"expected":false,"label":"Cold startup waits for activation before showing Home"}
+PASS {"actual":true,"expected":true,"label":"Replacing installed sources preserves a reusable session"}
+PASS {"actual":false,"expected":false,"label":"Startup completion is consumed once"}
+PASS {"actual":"XuperTV 2.0.57","expected":"XuperTV 2.0.57","label":"Settings reports identity from the manually installed manifest"}
+FAILURES= 0

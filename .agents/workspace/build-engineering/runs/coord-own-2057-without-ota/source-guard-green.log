@@ -1,0 +1,11 @@
+usage: prepare_sources.py [-h] --revision REVISION --proof PROOF output
+prepare_sources.py: error: Source or receipt destination already exists
+........usage: prepare_sources.py [-h] --revision REVISION --proof PROOF output
+prepare_sources.py: error: Source and receipt destinations must be separate
+usage: prepare_sources.py [-h] --revision REVISION --proof PROOF output
+prepare_sources.py: error: Source and receipt destinations must be separate
+......
+----------------------------------------------------------------------
+Ran 14 tests in 0.030s
+
+OK

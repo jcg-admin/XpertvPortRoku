@@ -216,10 +216,13 @@
         ".agents/workspace/build-engineering/runs/coord-first-owned-build-preflight/evidence-for-review.json",
         ".agents/workspace/build-engineering/runs/coord-first-owned-build-preflight/quality-gate.json",
         ".agents/workspace/build-engineering/runs/coord-first-owned-build-preflight/bridge-preflight.json",
-        ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/evidence-for-review.json"
+        ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/evidence-for-review.json",
+        ".agents/workspace/build-engineering/runs/coord-own-2057-without-ota/evidence-for-review.json",
+        ".agents/workspace/build-engineering/runs/coord-own-2057-without-ota/contract-comparison.json",
+        ".agents/workspace/build-engineering/runs/coord-own-2057-without-ota/quality-gate.json"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
-      "residual": "Insumos net48 localmente verificados. Las tres evidencias de Roku 2.0.57 se concilian sobre 6aa41d6f y sustituyen la propuesta de la cadena no publicada anterior. Falta adjudicar alcance, revisión, acción, huellas y contrato de empaquetado.",
+      "residual": "Insumos net48 localmente verificados e intactos. Las evidencias del sucesor Roku 2.0.57 sin OTA se concilian sobre 90d68237, sin incorporar el trabajo posterior de UI. Falta adjudicar alcance, revisión, acción, huellas y contrato de empaquetado. La cualificación nativa no se ejecutó.",
       "priority": "P0"
     },
     {

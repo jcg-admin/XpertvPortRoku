@@ -1,0 +1,27 @@
+{
+  "cold_manual_upgrade_synthetic": 5,
+  "diagnostic_checks": 11,
+  "existing_roku_regressions": 362,
+  "files": {
+    "cold-manual-upgrade.log": "d41cd20c440c38b075ea347b088536733c441afd1948373df9f5d7a386bcff24",
+    "debug-green.log": "987b25ee545ea3abde2af74b69f9fde5dff4c4d2894c8efa071f5b5d104c1f72",
+    "resource-green.log": "e40db82bc2f43c0195377708c09f37b3ada4929af09fbc3f78dc8e06ddbf8b83",
+    "resource-red.log": "73e4447b002a8a5930521ae04835a913a51f1588c06438eec2d4e8255082d2e8",
+    "roku-regressions.log": "de936a8c9e8c536cb17fb129f46300b8488dda9df410277b60b9a1bb8c3e2c03",
+    "source-guard-green.log": "ce0e9319b89da1008fbce5b281980e8cbdd875e1463c2fca1afcdeec5032b4b1",
+    "source-guard-red.log": "5ba0b3bb5276264058da39d529d73f3c007501676316adf3b6c706f5b07d1782"
+  },
+  "kind": "productive_behavior_regression",
+  "local_result": "PASS",
+  "native": "NOT_RUN",
+  "resource_after": {
+    "failed": 0,
+    "passed": 9
+  },
+  "resource_before": {
+    "failed": 6,
+    "passed": 3
+  },
+  "revision": "90d68237866135f9aeed1566b38b3f22e9ae86b0",
+  "scope": "synthetic startup and preserved registry; no device installation, provider or remote OTA"
+}

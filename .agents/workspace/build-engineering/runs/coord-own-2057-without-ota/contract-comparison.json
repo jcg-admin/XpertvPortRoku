@@ -1,0 +1,37 @@
+{
+  "added": [],
+  "admitted": false,
+  "bridge_sources_unchanged": true,
+  "changed_members": {
+    "source/DebugStatusPresentation.brs": {
+      "after": {
+        "sha256": "66b0c64ffe9245b37fd43476fc5591a0e17adb42e764cad45e054f4ea5d01b80",
+        "size": 364
+      },
+      "before": {
+        "sha256": "05302289c14db47d133aa99ebedb00dee4aaf345660fc4df7da2a8649ec6b68b",
+        "size": 455
+      }
+    },
+    "source/PortalSessionState.brs": {
+      "after": {
+        "sha256": "130b80ee828fd6063f493eabd7ef38f11b6e2f0e2a62cb3b468efaf2192cd7f9",
+        "size": 7630
+      },
+      "before": {
+        "sha256": "b457b1e18aa830a736bacdfcdeb137d0b99db8fcfa8d84f4d9d7c93ac9a900b7",
+        "size": 10873
+      }
+    }
+  },
+  "contract_path": "XuperTV-Roku-2.0.57-contrato-propuesto-sin-OTA.json",
+  "contract_sha256": "7a445daecc992f9148b8d6bdf4fcad01d0dfaaf4074555c304cacb43e1c8da00",
+  "packaged_data_and_notice_unchanged": true,
+  "post_candidate_ui_included": false,
+  "previous_contract_sha256": "c3a9140c473d6e1332e3313214985d2bd7f5419d05726bfbe5e347a84f113061",
+  "previous_revision": "6aa41d6f75d5a13ca8df198480f3eb991f7b1538",
+  "removed": [],
+  "revision": "90d68237866135f9aeed1566b38b3f22e9ae86b0",
+  "status": "proposal_requiring_direction_admission",
+  "unchanged_count": 96
+}
