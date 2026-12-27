@@ -36,7 +36,7 @@ sub Main()
     m.top = {focusCount:0, SetFocus:FocusHome}
     m.submitted = []
     retired = {id:"retired", close:false, isSameNode:DialogMatches, UnobserveField:ClearWatch, removed:[]}
-    active = {id:"active", close:false, isSameNode:DialogMatches, UnobserveField:ClearWatch, removed:[]}
+    active = {id:"active", text:"current", close:false, isSameNode:DialogMatches, UnobserveField:ClearWatch, removed:[]}
     m.searchDlg = active
     m.searchText = "current"
     m.searchCancel = false
@@ -55,6 +55,7 @@ sub Main()
     m.searchCancel = false
     m.submitted = []
     m.top.focusCount = 0
+    active.text = "updated"
     OnSearchText(MakeEvent(active, "updated"))
     OnSearchClosed(MakeEvent(active, true))
     OnSearchClosed(MakeEvent(active, true))
@@ -67,5 +68,19 @@ sub Main()
     OnSearchButton(MakeEvent(active, 1))
     OnSearchClosed(MakeEvent(active, true))
     check_value("Active cancellation restores focus without search", 1, m.submitted.Count())
+    if IncludeSearchSnapshotCases()
+        m.searchDlg = active
+        active.text = "final query"
+        m.searchText = "old query"
+        m.searchCancel = false
+        OnSearchClosed(MakeEvent(active, true))
+        check_value("Closure submits current dialog text without waiting for queued text", "final query", m.submitted.Peek())
+
+        m.searchDlg = active
+        active.text = ""
+        m.searchText = ""
+        OnSearchClosed(MakeEvent(active, true))
+        check_value("Intentionally cleared query is not submitted", 2, m.submitted.Count())
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub

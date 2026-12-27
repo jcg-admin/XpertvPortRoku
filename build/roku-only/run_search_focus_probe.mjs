@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 const [brs, source, phase = "green"] = process.argv.slice(2);
-assert.ok(["green", "red"].includes(phase));
+assert.ok(["green", "red", "snapshot-red"].includes(phase));
 const app = readFileSync(source, "utf8");
 const code = ["OnSearchText", "OnSearchButton", "OnSearchClosed"].map((name) => {
   const match = app.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "im"));
@@ -20,15 +20,17 @@ const work = mkdtempSync(join(tmpdir(), "xpr-search-focus-"));
 try {
   writeFileSync(join(work, "manifest"), "title=Search focus probe\nmajor_version=1\n");
   const script = join(work, "probe.brs");
-  writeFileSync(script, [...code, ...["SearchFocusFixture.brs", "check_value.brs"].map(
+  writeFileSync(script, [...code, `function IncludeSearchSnapshotCases() as Boolean\nreturn ${phase !== "red"}\nend function`, ...["SearchFocusFixture.brs", "check_value.brs"].map(
     (name) => readFileSync(new URL(name, base), "utf8"))].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   const observed = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map((row) => row[1]);
   console.log(result.stdout.trim());
-  assert.deepEqual(observed, phase === "green" ? Array(8).fill("PASS") :
-    Array(8).fill("FAIL"));
+  const expected = phase === "red" ? Array(8).fill("FAIL") : [
+    ...Array(8).fill("PASS"), phase === "snapshot-red" ? "FAIL" : "PASS", "PASS",
+  ];
+  assert.deepEqual(observed, expected);
 } finally {
   rmSync(work, {recursive:true,force:true});
 }
