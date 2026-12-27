@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 const [brs, source, sceneSource, phase = "green"] = process.argv.slice(2);
-assert.ok(["green", "red", "search-settings-red"].includes(phase));
+assert.ok(["green", "red", "search-settings-red", "live-settings-red"].includes(phase));
 let app = readFileSync(source, "utf8");
 if (!/^sub RetireSearchTask\(/mi.test(app)) {
   app += "\n" + readFileSync(join(dirname(source), "SearchCatalog.brs"), "utf8");
@@ -23,7 +23,7 @@ if (app.includes("sub SuspendCatalogForSettings(")) {
   }
 }
 if (phase !== "red") {
-  for (const name of ["Select_", "RunSearch", "OnSearchResp", "TakeOwnedSearchTask"]) {
+  for (const name of ["Select_", "RunSearch", "OnSearchResp", "TakeOwnedSearchTask", "OnItemsResp"]) {
     const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
     assert.ok(match, name);
     code.push(match[0]);
@@ -44,16 +44,17 @@ try {
   writeFileSync(script, [...code, ...["SettingsReturnFixture.brs", "check_value.brs"].map(
     (name) => {
       const fixture = readFileSync(new URL(name, base), "utf8");
-      return phase === "red" ? fixture.replace("    CheckInterruptedSearch()", "") : fixture;
+      if (phase === "red") return fixture.replace("    CheckInterruptedSearch()", "").replace("    CheckInterruptedLiveList()", "");
+      return phase === "search-settings-red" ? fixture.replace("    CheckInterruptedLiveList()", "") : fixture;
     })].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   const observed = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map((row) => row[1]);
   console.log(result.stdout.trim());
-  assert.equal(observed.length, phase === "red" ? 10 : 16);
+  assert.equal(observed.length, phase === "red" ? 10 : phase === "search-settings-red" ? 16 : 22);
   const count = observed.filter((row) => row === "FAIL").length;
-  assert.equal(count, phase === "red" ? 4 : phase === "search-settings-red" ? 2 : 0);
+  assert.equal(count, phase === "red" ? 4 : phase === "search-settings-red" || phase === "live-settings-red" ? 2 : 0);
   console.log(`SUMMARY ${phase} ${observed.length - count} PASS ${count} FAIL`);
 } finally {
   rmSync(work, {recursive:true,force:true});

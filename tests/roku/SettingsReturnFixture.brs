@@ -45,6 +45,7 @@ sub Main()
     RunReturnCheck(0, "history")
     RunReturnCheck(1, "search")
     CheckInterruptedSearch()
+    CheckInterruptedLiveList()
     print "FAILURES="; m.failures
 end sub
 
@@ -67,6 +68,10 @@ function Api_ParseOp(raw as String) as Dynamic
 end function
 sub LoadItemsForCurrentCategory()
     m.categoryStarts += 1
+    if m.NAV[m.navIdx].id = "vivo"
+        m.retriedCategory = m.categories[m.catIdx].id
+        m.gridState = "loading"
+    end if
 end sub
 sub ShowSearchDialog()
     m.keyboardOpens += 1
@@ -100,4 +105,36 @@ sub CheckInterruptedSearch()
     check_value("One OK repeats only the retained Search term", true, m.searchStarts.Count() = 2 and m.searchStarts[1] = term and m.categoryStarts = 0 and m.keyboardOpens = 0)
     OnSearchResp({owner:prior, GetRoSGNode:SearchEventNode, value:"retired", GetData:EventData})
     check_value("Retired response cannot be parsed after return", 0, m.parsedSearchResponses)
+end sub
+
+sub CheckInterruptedLiveList()
+    m.NAV = [{id:"vivo"}, {id:"settings"}]
+    m.navIdx = 0
+    m.section = "vivo"
+    m.navCursor = 1
+    m.region = "nav"
+    m.gridState = "loading"
+    m.categories = [{id:10},{id:23}]
+    m.catIdx = 1
+    m.items = [{channelCode:"retained"}]
+    m.searchTask = invalid
+    m.itemTask = {serial:42, control:"RUN", IsSameNode:SameSearchTask}
+    m.activeItemCacheKey = "vivo:23"
+    m.categoryStarts = 0
+    m.retriedCategory = invalid
+    m.parsedSearchResponses = 0
+    m.top = {scene:{showSettings:false}, GetScene:FixtureScene}
+    m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
+    m.settingsScreen = {visible:true}
+    prior = m.itemTask
+    EnterContent()
+    OnSettingsAction({value:"close",GetData:EventData})
+    check_value("Settings retires only the interrupted Live item request", true, m.itemTask = invalid and prior.control = "STOP" and m.activeItemCacheKey = invalid)
+    check_value("Settings returns focus without discarding Live rows", true, m.homeScreen.focusCount = 1 and m.catIdx = 1 and m.items[0].channelCode = "retained")
+    check_value("Interrupted Live list returns to explicit retry", true, m.gridState = "error" and m.gridErrorScope = "channelList" and m.region = "grid")
+    check_value("Settings return does not automatically restart Live list", 0, m.categoryStarts)
+    Select_()
+    check_value("OK retries the same Live category once", true, m.categoryStarts = 1 and m.retriedCategory = 23 and m.gridState = "loading")
+    OnItemsResp({owner:prior, GetRoSGNode:SearchEventNode, value:"retired", GetData:EventData})
+    check_value("Retired Live callback cannot parse or replace rows", true, m.parsedSearchResponses = 0 and m.items[0].channelCode = "retained")
 end sub
