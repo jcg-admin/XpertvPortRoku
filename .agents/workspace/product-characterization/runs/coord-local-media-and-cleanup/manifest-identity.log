@@ -1,0 +1,5 @@
+PASS {"actual":true,"expected":true,"label":"A transport body containing a TS URI cannot open a window"}
+PASS {"actual":true,"expected":true,"label":"An exact HLS header with CRLF still opens a window"}
+PASS {"actual":true,"expected":true,"label":"A foreign replacement cannot evict the warm window"}
+PASS {"actual":true,"expected":true,"label":"An HLS-like error header cannot prevent a valid fallback"}
+FAILURES= 0

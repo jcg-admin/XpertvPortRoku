@@ -106,6 +106,7 @@ function AccumulateAndBuild() as String
     MAX_TRIES = 3
     gotAny = false
     m.directHandoffReason = ""
+    playlistHeader = CreateObject("roRegex", "^#EXTM3U(\r?\n|$)", "")
     initMapTag = CreateObject("roRegex", "(^|\n)[ \t]*#EXT-X-MAP:", "")
     m.requiresDirectMaster = false
     candCount = m.candUrls.Count()
@@ -115,6 +116,7 @@ function AccumulateAndBuild() as String
         curHeaders = m.candHeaders[idx]
         for attempt = 1 to MAX_TRIES
             body = FetchManifest(curUrl, curHeaders)
+            if not playlistHeader.IsMatch(body) then body = ""
             if IsHlsMasterPlaylist(body)
                 if idx = m.candIdx then m.directHandoffReason = "master_playlist_requires_native"
                 exit for
