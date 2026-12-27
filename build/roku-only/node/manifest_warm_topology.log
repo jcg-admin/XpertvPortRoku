@@ -1,0 +1,18 @@
+PASS {"actual":"","expected":"","label":"Master cannot supply a local media window"}
+PASS {"actual":true,"expected":true,"label":"Cold master without media alternative is delegated to native Video"}
+PASS {"actual":true,"expected":true,"label":"Usable alternate media takes priority over handoff"}
+PASS {"actual":true,"expected":true,"label":"Master does not replace an already accepted local window"}
+PASS {"actual":false,"expected":false,"label":"Backup master alone does not mislabel the direct primary"}
+PASS {"actual":true,"expected":true,"label":"Primary supplies a real TS window"}
+PASS {"actual":true,"expected":true,"label":"New TS segment promotes the alternate and its map"}
+PASS {"actual":true,"expected":true,"label":"Topology master_playlist_requires_native retains warm TS on request 1"}
+PASS {"actual":true,"expected":true,"label":"Selected origin and headers stay paired"}
+PASS {"actual":true,"expected":true,"label":"Topology master_playlist_requires_native retains warm TS on request 2"}
+PASS {"actual":true,"expected":true,"label":"Selected origin and headers stay paired"}
+PASS {"actual":true,"expected":true,"label":"Primary supplies a real TS window"}
+PASS {"actual":true,"expected":true,"label":"New TS segment promotes the alternate and its map"}
+PASS {"actual":true,"expected":true,"label":"Topology init_map_requires_native retains warm TS on request 1"}
+PASS {"actual":true,"expected":true,"label":"Selected origin and headers stay paired"}
+PASS {"actual":true,"expected":true,"label":"Topology init_map_requires_native retains warm TS on request 2"}
+PASS {"actual":true,"expected":true,"label":"Selected origin and headers stay paired"}
+FAILURES= 0
