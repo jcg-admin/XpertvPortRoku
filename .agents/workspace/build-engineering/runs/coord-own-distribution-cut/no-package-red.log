@@ -1,0 +1,22 @@
+F.E
+======================================================================
+ERROR: test_source_inventory_never_serializes_a_product_archive (test_packages_current.CurrentPackageTests.test_source_inventory_never_serializes_a_product_archive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".agents/tools/tests/test_packages_current.py", line 44, in test_source_inventory_never_serializes_a_product_archive
+    plan = packages.source_inventory(stage)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'packages' has no attribute 'source_inventory'
+
+======================================================================
+FAIL: test_gate_no_longer_dispatches_legacy_comparisons (test_packages_current.CurrentPackageTests.test_gate_no_longer_dispatches_legacy_comparisons)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".agents/tools/tests/test_packages_current.py", line 57, in test_gate_no_longer_dispatches_legacy_comparisons
+    self.assertEqual(outcomes.get("source_inventory"), "passed")
+AssertionError: None != 'passed'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.013s
+
+FAILED (failures=1, errors=1)
