@@ -20,7 +20,12 @@ try {
     ...["RenewalErrorOwnerFixture.brs", "check_value.brs"].map(
       (name) => readFileSync(new URL(name, fixtureRoot), "utf8")),
   ].join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", work, script], { encoding: "utf8", timeout: 15000 });
+  const entry = resolve(brs);
+  const scriptEntry = /\.[cm]?js$/i.test(entry);
+  const args = ["-r", work, script];
+  const result = spawnSync(scriptEntry ? process.execPath : entry,
+    scriptEntry ? [entry, ...args] : args, { encoding: "utf8", timeout: 15000 });
+  assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   const observed = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map((row) => row[1]);
