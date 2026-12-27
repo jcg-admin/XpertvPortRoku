@@ -1,0 +1,16 @@
+Bridge_sha256=8474353f96cf376c984598de2802eae927d01783abbcb514ade58145aae7290f
+PASS Temporary HLS name is rejected before reading: seg.ts.tmp
+PASS Temporary HLS name is rejected before reading: index.m3u8.TMP
+PASS Published playlist remains available
+PASS STOP during segment header suppresses retired bytes
+PASS Delayed STOP cleanup preserves successor directory
+PASS Reused SID delivers only successor segment
+Bridge_sha256=8474353f96cf376c984598de2802eae927d01783abbcb514ade58145aae7290f
+PASS STOP fence rejects queued admission even when SID is reused
+PASS Current admission with reused SID is still allowed
+PASS Response is allowed just before the elapsed limit
+PASS Response is rejected at the elapsed limit
+PASS A different SID cannot receive the response
+PASS A stopped session cannot receive the response
+PASS Old owner produces no bytes despite reused SID
+PASS Current owner delivers its own response

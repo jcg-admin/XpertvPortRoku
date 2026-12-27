@@ -19,6 +19,14 @@ internal static partial class Replay
             "STOP fence rejects queued admission even when SID is reused");
         Check(CanReplaceSession(true, currentEpoch, currentEpoch, sid, sid),
             "Current admission with reused SID is still allowed");
+        Check(CanSendSessionResponse(true, currentEpoch, currentEpoch, sid, sid, 15499),
+            "Response is allowed just before the elapsed limit");
+        Check(!CanSendSessionResponse(true, currentEpoch, currentEpoch, sid, sid, 15500),
+            "Response is rejected at the elapsed limit");
+        Check(!CanSendSessionResponse(true, currentEpoch, currentEpoch, sid, "other", 20),
+            "A different SID cannot receive the response");
+        Check(!CanSendSessionResponse(false, currentEpoch, currentEpoch, sid, sid, 20),
+            "A stopped session cannot receive the response");
         using (var bytes = new MemoryStream())
         {
             bool sent = SendJson(bytes, 200, "{\"state\":\"late\"}", () =>
