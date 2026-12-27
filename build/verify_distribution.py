@@ -1,7 +1,8 @@
 """Confronta manifest y bytes de una entrega existente; no otorga autoridad."""
 
 import argparse
-from hashlib import file_digest
+from hashlib import file_digest, sha256
+import os
 import json
 from pathlib import Path
 import re
@@ -80,7 +81,8 @@ def verify(root, revision):
     layout = json.loads(LAYOUT.read_bytes(), object_pairs_hook=unique_fields)
     manifest_name = layout["build_manifest"]["filename"]
     checksums_name = layout["checksums"]["filename"]
-    manifest = json.loads(read_small(regular_file(root, manifest_name)), object_pairs_hook=unique_fields)
+    manifest_bytes = read_small(regular_file(root, manifest_name))
+    manifest = json.loads(manifest_bytes, object_pairs_hook=unique_fields)
     require(isinstance(manifest, dict) and set(manifest) == set(layout["build_manifest"]["required_fields"]),
             "Invalid build manifest fields")
     require(manifest["git_revision"] == revision, "Manifest git_revision differs from expected revision")
@@ -97,13 +99,14 @@ def verify(root, revision):
     require({path.name for path in root.iterdir()} == names | {checksums_name}, "Unexpected directory contents")
     checksums = read_checksums(regular_file(root, checksums_name))
     require(checksums.keys() == names, "Unexpected checksums coverage")
-    for name in sorted(names):
+    require(sha256(manifest_bytes).hexdigest() == checksums[manifest_name],
+            f"Digest differs: {manifest_name}")
+    for name, record in sorted(products.items()):
         path = regular_file(root, name)
-        record = products.get(name)
-        if record is not None:
-            require(path.stat().st_size == record["size_bytes"] and record["sha256"] == checksums[name],
-                    f"Product metadata differs: {name}")
         with path.open("rb") as file:
+            opened = os.fstat(file.fileno())
+            require(stat.S_ISREG(opened.st_mode) and opened.st_size == record["size_bytes"]
+                    and record["sha256"] == checksums[name], f"Product metadata differs: {name}")
             require(file_digest(file, "sha256").hexdigest() == checksums[name], f"Digest differs: {name}")
     return {"integrity": "PASS", "git_revision": revision, "products": len(products),
             "authorization": "NOT_VERIFIED", "qualification": "NOT_VERIFIED"}
