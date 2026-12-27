@@ -26,5 +26,21 @@ sub Main()
         if Type(item) = "roAssociativeArray" then names.Push(item.name) else names.Push("invalid")
     end for
     check_value("Mixed page keeps first valid occurrences and anonymous records", "first,new,anonymous", names.Join(","))
+    if IncludeFirstPageCases()
+        m.vodLoadingMore = true
+        m.vodPage = 0
+        m.pendingVodPage = 1
+        m.rawItems = []
+        m.error = ""
+        OnVodPageResp({task:m.itemTask, payload:bad, GetRoSGNode:Owner, GetData:GetData})
+        check_value("Malformed initial page fails without advancing", true, m.error = "invalid_list" and m.vodPage = 0 and not m.vodLoadingMore)
+        m.itemTask = {id:3, IsSameNode:SameNode}
+        m.vodLoadingMore = true
+        m.vodPage = 0
+        m.error = ""
+        emptyPage = {assetList:[], totalSize:0}
+        OnVodPageResp({task:m.itemTask, payload:emptyPage, GetRoSGNode:Owner, GetData:GetData})
+        check_value("An explicitly empty first page still settles normally", true, m.error = "" and m.vodPage = 1 and not m.vodLoadingMore)
+    end if
     print "FAILURES=";m.failures
 end sub

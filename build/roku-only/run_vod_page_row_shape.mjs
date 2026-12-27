@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {dirname,join,resolve} from "node:path";
 
 const [brs, source, phase="green"] = process.argv.slice(2);
-assert.ok(["red","green"].includes(phase));
+assert.ok(["red","green","initial-red"].includes(phase));
 const app = readFileSync(source, "utf8");
 const routines = ["OnVodPageResp"];
 if (app.includes("sub FinishVodPageFailure(")) routines.push("FinishVodPageFailure");
@@ -23,7 +23,7 @@ const temp = mkdtempSync(join(tmpdir(), "xpr-live-category-"));
 try {
   writeFileSync(join(temp,"manifest"),"title=Category probe\nmajor_version=1\n");
   const script = join(temp,"probe.brs");
-  writeFileSync(script,[...bodies, readFileSync(new URL("VodPageDedupFixture.brs", tests), "utf8").split("sub Main()")[0],
+  writeFileSync(script,[...bodies, `function IncludeFirstPageCases() as Boolean\nreturn ${phase !== "red"}\nend function`, readFileSync(new URL("VodPageDedupFixture.brs", tests), "utf8").split("sub Main()")[0],
     ...["VodPageRowShapeFixture.brs", "check_value.brs"]
       .map(name => readFileSync(new URL(name,tests), "utf8"))].join("\n"));
   const outcome = spawnSync(resolve(brs),["-r",temp,script],{encoding:"utf8",timeout:15000});
@@ -31,7 +31,7 @@ try {
   assert.equal(outcome.stderr,"");
   console.log(outcome.stdout.trim());
   const actual = [...outcome.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row=>row[1]);
-  const expected = phase === "red" ? ["FAIL", "FAIL", "PASS", "FAIL"] : Array(4).fill("PASS");
+  const expected = phase === "red" ? ["FAIL", "FAIL", "PASS", "FAIL"] : phase === "initial-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(6).fill("PASS");
   assert.deepEqual(actual, expected);
 } finally {
   rmSync(temp,{recursive:true,force:true});
