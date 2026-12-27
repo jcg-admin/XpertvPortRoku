@@ -16,7 +16,8 @@ const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
 let support = here("../../../.agents/workspace/product-characterization/runs/coord-hevc-route-gate/doubles.brs")
-  .split("sub Main()")[0];
+  .split("sub Main()")[0]
+  .replace("m.vodLicense = {}", "m.vodLicense = { variants:variants, subs:[], duration:0 }");
 support = support.replace(routine(support, "Hardware_CodecSupported"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"))
   .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1}");

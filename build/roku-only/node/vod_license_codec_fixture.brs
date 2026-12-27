@@ -18,7 +18,7 @@ sub Main()
     check_value("Provider variant duplicates are coalesced", 4, lic.variants.Count())
     check_value("Dimensions audio and container survive", "720|spa|mp4", lic.variants[0].height.ToStr()+"|"+lic.variants[0].audioInfo+"|"+lic.variants[0].videoFormat)
     RouteCase("known AVC", false, "bridge.invalid", [lic.variants[1]], "H.264/AVC", 1, 0)
-    m.vodLicense = {}
+    m.vodLicense = { variants:[lic.variants[0]], subs:[], duration:0 }
     m.slbDataVod = {}
     m.vodVariants = [lic.variants[0]]
     m.hardwareInfo = {avc:true,hevc:false}

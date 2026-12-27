@@ -381,10 +381,8 @@ sub OnVodLicResp(event as Object)
         FailVodPortalSelection()
         return
     end if
-    m.vodVariants  = lic.variants
-    m.vodLicense   = lic.variants
-    m.vodSubs      = lic.subs        ' [{lang, url}] subtítulos .srt externos
-    m.vodDuration  = lic.duration
+    ' La licencia no es aún una oferta de reproducción para el menú.
+    m.vodLicense = lic
     TryStartVod()
 end sub
 sub DetachVodPortalTask(task as Object)
@@ -400,6 +398,7 @@ sub FailVodPortalSelection()
     m.licTask = invalid
     DetachVodPortalTask(slbTask)
     DetachVodPortalTask(licTask)
+    m.vodLicense = invalid
     SetPlaybackUiState("none")
     m.playingVod = false
     SetPlaybackUiState("error")
@@ -633,6 +632,8 @@ function VodVariantScore(v as Object, hw as Object, containerPenalty as Integer)
 end function
 sub TryStartVod()
     if m.slbDataVod = invalid or m.vodLicense = invalid then return
+    license = m.vodLicense
+    m.vodLicense = invalid
     k = v4a21()
     if k = invalid
         SetPlaybackUiState("error")
@@ -649,7 +650,7 @@ sub TryStartVod()
     playable = []
     bridgeHost = ReadVideoBridgeHost()
     rejectedNativeVariant = false
-    for each variant in m.vodVariants
+    for each variant in license.variants
         supported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(variant.codec))
         if bridgeHost = "" and supported = false
             rejectedNativeVariant = true
@@ -668,9 +669,11 @@ sub TryStartVod()
                         if proto = "https://" then baseTpl = baseTpl.Replace("http://", "https://")
                         if spec.ext = "mp4" then baseTpl = baseTpl.Replace("_media.ts", "_media.mp4")
                         url = v4a28(baseTpl, { host: cdn.host, code: variant.mediaCode })
-                        if format = "" then format = StreamFormatForUrl(url)
-                        urls.Push(url)
-                        urlHeaders.Push(StreamHeaders(k, cdn.auth, variant.license))
+                        if url <> ""
+                            if format = "" then format = StreamFormatForUrl(url)
+                            urls.Push(url)
+                            urlHeaders.Push(StreamHeaders(k, cdn.auth, variant.license))
+                        end if
                     end for
                 end for
                 if format <> "" and urls.Count() > 0
@@ -726,6 +729,8 @@ sub TryStartVod()
         end for
     end for
     m.vodVariants = playable
+    m.vodSubs = license.subs
+    m.vodDuration = license.duration
     m.vodVariantIdx = 0
     m.vodUrlIdx = 0
     m.bestBridgeVariant = playable[0]
@@ -2025,7 +2030,7 @@ function GetAudioChoices() as Object
             return tsItems
         end if
     end if
-    if items.Count() <= 1 and m.osdMode = "vod" and m.vodVariants <> invalid and m.vodVariants.Count() > 1
+    if items.Count() <= 1 and m.osdMode = "vod" and m.probeTask = invalid and m.vodVariants <> invalid and m.vodVariants.Count() > 1
         seenMc = {}
         curMc = ""
         if m.vodVariantIdx >= 0 and m.vodVariantIdx < m.vodVariants.Count()
@@ -2060,7 +2065,7 @@ end function
 
 function GetQualityChoices() as Object
     items = []
-    if m.osdMode = "vod" and m.vodVariants <> invalid and m.vodVariants.Count() > 0
+    if m.osdMode = "vod" and m.probeTask = invalid and m.vodVariants <> invalid and m.vodVariants.Count() > 0
         seenMc = {}
         audSeen = {}
         curMc = ""
@@ -2165,6 +2170,7 @@ function GetSubListForMode(subMode as String) as Object
 end function
 
 sub SwitchVodVariantByIndex(targetIdx as Integer)
+    if m.probeTask <> invalid then return
     if m.vodVariants = invalid or targetIdx < 0 or targetIdx >= m.vodVariants.Count() then return
     if targetIdx = m.vodVariantIdx then return
     vSel = m.vodVariants[targetIdx]
@@ -2210,6 +2216,7 @@ sub ApplyAudioChoice(it as Object)
         FlashAV("Audio: " + SafeStr(it.label))
         PlayVodUrlAt(m.vodUrlIdx)
     else if it.kind = "variant" and it.varIdx <> invalid
+        if m.probeTask <> invalid then return
         m.manualAudioSet = true
         FlashAV("Cambiando audio: " + SafeStr(it.label))
         SwitchVodVariantByIndex(it.varIdx)
