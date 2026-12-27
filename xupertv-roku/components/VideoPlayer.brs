@@ -2276,7 +2276,7 @@ function GetSubListForMode(subMode as String) as Object
     return []
 end function
 
-sub SwitchVodVariantByIndex(targetIdx as Integer)
+sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynamic)
     if m.probeTask <> invalid then return
     if m.vodVariants = invalid or targetIdx < 0 or targetIdx >= m.vodVariants.Count() then return
     if targetIdx = m.vodVariantIdx then return
@@ -2286,6 +2286,10 @@ sub SwitchVodVariantByIndex(targetIdx as Integer)
     if supported = false and ReadVideoBridgeHost() = ""
         FlashAV("Formato incompatible: " + codec)
         return
+    end if
+    if audioLabel <> invalid
+        m.manualAudioSet = true
+        FlashAV("Cambiando audio: " + SafeStr(audioLabel))
     end if
     cur = CurPos()
     if cur > 3 then m.pendingVodSeek = cur
@@ -2324,9 +2328,7 @@ sub ApplyAudioChoice(it as Object)
         PlayVodUrlAt(m.vodUrlIdx)
     else if it.kind = "variant" and it.varIdx <> invalid
         if m.probeTask <> invalid then return
-        m.manualAudioSet = true
-        FlashAV("Cambiando audio: " + SafeStr(it.label))
-        SwitchVodVariantByIndex(it.varIdx)
+        SwitchVodVariantByIndex(it.varIdx, SafeStr(it.label))
     else
         FlashAV("Audio único disponible")
     end if
