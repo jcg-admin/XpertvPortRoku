@@ -23,8 +23,9 @@ const read = (...names) => {
 const player = read("components/HomeScreen.brs");
 const fixture = readFileSync(new URL("GridProbeDoneFixture.brs", import.meta.url), "utf8");
 const parts = [routine(player, "OnGridCodecProbeDone"),
-  ...(phase === "red" ? [] : ["ApplyVodFilter", "SetGridError", "EnsureRowVisible",
-    "MaybeLoadMoreVod", "IsVodSection"].map(name => routine(player, name))),
+  ...(phase === "red" ? ["function IsVodFilterContext() as Boolean\nreturn true\nend function"]
+    : ["ApplyVodFilter", "SetGridError", "EnsureRowVisible", "MaybeLoadMoreVod",
+      "IsVodSection", "IsVodFilterContext"].map(name => routine(player, name))),
   phase === "red" ? fixture.replace("    CheckCatalogStateAfterCodecDone(current)", "") : fixture,
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));

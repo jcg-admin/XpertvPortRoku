@@ -10,9 +10,6 @@ end function
 function DoneNotice(node as Object, ready as Boolean) as Object
     return {node:node,ready:ready,GetRoSGNode:Owner,GetData:Completed}
 end function
-function IsVodFilterContext() as Boolean
-    return true
-end function
 function VodCodecForItem(item as Object) as String
     return ""
 end function
@@ -29,6 +26,8 @@ sub ScheduleGridCodecProbe()
 end sub
 sub Main()
     m.failures = 0
+    m.NAV = [{id:"vod"}]
+    m.navIdx = 0
     m.items = [{contentId:"next-synthetic-title"}]
     m.vodFilter = "all"
     m.codecProbeGen = 11
@@ -62,7 +61,7 @@ function CatalogViewportOffset(row as Integer, offset as Integer, visible as Int
     return offset
 end function
 sub CheckCatalogStateAfterCodecDone(owner as Object)
-    m.NAV = [{id:"movies"}]
+    m.NAV = [{id:"vod"}]
     m.navIdx = 0
     m.vodFilter = "hide_hevc"
     m.rawItems = []
