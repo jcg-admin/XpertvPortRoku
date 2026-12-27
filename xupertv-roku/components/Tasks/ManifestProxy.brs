@@ -135,6 +135,7 @@ sub IngestManifest(body as String, origin as String)
     header  = ""
     pending = ""      ' tags del segmento en curso (#EXT-SEGMENT, #EXTINF)
     sawSeg  = false
+    expectSegment = false
     sourceSeq = -1
     sourceDisc = 0
     transition = false
@@ -155,13 +156,17 @@ sub IngestManifest(body as String, origin as String)
             else if Left(ln, 17) = "#EXT-X-BYTERANGE:"
                 rangeTag = ln
                 pending = pending + ln + Chr(10)
+            else if Left(ln, 8) = "#EXTINF:"
+                expectSegment = true
+                pending = pending + ln + Chr(10)
             else if ln = "#EXT-X-GAP"
                 pending = pending + ln + Chr(10)
             else if Left(ln, 7) = "#EXTM3U" or Left(ln, 7) = "#EXT-X-"
                 if not sawSeg
                     header = header + ln + Chr(10)
                 end if
-            else if IsSegmentLine(ln)
+            else if IsSegmentLine(ln) or (expectSegment and sourceSeq >= 0 and Left(ln, 1) <> "#")
+                expectSegment = false
                 sawSeg = true
                 block = pending + ln + Chr(10)
                 pending = ""
