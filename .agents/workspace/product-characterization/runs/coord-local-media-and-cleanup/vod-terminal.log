@@ -1,0 +1,8 @@
+[XuperVideo] state=error mode= vod  errCode= invalid
+PASS {"actual":true,"expected":true,"label":"Available alternate still wins before terminal cleanup"}
+[XuperVideo] state=error mode= vod  errCode= invalid
+PASS {"actual":true,"expected":true,"label":"Exhaustion revokes current TS and duration tasks"}
+PASS {"actual":0,"expected":0,"label":"Late TS failure cannot launch direct playback"}
+PASS {"actual":0,"expected":0,"label":"Late duration cannot update failed playback"}
+PASS {"actual":true,"expected":true,"label":"Exhaustion keeps the terminal playback error"}
+FAILURES= 0
