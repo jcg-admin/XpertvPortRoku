@@ -1503,6 +1503,63 @@
         "kind": "bright_script",
         "passed": 20
       }
+    },
+    {
+      "key": "video-format-notice-epoch",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No usar avisos de formato del intento anterior como evidencia con Video reutilizado.",
+      "outcome": "Los formatos iguales con época ajena o sin contexto no se proyectan; se conserva el comportamiento sin la opción de época.",
+      "residual": "No identifica escrituras tardías emitidas después de cambiar la época ni verifica decodificación nativa.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "5e41d7834e853c91da5400654bd145f03d8c01f1",
+        "path": ".agents/workspace/product-characterization/runs/coord-format-notice-epoch/green.log",
+        "sha256": "d921b19852332b8777077f4f9be4f7254d84ad7f9a405876b54ba603c4783c7c",
+        "kind": "bright_script",
+        "passed": 8
+      }
+    },
+    {
+      "key": "search-filter-preserves-retry",
+      "parent": "catalog-presentation-transform",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Retener el error y su reintento si cambia el filtro de códec de una búsqueda fallida.",
+      "outcome": "Guardar el filtro no borra el mensaje, la consulta ni dispara una búsqueda adicional.",
+      "residual": "No acredita foco o disponibilidad del proveedor en ejecución física.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "5f900a28e24528060e95e4e50909be42baeccd92",
+        "path": ".agents/workspace/product-characterization/runs/coord-format-notice-epoch/search-filter.log",
+        "sha256": "663bf28ab3df3e215f3a83c6185ea919df4982dee7805021aa17fcff623cb036",
+        "kind": "bright_script",
+        "passed": 8
+      }
+    },
+    {
+      "key": "vod-defer-srt-before-bridge-session",
+      "parent": "subtitle-position-boundary",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No ofrecer o iniciar una pista SRT mientras aún no se instala la sesión Bridge.",
+      "outcome": "Una selección guardada se ignora mientras la sesión está pendiente y vuelve a permitirse al terminar la transición.",
+      "residual": "No verifica entrega de la sesión Bridge o sincronización del texto física.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "5f900a28e24528060e95e4e50909be42baeccd92",
+        "path": ".agents/workspace/product-characterization/runs/coord-format-notice-epoch/vod-caption.log",
+        "sha256": "535df4bd09fe1420253cd087431fac392fc6b37e3ae30b9ebceec87a71d0eb09",
+        "kind": "bright_script",
+        "passed": 12
+      }
     }
   ]
 }
