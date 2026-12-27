@@ -114,7 +114,16 @@ if historical:
                .replace("Thread.Sleep", "Tick").replace("Path.Combine", "System.IO.Path.Combine"))
 else:
     # Compilar el método completo de arranque con un proceso falso.
-    session = excerpt("Stopwatch budget =", "private void HandleHlsFile")
+    session = """
+        long? admissionEpoch = null;
+        var operations = new SessionOperations {
+            Log = Log, Label = SetStreamLabel, Probe = ProbeAudioTracks,
+            Launch = LaunchTranscode, TempRoot = GetBridgeTempRoot,
+            ResponseElapsedMilliseconds = _ => ms
+        };
+    """ + excerpt("Stopwatch budget =", "private void HandleHlsFile")
+    operations = excerpt("internal sealed class SessionOperations",
+                         "private void HandleSession(")
     retirement = desktop_source_path(ROOT, "bridge").with_name("BridgeSessionRetirement.cs")
     if retirement.is_file():
         retirement_source = retirement.read_text(encoding="utf-8")
@@ -129,12 +138,20 @@ else:
         if member not in callbacks:
             member = "private void ObserveTranscodeExit("
         session += callbacks[callbacks.index(member):callbacks.rindex("\n    }")]
-    program = PROGRAM[:PROGRAM.index("// SESSION")] + session + kill + PROGRAM[PROGRAM.index("public static void Main()"):]
-    program = (program.replace("using System;", "using System; using System.Text; using System.Diagnostics;")
+    policy_source = retirement.with_name("BridgeSessionPolicy.cs").read_text(encoding="utf-8")
+    policy = policy_source[policy_source.index("private static bool IsCurrentOwner("):
+                           policy_source.rindex("\n    }")]
+    readiness_source = retirement.with_name("BridgeHlsReadiness.cs").read_text(encoding="utf-8")
+    readiness = readiness_source[readiness_source.index("internal static class BridgeHlsReadiness"):]
+    program = (PROGRAM[:PROGRAM.index("// SESSION")] + session + kill + policy
+               + operations + PROGRAM[PROGRAM.index("public static void Main()"):] + readiness)
+    program = (program.replace("using System;", "using System; using System.Text; using System.Diagnostics;\nusing System.IO; using System.Globalization; using System.Threading;")
                .replace("class Process {", """
     long sessionEpoch;
     string ffmpegPath="fake", audioHints="";
     string ProbeAudioTracks(string url, Dictionary<string,string> h, string hints, long o, Stopwatch b) => "-map 0:a?";
+    string BuildTranscodeArguments(string dir, string url, Dictionary<string,string> headers,
+                                   string encoder, int startSec, string audio) => "";
     class Process {
         public ProcessStartInfo StartInfo;
         public bool EnableRaisingEvents;
@@ -147,7 +164,11 @@ else:
                .replace('new[]{"fast"', 'new[]{"fail","fast"')
                .replace("pToKill = activeFfmpeg;", 'if(activeSid=="new") lostNew=true; pToKill = activeFfmpeg;')
                .replace("ser.Serialize", "Serialize").replace("budget.ElapsedMilliseconds", "ms")
-               .replace("File.Exists", "Exists").replace("Thread.Sleep", "Tick")
+               .replace("File.Exists", "Exists").replace("Thread.Sleep(120)", "Tick(120)")
+               .replace(r"#EXTINF:2,\nseg.ts", r"#EXTM3U\n#EXTINF:2,\nseg_00000.ts")
+               .replace("void SendJson(object o,int status,string data) { code=status; }",
+                        "bool SendJson(object o,int status,string data,Func<bool> current=null) "
+                        "{ if(current!=null && !current()) return false; code=status; return true; }")
                .replace("Path.Combine", "System.IO.Path.Combine"))
 with tempfile.TemporaryDirectory() as tmp:
     Path(tmp, "Program.cs").write_text(program)
