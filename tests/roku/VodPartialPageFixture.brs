@@ -117,6 +117,7 @@ sub Main()
     CheckFirstPageRetryFromRemote()
     CheckFilterDuringFirstPage()
     CheckFilterAfterFirstPageError()
+    CheckContinueFilteredCatalog()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -280,4 +281,22 @@ sub CheckFilterAfterFirstPageError()
     check_value("Changing filter persists preference without starting a request", true, m.savedFixtureFilter = "hide_hevc" and m.requests.Count() = 1 and m.itemTask = invalid)
     Select_()
     check_value("OK still retries the first page once after changing filter", true, m.retryCalls = 1 and FormatJson(m.requests) = "[1,1]" and m.vodLoadingMore)
+end sub
+
+sub CheckContinueFilteredCatalog()
+    PreparePage()
+    m.vodFilter = "only_h264"
+    m.rawItems = [{contentId:"A", fixtureCodec:"H.265/HEVC"}]
+    m.items = []
+    OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
+    RetryFailedVodPage()
+    OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"B", fixtureCodec:"H.265/HEVC"}], totalSize:3}))
+    check_value("Successful explicit retry stays bounded and leaves no matching rows", true, m.gridState = "empty" and FormatJson(m.requests) = "[2,2]")
+    Select_()
+    Select_()
+    check_value("OK continues filtered catalog one page without duplicates", "[2,2,3]", FormatJson(m.requests))
+    if m.vodLoadingMore
+        OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"C", fixtureCodec:"H.264/AVC"}], totalSize:3}))
+    end if
+    check_value("Continuation exposes a matching title on the next page", true, m.gridState = "ready" and m.items.Count() = 1)
 end sub
