@@ -31,6 +31,7 @@ if (recovery || sameRetry || progress) {
   oldFixture = oldFixture.replace(routine(oldFixture, "VodCollectCdns"), routine(player, "VodCollectCdns"));
   parts.push(...["OnVodContentSet", "GetCachedSlb", "HostOf"].map((name) => routine(player, name)));
   parts.push(routine(read("components/ApplicationSubtitles.brs"), "ResetSubContent"));
+  if (read("components/ApplicationSubtitles.brs").includes("function CreateSubtitleCache(")) parts.push(routine(read("components/ApplicationSubtitles.brs"), "CreateSubtitleCache"));
   parts.push(routine(read("source/ChannelUtilities.brs"), "IsValidStr"));
 }
 if (!recovery && !sameRetry && !progress) parts.push("sub CharacterizeNewVodTitle()\nend sub");
@@ -85,7 +86,7 @@ try {
     ...Array(4).fill(phase === "red" ? "FAIL" : "PASS"), "PASS", "PASS",
     ...(recovery ? Array(6).fill("PASS") : []),
     ...(sameRetry ? Array(10).fill("PASS") : []),
-    ...(progress ? [...Array(3).fill(phase === "progress-red" ? "FAIL" : "PASS"), ...Array(8).fill("PASS")] : []),
+    ...(progress ? [...Array(3).fill(phase === "progress-red" ? "FAIL" : "PASS"), ...Array(9).fill("PASS")] : []),
     ...(bounded ? [...Array(2).fill(phase === "bounded-red" ? "FAIL" : "PASS"), ...Array(6).fill("PASS"),
       ...Array(2).fill(phase === "bounded-red" ? "FAIL" : "PASS")] : []),
     ...(manual ? ["PASS", phase === "manual-red" ? "FAIL" : "PASS", "PASS"] : []),
