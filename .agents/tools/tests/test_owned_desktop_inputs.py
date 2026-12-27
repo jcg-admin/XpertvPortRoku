@@ -92,6 +92,18 @@ class OwnedDesktopInputTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "compile source"):
             crossbuild.source_plan(self.root)
 
+    def test_project_cannot_condition_the_default_compile_opt_out(self):
+        original = self.bridge_project.read_bytes()
+        for token in (b"PropertyGroup", b"EnableDefaultCompileItems"):
+            with self.subTest(token=token):
+                opening = b"<" + token + b">"
+                self.assertIn(opening, original)
+                self.bridge_project.write_bytes(original.replace(
+                    opening, b"<" + token + b' Condition="false">', 1
+                ))
+                with self.assertRaisesRegex(ValueError, "compile source"):
+                    crossbuild.source_plan(self.root)
+
     def test_ambiguous_source_stops_preflight(self):
         self.write("xupertv-roku/installer/XuperTvBridge.cs", b"duplicate")
         with self.assertRaisesRegex(ValueError, "Expected exactly one bridge source"):
