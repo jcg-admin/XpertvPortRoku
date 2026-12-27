@@ -1,7 +1,6 @@
 """Integra pruebas portables sin sumar replays ni adjudicar el producto."""
 
 from collections import Counter
-from project_management_source_paths import app_relative, current_path, revision_app
 
 import json
 
@@ -10,6 +9,8 @@ import project_management_reconciliation as audit
 PROOF = ".agents/workspace/agent-engineering/runs/coord-audit-portable/"
 CONTINUATION = ".agents/workspace/agent-engineering/runs/coord-snapshot-continuation/"
 INPUT_REV = "e684bd72c564c36bc7b24f83aabefd25e6efbcb7"
+R03_REV = "e8d242c123aec0ffa1beea14b98731f19de253e4"
+R03_SOURCE_SHA256 = "05977b6a0f479e625788d4ba07b89704f488fdf8e3aceb6f3767ba0f41351bed"
 BRIDGE = "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs"
 PROXY = "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs"
 DIRECT = "XPR-COORD-OBL-D02-R02"
@@ -45,33 +46,21 @@ def successes(raw, allow_br_json=False):
 
 
 def check_r03_source_binding(root, base):
-    """Verifica la evidencia revisada sin comparar un proxy histórico con otro."""
+    """Acredita sólo los bytes originales del control PAT-PMT."""
+    require(base == R03_REV, "R03 historical source revision differs")
+    audit.git(root, "merge-base", "--is-ancestor", base, INPUT_REV)
+    audit.git(root, "merge-base", "--is-ancestor", INPUT_REV, "HEAD")
     original = audit.git(root, "show", f"{base}:{PROXY}")
-    if original == current_path(root, PROXY).read_bytes():
-        return
-    from project_management_runtime_moves import INTEGRAL_BACKLOG_RECEIPT, verified_source_revision
-    receipt = audit.read(root, INTEGRAL_BACKLOG_RECEIPT)
-    predecessor = receipt["base_source_revision"]
-    app = revision_app(root, predecessor)
-    previous_path = f"{app}/{app_relative(PROXY)}"
-    current = verified_source_revision(root)
-    successor = receipt["source_revision"]
-    require(current is not None
-            and original == audit.git(root, "show", f"{predecessor}:{previous_path}"),
-            "R03 source differs without a verified baseline")
-    # El PASS histórico se sigue atribuyendo a base, no al proxy actual.
-    # verified_source_revision valida cada cambio posterior y el árbol activo.
-    audit.git(root, "merge-base", "--is-ancestor", successor, current)
-    current_path_in_git = f"{revision_app(root, current)}/{app_relative(PROXY)}"
-    require(audit.git(root, "show", f"{current}:{current_path_in_git}")
-            == current_path(root, PROXY).read_bytes(),
-            "R03 active proxy differs from the verified source")
+    require(audit.digest(original) == R03_SOURCE_SHA256, "R03 historical source differs")
 
 
 def apply(root, sheets, summary):
     """Vincula el alcance portable con las obligaciones y casos ya existentes."""
     receipt_path = PROOF + "receipt.json"
-    receipt = audit.read(root, receipt_path)
+    receipt_bytes = (root / receipt_path).read_bytes()
+    require(receipt_bytes == audit.git(root, "show", f"{INPUT_REV}:{receipt_path}"),
+            "Portable receipt differs from its committed bytes")
+    receipt = json.loads(receipt_bytes)
     require(not any(receipt[k] for k in ("native_execution", "product_acceptance",
                                         "changes_to_bld07", "counted_in_current")),
             "Portable evidence cannot promote product")
