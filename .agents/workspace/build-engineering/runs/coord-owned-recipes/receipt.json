@@ -1,0 +1,33 @@
+{
+  "before_revision": "0a76e889b214e8fc839abdcd2ca2f76ba009c5c3",
+  "source_revision": "389189b0420689251da363f85b846ba556138a89",
+  "path": "xupertv-desktop/installer/XuperTvInstaller.cs",
+  "before_sha256": "021290d0f2c4b80dbfc6fdceb45793d3bb291b0eb8cf23b2caa92920d73a425f",
+  "after_sha256": "22fea40708b9bc893445856c80984428c554e9d805a1667ac2543c9c5e987e7a",
+  "physical": "NOT_RUN",
+  "product_built": false,
+  "embedded_reader": {
+    "before_cases": 3,
+    "after_cases": 3,
+    "byte_identical_output": true
+  },
+  "portable": {
+    "pass": 78,
+    "fail": 0,
+    "runtime": "net8 on Linux",
+    "not_native": true
+  },
+  "gate": {
+    "action": "packaging",
+    "exit": 2,
+    "admitted": false,
+    "revision": "389189b0420689251da363f85b846ba556138a89"
+  },
+  "evidence": {
+    "desktop-portable.log": "cc3a9c3176309f9f4eeb6cb668c8e23c5f71a44b5b928b73b56053292d3d4139",
+    "installer-reader-after.log": "5fd5c46a0610e5fd55c9b0a95a30302071db670fe762afa4ddde8e76aaae885f",
+    "installer-reader-before.log": "5fd5c46a0610e5fd55c9b0a95a30302071db670fe762afa4ddde8e76aaae885f",
+    "roku-gate-denial.json": "d1a1b8a1eef90c45e83e47520c7eb483d0f9c868cb8e65d61c21db78341de834",
+    "roku-package-plan.json": "e0cc1d691ad358d563db0bc5bad34585b119ddab525899b21a8eaac1ed3bf780"
+  }
+}

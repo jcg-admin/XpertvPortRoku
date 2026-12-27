@@ -45,6 +45,7 @@ def revision_app(root, revision):
 DESKTOP_TRANSITION_RECEIPT = (
     ".agents/workspace/build-engineering/runs/coord-legacy-root-retirement/receipt.json"
 )
+DESKTOP_READER_RECEIPT = ".agents/workspace/build-engineering/runs/coord-owned-recipes/receipt.json"
 DESKTOP_TRANSITION_PATHS = {
     "XuperTvBridge.cs": "bridge",
     "XuperTvInstaller.cs": "installer",
@@ -79,7 +80,33 @@ def historical_desktop_bytes(root, locator, active):
     if (scope["physical"] != "NOT_RUN" or scope["built"] is not False
             or after != receipt["tested_source_revision"] or after == before
             or hashlib.sha256(earlier).hexdigest() != witness["before_sha256"]
-            or hashlib.sha256(latest).hexdigest() != witness["after_sha256"]
-            or active != latest):
+            or hashlib.sha256(latest).hexdigest() != witness["after_sha256"]):
+        raise ValueError(f"Desktop successor bytes are not admitted: {expected_path}")
+    followup_path = root / DESKTOP_READER_RECEIPT
+    if component == "installer" and followup_path.is_file():
+        followup = json.loads(followup_path.read_bytes())
+        successor = followup["source_revision"]
+        git("merge-base", "--is-ancestor", after, successor)
+        git("merge-base", "--is-ancestor", successor, "HEAD")
+        current = git("show", f"{successor}:{expected_path}")
+        if (followup["before_revision"] != after or followup["path"] != expected_path
+                or hashlib.sha256(latest).hexdigest() != followup["before_sha256"]
+                or hashlib.sha256(current).hexdigest() != followup["after_sha256"]
+                or followup["physical"] != "NOT_RUN" or followup["product_built"] is not False):
+            raise ValueError("Installer reader successor receipt differs")
+        folder = followup_path.parent
+        checked = {}
+        for file in ("installer-reader-before.log", "installer-reader-after.log", "desktop-portable.log"):
+            checked[file] = (folder / file).read_bytes()
+            if hashlib.sha256(checked[file]).hexdigest() != followup["evidence"][file]:
+                raise ValueError("Installer successor evidence differs")
+        if (checked["installer-reader-before.log"] != checked["installer-reader-after.log"]
+                or checked["installer-reader-after.log"].splitlines() !=
+                [b"absent PASS", b"empty PASS", b"17,42,9 PASS"]
+                or sum(line.startswith(b"PASS ") for line in checked["desktop-portable.log"].splitlines()) != 78
+                or any(line.startswith(b"FAIL ") for line in checked["desktop-portable.log"].splitlines())):
+            raise ValueError("Installer successor portable result differs")
+        latest = current
+    if active != latest:
         raise ValueError(f"Desktop successor bytes are not admitted: {expected_path}")
     return earlier

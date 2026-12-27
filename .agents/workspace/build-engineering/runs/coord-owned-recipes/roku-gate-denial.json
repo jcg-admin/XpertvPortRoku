@@ -1,0 +1,14 @@
+{
+  "admitted": false,
+  "action": "packaging",
+  "blockers": [
+    "direction_admission_absent",
+    "revision_not_adjudicated",
+    "action_not_authorized",
+    "functional_scope_not_adjudicated",
+    "missing_or_unqualified_functional_red_green",
+    "missing_or_unqualified_functional_loopback",
+    "missing_or_unqualified_source_delta"
+  ],
+  "physical_acceptance": "not_adjudicated"
+}

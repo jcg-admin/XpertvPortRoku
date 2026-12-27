@@ -49,7 +49,8 @@
         ".agents/workspace/connection-lifecycle/runs/coord-detail-codec-owner/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-grid-probe-result/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-active-proxy-handoff/receipt.json",
-        ".agents/workspace/connection-lifecycle/runs/coord-display-mode-owner/receipt.json"
+        ".agents/workspace/connection-lifecycle/runs/coord-display-mode-owner/receipt.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-live-status-notice/receipt.json"
       ],
       "done": "Resolver defectos críticos conocidos de activación, Live y VOD.",
       "residual": "Ventana terminal HLS y avance VOD corregidos localmente. Falta observar activación, Live/VOD, subtítulos, audio y recuperación en Roku físico con revisión exacta.",
@@ -86,7 +87,7 @@
         "build/roku/compile_sources.mjs"
       ],
       "done": "Consolidar xupertv-roku/, xupertv-desktop/, build/{roku,desktop}/, tests/{roku,desktop}/, doc/ y .agents/; separar fuentes, pruebas y herramientas auxiliares.",
-      "residual": "Roles y atribución raíz conciliados. Preparación, gate y compilación de fuentes Roku se ubican en build/roku/. Queda migrar consumidores activos restantes y cualificar la construcción autorizada; dist/ permanece sin materializar.",
+      "residual": "Entradas y recetas secas para Roku y Desktop verificadas. Faltan el recorrido de empaquetado autorizado por producto y una prueba de reproducción independiente sobre sus artefactos.",
       "priority": "P0"
     },
     {
@@ -114,10 +115,11 @@
         ".agents/workspace/build-engineering/runs/coord-sprint-physical-layout/product-renames.tsv",
         ".agents/tools/tests/test_desktop_project_resource_contract.py",
         "build/desktop/crossbuild.py",
-        ".agents/tools/tests/test_desktop_owned_product_identity.py"
+        ".agents/tools/tests/test_desktop_owned_product_identity.py",
+        ".agents/workspace/build-engineering/runs/coord-owned-recipes/receipt.json"
       ],
       "done": "Independizar Bridge e Installer en xupertv-desktop/{bridge,installer}/ con sus proyectos net48, recursos y pruebas propias.",
-      "residual": "Bridge e Installer separan identidad de ensamblado y de canal. Installer consume sólo el recurso embebido adjudicado al construir, sin fallback de disco, ZIP manual ni consulta OTA. Fuentes sucesoras sin cualificación nativa.",
+      "residual": "Installer incorporado: 3/3 casos de C# antes y después, y 78/78 controles portables de Desktop. Windows, construcción autorizada, PE y recurso real pendientes.",
       "priority": "P0"
     },
     {
@@ -205,10 +207,11 @@
         ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/compile.json",
         ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/runtime-current.log",
         ".agents/workspace/build-engineering/runs/coord-integrator-windows-eol/receipt.json",
-        ".agents/workspace/connection-lifecycle/runs/coord-value-sprint/owned-input-parity.json"
+        ".agents/workspace/connection-lifecycle/runs/coord-value-sprint/owned-input-parity.json",
+        ".agents/workspace/build-engineering/runs/coord-owned-recipes/receipt.json"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
-      "residual": "El integrador está aceptado en deb6dadb. Los controles locales de producto aportan evidencia, no autorización. Faltan autorización de construcción y pruebas de los entregables propios.",
+      "residual": "Empaquetado bloqueado: decisión para revisión y acción exactas; aprobar evidencia funcional RED/GREEN, integración multimedia y delta offline. No exigir antes de autorizar las pruebas nativas que requieren los productos ya construidos.",
       "priority": "P0"
     },
     {
@@ -231,10 +234,13 @@
         "doc/engineering/build.rst",
         "build/distribution-layout.json",
         "build/verify_distribution.py",
-        "build/test_verify_distribution.py"
+        "build/test_verify_distribution.py",
+        ".agents/workspace/build-engineering/runs/coord-owned-recipes/receipt.json",
+        "build/roku/plan_package.sh",
+        "build/desktop/crossbuild.py"
       ],
       "done": "Construir en dist/ los tres distribuibles propios autorizados y verificar procedencia Git, versiones, herramientas, dependencias, resultados y SHA-256.",
-      "residual": "Verificación de recibos y comprobación offline del commit disponibles. Falta enlazar bytes de distribuciones reales con las fuentes, autorizar su construcción y cualificar el recurso embebido.",
+      "residual": "Plan seco Roku y recetas MSBuild inertes verificadas. El Gate devuelve 2: no hay admisión de Dirección ni aprobación de regresión funcional, integración multimedia y delta offline para la revisión exacta.",
       "priority": "P0",
       "criteria": [
         {
