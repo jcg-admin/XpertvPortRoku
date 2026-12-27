@@ -138,6 +138,7 @@ sub OnSessionStale(event as Object)
     if event.GetData() <> true then return
     m.top.sessionStale = false
     if m.renewing = true then return
+    if m.portalRenewalRequired = true and m.retryTimer <> invalid then return
     if not v4a26() then return
     ' El contexto persistido no confirma que el Portal acepte la sesión.
     m.portalRenewalRequired = true
@@ -218,7 +219,9 @@ sub OnRenewActive(event as Object)
     })
     m.portalRenewalRequired = false
     m.renewing = false
-    if m.retryTimer <> invalid then m.retryTimer.control = "stop"
+    retryTimer = m.retryTimer
+    m.retryTimer = invalid
+    if retryTimer <> invalid then retryTimer.control = "stop"
     m.authDone = true
     m.homeScreen.sessionRenewed = m.enteredHome
     if m.enteredHome
