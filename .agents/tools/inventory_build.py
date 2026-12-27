@@ -40,6 +40,8 @@ def classify(path, presence):
         return "script", "diagnostic_runtime_source"
     if p.suffix in {".py", ".sh", ".mjs"}:
         return "script", "build_or_verification_entrypoint"
+    if path == "build/roku-only/profiles/VideoBridgeFactory.brs":
+        return "configuration", "standalone_profile_source_override"
     if name == "build-architecture.md":
         return "configuration", "active_architecture_contract"
     if p.suffix in {".json", ".proj", ".lock", ".sha256"}:
