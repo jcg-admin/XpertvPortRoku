@@ -18,13 +18,16 @@ try {
   writeFileSync(join(work, "manifest"), "title=Live guide focus probe\nmajor_version=1\n");
   const script = join(work, "probe.brs");
   writeFileSync(script, [...code, ...["LiveGuideFocusFixture.brs", "check_value.brs"].map(
-    (name) => readFileSync(new URL(name, base), "utf8"))].join("\n"));
+    (name) => {
+      const text = readFileSync(new URL(name, base), "utf8");
+      return phase === "before" ? text.replace(/^    ExerciseFullscreenOptions\(.*\n/gm, "") : text;
+    })].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   const observed = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map((row) => row[1]);
   console.log(result.stdout.trim());
-  assert.equal(observed.length, 10);
+  assert.equal(observed.length, phase === "after" ? 13 : 10);
   assert.equal(observed.filter((mark) => mark === "FAIL").length, 0);
 } finally {
   rmSync(work, { recursive: true, force: true });
