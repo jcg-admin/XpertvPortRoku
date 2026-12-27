@@ -781,6 +781,82 @@
         "kind": "bright_script",
         "passed": 7
       }
+    },
+    {
+      "key": "vod-resume-explicit-retry-position",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Aplicar una vez la última posición observada sólo al reintentar el mismo título y serie.",
+      "outcome": "Un intento vigente conserva la posición antes de STOP; otra selección y una posición relativa de Bridge no la reutilizan.",
+      "residual": "Pendientes despacho nativo, límite con duración desconocida y resultado de la búsqueda física.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "59438403cf73d9f28edd03d717941f3a15e2309c",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-retry-position/progress-green.log",
+        "sha256": "e47711a71795586f41185911f0c3374ff6e9bb577198a84f7d28604245b2a98e",
+        "kind": "bright_script",
+        "passed": 20
+      }
+    },
+    {
+      "key": "vod-reject-nested-page-id",
+      "parent": "catalog-pagination-owner",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Ignorar IDs anidados sin perder registros vecinos; una página sólo inválida conserva el reintento.",
+      "outcome": "El callback mantiene los elementos válidos y el cursor con código productivo.",
+      "residual": "Falta catálogo real y foco renderizado en Roku.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "59438403cf73d9f28edd03d717941f3a15e2309c",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-retry-position/catalog-green.log",
+        "sha256": "027ae73d9c0421ea3f18ccfa3e849cdc70d785d810c33548919f5bc61f36729b",
+        "kind": "bright_script",
+        "passed": 3
+      }
+    },
+    {
+      "key": "subtitle-stop-after-failed-transfer",
+      "parent": "subtitle-position-boundary",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No repetir la descarga de subtítulos tras una primera respuesta no exitosa.",
+      "outcome": "Los dobles verifican salida vacía y preservan el fallback después de descarga exitosa y lectura local fallida.",
+      "residual": "No acredita el orden de red ni la visualización de subtítulos físicos.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "59438403cf73d9f28edd03d717941f3a15e2309c",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-retry-position/subtitle-green.log",
+        "sha256": "cf4d41226c4207bc378cdf7f7fab5482e482331a38c7df560c024b2d01312847",
+        "kind": "bright_script",
+        "passed": 17
+      }
+    },
+    {
+      "key": "portal-probe-prefer-usable-response",
+      "parent": "connectivity-diagnostics-provenance",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No guardar el alterno como preferido si el resultado de la sonda no contiene carga.",
+      "outcome": "Se conserva recuperación acotada y sólo se cambia preferencia al recibir datos utilizables en el replay.",
+      "residual": "No verifica conectividad ni disponibilidad del proveedor.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "48ac06fe0c63e180742da9a3620f689abd6a72ff",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-retry-position/portal-probe-scoped.log",
+        "sha256": "89e3f18e3a37c381a24f37dd74774854199b099ce62f1779b47ac259d2546c2d",
+        "kind": "bright_script",
+        "passed": 18
+      }
     }
   ]
 }
