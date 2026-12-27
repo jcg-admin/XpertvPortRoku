@@ -1,0 +1,127 @@
+function match_proxy(other as Object) as Boolean
+    return m.id = other.id
+end function
+function source_node() as Object
+    return m.node
+end function
+function state_data() as String
+    return m.data
+end function
+function IsFormatError() as Boolean
+    return false
+end function
+sub CapturePlaybackError()
+end sub
+function TryNextVodVariant(reason as String) as Boolean
+    return false
+end function
+sub SetVodPlaybackState(state as String)
+    m.vodPlaybackState = state
+end sub
+sub PlayVodUrlAt(index as Integer)
+    m.hostStarts.Push(index)
+end sub
+sub AutoSelectSpanishAudio()
+end sub
+sub UpdateVodOsdMeta()
+end sub
+function CurPos() as Integer
+    return 0
+end function
+sub UpdateVodProgress(position as Integer)
+end sub
+sub RenderPlayerMenu()
+end sub
+sub ShowOSD()
+end sub
+sub SubOff()
+end sub
+sub ApplyScreenFormat()
+end sub
+sub InitFixture()
+    m.osdMode = "vod"
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.vodIgnoreTerminal = true
+    m.vodSourceInstalled = false
+    m.vodGen = 11
+    m.liveGen = 11
+    m.playStartedAt = 0
+    m.playingVod = true
+    m.video = {state:"error",content:{}}
+    m.top = {state:"buffering"}
+    m.vodUrlIdx = 0
+    m.vodUrls = ["fixture-current", "fixture-alternate"]
+    m.hostStarts = []
+    m.preserveSubsOnPlay = false
+    m.vodDuration = 0
+    m.progressFill = {}
+    m.menuOpen = true
+    m.audioMenuPlaybackSerial = 4
+end sub
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value.ToStr()
+end function
+sub StopVodDurTask()
+end sub
+sub StopTsProxy()
+end sub
+sub StopPcBridge()
+end sub
+sub Fire(timer as Dynamic)
+    if HasVodWatchdog() and timer <> invalid then OnVodWatchdog({node:timer,GetRoSGNode:source_node})
+end sub
+sub StartSyntheticVod()
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.top.state = "loading"
+    m.video.state = "none"
+    PlayUrl("https://synthetic.invalid/movie.mp4", invalid, false, "mp4")
+end sub
+sub PublishState(state as String)
+    m.video.state = state
+    OnVideoState({GetData:state_data,data:state})
+end sub
+sub Init()
+    m.failures = 0
+    InitFixture()
+    m.osd = {visible:false}
+    m.spinner = {visible:false}
+    m.playbackStatus = {visible:false}
+    m.vodWatchdogEnabled = true
+    StartSyntheticVod()
+    timer = m.vodWatchTimer
+    check_value("Installed VOD starts a bounded startup timer", true, timer <> invalid)
+    PublishState("buffering")
+    PublishState("buffering")
+    sameTimer = false
+    if timer <> invalid then sameTimer = timer.IsSameNode(m.vodWatchTimer)
+    check_value("Repeated buffering cannot reset the startup deadline", true, sameTimer)
+    Fire(timer)
+    check_value("Owned expiration produces one actionable VOD failure", "PLAYBACK_FAILED:error", m.vodPlaybackState + ":" + m.top.state)
+    check_value("Timeout closes busy indicator and explains the wait", true, not m.spinner.visible and m.playbackStatus.message = "Tiempo de espera agotado")
+    Fire(timer)
+    check_value("Elapsed same timer remains retired", true, m.vodWatchTimer = invalid)
+    StartSyntheticVod()
+    beforePlaying = m.vodWatchTimer
+    PublishState("playing")
+    Fire(beforePlaying)
+    check_value("Playing cancels startup timeout", true, m.vodWatchTimer = invalid and m.top.state = "playing")
+    PublishState("buffering")
+    beforePause = m.vodWatchTimer
+    PublishState("paused")
+    Fire(beforePause)
+    check_value("Manual pause cancels buffering timeout", true, m.vodWatchTimer = invalid and m.top.state = "paused")
+    StartSyntheticVod()
+    old = m.vodWatchTimer
+    StartSyntheticVod()
+    current = m.vodWatchTimer
+    Fire(old)
+    isCurrent = not HasVodWatchdog()
+    if current <> invalid then isCurrent = current.IsSameNode(m.vodWatchTimer)
+    check_value("Superseded source timer cannot fail the new attempt", true, isCurrent and m.top.state = "loading")
+    RetireVodSelection()
+    Fire(current)
+    check_value("Retiring VOD cancels timeout without publishing an error", true, m.vodWatchTimer = invalid and m.top.state = "loading")
+    check_value("Timeout never launches a silent alternative request", 0, m.hostStarts.Count())
+    print "FAILURES="; m.failures.ToStr()
+end sub
