@@ -21,7 +21,10 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
-const parts = [routine(player, "AudioTokenPenalty"), routine(player, "VodVariantAudioTokens"), routine(player, "VodAudioPenalty"),
+const policy = player.includes("function AudioTokenPenalty(")
+  ? [routine(player, "AudioTokenPenalty"), routine(player, "VodAudioPenalty")]
+  : [read("source/VodAudioPreference.brs")];
+const parts = [...policy, routine(player, "VodVariantAudioTokens"),
   readFileSync(new URL("vod_audio_policy_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
