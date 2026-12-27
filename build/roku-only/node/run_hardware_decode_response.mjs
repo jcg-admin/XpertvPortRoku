@@ -17,7 +17,11 @@ try {
   const fixtures = ["HardwareDecodeResponseTests.brs", "check_value.brs"].map(name =>
     readFileSync(new URL(name, tests), "utf8"));
   writeFileSync(program, [match[0], ...fixtures].join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", temp, program], {encoding:"utf8", timeout:15000});
+  const entry = resolve(brs);
+  const args = ["-r", temp, program];
+  const scriptEntry = /\.m?js$/i.test(entry);
+  const result = spawnSync(scriptEntry ? process.execPath : entry,
+    scriptEntry ? [entry, ...args] : args, {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
