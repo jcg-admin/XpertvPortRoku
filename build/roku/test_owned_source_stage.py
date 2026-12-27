@@ -109,6 +109,33 @@ class OwnedSourceStageTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Private literal"):
                 self.prepare(Path(tmp) / "denied")
 
+    def test_owned_loopback_follows_the_unique_manifest_transport_site(self):
+        current = "components/LiveManifestTransport.brs"
+        old = "components/VideoPlayer.brs"
+        exact = b'    url = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"'
+        valid = b"sub Play()\n" + exact + b"\nend sub\n"
+        self.files[current] = valid
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp)
+            self.prepare(stage / "moved")
+            for label, extra, overrides in (
+                ("second-site", old, {old: valid}),
+                ("same-site-twice", current, {current: valid + exact + b"\n"}),
+                ("different-path", current, {current: valid.replace(b"live.m3u8", b"other.m3u8")}),
+                ("additional-loopback", current, {
+                    current: valid + b'    backup = "http://127.0.0.1:9000/live.m3u8"\n',
+                }),
+            ):
+                with self.subTest(label=label):
+                    original = dict(self.files)
+                    self.files.update(overrides)
+                    try:
+                        with self.assertRaisesRegex(ValueError, f"Private literal in {extra}"):
+                            self.prepare(stage / label)
+                        self.assertFalse((stage / label).exists())
+                    finally:
+                        self.files = original
+
     def test_unexpected_debug_node_is_an_explicit_composition_failure(self):
         self.files["components/MainScene.xml"] = (
             b'<component><children><DebugScreen id="requiredDebug" /></children></component>'
