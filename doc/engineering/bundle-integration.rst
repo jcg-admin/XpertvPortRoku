@@ -106,11 +106,16 @@ parte de este procedimiento local.
 Nueva cualificación de fines de línea
 -------------------------------------
 
-En Windows/Git Bash, el corte anterior registró 1 PASS y 11 FAIL en
-la suite de integración real. La configuración de Git para Windows
-habilitaba autocrlf sin un core.eol explícito. No se pide cambiar la
-configuración de la máquina. Desde la raíz del repositorio, en PowerShell
-o Git Bash, vuelve a ejecutar exclusivamente la suite de integración::
+En Windows/Git Bash, el corte b5653d15 obtuvo 14/15 en el primer
+intento de integración y 18/20 en el segundo intento combinado, con la
+publicación simulada en 5/5. Fallaron la prueba de colisión de mayúsculas
+y, de forma intermitente, el avance de bundles fuera de orden.
+Desde la raíz del nuevo corte, en PowerShell o Git Bash, ejecuta las
+20 pruebas sin cambiar la configuración de Git de la máquina::
+
+   python -B -m unittest discover -s .agents/tools/tests -p 'test_integrate_bundles*.py' -v
+
+Para aislar los 15 casos de integración, usa::
 
    python -B -m unittest discover -s .agents/tools/tests -p test_integrate_bundles.py -v
 
@@ -121,5 +126,8 @@ La suite de publicación simulada es independiente::
 Los controles locales requieren una copia limpia y conservan únicamente
 core.autocrlf, core.eol y core.safecrlf al revisar o actualizar el checkout.
 Los comandos de objetos siguen aislados de esa configuración. Guarda el
-conteo y la salida del primer comando para la adjudicación Windows; una
-reproducción local satisfactoria no sustituye ese resultado.
+conteo y la salida de las 20 pruebas para la adjudicación Windows; una
+reproducción local satisfactoria no sustituye ese resultado. Los fixtures
+ordinarios declaran sus opciones en cada repositorio temporal. La prueba
+de colisión verifica el árbol por objetos Git, sin crear directorios que
+sólo difieran por mayúsculas en el checkout.
