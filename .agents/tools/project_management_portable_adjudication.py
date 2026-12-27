@@ -1,7 +1,7 @@
 """Integra pruebas portables sin sumar replays ni adjudicar el producto."""
 
 from collections import Counter
-from project_management_source_paths import current_path
+from project_management_source_paths import app_relative, current_path, revision_app
 
 import json
 
@@ -42,6 +42,21 @@ def successes(raw, allow_br_json=False):
             rows.append((line, case))
         require(not text.startswith("FAIL ") and text != "FAILURES= 1", "Observed local failure")
     return rows
+
+
+def check_r03_source_binding(root, base):
+    """Verifica la evidencia revisada sin comparar un proxy histórico con otro."""
+    original = audit.git(root, "show", f"{base}:{PROXY}")
+    if original == current_path(root, PROXY).read_bytes():
+        return
+    from project_management_runtime_moves import INTEGRAL_BACKLOG_RECEIPT, verified_source_revision
+    receipt = audit.read(root, INTEGRAL_BACKLOG_RECEIPT)
+    predecessor = receipt["base_source_revision"]
+    app = revision_app(root, predecessor)
+    previous_path = f"{app}/{app_relative(PROXY)}"
+    require(original == audit.git(root, "show", f"{predecessor}:{previous_path}")
+            and verified_source_revision(root) == receipt["source_revision"],
+            "R03 source differs without verified equivalent extraction")
 
 
 def apply(root, sheets, summary):
@@ -87,9 +102,8 @@ def apply(root, sheets, summary):
     pat_cases = successes(pat, allow_br_json=True)
     base = receipt["management_base"]
     require(audit.digest(pat) == "e430a666c9e127feddf024c162f4781be944007acca8613122a948ed0e0b8352"
-            and len(pat_cases) == 8 and b"FAILURES= 0" in pat
-            and audit.git(root, "show", f"{base}:{PROXY}") == current_path(root, PROXY).read_bytes(),
-            "R03 product source or local evidence changed")
+            and len(pat_cases) == 8 and b"FAILURES= 0" in pat, "R03 local evidence changed")
+    check_r03_source_binding(root, base)
     for line, case in pat_cases:
         directed.append(["Roku / remapeo PAT-PMT", case["label"], "scoped_green", "PASS",
                          "brs local / paquetes sintéticos", "directed_non_additive", base,
