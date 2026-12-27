@@ -1583,6 +1583,9 @@ def apply_parallel_continuity(root, sheets, summary):
         (LIVE_STATUS_NOTICE_RECEIPT,
          " C06 local: un aviso Live ya reemplazado no reaparece cuando el "
          "reproductor lo limpió; la revisión no se cualificó en hardware."),
+        (SUBTITLE_DELAY_START_RECEIPT,
+         " C06 local: los subtítulos que empiezan en cero no se muestran "
+         "antes del retraso configurado. Sin cualificación física."),
     )
     for locator, note in updates:
         if (root / locator).is_file():

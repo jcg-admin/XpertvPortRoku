@@ -50,7 +50,8 @@
         ".agents/workspace/connection-lifecycle/runs/coord-grid-probe-result/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-active-proxy-handoff/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-display-mode-owner/receipt.json",
-        ".agents/workspace/connection-lifecycle/runs/coord-live-status-notice/receipt.json"
+        ".agents/workspace/connection-lifecycle/runs/coord-live-status-notice/receipt.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-subtitle-delay-start/receipt.json"
       ],
       "done": "Verificar autonomía del canal y carga manual del ZIP por Development Application Installer; sin Bridge obligatorio ni OTA.",
       "residual": "Faltan carga y reemplazo autorizados del ZIP exacto, reproducción Live/VOD, audio, subtítulos y recuperación en Roku físico.",
@@ -204,10 +205,11 @@
         ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/runtime-current.log",
         ".agents/workspace/build-engineering/runs/coord-integrator-windows-eol/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-value-sprint/owned-input-parity.json",
-        ".agents/workspace/build-engineering/runs/coord-owned-recipes/receipt.json"
+        ".agents/workspace/build-engineering/runs/coord-owned-recipes/receipt.json",
+        ".agents/workspace/build-engineering/runs/coord-two-product-scope/roku-packaging-blocked.json"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
-      "residual": "Empaquetado bloqueado: decisión para revisión y acción exactas; aprobar evidencia funcional RED/GREEN, integración multimedia y delta offline. No exigir antes de autorizar las pruebas nativas que requieren los productos ya construidos.",
+      "residual": "Para sólo Roku y Bridge: concluir empaquetado reproducible, verificar insumos offline net48 para Bridge, y adjudicar revisión, acción y evidencia funcional, multimedia y delta offline. La cualificación exacta sigue después de construir.",
       "priority": "P0"
     },
     {
