@@ -105,5 +105,14 @@ sub Main()
     m.rawItems = []
     OnVodPageError(EventFor(m.itemTask, "timeout_11s"))
     check_value("Initial timeout remains a full catalog error", "error", m.gridState)
+    for each filter in ["all", "only_h264"]
+        PreparePage()
+        m.vodFilter = filter
+        OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
+        RetryFailedVodPage()
+        if not m.vodLoadingMore then LoadVodPage(2)
+        OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"C"}],totalSize:10}))
+        check_value("Explicit retry waits for navigation: " + filter, true, FormatJson(m.requests) = "[2,2]" and m.rawItems.Count() = 3 and m.vodPage = 2 and not m.vodLoadingMore)
+    end for
     print "FAILURES="; m.failures.ToStr()
 end sub

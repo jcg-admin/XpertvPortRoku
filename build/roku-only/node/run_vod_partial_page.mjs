@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [brs, source, phase] = process.argv.slice(2);
-assert.ok(brs && source && ["red", "green"].includes(phase));
+assert.ok(brs && source && ["red", "retry-chain-red", "green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
   "ApplyVodFilter", "EnsureRowVisible"];
@@ -37,7 +37,8 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
   assert.deepEqual(outcomes, phase === "red" ?
-    ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS"] : Array(10).fill("PASS"));
+    ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS","FAIL","FAIL"] :
+    phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : Array(12).fill("PASS"));
   const fails = outcomes.filter(result => result === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));
   console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);
