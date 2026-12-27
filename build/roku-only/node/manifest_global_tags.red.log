@@ -1,0 +1,9 @@
+FAIL {"actual":false,"expected":true,"label":"after: target duration is emitted in the playlist header"}
+FAIL {"actual":false,"expected":true,"label":"after: version is emitted in the playlist header"}
+PASS {"actual":true,"expected":true,"label":"after: gap stays attached to its segment"}
+PASS {"actual":true,"expected":true,"label":"after: both segments are accepted without a native handoff"}
+PASS {"actual":true,"expected":true,"label":"before: target duration is emitted in the playlist header"}
+PASS {"actual":true,"expected":true,"label":"before: version is emitted in the playlist header"}
+PASS {"actual":true,"expected":true,"label":"before: gap stays attached to its segment"}
+PASS {"actual":true,"expected":true,"label":"before: both segments are accepted without a native handoff"}
+FAILURES= 2
