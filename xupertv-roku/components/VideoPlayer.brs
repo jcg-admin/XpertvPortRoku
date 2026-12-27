@@ -1926,7 +1926,7 @@ function GetAudioChoices() as Object
             end if
             idx = idx + 1
         end for
-        if not matchedAny and items.Count() > 0 then items[0].active = true
+        if curTrack = "" and not matchedAny and items.Count() > 0 then items[0].active = true
     end if
     if items.Count() <= 1 and m.osdMode = "vod" and m.tsSelectable = true and m.playingBridge <> true
         tsList = m.tsAudioTracks
