@@ -22,7 +22,9 @@ end sub
 sub RetireVodWatchdog()
     timer = m.vodWatchTimer
     m.vodWatchTimer = invalid
-    if timer <> invalid then timer.control = "stop"
+    if timer = invalid then return
+    timer.UnobserveField("fire")
+    timer.control = "stop"
 end sub
 
 sub OnVodWatchdog(event as Object)
