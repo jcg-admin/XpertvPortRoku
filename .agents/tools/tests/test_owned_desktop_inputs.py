@@ -83,6 +83,15 @@ class OwnedDesktopInputTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "compile source"):
             crossbuild.source_plan(self.root)
 
+    def test_project_cannot_hide_compile_source_in_inactive_group(self):
+        original = self.bridge_project.read_bytes()
+        self.assertEqual(original.count(b"<ItemGroup>"), 1)
+        self.bridge_project.write_bytes(original.replace(
+            b"<ItemGroup>", b'<ItemGroup Condition="false">'
+        ))
+        with self.assertRaisesRegex(ValueError, "compile source"):
+            crossbuild.source_plan(self.root)
+
     def test_ambiguous_source_stops_preflight(self):
         self.write("xupertv-roku/installer/XuperTvBridge.cs", b"duplicate")
         with self.assertRaisesRegex(ValueError, "Expected exactly one bridge source"):
