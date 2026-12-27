@@ -20,8 +20,10 @@ Si se necesita persistir una preparación, usa
 DIRECTORIO`` con destinos nuevos, separados y fuera de ``dist/``.
 ``node build/roku/compile_sources.mjs --toolchain DIRECTORIO`` sólo verifica
 fuentes. El recibo identifica las rutas, bytes y opciones de compilación
-cubiertas mediante SHA-256. Ocho controles locales incluyen el cotejo
-entre árboles sintéticos independientes y cambios de código o recurso.
+cubiertas mediante SHA-256. Nueve controles locales incluyen el cotejo
+entre árboles sintéticos independientes, cambios de código o recurso y
+renombres con bytes idénticos. Cambiar sólo un recurso fuera de las rutas
+incluidas no cambia el recibo.
 La huella no identifica un paquete ni acredita ejecución nativa.
 
 Alcance y controles antes de la entrega
@@ -83,6 +85,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        reintento: RED 27/29; GREEN 29/29. En búsqueda, OK en la
        cuadrícula reintenta el término vigente; sin término, abre el
        teclado: RED 23/26; GREEN 26/26.
+       El catálogo conserva imágenes válidas con metadatos opcionales
+       malformados y mantiene el orden de prioridad. RED: un control
+       válido y aborto; GREEN: cinco controles, sin descargar imágenes.
        El detalle de series omite entradas inválidas y conserva los
        episodios válidos en orden. RED: ocho controles de propiedad
        y aborto del callback; GREEN: doce controles, incluida la
@@ -183,6 +188,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        dejó de emitir sus URLs (dos emisiones pasan a cero).
        Al mostrar el OSD VOD se conservan posición y duración, pero
        ya no se registra la URL de portada (cinco controles, 1→0).
+       ``VodSourceProbe.brs`` separa el despacho de la sonda de
+       fuente VOD: ocho controles conservaron su salida. Un
+       temporizador retirado de avisos de audio/video no oculta el
+       aviso vigente: RED 1/6; GREEN 6/6.
        En otras notificaciones aún falta atribuir avisos escalares
        idénticos del mismo título e intento aparente.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
@@ -231,10 +240,15 @@ recibo; no acredita la cualificación del ZIP o EXE.
        ``BridgeSessionRetirement.cs`` separa la decisión y desvinculación
        bajo bloqueo del retiro posterior. Los 16 controles portables
        conservaron su salida; no ejecutaron el cierre real del proceso.
+       La caracterización del retiro del productor conservó ocho
+       controles y agregó dos, de salida natural y excepción al
+       terminar, mediante dobles (10/10); no terminó un proceso real.
        La verificación fuera de línea de Restore y ResolveReferences
        reunió siete fuentes y 12 referencias, sin generar el EXE.
      - Queda verificar la ejecución real del retiro y su limpieza
-       en Windows. Abrir dos sesiones sucesivas; verificar
+       en Windows. Falta contrastar también solicitudes HTTP productivas
+       en curso y reinicio concurrente desde la interfaz.
+       Abrir dos sesiones sucesivas; verificar
        que STOP de una no retire
        a la otra, que las respuestas tardías no mezclen sesiones y que el
        proceso, sus streams y recursos temporales efectivamente se liberen.
