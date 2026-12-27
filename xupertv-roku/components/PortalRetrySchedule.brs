@@ -7,7 +7,13 @@ sub RenewFailed(why as String)
         m.retryDelay = m.retryDelay * 2
         if m.retryDelay > 60 then m.retryDelay = 60
     end if
-    m.setupScreen.status = "Sin conexion. Reintentando en " + m.retryDelay.ToStr() + " s..."
+    detail = "Sin conexion."
+    if why = "http_401" or why = "http_403"
+        detail = "El servicio no permitió el acceso."
+    else if Left(why, 5) = "http_"
+        detail = "El servicio devolvió un error HTTP."
+    end if
+    m.setupScreen.status = detail + " Reintentando en " + m.retryDelay.ToStr() + " s..."
     previousTimer = m.retryTimer
     m.retryTimer = invalid
     if previousTimer <> invalid
