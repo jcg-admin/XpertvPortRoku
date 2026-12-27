@@ -12,7 +12,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase), "Usage: node run_vod_terminal_error.mjs SOURCE BRS");
+assert.ok(source && brs && ["red", "red-retired-terminal", "green"].includes(phase), "Usage: node run_vod_terminal_error.mjs SOURCE BRS");
 const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
 const theme = readFileSync(join(source, "source/VisualTheme.brs"), "utf8");
 const parts = [
@@ -32,10 +32,16 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const failed = phase === "red" ? 3 : 0;
-  assert.deepEqual(outcomes, [...Array(11-failed).fill("PASS"), ...Array(failed).fill("FAIL")]);
+  const expected = [
+    ...Array(8).fill("PASS"),
+    ...Array(3).fill(phase === "red" ? "FAIL" : "PASS"),
+    ...Array(3).fill("PASS"),
+    ...Array(3).fill(phase === "green" ? "PASS" : "FAIL"),
+  ];
+  assert.deepEqual(outcomes, expected);
+  const failed = expected.filter((status) => status === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + failed + "\\s*$"));
-  console.log(`SUMMARY ${phase} ${11-failed} PASS ${failed} FAIL`);
+  console.log(`SUMMARY ${phase} ${expected.length-failed} PASS ${failed} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }

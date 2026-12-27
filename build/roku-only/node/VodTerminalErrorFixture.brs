@@ -76,5 +76,19 @@ sub Main()
     m.player.visible = false
     OnPlayerState(terminal)
     check_value("A queued error cannot reopen a dismissed title", true, not m.vodErrorActive and m.detailRenders = 0 and m.playerCloses = 0)
+    for each terminalState in ["stopped", "closed", "finished"]
+        PrepareVodFailure()
+        m.player.state = terminalState
+        OnPlayerState({ GetData: ReadState, data: terminalState })
+        check_value("Current " + terminalState + " closes VOD without error", true, m.playerCloses = 1 and not m.vodErrorActive)
+    end for
+    activeStates = ["buffering", "playing", "paused"]
+    terminalStates = ["stopped", "closed", "finished"]
+    for i = 0 to terminalStates.Count() - 1
+        PrepareVodFailure()
+        m.player.state = activeStates[i]
+        OnPlayerState({ GetData: ReadState, data: terminalStates[i] })
+        check_value("Retired " + terminalStates[i] + " preserves current " + activeStates[i], true, m.player.visible and m.playerCloses = 0 and not m.vodErrorActive)
+    end for
     print "FAILURES="; m.failures.ToStr()
 end sub
