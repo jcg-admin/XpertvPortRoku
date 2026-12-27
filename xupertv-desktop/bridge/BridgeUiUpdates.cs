@@ -4,6 +4,16 @@ namespace XuperTvBridge
 {
     public partial class BridgeForm
     {
+        private void PresentStoppedServer()
+        {
+            lblStatus.Text = "Puente detenido";
+            lblStatus.ForeColor = WarnGold;
+            btnToggle.Text = "Iniciar Puente";
+            btnToggle.BackColor = AccentBlue;
+            SetStreamLabel("Transmisión activa: detenida");
+            Log("Puente detenido.");
+        }
+
         private void SetStreamLabel(string text)
         {
             if (InvokeRequired) { BeginInvoke(new Action(() => lblStream.Text = text)); return; }

@@ -232,12 +232,7 @@ namespace XuperTvBridge
         {
             StopTcpListener();
             KillActiveStream();
-            lblStatus.Text = "Puente detenido";
-            lblStatus.ForeColor = WarnGold;
-            btnToggle.Text = "Iniciar Puente";
-            btnToggle.BackColor = AccentBlue;
-            SetStreamLabel("Transmisión activa: detenida");
-            Log("Puente detenido.");
+            PresentStoppedServer();
         }
 
         private void ShutdownAll()
