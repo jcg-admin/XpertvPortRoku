@@ -168,7 +168,7 @@ sub IngestManifest(body as String, origin as String)
     rangeTag = ""
     previousRangeEnd = invalid
     previousRangeUri = ""
-    lastListedSegmentUri = ""
+    lastListedSegmentIdentity = ""
     for each raw in lines
         ln = raw
         if Right(ln, 1) = Chr(13) then ln = Left(ln, Len(ln) - 1)
@@ -197,7 +197,6 @@ sub IngestManifest(body as String, origin as String)
             else if IsSegmentLine(ln) or (expectSegment and sourceSeq >= 0 and Left(ln, 1) <> "#")
                 expectSegment = false
                 sawSeg = true
-                lastListedSegmentUri = ln
                 block = pending + ln + Chr(10)
                 pending = ""
                 rangeEnd = invalid
@@ -222,6 +221,8 @@ sub IngestManifest(body as String, origin as String)
                         end if
                     end if
                 end if
+                lastListedSegmentIdentity = ""
+                if rangeTag = "" or rangeEnd <> invalid then lastListedSegmentIdentity = block
                 previousRangeEnd = rangeEnd
                 previousRangeUri = ln
                 rangeTag = ""
@@ -236,7 +237,7 @@ sub IngestManifest(body as String, origin as String)
                     end if
                     previousIndex = m.nextIdx
                     AddSeg(key, block, transition, sourceSeq, sourceDisc, switching)
-                    if m.nextIdx > previousIndex then m.lastAcceptedSegmentUri = ln
+                    if m.nextIdx > previousIndex then m.lastAcceptedSegmentIdentity = lastListedSegmentIdentity
                 end if
                 if sourceSeq >= 0 then sourceSeq = sourceSeq + 1
                 if transition then sourceDisc = sourceDisc + 1
@@ -253,7 +254,7 @@ sub IngestManifest(body as String, origin as String)
         m.windowEnded = declaredEnd
     else if declaredEnd and sawSeg and origin = m.segmentOrigin
         if sourceSeq > 0 and sourceSeq - 1 = m.lastSourceSeq then m.windowEnded = true
-        if sourceSeq < 0 and m.lastSourceSeq < 0 and lastListedSegmentUri = m.lastAcceptedSegmentUri then m.windowEnded = true
+        if sourceSeq < 0 and m.lastSourceSeq < 0 and lastListedSegmentIdentity <> "" and lastListedSegmentIdentity = m.lastAcceptedSegmentIdentity then m.windowEnded = true
     end if
 end sub
 function HlsSafeRangeInteger(raw as String) as Dynamic
