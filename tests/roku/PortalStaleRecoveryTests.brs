@@ -84,6 +84,12 @@ sub Main()
     foreign = FixtureNewTimer()
     OnRetryTick({owner:foreign, GetRoSGNode:FixtureEventNode})
     check_value("Foreign timer leaves registration count unchanged", 1, m.started)
+    OnSessionStale({payload:true, GetData:FixtureEventData})
+    sameOwner = false
+    if owner <> invalid and m.retryTimer <> invalid
+        sameOwner = m.retryTimer.IsSameNode(owner)
+    end if
+    check_value("Another stale signal waits for the existing backoff owner", true, m.started = 1 and sameOwner)
     if owner <> invalid
         event = {owner:owner, GetRoSGNode:FixtureEventNode}
         OnRetryTick(event)

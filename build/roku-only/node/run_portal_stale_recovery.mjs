@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
 const [interpreter, sceneFile, phase] = process.argv.slice(2);
-assert.ok(["red", "green"].includes(phase));
+assert.ok(["red", "pending-red", "green"].includes(phase));
 const scene = readFileSync(sceneFile, "utf8");
 const retry = readFileSync(join(dirname(sceneFile), "PortalRetrySchedule.brs"), "utf8");
 const extract = (body, name) =>
@@ -27,9 +27,14 @@ try {
   assert.equal(result.stderr, "");
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((outcome) => outcome[1]);
   console.log(result.stdout.trim());
-  const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "PASS", "FAIL", "PASS", "PASS"] : Array(7).fill("PASS");
+  const expectedByPhase = {
+    red: ["PASS", "PASS", "FAIL", "PASS", "FAIL", "PASS", "PASS", "PASS"],
+    "pending-red": ["PASS", "PASS", "PASS", "PASS", "FAIL", "PASS", "PASS", "FAIL"],
+    green: Array(8).fill("PASS"),
+  };
+  const expected = expectedByPhase[phase];
   assert.deepEqual(outcomes, expected);
-  assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "2" : "0") + "\\s*$", "m"));
+  assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + expected.filter((outcome) => outcome === "FAIL").length + "\\s*$", "m"));
 } finally {
   rmSync(root, { recursive: true, force: true });
 }
