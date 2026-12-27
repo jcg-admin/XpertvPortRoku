@@ -97,9 +97,10 @@ def stage_bundle(entry, directory, destination):
         while chunk := reader.read(1024 * 1024):
             digest.update(chunk)
             writer.write(chunk)
-    if digest.hexdigest() != entry["sha256"]:
+    calculated = digest.hexdigest()
+    if entry.get("sha256", calculated) != calculated:
         raise IntegrationError(f"sha256 mismatch: {name}")
-    return destination
+    return destination, calculated
 
 
 def verify_paths(repo, revision):
@@ -135,7 +136,7 @@ def stage_chain(repo, record, directory, workspace):
     seen = {}
     pending = []
     for index, entry in enumerate(record["bundles"]):
-        local = stage_bundle(entry, directory, workspace / f"input-{index}.bundle")
+        local, _ = stage_bundle(entry, directory, workspace / f"input-{index}.bundle")
         row = dict(entry)
         entries.append(row)
         key = row["sha256"]
@@ -148,7 +149,7 @@ def stage_chain(repo, record, directory, workspace):
         heads = [line.split(b" ", 1) for line in git(repo, "bundle", "list-heads", local).splitlines()]
         if not heads or any(parts[0].decode() != row["head"] for parts in heads):
             raise IntegrationError("Bundle advertised refs do not match the declared head")
-        branch = next((ref for _, ref in heads if ref.startswith(b"refs/heads/")), None)
+        branch = next((ref for _, ref in heads if ref == b"HEAD" or ref.startswith(b"refs/heads/")), None)
         if branch is None:
             raise IntegrationError("Bundle must advertise a branch")
         pending.append((row, local, branch.decode()))
@@ -179,19 +180,100 @@ def stage_chain(repo, record, directory, workspace):
     return entries
 
 
-def integrate(mode, repo, manifest):
+def discover_chain(repo, head, source, workspace, requested):
+    if not source.is_dir():
+        raise IntegrationError("Expected a bundle directory")
+    entries, pending, complete = [], [], []
+    seen = set()
+    for index, path in enumerate(sorted(source.glob("*.bundle"))):
+        row = {"path": path.name}
+        staged, calculated = stage_bundle(row, source, workspace / f"discovered-{index}.bundle")
+        row["sha256"] = calculated
+        entries.append(row)
+        if calculated in seen:
+            row["status"] = "duplicate"
+            continue
+        seen.add(calculated)
+        heads = [line.split(b" ", 1) for line in git(repo, "bundle", "list-heads", staged).splitlines()]
+        tips = {parts[0].decode() for parts in heads}
+        if len(tips) != 1:
+            raise IntegrationError("Discovered bundle must advertise one unique tip")
+        row["head"], = tips
+        ref = next((ref for _, ref in heads if ref == b"HEAD" or ref.startswith(b"refs/heads/")), None)
+        if ref is None:
+            raise IntegrationError("Bundle must advertise a branch or HEAD")
+        pending.append((row, staged, ref.decode()))
+    if not pending:
+        raise IntegrationError("No .bundle files in the supplied directory")
+    while pending:
+        deferred = []
+        for row, staged, ref in pending:
+            if git_result(repo, "bundle", "verify", staged).returncode:
+                deferred.append((row, staged, ref))
+                continue
+            git(repo, "fetch", "--no-tags", "--no-write-fetch-head", "--", staged, ref)
+            complete.append(row)
+        if len(deferred) == len(pending):
+            break
+        pending = deferred
+    if requested is not None:
+        if not re.fullmatch(r"[0-9a-f]{7,40}", requested):
+            raise IntegrationError("Target must be a hexadecimal commit prefix")
+        resolved = git_result(repo, "rev-parse", "--verify", requested + "^{commit}")
+        if resolved.returncode:
+            raise IntegrationError("incomplete or ambiguous chain: requested target unavailable")
+        target = resolved.stdout.decode().strip()
+        if not ancestor(repo, target, head) and not any(ancestor(repo, target, row["head"]) for row in complete):
+            raise IntegrationError("incomplete chain: no verified bundle reaches the requested target")
+    else:
+        if pending:
+            raise IntegrationError("Missing prerequisite or invalid bundle data")
+        tips = {row["head"] for row in complete}
+        maximal = {tip for tip in tips if not any(tip != other and ancestor(repo, tip, other) for other in tips)}
+        if len(maximal) != 1:
+            raise IntegrationError("divergent discovered tips; specify --target")
+        target, = maximal
+    for row, _, _ in pending:
+        if target == row["head"]:
+            raise IntegrationError("Missing prerequisite for requested target")
+        row["status"] = "incomplete_unselected"
+    for row in complete:
+        tip = row["head"]
+        if ancestor(repo, tip, head):
+            row["status"] = "already_integrated"
+        elif ancestor(repo, tip, target):
+            row["status"] = "verified"
+        elif ancestor(repo, target, tip):
+            row["status"] = "extends_target"
+        else:
+            row["status"] = "extra_off_target"
+    return target, entries
+
+
+def integrate(mode, repo, manifest=None, bundle_dir=None, requested_target=None):
     root = Path(os.fsdecode(git(repo, "rev-parse", "--show-toplevel").strip())).resolve()
-    manifest = manifest.resolve(strict=True)
-    record = read_manifest(manifest)
+    if manifest is not None:
+        manifest = manifest.resolve(strict=True)
+        record = read_manifest(manifest)
     head, branch = current_checkout(root)
-    target = record["target"]
     with TemporaryDirectory(prefix="xpr-git-integration-") as directory:
         work = Path(directory)
         lab = work / "verify"
         git(work, "clone", "--quiet", "--no-checkout", "--shared", "--", root, lab)
-        entries = stage_chain(lab, record, manifest.parent, work)
-        if not ancestor(lab, record["base"], head):
-            raise IntegrationError("divergent checkout: HEAD is outside the declared chain")
+        if manifest is not None:
+            target = record["target"]
+            if requested_target and (not re.fullmatch(r"[0-9a-f]{7,40}", requested_target)
+                                     or not target.startswith(requested_target)):
+                raise IntegrationError("Requested target differs from external manifest")
+            entries = stage_chain(lab, record, manifest.parent, work)
+            base = record["base"]
+            authority = "external_manifest"
+            if not ancestor(lab, base, head):
+                raise IntegrationError("divergent checkout: HEAD is outside the declared chain")
+        else:
+            target, entries = discover_chain(lab, head, bundle_dir.resolve(strict=True), work, requested_target)
+            base = head
+            authority = "calculated_no_external_manifest"
         integrated = ancestor(lab, target, head)
         if not integrated and not ancestor(lab, head, target):
             raise IntegrationError("divergent checkout: fast-forward is not possible")
@@ -214,7 +296,7 @@ def integrate(mode, repo, manifest):
             if current_checkout(root) != (target, branch):
                 raise IntegrationError("Fast-forward did not leave the expected clean checkout")
             status = "applied"
-        return {"status": status, "base": record["base"], "original_head": head,
+        return {"status": status, "base": base, "sha256_authority": authority, "original_head": head,
                 "target": target, "branch": branch, "bundles": entries,
                 "fsck": "passed", "git_gate": "not_needed" if integrated else "passed",
                 "human_git_review": "pending"}
@@ -224,10 +306,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("plan", "apply"))
     parser.add_argument("--repo", type=Path, default=Path.cwd())
-    parser.add_argument("--manifest", type=Path, required=True)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--manifest", type=Path)
+    inputs.add_argument("--bundle-dir", type=Path)
+    parser.add_argument("--target")
     args = parser.parse_args()
     try:
-        report = integrate(args.mode, args.repo.resolve(strict=True), args.manifest)
+        report = integrate(args.mode, args.repo.resolve(strict=True), args.manifest,
+                           args.bundle_dir, args.target)
     except (OSError, ValueError, subprocess.TimeoutExpired) as error:
         print(error, file=sys.stderr)
         return 2
