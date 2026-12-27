@@ -1,0 +1,6 @@
+FAIL {"actual":"fixture-zero","expected":"","label":"Positive delay clears a cue before adjusted time zero"}
+FAIL {"actual":"fixture-zero","expected":"","label":"Positive delay also clears the visible subtitle shadow"}
+PASS {"actual":"fixture-zero","expected":"fixture-zero","label":"Cue appears exactly at the delayed boundary"}
+PASS {"actual":"fixture-zero","expected":"fixture-zero","label":"Negative offset still advances the cue normally"}
+FAILURES= 2
+SUMMARY red 2 PASS 2 FAIL
