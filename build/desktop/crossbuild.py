@@ -14,7 +14,11 @@ sys.path.insert(0, str(ROOT / ".agents/tools"))
 from desktop_source_layout import desktop_source_path
 VERSION = re.compile(r"(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2}")
 OWNED_BRIDGE_SOURCE = "xupertv-desktop/bridge/XuperTvBridge.cs"
-BRIDGE_COMPANION_SOURCES = ("BridgeAudioMapping.cs", "BridgeEncoderArguments.cs")
+BRIDGE_COMPANION_SOURCES = (
+    "BridgeAudioMapping.cs",
+    "BridgeEncoderArguments.cs",
+    "BridgeHlsReadiness.cs",
+)
 EXPECTED = "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
 
 
