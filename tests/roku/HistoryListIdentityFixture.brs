@@ -12,9 +12,6 @@ end sub
 function FixtureRegistry() as Object
     return m.registry
 end function
-function IsLocked(item as Object) as Boolean
-    return false
-end function
 function DescribeHistory() as String
     labels = []
     for each it in HistoryItems()
@@ -41,5 +38,15 @@ sub Main()
     end for
     rows = HistoryItems()
     check_value("History remains newest-first and capped at ten", true, rows.Count() = 10 and rows[0].contentId = "item-12" and rows[9].contentId = "item-3")
+    if IncludeStoredShapeCase()
+        m.registry.data.history = FormatJson([{contentId:"one",name:"First"}, "damaged", 17, ["invalid"], {contentId:"two",name:"Second"}])
+        stored = HistoryItems()
+        check_value("Ignore non-record entries in saved history", 2, stored.Count())
+        labels = []
+        for each row in stored
+            if Type(row) = "roAssociativeArray" then labels.Push(row.name)
+        end for
+        check_value("Keep valid neighboring history rows in order", "First,Second", labels.Join(","))
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub

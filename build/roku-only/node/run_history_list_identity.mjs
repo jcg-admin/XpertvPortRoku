@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -16,10 +16,11 @@ function extract(filename, names) {
     return matches[0][0];
   });
 }
-const history = extract("components/HomeScreen.brs", ["HistoryItems","HistoryAdd","ItemCode"]).join("\n");
+const history = extract("components/HomeScreen.brs", ["HistoryItems","HistoryAdd","ItemCode","IsLocked"]).join("\n");
 const registry = 'CreateObject("roRegistrySection", "jglcustoms")';
 assert.equal(history.split(registry).length,3);
 const code = [
+  `function IncludeStoredShapeCase() as Boolean\nreturn ${phase !== "red"}\nend function`,
   history.replaceAll(registry,"FixtureRegistry()"),
   ...extract("source/ChannelUtilities.brs",["SafeStr"]),
   ...["HistoryListIdentityFixture.brs","check_value.brs"].map(name =>
@@ -35,9 +36,10 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : Array(4).fill("PASS"));
-  assert.match(result.stdout,phase === "red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
-  console.log(`SUMMARY ${phase} ${marks.filter(mark => mark === "PASS").length} PASS ${phase === "red" ? 2 : 0} FAIL`);
+  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(6).fill("PASS"));
+  const failures = marks.filter(mark => mark === "FAIL").length;
+  assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
+  console.log(`SUMMARY ${phase} ${marks.filter(mark => mark === "PASS").length} PASS ${failures} FAIL`);
 } finally {
   rmSync(dir,{recursive:true,force:true});
 }
