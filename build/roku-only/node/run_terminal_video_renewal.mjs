@@ -12,7 +12,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red-transaction", "red-retry-scope", "green", "handoff"].includes(phase));
+assert.ok(source && brs && ["red-transaction", "red-retry-scope", "green", "handoff", "red-context", "context"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/VideoPlayer.brs");
 const launch = routine(player, "PlayUrl");
@@ -20,7 +20,8 @@ const playWrite = 'm.video.control = "play"';
 assert.equal(launch.split(playWrite).length, 2);
 const parts = [launch.replace(playWrite, "RecordPlayWrite()\n    " + playWrite)];
 parts.push(`function CheckRendererHandoff() as Boolean\nreturn ${phase === "handoff"}\nend function`);
-if (phase === "handoff") parts.push(routine(player, "OnVideoState"));
+parts.push(`function CheckQueuedNoticeContext() as Boolean\nreturn ${phase.endsWith("context")}\nend function`);
+if (phase === "handoff" || phase.endsWith("context")) parts.push(routine(player, "OnVideoState"));
 else parts.push("sub OnVideoState(event as Object)\nend sub");
 parts.push(routine(player, "ObserveVideoRenderer"), routine(player, "RenewTerminalVodRenderer")
   .replace('CreateObject("roSGNode", "Video")', 'CreateFixtureRenderer()'));
@@ -40,8 +41,9 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = [...Array(8).fill("PASS"),
     phase === "red-transaction" ? "FAIL" : "PASS", "PASS",
-    ...Array(3).fill(phase.startsWith("red-") ? "FAIL" : "PASS")];
+    ...Array(3).fill(phase === "red-transaction" || phase === "red-retry-scope" ? "FAIL" : "PASS")];
   if (phase === "handoff") expected.push(...Array(4).fill("PASS"));
+  if (phase.endsWith("context")) expected.push(phase === "red-context" ? "FAIL" : "PASS", phase === "red-context" ? "FAIL" : "PASS", "PASS");
   const fails = expected.filter((mark) => mark === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

@@ -82,8 +82,16 @@ function RendererNoticeNode() as Object
 end function
 sub DispatchFreshRendererState(renderer as Object, state as String)
     if renderer.observers.state <> "OnVideoState" then return
-    OnVideoState({sender:renderer, value:state, GetRoSGNode:RendererNoticeNode, GetData:RendererNoticeData})
+    OnVideoState(CaptureRendererState(renderer, state))
 end sub
+function CaptureRendererState(renderer as Object, state as String) as Object
+    info = {}
+    if renderer.playbackNoticeEpoch <> invalid then info.playbacknoticeepoch = renderer.playbackNoticeEpoch
+    return {sender:renderer, value:state, info:info, GetRoSGNode:RendererNoticeNode, GetData:RendererNoticeData, GetInfo:RendererNoticeInfo}
+end function
+function RendererNoticeInfo() as Object
+    return m.info
+end function
 function RendererNoticeData() as String
     return m.value
 end function
@@ -152,6 +160,28 @@ sub Main()
         DispatchFreshRendererState(original, "playing")
         check_value("A fresh notice dispatches after subscription rollback", true, m.projection = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING")
         check_value("The mounted renderer observes the five production fields", true, wired.state = "OnVideoState" and wired.position = "OnPosition" and wired.videoFormat = "OnVideoFormat" and wired.audioFormat = "OnAudioFormat" and wired.availableAudioTracks = "OnAvailableAudioTracks")
+    end if
+    if CheckQueuedNoticeContext()
+        SetupRenderer("finished")
+        original = m.video
+        m.playStartedAt = 0
+        m.osd = {visible:false}
+        m.vodPlaybackState = "PLAYBACK_LOADING"
+        PlayUrl("first", invalid, false, "mp4")
+        oldNotice = CaptureRendererState(original, "playing")
+        PlayUrl("second", invalid, false, "mp4")
+        original.state = "playing"
+        OnVideoState(oldNotice)
+        check_value("Same node and state cannot publish an older queue snapshot", true, m.video.IsSameNode(original) and m.projection = "loading")
+        m.projection = "loading"
+        m.vodPlaybackState = "PLAYBACK_LOADING"
+        freshNotice = CaptureRendererState(original, "playing")
+        missingNotice = CaptureRendererState(original, "playing")
+        missingNotice.info = {}
+        OnVideoState(missingNotice)
+        check_value("An empty snapshot cannot publish a contextual state", "loading", m.projection)
+        OnVideoState(freshNotice)
+        check_value("A current snapshot publishes matching state", "playing", m.projection)
     end if
     print "FAILURES="; m.failures.ToStr()
 end sub
