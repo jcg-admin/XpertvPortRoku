@@ -1,0 +1,70 @@
+"""Proyecta la meta de entrega propia sin sustituir Product Backlog."""
+
+from collections import Counter
+from pathlib import PurePosixPath
+import re
+
+import project_management_reconciliation as audit
+
+
+SOURCE = "doc/project-management/planning/backlog/own-distribution-sprint.json"
+ORDER = ("integration", "roku", "architecture", "desktop", "automation", "references",
+         "quality-gate", "build", "qualification", "replacement")
+STATES = {"queued", "in_progress", "verified_local", "blocked", "not_run"}
+
+
+def apply(root, sheets, summary):
+    if not (root / SOURCE).is_file():
+        return
+    plan = audit.read(root, SOURCE)
+    if (plan["schema"] != "xpr_own_distribution_sprint_v1"
+            or plan["authority"]["construction_and_final_disposition"] != "Dirección"
+            or plan["authority"]["integration_and_evidence"] != "XPR-COORD-01"):
+        raise ValueError("Sprint sin autoridad de construcción o integración")
+    audit.git(root, "merge-base", "--is-ancestor", plan["authorized_input"], plan["scope_revision"])
+    audit.git(root, "merge-base", "--is-ancestor", plan["scope_revision"], "HEAD")
+    items = audit.index_unique(plan["items"], "id")
+    if list(items) != list(ORDER):
+        raise ValueError("Los diez frentes del sprint deben conservar el orden autorizado")
+    pbis = {row[0]: row for row in sheets["Product Backlog"]["rows"]}
+    edges = sheets["Traceability Matrix"]["rows"]
+    references = {pbi: [] for pbi in pbis}
+    result = []
+    for ordinal, key in enumerate(ORDER, 1):
+        item = items[key]
+        related = [item["pbi"], *item["related_pbi"]]
+        deps = item["dependencies"]
+        if (item["order"] != ordinal or item["owner"] != "XPR-COORD-01"
+                or item["state"] not in STATES or set(related) - pbis.keys()
+                or not set(deps).issubset(ORDER[:ordinal - 1])
+                or len(set(related)) != len(related) or len(set(deps)) != len(deps)
+                or not all(item[field].strip() for field in ("front", "done", "residual"))
+                or (key in {"build", "qualification", "replacement"}
+                    and item["state"] not in {"blocked", "not_run"})):
+            raise ValueError(f"Disposición de sprint inválida: {key}")
+        for proof in item["evidence"]:
+            if re.fullmatch(r"[0-9a-f]{40}", proof):
+                audit.git(root, "merge-base", "--is-ancestor", proof, "HEAD")
+            else:
+                path = PurePosixPath(proof)
+                candidate = root / path
+                if (path.is_absolute() or ".." in path.parts
+                        or not candidate.is_file() or not candidate.resolve().is_relative_to(root.resolve())):
+                    raise ValueError(f"Evidencia de sprint inválida: {key}")
+        identity = "SPRINT-OWN-" + key.upper()
+        for pbi in related:
+            references[pbi].append(identity)
+            edges.append([identity, "FOCUSES", pbi, "sprint_delivery_scope_not_pbi_acceptance", SOURCE])
+        result.append([identity, ordinal, item["front"], item["owner"], ", ".join(related),
+                       item["state"], ", ".join(deps), item["done"], item["residual"],
+                       " | ".join(item["evidence"])])
+    sheets["Product Backlog"]["headers"].append("Own distribution sprint")
+    for pbi, row in pbis.items():
+        row.append(" | ".join(references[pbi]))
+    sheets["Sprint Backlog"] = {
+        "headers": ["Sprint criterion", "Order", "Workstream", "Owner", "PBI scope", "State",
+                    "Dependencies", "Definition of Done", "Residual", "Evidence"],
+        "rows": result, "note": plan["sprint_goal"] + " No sustituye los PBI ni acepta el producto.",
+    }
+    counts = Counter(item["state"] for item in items.values())
+    summary["own_sprint"] = {"total": len(items), **{state: counts[state] for state in STATES}}

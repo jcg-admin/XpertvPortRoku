@@ -139,6 +139,13 @@ const metrics = [
     ["Incrementos con evidencia parcial y residual", `COUNTIFS(${range("Modular Backlog","Q")},"increment",${range("Modular Backlog","H")},"in_progress")`,
       "Trabajo modular con evidencia de ejecución que no cumple todo el criterio de terminación"],
   ] : []),
+  ...(model.sheets["Sprint Backlog"] ? [
+    ["Sprint de distribuibles: criterios", count("Sprint Backlog", "A"), "Alcance propio; no se suma al histórico"],
+    ["Sprint de distribuibles: verificados localmente", has("Sprint Backlog", "F", "verified_local"),
+      "No acredita construcción ni cualificación"],
+    ["Sprint de distribuibles: bloqueados", has("Sprint Backlog", "F", "blocked"),
+      "Incluye autorización de construcción y sustitución"],
+  ] : []),
   ["Dependencias obligatorias resueltas", has("Dependencies", "E", "required_completion_verified"), "Aceptación explícita de la condición de entrada"],
   ["Casos del kit nativo candidato", has("Native Kit Catalog", "A", "kit_0006_candidate"), "Campaña Windows/NTFS separada; no se suma a 113 históricos"],
   ["Casos del kit sin ejecución nativa", `COUNTIFS(${range("Native Kit Catalog", "A")},"kit_0006_candidate",${range("Native Kit Catalog", "F")},"NOT_RUN")`, "El kit compilado no cuenta como ejecución"],
@@ -500,6 +507,11 @@ if (model.summary.modular_completion) {
   expected_populations["Criterios con cierre local"] = model.summary.modular_completion.completed_local;
   expected_populations["Criterios pendientes de cualificación"] = model.summary.modular_completion.awaiting_qualification;
   expected_populations["Incrementos con evidencia parcial y residual"] = model.summary.modular_backlog.in_progress;
+}
+if (model.summary.own_sprint) {
+  expected_populations["Sprint de distribuibles: criterios"] = model.summary.own_sprint.total;
+  expected_populations["Sprint de distribuibles: verificados localmente"] = model.summary.own_sprint.verified_local;
+  expected_populations["Sprint de distribuibles: bloqueados"] = model.summary.own_sprint.blocked;
 }
 if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
     Object.entries(expected_populations).some(([label, n]) => calculated[label] !== n)) {

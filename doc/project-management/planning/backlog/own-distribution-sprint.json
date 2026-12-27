@@ -1,0 +1,211 @@
+{
+  "schema": "xpr_own_distribution_sprint_v1",
+  "scope_revision": "cb618a3ba0fcf4dcfbe6fcf75729523f6d6750e3",
+  "authorized_input": "be8bb8b59372c4b737f1e7587cbab1f64882c25f",
+  "sprint_goal": "obtener primera versión propia desde fuentes integradas con independencia Roku y sustitución verificable.",
+  "authority": {
+    "integration_and_evidence": "XPR-COORD-01",
+    "construction_and_final_disposition": "Dirección"
+  },
+  "items": [
+    {
+      "id": "integration",
+      "order": 1,
+      "front": "Integración",
+      "owner": "XPR-COORD-01",
+      "pbi": "XPR-PBI-ASIS-C06",
+      "related_pbi": [],
+      "dependencies": [],
+      "state": "in_progress",
+      "evidence": [
+        "cb618a3ba0fcf4dcfbe6fcf75729523f6d6750e3",
+        ".agents/tools/git_gate.py"
+      ],
+      "done": "Consolidar cadena hasta be8bb8b y sucesores autorizados.",
+      "residual": "La cadena local incluye be8bb8b; falta cierre integrado del Sprint con gate y verificación de recuperación del corte seleccionado."
+    },
+    {
+      "id": "roku",
+      "order": 2,
+      "front": "Roku",
+      "owner": "XPR-COORD-01",
+      "pbi": "XPR-PBI-ASIS-C06",
+      "related_pbi": [],
+      "dependencies": [
+        "integration"
+      ],
+      "state": "in_progress",
+      "evidence": [
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+      ],
+      "done": "Resolver defectos críticos conocidos de activación, Live y VOD.",
+      "residual": "Resolver el punto de admisión Roku-only en MainScene; verificar activación, Live y VOD del corte sin extrapolar pruebas locales a dispositivo."
+    },
+    {
+      "id": "architecture",
+      "order": 3,
+      "front": "Arquitectura",
+      "owner": "XPR-COORD-01",
+      "pbi": "XPR-PBI-ASIS-C06",
+      "related_pbi": [
+        "XPR-PBI-ASIS-Q03"
+      ],
+      "dependencies": [
+        "integration",
+        "roku"
+      ],
+      "state": "in_progress",
+      "evidence": [
+        "doc/architecture/target-architecture-and-evolution.rst",
+        "doc/project-management/planning/backlog/modular-refinement.json"
+      ],
+      "done": "Completar separaciones necesarias para estabilidad.",
+      "residual": "Delimitar las extracciones restantes que afecten estabilidad y comprobar sus criterios. No equivale a completar toda la arquitectura objetivo."
+    },
+    {
+      "id": "desktop",
+      "order": 4,
+      "front": "Desktop",
+      "owner": "XPR-COORD-01",
+      "pbi": "XPR-PBI-ASIS-D02",
+      "related_pbi": [
+        "XPR-PBI-ASIS-D04",
+        "XPR-PBI-ASIS-D05"
+      ],
+      "dependencies": [
+        "integration"
+      ],
+      "state": "in_progress",
+      "evidence": [
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+      ],
+      "done": "Independizar Bridge e Installer de fuentes y construcción Roku.",
+      "residual": "Se verificaron identidades de fuente, no binarios. Confirmar separación física, consumidores activos y construcción independiente de ambos componentes."
+    },
+    {
+      "id": "automation",
+      "order": 5,
+      "front": "Automatización",
+      "owner": "XPR-COORD-01",
+      "pbi": "XPR-PBI-ASIS-Q03",
+      "related_pbi": [],
+      "dependencies": [
+        "integration"
+      ],
+      "state": "queued",
+      "evidence": [
+        ".agents/tools/git_gate.py"
+      ],
+      "done": "Implementar/verificar integrador de bundles.",
+      "residual": "Git Gate es un insumo, no evidencia de un integrador terminado. Falta un integrador comprobado con base incorrecta, duplicados y un caso de avance válido."
+    },
+    {
+      "id": "references",
+      "order": 6,
+      "front": "Referencias",
+      "owner": "XPR-COORD-01",
+      "pbi": "XPR-PBI-ASIS-C06",
+      "related_pbi": [
+        "XPR-PBI-ASIS-Q03"
+      ],
+      "dependencies": [
+        "integration"
+      ],
+      "state": "in_progress",
+      "evidence": [
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/without-originals.log"
+      ],
+      "done": "Eliminar dependencias operativas de cuatro binarios heredados.",
+      "residual": "El preflight sin originales no acredita ejecución ni salidas. Verificar que las rutas operativas Roku y Desktop no requieren los binarios heredados; mantener los cuatro originales en Git."
+    },
+    {
+      "id": "quality-gate",
+      "order": 7,
+      "front": "Quality Gate",
+      "owner": "XPR-COORD-01",
+      "pbi": "XPR-PBI-ASIS-Q03",
+      "related_pbi": [],
+      "dependencies": [
+        "integration",
+        "roku",
+        "architecture",
+        "desktop",
+        "automation",
+        "references"
+      ],
+      "state": "blocked",
+      "evidence": [
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/source-structure.log",
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/without-originals.log"
+      ],
+      "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
+      "residual": "Preflight dirigido comprobado; Roku-only sigue bloqueado y Desktop no compilado en ese corte. Falta resultado completo y determinación fundada de procedencia."
+    },
+    {
+      "id": "build",
+      "order": 8,
+      "front": "Construcción",
+      "owner": "XPR-COORD-01",
+      "pbi": "XPR-PBI-ASIS-C06",
+      "related_pbi": [
+        "XPR-PBI-ASIS-D02",
+        "XPR-PBI-ASIS-D04",
+        "XPR-PBI-ASIS-Q03"
+      ],
+      "dependencies": [
+        "quality-gate"
+      ],
+      "state": "blocked",
+      "evidence": [
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+      ],
+      "done": "Generar nuestros tres distribuibles con procedencia/SHA verificables, previa autorización.",
+      "residual": "Requiere autorización explícita de Dirección después de la determinación del gate. No hay ZIP propio ni ejecutables propios acreditados para este corte."
+    },
+    {
+      "id": "qualification",
+      "order": 9,
+      "front": "Cualificación",
+      "owner": "XPR-COORD-01",
+      "pbi": "XPR-PBI-ASIS-C06",
+      "related_pbi": [
+        "XPR-PBI-ASIS-D02",
+        "XPR-PBI-ASIS-D04",
+        "XPR-PBI-ASIS-D05",
+        "XPR-PBI-ASIS-Q03"
+      ],
+      "dependencies": [
+        "build"
+      ],
+      "state": "not_run",
+      "evidence": [
+        "doc/project-management/planning/backlog/direct-obligations.json",
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+      ],
+      "done": "pruebas físicas/nativas correspondientes.",
+      "residual": "Cualificar los tres distribuibles exactos con Roku físico y Windows/net48/NTFS cuando corresponda; XPR-COORD-OBL-NATIVE sigue como obligación residual."
+    },
+    {
+      "id": "replacement",
+      "order": 10,
+      "front": "Sustitución",
+      "owner": "XPR-COORD-01",
+      "pbi": "XPR-PBI-ASIS-C06",
+      "related_pbi": [
+        "XPR-PBI-ASIS-Q03"
+      ],
+      "dependencies": [
+        "references",
+        "qualification"
+      ],
+      "state": "blocked",
+      "evidence": [
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+      ],
+      "done": "Retirar cuatro originales del árbol vigente preservando historial Git, sólo tras sustituir verificablemente.",
+      "residual": "Retiro no autorizado por la mera independencia del preflight. Demostrar sustitución de los cuatro originales y conservar sus identidades y recuperación Git antes de retirar rutas."
+    }
+  ]
+}

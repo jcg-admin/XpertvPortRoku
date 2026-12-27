@@ -761,6 +761,9 @@ def build(root):
     import project_management_modular_completion
 
     project_management_modular_completion.apply(root, sheets, summary)
+    import project_management_own_sprint
+
+    project_management_own_sprint.apply(root, sheets, summary)
     return {"summary": summary, "sheets": sheets}
 
 
