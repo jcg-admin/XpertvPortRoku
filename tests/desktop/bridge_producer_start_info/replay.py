@@ -24,17 +24,24 @@ def main():
     start = source.index("            ProcessStartInfo psi =", launch)
     stop = source.index("            Process proc =", start)
     helper = lifecycle.read_text(encoding="utf-8")
-    methods = ""
-    if "private static ProcessStartInfo BuildTranscodeStartInfo(" in helper:
-        begin = helper.index("        private static ProcessStartInfo BuildTranscodeStartInfo(")
+    def method(signature):
+        if signature not in helper:
+            return ""
+        begin = helper.index(signature)
         closing = "\n        }"
         end = helper.index(closing, begin) + len(closing)
-        methods = helper[begin:end]
+        return helper[begin:end]
+
+    diag_start = source.index("            proc.ErrorDataReceived +=", stop)
+    diag_end = source.index("            proc.Exited +=", diag_start)
     program = output / "StartInfo.cs"
-    program.write_text("using System.Diagnostics;\ninternal sealed partial class Replay {\n"
+    program.write_text("using System; using System.Diagnostics;\ninternal sealed partial class Replay {\n"
                        "private static ProcessStartInfo Build(string ffmpegPath, string args) {\n"
-                       + source[start:stop] + "return psi;\n}\n" + methods + "\n}\n",
-                       encoding="utf-8")
+                       + source[start:stop] + "return psi;\n}\n"
+                       + method("        private static ProcessStartInfo BuildTranscodeStartInfo(")
+                       + "\nprivate void Bind(FakeProducer proc) {\n" + source[diag_start:diag_end]
+                       + "}\n" + method("        private void ObserveTranscodeDiagnostic(")
+                       + "\n}\n", encoding="utf-8")
     runtime = {"runtimeOptions": {"tfm": "net8.0", "framework":
                {"name": "Microsoft.NETCore.App", "version": "8.0.34"}}}
     (output / "Replay.runtimeconfig.json").write_text(json.dumps(runtime), encoding="utf-8")
