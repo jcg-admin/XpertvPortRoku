@@ -39,8 +39,15 @@ class Contract {
 
 
 def compile_test(tmp, sdk):
-    source = desktop_source_path(ROOT, "bridge").read_text()
-    subset = source[source.index("private sealed class AudioTrack"):source.index("private void HandleClient(")]
+    bridge = desktop_source_path(ROOT, "bridge")
+    source = bridge.read_text()
+    companion = bridge.with_name("BridgeAudioMapping.cs")
+    if companion.is_file():
+        audio = companion.read_text(encoding="utf-8-sig")
+        subset = audio[audio.index("private sealed class AudioTrack"):audio.rindex("\n    }")]
+        subset += source[source.index("private string ProbeAudioTracks"):source.index("private void HandleClient(")]
+    else:
+        subset = source[source.index("private sealed class AudioTrack"):source.index("private void HandleClient(")]
     transcode = source[source.index("private static string BuildVideoEncoderArguments("):
                        source.index("private bool LaunchTranscode(")]
     (tmp / "Contract.cs").write_text(

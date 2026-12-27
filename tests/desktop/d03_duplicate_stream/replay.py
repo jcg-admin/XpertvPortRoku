@@ -26,8 +26,14 @@ def main():
     text = original.decode("utf-8-sig")
     def extract(start, stop):
         return text[text.index(start):text.index(stop)]
-    fragment = extract("        private sealed class AudioTrack",
-                       "        private string ProbeAudioTracks")
+    companion = src.with_name("BridgeAudioMapping.cs")
+    if companion.is_file():
+        mapped_source = companion.read_bytes()
+        audio = mapped_source.decode("utf-8-sig")
+        fragment = audio[audio.index("        private sealed class AudioTrack"):audio.rindex("\n    }")]
+    else:
+        fragment = extract("        private sealed class AudioTrack",
+                           "        private string ProbeAudioTracks")
     if args.mutant:
         old = " || !streamIndices.Add(streamIndex)"
         if fragment.count(old) != 1:
@@ -47,6 +53,8 @@ def main():
                DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
     subprocess.run(cmd, env=env, check=True, timeout=30)
     print("Bridge_sha256=" + hashlib.sha256(original).hexdigest(), flush=True)
+    if companion.is_file():
+        print("BridgeAudioMapping_sha256=" + hashlib.sha256(mapped_source).hexdigest(), flush=True)
     return subprocess.run([str(sdk/"dotnet"), str(output/"Replay.dll")], env=env, timeout=15).returncode
 
 
