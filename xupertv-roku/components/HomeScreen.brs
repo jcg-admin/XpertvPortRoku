@@ -2465,7 +2465,9 @@ sub CycleVodFilter()
     end if
     VodFilterPref_Save(m.vodFilter)
     m.vodAutoFetchCount = 0
+    firstPagePending = IsVodSection(m.NAV[m.navIdx].id) and not m.seriesMode and m.vodLoadingMore = true and m.itemTask <> invalid and m.pendingVodPage = 1 and m.rawItems.Count() = 0
     ApplyVodFilter(true)
+    if firstPagePending then m.gridState = "loading"
     ShowUiNotice("Filtro: " + VodFilterLabel() + " (" + m.items.Count().ToStr() + " títulos)")
     RenderHeader() : RenderGrid()
     MaybeLoadMoreVod()
