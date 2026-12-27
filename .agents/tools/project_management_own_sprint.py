@@ -30,6 +30,7 @@ def apply(root, sheets, summary):
     edges = sheets["Traceability Matrix"]["rows"]
     references = {pbi: [] for pbi in pbis}
     result = []
+    value_links = summary.get("product_value_review", {}).get("sprint_tasks", {})
     for ordinal, key in enumerate(ORDER, 1):
         item = items[key]
         related = [item["pbi"], *item["related_pbi"]]
@@ -57,13 +58,14 @@ def apply(root, sheets, summary):
             edges.append([identity, "FOCUSES", pbi, "sprint_delivery_scope_not_pbi_acceptance", SOURCE])
         result.append([identity, ordinal, item["front"], item["owner"], ", ".join(related),
                        item["state"], ", ".join(deps), item["done"], item["residual"],
-                       " | ".join(item["evidence"])])
+                       " | ".join(item["evidence"]), " | ".join(value_links.get(identity, []))])
     sheets["Product Backlog"]["headers"].append("Own distribution sprint")
     for pbi, row in pbis.items():
         row.append(" | ".join(references[pbi]))
     sheets["Sprint Backlog"] = {
         "headers": ["Sprint criterion", "Order", "Workstream", "Owner", "PBI scope", "State",
-                    "Dependencies", "Definition of Done", "Residual", "Evidence"],
+                    "Dependencies", "Definition of Done", "Residual", "Evidence",
+                    "Historical value tasks"],
         "rows": result, "note": plan["sprint_goal"] + " No sustituye los PBI ni acepta el producto.",
     }
     counts = Counter(item["state"] for item in items.values())

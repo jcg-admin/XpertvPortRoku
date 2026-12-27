@@ -7,7 +7,7 @@ import project_management_reconciliation as audit
 from project_management_runtime_moves import (
     CATALOG_CONTEXT_RECEIPT, CATALOG_PLAYBACK_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
     MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-    NEXT_BOUNDARIES_RECEIPT, CURRENT_SCOPE_RECEIPT, BOUNDED_COMPLETION_RECEIPT, PARALLEL_C06_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, REFERENCE_CUSTODY_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SEARCH_OVERLAY_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT, RESPONSIBILITY_SPLIT_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
+    VALUE_SPRINT_RECEIPT, NEXT_BOUNDARIES_RECEIPT, CURRENT_SCOPE_RECEIPT, BOUNDED_COMPLETION_RECEIPT, PARALLEL_C06_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, REFERENCE_CUSTODY_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SEARCH_OVERLAY_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT, RESPONSIBILITY_SPLIT_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
 )
 
 C06 = "XPR-TSK-ASIS-C06-01"
@@ -81,6 +81,8 @@ def apply(root, sheets, summary):
                      if (root / CURRENT_SCOPE_RECEIPT).is_file() else None)
     next_boundaries = (audit.read(root, NEXT_BOUNDARIES_RECEIPT)
                        if (root / NEXT_BOUNDARIES_RECEIPT).is_file() else None)
+    value_sprint = (audit.read(root, VALUE_SPRINT_RECEIPT)
+                    if (root / VALUE_SPRINT_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -264,6 +266,12 @@ def apply(root, sheets, summary):
                 revision = next_boundaries["source_revision"]
                 active = "Controles de HLS, paginación VOD, SRT y texto diagnóstico."
                 progress = "Tres correcciones probadas y una extracción equivalente; sin cualificación Roku."
+            if value_sprint:
+                revision = value_sprint["source_revision"]
+                active = "Perfil propio, avance VOD y fin de ventana HLS verificados localmente."
+                progress = "362 regresiones preservadas e inventario propio de 98 entradas concordante."
+                pending = "Faltan cualificación física Live/VOD y aceptación de la suite Windows."
+                following = "Adjudicar autorización de construcción y preparar la cualificación exacta de los tres productos."
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,
                     blocker or None, following])

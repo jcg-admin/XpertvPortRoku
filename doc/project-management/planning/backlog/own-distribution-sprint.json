@@ -42,10 +42,11 @@
         ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/stage-gate.log",
         ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/stage-proof.json",
-        ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/owned-directplay.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/owned-directplay.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-value-sprint/receipt.json"
       ],
       "done": "Resolver defectos críticos conocidos de activación, Live y VOD.",
-      "residual": "Ajustes autónomo y staging con fábrica inerte pasan localmente; faltan activación, recuperación y continuidad audiovisual Live/VOD en hardware."
+      "residual": "Ventana terminal HLS y avance VOD corregidos localmente. Falta observar activación, Live/VOD, subtítulos, audio y recuperación en Roku físico con revisión exacta."
     },
     {
       "id": "architecture",
@@ -158,10 +159,11 @@
         ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/runtime-current.log",
         ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/compile.json",
         ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/runtime-current.log",
-        ".agents/workspace/build-engineering/runs/coord-integrator-windows-eol/receipt.json"
+        ".agents/workspace/build-engineering/runs/coord-integrator-windows-eol/receipt.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-value-sprint/owned-input-parity.json"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
-      "residual": "Staging Roku-only y compilación sin paquete pasan; 362 regresiones locales conservadas. Sigue pendiente la aceptación Windows del integrador, la salida propia de Desktop y la adjudicación expresa de construcción."
+      "residual": "98 insumos Roku coinciden por SHA-256, incluido NOTICE. Faltan aceptación Windows del integrador, autorización de construcción y pruebas de los entregables propios."
     },
     {
       "id": "build",

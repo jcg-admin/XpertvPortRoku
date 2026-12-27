@@ -131,6 +131,15 @@ const metrics = [
     ["Obligaciones en cualificación", has("Remaining Work", "A", "qualification_scope"),
       "Identidades de Action Register; no sumar con el backlog"],
   ] : []),
+  ...(model.summary.product_value_review ? [
+    ["Histórico revisado: trabajo para este sprint",
+      has("Remaining Work", "D", "sprint"), "Sólo disposición por valor, no equivale a aceptación"],
+    ["Histórico revisado: trabajo para el backlog futuro",
+      has("Remaining Work", "D", "future"), "No desplaza lo indispensable para el Sprint Goal"],
+    ["Histórico revisado: sin ejecución duplicada",
+      `COUNTIF(${range("Remaining Work","D")},"superseded")+COUNTIF(${range("Remaining Work","D")},"obsolete")`,
+      "Sustituidas u obsoletas: preservar identidad y evidencia; no son aceptaciones"],
+  ] : []),
   ...(model.sheets["Modular Completion"] ? [
     ["Criterios con cierre local", has("Modular Completion", "C", "completed_local"),
       "Resultado terminado en alcance local; no cierra su incremento padre"],
@@ -507,6 +516,12 @@ if (model.summary.modular_completion) {
   expected_populations["Criterios con cierre local"] = model.summary.modular_completion.completed_local;
   expected_populations["Criterios pendientes de cualificación"] = model.summary.modular_completion.awaiting_qualification;
   expected_populations["Incrementos con evidencia parcial y residual"] = model.summary.modular_backlog.in_progress;
+}
+if (model.summary.product_value_review) {
+  const decisions = model.summary.product_value_review.by_disposition;
+  expected_populations["Histórico revisado: trabajo para este sprint"] = decisions.sprint;
+  expected_populations["Histórico revisado: trabajo para el backlog futuro"] = decisions.future;
+  expected_populations["Histórico revisado: sin ejecución duplicada"] = decisions.superseded + decisions.obsolete;
 }
 if (model.summary.own_sprint) {
   expected_populations["Sprint de distribuibles: criterios"] = model.summary.own_sprint.total;
