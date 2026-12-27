@@ -41,7 +41,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
      - Separación en fuentes, pruebas y preparación; la norma
        :doc:`/standards/roku-naming` distingue código propio e historia.
        Ocho fixtures de transporte se migraron sin cambiar sus bytes;
-       69 aserciones dieron la misma salida antes y después.
+       69 aserciones dieron la misma salida antes y después. Otros siete
+       fixtures de navegación conservaron sus bytes y 57 controles
+       produjeron la misma salida antes y después.
      - Los nombres con guion bajo ya no aparecen en los scripts de
        producto de este corte; todavía quedan pruebas propias con esa
        grafía, por ejemplo ``bridge_transport.brs`` y
@@ -58,7 +60,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        sustituir el estado vigente. Separar silencio de red, rechazo y
        recuperación; no atribuirles éxito físico por los dobles.
    * - Roku: Live, VOD, audio y subtítulos
-     - Los recibos locales sin OTA separan regresiones, loopback y
+     - ``LivePlaybackRecovery.brs`` agrupa siete rutinas de recuperación
+       de Live. Los 20 controles locales de transición y vigilancia
+       tuvieron salida idéntica antes y después de la extracción.
+       Los recibos locales sin OTA separan regresiones, loopback y
        compilación. El resultado en ``stale_player_modal.green.log``
        (11/11 controles locales) cubre aviso terminal legítimo, duplicado,
        retorno y reintento. Un error retirado no cierra el título activo,
@@ -66,7 +71,8 @@ recibo; no acredita la cualificación del ZIP o EXE.
        en cola no reabre la ficha cerrada. El caso posterior
        ``vod_retired_terminal.green.log`` agrega seis controles:
        ``stopped``, ``closed`` y ``finished`` sólo cierran VOD si
-       corresponden al estado vigente. No prueba decodificación nativa.
+       corresponden al estado vigente. Los 17 controles VOD volvieron
+       a pasar tras la extracción Live. No prueba decodificación nativa.
        Dos intentos con el mismo estado todavía requieren un evento
        que identifique al intento que lo emitió.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
@@ -95,6 +101,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        fuentes explícitas de MSBuild. Se mantiene el tipo parcial para
        conservar los consumidores existentes. Las pruebas C# 5 y la
        conversión sintética local no acreditan WinForms ni audio en Roku.
+       ``BridgeHlsReadiness.cs`` separa el predicado de preparación de
+       playlist, con nueve controles C# 5 equivalentes antes y después.
+       No separa el servicio HLS ni el ciclo de vida del proceso.
        :doc:`/architecture/bridge` conserva los límites del diagnóstico.
      - Separar el ciclo de vida del proceso y el servicio HLS sin cambiar
        su contrato. En Windows, fijar binario y huella de FFmpeg; comprobar
