@@ -4904,34 +4904,15 @@ sub Move(d as String)
             return
         end if
         cols = GRID_COLS()
-        i = m.gridIdx
-        col = i mod cols
-        if d = "left"
-            if col > 0
-                m.gridIdx = i - 1
-                EnsureRowVisible()
-                RenderGrid()
-            else
-                MoveBack()
-            end if
-        else if d = "right"
-            if col < cols - 1 and i + 1 < n
-                m.gridIdx = i + 1
-                EnsureRowVisible()
-                RenderGrid()
-            end if
-        else if d = "up"
-            if i - cols >= 0
-                m.gridIdx = i - cols
-                EnsureRowVisible()
-                RenderGrid()
-            end if
-        else if d = "down"
-            if i + cols < n
-                m.gridIdx = i + cols
-                EnsureRowVisible()
-                RenderGrid()
-            end if
+        if d = "left" and m.gridIdx mod cols = 0
+            MoveBack()
+            return
+        end if
+        nextIndex = NextCatalogGridIndex(m.gridIdx, n, cols, d)
+        if nextIndex <> m.gridIdx
+            m.gridIdx = nextIndex
+            EnsureRowVisible()
+            RenderGrid()
         end if
         return
     end if
