@@ -61,7 +61,7 @@ sub Main()
     m.startupRecord = {provider:"fixture-provider", categoryId:"4", channelId:"resume"}
     BeginLiveStartup()
     check_value("Matching provider starts in the retained category", "[4]", FormatJson(m.loaded))
-    m.items = [{id:"other"}, {id:"resume"}]
+    m.items = [{id:"other",channelCode:"other-code"}, {id:"resume",channelCode:"resume-code"}]
     ContinueLiveStartup()
     check_value("Matching retained channel is selected and startup is consumed", true, not m.startupActive and m.startupPlayback and FormatJson(m.played) = "[""resume""]")
 
@@ -77,7 +77,7 @@ sub Main()
     m.startupRecord = {provider:"fixture-provider", categoryId:"2", channelId:"locked"}
     BeginLiveStartup()
     check_value("Startup never selects an adult category", "[3]", FormatJson(m.loaded))
-    m.items = [{id:"locked",locked:true}, {id:"allowed"}, {id:"fallback"}]
+    m.items = [{id:"locked",channelCode:"locked-code",locked:true}, {id:"allowed",channelCode:"allowed-code"}, {id:"fallback",channelCode:"fallback-code"}]
     ContinueLiveStartup()
     firstFallback = TryStartupFallback()
     secondFallback = TryStartupFallback()
@@ -86,13 +86,42 @@ sub Main()
     ArrangeLiveStartup()
     m.resumeLiveOnLoad = true
     m.liveSessionChannelId = "resume"
-    m.items = [{id:"resume",locked:true}]
+    m.items = [{id:"resume",channelCode:"resume-code",locked:true}]
     ContinueLiveResume()
     check_value("A locked saved channel does not resume", true, m.played.Count() = 0 and not m.resumeLiveOnLoad)
     m.resumeLiveOnLoad = true
-    m.items = [{id:"resume"}]
+    m.items = [{id:"resume",channelCode:"resume-code"}]
     ContinueLiveResume()
     ContinueLiveResume()
     check_value("An allowed saved channel resumes only once", true, m.region = "grid" and FormatJson(m.played) = "[""resume""]")
+    CheckMissingLiveRoutes()
     print "FAILURES="; m.failures
+end sub
+
+sub CheckMissingLiveRoutes()
+    ArrangeLiveStartup()
+    m.startupRecord = {provider:"fixture-provider", categoryId:"3", channelId:"missing"}
+    BeginLiveStartup()
+    m.items = [{id:"missing"}, {id:"available",channelCode:"available-code"}]
+    ContinueLiveStartup()
+    check_value("Startup skips a saved channel without a playable identifier", "[""available""]", FormatJson(m.played))
+
+    ArrangeLiveStartup()
+    BeginLiveStartup()
+    m.items = [{id:"no-route",channelCode:""}]
+    ContinueLiveStartup()
+    check_value("An unusable Live category moves to the next eligible route", true, FormatJson(m.loaded) = "[3,4]" and m.played.Count() = 0)
+
+    ArrangeLiveStartup()
+    m.gridIdx = 0
+    m.items = [{id:"failing",channelCode:"failing-code"}, {id:"blank",channelCode:""}, {id:"alternate",channelCode:"alternate-code"}]
+    TryStartupFallback()
+    check_value("Startup fallback skips entries without a channel identifier", "[""alternate""]", FormatJson(m.played))
+
+    ArrangeLiveStartup()
+    m.resumeLiveOnLoad = true
+    m.liveSessionChannelId = "restored"
+    m.items = [{id:"restored"}]
+    ContinueLiveResume()
+    check_value("Resuming a missing Live route leaves playback unchanged", true, m.played.Count() = 0 and not m.resumeLiveOnLoad)
 end sub

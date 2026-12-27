@@ -13,7 +13,7 @@ end function
 sub Fixture(label as String, provider as String, locked as Boolean, expected as Integer)
     m.categories = [{id:1, name:"News"}]
     m.catIdx = 0
-    m.items = [{id:"first", locked:false}, {id:"persisted", locked:locked}]
+    m.items = [{id:"first", channelCode:"first-code", locked:false}, {id:"persisted", channelCode:"persisted-code", locked:locked}]
     m.startupRecord = {provider:provider,categoryId:"1",channelId:"persisted"}
     check_value(label, expected, FindStartupChannel())
 end sub
