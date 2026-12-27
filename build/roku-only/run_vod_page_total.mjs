@@ -23,8 +23,8 @@ const temp = mkdtempSync(join(tmpdir(), "xpr-live-category-"));
 try {
   writeFileSync(join(temp,"manifest"),"title=Category probe\nmajor_version=1\n");
   const script = join(temp,"probe.brs");
-  writeFileSync(script,[...bodies, readFileSync(new URL("vod_page_dedup_fixture.brs", tests), "utf8").split("sub Main()")[0],
-    ...["vod_page_total_fixture.brs", "check_value.brs"]
+  writeFileSync(script,[...bodies, readFileSync(new URL("VodPageDedupFixture.brs", tests), "utf8").split("sub Main()")[0],
+    ...["VodPageTotalFixture.brs", "check_value.brs"]
       .map(name => readFileSync(new URL(name,tests), "utf8"))].join("\n"));
   const outcome = spawnSync(resolve(brs),["-r",temp,script],{encoding:"utf8",timeout:15000});
   assert.ifError(outcome.error);
