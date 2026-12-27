@@ -292,12 +292,12 @@ sub ApplyVodCoverUrls(urls as Dynamic)
     if urls <> invalid and urls.Count() > 0
         m.vodCoverUrls = urls
         m.vodCoverIdx = 0
-        print "[XuperCover] start uri="; SafeStr(urls[0]); " count="; urls.Count()
+        print "[XuperCover] start count="; urls.Count()
         m.vodCoverPoster.uri = SafeStr(urls[0])
     else
         m.vodCoverUrls = []
         m.vodCoverIdx = 0
-        print "[XuperCover] empty urls fallback="; SafeStr(m.top.channelLogo)
+        print "[XuperCover] empty urls; using channel logo"
         m.vodCoverPoster.uri = SafeStr(m.top.channelLogo)
     end if
 end sub
