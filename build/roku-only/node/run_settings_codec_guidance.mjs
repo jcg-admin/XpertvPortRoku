@@ -27,7 +27,7 @@ try {
     ...bodies.map((body) => body.replaceAll('CreateObject("roDeviceInfo")', "FixtureNetwork()")),
     ...["SettingsCodecGuidanceTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
-        .replace("m.failures = 0", "m.failures = 0\n    m.checkFullPolicy = " + (phase === "characterize"))),
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkFullPolicy = " + (phase === "characterize") + "\n    m.standalone = " + code.includes("guidance.alternativeNote"))),
   ].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", root, script], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);

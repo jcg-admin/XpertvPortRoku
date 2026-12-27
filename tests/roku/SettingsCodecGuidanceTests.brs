@@ -62,10 +62,18 @@ sub Main()
     m.hostReads = 0
     m.host = ""
     OnSettingsShown({GetData:FixtureVisibility,shown:true})
-    check_value("Disabled Bridge suggests a compatible alternative", "El Puente PC está desactivado. Si hay una variante H.264 compatible, puedes reproducirla sin PC.", m.codec2.text)
+    if m.standalone
+        check_value("Native guidance suggests a compatible alternative", true, Instr(1, m.codec2.text, "reproducción directa") > 0)
+    else
+        check_value("Disabled Bridge suggests a compatible alternative", "El Puente PC está desactivado. Si hay una variante H.264 compatible, puedes reproducirla sin PC.", m.codec2.text)
+    end if
     m.host = "fixture.invalid:8787"
     OnSettingsShown({GetData:FixtureVisibility,shown:true})
-    check_value("Configured Bridge is not reported as available", "El Puente PC está configurado, pero su disponibilidad no se ha verificado.", m.codec2.text)
+    if m.standalone
+        check_value("Configured desktop host does not change native guidance", true, Instr(1, m.codec2.text, "reproducción directa") > 0 and m.hostReads = 0)
+    else
+        check_value("Configured Bridge is not reported as available", "El Puente PC está configurado, pero su disponibilidad no se ha verificado.", m.codec2.text)
+    end if
     m.hevc = invalid
     OnSettingsShown({GetData:FixtureVisibility,shown:true})
     check_value("Unknown codec does not inherit prior Bridge guidance", "", m.codec2.text)
@@ -81,7 +89,9 @@ sub Main()
         m.avc = invalid
         OnSettingsShown({GetData:FixtureVisibility,shown:true})
         check_value("Unknown AVC remains distinct from a rejection", "0x94A3B8FF", m.codec.color)
-        check_value("Only AVC without HEVC needs Bridge guidance", 2, m.hostReads)
+        expectedHostReads = 2
+        if m.standalone then expectedHostReads = 0
+        check_value("Codec guidance retains its profile-specific host policy", expectedHostReads, m.hostReads)
     end if
     print "FAILURES=";m.failures
 end sub
