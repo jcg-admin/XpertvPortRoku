@@ -7,7 +7,7 @@ separado para la preparación Roku. Ninguno concede una licencia nueva.
 
 Para trabajar en el corte vigente, consulta [Ingeniería](doc/engineering/index.rst)
 y el [flujo de integración local](doc/engineering/bundle-integration.rst).
-El canal vive en `xupertv-roku/`; Bridge e Installer, en `xupertv-desktop/`.
+El canal vive en `xupertv-roku/` y Bridge en `xupertv-desktop/bridge/`.
 [.agents/](.agents/README.md) es la única estructura canónica del repositorio
 para roles, instrucciones y flujos de agentes. No se duplica por proveedor.
 El distribuible principal es el ZIP propio de Roku. La instalación, el
