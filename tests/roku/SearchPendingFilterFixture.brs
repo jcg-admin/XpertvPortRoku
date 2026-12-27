@@ -85,5 +85,18 @@ sub Main()
     RunSearch("empty query")
     OnSearchResp(SearchEvent(m.searchTask, []))
     check_value("A completed empty query still shows an empty catalog", true, m.items.Count() = 0 and m.gridState = "empty")
+    CheckFilterKeepsSearchError()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckFilterKeepsSearchError()
+    RunSearch("failed query")
+    task = m.searchTask
+    bad = {owner:task, payload:{resourceResult:"malformed"}, GetRoSGNode:SourceNode, GetData:ResponseData}
+    OnSearchResp(bad)
+    previousDetail = m.errorDetail
+    requestCount = m.requests.Count()
+    check_value("The failed search exposes an error before changing its filter", true, m.gridState = "error" and m.gridErrorScope = "search")
+    CycleVodFilter()
+    check_value("Changing the filter keeps the same query retryable", true, m.gridState = "error" and m.errorDetail = previousDetail and m.lastSearch = "failed query" and m.region = "grid" and m.requests.Count() = requestCount and m.savedFixtureFilter = "only_h264")
 end sub
