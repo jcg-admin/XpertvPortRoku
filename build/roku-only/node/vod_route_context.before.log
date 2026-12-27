@@ -1,0 +1,7 @@
+PASS {"actual":1,"expected":1,"label":"Probe winner keeps the selected route index"}
+PASS {"actual":"fixture-selected:selected:mp4","expected":"fixture-selected:selected:mp4","label":"Probe winner launches with its own synthetic context"}
+PASS {"actual":"fixture-start:initial:mp4","expected":"fixture-start:initial:mp4","label":"Explicit retry preserves its own context"}
+PASS {"actual":"fixture-index-missing:fallback:mp4|fixture-list-short:fallback:mp4","expected":"fixture-index-missing:fallback:mp4|fixture-list-short:fallback:mp4","label":"Absent entry and a short context list use the same fallback"}
+PASS {"actual":4,"expected":4,"label":"Invalid route does not launch derivative media"}
+FAILURES= 0
+SUMMARY green 5 PASS 0 FAIL

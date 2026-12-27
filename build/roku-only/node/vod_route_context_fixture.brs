@@ -1,0 +1,42 @@
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value.ToStr()
+end function
+function EventOwner() as Object
+    return m.node
+end function
+function EventUrl() as String
+    return m.url
+end function
+function SameProbe(other as Object) as Boolean
+    return m.tag = other.tag
+end function
+sub SetPlaybackUiState(state as String)
+end sub
+sub LaunchVodStream(url as String, headers as Dynamic, fmt as String)
+    m.launches.Push(url + ":" + headers.fixture + ":" + fmt)
+end sub
+sub Main()
+    m.failures = 0
+    m.top = {}
+    m.vodGen = 14
+    m.vodProbeAttempt = 4
+    m.probeTask = {generation:14, attempt:4, tag:"active", IsSameNode:SameProbe}
+    m.vodUrls = ["fixture-start","fixture-selected","fixture-index-missing","fixture-list-short"]
+    m.vodHeaders = {fixture:"fallback"}
+    m.vodUrlHeaders = [{fixture:"initial"},{fixture:"selected"},invalid]
+    m.vodVariants = [{format:"mp4"}]
+    m.vodVariantIdx = 0
+    m.launches = []
+    OnVodHostPicked({node:m.probeTask,url:"fixture-selected",GetRoSGNode:EventOwner,GetData:EventUrl})
+    check_value("Probe winner keeps the selected route index", 1, m.vodUrlIdx)
+    check_value("Probe winner launches with its own synthetic context", "fixture-selected:selected:mp4", m.launches[0])
+    PlayVodUrlAt(0)
+    check_value("Explicit retry preserves its own context", "fixture-start:initial:mp4", m.launches[1])
+    PlayVodUrlAt(2)
+    PlayVodUrlAt(3)
+    check_value("Absent entry and a short context list use the same fallback", "fixture-index-missing:fallback:mp4|fixture-list-short:fallback:mp4", m.launches[2] + "|" + m.launches[3])
+    PlayVodUrlAt(-1)
+    check_value("Invalid route does not launch derivative media", 4, m.launches.Count())
+    print "FAILURES="; m.failures.ToStr()
+end sub
