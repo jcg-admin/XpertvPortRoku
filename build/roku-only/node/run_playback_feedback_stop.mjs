@@ -5,9 +5,10 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-osd", "green", "proxy-red", "proxy-green"].includes(phase));
+assert.ok(source && brs && ["red", "red-osd", "green", "proxy-red", "proxy-green", "fallback-red", "fallback-green"].includes(phase));
 const player = readFileSync(join(source, "components/VideoPlayer.brs"), "utf8");
-const routines = ["OnControlChanged", "RetireOsdTimer", "HideOSD", ...(phase !== "red" ? ["ClearAvFeedback"] : [])];
+const fallbackCase = phase.startsWith("fallback-");
+const routines = ["OnControlChanged", "RetireOsdTimer", "HideOSD", ...(fallbackCase ? ["RetireVodSelection"] : []), ...(phase !== "red" ? ["ClearAvFeedback"] : [])];
 const parts = routines.map((name) => {
   const found = [...player.matchAll(new RegExp("^sub " + name + "\\([^\\n]*\\n[\\s\\S]*?^end sub\\r?$", "gm"))];
   assert.equal(found.length, 1, name);
@@ -20,6 +21,17 @@ if (player.includes("RetireProxyForVod()")) {
   assert.ok(retire, "RetireProxyForVod");
   parts.push(retire[0]);
 }
+if (fallbackCase) {
+  const recovery = readFileSync(join(source, "components/VodVariantRecovery.brs"), "utf8");
+  const callback = recovery.match(/^sub OnVodFallbackTimer\([^\n]*\n[\s\S]*?^end sub\r?$/m);
+  assert.ok(callback);
+  parts.push(callback[0]);
+  const utilities = readFileSync(join(source, "source/ChannelUtilities.brs"), "utf8");
+  const safeString = utilities.match(/^function SafeStr.*(\n[^\n]*)*?\nend function/m);
+  assert.ok(safeString);
+  parts.push(safeString[0]);
+} else parts.push("sub OnVodFallbackTimer(event as Object)\nend sub");
+parts.push(`function CheckFallbackStop() as Boolean\nreturn ${fallbackCase}\nend function`);
 parts.push(`function CheckProxyStop() as Boolean\nreturn ${proxyCase}\nend function`);
 parts.push(...["PlaybackFeedbackStopFixture.brs", "check_value.brs"].map((name) =>
   readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8")));
@@ -35,8 +47,9 @@ try {
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = ["PASS", "PASS", ...Array(2).fill(phase === "red" ? "FAIL" : "PASS"),
-    ...Array(3).fill(phase === "green" || proxyCase ? "PASS" : "FAIL")];
+    ...Array(3).fill(phase === "green" || proxyCase || fallbackCase ? "PASS" : "FAIL")];
   if (proxyCase) expected.push(...Array(2).fill(phase === "proxy-green" ? "PASS" : "FAIL"));
+  if (fallbackCase) expected.push(...Array(2).fill(phase === "fallback-green" ? "PASS" : "FAIL"), "PASS");
   assert.deepEqual(marks, expected);
   const fails = expected.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

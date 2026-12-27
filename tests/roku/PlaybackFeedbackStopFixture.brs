@@ -32,6 +32,18 @@ sub UnobserveStopProxy(field as String)
     m.detached.Push(field)
     if m.scene.proxyTask = invalid then m.ownerCleared += 1
 end sub
+sub PlayVodUrl()
+    m.fallbackStarts += 1
+end sub
+sub DetachCancelledFallback(field as String)
+    m.detachCount += 1
+    m.revokedBeforeDetach = m.scene.vodFallbackTimer = invalid
+    m.scene.fireFallback({node:m, GetRoSGNode:TimerNode})
+end sub
+function CreateObservedFallback(key as String) as Object
+    return {id:key, control:"start", UnobserveField:DetachCancelledFallback,
+        detachCount:0, revokedBeforeDetach:false, scene:m, IsSameNode:SameTimer}
+end function
 sub Main()
     m.failures = 0
     m.avInfo = {text:"Audio", visible:true}
@@ -51,6 +63,12 @@ sub Main()
         oldProxy = {control:"RUN", UnobserveField:UnobserveStopProxy, detached:[], scene:m, ownerCleared:0}
         m.proxyTask = oldProxy
     end if
+    if CheckFallbackStop()
+        m.fallbackStarts = 0
+        m.fireFallback = OnVodFallbackTimer
+        stoppedFallback = CreateObservedFallback("stop")
+        m.vodFallbackTimer = stoppedFallback
+    end if
     OnControlChanged({GetData:ReadControl, command:"stop"})
     check_value("Stop still clears video and advances both generations", true, m.video.content = invalid and m.video.control = "stop" and m.liveGen = 4 and m.vodGen = 3 and m.panelState = "none")
     check_value("Stop clears on-screen feedback", false, m.avInfo.visible)
@@ -64,6 +82,19 @@ sub Main()
     if CheckProxyStop()
         check_value("Stop removes both Live proxy observers", "ready,error", oldProxy.detached.Join(","))
         check_value("Stop revokes the Live proxy before detaching its observers", true, m.proxyTask = invalid and oldProxy.ownerCleared = 2 and oldProxy.control = "STOP")
+    end if
+    if CheckFallbackStop()
+        check_value("Stop revokes and detaches the pending VOD fallback", true, m.vodFallbackTimer = invalid and stoppedFallback.control = "stop" and stoppedFallback.detachCount = 1 and stoppedFallback.revokedBeforeDetach)
+        replacedFallback = CreateObservedFallback("replaced")
+        m.vodFallbackTimer = replacedFallback
+        RetireVodSelection()
+        check_value("Selection change revokes and detaches the pending VOD fallback", true, m.vodFallbackTimer = invalid and replacedFallback.control = "stop" and replacedFallback.detachCount = 1 and replacedFallback.revokedBeforeDetach)
+        stopNotice = {node:stoppedFallback, GetRoSGNode:TimerNode}
+        oldNotice = {node:replacedFallback, GetRoSGNode:TimerNode}
+        m.vodFallbackTimer = CreateObservedFallback("current")
+        OnVodFallbackTimer(stopNotice)
+        OnVodFallbackTimer(oldNotice)
+        check_value("Reentrant and queued cancelled notices do not launch or consume the successor", true, m.fallbackStarts = 0 and m.vodFallbackTimer.id = "current")
     end if
     print "FAILURES="; m.failures.ToStr()
 end sub

@@ -1,0 +1,4 @@
+FAIL {"actual":false,"expected":true,"label":"Stop revokes and detaches the pending VOD fallback"}
+FAIL {"actual":false,"expected":true,"label":"Selection change revokes and detaches the pending VOD fallback"}
+FAILURES= 2
+SUMMARY fallback-red 8 PASS 2 FAIL
