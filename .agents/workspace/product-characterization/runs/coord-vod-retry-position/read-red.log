@@ -1,0 +1,5 @@
+Bridge_sha256=769b3eddbb769fb3717f0a66a2dd8e42f1c8139b4ab5d00d4863646aa476a152
+PASS UTF-8 playlist removes the encoding marker and preserves the text
+PASS Empty bytes differ from a missing segment; text retains its sentinel
+Unhandled exception. System.InvalidOperationException: Retired segment did not stop retrying
+   at Replay.Main(String[] args)

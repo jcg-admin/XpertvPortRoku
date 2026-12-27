@@ -1,0 +1,5 @@
+PASS {"actual":true,"expected":true,"label":"Nested IDs cannot discard valid siblings"}
+PASS {"actual":true,"expected":true,"label":"Keep case-distinct anonymous and numeric IDs"}
+PASS {"actual":true,"expected":true,"label":"Page of nested IDs stays retryable"}
+FAILURES= 0
+SUMMARY green 3 PASS 0 FAIL
