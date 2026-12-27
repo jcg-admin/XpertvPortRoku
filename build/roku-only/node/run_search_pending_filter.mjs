@@ -1,0 +1,43 @@
+/** Ejecuta la búsqueda y su filtro con tareas sintéticas, sin red. */
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const [source, brs, phase] = process.argv.slice(2);
+assert.ok(source && brs && ["red", "green"].includes(phase));
+function routines(component, names) {
+  const text = readFileSync(join(source, "components", component + ".brs"), "utf8");
+  return names.map(name => {
+    const rows = [...text.matchAll(new RegExp(
+      "^(function|sub) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1\\b", "gm"))];
+    assert.equal(rows.length, 1, name);
+    return rows[0][0];
+  });
+}
+const blocks = [
+  ...routines("SearchCatalog", ["RunSearch", "RetireSearchTask", "OnSearchResp",
+    "TakeOwnedSearchTask", "AppendSearchRows"]),
+  ...routines("HomeScreen", ["CycleVodFilter", "ApplyVodFilter", "EnsureRowVisible",
+    "MaybeLoadMoreVod", "IsVodSection", "SetGridError"]),
+];
+const temp = mkdtempSync(join(tmpdir(), "xpr-search-filter-"));
+try {
+  const fixtures = ["SearchPendingFilterFixture.brs", "check_value.brs"].map(name =>
+    readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));
+  const program = join(temp, "Probe.brs");
+  writeFileSync(program, [...blocks, ...fixtures].join("\n"));
+  const result = spawnSync(resolve(brs), ["-r", temp, program], {encoding:"utf8", timeout:15000});
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  process.stdout.write(result.stdout);
+  const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
+  assert.deepEqual(outcomes, phase === "red" ?
+    ["FAIL", "FAIL", "PASS", "PASS", "PASS", "PASS"] : Array(6).fill("PASS"));
+  assert.match(result.stdout, phase === "red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
+  console.log(`SUMMARY ${phase} ${outcomes.filter(row => row === "PASS").length} PASS ${phase === "red" ? 2 : 0} FAIL`);
+} finally {
+  rmSync(temp, {recursive:true,force:true});
+}
