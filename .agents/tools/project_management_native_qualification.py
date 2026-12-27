@@ -129,8 +129,52 @@ def verify_campaign(root):
     return report, rows
 
 
+PARTIAL_RECEIPT = "doc/project-management/planning/quality/windows-desktop-partial.json"
+PARTIAL_AUTHORITY = "94c38f3e732e2fb5ce427b3fc5f7e7ef2a1e3bcb"
+PARTIAL_REVISION = "d75669961f3fecc70651d15ce5680bfbdeebde7f"
+PARTIAL_ARCHIVE_SHA = "959384f88bd7ff6616450bf41cbaec9136b8be75ae00e0e4fb17f5f7470be7db"
+
+
+def apply_windows_desktop_partial(root, sheets, summary):
+    """Proyecta un recibo histórico parcial sin alterar totales nativos."""
+    path = root / PARTIAL_RECEIPT
+    if not path.is_file():
+        return
+    raw = path.read_bytes()
+    require(raw == audit.git(root, "show", f"{PARTIAL_AUTHORITY}:{PARTIAL_RECEIPT}"),
+            "Partial Windows receipt differs from its committed bytes")
+    receipt = json.loads(raw)
+    require(receipt["record"] == "XPR-WIN-D756-PARTIAL"
+            and receipt["revision"] == PARTIAL_REVISION
+            and receipt["archive"]["sha256"] == PARTIAL_ARCHIVE_SHA
+            and receipt["disposition"] == "PARTIAL_NATIVE_EVIDENCE_EXIT_CAPTURE_PENDING"
+            and receipt["native_reexecuted"] is False
+            and receipt["product_acceptance"] is False, "Partial Windows receipt scope")
+    checks = receipt["checks"]
+    expected = {"restore": ("PASS", 0), "resolve_references": ("PASS", 0),
+                "listener_compile": ("PASS", 0), "listener": ("INCOMPLETE", None),
+                "sessions": ("NOT_RUN", None), "roku_media": ("NOT_RUN", None)}
+    require({name: (check["state"], check["exit_code"]) for name, check in checks.items()}
+            == expected and checks["listener"]["pass_labels"] == 9
+            and checks["resolve_references"]["distinct_references"] == 12,
+            "Partial Windows receipt results")
+    summary["windows_desktop_partial"] = {
+        "record": receipt["record"], "revision": PARTIAL_REVISION,
+        "scope": "historical_partial", "restore": "PASS", "resolve_references": "PASS",
+        "distinct_references": 12, "listener_compile": "PASS", "listener_state": "INCOMPLETE",
+        "listener_pass_labels_observed": 9, "listener_exit": None, "sessions": "NOT_RUN",
+        "roku_media": "NOT_RUN", "native_reexecuted": False, "product_acceptance": False,
+    }
+    sheets["Traceability Matrix"]["rows"].append([
+        PARTIAL_RECEIPT, "EVIDENCES", "XPR-COORD-OBL-NATIVE",
+        "Restore, referencias y compilación comprobados; listener sin código de salida.",
+        PARTIAL_RECEIPT,
+    ])
+
+
 def apply(root, sheets, summary):
     """Registra la campaña única y sus límites, sin cambiar las 113 filas históricas."""
+    apply_windows_desktop_partial(root, sheets, summary)
     report, results = verify_campaign(root)
     evidence = RUN + "native-stdout.log"
     receipt = RUN + "xpr-native-0007-final-verification.json"
