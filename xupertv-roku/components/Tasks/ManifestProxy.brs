@@ -50,6 +50,7 @@ sub RunProxy()
     m.discBefore = {}  ' transiciones anteriores a cada bloque local
     m.discNext = 0
     m.emitDiscSeq = false
+    m.windowEnded = false
     m.segmentOrigin = ""
     m.lastSourceSeq = -1
     m.lastSourceDisc = -1
@@ -126,11 +127,13 @@ function AccumulateAndBuild() as String
     window = BuildManifestWindow(m.segKeys, m.idxOf, m.segBlk, m.discBefore, m.headerTpl, m.emitDiscSeq, WINDOW_N)
     m.servedSeq = window.sequence
     m.servedN = window.count
+    if window.count > 0 and m.windowEnded = true then return window.body + "#EXT-X-ENDLIST" + Chr(10)
     return window.body
 end function
 sub IngestManifest(body as String, origin as String)
     nextBefore = m.nextIdx
     declaredDisc = false
+    declaredEnd = false
     lines = body.Split(Chr(10))
     header  = ""
     pending = ""      ' tags del segmento en curso (#EXT-SEGMENT, #EXTINF)
@@ -146,7 +149,9 @@ sub IngestManifest(body as String, origin as String)
         ln = raw
         if Right(ln, 1) = Chr(13) then ln = Left(ln, Len(ln) - 1)
         if ln <> ""
-            if ln = "#EXT-X-DISCONTINUITY"
+            if ln = "#EXT-X-ENDLIST"
+                declaredEnd = true
+            else if ln = "#EXT-X-DISCONTINUITY"
                 transition = true
             else if Left(ln, 30) = "#EXT-X-DISCONTINUITY-SEQUENCE:"
                 sourceDisc = Mid(ln, 31).ToInt()
@@ -218,6 +223,9 @@ sub IngestManifest(body as String, origin as String)
     if m.nextIdx > nextBefore
         if header <> "" then m.headerTpl = header
         if declaredDisc then m.emitDiscSeq = true
+        m.windowEnded = declaredEnd
+    else if declaredEnd and sawSeg and origin = m.segmentOrigin and sourceSeq > 0
+        if sourceSeq - 1 = m.lastSourceSeq then m.windowEnded = true
     end if
 end sub
 function HlsSafeRangeInteger(raw as String) as Dynamic

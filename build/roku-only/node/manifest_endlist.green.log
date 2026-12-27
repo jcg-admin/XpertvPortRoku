@@ -1,0 +1,6 @@
+PASS {"actual":true,"expected":true,"label":"Closed media window retains ENDLIST after its final segment"}
+PASS {"actual":true,"expected":true,"label":"A terminal update can finish the same last sequence"}
+PASS {"actual":false,"expected":false,"label":"A genuinely advancing open window is not marked terminal"}
+PASS {"actual":false,"expected":false,"label":"An older terminal window cannot close the current sequence"}
+PASS {"actual":"","expected":"","label":"A header with ENDLIST but no media is not a window"}
+FAILURES= 0
