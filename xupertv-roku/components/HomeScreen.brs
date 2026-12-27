@@ -2663,17 +2663,23 @@ sub OnVodDetailResp(event as Object)
             return
         end if
     end if
-    if data <> invalid
+    if Type(data) = "roAssociativeArray"
         ad = data.assetData
         if ad = invalid then ad = data
-        m.vodDetailData = ad
-        if m.vodDetailMode = "series" and ad.simpleProgramList <> invalid
-            m.vodDetailSeriesData = ad
-            m.vodDetailEpisodes = ad.simpleProgramList
-            for each ep in m.vodDetailEpisodes
-                if FirstImageUrl(ep) = "" then ep.posterUrl = FirstImageUrl(m.vodDetailSeries)
-            end for
-            BuildVodSeasons(m.vodDetailEpisodes)
+        if Type(ad) = "roAssociativeArray"
+            m.vodDetailData = ad
+            if m.vodDetailMode = "series" and Type(ad.simpleProgramList) = "roArray"
+                m.vodDetailSeriesData = ad
+                episodes = []
+                for each ep in ad.simpleProgramList
+                    if Type(ep) = "roAssociativeArray"
+                        if FirstImageUrl(ep) = "" then ep.posterUrl = FirstImageUrl(m.vodDetailSeries)
+                        episodes.Push(ep)
+                    end if
+                end for
+                m.vodDetailEpisodes = episodes
+                BuildVodSeasons(episodes)
+            end if
         end if
     end if
     m.vodDetailLoading = false
