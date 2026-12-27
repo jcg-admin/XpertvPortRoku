@@ -1,0 +1,4 @@
+old tree paths: Module/first.txt base one two
+old tree paths: Module/first.txt Module/second.txt base one two
+test_casefold_collision_blocks_apply RED: 0 != 2 : {   "status": "applied",   "base": "18b685ca9d1779089aef0cfc2e6d55101f31034f",   "sha256_authority": "external_manifest",   "original_head": "18b685ca9d1779089aef0cfc2e6d55101f31034f",   "target": "2de8c76856c6cfa767193e81de7fea487278c1d7",   "branch": "refs/heads/main",   "bundles": [     {       "path": "collision.bundle",       "sha256": "253515139780f95dd2151775d6a4bfddc5247707591bcabbf92fb1ba3176b285",       "base": "18b685ca9d1779089aef0cfc2e6d55101f31034f",       "head": "2de8c76856c6cfa767193e81de7fea487278c1d7",       "status": "verified"     }   ],   "fsck": "passed",   "git_gate": "passed",   "human_git_review": "pending" } 
+test_out_of_order_plan_and_fast_forward RED: 'M one\n M two' is not false
