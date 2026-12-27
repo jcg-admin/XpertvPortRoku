@@ -23,7 +23,8 @@ class DesktopReleasePlanTest(unittest.TestCase):
         for name in ("XuperTvBridge.cs", "XuperTvBridge.csproj", "BridgeAudioMapping.cs",
                      "BridgeEncoderArguments.cs", "BridgeHlsReadiness.cs", "BridgeHttpResponse.cs",
                      "BridgeSessionPolicy.cs", "BridgeSessionRetirement.cs", "BridgeFfmpegLifecycle.cs",
-                     "BridgeHlsFileReads.cs", "BridgeUiUpdates.cs"):
+                     "BridgeHlsFileReads.cs", "BridgeUiUpdates.cs",
+                     "BridgeTcpListenerLifecycle.cs"):
             relative = bridge / name
             source = ROOT / relative
             target = self.root / relative
@@ -65,6 +66,10 @@ class DesktopReleasePlanTest(unittest.TestCase):
                 content = content.replace(b'<Compile Include="BridgeHlsFileReads.cs" />',
                                           b'<Compile Include="BridgeHlsFileReads.cs" />\n'
                                           b'    <Compile Include="BridgeUiUpdates.cs" />')
+            if name.endswith(".csproj") and b'<Compile Include="BridgeTcpListenerLifecycle.cs"' not in content:
+                content = content.replace(b'<Compile Include="BridgeUiUpdates.cs" />',
+                                          b'<Compile Include="BridgeUiUpdates.cs" />\n'
+                                          b'    <Compile Include="BridgeTcpListenerLifecycle.cs" />')
             target.write_bytes(content)
         self.git("init", "-q")
         self.git("config", "--local", "core.autocrlf", "false")
@@ -96,6 +101,7 @@ class DesktopReleasePlanTest(unittest.TestCase):
             "xupertv-desktop/bridge/BridgeFfmpegLifecycle.cs",
             "xupertv-desktop/bridge/BridgeHlsFileReads.cs",
             "xupertv-desktop/bridge/BridgeUiUpdates.cs",
+            "xupertv-desktop/bridge/BridgeTcpListenerLifecycle.cs",
         ])
         self.assertFalse(any("XprChannelPackage" in flag for flag in plan["bridge"]["msbuild_arguments"]))
         self.assertNotIn("installer", plan)
@@ -149,7 +155,8 @@ class DesktopReleasePlanTest(unittest.TestCase):
                                  project.with_name("BridgeSessionRetirement.cs"),
                                  project.with_name("BridgeFfmpegLifecycle.cs"),
                                  project.with_name("BridgeHlsFileReads.cs"),
-                                 project.with_name("BridgeUiUpdates.cs")])
+                                 project.with_name("BridgeUiUpdates.cs"),
+                                 project.with_name("BridgeTcpListenerLifecycle.cs")])
 
         restored = msbuild("-t:Restore")
         self.assertEqual(restored.returncode, 0, restored.stdout + restored.stderr)
