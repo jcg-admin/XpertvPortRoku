@@ -448,9 +448,9 @@ sub OnVodPageResp(event as Object)
     m.vodRetryInFlight = false
     ' Conserva el bloqueo durante EnsureRowVisible y su llamada de paginación.
     ApplyVodFilter(true)
+    m.vodLoadingMore = false
     RenderHeader() : RenderGrid()
     MaybeEnterPending()
-    m.vodLoadingMore = false
     if retryingPartial then return
     ' Sin avance no encadenamos otra petición automática; el cursor queda vigente.
     if m.rawItems.Count() = previousCount then return
@@ -501,7 +501,14 @@ function RetryFailedVodPage() as Boolean
     return true
 end function
 function VodPartialPageNotice() as String
-    if m.vodFailedPage = invalid then return ""
+    if m.vodFailedPage = invalid
+        if m.gridState = "empty" and m.vodFilter <> "all" and m.vodLoadingMore <> true
+            if m.rawItems.Count() > 0 and m.rawItems.Count() < m.vodTotal
+                return "Sin coincidencias · OK para cargar más"
+            end if
+        end if
+        return ""
+    end if
     if m.vodRetryInFlight = true then return "Catálogo parcial · Reintentando página…"
     return "Catálogo parcial · ▶ Reintentar página"
 end function
@@ -4173,6 +4180,9 @@ sub Select_()
             end if
         else if m.gridState = "error" and IsVodSection(m.NAV[m.navIdx].id)
             LoadItemsForCurrentCategory()
+        else if m.gridState = "empty" and m.vodFilter <> "all" and m.rawItems.Count() > 0
+            MaybeLoadMoreVod()
+            RenderHeader()
         else if m.gridState = "ready" and m.items.Count() > 0
             m.region  = "grid"
             m.gridIdx = 0
@@ -4227,6 +4237,7 @@ sub Select_()
             end if
         else if m.gridState = "empty" and m.vodFilter <> "all" and m.rawItems.Count() > 0
             MaybeLoadMoreVod()
+            RenderHeader()
         else if m.gridState = "ready"
             OpenItem(m.gridIdx)
         end if
