@@ -606,31 +606,34 @@ sub OnItemsResp(event as Object)
     m.activeItemCacheKey = invalid
     raw = event.GetData()
     data = Api_ParseOp(raw)
-    if data = invalid
-        SetGridError("channelList", "invalid_response")
-        return
-    end if
-    if Type(data) <> "roAssociativeArray"
-        SetGridError("channelList", "invalid_response")
-        return
-    end if
     items = []
-    foundAlias = false
-    foundList = false
-    for each key in ["channelList", "liveList", "list"]
-        candidate = data[key]
-        if candidate <> invalid
-            foundAlias = true
-            ' Categorías y canales usan registros de catálogo con la misma forma.
-            if LiveCategoryArray(candidate)
-                foundList = true
-                items = candidate
-                if items.Count() > 0 then exit for
+    failure = ""
+    if Type(data) <> "roAssociativeArray"
+        failure = "invalid_response"
+    else
+        foundAlias = false
+        foundList = false
+        for each key in ["channelList", "liveList", "list"]
+            candidate = data[key]
+            if candidate <> invalid
+                foundAlias = true
+                ' Categorías y canales usan registros de catálogo con la misma forma.
+                if LiveCategoryArray(candidate)
+                    foundList = true
+                    items = candidate
+                    if items.Count() > 0 then exit for
+                end if
             end if
+        end for
+        if foundAlias and not foundList then failure = "invalid_list"
+    end if
+    if failure <> ""
+        if m.fullPanelWaiting = true
+            m.fullPanelWaiting = false
+            m.fullPanelMode = "categories"
+            RenderFullLivePanel()
         end if
-    end for
-    if foundAlias and not foundList
-        SetGridError("channelList", "invalid_list")
+        SetGridError("channelList", failure)
         return
     end if
     m.items     = items
