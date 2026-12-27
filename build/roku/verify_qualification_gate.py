@@ -75,13 +75,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evidence", type=Path)
     parser.add_argument("--action", choices=ACTIONS, required=True)
+    parser.add_argument("--revision", help="Require evidence for this exact Git commit")
     args = parser.parse_args()
+    if args.revision is not None and not OID.fullmatch(args.revision):
+        parser.error("Expected a full Git commit")
     try:
         policy = json.loads(POLICY.read_bytes())
         data = json.loads(args.evidence.read_bytes())
         if not isinstance(policy, dict) or not isinstance(data, dict):
             raise ValueError
         reasons = evaluate(policy, data, args.evidence.parent, args.action)
+        if args.revision is not None and data.get("revision") != args.revision:
+            reasons.append("requested_revision_mismatch")
     except (OSError, ValueError, RecursionError):
         reasons = ["invalid_quality_gate_input"]
     print(json.dumps({"admitted": not reasons, "action": args.action, "blockers": reasons,
