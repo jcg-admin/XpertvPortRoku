@@ -158,7 +158,8 @@
         ".agents/workspace/product-characterization/runs/coord-search-closed-text/green.log",
         ".agents/workspace/product-characterization/runs/coord-roku-sdk-native-media/catalog-green.log",
         ".agents/workspace/product-characterization/runs/coord-roku-reference-navigation/catalog-green.log",
-        ".agents/workspace/product-characterization/runs/coord-roku-lifecycle-references/guide-green.log"
+        ".agents/workspace/product-characterization/runs/coord-roku-lifecycle-references/guide-green.log",
+        ".agents/workspace/product-characterization/runs/coord-scenegraph-retirement/episode-green.log"
       ],
       "kind": "workstream",
       "group": "catalog",
@@ -229,6 +230,7 @@
         ".agents/workspace/product-characterization/runs/coord-player-av-notice-owner/green.log",
         ".agents/workspace/product-characterization/runs/coord-playback-feedback-stop/red.log",
         ".agents/workspace/product-characterization/runs/coord-playback-feedback-stop/green.log",
+        ".agents/workspace/product-characterization/runs/coord-scenegraph-retirement/osd-green.log",
         ".agents/workspace/product-characterization/runs/coord-search-live-preview/red.log",
         ".agents/workspace/product-characterization/runs/coord-search-live-preview/green.log",
         ".agents/workspace/product-characterization/runs/coord-blank-search/red.log",
@@ -386,7 +388,9 @@
         ".agents/workspace/connection-lifecycle/runs/coord-hls-master-handoff/green.log",
         ".agents/workspace/connection-lifecycle/runs/coord-hls-master-handoff/delivery.log",
         ".agents/workspace/product-characterization/runs/coord-hls-native-handoff/manifest-green.log",
-        ".agents/workspace/product-characterization/runs/coord-hls-native-handoff/live-green.log"
+        ".agents/workspace/product-characterization/runs/coord-hls-native-handoff/live-green.log",
+        ".agents/workspace/product-characterization/runs/coord-scenegraph-retirement/proxy-green.log",
+        ".agents/workspace/product-characterization/runs/coord-scenegraph-retirement/stop-proxy-green.log"
       ],
       "context": "xupertv-roku/components/Tasks/ManifestProxy.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"

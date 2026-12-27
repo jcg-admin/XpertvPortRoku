@@ -1,0 +1,9 @@
+PASS {"actual":0,"expected":0,"label":"Closed detail cannot cache a result from its retired probe"}
+PASS {"actual":0,"expected":0,"label":"Wrong probe cannot cache a same-generation codec"}
+PASS {"actual":0,"expected":0,"label":"Current owner still rejects an obsolete result generation"}
+PASS {"actual":1,"expected":1,"label":"Current probe and generation still persist codec evidence"}
+PASS {"actual":true,"expected":true,"label":"Returning from episode detaches and stops its probe"}
+PASS {"actual":true,"expected":true,"label":"Queued episode result cannot repaint or persist after return"}
+PASS {"actual":true,"expected":true,"label":"Series remains focused on episodes"}
+FAILURES= 0
+SUMMARY green 7 PASS 0 FAIL

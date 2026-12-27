@@ -1,0 +1,3 @@
+PASS {"actual":0,"expected":0,"label":"Retired subtitle callback cannot contaminate cache during observer removal"}
+PASS {"actual":true,"expected":true,"label":"Off keeps captions hidden and ownership retired"}
+FAILURES= 0

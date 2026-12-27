@@ -192,3 +192,29 @@ sin activar el complemento. Un fallo clasificado de formato todavía
 permite la opción explícitamente configurada. Las pruebas de estos
 flujos usan dobles, no contenidos del CDN, ni reproducción en el
 dispositivo, ni el selector interno de un máster HLS mixto.
+
+### Ciclo de vida del reproductor: contraste con SGDEX
+
+En el archivo `extensions/SGDEX/Views/VideoView/VideoView.brs`,
+`CreateVideoNode` (:102–124) registra observadores de estado, duración
+y posición. `ClearVideoNode` (:126–141) los quita antes de detener,
+limpiar contenido y retirar el nodo. La precarga (:144–151) se
+condiciona al estado; los marcadores (:569–581) tienen un manejador
+opcional. SGDEX no recrea el nodo en todos los cambios de contenido.
+
+El contrato local de XuperTV revoca la propiedad de la tarea o
+temporizador antes de quitar observadores y enviar STOP. Se comprobó
+al sustituir un proxy Vivo, al detener la reproducción, al apagar
+subtítulos y al volver de un episodio a la ficha de serie. En estos
+ensayos se provocó la entrega del callback del dueño retirado con
+dobles; eso prueba el efecto de la guarda, no el orden temporal
+de ejecución de SceneGraph en el dispositivo.
+
+El nodo `Video` de XuperTV sigue montado y se reutiliza. Un emisor
+distinto permite descartar avisos por identidad; cuando dos intentos
+comparten un nodo, un valor igual no identifica al productor. Las
+guardas actuales de fase, contenido y valor no prueban ese origen.
+Queda comparar explícitamente ambos casos y verificar en hardware
+el costo y comportamiento de renovar el nodo cuando se necesite.
+No se añadió precarga, dependencia de SGDEX ni una nueva ruta de
+persistencia de marcadores.
