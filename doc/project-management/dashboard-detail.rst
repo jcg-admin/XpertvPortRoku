@@ -1,6 +1,13 @@
 Actividades al 12 de diciembre de 2026
 ======================================
 
+.. note::
+
+   Para la recepción Windows del 27 de diciembre, consulta
+   :doc:`planning/execution-populations`. Stage 2 registra 31
+   controles portables en Windows en una población separada.
+   No modifica indicadores vigentes, Windows 0007 ni cualificación nativa.
+
 Base de trabajo
 ---------------
 

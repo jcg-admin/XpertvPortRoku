@@ -294,7 +294,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
        el listener; verificar una solicitud válida y el rechazo de una
        inválida, sin confundir respuesta HTTP con operación cumplida.
    * - Bridge: sesión, STOP y recursos
-     - Los casos ``SessionResponseCharacterization.cs`` y
+     - Stage 2 comprobó Late Segment y Deadline con controles
+       portables en Windows; véase
+       :doc:`/project-management/planning/execution-populations`.
+       No probó el runtime net48 ni la sesión HTTP completa.
+       Los casos ``SessionResponseCharacterization.cs`` y
        ``SessionSequenceCharacterization.cs`` son evidencia de
        caracterización, no prueba del EXE de este Sprint.
        ``BridgeSessionPolicy.cs`` separa predicados de STOP, epoch y SID:

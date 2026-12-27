@@ -991,9 +991,10 @@
       "entry": "Caracterizar el contrato actual en xupertv-desktop/bridge/XuperTvBridge.cs en el corte vigente.",
       "done": "Aislar épocas, STOP y escritura en curso sin variar contrato de transporte ni crear dependencia Roku.",
       "test": "C# portable sobre selección, evento tardío y nuevo dueño; la prueba nativa residual pertenece a D02/R02.",
-      "residual": "La configuración del productor está separada; cierre interno y rechazo de trabajo con admisión capturada tras STOP verificados localmente. Quedan proceso, transporte completo y Windows reales.",
+      "residual": "La configuración del productor está separada; cierre interno y rechazo de trabajo con admisión capturada tras STOP verificados localmente. Quedan proceso, transporte completo y Windows reales. Stage 2 aporta Late Segment y Deadline portables en Windows; sin ejecutar net48 ni acreditar cierre nativo.",
       "acceptance": "not_granted",
       "evidence": [
+        "doc/project-management/planning/execution-populations.rst",
         ".agents/workspace/build-engineering/runs/coord-bridge-session-retirement/before.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-session-retirement/after.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-session-retirement/preflight.json",

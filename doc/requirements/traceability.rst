@@ -8,6 +8,14 @@ Trazabilidad inicial
 :Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
 :Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
 
+.. note::
+
+   La recepción :doc:`Windows Stage 1/2 </project-management/planning/execution-populations>`
+   se aplica al contexto de D02/R02 y C06 como evidencia suplementaria
+   de alcance. No identifica una verificación individual de requisitos:
+   no se agrega una relación VERIFIES ni se amplía la cobertura de esta
+   matriz.
+
 Relaciones propuestas siguiendo :doc:`/knowledge-base/traceability/semantic-relations`. Los localizadores se refieren a autoridades de detalle preservadas.
 
 .. list-table::
