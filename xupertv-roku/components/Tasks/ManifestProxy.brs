@@ -267,7 +267,6 @@ sub IngestManifest(body as String, origin as String)
     end for
     ' Una lista atrasada no debe cambiar los metadatos de la ventana vigente.
     if m.nextIdx > nextBefore
-                    m.directHandoffReason = ""
         if header <> "" then m.headerTpl = header
         if declaredDisc then m.emitDiscSeq = true
         m.windowEnded = declaredEnd
