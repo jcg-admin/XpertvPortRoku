@@ -10,16 +10,25 @@ sub PlayVodUrl()
     m.vodHeaders = variant.headers
     m.vodDuration = variant.duration
     if SafeStr(variant.codec) <> "" then m.top.detectedVideoCodec = SafeStr(variant.codec)
-    if m.probeTask <> invalid then m.probeTask.control = "STOP"
+    retiredProbe = m.probeTask
+    m.probeTask = invalid
+    if retiredProbe <> invalid then retiredProbe.control = "STOP"
     m.vodProbeAttempt = m.vodProbeAttempt + 1
-    m.probeTask = createObject("roSGNode", "VodProbeTask")
-    m.probeTask.generation = m.vodGen
-    m.probeTask.attempt = m.vodProbeAttempt
-    m.probeTask.ObserveField("okUrl", "OnVodHostPicked")
-    m.probeTask.urls       = m.vodUrls
-    m.probeTask.headers    = m.vodHeaders
-    m.probeTask.headerList = m.vodUrlHeaders
-    m.probeTask.control = "RUN"
+    probe = createObject("roSGNode", "VodProbeTask")
+    if probe <> invalid
+        probe.generation = m.vodGen
+        probe.attempt = m.vodProbeAttempt
+        if probe.ObserveField("okUrl", "OnVodHostPicked")
+            probe.urls = m.vodUrls
+            probe.headers = m.vodHeaders
+            probe.headerList = m.vodUrlHeaders
+            m.probeTask = probe
+            probe.control = "RUN"
+            return
+        end if
+    end if
+    SetPlaybackUiState("error")
+    m.top.state = "error"
 end sub
 sub OnVodHostPicked(event as Object)
     src = event.GetRoSGNode()
