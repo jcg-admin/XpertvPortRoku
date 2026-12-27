@@ -38,10 +38,6 @@ namespace XuperTvBridge
         private Button btnStopStream;
         private TextBox txtLog;
 
-        private TcpListener listener;
-        private volatile bool running = false;
-        private Thread acceptThread;
-
         private string ffmpegPath = null;
         private string encoderName = "libx264";
         private string localIp = "127.0.0.1";
@@ -217,11 +213,7 @@ namespace XuperTvBridge
             if (running) return;
             try
             {
-                listener = new TcpListener(IPAddress.Any, DefaultPort);
-                listener.Start(32);
-                running = true;
-                acceptThread = new Thread(AcceptLoop) { IsBackground = true };
-                acceptThread.Start();
+                StartTcpListener();
                 lblStatus.Text = string.Format("✓ Puente activo en {0}:{1} — Deja esta ventana abierta", localIp, DefaultPort);
                 lblStatus.ForeColor = SuccessGreen;
                 btnToggle.Text = "Detener Puente";
@@ -238,8 +230,7 @@ namespace XuperTvBridge
 
         private void StopServer()
         {
-            running = false;
-            try { if (listener != null) listener.Stop(); } catch { }
+            StopTcpListener();
             KillActiveStream();
             lblStatus.Text = "Puente detenido";
             lblStatus.ForeColor = WarnGold;
@@ -251,25 +242,8 @@ namespace XuperTvBridge
 
         private void ShutdownAll()
         {
-            running = false;
-            try { if (listener != null) listener.Stop(); } catch { }
+            StopTcpListener();
             KillActiveStream();
-        }
-
-        private void AcceptLoop()
-        {
-            while (running)
-            {
-                try
-                {
-                    TcpClient client = listener.AcceptTcpClient();
-                    ThreadPool.QueueUserWorkItem(_ => HandleClient(client));
-                }
-                catch
-                {
-                    if (!running) break;
-                }
-            }
         }
 
         private string ProbeAudioTracks(string url, Dictionary<string, string> headers, string hints, long owner, Stopwatch budget)

@@ -30,6 +30,8 @@ reads="$(dirname "$bridge")/BridgeHlsFileReads.cs"
 if [[ -f "$reads" ]]; then bridge_sources+=("$reads"); fi
 ui_updates="$(dirname "$bridge")/BridgeUiUpdates.cs"
 if [[ -f "$ui_updates" ]]; then bridge_sources+=("$ui_updates"); fi
+listener="$(dirname "$bridge")/BridgeTcpListenerLifecycle.cs"
+if [[ -f "$listener" ]]; then bridge_sources+=("$listener"); fi
 export DOTNET_ROOT="$sdk" DOTNET_CLI_HOME="$out/home"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
 refs=()
