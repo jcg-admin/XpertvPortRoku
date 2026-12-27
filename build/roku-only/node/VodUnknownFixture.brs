@@ -4,11 +4,11 @@ sub RetireVodSelection()
 end sub
 sub UpdateVodOsdMeta()
 end sub
-sub SwitchCase(id as String, capability as Dynamic, direct as Integer, bridge as Integer, position = 5 as Dynamic, expectedSeek = 5 as Integer)
+sub SwitchCase(id as String, capability as Dynamic, direct as Integer, bridge as Integer, position = 5 as Dynamic, expectedSeek = 5 as Integer, hevc = false as Boolean, host = "bridge.invalid" as String)
     m.vodVariants = [{codec:"H.264/AVC"}, {codec:"AV1",score:160}]
     m.vodVariantIdx = 0
-    m.hardwareInfo = {avc:true,hevc:false,av1:capability}
-    m.host = "bridge.invalid"
+    m.hardwareInfo = {avc:true,hevc:hevc,av1:capability}
+    m.host = host
     m.top = {}
     m.video = {control:"play", position: position}
     m.pendingVodSeek = 0

@@ -11,7 +11,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-resume", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-resume", "red-manual", "green"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -30,6 +30,10 @@ const cases = [
   ["fractional resume", 'SwitchCase("fractional resume", true, 1, 0, 5.75, 5)', 3, false],
   ["early resume", 'SwitchCase("early resume", true, 1, 0, 2.75, 0)', 3, false],
   ["missing resume", 'SwitchCase("missing resume", true, 1, 0, invalid, 0)', 3, false],
+  ["mixed hardware unsupported", 'SwitchCase("mixed hardware unsupported", false, 0, 1, 5, 5, true)', 3, false],
+  ["mixed hardware compatible", 'SwitchCase("mixed hardware compatible", true, 1, 0, 5, 5, true)', 3, false],
+  ["mixed hardware unknown", 'SwitchCase("mixed hardware unknown", invalid, 1, 0, 5, 5, true)', 3, false],
+  ["compatible without helper", 'SwitchCase("compatible without helper", true, 1, 0, 5, 5, true, "")', 3, false],
 ];
 if (player.includes("ReadVideoBridgeHost(")) {
   parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
@@ -51,6 +55,12 @@ try {
     } else if ((phase === "red-resume" || phase === "red") && ["fractional resume", "early resume"].includes(name)) {
       assert.match(r.stderr, /CurPos declares return value of type Integer/);
       console.log(`RED ${name}: CurPos rejects the fractional Video position`);
+    } else if (phase === "red-manual" && name === "mixed hardware unsupported") {
+      assert.equal(r.stderr, "");
+      assert.match(r.stdout, /FAILURES= 2\s*$/);
+      assert.equal([...r.stdout.matchAll(/^FAIL \{/gm)].length, 2);
+      assert.equal([...r.stdout.matchAll(/^PASS \{/gm)].length, 1);
+      console.log("RED mixed hardware unsupported: 1 PASS 2 FAIL");
     } else {
       assert.equal(r.stderr, "");
       assert.equal([...r.stdout.matchAll(/^PASS \{/gm)].length, count, r.stdout);
