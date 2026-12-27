@@ -41,6 +41,16 @@ nombre final. No ejecuta Bridge, no prueba NTFS y no acredita la entrega
 HTTP de una sesión completa.
 
 
+Para repetir el control positivo de ``GET /ping`` en TCP de loopback:
+
+.. code-block:: sh
+
+   python -B tests/desktop/bridge_http_loopback/replay.py RUTA_SDK SALIDA_NUEVA --ping
+
+Ejecuta el lector, el despacho y el escritor de producción; comprueba la
+respuesta completa y el cierre. El adaptador JSON portable no acredita
+el serializador net48 ni la ejecución nativa en Windows.
+
 Estado: ``LOCAL_COMPILED_DESKTOP_NOT_EXECUTED``. La suite actual de 57
 casos compila contra net48 con Roslyn 4.11.0; 57 NOT_RUN en ese runtime.
 Nueve casos del arnés compartido pasan por separado en .NET 8 Linux,

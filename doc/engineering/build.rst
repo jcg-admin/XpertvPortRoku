@@ -191,6 +191,12 @@ recibo; no acredita la cualificación del ZIP o EXE.
        ``VideoViewportLayout.brs`` separa geometría, formato y zoom:
        ocho controles equivalentes, con dobles de campos SceneGraph.
        No acredita la geometría en pantalla física.
+       ``PlaybackTransportControls.brs`` separa reproducción/pausa,
+       movimiento temporal y ajuste de subtítulos: 29 controles
+       equivalentes; no cambia la atribución de avisos.
+       ``TsProgramTables.brs`` separa el manejo de PAT y PMT de los
+       sockets. Se conservaron 45 controles de pistas e idioma y
+       14 casos sintéticos con 113 paquetes en el flujo FFmpeg/brs.
        ``TsAudioPlayback.brs`` separa la propiedad del proxy, el manejo
        de pistas y la alternativa directa: ocho controles equivalentes
        sin verificar transporte ni reproducción físicos.
@@ -253,13 +259,15 @@ recibo; no acredita la cualificación del ZIP o EXE.
        La nueva caracterización suma tres controles a los seis
        secuenciales: con parada ordinaria, el handler sintético ya
        despachado conserva su socket y puede leer tras finalizar el
-       hilo de aceptación (9/9). No prueba el parser HTTP ni que una
-       solicitud productiva anterior no afecte a la sesión sucesora.
+       hilo de aceptación (9/9). En una prueba independiente, un
+       ``GET /ping`` válido pasó por el lector, el handler y el escritor
+       productivos sobre TCP Linux, con adaptador de serialización JSON.
+       Ese resultado no cubre la protección de una sesión sucesora.
        No acredita parada y arranque de UI concurrentes. El preflight
        verificó once fuentes y 12 referencias net48 fuera de línea;
        se conservaron 29 controles de disposición, sin generar EXE.
      - Verificar el parser HTTP y el listener TCP en Windows sin alterar
-       el contrato. Loopback de Linux no acredita el parser.
+       el contrato. Loopback Linux sólo cubre el caso positivo de ping.
        La equivalencia del escritor no acredita esa separación ni
        el funcionamiento de WinForms en Windows.
        Con el EXE propio en Windows, abrir/cerrar la UI e iniciar/detener

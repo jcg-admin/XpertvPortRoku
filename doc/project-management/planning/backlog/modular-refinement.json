@@ -206,7 +206,9 @@
         ".agents/workspace/product-characterization/runs/coord-playback-feedback-stop/red.log",
         ".agents/workspace/product-characterization/runs/coord-playback-feedback-stop/green.log",
         ".agents/workspace/product-characterization/runs/coord-search-live-preview/red.log",
-        ".agents/workspace/product-characterization/runs/coord-search-live-preview/green.log"
+        ".agents/workspace/product-characterization/runs/coord-search-live-preview/green.log",
+        ".agents/workspace/product-characterization/runs/coord-blank-search/red.log",
+        ".agents/workspace/product-characterization/runs/coord-blank-search/green.log"
       ],
       "kind": "workstream",
       "group": "navigation",
@@ -255,7 +257,7 @@
       "entry": "Disposición Desktop caracterizada, contratos de API e identidad de archivos establecidos.",
       "done": "Separar sesiones y transportes conservando contratos de Bridge; Installer queda fuera del sprint.",
       "test": "Pruebas dirigidas y portables sobre fuentes C#; Roku local inicia fuentes compatibles sin Bridge; Windows NTFS se adjudica aparte. Plan de fuentes y controles de salidas propias explícitas sin los EXE o ZIP históricos.",
-      "residual": "Se distinguió cliente encolado del handler que ya ingresó con socket real Linux y lógica sintética. Quedan los efectos de solicitudes HTTP productivas en curso sobre una sesión sucesora y Windows/WinForms.",
+      "residual": "Se distinguió cliente encolado del handler que ya ingresó con socket real Linux y lógica sintética. Un GET /ping ordinario pasó por el lector, handler y escritor productivos en Linux con adaptador JSON. Quedan los efectos de solicitudes productivas en curso sobre una sesión sucesora y Windows/WinForms.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-desktop-layout-fixtures/replay.log",
@@ -263,6 +265,7 @@
         ".agents/workspace/build-engineering/runs/coord-desktop-physical/physical-layout.json",
         ".agents/workspace/build-engineering/runs/coord-bridge-http-response/before.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-http-response/after.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-ping-loopback/current.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-http-response/preflight.json",
         ".agents/workspace/build-engineering/runs/coord-bridge-session-policy/before.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-session-policy/after.log",
@@ -394,10 +397,12 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/Tasks/TsAudioProxy.brs en el corte vigente.",
       "done": "La transformación demultiplexa por pista sin poseer sockets ni mezclar paquetes de otra selección.",
       "test": "Control PAT/PMT y PID sintético, preservación de paquetes legales, discontinuidad y datos truncados.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "Ya se separaron PAT y PMT del socket. Queda demostrar la continuidad y el aislamiento de selecciones con transporte y decodificación nativos.",
       "acceptance": "not_granted",
       "evidence": [
-        ".agents/workspace/product-characterization/runs/coord-ts-audio-language-seam/after.log"
+        ".agents/workspace/product-characterization/runs/coord-ts-audio-language-seam/after.log",
+        ".agents/workspace/product-characterization/runs/coord-ts-program-tables/before.json",
+        ".agents/workspace/product-characterization/runs/coord-ts-program-tables/after.json"
       ],
       "context": "xupertv-roku/components/Tasks/TsAudioProxy.brs",
       "disposition": "avance verificable local; el criterio integral permanece abierto"
@@ -488,7 +493,9 @@
         "build/roku-only/node/playback_status_module.before.log",
         "build/roku-only/node/playback_status_module.after.log",
         "build/roku-only/node/vod_uninstalled_state.red.log",
-        "build/roku-only/node/vod_uninstalled_state.green.log"
+        "build/roku-only/node/vod_uninstalled_state.green.log",
+        "build/roku-only/node/transport_controls.before.log",
+        "build/roku-only/node/transport_controls.after.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"
