@@ -13,10 +13,10 @@ function routine(data, symbol) {
 
 const [source, brs] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_live_remote_navigation.mjs SOURCE BRS");
-const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
+const navigation = readFileSync(join(source, "components/LiveRemoteNavigation.brs"), "utf8");
 const parts = [
   ...["HandleFullLiveKey", "ShowFullLiveCategories", "ExitLiveFullscreen"]
-    .map((name) => routine(home, name)),
+    .map((name) => routine(navigation, name)),
   readFileSync(new URL("LiveRemoteNavigationFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
