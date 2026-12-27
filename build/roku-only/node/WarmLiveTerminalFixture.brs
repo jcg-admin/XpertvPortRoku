@@ -193,6 +193,27 @@ sub Main()
             check_value(kind + ": no queue entry is consumed without a unique aligned pair", true, m.liveBackupUrls.Count() = 2 and m.liveBackupHeaders.Count() = expectedHeaders)
         end for
     end if
+    if CheckWarmPrimary()
+        m.coldNativeHandoffPending = false
+        ResetWindow()
+        m.top = {id:"warm-primary", generation:11, control:"RUN", IsSameNode:match_proxy, UnobserveField:IgnoreProxyRemoval}
+        m.proxyTask = m.top
+        m.candHeaders = [{fixture:"primary"}, {fixture:"absolute-backup"}]
+        m.first = MediaPlaylist("7")
+        m.second = ""
+        ServeOne(client)
+        initialBody = m.servedBody
+        m.first = MediaPlaylist("8").Replace("https://media.invalid/", "")
+        for attempt = 1 to 2
+            ServeOne(client)
+            check_value("Primary relative refresh cannot replace retained absolute media", true, m.servedBody = initialBody and m.nextIdx = 1)
+            check_value("Primary retention does not claim an exact queued native recovery", true, m.top.nativeRecoveryUrl = "" and m.top.error = invalid and m.candIdx = 0)
+        end for
+        m.second = MediaPlaylist("9")
+        ServeOne(client)
+        check_value("Fresh absolute backup can advance the retained window", true, Instr(1,m.servedBody,"https://media.invalid/live_9.ts") > 0 and Instr(1,m.servedBody,"live_8.ts") = 0 and m.nextIdx = 2)
+        check_value("Backup promotion preserves source and header identity", true, m.srcUrl = m.secondary and m.headers.fixture = "absolute-backup" and m.top.nativeRecoveryUrl = "")
+    end if
     print "FAILURES="; m.failures
 end sub
 function MediaPlaylist(sequence as String) as String
