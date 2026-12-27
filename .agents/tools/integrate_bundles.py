@@ -27,7 +27,7 @@ class IntegrationError(ValueError):
     """Rechaza el plan antes de modificar la rama."""
 
 
-def process(args, repo, *, read_checkout_config=False):
+def process(args, repo, *, read_checkout_config=False, python_text=False):
     env = {key: value for key, value in os.environ.items()
            if not key.startswith("GIT_")}
     env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_NOSYSTEM": "1",
@@ -37,7 +37,13 @@ def process(args, repo, *, read_checkout_config=False):
         # Consultar sólo claves explícitas; no heredar inyecciones GIT_CONFIG_*.
         env.pop("GIT_CONFIG_NOSYSTEM")
         env.pop("GIT_CONFIG_GLOBAL")
-    return subprocess.run(args, cwd=repo, env=env, capture_output=True, timeout=180)
+    text_options = {}
+    if python_text:
+        env["PYTHONIOENCODING"] = "utf-8"
+        text_options["encoding"] = "utf-8"
+    return subprocess.run(
+        args, cwd=repo, env=env, capture_output=True, timeout=180, **text_options,
+    )
 
 
 def git_result(repo, *args, checkout_options=()):
@@ -306,10 +312,12 @@ def integrate(mode, repo, manifest=None, bundle_dir=None, requested_target=None)
         git(lab, "update-ref", TARGET_REF, target)
         git(lab, "fsck", "--strict", target)
         if not integrated:
-            gate = process([sys.executable, "-B", str(GATE), f"{head}..{target}"], lab)
+            gate = process(
+                [sys.executable, "-B", str(GATE), f"{head}..{target}"],
+                lab, python_text=True,
+            )
             if gate.returncode:
-                raise IntegrationError("Git Gate failed: " +
-                                       (gate.stdout + gate.stderr).decode("utf-8", "replace"))
+                raise IntegrationError("Git Gate failed: " + gate.stdout + gate.stderr)
         status = "already_integrated" if integrated else "ready"
         if mode == "apply" and not integrated:
             if current_checkout(root, checkout_options) != (head, branch):

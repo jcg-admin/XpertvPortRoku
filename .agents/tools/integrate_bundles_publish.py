@@ -101,12 +101,19 @@ def check_publication_paths(git, upstream, head):
 
 def publication_commands(root):
     """Comparte el entorno y la lectura Git entre el integrador y el hook."""
-    options = dict(cwd=root, check=True, text=True, capture_output=True,
-                   env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_NO_REPLACE_OBJECTS": "1"})
+    binary_options = dict(
+        cwd=root, check=True, capture_output=True,
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_NO_REPLACE_OBJECTS": "1"},
+    )
+    text_options = {**binary_options, "encoding": "utf-8"}
+    python_options = {
+        **text_options,
+        "env": {**binary_options["env"], "PYTHONIOENCODING": "utf-8"},
+    }
 
     def git(*args, raw=False):
         try:
-            result = subprocess.run(["git", *args], **(options | {"text": not raw})).stdout
+            result = subprocess.run(["git", *args], **(binary_options if raw else text_options)).stdout
         except subprocess.CalledProcessError as error:
             if not raw:
                 raise
@@ -115,7 +122,7 @@ def publication_commands(root):
             raise ValueError(f"Git {subcommand} failed: {detail or error.returncode}") from error
         return result if raw else result.strip()
 
-    return git, options
+    return git, python_options
 
 
 def verify_publication_range(git, options, upstream, head):
