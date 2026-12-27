@@ -245,7 +245,9 @@ sub SetGridError(context as String, detail as Dynamic)
 
     code = SafeStr(detail)
     message = "No se pudo cargar. Vuelve a intentarlo."
-    if code = "missing_url" or code = "operation_unavailable"
+    if code = "settings_interrupted"
+        message = "Se canceló la carga al abrir Ajustes. Vuelve a intentarlo."
+    else if code = "missing_url" or code = "operation_unavailable"
         message = "Servicio no disponible. Vuelve a intentarlo más tarde."
     else if code = "transport_error" or code = "no_response" or code = "timeout_11s" or code = "timeout_20s"
         message = "El servicio no respondió. Revisa tu conexión y vuelve a intentarlo."
@@ -4137,6 +4139,22 @@ sub RetireCatalogItemTask()
     m.activeItemCacheKey = invalid
     if previousTask <> invalid then previousTask.control = "STOP"
 end sub
+sub SuspendCatalogForSettings()
+    if not IsVodSection(m.NAV[m.navIdx].id) or m.seriesMode = true
+        RetireCatalogItemTask()
+        return
+    end if
+    retryPage = m.vodFailedPage
+    if m.vodLoadingMore = true then retryPage = m.pendingVodPage
+    RetireCatalogItemTask()
+    m.vodLoadingMore = false
+    m.vodFailedPage = retryPage
+    if retryPage <> invalid and m.rawItems.Count() = 0 and m.gridState = "loading"
+        m.pendingEnter = false
+        m.region = "grid"
+        SetGridError("filter", "settings_interrupted")
+    end if
+end sub
 sub SetSection(i as Integer)
     if i <> m.navIdx then RetireCatalogItemTask()
     if m.NAV[i].id <> "search" then RetireSearchTask()
@@ -4166,7 +4184,7 @@ sub EnterContent()
             ShowSearchDialog()
             return
         else if target.id = "settings"
-            RetireCatalogItemTask()
+            SuspendCatalogForSettings()
             RetireSearchTask()
             ' Ajustes abre una pantalla modal; no toma propiedad del catálogo.
             m.navCursor = m.navIdx

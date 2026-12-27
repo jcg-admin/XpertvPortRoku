@@ -12,6 +12,13 @@ const code = ["EnterContent", "RetireSearchTask", "RetireCatalogItemTask"].map((
   assert.ok(match, name);
   return match[0];
 });
+if (app.includes("sub SuspendCatalogForSettings(")) {
+  for (const name of ["SuspendCatalogForSettings", "IsVodSection", "SetGridError"]) {
+    const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
+    assert.ok(match, name);
+    code.push(match[0]);
+  }
+}
 const scene = readFileSync(sceneSource, "utf8");
 const close = scene.match(/^sub OnSettingsAction\([^\n]*\)[\s\S]*?^end sub/im);
 assert.ok(close);
