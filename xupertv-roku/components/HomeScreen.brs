@@ -410,11 +410,12 @@ sub LoadVodPage(page as Integer)
     m.vodLoadingMore = true
     nav = m.NAV[m.navIdx]
     cat = m.categories[m.catIdx]
-    if m.itemTask <> invalid then m.itemTask.control = "STOP"
+    previousTask = m.itemTask
+    m.itemTask = invalid
+    if previousTask <> invalid then previousTask.control = "STOP"
     m.itemTask = Api_OpTask("filter", { columnId: nav.vodCol, tag: SafeStr(cat.tag), page: page })
     if m.itemTask = invalid
-        m.vodLoadingMore = false
-        if m.items.Count() = 0 then SetGridError("filter", "operation_unavailable")
+        FinishVodPageFailure("operation_unavailable")
         return
     end if
     m.itemTask.ObserveField("rawResp", "OnVodPageResp")
@@ -427,13 +428,11 @@ sub OnVodPageResp(event as Object)
     raw = event.GetData()
     data = Api_ParseOp(raw)
     if data = invalid
-        m.vodLoadingMore = false
-        if m.rawItems.Count() = 0 then SetGridError("filter", "invalid_response")
+        FinishVodPageFailure("invalid_response")
         return
     end if
     if type(data.assetList) <> "roArray"
-        m.vodLoadingMore = false
-        if m.rawItems.Count() = 0 then SetGridError("filter", "invalid_list")
+        FinishVodPageFailure("invalid_list")
         return
     end if
     m.vodPage = m.pendingVodPage
@@ -462,8 +461,11 @@ sub OnVodPageResp(event as Object)
             end if
         end if
     end for
-    m.vodLoadingMore = false
+    m.vodFailedPage = invalid
+    m.vodRetryInFlight = false
+    ' Conserva el bloqueo durante EnsureRowVisible y su llamada de paginación.
     ApplyVodFilter(true)
+    m.vodLoadingMore = false
     RenderHeader() : RenderGrid()
     MaybeEnterPending()
     ' Sin avance no encadenamos otra petición automática; el cursor queda vigente.
@@ -478,27 +480,53 @@ sub OnVodPageResp(event as Object)
             end if
             MaybeLoadMoreVod()
         end if
+    else if m.items.Count() > 0
+        MaybeLoadMoreVod()
     end if
 end sub
 sub OnVodPageError(event as Object)
     if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
     if not IsVodSection(m.NAV[m.navIdx].id) then return
     if Api_LicenseGone(event.GetData()) then return
+    FinishVodPageFailure(event.GetData())
+end sub
+sub FinishVodPageFailure(detail as Dynamic)
     m.vodLoadingMore = false
+    m.vodRetryInFlight = false
+    m.itemTask = invalid
     if m.rawItems.Count() = 0
-        SetGridError("filter", event.GetData())
+        SetGridError("filter", detail)
+    else
+        m.vodFailedPage = m.pendingVodPage
+        RenderHeader()
     end if
 end sub
+function RetryFailedVodPage() as Boolean
+    if not IsVodSection(m.NAV[m.navIdx].id) or m.seriesMode then return false
+    if m.vodFailedPage = invalid then return false
+    if m.vodLoadingMore then return true
+    m.vodRetryInFlight = true
+    LoadVodPage(m.vodFailedPage)
+    RenderHeader()
+    return true
+end function
+function VodPartialPageNotice() as String
+    if m.vodFailedPage = invalid then return ""
+    if m.vodRetryInFlight = true then return "Catálogo parcial · Reintentando página…"
+    return "Catálogo parcial · ▶ Reintentar página"
+end function
 sub MaybeLoadMoreVod()
     if not IsVodSection(m.NAV[m.navIdx].id) then return
     if m.seriesMode then return   ' los episodios vienen todos de una (getItemData)
-    if m.vodLoadingMore = true then return
+    if m.vodLoadingMore = true or m.vodFailedPage <> invalid then return
     if m.rawItems.Count() >= m.vodTotal then return
     if m.gridIdx >= m.items.Count() - (GRID_COLS() * 2) or (m.vodFilter <> "all" and m.items.Count() < (GRID_COLS() * 2))
         LoadVodPage(m.vodPage + 1)
     end if
 end sub
 sub LoadItemsForCurrentCategory()
+    m.vodFailedPage = invalid
+    m.vodRetryInFlight = false
     previousTask = m.itemTask
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
@@ -1091,6 +1119,14 @@ sub RenderHeader()
         m.sectionTitle.text = CategoryDisplayName(m.categories[m.catIdx])
     else if not m.seriesMode
         m.sectionTitle.text = nav.label
+    end if
+    if IsVodSection(nav.id) and not m.seriesMode
+        partialNotice = VodPartialPageNotice()
+        if partialNotice <> ""
+            m.sectionSub.color = THEME_GOLD()
+            m.sectionSub.text = partialNotice
+            return
+        end if
     end if
     if m.uiNotice <> ""
         m.sectionSub.color = THEME_GOLD()
@@ -4198,6 +4234,8 @@ sub ToggleFav()
     RenderRail() : RenderCategories() : RenderGrid()
 end sub
 sub RetireCatalogItemTask()
+    m.vodFailedPage = invalid
+    m.vodRetryInFlight = false
     previousTask = m.itemTask
     m.itemTask = invalid
     m.activeItemCacheKey = invalid
@@ -4669,6 +4707,9 @@ function HandleRemoteKey(key as String) as Boolean
         if not embeddedLive then return true
     end if
     if m.vodDetailMode <> "" then return HandleVodDetailKey(key)
+    if key = "play" and (m.region = "grid" or m.region = "cats")
+        if RetryFailedVodPage() then return true
+    end if
     if key = "options"
         if m.region = "nav"
             if CountStarPress() then return true

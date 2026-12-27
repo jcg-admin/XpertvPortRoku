@@ -8,7 +8,9 @@ import {join,resolve} from "node:path";
 const [brs, source, phase="green"] = process.argv.slice(2);
 assert.ok(["red","progress-red","green"].includes(phase));
 const app = readFileSync(source, "utf8");
-const bodies = ["OnVodPageResp"].map(name => {
+const routines = ["OnVodPageResp"];
+if (app.includes("sub FinishVodPageFailure(")) routines.push("FinishVodPageFailure");
+const bodies = routines.map(name => {
   const match = app.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "im"));
   assert.ok(match, name);
   return match[0];
