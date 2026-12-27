@@ -86,3 +86,51 @@ ac7c69bbae3b733dfe002a65255e5be820a41cb4c20a3f4773e955230cdad92a  roku-debug-0.2
 426277b0e16934de3e9187457a379260a203fb488758bdf8d79f47c7a0f5dd74  roku-test-automation-3.0.0-alpha.5.tar.gz
 cb5f4c380243f82d1a3e85301cac074d46e525968d0235c663df41e447a9f04f  vscode-brightscript-language-3.0.1.tar.gz
 ```
+
+## Actualización aplicable al Sprint Goal (27 de diciembre)
+
+La decisión sobre 0004 de la sección histórica no cambia la referencia
+física vigente: 0006. Se recuperaron doce archivos de
+[Library/Roku/References](https://chatgpt.com/library/d/6b1fa7965b1c81919d0b55d3b555a2f3)
+y se registraron sus SHA-256 en la evidencia
+`coord-roku-reference-navigation/library-reference-sha256.txt`. Son
+referencias de ingeniería, no entradas de construcción.
+
+| Referencia | Patrón observado y aplicación |
+| --- | --- |
+| dev-doc-v2.0 | El contrato de `ifDeviceInfo.CanDecodeVideo` devuelve un veredicto y puede ofrecer un formato alternativo. Una sugerencia de AVC no convierte en positivo el rechazo de HEVC. El nuevo arnés comprueba aceptación, rechazo y desconocido por separado con dobles. |
+| Hello World | `source/source/Main.brs:3,11–17` separa crear la pantalla, asignar el puerto y mostrarla. El ejemplo de instalación no se ejecutó ni se adopta como dependencia. |
+| Multi Live Channel | `components/HomeScene.brs:26–36,55–59,83` separa la tarea de catálogo y el foco de lista/reproductor; asigna el contenido al nodo Video. El control de navegación del canal comprueba volver a pedir la categoría seleccionada, no mostrar filas de otra. No se adopta publicidad. |
+| Playlet | `playlet-lib/src/components/VideoPlayer/VideoPlayer.bs:177–204,314–333` distingue el trabajo vigente y los eventos del reproductor anterior. No resuelve por sí solo eventos sin identidad del canal. |
+| Maestro | `src/source/tests/BaseTestSuite.spec.bs:12–28,42` prepara nodos y ámbito de prueba independientemente. Patrón para dobles pequeños; no se adopta Rooibos alfa. |
+| Datadog Roku SDK | `test/source/tests/core/Test__WriterTask.bs:13–24,29–40` comprueba efectos y casos sin cambios. No se implementó telemetría externa ni se instaló el SDK. |
+| VideoPlayer de Roku | `components/SpringBoard.brs:54–70` asigna formato y contenido antes de ordenar reproducción; el observador de estado se registra aparte. Ordenar play no acredita primer cuadro. |
+| Emby | `source/VideoMetadata.brs:129–131` y `source/capabilities.brs` distinguen DirectPlay de rutas con procesamiento. No se importan perfiles ni políticas de servidor. |
+| SGDEX | ContentManager controla la carga y su cancelación; ViewManager restaura el foco. Se conserva como referencia, no como dependencia. |
+| Dolby Audio Sample | El README describe muestras por protocolo. Se inventariaron sin reproducirlas; para audio se mantienen fixtures sintéticos separados. |
+
+Los archivos de SDK Development Guide y Unit Testing Framework sólo
+se inventariaron en esta tanda. [Roku anuncia](https://developer.roku.com/dev/docs/deprecated-apis)
+fin de soporte de Automated App Testing, SGDEX y Unit Testing Framework
+el **31 de enero de 2027**. WebDriver no es un cimiento del sprint y
+este cambio no retira las pruebas BrightScript ni el seguimiento por ECP.
+
+### Separación de evidencias
+
+- **Local:** ejecutar BrightScript productivo con dobles para el resultado
+  real del SDK, política de variantes y propiedad de eventos. HTTP de
+  loopback confirma transferencia; la decodificación en la computadora
+  de pruebas no acredita la reproducción en Roku.
+- **Roku físico (pendiente de autorización):** comprobar veredicto de
+  `CanDecodeVideo` por dispositivo y formato, cuadro y audio reproducidos,
+  estado, posición, error de Video, recuperación, foco, acceso al catálogo
+  y autonomía con computadora apagada. Las herramientas externas sólo
+  instalan, inician, observan o recolectan; no sustituyen estos casos.
+- **HLS mixto:** el flujo actual delega el máster original a Video; sólo
+  selecciona variantes de fuentes VOD que la aplicación conoce. El
+  selector de los parches 0003 es histórico y no se cuenta como activo.
+  Para elegir una variante HLS en el canal hay que conocer la URL efectiva
+  del manifiesto y preservar grupos de audio y subtítulos; la sonda actual
+  sólo devuelve el cuerpo. Sin esa evidencia, no derivar una URL relativa
+  contra un origen supuesto. No habilitar transcodificación para dar por
+  resuelta la ausencia de soporte HEVC.
