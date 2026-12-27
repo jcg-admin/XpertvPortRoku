@@ -167,9 +167,10 @@ a ``listener``, lo cual crea otra carpeta de evidencia::
                --net48-references $refs 1> (Join-Path $run 'compile.stdout.log') `
                2> (Join-Path $run 'compile.stderr.log')
            $compileExit = $LASTEXITCODE
-           $compileExit | Set-Content -LiteralPath (Join-Path $run 'compile.exit')
+           if ($null -eq $compileExit) { $compileExit = 'EXIT_CODE_UNKNOWN' }
+       $compileExit | Set-Content -LiteralPath (Join-Path $run 'compile.exit')
            $ErrorActionPreference = 'Stop'
-           if ($null -eq $compileExit -or $compileExit -ne 0) {
+           if ($compileExit -isnot [int] -or $compileExit -ne 0) {
                throw 'Compilación del arnés no acreditada'
            }
            $exe = Join-Path $output 'Replay.exe'
@@ -183,9 +184,10 @@ a ``listener``, lo cual crea otra carpeta de evidencia::
        $global:LASTEXITCODE = $null
        & $exe 1> $stdout 2> $stderr
        $exitCode = $LASTEXITCODE
+       if ($null -eq $exitCode) { $exitCode = 'EXIT_CODE_UNKNOWN' }
        $exitCode | Set-Content -LiteralPath (Join-Path $run 'native.exit')
        $ErrorActionPreference = 'Stop'
-       if ($null -eq $exitCode -or $exitCode -ne 0) {
+       if ($exitCode -isnot [int] -or $exitCode -ne 0) {
            throw 'Ejecución nativa sin salida cero verificable'
        }
        $passed = @(Get-Content -LiteralPath $stdout | Where-Object { $_ -cmatch '^PASS ' })

@@ -208,3 +208,29 @@ La lectura identifica la alineación MPEG-TS y contrasta el tipo con capacidades
 
 Evidencia reproducida por Coordinación sobre fuentes integradas, sin
 cualificación física ni promoción institucional.
+
+
+Verificación parcial Windows de XuperTV Bridge
+----------------------------------------------
+
+Revisión ``d75669961f3fecc70651d15ce5680bfbdeebde7f``, Windows x64,
+NTFS, .NET Framework Release 533509. El
+`recibo de adjudicación <../project-management/planning/quality/windows-desktop-partial.json>`__
+distingue los resultados del paquete reducido de la custodia original.
+
+* **Acreditado:** Restore y ResolveReferences con código 0, las doce
+  referencias contrastadas con los DLL de net48 1.0.3 y la compilación
+  del arnés listener con código 0. La huella SHA-512 registrada del SDK
+  coincide con el pin oficial; el paquete reducido no contiene el SDK.
+* **Incompleto:** la ejecución del listener produjo las nueve etiquetas
+  esperadas, sin errores en stderr, pero ``listener.exit`` está vacío.
+  No se acredita un PASS nativo ni se presume código 0.
+* **No ejecutado:** arnés de sesiones (19 controles en ese corte) y
+  medios Roku. La campaña Stage 2, el archivo 0007 y el corte actual
+  conservan sus alcances independientes.
+
+Usa :doc:`windows-verification` para reanudar exclusivamente el arnés
+pendiente o completar la captura de salida del listener. No hay que
+repetir Restore ni ResolveReferences en ese worktree y con los mismos
+insumos verificados. Esta adjudicación no cierra C06 ni autoriza
+construcción, ejecución física o distribución.

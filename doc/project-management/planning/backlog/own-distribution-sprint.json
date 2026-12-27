@@ -116,10 +116,11 @@
         "build/desktop/crossbuild.py",
         ".agents/workspace/build-engineering/runs/coord-owned-recipes/receipt.json",
         ".agents/tools/tests/test_bridge_desktop_output.py",
-        ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/bridge-preflight.json"
+        ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/bridge-preflight.json",
+        "doc/project-management/planning/quality/windows-desktop-partial.json"
       ],
       "done": "Construir y verificar Bridge como producto net48 opcional, sin exigirlo para reproducción Roku.",
-      "residual": "Bridge propio 2.0.57: Restore y ResolveReferences offline aprobados en Linux, con 12 referencias del paquete net48 fijado. Cualificación Windows de transporte, sesión y STOP pendiente.",
+      "residual": "Bridge propio 2.0.57: Restore y ResolveReferences offline aprobados en Linux, con 12 referencias del paquete net48 fijado. Cualificación Windows de transporte, sesión y STOP pendiente. En el corte d7566996 se acreditan Restore, ResolveReferences y compilación del listener. Las nueve etiquetas nativas no cierran el listener sin un código de salida; sesiones (19 en ese corte) no ejecutadas.",
       "priority": "P0"
     },
     {
