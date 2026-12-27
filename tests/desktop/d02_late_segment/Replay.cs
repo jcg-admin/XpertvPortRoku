@@ -85,6 +85,27 @@ internal sealed partial class Replay
         Check(epoch == 8L && successorIntact(), "Retired producer owner cannot detach successor");
     }
 
+    private void StopTcpListener() { running = false; }
+
+    private static void CheckFormShutdown()
+    {
+        var bridge = new Replay();
+        int effects = 0;
+        bridge.activeFfmpeg = new Process
+        {
+            Exited = true,
+            Observe = _ =>
+            {
+                if (!bridge.running && bridge.activeFfmpeg == null &&
+                    !Monitor.IsEntered(bridge.procLock)) effects++;
+            }
+        };
+        bridge.ShutdownAll();
+        Check(effects == 3 && bridge.activeFfmpeg == null && bridge.activeSid == null &&
+            bridge.sessionEpoch == 8L,
+            "Form shutdown stops listening before detached producer disposal");
+    }
+
     private static int Main()
     {
         string root = Path.Combine(Path.GetTempPath(), "xpr-late-segment-" + Guid.NewGuid().ToString("N"));
@@ -206,6 +227,7 @@ internal sealed partial class Replay
             Check(internalShutdown == 8L && shutdown.sessionEpoch == 8L &&
                 shutdown.activeFfmpeg == null && shutdown.activeSid == null && disposalSteps == 3,
                 "Internal shutdown still releases producer after listener stops");
+            CheckFormShutdown();
             return 0;
         }
         finally { Directory.Delete(root, true); }
