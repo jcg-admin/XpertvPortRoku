@@ -11,7 +11,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-resume", "red-manual", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-resume", "red-manual", "red-nohelper", "green"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -34,6 +34,7 @@ const cases = [
   ["mixed hardware compatible", 'SwitchCase("mixed hardware compatible", true, 1, 0, 5, 5, true)', 3, false],
   ["mixed hardware unknown", 'SwitchCase("mixed hardware unknown", invalid, 1, 0, 5, 5, true)', 3, false],
   ["compatible without helper", 'SwitchCase("compatible without helper", true, 1, 0, 5, 5, true, "")', 3, false],
+  ["unsupported without helper", 'RejectUnsupportedWithoutHelper()', 3, false],
 ];
 if (player.includes("ReadVideoBridgeHost(")) {
   parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
@@ -61,6 +62,11 @@ try {
       assert.equal([...r.stdout.matchAll(/^FAIL \{/gm)].length, 2);
       assert.equal([...r.stdout.matchAll(/^PASS \{/gm)].length, 1);
       console.log("RED mixed hardware unsupported: 1 PASS 2 FAIL");
+    } else if (phase === "red-nohelper" && name === "unsupported without helper") {
+      assert.equal(r.stderr, "");
+      assert.match(r.stdout, /FAILURES= 3\s*$/);
+      assert.equal([...r.stdout.matchAll(/^FAIL \{/gm)].length, 3);
+      console.log("RED unsupported without helper: 0 PASS 3 FAIL");
     } else {
       assert.equal(r.stderr, "");
       assert.equal([...r.stdout.matchAll(/^PASS \{/gm)].length, count, r.stdout);
