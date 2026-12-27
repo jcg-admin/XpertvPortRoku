@@ -1,0 +1,104 @@
+function FixtureEventData() as Dynamic
+    return m.payload
+end function
+
+function FixtureEventNode() as Object
+    return m.owner
+end function
+
+function FixtureSameNode(other as Object) as Boolean
+    return m.fixtureId = other.fixtureId
+end function
+
+sub FixtureObserve(field as String, callback as String)
+end sub
+
+sub FixtureUnobserve(field as String)
+end sub
+
+function FixtureNewTimer() as Object
+    m.timerId = m.timerId + 1
+    return {fixtureId:m.timerId, IsSameNode:FixtureSameNode, ObserveField:FixtureObserve, UnobserveField:FixtureUnobserve}
+end function
+
+function v4a26() as Boolean
+    return m.hasLocalContext
+end function
+
+function v4a27() as Object
+    return {drmId:"local", reserve1:"local"}
+end function
+
+function v4a21_activeKv() as String
+    return "test"
+end function
+
+sub v4a23(session as Object)
+    m.savedUser = session.userId
+end sub
+
+function Api_ParseOp(payload as Object) as Object
+    return payload
+end function
+
+function IsValidStr(value as Dynamic) as Boolean
+    return value <> invalid and value <> ""
+end function
+
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value
+end function
+
+sub RegisterAccount()
+    m.started = m.started + 1
+    m.renewing = true
+end sub
+
+sub ShowHome()
+end sub
+
+sub TryEnterHome()
+end sub
+
+sub Main()
+    m.failures = 0
+    m.timerId = 0
+    m.started = 0
+    m.hasLocalContext = true
+    m.top = {sessionStale:true}
+    m.setupScreen = {}
+    m.homeScreen = {}
+    m.enteredHome = true
+
+    RenewFailed("timeout_11s")
+    check_value("Existing context alone does not start a retry", true, m.retryTimer = invalid)
+
+    OnSessionStale({payload:true, GetData:FixtureEventData})
+    check_value("Stale signal starts one renewal", 1, m.started)
+    m.regTask = FixtureNewTimer()
+    failed = {owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:"timeout_11s", GetData:FixtureEventData}
+    OnRenewError(failed)
+    owner = m.retryTimer
+    check_value("Failed renewal retains a retry owner despite cached context", true, owner <> invalid)
+    foreign = FixtureNewTimer()
+    OnRetryTick({owner:foreign, GetRoSGNode:FixtureEventNode})
+    check_value("Foreign timer leaves registration count unchanged", 1, m.started)
+    if owner <> invalid
+        event = {owner:owner, GetRoSGNode:FixtureEventNode}
+        OnRetryTick(event)
+        OnRetryTick(event)
+    end if
+    check_value("Owned timeout retries exactly once despite cached context", 2, m.started)
+
+    m.actTask = FixtureNewTimer()
+    m.renewing = true
+    active = {owner:m.actTask, GetRoSGNode:FixtureEventNode, payload:{userId:"local-user", portalCode:"test"}, GetData:FixtureEventData}
+    m.newSn = "local"
+    m.newSnToken = "synthetic"
+    OnRenewActive(active)
+    check_value("Successful activation stores new user and ends renewal", true, m.savedUser = "local-user" and m.renewing = false)
+    RenewFailed("timeout_11s")
+    check_value("Successful activation clears forced retry mode", true, m.retryTimer = invalid)
+    print "FAILURES=";m.failures
+end sub
