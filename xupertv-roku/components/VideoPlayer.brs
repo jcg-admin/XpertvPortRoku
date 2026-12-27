@@ -1997,7 +1997,7 @@ sub OnVideoState(event as Object)
             return
         end if
     end if
-    if state = "error" and m.playingVod = true and IsFormatError()
+    if state = "error" and m.osdMode = "vod" and m.playingVod = true and IsFormatError()
         CapturePlaybackError()
         m.playingVod = false
         if TryNextVodVariant("format") then return
@@ -2006,7 +2006,7 @@ sub OnVideoState(event as Object)
         m.top.state = "nocodec"
         return
     end if
-    if state = "error" and m.playingVod = true and m.vodUrls <> invalid
+    if state = "error" and m.osdMode = "vod" and m.playingVod = true and m.vodUrls <> invalid
         m.vodUrlIdx = m.vodUrlIdx + 1
         if m.vodUrlIdx < m.vodUrls.Count()
             SetPlaybackUiState("loading")
