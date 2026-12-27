@@ -1,8 +1,10 @@
-"""Comprueba el orden y los límites de publicación con Git simulado."""
+"""Comprueba el orden de publicación sin operaciones remotas reales."""
 
 from pathlib import Path
+import os
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -83,6 +85,63 @@ class BundlePublicationTest(unittest.TestCase):
             self.publish()
         self.assertEqual(sum("push" in row for row in self.commands), 1)
         self.assertFalse(any({"reset", "rebase", "checkout", "clean"} & set(row) for row in self.commands))
+
+    def test_real_git_rejects_trailing_whitespace_before_push(self):
+        with TemporaryDirectory(prefix="xpr-publication-") as directory:
+            root = Path(directory)
+            repo = root / "repo"
+            repo.mkdir()
+            home = root / "home"
+            home.mkdir()
+            env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+            env.update(HOME=str(home), USERPROFILE=str(home), XDG_CONFIG_HOME=str(home),
+                       GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=str(home / ".gitconfig"))
+            real_run = subprocess.run
+
+            def local_git(*arguments):
+                return real_run(
+                    ["git", *arguments], cwd=repo, env=env, check=True,
+                    capture_output=True, text=True, timeout=15,
+                ).stdout.strip()
+
+            local_git("init", "-q", "-b", self.BRANCH)
+            for name, value in (("user.name", "Fixture"), ("user.email", "fixture@example.invalid"),
+                                ("core.autocrlf", "false"), ("core.whitespace", "blank-at-eol")):
+                local_git("config", "--local", name, value)
+            evidence = repo / "trace.log"
+            evidence.write_bytes(b"baseline\n")
+            local_git("add", "--", evidence.name)
+            local_git("commit", "-qm", "Start publication fixture")
+            base = local_git("rev-parse", "HEAD")
+            evidence.write_bytes(b"baseline\nadded evidence" + b" " + b"\n")
+            local_git("add", "--", evidence.name)
+            local_git("commit", "-qm", "Add evidence with trailing whitespace")
+            head = local_git("rev-parse", "HEAD")
+            self.assertEqual(local_git("status", "--porcelain=v1"), "")
+
+            def simulated_transport(args, **options):
+                words = list(map(str, args))
+                self.commands.append(words)
+                if words[0] != "git":
+                    self.assertIn("publication.py", " ".join(words))
+                    return subprocess.CompletedProcess(words, 0, "")
+                if "ls-remote" in words:
+                    return subprocess.CompletedProcess(words, 0, base + "\t" + self.REF + "\n")
+                if "fetch" in words:
+                    return subprocess.CompletedProcess(words, 0, "")
+                self.assertIn(words[1], {"branch", "status", "rev-parse", "merge-base", "diff"})
+                sanitized = dict(options, env=env, timeout=15)
+                return real_run(words, **sanitized)
+
+            with patch.object(target.subprocess, "run", side_effect=simulated_transport):
+                with self.assertRaises(subprocess.CalledProcessError) as blocked:
+                    target.publish(repo)
+            self.assertEqual(blocked.exception.cmd, ["git", "diff", "--check", base + ".." + head])
+            self.assertIn("trace.log:2", blocked.exception.stdout)
+            self.assertIn("trailing whitespace", blocked.exception.stdout)
+            self.assertFalse(any("push" in command for command in self.commands))
+            self.assertEqual(local_git("rev-parse", "HEAD"), head)
+            self.assertEqual(local_git("status", "--porcelain=v1"), "")
 
     def test_remote_mismatch_after_push_is_not_reported_as_published(self):
         self.after_push = "3" * 40
