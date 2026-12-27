@@ -188,6 +188,21 @@ El VOD de las referencias multiplataforma declara MP4 o TS y el Vivo se
 ofrece como HLS; que una referencia haga remux o recodifique audio fuera
 de Roku no lo convierte en requisito del canal.
 
+La copia ``Library/Roku/References/dev-doc-v2.0.tar.gz`` se cotejó con
+la especificación vigente (SHA-256
+``aefa38bf32fe14e05dc840d79e8945ba846eb3bf3a34fcc23cc44bd645cf4aa2``).
+El archivo histórico ``docs/SPECIFICATIONS/media/index.md`` separa
+contenedor, protocolo y códecs. La referencia `Content metadata
+<https://developer.roku.com/dev/docs/content-metadata>`_ establece que
+``StreamFormat=mp4`` acepta MP4, MOV y M4V. HLS con segmentos TS no
+equivale a un archivo TS progresivo. Para HLS/fMP4, el perfil y la
+organización CMAF también importan; un fixture fMP4 local no garantiza
+todas las variantes del formato. Roku documenta HEVC en equipos con
+capacidad 4K y AV1 para DASH, no para cualquier origen. AVC con AAC
+estéreo es el control de referencia, no una promesa de decodificación.
+``CanDecodeVideo`` no sustituye la verificación de audio, subtítulos,
+perfiles ni eventos efectivos del nodo ``Video``.
+
 .. list-table::
    :header-rows: 1
    :widths: 27 39 34
@@ -215,7 +230,10 @@ de Roku no lo convierte en requisito del canal.
        incluso cuando los indicadores de Roku no cambian.
    * - DirectPlay compatible
      - HLS y MP4 se entregan al nodo Video con su formato, contexto
-       independiente y orden de arranque; se usan dobles de Video y HTTP.
+       independiente y orden de arranque con dobles. MOV recibe la
+       indicación MP4 y conserva la URL. Cuatro medios sintéticos (MP4,
+       TS progresivo, HLS/TS y HLS/fMP4) pasan por HTTP local y FFmpeg del
+       arnés, no del producto ni del dispositivo.
      - Decodificar AVC/AAC, alternativas disponibles, audio y subtítulos
        en el dispositivo; una orden play no demuestra reproducción.
    * - Interrupción y recuperación
@@ -236,7 +254,9 @@ de Roku no lo convierte en requisito del canal.
      - Historial local descarta filas malformadas y conserva las válidas
        y su orden con un doble del registro. Búsqueda conserva los
        grupos válidos, distingue listas malformadas de un resultado
-       vacío y conserva la exclusión parental.
+       vacío y conserva la exclusión parental. Una respuesta malformada
+       de Vivo libera el panel en espera sin deshacerse de filas válidas
+       ni sobrescribir la caché.
      - Navegación, favoritos e historial tras cierre y reapertura
        físicos, sin servicio Desktop.
 

@@ -65,7 +65,10 @@
         "doc/engineering/multiplatform-reference-custody.rst",
         ".agents/workspace/product-characterization/runs/coord-codec-variant-identity/green.log",
         ".agents/workspace/roku-engineering/runs/coord-native-first-route/unknown.green.log",
-        ".agents/workspace/roku-engineering/runs/coord-direct-handoff-autonomy/current.log"
+        ".agents/workspace/roku-engineering/runs/coord-direct-handoff-autonomy/current.log",
+        ".agents/workspace/product-characterization/runs/coord-roku-sdk-native-media/mov-green.log",
+        ".agents/workspace/product-characterization/runs/coord-roku-sdk-native-media/direct-media-loopback.json",
+        ".agents/workspace/product-characterization/runs/coord-roku-sdk-native-media/variant-green.log"
       ],
       "kind": "workstream",
       "group": "media",
@@ -93,7 +96,8 @@
         ".agents/workspace/roku-engineering/runs/coord-portal-routing/inventory-after.log",
         ".agents/workspace/roku-engineering/runs/coord-portal-routing/boundary-after.log",
         ".agents/workspace/roku-engineering/runs/coord-portal-retry-module/after.log",
-        ".agents/workspace/roku-engineering/runs/coord-portal-retry-module/before.log"
+        ".agents/workspace/roku-engineering/runs/coord-portal-retry-module/before.log",
+        ".agents/workspace/product-characterization/runs/coord-roku-sdk-native-media/portal-duplicate-timer.log"
       ],
       "kind": "workstream",
       "group": "portal",
@@ -143,7 +147,8 @@
         ".agents/workspace/roku-engineering/runs/coord-live-startup-playable-route/green.log",
         ".agents/workspace/roku-engineering/runs/coord-catalog-rail-intent/green.log",
         ".agents/workspace/product-characterization/runs/coord-search-closed-text/red.log",
-        ".agents/workspace/product-characterization/runs/coord-search-closed-text/green.log"
+        ".agents/workspace/product-characterization/runs/coord-search-closed-text/green.log",
+        ".agents/workspace/product-characterization/runs/coord-roku-sdk-native-media/catalog-green.log"
       ],
       "kind": "workstream",
       "group": "catalog",

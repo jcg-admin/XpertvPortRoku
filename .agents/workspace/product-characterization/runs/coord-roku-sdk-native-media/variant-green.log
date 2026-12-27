@@ -1,0 +1,2 @@
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"Malformed sibling does not hide a valid AVC variant"}
+FAILURES= 0
