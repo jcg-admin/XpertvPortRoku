@@ -95,6 +95,16 @@ class StageHookTest(unittest.TestCase):
             "show", "HEAD:selección válida/test RED.txt", expected=0)[1])
         self.assertIn("unstaged trailing", staged.read_text(encoding="utf-8"))
 
+    def test_partial_commit_uses_the_index_supplied_by_git(self):
+        self.start()
+        self.stage("other file.txt", b"remains staged " + b"\n")
+        (self.repo / "baseline.txt").write_bytes(b"authorized partial change\r\n")
+        self.git("commit", "-qm", "Commit only the selected file", "-m", BODY,
+                 "--only", "--", "baseline.txt", expected=0)
+        self.assertIn("authorized partial change", self.git(
+            "show", "HEAD:baseline.txt", expected=0)[1])
+        self.assertIn("other file.txt", self.git("diff", "--cached", "--name-only", expected=0)[1])
+
     def test_casefold_uses_index_even_on_case_insensitive_checkout(self):
         old = self.start()
         self.stage("one", b"fixture\n")
