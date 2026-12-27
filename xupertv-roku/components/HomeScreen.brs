@@ -3824,6 +3824,9 @@ sub OnRecoveryTransition(event as Object)
 end sub
 sub OnPlayerState(event as Object)
     state = event.GetData()
+    if state = "error" or state = "nocodec"
+        if m.player = invalid or not m.player.visible or state <> m.player.state then return
+    end if
     liveFull = (IsLiveSection(m.NAV[m.navIdx].id) and m.liveFullscreen and m.player.visible)
     if liveFull and m.player.stateGeneration <> m.recoveryGeneration then return
     if state = "playing"
