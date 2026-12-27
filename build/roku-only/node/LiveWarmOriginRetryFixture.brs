@@ -115,5 +115,14 @@ sub Main()
     SetUpWarmRoute()
     DeliverLiveState("error")
     check_value("Owned startup error still tries its previous alternate", true, m.routes.Count() = 2 and m.liveBackupUrls.Count() = 0)
+    SetUpWarmRoute()
+    m.videoStateHasNoticeEpoch = false
+    DeliverLiveState("playing")
+    DeliverLiveState("closed")
+    check_value("Without epoch context a warm terminal goes to Home without spending an alternate", true, m.top.state = "closed" and m.top.stateGeneration = 11 and m.liveBackupUrls.Count() = 1 and m.routes.Count() = 1)
+    SetUpWarmRoute()
+    m.videoStateHasNoticeEpoch = false
+    DeliverLiveState("error")
+    check_value("Legacy error without epoch context still tries an alternate", true, m.routes.Count() = 2 and m.liveBackupUrls.Count() = 0)
     print "FAILURES=";m.failures
 end sub

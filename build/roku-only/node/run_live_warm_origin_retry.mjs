@@ -10,7 +10,7 @@ function routine(data, name) {
   return code;
 }
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "epoch-red", "green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -37,8 +37,8 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const warm = phase === "red" ? "FAIL" : "PASS";
-  assert.deepEqual(outcomes, ["PASS", "PASS", warm, warm, "PASS", "PASS", "PASS", "PASS", "PASS", "PASS"]);
-  assert.match(result.stdout, phase === "red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
+  assert.deepEqual(outcomes, ["PASS", "PASS", warm, warm, "PASS", "PASS", "PASS", "PASS", "PASS", "PASS", phase === "epoch-red" ? "FAIL" : warm, "PASS"]);
+  assert.match(result.stdout, phase === "red" ? /FAILURES= 3\s*$/ : phase === "epoch-red" ? /FAILURES= 1\s*$/ : /FAILURES= 0\s*$/);
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }
