@@ -31,6 +31,7 @@ function WaitProbe(milliseconds as Integer, port as Object) as Dynamic
     m.waits.Push(milliseconds)
     item = m.schedule[ix]
     if item.code = 0 then return invalid
+    if item.foreign = true then return {syntheticUrlEvent:false}
     return {syntheticUrlEvent:true, statusCode:item.code, response:item.body,
             GetResponseCode:status_of, GetString:string_of}
 end function
@@ -68,6 +69,16 @@ sub Main()
             check_value("An alternate with no payload is not remembered: " + labels[payloadIndex], true, m.sent.Count() = 2 and m.localSelection = 0)
             payloadIndex++
         end for
+    end if
+    if m.checkForeignEvent = true
+        reset_net([], [{foreign:true},good])
+        response = ProbeOp({},"columns",{})
+        check_value("Unexpected event cancels the already-started request", true, m.sent[0].started and m.sent[0].cancelled)
+        check_value("Unexpected event remains terminal without alternate", 1, m.sent.Count())
+        check_value("Foreign event does not produce a result or preference", true, response = invalid and m.localSelection = 0)
+        reset_net([], [{code:403, body:""},good])
+        response = ProbeOp({},"columns",{})
+        check_value("Completed HTTP refusal does not cancel a finished request", false, m.sent[0].cancelled)
     end if
     print "FAILURES=";m.failures
 end sub
