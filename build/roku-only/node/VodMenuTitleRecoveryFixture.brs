@@ -5,10 +5,11 @@ sub WatchVodMenuTask(field as String, callback as String)
     m.subscriptions.Push(field)
 end sub
 function Api_OpTask(operation as String, arguments as Object) as Object
-    t = VodPortalTask(operation + SafeStr(arguments.contentId))
+    t = VodPortalTask(operation + ":" + m.requested.Count().ToStr())
     t.ObserveField = WatchVodMenuTask
     t.subscriptions = []
-    m.requested.Push({ operation:operation, contentId:arguments.contentId })
+    m.requested.Push({ operation:operation, contentId:arguments.contentId,
+        seriesContentId:arguments.seriesContentId, columnId:arguments.columnId })
     return t
 end function
 sub RetireProxyForVod()

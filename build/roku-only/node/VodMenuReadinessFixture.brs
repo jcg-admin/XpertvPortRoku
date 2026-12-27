@@ -62,5 +62,6 @@ sub Main()
     ApplyAudioChoice({ kind:"variant", varIdx:target, label:"fixture" })
     check_value("Current manual audio still switches and preserves title", true, m.directCalls = previous + 1 and m.manualAudioSet and m.top.vodContentId = "fixture-title")
     if CheckVodTitleRecovery() then CharacterizeNewVodTitle()
+    if CheckSameVodRetry() then CharacterizeSameVodTitle()
     print "FAILURES="; m.failures
 end sub
