@@ -4501,7 +4501,15 @@ sub Select_()
                 PinDispatch()
             end if
         else if m.gridState = "error"
-            LoadItemsForCurrentCategory()
+            if m.NAV[m.navIdx].id = "search"
+                if SafeStr(m.lastSearch).Trim() <> ""
+                    RunSearch(m.lastSearch)
+                else
+                    ShowSearchDialog()
+                end if
+            else
+                LoadItemsForCurrentCategory()
+            end if
         else if m.gridState = "ready"
             OpenItem(m.gridIdx)
         end if
