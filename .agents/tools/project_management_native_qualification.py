@@ -2,7 +2,7 @@
 
 from collections import Counter
 from io import BytesIO
-from project_management_source_paths import CURRENT_APP, HISTORICAL_APP, desktop_evidence_bytes, historical_desktop_bytes
+from project_management_source_paths import CURRENT_APP, HISTORICAL_APP
 
 import json
 from pathlib import PurePosixPath
@@ -17,7 +17,6 @@ RUNNER = "tests/desktop/run_native_characterization_recovery.ps1"
 SOURCE = "XuperTV Roku vmanguangua fixed/installer/"
 BASE = "305b00163b8f0f2301ce5935fa70f4d477ea2a3c"
 NET48_LAUNCHER = "tests/desktop/compile_net48_characterization.sh"
-LAYOUT_LAUNCHER_REVISION = "6cb780627553177182182cab20252b5e2c72efab"
 ARCHIVE_SHA = "1b078dc69270d5820c783ccc995e370acd92e1c3e4b2b703dd030988db16349f"
 KIT_SHA = "80f98f489d4d5f544c3f0f00db89d6b46dbb03a7dbddb464bad7fa6630cf54c2"
 RUNNER_SHA = "64c80327da9856b0dec326b6b75517793d5c216da209aedd5ddec63701ef3f99"
@@ -96,18 +95,10 @@ def verify_campaign(root):
         for name, sha in metadata["fixtures"].items():
             require(PurePosixPath(name).name == name and audit.digest(kit.read("fixtures/" + name)) == sha,
                     f"Native fixture identity: {name}")
+        audit.git(root, "merge-base", "--is-ancestor", BASE, "HEAD")
         for name, sha in metadata["binding_verification"]["compiler_inputs_identical"].items():
             original = audit.git(root, "show", f"{BASE}:{name}")
-            actual = historical_desktop_bytes(root, name, desktop_evidence_bytes(root, name))
             require(audit.digest(original) == sha, f"Historical compiler input changed: {name}")
-            if name == NET48_LAUNCHER and (root / ".agents/tools/desktop_source_layout.py").is_file():
-                # El lanzador actual se verificó con SDK doble. No es el binario
-                # ejecutado en 0007 ni extiende su cualificación al entorno actual.
-                expected = audit.git(root, "show", f"{LAYOUT_LAUNCHER_REVISION}:{name}")
-                require(actual == expected, f"Unreviewed active compiler launcher: {name}")
-                continue
-            actual = historical_compiler_input(name, actual)
-            require(original == actual, f"Native compiler input changed: {name}")
         names = kit.read("expected-cases.txt").decode().splitlines()
     with ZipFile(BytesIO(archive_raw)) as campaign:
         expected = {"case-results.log", "case-validation-errors.log", "environment.json", "exit-code.txt",
@@ -186,8 +177,8 @@ def apply(root, sheets, summary):
         sheets["Compliance Matrix"]["rows"].append([key, "scoped_native_campaign", boundary, receipt])
     sheets["Deliverables"]["rows"].append([report["record"], "verified_native_not_product_accepted",
                                           BASE, receipt, "native_campaign"])
-    sheets["Project Information"]["rows"].append(["Current Windows/net48 campaign",
-        "120 PASS, 0 FAIL, 0 NOT_RUN; no reejecución ni aceptación integral.", receipt])
+    sheets["Project Information"]["rows"].append(["Historical Windows/net48 campaign",
+        "120 PASS del corte 0007; no reejecución, cualificación actual ni aceptación integral.", receipt])
 
     r05_path = RUN + "menu-confirmation.log"
     r05 = (root / r05_path).read_bytes()
