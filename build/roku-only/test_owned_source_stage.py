@@ -16,7 +16,7 @@ class OwnedSourceStageTest(unittest.TestCase):
         self.files = {
             "manifest": b"build_version=56\nbs_const=CONST_DEBUG=false\n",
             "NOTICE.txt": b"Synthetic notice",
-            "source/main.brs": b"sub Main()\nend sub\n",
+            "source/Main.brs": b"sub Main()\nend sub\n",
             "components/MainScene.xml": b"<component />",
             "components/Tasks/XuperTask.xml": b"<component />",
         }
@@ -52,10 +52,36 @@ class OwnedSourceStageTest(unittest.TestCase):
             self.assertFalse(list(Path(tmp).rglob("*.zip")))
 
     def test_unchanged_gate_blocks_bridge_constructor(self):
-        self.files["source/main.brs"] = b'CreateObject("roSGNode", "BridgeTask")'
+        self.files["source/Main.brs"] = b'CreateObject("roSGNode", "BridgeTask")'
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "stage"
             with self.assertRaisesRegex(ValueError, "Prohibited task constructor"):
+                self.prepare(output)
+            self.assertFalse(output.exists())
+
+    def test_owned_profile_requires_its_exact_entrypoint_case(self):
+        self.files["source/main.brs"] = self.files["source/Main.brs"]
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "Ambiguous sideload entrypoint"):
+                self.prepare(Path(tmp) / "stage")
+
+    def test_owned_loopback_admits_only_the_exact_live_proxy_expression(self):
+        path = "components/VideoPlayer.brs"
+        exact = b'    url = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"'
+        self.files[path] = b"sub Play()\n" + exact + b"\nend sub\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            self.prepare(Path(tmp) / "allowed")
+            self.files[path] += b'other = "http://127.0.0.1:4321/unadmitted"\n'
+            with self.assertRaisesRegex(ValueError, "Private literal"):
+                self.prepare(Path(tmp) / "denied")
+
+    def test_missing_debug_node_type_is_an_explicit_composition_failure(self):
+        self.files["components/MainScene.xml"] = (
+            b'<component><children><DebugScreen id="debugScreen" /></children></component>'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "stage"
+            with self.assertRaisesRegex(ValueError, "DebugScreen"):
                 self.prepare(output)
             self.assertFalse(output.exists())
 
