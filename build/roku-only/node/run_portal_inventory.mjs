@@ -3,11 +3,14 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 const [interpreter, path, phase] = process.argv.slice(2);
 assert.ok(["red", "green", "null-red"].includes(phase));
-const source = readFileSync(path, "utf8");
+const supplied = readFileSync(path, "utf8");
+const source = /^function Api_BuildPortalUrls\(/m.test(supplied)
+  ? supplied
+  : readFileSync(join(dirname(path), "PortalRouting.brs"), "utf8");
 const symbols = ["Api_PortalHosts", "Api_BuildPortalUrls", "Api_HostFromUrl", "Api_BasePathOf"];
 const hasDefaults = source.includes("function Api_DefaultPortalHosts(");
 const hasInventory = source.includes("function Api_PortalInventory(");

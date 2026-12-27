@@ -1,0 +1,14 @@
+PASS {"actual":12,"expected":12,"label":"Twelve distinct inventory hosts"}
+PASS {"actual":2,"expected":2,"label":"Windows candidates stay disabled"}
+PASS {"actual":10,"expected":10,"label":"Legacy defaults remain ten"}
+PASS {"actual":10,"expected":10,"label":"Unconfigured candidates cannot be routed"}
+PASS {"actual":2,"expected":2,"label":"Active list rejects unsafe and duplicate hostnames"}
+PASS {"actual":"https://one.invalid/api/portalCore/getNextColumns","expected":"https://one.invalid/api/portalCore/getNextColumns","label":"Authorized remembered host has priority"}
+PASS {"actual":"https://two.invalid/api/portalCore/getNextColumns","expected":"https://two.invalid/api/portalCore/getNextColumns","label":"Only another authorized fallback remains"}
+PASS {"actual":"https://two.invalid/api/portalCore/getNextColumns","expected":"https://two.invalid/api/portalCore/getNextColumns","label":"Retired preference and unlisted base are ignored"}
+PASS {"actual":1,"expected":1,"label":"Explicit authorized selection can admit a candidate"}
+PASS {"actual":0,"expected":0,"label":"Explicit null allowlist does not enable defaults"}
+PASS {"actual":0,"expected":0,"label":"Explicit empty allowlist does not enable defaults"}
+PASS {"actual":"https://two.invalid/api/portalCore/getNextColumns","expected":"https://two.invalid/api/portalCore/getNextColumns","label":"Request uses passed configuration rather than ambient config"}
+FAILURES= 0
+SUMMARY portal_inventory 12 PASS 0 FAIL

@@ -4,10 +4,13 @@ import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 const [interpreter, file] = process.argv.slice(2);
-const source = readFileSync(file, "utf8");
+const supplied = readFileSync(file, "utf8");
+const source = /^function Api_BuildPortalUrls\(/m.test(supplied)
+  ? supplied
+  : readFileSync(join(dirname(file), "PortalRouting.brs"), "utf8");
 const names = ["Api_DefaultPortalHosts", "Api_PortalHosts", "Api_NormalizePortalHost",
   "Api_BuildPortalUrls", "Api_HostFromUrl", "Api_BasePathOf"];
 const bodies = names.map((name) => {
