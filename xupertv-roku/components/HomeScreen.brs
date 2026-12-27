@@ -1462,12 +1462,13 @@ end sub
 sub OpenFullLivePanel(focusFav = false as Boolean)
     RecoveryCancel()
     m.fullPanelFavFocus = focusFav
-    if m.items.Count() > 0
+    if m.gridState = "ready" and m.items.Count() > 0
         m.fullPanelMode = "channels"
         CalculateFullPanelWidth("channels")
         m.fullPanelCursor = m.gridIdx
         if m.fullPanelCursor < 0 or m.fullPanelCursor >= m.items.Count() then m.fullPanelCursor = 0
     else
+        m.fullPanelFavFocus = false
         m.fullPanelMode = "categories"
         CalculateFullPanelWidth("categories")
         m.fullPanelCursor = m.catIdx
