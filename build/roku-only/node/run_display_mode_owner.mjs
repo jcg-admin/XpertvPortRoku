@@ -21,7 +21,7 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
-const parts = [routine(player, "OnDisplayMode"),
+const parts = [routine(player, "OnDisplayMode"), routine(player, "ApplyScreenFormat"), routine(player, "ScreenFormats"),
   readFileSync(new URL("DisplayModeOwnerFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
@@ -35,9 +35,9 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const fails = phase === "red" ? 2 : 0;
-  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(4-fails).fill("PASS")]);
+  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(8-fails).fill("PASS")]);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${4-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${8-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }

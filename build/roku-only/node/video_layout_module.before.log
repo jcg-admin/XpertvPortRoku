@@ -1,0 +1,10 @@
+PASS {"actual":0,"expected":0,"label":"Superseded embedded notice does not close fullscreen menu"}
+PASS {"actual":1920,"expected":1920,"label":"Superseded embedded notice does not shrink fullscreen player"}
+PASS {"actual":1,"expected":1,"label":"Current embedded notice closes the obsolete fullscreen menu"}
+PASS {"actual":true,"expected":true,"label":"Current fullscreen notice restores geometry and format"}
+PASS {"actual":true,"expected":true,"label":"Fullscreen clips zoomed video to the 1080p viewport"}
+PASS {"actual":true,"expected":true,"label":"Embedding resets geometry without losing user zoom selection"}
+PASS {"actual":1044,"expected":1044,"label":"Fullscreen zoom does not override the embedded layout"}
+PASS {"actual":true,"expected":true,"label":"Invalid stored zoom uses the original fullscreen format"}
+FAILURES= 0
+SUMMARY green 8 PASS 0 FAIL
