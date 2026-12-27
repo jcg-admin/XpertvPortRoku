@@ -79,6 +79,7 @@ sub Main()
     check_value("Current error preserves the existing retry", 1, m.retries)
     CheckSeriesResponseShape()
     if IncludeDetailErrorCase() then VerifyNewDetailDoesNotInheritError()
+    CheckHistoryEpisodeContext()
     print "FAILURES="; m.failures
 end sub
 
@@ -117,4 +118,21 @@ sub VerifyNewDetailDoesNotInheritError()
     OpenVodDetail({contentId:"new", programType:"movie"})
     check_value("New detail cannot render the previous playback error", true, not m.errorDuringRender and not m.vodErrorActive)
     check_value("New detail opens the intended title", true, m.vodDetailItem.contentId = "new" and m.vodDetailMode = "movie")
+end sub
+
+sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String)
+    m.played = {item:item, seriesMode:seriesMode, seriesId:seriesId}
+end sub
+sub CheckHistoryEpisodeContext()
+    m.NAV = [{id:"history"},{id:"vod"}]
+    m.navIdx = 0
+    m.vodDetailMode = "movie"
+    m.vodDetailItem = {contentId:"ep-2", _historySeriesMode:true, _historySeriesContentId:"series-1"}
+    m.vodDetailOverlay = {visible:true}
+    m.gridIdx = 2
+    StartVodDetailPlayback()
+    check_value("History reopens a saved episode with its original series", true, m.played.seriesMode and m.played.seriesId = "series-1" and m.played.item.contentId = "ep-2" and m.gridIdx = 2)
+    m.navIdx = 1
+    StartVodDetailPlayback()
+    check_value("Regular movie details do not use history-only metadata", true, not m.played.seriesMode and m.played.seriesId = "")
 end sub
