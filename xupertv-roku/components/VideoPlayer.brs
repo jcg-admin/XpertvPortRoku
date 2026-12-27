@@ -854,7 +854,7 @@ function StreamFormatForUrl(url as String) as String
     end if
     if Right(path, 5) = ".m3u8" then return "hls"
     if Right(path, 4) = ".mpd" then return "dash"
-    if Right(path, 4) = ".mp4" or Right(path, 4) = ".m4v" then return "mp4"
+    if Right(path, 4) = ".mp4" or Right(path, 4) = ".m4v" or Right(path, 4) = ".mov" then return "mp4"
     if Right(path, 4) = ".mkv" then return "mkv"
     if Right(path, 3) = ".ts" then return "ts"
     if Right(path, 4) = ".ism" then return "smooth"
