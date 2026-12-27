@@ -1,6 +1,3 @@
-function Q(s as String) as String
-    return Chr(34) + JsonEsc(s) + Chr(34)
-end function
 function JsonEsc(s as String) as String
     bs = Chr(92)
     out = s.Replace(bs, bs + bs)
