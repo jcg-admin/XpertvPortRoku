@@ -1395,14 +1395,16 @@ sub ObserveVideoRenderer(renderer as Object)
     m.audioTracksHaveNoticeEpoch = false
     m.audioFormatHasNoticeEpoch = false
     m.videoFormatHasNoticeEpoch = false
+    m.positionHasNoticeEpoch = false
     if hasEpoch
         m.videoStateHasNoticeEpoch = renderer.ObserveField("state", "OnVideoState", ["playbackNoticeEpoch"])
         m.audioTracksHaveNoticeEpoch = renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks", ["playbackNoticeEpoch"])
         m.videoFormatHasNoticeEpoch = renderer.ObserveField("videoFormat", "OnVideoFormat", ["playbackNoticeEpoch"])
         m.audioFormatHasNoticeEpoch = renderer.ObserveField("audioFormat", "OnAudioFormat", ["playbackNoticeEpoch"])
+        m.positionHasNoticeEpoch = renderer.ObserveField("position", "OnPosition", ["playbackNoticeEpoch"])
     end if
     if m.videoStateHasNoticeEpoch <> true then renderer.ObserveField("state", "OnVideoState")
-    renderer.ObserveField("position", "OnPosition")
+    if m.positionHasNoticeEpoch <> true then renderer.ObserveField("position", "OnPosition")
     if m.videoFormatHasNoticeEpoch <> true then renderer.ObserveField("videoFormat", "OnVideoFormat")
     if m.audioFormatHasNoticeEpoch <> true then renderer.ObserveField("audioFormat", "OnAudioFormat")
     if m.audioTracksHaveNoticeEpoch <> true then renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks")
@@ -1520,7 +1522,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         m.rendererVodSeries = currentSeries
     end if
     ' Sólo se pueden identificar avisos encolados antes del cambio de fuente.
-    if m.videoStateHasNoticeEpoch = true or m.audioTracksHaveNoticeEpoch = true or m.audioFormatHasNoticeEpoch = true or m.videoFormatHasNoticeEpoch = true
+    if m.videoStateHasNoticeEpoch = true or m.audioTracksHaveNoticeEpoch = true or m.audioFormatHasNoticeEpoch = true or m.videoFormatHasNoticeEpoch = true or m.positionHasNoticeEpoch = true
         m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
     end if
     m.vodPreviousNativeDuration = m.video.duration
@@ -1847,6 +1849,11 @@ sub OnPosition(event as Object)
     src = event.GetRoSGNode()
     if src = invalid then return
     if not src.IsSameNode(m.video) then return
+    if m.positionHasNoticeEpoch = true
+        noticeInfo = event.GetInfo()
+        if noticeInfo = invalid then return
+        if noticeInfo.playbacknoticeepoch <> src.playbackNoticeEpoch then return
+    end if
     posn = event.GetData()
     if posn = invalid or posn <> m.video.position then return
     if m.vodRetrySeek <> invalid then ApplyVodRetrySeek()
