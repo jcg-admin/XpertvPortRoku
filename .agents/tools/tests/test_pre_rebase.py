@@ -26,6 +26,7 @@ class PreRebaseTest(unittest.TestCase):
         self.git("config", "core.hooksPath", ".githooks")
         self.git("remote", "add", "origin",
                  "https://github.com/jcg-admin/XpertvPortRoku.git")
+        shutil.copy2(ROOT / ".gitattributes", self.repo / ".gitattributes")
         (self.repo / ".githooks").mkdir()
         (self.repo / ".agents/tools").mkdir(parents=True)
         for relative in (".githooks/pre-rebase", ".agents/tools/pre_rebase.py",

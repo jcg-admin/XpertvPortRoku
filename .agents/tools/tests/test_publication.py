@@ -16,6 +16,7 @@ BRANCH = "xpr-coord-operational-milestone"
 REF = "refs/heads/" + BRANCH
 ZERO = "0" * 40
 OTHER = "https://github.com/hgarpersonal-ops/XpertvPortRoku.git"
+DESTINATION_POLICY = "Revisar origen, destinos y hooks."
 
 
 class Publication(unittest.TestCase):
@@ -27,6 +28,8 @@ class Publication(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.git("init", "-q")
+        self.git("config", "--local", "core.autocrlf", "true")
+        shutil.copy2(ROOT / ".gitattributes", self.root / ".gitattributes")
         shutil.copytree(ROOT / ".githooks", self.root / ".githooks")
         (self.root / ".agents/tools").mkdir(parents=True)
         for name in ("publication.py", "integrate_bundles_publish.py", "git_gate.py"):
@@ -38,12 +41,14 @@ class Publication(unittest.TestCase):
             subprocess.run([sys.executable, "-B", ".agents/tools/publication.py", "install"],
                            cwd=self.root, check=True)
 
-    def hook(self, remote, url, accepted=False, records=""):
+    def hook(self, remote, url, records=b"", *, reason=None):
         result = subprocess.run(["sh", ".githooks/pre-push", remote, url],
-                                cwd=self.root, capture_output=True, input=records, text=True)
-        self.assertEqual(result.returncode == 0, accepted, result.stderr)
-        if not accepted:
-            self.assertIn("G02", result.stderr)
+                                cwd=self.root, capture_output=True, input=records)
+        stderr = result.stderr.decode("utf-8", errors="replace")
+        self.assertEqual(result.returncode == 0, reason is None, stderr)
+        if reason is not None:
+            self.assertIn("G02: publicación bloqueada.", stderr)
+            self.assertIn(reason, stderr)
 
     def check_policy(self, accepted):
         result = subprocess.run(
@@ -89,22 +94,22 @@ class Publication(unittest.TestCase):
     def test_read_only(self):
         self.assertEqual(self.git("remote", "get-url", "upstream"), OTHER)
         self.assertEqual(self.git("remote", "get-url", "--push", "upstream"), "file:///dev/null")
-        self.hook("upstream", OTHER)
-        self.hook(OTHER, OTHER)
-        self.hook("origin", OTHER)
+        self.hook("upstream", OTHER, reason=DESTINATION_POLICY)
+        self.hook(OTHER, OTHER, reason=DESTINATION_POLICY)
+        self.hook("origin", OTHER, reason=DESTINATION_POLICY)
 
     def test_extra_destination(self):
         self.git("remote", "set-url", "--add", "--push", "origin", OWN)
         self.git("remote", "set-url", "--add", "--push", "origin", OTHER)
-        self.hook("origin", OWN)
+        self.hook("origin", OWN, reason=DESTINATION_POLICY)
 
     def test_rewrite(self):
         self.git("config", f"url.{OTHER}.pushInsteadOf", OWN)
-        self.hook("origin", OWN)
+        self.hook("origin", OWN, reason=DESTINATION_POLICY)
 
     def test_unprotected_remote(self):
         self.git("remote", "add", "mirror", OTHER)
-        self.hook("origin", OWN)
+        self.hook("origin", OWN, reason=DESTINATION_POLICY)
 
     def commit(self, message="Record local fixture"):
         env = {**os.environ,
@@ -132,7 +137,7 @@ class Publication(unittest.TestCase):
     def test_authorized_fast_forward_and_raw_sha(self):
         old, new = self.fixture()
         for source in (REF, new):
-            self.hook("origin", OWN, True, f"{source} {new} {REF} {old}\n")
+            self.hook("origin", OWN, f"{source} {new} {REF} {old}\n".encode("ascii"))
 
     def test_valid_hook_input_survives_forced_text_newline_translation(self):
         old, new = self.fixture()
@@ -146,27 +151,57 @@ class Publication(unittest.TestCase):
             return real_run(*args, **kwargs)
 
         with patch.object(subprocess, "run", side_effect=force_crlf_in_text_stdin):
-            self.hook("origin", OWN, True, f"{REF} {new} {REF} {old}\n")
+            self.hook("origin", OWN, f"{REF} {new} {REF} {old}\n".encode("ascii"))
 
     def test_invalid_ranges_refspecs_and_empty_input(self):
         old, new = self.fixture()
-        for records in (
-            "", "bad protocol\n", f"{REF} {new} {REF} {old}",
-            f"(delete) {ZERO} {REF} {old}\n", f"{REF} {new} {REF} {ZERO}\n",
-            f"{REF} {old} {REF} {new}\n", f"{REF} {new} refs/heads/main {old}\n",
-            f"refs/heads/main {new} {REF} {old}\n", f"{REF} {new} {REF} {old}\n" * 2,
-            f"{REF} {'f' * 40} {REF} {old}\n",
+        valid = f"{REF} {new} {REF} {old}\n"
+        malformed = "Malformed pre-push records"
+        wrong_ref = "Ref update does not identify the authorized branch"
+        wrong_tip = "Pre-push source does not identify the current branch tip"
+        branch_lifecycle = "Branch deletion or creation is not authorized"
+        for records, reason in (
+            ("", "Pre-push input is empty"),
+            ("bad protocol\n", malformed),
+            (valid.rstrip("\n"), malformed),
+            (valid.replace("\n", "\r\n"), malformed),
+            (valid * 2, malformed),
+            (f"(delete) {ZERO} {REF} {old}\n", branch_lifecycle),
+            (f"{REF} {new} {REF} {ZERO}\n", branch_lifecycle),
+            (f"{REF} {old} {REF} {new}\n", wrong_tip),
+            (f"{REF} {new} refs/heads/main {old}\n", wrong_ref),
+            (f"refs/heads/main {new} {REF} {old}\n", wrong_ref),
+            (f"{REF} {'f' * 40} {REF} {old}\n", wrong_tip),
         ):
             with self.subTest(records=records):
-                self.hook("origin", OWN, records=records)
+                self.hook("origin", OWN, records.encode("ascii"), reason=reason)
+
+    def test_rejects_non_fast_forward_with_current_local_tip(self):
+        remote_tip, _ = self.fixture()
+        self.git("reset", "--hard", remote_tip)
+        (self.root / "local.txt").write_bytes(b"Local line\n")
+        current = self.commit("Record alternative local tip")
+        remote_tip = self.fixture_remote_successor(remote_tip)
+        records = f"{REF} {current} {REF} {remote_tip}\n".encode("ascii")
+        self.hook("origin", OWN, records, reason="merge-base")
+
+    def fixture_remote_successor(self, base):
+        self.git("switch", "--detach", base)
+        (self.root / "remote.txt").write_bytes(b"Remote line\n")
+        remote_tip = self.commit("Record alternative remote tip")
+        self.git("switch", BRANCH)
+        return remote_tip
 
     def test_reject_restricted_path_whitespace_and_gate(self):
         _, old = self.fixture()
-        for name, content, title in (("private.zip", "fixture\n", "Add fixture file"),
-                                     ("tracked.txt", "trailing  \n", "Add fixture file"),
-                                     ("normal.txt", "fixture\n", "invalid")):
+        for name, content, title, reason in (
+            ("private.zip", "fixture\n", "Add fixture file", "Restricted publication paths"),
+            ("tracked.txt", "trailing  \n", "Add fixture file", "trailing whitespace"),
+            ("normal.txt", "fixture\n", "invalid", "El asunto debe comenzar con mayúscula"),
+        ):
             with self.subTest(name=name):
                 self.git("reset", "--hard", old)
-                (self.root / name).write_text(content, encoding="ascii")
+                (self.root / name).write_bytes(content.encode("ascii"))
                 new = self.commit(title)
-                self.hook("origin", OWN, records=f"{REF} {new} {REF} {old}\n")
+                self.hook("origin", OWN, f"{REF} {new} {REF} {old}\n".encode("ascii"),
+                          reason=reason)

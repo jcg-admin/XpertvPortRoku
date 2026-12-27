@@ -36,6 +36,7 @@ class StageHookTest(unittest.TestCase):
         self.git("config", "core.autocrlf", "true", expected=0)
         self.git("config", "core.ignorecase", "true", expected=0)
         self.git("config", "core.whitespace", "blank-at-eol,blank-at-eof,space-before-tab", expected=0)
+        shutil.copy2(ROOT / ".gitattributes", self.repo / ".gitattributes")
         (self.repo / ".githooks").mkdir()
         tools = self.repo / ".agents/tools"
         tools.mkdir(parents=True)
