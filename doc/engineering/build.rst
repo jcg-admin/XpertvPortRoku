@@ -103,11 +103,14 @@ recibo; no acredita la cualificación del ZIP o EXE.
        La capacidad anunciada no demuestra el encoder utilizado.
    * - Quality Gate y cualificación
      - Los controles de preparación se mantienen separados de la decisión
-       de admisión. ``90d68237`` se conserva como propuesta provisional;
-       no es el corte definitivo ni admite empaquetado.
-     - Vincular resultados y huellas a revisión y acción exactas; no
-       construir sin Dirección. Verificar por separado el ZIP en Roku
-       físico y el EXE en Windows por SHA-256, sin heredar otra campaña.
+       de admisión. ``90d68237`` y su expediente son históricos; no hay
+       candidato activo ni admisión de empaquetado.
+     - Está suspendida la generación o actualización de propuestas y
+       contratos de construcción hasta nueva instrucción de Dirección.
+       Continúan los controles de ingeniería local sin alterar el Gate.
+       Cuando corresponda, vincular resultados y huellas a revisión y
+       acción exactas. Cualificar por separado el ZIP en Roku físico y el
+       EXE en Windows por SHA-256, sin heredar otra campaña.
 
 Antes de construir, ``sh build/roku/plan_package.sh check-authority OID
 EVIDENCIA_JSON`` comprueba el Gate de empaquetado para esa revisión. Se

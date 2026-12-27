@@ -222,7 +222,7 @@
         ".agents/workspace/build-engineering/runs/coord-own-2057-without-ota/quality-gate.json"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
-      "residual": "Insumos net48 localmente verificados e intactos. Las evidencias del sucesor Roku 2.0.57 sin OTA se concilian sobre 90d68237, sin incorporar el trabajo posterior de UI. Falta adjudicar alcance, revisión, acción, huellas y contrato de empaquetado. La cualificación nativa no se ejecutó.",
+      "residual": "Insumos net48 localmente verificados e intactos. La evidencia del corte Roku 2.0.57 sin OTA en 90d68237 se conserva como histórica; no hay candidato activo. Por instrucción de Dirección se suspenden la generación y actualización de propuestas y contratos de construcción, sin suspender la verificación local ni alterar el Gate. La cualificación nativa no se ejecutó.",
       "priority": "P0"
     },
     {
