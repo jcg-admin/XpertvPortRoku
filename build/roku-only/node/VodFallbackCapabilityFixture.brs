@@ -9,9 +9,10 @@ end sub
 sub SetPlaybackUiState(value as String)
 end sub
 function PcBridge_LoadHost() as String
-    return ""
+    return SafeStr(m.syntheticHost)
 end function
 sub TryStartVodViaBridge(variant as Object)
+    m.helperCalls = m.helperCalls + 1
 end sub
 sub PlayVodUrl()
     m.launched = m.vodVariantIdx
@@ -59,5 +60,18 @@ sub Init()
     check_value("Current timer consumes its owner and schedules one launch", true, m.launches = 1 and m.launched = 1 and m.vodFallbackTimer = invalid)
     OnVodFallbackTimer({node:current, GetRoSGNode:TimerOwner})
     check_value("Duplicate completed timer cannot launch again", 1, m.launches)
+    ResetFixture([{codec:"H.264/AVC"}])
+    m.bestBridgeVariant = m.vodVariants[0]
+    m.syntheticHost = "optional-helper"
+    m.helperCalls = 0
+    result = TryNextVodVariant("hosts_agotados")
+    check_value("Origin exhaustion is not evidence for transcoding", true, result = false and m.helperCalls = 0)
+    m.helperCalls = 0
+    result = TryNextVodVariant("format")
+    check_value("Format failure retains explicitly configured helper fallback", true, result and m.helperCalls = 1)
+    m.helperCalls = 0
+    m.syntheticHost = ""
+    result = TryNextVodVariant("format")
+    check_value("Format failure without helper ends without session", true, result = false and m.helperCalls = 0)
     print "FAILURES="; m.failures.ToStr()
 end sub
