@@ -16,8 +16,9 @@ El control activo del Bridge acepta únicamente su propia salida y no la
 ejecuta: python -B .agents/tools/desktop_check.py --bridge RUTA_EXE.
 La instalación del canal se realiza en Roku sin un ejecutable Desktop.
 
-La campaña actual se documenta en `Etapa 3: verificación local en Windows
-<windows-stage3.rst>`_. Los arneses no construyen el Bridge.
+Consulta la `verificación local en Windows
+<../../doc/engineering/windows-verification.rst>`_. Los arneses no
+construyen el Bridge.
 
 Para revalidar el predicado HLS del Bridge actual con Roslyn C# 5 y el
 SDK fijado 8.0.428, indica un directorio de salida nuevo y escribible:

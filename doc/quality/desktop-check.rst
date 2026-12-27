@@ -5,7 +5,8 @@ Correspondencia entre fuentes y ejecutables Windows
 
    Evidencia de la comparación retirada. Los comandos históricos
    corresponden al corte Git be8bb8b, no a la admisión vigente.
-   Consulta :doc:`/engineering/build` para la preparación propia.
+   Consulta :doc:`/engineering/build` para la preparación propia y
+   :doc:`/engineering/windows-verification` para los arneses vigentes.
 
 T07 · O2 · B-02. Evidencia incremental sobre :doc:`/project-management/succession/baseline` y
 :doc:`/architecture/desktop`. El repositorio incluye ambos archivos C# en la carpeta

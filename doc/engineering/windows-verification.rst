@@ -1,11 +1,32 @@
-Etapa 3: verificación local en Windows
-======================================
+.. _xpr-windows-verification:
 
-Usa un worktree aislado de la revisión entregada para esta etapa. No
-repitas Stage 2 en ``44b92712``: sus 31 controles portables ya se
-adjudicaron. Ejecuta este procedimiento sin proveedor, Roku físico,
-Installer ni OTA. No autoriza construir o iniciar Bridge, crear un ZIP
-ni publicar. Los únicos ejecutables producidos son arneses descartables.
+Verificación local en Windows
+=============================
+
+Inicio rápido
+-------------
+
+#. Abre un worktree limpio en el OID completo autorizado y verifica los
+   insumos descritos en «Entradas y captura».
+#. Desde la raíz, en PowerShell local sin conexión externa, ejecuta los
+   bloques de captura, resolución de referencias y arneses, en ese orden.
+   Conserva las variables en la misma sesión.
+#. Ejecuta el bloque separado de BrightScript y medios sintéticos sólo si
+   forma parte del alcance autorizado. No es un prerrequisito de Bridge.
+#. Conserva el recibo por revisión, entorno y alcance; registra como
+   ``NOT_RUN`` lo no ejecutado.
+
+La etapa identifica una ejecución, no el procedimiento ni un entorno
+de despliegue. Registra la etapa indicada en el despacho junto con el OID
+y el alcance; conserva los identificadores históricos (por ejemplo,
+Stage 3). No repitas Stage 2 en ``44b92712``: sus 31 controles portables
+ya se adjudicaron y no acreditan ejecución nativa.
+
+El entorno de prueba usa datos sintéticos, bucle local y salidas temporales
+fuera del repositorio. No es staging ni producción. Este procedimiento
+no autoriza construir o iniciar Bridge, crear un ZIP, usar proveedor,
+Roku físico, Installer u OTA, ni publicar. Los únicos ejecutables
+producidos son arneses descartables.
 
 Entradas y captura
 ------------------
@@ -28,13 +49,13 @@ del Registro. La puerta exige el valor mínimo de Release publicado por
 
 En una sesión PowerShell local, desde la raíz y con conexión externa
 deshabilitada tras provisionar herramientas, fija las rutas y el OID
-completo del bundle Stage 3. Los parámetros de esta sesión no cambian la
+completo de la revisión autorizada. Los parámetros de esta sesión no cambian la
 configuración global de Git. Conserva el estado de salida de cada comando.
 
 .. code-block:: powershell
 
    $ErrorActionPreference = 'Stop'
-   $expected = 'OID_COMPLETO_DEL_BUNDLE'
+   $expected = 'OID_COMPLETO_AUTORIZADO'
    $sdk = (Resolve-Path 'C:\XPR-tools\dotnet-8.0.428').Path
    $refRoot = (Resolve-Path 'C:\XPR-tools\net48-1.0.3\build').Path
    $refs = Join-Path $refRoot '.NETFramework\v4.8'
@@ -45,7 +66,7 @@ configuración global de Git. Conserva el estado de salida de cada comando.
    if ($head -ne $expected -or (git status --porcelain)) {
        throw 'Revisión inesperada o árbol modificado'
    }
-   $lab = Join-Path $env:TEMP ('xpr-stage3-' + [guid]::NewGuid())
+   $lab = Join-Path $env:TEMP ('xpr-windows-verification-' + [guid]::NewGuid())
    New-Item -ItemType Directory $lab | Out-Null
    $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($lab))
    if ($drive.DriveFormat -ne 'NTFS' -or $drive.DriveType -ne 'Fixed') {

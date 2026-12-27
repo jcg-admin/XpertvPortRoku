@@ -51,3 +51,4 @@ física o nativa se registra por separado para la revisión correspondiente.
    /engineering/rebuild
    /engineering/toolchain
    build
+   windows-verification
