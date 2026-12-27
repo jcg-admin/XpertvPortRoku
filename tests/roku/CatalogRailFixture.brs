@@ -21,6 +21,7 @@ end sub
 sub RenderGrid()
 end sub
 sub RunSearch(term)
+    m.previewActiveAtSubmit = m.player.visible
     m.submitted = term
 end sub
 sub CloseSearch(text, cancel)
@@ -43,6 +44,8 @@ function FixtureScene() as Object
     return m.scene
 end function
 sub ClosePlayer()
+    m.player.visible = false
+    m.previewCloseCount = m.previewCloseCount + 1
 end sub
 sub LoadCategoriesForSection()
 end sub
@@ -55,6 +58,7 @@ sub ArmCatalogFixture()
     m.catIdx = 0
     m.categories = [{id:10}]
     m.player = {visible:false}
+    m.previewCloseCount = 0
     m.top = {focusCount:0, SetFocus:CountFocus, GetScene:FixtureScene, scene:{showSettings:false}}
     m.savedLiveCatIdx = 0
     m.liveSessionChannelId = ""
@@ -90,5 +94,19 @@ sub Main()
     EnterContent()
     check_value("Settings relinquishes catalog ownership", true, m.itemTask = invalid and outgoing.control = "STOP" and m.activeItemCacheKey = invalid)
     check_value("Settings opens and retains its existing search retirement", true, m.top.scene.showSettings and m.searchTask = invalid)
+    if IncludeLivePreviewCases()
+        ArmCatalogFixture()
+        m.player.visible = true
+        m.navCursor = 2
+        EnterContent()
+        CloseSearch("ignored", true)
+        check_value("Canceled Search preserves the live preview", true, m.player.visible and m.previewCloseCount = 0)
+        EnterContent()
+        CloseSearch("", false)
+        check_value("Empty Search preserves the live preview", true, m.player.visible and m.previewCloseCount = 0)
+        EnterContent()
+        CloseSearch("accepted", false)
+        check_value("Confirmed Search closes Live preview exactly once before query", true, not m.previewActiveAtSubmit and m.previewCloseCount = 1)
+    end if
     print "FAILURES=";m.failures
 end sub

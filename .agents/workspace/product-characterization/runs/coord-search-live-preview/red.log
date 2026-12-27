@@ -1,0 +1,12 @@
+PASS {"actual":true,"expected":true,"label":"History relinquishes catalog ownership"}
+PASS {"actual":"history","expected":"history","label":"History preserves its own navigation behavior"}
+PASS {"actual":true,"expected":true,"label":"Cancel Search leaves Live item and section alone"}
+PASS {"actual":true,"expected":true,"label":"Confirmed Search relinquishes catalog ownership"}
+PASS {"actual":"accepted","expected":"accepted","label":"Confirmed Search still submits its term"}
+PASS {"actual":"RUN","expected":"RUN","label":"Catalog retirement does not stop unrelated search task"}
+PASS {"actual":true,"expected":true,"label":"Settings relinquishes catalog ownership"}
+PASS {"actual":true,"expected":true,"label":"Settings opens and retains its existing search retirement"}
+PASS {"actual":true,"expected":true,"label":"Canceled Search preserves the live preview"}
+PASS {"actual":true,"expected":true,"label":"Empty Search preserves the live preview"}
+FAIL {"actual":false,"expected":true,"label":"Confirmed Search closes Live preview exactly once before query"}
+FAILURES= 1
