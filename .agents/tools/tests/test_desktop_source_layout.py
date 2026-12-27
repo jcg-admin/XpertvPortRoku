@@ -52,6 +52,16 @@ class DesktopSourceLayoutTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exactly one"):
             self.bridge_from_active_runner()
 
+    def test_canonical_bridge_root(self):
+        expected = self.create(Path("xupertv-desktop/bridge/XuperTvBridge.cs"))
+        self.assertEqual(self.bridge_from_active_runner(), expected)
+
+    def test_concurrent_old_and_canonical_roots_rejected(self):
+        self.create(Path("desktop/bridge/XuperTvBridge.cs"))
+        self.create(Path("xupertv-desktop/bridge/XuperTvBridge.cs"))
+        with self.assertRaisesRegex(ValueError, "exactly one bridge"):
+            self.bridge_from_active_runner()
+
     def test_copy_does_not_qualify_as_bridge(self):
         self.create(CURRENT_BRIDGE.with_stem("XuperTvBridge-copy"))
         with self.assertRaisesRegex(ValueError, "exactly one"):
