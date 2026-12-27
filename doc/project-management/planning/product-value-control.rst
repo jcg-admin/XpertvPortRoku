@@ -165,3 +165,73 @@ instalación inicial por Developer Mode y los servicios de origen no
 equivalen a una dependencia de PC durante la reproducción. Se preserva
 la ruta AS-IS. El arranque productivo aislado y la validación física
 tienen puertas independientes; no se usa OTA real.
+
+Matriz P0 de autonomía: alcance de la verificación
+-------------------------------------------------
+
+Obligatorias para el flujo completo son la conectividad del Roku, el acceso
+autorizado al Portal y la disponibilidad del origen multimedia. Bridge,
+FFmpeg externo, Installer y Windows no son requisitos de la ruta compatible.
+La composición común conserva Bridge como opción explícita; la propia
+Roku-only reemplaza su fábrica por una que no construye tareas. El proxy TS
+para casos de audio es código Roku en loopback, no un servidor de escritorio.
+Ni una dirección privada de ejemplo ni los medios de prueba constituyen
+configuración o dependencia productiva.
+
+La documentación de Roku sobre `reproducción Video
+<https://developer.roku.com/dev/docs/playing-videos>`_ y
+`especificaciones multimedia <https://developer.roku.com/dev/docs/media>`_
+distingue el contenedor, las pistas, el protocolo y la capacidad efectiva.
+`ifDeviceInfo <https://developer.roku.com/dev/docs/ifdeviceinfo>`_ distingue
+el soporte declarado de un formato y el estado de Internet en caché.
+El VOD de las referencias multiplataforma declara MP4 o TS y el Vivo se
+ofrece como HLS; que una referencia haga remux o recodifique audio fuera
+de Roku no lo convierte en requisito del canal.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 27 39 34
+
+   * - Escenario
+     - Evidencia local
+     - Criterio aún pendiente
+   * - Bridge no instalado
+     - La composición Roku-only ejecuta los callbacks reales sin crear
+       tareas Bridge y conserva la posición solicitada.
+     - Arranque, pista, primer cuadro y continuidad en Roku con medios
+       independientes y computadora apagada.
+   * - Bridge detenido o computadora inaccesible
+     - La política real de VOD prioriza compatible, luego desconocido.
+       Un host guardado no antepone el helper a esas variantes. STOP exige
+       host y SID originales; sin datos completos sólo retira localmente.
+     - Probar servicio detenido y preferencia obsoleta con instrumentación
+       que confirme ausencia de solicitudes a la computadora.
+   * - Cambio de red o dirección IP
+     - Ajustes no repinta estando oculto y al reabrir lee una vez el nuevo
+       estado guardado por Roku, con doble. No lee un host Desktop.
+     - Cambio real entre dos redes, nueva IP, conexión al origen y acceso
+       autorizado al catálogo sin reinstalar.
+   * - DirectPlay compatible
+     - HLS y MP4 se entregan al nodo Video con su formato, contexto
+       independiente y orden de arranque; se usan dobles de Video y HTTP.
+     - Decodificar AVC/AAC, alternativas disponibles, audio y subtítulos
+       en el dispositivo; una orden play no demuestra reproducción.
+   * - Interrupción y recuperación
+     - Los controles del reproductor, catálogos y callbacks prueban
+       límites específicos; HTTP de loopback acredita transferencia.
+     - Cortar y restaurar conectividad de origen sin reiniciar ni usar
+       Desktop; confirmar continuidad y consumo de una sola respuesta.
+   * - Formato incompatible sin Bridge
+     - La selección manual no retira la fuente que funciona y muestra el
+       códec incompatible. Lo desconocido no se declara compatible.
+     - Aviso y continuidad observados en Roku, con un formato realmente
+       incompatible y una fuente compatible de control.
+   * - Navegación y persistencia
+     - Historial local descarta filas malformadas y conserva las válidas
+       y su orden con un doble del registro.
+     - Navegación, favoritos e historial tras cierre y reapertura
+       físicos, sin servicio Desktop.
+
+Los controles portables C#5 y el preflight net48 pertenecen al complemento,
+no a la cualificación física del canal. Ningún escenario local cambia
+`native=NOT_RUN` ni acredita la admisión de construcción.

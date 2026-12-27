@@ -18,7 +18,7 @@
       "entry": "Un cambio de fuente sintético con callbacks tardíos reproducibles.",
       "done": "Retirar nodo y temporizadores anteriores; aislar callbacks y contexto; reintentar de forma acotada sin afectar la fuente vigente.",
       "test": "BrightScript sobre VideoPlayer: A→B, error tardío de A, error actual de B y agotamiento; separar pruebas físicas.",
-      "residual": "Sonda de fuente y temporizador de alternativa VOD extraídos con equivalencia local. Quedan recargas superpuestas, avisos escalares idénticos y continuidad en Roku físico.",
+      "residual": "STOP opcional sólo usa el par host/SID original; reloj durante instalación Bridge queda cercado. Quedan recargas y avisos escalares idénticos después de instalar, además de continuidad física.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/vod_first_error.green.log",
@@ -31,7 +31,9 @@
         "build/roku-only/node/vod_route_module.after.log",
         ".agents/workspace/product-characterization/runs/coord-vod-selected-route-index/red.log",
         ".agents/workspace/product-characterization/runs/coord-vod-selected-route-index/green.log",
-        ".agents/workspace/product-characterization/runs/coord-vod-selected-route-index/producer.log"
+        ".agents/workspace/product-characterization/runs/coord-vod-selected-route-index/producer.log",
+        ".agents/workspace/roku-engineering/runs/coord-optional-stop-ownership/green.log",
+        "build/roku-only/node/bridge_position_phase.green.log"
       ],
       "kind": "workstream",
       "group": "playback",
@@ -53,14 +55,17 @@
       "entry": "Metadatos declarados y fixtures sintéticos identificados por contenedor y pistas.",
       "done": "Distinguir HLS, MPEG-TS progresivo, MP4 y fMP4; conservar fuentes desconocidas como no cualificadas; preferir AVC/AAC cuando la capacidad lo requiera.",
       "test": "BrightScript ejecuta la política productiva con metadatos contradictorios; HTTP y ffprobe validan fixtures, sin inferir decodificación Roku.",
-      "residual": "Contraste de fuentes autorizadas de CDN y pruebas físicas pendientes.",
+      "residual": "La ruta VOD prioriza compatible, luego desconocido, luego incompatible. La elección manual avisa sin interrumpir si falta helper. Quedan medios del CDN autorizado, capacidad de audio y prueba física.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-modular-playback/direct-media-loopback.json",
         ".agents/workspace/connection-lifecycle/runs/coord-modular-playback/media-green.log",
         ".agents/workspace/connection-lifecycle/runs/coord-selection-boundaries/declared-contract.log",
         ".agents/workspace/connection-lifecycle/runs/coord-selection-boundaries/direct-media-loopback.json",
-        "doc/engineering/multiplatform-reference-custody.rst"
+        "doc/engineering/multiplatform-reference-custody.rst",
+        ".agents/workspace/product-characterization/runs/coord-codec-variant-identity/green.log",
+        ".agents/workspace/roku-engineering/runs/coord-native-first-route/unknown.green.log",
+        ".agents/workspace/roku-engineering/runs/coord-direct-handoff-autonomy/current.log"
       ],
       "kind": "workstream",
       "group": "media",
@@ -947,7 +952,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-desktop/bridge/XuperTvBridge.cs en el corte vigente.",
       "done": "Aislar épocas, STOP y escritura en curso sin variar contrato de transporte ni crear dependencia Roku.",
       "test": "C# portable sobre selección, evento tardío y nuevo dueño; la prueba nativa residual pertenece a D02/R02.",
-      "residual": "Limpieza y salida tardía caracterizadas. El 502 de inicio se verifica bajo reemplazo o STOP antes y durante el envío, sin bloqueo en I/O. Quedan sesión HTTP completa, proceso real y Windows/NTFS.",
+      "residual": "La configuración del productor está separada; cierre interno y rechazo de trabajo con admisión capturada tras STOP verificados localmente. Quedan proceso, transporte completo y Windows reales.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-bridge-session-retirement/before.log",
@@ -975,7 +980,9 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-directory-cleanup/after.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-retired-exit/current.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-replaced-failure/red.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-replaced-failure/green.log"
+        ".agents/workspace/build-engineering/runs/coord-bridge-replaced-failure/green.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-producer-start-info/after.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-internal-shutdown/current.log"
       ],
       "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"
