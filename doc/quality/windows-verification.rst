@@ -82,8 +82,9 @@ del listener como evidencia sin adjudicarla PASS si falta el código de
 salida. No repitas Restore ni ResolveReferences: reutiliza el SDK, las
 referencias verificadas y la carpeta de evidencias anterior sin
 modificarlos. El listener puede reutilizar su ``Replay.exe`` anterior sólo si el
-archivo existe y su SHA-256 coincide con el registrado antes de la
-ejecución incompleta; si no puede comprobarse, recompila el arnés. No
+archivo existe, el recibo anterior contiene el mismo OID y el SHA-256
+coincide con el registrado antes de la ejecución incompleta. Si falta
+alguna de esas comprobaciones, recompila el arnés histórico. No
 transfieras el resultado previo al recibo nuevo.
 
 En la misma sesión PowerShell x64 con red externa desconectada, vuelve
@@ -136,7 +137,13 @@ a ``listener``, lo cual crea otra carpeta de evidencia::
    }
    $output = Join-Path $run 'fixture'
    $reuseListener = $null
-   if ($harness -eq 'listener') {
+   $previousRevision = $null
+   $previousRevisionPath = Join-Path $previous 'revision.txt'
+   if (Test-Path -LiteralPath $previousRevisionPath -PathType Leaf) {
+       $previousRevision = [string](Get-Content -Raw -LiteralPath $previousRevisionPath)
+       $previousRevision = $previousRevision.Trim()
+   }
+   if ($harness -eq 'listener' -and $previousRevision -ceq $expected) {
        $previousExe = Join-Path $previous 'listener/Replay.exe'
        $priorHashPath = Join-Path $previous 'listener.sha256'
        if ((Test-Path -LiteralPath $previousExe -PathType Leaf) -and
