@@ -4,7 +4,6 @@
     <field id="sessionStale" type="boolean" alwaysNotify="true" />
     <field id="showDebug" type="boolean" alwaysNotify="true" />
     <field id="showSettings" type="boolean" alwaysNotify="true" />
-    <field id="otaInfo" type="string" value="" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/ProtocolAndParentalControls.brs" />

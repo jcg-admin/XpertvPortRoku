@@ -1,0 +1,6 @@
+PASS {"actual":0,"expected":0,"label":"Session renewal does not trigger an OTA task"}
+PASS {"actual":1,"expected":1,"label":"Existing session still requests one automatic renewal"}
+PASS {"actual":false,"expected":false,"label":"Stale session notice is acknowledged"}
+PASS {"actual":1,"expected":1,"label":"Renewal already in progress does not restart"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL

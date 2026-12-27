@@ -280,12 +280,6 @@
       "sha256": "2847461e0cdae289b248a42fe65fb90534c01c0ee0972ab3d6df818c3bfe9662"
     },
     {
-      "path": ".agents/tools/ota.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
-      "sha256": "b665491ab95da4e7228b7d7512bf6c318b17e2318e1903187c9b162b192ac6c4"
-    },
-    {
       "path": ".agents/tools/packages.py",
       "purpose": "Inventario propio sin generar ZIP; escritor interno de la fachada autorizada",
       "disposition": "source_only_cli",

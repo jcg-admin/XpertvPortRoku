@@ -13,9 +13,6 @@ sub init()
     m.introDone    = false
     m.enteredHome  = false
     m.introTimer   = invalid
-    m.otaChecking  = false
-    m.lastOtaAt    = 0
-    m.otaTask      = invalid
     m.authDone     = v4a26()
     m.homeScreen.visible  = false
     m.setupScreen.visible = true
@@ -31,7 +28,6 @@ sub init()
         RegisterAccount()
     end if
     PlayStartupIntro()
-    CheckOtaKit(false)
 end sub
 sub PlayStartupIntro()
     if m.introTimer <> invalid then m.introTimer.control = "stop"
@@ -140,7 +136,6 @@ end sub
 sub OnSessionStale(event as Object)
     if event.GetData() <> true then return
     m.top.sessionStale = false
-    CheckOtaKit(true)
     if m.renewing = true then return
     if not v4a26() then return
     RegisterAccount()
@@ -246,7 +241,6 @@ sub OnRenewError(event as Object)
 end sub
 sub RenewFailed(why as String)
     m.renewing = false
-    CheckOtaKit(true)
     if v4a26() then return
     if m.retryDelay = invalid or m.retryDelay < 5
         m.retryDelay = 5
@@ -278,46 +272,4 @@ sub OnRetryTick(event as Object)
     if v4a26() then return
     m.setupScreen.status = "Conectando con XuperTV..."
     RegisterAccount()
-end sub
-sub CheckOtaKit(forceRenew as Boolean)
-    nowSec = CreateObject("roDateTime").AsSeconds()
-    if m.otaChecking = true then return
-    if m.lastOtaAt <> invalid and m.lastOtaAt > 0 and (nowSec - m.lastOtaAt) < 60 then return
-    m.lastOtaAt = nowSec
-    m.otaChecking = true
-    t = CreateObject("roSGNode", "OtaKitTask")
-    t.forceRenew = forceRenew
-    t.ObserveField("done", "OnOtaDone")
-    m.otaTask = t
-    t.control = "RUN"
-end sub
-sub OnOtaDone(event as Object)
-    m.otaChecking = false
-    t = m.otaTask
-    if t = invalid then return
-    st = SafeStr(t.status)
-    updated = (t.kitUpdated = true)
-    needsRenew = (t.needsRenew = true)
-    rBuild = CoerceInteger(t.remoteBuild)
-    lBuild = CoerceInteger(CreateObject("roAppInfo").GetValue("build_version"))
-    print "[XuperOTA] status="; st; " updated="; updated; " needsRenew="; needsRenew; " kitVer="; t.kitVer; " remoteBuild="; rBuild
-    v4a21_resetCache()
-    msg = "estado OTA desconocido"
-    if updated
-        Api_ClearPreferredPortalHost()
-        msg = "actualizado v" + CoerceInteger(t.kitVer).ToStr()
-    else if st = "ok_al_dia"
-        msg = "al dia"
-    else if st = "kit_invalido"
-        msg = "kit rechazado"
-    else if st = "error_red"
-        msg = "sin red"
-    end if
-    if rBuild > lBuild
-        msg = msg + " · ZIP v" + rBuild.ToStr() + " disponible en GitHub"
-    end if
-    m.top.otaInfo = msg
-    if updated and (needsRenew or not v4a26()) and not m.renewing
-        RegisterAccount()
-    end if
 end sub

@@ -78,8 +78,8 @@ def verify(dest, evolution_sha256=None):
             run(mode, [py, __file__, "--check", mode], tools=("ffmpeg",) if mode == "resources" else ())
         run("source_inventory", [py, ".agents/tools/packages.py", "plan"])
         brs = ROOT.parent / ".xpr/node_modules/.bin/brs"
-        for script in ("quality", "bridge", "windows_hls", "catalog", "ota", "subtitles", "probe", "audio"):
-            interpreter = (shutil.which("brs") or brs) if script in ("quality", "catalog", "ota") else brs
+        for script in ("quality", "bridge", "windows_hls", "catalog", "subtitles", "probe", "audio"):
+            interpreter = (shutil.which("brs") or brs) if script in ("quality", "catalog") else brs
             extra = ("ffmpeg", "ffprobe") if script == "audio" else ()
             run("regression" if script == "quality" else script, [py, f".agents/tools/{script}.py"],
                 tools=("git", "node", interpreter, *extra))
