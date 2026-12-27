@@ -441,29 +441,8 @@ sub OnVodPageResp(event as Object)
     m.vodPage = m.pendingVodPage
     newItems = data.assetList
     previousCount = m.rawItems.Count()
-    total = data.totalSize
-    totalType = LCase(Type(total))
-    if totalType = "integer" or totalType = "roint" or totalType = "longinteger" or totalType = "rolonginteger" or totalType = "float" or totalType = "rofloat" or totalType = "double" or totalType = "rodouble"
-        if total >= 0 then m.vodTotal = total
-    end if
-    ' Conserva el primero; no colapsa IDs con distinta capitalización.
-    seenIds = {}
-    seenIds.SetModeCaseSensitive()
-    for each item in m.rawItems
-        if Type(item) = "roAssociativeArray"
-            contentId = SafeStr(item.contentId)
-            if contentId <> "" then seenIds[contentId] = true
-        end if
-    end for
-    for each item in newItems
-        if Type(item) = "roAssociativeArray"
-            contentId = SafeStr(item.contentId)
-            if contentId = "" or not seenIds.DoesExist(contentId)
-                m.rawItems.Push(item)
-                if contentId <> "" then seenIds[contentId] = true
-            end if
-        end if
-    end for
+    m.vodTotal = ResolveVodPageTotal(data.totalSize, m.vodTotal)
+    MergeVodPageRows(m.rawItems, newItems)
     retryingPartial = m.vodRetryInFlight = true
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false

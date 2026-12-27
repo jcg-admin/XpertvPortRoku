@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join,resolve} from "node:path";
+import {dirname,join,resolve} from "node:path";
 
 const [brs, source, phase="green"] = process.argv.slice(2);
 assert.ok(["red","green"].includes(phase));
@@ -15,6 +15,9 @@ const bodies = routines.map(name => {
   assert.ok(match, name);
   return match[0];
 });
+if (app.includes("MergeVodPageRows(")) {
+  bodies.push(readFileSync(join(dirname(source), "../source/VodCatalogPageData.brs"), "utf8"));
+}
 const tests = new URL("../../tests/roku/", import.meta.url);
 const temp = mkdtempSync(join(tmpdir(), "xpr-live-category-"));
 try {

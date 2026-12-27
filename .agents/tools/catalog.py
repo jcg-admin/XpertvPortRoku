@@ -131,6 +131,11 @@ def run(revision):
     for file, names in SOURCES.items():
         source = (revision_bytes(ROOT, revision, file).decode() if revision
                   else current(ROOT / APP, file).read_text())
+        if "MergeVodPageRows(" in source:
+            data_path = "source/VodCatalogPageData.brs"
+            helper = (revision_bytes(ROOT, revision, data_path).decode() if revision
+                      else current(ROOT / APP, data_path).read_text())
+            blocks.append(helper)
         for name in names.split():
             match, = re.findall(rf"^(?:sub|function) {name}\(.*?^end (?:sub|function)\b",
                                 source, re.M | re.S)

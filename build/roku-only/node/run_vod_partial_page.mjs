@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 const [brs, source, phase] = process.argv.slice(2);
 assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "filtered-red", "filtered-page-red", "first-page-red", "filter-pending-red", "green"].includes(phase));
@@ -27,6 +27,9 @@ function extract(name, fallback) {
 if (["filter-pending-red", "green"].includes(phase)) symbols.push("CycleVodFilter");
 const blocks = symbols.map(name => extract(name)).concat(Object.entries(optional)
   .map(([name, fallback]) => extract(name, fallback)));
+if (app.includes("MergeVodPageRows(")) {
+  blocks.push(readFileSync(join(dirname(source), "../source/VodCatalogPageData.brs"), "utf8"));
+}
 const fixture = readFileSync(new URL("../../../tests/roku/VodPartialPageFixture.brs", import.meta.url), "utf8");
 const check = readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8");
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-partial-"));
