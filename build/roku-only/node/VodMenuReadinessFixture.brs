@@ -38,7 +38,7 @@ sub Main()
     second.mediaCode = "second"
     subtitle = { lang:"spa", url:"fixture.srt" }
     license = { variants:[first, second], subs:[subtitle], duration:90 }
-    slb = { cdn_list:[] }
+    slb = { cdn_list:[{ tag:"vod", main_addr:"source.invalid", url_list:[{ url:"fixture-cdn", tag:"free" }] }] }
     OnVodLicResp(VodPortalNotice(m.licTask, license))
     quality = GetQualityChoices()
     check_value("Provisional license cannot expose an executable quality", "none", quality[0].kind)
@@ -61,5 +61,6 @@ sub Main()
     previous = m.directCalls
     ApplyAudioChoice({ kind:"variant", varIdx:target, label:"fixture" })
     check_value("Current manual audio still switches and preserves title", true, m.directCalls = previous + 1 and m.manualAudioSet and m.top.vodContentId = "fixture-title")
+    if CheckVodTitleRecovery() then CharacterizeNewVodTitle()
     print "FAILURES="; m.failures
 end sub
