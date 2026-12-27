@@ -24,6 +24,7 @@
   <script type="text/brightscript" uri="pkg:/source/PortalApi.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalSessionState.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalIdentityHelpers.brs" />
+  <script type="text/brightscript" uri="pkg:/components/LivePlaybackRecovery.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen.brs" />
   <children>
     <Rectangle id="background" width="1920" height="1080" color="0x06070BFF" />

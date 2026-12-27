@@ -14,9 +14,11 @@ function routine(data, symbol) {
 const [source, brs] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_live_recovery_transition.mjs SOURCE BRS");
 const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
+const recovery = readFileSync(join(source, "components/LivePlaybackRecovery.brs"), "utf8");
 const utilities = readFileSync(join(source, "source/ChannelUtilities.brs"), "utf8");
 const parts = [
-  ...["RecoveryKey", "RecoveryEligible", "OnRecoveryTransition", "LiveStableId", "IsLocked"]
+  ...["RecoveryKey", "RecoveryEligible", "OnRecoveryTransition"].map((name) => routine(recovery, name)),
+  ...["LiveStableId", "IsLocked"]
     .map((name) => routine(home, name)),
   ...["SafeStr", "IsValidStr"].map((name) => routine(utilities, name)),
   readFileSync(new URL("LiveRecoveryTransitionFixture.brs", import.meta.url), "utf8"),
