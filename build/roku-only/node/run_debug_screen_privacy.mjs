@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [interpreter, phase] = process.argv.slice(2);
-assert.ok(["red", "green"].includes(phase));
+assert.ok(["red", "ota-red", "green"].includes(phase));
 const root = new URL("../../../", import.meta.url);
 function getRoutine(path, name) {
   const product = readFileSync(new URL(path, root), "utf8");
@@ -40,7 +40,7 @@ try {
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]);
   assert.equal(outcomes.length, 11);
-  assert.equal(outcomes.filter((mark) => mark === "FAIL").length, phase === "red" ? 5 : 0);
+  assert.equal(outcomes.filter((mark) => mark === "FAIL").length, phase === "red" ? 5 : phase === "ota-red" ? 1 : 0);
 } finally {
   rmSync(lab, {recursive: true, force: true});
 }

@@ -45,7 +45,7 @@ sub Main()
     check_value("Portal identifier never rendered", true, Instr(1, output, "synthetic-portal") = 0)
     check_value("Freeform OTA diagnostics never rendered", true, Instr(1, output, "synthetic-endpoint") = 0)
     check_value("Channel version remains usable", true, Instr(1, output, "Canal sintético 1.2.3") > 0)
-    check_value("Known kit mode and version remain usable", true, Instr(1, output, "GitHub OTA v7") > 0)
+    check_value("Stored OTA origin cannot be shown as active", true, Instr(1, output, "paquete local v7") > 0 and Instr(1, output, "GitHub OTA") = 0)
     check_value("Device model remains usable", true, Instr(1, output, "Modelo sintético") > 0)
     check_value("Known codec remains usable", true, Instr(1, output, "AVC") > 0)
     m.kit = invalid
