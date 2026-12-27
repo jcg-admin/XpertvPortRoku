@@ -267,3 +267,39 @@ emisores con `playing` igual no tienen el mismo efecto. Con rechazo del
 reemplazo se reutiliza el nodo; la distinción por identidad no cubre
 ese flujo. Las pruebas usan dobles. No acreditan liberación de decoder,
 orden temporal de SceneGraph ni renderizado en el Roku.
+
+### Próximos encargos acotados y evidencia exigida
+
+Los siguientes casos se proponen para verificación independiente; no son
+resultados ni autorizan una ejecución nativa.
+
+- **Video (Roku Engineering, verificación de Quality).** En SGDEX,
+  `extensions/SGDEX/Views/VideoView/VideoView.brs:102–141` crea el nodo
+  y retira observadores antes de detenerlo y separarlo; en :240–255 lo
+  recrea para algunas transiciones, no para todas. Para XuperTV se
+  propone renovar sólo al reintentar VOD directo tras error con el
+  mismo título y contexto de serie, manteniendo las guardas existentes.
+  Comparar reintento elegible, fin normal y título nuevo; estos dos
+  últimos deben reutilizar. Comprobar un solo `play`, que A no altere B
+  con valores iguales y que los avisos legítimos de B sí se apliquen.
+  Si falla el reemplazo o se reutiliza el mismo nodo, no se demuestra
+  la procedencia de dos valores escalares iguales.
+- **Audio (Roku Engineering, verificación de Quality).** El ejemplo
+  Dolby `components/HomeScene.brs:56–64,85–86` consulta la capacidad
+  E-AC-3, advierte y separa esa decisión de la orden de reproducción.
+  Probar sólo que la lista de pistas anterior no cambie selección ni
+  interfaz antes de instalar la nueva fuente VOD y que la lista vigente
+  sí se procese después. No incorporar `CanDecodeAudio` sin evidencia
+  fiable de su alcance; capacidad declarada no equivale a audibilidad.
+- **Red (Roku Engineering, verificación de Quality).** Network Benchmark
+  `src/source/commands/NetworkBenchmarkCommand.brs:5,17–19,39–60,67–77`
+  separa resultados de red y servicio por solicitud y retira sus
+  escuchas. Verificar que un aviso ajeno en el puerto dedicado no
+  complete la transferencia activa y que el intento incompleto se
+  cancele al salir. Un evento del puerto no demuestra acceso a
+  Internet ni recuperación de Portal o del origen multimedia.
+
+Se emplean fuentes verificadas de Library como referencias, sin copiar
+código o dependencias. Las comprobaciones nativas de estos casos
+siguen `NOT_RUN`; los dobles no acreditan orden de SceneGraph, audio
+audible, liberación del decoder ni conectividad del dispositivo.
