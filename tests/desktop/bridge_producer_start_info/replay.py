@@ -26,8 +26,10 @@ def main():
     helper = lifecycle.read_text(encoding="utf-8")
     methods = ""
     if "private static ProcessStartInfo BuildTranscodeStartInfo(" in helper:
-        methods = helper[helper.index("        private static ProcessStartInfo BuildTranscodeStartInfo("):
-                         helper.index("        private void ObserveTranscodeExit(")]
+        begin = helper.index("        private static ProcessStartInfo BuildTranscodeStartInfo(")
+        closing = "\n        }"
+        end = helper.index(closing, begin) + len(closing)
+        methods = helper[begin:end]
     program = output / "StartInfo.cs"
     program.write_text("using System.Diagnostics;\ninternal sealed partial class Replay {\n"
                        "private static ProcessStartInfo Build(string ffmpegPath, string args) {\n"
