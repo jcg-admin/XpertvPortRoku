@@ -585,9 +585,10 @@ namespace XuperTvBridge
                         return true;
                     }
                 }
-                if (activeExited)
+                int exitCode;
+                if (TryReadOwnedProducerExit(proc, owner, out exitCode))
                 {
-                    Log(string.Format("ffmpeg salió prematuramente (code={0}, enc={1})", activeExitCode, enc));
+                    Log(string.Format("ffmpeg salió prematuramente (code={0}, enc={1})", exitCode, enc));
                     return false;
                 }
                 Thread.Sleep(120);

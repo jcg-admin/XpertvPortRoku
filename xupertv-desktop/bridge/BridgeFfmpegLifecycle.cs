@@ -37,5 +37,17 @@ namespace XuperTvBridge
                 activeExited = true;
             }
         }
+        private bool TryReadOwnedProducerExit(Process producer, long owner, out int exitCode)
+        {
+            lock (procLock)
+            {
+                exitCode = 0;
+                if (!running || sessionEpoch != owner ||
+                    !ReferenceEquals(activeFfmpeg, producer) || !activeExited) return false;
+                exitCode = activeExitCode;
+                return true;
+            }
+        }
+
     }
 }
