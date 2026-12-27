@@ -1,0 +1,51 @@
+function ReadNode() as Object
+    return m.node
+end function
+function ReadCues() as Object
+    return m.cues
+end function
+function SameTask(task as Object) as Boolean
+    return task.url = m.url
+end function
+sub StopObserving(field as String)
+    m.observed = field
+end sub
+sub FlashAV(message as String)
+    m.notice = message
+end sub
+
+sub Main()
+    m.failures = 0
+    m.subLabel = {text: ""}
+    m.subShadow = {text: ""}
+    m.subGroup = {visible: false}
+    m.subCache = {}
+    m.subCues = []
+    m.subLangIdx = 0
+    m.subCueIdx = 0
+    m.subOffset = 0.0
+    m.video = {position: 0.75}
+    stale = {url: "retired", isSameNode: SameTask, UnobserveField: StopObserving}
+    owned = {url: "selected", isSameNode: SameTask, UnobserveField: StopObserving}
+    m.srtTask = owned
+    cues = [{s: 0.5, e: 1.0, t: "Cue A"}, {s: 2.0, e: 3.0, t: "Cue B"}]
+    OnSrtParsed({GetRoSGNode: ReadNode, GetData: ReadCues, node: stale, cues: cues})
+    check_value("Retired task neither displays nor fills cache", true, m.subCache.Count() = 0 and not m.subGroup.visible and m.srtTask.url = "selected")
+    OnSrtParsed({GetRoSGNode: ReadNode, GetData: ReadCues, node: owned, cues: cues})
+    check_value("Owned result releases its observer and task", true, owned.observed = "cues" and m.srtTask = invalid)
+    check_value("Owned result caches cues and draws fractional position", true, m.subCache.selected.Count() = 2 and m.subGroup.visible and m.subLabel.text = "Cue A" and m.subShadow.text = "Cue A")
+    OnSrtParsed({GetRoSGNode: ReadNode, GetData: ReadCues, node: owned, cues: []})
+    check_value("Queued duplicate cannot erase current caption", "Cue A", m.subLabel.text)
+    m.video.position = 2.5
+    LoadSub("selected")
+    check_value("Cached selection draws new position without creating a task", true, m.srtTask = invalid and m.subLabel.text = "Cue B" and m.subGroup.visible)
+    SubOff()
+    check_value("Off clears caption and shadow without discarding title cache", true, not m.subGroup.visible and m.subLabel.text = "" and m.subShadow.text = "" and m.subCache.Count() = 1)
+    m.srtTask = owned
+    OnSrtParsed({GetRoSGNode: ReadNode, GetData: ReadCues, node: owned, cues: []})
+    check_value("Empty owned result hides captions and emits notice", true, not m.subGroup.visible and m.notice = "Subtítulo vacío" and m.srtTask = invalid)
+    m.srtTask = stale
+    ResetSubContent()
+    check_value("Title reset retires pending task and invalidates title cache", true, stale.control = "STOP" and stale.observed = "cues" and m.srtTask = invalid and m.subCache.Count() = 0 and m.subLangIdx = -1)
+    print "FAILURES="; m.failures.ToStr()
+end sub
