@@ -16,30 +16,39 @@ GATE = Path(__file__).resolve().with_name("git_gate.py")
 OID = re.compile(r"[0-9a-f]{40}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 TARGET_REF = "refs/xpr/verified-bundle-target"
+CHECKOUT_OPTIONS = (
+    ("core.autocrlf", "--type=bool-or-str", {"true", "false", "input"}),
+    ("core.eol", None, {"lf", "crlf", "native"}),
+    ("core.safecrlf", "--type=bool-or-str", {"true", "false", "warn"}),
+)
 
 
 class IntegrationError(ValueError):
     """Rechaza el plan antes de modificar la rama."""
 
 
-def process(args, repo):
+def process(args, repo, *, read_checkout_config=False):
     env = {key: value for key, value in os.environ.items()
            if not key.startswith("GIT_")}
     env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_NOSYSTEM": "1",
                 "GIT_CONFIG_GLOBAL": os.devnull, "GIT_NO_REPLACE_OBJECTS": "1",
                 "GIT_NO_LAZY_FETCH": "1"})
+    if read_checkout_config:
+        # Consultar sólo claves explícitas; no heredar inyecciones GIT_CONFIG_*.
+        env.pop("GIT_CONFIG_NOSYSTEM")
+        env.pop("GIT_CONFIG_GLOBAL")
     return subprocess.run(args, cwd=repo, env=env, capture_output=True, timeout=180)
 
 
-def git_result(repo, *args):
+def git_result(repo, *args, checkout_options=()):
     return process(["git", "-c", "protocol.allow=never", "-c",
                     "protocol.file.allow=always", "-c", f"core.hooksPath={os.devnull}",
                     "-c", "core.fsmonitor=false", "-c", "gc.auto=0",
-                    "-c", "maintenance.auto=false", *map(str, args)], repo)
+                    "-c", "maintenance.auto=false", *checkout_options, *map(str, args)], repo)
 
 
-def git(repo, *args):
-    result = git_result(repo, *args)
+def git(repo, *args, checkout_options=()):
+    result = git_result(repo, *args, checkout_options=checkout_options)
     if result.returncode:
         raise IntegrationError(result.stderr.decode("utf-8", "replace").strip()
                                or "Git command failed")
@@ -116,13 +125,28 @@ def verify_paths(repo, revision):
                 raise IntegrationError(f"Windows casefold collision: {other!r}, {path!r}")
 
 
-def current_checkout(repo):
+def verified_checkout_options(repo):
+    """Conserva semántica EOL sin habilitar otros valores de Git config."""
+    options = []
+    for name, kind, allowed in CHECKOUT_OPTIONS:
+        command = ["git", "config", *([kind] if kind else []), "--get", name]
+        result = process(command, repo, read_checkout_config=True)
+        if result.returncode == 1 and not result.stderr:
+            continue
+        value = result.stdout.decode("ascii").rstrip("\r\n").lower()
+        if result.returncode or value not in allowed:
+            raise IntegrationError(f"Unsupported Git checkout setting: {name}")
+        options.extend(("-c", f"{name}={value}"))
+    return tuple(options)
+
+
+def current_checkout(repo, checkout_options=()):
     head = git(repo, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
     branch = git_result(repo, "symbolic-ref", "--quiet", "HEAD")
     if branch.returncode:
         raise IntegrationError("A local branch is required; detached HEAD")
     if git(repo, "status", "--porcelain=v1", "-z", "--untracked-files=all",
-           "--ignore-submodules=none"):
+           "--ignore-submodules=none", checkout_options=checkout_options):
         raise IntegrationError("dirty working tree or index")
     for name in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply", "sequencer"):
         marker = Path(os.fsdecode(git(repo, "rev-parse", "--git-path", name).strip()))
@@ -255,7 +279,8 @@ def integrate(mode, repo, manifest=None, bundle_dir=None, requested_target=None)
     if manifest is not None:
         manifest = manifest.resolve(strict=True)
         record = read_manifest(manifest)
-    head, branch = current_checkout(root)
+    checkout_options = verified_checkout_options(root)
+    head, branch = current_checkout(root, checkout_options)
     with TemporaryDirectory(prefix="xpr-git-integration-") as directory:
         work = Path(directory)
         lab = work / "verify"
@@ -287,13 +312,14 @@ def integrate(mode, repo, manifest=None, bundle_dir=None, requested_target=None)
                                        (gate.stdout + gate.stderr).decode("utf-8", "replace"))
         status = "already_integrated" if integrated else "ready"
         if mode == "apply" and not integrated:
-            if current_checkout(root) != (head, branch):
+            if current_checkout(root, checkout_options) != (head, branch):
                 raise IntegrationError("Checkout changed after verification")
             git(root, "fetch", "--no-tags", "--no-write-fetch-head", "--", lab, TARGET_REF)
-            if current_checkout(root) != (head, branch):
+            if current_checkout(root, checkout_options) != (head, branch):
                 raise IntegrationError("Checkout changed before fast-forward")
-            git(root, "merge", "--ff-only", "--no-autostash", "--no-overwrite-ignore", "--", target)
-            if current_checkout(root) != (target, branch):
+            git(root, "merge", "--ff-only", "--no-autostash", "--no-overwrite-ignore", "--", target,
+                checkout_options=checkout_options)
+            if current_checkout(root, checkout_options) != (target, branch):
                 raise IntegrationError("Fast-forward did not leave the expected clean checkout")
             status = "applied"
         return {"status": status, "base": base, "sha256_authority": authority, "original_head": head,

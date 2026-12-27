@@ -47,7 +47,7 @@ class IntegrateBundlesTests(unittest.TestCase):
     def commit(self, path, subject):
         file = self.source / path
         file.parent.mkdir(exist_ok=True, parents=True)
-        file.write_text(path + "\n")
+        file.write_bytes((path + "\n").encode("utf-8"))
         self.git(self.source, "add", "--", path)
         self.git(self.source, "commit", "-qm", subject, "-m", "Preserve a verifiable test fixture.")
         return self.git(self.source, "rev-parse", "HEAD")
