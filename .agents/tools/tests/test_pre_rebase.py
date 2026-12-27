@@ -89,6 +89,13 @@ class PreRebaseTest(unittest.TestCase):
         self.git("update-ref", "refs/remotes/origin/release", self.private)
         self.assert_blocked("--force-rebase", self.published)
 
+    def test_update_refs_cannot_move_a_protected_local_tip(self):
+        self.git("update-ref", "refs/heads/main", self.private)
+        self.git("switch", "-qc", "destination", self.published)
+        destination = self.commit("new-base")
+        self.git("switch", "-q", "private")
+        self.assert_blocked("--update-refs", "--onto", destination, self.published)
+
     def test_root_rewrite_is_blocked(self):
         self.assert_blocked("--root", "--force-rebase")
 
