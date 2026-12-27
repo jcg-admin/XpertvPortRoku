@@ -1,0 +1,60 @@
+using System;
+
+internal sealed partial class Replay
+{
+    private readonly object procLock = new object();
+    private Process activeFfmpeg;
+    private int activeExitCode;
+    private bool activeExited;
+
+    private sealed class Process
+    {
+        public event EventHandler Exited;
+        public int Code;
+        public int ReadCount;
+        public bool Unavailable;
+
+        public int ExitCode
+        {
+            get
+            {
+                ReadCount++;
+                if (Unavailable) throw new InvalidOperationException();
+                return Code;
+            }
+        }
+
+        public void RaiseExit()
+        {
+            Exited(this, EventArgs.Empty);
+        }
+    }
+
+    private static void Check(bool valid, string label)
+    {
+        if (!valid) throw new InvalidOperationException(label);
+        Console.WriteLine("PASS " + label);
+    }
+
+    private static int Main()
+    {
+        var fixture = new Replay();
+        var retired = new Process { Code = 17 };
+        var current = new Process { Code = 42 };
+        fixture.Bind(retired);
+        fixture.Bind(current);
+        fixture.activeFfmpeg = current;
+        retired.RaiseExit();
+        Check(!fixture.activeExited && fixture.activeExitCode == 0 && retired.ReadCount == 0,
+            "Retired process event does not modify the active lifecycle");
+        current.RaiseExit();
+        Check(fixture.activeExited && fixture.activeExitCode == 42 && current.ReadCount == 1,
+            "Current process event records the real exit code");
+        fixture.activeExited = false;
+        current.Unavailable = true;
+        current.RaiseExit();
+        Check(fixture.activeExited && fixture.activeExitCode == -1 && current.ReadCount == 2,
+            "Unavailable exit code still reports current process completion");
+        return 0;
+    }
+}
