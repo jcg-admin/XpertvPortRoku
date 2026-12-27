@@ -21,6 +21,69 @@ DIRECTORIO`` con destinos nuevos, separados y fuera de ``dist/``.
 ``node build/roku/compile_sources.mjs --toolchain DIRECTORIO`` sólo verifica
 fuentes. Ninguno construye un distribuible ni acredita ejecución nativa.
 
+Alcance y controles antes de la entrega
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Esta vista de preparación no cambia estados ni duplica el backlog. Los
+criterios vigentes siguen en la fuente
+:download:`del Sprint de distribución propia <../project-management/planning/backlog/own-distribution-sprint.json>`.
+Un control local acredita sólo el escenario, entorno y revisión de su
+recibo; no acredita la cualificación del ZIP o EXE.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Frente
+     - Hecho y evidencia local
+     - Pendiente y criterio verificable
+   * - Roku: módulos y nombres
+     - Separación en fuentes, pruebas y preparación; la norma
+       :doc:`/standards/roku-naming` distingue código propio e historia.
+     - Auditar altas y renombres del corte y sus referencias; verificar
+       compilación, miembros del ZIP y ausencia de componentes OTA retirados
+       en la revisión exacta, sin reescribir evidencia.
+   * - Roku: catálogo, navegación y recuperación
+     - Hay controles dirigidos en ``CatalogViewportTests.brs``,
+       ``LiveCatalogErrorOwnerTests.brs`` y
+       ``tests/roku/catalog_timeout/run_attempt_lifecycle.mjs``.
+     - Confirmar catálogo Live/VOD, selección y retorno de foco con control
+       remoto, recuperación tras cambio de red y respuesta tardía sin
+       sustituir el estado vigente. Separar silencio de red, rechazo y
+       recuperación; no atribuirles éxito físico por los dobles.
+   * - Roku: Live, VOD, audio y subtítulos
+     - Los recibos locales sin OTA separan regresiones, loopback y
+       compilación; el modelo cubre transiciones, no decodificación nativa.
+     - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
+       distinguir primer cuadro/audio de continuidad, cambiar fuente o
+       canal, y comprobar pista de audio, subtítulos y recuperación.
+   * - Bridge: interfaz y HTTP/TCP
+     - El proyecto net48 contiene WinForms y un listener TCP; la prueba
+       ``tests/desktop/bridge_http_loopback/replay.py`` es local y acotada.
+     - Con el EXE propio en Windows, abrir/cerrar la UI e iniciar/detener
+       el listener; verificar una solicitud válida y el rechazo de una
+       inválida, sin confundir respuesta HTTP con operación cumplida.
+   * - Bridge: sesión, STOP y recursos
+     - Los casos ``SessionResponseCharacterization.cs`` y
+       ``SessionSequenceCharacterization.cs`` son evidencia de
+       caracterización, no prueba del EXE de este Sprint.
+     - Abrir dos sesiones sucesivas; verificar que STOP de una no retire
+       a la otra, que las respuestas tardías no mezclen sesiones y que el
+       proceso, sus streams y recursos temporales efectivamente se liberen.
+   * - Bridge: FFmpeg, audio y HLS
+     - La fuente identifica sondeo de encoder y selección de audio; el
+       :doc:`/architecture/bridge` conserva los límites del diagnóstico.
+     - En Windows, fijar binario y huella de FFmpeg; comprobar encoder
+       efectivo y pista seleccionada con material sintético. Verificar
+       playlist y segmentos de la sesión activa y cierre de HLS tras STOP.
+       La capacidad anunciada no demuestra el encoder utilizado.
+   * - Quality Gate y cualificación
+     - Los controles de preparación se mantienen separados de la decisión
+       de admisión; el último expediente sin OTA no admite empaquetado.
+     - Vincular resultados y huellas a revisión y acción exactas; no
+       construir sin Dirección. Verificar por separado el ZIP en Roku
+       físico y el EXE en Windows por SHA-256, sin heredar otra campaña.
+
 Antes de construir, ``sh build/roku/plan_package.sh check-authority OID
 EVIDENCIA_JSON`` comprueba el Gate de empaquetado para esa revisión. Se
 distinguen pruebas funcionales RED/GREEN, multimedia loopback y delta
