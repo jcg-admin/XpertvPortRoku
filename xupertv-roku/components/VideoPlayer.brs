@@ -1784,6 +1784,8 @@ sub OnVideoState(event as Object)
             if m.vodDurTask <> invalid then StopVodDurTask()
             SetVodPlaybackState("PLAYBACK_FAILED")
         else if state = "finished"
+            if m.tsProxyTask <> invalid then StopTsProxy()
+            if m.vodDurTask <> invalid then StopVodDurTask()
             SetVodPlaybackState("PLAYBACK_FINISHED")
         end if
     end if
