@@ -4,6 +4,10 @@ sub Main()
     samples = [{ label: "Missing code", body: "{}" },
         { label: "Object code", body: "{""returnCode"":{}}" },
         { label: "Array code", body: "{""returnCode"":[]}" }]
+    if m.checkScalarTypes = true
+        samples.Push({ label: "Boolean code", body: "{""returnCode"":true}" })
+        samples.Push({ label: "Fractional code", body: "{""returnCode"":1.5}" })
+    end if
     for each sample in samples
         reset_net(endpoints,[200,503])
         m.responses = [sample.body,""]
@@ -16,6 +20,13 @@ sub Main()
     PortalRequestTask()
     check_value("Scalar application refusal is unchanged", true, refused = m.top.rawResp)
     check_value("Application refusal remains terminal", 1, m.sent.Count())
+    if m.checkScalarTypes = true
+        refused = "{""returnCode"":17}"
+        reset_net(endpoints,[200,503])
+        m.responses = [refused,""]
+        PortalRequestTask()
+        check_value("Integer application refusal remains a terminal result", true, m.sent.Count() = 1 and refused = m.top.rawResp and m.localSelection = 0)
+    end if
     accepted = "{""returnCode"":0}"
     reset_net(endpoints,[503,200])
     m.responses = ["",accepted]
