@@ -610,6 +610,25 @@
         "kind": "bright_script",
         "passed": 10
       }
+    },
+    {
+      "key": "live-recover-promoted-hls-origin",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar el origen alterno autorizado cuando el proxy vigente cambia a master o MAP y falla el Video.",
+      "outcome": "La rama Live usa una sola vez el par URL y encabezados del alterno seleccionado, sólo con época y contenido local vigentes.",
+      "residual": "Sin contexto de época o mapa inequívoco se conserva el fallback. Faltan clientes reales, avisos posteriores al cambio, decodificación y caducidad independiente del error.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "05b8bcfa8b66f02b195de739228f9a4e8a446d8b",
+        "path": ".agents/workspace/product-characterization/runs/coord-owned-responses/hls-check.log",
+        "sha256": "68b66332a3c4d999138f2498a03d86e1de3190b63a88e85a96db682a61b545a3",
+        "kind": "bright_script",
+        "passed": 36
+      }
     }
   ]
 }
