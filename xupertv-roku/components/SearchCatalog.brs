@@ -59,7 +59,7 @@ function AppendSearchRows(items as Object, group as Dynamic, listField as String
     validGroup = rows.Count() = 0
     allowedRows = []
     for each row in rows
-        if Type(row) = "roAssociativeArray"
+        if IsMergeableVodRow(row)
             validGroup = true
             if not IsLocked(row) then allowedRows.Push(row)
         end if
