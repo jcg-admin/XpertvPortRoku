@@ -924,6 +924,11 @@ sub ShowFavToast(msg as String)
     t.control = "start"
 end sub
 sub OnFavToastHide(event as Object)
+    if m.favToastTimer = invalid then return
+    owner = event.GetRoSGNode()
+    if owner = invalid then return
+    if not m.favToastTimer.IsSameNode(owner) then return
+    m.favToastTimer = invalid
     if m.recoveryState <> "RECOVERING" and m.recoveryState <> "FAILED"
         m.player.statusMessage = ""
     end if
