@@ -118,5 +118,17 @@ sub Main()
         keptLive = m.player.visible and m.section = "vivo" and outgoing.control = "RUN"
         check_value("Whitespace query does not leave Live or submit search", true, keptLive and m.submitted = "")
     end if
+    if IncludeColumnsOwnerCase()
+        ArmCatalogFixture()
+        columns = {control:"RUN"}
+        m.catTask = columns
+        m.navCursor = 2
+        EnterContent()
+        CloseSearch("ignored", true)
+        check_value("Canceling Search preserves the in-flight Live columns", true, m.catTask <> invalid and columns.control = "RUN")
+        EnterContent()
+        CloseSearch("channel", false)
+        check_value("Confirmed Search retires the in-flight Live columns", true, m.catTask = invalid and columns.control = "STOP" and m.submitted = "channel")
+    end if
     print "FAILURES=";m.failures
 end sub

@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 const [brs, source, phase = "green"] = process.argv.slice(2);
-assert.ok(["green", "red", "preview-red", "blank-red"].includes(phase));
+assert.ok(["green", "red", "preview-red", "blank-red", "columns-owner-red"].includes(phase));
 let app = readFileSync(source, "utf8");
 if (!/^sub RetireSearchTask\(/mi.test(app)) {
   app += "\n" + readFileSync(join(dirname(source), "SearchCatalog.brs"), "utf8");
@@ -27,7 +27,8 @@ const work = mkdtempSync(join(tmpdir(), "xpr-search-focus-"));
 try {
   writeFileSync(join(work, "manifest"), "title=Search focus probe\nmajor_version=1\n");
   const script = join(work, "probe.brs");
-  writeFileSync(script, [...code, `function IncludeBlankQueryCase() as Boolean\nreturn ${["blank-red", "green"].includes(phase)}\nend function`, `function IncludeLivePreviewCases() as Boolean\nreturn ${phase !== "red"}\nend function`, ...["CatalogRailFixture.brs", "check_value.brs"].map(
+  const checkColumns = ["green", "columns-owner-red"].includes(phase);
+  writeFileSync(script, [...code, `function IncludeColumnsOwnerCase() as Boolean\nreturn ${checkColumns}\nend function`, `function IncludeBlankQueryCase() as Boolean\nreturn ${["blank-red", "green", "columns-owner-red"].includes(phase)}\nend function`, `function IncludeLivePreviewCases() as Boolean\nreturn ${phase !== "red"}\nend function`, ...["CatalogRailFixture.brs", "check_value.brs"].map(
     (name) => readFileSync(new URL(name, base), "utf8"))].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);
@@ -37,7 +38,8 @@ try {
   const expected = phase === "red"
     ? ["FAIL", "PASS", "PASS", "FAIL", "PASS", "PASS", "FAIL", "PASS"]
     : [...Array(10).fill("PASS"), phase === "preview-red" ? "FAIL" : "PASS"];
-  if (phase === "blank-red" || phase === "green") expected.push(phase === "blank-red" ? "FAIL" : "PASS");
+  if (phase === "blank-red" || checkColumns) expected.push(phase === "blank-red" ? "FAIL" : "PASS");
+  if (checkColumns) expected.push("PASS", phase === "columns-owner-red" ? "FAIL" : "PASS");
   assert.deepEqual(observed, expected);
 } finally {
   rmSync(work, {recursive:true,force:true});
