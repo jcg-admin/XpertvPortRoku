@@ -1,0 +1,5 @@
+FAIL {"actual":false,"expected":true,"label":"Unmatched current ID does not mark any track active"}
+PASS {"actual":true,"expected":true,"label":"Matching native ID selects exactly its own row"}
+PASS {"actual":true,"expected":true,"label":"Missing effective identity retains existing default"}
+FAILURES= 1
+SUMMARY red 2 PASS 1 FAIL
