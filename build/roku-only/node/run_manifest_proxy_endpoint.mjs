@@ -28,6 +28,7 @@ function routine(component, name) {
   assert.ok(found, name);
   return found[0];
 }
+const transport = phase === "before" ? player : "components/LiveManifestTransport";
 let server = routine(manifest, "RunProxy");
 for (const [name, dummy] of [
   ["roStreamSocket", "FixtureSocket()"],
@@ -42,7 +43,7 @@ const lab = mkdtempSync(join(tmpdir(), "xpr-manifest-endpoint-"));
 try {
   writeFileSync(join(lab, "manifest"), "title=Manifest proxy address\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
-  writeFileSync(entry, [port, server, routine(player, "OnProxyReady"),
+  writeFileSync(entry, [port, server, routine(transport, "OnProxyReady"),
     read("tests/roku/ManifestProxyEndpointTests.brs"), read("tests/roku/check_value.brs")].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);

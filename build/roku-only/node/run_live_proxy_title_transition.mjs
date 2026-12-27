@@ -21,7 +21,8 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
-const parts = [routine(player, "OnVodContentSet"), routine(player, "RetireProxyForVod"), routine(player, "OnProxyReady"), routine(player, "OnProxyError"),
+const transport = read("components/LiveManifestTransport.brs");
+const parts = [routine(player, "OnVodContentSet"), routine(transport, "RetireProxyForVod"), routine(transport, "OnProxyReady"), routine(transport, "OnProxyError"),
   readFileSync(new URL("live_proxy_title_transition_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));

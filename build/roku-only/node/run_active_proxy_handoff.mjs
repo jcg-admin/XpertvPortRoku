@@ -20,8 +20,8 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
-const parts = [routine(player, "OnProxyReady"), routine(player, "OnProxyError"),
+const transport = read("components/LiveManifestTransport.brs");
+const parts = [routine(transport, "OnProxyReady"), routine(transport, "OnProxyError"),
   readFileSync(new URL("ActiveProxyHandoffFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));

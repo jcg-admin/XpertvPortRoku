@@ -1,0 +1,20 @@
+PASS {"actual":true,"expected":true,"label":"Terminal proxy fallback relinquishes ownership before retry"}
+PASS {"actual":1,"expected":1,"label":"Duplicate retired callbacks cannot interrupt direct playback"}
+PASS {"actual":"synthetic-direct-url:existing-source-context","expected":"synthetic-direct-url:existing-source-context","label":"Direct playback keeps its prior URL and context"}
+PASS {"actual":1,"expected":1,"label":"New proxy owner can still start its own route"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+PASS {"actual":true,"expected":true,"label":"Selecting a VOD title retires and stops its former Live proxy"}
+PASS {"actual":0,"expected":0,"label":"Retired Live ready cannot start playback during VOD selection"}
+PASS {"actual":0,"expected":0,"label":"Retired Live error cannot start the old direct source"}
+PASS {"actual":"vod","expected":"vod","label":"VOD mode still becomes active"}
+PASS {"actual":9,"expected":9,"label":"VOD selection still advances its own generation"}
+FAILURES= 0
+SUMMARY green 5 PASS 0 FAIL
+PASS {"actual":8888,"expected":8888,"label":"Manifest listener requests configured port"}
+PASS {"actual":"socket_bind_failed","expected":"socket_bind_failed","label":"Inert bind failure preserves normal error"}
+PASS {"actual":"http://127.0.0.1:8888/live.m3u8","expected":"http://127.0.0.1:8888/live.m3u8","label":"Player uses the same port and unchanged loopback path"}
+PASS {"actual":"synthetic","expected":"synthetic","label":"Player preserves headers"}
+PASS {"actual":1,"expected":1,"label":"Foreign proxy cannot open playback"}
+PASS {"actual":1,"expected":1,"label":"Unready proxy cannot open playback"}
+FAILURES= 0
