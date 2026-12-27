@@ -52,10 +52,11 @@
         ".agents/workspace/connection-lifecycle/runs/coord-active-proxy-handoff/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-display-mode-owner/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-live-status-notice/receipt.json",
-        ".agents/workspace/connection-lifecycle/runs/coord-subtitle-delay-start/receipt.json"
+        ".agents/workspace/connection-lifecycle/runs/coord-subtitle-delay-start/receipt.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-vod-timeout-partial-catalog/receipt.json"
       ],
       "done": "Verificar autonomía del canal y carga manual del ZIP por Development Application Installer; sin Bridge obligatorio ni OTA.",
-      "residual": "Faltan carga y reemplazo autorizados del ZIP exacto, reproducción Live/VOD, audio, subtítulos y recuperación en Roku físico.",
+      "residual": "Recuperación VOD y catálogo parcial verificados sólo en un corte posterior, fuera de la primera construcción propuesta. Faltan carga y reemplazo autorizados del ZIP exacto, reproducción Live/VOD, audio, subtítulos y recuperación en Roku físico.",
       "priority": "P0"
     },
     {
