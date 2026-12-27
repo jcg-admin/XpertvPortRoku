@@ -130,7 +130,7 @@ Escenarios net48 con archivos NTFS y loopback
 Los siguientes comandos ejecutan únicamente los arneses compilados
 contra net48, no ``XuperTV-Bridge.exe``. El primero prueba nueve
 controles TCP con la lógica productiva del listener. El segundo prueba
-28 controles de propietario, STOP, SID reutilizado, limpieza y archivos
+29 controles de propietario, STOP, SID reutilizado, limpieza y archivos
 temporales con fuentes productivas, procesos simulados y flujos en
 memoria. A diferencia de Stage 2, se ejecutan bajo net48; no acreditan
 WinForms, procesos FFmpeg de una sesión real ni el criterio ACL D05.
@@ -151,7 +151,7 @@ WinForms, procesos FFmpeg de una sesión real ni el criterio ACL D05.
            } else {
                $runner = 'tests/desktop/d02_late_segment/replay.py'
                $options = @()
-               $count = 28
+               $count = 29
            }
            python -B $runner $sdk $out @options --net48-references $refs *> `
                (Join-Path $lab "$name-compile.log")
