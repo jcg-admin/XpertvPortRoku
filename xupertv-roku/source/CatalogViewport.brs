@@ -12,3 +12,8 @@ function NextCatalogGridIndex(index as Integer, itemCount as Integer, columns as
     if direction = "down" and index + columns < itemCount then return index + columns
     return index
 end function
+
+function CatalogGridBackRegion(sectionId as String, liveSection as Boolean) as String
+    if liveSection or sectionId = "home" or sectionId = "history" or sectionId = "search" then return "nav"
+    return "cats"
+end function

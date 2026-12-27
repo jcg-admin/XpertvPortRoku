@@ -4250,13 +4250,8 @@ function MoveBack() as Boolean
             ExitSeries()
             return true
         end if
-        if IsLiveSection(m.NAV[m.navIdx].id)
-            m.region = "nav"
-        else if m.NAV[m.navIdx].id = "home" or m.NAV[m.navIdx].id = "history" or m.NAV[m.navIdx].id = "search"
-            m.region = "nav"
-        else
-            m.region = "cats"
-        end if
+        sectionId = m.NAV[m.navIdx].id
+        m.region = CatalogGridBackRegion(sectionId, IsLiveSection(sectionId))
     else if m.region = "cats"
         if m.NAV[m.navIdx].id = "vivo"
             m.liveCatCursor = m.catIdx
