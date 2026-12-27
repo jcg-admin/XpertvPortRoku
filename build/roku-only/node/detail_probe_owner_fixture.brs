@@ -18,6 +18,11 @@ sub SaveVodCodec(key as String, itemId as String, codec as String)
     m.projections = m.projections + 1
 end sub
 sub RenderVodDetail()
+    if m.renders = invalid then m.renders = 0
+    m.renders += 1
+end sub
+sub FixtureUnobserve(field as String)
+    m.removed = field
 end sub
 sub ApplyTileCodecBadge(bg as Object, lbl as Object, codec as String)
 end sub
@@ -40,5 +45,19 @@ sub Main()
     check_value("Current owner still rejects an obsolete result generation", 0, m.projections)
     OnDetailCodecProbeResult(ProbeNotice(current,11))
     check_value("Current probe and generation still persist codec evidence", 1, m.projections)
+    if IncludeSeriesReturn()
+        episodeProbe = {tag:"episode", IsSameNode:SameProbe, UnobserveField:FixtureUnobserve, control:"RUN"}
+        m.detailProbeTask = episodeProbe
+        m.vodDetailMode = "episode"
+        m.vodDetailSeries = {contentId:"series"}
+        m.vodDetailSeriesData = {}
+        m.projections = 0
+        m.renders = 0
+        ReturnToVodSeriesDetail()
+        check_value("Returning from episode detaches and stops its probe", true, m.detailProbeTask = invalid and episodeProbe.control = "STOP" and episodeProbe.removed = "probeResult")
+        OnDetailCodecProbeResult(ProbeNotice(episodeProbe,11))
+        check_value("Queued episode result cannot repaint or persist after return", true, m.renders = 1 and m.projections = 0)
+        check_value("Series remains focused on episodes", true, m.vodDetailMode = "series" and m.vodDetailRegion = "episodes")
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub

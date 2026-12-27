@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "return-red"].includes(phase),
   "Usage: node run_detail_probe_owner.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -21,7 +21,8 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/HomeScreen.brs");
-const parts = [routine(player, "OnDetailCodecProbeResult"),
+const parts = [routine(player, "OnDetailCodecProbeResult"), routine(player, "ReturnToVodSeriesDetail"),
+  `function IncludeSeriesReturn() as Boolean\nreturn ${phase !== "red"}\nend function`,
   readFileSync(new URL("detail_probe_owner_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
@@ -34,10 +35,12 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 2 : 0;
-  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(4-fails).fill("PASS")]);
+  const expected = phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS"]
+    : [...Array(4).fill("PASS"), ...(phase === "return-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS"))];
+  assert.deepEqual(outcomes, expected);
+  const fails = expected.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${4-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${expected.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
