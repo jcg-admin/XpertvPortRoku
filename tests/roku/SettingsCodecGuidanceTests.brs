@@ -93,5 +93,12 @@ sub Main()
         if m.standalone then expectedHostReads = 0
         check_value("Codec guidance retains its profile-specific host policy", expectedHostReads, m.hostReads)
     end if
+    if m.checkHevcOnly = true
+        m.avc = false
+        m.hevc = true
+        OnSettingsShown({GetData:FixtureVisibility,shown:true})
+        check_value("Reported HEVC support is not a dual rejection", "Perfil HEVC probado: compatible. Perfil H.264 probado: no compatible.", m.codec.text)
+        check_value("HEVC-only support carries no Bridge suggestion", "", m.codec2.text)
+    end if
     print "FAILURES=";m.failures
 end sub
