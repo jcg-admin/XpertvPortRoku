@@ -22,21 +22,65 @@ de mensaje revisado::
    GIT_COMMITTER_EMAIL="169318663+jcg-admin@users.noreply.github.com" \
    git commit -F "$message_file"
 
-En clones nuevos revisar los hooks existentes antes de habilitar el
-versionado con la opción local core.hooksPath. Si ya existe uno, integrar
-ambas comprobaciones sin sustituirlo a ciegas::
+Instalación y alcance de los hooks
+---------------------------------
+
+Un archivo nativo terminado en ``.sample`` no está activo. Revísalo, no
+lo renombres ni lo ejecutes por rutina. En las plantillas de Git,
+``pre-commit.sample`` revisa errores de espacios en el índice y puede
+restringir nombres no ASCII; ``commit-msg.sample`` detecta firmas
+``Signed-off-by`` repetidas; ``pre-push.sample`` rechaza mensajes WIP; y
+``pre-rebase.sample`` protege ramas ya integradas a la rama de publicación
+del ejemplo. Son referencias de comportamiento, no reglas de XPR.
+
+En cada clon, revisa primero la configuración efectiva y los hooks
+locales. Si ya hay un hook activo o un ``core.hooksPath`` ajeno, concilia
+sus comprobaciones; no los sobrescribas a ciegas::
+
+   git config --show-origin --get core.hooksPath
+   git rev-parse --git-path hooks
+   git ls-files --stage -- .githooks
+
+Para ingeniería local, una vez conciliado, activa el directorio
+versionado con ``git config --local core.hooksPath .githooks``. Para
+preparar la publicación, verifica el ``origin`` canónico del repositorio,
+revisa los demás remotos y utiliza el instalador G02 vigente::
 
    python3 -B .agents/tools/publication.py install
+   python3 -B .agents/tools/publication.py check
    python3 -B -m unittest discover -s .agents/tools/tests -p test_git_gate.py
+   python3 -B -m unittest discover -s .agents/tools/tests -p test_git_hook_attributes.py
 
-El hook comprueba la intención. Antes de cada publicación revisar los
-objetos efectivos desde la base publicada elegida::
+Los cuatro hooks POSIX declarados en ``.gitattributes`` conservan LF al
+hacer checkout. La regla no cambia el final de línea de otras rutas ni
+ordena renormalizar históricos. El modo ejecutable debe mantenerse en
+el índice Git. Las pruebas de checkout con configuración CRLF en Linux
+no acreditan ejecución nativa en Git Bash/Windows.
 
-   python3 .agents/tools/git_gate.py origin/main..HEAD
-   git log -1 --format='%H%n%an <%ae>%n%cn <%ce>%n%n%B'
-   git log --reverse --format='%H%n%an <%ae>%n%cn <%ce>%n%n%B' origin/main..HEAD
+Límites de validación y publicación
+------------------------------------
 
-Para cada SHA contrastar con git show. Validar por lectura inglés,
-imperativo, propósito y correspondencia con el cambio. Rechazar cualquier
-incumplimiento incluso si pasó el verificador. Nunca reescribir historial
-publicado ni forzar un envío. Seguir :doc:`/project-management/repository-management-detail`.
+Un control previo al commit debe leer la diferencia del índice, no
+mezclar cambios sin preparar. Un RED deliberado se registra como prueba
+reproducible junto con su resultado esperado; no habilita pasar por alto
+los controles del commit ni publicar un fallo sin adjudicar. El mensaje
+conserva el control Tim Pope y la revisión humana de inglés, imperativo,
+propósito y efecto. Antes de publicar, verifica el intervalo exacto entre
+la referencia remota confirmada y HEAD, no una base fija como
+``origin/main`` si ésa no es la rama de destino::
+
+   python3 -B .agents/tools/git_gate.py "$published_oid..HEAD"
+   git log --reverse --format='%H%n%an <%ae>%n%cn <%ce>%n%n%B' "$published_oid..HEAD"
+
+La protección del historial publicado se refiere a los commits
+alcanzables desde la referencia publicada confirmada. No reemplazar
+esos commits ni forzar un envío, aunque la secuencia local parezca
+equivalente. La ingeniería no publicada puede revisarse en una copia
+aislada, conservando las evidencias y sin afectar una referencia
+publicada. Si no se conoce la base publicada con certeza, verifica la
+custodia y la autoridad antes de reescribir.
+
+La publicación requiere autorización separada y sólo se dirige al
+``origin`` canónico. La protección de un hook no autoriza la operación,
+no garantiza la ejecución en plataformas no probadas y no sustituye el
+Quality Gate. Sigue :doc:`/project-management/repository-management-detail`.
