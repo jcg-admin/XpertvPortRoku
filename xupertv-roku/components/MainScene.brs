@@ -91,6 +91,7 @@ sub OnSettingsAction(event as Object)
     end if
 end sub
 sub ShowSetup()
+    m.portalRenewalRequired = false
     m.enteredHome = false
     m.authDone    = false
     m.introDone   = true
@@ -138,6 +139,8 @@ sub OnSessionStale(event as Object)
     m.top.sessionStale = false
     if m.renewing = true then return
     if not v4a26() then return
+    ' El contexto persistido no confirma que el Portal acepte la sesión.
+    m.portalRenewalRequired = true
     RegisterAccount()
 end sub
 sub RegisterAccount()
@@ -213,6 +216,7 @@ sub OnRenewActive(event as Object)
         portalCode: portalCode,
         kv:         v4a21_activeKv()
     })
+    m.portalRenewalRequired = false
     m.renewing = false
     if m.retryTimer <> invalid then m.retryTimer.control = "stop"
     m.authDone = true

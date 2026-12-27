@@ -1,6 +1,6 @@
 sub RenewFailed(why as String)
     m.renewing = false
-    if v4a26() then return
+    if m.portalRenewalRequired <> true and v4a26() then return
     if m.retryDelay = invalid or m.retryDelay < 5
         m.retryDelay = 5
     else
@@ -28,7 +28,7 @@ sub OnRetryTick(event as Object)
     if owner = invalid then return
     if not m.retryTimer.IsSameNode(owner) then return
     m.retryTimer = invalid
-    if v4a26() then return
+    if m.portalRenewalRequired <> true and v4a26() then return
     m.setupScreen.status = "Conectando con XuperTV..."
     RegisterAccount()
 end sub
