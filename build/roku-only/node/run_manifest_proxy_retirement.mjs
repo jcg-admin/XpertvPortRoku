@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-duplicate", "green"].includes(phase));
 const transport = readFileSync(join(source, "components/LiveManifestTransport.brs"), "utf8");
 const tests = new URL("../../../tests/roku/", import.meta.url);
 const temp = mkdtempSync(join(tmpdir(), "xpr-manifest-proxy-retirement-"));
@@ -21,7 +21,10 @@ try {
   assert.equal(run.stderr, "");
   process.stdout.write(run.stdout);
   const rows = [...run.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
-  assert.deepEqual(rows, phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS", "PASS"] : Array(5).fill("PASS"));
+  const expected = Array(10).fill("PASS");
+  if (phase === "red") expected[0] = expected[1] = expected[5] = "FAIL";
+  if (phase === "red-duplicate") expected[5] = "FAIL";
+  assert.deepEqual(rows, expected);
 } finally {
   rmSync(temp, {recursive:true, force:true});
 }
