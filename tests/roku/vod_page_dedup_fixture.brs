@@ -27,6 +27,7 @@ end sub
 sub MaybeEnterPending()
 end sub
 sub MaybeLoadMoreVod()
+    if m.autoCalls = invalid then m.autoCalls = 0
     m.autoCalls = m.autoCalls + 1
 end sub
 function GRID_COLS() as Integer

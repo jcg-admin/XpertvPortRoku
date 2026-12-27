@@ -1,0 +1,47 @@
+/** Ejercita la paginación real con tareas y renderizado sintéticos. */
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const [brs, source, phase] = process.argv.slice(2);
+assert.ok(brs && source && ["red", "retry-chain-red", "green"].includes(phase));
+const app = readFileSync(source, "utf8");
+const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
+  "ApplyVodFilter", "EnsureRowVisible"];
+const optional = {
+  RetryFailedVodPage: "function RetryFailedVodPage() as Boolean\nreturn false\nend function",
+  VodPartialPageNotice: 'function VodPartialPageNotice() as String\nreturn ""\nend function',
+  FinishVodPageFailure: "",
+};
+function extract(name, fallback) {
+  const matches = [...app.matchAll(new RegExp(
+    "^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1\\b", "gmi"))];
+  if (phase === "red" && matches.length === 0 && fallback !== undefined) return fallback;
+  assert.equal(matches.length, 1, name);
+  return matches[0][0];
+}
+const blocks = symbols.map(name => extract(name)).concat(Object.entries(optional)
+  .map(([name, fallback]) => extract(name, fallback)));
+const fixture = readFileSync(new URL("../../../tests/roku/VodPartialPageFixture.brs", import.meta.url), "utf8");
+const check = readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8");
+const dir = mkdtempSync(join(tmpdir(), "xpr-vod-partial-"));
+try {
+  const program = join(dir, "Probe.brs");
+  writeFileSync(program, [...blocks, fixture, check].join("\n"));
+  const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding:"utf8", timeout:15000});
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  process.stdout.write(result.stdout);
+  const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
+  assert.deepEqual(outcomes, phase === "red" ?
+    ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS","FAIL","FAIL"] :
+    phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : Array(12).fill("PASS"));
+  const fails = outcomes.filter(result => result === "FAIL").length;
+  assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));
+  console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);
+} finally {
+  rmSync(dir,{ recursive:true, force:true });
+}
