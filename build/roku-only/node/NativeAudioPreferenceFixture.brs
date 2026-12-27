@@ -84,5 +84,15 @@ sub Main()
     m.video.availableAudioTracks = [eng, {Track:"spanish", Language:"spa"}]
     OnAvailableAudioTracks(signal)
     check_value("Explicit Spanish still applies even with unequal rosters", true, m.autoAudioPicked and m.video.audioTrack = "spanish")
+    m.autoAudioPicked = false
+    m.video.audioTrack = "english"
+    m.video.availableAudioTracks = [{Track:"spain", Language:"es-ES", Description:"Español Latino"}, {Track:"latin", Language:"es-MX"}]
+    OnAvailableAudioTracks(signal)
+    check_value("Regional language overrides contradictory description", "latin", m.video.audioTrack)
+    m.autoAudioPicked = false
+    m.video.audioTrack = "english"
+    m.video.availableAudioTracks = [{Track:"spain", Language:"spa", Description:"Castellano"}, {Track:"general", Language:"spa"}]
+    OnAvailableAudioTracks(signal)
+    check_value("Generic Spanish ranks above separately described Spain track", "general", m.video.audioTrack)
     print "FAILURES="; m.failures.ToStr()
 end sub
