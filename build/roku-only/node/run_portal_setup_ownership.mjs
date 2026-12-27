@@ -1,0 +1,36 @@
+/** Reproduce el relevo de setup con nodos y transporte dobles. */
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+
+const [interpreter, sceneFile, phase] = process.argv.slice(2);
+assert.ok(["red", "green"].includes(phase));
+const scene = readFileSync(sceneFile, "utf8");
+const retry = readFileSync(join(dirname(sceneFile), "PortalRetrySchedule.brs"), "utf8");
+const extract = (name) => scene.match(new RegExp("^sub " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end sub", "m"))?.[0];
+const names = ["ShowSetup", "RegisterAccount", "OnRenewError"];
+if (scene.includes("sub RetirePortalSetupWork(")) names.push("RetirePortalSetupWork");
+const bodies = [...names.map(extract), retry];
+assert.ok(bodies.every(Boolean));
+const root = mkdtempSync(join(tmpdir(), "xpr-portal-setup-ownership-"));
+try {
+  const script = join(root, "Test.brs");
+  writeFileSync(script, [
+    ...bodies.map((body) => body.replaceAll('CreateObject("roSGNode", "Timer")', "FixtureNewTimer()")),
+    ...["PortalSetupOwnershipTests.brs", "check_value.brs"].map((path) =>
+      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")),
+  ].join("\n"));
+  const result = spawnSync(resolve(interpreter), ["-r", root, script], { encoding: "utf8", timeout: 15000 });
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((outcome) => outcome[1]);
+  console.log(result.stdout.trim());
+  const expected = phase === "red" ? ["FAIL", "FAIL", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "PASS"] : Array(8).fill("PASS");
+  assert.deepEqual(outcomes, expected);
+  assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "5" : "0") + "\\s*$", "m"));
+} finally {
+  rmSync(root, { recursive: true, force: true });
+}

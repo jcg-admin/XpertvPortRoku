@@ -1,0 +1,94 @@
+function FixtureEventNode() as Object
+    return m.owner
+end function
+
+function FixtureEventData() as String
+    return "timeout_11s"
+end function
+
+function FixtureSameNode(other as Object) as Boolean
+    return m.fixtureId = other.fixtureId
+end function
+
+sub FixtureObserve(field as String, callback as String)
+    m.observers[field] = callback
+end sub
+
+sub FixtureUnobserve(field as String)
+    m.observers.Delete(field)
+end sub
+
+sub FixtureSetFocus(active as Boolean)
+end sub
+
+function FixtureNode(control as String, fields as Object) as Object
+    m.nodeId = m.nodeId + 1
+    return {fixtureId:m.nodeId, control:control, observers:fields, IsSameNode:FixtureSameNode, ObserveField:FixtureObserve, UnobserveField:FixtureUnobserve}
+end function
+
+function FixtureNewTimer() as Object
+    return FixtureNode("", {})
+end function
+
+function v4a26() as Boolean
+    return false
+end function
+
+function v4a27() as Object
+    return {}
+end function
+
+function v4a34() as Object
+    return {}
+end function
+
+function SafeStr(value as Dynamic) as String
+    return value
+end function
+
+function Api_OpTask(operation as String, args as Object) as Dynamic
+    m.allocationWithOldOwner = m.regTask <> invalid or m.actTask <> invalid or m.retryTimer <> invalid
+    return m.nextTask
+end function
+
+sub ResetSetup()
+    m.regTask = invalid
+    m.actTask = invalid
+    m.retryTimer = invalid
+    m.nextTask = invalid
+    m.setupScreen = {SetFocus:FixtureSetFocus}
+    m.homeScreen = {}
+end sub
+
+sub Main()
+    m.failures = 0
+    m.nodeId = 0
+    ResetSetup()
+    old = FixtureNode("RUN", {rawResp:"OnRenewActive", error:"OnRenewError"})
+    successor = FixtureNode("", {})
+    m.actTask = old
+    m.nextTask = successor
+    ShowSetup()
+    check_value("Setup stops superseded activation", "STOP", old.control)
+    check_value("Setup detaches activation before allocating its successor", false, m.allocationWithOldOwner)
+    check_value("Superseded activation has no observers", 0, old.observers.Count())
+    OnRenewError({owner:old, GetRoSGNode:FixtureEventNode, GetData:FixtureEventData})
+    check_value("Delayed old error cannot affect the new registration", true, m.renewing and m.regTask.IsSameNode(successor) and successor.control = "RUN")
+
+    ResetSetup()
+    old = FixtureNode("RUN", {rawResp:"OnRenewSnToken", error:"OnRenewError"})
+    m.regTask = old
+    ShowSetup()
+    check_value("Unavailable replacement still stops and detaches old registration", true, old.control = "STOP" and m.regTask = invalid and old.observers.Count() = 0)
+    check_value("Failed new setup schedules a fresh five-second retry", true, m.retryTimer <> invalid and m.retryTimer.duration = 5)
+
+    ResetSetup()
+    old = FixtureNode("start", {fire:"OnRetryTick"})
+    m.retryTimer = old
+    m.nextTask = FixtureNode("", {})
+    ShowSetup()
+    check_value("Setup retires retry timer before allocating registration", true, old.control = "stop" and old.observers.Count() = 0 and not m.allocationWithOldOwner)
+    OnRetryTick({owner:old, GetRoSGNode:FixtureEventNode})
+    check_value("Queued old timer does not prevent running registration", true, m.renewing and m.regTask.IsSameNode(m.nextTask))
+    print "FAILURES=";m.failures
+end sub
