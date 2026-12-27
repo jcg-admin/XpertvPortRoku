@@ -1,0 +1,6 @@
+FAIL {"actual":1,"expected":0,"label":"Retired timer cannot start a probe for the newly visible title"}
+FAIL {"actual":"stop","expected":"start","label":"Retired timer does not stop the current debounce"}
+PASS {"actual":"1:current-title","expected":"1:current-title","label":"Current timer starts the visible title exactly once"}
+FAIL {"actual":2,"expected":1,"label":"A duplicate timer notice cannot start a second probe"}
+FAILURES= 3
+SUMMARY red 1 PASS 3 FAIL
