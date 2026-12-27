@@ -40,7 +40,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
    * - Roku: módulos y nombres
      - Separación en fuentes, pruebas y preparación; la norma
        :doc:`/standards/roku-naming` distingue código propio e historia.
-     - Auditar altas y renombres del corte y sus referencias; verificar
+     - Los nombres con guion bajo ya no aparecen en los scripts de
+       producto de este corte; todavía quedan pruebas propias con esa
+       grafía, por ejemplo ``bridge_transport.brs`` y
+       ``catalog_timeout/catalog_fixture.brs``. Conciliar sus consumidores
+       activos y auditar altas y renombres en el índice. Verificar
        compilación, miembros del ZIP y ausencia de componentes OTA retirados
        en la revisión exacta, sin reescribir evidencia.
    * - Roku: catálogo, navegación y recuperación
@@ -53,27 +57,38 @@ recibo; no acredita la cualificación del ZIP o EXE.
        recuperación; no atribuirles éxito físico por los dobles.
    * - Roku: Live, VOD, audio y subtítulos
      - Los recibos locales sin OTA separan regresiones, loopback y
-       compilación; el modelo cubre transiciones, no decodificación nativa.
+       compilación. El resultado en ``stale_player_modal.green.log``
+       (11/11 controles locales) cubre aviso terminal legítimo, duplicado,
+       retorno y reintento. Un error retirado no cierra el título activo,
+       un aviso de formato retirado no cierra el título en búfer y un error
+       en cola no reabre la ficha cerrada. No prueba decodificación nativa.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
        distinguir primer cuadro/audio de continuidad, cambiar fuente o
        canal, y comprobar pista de audio, subtítulos y recuperación.
    * - Bridge: interfaz y HTTP/TCP
      - El proyecto net48 contiene WinForms y un listener TCP; la prueba
        ``tests/desktop/bridge_http_loopback/replay.py`` es local y acotada.
-     - Con el EXE propio en Windows, abrir/cerrar la UI e iniciar/detener
+     - Aislar las responsabilidades de interfaz y transporte sin alterar
+       el contrato HTTP/TCP; el control local no demuestra esa separación.
+       Con el EXE propio en Windows, abrir/cerrar la UI e iniciar/detener
        el listener; verificar una solicitud válida y el rechazo de una
        inválida, sin confundir respuesta HTTP con operación cumplida.
    * - Bridge: sesión, STOP y recursos
      - Los casos ``SessionResponseCharacterization.cs`` y
        ``SessionSequenceCharacterization.cs`` son evidencia de
        caracterización, no prueba del EXE de este Sprint.
-     - Abrir dos sesiones sucesivas; verificar que STOP de una no retire
+     - Queda separar la vida de sesión y la liberación de recursos
+       temporales del formulario. Abrir dos sesiones sucesivas; verificar
+       que STOP de una no retire
        a la otra, que las respuestas tardías no mezclen sesiones y que el
        proceso, sus streams y recursos temporales efectivamente se liberen.
    * - Bridge: FFmpeg, audio y HLS
-     - La fuente identifica sondeo de encoder y selección de audio; el
+     - ``BridgeAudioMapping.cs`` separa el análisis de pistas y el mapeo
+       de audio del formulario; no cambia el contrato con Roku. La
+       caracterización C# 5 no mide audio audible.
        :doc:`/architecture/bridge` conserva los límites del diagnóstico.
-     - En Windows, fijar binario y huella de FFmpeg; comprobar encoder
+     - Separar y verificar los argumentos del encoder y el servicio HLS
+       sin cambiar su contrato. En Windows, fijar binario y huella de FFmpeg; comprobar encoder
        efectivo y pista seleccionada con material sintético. Verificar
        playlist y segmentos de la sesión activa y cierre de HLS tras STOP.
        La capacidad anunciada no demuestra el encoder utilizado.
