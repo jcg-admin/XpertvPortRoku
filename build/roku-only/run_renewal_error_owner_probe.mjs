@@ -17,7 +17,7 @@ try {
   const script = join(work, "probe.brs");
   writeFileSync(script, [callback[0],
     'function SafeStr(value as Dynamic) as String\n    return value.ToStr()\nend function',
-    ...["renewal_error_owner_fixture.brs", "check_value.brs"].map(
+    ...["RenewalErrorOwnerFixture.brs", "check_value.brs"].map(
       (name) => readFileSync(new URL(name, fixtureRoot), "utf8")),
   ].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], { encoding: "utf8", timeout: 15000 });
