@@ -13,9 +13,10 @@ end sub
 sub Main()
     m.failures = 0
     m.video = {position:0.5,duration:1.25,state:"paused",control:"pause"}
+    m.progress = 0.5
     SeekBy(15)
-    check_value("Short paused VOD never seeks below zero", 0, m.video.seek)
-    check_value("Short VOD progress never becomes negative", 0, m.progress)
+    check_value("Short paused VOD forward avoids a non-forward seek", true, m.video.seek = invalid)
+    check_value("Short VOD progress remains nonnegative and unchanged", 0.5, m.progress)
     m.video.duration = 60
     m.video.position = 55
     SeekBy(15)
