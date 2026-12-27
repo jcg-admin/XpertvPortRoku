@@ -477,6 +477,63 @@
         "kind": "bright_script",
         "passed": 8
       }
+    },
+    {
+      "key": "vod-timeout-retire-ts-producers",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Revocar el proxy TS y la duración al vencer el intento VOD.",
+      "outcome": "Los avisos retirados no reinician la ruta directa ni cambian la duración; el intento sucesor conserva sus productores.",
+      "residual": "Roku físico y temporización real siguen pendientes.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "8979429e485282e682f60b939160106312a4718f",
+        "path": ".agents/workspace/playback-lifecycle/runs/coord-vod-timeout-resources/green.log",
+        "sha256": "d71b230d11d3ac8a5b2bf0b957ef6e0d50b8f8fd8444e81bd74ff677d5685a33",
+        "kind": "bright_script",
+        "passed": 8
+      }
+    },
+    {
+      "key": "portal-setup-retire-old-work",
+      "parent": "portal-access-lifecycle",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Retirar registro, activación y temporizador previos antes de reiniciar la configuración.",
+      "outcome": "Los dueños quedan desligados antes de STOP, incluso si falta la plantilla de registro; los avisos encolados no pisan el sucesor.",
+      "residual": "No acredita cancelación de transporte real ni recuperación ante cambios físicos de red.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "eb9d470f2c3511701ba3733e26d93e3defdb4dc2",
+        "path": ".agents/workspace/product-characterization/runs/coord-terminal-recovery/portal-check.log",
+        "sha256": "a150095fb14a68f8147d7141d17e9194594584eb096f4d903510ab4c4198d31f",
+        "kind": "bright_script",
+        "passed": 8
+      }
+    },
+    {
+      "key": "vod-later-malformed-page-retry",
+      "parent": "catalog-pagination-owner",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Mantener cursor y foco si una página posterior no contiene ninguna fila válida.",
+      "outcome": "El reintento vuelve a la misma página; sólo una página válida cambia ese cursor.",
+      "residual": "Falta validar el recorrido completo del catálogo y el foco en Roku.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "eb9d470f2c3511701ba3733e26d93e3defdb4dc2",
+        "path": ".agents/workspace/product-characterization/runs/coord-terminal-recovery/catalog-check.log",
+        "sha256": "200d544f82243e0a5c3a881c338ca1fa179af8481d7b41630bc838939b791b86",
+        "kind": "bright_script",
+        "passed": 55
+      }
     }
   ]
 }
