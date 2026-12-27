@@ -64,13 +64,14 @@ end sub
 sub check_late_playing()
     prepare_player("vod")
     m.pendingVodSeek = 31
-    retired = {state: "playing"}
-    ' Contraste con el evento vigente. El handler recibe un emisor ajeno.
+    retired = {state: "playing", fixtureNodeId: m.fixtureVideoSerial - 1,
+               IsSameNode: fixture_video_is_same_node}
+    ' Dato igual, pero el aviso conserva la identidad del emisor anterior.
     m.video.state = "playing"
     OnVideoState(field_event(retired, "playing"))
-    check_value("Foreign playing consumes seek", 0, m.pendingVodSeek)
-    check_value("Foreign playing writes current video", 31, m.video.seek)
-    check_value("VOD publishes live generation", 13, m.top.stateGeneration)
+    check_value("Foreign playing preserves the pending seek", 31, m.pendingVodSeek)
+    check_value("Foreign playing cannot seek the current Video", -1, m.video.seek)
+    check_value("Foreign playing cannot publish the current state", "initial", m.top.state)
     OnControlChanged(field_event(invalid, "stop"))
     check_value("VOD cancellation", "PLAYBACK_CANCELLED", m.vodPlaybackState)
     OnVideoState(field_event(retired, "playing"))
