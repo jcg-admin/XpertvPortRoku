@@ -146,11 +146,12 @@ function ImageUrlsForItem(it as Object) as Object
             end if
         end if
     end for
-    if it.posterList <> invalid and it.posterList.Count() > 0
+    posters = it.posterList
+    if Type(posters) = "roArray" and posters.Count() > 0
         icons = []
         others = []
-        for each p in it.posterList
-            if p <> invalid and p.fileUrl <> invalid
+        for each p in posters
+            if Type(p) = "roAssociativeArray" and p.fileUrl <> invalid
                 u = SafeStr(p.fileUrl).Trim()
                 if u <> "" and seen[u] = invalid
                     seen[u] = true
