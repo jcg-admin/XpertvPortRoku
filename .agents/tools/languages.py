@@ -6,7 +6,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from audio import APP, check, run, tone, tracks
+from audio import ROOT, check, run, tone, tracks
+from desktop_source_layout import desktop_source_path
 
 HARNESS = r"""
 using System;
@@ -38,7 +39,7 @@ class Contract {
 
 
 def compile_test(tmp, sdk):
-    source = (APP / "installer/XuperTvBridge.cs").read_text()
+    source = desktop_source_path(ROOT, "bridge").read_text()
     subset = source[source.index("private sealed class AudioTrack"):source.index("private void HandleClient(")]
     transcode = source[source.index("private static string BuildVideoEncoderArguments("):
                        source.index("private bool LaunchTranscode(")]

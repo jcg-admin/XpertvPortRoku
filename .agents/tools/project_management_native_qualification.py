@@ -56,6 +56,19 @@ def verify_case_lines(stdout, validation, names):
     return observed
 
 
+def historical_compiler_input(name, actual):
+    """Normaliza sólo las dos rutas de las mismas declaraciones C#."""
+    if name not in (NET48_LAUNCHER, "tests/desktop/DesktopCharacterization.csproj"):
+        return actual
+    if name == "tests/desktop/DesktopCharacterization.csproj":
+        for component, filename in (("bridge", "XuperTvBridge.cs"),
+                                    ("installer", "XuperTvInstaller.cs")):
+            current = f'Include="../../desktop/{component}/{filename}"'.encode()
+            historical = f'Include="../../{HISTORICAL_APP}/installer/{filename}"'.encode()
+            actual = actual.replace(current, historical)
+    return actual.replace((CURRENT_APP + "/").encode(), (HISTORICAL_APP + "/").encode())
+
+
 def verify_campaign(root):
     """Confronta ejecutable, runner, catálogo, fixtures, bitácoras y revisión."""
     report = audit.read(root, RUN + "xpr-native-0007-final-verification.json")
@@ -92,9 +105,7 @@ def verify_campaign(root):
                 expected = audit.git(root, "show", f"{LAYOUT_LAUNCHER_REVISION}:{name}")
                 require(actual == expected, f"Unreviewed active compiler launcher: {name}")
                 continue
-            if name in (NET48_LAUNCHER, "tests/desktop/DesktopCharacterization.csproj"):
-                actual = actual.replace((CURRENT_APP + "/").encode(),
-                                        (HISTORICAL_APP + "/").encode())
+            actual = historical_compiler_input(name, actual)
             require(original == actual, f"Native compiler input changed: {name}")
         names = kit.read("expected-cases.txt").decode().splitlines()
     with ZipFile(BytesIO(archive_raw)) as campaign:

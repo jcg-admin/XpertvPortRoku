@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <LangVersion>5</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="XuperTvInstaller.cs" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.IO.Compression" />
+    <EmbeddedResource Include="$(XprChannelPackage)" Condition="'$(XprChannelPackage)' != ''">
+      <LogicalName>XuperTV-v3-fixed.zip</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Target Name="RequireAuthorizedDesktopBuild" BeforeTargets="PrepareForBuild;PrepareResources;CoreCompile">
+    <Error Condition="'$(XprDesktopBuildAuthorized)' != 'true'" Text="Desktop build requires explicit authorization." />
+    <Error Condition="'$(XprChannelPackage)' == '' or '$(XprChannelPackageSha256)' == ''"
+           Text="Provide the authorized channel package path and SHA-256." />
+    <VerifyFileHash File="$(XprChannelPackage)" Hash="$(XprChannelPackageSha256)" Algorithm="SHA256" />
+  </Target>
+</Project>

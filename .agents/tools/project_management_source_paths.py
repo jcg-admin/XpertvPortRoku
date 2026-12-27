@@ -17,6 +17,12 @@ def current_path(root, locator):
     """Proyecta sólo la raíz conocida; rechaza dos árboles coexistentes."""
     if locator.partition("/")[0] not in APP_ROOTS:
         return root / locator
+    relative = app_relative(locator)
+    if relative in ("installer/XuperTvBridge.cs", "installer/XuperTvInstaller.cs"):
+        from desktop_source_layout import desktop_source_path
+
+        component = "bridge" if relative.endswith("Bridge.cs") else "installer"
+        return desktop_source_path(root, component)
     candidates = [name for name in APP_ROOTS if (root / name).is_dir()]
     if len(candidates) != 1:
         raise ValueError(f"Expected exactly one current application root: {candidates}")

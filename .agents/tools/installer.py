@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import zipfile
 
+from desktop_source_layout import desktop_source_path
 from project_management_source_paths import HISTORICAL_APP
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -144,7 +145,7 @@ def main():
     parser.add_argument("--versions", action="store_true")
     args = parser.parse_args()
     source = (subprocess.check_output(["git", "show", BASE + ":" + str(SOURCE).replace("xupertv-roku", HISTORICAL_APP, 1)], cwd=ROOT).decode()
-              if args.baseline else (ROOT / SOURCE).read_text())
+              if args.baseline else desktop_source_path(ROOT, "installer").read_text())
     print(BASE if args.baseline else "árbol de trabajo", flush=True)
     methods = "\n".join(line for line in source.splitlines()
                        if " EmbeddedBuildVersion =" in line or " EmbeddedZipResourceName =" in line)

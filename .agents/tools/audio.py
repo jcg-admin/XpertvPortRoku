@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from desktop_source_layout import desktop_source_path
 from roku.source_locator import current
 
 from project_management_source_paths import HISTORICAL_APP
@@ -85,7 +86,7 @@ def current_arguments(source, tmp):
 def arguments(original, tmp=None):
     path = APP / "installer/XuperTvBridge.cs"
     if not original:
-        source = path.read_text()
+        source = desktop_source_path(ROOT, "bridge").read_text()
         if tmp is not None:
             return current_arguments(source, tmp)
         with tempfile.TemporaryDirectory() as folder:
