@@ -89,14 +89,19 @@ sub ServeOne(c as Object)
     c.Close()
     ' Permitir que el Video nativo resuelva las variantes del origen actual.
     if not got then return
-    if m.requiresDirectMaster then m.top.error = "master_playlist_requires_native"
+    if m.requiresDirectMaster
+        reason = m.directHandoffReason
+        if reason = invalid or reason = "" then reason = "master_playlist_requires_native"
+        m.top.error = reason
+    end if
 end sub
 function AccumulateAndBuild() as String
     WINDOW_N = 6
     MAX_KEEP = 24
     MAX_TRIES = 3
     gotAny = false
-    currentMaster = false
+    m.directHandoffReason = ""
+    initMapTag = CreateObject("roRegex", "(^|\n)[ \t]*#EXT-X-MAP:", "")
     m.requiresDirectMaster = false
     candCount = m.candUrls.Count()
     for ci = 0 to candCount - 1
@@ -106,7 +111,11 @@ function AccumulateAndBuild() as String
         for attempt = 1 to MAX_TRIES
             body = FetchManifest(curUrl, curHeaders)
             if IsHlsMasterPlaylist(body)
-                if idx = m.candIdx then currentMaster = true
+                if idx = m.candIdx then m.directHandoffReason = "master_playlist_requires_native"
+                exit for
+            end if
+            if initMapTag.IsMatch(body)
+                if idx = m.candIdx then m.directHandoffReason = "init_map_requires_native"
                 exit for
             end if
             if body <> ""
@@ -136,7 +145,7 @@ function AccumulateAndBuild() as String
     window = BuildManifestWindow(m.segKeys, m.idxOf, m.segBlk, m.discBefore, m.headerTpl, m.emitDiscSeq, WINDOW_N)
     m.servedSeq = window.sequence
     m.servedN = window.count
-    m.requiresDirectMaster = currentMaster and window.count = 0
+    m.requiresDirectMaster = m.directHandoffReason <> "" and window.count = 0
     if window.count > 0 and m.windowEnded = true then return window.body + "#EXT-X-ENDLIST" + Chr(10)
     return window.body
 end function
