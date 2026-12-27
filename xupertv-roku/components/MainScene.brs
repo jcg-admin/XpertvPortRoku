@@ -90,7 +90,31 @@ sub OnSettingsAction(event as Object)
         ReturnFromOverlay(m.settingsScreen, m.homeScreen)
     end if
 end sub
+sub RetirePortalSetupWork()
+    registration = m.regTask
+    activation = m.actTask
+    retryTimer = m.retryTimer
+    ' Retirar a los dueños antes de entregar STOP o aceptar callbacks.
+    m.regTask = invalid
+    m.actTask = invalid
+    m.retryTimer = invalid
+    if registration <> invalid
+        registration.UnobserveField("rawResp")
+        registration.UnobserveField("error")
+        registration.control = "STOP"
+    end if
+    if activation <> invalid
+        activation.UnobserveField("rawResp")
+        activation.UnobserveField("error")
+        activation.control = "STOP"
+    end if
+    if retryTimer <> invalid
+        retryTimer.UnobserveField("fire")
+        retryTimer.control = "stop"
+    end if
+end sub
 sub ShowSetup()
+    RetirePortalSetupWork()
     m.portalRenewalRequired = false
     m.enteredHome = false
     m.authDone    = false
