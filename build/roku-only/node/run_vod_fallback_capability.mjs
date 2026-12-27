@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-exhaustion", "green"].includes(phase),
+assert.ok(source && brs && ["red", "red-exhaustion", "green", "observer-red", "observer-green"].includes(phase),
   "Usage: node run_vod_fallback_capability.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -22,8 +22,9 @@ const read = (...names) => {
 };
 const path = join(source, "components/VodVariantRecovery.brs");
 const recovery = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
-const parts = [routine(recovery, "TryNextVodVariant"), routine(recovery, "OnVodFallbackTimer"),
+const parts = [routine(recovery, "TryNextVodVariant").replace('CreateObject("roSGNode", "Timer")', "MakeFallbackFixtureTimer()"), routine(recovery, "OnVodFallbackTimer"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"),
+  `function CheckFallbackObserver() as Boolean\nreturn ${phase.startsWith("observer-")}\nend function`,
   readFileSync(new URL("VodFallbackCapabilityFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (recovery.includes("sub RetireVodFallbackTimer(")) parts.push(routine(recovery, "RetireVodFallbackTimer"));
@@ -49,7 +50,8 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = [...Array(3).fill(phase === "red" ? "FAIL" : "PASS"),
-    ...Array(7).fill("PASS"), phase === "green" ? "PASS" : "FAIL", "PASS", "PASS"];
+    ...Array(7).fill("PASS"), (phase === "green" || phase.startsWith("observer-")) ? "PASS" : "FAIL", "PASS", "PASS"];
+  if (phase.startsWith("observer-")) expected.push(...Array(2).fill(phase === "observer-red" ? "FAIL" : "PASS"), "PASS");
   const fails = expected.filter((outcome) => outcome === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

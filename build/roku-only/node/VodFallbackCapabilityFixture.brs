@@ -73,5 +73,27 @@ sub Init()
     m.syntheticHost = ""
     result = TryNextVodVariant("format")
     check_value("Format failure without helper ends without session", true, result = false and m.helperCalls = 0)
+    if CheckFallbackObserver() then CheckRejectedFallbackObservation()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+function MakeFallbackFixtureTimer() as Object
+    if m.refuseTimerObservation = true then return {ObserveField:RejectFallbackObserver}
+    return CreateObject("roSGNode", "Timer")
+end function
+
+function RejectFallbackObserver(field as String, callback as String) as Boolean
+    return false
+end function
+
+sub CheckRejectedFallbackObservation()
+    ResetFixture([{codec:"H.264/AVC"}, {codec:"H.264/AVC"}])
+    m.refuseTimerObservation = true
+    scheduled = TryNextVodVariant("format")
+    check_value("Rejected observation does not claim a scheduled retry", false, scheduled)
+    check_value("Rejected observation leaves selection and task ownership unchanged", true, m.vodVariantIdx = 0 and m.vodFallbackTimer = invalid)
+    ResetFixture([{codec:"H.264/AVC"}, {codec:"H.264/AVC"}])
+    m.refuseTimerObservation = false
+    scheduled = TryNextVodVariant("format")
+    check_value("A usable timer still owns the alternative", true, scheduled and m.vodVariantIdx = 1 and m.vodFallbackTimer <> invalid)
 end sub
