@@ -1,4 +1,5 @@
 function FindLiveCategory(catId as String, catName as String) as Integer
+    fallbackIndex = -1
     for i = 0 to m.categories.Count() - 1
         cat = m.categories[i]
         if not IsCatAdult(cat)
@@ -6,11 +7,11 @@ function FindLiveCategory(catId as String, catName as String) as Integer
                 if catId = "-99" and m.favList.Count() > 0 then return i
             else
                 if catId <> "" and GetCatId(cat).ToStr() = catId then return i
-                if catName <> "" and LCase(SafeStr(cat.name)) = LCase(catName) then return i
+                if fallbackIndex < 0 and catName <> "" and LCase(SafeStr(cat.name)) = LCase(catName) then fallbackIndex = i
             end if
         end if
     end for
-    return -1
+    return fallbackIndex
 end function
 sub StartLiveCategory(idx as Integer)
     if idx < 0 or idx >= m.categories.Count() then return
