@@ -800,7 +800,7 @@ sub TryStartVod()
     hevcOk = (m.hardwareInfo <> invalid and m.hardwareInfo.hevc = true)
     bestSupported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[0].codec))
     if not hevcOk and bestSupported <> invalid and (playable[0].score >= 20000 or bestSupported = false) and bridgeHost <> ""
-        print "[XuperBridge] Sin pista H.264 nativa; usando Puente PC"
+        print "[XuperBridge] Sin pista H.264 nativa; usando integración opcional"
         TryStartVodViaBridge(playable[0])
         return
     end if
@@ -1149,7 +1149,7 @@ function TryNextVodVariant(reason as String) as Boolean
         return true
     end if
     if not m.bridgeUsed and m.bestBridgeVariant <> invalid and ReadVideoBridgeHost() <> ""
-        print "[XuperBridge] Pistas directas fallaron ("; reason; "); intentando Puente PC"
+        print "[XuperBridge] Pistas directas fallaron ("; reason; "); intentando integración opcional"
         TryStartVodViaBridge(m.bestBridgeVariant)
         return true
     end if

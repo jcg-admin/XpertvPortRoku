@@ -77,13 +77,13 @@ class OwnedSourceStageTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Private literal"):
                 self.prepare(Path(tmp) / "denied")
 
-    def test_missing_debug_node_type_is_an_explicit_composition_failure(self):
+    def test_unexpected_debug_node_is_an_explicit_composition_failure(self):
         self.files["components/MainScene.xml"] = (
-            b'<component><children><DebugScreen id="debugScreen" /></children></component>'
+            b'<component><children><DebugScreen id="requiredDebug" /></children></component>'
         )
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "stage"
-            with self.assertRaisesRegex(ValueError, "DebugScreen"):
+            with self.assertRaisesRegex(ValueError, "Unexpected diagnostic scene composition"):
                 self.prepare(output)
             self.assertFalse(output.exists())
 

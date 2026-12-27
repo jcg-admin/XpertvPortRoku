@@ -7,7 +7,7 @@ function Help_Get(code as String) as Object
         title = "Formato HEVC no compatible"
         description = "Este Roku no pudo usar una variante compatible de este video HEVC (H.265)."
         cause = "El dispositivo no admite el formato y no hay una ruta alternativa disponible."
-        action = "Prueba una variante H.264 si el título la ofrece. El Puente PC es opcional y se configura en Ajustes."
+        action = "Prueba una variante H.264 si el título la ofrece. Si no aparece, selecciona otro título."
     else if code = "VOD-001"
         title = "Película o episodio no disponible"
         description = "El contenido solicitado no está disponible en este momento."

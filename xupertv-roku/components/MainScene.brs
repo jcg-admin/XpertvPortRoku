@@ -3,7 +3,7 @@ sub init()
     m.homeScreen  = m.top.FindNode("homeScreen")
     m.debugScreen = m.top.FindNode("debugScreen")
     m.introAudio  = m.top.FindNode("introAudio")
-    m.debugScreen.ObserveField("action", "OnDebugAction")
+    if m.debugScreen <> invalid then m.debugScreen.ObserveField("action", "OnDebugAction")
     m.top.ObserveField("showDebug", "OnShowDebug")
     m.settingsScreen = m.top.FindNode("settingsScreen")
     m.settingsScreen.ObserveField("action", "OnSettingsAction")
@@ -114,7 +114,7 @@ end sub
 sub OnShowDebug(event as Object)
     if event.GetData() <> true then return
     m.top.showDebug = false
-    ShowOverlayFromHome(m.homeScreen, m.debugScreen)
+    if m.debugScreen <> invalid then ShowOverlayFromHome(m.homeScreen, m.debugScreen)
 end sub
 sub OnDebugAction(event as Object)
     action = SafeStr(event.GetData())
@@ -131,7 +131,7 @@ sub OnDebugAction(event as Object)
     end if
 end sub
 sub CloseDebug()
-    m.debugScreen.visible = false
+    if m.debugScreen <> invalid then m.debugScreen.visible = false
 end sub
 sub OnSessionStale(event as Object)
     if event.GetData() <> true then return

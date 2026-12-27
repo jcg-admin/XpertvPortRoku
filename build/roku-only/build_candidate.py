@@ -181,11 +181,30 @@ def require_owned_scene_components(stage, inventory):
         raise ValueError("Missing staged DebugScreen component required by MainScene")
 
 
+def compose_owned_profile(revision, stage, inventory):
+    """Compone capacidades del perfil sin cambiar las reglas de admisión."""
+    factory = "source/VideoBridgeFactory.brs"
+    if factory in inventory:
+        variant = blob(revision, "build/roku-only/profiles/VideoBridgeFactory.brs")
+        (stage / factory).write_bytes(variant)
+    scene_path = stage / "components/MainScene.xml"
+    scene = ET.parse(scene_path)
+    children = scene.getroot().find("./children")
+    if children is not None:
+        developers = children.findall("DebugScreen")
+        if developers:
+            if len(developers) != 1 or developers[0].get("id") != "debugScreen":
+                raise ValueError("Unexpected diagnostic scene composition")
+            children.remove(developers[0])
+            scene.write(scene_path, encoding="utf-8", xml_declaration=True)
+
+
 def prepare_owned_stage(revision, output):
     """Valida el árbol propio; no crea ZIP ni sustituye perfiles registrados."""
     with tempfile.TemporaryDirectory(prefix="xpr-owned-roku-") as tmp:
         staged = Path(tmp)
         inventory = stage_owned_sources(revision, staged)
+        compose_owned_profile(revision, staged, inventory)
         validate(staged, inventory, owned=True)
         require_owned_scene_components(staged, inventory)
         shutil.copytree(staged, output)
