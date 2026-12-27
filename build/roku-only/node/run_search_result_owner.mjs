@@ -32,7 +32,7 @@ try {
   writeFileSync(entry, [...nodes.map((node) => node[0]), ...stringify, ...["SearchResultOwnerTests.brs", "check_value.brs"]
     .map((name) => {
       const fixture = readFileSync(new URL(name, fixtureRoot), "utf8");
-      return phase === "red" ? fixture.replace("    CheckSearchRetry()", "") : fixture;
+      return phase === "red" ? fixture.replace(/    ConfigureFixture\("search"\)\n    OnSearchResp\(ResultEvent\(m.searchTask, "bad_groups"\)\)[\s\S]*?    CheckSearchRetry\(\)/, "") : fixture;
     })].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
@@ -45,7 +45,7 @@ try {
     assert.equal(rows.filter((m) => m === "FAIL").length, 2);
   } else {
     assert.deepEqual(rows, phase === "retry-red" ?
-      [...Array(21).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL", "PASS"] : Array(26).fill("PASS"));
+      [...Array(28).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL", "PASS"] : Array(33).fill("PASS"));
   }
 } finally {
   rmSync(lab, {recursive:true, force:true});

@@ -9,6 +9,10 @@ function SearchFixtureMatch(other as Object) as Boolean
 end function
 function Api_ParseOp(value as String) as Object
     m.parseCount += 1
+    if value = "bad_groups" then return {resourceResult:"bad", seriesResult:{seriesList:[17]}}
+    if value = "explicit_empty" then return {resourceResult:{resourceList:[]}}
+    if value = "omitted_groups" then return {}
+    if value = "fully_locked" then return {resourceResult:{resourceList:[{isLock:true}]}}
     if value = "blocked_rows"
         return {resourceResult:{resourceList:[{title:"Pelicula"}, {title:"Bloqueado", isLock:true}]}, seriesResult:{seriesList:[{title:"Restringida", restricted:"1"}, {title:"Serie"}]}}
     end if
@@ -96,6 +100,15 @@ sub Main()
     check_value("Search preserves parental exclusions across groups", 2, m.items.Count())
     check_value("Allowed movie still precedes allowed series", "Pelicula", m.items[0].title)
     check_value("Allowed series follows directly", "Serie", m.items[1].title)
+    ConfigureFixture("search")
+    OnSearchResp(ResultEvent(m.searchTask, "bad_groups"))
+    check_value("Malformed groups report invalid response", "invalid_response", m.errorCode)
+    for each name in ["explicit_empty", "omitted_groups", "fully_locked"]
+        ConfigureFixture("search")
+        OnSearchResp(ResultEvent(m.searchTask, name))
+        check_value("Search legitimately has no rows: " + name, 0, m.items.Count())
+        check_value("Search legitimately has no error: " + name, "", m.errorCode)
+    end for
     CheckSearchRetry()
     print "FAILURES=";m.failures
 end sub
