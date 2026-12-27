@@ -129,6 +129,28 @@ sub Main()
         OnVideoState(notice)
         check_value(kind + ": former epoch cannot relaunch", 1, m.routes.Count())
     end for
+    ResetWindow()
+    m.top = {id:"cold-alt", generation:11, control:"RUN", IsSameNode:match_proxy, UnobserveField:IgnoreProxyRemoval}
+    owner = m.top
+    m.proxyTask = owner
+    m.lastDirectUrl = m.primary
+    m.streamHeaders = {fixture:"primary"}
+    m.candHeaders = [m.streamHeaders,{fixture:"alternate"}]
+    m.second = MediaPlaylist("8").Replace("https://media.invalid/", "")
+    m.routes = []
+    client = {IsReadable:IsReadable,Receive:Receive,Close:Close}
+    ServeOne(client)
+    check_value("Relative alternate is never exposed through loopback", true, m.servedBody = "" and owner.error = "relative_segments_require_native")
+    foreign = {id:"old",generation:11,IsSameNode:match_proxy}
+    OnProxyError({GetRoSGNode:source_node,node:foreign})
+    owner.generation = 10
+    OnProxyError({GetRoSGNode:source_node,node:owner})
+    check_value("Foreign or stale proxy cannot trigger the alternate", 0, m.routes.Count())
+    owner.generation = 11
+    OnProxyError({GetRoSGNode:source_node,node:owner})
+    check_value("Cold handoff gives Video the precise alternate URL and headers", m.secondary + ":alternate", m.routes[0].url + ":" + m.routes[0].selected)
+    OnProxyError({GetRoSGNode:source_node,node:owner})
+    check_value("The retired cold proxy cannot launch again", true, m.routes.Count() = 1 and owner.control = "STOP" and m.proxyTask = invalid)
     print "FAILURES="; m.failures
 end sub
 function MediaPlaylist(sequence as String) as String
