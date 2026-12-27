@@ -749,6 +749,9 @@ def build(root):
     project_management_roku_native.apply_physical_0006(root, sheets, summary)
     project_management_roku_native.apply_native_diagnostics_cut(root, sheets, summary)
     project_management_d05_flags.apply_flags_result(root, sheets, summary)
+    import project_management_owned_distributables
+    project_management_owned_distributables.apply(
+        root, sheets, summary, project_management_roku_native.KEY, project_management_roku_native.TASK)
     import project_management_task_execution
 
     project_management_task_execution.apply(root, sheets, summary)

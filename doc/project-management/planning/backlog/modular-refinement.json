@@ -190,22 +190,24 @@
       "parent_task": "XPR-TSK-ASIS-D05-02",
       "owner": "XPR-COORD-01",
       "priority": "P2",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [
         "desktop-source-layout"
       ],
       "entry": "Disposición Desktop caracterizada, contratos de API e identidad de archivos establecidos.",
       "done": "Separar sesiones/transportes y paquetes/retiro de archivos preservando contratos; sin dependencia Desktop en DirectPlay ni en catálogo Roku.",
-      "test": "Pruebas dirigidas y portables sobre fuentes C#; Roku local inicia fuentes compatibles sin Bridge; Windows NTFS se adjudica aparte.",
-      "residual": "D05 ACL sigue en REVIEW; no ejecutar OTA ni repetir campañas aceptadas.",
+      "test": "Pruebas dirigidas y portables sobre fuentes C#; Roku local inicia fuentes compatibles sin Bridge; Windows NTFS se adjudica aparte. Plan de fuentes y controles de salidas propias explícitas sin los EXE o ZIP históricos.",
+      "residual": "D05 ACL sigue en REVIEW; no ejecutar OTA ni repetir campañas aceptadas. Pendiente admisión PE propia y validación en Windows; la selección del recurso exige autoridad.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+      ],
       "kind": "workstream",
       "group": "desktop-product",
       "executor": "XPR-COORD-01",
-      "executor_scope": "owner_pending_assignment",
+      "executor_scope": "assigned",
       "context": "doc/architecture/target-architecture-and-evolution.rst",
-      "disposition": "seguimiento del frente; sus incrementos se cuentan por separado"
+      "disposition": "preparación Desktop verificada localmente; sin compilar"
     },
     {
       "key": "manifest-reload-ownership",
@@ -839,20 +841,22 @@
       "parent_task": "XPR-TSK-ASIS-C06-01",
       "owner": "XPR-COORD-01",
       "executor": "XPR-COORD-01",
-      "executor_scope": "owner_pending_assignment",
+      "executor_scope": "assigned",
       "kind": "increment",
       "group": "architecture",
       "priority": "P1",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [],
       "entry": "Caracterizar el contrato actual en doc/architecture/target-architecture-and-evolution.rst en el corte vigente.",
-      "done": "Enlazar incrementos con la autoridad vigente y pruebas trazables, sin revisar de nuevo cierres documentales.",
-      "test": "Proyección reproducible de RTM, fuentes y criterios; no aceptar por inventario ni sustituir el Excel operativo.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "done": "Trazar autoridad, pruebas y límites de los distribuibles propios; retirar comparaciones contra legados de la admisión vigente.",
+      "test": "En checkout sin los cuatro originales: inventarios propios, controles de infraestructura y puertas vigentes sin construir.",
+      "residual": "Resolver constructor excluido en MainScene; preparar insumos adjudicados propios y esperar autorización antes de construir.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+      ],
       "context": "doc/architecture/target-architecture-and-evolution.rst",
-      "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
+      "disposition": "Independencia de insumos comprobada; preparación Roku-only bloqueada y salidas Desktop no ejecutadas."
     }
   ],
   "scope_revision": "94e4d416e65ba634782357a8214ed6b3de668e92"
