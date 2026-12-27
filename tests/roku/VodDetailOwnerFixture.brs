@@ -32,6 +32,7 @@ function FirstImageUrl(item as Object) as String
     return ""
 end function
 sub BuildVodSeasons(episodes as Object)
+    m.capturedEpisodes = episodes
 end sub
 function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
@@ -75,5 +76,28 @@ sub Main()
     ResetDetail()
     OnVodDetailError(DetailEvent(m.detailTask, invalid))
     check_value("Current error preserves the existing retry", 1, m.retries)
+    CheckSeriesResponseShape()
     print "FAILURES="; m.failures
+end sub
+
+sub ResetSeries()
+    ResetDetail()
+    m.vodDetailMode = "series"
+    m.vodDetailSeries = {contentId:"synthetic-series"}
+    m.vodDetailEpisodes = []
+    m.capturedEpisodes = []
+end sub
+sub CheckSeriesResponseShape()
+    ResetSeries()
+    mixed = {assetData:{title:"Series",simpleProgramList:[{contentId:"A"},17,{contentId:"B"}]}}
+    OnVodDetailResp(DetailEvent(m.detailTask, mixed))
+    check_value("A mixed episode list settles loading and consumes its task", true, not m.vodDetailLoading and m.detailTask = invalid and m.renders = 1)
+    check_value("Valid episodes retain order despite a malformed sibling", true, m.capturedEpisodes.Count() = 2 and m.capturedEpisodes[0].contentId = "A" and m.capturedEpisodes[1].contentId = "B")
+    ResetSeries()
+    broken = {assetData:{title:"Series",simpleProgramList:{unexpected:"not an array"}}}
+    OnVodDetailResp(DetailEvent(m.detailTask, broken))
+    check_value("Malformed episode container keeps series data but no episode rows", true, not m.vodDetailLoading and m.detailTask = invalid and m.vodDetailData.title = "Series" and m.capturedEpisodes.Count() = 0)
+    ResetSeries()
+    OnVodDetailResp(DetailEvent(m.detailTask, {assetData:4}))
+    check_value("Malformed nested series cannot replace the current detail with a scalar", true, not m.vodDetailLoading and m.vodDetailData.title = "current")
 end sub

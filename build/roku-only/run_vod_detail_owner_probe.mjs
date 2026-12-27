@@ -5,9 +5,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 const [brs, source, phase = "green"] = process.argv.slice(2);
-assert.ok(["green", "red"].includes(phase));
+assert.ok(["green", "red", "series-shape-red"].includes(phase));
 const app = readFileSync(source, "utf8");
-const code = ["OnVodDetailResp", "OnVodDetailError", ...(phase === "green" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
+const code = ["OnVodDetailResp", "OnVodDetailError", ...(phase !== "red" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
   const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
   assert.ok(match, name);
   return match[0];
@@ -18,14 +18,27 @@ try {
   writeFileSync(join(work, "manifest"), "title=VOD detail owner probe\nmajor_version=1\n");
   const script = join(work, "probe.brs");
   writeFileSync(script, [...code, ...["VodDetailOwnerFixture.brs", "check_value.brs"].map(
-    (name) => readFileSync(new URL(name, base), "utf8"))].join("\n"));
+    (name) => {
+      const fixture = readFileSync(new URL(name, base), "utf8");
+      return phase === "red" ? fixture.replace("    CheckSeriesResponseShape()", "") : fixture;
+    })].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stderr, "");
+  if (phase !== "series-shape-red") assert.equal(result.stderr, "");
   const observed = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map((row) => row[1]);
   console.log(result.stdout.trim());
-  assert.equal(observed.length, 8);
-  assert.equal(observed.filter((row) => row === "FAIL").length, phase === "red" ? 6 : 0);
+  if (phase === "series-shape-red") {
+    process.stdout.write(result.stderr);
+    assert.match(result.stderr, /Attempting to set property on non-iterable value\s+left: Integer/i);
+    assert.deepEqual(observed, Array(8).fill("PASS"));
+    assert.doesNotMatch(result.stdout, /^FAILURES=/m);
+    console.log("SUMMARY series-shape-red 8 PASS; callback aborted during shape controls");
+  } else {
+    assert.equal(observed.length, phase === "red" ? 8 : 12);
+    const fails = observed.filter((row) => row === "FAIL").length;
+    assert.equal(fails, phase === "red" ? 6 : 0);
+    console.log(`SUMMARY ${phase} ${observed.length-fails} PASS ${fails} FAIL`);
+  }
 } finally {
   rmSync(work, {recursive:true,force:true});
 }
