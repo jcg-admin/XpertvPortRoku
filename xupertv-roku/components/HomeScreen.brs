@@ -2515,10 +2515,11 @@ sub OnCodecProbeResult(event as Object)
     if res = invalid or res.generation <> m.codecProbeGen then return
     codec = SafeStr(res.codec)
     if codec = "" then return
-    SaveVodCodec(SafeStr(res.key), SafeStr(res.id), codec)
-    if m.renderedTiles <> invalid
+    resultKey = SafeStr(res.key)
+    SaveVodCodec(resultKey, SafeStr(res.id), codec)
+    if resultKey <> "" and m.renderedTiles <> invalid
         for each rt in m.renderedTiles
-            if rt.code = SafeStr(res.id) or rt.key = SafeStr(res.key)
+            if rt.key = resultKey
                 ApplyTileCodecBadge(rt.codecBg, rt.codecLbl, codec)
             end if
         end for
@@ -2536,10 +2537,11 @@ sub OnDetailCodecProbeResult(event as Object)
     if res = invalid or res.generation <> m.detailProbeGen then return
     codec = SafeStr(res.codec)
     if codec = "" then return
-    SaveVodCodec(SafeStr(res.key), SafeStr(res.id), codec)
-    if m.renderedTiles <> invalid
+    resultKey = SafeStr(res.key)
+    SaveVodCodec(resultKey, SafeStr(res.id), codec)
+    if resultKey <> "" and m.renderedTiles <> invalid
         for each rt in m.renderedTiles
-            if rt.code = SafeStr(res.id) or rt.key = SafeStr(res.key)
+            if rt.key = resultKey
                 ApplyTileCodecBadge(rt.codecBg, rt.codecLbl, codec)
             end if
         end for
