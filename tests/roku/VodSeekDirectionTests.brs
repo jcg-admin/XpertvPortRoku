@@ -33,5 +33,17 @@ sub Main()
     m.video = { state: "paused", position: 116, duration: 120, control: "pause" }
     SeekBy(15)
     check_value("Forward command below the end zone keeps the safe clamp", 118, m.video.seek)
+    m.video = { state: "paused", position: 1.0, duration: 2, control: "pause" }
+    m.progress = 1.0
+    m.notice = ""
+    SeekBy(15)
+    check_value("Forward does not rewind when the safe end position is zero", true, m.video.seek = invalid and m.progress = 1.0 and m.notice = "" and m.video.control = "pause")
+    m.video.seek = invalid
+    SeekBy(-15)
+    check_value("Explicit backward still reaches zero on a two-second clip", true, m.video.seek = 0 and m.video.control = "pause")
+    m.video = { state: "playing", position: 0.0, duration: 1, control: "play" }
+    m.notice = ""
+    SeekBy(15)
+    check_value("No forward room at start emits no misleading jump notice", true, m.video.seek = invalid and m.notice = "" and m.video.control = "play")
     print "FAILURES="; m.failures.ToStr()
 end sub
