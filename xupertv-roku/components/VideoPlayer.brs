@@ -1198,7 +1198,7 @@ function LangName(code as String) as String
 end function
 sub OnChannelCodeSet(event as Object)
     channelCode = event.GetData()
-    if channelCode = "" then return
+    if channelCode = invalid or channelCode = "" or channelCode <> m.top.channelCode then return
     ClosePlayerMenu()
     ResetSubContent()
     m.pendingVodSeek = 0
