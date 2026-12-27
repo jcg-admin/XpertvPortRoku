@@ -496,7 +496,13 @@ namespace XuperTvBridge
                 if (owner != sessionEpoch || !running) return;
             }
             operations.Label("Transmisión activa: error al iniciar fuente");
-            SendJson(ns, 502, "{\"ok\":false,\"error\":\"transcode_fallo\"}");
+            SendJson(ns, 502, "{\"ok\":false,\"error\":\"transcode_fallo\"}", () =>
+            {
+                lock (procLock)
+                {
+                    return IsCurrentOwner(running, sessionEpoch, owner);
+                }
+            });
         }
 
         private bool CanStart(long owner, Stopwatch budget)
