@@ -91,6 +91,18 @@ def prepare_owned_stage(revision, output):
     }
 
 
+def output_paths(output, proof):
+    """Exige dos destinos nuevos, directos y sin relación de contención."""
+    output, proof = output.absolute(), proof.absolute()
+    if any(path.resolve() != path for path in (output, proof)):
+        raise ValueError("Indirect source or receipt destination")
+    if output.is_relative_to(proof) or proof.is_relative_to(output):
+        raise ValueError("Source and receipt destinations must be separate")
+    if output.exists() or proof.exists():
+        raise FileExistsError("Source or receipt destination already exists")
+    return output, proof
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True)
@@ -100,8 +112,18 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch("[a-f0-9]{40}", args.revision):
         parser.error("An exact Git commit is required")
-    proof = prepare_owned_stage(args.revision, args.output.resolve())
-    args.proof.write_text(json.dumps(proof, indent=2) + "\n")
+    try:
+        output, proof = output_paths(args.output, args.proof)
+        receipt = proof.open("x", encoding="utf-8", newline="\n")
+    except (OSError, ValueError, RuntimeError) as error:
+        parser.error(str(error))
+    try:
+        with receipt:
+            report = prepare_owned_stage(args.revision, output)
+            receipt.write(json.dumps(report, indent=2) + "\n")
+    except BaseException:
+        proof.unlink(missing_ok=True)
+        raise
 
 
 if __name__ == "__main__":
