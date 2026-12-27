@@ -1,0 +1,4 @@
+FAIL: test_duplicate_rejected_before_sdk (test_bridge_response_replay_layout.BridgeMetadataReplayLayoutTests.test_duplicate_rejected_before_sdk)
+FAIL: test_layouts_preserve_extraction (test_bridge_response_replay_layout.BridgeMetadataReplayLayoutTests.test_layouts_preserve_extraction)
+Ran 10 tests in 1.438s
+FAILED (failures=2)

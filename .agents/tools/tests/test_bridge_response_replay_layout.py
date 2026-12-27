@@ -86,5 +86,9 @@ class BridgeReadLifetimeReplayLayoutTests(BridgeResponseReplayLayoutTests):
     entry = "tests/desktop/bridge_read_lifetime"
 
 
+class BridgeMetadataReplayLayoutTests(BridgeResponseReplayLayoutTests):
+    entry = "tests/desktop/d03_metadata_boundary"
+
+
 if __name__ == "__main__":
     unittest.main()
