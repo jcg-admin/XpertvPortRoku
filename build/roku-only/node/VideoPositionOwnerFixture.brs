@@ -30,8 +30,9 @@ end function
 function CreateVideoBridgeTask() as Object
     return {ObserveField: IgnoreObserve}
 end function
-sub IgnoreObserve(field as String, handler as String)
-end sub
+function IgnoreObserve(field as String, handler as String) as Boolean
+    return true
+end function
 sub SetVodPlaybackState(state as String)
     m.vodPlaybackState = state
 end sub

@@ -5,16 +5,18 @@ end function
 function PcBridge_LoadHost() as String
     return m.host
 end function
-sub ObserveField(field as String, callback as String)
+function ObserveField(field as String, callback as String) as Boolean
     m.callback = callback
-end sub
+    return m.refuseObserver <> true
+end function
 function CreateVideoBridgeTask() as Dynamic
     m.constructors = m.constructors + 1
     if not m.hasBridge then return invalid
-    return {ObserveField:ObserveField, control:""}
+    return {ObserveField:ObserveField, control:"", refuseObserver:m.rejectBridgeObserver}
 end function
 sub RetireVodSelection()
     m.bridgeUsed = false
+    m.bridgeTask = invalid
 end sub
 sub SetVodPlaybackState(value as String)
     m.videoState = value
@@ -58,7 +60,7 @@ sub Main()
     m.host = "changed.invalid:8787"
     StopPcBridge()
     check_value("Optional Bridge stop retains the original host and SID", true, m.bridgeStopTask.bridgeHost = "fixture.invalid:8787" and m.bridgeStopTask.payload.sid = "fixture-session" and m.bridgeStopTask.control = "RUN")
-    if phase = "owner-red" or phase = "green" or phase = "bounded"
+    if phase = "owner-red" or phase = "green" or phase = "bounded" or Left(phase, 9) = "observer-"
         priorConstructors = m.constructors
         m.bridgeSid = "unbound-session"
         StopPcBridge()
@@ -78,6 +80,13 @@ sub Main()
         m.vodRetrySeek = { generation:3, position:45, attempt:6 }
         TryStartVodViaBridge(variant)
         check_value("A ticket bound to an earlier native source cannot offset Bridge", 0, m.bridgeTask.payload.startSec)
+    end if
+    if Left(phase, 9) = "observer-"
+        m.rejectBridgeObserver = true
+        m.pendingVodSeek = 31
+        TryStartVodViaBridge(variant)
+        check_value("A session is not started if its result cannot be observed", true, m.bridgeTask = invalid and m.bridgeUsed <> true)
+        check_value("Rejected setup reports failure and preserves seek", true, m.videoState = "PLAYBACK_FAILED" and m.uiState = "nocodec" and m.pendingVodSeek = 31)
     end if
     print "FAILURES=";m.failures
 end sub

@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 const [brs, phase] = process.argv.slice(2);
-assert.ok(["start-red", "stop-red", "owner-red", "green", "bounded"].includes(phase));
+assert.ok(["start-red", "stop-red", "owner-red", "green", "bounded", "observer-red", "observer-green"].includes(phase));
 const root = new URL("../../../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8");
 const player = read("xupertv-roku/components/VideoPlayer.brs");
@@ -14,7 +14,7 @@ const blocks = ["TryStartVodViaBridge", "StopPcBridge"].map((name) => {
   assert.ok(routine, name);
   return routine.replace('CreateObject("roSGNode", "BridgeTask")', "CreateVideoBridgeTask()");
 });
-if (["owner-red", "green", "bounded"].includes(phase)) {
+if (["owner-red", "green", "bounded", "observer-red", "observer-green"].includes(phase)) {
   assert.doesNotMatch(player, /CreateObject\("roSGNode", "BridgeTask"\)|PcBridge_LoadHost\(/);
   assert.match(read("xupertv-roku/components/VideoPlayer.xml"), /pkg:\/source\/VideoBridgeFactory\.brs/);
   const hostSource = read("xupertv-roku/source/VideoBridgeFactory.brs");
@@ -44,8 +44,9 @@ try {
       ...Array(7).fill("PASS"),
       ...(phase === "owner-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")),
       ...(phase === "bounded" ? Array(3).fill("PASS") : []),
+      ...(phase.startsWith("observer-") ? Array(2).fill(phase === "observer-red" ? "FAIL" : "PASS") : []),
     ]);
-    assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "owner-red" ? 2 : 0) + "\\s*$", "m"));
+    assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "owner-red" || phase === "observer-red" ? 2 : 0) + "\\s*$", "m"));
   }
 } finally {
   rmSync(lab, {recursive:true, force:true});
