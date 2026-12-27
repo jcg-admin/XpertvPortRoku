@@ -1,0 +1,13 @@
+PASS {"actual":"0:unchanged","expected":"0:unchanged","label":"Foreign timer cannot start or change status"}
+PASS {"actual":0,"expected":0,"label":"Timer cannot supersede registration in flight"}
+PASS {"actual":1,"expected":1,"label":"Current timer starts one registration"}
+PASS {"actual":1,"expected":1,"label":"Duplicate timer cannot start another registration"}
+FAILURES= 0
+PASS {"actual":5,"expected":5,"label":"Backoff starts at five seconds"}
+PASS {"actual":10,"expected":10,"label":"Replacement doubles the backoff"}
+PASS {"actual":true,"expected":true,"label":"Previous schedule is stopped and has a distinct owner"}
+PASS {"actual":0,"expected":0,"label":"Queued old fire cannot launch early"}
+PASS {"actual":1,"expected":1,"label":"Current schedule starts one registration"}
+PASS {"actual":60,"expected":60,"label":"Backoff remains capped at sixty seconds"}
+PASS {"actual":false,"expected":false,"label":"Retry cap retains non-repeating timer"}
+FAILURES= 0

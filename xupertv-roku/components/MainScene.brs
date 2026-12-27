@@ -239,37 +239,3 @@ sub OnRenewError(event as Object)
     end if
     RenewFailed(SafeStr(event.GetData()))
 end sub
-sub RenewFailed(why as String)
-    m.renewing = false
-    if v4a26() then return
-    if m.retryDelay = invalid or m.retryDelay < 5
-        m.retryDelay = 5
-    else
-        m.retryDelay = m.retryDelay * 2
-        if m.retryDelay > 60 then m.retryDelay = 60
-    end if
-    m.setupScreen.status = "Sin conexion. Reintentando en " + m.retryDelay.ToStr() + " s..."
-    previousTimer = m.retryTimer
-    m.retryTimer = invalid
-    if previousTimer <> invalid
-        previousTimer.UnobserveField("fire")
-        previousTimer.control = "stop"
-    end if
-    ' Cada programación tiene un dueño distinto, aunque quede un evento en cola.
-    timer = CreateObject("roSGNode", "Timer")
-    timer.repeat = false
-    timer.ObserveField("fire", "OnRetryTick")
-    timer.duration = m.retryDelay
-    m.retryTimer = timer
-    timer.control = "start"
-end sub
-sub OnRetryTick(event as Object)
-    if m.renewing = true or m.retryTimer = invalid then return
-    owner = event.GetRoSGNode()
-    if owner = invalid then return
-    if not m.retryTimer.IsSameNode(owner) then return
-    m.retryTimer = invalid
-    if v4a26() then return
-    m.setupScreen.status = "Conectando con XuperTV..."
-    RegisterAccount()
-end sub

@@ -3,11 +3,13 @@ import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join, resolve} from "node:path";
+import {dirname, join, resolve} from "node:path";
 
 const [interpreter, file, phase] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
-const code = readFileSync(file, "utf8");
+const scene = readFileSync(file, "utf8");
+const code = scene.includes("sub OnRetryTick(") ? scene :
+  readFileSync(join(dirname(file), "PortalRetrySchedule.brs"), "utf8");
 const names = ["RenewFailed", "OnRetryTick"];
 if (code.includes("sub RetireRetryTimer(")) names.push("RetireRetryTimer");
 const bodies = names.map((name) =>

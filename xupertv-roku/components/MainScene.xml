@@ -13,6 +13,7 @@
   <script type="text/brightscript" uri="pkg:/source/PortalIdentityHelpers.brs" />
   <script type="text/brightscript" uri="pkg:/source/DeviceFeatureFlags.brs" />
   <script type="text/brightscript" uri="pkg:/source/SceneOverlayNavigation.brs" />
+  <script type="text/brightscript" uri="pkg:/components/PortalRetrySchedule.brs" />
   <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
   <children>
     <Rectangle id="background" width="1920" height="1080" color="0x040814FF" />
