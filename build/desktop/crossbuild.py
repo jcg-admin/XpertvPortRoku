@@ -29,11 +29,14 @@ def verify_compile_input(project, source):
         tree = ET.fromstring(project.read_bytes())
     except ET.ParseError as error:
         raise ValueError(f"Invalid Desktop project XML: {project.name}") from error
-    defaults = [item.text for item in tree.findall("./PropertyGroup/EnableDefaultCompileItems")]
+    defaults = list(tree.iter("EnableDefaultCompileItems"))
+    direct_defaults = [item for group in tree.findall("./PropertyGroup") if not group.attrib
+                       for item in group.findall("./EnableDefaultCompileItems") if not item.attrib]
     includes = list(tree.iter("Compile"))
     direct = [item for group in tree.findall("./ItemGroup") if not group.attrib
               for item in group.findall("./Compile")]
-    if (tree.tag != "Project" or defaults != ["false"] or direct != includes
+    if (tree.tag != "Project" or defaults != direct_defaults
+            or [item.text for item in defaults] != ["false"] or direct != includes
             or [item.attrib for item in includes] != [{"Include": source.name}]):
         raise ValueError(f"Unexpected compile source in Desktop project: {project.name}")
 
