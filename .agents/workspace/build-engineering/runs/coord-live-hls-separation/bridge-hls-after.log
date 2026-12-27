@@ -1,0 +1,9 @@
+PASS null playlist
+PASS empty playlist
+PASS no TS extension
+PASS below threshold
+PASS at threshold
+PASS over threshold
+PASS zero duration
+PASS lowercase extension
+PASS known legacy comment-only acceptance

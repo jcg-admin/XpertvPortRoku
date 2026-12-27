@@ -16,6 +16,18 @@ El control activo del Bridge acepta únicamente su propia salida y no la
 ejecuta: python -B .agents/tools/desktop_check.py --bridge RUTA_EXE.
 La instalación del canal se realiza en Roku sin un ejecutable Desktop.
 
+Para revalidar el predicado HLS del Bridge actual con Roslyn C# 5 y el
+SDK fijado 8.0.428, indica un directorio de salida nuevo y escribible:
+
+.. code-block:: sh
+
+   python -B tests/desktop/bridge_hls_readiness/replay.py RUTA_SDK SALIDA_NUEVA
+
+El ejecutor usa el predicado de producción, no lanza Bridge ni FFmpeg y
+falla si una entrada del segmento inicial se adjudica incorrectamente.
+Constata el anuncio del segmento, no su publicación atómica, integridad
+ni decodificación. No acredita ejecución nativa Windows.
+
 
 Estado: ``LOCAL_COMPILED_DESKTOP_NOT_EXECUTED``. La suite actual de 57
 casos compila contra net48 con Roslyn 4.11.0; 57 NOT_RUN en ese runtime.

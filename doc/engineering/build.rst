@@ -103,7 +103,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
        conversión sintética local no acreditan WinForms ni audio en Roku.
        ``BridgeHlsReadiness.cs`` separa el predicado de preparación de
        playlist, con nueve controles C# 5 equivalentes antes y después.
-       No separa el servicio HLS ni el ciclo de vida del proceso.
+       Después se corrigieron siete falsos positivos: la duración debe
+       ser positiva y corresponder al segmento inicial esperado, no a
+       un comentario u otra entrada. Pasaron los 17 controles locales.
+       Esto no demuestra publicación atómica de archivos ni separa el
+       servicio HLS o el ciclo de vida del proceso.
        :doc:`/architecture/bridge` conserva los límites del diagnóstico.
      - Separar el ciclo de vida del proceso y el servicio HLS sin cambiar
        su contrato. En Windows, fijar binario y huella de FFmpeg; comprobar

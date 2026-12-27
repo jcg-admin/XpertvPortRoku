@@ -1,0 +1,2 @@
+PASS generated HLS and matching segment read as ready
+PASS same segment bytes cannot validate a comment-only playlist
