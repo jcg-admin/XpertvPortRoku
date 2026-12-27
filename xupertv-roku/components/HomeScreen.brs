@@ -898,6 +898,13 @@ function ToggleFavItem(it as Object) as Boolean
     RefreshFavCategoryLabel()
     return added
 end function
+function HasValidHistoryIdentity(item as Object) as Boolean
+    for each field in ["channelCode", "contentId", "id"]
+        identityType = Type(item[field])
+        if identityType = "roAssociativeArray" or identityType = "roArray" then return false
+    end for
+    return true
+end function
 function HistoryItems() as Object
     reg = CreateObject("roRegistrySection", "jglcustoms")
     if not reg.Exists("history") then return []
@@ -906,13 +913,13 @@ function HistoryItems() as Object
     safe = []
     for each item in items
         if Type(item) = "roAssociativeArray"
-            if not IsLocked(item) then safe.Push(item)
+            if HasValidHistoryIdentity(item) and not IsLocked(item) then safe.Push(item)
         end if
     end for
     return safe
 end function
 sub HistoryAdd(it as Object, kind as String)
-    if IsLocked(it) then return
+    if not HasValidHistoryIdentity(it) or IsLocked(it) then return
     if kind = "live" and m.catIdx >= 0 and m.catIdx < m.categories.Count()
         if IsCatAdult(m.categories[m.catIdx]) then return
     end if
