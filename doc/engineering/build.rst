@@ -125,6 +125,13 @@ fallo y el resultado del retorno. No es una reversión automática ni
 garantiza conservar datos locales; no requiere Installer Desktop,
 Bridge u OTA.
 
+En la distribución propia, el runtime debe usar los recursos del ZIP
+cargado y no debe solicitar ni aplicar actualizaciones OTA del port
+histórico. Ignorar un kit OTA previamente guardado no implica borrar
+archivos ni preferencias del dispositivo. Este límite no impide las
+operaciones de red autorizadas que forman parte del funcionamiento del canal.
+Las referencias históricas en Git no son destinos de actualización vigentes.
+
 .. _Roku: https://developer.roku.com/dev/docs/developer-setup
 
 Retiro de referencias de la raíz
