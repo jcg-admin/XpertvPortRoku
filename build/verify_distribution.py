@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import stat
+import subprocess
 import sys
 
 
@@ -75,7 +76,22 @@ def check_products(layout, products):
     return names
 
 
-def verify(root, revision):
+def require_local_commit(repo, revision):
+    """Comprueba un commit local exacto, no una referencia ni su reemplazo."""
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+               GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1", GIT_TERMINAL_PROMPT="0")
+    result = subprocess.run(
+        ["git", "-c", "protocol.allow=never", "-C", str(repo),
+         "cat-file", "--batch-check=%(objectname) %(objecttype)"],
+        input=(revision + "\n").encode("ascii"),
+        env=env, capture_output=True, check=False, timeout=15,
+    )
+    require(result.returncode == 0 and result.stdout.strip() == revision.encode("ascii") + b" commit",
+            "Expected the exact local Git commit in the explicit repository")
+
+
+def verify(root, revision, repo=None):
     require(REVISION.fullmatch(revision), "Expected a full git_revision")
     require(stat.S_ISDIR(root.lstat().st_mode), "Expected a real release directory")
     layout = json.loads(LAYOUT.read_bytes(), object_pairs_hook=unique_fields)
@@ -108,18 +124,23 @@ def verify(root, revision):
             require(stat.S_ISREG(opened.st_mode) and opened.st_size == record["size_bytes"]
                     and record["sha256"] == checksums[name], f"Product metadata differs: {name}")
             require(file_digest(file, "sha256").hexdigest() == checksums[name], f"Digest differs: {name}")
-    return {"integrity": "PASS", "git_revision": revision, "products": len(products),
-            "authorization": "NOT_VERIFIED", "qualification": "NOT_VERIFIED"}
+    result = {"integrity": "PASS", "git_revision": revision, "products": len(products),
+              "authorization": "NOT_VERIFIED", "qualification": "NOT_VERIFIED"}
+    if repo is not None:
+        require_local_commit(repo, revision)
+        result.update(git_commit="VERIFIED_LOCAL_OBJECT", artifact_source_binding="NOT_VERIFIED")
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--repo", type=Path, help="Verify the exact commit object in this local Git repository")
     args = parser.parse_args()
     try:
-        print(json.dumps(verify(args.directory, args.revision)))
-    except (OSError, ValueError, RecursionError) as error:
+        print(json.dumps(verify(args.directory, args.revision, args.repo)))
+    except (OSError, ValueError, RecursionError, subprocess.TimeoutExpired) as error:
         print(error, file=sys.stderr)
         return 2
     return 0
