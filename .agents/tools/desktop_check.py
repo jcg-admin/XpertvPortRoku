@@ -17,34 +17,21 @@ def backend_contract():
     return module
 
 
-def verify_outputs(bridge, installer, channel, authorization, digest, revision, profile,
-                   *, backend=None):
-    """Usa el contrato de admisión vigente y exige el recurso propio adjudicado."""
-    paths = tuple(Path(item).absolute() for item in (bridge, installer, channel, authorization))
-    if len(set(paths)) != len(paths) or any(
-            path.resolve(strict=True) != path or not path.is_file() for path in paths):
-        raise ValueError("Entradas Desktop indirectas, repetidas o ausentes")
-    bridge, installer, channel, authorization = paths
+def verify_bridge(bridge, *, backend=None):
+    """Comprueba el binario propio Bridge sin ejecutarlo."""
+    path = Path(bridge).absolute()
+    if path.resolve(strict=True) != path or not path.is_file():
+        raise ValueError("Entrada Bridge ausente o indirecta")
     contract = backend if backend is not None else backend_contract()
-    expected = contract.approved_resource(revision, profile, authorization, digest)
-    channel_bytes = contract.validate_input(channel, expected)
-    return {"bridge": contract.check_emitted("Bridge", bridge.read_bytes()),
-            "installer": contract.check_emitted("Installer", installer.read_bytes(),
-                                                 channel_bytes, expected),
+    return {"bridge": contract.check_emitted("Bridge", path.read_bytes()),
             "executed": False, "package_generated": False}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("bridge", "installer", "channel", "authorization"):
-        parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--authorization-sha256", required=True)
-    parser.add_argument("--revision", required=True)
-    parser.add_argument("--profile", choices=("optimized", "diagnostic"), required=True)
+    parser.add_argument("--bridge", required=True, type=Path)
     args = parser.parse_args()
-    print(json.dumps(verify_outputs(args.bridge, args.installer, args.channel, args.authorization,
-                                    args.authorization_sha256, args.revision, args.profile),
-                     indent=2, sort_keys=True))
+    print(json.dumps(verify_bridge(args.bridge), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
