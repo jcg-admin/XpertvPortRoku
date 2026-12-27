@@ -194,6 +194,18 @@ internal sealed partial class Replay
                 "Queued directory remains available until cleanup runs");
             deferred();
             Check(!Directory.Exists(successor), "Deferred cleanup removes the retired directory");
+            var shutdown = new Replay { running = false };
+            int disposalSteps = 0;
+            var process = new Process { Exited = true, Observe = _ => disposalSteps++ };
+            shutdown.activeFfmpeg = process;
+            long scopedStop = shutdown.KillActiveStream(null, "same", 7L);
+            Check(scopedStop == -1L && shutdown.sessionEpoch == 7L &&
+                ReferenceEquals(shutdown.activeFfmpeg, process) && disposalSteps == 0,
+                "Scoped request cannot retire producer after listener stops");
+            long internalShutdown = shutdown.KillActiveStream();
+            Check(internalShutdown == 8L && shutdown.sessionEpoch == 8L &&
+                shutdown.activeFfmpeg == null && shutdown.activeSid == null && disposalSteps == 3,
+                "Internal shutdown still releases producer after listener stops");
             return 0;
         }
         finally { Directory.Delete(root, true); }
