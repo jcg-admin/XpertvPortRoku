@@ -38,6 +38,7 @@ sub OnVodHostPicked(event as Object)
     m.probeTask = invalid
     url = SafeStr(event.GetData())
     if url = ""
+        SetVodPlaybackState("PLAYBACK_FAILED")
         SetPlaybackUiState("error")
         m.top.state = "error"
         return
