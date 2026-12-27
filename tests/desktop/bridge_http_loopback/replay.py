@@ -24,9 +24,13 @@ def main():
     src = desktop_source_path(ROOT, "bridge")
     original = src.read_bytes()
     text = original.decode("utf-8-sig")
-    start = text.index("        private static bool SendJson")
-    stop = text.index("        private static Dictionary<string, string> ToStrDict", start)
-    fragment = text[start:stop]
+    companion = src.with_name("BridgeHttpResponse.cs")
+    response_source = companion.read_text(encoding="utf-8-sig") if companion.is_file() else text
+    start = response_source.index("        private static bool SendJson")
+    stop = (response_source.rindex("\n    }") if companion.is_file() else
+            response_source.index("        private static Dictionary<string, string> ToStrDict", start))
+    response = response_source[start:stop] + "\n"
+    fragment = response
     if args.mutant:
         old = "contentType, data.Length, extraHeaders"
         if fragment.count(old) != 1:

@@ -24,15 +24,19 @@ def main():
     src = desktop_source_path(ROOT, "bridge")
     original = src.read_bytes()
     text = original.decode("utf-8-sig")
+    companion = src.with_name("BridgeHttpResponse.cs")
+    response_source = companion.read_text(encoding="utf-8-sig") if companion.is_file() else text
+    start = response_source.index("        private static bool SendJson")
+    stop = (response_source.rindex("\n    }") if companion.is_file() else
+            response_source.index("        private static Dictionary<string, string> ToStrDict", start))
+    response = response_source[start:stop] + "\n"
     def extract(start, stop):
         return text[text.index(start):text.index(stop)]
     encoder_boundary = "        private static string BuildVideoEncoderArguments"
     if encoder_boundary not in text:
         encoder_boundary = "        private bool LaunchTranscode"
     fragment = extract("        private static bool IsCurrentOwner",
-                       encoder_boundary) + extract(
-                       "        private static bool SendJson",
-                       "        private static Dictionary<string, string> ToStrDict")
+                       encoder_boundary) + response
     if args.mutant:
         old = "return isRunning && epoch == owner;"
         if fragment.count(old) != 1:

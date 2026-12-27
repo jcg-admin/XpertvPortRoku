@@ -922,34 +922,6 @@ namespace XuperTvBridge
             return true;
         }
 
-        private static bool SendJson(Stream ns, int code, string json, Func<bool> current = null)
-        {
-            return SendText(ns, code, "application/json; charset=utf-8", json, "", current);
-        }
-
-        private static bool SendText(Stream ns, int code, string contentType, string text,
-            string extraHeaders = "", Func<bool> current = null)
-        {
-            return SendBytes(ns, code, contentType, Encoding.UTF8.GetBytes(text ?? ""), extraHeaders, current);
-        }
-
-        private static bool SendBytes(Stream ns, int code, string contentType, byte[] data,
-            string extraHeaders = "", Func<bool> current = null)
-        {
-            string statusText = code == 200 ? "OK" : (code == 404 ? "Not Found" : (code == 503 ? "Service Unavailable" : "Error"));
-            string head = string.Format(
-                "HTTP/1.1 {0} {1}\r\nContent-Type: {2}\r\nContent-Length: {3}\r\n{4}Connection: close\r\n\r\n",
-                code, statusText, contentType, data.Length, extraHeaders);
-            byte[] hb = Encoding.ASCII.GetBytes(head);
-            if (current != null && !current()) return false;
-            ns.Write(hb, 0, hb.Length);
-            // Si se revocó la propiedad durante el encabezado, no enviar el cuerpo.
-            // La conexión se cierra con una respuesta incompleta, no un éxito válido.
-            if (current != null && !current()) return false;
-            if (data.Length > 0) ns.Write(data, 0, data.Length);
-            return true;
-        }
-
         private static Dictionary<string, string> ToStrDict(object obj)
         {
             Dictionary<string, string> res = new Dictionary<string, string>();

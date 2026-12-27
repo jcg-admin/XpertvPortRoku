@@ -28,7 +28,12 @@ bridge=$(python3 -B .agents/tools/desktop_source_layout.py "$PWD" bridge)
 {
     printf '%s\n' 'using System;' 'using System.IO;' 'using System.Text;' 'namespace XuperTvBridge { internal static class BridgeForm {'
     awk '/^        private static bool IsCurrentOwner/{copy=1} /^        private (static string BuildVideoEncoderArguments|bool LaunchTranscode)/{copy=0} copy' "$bridge"
-    awk '/^        private static bool SendJson/{copy=1} /^        private static Dictionary<string, string> ToStrDict/{copy=0} copy' "$bridge"
+    response="$(dirname "$bridge")/BridgeHttpResponse.cs"
+    if [[ -f "$response" ]]; then
+        awk '/^        private static bool SendJson/{copy=1} /^    }$/{copy=0} copy' "$response"
+    else
+        awk '/^        private static bool SendJson/{copy=1} /^        private static Dictionary<string, string> ToStrDict/{copy=0} copy' "$bridge"
+    fi
     printf '%s\n' '}}'
 } > "$out/BridgeDeclarations.cs"
 # Reutilizar el ejecutor y casos ZIP existentes; excluir los métodos dependientes de Form.

@@ -102,6 +102,10 @@ def main():
                        ("void HandleHlsFile(", "long KillActiveStream("),
                        ("static string ReadSharedText(", "static Dictionary<string, string> ToStrDict(")]:
         methods.append(source[source.index("private " + start):source.index("private " + end)])
+    response_path = SOURCE.with_name("BridgeHttpResponse.cs")
+    if response_path.is_file():
+        response = response_path.read_text(encoding="utf-8")
+        methods.append(response[response.index("private static bool SendJson("):response.rindex("\n    }")])
     sdk = Path(shutil.which("dotnet") or "/tmp/xpr-csharp/dotnet").resolve()
     compiler = sdk.parent / "sdk/8.0.428/Roslyn/bincore/csc.dll"
     refs = sdk.parent / "packs/Microsoft.NETCore.App.Ref"

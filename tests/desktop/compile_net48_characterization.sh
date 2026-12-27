@@ -18,6 +18,8 @@ encoder="$(dirname "$bridge")/BridgeEncoderArguments.cs"
 if [[ -f "$encoder" ]]; then bridge_sources+=("$encoder"); fi
 hls="$(dirname "$bridge")/BridgeHlsReadiness.cs"
 if [[ -f "$hls" ]]; then bridge_sources+=("$hls"); fi
+response="$(dirname "$bridge")/BridgeHttpResponse.cs"
+if [[ -f "$response" ]]; then bridge_sources+=("$response"); fi
 export DOTNET_ROOT="$sdk" DOTNET_CLI_HOME="$out/home"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
 refs=()

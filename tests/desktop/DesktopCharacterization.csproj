@@ -22,6 +22,7 @@
     <Compile Include="../../xupertv-desktop/bridge/BridgeAudioMapping.cs" Link="Product/BridgeAudioMapping.cs" />
     <Compile Include="../../xupertv-desktop/bridge/BridgeEncoderArguments.cs" Link="Product/BridgeEncoderArguments.cs" />
     <Compile Include="../../xupertv-desktop/bridge/BridgeHlsReadiness.cs" Link="Product/BridgeHlsReadiness.cs" />
+    <Compile Include="../../xupertv-desktop/bridge/BridgeHttpResponse.cs" Link="Product/BridgeHttpResponse.cs" />
     <Compile Include="../../xupertv-desktop/installer/XuperTvInstaller.cs" Link="Product/XuperTvInstaller.cs" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
