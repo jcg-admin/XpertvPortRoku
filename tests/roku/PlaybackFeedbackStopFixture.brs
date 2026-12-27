@@ -22,11 +22,21 @@ end function
 sub UnobserveTimer(field as String)
     m.observed = false
 end sub
+function TimerNode() as Object
+    return m.node
+end function
+function SameTimer(other as Object) as Boolean
+    return m.id = other.id
+end function
 sub Main()
     m.failures = 0
     m.avInfo = {text:"Audio", visible:true}
     m.avTimer = {control:"start", observed:true, UnobserveField:UnobserveTimer}
     timer = m.avTimer
+    m.osd = {visible:true}
+    m.liveOsd = {visible:true}
+    oldOsd = {id:"previous", control:"start", observed:true, UnobserveField:UnobserveTimer, IsSameNode:SameTimer}
+    m.osdTimer = oldOsd
     m.video = {control:"play", content:{id:"synthetic"}}
     m.vodGen = 2
     m.liveGen = 3
@@ -37,5 +47,11 @@ sub Main()
     check_value("Stop still clears video and advances both generations", true, m.video.content = invalid and m.video.control = "stop" and m.liveGen = 4 and m.vodGen = 3 and m.panelState = "none")
     check_value("Stop clears on-screen feedback", false, m.avInfo.visible)
     check_value("Stop detaches and retires the feedback timer", true, m.avTimer = invalid and timer.control = "stop" and not timer.observed)
+    check_value("Stop hides both playback OSDs immediately", true, not m.osd.visible and not m.liveOsd.visible)
+    check_value("Stop detaches the OSD timer observer", true, m.osdTimer = invalid and oldOsd.control = "stop" and not oldOsd.observed)
+    m.osd.visible = true
+    m.liveOsd.visible = true
+    HideOSD({GetRoSGNode:TimerNode,node:oldOsd})
+    check_value("Queued old OSD fire cannot hide a newly shown overlay", true, m.osd.visible and m.liveOsd.visible)
     print "FAILURES="; m.failures.ToStr()
 end sub

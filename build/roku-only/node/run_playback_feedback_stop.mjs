@@ -5,9 +5,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-osd", "green"].includes(phase));
 const player = readFileSync(join(source, "components/VideoPlayer.brs"), "utf8");
-const routines = ["OnControlChanged", ...(phase === "green" ? ["ClearAvFeedback"] : [])];
+const routines = ["OnControlChanged", "RetireOsdTimer", "HideOSD", ...(phase !== "red" ? ["ClearAvFeedback"] : [])];
 const parts = routines.map((name) => {
   const found = [...player.matchAll(new RegExp("^sub " + name + "\\([^\\n]*\\n[\\s\\S]*?^end sub\\r?$", "gm"))];
   assert.equal(found.length, 1, name);
@@ -26,8 +26,12 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(marks, phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL"] : Array(4).fill("PASS"));
-  assert.match(result.stdout, phase === "red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
+  const expected = ["PASS", "PASS", ...Array(2).fill(phase === "red" ? "FAIL" : "PASS"),
+    ...Array(3).fill(phase === "green" ? "PASS" : "FAIL")];
+  assert.deepEqual(marks, expected);
+  const fails = expected.filter((mark) => mark === "FAIL").length;
+  assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
+  console.log(`SUMMARY ${phase} ${expected.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }
