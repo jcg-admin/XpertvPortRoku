@@ -26,7 +26,7 @@ try {
   writeFileSync(program, [
     routine("ValidProxyRequest"), routine("PendingProxyClient"),
     stream.replace(buffer, "workBuf = []"), routine("SendBytesNonBlocking"),
-    readFileSync(new URL("ts_eof_drain_fixture.brs", import.meta.url), "utf8"),
+    readFileSync(new URL("TsEofDrainFixture.brs", import.meta.url), "utf8"),
     readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
   ].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", stage, program], {encoding: "utf8", timeout: 15000});

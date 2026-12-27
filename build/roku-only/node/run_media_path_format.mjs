@@ -23,7 +23,7 @@ const read = (...names) => {
 const player = read("components/VideoPlayer.brs");
 const pathMode = phase.startsWith("path-");
 const parts = [routine(player, "OnVodUrlSet"), routine(player, "StreamFormatForUrl"),
-  readFileSync(new URL(pathMode ? "media_relative_path_fixture.brs" : "media_path_format_fixture.brs",
+  readFileSync(new URL(pathMode ? "MediaRelativePathFixture.brs" : "MediaPathFormatFixture.brs",
     import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-media-path-format-"));
