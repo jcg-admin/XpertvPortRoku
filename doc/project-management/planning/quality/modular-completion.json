@@ -1446,6 +1446,63 @@
         "kind": "bright_script",
         "passed": 7
       }
+    },
+    {
+      "key": "live-warm-hls-relative-window",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar la ventana absoluta cuando una actualización trae segmentos relativos.",
+      "outcome": "El proxy no mezcla los segmentos relativos. Si falla Video, la alterna vigente inequívoca puede pasar a nativo con sus propios encabezados.",
+      "residual": "No acredita caducidad, temporización real ni entrega del CDN en Roku.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "c12e09703cac4fd70d14c5e8bd89ddf44c1535e4",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-proxy-observer/warm-relative.log",
+        "sha256": "a059c38417d61c2340c7ecb46f5b489bb01b9d528e6337ca5116b6fe1916b56b",
+        "kind": "bright_script",
+        "passed": 46
+      }
+    },
+    {
+      "key": "live-proxy-startup-observers",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Usar la fuente directa si el proxy no admite sus observadores de inicio y error.",
+      "outcome": "No se arranca un proxy sin callbacks; la vía nativa usa la URL y encabezados originales una vez.",
+      "residual": "No acredita la disponibilidad real del nodo ni reproducción en hardware.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "f1d861bcaf1f208d82d7b1cfe2e12c58c2d9a9c3",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-proxy-observer/green.log",
+        "sha256": "1529ad65585307e650bb62f60e7ab21ee0adacf78bfa3c090e3ff8a518e290ef",
+        "kind": "bright_script",
+        "passed": 17
+      }
+    },
+    {
+      "key": "live-inline-favorite-ready",
+      "parent": "scenegraph-navigation-controls",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Ignorar favoritos en Vivo incrustado si sólo hay filas retenidas de la categoría previa.",
+      "outcome": "Carga y error no mutan favoritos. Filas listas conservan la acción.",
+      "residual": "Almacenamiento y entradas de control remoto se simularon.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "c12e09703cac4fd70d14c5e8bd89ddf44c1535e4",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-proxy-observer/inline-favorites.log",
+        "sha256": "a72240462e25ce98bfac9dd8a7f0eff75aa65c3e3f774013d8c4ca125b3daeaf",
+        "kind": "bright_script",
+        "passed": 20
+      }
     }
   ]
 }
