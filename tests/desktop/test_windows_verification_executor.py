@@ -1,0 +1,55 @@
+"""Controles de contrato y, si existe PowerShell, de invocación del ejecutor."""
+
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+SCRIPT = Path(__file__).with_name("run_windows_verification.ps1")
+POWERSHELL = shutil.which("powershell.exe") or shutil.which("pwsh")
+
+
+class WindowsVerificationExecutorTests(unittest.TestCase):
+    def test_scope_and_targets_are_closed(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn("ValidateSet('References','NativeHarnesses')", source)
+        self.assertEqual(re.findall(r"'-t:([A-Za-z]+)'", source), ["Restore", "ResolveReferences"])
+        self.assertIn("XprDesktopBuildAuthorized = 'false'", source)
+        self.assertNotRegex(source, r"(?i)Invoke-WebRequest|Invoke-RestMethod|Start-BitsTransfer")
+
+    def test_archive_gates_precede_extraction(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        extract = source.index("::ExtractToDirectory(")
+        for gate in ("Windows SDK archive SHA-512 mismatch", "net48 package SHA-256 mismatch",
+                     "Copied archive hash mismatch"):
+            self.assertLess(source.index(gate), extract)
+
+    @unittest.skipUnless(POWERSHELL, "PowerShell no disponible")
+    def test_rejects_production_scope(self):
+        self._check_rejection("Production", "ValidateSet")
+
+    @unittest.skipUnless(POWERSHELL and os.name != "nt", "Requiere PowerShell fuera de Windows")
+    def test_rejects_non_windows(self):
+        self._check_rejection("References", "Windows is required")
+
+    def _check_rejection(self, scope, expected):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory, "output")
+            args = [
+                POWERSHELL, "-NoProfile", "-NonInteractive", "-File", str(SCRIPT.resolve()),
+                "-ExpectedRevision", "0" * 40, "-OutputDirectory", str(target),
+                "-SdkArchive", "absent.zip", "-Net48Package", "absent.nupkg",
+                "-Python", "absent.exe", "-OfflineConfirmed", "-Scope", scope,
+            ]
+            run = subprocess.run(args, text=True, capture_output=True, timeout=20, check=False)
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn(expected, run.stderr)
+            self.assertFalse(target.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
