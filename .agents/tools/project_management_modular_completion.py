@@ -42,12 +42,12 @@ def verify_observation(root, record):
             raise ValueError("Invalid scoped simulated Desktop completion count")
     else:
         raise ValueError("Unknown modular completion medium")
-    return str(path), revision, count, evidence["kind"]
+    return str(path), revision, count, evidence["kind"], evidence["sha256"]
 
 
 def rows_from_records(root, records, parents, obligations):
     """Exige un criterio bounded y pruebas, no un recuento de commits."""
-    rows, used = [], set()
+    rows, used_paths, used_digests = [], set(), set()
     for key, record in audit.index_unique(records, "key").items():
         parent, state = record["parent"], record["state"]
         qualification = record["qualification_obligation"]
@@ -60,10 +60,11 @@ def rows_from_records(root, records, parents, obligations):
                 or (state == "awaiting_qualification" and qualification not in obligations)
                 or (state == "completed_local" and qualification is not None)):
             raise ValueError(f"Invalid modular completion disposition: {key}")
-        evidence, revision, count, medium = verify_observation(root, record)
-        if evidence in used:
+        evidence, revision, count, medium, digest = verify_observation(root, record)
+        if evidence in used_paths or digest in used_digests:
             raise ValueError("Duplicate evidence in modular completion")
-        used.add(evidence)
+        used_paths.add(evidence)
+        used_digests.add(digest)
         rows.append([key, parent, state, parents[parent]["PBI"], record["criterion"],
                      record["outcome"], evidence, revision, medium, count, record["residual"],
                      qualification, "NOT_RUN", "not_granted", record["owner"]])

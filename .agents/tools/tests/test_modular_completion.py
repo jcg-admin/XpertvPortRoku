@@ -22,7 +22,7 @@ class ModularCompletionTest(unittest.TestCase):
                        "qualification_obligation": None}
 
     def verify(self, items):
-        with patch.object(completion, "verify_observation", return_value=("log", "rev", 4, "bright_script")):
+        with patch.object(completion, "verify_observation", return_value=("log", "rev", 4, "bright_script", "digest")):
             return completion.rows_from_records(None, items, self.parents, self.obligations)
 
     def test_parent_is_not_closed_or_given_acceptance(self):
