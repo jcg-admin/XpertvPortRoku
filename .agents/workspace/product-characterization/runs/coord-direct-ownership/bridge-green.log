@@ -1,0 +1,22 @@
+Bridge_sha256=ca2a755f54515ee3c648e0c3db799927be0c0e1eeeb8342dbc8a605eab0c7e96
+PASS Temporary HLS name is rejected before reading: seg.ts.tmp
+PASS Temporary HLS name is rejected before reading: index.m3u8.TMP
+PASS Published playlist remains available
+PASS Current segment read runs outside the session lock
+PASS STOP schedules cleanup after detach and lock release
+PASS STOP during segment header suppresses retired bytes
+PASS Delayed STOP cleanup preserves successor directory
+PASS Reused SID delivers only successor segment
+PASS Exited producer is disposed without termination
+PASS Termination failure still waits and disposes outside the session lock
+PASS Stale STOP admission preserves successor with reused SID
+PASS Retired producer owner cannot detach successor
+PASS Repeated STOP for a retired session has no additional effects
+PASS Directory cleanup is queued after producer disposal and lock release
+PASS Queued directory remains available until cleanup runs
+PASS Deferred cleanup removes the retired directory
+PASS Scoped request cannot retire producer after listener stops
+PASS Internal shutdown still releases producer after listener stops
+PASS Form shutdown stops listening before detached producer disposal
+PASS Retired cleanup scheduling is outside the lock
+PASS Rejected cleanup scheduling still removes only the retired workspace

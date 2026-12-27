@@ -1,0 +1,9 @@
+Cliente (ms) 18000
+Caso ms intentos HTTP iniciosDesde120ms eliminaReemplazo
+fail 0 6 502 0 False
+fast 0 1 200 0 False
+late 15600 2 502 1 False
+timeout 15600 2 502 1 False
+stop 120 1 0 0 False
+replace 120 1 0 0 False
+shutdown 120 1 0 0 False
