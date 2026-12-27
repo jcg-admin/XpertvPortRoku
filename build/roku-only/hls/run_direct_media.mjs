@@ -66,7 +66,11 @@ try {
   writeFileSync(brsSource, routine[0] + "\nsub Main()\n" + cases
     .map(c=>"  print StreamFormatForUrl("+JSON.stringify(base+c.path+"?fixture=1")+")")
     .join("\n") + "\nend sub\n");
-  const classification = await run(resolve(brs),["-r",probe,brsSource],{timeout:15000});
+  const brsEntry = resolve(brs);
+  const scriptEntry = /\.m?js$/i.test(brsEntry);
+  const args = ["-r", probe, brsSource];
+  const classification = await run(scriptEntry ? process.execPath : brsEntry,
+    scriptEntry ? [brsEntry, ...args] : args, {timeout:15000});
   assert.equal(classification.stderr,"");
   assert.deepEqual(classification.stdout.trim().split(/\r?\n/),cases.map(c=>c.format));
   for (const entry of cases) {
