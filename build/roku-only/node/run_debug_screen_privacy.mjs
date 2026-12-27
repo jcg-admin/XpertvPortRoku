@@ -16,6 +16,12 @@ function getRoutine(path, name) {
 }
 const fill = getRoutine("xupertv-roku/components/DebugScreen.brs", "Fill")
   .replace('CreateObject("roAppInfo")', "FixtureApp()");
+const presentation = [];
+if (fill.includes("BuildDebugStatusHeader(")) {
+  const debugXml = readFileSync(new URL("xupertv-roku/components/DebugScreen.xml", root), "utf8");
+  assert.match(debugXml, /uri="pkg:\/source\/DebugStatusPresentation\.brs"/);
+  presentation.push(getRoutine("xupertv-roku/source/DebugStatusPresentation.brs", "BuildDebugStatusHeader"));
+}
 const capabilities = "xupertv-roku/source/HardwareCapabilities.brs";
 const stateLabel = readFileSync(new URL(capabilities, root), "utf8").includes("function HardwareSupportStatusText(")
   ? "HardwareSupportStatusText" : "Hardware_YesNo";
@@ -23,7 +29,7 @@ const lab = mkdtempSync(join(tmpdir(), "xpr-debug-privacy-"));
 try {
   writeFileSync(join(lab, "manifest"), "title=Debug status privacy\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
-  writeFileSync(entry, [fill, getRoutine(capabilities, "Hardware_DetailText"),
+  writeFileSync(entry, [fill, ...presentation, getRoutine(capabilities, "Hardware_DetailText"),
     getRoutine(capabilities, stateLabel), getRoutine(capabilities, "Hardware_CodecLabel"),
     ...["DebugScreenPrivacyTests.brs", "check_value.brs"].map(
       (file) => readFileSync(new URL("tests/roku/" + file, root), "utf8"))].join("\n"));

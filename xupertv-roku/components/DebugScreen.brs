@@ -16,13 +16,13 @@ end sub
 sub Fill()
     ai = CreateObject("roAppInfo")
     k  = v4a21()
-    otaSrc = "paquete local"
-    if k <> invalid and SafeStr(k._source) = "ota" then otaSrc = "GitHub OTA"
-    kitV = ""
-    if k <> invalid and k.kitVersion <> invalid then kitV = " v" + CoerceInteger(k.kitVersion).ToStr()
-    modo = "auto-activado (" + otaSrc + kitV + ")"
-    t = "Versión del canal: " + ReadAppTitleVersionLabel(ai) + Chr(10)
-    t = t + "Modo:               " + modo + Chr(10)
+    otaSource = false
+    kitVersion = invalid
+    if k <> invalid
+        otaSource = (SafeStr(k._source) = "ota")
+        kitVersion = k.kitVersion
+    end if
+    t = BuildDebugStatusHeader(ReadAppTitleVersionLabel(ai), otaSource, kitVersion)
     home = m.top.GetScene().FindNode("homeScreen")
     hw = invalid
     currentFormat = ""

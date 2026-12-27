@@ -12,6 +12,7 @@
   <script type="text/brightscript" uri="pkg:/source/PortalIdentityHelpers.brs" />
   <script type="text/brightscript" uri="pkg:/components/DebugScreen.brs" />
   <script type="text/brightscript" uri="pkg:/source/AppTitleVersionLabel.brs" />
+  <script type="text/brightscript" uri="pkg:/source/DebugStatusPresentation.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x040814F5" />
     <Label text="Diagn&#x00F3;stico XuperTV" color="0x56CCF2FF" translation="[260, 114]">
