@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-uninstalled", "green"].includes(phase),
+assert.ok(source && brs && ["red", "red-uninstalled", "red-resume-bound", "green"].includes(phase),
   "Usage: node run_playing_notice.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -44,8 +44,9 @@ try {
   const expected = [
     ...Array(3).fill(phase === "red" ? "FAIL" : "PASS"),
     ...Array(3).fill("PASS"),
-    ...Array(3).fill(phase === "green" ? "PASS" : "FAIL"),
+    ...Array(3).fill((phase === "green" || phase === "red-resume-bound") ? "PASS" : "FAIL"),
     "PASS",
+    phase === "green" ? "PASS" : "FAIL", "PASS", phase === "green" ? "PASS" : "FAIL",
   ];
   const fails = expected.filter((mark) => mark === "FAIL").length;
   assert.deepEqual(outcomes, expected);

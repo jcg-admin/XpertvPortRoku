@@ -77,5 +77,16 @@ sub Main()
     m.video.state = "playing"
     OnVideoState({GetData:state_data,data:"playing"})
     check_value("Installed source publishes playing and applies its seek", true, m.top.state = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.pendingVodSeek = 0 and m.video.seek = 32)
+    m.video.duration = 20
+    m.pendingVodSeek = 32
+    OnVideoState({GetData:state_data,data:"playing"})
+    check_value("Resume stays within the shorter installed variant", true, m.video.seek = 18 and m.pendingVodSeek = 0)
+    m.video.seek = invalid
+    OnVideoState({GetData:state_data,data:"playing"})
+    check_value("Duplicate playing does not seek again", invalid, m.video.seek)
+    m.video.duration = 2
+    m.pendingVodSeek = 32
+    OnVideoState({GetData:state_data,data:"playing"})
+    check_value("A two-second variant resumes from its start without a seek command", true, m.video.seek = invalid and m.pendingVodSeek = 0)
     print "FAILURES="; m.failures.ToStr()
 end sub
