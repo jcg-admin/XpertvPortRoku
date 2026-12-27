@@ -7,8 +7,9 @@ import { join, resolve } from "node:path";
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "red-zero-bound", "green"].includes(phase));
 const player = readFileSync(join(source, "components/VideoPlayer.brs"), "utf8");
+const transport = readFileSync(join(source, "components/PlaybackTransportControls.brs"), "utf8");
 const routines = ["SeekBy", "SyncVodDurationFromVideo"].map((name) => {
-  const found = [...player.matchAll(new RegExp(`^sub ${name}\\([^\\n]*\\n[\\s\\S]*?^end sub\\r?$`, "gm"))];
+  const found = [...(name === "SeekBy" ? transport : player).matchAll(new RegExp(`^sub ${name}\\([^\\n]*\\n[\\s\\S]*?^end sub\\r?$`, "gm"))];
   assert.equal(found.length, 1, name);
   return found[0][0];
 });

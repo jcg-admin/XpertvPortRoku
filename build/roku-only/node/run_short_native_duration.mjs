@@ -21,7 +21,8 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
-const parts = [routine(player, "SeekBy"), routine(player, "SyncVodDurationFromVideo"),
+const transport = read("components/PlaybackTransportControls.brs");
+const parts = [routine(transport, "SeekBy"), routine(player, "SyncVodDurationFromVideo"),
   readFileSync(new URL("short_native_duration_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
