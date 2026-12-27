@@ -21,6 +21,8 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
+const watchdogPath = join(source, "components/VodPlaybackWatchdog.brs");
+const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
 const parts = ["OnVideoFormat", "OnAudioFormat", "PlayUrl"].map((name) => routine(player, name));
 if (player.includes("function OwnsVideoFormatEvent(")) {
   parts.push(routine(player, "OwnsVideoFormatEvent"));
@@ -29,8 +31,8 @@ parts.push(routine(read("source/HardwareCapabilities.brs", "source/hardware_capa
   routine(read("source/ChannelUtilities.brs", "source/channel_utilities.brs"), "SafeStr"),
   readFileSync(new URL("media_reset_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
-if (player.includes("sub OnVodWatchdog(")) {
-  parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map((name) => routine(player, name)));
+if (watchdog.includes("sub OnVodWatchdog(")) {
+  parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map((name) => routine(watchdog, name)));
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-media-reset-"));
 try {

@@ -1935,56 +1935,6 @@ sub OnVideoState(event as Object)
     SetPlaybackUiState(state)
 end sub
 
-sub ArmVodWatchdog(kind as String)
-    if m.vodWatchdogEnabled <> true or m.osdMode <> "vod" then return
-    if m.video = invalid or m.video.content = invalid or m.vodWatchTimer <> invalid then return
-    if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
-    timer = CreateObject("roSGNode", "Timer")
-    if timer = invalid then return
-    timer.AddField("vodGeneration", "integer", false)
-    timer.AddField("playbackAttempt", "integer", false)
-    timer.AddField("watchKind", "string", false)
-    timer.vodGeneration = m.vodGen
-    timer.playbackAttempt = m.audioMenuPlaybackSerial
-    timer.watchKind = kind
-    ' Perfil inicial local: conservar plazos de inicio y buffering usados en Live.
-    timer.duration = 15
-    if kind = "buffering" then timer.duration = 20
-    timer.repeat = false
-    timer.ObserveField("fire", "OnVodWatchdog")
-    m.vodWatchTimer = timer
-    timer.control = "start"
-end sub
-
-sub RetireVodWatchdog()
-    timer = m.vodWatchTimer
-    m.vodWatchTimer = invalid
-    if timer <> invalid then timer.control = "stop"
-end sub
-
-sub OnVodWatchdog(event as Object)
-    timer = event.GetRoSGNode()
-    if timer = invalid or m.vodWatchTimer = invalid then return
-    if not timer.IsSameNode(m.vodWatchTimer) then return
-    if timer.vodGeneration <> m.vodGen or timer.playbackAttempt <> m.audioMenuPlaybackSerial then return
-    RetireVodWatchdog()
-    if m.osdMode <> "vod" or m.video = invalid or m.video.content = invalid then return
-    if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
-    state = SafeStr(m.video.state)
-    if timer.watchKind = "buffering" and state <> "buffering" then return
-    if state = "playing" or state = "paused" or state = "error" or state = "finished" or state = "closed" then return
-    m.playingVod = false
-    m.vodSourceInstalled = false
-    SetVodPlaybackState("PLAYBACK_FAILED")
-    m.video.control = "stop"
-    m.video.content = invalid
-    m.top.lastErrorCode = -1006
-    m.top.lastErrorMessage = "Tiempo de espera agotado"
-    m.top.lastErrorDetail = "vod_timeout_" + timer.watchKind
-    SetPlaybackUiState("timeout")
-    m.top.state = "error"
-end sub
-
 sub SetPlaybackUiState(state as String)
     busy = state = "loading" or state = "buffering"
     if m.spinner <> invalid

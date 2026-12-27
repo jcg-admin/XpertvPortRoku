@@ -21,11 +21,13 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
+const watchdogPath = join(source, "components/VodPlaybackWatchdog.brs");
+const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
 const parts = [routine(player, "OnVideoState"), routine(player, "PlayUrl"), routine(player, "SetPlaybackUiState"),
   readFileSync(new URL("vod_first_error_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
-if (player.includes("sub OnVodWatchdog(")) {
-  parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map((name) => routine(player, name)));
+if (watchdog.includes("sub OnVodWatchdog(")) {
+  parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map((name) => routine(watchdog, name)));
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-playing-notice-"));
 try {

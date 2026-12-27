@@ -21,13 +21,15 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
+const watchdogPath = join(source, "components/VodPlaybackWatchdog.brs");
+const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
 const parts = [routine(player, "PlayUrl"), routine(player, "OnVideoState"), routine(player, "SetPlaybackUiState"), routine(player, "RetireVodSelection"),
 
   readFileSync(new URL("VodWatchdogFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
-const enabled = player.includes("sub OnVodWatchdog(");
+const enabled = watchdog.includes("sub OnVodWatchdog(");
 if (enabled) {
-  parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map(name => routine(player, name)));
+  parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map(name => routine(watchdog, name)));
 }
 parts.push("function HasVodWatchdog() as Boolean\nreturn " + enabled + "\nend function");
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-fallback-capability-"));
