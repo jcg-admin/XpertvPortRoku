@@ -449,11 +449,12 @@ sub OnVodPageResp(event as Object)
         end if
     end for
     for each item in newItems
-        contentId = ""
-        if Type(item) = "roAssociativeArray" then contentId = SafeStr(item.contentId)
-        if contentId = "" or not seenIds.DoesExist(contentId)
-            m.rawItems.Push(item)
-            if contentId <> "" then seenIds[contentId] = true
+        if Type(item) = "roAssociativeArray"
+            contentId = SafeStr(item.contentId)
+            if contentId = "" or not seenIds.DoesExist(contentId)
+                m.rawItems.Push(item)
+                if contentId <> "" then seenIds[contentId] = true
+            end if
         end if
     end for
     m.vodLoadingMore = false
