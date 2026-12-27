@@ -1123,6 +1123,82 @@
         "kind": "bright_script",
         "passed": 7
       }
+    },
+    {
+      "key": "subtitle-decimal-fraction",
+      "parent": "subtitle-position-boundary",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Interpretar la parte decimal del sello de tiempo sin asumir tres dígitos.",
+      "outcome": "Uno, dos y cuatro dígitos se interpretan como fracciones de segundo; se conserva el retroceso con un límite de tres dígitos.",
+      "residual": "No mide sincronía audiovisual en Roku físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "45add7a53b47004928de91550403a62d2e282246",
+        "path": ".agents/workspace/product-characterization/runs/coord-subtitle-fraction/green.log",
+        "sha256": "25b44e0f455a65f57a15e15e5bbdccc6962c73e51045e2fead41111b84059c4c",
+        "kind": "bright_script",
+        "passed": 9
+      }
+    },
+    {
+      "key": "vod-exhausted-retire-producers",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Retirar proxy TS y sonda de duración antes de publicar un error VOD definitivo.",
+      "outcome": "Una alterna viable conserva el intento. Sin alterna, los avisos retirados no relanzan el video ni cambian su duración.",
+      "residual": "No verifica el orden de eventos real de SceneGraph.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "7c50e1a8077eada4c10e0a4169f43ccd076a0d9c",
+        "path": ".agents/workspace/product-characterization/runs/coord-local-media-and-cleanup/vod-terminal.log",
+        "sha256": "494da6bc082c9c756b70ce55d7f4e6e8bcd4470c2bbbc03a65dcd77aafcce590",
+        "kind": "bright_script",
+        "passed": 5
+      }
+    },
+    {
+      "key": "search-malformed-partial-group",
+      "parent": "catalog-presentation-transform",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Distinguir una búsqueda vacía válida de una respuesta parcial malformada sin filas útiles.",
+      "outcome": "Si un grupo malformado no tiene un hermano con resultados utilizables, se expone error reintentable; un hermano válido conserva sus filas.",
+      "residual": "No valida respuestas reales ni el foco renderizado.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "9d8695bea41e4b33f1eb3d590fef867713f6e633",
+        "path": ".agents/workspace/product-characterization/runs/coord-local-media-and-cleanup/search-green.log",
+        "sha256": "d3977692f71d9bfef8ba76bd420da0617ba36404dc5d0a6192d816926f24d357",
+        "kind": "bright_script",
+        "passed": 38
+      }
+    },
+    {
+      "key": "hls-exact-header-before-projection",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Rechazar cuerpos ajenos antes de proyectar o promover una ventana HLS.",
+      "outcome": "Se exige la primera línea exacta, incluyendo soporte LF y CRLF; un reemplazo inválido no desplaza una ventana vigente.",
+      "residual": "No verifica origen real, latencia ni decodificación física.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "3fad91fb7bd02e04714ae32ea192ad9891bdbf90",
+        "path": ".agents/workspace/product-characterization/runs/coord-local-media-and-cleanup/manifest-identity.log",
+        "sha256": "a78cd05f963c2a78301b2c71e374ae55ff2177469de8ec58220d7d39e7c7b842",
+        "kind": "bright_script",
+        "passed": 4
+      }
     }
   ]
 }
