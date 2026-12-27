@@ -6,6 +6,10 @@ internal sealed partial class Replay
     private Process activeFfmpeg;
     private int activeExitCode;
     private bool activeExited;
+    private bool running = true;
+    private long sessionEpoch = 8L;
+    private string message;
+    private void Log(string text) { message = text; }
 
     private sealed class Process
     {
@@ -63,6 +67,12 @@ internal sealed partial class Replay
         current.RaiseExit();
         Check(fixture.activeExited && fixture.activeExitCode == -1 && current.ReadCount == 2,
             "Unavailable exit code still reports current process completion");
+        fixture.message = null;
+        Check(fixture.ReadStartupExit(retired, 7L, "retired") && fixture.message == null,
+            "Retired startup cannot report its successor's exit code");
+        Check(!fixture.ReadStartupExit(current, fixture.sessionEpoch, "current") &&
+            fixture.message != null && fixture.message.Contains("code=-1, enc=current") && fixture.running,
+            "Current startup reports its own exit code");
         return 0;
     }
 }
