@@ -27,6 +27,8 @@ sub OnProxyReady(event as Object)
     if not src.isSameNode(m.proxyTask) then return
     if src.generation <> m.liveGen then return
     if event.GetData() <> true then return
+    if m.liveProxyOpened = true then return
+    m.liveProxyOpened = true
     url = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"
     PlayUrl(url, m.streamHeaders)
 end sub
@@ -70,6 +72,7 @@ end sub
 sub RetireProxyForVod()
     proxyOwner = m.proxyTask
     m.proxyTask = invalid
+    m.liveProxyOpened = false
     if proxyOwner = invalid then return
     proxyOwner.UnobserveField("ready")
     proxyOwner.UnobserveField("error")
