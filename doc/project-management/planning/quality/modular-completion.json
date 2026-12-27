@@ -1,6 +1,6 @@
 {
   "authority": "XPR-COORD-01",
-  "cutoff_base": "337a80c05ccadafead1499dab35f5091e5fa3be7",
+  "cutoff_base": "f5dd43ded06278f97701413d7245958dae6653d9",
   "scope": "local_deliverable_criteria_not_parent_acceptance",
   "items": [
     {
@@ -151,6 +151,139 @@
         "revision": "d17f1da2d68c893018ac80aeed12dbe73f338515",
         "path": ".agents/workspace/connection-lifecycle/runs/coord-bounded-completion/desktop-duplicate-green.log",
         "sha256": "6f12fb10ba0c1501e210ff7c31fa8a29f6b44c9af1ff6b389672c5dd7ea8be0d",
+        "kind": "simulated_desktop_layout",
+        "passed": 2
+      }
+    },
+    {
+      "key": "ts-client-exception-before-read",
+      "parent": "ts-proxy-transfer-lifetime",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No releer upstream frente a excepción ya observada en el cliente.",
+      "outcome": "Tres controles del bucle productivo pasan con sockets simulados.",
+      "residual": "Falta observar cierre real y temporización en hardware.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "722b1f5f8a68c27926fde50e0ca42c54d3772810",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-current-scope/ts_client_disconnect-green.log",
+        "sha256": "63bb7fa59125a8b4f4676ce74a5eb9734c8536b4bef0aee77b1cea115d722dd6",
+        "kind": "bright_script",
+        "passed": 3
+      }
+    },
+    {
+      "key": "vod-obsolete-poster-list",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Descartar lista retirada que difiere de la lista VOD actual.",
+      "outcome": "Cuatro controles preservan el póster alternativo, la actualización vigente y la limpieza.",
+      "residual": "Una lista idéntica no prueba el origen del aviso ni el orden real de SceneGraph.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "52b0e59b6f41a69c8e6304b0e1fcc5d9fa68fe6b",
+        "path": "build/roku-only/node/vod_poster_notify.green.log",
+        "sha256": "b1ab4184679d68a41951dfd7a9c2a7cbf3df178980a43667cb4710f1bb84d98e",
+        "kind": "bright_script",
+        "passed": 4
+      }
+    },
+    {
+      "key": "catalog-empty-presentation-fallback",
+      "parent": "catalog-presentation-transform",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Usar el nombre de origen ante una etiqueta vacía.",
+      "outcome": "Cuatro comprobaciones locales sin cambiar el nombre personalizado no vacío.",
+      "residual": "No cierra los permisos, filtros ni el render real de catálogos.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "d25fbf74cdd36b72bed111827be15cd0c41058a0",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-category-display-fallback/green.log",
+        "sha256": "a8599dd5fdd3e93fe900bc6e2239264da80bfc4f0ce511d3d871ebb1538a6ba0",
+        "kind": "bright_script",
+        "passed": 4
+      }
+    },
+    {
+      "key": "subtitle-utf8-byte-validation",
+      "parent": "subtitle-position-boundary",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Aceptar UTF-8 suplementario válido y rechazar secuencias fuera de rango.",
+      "outcome": "Ocho controles ejecutan el validador productivo antes del fallback CP1252.",
+      "residual": "No acredita obtención, selección de pista, glifos ni continuidad nativa.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "7e2e375e27924756ec5a119e2f7b18068148d073",
+        "path": "build/roku-only/node/subtitle_utf8.green.log",
+        "sha256": "180a0fec96bc15d49fb0fee2691d8e05c6c62f9464388462c02750f23e38b71f",
+        "kind": "bright_script",
+        "passed": 8
+      }
+    },
+    {
+      "key": "favorites-current-toast-owner",
+      "parent": "application-state-restoration",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Sólo el temporizador vigente oculta el aviso de Favoritos.",
+      "outcome": "Cinco pruebas verifican aviso nuevo, expiración consumida y mensajes de recuperación.",
+      "residual": "El recorrido nativo y el foco siguen pendientes.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "c2660477b967cca10bb8a71e1e150ddb94ba5676",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-favorite-toast-owner/green.log",
+        "sha256": "936304d58452e0812363d01c8246553d488d7f0c6d062aa656a4f1df781491cd",
+        "kind": "bright_script",
+        "passed": 5
+      }
+    },
+    {
+      "key": "settings-option-direction-equivalence",
+      "parent": "application-state-restoration",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Extraer navegación vertical sin cambiar selección ni acciones.",
+      "outcome": "Ocho controles coinciden antes y después en el modelo de Ajustes.",
+      "residual": "No acredita foco al volver de Ajustes en dispositivo.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "48c692a07f98eda540363be2ab15b22056de34a6",
+        "path": ".agents/workspace/product-characterization/runs/coord-settings-options/after.log",
+        "sha256": "7b0849b9e21ce807072c42c23132d49a423c0c54e67c62eabbb2b9049d8b94ba",
+        "kind": "bright_script",
+        "passed": 8
+      }
+    },
+    {
+      "key": "bridge-loopback-source-location",
+      "parent": "bridge-active-source-consumers",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Resolver las rutas de Bridge en el ejecutor HTTP sin permitir duplicados.",
+      "outcome": "Dos controles generan declaraciones iguales o bloquean antes del SDK inerte.",
+      "residual": "Pendientes consumidores restantes y cualificación de Bridge bajo Windows.",
+      "qualification_obligation": "XPR-COORD-OBL-PROFILES",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "8ff1121bd966272da9f048e8a8ee95fe0dab9879",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-current-scope/bridge-loopback-layout-green.log",
+        "sha256": "b435430d1a49fcbff765c47b8c2b8c29f5b48367d0f1c778e370415beef6f416",
         "kind": "simulated_desktop_layout",
         "passed": 2
       }

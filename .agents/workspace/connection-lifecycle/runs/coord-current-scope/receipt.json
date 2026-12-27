@@ -1,0 +1,154 @@
+{
+  "base_commit": "f5dd43ded06278f97701413d7245958dae6653d9",
+  "base_source_revision": "46b1509277d5c65f8525f96bb274ba822c0a5126",
+  "source_revision": "c2660477b967cca10bb8a71e1e150ddb94ba5676",
+  "physical": "NOT_RUN",
+  "package_generated": false,
+  "remaining_python": 46,
+  "changed_paths": [
+    "xupertv-roku/components/HomeScreen.brs",
+    "xupertv-roku/components/SettingsScreen.brs",
+    "xupertv-roku/components/SettingsScreen.xml",
+    "xupertv-roku/components/Tasks/SubtitleTask.brs",
+    "xupertv-roku/components/Tasks/TsAudioProxy.brs",
+    "xupertv-roku/components/VideoPlayer.brs",
+    "xupertv-roku/source/SettingsOptionNavigation.brs"
+  ],
+  "scopes": [
+    {
+      "scope": "ts_disconnected_client",
+      "label": "No leer el origen cuando el cliente ya reportó excepción",
+      "green_product_paths": [
+        "xupertv-roku/components/Tasks/TsAudioProxy.brs"
+      ],
+      "red": {
+        "revision": "c7e11ae78149a657a6f839f49635b4caf65624d8",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-current-scope/ts_client_disconnect-red.log",
+        "sha256": "d5beacff1da7af787be38ed50959eeede2ba05c334d9a128a566d8fc3746d246",
+        "pass": 2,
+        "fail": 1
+      },
+      "green": {
+        "revision": "722b1f5f8a68c27926fde50e0ca42c54d3772810",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-current-scope/ts_client_disconnect-green.log",
+        "sha256": "63bb7fa59125a8b4f4676ce74a5eb9734c8536b4bef0aee77b1cea115d722dd6",
+        "pass": 3,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "vod_poster_notification",
+      "label": "Descartar listas de pósteres retiradas después del cambio de título",
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "red": {
+        "revision": "535a3b616b806cad5431f0e497e9bf47cb678921",
+        "path": "build/roku-only/node/vod_poster_notify.red.log",
+        "sha256": "a4156cd918039cf4fadcc24c0a779752a5934b72dd803993551f6d6673b939dc",
+        "pass": 2,
+        "fail": 2
+      },
+      "green": {
+        "revision": "52b0e59b6f41a69c8e6304b0e1fcc5d9fa68fe6b",
+        "path": "build/roku-only/node/vod_poster_notify.green.log",
+        "sha256": "b1ab4184679d68a41951dfd7a9c2a7cbf3df178980a43667cb4710f1bb84d98e",
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "category_blank_label",
+      "label": "Usar el nombre original ante una etiqueta vacía o sólo con espacios",
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ],
+      "red": {
+        "revision": "91cbd5a1fc3c81abdcaa488fb6e52ea1b50472d0",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-category-display-fallback/red.log",
+        "sha256": "0efcf570cbd275423b1c5c2f000cb25b78039a20f57c8e60fa36fd69d2050d17",
+        "pass": 3,
+        "fail": 1
+      },
+      "green": {
+        "revision": "d25fbf74cdd36b72bed111827be15cd0c41058a0",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-category-display-fallback/green.log",
+        "sha256": "a8599dd5fdd3e93fe900bc6e2239264da80bfc4f0ce511d3d871ebb1538a6ba0",
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "subtitle_utf8_boundaries",
+      "label": "Reconocer UTF-8 suplementario sin aceptar secuencias inválidas",
+      "green_product_paths": [
+        "xupertv-roku/components/Tasks/SubtitleTask.brs"
+      ],
+      "red": {
+        "revision": "b88b44917cbf2053561762f190b9baa23b3d0691",
+        "path": "build/roku-only/node/subtitle_utf8.red.log",
+        "sha256": "90c490bfeda0ec31f6dfd7002b9f96f6e83482a39b79b3963c4dae5557533e9c",
+        "pass": 4,
+        "fail": 4
+      },
+      "green": {
+        "revision": "7e2e375e27924756ec5a119e2f7b18068148d073",
+        "path": "build/roku-only/node/subtitle_utf8.green.log",
+        "sha256": "180a0fec96bc15d49fb0fee2691d8e05c6c62f9464388462c02750f23e38b71f",
+        "pass": 8,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "favorite_toast_owner",
+      "label": "Un temporizador retirado no oculta el aviso vigente de Favoritos",
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ],
+      "red": {
+        "revision": "0d66b73478c3ef52ed71a5d86e3e8f3baf63affb",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-favorite-toast-owner/red.log",
+        "sha256": "a39e0f2d60e77b7ac65a132186cb5d44830a6758a653ff9a4eed73ea29d290b0",
+        "pass": 2,
+        "fail": 3
+      },
+      "green": {
+        "revision": "c2660477b967cca10bb8a71e1e150ddb94ba5676",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-favorite-toast-owner/green.log",
+        "sha256": "936304d58452e0812363d01c8246553d488d7f0c6d062aa656a4f1df781491cd",
+        "pass": 5,
+        "fail": 0
+      }
+    }
+  ],
+  "characterizations": [
+    {
+      "scope": "settings_option_navigation",
+      "product_paths": [
+        "xupertv-roku/components/SettingsScreen.brs",
+        "xupertv-roku/components/SettingsScreen.xml",
+        "xupertv-roku/source/SettingsOptionNavigation.brs"
+      ],
+      "before": {
+        "revision": "58a5413b9eacc40777d220a5d5f5cb4cf812d1e9",
+        "path": ".agents/workspace/product-characterization/runs/coord-settings-options/before.log",
+        "sha256": "7b0849b9e21ce807072c42c23132d49a423c0c54e67c62eabbb2b9049d8b94ba"
+      },
+      "after": {
+        "revision": "48c692a07f98eda540363be2ab15b22056de34a6",
+        "path": ".agents/workspace/product-characterization/runs/coord-settings-options/after.log",
+        "sha256": "7b0849b9e21ce807072c42c23132d49a423c0c54e67c62eabbb2b9049d8b94ba"
+      }
+    }
+  ],
+  "evidence": {
+    "bridge-loopback-layout-green.log": "b435430d1a49fcbff765c47b8c2b8c29f5b48367d0f1c778e370415beef6f416",
+    "bridge-loopback-layout-red.log": "1c3a54d225126b957d6bf14395b8ffd29d0d08bc5120744b0c9c0f77dfd6e75f",
+    "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
+    "fmp4-loopback.json": "ff24b68bef261650af3fd342c05f8cc3f9a4a01ef053231608027ffaa4b86244",
+    "python-guard.json": "1531584cf928c0ef203819122cbfabce49a6efa78a1cb865b8a6e74955ddc1a4",
+    "runtime-current.log": "beb9318a5f8e58b8ef49d158f0b907e551de1537fd8e41cb6c7664f791d83a8d",
+    "ts_client_disconnect-green.log": "63bb7fa59125a8b4f4676ce74a5eb9734c8536b4bef0aee77b1cea115d722dd6",
+    "ts_client_disconnect-red.log": "d5beacff1da7af787be38ed50959eeede2ba05c334d9a128a566d8fc3746d246"
+  }
+}

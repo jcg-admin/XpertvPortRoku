@@ -278,10 +278,11 @@
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/ts-stop-green.log",
-        ".agents/workspace/connection-lifecycle/runs/coord-bounded-completion/ts-eof-green.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-bounded-completion/ts-eof-green.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-current-scope/ts_client_disconnect-green.log"
       ],
       "context": "xupertv-roku/components/Tasks/TsAudioProxy.brs",
-      "disposition": "criterio local comprobado; el alcance integral del incremento permanece parcial"
+      "disposition": "avance local con criterio acotado; sin aceptación del incremento"
     },
     {
       "key": "ts-proxy-audio-packets",
@@ -374,15 +375,16 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "Separar instalación, buffering, playing, recuperación y cierre; explicitar los eventos indistinguibles.",
       "test": "Cambio A→B, error antes y después del primer buffering, STOP y respuesta de una fuente retirada.",
-      "residual": "Falta contrastar eventos idénticos después de instalar contenido, buffering y transiciones en Roku.",
+      "residual": "Falta contrastar eventos idénticos después de instalar contenido, buffering y transiciones en Roku. Una lista idéntica no prueba el origen del aviso ni el orden real de SceneGraph.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/live_proxy_title_transition.green.log",
         "build/roku-only/node/vod_route_context.after.log",
-        "build/roku-only/node/vod_uninstalled_error.green.log"
+        "build/roku-only/node/vod_uninstalled_error.green.log",
+        "build/roku-only/node/vod_poster_notify.green.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
-      "disposition": "criterio local comprobado; el alcance integral del incremento permanece parcial"
+      "disposition": "avance local con criterio acotado; sin aceptación del incremento"
     },
     {
       "key": "audio-track-ownership",
@@ -417,20 +419,22 @@
       "parent_task": "XPR-TSK-ASIS-R04-05",
       "owner": "XPR-COORD-01",
       "executor": "XPR-COORD-01",
-      "executor_scope": "owner_pending_assignment",
+      "executor_scope": "assigned",
       "kind": "increment",
       "group": "tracks",
       "priority": "P1",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [],
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "La fuente retirada no deja duración, temporizador, salto ni SRT pendientes en el nuevo título.",
       "test": "SRT vigente y tardío, apagar pista, pausa, seek de clip corto y cambio de variante.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "Faltan obtención de SRT, selección de pista, glifos y continuidad nativa.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        "build/roku-only/node/subtitle_utf8.green.log"
+      ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
-      "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
+      "disposition": "avance local con criterio acotado; sin aceptación del incremento"
     },
     {
       "key": "portal-access-lifecycle",
@@ -558,20 +562,22 @@
       "parent_task": "XPR-TSK-ASIS-C06-01",
       "owner": "XPR-COORD-01",
       "executor": "XPR-COORD-01",
-      "executor_scope": "owner_pending_assignment",
+      "executor_scope": "assigned",
       "kind": "increment",
       "group": "catalog",
       "priority": "P1",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [],
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/HomeScreen.brs en el corte vigente.",
       "done": "Transformaciones puras para categorías, búsqueda y títulos; conservar orden, permisos y datos válidos.",
       "test": "Filas sintéticas válidas y malformadas, filtro del proveedor, control parental y restauración de selección.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "Faltan los casos de permisos, filtros y render del catálogo.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        ".agents/workspace/connection-lifecycle/runs/coord-category-display-fallback/green.log"
+      ],
       "context": "xupertv-roku/components/HomeScreen.brs",
-      "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
+      "disposition": "avance local con criterio acotado; sin aceptación del incremento"
     },
     {
       "key": "application-state-restoration",
@@ -590,14 +596,16 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/source/SceneOverlayNavigation.brs en el corte vigente.",
       "done": "La navegación conserva foco y selección vigentes sin arrancar otra fuente ni volver a solicitar credenciales.",
       "test": "Secuencia Home→detalle→Video→Atrás y Home→Ajustes→Home; retirar diálogos y eventos tardíos.",
-      "residual": "Falta recorrido completo de foco real al volver de Ajustes o del nodo Video.",
+      "residual": "Falta recorrido completo de foco real al volver de Ajustes o del nodo Video. El recorrido nativo y el foco siguen pendientes. No acredita foco al volver de Ajustes en dispositivo.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/product-characterization/runs/coord-catalog-viewport/after.log",
-        ".agents/workspace/product-characterization/runs/coord-grid-direction/after.log"
+        ".agents/workspace/product-characterization/runs/coord-grid-direction/after.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-favorite-toast-owner/green.log",
+        ".agents/workspace/product-characterization/runs/coord-settings-options/after.log"
       ],
       "context": "xupertv-roku/source/SceneOverlayNavigation.brs",
-      "disposition": "criterio local comprobado; el alcance integral del incremento permanece parcial"
+      "disposition": "avance local con criterio acotado; sin aceptación del incremento"
     },
     {
       "key": "storage-preferences-boundary",
@@ -736,15 +744,16 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/installer/XuperTvBridge.cs en el corte vigente.",
       "done": "Resolver una ruta conocida por componente; conservar puntos de evidencia por revisión y rechazar ambigüedad.",
       "test": "Dos layouts y duplicados con SDK inerte; compilación real net48 se concilia con obligación existente.",
-      "residual": "Faltan consumidores por adaptar y comprobación de compilación Windows/net48.",
+      "residual": "Faltan consumidores por adaptar y comprobación de compilación Windows/net48. Pendientes consumidores restantes y cualificación de Bridge bajo Windows.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-selection-boundaries/desktop-layout.log",
         ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/desktop-layout.log",
-        ".agents/workspace/connection-lifecycle/runs/coord-bounded-completion/desktop-duplicate-green.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-bounded-completion/desktop-duplicate-green.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-current-scope/bridge-loopback-layout-green.log"
       ],
       "context": "xupertv-roku/installer/XuperTvBridge.cs",
-      "disposition": "criterio local comprobado; el alcance integral del incremento permanece parcial"
+      "disposition": "avance local con criterio acotado; sin aceptación del incremento"
     },
     {
       "key": "bridge-session-lifetime",

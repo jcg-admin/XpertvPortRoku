@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+CURRENT_SCOPE_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-current-scope/receipt.json"
 BOUNDED_COMPLETION_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-bounded-completion/receipt.json"
 PARALLEL_C06_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/receipt.json"
 PUBLICATION_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-publication-continuity/receipt.json"
@@ -165,7 +166,7 @@ def verified_source_revision(root):
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
                     RESPONSIBILITY_SPLIT_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT,
-                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT):
+                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -177,7 +178,7 @@ def verified_source_revision(root):
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
-                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT):
+                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -240,6 +241,9 @@ def verified_source_revision(root):
         if locator == BOUNDED_COMPLETION_RECEIPT:
             abort_path = check_codec_cache_read_abort(root, receipt)
             check_mixed_characterization(root, receipt, {"vod_grid_direction": 9}, {abort_path})
+        if locator == CURRENT_SCOPE_RECEIPT:
+            check_mixed_characterization(root, receipt, {"settings_option_navigation": 8})
+            check_local_fmp4_truncation(root, locator)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -602,6 +606,18 @@ def check_mixed_characterization(root, receipt, counts, verified_extra_paths=())
     if cover | set(verified_extra_paths) != set(receipt["changed_paths"]):
         raise ValueError("Mixed product delta lacks directed evidence")
 
+
+
+def check_local_fmp4_truncation(root, locator):
+    """No equipara el éxito HTTP con continuidad ni reproducción en Roku."""
+    folder = Path(locator).parent
+    report = audit.read(root, str(folder / "fmp4-loopback.json"))
+    case = report["fmp4FragmentTruncation"]
+    if (report["physical"] != "NOT_RUN" or report["native_video_node"] != "NOT_RUN"
+            or case["httpStatus"] != 200 or case["truncated"]["frames"] != 24
+            or case["restored"]["frames"] != 48 or case["prefixPtsIdentical"] is not True
+            or not 0 < case["truncatedBytes"] < case["completeBytes"]):
+        raise ValueError("Local fMP4 fragment evidence differs")
 
 
 def check_selection_loopback(root, locator):
