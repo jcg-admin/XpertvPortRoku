@@ -17,7 +17,7 @@ const work = mkdtempSync(join(tmpdir(), "xpr-favorites-view-"));
 try {
   writeFileSync(join(work, "manifest"), "title=Favorites view probe\nmajor_version=1\n");
   const script = join(work, "probe.brs");
-  writeFileSync(script, [...code, ...["favorites_view_fixture.brs", "check_value.brs"].map(
+  writeFileSync(script, [...code, ...["FavoritesViewFixture.brs", "check_value.brs"].map(
     (name) => readFileSync(new URL(name, base), "utf8"))].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);

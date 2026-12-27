@@ -14,7 +14,7 @@ const lab = mkdtempSync(join(tmpdir(), "xpr-pin-error-focus-"));
 try {
   writeFileSync(join(lab, "manifest"), "title=Dialog focus probe\nmajor_version=1\n");
   const script = join(lab, "probe.brs");
-  writeFileSync(script, [matches[0][0], ...["pin_error_focus_fixture.brs", "check_value.brs"]
+  writeFileSync(script, [matches[0][0], ...["PinErrorFocusFixture.brs", "check_value.brs"]
     .map((name) => readFileSync(new URL(name, tests), "utf8"))].join("\n"));
   const run = spawnSync(resolve(brs), ["-r", lab, script], { encoding: "utf8", timeout: 15000 });
   assert.ifError(run.error);

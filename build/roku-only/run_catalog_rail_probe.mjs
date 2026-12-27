@@ -17,7 +17,7 @@ const work = mkdtempSync(join(tmpdir(), "xpr-search-focus-"));
 try {
   writeFileSync(join(work, "manifest"), "title=Search focus probe\nmajor_version=1\n");
   const script = join(work, "probe.brs");
-  writeFileSync(script, [...code, ...["catalog_rail_fixture.brs", "check_value.brs"].map(
+  writeFileSync(script, [...code, ...["CatalogRailFixture.brs", "check_value.brs"].map(
     (name) => readFileSync(new URL(name, base), "utf8"))].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);
