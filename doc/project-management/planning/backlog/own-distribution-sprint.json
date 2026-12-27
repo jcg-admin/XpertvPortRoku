@@ -151,10 +151,16 @@
         "build/environments/staging.json",
         "build/environments/production.json",
         "tests/toolchain/test_environment_profiles.py",
-        "doc/engineering/windows-verification.rst"
+        "doc/engineering/windows-verification.rst",
+        "build/toolchain/downloads.sha512",
+        "build/toolchain/verify_archive.py",
+        "tests/desktop/run_windows_verification.ps1",
+        ".agents/workspace/build-engineering/runs/coord-engineering-environments/toolchain-fixtures.log",
+        ".agents/workspace/build-engineering/runs/coord-engineering-environments/executor-contract.log",
+        ".agents/workspace/build-engineering/runs/coord-engineering-environments/strict-crlf-reproduction.log"
       ],
       "done": "Conservar la aceptación exclusiva del integrador; normalizar automatizaciones Git y de preflight sencillas y verificar su portabilidad con las protecciones vigentes.",
-      "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. Siguen pendientes el aprovisionamiento completo por plataforma y el recibo Windows nativo de la verificación sin red.",
+      "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. Siguen pendientes el aprovisionamiento completo por plataforma y el recibo Windows nativo de la verificación sin red. El pin Windows y el ejecutor offline ya están versionados. Se probaron los insumos sintéticos y el contrato estático, sin ejecutar PowerShell ni los arneses en Windows.",
       "priority": "P1",
       "criteria": [
         {

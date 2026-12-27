@@ -1807,6 +1807,44 @@
         "kind": "bright_script",
         "passed": 7
       }
+    },
+    {
+      "key": "vod-terminal-probe-keeps-failed-state",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Marcar como fallo terminal VOD el resultado agotado de la sonda propietaria antes de avisar el error.",
+      "outcome": "El cierre posterior conserva el fallo en vez de reclasificarlo como cancelación.",
+      "residual": "No verifica señal de red ni orden de avisos en Roku físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "5f431bbcb8236b97dd7ad2a91ae3f67f7e3e5030",
+        "path": ".agents/workspace/build-engineering/runs/coord-engineering-environments/vod-probe.log",
+        "sha256": "d602be28198ec3506f50769b7069fe48aceae6d934c91b2de5f046f584547294",
+        "kind": "bright_script",
+        "passed": 12
+      }
+    },
+    {
+      "key": "live-interrupted-source-handoff-ownership",
+      "parent": "manifest-reload-ownership",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No consumir la cola nueva con un aviso tardío del proxy anterior tras el cambio de fuente.",
+      "outcome": "El fallo de la nueva suscripción no mezcla encabezados y permite abrir la nueva fuente una vez.",
+      "residual": "Interrupción simulada; no mide tiempos de socket ni decodificación física.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "5f431bbcb8236b97dd7ad2a91ae3f67f7e3e5030",
+        "path": ".agents/workspace/build-engineering/runs/coord-engineering-environments/source-switch.log",
+        "sha256": "c9f3f25482af393a6c27cee1ad44e9e8c8186c18960a8e5f5a4ff6c2ba3a00c7",
+        "kind": "bright_script",
+        "passed": 14
+      }
     }
   ]
 }

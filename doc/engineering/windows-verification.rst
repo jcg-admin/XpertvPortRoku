@@ -28,6 +28,31 @@ no autoriza construir o iniciar Bridge, crear un ZIP, usar proveedor,
 Roku físico, Installer u OTA, ni publicar. Los únicos ejecutables
 producidos son arneses descartables.
 
+Ejecutor offline para Bridge
+----------------------------
+
+Desde el worktree exacto y limpio, en PowerShell de Windows x64 y con la
+red externa desconectada, usa archivos ya recuperados y una carpeta nueva
+en NTFS fuera del repositorio::
+
+   $head = 'OID completo autorizado'
+   $out = 'D:\Pruebas XPR\bridge-verification'
+   $sdkZip = 'D:\Insumos XPR\dotnet-sdk-8.0.428-win-x64.zip'
+   $net48 = 'D:\Insumos XPR\net48.nupkg'
+   $pythonExe = (Get-Command python.exe).Source
+   & .\tests\desktop\run_windows_verification.ps1 `
+       -ExpectedRevision $head -OutputDirectory $out `
+       -SdkArchive $sdkZip -Net48Package $net48 -Python $pythonExe `
+       -OfflineConfirmed
+
+El ejecutor verifica ambos archivos antes de extraer y emite
+``verification-receipt.json`` y registros por paso. Puedes limitar el
+alcance con ``-Scope References`` o ``-Scope NativeHarnesses``.
+``-OfflineConfirmed`` registra la confirmación del operador; no corta la
+red por sí solo. No incluye Roku, FFmpeg ni empaquetado. Los bloques
+manuales siguientes siguen disponibles para diagnóstico. La ejecución
+completa de este ejecutor en Windows sigue pendiente de cualificación.
+
 Entradas y captura
 ------------------
 
