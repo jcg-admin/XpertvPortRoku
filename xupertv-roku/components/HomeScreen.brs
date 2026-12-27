@@ -4024,6 +4024,9 @@ sub OnSearchClosed(event as Object)
         if target <> invalid
             if target <> m.navIdx
                 RetireCatalogItemTask()
+                outgoingColumns = m.catTask
+                m.catTask = invalid
+                if outgoingColumns <> invalid then outgoingColumns.control = "STOP"
                 if IsLiveSection(m.NAV[m.navIdx].id) and m.player.visible then ClosePlayer()
             end if
             m.navIdx = target
