@@ -553,6 +553,63 @@
         "kind": "bright_script",
         "passed": 8
       }
+    },
+    {
+      "key": "home-player-state-sender",
+      "parent": "scenegraph-navigation-controls",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Aceptar cambios de estado sólo del reproductor asociado a HomeScreen.",
+      "outcome": "Un error coincidente de un nodo ajeno no cierra la vista ni se apropia del foco.",
+      "residual": "Falta comprobar el foco renderizado y la secuencia nativa.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "45c264b4a2253f0a339ed81702b666a64840611b",
+        "path": ".agents/workspace/product-characterization/runs/coord-owned-responses/ui-green.log",
+        "sha256": "a41e64bf09a3c47cda1910d84259c24f841711315fe0e744748b2473e8819779",
+        "kind": "bright_script",
+        "passed": 21
+      }
+    },
+    {
+      "key": "portal-reject-typed-malformed-result",
+      "parent": "portal-response-boundary",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Clasificar como respuesta inválida un código booleano o fraccionario con HTTP 200.",
+      "outcome": "No publica esos sobres ni los deriva a otro origen; conserva refutaciones válidas y reintento transitorio.",
+      "residual": "No verifica respuestas del proveedor ni su disponibilidad.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "a99a63edac163359bfb8efd77c083528faa15c62",
+        "path": ".agents/workspace/product-characterization/runs/coord-owned-responses/portal-scalar-green.log",
+        "sha256": "9c772e3f736dd5b1eb4b65e5af6975f89768454fe9066df93e1ab655c870a393",
+        "kind": "bright_script",
+        "passed": 10
+      }
+    },
+    {
+      "key": "vod-consume-portal-handoff",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Aceptar una sola respuesta CDN y licencia de las tareas VOD vigentes.",
+      "outcome": "Un fallo vigente consume ambos productores y sus avisos tardíos no relanzan la sonda ni cambian el estado.",
+      "residual": "Faltan temporización nativa y publicación de variantes para el menú sólo después de la selección.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "ddd51c153b9f4ef4132751af6dfa714cfefcc48b",
+        "path": ".agents/workspace/playback-lifecycle/runs/coord-vod-portal-handoff/green.log",
+        "sha256": "3f0e3d5ee42bc07b7dfe25bc2f62451f344e4743fbe83cf0e1441a8aa6108338",
+        "kind": "bright_script",
+        "passed": 10
+      }
     }
   ]
 }
