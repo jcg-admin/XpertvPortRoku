@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+function routine(data, name) {
+  const code = data.match(new RegExp(`^(sub|function) ${name}\\([^\\n]*\\n[\\s\\S]*?^end \\1\\r?$`, "mi"))?.[0];
+  assert.ok(code, name);
+  return code;
+}
+const [source, brs, phase] = process.argv.slice(2);
+assert.ok(source && brs && ["red", "green"].includes(phase));
+const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+const player = readFileSync(join(source, "components/VideoPlayer.brs"), "utf8");
+let fixture = here("TerminalVideoRenewalFixture.brs").split("sub Main()")[0];
+fixture = fixture.replace(routine(fixture, "ShowOSD"), "");
+const parts = [
+  ...["OnVideoState", "ObserveVideoRenderer", "ShowOSD", "RetireOsdTimer", "HideOSD"]
+    .map((name) => routine(player, name)),
+  fixture, here("VodResumeOsdFixture.brs"), here("../../../tests/roku/check_value.brs"),
+];
+if (player.includes("sub ArmOsdTimer(")) parts.push(routine(player, "ArmOsdTimer"));
+const dir = mkdtempSync(join(tmpdir(), "xpr-live-warm-origin-"));
+try {
+  const entry = join(dir, "Probe.brs");
+  writeFileSync(entry, parts.join("\n"));
+  const result = spawnSync(resolve(brs), ["-r", dir, entry], {encoding:"utf8", timeout:15000});
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  process.stdout.write(result.stdout);
+  const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
+  assert.deepEqual(outcomes, ["PASS", phase === "red" ? "FAIL" : "PASS", "PASS"]);
+  assert.match(result.stdout, phase === "red" ? /FAILURES= 1\s*$/ : /FAILURES= 0\s*$/);
+} finally {
+  rmSync(dir, {recursive:true, force:true});
+}
