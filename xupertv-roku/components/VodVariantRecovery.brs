@@ -17,7 +17,7 @@ function TryNextVodVariant(reason as String) as Boolean
         m.vodFallbackTimer.control = "start"
         return true
     end if
-    if not m.bridgeUsed and m.bestBridgeVariant <> invalid and ReadVideoBridgeHost() <> ""
+    if reason = "format" and not m.bridgeUsed and m.bestBridgeVariant <> invalid and ReadVideoBridgeHost() <> ""
         print "[XuperBridge] Pistas directas fallaron ("; reason; "); intentando integración opcional"
         TryStartVodViaBridge(m.bestBridgeVariant)
         return true
