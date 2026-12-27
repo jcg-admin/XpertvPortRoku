@@ -45,6 +45,35 @@ class CurrentPackageTests(unittest.TestCase):
             self.assertEqual(plan["files"], 5)
             self.assertFalse(plan["package_generated"])
 
+    def test_owned_notice_survives_source_inventory(self):
+        with TemporaryDirectory() as directory:
+            stage = Path(directory)
+            for name in ("manifest", "NOTICE.txt", "components/a.xml", "images/a.png",
+                         "rsc/a.dat", "source/a.brs", "EXTRA.txt"):
+                path = stage / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(name.encode())
+            with patch.object(packages, "build", side_effect=AssertionError("do not package")):
+                plan = packages.source_inventory(stage)
+            self.assertEqual(plan["members"].get("NOTICE.txt"), (10, packages.digest(b"NOTICE.txt")))
+            self.assertNotIn("EXTRA.txt", plan["members"])
+
+    def test_notice_must_be_a_regular_file(self):
+        with TemporaryDirectory() as directory:
+            stage = Path(directory)
+            for name in ("manifest", "components/a.xml", "images/a.png", "rsc/a.dat", "source/a.brs"):
+                path = stage / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(name.encode())
+            notice = stage / "NOTICE.txt"
+            notice.mkdir()
+            with self.assertRaisesRegex(ValueError, "NOTICE.txt"):
+                packages.source_inventory(stage)
+            notice.rmdir()
+            notice.symlink_to(stage / "manifest")
+            with self.assertRaisesRegex(ValueError, "NOTICE.txt"):
+                packages.source_inventory(stage)
+
     def test_structure_uses_current_entrypoint_case(self):
         with TemporaryDirectory() as directory, redirect_stdout(StringIO()):
             app = Path(directory)
