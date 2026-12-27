@@ -44,16 +44,16 @@ sub Main()
     m.liveGen = 11
     m.spinner = {visible:true}
     m.playbackStatus = {visible:true}
-    m.video = {state:"buffering"}
+    m.video = {id:"active-video",IsSameNode:match_proxy,state:"buffering"}
     m.top = {state:"buffering"}
-    OnVideoState({GetData:state_data,data:"paused"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"paused"})
     check_value("Queued pause cannot replace new Live state", "buffering", m.top.state)
     check_value("Queued pause cannot hide the buffering indicator", true, m.spinner.visible)
     m.top.state = "buffering"
-    OnVideoState({GetData:state_data,data:"closed"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"closed"})
     check_value("Already guarded old terminal state stays ignored", "buffering", m.top.state)
     m.video.state = "paused"
-    OnVideoState({GetData:state_data,data:"paused"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"paused"})
     check_value("Genuine current pause is still projected", "paused", m.top.state)
     print "FAILURES="; m.failures.ToStr()
 end sub

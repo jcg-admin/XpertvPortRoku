@@ -1,0 +1,24 @@
+PASS {"actual":32,"expected":32,"label":"Queued playing does not consume pending VOD seek"}
+PASS {"actual":true,"expected":true,"label":"Queued playing does not hide current loading spinner"}
+PASS {"actual":"PLAYBACK_LOADING","expected":"PLAYBACK_LOADING","label":"Queued playing does not publish playback"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":32,"expected":32,"label":"Current playing applies pending seek"}
+PASS {"actual":0,"expected":0,"label":"Current playing retires pending seek"}
+PASS {"actual":"PLAYBACK_PLAYING","expected":"PLAYBACK_PLAYING","label":"Current playing publishes playback"}
+PASS {"actual":true,"expected":true,"label":"Previous playing cannot project before source installation"}
+PASS {"actual":true,"expected":true,"label":"Previous buffering cannot project before source installation"}
+PASS {"actual":true,"expected":true,"label":"Previous paused cannot project before source installation"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"Installed source publishes playing and applies its seek"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"Resume stays within the shorter installed variant"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":null,"expected":null,"label":"Duplicate playing does not seek again"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"A two-second variant resumes from its start without a seek command"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+FAIL {"actual":false,"expected":true,"label":"Foreign playing with equal data cannot consume current seek"}
+[XuperVideo] state=error mode= vod  errCode= invalid
+FAIL {"actual":false,"expected":true,"label":"Foreign error with equal data cannot fail current playback"}
+FAILURES= 2
+SUMMARY red-renderer 13 PASS 2 FAIL

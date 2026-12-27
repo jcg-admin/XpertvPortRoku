@@ -44,13 +44,13 @@ sub Main()
     m.liveGen = 11
     m.spinner = {visible:false}
     m.playbackStatus = {visible:false}
-    m.video = {state:"playing"}
+    m.video = {id:"active-video",IsSameNode:match_proxy,state:"playing"}
     m.top = {state:"playing"}
-    OnVideoState({GetData:state_data,data:"buffering"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"buffering"})
     check_value("Queued buffering cannot replace current Live playback", "playing", m.top.state)
     check_value("Queued buffering cannot raise a false loading indicator", false, m.spinner.visible)
     m.video.state = "buffering"
-    OnVideoState({GetData:state_data,data:"buffering"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"buffering"})
     check_value("Current buffering remains visible to the scene", "buffering", m.top.state)
     check_value("Current buffering still shows its loading indicator", true, m.spinner.visible)
     print "FAILURES="; m.failures.ToStr()

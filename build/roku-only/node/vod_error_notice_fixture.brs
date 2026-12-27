@@ -46,18 +46,18 @@ sub Main()
     m.liveGen = 11
     m.playStartedAt = 0
     m.playingVod = true
-    m.video = {state:"buffering", content:{}}
+    m.video = {id:"active-video",IsSameNode:match_proxy,state:"buffering", content:{}}
     m.top = {state:"buffering"}
     m.vodUrlIdx = 0
     m.vodUrls = ["fixture-current", "fixture-alternate"]
     m.hostStarts = []
-    OnVideoState({GetData:state_data,data:"error"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
     check_value("Late Video error cannot advance current DirectPlay origin", 0, m.vodUrlIdx)
     check_value("Late Video error cannot restart current buffering", 0, m.hostStarts.Count())
     m.vodUrlIdx = 0
     m.hostStarts = []
     m.video.state = "error"
-    OnVideoState({GetData:state_data,data:"error"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
     check_value("Current error advances to the available alternate", 1, m.vodUrlIdx)
     check_value("Current error launches alternate once", 1, m.hostStarts.Count())
     print "FAILURES="; m.failures.ToStr()

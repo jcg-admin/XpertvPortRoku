@@ -46,16 +46,16 @@ sub Main()
     m.liveGen = 11
     m.playStartedAt = 0
     m.playingVod = false
-    m.video = {state:"error", content:invalid}
+    m.video = {id:"active-video",IsSameNode:match_proxy,state:"error", content:invalid}
     m.top = {state:"loading"}
     m.hostStarts = []
-    OnVideoState({GetData:state_data,data:"error"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
     check_value("Error before current VOD content cannot mark title failed", "PLAYBACK_LOADING", m.vodPlaybackState)
     check_value("Source selection keeps its loading state", "loading", m.top.state)
     m.vodPlaybackState = "PLAYBACK_LOADING"
     m.top.state = "loading"
     m.video.content = {}
-    OnVideoState({GetData:state_data,data:"error"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
     check_value("Matching Video error after installation still fails title", "PLAYBACK_FAILED", m.vodPlaybackState)
     check_value("Matching installed Video error remains publicly visible", "error", m.top.state)
     print "FAILURES="; m.failures.ToStr()

@@ -48,16 +48,16 @@ sub Main()
     m.playingVod = true
     m.osd = {visible:false}
     m.spinner = {visible:true}
-    m.video = {state:"buffering",seek:0}
+    m.video = {id:"active-video",IsSameNode:match_proxy,state:"buffering",seek:0}
     m.top = {state:"buffering"}
     m.pendingVodSeek = 32
-    OnVideoState({GetData:state_data,data:"playing"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
     check_value("Queued playing does not consume pending VOD seek", 32, m.pendingVodSeek)
     check_value("Queued playing does not hide current loading spinner", true, m.spinner.visible)
     check_value("Queued playing does not publish playback", "PLAYBACK_LOADING", m.vodPlaybackState)
     m.pendingVodSeek = 32
     m.video.state = "playing"
-    OnVideoState({GetData:state_data,data:"playing"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
     check_value("Current playing applies pending seek", 32, m.video.seek)
     check_value("Current playing retires pending seek", 0, m.pendingVodSeek)
     check_value("Current playing publishes playback", "PLAYBACK_PLAYING", m.vodPlaybackState)
@@ -66,27 +66,42 @@ sub Main()
         m.vodSourceInstalled = false
         m.vodPlaybackState = "PLAYBACK_LOADING"
         m.top.state = "loading"
-        m.video = {state:oldState, content:{title:"previous"}, seek:0}
+        m.video = {id:"active-video",IsSameNode:match_proxy,state:oldState, content:{title:"previous"}, seek:0}
         m.pendingVodSeek = 32
         m.uiPaused = false
         m.spinner.visible = true
-        OnVideoState({GetData:state_data,data:oldState})
+        OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:oldState})
         check_value("Previous " + oldState + " cannot project before source installation", true, m.top.state = "loading" and m.vodPlaybackState = "PLAYBACK_LOADING" and m.vodIgnoreTerminal and m.pendingVodSeek = 32 and m.video.seek = 0 and not m.uiPaused and m.spinner.visible)
     end for
     m.vodSourceInstalled = true
     m.video.state = "playing"
-    OnVideoState({GetData:state_data,data:"playing"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
     check_value("Installed source publishes playing and applies its seek", true, m.top.state = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.pendingVodSeek = 0 and m.video.seek = 32)
     m.video.duration = 20
     m.pendingVodSeek = 32
-    OnVideoState({GetData:state_data,data:"playing"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
     check_value("Resume stays within the shorter installed variant", true, m.video.seek = 18 and m.pendingVodSeek = 0)
     m.video.seek = invalid
-    OnVideoState({GetData:state_data,data:"playing"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
     check_value("Duplicate playing does not seek again", invalid, m.video.seek)
     m.video.duration = 2
     m.pendingVodSeek = 32
-    OnVideoState({GetData:state_data,data:"playing"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
     check_value("A two-second variant resumes from its start without a seek command", true, m.video.seek = invalid and m.pendingVodSeek = 0)
+    retired = {id:"retired-video", IsSameNode:match_proxy}
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.top.state = "loading"
+    m.video.state = "playing"
+    m.video.duration = 120
+    m.video.seek = invalid
+    m.pendingVodSeek = 32
+    OnVideoState({GetRoSGNode:source_node,node:retired,GetData:state_data,data:"playing"})
+    check_value("Foreign playing with equal data cannot consume current seek", true, m.top.state = "loading" and m.pendingVodSeek = 32 and m.video.seek = invalid)
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.top.state = "loading"
+    m.video.content = {}
+    m.video.state = "error"
+    OnVideoState({GetRoSGNode:source_node,node:retired,GetData:state_data,data:"error"})
+    check_value("Foreign error with equal data cannot fail current playback", true, m.top.state = "loading" and m.vodPlaybackState = "PLAYBACK_LOADING")
     print "FAILURES="; m.failures.ToStr()
 end sub

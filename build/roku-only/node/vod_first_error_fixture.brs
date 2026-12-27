@@ -47,7 +47,7 @@ sub InitFixture()
     m.liveGen = 11
     m.playStartedAt = 0
     m.playingVod = true
-    m.video = {state:"error",content:{}}
+    m.video = {id:"active-video",IsSameNode:match_proxy,state:"error",content:{}}
     m.top = {state:"buffering"}
     m.vodUrlIdx = 0
     m.vodUrls = ["fixture-current", "fixture-alternate"]
@@ -61,19 +61,19 @@ end sub
 sub Main()
     m.failures = 0
     InitFixture()
-    OnVideoState({GetData:state_data,data:"error"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
     check_value("Old Video error before a replacement is installed is ignored", 0, m.hostStarts.Count())
     PlayUrl("https://synthetic.invalid/next.mp4", invalid, false, "mp4")
     m.video.state = "error"
-    OnVideoState({GetData:state_data,data:"error"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
     check_value("Replacement error before buffering starts its next origin", 1, m.hostStarts.Count())
     InitFixture()
     PlayUrl("https://synthetic.invalid/next.mp4", invalid, false, "mp4")
     m.video.state = "buffering"
-    OnVideoState({GetData:state_data,data:"error"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
     check_value("Discrepant late error cannot consume replacement alternate", 0, m.hostStarts.Count())
     m.video.state = "stopped"
-    OnVideoState({GetData:state_data,data:"stopped"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"stopped"})
     check_value("Transient stopped remains suppressed during replacement", "buffering", m.top.state)
     print "FAILURES="; m.failures.ToStr()
 end sub

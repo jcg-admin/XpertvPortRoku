@@ -50,13 +50,13 @@ sub Main()
     m.liveGen = 11
     m.playStartedAt = 0
     m.playingVod = false
-    m.video = {state:"buffering", content:{}}
+    m.video = {id:"active-video",IsSameNode:match_proxy,state:"buffering", content:{}}
     m.top = {state:"buffering"}
     m.streamHeaders = {fixture:"retained-current"}
     m.liveBackupUrls = ["synthetic-alternate"]
     m.liveBackupHeaders = [{fixture:"alternate-context"}]
     m.routes = []
-    OnVideoState({GetData:state_data,data:"error"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
     check_value("Discrepant Live error leaves the alternate pair pending", true, m.liveBackupUrls.Count() = 1 and m.liveBackupHeaders.Count() = 1)
     check_value("Discrepant Live error does not restart current source", 0, m.routes.Count())
     m.liveBackupUrls = ["synthetic-alternate"]
@@ -66,7 +66,7 @@ sub Main()
     m.proxyTask = owner
     m.lastDirectUrl = "synthetic-original"
     m.video.state = "error"
-    OnVideoState({GetData:state_data,data:"error"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
     check_value("Current Live error starts the alternate exactly once", 1, m.routes.Count())
     check_value("Current Live recovery preserves the alternate context", "synthetic-alternate:alternate-context", m.routes[0].url + ":" + m.routes[0].selected)
     check_value("Direct alternate retires previous proxy owner", true, m.proxyTask = invalid and owner.control = "STOP")

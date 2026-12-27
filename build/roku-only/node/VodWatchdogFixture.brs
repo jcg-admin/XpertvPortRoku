@@ -47,7 +47,7 @@ sub InitFixture()
     m.liveGen = 11
     m.playStartedAt = 0
     m.playingVod = true
-    m.video = {state:"error",content:{}}
+    m.video = {id:"active-video",IsSameNode:match_proxy,state:"error",content:{}}
     m.top = {state:"buffering"}
     m.vodUrlIdx = 0
     m.vodUrls = ["fixture-current", "fixture-alternate"]
@@ -79,7 +79,7 @@ sub StartSyntheticVod()
 end sub
 sub PublishState(state as String)
     m.video.state = state
-    OnVideoState({GetData:state_data,data:state})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:state})
 end sub
 sub Init()
     m.failures = 0
