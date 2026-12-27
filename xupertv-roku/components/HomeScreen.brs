@@ -259,6 +259,7 @@ sub SetGridError(context as String, detail as Dynamic)
         message = "El servicio no permitió el acceso. Verifica tu sesión."
     end if
     m.errorDetail = section + ": " + message
+    m.gridErrorScope = context
     m.gridState = "error"
     RenderGrid()
 end sub
@@ -380,7 +381,7 @@ sub OnCategoriesResp(event as Object)
     hasList = LiveCategoryArray(data.list)
     if hasChildren then cats = data.childColumnList
     if hasList and cats.Count() = 0 then cats = data.list
-    if not hasChildren and not hasList and (data.childColumnList <> invalid or data.list <> invalid)
+    if not hasChildren and not hasList
         SetGridError("columns", "invalid_list")
         return
     end if
@@ -4246,6 +4247,12 @@ function HandleRemoteKey(key as String) as Boolean
     return false
 end function
 sub Select_()
+    if m.gridState = "error" and m.gridErrorScope = "columns" and m.NAV[m.navIdx].id = "vivo"
+        if m.region = "grid" or m.region = "cats" or (m.region = "nav" and m.navCursor = m.navIdx)
+            LoadCategoriesForSection()
+            return
+        end if
+    end if
     if m.region = "nav"
         if m.NAV[m.navIdx].id = "vivo" and m.navCursor = m.navIdx and m.categories.Count() > 0
             m.liveCatCursor = m.catIdx
