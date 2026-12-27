@@ -1,0 +1,5 @@
+PASS normal setup disposes the client once
+PASS receive timeout write disposes the client once
+PASS send timeout write disposes the client once
+PASS stream acquisition disposes the client once
+PASS GET /ping dispatch, JSON and EOF
