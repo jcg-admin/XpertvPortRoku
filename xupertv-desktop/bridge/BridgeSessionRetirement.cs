@@ -27,12 +27,7 @@ namespace XuperTvBridge
                 activeSid = null;
                 activeDir = null;
             }
-            if (pToKill != null)
-            {
-                try { if (!pToKill.HasExited) pToKill.Kill(); } catch { }
-                try { pToKill.WaitForExit(1000); } catch { }
-                try { pToKill.Dispose(); } catch { }
-            }
+            DisposeRetiredProducer(pToKill);
             if (!string.IsNullOrEmpty(dirToClean))
             {
                 Action cleanup = () =>
@@ -43,6 +38,16 @@ namespace XuperTvBridge
                 else ThreadPool.QueueUserWorkItem(_ => { Thread.Sleep(250); cleanup(); });
             }
             return epoch;
+        }
+
+        private static void DisposeRetiredProducer(Process producer)
+        {
+            if (producer != null)
+            {
+                try { if (!producer.HasExited) producer.Kill(); } catch { }
+                try { producer.WaitForExit(1000); } catch { }
+                try { producer.Dispose(); } catch { }
+            }
         }
     }
 }
