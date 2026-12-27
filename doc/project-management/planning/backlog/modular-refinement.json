@@ -216,7 +216,9 @@
         ".agents/workspace/product-characterization/runs/coord-catalog-view-seams/favorites.before.log",
         ".agents/workspace/product-characterization/runs/coord-catalog-view-seams/favorites.after.log",
         ".agents/workspace/product-characterization/runs/coord-catalog-view-seams/back.before.log",
-        ".agents/workspace/product-characterization/runs/coord-catalog-view-seams/back.after.log"
+        ".agents/workspace/product-characterization/runs/coord-catalog-view-seams/back.after.log",
+        ".agents/workspace/product-characterization/runs/coord-catalog-intent-and-initial-page/rail.red.log",
+        ".agents/workspace/product-characterization/runs/coord-catalog-intent-and-initial-page/rail.green.log"
       ],
       "kind": "workstream",
       "group": "navigation",
@@ -535,14 +537,16 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "La preferencia persiste; el ID efectivo, el formato observado y las pistas no pasan a otro contenido.",
       "test": "Dos fuentes con IDs iguales y pistas diferentes, cambio manual y preferencia desconocida.",
-      "residual": "Preferencia nativa y control de audio TS separados y caracterizados localmente. Quedan transporte, audibilidad y continuidad en Roku físico.",
+      "residual": "Una lista tardía no consume la preferencia antes de instalar VOD. Faltan atribución en el mismo nodo luego de instalar, transporte y audibilidad física.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/vod_audio_policy.after.log",
         "build/roku-only/node/native_audio_module.before.log",
         "build/roku-only/node/native_audio_module.after.log",
         "build/roku-only/node/ts_audio_playback.before.log",
-        "build/roku-only/node/ts_audio_playback.after.log"
+        "build/roku-only/node/ts_audio_playback.after.log",
+        "build/roku-only/node/native_audio_preinstall.red.log",
+        "build/roku-only/node/native_audio_preinstall.green.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "preferencia VOD caracterizada; falta acreditar los cambios de pista y dueño en conjunto"
@@ -564,13 +568,15 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "La fuente retirada no deja duración, temporizador, salto ni SRT pendientes en el nuevo título.",
       "test": "SRT vigente y tardío, apagar pista, pausa, seek de clip corto y cambio de variante.",
-      "residual": "La reanudación VOD fraccionaria se verificó al cambiar la fuente con reloj de subtítulos aislado. Faltan obtención de SRT, selección de pista, glifos y continuidad nativa.",
+      "residual": "Pausa y seek del callback OnTransport no actúan sobre el video anterior antes de instalar el sucesor. Quedan otros puntos de entrada, obtención SRT, glifos y continuidad nativa.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/subtitle_utf8.green.log",
         "build/roku-only/node/srt_separator.green.log",
         "build/roku-only/node/vod_fractional_resume.red.log",
-        "build/roku-only/node/vod_fractional_resume.green.log"
+        "build/roku-only/node/vod_fractional_resume.green.log",
+        "build/roku-only/node/transport_preinstall.red.log",
+        "build/roku-only/node/transport_preinstall.green.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"
@@ -687,7 +693,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/HomeScreen.brs en el corte vigente.",
       "done": "No duplicar páginas ni reemplazar filas válidas; abortar solicitudes al cambiar de sección.",
       "test": "Página parcial, repetición, timeout, cambio de sección y resultado tardío sobre HomeScreen.",
-      "residual": "Un catálogo filtrado vacío permite OK y explica cómo continuar sólo si quedan páginas. Quedan recorridos completos de sección y transporte del proveedor.",
+      "residual": "Un catálogo filtrado vacío permite OK si quedan páginas. Una primera página no vacía con todas sus filas malformadas permite reintento sin avanzar. Quedan transporte real y recorrido físico.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-vod-page-row-shape/green.log",
@@ -702,7 +708,9 @@
         ".agents/workspace/product-characterization/runs/coord-filtered-catalog-continue/continue.red.log",
         ".agents/workspace/product-characterization/runs/coord-filtered-catalog-continue/continue.green.log",
         ".agents/workspace/product-characterization/runs/coord-filtered-catalog-continue/hint.red.log",
-        ".agents/workspace/product-characterization/runs/coord-filtered-catalog-continue/hint.green.log"
+        ".agents/workspace/product-characterization/runs/coord-filtered-catalog-continue/hint.green.log",
+        ".agents/workspace/product-characterization/runs/coord-catalog-intent-and-initial-page/initial-page.red.log",
+        ".agents/workspace/product-characterization/runs/coord-catalog-intent-and-initial-page/initial-page.green.log"
       ],
       "context": "xupertv-roku/components/HomeScreen.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"
@@ -939,7 +947,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-desktop/bridge/XuperTvBridge.cs en el corte vigente.",
       "done": "Aislar épocas, STOP y escritura en curso sin variar contrato de transporte ni crear dependencia Roku.",
       "test": "C# portable sobre selección, evento tardío y nuevo dueño; la prueba nativa residual pertenece a D02/R02.",
-      "residual": "Limpieza diferida y salida del productor retirado verificadas en C#5 portable. Quedan la solicitud HTTP en curso durante sustitución, terminación de proceso real y Windows/NTFS.",
+      "residual": "Limpieza y salida tardía caracterizadas. El 502 de inicio se verifica bajo reemplazo o STOP antes y durante el envío, sin bloqueo en I/O. Quedan sesión HTTP completa, proceso real y Windows/NTFS.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-bridge-session-retirement/before.log",
@@ -965,7 +973,9 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-repeat-stop/current.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-directory-cleanup/before.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-directory-cleanup/after.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-retired-exit/current.log"
+        ".agents/workspace/build-engineering/runs/coord-bridge-retired-exit/current.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-replaced-failure/red.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-replaced-failure/green.log"
       ],
       "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"

@@ -57,6 +57,25 @@ cancela cargas al cerrar y ``ViewManager`` preserva el foco de la vista
 anterior; son referencias para pruebas de navegación. No se copiaron
 fuentes ni se añadieron dependencias.
 
+Aplicación de Search Existing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La revisión de Library no agregó otro coordinador. En Thyrox, se usaron
+las distinciones entre reserva de rutas, recuperación, ejecución completada
+y aceptación. Las notas 16 y 17 de Modern Agent aportan la separación de
+contextos y el estado de trabajo, no la necesidad de duplicar el plan.
+Las notas 7 y 10 de LLM Architect consultadas tratan inferencia y atención;
+no se trasladaron a la orquestación de XPR. La plantilla de trazabilidad
+distingue matriz y reporte de cobertura: aquí se conserva esa distinción
+en los registros existentes, sin copiar ni sustituir el libro.
+
+La prueba de la adaptación fue integrar resultados aislados por revisión
+y huella, y volver a reproducir cuatro fallas Roku en un worktree de
+sólo prueba antes de comprobar las correcciones en el árbol combinado.
+Se verificó por separado el caso Bridge sobre el escritor productivo,
+sin ejecutar el producto Windows. No se copiaron logs de otras iniciativas
+ni se considera automática la recuperación de una instancia.
+
 Antecedente de continuidad directa
 ----------------------------------
 
