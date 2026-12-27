@@ -13,7 +13,7 @@ BLOCKED = "file:///dev/null"
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], text=True).splitlines()
+    return subprocess.check_output(["git", *args], encoding="utf-8").splitlines()
 
 
 def require(condition, detail="Revisar origen, destinos y hooks."):
@@ -44,7 +44,7 @@ def audit(install=False):
     require("origin" in remotes)
     if install:
         hooks = subprocess.run(["git", "config", "--get", "core.hooksPath"],
-                               text=True, capture_output=True)
+                               encoding="utf-8", capture_output=True)
         if hooks.returncode == 1:
             folder = Path(git("rev-parse", "--git-path", "hooks")[0])
             require(all(p.name.endswith(".sample") for p in folder.glob("*")))
