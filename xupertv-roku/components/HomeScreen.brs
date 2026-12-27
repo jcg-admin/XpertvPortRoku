@@ -659,11 +659,7 @@ function VisRows() as Integer
 end function
 sub EnsureRowVisible()
     row = Int(m.gridIdx / GRID_COLS())
-    if row < m.rowOffset
-        m.rowOffset = row
-    else if row > m.rowOffset + VisRows() - 1
-        m.rowOffset = row - VisRows() + 1
-    end if
+    m.rowOffset = CatalogViewportOffset(row, m.rowOffset, VisRows())
     MaybeLoadMoreVod()   ' paginación infinita del catálogo VOD
 end sub
 function GetCatId(cat as Object) as Integer
@@ -1933,12 +1929,7 @@ sub MakeLiveBrowser()
     end if
 end sub
 sub EnsureLiveChannelVisible()
-    VISIBLE = 11
-    if m.gridIdx < m.rowOffset
-        m.rowOffset = m.gridIdx
-    else if m.gridIdx > m.rowOffset + VISIBLE - 1
-        m.rowOffset = m.gridIdx - VISIBLE + 1
-    end if
+    m.rowOffset = CatalogViewportOffset(m.gridIdx, m.rowOffset, 11)
 end sub
 sub MakeStatusLabel(msg as String)
     id = m.NAV[m.navIdx].id
