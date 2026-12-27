@@ -38,5 +38,20 @@ sub Main()
     m.gridState = "ready"
     MaybeEnterPending()
     check_value("Unchanged explicit selection enters its own ready catalog", true, not m.pendingEnter and m.navIdx = 1 and m.region = "grid" and FormatJson(m.sectionStarts) = "[1]")
+    if IncludeHistoryReturn() then CheckHistoryReturn()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckHistoryReturn()
+    PrepareRail()
+    m.navCursor = 0
+    m.region = "grid"
+    m.seriesMode = false
+    m.gridIdx = 2
+    m.rowOffset = 1
+    m.items = [{name:"first"}, {name:"second"}, {name:"selected movie"}]
+    moved = MoveBack()
+    check_value("Back returns focus to the active History rail", true, moved and m.region = "nav" and m.navCursor = m.navIdx)
+    EnterContent()
+    check_value("Reentering the same History grid keeps its row and viewport", true, m.region = "grid" and m.gridIdx = 2 and m.rowOffset = 1 and m.items[m.gridIdx].name = "selected movie")
 end sub
