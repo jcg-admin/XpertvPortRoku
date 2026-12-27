@@ -269,7 +269,17 @@ sub OnChannelLogoChanged(event as Object)
     end if
 end sub
 sub OnVodPosterUrlsChanged(event as Object)
-    ApplyVodCoverUrls(event.GetData())
+    notifiedUrls = event.GetData()
+    currentUrls = m.top.vodPosterUrls
+    if notifiedUrls = invalid or currentUrls = invalid
+        if notifiedUrls <> invalid or currentUrls <> invalid then return
+    else
+        if notifiedUrls.Count() <> currentUrls.Count() then return
+        for i = 0 to currentUrls.Count() - 1
+            if currentUrls[i] <> notifiedUrls[i] then return
+        end for
+    end if
+    ApplyVodCoverUrls(currentUrls)
 end sub
 sub ApplyVodCoverUrls(urls as Dynamic)
     if m.vodCoverPoster = invalid then return
