@@ -105,7 +105,14 @@ def publish(root):
                    env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
 
     def git(*args, raw=False):
-        result = subprocess.run(["git", *args], **(options | {"text": not raw})).stdout
+        try:
+            result = subprocess.run(["git", *args], **(options | {"text": not raw})).stdout
+        except subprocess.CalledProcessError as error:
+            if not raw:
+                raise
+            subcommand = next((word for word in args if word in {"ls-tree", "diff-tree"}), "read")
+            detail = (error.stderr or error.stdout or b"").decode("utf-8", "backslashreplace").strip()
+            raise ValueError(f"Git {subcommand} failed: {detail or error.returncode}") from error
         return result if raw else result.strip()
 
     def remote_head():

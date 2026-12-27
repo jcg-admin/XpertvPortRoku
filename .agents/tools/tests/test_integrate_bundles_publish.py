@@ -144,6 +144,18 @@ class BundlePublicationTest(unittest.TestCase):
             self.assertEqual(local_git("rev-parse", "HEAD"), head)
             self.assertEqual(local_git("status", "--porcelain=v1"), "")
 
+    def test_raw_git_error_remains_a_serializable_publication_failure(self):
+        def fail_tree(args, **options):
+            if "ls-tree" in args:
+                self.assertFalse(options["text"])
+                raise subprocess.CalledProcessError(128, args, stderr=b"missing tree: \xff\n")
+            return self.runner(args, **options)
+
+        with patch.object(target.subprocess, "run", side_effect=fail_tree):
+            with self.assertRaisesRegex(ValueError, r"Git ls-tree failed: missing tree"):
+                target.publish(self.ROOT)
+        self.assertFalse(any("push" in row for row in self.commands))
+
     def test_remote_mismatch_after_push_is_not_reported_as_published(self):
         self.after_push = "3" * 40
         with self.assertRaisesRegex(ValueError, "Remote HEAD"):
@@ -268,3 +280,18 @@ class PublicationRetirementTest(unittest.TestCase):
                         "-m", "The second parent does not have restricted paths.")
         with self.assertRaisesRegex(ValueError, rf"(?s)unrelated\.zip.*parent={self.prior}|parent={self.prior}.*unrelated\.zip"):
             self.check(head)
+
+    def test_raw_path_with_newline_is_preserved(self):
+        name = b"restricted\nname.exe"
+        raw = b":000000 100644 " + b"0" * 40 + b" " + b"a" * 40 + b" A\0" + name + b"\0"
+
+        def git(*args, raw=False):
+            self.assertTrue(raw)
+            return mocked_output
+
+        mocked_output = raw
+        change, = target.publication_changes(git, self.base, self.prior)
+        self.assertEqual(change[0], os.fsdecode(name))
+        mocked_output = raw[:-1]
+        with self.assertRaisesRegex(ValueError, "Malformed NUL-delimited"):
+            list(target.publication_changes(git, self.base, self.prior))
