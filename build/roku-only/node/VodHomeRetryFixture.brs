@@ -1,0 +1,62 @@
+sub PrepareRetryDetail(seriesMode as Boolean)
+    PrepareVodFailure()
+    m.lastVodPlaybackSeriesMode = seriesMode
+    m.lastVodPlaybackItem = {contentId:"same-title", name:"Controlled title"}
+    m.player.vodContentId = "same-title"
+    m.player.vodSeriesContentId = "old-series"
+    if not seriesMode then m.vodDetailMode = "movie"
+    m.sectionTitle = {text:"VOD"}
+    m.liveCatOverlay = {visible:false}
+end sub
+
+sub Main()
+    m.failures = 0
+    PrepareRetryDetail(true)
+    ShowVodPlaybackError(false)
+    check_value("Episode shows the playback retry code", "VOD-002", m.vodErrorCode)
+    check_value("OK consumes the episode retry", true, HandleVodErrorKey("OK"))
+    check_value("Same episode keeps content, series and column", true, m.player.vodContentId = "same-title" and m.player.vodSeriesContentId = "same-series" and m.player.columnId = 0 and m.vodDetailMode = "episode")
+    check_value("Episode retry shows only the player and records one history entry", true, m.player.visible and not m.vodDetailOverlay.visible and not m.content.visible and m.starts.Count() = 1)
+    PrepareRetryDetail(true)
+    ShowVodPlaybackError(true)
+    check_value("Unsupported playback keeps the format error code", "VOD-005", m.vodErrorCode)
+    HandleVodErrorKey("back")
+    check_value("Back keeps the episode detail and focus without replaying", true, m.vodDetailOverlay.visible and m.top.focused and m.starts.Count() = 0)
+    PrepareRetryDetail(true)
+    ShowVodPlaybackError(false)
+    HandleVodErrorKey("right")
+    HandleVodErrorKey("OK")
+    check_value("Cancel does not replay the failed episode", true, m.vodDetailMode = "" and m.top.focused and m.starts.Count() = 0)
+    PrepareRetryDetail(false)
+    ShowVodPlaybackError(false)
+    check_value("Play consumes the movie retry", true, HandleVodErrorKey("play"))
+    check_value("Same movie removes earlier episode context", true, m.player.vodContentId = "same-title" and m.player.vodSeriesContentId = "" and m.player.columnId = 87026 and not m.seriesMode and m.vodDetailMode = "movie" and m.starts.Count() = 1)
+    print "FAILURES="; m.failures
+end sub
+
+sub CloseVodDetail()
+    m.vodDetailMode = ""
+    m.vodDetailOverlay.visible = false
+    m.top.SetFocus(true)
+end sub
+
+function VodCodecKey(item as Object) as String
+    return item.contentId
+end function
+
+function ImageUrlsForItem(item as Object) as Object
+    return []
+end function
+
+function ExpandPosterFallbacks(urls as Object) as Object
+    return urls
+end function
+
+sub HistoryAdd(item as Object, kind as String)
+    m.starts.Push({title:item.contentId, kind:kind})
+end sub
+
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value
+end function

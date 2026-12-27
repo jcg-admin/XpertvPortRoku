@@ -12,16 +12,30 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-retired-terminal", "red-playing", "foreign-red", "green"].includes(phase), "Usage: node run_vod_terminal_error.mjs SOURCE BRS");
+assert.ok(source && brs && ["red", "red-retired-terminal", "red-playing", "foreign-red", "green", "home-retry"].includes(phase), "Usage: node run_vod_terminal_error.mjs SOURCE BRS");
 const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
 const theme = readFileSync(join(source, "source/VisualTheme.brs"), "utf8");
+const retry = phase === "home-retry";
+const fixture = readFileSync(new URL("VodTerminalErrorFixture.brs", import.meta.url), "utf8");
+const startVod = retry ? routine(home, "StartVodPlayback") : "";
+if (retry) {
+  const xml = readFileSync(join(source, "components/VideoPlayer.xml"), "utf8");
+  assert.match(xml, /<field id="vodContentId"[^>]*alwaysNotify="true"/);
+  const trigger = startVod.indexOf("m.player.vodContentId =");
+  for (const field of ["columnId", "vodSeriesContentId"]) {
+    const context = startVod.indexOf("m.player." + field + " =");
+    assert.ok(context >= 0 && context < trigger, field);
+  }
+}
 const parts = [
   ...["OnPlayerState", "ShowVodPlaybackError", "HandleVodErrorKey", "IsLiveSection"]
     .map((name) => routine(home, name)),
   routine(theme, "Tern"),
-  readFileSync(new URL("VodTerminalErrorFixture.brs", import.meta.url), "utf8")
+  ...(retry ? [startVod,
+    fixture.replace(routine(fixture, "Main"), "").replace(routine(fixture, "StartVodPlayback"), ""),
+    readFileSync(new URL("VodHomeRetryFixture.brs", import.meta.url), "utf8")] : [fixture
     .replace(phase === "red" || phase === "red-retired-terminal" ? "    CheckPlayingOwnership()" : "\0", "")
-    .replace(["foreign-red", "green"].includes(phase) ? "\0" : "    CheckForeignPlayer()", ""),
+    .replace(["foreign-red", "green"].includes(phase) ? "\0" : "    CheckForeignPlayer()", "")]),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-terminal-"));
@@ -34,7 +48,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = [
+  const expected = retry ? Array(9).fill("PASS") : [
     ...Array(8).fill("PASS"),
     ...Array(3).fill(phase === "red" ? "FAIL" : "PASS"),
     ...Array(3).fill("PASS"),
