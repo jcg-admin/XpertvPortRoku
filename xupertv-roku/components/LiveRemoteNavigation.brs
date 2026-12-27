@@ -30,7 +30,7 @@ sub SelectFullLiveCategory()
         PinDispatch()
         return
     end if
-    if idx = m.catIdx and m.items.Count() > 0
+    if idx = m.catIdx and m.gridState = "ready" and m.items.Count() > 0
         m.fullPanelMode = "channels"
         CalculateFullPanelWidth("channels")
         m.fullPanelWaiting = false
