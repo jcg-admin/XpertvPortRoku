@@ -1,0 +1,8 @@
+PASS {"actual":true,"expected":true,"label":"A direct launch retires the pending host probe"}
+PASS {"actual":1,"expected":1,"label":"The pending probe cannot replace an explicit direct launch"}
+PASS {"actual":"fixture-direct:direct-context:mp4","expected":"fixture-direct:direct-context:mp4","label":"Direct launch uses the requested route context"}
+FAIL {"actual":false,"expected":true,"label":"Unobserved host probe is not installed or started"}
+FAIL {"actual":false,"expected":true,"label":"Probe startup failure exposes an error instead of waiting for a result"}
+PASS {"actual":true,"expected":true,"label":"An observed probe keeps its route and ownership"}
+FAILURES= 2
+SUMMARY observer-red 4 PASS 2 FAIL

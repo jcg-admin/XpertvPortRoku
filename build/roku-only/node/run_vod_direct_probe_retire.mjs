@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["green", "index-red", "producer"].includes(phase),
+assert.ok(source && brs && ["green", "index-red", "producer", "observer-red", "observer-green"].includes(phase),
   "Usage: node run_vod_route_context.mjs SOURCE BRS green|index-red|producer");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -26,6 +26,8 @@ const producer = phase === "producer";
 const parts = producer
   ? [routine(read("components/Tasks/VodProbeTask.brs"), "Probe")]
   : [routine(probe, "OnVodHostPicked"), routine(probe, "PlayVodUrlAt")];
+if (!producer) parts.push(`function CheckVodProbeStartup() as Boolean\nreturn ${phase.startsWith("observer-")}\nend function`);
+if (!producer) parts.push(routine(probe, "PlayVodUrl").replace('createObject("roSGNode", "VodProbeTask")', "MakeVodProbeFixture()"));
 const fixture = producer ? "VodProbeSelectionFixture.brs" : "VodDirectProbeRetireFixture.brs";
 parts.push(readFileSync(new URL(fixture, import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
@@ -43,6 +45,7 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = phase === "index-red" ? ["FAIL", "FAIL", "PASS"] : ["PASS", "PASS", "PASS"];
+  if (phase.startsWith("observer-")) expected.push(...Array(2).fill(phase === "observer-red" ? "FAIL" : "PASS"), "PASS");
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter((status) => status === "FAIL").length;
   assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), "FAILURES= " + fails);
