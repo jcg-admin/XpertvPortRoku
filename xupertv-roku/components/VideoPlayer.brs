@@ -1330,17 +1330,30 @@ function RenewTerminalVodRenderer() as Boolean
     replacement.translation = previous.translation
     replacement.enableUI = false
     replacement.enableTrickPlay = false
-    if not m.videoFrame.AppendChild(replacement) then return false
-    m.video = replacement
-    m.vodSourceInstalled = false
-    m.vodIgnoreTerminal = true
+    index = -1
+    for i = 0 to m.videoFrame.GetChildCount() - 1
+        child = m.videoFrame.GetChild(i)
+        if child <> invalid and child.IsSameNode(previous)
+            index = i
+            exit for
+        end if
+    end for
+    if index < 0 then return false
+    m.video = invalid
     for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks"]
         previous.UnobserveField(field)
     end for
+    if not m.videoFrame.ReplaceChild(replacement, index)
+        m.video = previous
+        ObserveVideoRenderer(previous)
+        return false
+    end if
+    m.video = replacement
+    m.vodSourceInstalled = false
+    m.vodIgnoreTerminal = true
     previous.control = "stop"
     previous.content = invalid
     previous.visible = false
-    m.videoFrame.RemoveChild(previous)
     replacement.id = "video"
     ObserveVideoRenderer(replacement)
     return true

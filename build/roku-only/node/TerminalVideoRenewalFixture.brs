@@ -58,7 +58,7 @@ function RemoveRenderer(node as Object) as Boolean
 end function
 sub SetupRenderer(state as String)
     m.video = {id:"video", identity:"original", state:state, width:1044, height:588, translation:[340,146], enableUI:false, enableTrickPlay:false, control:"stop", content:{}, SetHttpAgent:SetHttpAgent, UnobserveField:UntrackObserver, unobserved:[], ObserveField:TrackObserver, observers:{}, IsSameNode:SameRenderer}
-    m.videoFrame = {AppendChild:AppendRenderer, RemoveChild:RemoveRenderer, ReplaceChild:ReplaceRenderer, GetChildCount:GetRendererCount, GetChild:GetRenderer, children:[{identity:"decoy"},m.video]}
+    m.videoFrame = {AppendChild:AppendRenderer, RemoveChild:RemoveRenderer, ReplaceChild:ReplaceRenderer, GetChildCount:GetRendererCount, GetChild:GetRenderer, children:[{identity:"decoy", IsSameNode:SameRenderer},m.video]}
     m.playWrites = 0
     m.osdMode = "vod"
     m.menuOpen = false
@@ -78,7 +78,7 @@ sub Main()
     original = m.video
     PlayUrl("synthetic", invalid, false, "mp4")
     check_value("Terminal direct attempt installs a different renderer", "replacement", m.video.identity)
-    check_value("Old video is cleared and unobserved before detaching", true, m.videoFrame.removed <> invalid and original.content = invalid and original.control = "stop" and original.unobserved.Count() = 5)
+    check_value("Old video is cleared and unobserved after replacement", true, m.videoFrame.removed <> invalid and original.content = invalid and original.control = "stop" and original.unobserved.Count() = 5)
     check_value("Replacement inherits viewport and five observers", true, m.video.observers <> invalid and m.video.observers.Count() = 5 and m.video.width = 1044 and m.video.height = 588 and m.video.translation[0] = 340)
     check_value("One install enters normal playback and watchdog", true, m.video.control = "play" and m.watchdogs = 1 and m.playWrites = 1 and m.audioMenuPlaybackSerial = 4 and m.projection = "loading")
     SetupRenderer("finished")
@@ -92,7 +92,7 @@ sub Main()
     SetupRenderer("error")
     m.videoFrame.rejectMount = true
     PlayUrl("synthetic", invalid, false, "mp4")
-    check_value("Rejected replacement keeps original node and never adds a child", true, m.video.identity = "original" and m.videoFrame.children.Count() = 2 and m.videoFrame.children[0].identity = "decoy" and m.videoFrame.children[1].identity = "original")
+    check_value("Rejected replacement keeps original node and never adds a child", true, m.video.identity = "original" and m.videoFrame.children.Count() = 2 and m.videoFrame.children[0].identity = "decoy" and m.videoFrame.children[1].identity = "original" and m.video.observers.Count() = 5)
     check_value("Rejected replacement performs exactly one launch write", 1, m.playWrites)
     print "FAILURES="; m.failures.ToStr()
 end sub
