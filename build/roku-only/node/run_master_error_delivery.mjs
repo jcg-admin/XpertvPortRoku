@@ -27,7 +27,7 @@ try {
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, "");
-    assert.equal([...result.stdout.matchAll(/^PASS \{/gm)].length, 8);
+    assert.equal([...result.stdout.matchAll(/^PASS \{/gm)].length, 10);
     assert.match(result.stdout, /FAILURES= 0\s*$/);
     process.stdout.write(result.stdout);
 } finally {

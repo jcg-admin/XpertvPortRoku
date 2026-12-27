@@ -1,0 +1,5 @@
+PASS {"actual":true,"expected":true,"label":"MAP context requires original native route: init.mp4"}
+PASS {"actual":true,"expected":true,"label":"MAP context requires original native route: https://origin.invalid/init.mp4"}
+PASS {"actual":"init_map_requires_native","expected":"init_map_requires_native","label":"MAP handoff has a distinct reason"}
+PASS {"actual":true,"expected":true,"label":"MAP-free media retains legacy projection"}
+FAILURES= 0

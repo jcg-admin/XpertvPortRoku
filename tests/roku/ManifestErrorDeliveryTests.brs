@@ -14,6 +14,7 @@ sub SendManifest(client as Object, body as String)
 end sub
 function AccumulateAndBuild() as String
     m.requiresDirectMaster = m.testMaster
+    m.directHandoffReason = m.testReason
     return m.testBody
 end function
 function SameNode(other as Object) as Boolean
@@ -28,12 +29,13 @@ sub PlayUrl(url as String, headers as Object)
 end sub
 sub Main()
     m.failures = 0
-    for each scenario in [{bytes:1, master:true, body:""}, {bytes:1, master:false, body:"media"}, {bytes:0, master:false, body:""}]
+    for each scenario in [{bytes:1, master:true, body:""}, {bytes:1, master:true, body:"", reason:"init_map_requires_native"}, {bytes:1, master:false, body:"media"}, {bytes:0, master:false, body:""}]
         m.top = {error:""}
         m.timeline = []
         m.hits = 0
         m.buf = invalid
         m.testMaster = scenario.master
+        m.testReason = scenario.reason
         m.testBody = scenario.body
         client = {IsReadable:IsReadable, Receive:Receive, Close:Close, received:scenario.bytes}
         client.top = m.top
@@ -42,7 +44,9 @@ sub Main()
         if scenario.master
             pendingError = m.top.error
             check_value("Master notification follows response and close", "send:|close:", m.timeline.Join("|"))
-            check_value("Master emits delegation reason", "master_playlist_requires_native", pendingError)
+            expectedReason = scenario.reason
+            if expectedReason = invalid then expectedReason = "master_playlist_requires_native"
+            check_value("Manifest emits its delegation reason", expectedReason, pendingError)
         else if scenario.bytes > 0
             check_value("Media response does not delegate", "", m.top.error)
         else
