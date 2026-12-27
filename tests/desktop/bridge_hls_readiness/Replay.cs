@@ -22,7 +22,18 @@ internal static partial class Replay
         Check("over threshold", ready, 2049, true);
         Check("zero duration", "#EXTM3U\n#EXTINF:0.000000,\nseg_00000.ts\n", 2049, false);
         Check("lowercase extension", ready.Replace(".TS", ".ts"), 2049, true);
-        Check("known legacy comment-only acceptance", "#EXTM3U\n# fixture.ts\n", 2049, true);
+        Check("reject TS named only in a comment", "#EXTM3U\n# seg_00000.ts\n", 2049, false);
+        Check("reject URI without duration", "#EXTM3U\nseg_00000.ts\n", 2049, false);
+        Check("reject alternate zero notation", "#EXTM3U\n#EXTINF:0.0,\nseg_00000.ts\n", 2049, false);
+        Check("reject a different segment", "#EXTM3U\n#EXTINF:2.0,\nseg_00001.ts\n", 2049, false);
+        Check("reject duration inherited across entries",
+            "#EXTM3U\n#EXTINF:2.0,\nsegment.mp4\nseg_00000.ts\n", 2049, false);
+        Check("reject unfinished playlist header", "#EXTINF:2.0,\nseg_00000.ts\n", 2049, false);
+        Check("reject nonnumeric duration", "#EXTM3U\n#EXTINF:NaN,\nseg_00000.ts\n", 2049, false);
+        Check("accept FFmpeg-style CRLF manifest",
+            "#EXTM3U\r\n#EXT-X-VERSION:3\r\n#EXTINF:2.000000,\r\nseg_00000.ts\r\n", 2049, true);
+        Check("allow playlist comments between a real entry",
+            "#EXTM3U\n#EXTINF:1.5,\n# synthetic entry\nseg_00000.ts\n", 2049, true);
         return failures == 0 ? 0 : 1;
     }
 }
