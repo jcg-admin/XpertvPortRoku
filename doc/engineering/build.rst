@@ -103,17 +103,14 @@ Retiro de referencias de la raíz
 --------------------------------
 
 El commit ``15c9f554`` retira las cuatro rutas raíz después del preflight
-sin ellas. Conserva sus identidades en el recibo del retiro. La regla
-vigente de publicación de bundles restringe rutas ZIP y EXE, incluidas
-estas eliminaciones; el filtro revisa los nombres en todos los commits
-pendientes, no sólo los archivos que siguen presentes en HEAD. Si ese
-delta contiene ``15c9f554``, el control vigente lo rechaza aunque Git Gate
-local pase y los blobs históricos sigan recuperables. Es una diferencia
-entre retiro local autorizado y publicación remota autorizada. Mantén
-el delta y el recibo ``.agents/workspace/build-engineering/runs/
-coord-legacy-root-retirement/receipt.json`` sin reescribir el historial.
-No se resuelve con una publicación manual para eludir el filtro; requiere
-una adjudicación separada de la política de publicación.
+sin ellas. Sus identidades permanecen en el recibo
+``.agents/workspace/build-engineering/runs/coord-legacy-root-retirement/receipt.json``.
+El integrador admite únicamente la baja de esas rutas exactas cuando
+existían en la base publicada y permanecen ausentes al final. Conserva
+el bloqueo sobre incorporaciones, modificaciones, reintroducciones,
+traslados y demás rutas restringidas. Dirección verificó 32/32 pruebas
+en Windows/Git Bash y publicó la cadena hasta ``608e7050`` sin reescribir
+la historia. Esa aceptación no autoriza construir ni distribuir productos.
 
 El expediente del retiro debe identificar el commit anterior y el commit
 que elimina las rutas. Debe comprobar que las comprobaciones de fuentes
