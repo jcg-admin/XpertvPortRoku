@@ -36,6 +36,7 @@ sub Main()
     OnVodHostPicked({node:owner,url:"fixture-selected",GetRoSGNode:EventOwner,GetData:EventUrl})
     check_value("Current node with older attempt cannot consume its result", true, m.launches.Count() = 0 and owner.IsSameNode(m.probeTask))
     owner.attempt = 4
+    owner.selectedIndex = 1
     OnVodHostPicked({node:m.probeTask,url:"fixture-selected",GetRoSGNode:EventOwner,GetData:EventUrl})
     check_value("Probe winner keeps the selected route index", 1, m.vodUrlIdx)
     check_value("Probe winner launches with its own synthetic context", "fixture-selected:selected:mp4", m.launches[0])
@@ -48,5 +49,19 @@ sub Main()
     check_value("Absent entry and a short context list use the same fallback", "fixture-index-missing:fallback:mp4|fixture-list-short:fallback:mp4", m.launches[2] + "|" + m.launches[3])
     PlayVodUrlAt(-1)
     check_value("Invalid route does not launch derivative media", 4, m.launches.Count())
+    m.vodUrls = ["fixture-repeat","fixture-repeat"]
+    m.vodUrlHeaders = [{fixture:"first-context"},{fixture:"second-context"}]
+    owner.selectedIndex = 0
+    m.probeTask = owner
+    OnVodHostPicked({node:owner,url:"fixture-repeat",GetRoSGNode:EventOwner,GetData:EventUrl})
+    check_value("Same URL retains the context of the admitted route", "fixture-repeat:first-context:mp4", m.launches[4])
+    owner.selectedIndex = 1
+    m.probeTask = owner
+    OnVodHostPicked({node:owner,url:"fixture-repeat",GetRoSGNode:EventOwner,GetData:EventUrl})
+    check_value("Same URL can select its second route explicitly", "fixture-repeat:second-context:mp4", m.launches[5])
+    owner.selectedIndex = 2
+    m.probeTask = owner
+    OnVodHostPicked({node:owner,url:"fixture-repeat",GetRoSGNode:EventOwner,GetData:EventUrl})
+    check_value("Out of range selection does not launch", true, m.launches.Count() = 6 and m.top.state = "error")
     print "FAILURES="; m.failures.ToStr()
 end sub
