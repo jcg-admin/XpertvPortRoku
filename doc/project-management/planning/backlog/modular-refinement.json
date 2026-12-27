@@ -101,7 +101,7 @@
       "entry": "Caracterizar Vivo, VOD, Favoritos, búsqueda y paginación bajo el mismo catálogo sintético.",
       "done": "La vista conserva foco y filas válidas; sólo el dueño vigente modifica el estado; no duplicar páginas.",
       "test": "BrightScript sobre HomeScreen: página parcial, timeout, reapertura de caché y respuesta tardía tras navegar.",
-      "residual": "Verificados los reintentos locales de Live y Search al volver de Ajustes y el tratamiento de lista ausente o vacía. Quedan carga y caché de todas las secciones, paginación completa y navegación física.",
+      "residual": "Verificados el reintento de Live/Search al volver de Ajustes, la propiedad de la búsqueda vigente y el arranque Live. Quedan carga y caché de todas las secciones, paginación completa y navegación física.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/roku-engineering/runs/coord-settings-vod-catalog/green.log",
@@ -115,7 +115,10 @@
         ".agents/workspace/roku-engineering/runs/coord-search-settings-interruption/red.log",
         ".agents/workspace/roku-engineering/runs/coord-search-settings-interruption/green.log",
         ".agents/workspace/roku-engineering/runs/coord-live-settings-interruption/red.log",
-        ".agents/workspace/roku-engineering/runs/coord-live-settings-interruption/green.log"
+        ".agents/workspace/roku-engineering/runs/coord-live-settings-interruption/green.log",
+        ".agents/workspace/roku-engineering/runs/coord-live-startup-recovery/after.log",
+        ".agents/workspace/roku-engineering/runs/coord-search-active-query/red.log",
+        ".agents/workspace/roku-engineering/runs/coord-search-active-query/green.log"
       ],
       "kind": "workstream",
       "group": "catalog",
@@ -220,7 +223,7 @@
       "entry": "Disposición Desktop caracterizada, contratos de API e identidad de archivos establecidos.",
       "done": "Separar sesiones y transportes conservando contratos de Bridge; Installer queda fuera del sprint.",
       "test": "Pruebas dirigidas y portables sobre fuentes C#; Roku local inicia fuentes compatibles sin Bridge; Windows NTFS se adjudica aparte. Plan de fuentes y controles de salidas propias explícitas sin los EXE o ZIP históricos.",
-      "residual": "Escritor HTTP y predicados de sesión separados; selección D03 reproducida con FFmpeg sintético en Linux. Quedan listener, ciclo de vida de sesiones y recursos y cualificación Windows autorizada.",
+      "residual": "Escritor HTTP, predicados de sesión y despacho de presentación separados; D03 reproducido en Linux sintético. Quedan listener, sesiones y recursos y cualificación WinForms/Windows autorizada.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-desktop-layout-fixtures/replay.log",
@@ -232,7 +235,10 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-session-policy/before.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-session-policy/after.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-session-policy/preflight.json",
-        ".agents/workspace/build-engineering/runs/coord-bridge-synthetic-tracks/replay.log"
+        ".agents/workspace/build-engineering/runs/coord-bridge-synthetic-tracks/replay.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-ui-updates/before.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-ui-updates/after.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-ui-updates/preflight.json"
       ],
       "kind": "workstream",
       "group": "desktop-product",
@@ -442,12 +448,14 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "La preferencia persiste; el ID efectivo, el formato observado y las pistas no pasan a otro contenido.",
       "test": "Dos fuentes con IDs iguales y pistas diferentes, cambio manual y preferencia desconocida.",
-      "residual": "Observador de pista nativa y preferencia automática de idioma caracterizados tras la extracción. La audibilidad y continuidad físicas siguen pendientes.",
+      "residual": "Preferencia nativa y control de audio TS separados y caracterizados localmente. Quedan transporte, audibilidad y continuidad en Roku físico.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/vod_audio_policy.after.log",
         "build/roku-only/node/native_audio_module.before.log",
-        "build/roku-only/node/native_audio_module.after.log"
+        "build/roku-only/node/native_audio_module.after.log",
+        "build/roku-only/node/ts_audio_playback.before.log",
+        "build/roku-only/node/ts_audio_playback.after.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "preferencia VOD caracterizada; falta acreditar los cambios de pista y dueño en conjunto"

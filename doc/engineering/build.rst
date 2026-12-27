@@ -89,6 +89,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
        el contexto: RED 20/22; GREEN 22/22. Cambiar el filtro VOD
        mientras llega la primera página conserva el estado de carga
        y la solicitud vigente: RED 37/38; GREEN 38/38.
+       Al iniciar otra búsqueda no se muestran filas de la anterior,
+       y filtrar no oculta la carga vigente: RED 4/6; GREEN 6/6.
+       ``LiveStartupRecovery.brs`` separa el arranque y la recuperación
+       de Live: ocho controles dirigidos y cuatro de arranque
+       conservaron su salida.
      - Confirmar catálogo Live/VOD, selección y retorno de foco con control
        remoto, recuperación tras cambio de red y respuesta tardía sin
        sustituir el estado vigente. Separar silencio de red, rechazo y
@@ -131,6 +136,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        ``NativeAudioPreference.brs`` separa la observación de pistas
        nativas y la selección automática de idioma: 12 controles
        equivalentes, sin acreditar audibilidad física.
+       ``TsAudioPlayback.brs`` separa la propiedad del proxy, el manejo
+       de pistas y la alternativa directa: ocho controles equivalentes
+       sin verificar transporte ni reproducción físicos.
        Dos intentos con el mismo estado todavía requieren un evento
        que identifique al intento que lo emitió.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
@@ -144,6 +152,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
        fuera de línea con cinco fuentes y 12 referencias.
        Los 29 controles de rutas Desktop incluyen las fuentes Bridge
        separadas y el Installer histórico, sólo como fixture local.
+       ``BridgeUiUpdates.cs`` separa el despacho de etiquetas y registros
+       del formulario: cuatro controles equivalentes con dobles, sin
+       ejecutar WinForms. No separa el listener TCP. El preflight
+       verificó diez fuentes y 12 referencias net48 fuera de línea;
+       se conservaron 29 controles de disposición, sin generar EXE.
      - Aislar la interfaz y el listener TCP sin alterar el contrato.
        La equivalencia del escritor no acredita esa separación ni
        el funcionamiento de WinForms en Windows.
@@ -197,16 +210,16 @@ recibo; no acredita la cualificación del ZIP o EXE.
        con Restore y ResolveReferences offline, sin construir el EXE.
        No demuestra entrega de extremo a extremo, política en NTFS ni
        separación del servicio HLS o del proceso.
+       La repetición D03 en Linux usó argumentos productivos y material
+       sintético: cuatro escenarios vigentes y cuatro contrastes
+       históricos, con tres segmentos por escenario. No modificó el
+       código ni acredita Windows, hardware o cualificación Roku.
        :doc:`/architecture/bridge` conserva los límites del diagnóstico.
      - Separar el ciclo de vida del proceso y el servicio HLS sin cambiar
        su contrato. En Windows, fijar binario y huella de FFmpeg; comprobar
        encoder efectivo y pista seleccionada con material sintético. Verificar
        playlist y segmentos de la sesión activa y cierre de HLS tras STOP.
        La capacidad anunciada no demuestra el encoder utilizado.
-       La repetición D03 en Linux usó argumentos productivos y material
-       sintético: cuatro escenarios vigentes y cuatro contrastes
-       históricos, con tres segmentos por escenario. No modificó el
-       código ni acredita Windows, hardware o cualificación Roku.
    * - Quality Gate y cualificación
      - Los controles de preparación se mantienen separados de la decisión
        de admisión. ``90d68237`` y su expediente son históricos; no hay
