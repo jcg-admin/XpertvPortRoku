@@ -138,7 +138,10 @@ class StageHookTest(unittest.TestCase):
     def test_accepts_pascal_case_and_ignores_unstaged_brightscript(self):
         self.stage("xupertv-roku/source/MediaSource.brs", b"valid source\n")
         self.stage("tests/roku/MediaSourceTests.bs", b"valid source\n")
-        (self.repo / "tests/roku/unstaged_test.brs").write_bytes(b"not staged\n")
+        unstaged = self.repo / "tests/roku/unstaged_test.brs"
+        unstaged.write_bytes(b"not staged\n")
+        self.git("add", "--intent-to-add", "--", unstaged.relative_to(self.repo).as_posix(),
+                 expected=0)
         status, output = self.commit()
         self.assertEqual(status, 0, output)
 
@@ -170,6 +173,18 @@ class StageHookTest(unittest.TestCase):
         self.assertNotEqual(status, 0, output)
         self.assertIn("PascalCase", output)
         self.assertIn(destination, output)
+
+    def test_brightscript_name_check_rejects_malformed_git_records(self):
+        command = ("import sys; sys.path.insert(0, '.agents/tools'); "
+                   "from git_gate import check_brightscript_names; "
+                   "check_brightscript_names(sys.stdin.buffer.read())")
+        for raw in (b"TaskProbe.brs", b"\0TaskProbe.brs\0", b"TaskProbe.brs\0\0"):
+            with self.subTest(raw=raw):
+                result = subprocess.run([sys.executable, "-B", "-c", command],
+                                        cwd=self.repo, input=raw, env=self.env,
+                                        capture_output=True, timeout=20)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(b"Malformed staged Git path records", result.stderr)
 
     def test_commit_msg_tim_pope_still_runs(self):
         old = self.start()
