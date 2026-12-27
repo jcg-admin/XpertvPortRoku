@@ -1,0 +1,69 @@
+"""Pruebas del árbol propio; no requieren originales ajenos ni ZIP."""
+
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import build_candidate as candidate
+
+
+class OwnedSourceStageTest(unittest.TestCase):
+    def setUp(self):
+        self.revision = "0" * 40
+        self.files = {
+            "manifest": b"build_version=56\nbs_const=CONST_DEBUG=false\n",
+            "NOTICE.txt": b"Synthetic notice",
+            "source/main.brs": b"sub Main()\nend sub\n",
+            "components/MainScene.xml": b"<component />",
+            "components/Tasks/XuperTask.xml": b"<component />",
+        }
+
+    def git_tree(self, *args):
+        self.assertEqual(args, ("ls-tree", "-r", "-z", self.revision, "--", "xupertv-roku"))
+        modes = {"source/symlink.brs": b"120000"}
+        return b"".join(modes.get(name, b"100644") + b" blob 0\txupertv-roku/"
+                        + name.encode() + b"\0" for name in self.files)
+
+    def read_blob(self, commit, name):
+        self.assertEqual(commit, self.revision)
+        self.assertTrue(name.startswith("xupertv-roku/"))
+        return self.files[name.removeprefix("xupertv-roku/")]
+
+    def prepare(self, output):
+        with patch.object(candidate, "git", self.git_tree), patch.object(candidate, "blob", self.read_blob):
+            with patch.object(candidate, "ZipFile", side_effect=AssertionError("ZIP must not be opened")):
+                return candidate.prepare_owned_stage(self.revision, output)
+
+    def test_stage_only_reads_product_runtime_from_git(self):
+        expected = set(self.files)
+        self.files.update({
+            "installer/publicar_ota.py": b"do not stage",
+            "components/Tasks/BridgeTask.brs": b"do not stage",
+            "rsc/intro.mp3": b"do not stage",
+        })
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "stage"
+            proof = self.prepare(output)
+            self.assertEqual(set(proof["files"]), expected)
+            self.assertEqual((output / "NOTICE.txt").read_bytes(), self.files["NOTICE.txt"])
+            self.assertFalse(proof["package_generated"])
+            self.assertFalse(list(Path(tmp).rglob("*.zip")))
+
+    def test_unchanged_gate_blocks_bridge_constructor(self):
+        self.files["source/main.brs"] = b'CreateObject("roSGNode", "BridgeTask")'
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "stage"
+            with self.assertRaisesRegex(ValueError, "Prohibited task constructor"):
+                self.prepare(output)
+            self.assertFalse(output.exists())
+
+    def test_unsafe_git_member_is_rejected(self):
+        self.files["source/symlink.brs"] = b"synthetic target"
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "Unsafe or duplicate Git member"):
+                self.prepare(Path(tmp) / "stage")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path, PurePosixPath
 import re
+import shutil
 import stat
 import subprocess
 import tempfile
@@ -46,6 +47,12 @@ ALLOWED = {
     "rsc": {".dat", ".json", ".mp3"},
 }
 PRIVATE = rb"\b(?:127\.\d{1,3}|10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2[0-9]|3[01]))\.\d{1,3}\.\d{1,3}(?=[:/\"\s<]|$)"
+
+
+OWNED_CHANNEL = "xupertv-roku"
+OWNED_OMIT = frozenset(OMIT - {"components/03fa1.brs"} | {
+    "components/DebugScreen.brs",
+})
 
 
 def git(*args, cwd=ROOT, **options):
@@ -145,6 +152,52 @@ def stage_future(stage, inventory):
     return {path: sha(data) for path, data in zip(FUTURE_OVERLAYS, patches, strict=True)}
 
 
+def stage_owned_sources(revision, stage):
+    """Materializa solamente miembros de ejecución propios del commit exacto."""
+    prefix = OWNED_CHANNEL + "/"
+    entries = git("ls-tree", "-r", "-z", revision, "--", OWNED_CHANNEL)
+    names = set()
+    for record in entries.split(b"\0"):
+        if not record:
+            continue
+        metadata, raw_path = record.split(b"\t", 1)
+        mode, kind, _ = metadata.split()
+        path = raw_path.decode("utf-8")
+        if not path.startswith(prefix):
+            raise ValueError("Unexpected source tree path")
+        name = path.removeprefix(prefix)
+        if name in OWNED_OMIT or not (admitted(name) or name == "NOTICE.txt"):
+            continue
+        if mode != b"100644" or kind != b"blob" or name in names:
+            raise ValueError(f"Unsafe or duplicate Git member: {name}")
+        names.add(name)
+
+    if not {"manifest", "NOTICE.txt"} <= names:
+        raise ValueError("Missing owned manifest or notice")
+    for name in sorted(names):
+        target = stage / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(blob(revision, prefix + name))
+    return names
+
+
+def prepare_owned_stage(revision, output):
+    """Valida el árbol propio; no crea ZIP ni sustituye perfiles registrados."""
+    with tempfile.TemporaryDirectory(prefix="xpr-owned-roku-") as tmp:
+        staged = Path(tmp)
+        inventory = stage_owned_sources(revision, staged)
+        validate(staged, inventory)
+        shutil.copytree(staged, output)
+    return {
+        "source_revision": revision,
+        "source_tree": OWNED_CHANNEL,
+        "files": {name: sha((output / name).read_bytes()) for name in sorted(inventory)},
+        "package_generated": False,
+        "native": "NOT_RUN",
+        "network": False,
+    }
+
+
 def build(revision, output, bsc, profile="0001"):
     """Compara membresía, compila la entrega y construye con metadatos fijos."""
     if profile == "0006":
@@ -228,13 +281,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True)
     parser.add_argument("--profile", choices=("0001", "0002", "0003", "0003-native", "0003-catalog", "0004", "0005", "0006"), default="0001")
-    parser.add_argument("--bsc", required=True, type=Path)
+    parser.add_argument("--bsc", type=Path)
+    parser.add_argument("--stage-owned-source", action="store_true")
     parser.add_argument("--proof", required=True, type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     if not re.fullmatch("[a-f0-9]{40}", args.revision):
         parser.error("An exact Git commit is required")
-    proof = build(args.revision, args.output.resolve(), args.bsc.resolve(strict=True), args.profile)
+    if args.stage_owned_source:
+        if args.profile != "0001" or args.bsc is not None:
+            parser.error("Owned source staging does not accept a historical profile or compiler")
+        proof = prepare_owned_stage(args.revision, args.output.resolve())
+    else:
+        if args.bsc is None:
+            parser.error("--bsc is required for historical package builds")
+        proof = build(args.revision, args.output.resolve(), args.bsc.resolve(strict=True), args.profile)
     args.proof.write_text(json.dumps(proof, indent=2) + "\n")
 
 
