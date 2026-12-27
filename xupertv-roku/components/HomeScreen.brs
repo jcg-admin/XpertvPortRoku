@@ -4432,6 +4432,8 @@ sub Move(d as String)
             m.gridIdx = nextIndex
             EnsureRowVisible()
             RenderGrid()
+        else if d = "down" and IsVodSection(m.NAV[m.navIdx].id)
+            MaybeLoadMoreVod()
         end if
         return
     end if
