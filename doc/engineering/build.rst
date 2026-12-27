@@ -93,11 +93,16 @@ recibo; no acredita la cualificación del ZIP o EXE.
        el contexto: RED 20/22; GREEN 22/22. Cambiar el filtro VOD
        mientras llega la primera página conserva el estado de carga
        y la solicitud vigente: RED 37/38; GREEN 38/38.
+       Una carga tardía sólo entra a la sección seleccionada con OK,
+       no a la que el usuario resaltó después: RED 4/5; GREEN 5/5.
        Al iniciar otra búsqueda no se muestran filas de la anterior,
        y filtrar no oculta la carga vigente: RED 4/6; GREEN 6/6.
        ``LiveStartupRecovery.brs`` separa el arranque y la recuperación
        de Live: ocho controles dirigidos y cuatro de arranque
-       conservaron su salida. Borrar Historial retira también las
+       conservaron su salida. El arranque omite canales sin código y
+       conserva restricciones parentales: RED 8/12; GREEN 12/12;
+       cuatro controles de recuperación de proveedor fueron verificados.
+       Borrar Historial retira también las
        filas base antes de recibir un filtro tardío; quedan vacíos
        ambos estados: RED 9/11; GREEN 11/11. Si el catálogo está
        cargando o en error, terminar la sonda de códec no oculta
@@ -155,7 +160,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        de título reemplazada o eliminada (RED 6/8; GREEN 8/8).
        Los errores de un nodo Live retirado se descartan incluso con
        la misma generación, y un error Live no interrumpe VOD:
-       RED 6/8; GREEN 8/8. Aún falta atribuir avisos escalares
+       RED 6/8; GREEN 8/8. Una respuesta exitosa de una tarea Live
+       retirada no se aplica a otra selección ni durante VOD:
+       RED 4/8; GREEN 8/8. Aún falta atribuir avisos escalares
        idénticos del mismo título e intento aparente.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
        distinguir primer cuadro/audio de continuidad, cambiar fuente o
@@ -174,8 +181,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        enlace, despacho y parada del listener: tres controles
        equivalentes con dobles. Seis controles adicionales ejecutaron
        sockets Linux de loopback con puerto efímero, incluidos dos ciclos
-       consecutivos de parada, espera y reinicio, sin cambios a la
-       fuente productiva validada en el preflight anterior. El preflight
+       consecutivos de parada, espera y reinicio. El worker conserva
+       el listener que lo inició: cinco controles con dobles y seis
+       de loopback secuencial. No acredita clientes ya encolados ni
+       parada y arranque de UI concurrentes. El preflight
        verificó once fuentes y 12 referencias net48 fuera de línea;
        se conservaron 29 controles de disposición, sin generar EXE.
      - Verificar el parser HTTP y el listener TCP en Windows sin alterar

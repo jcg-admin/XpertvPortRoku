@@ -103,7 +103,7 @@
       "entry": "Caracterizar Vivo, VOD, Favoritos, búsqueda y paginación bajo el mismo catálogo sintético.",
       "done": "La vista conserva foco y filas válidas; sólo el dueño vigente modifica el estado; no duplicar páginas.",
       "test": "BrightScript sobre HomeScreen: página parcial, timeout, reapertura de caché y respuesta tardía tras navegar.",
-      "residual": "Reintentos, borrado de Historial y preservación de carga/error ante sonda de códec verificados localmente. Quedan carga y caché de todas las secciones, paginación completa y navegación física.",
+      "residual": "Arranque Live sin rutas sin código y reintentos verificados localmente. Quedan carga, caché, paginación completa y navegación física.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/roku-engineering/runs/coord-settings-vod-catalog/green.log",
@@ -124,7 +124,10 @@
         ".agents/workspace/roku-engineering/runs/coord-cleared-history/red.log",
         ".agents/workspace/roku-engineering/runs/coord-cleared-history/green.log",
         ".agents/workspace/roku-engineering/runs/coord-codec-catalog-state/green.log",
-        ".agents/workspace/roku-engineering/runs/coord-codec-catalog-state/red.log"
+        ".agents/workspace/roku-engineering/runs/coord-codec-catalog-state/red.log",
+        ".agents/workspace/roku-engineering/runs/coord-live-startup-playable-route/red.log",
+        ".agents/workspace/roku-engineering/runs/coord-live-startup-playable-route/green.log",
+        ".agents/workspace/roku-engineering/runs/coord-catalog-rail-intent/green.log"
       ],
       "kind": "workstream",
       "group": "catalog",
@@ -229,7 +232,7 @@
       "entry": "Disposición Desktop caracterizada, contratos de API e identidad de archivos establecidos.",
       "done": "Separar sesiones y transportes conservando contratos de Bridge; Installer queda fuera del sprint.",
       "test": "Pruebas dirigidas y portables sobre fuentes C#; Roku local inicia fuentes compatibles sin Bridge; Windows NTFS se adjudica aparte. Plan de fuentes y controles de salidas propias explícitas sin los EXE o ZIP históricos.",
-      "residual": "Presentación y ciclo de listener separados; parada y reinicio verificados en sockets de loopback Linux. Quedan parser, Windows/WinForms y las comprobaciones nativas de sesión y recursos.",
+      "residual": "El worker conserva su listener al reiniciar; verificado con dobles y loopback Linux. Quedan clientes encolados, concurrencia UI, parser y Windows.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-desktop-layout-fixtures/replay.log",
@@ -249,7 +252,11 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-tcp-lifecycle/after.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-tcp-lifecycle/preflight.json",
         ".agents/workspace/build-engineering/runs/coord-bridge-listener-loopback/doubles.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-listener-loopback/loopback.log"
+        ".agents/workspace/build-engineering/runs/coord-bridge-listener-loopback/loopback.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-listener-owner/red.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-listener-owner/green.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-listener-owner/loopback.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-listener-owner/preflight.json"
       ],
       "kind": "workstream",
       "group": "desktop-product",
@@ -429,7 +436,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "Separar instalación, buffering, playing, recuperación y cierre; explicitar los eventos indistinguibles.",
       "test": "Cambio A→B, error antes y después del primer buffering, STOP y respuesta de una fuente retirada.",
-      "residual": "Se excluyen errores de tareas Live retiradas aun con la misma generación y errores Live durante VOD. Falta atribuir avisos escalares idénticos del mismo título y observar el orden de SceneGraph.",
+      "residual": "Respuestas y errores de tareas Live retiradas no se aplican a otra selección ni en VOD. Quedan avisos escalares idénticos del mismo título y orden nativo de SceneGraph.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/live_proxy_title_transition.green.log",
@@ -441,7 +448,9 @@
         ".agents/workspace/roku-engineering/runs/coord-live-playing-ownership/green.log",
         "build/roku-only/node/stale_vod_selection.green.log",
         "build/roku-only/node/live_stream_error_authority.red.log",
-        "build/roku-only/node/live_stream_error_authority.green.log"
+        "build/roku-only/node/live_stream_error_authority.green.log",
+        "build/roku-only/node/live_response_owner.red.log",
+        "build/roku-only/node/live_response_owner.green.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"
