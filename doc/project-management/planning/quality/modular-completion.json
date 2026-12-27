@@ -1389,6 +1389,63 @@
         "kind": "bright_script",
         "passed": 16
       }
+    },
+    {
+      "key": "live-consume-cold-native-alternate",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No repetir la alterna fría relativa después de fallar en Video nativo.",
+      "outcome": "Una coincidencia única se retira con su mapa de encabezados. Si la cola es ambigua o desalineada, permanece intacta.",
+      "residual": "No acredita rotación real en hardware o recuperación del proveedor.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "58d4b21240c4df411c45181e8147df784679f50c",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-probe-observer/cold-queue.log",
+        "sha256": "880d41df92aeb41f5d8a66279e93ba09b4077187c27251772459e09060551d2a",
+        "kind": "bright_script",
+        "passed": 45
+      }
+    },
+    {
+      "key": "vod-require-observed-host-probe",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Iniciar la sonda de origen sólo si se puede observar su resultado.",
+      "outcome": "Si se rechaza el observador, no hay tarea huérfana ni carga indefinida; el sondeo válido conserva ruta e intento.",
+      "residual": "La falla de registro y los callbacks son sintéticos, no se verifica entrega real de SceneGraph.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "39b809586acafcb612b4caa5c0b2fd42c32a4a30",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-probe-observer/green.log",
+        "sha256": "0f94a9ea0a06b8745c79f9e8ca6b15eba2b5f27ced68391c0c44fa7f1c23611d",
+        "kind": "bright_script",
+        "passed": 6
+      }
+    },
+    {
+      "key": "history-grid-restore-valid-row",
+      "parent": "scenegraph-navigation-controls",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar fila y desplazamiento válidos al volver a entrar al mismo Historial.",
+      "outcome": "Atrás y regreso preservan selección sin alterar el inicio ni los límites de filas.",
+      "residual": "Foco visual y control remoto de Roku físico no ejecutados.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "58d4b21240c4df411c45181e8147df784679f50c",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-probe-observer/history-rail.log",
+        "sha256": "8fbdd0448f1881d508c7a7c0822e546f9b77de29aea6dc21c0a310070e3528bd",
+        "kind": "bright_script",
+        "passed": 7
+      }
     }
   ]
 }
