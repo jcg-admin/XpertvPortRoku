@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import build_candidate as candidate
+import prepare_sources as candidate
 
 
 class OwnedSourceStageTest(unittest.TestCase):
@@ -116,7 +116,7 @@ class OwnedSourceStageTest(unittest.TestCase):
 
     def test_help_advertises_only_source_staging(self):
         stdout = io.StringIO()
-        with patch("sys.argv", ["build_candidate.py", "--help"]), contextlib.redirect_stdout(stdout):
+        with patch("sys.argv", ["prepare_sources.py", "--help"]), contextlib.redirect_stdout(stdout):
             with self.assertRaises(SystemExit) as stopped:
                 candidate.main()
         self.assertEqual(stopped.exception.code, 0)
