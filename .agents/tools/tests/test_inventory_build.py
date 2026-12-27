@@ -26,6 +26,13 @@ class BuildInventoryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unadjudicated"):
             classify("build/unknown.bin", "ignored_local")
 
+    def test_standalone_factory_is_the_only_adjudicated_profile_source(self):
+        self.assertEqual(classify(
+            "build/roku-only/profiles/VideoBridgeFactory.brs", "tracked_at_revision"
+        ), ("configuration", "standalone_profile_source_override"))
+        with self.assertRaisesRegex(ValueError, "Unadjudicated"):
+            classify("build/roku-only/profiles/OtherSource.brs", "tracked_at_revision")
+
     def test_committed_ignored_and_untracked_are_not_conflated(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
