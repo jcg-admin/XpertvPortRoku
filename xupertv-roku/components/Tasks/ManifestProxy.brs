@@ -89,6 +89,11 @@ sub ServeOne(c as Object)
     c.Close()
     ' Permitir que el Video nativo resuelva las variantes del origen actual.
     if not got then return
+    recoveryUrl = ""
+    if m.candIdx <> invalid and m.candIdx > 0
+        if m.directHandoffReason <> "" and m.servedN > 0 then recoveryUrl = m.srcUrl
+    end if
+    if m.top.nativeRecoveryUrl <> recoveryUrl then m.top.nativeRecoveryUrl = recoveryUrl
     if m.requiresDirectMaster
         reason = m.directHandoffReason
         if reason = invalid or reason = "" then reason = "master_playlist_requires_native"

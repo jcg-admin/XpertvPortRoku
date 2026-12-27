@@ -1,0 +1,75 @@
+PASS {"actual":true,"expected":true,"label":"master: backup got promoted by real TS ingestion"}
+PASS {"actual":true,"expected":true,"label":"master: master served the retained window"}
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":"https://backup.invalid/video:active","expected":"https://backup.invalid/video:active","label":"master: native route keeps its own explicit pair"}
+PASS {"actual":"https://earlier.invalid/video","expected":"https://earlier.invalid/video","label":"master: only attempted route leaves pending queue"}
+PASS {"actual":true,"expected":true,"label":"master: the proxy was retired"}
+PASS {"actual":1,"expected":1,"label":"master: former epoch cannot relaunch"}
+PASS {"actual":true,"expected":true,"label":"missing_map: backup got promoted by real TS ingestion"}
+PASS {"actual":true,"expected":true,"label":"missing_map: master served the retained window"}
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":"https://earlier.invalid/video:earlier","expected":"https://earlier.invalid/video:earlier","label":"missing_map: native route keeps its own explicit pair"}
+PASS {"actual":"https://backup.invalid/video","expected":"https://backup.invalid/video","label":"missing_map: only attempted route leaves pending queue"}
+PASS {"actual":true,"expected":true,"label":"missing_map: the proxy was retired"}
+PASS {"actual":1,"expected":1,"label":"missing_map: former epoch cannot relaunch"}
+PASS {"actual":true,"expected":true,"label":"fresh_media: backup got promoted by real TS ingestion"}
+PASS {"actual":true,"expected":true,"label":"fresh_media: master served the retained window"}
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":"https://earlier.invalid/video:earlier","expected":"https://earlier.invalid/video:earlier","label":"fresh_media: native route keeps its own explicit pair"}
+PASS {"actual":"https://backup.invalid/video","expected":"https://backup.invalid/video","label":"fresh_media: only attempted route leaves pending queue"}
+PASS {"actual":true,"expected":true,"label":"fresh_media: the proxy was retired"}
+PASS {"actual":1,"expected":1,"label":"fresh_media: former epoch cannot relaunch"}
+FAILURES= 0
+SUMMARY green 18 PASS 0 FAIL
+
+master_error_delivery
+PASS {"actual":"send:|close:","expected":"send:|close:","label":"Master notification follows response and close"}
+PASS {"actual":"master_playlist_requires_native","expected":"master_playlist_requires_native","label":"Manifest emits its delegation reason"}
+PASS {"actual":"send:|close:","expected":"send:|close:","label":"Master notification follows response and close"}
+PASS {"actual":"init_map_requires_native","expected":"init_map_requires_native","label":"Manifest emits its delegation reason"}
+PASS {"actual":"","expected":"","label":"Media response does not delegate"}
+PASS {"actual":"","expected":"","label":"Disconnected client does not delegate"}
+PASS {"actual":0,"expected":0,"label":"Retired owner cannot delegate"}
+PASS {"actual":"https://source.invalid/original.m3u8:original","expected":"https://source.invalid/original.m3u8:original","label":"Owned error delegates to original URL and headers"}
+PASS {"actual":true,"expected":true,"label":"Proxy revoked before direct playback"}
+PASS {"actual":1,"expected":1,"label":"Duplicate error cannot replay"}
+FAILURES= 0
+
+active_proxy_handoff
+PASS {"actual":true,"expected":true,"label":"Terminal proxy fallback relinquishes ownership before retry"}
+PASS {"actual":1,"expected":1,"label":"Duplicate retired callbacks cannot interrupt direct playback"}
+PASS {"actual":"synthetic-direct-url:existing-source-context","expected":"synthetic-direct-url:existing-source-context","label":"Direct playback keeps its prior URL and context"}
+PASS {"actual":1,"expected":1,"label":"New proxy owner can still start its own route"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+
+live_current_error
+PASS {"actual":true,"expected":true,"label":"Discrepant Live error leaves the alternate pair pending"}
+PASS {"actual":0,"expected":0,"label":"Discrepant Live error does not restart current source"}
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":1,"expected":1,"label":"Current Live error starts the alternate exactly once"}
+PASS {"actual":"synthetic-alternate:alternate-context","expected":"synthetic-alternate:alternate-context","label":"Current Live recovery preserves the alternate context"}
+PASS {"actual":true,"expected":true,"label":"Direct alternate retires previous proxy owner"}
+PASS {"actual":1,"expected":1,"label":"Late proxy failure cannot displace the direct alternate"}
+FAILURES= 0
+SUMMARY green 6 PASS 0 FAIL
+
+manifest_warm_topology
+PASS {"actual":"","expected":"","label":"Master cannot supply a local media window"}
+PASS {"actual":true,"expected":true,"label":"Cold master without media alternative is delegated to native Video"}
+PASS {"actual":true,"expected":true,"label":"Usable alternate media takes priority over handoff"}
+PASS {"actual":true,"expected":true,"label":"Master does not replace an already accepted local window"}
+PASS {"actual":false,"expected":false,"label":"Backup master alone does not mislabel the direct primary"}
+PASS {"actual":true,"expected":true,"label":"Primary supplies a real TS window"}
+PASS {"actual":true,"expected":true,"label":"New TS segment promotes the alternate and its map"}
+PASS {"actual":true,"expected":true,"label":"Topology master_playlist_requires_native retains warm TS on request 1"}
+PASS {"actual":true,"expected":true,"label":"Selected origin and headers stay paired"}
+PASS {"actual":true,"expected":true,"label":"Topology master_playlist_requires_native retains warm TS on request 2"}
+PASS {"actual":true,"expected":true,"label":"Selected origin and headers stay paired"}
+PASS {"actual":true,"expected":true,"label":"Primary supplies a real TS window"}
+PASS {"actual":true,"expected":true,"label":"New TS segment promotes the alternate and its map"}
+PASS {"actual":true,"expected":true,"label":"Topology init_map_requires_native retains warm TS on request 1"}
+PASS {"actual":true,"expected":true,"label":"Selected origin and headers stay paired"}
+PASS {"actual":true,"expected":true,"label":"Topology init_map_requires_native retains warm TS on request 2"}
+PASS {"actual":true,"expected":true,"label":"Selected origin and headers stay paired"}
+FAILURES= 0
