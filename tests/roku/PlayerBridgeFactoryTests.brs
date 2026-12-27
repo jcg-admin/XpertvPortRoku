@@ -1,0 +1,60 @@
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value.ToStr()
+end function
+function PcBridge_LoadHost() as String
+    return m.host
+end function
+sub ObserveField(field as String, callback as String)
+    m.callback = callback
+end sub
+function CreateVideoBridgeTask() as Dynamic
+    m.constructors = m.constructors + 1
+    if not m.hasBridge then return invalid
+    return {ObserveField:ObserveField, control:""}
+end function
+sub RetireVodSelection()
+    m.bridgeUsed = false
+end sub
+sub SetVodPlaybackState(value as String)
+    m.videoState = value
+end sub
+sub SetPlaybackUiState(value as String)
+    m.uiState = value
+end sub
+sub FlashAV(value as String)
+    m.flash = value
+end sub
+sub Main()
+    m.failures = 0
+    m.constructors = 0
+    m.host = ""
+    m.hasBridge = false
+    m.top = {channelName:"Fixture title"}
+    m.vodGen = 3
+    m.pendingVodSeek = 19
+    variant = {urls:["https://fixture.invalid/start"],headers:{},urlHeaders:[],audioInfo:""}
+    TryStartVodViaBridge(variant)
+    check_value("Unconfigured optional Bridge does not construct a task", 0, m.constructors)
+    m.host = "fixture.invalid:8787"
+    phase = "run-phase"
+    if phase <> "stop-red"
+        TryStartVodViaBridge(variant)
+        check_value("Unavailable composition never claims Bridge playback", true, not m.bridgeUsed and m.top.state = "nocodec" and m.videoState = "PLAYBACK_FAILED")
+        check_value("Unavailable composition does not consume a pending seek", 19, m.pendingVodSeek)
+    end if
+    if phase <> "start-red"
+        m.bridgeSessionHost = "fixture.invalid:8787"
+        m.bridgeSid = "fixture-session"
+        StopPcBridge()
+        check_value("Unavailable stop still retires local ownership", true, m.bridgeSessionHost = "" and m.bridgeSid = "" and m.bridgeStopTask = invalid)
+    end if
+    m.hasBridge = true
+    TryStartVodViaBridge(variant)
+    check_value("Optional Bridge still launches the session", true, m.bridgeTask.action = "session" and m.bridgeTask.generation = 3 and m.bridgeTask.control = "RUN")
+    check_value("Optional Bridge receives the same seek position", 19, m.bridgeTask.payload.startSec)
+    m.bridgeSid = "fixture-session"
+    StopPcBridge()
+    check_value("Optional Bridge stop retains the original host and SID", true, m.bridgeStopTask.bridgeHost = "fixture.invalid:8787" and m.bridgeStopTask.payload.sid = "fixture-session" and m.bridgeStopTask.control = "RUN")
+    print "FAILURES=";m.failures
+end sub
