@@ -1,0 +1,7 @@
+test_keeps_original_campaign_after_explicit_locator_change (test_native_compiler_binding.NativeCompilerBindingTest.test_keeps_original_campaign_after_explicit_locator_change) ... ok
+test_rejects_changed_historical_compiler_input (test_native_compiler_binding.NativeCompilerBindingTest.test_rejects_changed_historical_compiler_input) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.090s
+
+OK
