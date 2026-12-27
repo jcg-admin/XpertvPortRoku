@@ -171,6 +171,18 @@ else:
         public int ExitCode=>0;
         public void BeginErrorReadLine() {}
     """)
+               .replace("void Log(string s) {}", """
+    int startupTimeouts;
+    void Log(string message) {
+        if (!message.StartsWith("Timeout esperando primer segmento", StringComparison.Ordinal)) return;
+        startupTimeouts++;
+        if (mode=="stop" || mode=="replace" || mode=="shutdown")
+            throw new InvalidOperationException("Cancellation was logged as startup timeout");
+    }
+""")
+               .replace("c.Run();", """c.Run();
+            if (name=="timeout" && c.startupTimeouts==0)
+                throw new InvalidOperationException("Active timeout no longer emits diagnostics");""")
                .replace("proc.Start();", "starts++; if(ms>=120) afterStop++; if(mode==\"fail\") throw new Exception();")
                .replace('new[]{"fast"', 'new[]{"cancel-probe","fail","fast"')
                .replace("pToKill = activeFfmpeg;", 'if(activeSid=="new") lostNew=true; pToKill = activeFfmpeg;')
