@@ -18,6 +18,9 @@ if (code.includes("sub RetireBridgePing(")) {
 if (code.includes("BuildSettingsCodecGuidance(")) {
   bodies.push(readFileSync(join(dirname(file), "../source/SettingsCodecPresentation.brs"), "utf8"));
 }
+if (code.includes("BuildSettingsConnectionPresentation(")) {
+  bodies.push(readFileSync(join(dirname(file), "../source/SettingsConnectionPresentation.brs"), "utf8"));
+}
 assert.ok(bodies.every(Boolean));
 const root = mkdtempSync(join(tmpdir(), "xpr-settings-connection-"));
 try {

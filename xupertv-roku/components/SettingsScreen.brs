@@ -53,16 +53,12 @@ sub OnSettingsShown(event as Object)
     HighlightSettings()
 end sub
 sub ShowConnectionSnapshot(deviceInfo as Object)
-    status = "no disponible"
-    if deviceInfo <> invalid
-        if deviceInfo.GetInternetStatus()
-            status = "con conexión"
-        else
-            status = "sin conexión"
-        end if
-    end if
-    m.top.FindNode("networkDiagnostic").text = "Internet (estado guardado por Roku): " + status + "."
-    m.top.FindNode("observabilityDiagnostic").text = "Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor."
+    hasSample = deviceInfo <> invalid
+    online = invalid
+    if hasSample then online = deviceInfo.GetInternetStatus()
+    presentation = BuildSettingsConnectionPresentation(hasSample, online)
+    m.top.FindNode("networkDiagnostic").text = presentation.networkText
+    m.top.FindNode("observabilityDiagnostic").text = presentation.limitsText
 end sub
 sub RefreshBridgeLabel()
     bh = PcBridge_LoadHost()
