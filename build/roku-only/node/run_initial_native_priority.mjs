@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+function routine(data, name) {
+  const matches = [...data.matchAll(new RegExp(`^(sub|function) ${name}\\([^\\n]*\\n[\\s\\S]*?^end \\1\\r?$`, "gmi"))];
+  assert.equal(matches.length, 1, name);
+  return matches[0][0];
+}
+
+const [source, brs, phase] = process.argv.slice(2);
+assert.ok(source && brs && ["red", "green"].includes(phase));
+const read = (name) => readFileSync(join(source, name), "utf8");
+const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
+const player = read("components/VideoPlayer.brs");
+let support = here("../../../.agents/workspace/product-characterization/runs/coord-hevc-route-gate/doubles.brs")
+  .split("sub Main()")[0];
+support = support.replace(routine(support, "Hardware_CodecSupported"),
+  routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"))
+  .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1}");
+const parts = ["TryStartVod", "VodVariantScore"].map((name) => routine(player, name));
+const cases = [
+ ["known native over Bridge", 'v = Variant("H.264/AVC")\nv.height = 2160\nv.frameRate = 60\nv.bitrateKbps = 10000\nRouteCase("known native over Bridge", false, "bridge.invalid", [Variant("H.265/HEVC"),v],"H.264/AVC",1,0)', 3],
+ ["incompatible Bridge fallback", 'RouteCase("incompatible Bridge fallback", false, "bridge.invalid", [Variant("H.265/HEVC")],"H.265/HEVC",0,1)', 3],
+];
+if (player.includes("ReadVideoBridgeHost(")) {
+  parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
+}
+const dir = mkdtempSync(join(tmpdir(), "xpr-vod-unknown-"));
+try {
+  for (const [name, body, count] of cases) {
+    const file = join(dir, "probe.brs");
+    writeFileSync(file, [...parts, support,
+      here("../../../tests/roku/check_value.brs"),
+      `sub Main()\nm.failures = 0\n${body}\nprint "FAILURES=";m.failures.ToStr()\nend sub`].join("\n"));
+    const r = spawnSync(resolve(brs), ["-r", dir, file], {encoding:"utf8",timeout:15000});
+    assert.ifError(r.error);
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(r.stderr, "");
+    process.stdout.write(r.stdout);
+    const checks = [...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
+    assert.equal(checks.length, count);
+    assert.equal(checks.filter(x=>x==="FAIL").length, phase==="red" && name==="known native over Bridge" ? 3 : 0);
+  }
+} finally {
+  rmSync(dir, {recursive:true, force:true});
+}
