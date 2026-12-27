@@ -74,20 +74,22 @@ sub Main()
     Exercise("vivo", 7, true, 1, "Out-of-range category does not own Favorites")
     Exercise("history", 0, true, 1, "History does not inherit Live Favorites")
     for each fullscreen in [false, true]
+        playerMode = "inline"
+        if fullscreen then playerMode = "fullscreen"
         Configure("favs", -1, false)
         m.player.visible = true
         m.liveFullscreen = fullscreen
         m.gridIdx = 2 : m.rowOffset = 1
         ClearFavoritesMemory()
-        check_value("Clear resets viewport and returns to rail", true, m.gridIdx = 0 and m.rowOffset = 0 and m.region = "nav" and m.gridState = "empty")
-        check_value("Clear only closes an inline player", fullscreen, m.player.visible)
+        check_value(playerMode + ": Clear resets viewport and returns to rail", true, m.gridIdx = 0 and m.rowOffset = 0 and m.region = "nav" and m.gridState = "empty")
+        check_value(playerMode + ": Clear only closes an inline player", fullscreen, m.player.visible)
         Configure("favs", -1, false)
         m.player.visible = true
         m.liveFullscreen = fullscreen
         m.rowOffset = 1
         ToggleFav()
-        check_value("Last removal resets viewport and returns to rail", true, m.rowOffset = 0 and m.region = "nav" and m.gridState = "empty")
-        check_value("Last removal only closes an inline player", fullscreen, m.player.visible)
+        check_value(playerMode + ": Last removal resets viewport and returns to rail", true, m.rowOffset = 0 and m.region = "nav" and m.gridState = "empty")
+        check_value(playerMode + ": Last removal only closes an inline player", fullscreen, m.player.visible)
     end for
     if IncludeInlineRetired()
         for each state in ["loading", "error"]
