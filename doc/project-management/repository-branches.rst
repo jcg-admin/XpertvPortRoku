@@ -4,6 +4,24 @@
 Ramas y continuidad Git
 =======================
 
+Conciliación de la rama operativa
+--------------------------------
+
+* Rama: ``xpr-coord-operational-milestone``.
+* Base del intervalo: ``329cc5b313490b04ed54207155b9e5118f6e5405``.
+* Punta publicada informada por Dirección:
+  ``c90f2aabb2663c7e248ecb6616965edcd384a1af``.
+* Alcance informado por Dirección: ocho bundles. La ascendencia y
+  los 87 commits se comprobaron en Git local.
+* En esta conciliación no se consultó el remoto ni se hizo push.
+  Un sucesor local no se considera publicado sin confirmación separada.
+
+La publicación Git no es admisión de construcción ni cualificación
+de los productos.
+
+Antecedente de organización
+---------------------------
+
 :Estado: Propuesta de organización; no constituye aprobación de producto.
 :Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
 :Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.

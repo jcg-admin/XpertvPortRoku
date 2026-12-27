@@ -25,6 +25,20 @@ Los bundles incrementales y las instantáneas anteriores se conservan según
 su propósito. No emitas una nueva instantánea sin necesidad de custodia
 o solicitud específica de Dirección.
 
+Conciliación de la publicación informada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección confirmó la publicación de
+``c90f2aabb2663c7e248ecb6616965edcd384a1af`` en
+``xpr-coord-operational-milestone``, desde ``329cc5b3``,
+mediante ocho bundles. Coordinación comprobó en Git local la relación de
+ascendencia y los 87 commits del intervalo. El
+:doc:`registro de ramas </project-management/repository-branches>`
+distingue la confirmación de Dirección de la verificación local.
+Los posibles incrementos posteriores de ingeniería se conservan por
+separado hasta una nueva publicación confirmada. La publicación de
+fuentes no admite construcción, cualificación ni distribución.
+
 Antecedente de continuidad directa
 ----------------------------------
 
