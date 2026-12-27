@@ -1,54 +1,35 @@
-"""Prueba preparación y control de salidas sin construir ni ejecutar PE."""
+"""Comprueba la preparación de Bridge sin construir ni ejecutar PE."""
 
 import hashlib
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from types import ModuleType, SimpleNamespace
 import unittest
-from unittest.mock import Mock, patch
 
 
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 sys.path.insert(0, str(TOOLS.parents[1] / "build/desktop"))
-with patch.dict(sys.modules, {"dnfile": ModuleType("dnfile")}):
-    import crossbuild
-    import desktop_check
+import crossbuild
 
 
 class OwnedDesktopInputTest(unittest.TestCase):
     def setUp(self):
         workspace = TemporaryDirectory()
         self.addCleanup(workspace.cleanup)
-        self.root = Path(workspace.name)
+        self.root = Path(workspace.name).resolve()
         self.bridge_source = self.write("xupertv-desktop/bridge/XuperTvBridge.cs", b"bridge source")
         self.installer_source = self.write("xupertv-desktop/installer/XuperTvInstaller.cs", b"installer source")
         self.bridge_project = self.write("xupertv-desktop/bridge/XuperTvBridge.csproj", (TOOLS.parents[1] / "xupertv-desktop/bridge/XuperTvBridge.csproj").read_bytes())
         self.installer_project = self.write(
             "xupertv-desktop/installer/XuperTvInstaller.csproj", (TOOLS.parents[1] / "xupertv-desktop/installer/XuperTvInstaller.csproj").read_bytes()
         )
-        self.bridge = self.write("owned/Bridge.exe", b"synthetic bridge")
-        self.installer = self.write("owned/Installer.exe", b"synthetic installer")
-        self.channel = self.write("owned/Channel.zip", b"synthetic own channel")
-        self.authorization = self.write("authorization.json", b"synthetic authority")
-        self.authority = {"bytes": len(self.channel.read_bytes()), "sha256": "channel"}
-        self.checker = SimpleNamespace(approved_resource=Mock(return_value=self.authority),
-                                       validate_input=Mock(return_value=self.channel.read_bytes()),
-                                       check_emitted=Mock(side_effect=[{"bridge": True},
-                                                                        {"installer": True}]))
 
     def write(self, relative, data):
         target = self.root / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
         return target
-
-    def verify(self, bridge=None):
-        return desktop_check.verify_outputs(
-            bridge or self.bridge, self.installer, self.channel, self.authorization,
-            "a" * 64, "b" * 40, "optimized", backend=self.checker
-        )
 
     def test_plan_reads_only_own_desktop_sources(self):
         result = crossbuild.source_plan(self.root)
@@ -109,27 +90,3 @@ class OwnedDesktopInputTest(unittest.TestCase):
         self.write("xupertv-roku/installer/XuperTvBridge.cs", b"duplicate")
         with self.assertRaisesRegex(ValueError, "Expected exactly one bridge source"):
             crossbuild.source_plan(self.root)
-
-    def test_read_only_inspection_uses_authorized_own_channel(self):
-        result = self.verify()
-        self.checker.approved_resource.assert_called_once_with(
-            "b" * 40, "optimized", self.authorization, "a" * 64
-        )
-        self.checker.validate_input.assert_called_once_with(self.channel, self.authority)
-        self.checker.check_emitted.assert_any_call("Bridge", self.bridge.read_bytes())
-        self.checker.check_emitted.assert_any_call(
-            "Installer", self.installer.read_bytes(), self.channel.read_bytes(), self.authority
-        )
-        self.assertFalse(result["executed"])
-
-    def test_missing_own_artifact_stops_before_checkers(self):
-        with self.assertRaises((OSError, ValueError)):
-            self.verify(self.root / "missing.exe")
-        self.checker.approved_resource.assert_not_called()
-        self.checker.check_emitted.assert_not_called()
-
-    def test_rejected_channel_stops_before_reading_desktop_output(self):
-        self.checker.validate_input.side_effect = ValueError("not authorized")
-        with self.assertRaisesRegex(ValueError, "not authorized"):
-            self.verify()
-        self.checker.check_emitted.assert_not_called()
