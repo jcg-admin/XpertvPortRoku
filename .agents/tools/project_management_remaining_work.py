@@ -8,7 +8,7 @@ import project_management_reconciliation as audit
 ACTION = "direct_obligation"
 QUALIFICATION_STATES = {"qualification", "blocked"}
 ACCEPTED = "accepted"
-REGISTER = "doc/project-management/planning/backlog/execution-register.json"
+VALUE_SOURCE = "doc/project-management/planning/backlog/modular-refinement.json"
 VALUE_STATES = {"sprint", "future", "superseded", "obsolete", "local_criterion_met", "native_pending"}
 VALUE_HEADERS = ("Original purpose", "Current product need", "Value priority", "Value disposition",
                  "Value decision basis", "Current replacement or backlog", "Value evidence",
@@ -20,7 +20,7 @@ OPEN_COUNTS = {"R": 23, "D": 24, "Q": 13, "C": 2}
 
 def project_value_decisions(root, sheets, summary, tasks, items, direct):
     """Añade decisiones de valor sin reescribir autoridad, criterios ni resultados previos."""
-    plan = audit.read(root, REGISTER).get("product_value_review")
+    plan = audit.read(root, VALUE_SOURCE).get("product_value_review")
     if not plan:
         return {}
     def front(ident):
@@ -72,7 +72,7 @@ def project_value_decisions(root, sheets, summary, tasks, items, direct):
                         sprint_tasks[link].append(ident)
         for link in links:
             sheets["Traceability Matrix"]["rows"].append(
-                [ident, "VALUE_SCOPE", link, "not_historical_acceptance", REGISTER])
+                [ident, "VALUE_SCOPE", link, "not_historical_acceptance", VALUE_SOURCE])
     board = sheets["Task Board"]
     board["headers"].extend(VALUE_HEADERS)
     for task in board["rows"]:

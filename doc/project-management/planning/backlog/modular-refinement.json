@@ -861,5 +861,1277 @@
       "disposition": "Independencia de insumos comprobada; preparación Roku-only bloqueada y salidas Desktop no ejecutadas."
     }
   ],
-  "scope_revision": "94e4d416e65ba634782357a8214ed6b3de668e92"
+  "scope_revision": "94e4d416e65ba634782357a8214ed6b3de668e92",
+  "product_value_review": {
+    "scope": "operational_value_not_historical_acceptance",
+    "authority": "XPR-COORD-01",
+    "baseline": "b5653d15a95e1256a44dce4abc4092837b539b64",
+    "items": [
+      {
+        "id": "XPR-TSK-ASIS-C01-01",
+        "purpose": "Acreditar genealogía, Assignment y Ownership de recepciones históricas.",
+        "need": "Sí, como archivo de autoridad; no como puerta del Sprint actual.",
+        "priority": "P2",
+        "decision": "superseded",
+        "reason": "La continuidad del producto se decide con bundles y revisión Git autenticada, no por completar de nuevo custodia de los antiguos Workers. Conservar Assignment, Ownership y los 91 registros en su población de procedencia.",
+        "evidence": [
+          "doc/project-management/planning/quality/c06-operational-scope.json",
+          "doc/project-management/planning/backlog/coordination-work-breakdown.json",
+          ".agents/workspace/build-engineering/runs/coord-bundle-publication/real-local-chain.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-C06-01",
+          "SPRINT-OWN-INTEGRATION"
+        ],
+        "acceptance": "Sin aceptación. Inventario y original de autoridad permanecen abiertos.",
+        "test": "Ante nueva evidencia, verificar SHA, HEAD/padre, Assignment y Ownership contra cada recibo; no reconstruir por sumas.",
+        "next": "Mantener recuperables los originales y aplicar el control de custodia vigente sin reactivar despachos.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-C06-01",
+        "purpose": "Probar autonomía Roku y gobernar transición a distribuibles propios.",
+        "need": "Sí; es padre de ejecución operacional del Sprint, no el inventario histórico de 91.",
+        "priority": "P0",
+        "decision": "sprint",
+        "reason": "El rediseño C05 y la disposición explícita quitan C01 como bloqueo operativo; el preflight actual sigue bloqueando Roku-only y no concede construcción ni cualificación.",
+        "evidence": [
+          "doc/project-management/planning/quality/c06-operational-scope.json",
+          "doc/project-management/planning/backlog/own-distribution-sprint.json",
+          ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-C05-01",
+          "SPRINT-OWN-ROKU",
+          "SPRINT-OWN-ARCHITECTURE",
+          "SPRINT-OWN-QUALITY-GATE",
+          "SPRINT-OWN-QUALIFICATION",
+          "XPR-COORD-OBL-NATIVE"
+        ],
+        "acceptance": "Sin aceptación: separar 8 capacidades locales, nativas y de autoridad; no implicar sustitución.",
+        "test": "Contrastar capacidades C05 y casos exactos del corte: activación, Live, VOD, alternos y ausencia de dependencias; discriminar dispositivo.",
+        "next": "Resolver impedimento Roku-only y adjudicar evidencia por criterio en el mismo corte.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D01-04",
+        "purpose": "Cualificar 27 oráculos históricos",
+        "need": "Referencia de equivalencia, no capacidad del producto nuevo",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "El cierre del sprint no requiere calificar de nuevo el lote L5.",
+        "evidence": [
+          ".agents/tools/desktop_source_layout.py"
+        ],
+        "links": [
+          "desktop-source-layout"
+        ],
+        "acceptance": "Validar cada oráculo si un consumidor actual lo requiere; conservar reservas.",
+        "test": "Contrastar identificador y resultado esperado.",
+        "next": "No repetir el lote histórico.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D01-05",
+        "purpose": "Reubicar rutas de equivalencia",
+        "need": "La fuente activa necesita una ubicación única.",
+        "priority": "P2",
+        "decision": "superseded",
+        "reason": "Los proyectos propios sustituyen el traslado exhaustivo como requisito operativo.",
+        "evidence": [
+          "desktop/bridge/XuperTvBridge.csproj",
+          "desktop/installer/XuperTvInstaller.csproj",
+          ".agents/tools/desktop_source_layout.py"
+        ],
+        "links": [
+          "desktop-source-layout",
+          "bridge-active-source-consumers"
+        ],
+        "acceptance": "Los C# activos tienen identidad preservada; el lote no se acepta por esa equivalencia.",
+        "test": "Comparar objetos Git del traslado.",
+        "next": "Retener arneses antiguos sin reubicarlos.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D01-06",
+        "purpose": "Resolver consumidores de equivalencia",
+        "need": "Eliminar dependencias activas de rutas anteriores.",
+        "priority": "P1",
+        "decision": "sprint",
+        "reason": "Sólo importa un consumidor demostrado de la construcción propia, no las 36 rutas originales.",
+        "evidence": [
+          "desktop/bridge/XuperTvBridge.csproj",
+          "desktop/installer/XuperTvInstaller.csproj",
+          ".agents/tools/desktop_source_layout.py",
+          ".agents/tools/tests/test_owned_desktop_inputs.py"
+        ],
+        "links": [
+          "desktop-source-layout",
+          "SPRINT-OWN-DESKTOP"
+        ],
+        "acceptance": "Resolver la fuente canónica sin aceptar duplicados.",
+        "test": "Probar ambas disposiciones y ambigüedad con fuente propia.",
+        "next": "Cerrar únicamente dependencias de consumidores activos.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D01-07",
+        "purpose": "Cualificar expediente de retirada",
+        "need": "Preservar procedencia si se retiran otros arneses.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "Las retiradas del lote no son condición de los binarios propios.",
+        "evidence": [
+          ".agents/tools/desktop_source_layout.py"
+        ],
+        "links": [
+          "desktop-source-layout"
+        ],
+        "acceptance": "Autoridad y disposición verificables por ruta.",
+        "test": "Comprobar recuperación en Git del original.",
+        "next": "Preservar expedientes hasta que una retirada aporte valor.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D01-08",
+        "purpose": "Adjudicar localizadores residuales",
+        "need": "No dejar referencias activas rotas.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "El expediente histórico no bloquea la aplicación propia.",
+        "evidence": [
+          ".agents/tools/desktop_source_layout.py",
+          ".agents/workspace/agent-engineering/runs/coord-directed-adjudication/evidence/XPR-TSK-ASIS-D01-09-locators.json"
+        ],
+        "links": [
+          "bridge-active-source-consumers"
+        ],
+        "acceptance": "Separar rutas activas, congeladas y reservadas.",
+        "test": "Probar sólo un consumidor que se use actualmente.",
+        "next": "Registrar en el frente activo las rutas que fallen.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D02-05",
+        "purpose": "Reubicar evidencia de callbacks",
+        "need": "Custodiar el registro anterior sin repetir su traslado.",
+        "priority": "P2",
+        "decision": "superseded",
+        "reason": "La regresión de segmento tardío utiliza hoy la fuente Bridge activa.",
+        "evidence": [
+          "tests/desktop/d02_late_segment/replay.py",
+          "desktop/bridge/XuperTvBridge.csproj"
+        ],
+        "links": [
+          "bridge-session-lifetime",
+          "XPR-COORD-OBL-D02-R02"
+        ],
+        "acceptance": "No inferir equivalencia de 42 rutas ni transporte real.",
+        "test": "Mantener las poblaciones por modo y la regresión vigente.",
+        "next": "No migrar de nuevo el lote.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D02-06",
+        "purpose": "Resolver consumidores de sesiones y callbacks",
+        "need": "Distinguir un arnés activo del material histórico.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "No hay dependencia confirmada de las tres herramientas antiguas para el binario propio.",
+        "evidence": [
+          "desktop/bridge/XuperTvBridge.csproj",
+          "tests/desktop/d02_late_segment/replay.py"
+        ],
+        "links": [
+          "bridge-session-lifetime"
+        ],
+        "acceptance": "Sólo corregir consumidores que entren al flujo activo.",
+        "test": "Prueba aislada de importación si reaparece una ruta real.",
+        "next": "Retener la topología histórica.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D02-07",
+        "purpose": "Cualificar grafo y localizadores de callbacks",
+        "need": "No romper un consumidor si se recupera topología anterior.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "La resolución histórica de imports no construye Bridge propio.",
+        "evidence": [
+          "tests/desktop/d02_late_segment/replay.py"
+        ],
+        "links": [
+          "bridge-session-lifetime"
+        ],
+        "acceptance": "Admitir cada localizador por identidad sin ejecutar originales.",
+        "test": "Probar colisión o raíz ausente sólo para consumidor vigente.",
+        "next": "Conservar el grafo sin repetir la campaña.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D02-08",
+        "purpose": "Adjudicar rastros residuales de sesión",
+        "need": "Vincular al criterio operativo de STOP y entrega.",
+        "priority": "P1",
+        "decision": "sprint",
+        "reason": "Tiene valor rastrear el límite nativo de la fuente propia, no reescribir el inventario antiguo.",
+        "evidence": [
+          "desktop/bridge/XuperTvBridge.csproj",
+          "tests/desktop/d02_late_segment/replay.py"
+        ],
+        "links": [
+          "bridge-session-lifetime",
+          "XPR-COORD-OBL-D02-R02",
+          "SPRINT-OWN-DESKTOP"
+        ],
+        "acceptance": "Distinguir resultados portables de cierre, sockets y eventos nativos.",
+        "test": "Usar casos STOP, sesión y segmento vigentes sin repetirlos.",
+        "next": "Precisar los casos de cualificación del artefacto propio.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D03-04",
+        "purpose": "Distinguir encoder reportado y usado",
+        "need": "Verificar el comando configurado para el Bridge propio.",
+        "priority": "P1",
+        "decision": "sprint",
+        "reason": "Hay valor al verificar argumentos actuales, no atribuir ejecución de GPU al modelo.",
+        "evidence": [
+          "desktop/bridge/XuperTvBridge.csproj",
+          "tests/desktop/d03_duplicate_stream/replay.py"
+        ],
+        "links": [
+          "bridge-active-source-consumers",
+          "SPRINT-OWN-DESKTOP"
+        ],
+        "acceptance": "Distinguir el argumento generado del encoder que llegó a ejecutarse.",
+        "test": "Usar controles de índices y argumentos; probar de nuevo sólo si cambia el contrato.",
+        "next": "Conservar el límite de hardware.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D03-05",
+        "purpose": "Reubicar evidencia de audio y encoder",
+        "need": "Custodiar las variantes antiguas.",
+        "priority": "P2",
+        "decision": "superseded",
+        "reason": "No reubicar 65 rutas antiguas para resolver un localizador actual.",
+        "evidence": [
+          "tests/desktop/d03_duplicate_stream/replay.py",
+          ".agents/tools/desktop_source_layout.py"
+        ],
+        "links": [
+          "bridge-active-source-consumers"
+        ],
+        "acceptance": "No confundir el mapa de audio vigente con la equivalencia del lote.",
+        "test": "Cotejar preimagen Git sólo si vuelve a usarse un miembro.",
+        "next": "Mantener el expediente y el Spike reservado.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D03-06",
+        "purpose": "Cerrar referencias de audio y encoder",
+        "need": "Mantener los consumidores de audio en el Bridge propio.",
+        "priority": "P1",
+        "decision": "sprint",
+        "reason": "Sólo consumidores activos que cambien por el traslado Desktop.",
+        "evidence": [
+          "desktop/bridge/XuperTvBridge.csproj",
+          ".agents/tools/desktop_source_layout.py",
+          "tests/desktop/d03_duplicate_stream/replay.py"
+        ],
+        "links": [
+          "bridge-active-source-consumers",
+          "SPRINT-OWN-DESKTOP"
+        ],
+        "acceptance": "No consumir una ruta antigua; resolver una única fuente real.",
+        "test": "Comprobar localizador activo y colisión sin lanzar FFmpeg.",
+        "next": "Conciliar los consumidores activos de audio.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D03-07",
+        "purpose": "Cualificar dependencias para tres retiradas",
+        "need": "No eliminar registros con consumidores.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "Las candidatas de la migración no son requisito demostrado del nuevo build.",
+        "evidence": [
+          "tests/desktop/d03_duplicate_stream/replay.py"
+        ],
+        "links": [
+          "bridge-active-source-consumers"
+        ],
+        "acceptance": "Verificar identidad y autoridad de cada retiro que vuelva al backlog.",
+        "test": "Revisar el grafo sólo cuando se autorice el retiro.",
+        "next": "Preservar mapa cruzado y evidencias.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D03-08",
+        "purpose": "Adjudicar residuos de encoder",
+        "need": "Conservar localizador y variante cuando aporten valor.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "Los localizadores históricos no bloquean el sprint.",
+        "evidence": [
+          "tests/desktop/d03_duplicate_stream/replay.py",
+          ".agents/tools/desktop_source_layout.py"
+        ],
+        "links": [
+          "bridge-active-source-consumers"
+        ],
+        "acceptance": "Disposición reversible que no duplique la autoridad operacional.",
+        "test": "Comparar antes y después sólo para un consumidor activo.",
+        "next": "Separar expediente del flujo de construcción propio.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D04-05",
+        "purpose": "Reubicar contratos de Installer",
+        "need": "Preservar referencia de admisión cerrada por defecto.",
+        "priority": "P2",
+        "decision": "superseded",
+        "reason": "El proyecto separado y el paquete explícito aportan valor; trasladar 68 rutas no es criterio vigente.",
+        "evidence": [
+          "desktop/installer/XuperTvInstaller.csproj",
+          "tests/desktop/d04_manifest_text/replay.py",
+          ".agents/tools/tests/test_owned_desktop_inputs.py"
+        ],
+        "links": [
+          "installer-package-authority"
+        ],
+        "acceptance": "Retener poblaciones 350/42 y autoridad histórica, sin promoverlas.",
+        "test": "Verificar identidad del programa y paquete explícito al construir.",
+        "next": "Conservar archivos congelados en Git.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D04-06",
+        "purpose": "Cerrar consumidores de Installer",
+        "need": "Construir el Installer sin un distribuible legado de entrada.",
+        "priority": "P0",
+        "decision": "sprint",
+        "reason": "Ruta activa y paquete propio explícito son indispensables.",
+        "evidence": [
+          "desktop/installer/XuperTvInstaller.csproj",
+          ".agents/tools/tests/test_owned_desktop_inputs.py",
+          ".agents/tools/desktop_source_layout.py"
+        ],
+        "links": [
+          "installer-package-authority",
+          "SPRINT-OWN-DESKTOP"
+        ],
+        "acceptance": "Fuente única, recurso vinculado a identidad autorizada, sin OTA.",
+        "test": "Probar recurso ausente, distinto y origen ambiguo sin compilar.",
+        "next": "Verificar el PE propio cuando se autorice su construcción.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D04-07",
+        "purpose": "Cualificar referencias y preparar retiradas",
+        "need": "Evitar retirar un insumo aún consumido.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "Las diez retiradas históricas no son requisito del producto propio.",
+        "evidence": [
+          "desktop/installer/XuperTvInstaller.csproj",
+          ".agents/tools/tests/test_owned_desktop_inputs.py"
+        ],
+        "links": [
+          "installer-package-authority"
+        ],
+        "acceptance": "Evidencia puntual y autoridad para retirar cada ruta.",
+        "test": "Comprobar recuperación al proponer el retiro.",
+        "next": "Conservar las nueve retenciones y su expediente.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D05-05",
+        "purpose": "Reubicar evidencia de recursos y STA",
+        "need": "Preservar N01–N08 como muestras históricas.",
+        "priority": "P2",
+        "decision": "superseded",
+        "reason": "La separación Desktop no exige repetir 18 traslados ni volver a ejecutar modelos.",
+        "evidence": [
+          "desktop/installer/XuperTvInstaller.csproj",
+          "tests/desktop/d05_acl_flags/test_flags.py"
+        ],
+        "links": [
+          "installer-retirement-state",
+          "XPR-COORD-OBL-D05"
+        ],
+        "acceptance": "Separar evidencia STA, alcance de recursos y retiro de archivos.",
+        "test": "Cotejar únicamente la procedencia documental.",
+        "next": "Mantener límites y perfiles originales.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D05-06",
+        "purpose": "Cerrar las referencias de recursos y STA",
+        "need": "Verificar recurso propio explícito en Installer.",
+        "priority": "P1",
+        "decision": "sprint",
+        "reason": "Importa comprobar el recurso del programa propio, no reabrir las rutas antiguas.",
+        "evidence": [
+          "desktop/installer/XuperTvInstaller.csproj",
+          ".agents/tools/tests/test_owned_desktop_inputs.py",
+          "tests/desktop/d05_acl_flags/test_flags.py"
+        ],
+        "links": [
+          "installer-package-authority",
+          "XPR-COORD-OBL-D05",
+          "SPRINT-OWN-DESKTOP"
+        ],
+        "acceptance": "Comparar identidad de canal y recurso, sin acreditar STA o ACL nuevas.",
+        "test": "Comprobar el contrato con entrada ausente o alterada; reservar inspección PE autorizada.",
+        "next": "Cualificar el binario propio cuando exista.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D05-07",
+        "purpose": "Cualificar topología de recursos y arneses STA",
+        "need": "No trasladar cualificación previa a un ejecutable distinto.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "El arnés anterior no es la construcción vigente; la reserva STA tiene alcance propio.",
+        "evidence": [
+          "desktop/installer/XuperTvInstaller.csproj",
+          "tests/desktop/d05_acl_flags/test_flags.py"
+        ],
+        "links": [
+          "installer-retirement-state",
+          "XPR-COORD-OBL-D05"
+        ],
+        "acceptance": "Retener N01–N08 y límites; nueva prueba real sólo cuando proceda.",
+        "test": "Verificar perfil y fuente sin ejecutar STA por defecto.",
+        "next": "No repetir Windows 0007 ni el corte abrupto aceptado.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D05-08",
+        "purpose": "Adjudicar localizadores y relaciones residuales",
+        "need": "Retener límites de recursos, permisos y evidencia.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "La reubicación no autoriza cambiar el criterio ACL.",
+        "evidence": [
+          "desktop/installer/XuperTvInstaller.csproj",
+          "tests/desktop/d05_acl_flags/test_flags.py",
+          ".agents/tools/desktop_source_layout.py"
+        ],
+        "links": [
+          "installer-retirement-state",
+          "XPR-COORD-OBL-D05"
+        ],
+        "acceptance": "Disponer el vínculo de referencia separado de cualquier cualificación.",
+        "test": "Probar un consumidor nuevo sólo si se usa realmente.",
+        "next": "Conservar REVIEW de ACL y no detener preparación de artefactos.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-Q01-03",
+        "purpose": "Caracterizar staging experimental y custodiar los límites del piloto.",
+        "need": "Parcial: las observaciones siguen útiles; repetir el piloto no agrega valor al Sprint.",
+        "priority": "P2",
+        "decision": "local_criterion_met",
+        "reason": "El expediente ejecutó pasos de inspección y guardado y retuvo tres impedimentos; no despeja CST ni autoriza staging.",
+        "evidence": [
+          ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/execution-state.json",
+          ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/guarded-staging.log",
+          ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/findings.json"
+        ],
+        "links": [
+          "XPR-COORD-OBL-PROFILES",
+          "XPR-TSK-ASIS-Q01-04"
+        ],
+        "acceptance": "Sólo criterio local de caracterización; pendiente revisión independiente y autoridad.",
+        "test": "Comparar 14 contratos/127 registros con resultados guardados y verificar efectos cero de los casos ya ejecutados, sin repetir adquisición.",
+        "next": "Adjudicar el expediente histórico por alcance y escalar sólo los impedimentos residuales vigentes.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-Q01-04",
+        "purpose": "Probar rechazo de aprobaciones o inventarios defectuosos sin efectos.",
+        "need": "Sí como patrón defensivo; autoridad de adquisición no es una tarea del Sprint.",
+        "priority": "P1",
+        "decision": "local_criterion_met",
+        "reason": "Preflight verificó 11 preimágenes y 3 parches; la evidencia guardada de guard y modelo no demuestra aprobación auténtica ni atomicidad.",
+        "evidence": [
+          ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/verification.json",
+          ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/guarded-remaining.log",
+          ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/approval-green.log",
+          ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/findings.json"
+        ],
+        "links": [
+          "XPR-COORD-OBL-PROFILES",
+          "XPR-TSK-ASIS-Q01-07"
+        ],
+        "acceptance": "No se concede aceptación de staging; sólo evidencia sintética revisable de los contratos caracterizados.",
+        "test": "Contrastar los seis contratos y negativos del modelo contra oráculos preservados: sustitución, digest ausente e inventario distinto.",
+        "next": "Conservar RED/GREEN; reconciliar decisión de autoridad sólo si aparece fuente auténtica.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-Q01-05",
+        "purpose": "Reubicar y preservar los 22 consumidores y evidencias de aprovisionamiento.",
+        "need": "Sí parcial; valorar sólo consumidores activos que cambien el resultado.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "Los resultados de laboratorio de migración y replay no acreditan admisión de cada destino; el corte vigente usa su ruta propia de preflight, no el legado X02.",
+        "evidence": [
+          ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json",
+          ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/relocation_verification.json",
+          ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/guarded-staging-replay.log",
+          ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+        ],
+        "links": [
+          "XPR-COORD-OBL-PROFILES",
+          "XPR-TSK-ASIS-Q01-06"
+        ],
+        "acceptance": "Sin cierre integral: laboratorio y oráculos conservados, retiro e instalación excluidos.",
+        "test": "Verificar R100/hash/modo, mapa inverso y localizadores efectivos por ruta, incluidas colisiones y fallas de admisión.",
+        "next": "Admitir sólo rutas activas mediante revisión; no migrar de nuevo las congeladas.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-Q01-06",
+        "purpose": "Validar localizadores de aprovisionamiento y X02 en repositorios reubicados.",
+        "need": "Sí para el perfil contractual, fuera de la puerta de distribuibles propios.",
+        "priority": "P1",
+        "decision": "future",
+        "reason": "La cualificación de consumidores y readiness han sido revisadas con residuales. 250/287 no habilita adquisición; preflight sin originales no sustituye X02.",
+        "evidence": [
+          ".agents/workspace/build-engineering/runs/w03-as-is-0005/XPR-TSK-ASIS-Q01-06/consumer_qualification.json",
+          ".agents/workspace/build-engineering/runs/w03-as-is-0005/XPR-TSK-ASIS-Q01-06/admission_readiness.json",
+          ".agents/workspace/build-engineering/runs/w03-as-is-0005/XPR-TSK-ASIS-Q01-06/location-tests.log"
+        ],
+        "links": [
+          "XPR-COORD-OBL-PROFILES",
+          "XPR-TSK-ASIS-Q01-07"
+        ],
+        "acceptance": "No se concede aceptación del consumo operativo de X02 ni del cambio de todas las rutas.",
+        "test": "Revisar por consumidor aprobado la raíz explícita, falta de inventario, colisión/import ambiguo y evidencia anterior 250/287.",
+        "next": "Mantener sólo los consumidores activos preparados con alcance y autoridad; retirar prioridad de ensayos repetidos.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-Q02-05",
+        "purpose": "Preservar procedencia e inventario histórico sin regenerar artefactos.",
+        "need": "Sí como custodia; no como bloqueo de la distribución propia.",
+        "priority": "P2",
+        "decision": "local_criterion_met",
+        "reason": "Replay preservó diez registros y cinco identidades no localizadas; fixtures no modifican esa adjudicación ni convierten faltantes en originales.",
+        "evidence": [
+          ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/frozen-identity-replay.json",
+          ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/identity-fixtures.log",
+          ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/relocation_verification.json"
+        ],
+        "links": [
+          "XPR-COORD-OBL-PROFILES",
+          "XPR-TSK-ASIS-Q02-06"
+        ],
+        "acceptance": "Criterio local de preservación del inventario; sin aceptación de todas las rutas ni reconstrucción histórica total.",
+        "test": "Revisar cuatro renombres R100 y verifica cinco SHA y documentos congelados con fixtures puramente locales.",
+        "next": "Conservar la bitácora de alcance y no repetir búsqueda sin una fuente nueva.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-Q02-06",
+        "purpose": "Asegurar que consumidores de reconstrucción histórica resuelven sus rutas.",
+        "need": "La necesidad operativa del Sprint pasó a la ruta de insumos propios; la custodia histórica conserva valor.",
+        "priority": "P2",
+        "decision": "superseded",
+        "reason": "La ruta vigente verifica insumos propios sin los cuatro originales; el replay histórico test_recover/check_historical_zip no es condición del nuevo gate. Los objetos y localizadores históricos se conservan.",
+        "evidence": [
+          ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0005/XPR-TSK-ASIS-Q02-06/consumer_qualification.json",
+          ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0005/XPR-TSK-ASIS-Q02-06/admission_readiness.json",
+          ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-Q02-07",
+          "SPRINT-OWN-REFERENCES",
+          "XPR-COORD-OBL-PROFILES"
+        ],
+        "acceptance": "Sustituido sólo como prerrequisito operacional, no una aceptación de la tarea original ni de construcción.",
+        "test": "Probar ruta vigente sin binarios ni lectores de archivo congelado; conservar una comprobación sintética de los localizadores históricos.",
+        "next": "Adjudicar consumidores aún vivos; no regenerar un piloto como criterio nuevo.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-Q03-03",
+        "purpose": "Separar las cuatro discrepancias históricas y preparar insumos de calidad.",
+        "need": "Sí para explicar límites; no reiterar el mismo análisis en cada corte.",
+        "priority": "P2",
+        "decision": "local_criterion_met",
+        "reason": "Se materializó el diferencial acotado con impedimentos; no demuestra las 30 adquisiciones X02 ni renderización.",
+        "evidence": [
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/quality-diff.json",
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/execution-state.json",
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/findings.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-Q03-04",
+          "XPR-COORD-OBL-PROFILES"
+        ],
+        "acceptance": "Sólo criterio local de aislamiento; falta adjudicar supuestos y prerrequisitos de efectos reservados.",
+        "test": "Contrastar las cuatro discrepancias con sus revisiones y separar cambios de número de línea de contenido.",
+        "next": "Reutilizar las decisiones históricas para no repetir catálogos ni afectaciones de DNS.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-Q03-04",
+        "purpose": "Distinguir deriva real de catálogos y documentar las precondiciones de render.",
+        "need": "Sí para trazabilidad histórica, no bloquea el gate de fuente actual.",
+        "priority": "P1",
+        "decision": "local_criterion_met",
+        "reason": "La verificación reporta 13 preimágenes y 4 parches, más discriminantes de cardinalidad y procedencia; la preparación documental no es render ni adquisición.",
+        "evidence": [
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/verification.json",
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/catalog-discriminant.json",
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/catalog-line-provenance.json",
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/documentary-readiness.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-Q03-05",
+          "XPR-COORD-OBL-PROFILES"
+        ],
+        "acceptance": "Criterio local de reproducción y clasificación; no aceptar render ni obligaciones X02.",
+        "test": "Comprobar firmas por revisión, igualdad de totales con contenido distinto y desplazamiento de líneas; no regenerar TSV.",
+        "next": "Conservar legados y usar la proyección vigente sólo para verificaciones adjudicadas.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-Q03-05",
+        "purpose": "Preservar discriminantes y reubicar ocho evidencias de calidad.",
+        "need": "Sí para custodia; sólo intervenir rutas todavía ejecutadas.",
+        "priority": "P2",
+        "decision": "local_criterion_met",
+        "reason": "El replay de catálogo y procedencia acredita equivalencia local; los oráculos históricos no pasan a ser requisitos de publicación.",
+        "evidence": [
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/catalog-replay.json",
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/line-provenance-replay.json",
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/relocation_verification.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-Q03-06",
+          "SPRINT-OWN-QUALITY-GATE"
+        ],
+        "acceptance": "Sólo preservación y equivalencia; admisión de consumidores activos separada.",
+        "test": "Validar identidades de las ocho rutas y que la matriz detecte contenido cambiado con igual cardinalidad.",
+        "next": "Transferir pendientes de consumidores a Q03-06 según evidencia, no duplicar los replays.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-Q03-06",
+        "purpose": "Validar rutas e identidad de consumidores que sí soportan el gate actual.",
+        "need": "Sí para la parte que puede afectar el Sprint; la parte archivada queda fuera.",
+        "priority": "P0",
+        "decision": "sprint",
+        "reason": "La revisión histórica no sustituye las pruebas de consumidores activos. Ya existe preflight sin originales, pero no acredita todas las rutas, destino ni paquete autorizado.",
+        "evidence": [
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/consumer_qualification.json",
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/admission_readiness.json",
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0005/XPR-TSK-ASIS-Q03-06/manifest_relocation_proposal.json",
+          ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+        ],
+        "links": [
+          "SPRINT-OWN-QUALITY-GATE",
+          "SPRINT-OWN-REFERENCES",
+          "XPR-COORD-OBL-NATIVE"
+        ],
+        "acceptance": "No aceptar aún: sólo tratar como vigente lo consumido por pruebas/build actuales; conservar los ocho expedientes.",
+        "test": "Probar rutas activas en copia limpia con negativos de raíz, colisión e identidad; mantener por separado test nativo.",
+        "next": "Clasificar las ocho rutas y llevar al gate sólo fallas que puedan afectar el distribuible propio.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R01-03",
+        "purpose": "Distinguir atraso, reinicio y nueva instancia HLS.",
+        "need": "Evitar atribuir a reinicio una ventana que también puede aparecer por atraso.",
+        "priority": "P1",
+        "decision": "sprint",
+        "reason": "El criterio local no acredita reproducción en Roku. La ventana propia distingue cierre terminal de listas atrasadas o sin segmentos; falta contrastar el cese y recuperación en hardware con una fuente controlada.",
+        "evidence": [
+          ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/findings.json",
+          ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/verification.json",
+          ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/qualification.rst",
+          "build/roku-only/node/manifest_endlist.green.log"
+        ],
+        "links": [
+          "manifest-reload-ownership",
+          "XPR-TSK-ASIS-R01-04",
+          "manifest-segment-recovery",
+          "SPRINT-OWN-ROKU"
+        ],
+        "acceptance": "Criterio documental acreditable; sin aceptación formal, funcional ni nativa.",
+        "test": "Contraste HLS-01/HLS-04 y pares con discriminante, sin repetir campañas. Terminal actual, atrasado y sin segmentos.",
+        "next": "Mantener los controles actuales y contrastar la reacción del nodo Video al final de una ventana, sólo en la campaña autorizada.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R01-05",
+        "purpose": "Preservar oráculos de identidad de instancias HLS.",
+        "need": "Separar procedencia remota de generación local incluso con ventana repetida.",
+        "priority": "P1",
+        "decision": "local_criterion_met",
+        "reason": "El sucesor conserva siete filas y añade cuatro casos; sólo prueba modelo.",
+        "evidence": [
+          ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/behavior_preservation.json",
+          ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/code_quality_review.json",
+          ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py"
+        ],
+        "links": [
+          "manifest-reload-ownership",
+          "manifest-segment-recovery"
+        ],
+        "acceptance": "Criterio de modelo aislado acreditable; sin aceptación formal, funcional ni nativa.",
+        "test": "Igualdad individual de esperado, observado y veredicto; negativos tiempo/ventana preservados.",
+        "next": "Adjudicar sólo el oráculo; mantener ejecución del producto separada.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R01-06",
+        "purpose": "Custodiar medios y evidencia HLS con mapas reversibles.",
+        "need": "No perder preimágenes ni activar consumidores históricos.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "24 rutas: un movimiento candidato y 23 retenidas; custodia no equivale a admisión.",
+        "evidence": [
+          ".agents/workspace/hls-characterization/runs/w01-as-is-0005/XPR-TSK-ASIS-R01-06/migration_inventory.json",
+          ".agents/workspace/hls-characterization/runs/w01-as-is-0005/XPR-TSK-ASIS-R01-06/relocation_verification.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R01-07"
+        ],
+        "acceptance": "Sin aceptación; conservar pendiente fuera de la ruta crítica de este sprint.",
+        "test": "Contrastar inventario y piloto estático; no ejecutar muestras o consumidores.",
+        "next": "Atender sólo referencias vigentes que bloqueen un control.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R01-07",
+        "purpose": "Resolver consumidores o localizadores HLS residuales.",
+        "need": "Separar referencias compartidas, retenidas y vigentes.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "Ocho filas y dos decisiones; 16 remisiones sin alterar; dependencia dinámica pendiente.",
+        "evidence": [
+          ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/residual_consumer_dispositions.json",
+          ".agents/workspace/hls-characterization/runs/w01-as-is-0006/XPR-TSK-ASIS-R01-07/consumer_resolution.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R01-08"
+        ],
+        "acceptance": "Sin aceptación; conservar pendiente fuera de la ruta crítica de este sprint.",
+        "test": "Verificar cada localizador y preimagen cuando se necesite.",
+        "next": "No reabrir el lote completo; elevar sólo un consumidor de sprint identificado.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R02-03",
+        "purpose": "Conciliar intento, host, resultados tardíos y seek de Bridge.",
+        "need": "Separar correlación documental de propiedad del reproductor.",
+        "priority": "P1",
+        "decision": "local_criterion_met",
+        "reason": "Cuatro hallazgos y 11 localizadores cubren resultado tardío, host cambiado, retiro sin SID y playing ajeno.",
+        "evidence": [
+          ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/findings.json",
+          ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/verification.json",
+          ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/qualification.rst"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R02-04",
+          "bridge-session-lifetime"
+        ],
+        "acceptance": "Criterio documental acreditable; sin aceptación formal, funcional ni nativa.",
+        "test": "Cruce BR/D02/SEM con oráculos separados; sin cambio de protocolo.",
+        "next": "Adjudicar criterio documental; reservar cualificación del complemento a su ámbito.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R02-05",
+        "purpose": "Preservar la correlación de sesión, resultado y seek por intento.",
+        "need": "La generación anterior no acredita propiedad aunque coincida el nodo.",
+        "priority": "P1",
+        "decision": "local_criterion_met",
+        "reason": "Ocho filas históricas equivalentes y cuatro nuevas; no ejecución del protocolo nativo.",
+        "evidence": [
+          ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/behavior_preservation.json",
+          ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/code_quality_review.json",
+          ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py"
+        ],
+        "links": [
+          "live-vod-attempt-state",
+          "bridge-session-lifetime"
+        ],
+        "acceptance": "Criterio de modelo aislado acreditable; sin aceptación formal, funcional ni nativa.",
+        "test": "Negativos SID-only y HTTP-only preservados.",
+        "next": "Adjudicar sólo el modelo y tratar el complemento en campaña separada.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R02-06",
+        "purpose": "Custodiar los expedientes de sesión y correlación.",
+        "need": "Preservar genealogía Bridge sin inducir dependencia obligatoria.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "19 rutas: dos movimientos candidatos y 17 retenidas; sin admisión operativa.",
+        "evidence": [
+          ".agents/workspace/connection-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R02-06/migration_inventory.json",
+          ".agents/workspace/connection-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R02-06/relocation_verification.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R02-07"
+        ],
+        "acceptance": "Sin aceptación; conservar pendiente fuera de la ruta crítica de este sprint.",
+        "test": "Comparar identidad y consumidor de la ruta requerida.",
+        "next": "Mantener archivos congelados salvo evidencia de uso de una prueba del complemento.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R02-07",
+        "purpose": "Conciliar consumidores residuales de correlación.",
+        "need": "No hacer depender Roku sin PC de un consumidor histórico.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "Cuatro filas, una decisión y 15 remisiones no modificadas; sin comprobación dinámica.",
+        "evidence": [
+          ".agents/workspace/connection-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R02-07/residual_consumer_dispositions.json",
+          ".agents/workspace/connection-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R02-07/consumer_resolution.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R02-08",
+          "desktop-optional-boundaries"
+        ],
+        "acceptance": "Sin aceptación; conservar pendiente fuera de la ruta crítica de este sprint.",
+        "test": "Preimagen y localizador al usar una ruta autorizada.",
+        "next": "Reabrir por uso explícito del complemento, no por inventario.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R03-03",
+        "purpose": "Mapear propiedad TS y entrega de bytes.",
+        "need": "Separar aceptación, envío parcial, sucesor retenido, PMT y cierre.",
+        "priority": "P1",
+        "decision": "local_criterion_met",
+        "reason": "Cinco hallazgos y 16 localizadores describen las fronteras sin red real.",
+        "evidence": [
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/findings.json",
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/verification.json",
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/qualification.rst"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R03-04",
+          "ts-proxy-transfer-lifetime"
+        ],
+        "acceptance": "Criterio documental acreditable; sin aceptación formal, funcional ni nativa.",
+        "test": "Cruce TS-01–06 y dobles de listener, cliente, origen y sucesor.",
+        "next": "Adjudicar matriz; comprobar continuidad productiva por separado.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R03-05",
+        "purpose": "Preservar oráculos TS de entrega, recursos y cierre.",
+        "need": "El intento de cierre no demuestra cierre confirmado.",
+        "priority": "P1",
+        "decision": "local_criterion_met",
+        "reason": "Siete comparaciones exactas y cuatro nuevas, con negativos sobre entrega y cierre.",
+        "evidence": [
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/behavior_preservation.json",
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/code_quality_review.json"
+        ],
+        "links": [
+          "ts-proxy-transfer-lifetime",
+          "ts-proxy-audio-packets"
+        ],
+        "acceptance": "Criterio de modelo aislado acreditable; sin aceptación formal, funcional ni nativa.",
+        "test": "Separar aceptación/entrega y stop/cierre en el modelo.",
+        "next": "Adjudicar sólo el modelo; mantener las pruebas productivas separadas.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R03-06",
+        "purpose": "Custodiar documentos históricos de recursos y reconstrucción TS.",
+        "need": "Mantener una relación estable de revisiones y rutas del transporte.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "22 rutas: un movimiento candidato y 21 retenidas; sin prueba de consumo actual de todo el lote.",
+        "evidence": [
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/migration_inventory.json",
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/relocation_verification.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R03-07"
+        ],
+        "acceptance": "Sin aceptación; conservar pendiente fuera de la ruta crítica de este sprint.",
+        "test": "Verificar ruta/hash de un registro antes de usarlo.",
+        "next": "Resolver sólo el registro necesario para una prueba de recursos activa.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R03-07",
+        "purpose": "Resolver referencias residuales TS sin conceder admisión.",
+        "need": "Conservar seguimiento de recursos sin cargar consumidores congelados.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "Dos filas, una decisión y 20 remisiones no modificadas; no se acredita ejecución.",
+        "evidence": [
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R03-07/residual_consumer_dispositions.json",
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R03-07/consumer_resolution.json"
+        ],
+        "links": [
+          "ts-proxy-transfer-lifetime"
+        ],
+        "acceptance": "Sin aceptación; conservar pendiente fuera de la ruta crítica de este sprint.",
+        "test": "Comprobar cuando una ejecución autorizada necesite un localizador concreto.",
+        "next": "Resolver sólo dependencias observadas del transporte propio.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R04-04",
+        "purpose": "Cualificar oráculos de identidad Range, PTS y limpieza.",
+        "need": "Extremos PTS iguales no identifican continuidad ni un intento acredita borrado.",
+        "priority": "P1",
+        "decision": "sprint",
+        "reason": "El comportamiento VOD verificado conserva el límite de duración, evita retrocesos al pedir avance y mantiene el control existente; no acredita límites físicos de reproducción.",
+        "evidence": [
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/test-results.json",
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/test.log",
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/qualification.rst",
+          ".agents/workspace/connection-lifecycle/runs/coord-value-sprint/vod-seek-green.log"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R04-03",
+          "native-format-handoff",
+          "native-media-selection",
+          "SPRINT-OWN-ROKU"
+        ],
+        "acceptance": "Criterio de modelo aislado acreditable; sin aceptación formal, funcional ni nativa.",
+        "test": "Siete casos sintéticos de identidad, PTS, cancelación y eliminación. Avance cerca del límite sin retroceder, retroceso y conservación de pausa.",
+        "next": "Conservar el resultado local de seek y observar la continuidad del título en una cualificación autorizada.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R04-05",
+        "purpose": "Preservar oráculos de identidad Range y estimación de duración.",
+        "need": "Distinguir entidades de igual tamaño, discontinuidad y borrado fallido.",
+        "priority": "P1",
+        "decision": "local_criterion_met",
+        "reason": "Siete comparaciones y cuatro casos adicionales; equivalencia semántica de modelo.",
+        "evidence": [
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/behavior_preservation.json",
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/code_quality_review.json"
+        ],
+        "links": [
+          "media-evidence-freshness",
+          "XPR-TSK-ASIS-R04-04"
+        ],
+        "acceptance": "Criterio de modelo aislado acreditable; sin aceptación formal, funcional ni nativa.",
+        "test": "Contrastar ETag, extremos PTS y borrado con negativos.",
+        "next": "Mantener estimación separada de duración observada sobre el nodo.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R04-06",
+        "purpose": "Custodiar expedientes de duración y registros compartidos.",
+        "need": "Conservar vínculo entre ventanas, manifiestos, registro y fuente.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "Nueve rutas: un movimiento candidato y ocho retenidas; no acredita transferencia.",
+        "evidence": [
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/migration_inventory.json",
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/relocation_verification.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R04-07"
+        ],
+        "acceptance": "Sin aceptación; conservar pendiente fuera de la ruta crítica de este sprint.",
+        "test": "Conciliar ruta e identidad exclusivamente para uso autorizado.",
+        "next": "Mantener el expediente congelado fuera del camino crítico del producto.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R04-07",
+        "purpose": "Resolver el consumidor residual de duración y Range.",
+        "need": "Cerrar la deuda de ruta sólo si reaparece un consumidor real.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "Una disposición y ocho remisiones no modificadas; la propuesta no actualiza consumidores activos.",
+        "evidence": [
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R04-07/residual_consumer_dispositions.json",
+          ".agents/workspace/resource-lifecycle/runs/w01-as-is-0006/XPR-TSK-ASIS-R04-07/consumer_resolution.json"
+        ],
+        "links": [
+          "native-format-handoff"
+        ],
+        "acceptance": "Sin aceptación; conservar pendiente fuera de la ruta crítica de este sprint.",
+        "test": "Confirmar digest y resolución sin inferir dinámica por grep.",
+        "next": "Mantener retención hasta que un control de duración la requiera.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R05-03",
+        "purpose": "Conciliar inventario, PID/ordinal y elección manual de pista.",
+        "need": "Separar selección solicitada, retorno directo y audio audible.",
+        "priority": "P1",
+        "decision": "local_criterion_met",
+        "reason": "Cuatro hallazgos y 15 localizadores cruzan AUD/D03 sin salida física.",
+        "evidence": [
+          ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/findings.json",
+          ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/verification.json",
+          ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/qualification.rst"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R05-04",
+          "audio-track-ownership"
+        ],
+        "acceptance": "Criterio documental acreditable; sin aceptación formal, funcional ni nativa.",
+        "test": "Contraste documental de inventario desconocido/retendido/vacío.",
+        "next": "Adjudicar matriz y definir prueba física de audibilidad separada.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R05-05",
+        "purpose": "Preservar oráculos de inventario y selección de pista.",
+        "need": "No equiparar PID, ordinal, idioma solicitado y salida realmente audible.",
+        "priority": "P1",
+        "decision": "local_criterion_met",
+        "reason": "Ocho comparaciones exactas y cuatro adicionales, incluido retorno directo.",
+        "evidence": [
+          ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/behavior_preservation.json",
+          ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/code_quality_review.json"
+        ],
+        "links": [
+          "audio-track-ownership",
+          "playback-track-controls"
+        ],
+        "acceptance": "Criterio de modelo aislado acreditable; sin aceptación formal, funcional ni nativa.",
+        "test": "Revisar igualdad de casos y preservación de negativo PID/ordinal/idioma.",
+        "next": "Adjudicar el modelo; mantener audibilidad y pista efectiva como cualificación nativa.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R05-06",
+        "purpose": "Custodiar evidencia de pista, preferencias y admisión.",
+        "need": "No readmitir recursos ni ejecutar medios heredados por reubicar registros.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "24 rutas: una migración candidata y 23 retenidas; no hay admisión implícita.",
+        "evidence": [
+          ".agents/workspace/audio-equivalence/runs/w01-as-is-0005/XPR-TSK-ASIS-R05-06/migration_inventory.json",
+          ".agents/workspace/audio-equivalence/runs/w01-as-is-0005/XPR-TSK-ASIS-R05-06/relocation_verification.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R05-07"
+        ],
+        "acceptance": "Sin aceptación; conservar pendiente fuera de la ruta crítica de este sprint.",
+        "test": "Verificar hash y consumidor antes de trasladar una ruta concreta.",
+        "next": "No abrir medios históricos; atender referencias consumidas por un criterio activo.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R05-07",
+        "purpose": "Resolver localizadores residuales de transición y orden de audio.",
+        "need": "No inferir independencia por ausencia de coincidencias literales.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "Tres filas, una decisión y 21 remisiones retenidas; no autoriza ejecutar el consumidor.",
+        "evidence": [
+          ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/residual_consumer_dispositions.json",
+          ".agents/workspace/audio-equivalence/runs/w01-as-is-0006/XPR-TSK-ASIS-R05-07/consumer_resolution.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R05-08",
+          "audio-track-ownership"
+        ],
+        "acceptance": "Sin aceptación; conservar pendiente fuera de la ruta crítica de este sprint.",
+        "test": "Contrastar referencia relativa y autoridad antes de ejecutar cualquier consumidor.",
+        "next": "Conservar medios/operaciones reservados y elevar sólo si una cualificación los requiere.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-Q01-07",
+        "purpose": "Disponer seis operaciones reservadas y 115 localizadores con preimagen.",
+        "need": "Sí en custodia y perfiles; ejecutar sólo con autorización distinta.",
+        "priority": "P2",
+        "decision": "local_criterion_met",
+        "reason": "Hay 115 disposiciones y expedientes por operación; P03 permanece en progreso. Propuestas no prueban uso ni cambian manifiestos originales.",
+        "evidence": [
+          ".agents/workspace/build-engineering/runs/w03-as-is-0006/XPR-TSK-ASIS-Q01-07/manifest_locator_dispositions.json",
+          ".agents/workspace/build-engineering/runs/w03-as-is-0006/XPR-TSK-ASIS-Q01-07/reserved_execution_decisions.json",
+          ".agents/workspace/build-engineering/runs/w03-as-is-0006/XPR-TSK-ASIS-Q01-07/execution-state.json"
+        ],
+        "links": [
+          "XPR-COORD-OBL-PROFILES"
+        ],
+        "acceptance": "Criterio local cumplido exclusivamente en disposición de los 115 registros, no en ejecución reservada ni cierre de Q01.",
+        "test": "Conciliar los 115 localizadores y los seis expedientes por digest antes de cualquier cambio activo.",
+        "next": "Conservar los 115 localizadores y seis expedientes. Falta equivalencia de ambos sucesores, preimagen, reversión y custodia para el cierre integral; no ejecutar las operaciones reservadas.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-Q02-07",
+        "purpose": "Disponer dos operaciones reservadas y 64 referencias de procedencia.",
+        "need": "Sí, como custodia de reconstrucción; no hace falta construir para aceptar la disposición.",
+        "priority": "P2",
+        "decision": "local_criterion_met",
+        "reason": "Se registraron 64 decisiones y los dos expedientes; P03 en progreso identifica alcance no terminable sin autoridad, no una falla del inventario.",
+        "evidence": [
+          ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0006/XPR-TSK-ASIS-Q02-07/manifest_locator_dispositions.json",
+          ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0006/XPR-TSK-ASIS-Q02-07/reserved_execution_decisions.json",
+          ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0006/XPR-TSK-ASIS-Q02-07/execution-state.json"
+        ],
+        "links": [
+          "XPR-COORD-OBL-PROFILES",
+          "SPRINT-OWN-REFERENCES"
+        ],
+        "acceptance": "Criterio local de disposición documental, sin ejecutar los dos arneses ni aceptar construcción.",
+        "test": "Cruzar los 64 registros por revisión/ruta/SHA, distinguir identidad de la variante posterior y comprobar sólo AST cuando aplique.",
+        "next": "Mantener reserva explícita; retirar cualquier vínculo operativo al legado sólo con evidencia del sustituto.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-Q03-07",
+        "purpose": "Conciliar las 40 referencias de manifiesto sin alterar evidencia.",
+        "need": "Sí como trazabilidad; no hay una operación específica pendiente en esta unidad.",
+        "priority": "P2",
+        "decision": "local_criterion_met",
+        "reason": "Los expedientes contienen 40 registros por clasificación y decisiones; la existencia del mapa no prueba la ejecución de los lectores.",
+        "evidence": [
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0006/XPR-TSK-ASIS-Q03-07/manifest_locator_dispositions.json",
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0006/XPR-TSK-ASIS-Q03-07/manifest_locator_proposal.json",
+          ".agents/workspace/workspace-integrity/runs/w03-as-is-0006/XPR-TSK-ASIS-Q03-07/reserved_execution_decisions.json"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-Q03-06",
+          "SPRINT-OWN-QUALITY-GATE"
+        ],
+        "acceptance": "Criterio local de disposición trazable; no se acepta un retiro general ni una campaña.",
+        "test": "Contrastar 40 registros 1:1 por líneas, preimagen y destino, y verificar sólo consumidores vigentes asociados.",
+        "next": "Mantener lectores históricos sin ejecución y enviar sólo localizadores activos justificados a revisión.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D01-09",
+        "purpose": "Construir el lector de localizadores por identidad",
+        "need": "Conservar el criterio local ya ejecutado, sin reactivar consumidores antiguos.",
+        "priority": "P2",
+        "decision": "local_criterion_met",
+        "reason": "Hay lector y evidencia individual; no acreditan activación ni equivalencia global.",
+        "evidence": [
+          ".agents/workspace/agent-engineering/runs/coord-directed-adjudication/successors/manifest_locator_resolution.py",
+          ".agents/workspace/agent-engineering/runs/coord-directed-adjudication/evidence/XPR-TSK-ASIS-D01-09-locators.json"
+        ],
+        "links": [
+          "bridge-active-source-consumers"
+        ],
+        "acceptance": "Preimagen, identidad, postimagen y rechazo de colisiones verificables en el lector.",
+        "test": "Revisar los negativos y el recibo existente.",
+        "next": "Conservar el lector verificado en laboratorio. No aceptar la tarea completa sin la genealogía del padre y el contrato del overlay de 145 registros.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D02-09",
+        "purpose": "Componer la topología focal de callbacks",
+        "need": "Custodia del corte estático.",
+        "priority": "P2",
+        "decision": "superseded",
+        "reason": "El Bridge separado y la regresión activa cubren la ruta operacional; no hace falta componer el arnés histórico.",
+        "evidence": [
+          "desktop/bridge/XuperTvBridge.csproj",
+          "tests/desktop/d02_late_segment/replay.py"
+        ],
+        "links": [
+          "bridge-session-lifetime"
+        ],
+        "acceptance": "Retener el expediente sin acreditar la ruta dinámica.",
+        "test": "Revisar procedencia y regresión en fuente actual.",
+        "next": "Mantener transportes reales pendientes de cualificación.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-D03-09",
+        "purpose": "Componer sondeo focal de metadatos",
+        "need": "Custodiar el sondeo estático recuperable.",
+        "priority": "P2",
+        "decision": "superseded",
+        "reason": "El consumidor actual de metadatos y su regresión reemplazan la topología antigua en la operación.",
+        "evidence": [
+          "tests/desktop/d03_duplicate_stream/replay.py",
+          "desktop/bridge/XuperTvBridge.csproj"
+        ],
+        "links": [
+          "bridge-active-source-consumers"
+        ],
+        "acceptance": "No atribuir al sondeo evidencia de hardware.",
+        "test": "Prueba dirigida sobre fuente vigente sólo al cambiar el contrato.",
+        "next": "Preservar el Spike como revisión histórica.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R01-08",
+        "purpose": "Preparar resolución multimedia por raíz e identidad explícitas.",
+        "need": "Evitar basename fallback y raíz implícita al resolver fixtures.",
+        "priority": "P1",
+        "decision": "local_criterion_met",
+        "reason": "14 identidades, tres negativos y reversión exacta; no ejecución del consumidor.",
+        "evidence": [
+          ".agents/workspace/agent-engineering/runs/coord-directed-adjudication/evidence/laboratory.json",
+          ".agents/workspace/agent-engineering/runs/coord-directed-adjudication/evidence/XPR-TSK-ASIS-R01-08-media.json",
+          ".agents/workspace/agent-engineering/runs/coord-directed-adjudication/successors/media_input_resolution.py"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R01-07",
+          "manifest-segment-recovery"
+        ],
+        "acceptance": "Criterio local de preparación estática acreditable; sin aceptación formal ni ejecución de consumidor.",
+        "test": "Verificar 14 identidades, raíz explícita y reversión del índice.",
+        "next": "Adjudicar resolver puro y separar cualquier consumo de medios.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R02-08",
+        "purpose": "Preparar el arnés histórico de sesión con raíz declarada.",
+        "need": "Evitar resolver entradas Bridge implícitamente en el laboratorio.",
+        "priority": "P2",
+        "decision": "local_criterion_met",
+        "reason": "Tres entradas verificadas, una aserción preservada y reversión exacta; no se ejecutó el consumidor.",
+        "evidence": [
+          ".agents/workspace/agent-engineering/runs/coord-directed-adjudication/evidence/laboratory.json",
+          ".agents/workspace/agent-engineering/runs/coord-directed-adjudication/evidence/prepare_runtime_at_explicit_root.py",
+          ".agents/workspace/agent-engineering/runs/coord-directed-adjudication/evidence/XPR-TSK-ASIS-R02-08.diff"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R02-07",
+          "desktop-optional-boundaries"
+        ],
+        "acceptance": "Criterio local de preparación estática acreditable; sin aceptación formal ni ejecución de consumidor.",
+        "test": "Contrastar SHA y árbol; mantener el arnés sin ejecutar.",
+        "next": "Adjudicar sólo preparación estática sin introducir arnés Bridge en Roku-only.",
+        "executor": "XPR-COORD-01"
+      },
+      {
+        "id": "XPR-TSK-ASIS-R05-08",
+        "purpose": "Preparar el sucesor de inspección de audio con entradas expresas.",
+        "need": "Evitar cargas implícitas y conservar oráculos históricos.",
+        "priority": "P2",
+        "decision": "local_criterion_met",
+        "reason": "Cuatro entradas y 13 aserciones preservadas; reversión exacta sin procesamiento de medios.",
+        "evidence": [
+          ".agents/workspace/agent-engineering/runs/coord-directed-adjudication/evidence/laboratory.json",
+          ".agents/workspace/agent-engineering/runs/coord-directed-adjudication/evidence/inspect_audio_transition_with_explicit_inputs.py",
+          ".agents/workspace/agent-engineering/runs/coord-directed-adjudication/evidence/XPR-TSK-ASIS-R05-08.diff"
+        ],
+        "links": [
+          "XPR-TSK-ASIS-R05-07",
+          "playback-track-controls"
+        ],
+        "acceptance": "Criterio local de preparación estática acreditable; sin aceptación formal ni ejecución de consumidor.",
+        "test": "Verificar huella y composición estática; no ejecutar el consumidor.",
+        "next": "Adjudicar preparación, no funcionamiento ni audio audible.",
+        "executor": "XPR-COORD-01"
+      }
+    ]
+  }
 }
