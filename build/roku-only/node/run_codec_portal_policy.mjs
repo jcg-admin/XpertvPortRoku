@@ -22,7 +22,7 @@ const lab = mkdtempSync(join(tmpdir(), "xpr-codec-portal-"));
 try {
   writeFileSync(join(lab, "manifest"), "title=Codec transport probe\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
-  const fragments = ["catalog_timeout/transport_fixture.brs", "CodecPortalPolicyTests.brs", "check_value.brs"]
+  const fragments = ["catalog_timeout/TransportFixture.brs", "CodecPortalPolicyTests.brs", "check_value.brs"]
     .map((name) => readFileSync(new URL(name, tests), "utf8"));
   fragments[0] = fragments[0].split("sub Main()")[0];
   writeFileSync(entry, [code, ...fragments].join("\n"));

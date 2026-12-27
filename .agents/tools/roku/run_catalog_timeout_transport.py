@@ -25,7 +25,7 @@ def main():
         if code.count(before) != 1:
             raise SystemExit("Unexpected transport dependency boundary")
         code = code.replace(before, after)
-    fixture = (HERE / "transport_fixture.brs").read_bytes()
+    fixture = (HERE / "TransportFixture.brs").read_bytes()
     checker = (HERE.parent / "check_value.brs").read_bytes()
     result = run(args.brs, b"\n".join((code, fixture, checker)))
     print(result.stdout, end="")

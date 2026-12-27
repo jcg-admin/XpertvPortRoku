@@ -32,12 +32,12 @@ const attemptBudget = body.includes("PlanPortalAttemptBudget(")
 const requestCandidates = body.includes("ReadPortalRequestCandidates(")
   ? readFileSync(join(source, "source/PortalRequestCandidates.brs"), "utf8")
   : "";
-const support = here("transport_fixture.brs").split("sub Main()")[0]
+const support = here("TransportFixture.brs").split("sub Main()")[0]
   .replace('response:"{}"', 'response:"{""returnCode"":0}"');
 const temp = mkdtempSync(join(tmpdir(), "xpr-portal-terminal-"));
 try {
   const file = join(temp, "probe.brs");
-  writeFileSync(file, [body, responsePolicy, attemptBudget, requestCandidates, support, here("terminal_status_fixture.brs"), here("../check_value.brs")].join("\n"));
+  writeFileSync(file, [body, responsePolicy, attemptBudget, requestCandidates, support, here("TerminalStatusFixture.brs"), here("../check_value.brs")].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", temp, file], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
