@@ -27,9 +27,9 @@ class WindowsVerificationExecutorTests(unittest.TestCase):
                             r"\s*\$options = @\(\)\n\s*\$cases = (\d+)$", source)
         self.assertIsNotNone(session)
         runbook = SCRIPT.parents[2] / "doc/quality/windows-verification.rst"
-        documented = re.findall(r"(?m)^\s*\$count = (\d+)$",
-                                runbook.read_text(encoding="utf-8"))
-        self.assertEqual((session[1], documented), ("31", ["9", "31"]))
+        documented = re.search(r"y (\d+) controles de sesión", runbook.read_text(encoding="utf-8"))
+        self.assertIsNotNone(documented)
+        self.assertEqual((session[1], documented[1]), ("31", "31"))
 
     def test_runbook_does_not_recommend_the_incomplete_capture_path(self):
         runbook = SCRIPT.parents[2] / "doc/quality/windows-verification.rst"

@@ -25,4 +25,4 @@ class HarnessSelectionTests(unittest.TestCase):
         self.assertIn("d75669961f3fecc70651d15ce5680bfbdeebde7f", text)
         self.assertIn("-Scope NativeHarnesses -Harness Session", text)
         self.assertIn("listener = 9; session = 19", text)
-        self.assertIn("$count = 31", text)
+        self.assertIn("31 controles de sesión", text)

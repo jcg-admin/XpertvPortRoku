@@ -168,7 +168,7 @@ a ``listener``, lo cual crea otra carpeta de evidencia::
                2> (Join-Path $run 'compile.stderr.log')
            $compileExit = $LASTEXITCODE
            if ($null -eq $compileExit) { $compileExit = 'EXIT_CODE_UNKNOWN' }
-       $compileExit | Set-Content -LiteralPath (Join-Path $run 'compile.exit')
+           $compileExit | Set-Content -LiteralPath (Join-Path $run 'compile.exit')
            $ErrorActionPreference = 'Stop'
            if ($compileExit -isnot [int] -or $compileExit -ne 0) {
                throw 'Compilación del arnés no acreditada'
@@ -193,8 +193,9 @@ a ``listener``, lo cual crea otra carpeta de evidencia::
        $passed = @(Get-Content -LiteralPath $stdout | Where-Object { $_ -cmatch '^PASS ' })
        $unique = @($passed | Sort-Object -CaseSensitive -Unique)
        $failed = @(Get-Content -LiteralPath $stdout | Where-Object { $_ -cmatch '^FAIL(?:\s|$)' })
+       $errors = Get-Content -Raw -LiteralPath $stderr
        if ($passed.Count -ne $cases[$harness] -or $unique.Count -ne $cases[$harness] -or
-           $failed.Count -ne 0 -or (Get-Item -LiteralPath $stderr).Length -ne 0) {
+           $failed.Count -ne 0 -or -not [string]::IsNullOrEmpty($errors)) {
            throw 'Transcripción nativa no acreditada'
        }
        Write-Output $run
@@ -346,89 +347,18 @@ mensaje sin sustituir referencias ni activar repositorios remotos.
 Escenarios net48 con archivos NTFS y loopback
 --------------------------------------------
 
-Los siguientes comandos ejecutan únicamente los arneses compilados
-contra net48, no ``XuperTV-Bridge.exe``. El primero prueba nueve
-controles TCP con la lógica productiva del listener. El segundo prueba
-31 controles de propietario, STOP, SID reutilizado, limpieza y archivos
-temporales con fuentes productivas, procesos simulados y flujos en
-memoria. A diferencia de Stage 2, se ejecutan bajo net48; no acreditan
-WinForms, procesos FFmpeg de una sesión real ni el criterio ACL D05.
+En el corte vigente, usa el ejecutor offline descrito arriba para correr
+los arneses compilados contra net48, no ``XuperTV-Bridge.exe``. Éste exige
+9 controles TCP del listener y 31 controles de sesión. Si sólo falta
+una suite, usa ``-Scope NativeHarnesses`` y el selector ``-Harness``.
 
-.. code-block:: powershell
-
-   $oldTemp = $env:TEMP
-   $oldTmp = $env:TMP
-   try {
-       $env:TEMP = $lab
-       $env:TMP = $lab
-       foreach ($name in 'listener','session') {
-           $out = Join-Path $lab $name
-           if ($name -eq 'listener') {
-               $runner = 'tests/desktop/bridge_tcp_lifecycle/replay.py'
-               $options = @('--loopback')
-               $count = 9
-           } else {
-               $runner = 'tests/desktop/d02_late_segment/replay.py'
-               $options = @()
-               $count = 31
-           }
-           python -B $runner $sdk $out @options --net48-references $refs *> `
-               (Join-Path $lab "$name-compile.log")
-           $LASTEXITCODE | Set-Content (Join-Path $lab "$name-compile.exit")
-           if ($LASTEXITCODE -ne 0) { throw "No compiló el arnés $name" }
-           $compilerReceipt = Get-Content (Join-Path $lab "$name-compile.log")
-           if ($name -eq 'listener') {
-               $inputs = @{
-                   Declarations = (Join-Path $out 'ListenerLifecycle.cs')
-                   Fixture = (Join-Path $root 'tests/desktop/bridge_tcp_lifecycle/Loopback.cs')
-               }
-           } else {
-               $inputs = @{
-                   Declarations = (Join-Path $out 'Declarations.cs')
-                   Fixture = (Join-Path $root 'tests/desktop/d02_late_segment/Replay.cs')
-               }
-           }
-           foreach ($key in $inputs.Keys) {
-               $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $inputs[$key]).Hash.ToLowerInvariant()
-               if (@($compilerReceipt -ceq ("${key}_sha256=" + $hash)).Count -ne 1) {
-                   throw "Huella inesperada en $name para el insumo $key"
-               }
-           }
-           $exe = Join-Path $out 'Replay.exe'
-           $stdout = Join-Path $lab "$name.stdout.log"
-           $stderr = Join-Path $lab "$name.stderr.log"
-           (Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash |
-               Set-Content (Join-Path $lab "$name.sha256")
-           $p = Start-Process -FilePath $exe -PassThru -NoNewWindow `
-               -RedirectStandardOutput $stdout -RedirectStandardError $stderr
-           if (-not $p.WaitForExit(30000)) {
-               Stop-Process -InputObject $p -ErrorAction SilentlyContinue
-               $null = $p.WaitForExit(5000)
-               'TIMEOUT' | Set-Content (Join-Path $lab "$name.exit")
-               throw "Tiempo agotado en $name"
-           }
-           $p.ExitCode | Set-Content (Join-Path $lab "$name.exit")
-           $passed = @(Select-String -Path $stdout -Pattern '^PASS ')
-           $uniquePassed = @($passed.Line | Sort-Object -CaseSensitive -Unique)
-           $failed = @(Select-String -Path $stdout -Pattern '^FAIL(?:\s|$)')
-           if ($p.ExitCode -ne 0 -or $passed.Count -ne $count -or
-               $uniquePassed.Count -ne $count -or $failed.Count -ne 0 -or
-               (Get-Item -LiteralPath $stderr).Length -ne 0) {
-               throw "Salida inesperada en $name"
-           }
-       }
-   } finally {
-       $env:TEMP = $oldTemp
-       $env:TMP = $oldTmp
-   }
-
-Una etiqueta PASS repetida no sustituye un caso faltante. Conserva las
-etiquetas exactas y el recibo de ambos archivos C# de
-cada arnés, no sólo el total ni la huella del ejecutable. Compilar el fixture
-no es ejecutar net48. El recibo ``COMPILED_NOT_RUN`` sólo acredita
-compilación; registra por separado salida y etiquetas de ``Replay.exe``.
-Si faltan los insumos, registra ``NOT_RUN``; no
-uses otro runtime como sustituto.
+Conserva el recibo, las huellas de los archivos C#, stdout, stderr y el
+código de salida. Una etiqueta PASS repetida no sustituye un caso
+faltante. ``COMPILED_NOT_RUN`` sólo acredita compilación; ``TIMEOUT``,
+``EXIT_CODE_UNKNOWN`` y ``CAPTURE_INCOMPLETE`` no acreditan ejecución PASS.
+Los arneses no demuestran operación WinForms o FFmpeg en una sesión
+real, ni cierre del criterio ACL D05. Para ``d7566996``, usa la
+continuación histórica separada, con sus conteos propios.
 
 BrightScript, FFmpeg, entrega HLS y huellas
 ------------------------------------------
