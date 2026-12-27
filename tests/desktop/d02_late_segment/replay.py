@@ -24,7 +24,8 @@ def main():
     output.mkdir()
     src = desktop_source_path(ROOT, "bridge")
     original = src.read_bytes()
-    text = original.decode("utf-8-sig")
+    # Conserva la huella original; estabiliza únicamente las declaraciones generadas.
+    text = original.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
     companion = src.with_name("BridgeHttpResponse.cs")
     response_source = companion.read_text(encoding="utf-8-sig") if companion.is_file() else text
     start = response_source.index("        private static bool SendJson")
@@ -68,8 +69,9 @@ def main():
         fragment = fragment[:last] + fragment[last:].replace(old, "", 1)
     declarations = output / "Declarations.cs"
     fixture = HERE / "Replay.cs"
-    declarations.write_text("using System; using System.IO; using System.Text; using System.Diagnostics; using System.Threading;\n"
-                            "internal sealed partial class Replay {\n" + fragment + "}\n")
+    preamble = ("using System; using System.IO; using System.Text; using System.Diagnostics; using System.Threading;\n"
+                "internal sealed partial class Replay {\n")
+    declarations.write_bytes((preamble + fragment + "}\n").encode("utf-8"))
     if args.net48_references is None:
         config = output / "Replay.runtimeconfig.json"
         config.write_text('{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"8.0.34"}}}')
