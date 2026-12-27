@@ -65,5 +65,14 @@ sub Main()
     m.video.audioTrack = "english"
     OnAvailableAudioTracks(signal)
     check_value("Installed replacement applies preference to its available tracks", true, m.autoAudioPicked and m.video.audioTrack = "latin")
+    m.autoAudioPicked = false
+    m.video.audioTrack = "french"
+    m.video.availableAudioTracks = [{Track:"french", Language:"fra", Description:"Español Latino"}, {Track:"english", Language:"eng", Name:"Spanish commentary"}]
+    OnAvailableAudioTracks(signal)
+    check_value("Conflicting names do not outrank explicit non-Spanish language", true, not m.autoAudioPicked and m.video.audioTrack = "french")
+    m.autoAudioPicked = false
+    m.video.availableAudioTracks = [{Track:"french", Language:"fra", Description:"Español Latino"}, {Track:"spanish", Language:"spa"}]
+    OnAvailableAudioTracks(signal)
+    check_value("Explicit Spanish wins over a misleading descriptive label", true, m.autoAudioPicked and m.video.audioTrack = "spanish")
     print "FAILURES="; m.failures.ToStr()
 end sub
