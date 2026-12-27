@@ -1944,6 +1944,9 @@ sub OnVideoState(event as Object)
         end if
     end if
     state = event.GetData()
+    if state = "error" and m.osdMode = "vod" and m.vodPlaybackState = "PLAYBACK_LOADING"
+        if m.video.content = invalid then return
+    end if
     currentState = m.video.state
     ' Un aviso en cola no debe proyectar otro estado sobre el Video actual.
     if state = "paused" or state = "buffering"
