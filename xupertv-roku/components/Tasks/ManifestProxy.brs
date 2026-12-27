@@ -255,8 +255,20 @@ sub IngestManifest(body as String, origin as String)
                 pending = pending + ln + Chr(10)
             else if ln = "#EXT-X-GAP" or Left(ln, 25) = "#EXT-X-PROGRAM-DATE-TIME:"
                 pending = pending + ln + Chr(10)
-            else if Left(ln, 22) = "#EXT-X-TARGETDURATION:" or Left(ln, 15) = "#EXT-X-VERSION:"
-                ' Estos metadatos pertenecen a toda la lista, no al segmento.
+            else if Left(ln, 22) = "#EXT-X-TARGETDURATION:"
+                ' Una alterna más corta no reduce el objetivo de la ventana publicada.
+                target = HlsSafeRangeInteger(Mid(ln, 23))
+                if target <> invalid and m.headerTpl <> invalid
+                    for each previousLine in m.headerTpl.Split(Chr(10))
+                        if Left(previousLine, 22) = "#EXT-X-TARGETDURATION:"
+                            previousTarget = HlsSafeRangeInteger(Mid(previousLine, 23))
+                            if previousTarget <> invalid and previousTarget > target then ln = previousLine
+                            exit for
+                        end if
+                    end for
+                end if
+                header = header + ln + Chr(10)
+            else if Left(ln, 15) = "#EXT-X-VERSION:"
                 header = header + ln + Chr(10)
             else if Left(ln, 7) = "#EXTM3U" or Left(ln, 7) = "#EXT-X-"
                 if not sawSeg
