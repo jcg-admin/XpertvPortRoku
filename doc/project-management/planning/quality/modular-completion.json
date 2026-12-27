@@ -1009,6 +1009,63 @@
         "kind": "bright_script",
         "passed": 11
       }
+    },
+    {
+      "key": "live-fallback-after-current-buffering",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Probar una alterna tras stopped/closed si el intento vigente había confirmado buffering.",
+      "outcome": "La época y el estado deben coincidir; STOP intencional y una fuente nueva no consumen otra ruta.",
+      "residual": "No acredita que la causa de 0006 sea la misma ni que la alterna reproduzca físicamente.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "5d091225abb682e1eec28e5f263244cb7904c57b",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-startup-continuity/cold-live.log",
+        "sha256": "ef50018c20d47cfc3188c50baf6609c65b84d4054b6adc6333b6afc586880f14",
+        "kind": "bright_script",
+        "passed": 18
+      }
+    },
+    {
+      "key": "hls-preserve-program-time-per-segment",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar el ancla temporal original del segmento que sigue visible al recortar.",
+      "outcome": "La ventana no usa la marca del segmento expulsado como encabezado vigente.",
+      "residual": "No se infieren marcas ausentes ni se verifica latencia o sincronía del canal físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "5d091225abb682e1eec28e5f263244cb7904c57b",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-startup-continuity/pdt-green.log",
+        "sha256": "37bad0dd1390827c8f4a5142e3ce3db0ea0a428c814e50926d31207a3b2b6623",
+        "kind": "bright_script",
+        "passed": 3
+      }
+    },
+    {
+      "key": "live-options-ready-category-only",
+      "parent": "scenegraph-navigation-controls",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Ignorar Options con la guía cerrada si sólo se conservan filas de una categoría anterior.",
+      "outcome": "Carga y error no mutan favoritos; una categoría lista conserva la acción.",
+      "residual": "Pendiente comprobar control remoto y foco en Roku.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "5d091225abb682e1eec28e5f263244cb7904c57b",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-startup-continuity/options-green.log",
+        "sha256": "ff80be890742e62ef0fdcf568c4b79d68993cffabafd5e32365152735d940e30",
+        "kind": "bright_script",
+        "passed": 13
+      }
     }
   ]
 }
