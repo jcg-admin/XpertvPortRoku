@@ -120,6 +120,7 @@ class OwnedSourceStageTest(unittest.TestCase):
             self.prepare(stage / "moved")
             for label, extra, overrides in (
                 ("second-site", old, {old: valid}),
+                ("other-file", "components/Other.brs", {"components/Other.brs": valid}),
                 ("same-site-twice", current, {current: valid + exact + b"\n"}),
                 ("different-path", current, {current: valid.replace(b"live.m3u8", b"other.m3u8")}),
                 ("additional-loopback", current, {

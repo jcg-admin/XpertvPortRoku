@@ -41,7 +41,11 @@ PRIVATE = rb"\b(?:127\.\d{1,3}|10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2[0-9]|3[01])
 OWNED_CHANNEL = "xupertv-roku"
 OWNED_ENTRYPOINT = "source/Main.brs"
 LEGACY_ENTRYPOINT = "source/main.brs"
-OWNED_VIDEO_LOOPBACK_SITE = (
+OWNED_LIVE_LOOPBACK_PATHS = {
+    "components/VideoPlayer.brs",
+    "components/LiveManifestTransport.brs",
+}
+OWNED_LIVE_LOOPBACK_SITE = (
     b'    url = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"'
 )
 
@@ -81,6 +85,7 @@ def roku_version(stage):
 
 def validate(stage, inventory, *, owned=False):
     """Rechaza referencias rotas, herramientas y destinos privados fijos."""
+    owned_loopback_seen = False
     for path in sorted(inventory):
         data = (stage / path).read_bytes()
         if PurePosixPath(path).suffix not in {".brs", ".xml", ".json"} and path != "manifest":
@@ -92,10 +97,11 @@ def validate(stage, inventory, *, owned=False):
             raise ValueError(f"Legacy OTA dependency in {path}")
         allowed_loopback = {"components/5ac93.brs", "components/Tasks/TsAudioProxy.brs"}
         scan = data.replace(b"127.0.0.1", b"localhost") if path in allowed_loopback else data
-        if owned and path == "components/VideoPlayer.brs":
+        if owned and path in OWNED_LIVE_LOOPBACK_PATHS:
             lines = scan.splitlines(keepends=True)
-            sites = [line for line in lines if line.rstrip(b"\r\n") == OWNED_VIDEO_LOOPBACK_SITE]
-            if len(sites) == 1:
+            sites = [line for line in lines if line.rstrip(b"\r\n") == OWNED_LIVE_LOOPBACK_SITE]
+            if len(sites) == 1 and not owned_loopback_seen:
+                owned_loopback_seen = True
                 scan = b"".join(line.replace(b"127.0.0.1", b"localhost") if line == sites[0] else line
                                 for line in lines)
         if re.search(PRIVATE, scan) or re.search(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----", data):
