@@ -135,7 +135,7 @@
       "entry": "Caracterizar Vivo, VOD, Favoritos, búsqueda y paginación bajo el mismo catálogo sintético.",
       "done": "La vista conserva foco y filas válidas; sólo el dueño vigente modifica el estado; no duplicar páginas.",
       "test": "BrightScript sobre HomeScreen: página parcial, timeout, reapertura de caché y respuesta tardía tras navegar.",
-      "residual": "Arranque Live sin rutas sin código y reintentos verificados localmente. Quedan carga, caché, paginación completa y navegación física.",
+      "residual": "Si no se crea la tarea del catálogo Live, se retiran el dueño y la espera de guía, y queda disponible el reintento. Continúan pendientes la recuperación real de red o IP y la navegación física.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/roku-engineering/runs/coord-settings-vod-catalog/green.log",
@@ -167,7 +167,8 @@
         ".agents/workspace/product-characterization/runs/coord-roku-sdk-native-media/catalog-green.log",
         ".agents/workspace/product-characterization/runs/coord-roku-reference-navigation/catalog-green.log",
         ".agents/workspace/product-characterization/runs/coord-roku-lifecycle-references/guide-green.log",
-        ".agents/workspace/product-characterization/runs/coord-scenegraph-retirement/episode-green.log"
+        ".agents/workspace/product-characterization/runs/coord-scenegraph-retirement/episode-green.log",
+        "tests/roku/LiveCategoryOwnerFixture.brs"
       ],
       "kind": "workstream",
       "group": "catalog",
@@ -299,7 +300,7 @@
       "entry": "Disposición Desktop caracterizada, contratos de API e identidad de archivos establecidos.",
       "done": "Separar sesiones y transportes conservando contratos de Bridge; Installer queda fuera del sprint.",
       "test": "Pruebas dirigidas y portables sobre fuentes C#; Roku local inicia fuentes compatibles sin Bridge; Windows NTFS se adjudica aparte. Plan de fuentes y controles de salidas propias explícitas sin los EXE o ZIP históricos.",
-      "residual": "Se distinguió cliente encolado del handler que ya ingresó con socket real Linux y lógica sintética. Un GET /ping ordinario pasó por el lector, handler y escritor productivos en Linux con adaptador JSON. Quedan los efectos de solicitudes productivas en curso sobre una sesión sucesora y Windows/WinForms.",
+      "residual": "Fixtures de listener C# 5 compilados para net48, COMPILED_NOT_RUN; controles portables 7 y 9 en poblaciones separadas. No acredita Windows, WinForms ni la sesión HTTP completa.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-desktop-layout-fixtures/replay.log",
@@ -336,7 +337,8 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-ffmpeg-discovery/preflight.json",
         ".agents/workspace/build-engineering/runs/coord-bridge-ping-projection/after.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-stop-presentation/before.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-stop-presentation/after.log"
+        ".agents/workspace/build-engineering/runs/coord-bridge-stop-presentation/after.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-tcp-net48/green.log"
       ],
       "kind": "workstream",
       "group": "desktop-product",
@@ -504,9 +506,12 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "Una fuente elegida entrega protocolo y formato sin confundir HLS/TS, HLS/fMP4 ni TS progresivo; no certificar por extensión.",
       "test": "Cuatro fixtures HTTP separados; capacidad desconocida, variante AVC alternativa y fuente sin variante compatible.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "Los masters con rendiciones que no pueden proyectarse se delegan de forma conservadora; el master mixto se entrega íntegro con sus grupos declarados. No acredita selección de grupos, redirección del origen ni reproducción nativa.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        "tests/roku/ManifestGroupHandoffTests.brs",
+        "tests/roku/ManifestMixedGroupsTests.brs"
+      ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
     },
@@ -573,7 +578,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "La preferencia persiste; el ID efectivo, el formato observado y las pistas no pasan a otro contenido.",
       "test": "Dos fuentes con IDs iguales y pistas diferentes, cambio manual y preferencia desconocida.",
-      "residual": "Una lista tardía no consume la preferencia antes de instalar VOD. Faltan atribución en el mismo nodo luego de instalar, transporte y audibilidad física.",
+      "residual": "El idioma explícito no español prevalece ante una etiqueta española contradictoria. No acredita preferencia regional estricta, compatibilidad de códec ni audibilidad nativa.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/vod_audio_policy.after.log",
@@ -582,7 +587,9 @@
         "build/roku-only/node/ts_audio_playback.before.log",
         "build/roku-only/node/ts_audio_playback.after.log",
         "build/roku-only/node/native_audio_preinstall.red.log",
-        "build/roku-only/node/native_audio_preinstall.green.log"
+        "build/roku-only/node/native_audio_preinstall.green.log",
+        "build/roku-only/node/native_audio_language.red.log",
+        "build/roku-only/node/native_audio_language.green.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "preferencia VOD caracterizada; falta acreditar los cambios de pista y dueño en conjunto"
