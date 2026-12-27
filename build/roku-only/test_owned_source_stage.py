@@ -29,6 +29,8 @@ class OwnedSourceStageTest(unittest.TestCase):
 
     def read_blob(self, commit, name):
         self.assertEqual(commit, self.revision)
+        if name == "build/roku-only/profiles/VideoBridgeFactory.brs":
+            return b'function ReadVideoBridgeHost() as String\n    return ""\nend function\nfunction CreateVideoBridgeTask() as Dynamic\n    return invalid\nend function\n'
         self.assertTrue(name.startswith("xupertv-roku/"))
         return self.files[name.removeprefix("xupertv-roku/")]
 
@@ -84,6 +86,23 @@ class OwnedSourceStageTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "DebugScreen"):
                 self.prepare(output)
             self.assertFalse(output.exists())
+
+    def test_owned_composition_disables_bridge_and_omits_debug_node(self):
+        self.files["source/VideoBridgeFactory.brs"] = b'CreateObject("roSGNode", "BridgeTask")'
+        self.files["components/MainScene.xml"] = (
+            b'<component><children><DebugScreen id="debugScreen" visible="false" />'
+            b'<SettingsScreen id="settingsScreen" /></children></component>'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "stage"
+            self.prepare(output)
+            scene = (output / "components/MainScene.xml").read_text()
+            self.assertNotIn("<DebugScreen", scene)
+            self.assertIn("<SettingsScreen", scene)
+            factory = (output / "source/VideoBridgeFactory.brs").read_text()
+            self.assertIn("return invalid", factory)
+            self.assertNotIn("CreateObject", factory)
+            self.assertIn("CreateObject", self.files["source/VideoBridgeFactory.brs"].decode())
 
     def test_help_advertises_only_source_staging(self):
         stdout = io.StringIO()

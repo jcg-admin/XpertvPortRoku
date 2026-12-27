@@ -1,0 +1,5 @@
+FAIL {"actual":1,"expected":0,"label":"Absent diagnostic view does not intercept navigation"}
+PASS {"actual":false,"expected":false,"label":"Absent diagnostic view clears the delegated request"}
+PASS {"actual":1,"expected":1,"label":"Present diagnostic view retains navigation"}
+FAILURES= 1
+SUMMARY red 2 PASS 1 FAIL
