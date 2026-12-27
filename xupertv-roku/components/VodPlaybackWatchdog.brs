@@ -47,4 +47,3 @@ sub OnVodWatchdog(event as Object)
     SetPlaybackUiState("timeout")
     m.top.state = "error"
 end sub
-
