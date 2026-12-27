@@ -1,0 +1,43 @@
+/** Verifica filas de historial con un registro sintético en memoria. */
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join, resolve} from "node:path";
+
+const [source, brs, phase] = process.argv.slice(2);
+assert.ok(source && brs && ["red","green"].includes(phase));
+function extract(filename, names) {
+  const text = readFileSync(join(source, filename), "utf8");
+  return names.map(name => {
+    const matches = [...text.matchAll(new RegExp(
+      "^(function|sub) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1\\b", "gmi"))];
+    assert.equal(matches.length,1,name);
+    return matches[0][0];
+  });
+}
+const history = extract("components/HomeScreen.brs", ["HistoryItems","HistoryAdd","ItemCode"]).join("\n");
+const registry = 'CreateObject("roRegistrySection", "jglcustoms")';
+assert.equal(history.split(registry).length,3);
+const code = [
+  history.replaceAll(registry,"FixtureRegistry()"),
+  ...extract("source/ChannelUtilities.brs",["SafeStr"]),
+  ...["HistoryListIdentityFixture.brs","check_value.brs"].map(name =>
+    readFileSync(new URL("../../../tests/roku/" + name, import.meta.url),"utf8")),
+];
+const dir = mkdtempSync(join(tmpdir(),"xpr-history-identity-"));
+try {
+  const program = join(dir,"Probe.brs");
+  writeFileSync(program,code.join("\n"));
+  const result = spawnSync(resolve(brs),["-r",dir,program],{encoding:"utf8",timeout:15000});
+  assert.ifError(result.error);
+  assert.equal(result.status,0,result.stderr);
+  assert.equal(result.stderr,"");
+  process.stdout.write(result.stdout);
+  const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
+  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : Array(4).fill("PASS"));
+  assert.match(result.stdout,phase === "red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
+  console.log(`SUMMARY ${phase} ${marks.filter(mark => mark === "PASS").length} PASS ${phase === "red" ? 2 : 0} FAIL`);
+} finally {
+  rmSync(dir,{recursive:true,force:true});
+}

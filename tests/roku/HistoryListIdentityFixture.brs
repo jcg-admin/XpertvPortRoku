@@ -1,0 +1,45 @@
+function RegistryExists(key as String) as Boolean
+    return m.data.DoesExist(key)
+end function
+function RegistryRead(key as String) as String
+    return m.data[key]
+end function
+sub RegistryWrite(key as String, value as String)
+    m.data[key] = value
+end sub
+sub RegistryFlush()
+end sub
+function FixtureRegistry() as Object
+    return m.registry
+end function
+function IsLocked(item as Object) as Boolean
+    return false
+end function
+function DescribeHistory() as String
+    labels = []
+    for each it in HistoryItems()
+        labels.Push(it._historyKind + ":" + it.name)
+    end for
+    return labels.Join(",")
+end function
+sub Main()
+    m.failures = 0
+    m.categories = []
+    m.catIdx = -1
+    m.registry = {data:{}, Exists:RegistryExists, Read:RegistryRead, Write:RegistryWrite, Flush:RegistryFlush}
+    HistoryAdd({channelCode:"same-id",name:"Live title"}, "live")
+    HistoryAdd({contentId:"same-id",name:"Movie title"}, "vod")
+    check_value("A movie cannot evict a channel with the same identifier", "vod:Movie title,live:Live title", DescribeHistory())
+    HistoryAdd({channelCode:"same-id",name:"Live updated"}, "live")
+    check_value("Revisiting a channel replaces only that channel record", "live:Live updated,vod:Movie title", DescribeHistory())
+    m.registry.data = {}
+    HistoryAdd({contentId:"rewatched",name:"Earlier movie"}, "vod")
+    HistoryAdd({contentId:"rewatched",name:"Watched again"}, "vod")
+    check_value("Rewatching the same VOD item does not duplicate it", "vod:Watched again", DescribeHistory())
+    for i = 1 to 12
+        HistoryAdd({contentId:"item-" + i.ToStr(),name:i.ToStr()}, "vod")
+    end for
+    rows = HistoryItems()
+    check_value("History remains newest-first and capped at ten", true, rows.Count() = 10 and rows[0].contentId = "item-12" and rows[9].contentId = "item-3")
+    print "FAILURES="; m.failures.ToStr()
+end sub
