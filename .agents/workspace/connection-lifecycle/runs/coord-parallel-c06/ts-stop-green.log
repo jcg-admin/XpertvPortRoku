@@ -1,0 +1,7 @@
+PASS {"actual":0,"expected":0,"label":"Stop while checking pending client prevents upstream read"}
+PASS {"actual":true,"expected":true,"label":"Stop while reading closes the pending client"}
+PASS {"actual":0,"expected":0,"label":"Stop while checking pending client prevents active send"}
+PASS {"actual":true,"expected":true,"label":"Stop while writing closes the pending client"}
+PASS {"actual":true,"expected":true,"label":"Without stop or pending client the send completes"}
+FAILURES= 0
+SUMMARY green 5 PASS 0 FAIL

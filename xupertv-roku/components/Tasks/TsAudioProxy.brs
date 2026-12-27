@@ -473,6 +473,7 @@ function StreamAndPatch(c as Object, upSock as Object, initBytes as Object, init
         if m.listener.IsReadable()
             nc = PendingProxyClient()
             if nc <> invalid then return nc
+            if m.stopFlag or m.top.stopReq then return invalid
         end if
 
         if idle.TotalMilliseconds() >= 15000 then return invalid
@@ -541,6 +542,7 @@ function SendBytesNonBlocking(c as Object, buf as Object, offset as Integer, len
         if m.listener.IsReadable()
             nc = PendingProxyClient()
             if nc <> invalid then return nc
+            if m.stopFlag or m.top.stopReq then return invalid
         end if
         if c.IsException() then return invalid
         n = c.Send(buf, curIdx, remLen)
