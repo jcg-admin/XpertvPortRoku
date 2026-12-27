@@ -53,4 +53,3 @@ function BuildPlayerMenuRows() as Object
     end if
     return rows
 end function
-

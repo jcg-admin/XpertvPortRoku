@@ -194,6 +194,13 @@ recibo; no acredita la cualificación del ZIP o EXE.
        ``PlaybackTransportControls.brs`` separa reproducción/pausa,
        movimiento temporal y ajuste de subtítulos: 29 controles
        equivalentes; no cambia la atribución de avisos.
+       ``VodProgressPresentation.brs`` y ``PlaybackMenuRows.brs``
+       separan la proyección de duración/progreso y filas de menú.
+       Cada extracción conservó 19 controles locales antes y después,
+       sin cambiar transiciones, búsqueda temporal ni comandos.
+       Favoritos conserva el foco y el comportamiento al perder el
+       último elemento (18 controles); la política de retorno de Atrás
+       se separó de render y foco (11 controles).
        ``TsProgramTables.brs`` separa el manejo de PAT y PMT de los
        sockets. Se conservaron 45 controles de pistas e idioma y
        14 casos sintéticos con 113 paquetes en el flujo FFmpeg/brs.
@@ -247,7 +254,12 @@ recibo; no acredita la cualificación del ZIP o EXE.
        separadas y el Installer histórico, sólo como fixture local.
        ``BridgeUiUpdates.cs`` separa el despacho de etiquetas y registros
        del formulario: cuatro controles equivalentes con dobles, sin
-       ejecutar WinForms. ``BridgeTcpListenerLifecycle.cs`` separa
+       ejecutar WinForms. La presentación de STOP se separó del
+       retiro del listener y la transmisión: cinco controles
+       equivalentes, con dobles de presentación y recursos.
+       Se preservó por TCP local el contrato positivo de ``/ping``
+       al separar la composición del estado del despacho HTTP.
+       ``BridgeTcpListenerLifecycle.cs`` separa
        enlace, despacho y parada del listener: tres controles
        equivalentes con dobles. Seis controles adicionales ejecutaron
        sockets Linux de loopback con puerto efímero, incluidos dos ciclos
