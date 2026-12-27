@@ -637,16 +637,11 @@ sub TryStartVod()
     end if
     playable = []
     bridgeHost = ReadVideoBridgeHost()
-    skipIncompatibleHevc = false
-    if bridgeHost = "" and m.hardwareInfo <> invalid
-        ' Sin capacidad comprobada no se cambia el comportamiento indeterminado.
-        skipIncompatibleHevc = (m.hardwareInfo.hevc = false)
-    end if
-    rejectedHevc = false
+    rejectedNativeVariant = false
     for each variant in m.vodVariants
-        codec = UCase(SafeStr(variant.codec))
-        if skipIncompatibleHevc and (Instr(1, codec, "HEVC") > 0 or Instr(1, codec, "H.265") > 0)
-            rejectedHevc = true
+        supported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(variant.codec))
+        if bridgeHost = "" and supported = false
+            rejectedNativeVariant = true
         else
             exts = [{ ext: "ts", pen: 150 }]
             if SafeStr(variant.videoFormat) = "mp4"
@@ -689,7 +684,7 @@ sub TryStartVod()
             end for
         end if
     end for
-    if playable.Count() = 0 and rejectedHevc
+    if playable.Count() = 0 and rejectedNativeVariant
         m.vodVariants = []
         m.bestBridgeVariant = invalid
         m.playingVod = false
@@ -723,10 +718,9 @@ sub TryStartVod()
     m.vodVariantIdx = 0
     m.vodUrlIdx = 0
     m.bestBridgeVariant = playable[0]
-    hevcOk = (m.hardwareInfo <> invalid and m.hardwareInfo.hevc = true)
     bestSupported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[0].codec))
-    if not hevcOk and bestSupported = false and bridgeHost <> ""
-        print "[XuperBridge] Sin pista H.264 nativa; usando integración opcional"
+    if bestSupported = false and bridgeHost <> ""
+        print "[XuperBridge] Sin variante nativa compatible; usando integración opcional"
         TryStartVodViaBridge(playable[0])
         return
     end if
