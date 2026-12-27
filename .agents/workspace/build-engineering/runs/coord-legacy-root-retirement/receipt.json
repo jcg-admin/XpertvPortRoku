@@ -1,0 +1,53 @@
+{
+  "authority": "Dirección",
+  "scope": "local_legacy_root_removal_not_functional_replacement",
+  "base_commit": "f36f6e55c7b4870d1217e74a16c17caf0f7f607f",
+  "tested_source_revision": "0a76e889b214e8fc839abdcd2ca2f76ba009c5c3",
+  "originals": {
+    "XuperTV-Instalador.exe": {
+      "git_blob": "fb738008500082a21d60ebce6a055b05233b0c5d",
+      "size_bytes": 1519104,
+      "sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62"
+    },
+    "XuperTV-Puente-PC.exe": {
+      "git_blob": "8ff78d9b412e67444394ac7e3023f897bae8c29a",
+      "size_bytes": 39424,
+      "sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243"
+    },
+    "XuperTV-v3-fixed.zip": {
+      "git_blob": "441cadfe34bf703926c8b4c86bb3d85e9463ed98",
+      "size_bytes": 1473212,
+      "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94"
+    },
+    "XuperTV-vManguangua-fixed.zip": {
+      "git_blob": "53873ff51e2208e7e31cdb3d153a3bb4b21a3382",
+      "size_bytes": 1480538,
+      "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64"
+    }
+  },
+  "checkout_without_originals": {
+    "checks": 48,
+    "roku_source_members": 98,
+    "desktop_plan": "PASS",
+    "package_generated": false
+  },
+  "desktop_transition": {
+    "source_revision": "0a76e889b214e8fc839abdcd2ca2f76ba009c5c3",
+    "sources": {
+      "bridge": {
+        "before_sha256": "2648982ff6a70c98c9da61dcde0ee89b16b41716708804f1c8ebba66fd3dc883",
+        "after_sha256": "8254474281047b284442cd7b42a1ca95c5bcb7b2e80e267b0bb01b3fd26951c9"
+      },
+      "installer": {
+        "before_sha256": "89b4d675b4b0f03dd577af968c8ad99c6c9ddeee9e4917fa74cf22df31fc32c2",
+        "after_sha256": "021290d0f2c4b80dbfc6fdceb45793d3bb291b0eb8cf23b2caa92920d73a425f"
+      }
+    },
+    "physical": "NOT_RUN",
+    "built": false
+  },
+  "evidence": {
+    "roku-source-preparation.json": "910b0c443059de38e104f03416cf7c9f1c837cdca8b18c2f535c3076899316da",
+    "without-originals.log": "ec9d1ff3c4eb381d94b673b1eb781fa25d2467aa49ff7f1b015e294671d16da9"
+  }
+}
