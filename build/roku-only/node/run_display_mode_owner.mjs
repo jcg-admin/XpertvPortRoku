@@ -22,7 +22,7 @@ const read = (...names) => {
 };
 const player = read("components/VideoPlayer.brs");
 const parts = [routine(player, "OnDisplayMode"),
-  readFileSync(new URL("display_mode_owner_fixture.brs", import.meta.url), "utf8"),
+  readFileSync(new URL("DisplayModeOwnerFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {

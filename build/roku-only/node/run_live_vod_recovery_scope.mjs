@@ -22,7 +22,7 @@ const read = (...names) => {
 };
 const player = read("components/VideoPlayer.brs");
 const parts = [routine(player, "OnVideoState"), routine(player, "SetPlaybackUiState"),
-  readFileSync(new URL("live_vod_recovery_scope_fixture.brs", import.meta.url), "utf8"),
+  readFileSync(new URL("LiveVodRecoveryScopeFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-playing-notice-"));
 try {

@@ -22,7 +22,7 @@ const read = (...names) => {
 };
 const player = read("components/HomeScreen.brs");
 const parts = [routine(player, "OnCodecProbeResult"), routine(player, "OnGridCodecProbeDone"),
-  readFileSync(new URL("grid_probe_result_fixture.brs", import.meta.url), "utf8"),
+  readFileSync(new URL("GridProbeResultFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
