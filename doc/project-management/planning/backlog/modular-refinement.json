@@ -384,20 +384,22 @@
       "parent_task": "XPR-TSK-ASIS-R05-03",
       "owner": "XPR-COORD-01",
       "executor": "XPR-COORD-01",
-      "executor_scope": "owner_pending_assignment",
+      "executor_scope": "assigned",
       "kind": "increment",
       "group": "tracks",
       "priority": "P1",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [],
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "La preferencia persiste; el ID efectivo, el formato observado y las pistas no pasan a otro contenido.",
       "test": "Dos fuentes con IDs iguales y pistas diferentes, cambio manual y preferencia desconocida.",
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        "build/roku-only/node/vod_audio_policy.after.log"
+      ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
-      "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
+      "disposition": "preferencia VOD caracterizada; falta acreditar los cambios de pista y dueño en conjunto"
     },
     {
       "key": "subtitle-position-boundary",
@@ -488,7 +490,8 @@
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
       "evidence": [
-        ".agents/workspace/connection-lifecycle/runs/coord-settings-snapshot-owner/green.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-settings-snapshot-owner/green.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-settings-connection-presentation/after-connection.log"
       ],
       "context": "xupertv-roku/components/SettingsScreen.brs",
       "disposition": "avance local: el snapshot sólo se actualiza mientras Ajustes está visible"

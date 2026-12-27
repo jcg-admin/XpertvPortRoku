@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+PUBLICATION_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-publication-continuity/receipt.json"
 REFERENCE_CUSTODY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-reference-custody/receipt.json"
 INTEGRAL_BACKLOG_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-integral-backlog/receipt.json"
 SELECTION_BOUNDARIES_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-selection-boundaries/receipt.json"
@@ -162,7 +163,7 @@ def verified_source_revision(root):
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
                     RESPONSIBILITY_SPLIT_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT,
-                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT):
+                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -223,6 +224,13 @@ def verified_source_revision(root):
         if locator == REFERENCE_CUSTODY_RECEIPT:
             check_mixed_characterization(root, receipt, {"manifest_window_layout": 19})
             check_reference_custody(root, locator)
+        if locator == PUBLICATION_CONTINUITY_RECEIPT:
+            check_local_source_profile(root, receipt, revision, locator)
+            if receipt["scopes"]:
+                raise ValueError("Characterization-only receipt cannot claim a functional correction")
+            check_mixed_characterization(root, receipt, {
+                "vod_audio_preference": 6, "settings_connection_presentation": 7,
+            })
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
