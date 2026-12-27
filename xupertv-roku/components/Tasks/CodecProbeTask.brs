@@ -114,15 +114,16 @@ function ProbeSingleItem(k as Object, cdns as Object, item as Object) as String
                 if mv.licenseList <> invalid and mv.licenseList.Count() > 0
                     license = SafeStr(mv.licenseList[0].license)
                 end if
-                if mediaCode <> "" and license <> "" and seen[mediaCode] = invalid
-                    seen[mediaCode] = true
+                if mediaCode <> "" and license <> ""
                     metaCodec = Hardware_DescribeDeclaredMedia(mv, invalid).codec
                     ' El códec de grupo o episodio no demuestra el de una variante.
                     if metaCodec = "H.264/AVC" then return "H.264/AVC"
                     if metaCodec <> "" and detectedFallback = "" then detectedFallback = metaCodec
 
-                    if metaCodec = ""
-                        vfmt = LCase(SafeStr(mv.videoFormat))
+                    vfmt = LCase(SafeStr(mv.videoFormat))
+                    probeKey = mediaCode + "|" + vfmt
+                    if metaCodec = "" and seen[probeKey] = invalid
+                        seen[probeKey] = true
                         c = ProbeVariantBytes(k, cdns, mediaCode, license, vfmt)
                         if c = "H.264/AVC" then return "H.264/AVC"
                         if c <> "" and detectedFallback = "" then detectedFallback = c
