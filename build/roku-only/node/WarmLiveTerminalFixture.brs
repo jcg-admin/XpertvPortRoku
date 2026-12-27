@@ -1,0 +1,155 @@
+sub IgnoreProxyRemoval(field as String)
+end sub
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value.ToStr()
+end function
+function match_proxy(other as Object) as Boolean
+    return m.id = other.id
+end function
+function source_node() as Object
+    return m.node
+end function
+function state_data() as String
+    return m.data
+end function
+sub PlayUrl(url as String, headers as Object)
+    m.routes.Push({url:url, selected:headers.fixture})
+    m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
+end sub
+function IsFormatError() as Boolean
+    return false
+end function
+sub CapturePlaybackError()
+end sub
+function TryNextVodVariant(reason as String) as Boolean
+    return false
+end function
+sub SetVodPlaybackState(state as String)
+    m.vodPlaybackState = state
+end sub
+sub PlayVodUrlAt(index as Integer)
+    m.hostStarts.Push(index)
+end sub
+sub AutoSelectSpanishAudio()
+end sub
+sub UpdateVodOsdMeta()
+end sub
+function CurPos() as Integer
+    return 0
+end function
+sub UpdateVodProgress(position as Integer)
+end sub
+sub RenderPlayerMenu()
+end sub
+sub ShowOSD()
+end sub
+
+function NoticeContext() as Object
+    return {playbacknoticeepoch:m.epoch}
+end function
+function IsReadable() as Boolean
+    return true
+end function
+function Receive(bytes as Dynamic, offset as Integer, size as Integer) as Integer
+    return 1
+end function
+sub Close()
+end sub
+sub SendManifest(client as Object, body as String)
+    m.servedBody = body
+end sub
+sub Main()
+    m.failures = 0
+    m.osdMode = "live"
+    m.acceptLiveVideoEvents = true
+    m.liveGen = 11
+    m.videoStateHasNoticeEpoch = true
+    m.playStartedAt = 0
+    m.playingVod = false
+    m.video = {id:"active-video",IsSameNode:match_proxy,state:"error", content:{},playbackNoticeEpoch:1}
+    lf = Chr(10)
+    for each kind in ["master", "missing_map", "fresh_media"]
+        ResetWindow()
+        m.top = {id:"proxy", generation:11, control:"RUN",UnobserveField:IgnoreProxyRemoval}
+        m.proxyTask = m.top
+        m.video.playbackNoticeEpoch = 1
+        m.buf = invalid
+        m.hits = 0
+        m.playerTop = {state:"error"}
+        head = "https://earlier.invalid/video"
+        m.liveBackupUrls = [head,m.secondary]
+        m.liveBackupHeaders = [{fixture:"earlier"},{fixture:"active"}]
+        m.candHeaders = [{fixture:"primary"},{fixture:"active"}]
+        if kind = "missing_map" then m.liveBackupHeaders[1] = invalid
+        m.routes = []
+        m.streamHeaders = {fixture:"primary"}
+        client = {IsReadable:IsReadable,Receive:Receive,Close:Close}
+        m.first = MediaPlaylist("7")
+        ServeOne(client)
+        m.first = ""
+        m.second = MediaPlaylist("8")
+        ServeOne(client)
+        check_value(kind + ": backup got promoted by real TS ingestion", true, m.candIdx = 1 and m.srcUrl = m.secondary)
+        m.second = "#EXTM3U" + lf + "#EXT-X-STREAM-INF:BANDWIDTH=1200000" + lf + "video/low.m3u8" + lf
+        ServeOne(client)
+        check_value(kind + ": master served the retained window", true, Instr(1,m.servedBody,"live_8.ts") > 0)
+        if kind = "fresh_media"
+            m.second = MediaPlaylist("9")
+            ServeOne(client)
+        end if
+        owner = m.top
+        m.top = m.playerTop
+        notice = {GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error",GetInfo:NoticeContext,epoch:1}
+        OnVideoState(notice)
+        selected = head + ":earlier"
+        expectedRemaining = m.secondary
+        if kind = "master"
+            selected = m.secondary + ":active"
+            expectedRemaining = head
+        end if
+        check_value(kind + ": native route keeps its own explicit pair", selected, m.routes[0].url + ":" + m.routes[0].selected)
+        check_value(kind + ": only attempted route leaves pending queue", expectedRemaining, m.liveBackupUrls[0])
+        check_value(kind + ": the proxy was retired", true, owner.control = "STOP" and m.proxyTask = invalid)
+        OnVideoState(notice)
+        check_value(kind + ": former epoch cannot relaunch", 1, m.routes.Count())
+    end for
+    print "FAILURES="; m.failures
+end sub
+function MediaPlaylist(sequence as String) as String
+    lf = Chr(10)
+    return "#EXTM3U" + lf + "#EXT-X-MEDIA-SEQUENCE:" + sequence + lf + "#EXTINF:6," + lf + "live_" + sequence + ".ts" + lf
+end function
+sub ResetWindow()
+    m.primary = "https://main.invalid/video"
+    m.secondary = "https://backup.invalid/video"
+    m.candUrls = [m.primary, m.secondary]
+    m.candHeaders = [{}, {}]
+    m.candIdx = 0
+    m.srcUrl = m.primary
+    m.segmentOrigin = ""
+    m.lastSourceSeq = -1
+    m.lastSourceDisc = -1
+    m.hiNum = -1.0
+    m.nextIdx = 0
+    m.headerTpl = ""
+    m.segKeys = []
+    m.segBlk = {}
+    m.idxOf = {}
+    m.discBefore = {}
+    m.discNext = 0
+    m.emitDiscSeq = false
+    m.requests = []
+    m.contexts = []
+    m.first = ""
+    m.second = ""
+    m.windowEnded = false
+    m.requiresDirectMaster = false
+end sub
+
+function FetchManifest(url as String, headers as Object) as String
+    m.requests.Push(url)
+    m.contexts.Push(headers.fixture)
+    if url = m.primary then return m.first
+    return m.second
+end function
