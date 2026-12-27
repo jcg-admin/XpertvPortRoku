@@ -136,7 +136,7 @@
       "entry": "Caracterizar Vivo, VOD, Favoritos, búsqueda y paginación bajo el mismo catálogo sintético.",
       "done": "La vista conserva foco y filas válidas; sólo el dueño vigente modifica el estado; no duplicar páginas.",
       "test": "BrightScript sobre HomeScreen: página parcial, timeout, reapertura de caché y respuesta tardía tras navegar.",
-      "residual": "Si no se crea la tarea del catálogo Live, se retiran el dueño y la espera de guía, y queda disponible el reintento. Continúan pendientes la recuperación real de red o IP y la navegación física.",
+      "residual": "Si no se crea la tarea del catálogo Live, se retiran el dueño y la espera de guía, y queda disponible el reintento. Continúan pendientes la recuperación real de red o IP y la navegación física. En Live, un sobre sin la lista esperada preserva el contenido vigente; una lista explícitamente vacía sigue siendo válida.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/roku-engineering/runs/coord-settings-vod-catalog/green.log",
@@ -301,7 +301,7 @@
       "entry": "Disposición Desktop caracterizada, contratos de API e identidad de archivos establecidos.",
       "done": "Separar sesiones y transportes conservando contratos de Bridge; Installer queda fuera del sprint.",
       "test": "Pruebas dirigidas y portables sobre fuentes C#; Roku local inicia fuentes compatibles sin Bridge; Windows NTFS se adjudica aparte. Plan de fuentes y controles de salidas propias explícitas sin los EXE o ZIP históricos.",
-      "residual": "Fixtures de listener C# 5 compilados para net48, COMPILED_NOT_RUN; controles portables 7 y 9 en poblaciones separadas. No acredita Windows, WinForms ni la sesión HTTP completa.",
+      "residual": "Fixtures de listener C# 5 compilados para net48, COMPILED_NOT_RUN; controles portables 7 y 9 en poblaciones separadas. No acredita Windows, WinForms ni la sesión HTTP completa. El despacho Bridge libera clientes cuando la cola rechaza o arroja una excepción; 9 controles con dobles y 9 por loopback. El fixture net48 se compiló, no se ejecutó.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-desktop-layout-fixtures/replay.log",
@@ -388,7 +388,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/Tasks/ManifestProxy.brs en el corte vigente.",
       "done": "Clasificar segmento ausente vs ventana expirada y acotar reintentos; preservar PTS, contexto y URL del manifiesto vigente.",
       "test": "Servidor local con 404 temporal, segmentos adelantados y restablecimiento; no contar ffprobe como recuperación Roku.",
-      "residual": "Un master inicial sin ventana propia se delega una vez a Video nativo. Quedan orden nativo de avisos, recargas superpuestas y continuidad física.",
+      "residual": "Un master inicial sin ventana propia se delega una vez a Video nativo. Quedan orden nativo de avisos, recargas superpuestas y continuidad física. ENDLIST implícito exige coincidencia de origen y último bloque aceptado, incluido el rango de bytes resuelto; no acredita reproducción física.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/manifest_segment_range.green.log",
@@ -579,7 +579,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "La preferencia persiste; el ID efectivo, el formato observado y las pistas no pasan a otro contenido.",
       "test": "Dos fuentes con IDs iguales y pistas diferentes, cambio manual y preferencia desconocida.",
-      "residual": "El idioma explícito no español prevalece ante una etiqueta española contradictoria. No acredita preferencia regional estricta, compatibilidad de códec ni audibilidad nativa.",
+      "residual": "El idioma explícito no español prevalece ante una etiqueta española contradictoria. No acredita preferencia regional estricta, compatibilidad de códec ni audibilidad nativa. La selección nativa no adivina el ordinal con la lista de interfaz incompleta; con tamaños iguales la correspondencia sigue siendo heurística.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/vod_audio_policy.after.log",
@@ -612,7 +612,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "La fuente retirada no deja duración, temporizador, salto ni SRT pendientes en el nuevo título.",
       "test": "SRT vigente y tardío, apagar pista, pausa, seek de clip corto y cambio de variante.",
-      "residual": "Pausa y seek del callback OnTransport no actúan sobre el video anterior antes de instalar el sucesor. Quedan otros puntos de entrada, obtención SRT, glifos y continuidad nativa.",
+      "residual": "Pausa y seek del callback OnTransport no actúan sobre el video anterior antes de instalar el sucesor. Quedan otros puntos de entrada, obtención SRT, glifos y continuidad nativa. OnSrtParsed consume el dueño antes de retirar el observador; el control de reentrada es sintético.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/subtitle_utf8.green.log",
