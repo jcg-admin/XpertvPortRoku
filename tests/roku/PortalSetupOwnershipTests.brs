@@ -112,6 +112,7 @@ sub Main()
     if m.checkLateSuccess = true
         CheckLateRegistrationSuccess()
         CheckSetupBackoffReset()
+        CheckSetupFailureDiagnosis()
     end if
     print "FAILURES=";m.failures
 end sub
@@ -146,4 +147,17 @@ sub CheckSetupBackoffReset()
     check_value("Retired schedule cannot consume a replacement after setup failure", true, m.regTask = invalid and m.retryTimer.IsSameNode(replacement))
     OnRetryTick({owner:replacement, GetRoSGNode:FixtureEventNode})
     check_value("New schedule starts registration when transport returns", true, m.retryTimer = invalid and m.regTask.IsSameNode(m.nextTask) and m.nextTask.control = "RUN")
+end sub
+
+sub CheckSetupFailureDiagnosis()
+    for each status in ["http_401", "http_403", "http_503", "transport_error"]
+        ResetSetup()
+        m.nextTask = FixtureNode("", {})
+        ShowSetup()
+        OnRenewError({owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:status, GetData:FixtureEventData})
+        prefix = "Sin conexion."
+        if status = "http_401" or status = "http_403" then prefix = "El servicio no permitió el acceso."
+        if status = "http_503" then prefix = "El servicio devolvió un error HTTP."
+        check_value("Owned setup failure preserves diagnosis and retry: " + status, true, Left(m.setupScreen.status, Len(prefix)) = prefix and m.retryTimer <> invalid and m.retryTimer.duration = 5)
+    end for
 end sub
