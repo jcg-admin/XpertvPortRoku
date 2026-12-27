@@ -9,11 +9,13 @@ import { fileURLToPath } from "node:url";
 const toolchain = process.env.XPR_BSC_TOOLCHAIN;
 const runner = fileURLToPath(new URL("compile_sources.mjs", import.meta.url));
 
-function sourceFixture(program, fn) {
+function sourceFixture(program, fn, { image = "image-fixture" } = {}) {
   const root = mkdtempSync(join(tmpdir(), "xpr-source-compile-fixture-"));
   try {
     mkdirSync(join(root, "source"));
     mkdirSync(join(root, "components"));
+    mkdirSync(join(root, "images"));
+    writeFileSync(join(root, "images/logo.png"), image);
     writeFileSync(join(root, "manifest"), "title=Fixture\nmajor_version=1\nminor_version=0\nbuild_version=0\n");
     writeFileSync(join(root, "source/main.brs"), program);
     // Si se leyera una configuración no autorizada, fallaría al cargar el plugin.
@@ -47,4 +49,22 @@ test("Real BSC rejects broken BrightScript without proceeding to packaging",
       assert.match(result.stderr, /\bBS\d{4}\b/);
       assert.equal(result.stdout, "");
     });
+  });
+
+test("Real BSC receipts bind configured inputs across independent roots",
+  { skip: !toolchain && "Set XPR_BSC_TOOLCHAIN to the locked installation" }, () => {
+    function receipt(text, image) {
+      let data;
+      sourceFixture(`sub Main()\n    print "${text}"\nend sub\n`, (result) => {
+        assert.equal(result.status, 0, result.stderr);
+        data = JSON.parse(result.stdout);
+        assert.match(data.compile_input_sha256, /^[a-f0-9]{64}$/);
+        assert.equal(data.compile_input_files, 3);
+      }, { image });
+      return data;
+    }
+    const original = receipt("initial", "image-fixture");
+    assert.deepEqual(original, receipt("initial", "image-fixture"));
+    assert.notEqual(original.compile_input_sha256, receipt("changed", "image-fixture").compile_input_sha256);
+    assert.notEqual(original.compile_input_sha256, receipt("initial", "asset-changed").compile_input_sha256);
   });

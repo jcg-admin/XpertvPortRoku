@@ -18,6 +18,8 @@ test("source roots reject linked external sources, components, and manifests", (
     for (const [name, target] of [
       ["source/private.brs", "external/main.brs"],
       ["components/private", "external"],
+      ["images", "external"],
+      ["locale", "external"],
       ["manifest", "external/main.brs"],
       ["source", "external"],
     ]) {

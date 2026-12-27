@@ -1,0 +1,8 @@
+ok 1 - Real BSC compiles BrightScript without reading local plugins or creating artifacts
+ok 2 - Real BSC rejects broken BrightScript without proceeding to packaging
+not ok 3 - Real BSC receipts bind configured inputs across independent roots
+not ok 4 - source roots reject linked external sources, components, and manifests
+# tests 4
+# pass 2
+# fail 2
+# skipped 0
