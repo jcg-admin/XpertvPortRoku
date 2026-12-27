@@ -4077,6 +4077,8 @@ sub ChooseCat(i as Integer)
         if IsCatAdult(m.categories[m.catIdx]) and i <> m.catIdx then m.adultUnlocked = false
     end if
     if IsCatAdult(cat) and not m.adultUnlocked
+        RetireCatalogItemTask()
+        m.vodLoadingMore = false
         if m.player.visible and not m.liveFullscreen then ClosePlayer()
         m.catIdx = i
         m.adultPendingCat = i
