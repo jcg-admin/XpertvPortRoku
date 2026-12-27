@@ -133,7 +133,9 @@
         ".agents/workspace/roku-engineering/runs/coord-codec-catalog-state/red.log",
         ".agents/workspace/roku-engineering/runs/coord-live-startup-playable-route/red.log",
         ".agents/workspace/roku-engineering/runs/coord-live-startup-playable-route/green.log",
-        ".agents/workspace/roku-engineering/runs/coord-catalog-rail-intent/green.log"
+        ".agents/workspace/roku-engineering/runs/coord-catalog-rail-intent/green.log",
+        ".agents/workspace/product-characterization/runs/coord-search-closed-text/red.log",
+        ".agents/workspace/product-characterization/runs/coord-search-closed-text/green.log"
       ],
       "kind": "workstream",
       "group": "catalog",
@@ -197,7 +199,9 @@
         ".agents/workspace/roku-engineering/runs/coord-catalog-rail-intent/green.log",
         ".agents/workspace/product-characterization/runs/coord-ui-notice-owner/green.log",
         ".agents/workspace/product-characterization/runs/coord-player-av-notice-owner/red.log",
-        ".agents/workspace/product-characterization/runs/coord-player-av-notice-owner/green.log"
+        ".agents/workspace/product-characterization/runs/coord-player-av-notice-owner/green.log",
+        ".agents/workspace/product-characterization/runs/coord-playback-feedback-stop/red.log",
+        ".agents/workspace/product-characterization/runs/coord-playback-feedback-stop/green.log"
       ],
       "kind": "workstream",
       "group": "navigation",
@@ -472,7 +476,9 @@
         "build/roku-only/node/live_stream_error_authority.red.log",
         "build/roku-only/node/live_stream_error_authority.green.log",
         "build/roku-only/node/live_response_owner.red.log",
-        "build/roku-only/node/live_response_owner.green.log"
+        "build/roku-only/node/live_response_owner.green.log",
+        "build/roku-only/node/playback_status_module.before.log",
+        "build/roku-only/node/playback_status_module.after.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"
@@ -910,7 +916,11 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-retired-session/after.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-dispose-producer/before.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-dispose-producer/after.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-dispose-producer/preflight.json"
+        ".agents/workspace/build-engineering/runs/coord-bridge-dispose-producer/preflight.json",
+        ".agents/workspace/build-engineering/runs/coord-bridge-temp-workspace/before.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-temp-workspace/after.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-temp-workspace/d02.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-temp-workspace/preflight.json"
       ],
       "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"

@@ -93,7 +93,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        inválida de VOD filtrado termina la carga sin perder filas ni
        reintento: RED 27/29; GREEN 29/29. En búsqueda, OK en la
        cuadrícula reintenta el término vigente; sin término, abre el
-       teclado: RED 23/26; GREEN 26/26.
+       teclado: RED 23/26; GREEN 26/26. Al cerrar el teclado
+       vigente se envía su texto final, no el valor encolado;
+       se conserva cancelación y foco: RED 9/10; GREEN 10/10.
        El catálogo conserva imágenes válidas con metadatos opcionales
        malformados y mantiene el orden de prioridad. RED: un control
        válido y aborto; GREEN: cinco controles, sin descargar imágenes.
@@ -211,7 +213,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
        ``VodSourceProbe.brs`` separa el despacho de la sonda de
        fuente VOD: ocho controles conservaron su salida. Un
        temporizador retirado de avisos de audio/video no oculta el
-       aviso vigente: RED 1/6; GREEN 6/6.
+       aviso vigente: RED 1/6; GREEN 6/6. STOP retira además el
+       temporizador activo y limpia el mensaje de audio/video:
+       RED 2/4; GREEN 4/4. ``PlaybackStatusProjection.brs`` separa
+       la presentación del estado: 56 controles conservaron su
+       salida; la proyección no demuestra origen de la transición.
        En otras notificaciones aún falta atribuir avisos escalares
        idénticos del mismo título e intento aparente.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
@@ -269,7 +275,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        La separación posterior de la liberación del productor conservó
        los mismos 12 resultados portables byte por byte, sin cambiar
        la propiedad, los límites del bloqueo ni el orden de limpieza.
-       No se usó el parser HTTP ni Windows.
+       ``BridgeTempWorkspace.cs`` separa parte de la gestión del
+       espacio temporal: dos controles equivalentes y 12 controles
+       D02. El preflight resolvió 12 fuentes y 12 referencias net48
+       sin conexión. No se usó el parser HTTP ni Windows.
        La verificación fuera de línea de Restore y ResolveReferences
        reunió siete fuentes y 12 referencias, sin generar el EXE.
      - Queda verificar la ejecución real del retiro y su limpieza
