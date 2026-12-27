@@ -472,24 +472,24 @@ namespace XuperTvBridge
                     {
                         string hostHeader = !string.IsNullOrWhiteSpace(reqHost) ? reqHost : (localIp + ":" + DefaultPort);
                         string playUrl = "http://" + hostHeader + "/hls/" + sid + "/index.m3u8";
-                        operations.Log(string.Format("Listo [{0}]", enc));
-                        operations.Label(string.Format("Transmitiendo ({0}): {1}", enc, title));
-                        string okJson = ser.Serialize(new { ok = true, sid = sid, playUrl = playUrl, encoder = enc });
-                        // La presentación y la serialización pueden ceder el propietario.
-                        Func<bool> current = () =>
-                        {
-                            long? observed = operations.ResponseElapsedMilliseconds == null
-                                ? (long?)null : operations.ResponseElapsedMilliseconds(budget);
-                            lock (procLock)
-                            {
-                                return CanSendSessionResponse(running, sessionEpoch,
-                                    owner, activeSid, sid, observed ?? budget.ElapsedMilliseconds);
-                            }
-                        };
-                        // No bloquear la sustitución de sesión durante I/O de transporte.
                         bool sent = false;
                         try
                         {
+                            operations.Log(string.Format("Listo [{0}]", enc));
+                            operations.Label(string.Format("Transmitiendo ({0}): {1}", enc, title));
+                            string okJson = ser.Serialize(new { ok = true, sid = sid, playUrl = playUrl, encoder = enc });
+                            // La presentación y la serialización pueden ceder el propietario.
+                            Func<bool> current = () =>
+                            {
+                                long? observed = operations.ResponseElapsedMilliseconds == null
+                                    ? (long?)null : operations.ResponseElapsedMilliseconds(budget);
+                                lock (procLock)
+                                {
+                                    return CanSendSessionResponse(running, sessionEpoch,
+                                        owner, activeSid, sid, observed ?? budget.ElapsedMilliseconds);
+                                }
+                            };
+                            // No bloquear la sustitución de sesión durante I/O de transporte.
                             sent = SendJson(ns, 200, okJson, current);
                         }
                         finally
