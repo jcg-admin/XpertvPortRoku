@@ -134,3 +134,39 @@ este cambio no retira las pruebas BrightScript ni el seguimiento por ECP.
   sólo devuelve el cuerpo. Sin esa evidencia, no derivar una URL relativa
   contra un origen supuesto. No habilitar transcodificación para dar por
   resuelta la ausencia de soporte HEVC.
+
+### Controles concretos de ciclo de vida
+
+- **Emby, copia archivada:** `source/capabilities.brs:35–46,51–75`
+  comprueba el modelo `4400` y amplía variables para HEVC y VP9, pero
+  los perfiles MP4 y MKV de esos bloques escriben el códec fijo en vez
+  de usar las variables. No generalizar esto a versiones posteriores,
+  ni usar ese modelo como regla de compatibilidad de XuperTV.
+- **Rooibos 6.0.0-alpha.59:** en el `package.json` archivado, las
+  dependencias de BrighterScript y Roku Deploy son versiones alfa.
+  `NodeSuiteCleanup.spec.bs` separa dos comprobaciones de liberación de
+  nodos; `SuiteTimeouts.spec.bs` asigna límites al caso y a la suite.
+  Tomamos esos criterios para pruebas dirigidas sobre dueños retirados
+  y tiempo acotado. No se cambió la cadena de herramientas de XPR.
+- **Unit Testing Framework:** `samples/RSGTestsExample/source/main.brs:27–28`
+  combina modo desarrollador con `RunTests=true`. Es un patrón para una
+  futura entrada de pruebas separada si se autoriza; no se añade un
+  interruptor de pruebas al canal productivo ni se incorpora el framework.
+- **VideoPlayer:** el ejemplo de SpringBoard separa duración, posición y
+  orden de reproducción del nodo. Se comprobó que reanudar una fuente VOD
+  más corta no pide un salto fuera de rango y que no repite el salto.
+  Con SRT inventado, se comprobó el subtítulo antes y después de buscar
+  dentro del video; no se reutilizaron los subtítulos de la muestra.
+- **Network Benchmark:** `src/source/commands/NetworkBenchmarkCommand.brs:26–35,64–66`
+  registra inicio y final por solicitud. Separar éxito y latencia de
+  cada servicio, no inferir Portal o CDN a partir de una señal genérica
+  de enlace. No se ejecutó tráfico de la muestra.
+- **SDK Development Guide y SGDEX:** RowList, Video y restauración de
+  foco son patrones, no dependencias. La navegación de Vivo vuelve a
+  las categorías cuando los canales previos ya no son vigentes.
+  `brs-testbed-master.zip` se recuperó e inventarió sin ejecutar código.
+
+Los resultados de esta tanda ejercen rutinas productivas, con dobles
+para nodos y transporte. Aún no demuestran el orden real de callbacks
+ni la liberación de nodos en el dispositivo. Ningún ejemplo de pruebas
+se instaló ni sustituye 0006.

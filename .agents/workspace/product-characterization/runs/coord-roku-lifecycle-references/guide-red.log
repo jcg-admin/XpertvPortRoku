@@ -1,0 +1,14 @@
+PASS {"actual":true,"expected":true,"label":"Open player menu exclusively owns Back"}
+PASS {"actual":true,"expected":true,"label":"First Back moves from favorite control to channel list"}
+PASS {"actual":true,"expected":true,"label":"Next Back restores categories and remembers channel cursor"}
+PASS {"actual":true,"expected":true,"label":"Back from categories closes guide without leaving fullscreen"}
+PASS {"actual":true,"expected":true,"label":"Back from fullscreen restores embedded view and focus"}
+PASS {"actual":true,"expected":true,"label":"Favorites Back closes the panel directly"}
+PASS {"actual":true,"expected":true,"label":"Loading guide consumes direction without changing cursor"}
+PASS {"actual":true,"expected":true,"label":"Channel confirmation remembers cursor and requests selection"}
+PASS {"actual":true,"expected":true,"label":"Retry the failed category instead of revealing previous channels"}
+PASS {"actual":true,"expected":true,"label":"A current ready category opens its channels without a reload"}
+FAIL {"actual":false,"expected":true,"label":"Failed grid opens the category guide without stale channel focus"}
+PASS {"actual":true,"expected":true,"label":"Ready grid opens the focused channel favorite control"}
+FAILURES= 1
+SUMMARY 11 PASS 1 FAIL

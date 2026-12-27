@@ -33,7 +33,8 @@
         ".agents/workspace/product-characterization/runs/coord-vod-selected-route-index/green.log",
         ".agents/workspace/product-characterization/runs/coord-vod-selected-route-index/producer.log",
         ".agents/workspace/roku-engineering/runs/coord-optional-stop-ownership/green.log",
-        "build/roku-only/node/bridge_position_phase.green.log"
+        "build/roku-only/node/bridge_position_phase.green.log",
+        ".agents/workspace/product-characterization/runs/coord-roku-lifecycle-references/resume-green.log"
       ],
       "kind": "workstream",
       "group": "playback",
@@ -70,6 +71,7 @@
         ".agents/workspace/product-characterization/runs/coord-roku-sdk-native-media/direct-media-loopback.json",
         ".agents/workspace/product-characterization/runs/coord-roku-sdk-native-media/variant-green.log",
         ".agents/workspace/product-characterization/runs/coord-roku-reference-navigation/hardware-green.log",
+        ".agents/workspace/product-characterization/runs/coord-roku-lifecycle-references/codec-green.log",
         ".agents/workspace/product-characterization/runs/coord-roku-reference-navigation/vod-green.log"
       ],
       "kind": "workstream",
@@ -151,7 +153,8 @@
         ".agents/workspace/product-characterization/runs/coord-search-closed-text/red.log",
         ".agents/workspace/product-characterization/runs/coord-search-closed-text/green.log",
         ".agents/workspace/product-characterization/runs/coord-roku-sdk-native-media/catalog-green.log",
-        ".agents/workspace/product-characterization/runs/coord-roku-reference-navigation/catalog-green.log"
+        ".agents/workspace/product-characterization/runs/coord-roku-reference-navigation/catalog-green.log",
+        ".agents/workspace/product-characterization/runs/coord-roku-lifecycle-references/guide-green.log"
       ],
       "kind": "workstream",
       "group": "catalog",

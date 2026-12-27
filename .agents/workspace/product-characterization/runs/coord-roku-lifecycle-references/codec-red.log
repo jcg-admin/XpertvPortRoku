@@ -1,0 +1,6 @@
+FAIL {"actual":"","expected":"H.264/AVC","label":"MPEG-4 Part 10 is AVC"}
+FAIL {"actual":"","expected":"H.264/AVC","label":"MPEG4 Part 10 alias without separator"}
+PASS {"actual":"MPEG-4 Part 2","expected":"MPEG-4 Part 2","label":"MPEG-4 Part 2 remains distinct"}
+PASS {"actual":"","expected":"","label":"Unrecognized part remains unknown"}
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"HEVC sample entry remains HEVC"}
+FAILURES= 2
