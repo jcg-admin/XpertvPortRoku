@@ -95,6 +95,7 @@ sub Main()
     ContinueLiveResume()
     check_value("An allowed saved channel resumes only once", true, m.region = "grid" and FormatJson(m.played) = "[""resume""]")
     CheckMissingLiveRoutes()
+    CheckStartupCategoryIdentity()
     print "FAILURES="; m.failures
 end sub
 
@@ -124,4 +125,18 @@ sub CheckMissingLiveRoutes()
     m.items = [{id:"restored"}]
     ContinueLiveResume()
     check_value("Resuming a missing Live route leaves playback unchanged", true, m.played.Count() = 0 and not m.resumeLiveOnLoad)
+end sub
+
+sub CheckStartupCategoryIdentity()
+    ArrangeLiveStartup()
+    m.categories[2].name = "Shared"
+    m.categories[3].name = "Shared"
+    m.startupRecord = {provider:"fixture-provider", categoryId:"4", categoryName:"Shared", channelId:"saved"}
+    BeginLiveStartup()
+    check_value("Retained category ID wins over earlier shared display name", "[4]", FormatJson(m.loaded))
+    check_value("Startup cursor stays on the retained category", true, m.savedLiveCatIdx = 3 and m.liveCatCursor = 3)
+    ArrangeLiveStartup()
+    m.startupRecord = {provider:"fixture-provider", categoryId:"42", categoryName:"sEcOnD", channelId:"saved"}
+    BeginLiveStartup()
+    check_value("A removed category ID still falls back by name", "[4]", FormatJson(m.loaded))
 end sub
