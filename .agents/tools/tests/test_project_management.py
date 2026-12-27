@@ -288,7 +288,7 @@ class ProjectManagementTest(unittest.TestCase):
             self.assertIn(row[0], links[row[10]][8].split(" | "))
         self.assertEqual(len({r[6] for r in cases}), 9)
 
-    def test_replay_validates_latest_sources_without_adding_results(self):
+    def test_replay_preserves_historical_sources_without_adding_results(self):
         current = [r for r in self.rows("Test Cases") if r[13] == "current"]
         latest = self.model["summary"]["latest_product_replay"]
         self.assertEqual(len(current), len({r[-1] for r in current}))
@@ -298,6 +298,9 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(latest["case_counts"],
                          {"Desktop portable vigente": 78, "Roku local vigente": 362})
         self.assertEqual(latest["additional_cases_counted"], 0)
+        self.assertEqual(latest["scope"], "historical_revision_only")
+        self.assertFalse(latest["current_sources_qualified"])
+        self.assertEqual(len(latest["source_sha256"]), 3)
         self.assertEqual(latest["windows_native"], "NOT_RUN")
         self.assertEqual(self.model["summary"]["coordination_activity_selection"]["activities"], 13)
 
