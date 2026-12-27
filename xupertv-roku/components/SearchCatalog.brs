@@ -42,7 +42,8 @@ sub OnSearchResp(event as Object)
     items = []
     resourceValid = AppendSearchRows(items, data.resourceResult, "resourceList")
     seriesValid = AppendSearchRows(items, data.seriesResult, "seriesList")
-    if (data.DoesExist("resourceResult") or data.DoesExist("seriesResult")) and not resourceValid and not seriesValid
+    malformedGroup = (data.DoesExist("resourceResult") and not resourceValid) or (data.DoesExist("seriesResult") and not seriesValid)
+    if malformedGroup and items.Count() = 0
         SetGridError("search", "invalid_response")
         return
     end if
