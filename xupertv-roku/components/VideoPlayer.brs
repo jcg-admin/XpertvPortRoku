@@ -104,11 +104,7 @@ sub init()
     m.screenModeIdx = LoadPlayerPrefInt("screen_mode", 0, 0, 4)
     m.subSizeIdx    = LoadPlayerPrefInt("sub_size", 1, 0, 2)
     m.hardwareInfo = Hardware_Detect()
-    m.video.ObserveField("state", "OnVideoState")
-    m.video.ObserveField("position", "OnPosition")
-    m.video.ObserveField("videoFormat", "OnVideoFormat")
-    m.video.ObserveField("audioFormat", "OnAudioFormat")
-    m.video.ObserveField("availableAudioTracks", "OnAvailableAudioTracks")
+    ObserveVideoRenderer(m.video)
     m.top.ObserveField("channelCode",  "OnChannelCodeSet")
     m.top.ObserveField("channelLogo",  "OnChannelLogoChanged")
     m.top.ObserveField("vodPosterUrls","OnVodPosterUrlsChanged")
@@ -1317,10 +1313,53 @@ sub OnVodUrlSet(event as Object)
     m.liveBadgeLbl.visible = false
     PlayUrl(url, invalid, false, StreamFormatForUrl(url))
 end sub
+sub ObserveVideoRenderer(renderer as Object)
+    renderer.ObserveField("state", "OnVideoState")
+    renderer.ObserveField("position", "OnPosition")
+    renderer.ObserveField("videoFormat", "OnVideoFormat")
+    renderer.ObserveField("audioFormat", "OnAudioFormat")
+    renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks")
+end sub
+
+function RenewTerminalVodRenderer() as Boolean
+    previous = m.video
+    replacement = CreateObject("roSGNode", "Video")
+    if replacement = invalid then return false
+    replacement.width = previous.width
+    replacement.height = previous.height
+    replacement.translation = previous.translation
+    replacement.enableUI = false
+    replacement.enableTrickPlay = false
+    if not m.videoFrame.AppendChild(replacement) then return false
+    m.video = replacement
+    m.vodSourceInstalled = false
+    m.vodIgnoreTerminal = true
+    for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks"]
+        previous.UnobserveField(field)
+    end for
+    previous.control = "stop"
+    previous.content = invalid
+    previous.visible = false
+    m.videoFrame.RemoveChild(previous)
+    replacement.id = "video"
+    ObserveVideoRenderer(replacement)
+    return true
+end function
+
 sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "hls" as String)
     RetireVodWatchdog()
     if m.video.state = "error" or m.video.state = "finished"
-        m.video.control = "stop"
+        renewed = false
+        if not isLive and m.osdMode = "vod" and m.videoFrame <> invalid and fmt <> "ts"
+            if m.bridgeUsed <> true and m.playingBridge <> true and m.tsProxyTask = invalid
+                if m.manualAudioSet <> true and m.preserveSubsOnPlay <> true and m.subLangIdx < 0
+                    if SafeStr(m.nativeSubTrack) = "" and (m.pendingVodSeek = invalid or m.pendingVodSeek = 0)
+                        renewed = RenewTerminalVodRenderer()
+                    end if
+                end if
+            end if
+        end if
+        if not renewed then m.video.control = "stop"
     end if
     ' Cada fuente usa su propio contexto HTTP, incluso sin encabezados.
     agent = CreateObject("roHttpAgent")

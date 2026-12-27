@@ -20,7 +20,7 @@ if (phase === "green") {
   parts.push(routine(player, "ObserveVideoRenderer"), routine(player, "RenewTerminalVodRenderer")
     .replace('CreateObject("roSGNode", "Video")', 'CreateFixtureRenderer()'));
 }
-parts.push(
+parts.push(routine(read("source/ChannelUtilities.brs"), "SafeStr"),
   readFileSync(new URL("TerminalVideoRenewalFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 );
