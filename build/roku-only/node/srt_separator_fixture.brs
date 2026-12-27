@@ -26,6 +26,8 @@ sub Main()
         sameStart = "3" + lf + "00:00:03,000 --> 00:00:06,000" + lf + "Tres"
         equalCues = ParseSrt(second + lf + lf + sameStart)
         check_value("Cues with identical times retain source precedence", "Dos", equalCues[0].t)
+        unorderedTies = ParseSrt(second + lf + lf + sameStart + lf + lf + first)
+        check_value("Reordering preserves precedence for tied cues", "Dos", unorderedTies[1].t)
     end if
     print "FAILURES="; m.failures.ToStr()
 end sub

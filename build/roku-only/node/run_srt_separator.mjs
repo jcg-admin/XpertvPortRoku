@@ -40,8 +40,8 @@ try {
   const phaseExpected = {
     red: ["FAIL", "FAIL", "PASS", "PASS"],
     green: Array(4).fill("PASS"),
-    "order-red": [...Array(4).fill("PASS"), "FAIL", "PASS", "FAIL", "PASS"],
-    "order-green": Array(8).fill("PASS"),
+    "order-red": [...Array(4).fill("PASS"), "FAIL", "PASS", "FAIL", "PASS", "FAIL"],
+    "order-green": Array(9).fill("PASS"),
   };
   assert.deepEqual(outcomes, phaseExpected[phase]);
   const fails = outcomes.filter(mark => mark === "FAIL").length;
