@@ -225,10 +225,13 @@ sub OnRenewActive(event as Object)
         return
     end if
     portalCode = "masnew"
-    if data.portalCodeList <> invalid and data.portalCodeList.Count() > 0
-        portalCode = data.portalCodeList[0].portalCode
-    else if IsValidStr(data.portalCode)
-        portalCode = data.portalCode
+    if IsValidStr(data.portalCode) then portalCode = data.portalCode
+    entries = data.portalCodeList
+    if Type(entries) = "roArray" and entries.Count() > 0
+        firstEntry = entries[0]
+        if Type(firstEntry) = "roAssociativeArray" and IsValidStr(firstEntry.portalCode)
+            portalCode = firstEntry.portalCode
+        end if
     end if
     id = v4a27()
     v4a23({
