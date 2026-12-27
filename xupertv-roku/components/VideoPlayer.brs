@@ -1608,7 +1608,11 @@ sub ShowOSD()
     if m.osdMode = "vod" and m.video <> invalid and m.video.state = "paused"
         return
     end if
+    ArmOsdTimer()
+end sub
+sub ArmOsdTimer()
     m.osdTimer = CreateObject("roSGNode", "Timer")
+    if m.osdTimer = invalid then return
     m.osdTimer.duration = 4.5
     m.osdTimer.repeat   = false
     m.osdTimer.ObserveField("fire", "HideOSD")
@@ -1682,6 +1686,7 @@ sub OnVideoState(event as Object)
         opLabel = "VOD"
         opGen = m.vodGen
     end if
+    previousState = m.previousVideoState
     m.previousVideoState = state
     if m.osdMode = "vod" and m.vodIgnoreTerminal
         if state = "error" and (m.vodSourceInstalled <> true or currentState <> "error") then return
@@ -1808,9 +1813,9 @@ sub OnVideoState(event as Object)
         if m.osdMode = "vod" and m.osd.visible
             UpdateVodOsdMeta()
             UpdateVodProgress(CurPos())
-            if m.osdTimer <> invalid
-                m.osdTimer.control = "stop"
-                m.osdTimer.control = "start"
+            if m.osdTimer <> invalid or previousState = "paused"
+                RetireOsdTimer()
+                ArmOsdTimer()
             end if
         end if
         if m.menuOpen then RenderPlayerMenu()

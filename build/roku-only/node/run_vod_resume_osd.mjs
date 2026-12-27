@@ -20,7 +20,7 @@ const parts = [
     .map((name) => routine(player, name)),
   fixture, here("VodResumeOsdFixture.brs"), here("../../../tests/roku/check_value.brs"),
 ];
-if (player.includes("sub ArmOsdTimer(")) parts.push(routine(player, "ArmOsdTimer"));
+if (player.includes("sub ArmOsdTimer(")) parts.push(routine(player, "ArmOsdTimer").replace('CreateObject("roSGNode", "Timer")', "MakeResumeTimer()"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-live-warm-origin-"));
 try {
   const entry = join(dir, "Probe.brs");

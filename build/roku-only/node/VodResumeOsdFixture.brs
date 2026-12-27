@@ -26,3 +26,6 @@ sub Main()
     check_value("Playing remains active", "playing", m.top.state)
     print "FAILURES=";m.failures
 end sub
+function MakeResumeTimer() as Object
+    return {identity:"resume", IsSameNode:SameRenderer, ObserveField:TrackObserver, observers:{}}
+end function

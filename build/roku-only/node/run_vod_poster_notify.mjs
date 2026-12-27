@@ -28,6 +28,7 @@ const osdPhase = phase.startsWith("osd-");
 if (osdPhase) {
   const oldMain = parts[2];
   parts[2] = oldMain.replace("sub Main()", "sub CheckCoverUpdates()");
+  if (player.includes("sub ArmOsdTimer(")) parts.push(routine(player, "ArmOsdTimer"));
   parts.push(routine(player, "ShowOSD"), routine(player, "CurPos"),
     routine(player, "RetireOsdTimer"),
     readFileSync(new URL("VodCoverOsdFixture.brs", import.meta.url), "utf8"));
