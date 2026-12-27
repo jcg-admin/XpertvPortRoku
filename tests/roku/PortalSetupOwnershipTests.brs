@@ -3,6 +3,7 @@ function FixtureEventNode() as Object
 end function
 
 function FixtureEventData() as String
+    if m.payload <> invalid then return m.payload
     return "timeout_11s"
 end function
 
@@ -46,7 +47,25 @@ function SafeStr(value as Dynamic) as String
     return value
 end function
 
+function Api_ParseOp(payload as String) as Object
+    m.parses = m.parses + 1
+    return {snToken:payload, sn:"fixture"}
+end function
+
+function IsValidStr(value as Dynamic) as Boolean
+    return value <> invalid and value <> ""
+end function
+
+function v4a21() as Object
+    return {}
+end function
+
+function v4a16(value as String) as String
+    return value
+end function
+
 function Api_OpTask(operation as String, args as Object) as Dynamic
+    m.lastOperation = operation
     m.allocationWithOldOwner = m.regTask <> invalid or m.actTask <> invalid or m.retryTimer <> invalid
     return m.nextTask
 end function
@@ -90,5 +109,22 @@ sub Main()
     check_value("Setup retires retry timer before allocating registration", true, old.control = "stop" and old.observers.Count() = 0 and not m.allocationWithOldOwner)
     OnRetryTick({owner:old, GetRoSGNode:FixtureEventNode})
     check_value("Queued old timer does not prevent running registration", true, m.renewing and m.regTask.IsSameNode(m.nextTask))
+    if m.checkLateSuccess = true then CheckLateRegistrationSuccess()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckLateRegistrationSuccess()
+    ResetSetup()
+    m.parses = 0
+    old = FixtureNode("RUN", {rawResp:"OnRenewSnToken", error:"OnRenewError"})
+    m.regTask = old
+    current = FixtureNode("", {})
+    m.nextTask = current
+    ShowSetup()
+    OnRenewSnToken({owner:old, GetRoSGNode:FixtureEventNode, payload:"retired-token", GetData:FixtureEventData})
+    check_value("Late successful registration is ignored before parsing", true, m.parses = 0 and m.actTask = invalid and m.regTask.IsSameNode(current))
+    activation = FixtureNode("", {})
+    m.nextTask = activation
+    OnRenewSnToken({owner:current, GetRoSGNode:FixtureEventNode, payload:"current-token", GetData:FixtureEventData})
+    check_value("Only replacement registration starts activation", true, m.parses = 1 and m.newSnToken = "current-token" and m.lastOperation = "active" and m.regTask = invalid and m.actTask.IsSameNode(activation) and activation.control = "RUN")
 end sub

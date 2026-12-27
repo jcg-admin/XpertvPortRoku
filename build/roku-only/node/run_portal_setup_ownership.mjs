@@ -11,6 +11,7 @@ const scene = readFileSync(sceneFile, "utf8");
 const retry = readFileSync(join(dirname(sceneFile), "PortalRetrySchedule.brs"), "utf8");
 const extract = (name) => scene.match(new RegExp("^sub " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end sub", "m"))?.[0];
 const names = ["ShowSetup", "RegisterAccount", "OnRenewError"];
+if (phase === "green") names.push("OnRenewSnToken");
 if (scene.includes("sub RetirePortalSetupWork(")) names.push("RetirePortalSetupWork");
 const bodies = [...names.map(extract), retry];
 assert.ok(bodies.every(Boolean));
@@ -20,7 +21,8 @@ try {
   writeFileSync(script, [
     ...bodies.map((body) => body.replaceAll('CreateObject("roSGNode", "Timer")', "FixtureNewTimer()")),
     ...["PortalSetupOwnershipTests.brs", "check_value.brs"].map((path) =>
-      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")),
+      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkLateSuccess = " + (phase === "green"))),
   ].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", root, script], { encoding: "utf8", timeout: 15000 });
   assert.ifError(result.error);
@@ -28,7 +30,7 @@ try {
   assert.equal(result.stderr, "");
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((outcome) => outcome[1]);
   console.log(result.stdout.trim());
-  const expected = phase === "red" ? ["FAIL", "FAIL", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "PASS"] : Array(8).fill("PASS");
+  const expected = phase === "red" ? ["FAIL", "FAIL", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "PASS"] : Array(10).fill("PASS");
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "5" : "0") + "\\s*$", "m"));
 } finally {
