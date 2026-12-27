@@ -13,8 +13,8 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "privacy-red", "privacy-green"].includes(phase),
-  "Usage: node run_vod_poster_notify.mjs SOURCE BRS red|green|privacy-red|privacy-green");
+assert.ok(source && brs && ["red", "green", "privacy-red", "privacy-green", "osd-red", "osd-green"].includes(phase),
+  "Usage: node run_vod_poster_notify.mjs SOURCE BRS red|green|privacy-red|privacy-green|osd-red|osd-green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
@@ -24,6 +24,14 @@ const player = read("components/VideoPlayer.brs");
 const parts = [routine(player, "OnVodPosterUrlsChanged"), routine(player, "ApplyVodCoverUrls"),
   readFileSync(new URL("vod_poster_notify_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+const osdPhase = phase.startsWith("osd-");
+if (osdPhase) {
+  const oldMain = parts[2];
+  parts[2] = oldMain.replace("sub Main()", "sub CheckCoverUpdates()");
+  parts.push(routine(player, "ShowOSD"), routine(player, "CurPos"),
+    routine(player, "RetireOsdTimer"),
+    readFileSync(new URL("VodCoverOsdFixture.brs", import.meta.url), "utf8"));
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
   const program = join(dir, "probe.brs");
@@ -32,10 +40,10 @@ try {
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
-  if (!phase.startsWith("privacy-")) process.stdout.write(result.stdout);
+  if (!phase.startsWith("privacy-") && !osdPhase) process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const fails = phase === "red" ? 2 : 0;
-  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(4-fails).fill("PASS")]);
+  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array((osdPhase ? 5 : 4)-fails).fill("PASS")]);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
   if (phase.startsWith("privacy-")) {
     const coverLines = result.stdout.split(/\r?\n/).filter((line) => line.startsWith("[XuperCover]"));
@@ -46,7 +54,15 @@ try {
     assert.equal(rawPayloadCount, expectedRawCount, "Unexpected number of raw cover payloads");
     console.log(`COVER_DIAGNOSTICS ${coverLines.length} RAW_PAYLOADS ${rawPayloadCount}`);
   }
-  console.log(`SUMMARY ${phase} ${4-fails} PASS ${fails} FAIL`);
+  if (osdPhase) {
+    const rows = result.stdout.split(/\r?\n/).filter((line) => line.startsWith("[XuperOSD]"));
+    assert.equal(rows.length, 1);
+    assert.match(rows[0], /pos=.+vodDur=.+videoDur=/);
+    const raw = Number(rows[0].includes("fixture-current-logo"));
+    assert.equal(raw, phase === "osd-red" ? 1 : 0);
+    console.log(`OSD_DIAGNOSTICS 1 RAW_PAYLOADS ${raw}`);
+  }
+  console.log(`SUMMARY ${phase} ${(osdPhase ? 5 : 4)-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
