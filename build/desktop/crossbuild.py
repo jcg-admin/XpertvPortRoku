@@ -44,23 +44,21 @@ def verify_compile_input(project, source):
 
 
 def source_plan(root):
-    """Identifica fuentes y proyectos activos sin construir artefactos."""
+    """Identifica la fuente y proyecto activos de Bridge sin construir."""
     root = root.resolve(strict=True)
     plan = {
         "compiler": "Roslyn 8.0.428",
         "framework_references_sha256": EXPECTED,
-        "installer_resource": "explicit_authorized_channel",
         "built": False,
         "package_generated": False,
     }
-    for component in ("bridge", "installer"):
-        path = desktop_source_path(root, component)
-        project = path.with_suffix(".csproj")
-        if not project.is_file() or project.resolve(strict=True) != project:
-            raise ValueError(f"Missing or indirect Desktop project: {project.relative_to(root)}")
-        verify_compile_input(project, path)
-        plan[component] = file_identity(root, path)
-        plan[component]["project"] = file_identity(root, project)
+    path = desktop_source_path(root, "bridge")
+    project = path.with_suffix(".csproj")
+    if not project.is_file() or project.resolve(strict=True) != project:
+        raise ValueError(f"Missing or indirect Desktop project: {project.relative_to(root)}")
+    verify_compile_input(project, path)
+    plan["bridge"] = file_identity(root, path)
+    plan["bridge"]["project"] = file_identity(root, project)
     return plan
 
 
@@ -83,26 +81,20 @@ def release_plan(root, revision, version):
     result.update(git_revision=revision, version=version, execution="NOT_AUTHORIZED", outputs={},
                   required_evidence=["direction_authorization", "offline_sdk_and_net48",
                                      "verified_product_inputs", "post_build_output_verification"])
-    for component in ("bridge", "installer"):
-        info = result[component]
-        artifact = layout["products"][component]["filename"].replace("<version>", version)
-        result["outputs"][component] = artifact
-        info["msbuild_arguments"] = [
-            info["project"]["path"], "-restore", "-t:Build", "-nologo",
-            "-p:Configuration=Release", f"-p:Version={version}", f"-p:AssemblyVersion={version}.0",
-            f"-p:AssemblyName={artifact.removesuffix('.exe')}",
-            "-p:FrameworkPathOverride=<verified-net48-reference-directory>",
-            "-p:RestoreConfigFile=<verified-offline-nuget-config>",
-            "-p:ImportDirectoryBuildProps=false", "-p:ImportDirectoryBuildTargets=false",
-            "-p:OutputPath=<isolated-product-output-directory>",
-            "-p:BaseIntermediateOutputPath=<isolated-intermediate-directory-with-trailing-separator>",
-            "-p:XprDesktopBuildAuthorized=<explicit-direction-authorization>",
-        ]
-        if component == "installer":
-            info["msbuild_arguments"].extend([
-                "-p:XprChannelPackage=<authorized-roku-zip>",
-                "-p:XprChannelPackageSha256=<authorized-roku-sha256>",
-            ])
+    info = result["bridge"]
+    artifact = layout["products"]["bridge"]["filename"].replace("<version>", version)
+    result["outputs"]["bridge"] = artifact
+    info["msbuild_arguments"] = [
+        info["project"]["path"], "-restore", "-t:Build", "-nologo",
+        "-p:Configuration=Release", f"-p:Version={version}", f"-p:AssemblyVersion={version}.0",
+        f"-p:AssemblyName={artifact.removesuffix('.exe')}",
+        "-p:FrameworkPathOverride=<verified-net48-reference-directory>",
+        "-p:RestoreConfigFile=<verified-offline-nuget-config>",
+        "-p:ImportDirectoryBuildProps=false", "-p:ImportDirectoryBuildTargets=false",
+        "-p:OutputPath=<isolated-product-output-directory>",
+        "-p:BaseIntermediateOutputPath=<isolated-intermediate-directory-with-trailing-separator>",
+        "-p:XprDesktopBuildAuthorized=<explicit-direction-authorization>",
+    ]
     return result
 
 

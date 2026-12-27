@@ -1,5 +1,5 @@
 {
-  "schema": "xpr_distribution_layout_v1",
+  "schema": "xpr_distribution_layout_v2",
   "output_directory": "dist",
   "version_source": "adjudicated_product_version",
   "products": {
@@ -14,16 +14,6 @@
       "build_root": "build/desktop",
       "tests_root": "tests/desktop",
       "filename": "XuperTV-Bridge-<version>.exe"
-    },
-    "installer": {
-      "source_root": "xupertv-desktop/installer",
-      "build_root": "build/desktop",
-      "tests_root": "tests/desktop",
-      "filename": "XuperTV-Installer-<version>.exe",
-      "required_input": {
-        "product": "roku",
-        "path_and_sha256_required": true
-      }
     }
   },
   "build_manifest": {
@@ -49,7 +39,6 @@
     "covers": [
       "roku",
       "bridge",
-      "installer",
       "build-manifest.json"
     ]
   },

@@ -57,7 +57,7 @@ def read_checksums(path):
 
 def check_products(layout, products):
     require(isinstance(products, dict) and products.keys() == layout["products"].keys(),
-            "Manifest must describe exactly the three products")
+            "Manifest must describe exactly Roku and Bridge")
     names = {}
     for product, template in layout["products"].items():
         record = products[product]
@@ -102,15 +102,14 @@ def verify(root, revision, repo=None):
     require(isinstance(manifest, dict) and set(manifest) == set(layout["build_manifest"]["required_fields"]),
             "Invalid build manifest fields")
     require(manifest["git_revision"] == revision, "Manifest git_revision differs from expected revision")
-    for field in ("toolchain", "dependencies", "verification"):
+    for field in ("toolchain", "verification"):
         require(isinstance(manifest[field], dict) and manifest[field], f"Missing manifest metadata: {field}")
+    require(isinstance(manifest["dependencies"], dict), "Invalid manifest dependencies")
+    require("installer_roku" not in manifest["dependencies"],
+            "Historical installer_roku dependency is outside the active distribution")
     require(isinstance(manifest["direction_authorization"], str) and manifest["direction_authorization"].strip(),
             "Missing authorization reference")
     products = check_products(layout, manifest["products"])
-    roku = manifest["products"]["roku"]
-    require(manifest["dependencies"].get("installer_roku") ==
-            {"path": roku["path"], "sha256": roku["sha256"]},
-            "installer_roku must identify the exact declared Roku product")
     names = set(products) | {manifest_name}
     require({path.name for path in root.iterdir()} == names | {checksums_name}, "Unexpected directory contents")
     checksums = read_checksums(regular_file(root, checksums_name))
