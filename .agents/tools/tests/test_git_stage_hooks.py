@@ -122,14 +122,16 @@ class StageHookTest(unittest.TestCase):
     def test_rejects_new_brightscript_names_across_owned_routes(self):
         for name in ("xupertv-roku/source/wrongName.brs", "tests/roku/wrong_name.bs",
                      "build/roku-only/node/wrong-name.brs", "doc/examples/Wrong Name.brs",
-                     "research/external-not-preserved/Invalid.BS", "tests/roku/42Name.brs"):
+                     "research/external-not-preserved/Invalid.BS", "tests/roku/42Name.brs",
+                     ".agents/workspace/example/frozen_looking.brs", "tests/roku/.brs"):
             with self.subTest(name=name):
                 self.stage(name, b"valid source\n")
         status, output = self.commit()
         self.assertNotEqual(status, 0, output)
         self.assertIn("PascalCase", output)
         for filename in ("wrongName.brs", "wrong_name.bs", "wrong-name.brs",
-                         "Wrong Name.brs", "Invalid.BS", "42Name.brs"):
+                         "Wrong Name.brs", "Invalid.BS", "42Name.brs", "frozen_looking.brs",
+                         "tests/roku/.brs"):
             self.assertIn(filename, output)
         self.assertNotEqual(self.git("rev-parse", "--verify", "HEAD")[0], 0)
 

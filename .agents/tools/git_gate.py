@@ -2,6 +2,7 @@
 imperativo, el propósito y la correspondencia con los cambios.
 """
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -9,6 +10,8 @@ from pathlib import Path
 
 AUTHOR = "Nestor Monroy <46802445+NestorMonroy@users.noreply.github.com>"
 COMMITTER = "jcg-admin <169318663+jcg-admin@users.noreply.github.com>"
+BRIGHTSCRIPT_EXTENSIONS = frozenset({"brs", "bs"})
+BRIGHTSCRIPT_FILENAME = re.compile(r"[A-Z][A-Za-z0-9]*\.(brs|bs)")
 
 
 def git(*args):
@@ -60,6 +63,25 @@ def revisions(spec):
     return commits
 
 
+def check_brightscript_names(paths):
+    """Valida nombres de altas sin interpretar escapes ni nombres históricos."""
+    if not paths:
+        return
+    if not paths.endswith(b"\0") or b"\0\0" in paths or paths.startswith(b"\0"):
+        raise ValueError("Malformed staged Git path records")
+    rejected = []
+    for raw_path in paths[:-1].split(b"\0"):
+        path = os.fsdecode(raw_path)
+        filename = path.rsplit("/", 1)[-1]
+        _, _, extension = filename.rpartition(".")
+        if (extension.lower() in BRIGHTSCRIPT_EXTENSIONS
+                and not BRIGHTSCRIPT_FILENAME.fullmatch(filename)):
+            rejected.append(ascii(path))
+    if rejected:
+        raise ValueError("BrightScript filenames must use PascalCase and .brs or .bs: "
+                         + ", ".join(rejected))
+
+
 def check_staged():
     """Inspecciona sólo el índice efectivo que Git entregó al hook."""
     from integrate_bundles import verify_paths
@@ -75,6 +97,13 @@ def check_staged():
     # sustituye su entorno al calcular el árbol. ls-tree opera sobre su OID.
     tree = git("write-tree").strip()
     verify_paths(Path.cwd(), tree)
+    # Sin detección de renombres, todo destino nuevo es alta, incluso cuando
+    # cambia sólo el casing. No se inspeccionan modificaciones ni bajas.
+    additions = subprocess.check_output(
+        ["git", "diff", "--cached", "--name-only", "--diff-filter=A", "--no-renames",
+         "--no-ext-diff", "--no-relative", "--ita-invisible-in-index", "-z", "--"],
+    )
+    check_brightscript_names(additions)
     return 0
 
 
