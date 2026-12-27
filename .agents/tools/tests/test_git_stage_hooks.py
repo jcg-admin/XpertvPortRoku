@@ -1,0 +1,142 @@
+"""Pruebas de los hooks a través de commit y merge en repositorios desechables."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[3]
+AUTHOR = "Nestor Monroy"
+AUTHOR_EMAIL = "46802445+NestorMonroy@users.noreply.github.com"
+COMMITTER = "jcg-admin"
+COMMITTER_EMAIL = "169318663+jcg-admin@users.noreply.github.com"
+BODY = "Keep this temporary Git fixture independent of the product."
+
+
+@unittest.skipUnless(shutil.which("git") and shutil.which("python3"), "Requires Git and python3")
+class StageHookTest(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory(prefix="xpr git hooks ")
+        self.addCleanup(directory.cleanup)
+        self.repo = Path(directory.name)
+        self.empty = self.repo / ".git" / "hooks-disabled-for-fixture"
+        self.env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+        self.env.update(
+            GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
+            GIT_AUTHOR_NAME=AUTHOR, GIT_AUTHOR_EMAIL=AUTHOR_EMAIL,
+            GIT_COMMITTER_NAME=COMMITTER, GIT_COMMITTER_EMAIL=COMMITTER_EMAIL,
+        )
+        self.git("init", "-q", "-b", "main", expected=0)
+        self.empty.mkdir()
+        self.git("config", "core.hooksPath", ".githooks", expected=0)
+        self.git("config", "core.autocrlf", "true", expected=0)
+        self.git("config", "core.ignorecase", "true", expected=0)
+        self.git("config", "core.whitespace", "blank-at-eol,blank-at-eof,space-before-tab", expected=0)
+        (self.repo / ".githooks").mkdir()
+        tools = self.repo / ".agents/tools"
+        tools.mkdir(parents=True)
+        for name in ("pre-commit", "pre-merge-commit", "commit-msg"):
+            if (ROOT / ".githooks" / name).is_file():
+                shutil.copy2(ROOT / ".githooks" / name, self.repo / ".githooks" / name)
+        for name in ("git_gate.py", "integrate_bundles.py"):
+            shutil.copy2(ROOT / ".agents/tools" / name, tools / name)
+
+    def git(self, *args, expected=None, data=None):
+        result = subprocess.run(
+            ["git", *map(str, args)], cwd=self.repo, env=self.env, input=data,
+            capture_output=True, timeout=40, check=False,
+        )
+        output = (result.stdout + result.stderr).decode("utf-8", "replace")
+        if expected is not None:
+            self.assertEqual(result.returncode, expected, output)
+        return result.returncode, output
+
+    def stage(self, name, data):
+        target = self.repo / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        self.git("add", "--", name, expected=0)
+        return target
+
+    def commit(self, subject="Add staged test fixture", *, fixture_only=False):
+        config = ("-c", f"core.hooksPath={self.empty}") if fixture_only else ()
+        return self.git(*config, "commit", "-qm", subject, "-m", BODY)
+
+    def start(self):
+        self.stage("baseline.txt", b"baseline\n")
+        status, output = self.commit()
+        self.assertEqual(status, 0, output)
+        return self.git("rev-parse", "HEAD", expected=0)[1].strip()
+
+    def test_staged_whitespace_rejected_at_initial_commit(self):
+        self.stage("first file.txt", b"bad trailing " + b"\r\n")
+        status, output = self.commit()
+        self.assertNotEqual(status, 0, output)
+        self.assertIn("trailing whitespace", output)
+        self.assertNotEqual(self.git("rev-parse", "--verify", "HEAD")[0], 0)
+
+    def test_conflict_markers_in_staged_changes_rejected(self):
+        old = self.start()
+        self.stage("merge candidate.txt", b"<<<<<<< left\ntext\n=======\nright\n>>>>>>> branch\n")
+        status, output = self.commit()
+        self.assertNotEqual(status, 0, output)
+        self.assertIn("conflict marker", output)
+        self.assertEqual(self.git("rev-parse", "HEAD")[1].strip(), old)
+
+    def test_red_commit_and_unicode_space_ignore_unstaged_changes(self):
+        staged = self.stage("selección válida/test RED.txt", b"intentionally failing test\r\n")
+        staged.write_bytes(b"unstaged trailing " + b"\r\n")
+        status, output = self.commit("Expose expected RED behavior")
+        self.assertEqual(status, 0, output)
+        self.assertIn("intentionally failing test", self.git(
+            "show", "HEAD:selección válida/test RED.txt", expected=0)[1])
+        self.assertIn("unstaged trailing", staged.read_text(encoding="utf-8"))
+
+    def test_casefold_uses_index_even_on_case_insensitive_checkout(self):
+        old = self.start()
+        self.stage("one", b"fixture\n")
+        oid = self.git("rev-parse", ":one", expected=0)[1].strip()
+        data = "".join(f"100644 {oid}\t{path}\0" for path in
+                       ("Año Uno/primer archivo.txt", "año uno/segundo archivo.txt"))
+        self.git("update-index", "-z", "--index-info", data=data.encode("utf-8"), expected=0)
+        status, output = self.commit()
+        self.assertNotEqual(status, 0, output)
+        self.assertIn("casefold collision", output)
+        self.assertEqual(self.git("rev-parse", "HEAD")[1].strip(), old)
+
+    def test_commit_msg_tim_pope_still_runs(self):
+        old = self.start()
+        self.stage("valid.txt", b"valid\n")
+        status, output = self.commit("fix: use a prohibited subject.")
+        self.assertNotEqual(status, 0, output)
+        self.assertIn("Conventional Commits", output)
+        self.assertEqual(self.git("rev-parse", "HEAD")[1].strip(), old)
+
+    def test_pre_merge_commit_reuses_staged_check(self):
+        old = self.start()
+        self.git("checkout", "-qb", "feature", expected=0)
+        self.stage("feature file.txt", b"invalid line " + b"\n")
+        status, output = self.commit(fixture_only=True)
+        self.assertEqual(status, 0, output)
+        self.git("checkout", "-q", "main", expected=0)
+        status, output = self.git("merge", "--no-ff", "-m", "Merge feature", "-m", BODY, "feature")
+        self.assertNotEqual(status, 0, output)
+        self.assertIn("trailing whitespace", output)
+        self.assertEqual(self.git("rev-parse", "HEAD")[1].strip(), old)
+
+    def test_pre_merge_commit_preserves_valid_merge(self):
+        self.start()
+        self.git("checkout", "-qb", "feature", expected=0)
+        self.stage("documentación futura.txt", b"valid\n")
+        status, output = self.commit()
+        self.assertEqual(status, 0, output)
+        self.git("checkout", "-q", "main", expected=0)
+        self.git("merge", "--no-ff", "-m", "Merge valid feature", "-m", BODY, "feature", expected=0)
+        self.assertEqual(len(self.git("rev-list", "--parents", "-1", "HEAD")[1].split()), 3)
+
+
+if __name__ == "__main__":
+    unittest.main()
