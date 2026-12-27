@@ -476,6 +476,7 @@ function StreamAndPatch(c as Object, upSock as Object, initBytes as Object, init
             if m.stopFlag or m.top.stopReq then return invalid
         end if
 
+        if c.IsException() then return invalid
         if idle.TotalMilliseconds() >= 15000 then return invalid
         eof = false
         if carry < CHUNK

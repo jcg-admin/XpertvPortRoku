@@ -1,0 +1,5 @@
+PASS {"actual":0,"expected":0,"label":"A disconnected client does not read from upstream"}
+PASS {"actual":true,"expected":true,"label":"A disconnected client returns control to socket cleanup"}
+PASS {"actual":1,"expected":1,"label":"An active client still observes upstream EOF"}
+FAILURES= 0
+SUMMARY green 3 PASS 0 FAIL
