@@ -148,3 +148,105 @@ class BundlePublicationTest(unittest.TestCase):
         self.after_push = "3" * 40
         with self.assertRaisesRegex(ValueError, "Remote HEAD"):
             self.publish()
+
+
+class PublicationRetirementTest(unittest.TestCase):
+    LEGACY = (
+        "XuperTV-Instalador.exe", "XuperTV-Puente-PC.exe",
+        "XuperTV-v3-fixed.zip", "XuperTV-vManguangua-fixed.zip",
+    )
+
+    def setUp(self):
+        temp = TemporaryDirectory(prefix="xpr-retirement ")
+        self.addCleanup(temp.cleanup)
+        self.repo = Path(temp.name).resolve()
+        self.env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+        self.env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+        self.git("init", "-q", "-b", target.AUTHORIZED_BRANCH)
+        self.git("config", "--local", "user.name", "Fixture")
+        self.git("config", "--local", "user.email", "fixture@example.invalid")
+        self.git("config", "--local", "core.autocrlf", "false")
+        self.write("README.md", b"fixture\n")
+        self.prior = self.commit("Start retirement fixture")
+        for name in (*self.LEGACY, "unrelated.zip", "build/BLD07/config.txt",
+                     "reference-custody/fixture.txt", "tools/publicar_ota.py"):
+            self.write(name, name.encode())
+        self.base = self.commit("Record the published fixture")
+
+    def git(self, *args):
+        return subprocess.check_output(
+            ["git", "-C", str(self.repo), *args], text=True, env=self.env,
+            stderr=subprocess.PIPE, timeout=15,
+        ).strip()
+
+    def write(self, name, data):
+        path = self.repo / name
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.write_bytes(data)
+
+    def commit(self, subject):
+        self.git("add", "-A")
+        self.git("commit", "-qm", subject, "-m", "Retain explicit regression scope.")
+        return self.git("rev-parse", "HEAD")
+
+    def check(self, head):
+        target.check_publication_paths(self.git, self.base, head)
+
+    def test_allows_exact_four_preexisting_root_deletions(self):
+        for name in self.LEGACY:
+            (self.repo / name).unlink()
+        head = self.commit("Retire published distributables")
+        self.check(head)
+        self.assertEqual(self.git("rev-parse", "HEAD"), head)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_rejects_modified_or_reintroduced_root_artifact(self):
+        name = self.LEGACY[0]
+        for data in (b"changed", None, name.encode(), None):
+            if data is None:
+                (self.repo / name).unlink()
+            else:
+                self.write(name, data)
+            head = self.commit("Change the published fixture")
+        with self.assertRaisesRegex(ValueError, r"(?s)XuperTV-Instalador\.exe.*\bA\b|\bA\b.*XuperTV-Instalador\.exe"):
+            self.check(head)
+
+    def test_rejects_retirement_when_path_still_present(self):
+        name = self.LEGACY[1]
+        (self.repo / name).unlink()
+        self.commit("Temporarily remove a distributable")
+        self.write(name, name.encode())
+        head = self.commit("Restore a published distributable")
+        with self.assertRaisesRegex(ValueError, r"XuperTV-Puente-PC\.exe"):
+            self.check(head)
+
+    def test_rejects_unauthorized_relocation_with_unrestricted_suffix(self):
+        name = self.LEGACY[2]
+        folder = self.repo / "other"
+        folder.mkdir()
+        (self.repo / name).rename(folder / "disguised.dat")
+        head = self.commit("Relocate a published distributable")
+        with self.assertRaisesRegex(ValueError, r"other/disguised\.dat"):
+            self.check(head)
+
+    def test_rejects_addition_and_deletion_outside_exact_exemption(self):
+        self.write("sub/" + self.LEGACY[3], b"not the root artifact")
+        (self.repo / "unrelated.zip").unlink()
+        head = self.commit("Change other restricted outputs")
+        with self.assertRaisesRegex(ValueError, r"(?s)sub/XuperTV-vManguangua-fixed\.zip.*unrelated\.zip"):
+            self.check(head)
+
+    def test_preserves_protected_path_policy(self):
+        for name in ("build/BLD07/config.txt", "reference-custody/fixture.txt", "tools/publicar_ota.py"):
+            (self.repo / name).unlink()
+        head = self.commit("Remove protected reference fixtures")
+        with self.assertRaisesRegex(ValueError, r"(?s)BLD07/config.txt.*reference-custody/fixture.txt.*publicar_ota.py"):
+            self.check(head)
+
+    def test_checks_every_merge_parent_including_non_first_parent(self):
+        tree = self.git("rev-parse", self.base + "^{tree}")
+        head = self.git("commit-tree", tree, "-p", self.base, "-p", self.prior,
+                        "-m", "Join an already published ancestor",
+                        "-m", "The second parent does not have restricted paths.")
+        with self.assertRaisesRegex(ValueError, rf"(?s)unrelated\.zip.*parent={self.prior}|parent={self.prior}.*unrelated\.zip"):
+            self.check(head)
