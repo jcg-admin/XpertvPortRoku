@@ -441,7 +441,7 @@ sub OnVodPageResp(event as Object)
     newItems = data.assetList
     hasValidRow = newItems.Count() = 0
     for each candidateRow in newItems
-        if Type(candidateRow) = "roAssociativeArray"
+        if IsMergeableVodRow(candidateRow)
             hasValidRow = true
             exit for
         end if

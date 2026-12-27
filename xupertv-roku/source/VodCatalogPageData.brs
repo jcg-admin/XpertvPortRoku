@@ -6,18 +6,24 @@ function ResolveVodPageTotal(total as Dynamic, previousTotal as Dynamic) as Dyna
     return previousTotal
 end function
 
+function IsMergeableVodRow(row as Dynamic) as Boolean
+    if Type(row) <> "roAssociativeArray" then return false
+    identityType = Type(row.contentId)
+    return identityType <> "roAssociativeArray" and identityType <> "roArray"
+end function
+
 sub MergeVodPageRows(currentRows as Object, pageRows as Object)
     ' Conserva el primero; no colapsa IDs con distinta capitalización.
     seenIds = {}
     seenIds.SetModeCaseSensitive()
     for each item in currentRows
-        if Type(item) = "roAssociativeArray"
+        if IsMergeableVodRow(item)
             contentId = SafeStr(item.contentId)
             if contentId <> "" then seenIds[contentId] = true
         end if
     end for
     for each item in pageRows
-        if Type(item) = "roAssociativeArray"
+        if IsMergeableVodRow(item)
             contentId = SafeStr(item.contentId)
             if contentId = "" or not seenIds.DoesExist(contentId)
                 currentRows.Push(item)
