@@ -75,6 +75,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
        teclado: RED 23/26; GREEN 26/26.
        ``CatalogPosterArtwork.brs`` separa el estado y la recuperación
        de imágenes del catálogo: nueve controles equivalentes.
+       Live distingue lista ausente de lista vacía explícita: no
+       guarda la ausente en caché y permite reintentar las columnas
+       con OK. RED 8/11; GREEN 11/11. Al entrar a Ajustes se retira
+       la búsqueda pendiente y al regresar queda disponible el
+       reintento: RED 14/16; GREEN 16/16.
      - Confirmar catálogo Live/VOD, selección y retorno de foco con control
        remoto, recuperación tras cambio de red y respuesta tardía sin
        sustituir el estado vigente. Separar silencio de red, rechazo y
@@ -95,6 +100,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        ``VodPlaybackWatchdog.brs`` separa la vigilancia de VOD:
        49 controles conservaron su salida, sin afirmar continuidad
        física ni propiedad de eventos con el mismo estado.
+       Al cambiar la fuente VOD, la posición fraccionaria se
+       normaliza a segundos para reanudar y mantiene separado el
+       reloj fraccionario de subtítulos: RED 6/8; GREEN 8/8 escenarios.
        Los recibos locales sin OTA separan regresiones, loopback y
        compilación. El resultado en ``stale_player_modal.green.log``
        (11/11 controles locales) cubre aviso terminal legítimo, duplicado,
@@ -148,6 +156,12 @@ recibo; no acredita la cualificación del ZIP o EXE.
        fuentes explícitas de MSBuild. Se mantiene el tipo parcial para
        conservar los consumidores existentes. Las pruebas C# 5 y la
        conversión sintética local no acreditan WinForms ni audio en Roku.
+       ``BridgeFfmpegLifecycle.cs`` separa la observación de la salida:
+       tres controles equivalentes distinguen proceso retirado, código
+       de salida vigente y código no disponible con dobles. No se
+       ejecutó ni terminó un proceso FFmpeg en esos controles.
+       Restore y ResolveReferences fuera de línea verificaron ocho
+       fuentes y 12 referencias, sin construir el EXE.
        ``BridgeHlsReadiness.cs`` separa el predicado de preparación de
        playlist, con nueve controles C# 5 equivalentes antes y después.
        Después se corrigieron siete falsos positivos: la duración debe

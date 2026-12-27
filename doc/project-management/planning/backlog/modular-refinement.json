@@ -101,7 +101,7 @@
       "entry": "Caracterizar Vivo, VOD, Favoritos, búsqueda y paginación bajo el mismo catálogo sintético.",
       "done": "La vista conserva foco y filas válidas; sólo el dueño vigente modifica el estado; no duplicar páginas.",
       "test": "BrightScript sobre HomeScreen: página parcial, timeout, reapertura de caché y respuesta tardía tras navegar.",
-      "residual": "Regreso de Ajustes, propiedad y reintento de búsqueda verificados localmente. Quedan carga y caché de todas las secciones, paginación completa y navegación física.",
+      "residual": "Live verifica ausencia o vacío de lista y reintento de columnas; Search se puede reintentar al volver de Ajustes. Quedan carga y caché de todas las secciones, paginación completa y navegación física.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/roku-engineering/runs/coord-settings-vod-catalog/green.log",
@@ -109,7 +109,11 @@
         ".agents/workspace/roku-engineering/runs/coord-settings-vod-catalog/initial-page-retry.log",
         ".agents/workspace/roku-engineering/runs/coord-search-catalog-component/after.log",
         ".agents/workspace/roku-engineering/runs/coord-search-retry/red.log",
-        ".agents/workspace/roku-engineering/runs/coord-search-retry/green.log"
+        ".agents/workspace/roku-engineering/runs/coord-search-retry/green.log",
+        ".agents/workspace/roku-engineering/runs/coord-live-column-retry/red.log",
+        ".agents/workspace/roku-engineering/runs/coord-live-column-retry/green.log",
+        ".agents/workspace/roku-engineering/runs/coord-search-settings-interruption/red.log",
+        ".agents/workspace/roku-engineering/runs/coord-search-settings-interruption/green.log"
       ],
       "kind": "workstream",
       "group": "catalog",
@@ -457,11 +461,13 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "La fuente retirada no deja duración, temporizador, salto ni SRT pendientes en el nuevo título.",
       "test": "SRT vigente y tardío, apagar pista, pausa, seek de clip corto y cambio de variante.",
-      "residual": "Faltan obtención de SRT, selección de pista, glifos y continuidad nativa.",
+      "residual": "La reanudación VOD fraccionaria se verificó al cambiar la fuente con reloj de subtítulos aislado. Faltan obtención de SRT, selección de pista, glifos y continuidad nativa.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/subtitle_utf8.green.log",
-        "build/roku-only/node/srt_separator.green.log"
+        "build/roku-only/node/srt_separator.green.log",
+        "build/roku-only/node/vod_fractional_resume.red.log",
+        "build/roku-only/node/vod_fractional_resume.green.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"
@@ -811,12 +817,15 @@
       "entry": "Caracterizar el contrato actual en xupertv-desktop/bridge/XuperTvBridge.cs en el corte vigente.",
       "done": "Aislar épocas, STOP y escritura en curso sin variar contrato de transporte ni crear dependencia Roku.",
       "test": "C# portable sobre selección, evento tardío y nuevo dueño; la prueba nativa residual pertenece a D02/R02.",
-      "residual": "Desvinculación bajo bloqueo y retiro posterior caracterizados con dobles. Faltan terminación real de proceso, limpieza y cualificación Windows/NTFS.",
+      "residual": "Desvinculación, retiro y atribución de salida de FFmpeg caracterizados con dobles. Faltan terminación real de proceso, limpieza y cualificación Windows/NTFS.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-bridge-session-retirement/before.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-session-retirement/after.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-session-retirement/preflight.json"
+        ".agents/workspace/build-engineering/runs/coord-bridge-session-retirement/preflight.json",
+        ".agents/workspace/build-engineering/runs/coord-bridge-ffmpeg-lifecycle/before.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-ffmpeg-lifecycle/after.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-ffmpeg-lifecycle/preflight.json"
       ],
       "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
