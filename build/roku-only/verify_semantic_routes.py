@@ -30,6 +30,8 @@ def check_references(files):
                 uri = child.get("uri", "")
                 if not uri.startswith("pkg:/") or uri.removeprefix("pkg:/") not in files:
                     raise ValueError("missing_xml_script")
+                if not uri.endswith((".brs", ".bs")):
+                    raise ValueError("invalid_xml_script_type")
         if name == "manifest" or name.endswith((".brs", ".bs", ".xml")):
             for match in REFERENCE.findall(payload):
                 if match.decode("ascii") not in files:
