@@ -30,5 +30,19 @@ sub Main()
     OnAudioFormat(FmtEvent(m.video,"aac"))
     check_value("Current video retains codec projection", "H.264/AVC", m.top.detectedVideoCodec)
     check_value("Current audio retains format projection", "aac", m.top.detectedAudioFormat)
+    m.osdMode = "vod"
+    m.vodIgnoreTerminal = true
+    m.vodSourceInstalled = false
+    m.top.detectedVideoFormat = ""
+    m.top.detectedVideoCodec = ""
+    m.top.detectedAudioFormat = ""
+    OnVideoFormat(FmtEvent(m.video,"avc"))
+    OnAudioFormat(FmtEvent(m.video,"aac"))
+    check_value("Old Video format cannot label replacement before installation", true, m.top.detectedVideoFormat = "" and m.top.detectedVideoCodec = "")
+    check_value("Old audio cannot label replacement before installation", "", m.top.detectedAudioFormat)
+    m.vodSourceInstalled = true
+    OnVideoFormat(FmtEvent(m.video,"avc"))
+    OnAudioFormat(FmtEvent(m.video,"aac"))
+    check_value("Installed replacement may publish matching formats", true, m.top.detectedVideoCodec = "H.264/AVC" and m.top.detectedAudioFormat = "aac")
     print "FAILURES="; m.failures.ToStr()
 end sub

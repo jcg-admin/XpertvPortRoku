@@ -1,0 +1,11 @@
+PASS {"actual":"","expected":"","label":"A retired node cannot label Video"}
+PASS {"actual":"","expected":"","label":"Queued format differing from Video cannot label current content"}
+PASS {"actual":"","expected":"","label":"Queued audio cannot label current content"}
+PASS {"actual":"","expected":"","label":"Withdrawn content cannot acquire audio format"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"Current video retains codec projection"}
+PASS {"actual":"aac","expected":"aac","label":"Current audio retains format projection"}
+FAIL {"actual":false,"expected":true,"label":"Old Video format cannot label replacement before installation"}
+FAIL {"actual":"aac","expected":"","label":"Old audio cannot label replacement before installation"}
+PASS {"actual":true,"expected":true,"label":"Installed replacement may publish matching formats"}
+FAILURES= 2
+SUMMARY red-preinstall 7 PASS 2 FAIL
