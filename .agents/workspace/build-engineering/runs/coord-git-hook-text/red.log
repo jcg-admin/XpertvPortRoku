@@ -1,0 +1,37 @@
+FFFF
+======================================================================
+FAIL: test_lf_hooks_survive_crlf_checkout (__main__.GitHookAttributesTest.test_lf_hooks_survive_crlf_checkout) (hook='pre-commit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xpr-git-hook-text/.agents/tools/tests/test_git_hook_attributes.py", line 54, in test_lf_hooks_survive_crlf_checkout
+    self.assertEqual((checkout / ".githooks" / name).read_bytes(), SCRIPT)
+AssertionError: b"#!/bin/sh\r\nprintf 'synthetic\\n'\r\n" != b"#!/bin/sh\nprintf 'synthetic\\n'\n"
+
+======================================================================
+FAIL: test_lf_hooks_survive_crlf_checkout (__main__.GitHookAttributesTest.test_lf_hooks_survive_crlf_checkout) (hook='commit-msg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xpr-git-hook-text/.agents/tools/tests/test_git_hook_attributes.py", line 54, in test_lf_hooks_survive_crlf_checkout
+    self.assertEqual((checkout / ".githooks" / name).read_bytes(), SCRIPT)
+AssertionError: b"#!/bin/sh\r\nprintf 'synthetic\\n'\r\n" != b"#!/bin/sh\nprintf 'synthetic\\n'\n"
+
+======================================================================
+FAIL: test_lf_hooks_survive_crlf_checkout (__main__.GitHookAttributesTest.test_lf_hooks_survive_crlf_checkout) (hook='pre-push')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xpr-git-hook-text/.agents/tools/tests/test_git_hook_attributes.py", line 54, in test_lf_hooks_survive_crlf_checkout
+    self.assertEqual((checkout / ".githooks" / name).read_bytes(), SCRIPT)
+AssertionError: b"#!/bin/sh\r\nprintf 'synthetic\\n'\r\n" != b"#!/bin/sh\nprintf 'synthetic\\n'\n"
+
+======================================================================
+FAIL: test_lf_hooks_survive_crlf_checkout (__main__.GitHookAttributesTest.test_lf_hooks_survive_crlf_checkout) (hook='pre-rebase')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xpr-git-hook-text/.agents/tools/tests/test_git_hook_attributes.py", line 54, in test_lf_hooks_survive_crlf_checkout
+    self.assertEqual((checkout / ".githooks" / name).read_bytes(), SCRIPT)
+AssertionError: b"#!/bin/sh\r\nprintf 'synthetic\\n'\r\n" != b"#!/bin/sh\nprintf 'synthetic\\n'\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.024s
+
+FAILED (failures=4)

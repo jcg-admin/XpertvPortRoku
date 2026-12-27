@@ -1,0 +1,6 @@
+# Keep POSIX hook interpreters usable with any checkout EOL preference.
+.githooks/pre-commit text eol=lf
+.githooks/commit-msg text eol=lf
+.githooks/pre-push text eol=lf
+.githooks/pre-rebase text eol=lf
+.githooks/pre-merge-commit text eol=lf
