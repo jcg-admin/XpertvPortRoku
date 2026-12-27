@@ -23,13 +23,13 @@ reservadas descritas en [Continuidad](../../doc/project-management/planning/coor
 
 ## Desktop Engineering
 
-- **Responsabilidad y alcance:** evolucionar Bridge e Installer en
+- **Responsabilidad y alcance:** evolucionar sólo Bridge en
   `xupertv-desktop/`; preservar contratos de procesos, sesión y archivos.
-- **Entradas:** fuentes y proyectos .NET exactos, contrato PE/CLR, paquete propio
-  sólo si adjudicado, fixtures sintéticos y revisión de los casos D02–D05.
+- **Entradas:** fuentes y proyectos .NET exactos, contrato PE/CLR, fixtures sintéticos y
+  requisitos Bridge. El Installer retirado se consulta sólo como evidencia.
 - **Resultados y herramientas:** C#, proyectos MSBuild/net48, pruebas
   `tests/desktop/` y evidencias; herramientas de análisis locales fijadas.
-- **Aceptación:** pruebas en alcance, entrada y recurso embebido trazables,
+- **Aceptación:** pruebas de Bridge, entradas y salida como complemento trazable,
   equivalencia o cambio explicado; registrar NOT_RUN donde falte Windows.
 - **Restricciones:** no sustituir pruebas nativas por dobles ni incorporar
   originales heredados como entrada operativa; no construir o desplegar por

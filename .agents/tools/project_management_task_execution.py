@@ -273,7 +273,7 @@ def apply(root, sheets, summary):
                 active = "Perfil propio, avance VOD y fin de ventana HLS verificados localmente."
                 progress = "362 regresiones preservadas e inventario propio de 98 entradas concordante."
                 pending = "Faltan cualificación física Live/VOD y aceptación de la suite Windows."
-                following = "Adjudicar autorización de construcción y preparar la cualificación exacta de los tres productos."
+                following = "Adjudicar autorización de construcción y preparar la cualificación exacta de Roku y Bridge."
             if grid_codec_timer:
                 revision = grid_codec_timer["source_revision"]
                 active = "Propiedad del temporizador de códec del catálogo verificada localmente."

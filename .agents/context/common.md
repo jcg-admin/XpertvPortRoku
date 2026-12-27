@@ -1,6 +1,6 @@
 # Contexto común
 
-El objetivo es mantener, construir y comprobar el canal, el puente y el instalador. Las autoridades están en doc/. Consulta doc/project-management/dashboard-detail.rst y las secciones técnicas pertinentes de doc/architecture/, doc/engineering/ y doc/analysis/ antes de retomar una actividad.
+El objetivo es mantener, construir y comprobar el canal autónomo y Bridge opcional. Installer sólo se conserva como referencia histórica. Las autoridades están en doc/. Consulta doc/project-management/dashboard-detail.rst y las secciones técnicas pertinentes de doc/architecture/, doc/engineering/ y doc/analysis/ antes de retomar una actividad.
 
 **Modalidad vigente:** consulta [Continuidad](../../doc/project-management/planning/coordination-continuity.rst)
 y las [responsabilidades de ingeniería](../roles/README.md). Las asignaciones

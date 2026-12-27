@@ -23,6 +23,13 @@ def apply(root, sheets, summary):
         raise ValueError("Sprint sin autoridad de construcción o integración")
     audit.git(root, "merge-base", "--is-ancestor", plan["authorized_input"], plan["scope_revision"])
     audit.git(root, "merge-base", "--is-ancestor", plan["scope_revision"], "HEAD")
+    scope = plan.get("product_scope")
+    if scope:
+        if scope["active"] != ["roku", "bridge"]:
+            raise ValueError("Unexpected active release scope")
+        archive = audit.read(root, scope["evidence"])
+        if archive["active_products"] != scope["active"] or archive["prod_built"] is not False:
+            raise ValueError("Product scope and historical disposition differ")
     items = audit.index_unique(plan["items"], "id")
     if list(items) != list(ORDER):
         raise ValueError("Los diez frentes del sprint deben conservar el orden autorizado")
@@ -84,5 +91,14 @@ def apply(root, sheets, summary):
                     "Historical value tasks", "Priority", "Criteria"],
         "rows": result, "note": plan["sprint_goal"] + " No sustituye los PBI ni acepta el producto.",
     }
+    if scope:
+        if set(scope["historical_pbis"]) - pbis.keys():
+            raise ValueError("Unknown historical Installer requirements")
+        sheets["Product Backlog"]["headers"].append("Current product disposition")
+        for pbi, row in pbis.items():
+            row.append(scope["historical_pbis"].get(pbi))
+        for pbi in scope["historical_pbis"]:
+            edges.append(["SPRINT-OWN-BUILD", "EXCLUDES_HISTORICAL_SCOPE", pbi,
+                          "historical_evidence_preserved_not_requalified", scope["evidence"]])
     counts = Counter(item["state"] for item in items.values())
     summary["own_sprint"] = {"total": len(items), **{state: counts[state] for state in STATES}}

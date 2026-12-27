@@ -185,7 +185,7 @@
     {
       "key": "desktop-optional-boundaries",
       "product": "desktop",
-      "title": "Modularizar Bridge e Installer como complementos",
+      "title": "Modularizar Bridge sin depender de Desktop en Roku",
       "pbi": "XPR-PBI-ASIS-D05",
       "parent_task": "XPR-TSK-ASIS-D05-02",
       "owner": "XPR-COORD-01",
@@ -195,7 +195,7 @@
         "desktop-source-layout"
       ],
       "entry": "Disposición Desktop caracterizada, contratos de API e identidad de archivos establecidos.",
-      "done": "Separar sesiones/transportes y paquetes/retiro de archivos preservando contratos; sin dependencia Desktop en DirectPlay ni en catálogo Roku.",
+      "done": "Separar sesiones y transportes conservando contratos de Bridge; Installer queda fuera del sprint.",
       "test": "Pruebas dirigidas y portables sobre fuentes C#; Roku local inicia fuentes compatibles sin Bridge; Windows NTFS se adjudica aparte. Plan de fuentes y controles de salidas propias explícitas sin los EXE o ZIP históricos.",
       "residual": "Las fuentes están separadas; falta admitir salidas PE propias y cualificar Windows con autorización.",
       "acceptance": "not_granted",
@@ -207,7 +207,7 @@
       "group": "desktop-product",
       "executor": "XPR-COORD-01",
       "executor_scope": "assigned",
-      "context": "xupertv-desktop/installer/XuperTvInstaller.cs",
+      "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
       "disposition": "preparación Desktop verificada localmente; sin compilar"
     },
     {
@@ -801,16 +801,18 @@
       "kind": "increment",
       "group": "desktop-product",
       "priority": "P2",
-      "state": "queued",
+      "state": "archived",
       "dependencies": [],
       "entry": "Caracterizar el contrato actual en xupertv-roku/installer/XuperTvInstaller.cs en el corte vigente.",
       "done": "Separar la selección del archivo, la validación y sus efectos; preservar identidad y no ejecutar OTA.",
       "test": "C# sobre paquete sintético inválido, reemplazo en lectura y repetición; verificar no despliegue.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "No ejecutar en este sprint; conservar las reservas y cualificaciones históricas.",
       "acceptance": "not_granted",
-      "evidence": [],
-      "context": "xupertv-desktop/installer/XuperTvInstaller.cs",
-      "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
+      "evidence": [
+        ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json"
+      ],
+      "context": ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json",
+      "disposition": "Excluir del alcance productivo por Dirección; preservar evidencia histórica sin adjudicar cierre."
     },
     {
       "key": "installer-retirement-state",
@@ -824,16 +826,18 @@
       "kind": "increment",
       "group": "desktop-product",
       "priority": "P2",
-      "state": "queued",
+      "state": "archived",
       "dependencies": [],
       "entry": "Caracterizar el contrato actual en xupertv-roku/installer/XuperTvInstaller.cs en el corte vigente.",
       "done": "Distinguir política de identidad del arnés y proceso; conservar el cierre de corte abrupto ya aceptado.",
       "test": "Pruebas C# en memoria y disco temporal; ACL REVIEW y STA se consultan como cualificaciones existentes.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "No ejecutar en este sprint; conservar las reservas y cualificaciones históricas.",
       "acceptance": "not_granted",
-      "evidence": [],
-      "context": "xupertv-desktop/installer/XuperTvInstaller.cs",
-      "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
+      "evidence": [
+        ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json"
+      ],
+      "context": ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json",
+      "disposition": "Excluir del alcance productivo por Dirección; preservar evidencia histórica sin adjudicar cierre."
     },
     {
       "key": "architecture-rtm-boundary",
@@ -940,7 +944,7 @@
         "reason": "Los proyectos propios sustituyen el traslado exhaustivo como requisito operativo.",
         "evidence": [
           "xupertv-desktop/bridge/XuperTvBridge.csproj",
-          "xupertv-desktop/installer/XuperTvInstaller.csproj",
+          ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json",
           ".agents/tools/desktop_source_layout.py"
         ],
         "links": [
@@ -961,7 +965,7 @@
         "reason": "Sólo importa un consumidor demostrado de la construcción propia, no las 36 rutas originales.",
         "evidence": [
           "xupertv-desktop/bridge/XuperTvBridge.csproj",
-          "xupertv-desktop/installer/XuperTvInstaller.csproj",
+          ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json",
           ".agents/tools/desktop_source_layout.py",
           ".agents/tools/tests/test_owned_desktop_inputs.py"
         ],
@@ -1194,7 +1198,7 @@
         "decision": "superseded",
         "reason": "El proyecto separado y el paquete explícito aportan valor; trasladar 68 rutas no es criterio vigente.",
         "evidence": [
-          "xupertv-desktop/installer/XuperTvInstaller.csproj",
+          ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json",
           "tests/desktop/d04_manifest_text/replay.py",
           ".agents/tools/tests/test_owned_desktop_inputs.py"
         ],
@@ -1209,22 +1213,21 @@
       {
         "id": "XPR-TSK-ASIS-D04-06",
         "purpose": "Cerrar consumidores de Installer",
-        "need": "Construir el Installer sin un distribuible legado de entrada.",
-        "priority": "P0",
-        "decision": "sprint",
-        "reason": "Ruta activa y paquete propio explícito son indispensables.",
+        "need": "Preservar el expediente del Installer sin producir un ejecutable propio.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "Dirección retiró Installer del alcance; la entrega Roku usa la carga manual nativa.",
         "evidence": [
-          "xupertv-desktop/installer/XuperTvInstaller.csproj",
+          ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json",
           ".agents/tools/tests/test_owned_desktop_inputs.py",
           ".agents/tools/desktop_source_layout.py"
         ],
         "links": [
-          "installer-package-authority",
-          "SPRINT-OWN-DESKTOP"
+          "installer-package-authority"
         ],
         "acceptance": "Fuente única, recurso vinculado a identidad autorizada, sin OTA.",
         "test": "Probar recurso ausente, distinto y origen ambiguo sin compilar.",
-        "next": "Verificar el PE propio cuando se autorice su construcción.",
+        "next": "Conservar trazabilidad y reservas en Git; no ejecutar sin nueva decisión.",
         "executor": "XPR-COORD-01"
       },
       {
@@ -1235,7 +1238,7 @@
         "decision": "future",
         "reason": "Las diez retiradas históricas no son requisito del producto propio.",
         "evidence": [
-          "xupertv-desktop/installer/XuperTvInstaller.csproj",
+          ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json",
           ".agents/tools/tests/test_owned_desktop_inputs.py"
         ],
         "links": [
@@ -1254,7 +1257,7 @@
         "decision": "superseded",
         "reason": "La separación Desktop no exige repetir 18 traslados ni volver a ejecutar modelos.",
         "evidence": [
-          "xupertv-desktop/installer/XuperTvInstaller.csproj",
+          ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json",
           "tests/desktop/d05_acl_flags/test_flags.py"
         ],
         "links": [
@@ -1269,23 +1272,22 @@
       {
         "id": "XPR-TSK-ASIS-D05-06",
         "purpose": "Cerrar las referencias de recursos y STA",
-        "need": "Verificar recurso propio explícito en Installer.",
-        "priority": "P1",
-        "decision": "sprint",
-        "reason": "Importa comprobar el recurso del programa propio, no reabrir las rutas antiguas.",
+        "need": "Preservar el expediente del Installer sin producir un ejecutable propio.",
+        "priority": "P2",
+        "decision": "future",
+        "reason": "Dirección retiró Installer del alcance; la entrega Roku usa la carga manual nativa.",
         "evidence": [
-          "xupertv-desktop/installer/XuperTvInstaller.csproj",
+          ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json",
           ".agents/tools/tests/test_owned_desktop_inputs.py",
           "tests/desktop/d05_acl_flags/test_flags.py"
         ],
         "links": [
           "installer-package-authority",
-          "XPR-COORD-OBL-D05",
-          "SPRINT-OWN-DESKTOP"
+          "XPR-COORD-OBL-D05"
         ],
         "acceptance": "Comparar identidad de canal y recurso, sin acreditar STA o ACL nuevas.",
         "test": "Comprobar el contrato con entrada ausente o alterada; reservar inspección PE autorizada.",
-        "next": "Cualificar el binario propio cuando exista.",
+        "next": "Conservar trazabilidad y reservas en Git; no ejecutar sin nueva decisión.",
         "executor": "XPR-COORD-01"
       },
       {
@@ -1296,7 +1298,7 @@
         "decision": "future",
         "reason": "El arnés anterior no es la construcción vigente; la reserva STA tiene alcance propio.",
         "evidence": [
-          "xupertv-desktop/installer/XuperTvInstaller.csproj",
+          ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json",
           "tests/desktop/d05_acl_flags/test_flags.py"
         ],
         "links": [
@@ -1316,7 +1318,7 @@
         "decision": "future",
         "reason": "La reubicación no autoriza cambiar el criterio ACL.",
         "evidence": [
-          "xupertv-desktop/installer/XuperTvInstaller.csproj",
+          ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json",
           "tests/desktop/d05_acl_flags/test_flags.py",
           ".agents/tools/desktop_source_layout.py"
         ],

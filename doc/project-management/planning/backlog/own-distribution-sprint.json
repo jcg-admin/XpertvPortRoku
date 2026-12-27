@@ -2,7 +2,7 @@
   "schema": "xpr_own_distribution_sprint_v1",
   "scope_revision": "7a72be04887749e367b6296e18daeec5f321c786",
   "authorized_input": "be8bb8b59372c4b737f1e7587cbab1f64882c25f",
-  "sprint_goal": "Obtener la primera versión propia desde fuentes integradas, con Roku autónomo, Desktop independiente, estructura física por producto, construcción reproducible y sustitución verificable.",
+  "sprint_goal": "Entregar XuperTV Roku autónomo como ZIP de carga manual y XuperTV Bridge independiente como complemento opcional, con construcción reproducible y cualificación por artefacto.",
   "authority": {
     "integration_and_evidence": "XPR-COORD-01",
     "construction_and_final_disposition": "Dirección"
@@ -52,8 +52,8 @@
         ".agents/workspace/connection-lifecycle/runs/coord-display-mode-owner/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-live-status-notice/receipt.json"
       ],
-      "done": "Resolver defectos críticos conocidos de activación, Live y VOD.",
-      "residual": "Ventana terminal HLS y avance VOD corregidos localmente. Falta observar activación, Live/VOD, subtítulos, audio y recuperación en Roku físico con revisión exacta.",
+      "done": "Verificar autonomía del canal y carga manual del ZIP por Development Application Installer; sin Bridge obligatorio ni OTA.",
+      "residual": "Faltan carga y reemplazo autorizados del ZIP exacto, reproducción Live/VOD, audio, subtítulos y recuperación en Roku físico.",
       "priority": "P0"
     },
     {
@@ -87,7 +87,7 @@
         "build/roku/compile_sources.mjs"
       ],
       "done": "Consolidar xupertv-roku/, xupertv-desktop/, build/{roku,desktop}/, tests/{roku,desktop}/, doc/ y .agents/; separar fuentes, pruebas y herramientas auxiliares.",
-      "residual": "Entradas y recetas secas para Roku y Desktop verificadas. Faltan el recorrido de empaquetado autorizado por producto y una prueba de reproducción independiente sobre sus artefactos.",
+      "residual": "Roku y Bridge son los productos activos. Installer quedó archivado por Git. Faltan el empaquetado reproducible y su reproducción independiente.",
       "priority": "P0"
     },
     {
@@ -96,10 +96,7 @@
       "front": "Desktop",
       "owner": "XPR-COORD-01",
       "pbi": "XPR-PBI-ASIS-D02",
-      "related_pbi": [
-        "XPR-PBI-ASIS-D04",
-        "XPR-PBI-ASIS-D05"
-      ],
+      "related_pbi": [],
       "dependencies": [
         "integration"
       ],
@@ -110,16 +107,15 @@
         ".agents/workspace/build-engineering/runs/coord-desktop-physical/physical-layout.json",
         ".agents/workspace/build-engineering/runs/coord-desktop-physical/layout-current.log",
         "doc/engineering/build.rst",
-        "xupertv-desktop/installer/XuperTvInstaller.csproj",
+        ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json",
         ".agents/workspace/build-engineering/runs/coord-sprint-physical-layout/desktop-plan.json",
         ".agents/workspace/build-engineering/runs/coord-sprint-physical-layout/product-renames.tsv",
-        ".agents/tools/tests/test_desktop_project_resource_contract.py",
         "build/desktop/crossbuild.py",
-        ".agents/tools/tests/test_desktop_owned_product_identity.py",
-        ".agents/workspace/build-engineering/runs/coord-owned-recipes/receipt.json"
+        ".agents/workspace/build-engineering/runs/coord-owned-recipes/receipt.json",
+        ".agents/tools/tests/test_bridge_desktop_output.py"
       ],
-      "done": "Independizar Bridge e Installer en xupertv-desktop/{bridge,installer}/ con sus proyectos net48, recursos y pruebas propias.",
-      "residual": "Installer incorporado: 3/3 casos de C# antes y después, y 78/78 controles portables de Desktop. Windows, construcción autorizada, PE y recurso real pendientes.",
+      "done": "Construir y verificar Bridge como producto net48 opcional, sin exigirlo para reproducción Roku.",
+      "residual": "Plan y verificador Bridge separados de Installer. Falta ejecutar Bridge propio y su transporte, propiedad de sesión y STOP en Windows autorizado.",
       "priority": "P0"
     },
     {
@@ -222,7 +218,6 @@
       "pbi": "XPR-PBI-ASIS-C06",
       "related_pbi": [
         "XPR-PBI-ASIS-D02",
-        "XPR-PBI-ASIS-D04",
         "XPR-PBI-ASIS-Q03"
       ],
       "dependencies": [
@@ -239,19 +234,19 @@
         "build/roku/plan_package.sh",
         "build/desktop/crossbuild.py"
       ],
-      "done": "Construir en dist/ los tres distribuibles propios autorizados y verificar procedencia Git, versiones, herramientas, dependencias, resultados y SHA-256.",
-      "residual": "Plan seco Roku y recetas MSBuild inertes verificadas. El Gate devuelve 2: no hay admisión de Dirección ni aprobación de regresión funcional, integración multimedia y delta offline para la revisión exacta.",
+      "done": "Construir sólo los dos productos autorizados: ZIP Roku y EXE Bridge. Emitir manifiesto y checksums vinculados a la revisión exacta.",
+      "residual": "Plan Roku sin empaquetado y plan MSBuild de Bridge sin recursos Installer. Falta completar empaquetado reproducible, adjudicar insumos offline y aprobar la revisión exacta.",
       "priority": "P0",
       "criteria": [
         {
           "id": "MANIFEST-INTEGRITY",
           "state": "verified_local",
-          "done": "Manifiesto y hashes enlazan revisión, versión, tamaño, bytes de tres productos y entrada Roku del Installer."
+          "done": "Comprobar revisión, versión, tamaño y SHA-256 de ZIP Roku, EXE Bridge y manifiesto de dos productos."
         },
         {
           "id": "VERIFIED-PRODUCT-OUTPUTS",
           "state": "blocked",
-          "done": "Construir sólo con autorización explícita y validar ZIP, PE/CLR y el recurso embebido contra sus insumos adjudicados."
+          "done": "Validar sólo ZIP de Roku y PE/CLR de Bridge después de autorización explícita de Dirección."
         }
       ]
     },
@@ -263,8 +258,6 @@
       "pbi": "XPR-PBI-ASIS-C06",
       "related_pbi": [
         "XPR-PBI-ASIS-D02",
-        "XPR-PBI-ASIS-D04",
-        "XPR-PBI-ASIS-D05",
         "XPR-PBI-ASIS-Q03"
       ],
       "dependencies": [
@@ -275,8 +268,8 @@
         "doc/project-management/planning/backlog/direct-obligations.json",
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
       ],
-      "done": "pruebas físicas/nativas correspondientes.",
-      "residual": "Cualificar los tres distribuibles exactos con Roku físico y Windows/net48/NTFS cuando corresponda; XPR-COORD-OBL-NATIVE sigue como obligación residual.",
+      "done": "Cualificar el ZIP por carga manual con Roku físico y Bridge en Windows por revisión exacta y SHA-256.",
+      "residual": "No repetir 0007 ni heredar sus resultados. Registrar carga, reemplazo o recarga manual verificada de Roku y los casos de Bridge Windows en poblaciones separadas.",
       "priority": "P0"
     },
     {
@@ -298,13 +291,13 @@
         ".agents/workspace/build-engineering/runs/coord-legacy-root-retirement/receipt.json"
       ],
       "done": "Acreditar sustitución funcional de los distribuibles propios tras su construcción, cualificación y autorización.",
-      "residual": "El retiro de raíz fue autorizado y ejecutado en local. Faltan las correspondencias funcionales de los tres distribuibles propios y el dictamen final.",
+      "residual": "Los cuatro originales fueron retirados en local y siguen recuperables. Falta entrega versionada de Roku por instalación manual y de Bridge como complemento Windows; no se requiere sustituto del Installer.",
       "priority": "P0",
       "criteria": [
         {
           "id": "NATIVE-QUALIFICATION-BY-HASH",
           "state": "not_run",
-          "done": "Acreditar cada salida por revisión y SHA-256 en Roku físico, Windows/net48 y NTFS según su alcance."
+          "done": "Cualificar ZIP Roku por carga manual y EXE Bridge en Windows, cada uno por revisión y SHA-256."
         },
         {
           "id": "LEGACY-ROOT-RETIREMENT",
@@ -313,5 +306,16 @@
         }
       ]
     }
-  ]
+  ],
+  "product_scope": {
+    "active": [
+      "roku",
+      "bridge"
+    ],
+    "historical_pbis": {
+      "XPR-PBI-ASIS-D04": "Installer: custodia histórica, no bloquea la entrega de Roku ni Bridge.",
+      "XPR-PBI-ASIS-D05": "Obligaciones históricas de Installer: conservar resultados y reservas, sin reabrir ni exigir en este sprint."
+    },
+    "evidence": ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json"
+  }
 }

@@ -175,7 +175,7 @@
       "path": "build/desktop/crossbuild.py",
       "purpose": "Plan de entradas Desktop propias sin activar compiladores",
       "disposition": "source_only",
-      "sha256": "7c385e655cc9642d88b34ee15bcf0b1bd283edad61395c016a1b157182f48057"
+      "sha256": "5cba63fb4e0d4e7e032a91456dcb12148ce6c05e0cbc583434a6bead43bd667b"
     },
     {
       "path": ".agents/tools/deadline.py",
@@ -191,9 +191,9 @@
     },
     {
       "path": ".agents/tools/desktop_check.py",
-      "purpose": "Admisión de salidas propias explícitas",
+      "purpose": "Verificar la salida explícita de Bridge sin ejecutarla.",
       "disposition": "requires_explicit_artifact_authority",
-      "sha256": "8606b05c16897695d156c1e87c31c0218cba25ad0b0c071a43ed25203a1fd5ae"
+      "sha256": "41290cba1a95f63eb7c13efb75af4c00a209317ffac621ff4bfb821ca3accf20"
     },
     {
       "path": ".agents/tools/device_order.py",
@@ -451,7 +451,7 @@
       "path": ".agents/tools/verify.py",
       "purpose": "Verificación del repositorio y evidencias",
       "disposition": "relocated_candidate",
-      "sha256": "798c0e10af16ddbdb17f3aad90b2243d8b093c7837f88cb99af2da015519a668"
+      "sha256": "2654232741fc380b8ae416b00c75f635e5d844948597cd188f465510acece519"
     },
     {
       "path": ".agents/tools/windows_hls.py",

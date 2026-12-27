@@ -8,7 +8,7 @@ import project_management_reconciliation as audit
 SOURCE = "doc/project-management/planning/backlog/modular-refinement.json"
 OWNER = "XPR-COORD-01"
 PRODUCTS = {"roku", "desktop"}
-STATES = {"queued", "in_progress", "verified_local", "awaiting_qualification"}
+STATES = {"queued", "in_progress", "verified_local", "awaiting_qualification", "archived"}
 
 
 def validated_rows(plan, known_pbis, known_tasks):
