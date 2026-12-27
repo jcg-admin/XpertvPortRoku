@@ -1386,14 +1386,16 @@ sub ObserveVideoRenderer(renderer as Object)
     hasEpoch = renderer.HasField("playbackNoticeEpoch")
     if not hasEpoch then hasEpoch = renderer.AddField("playbackNoticeEpoch", "integer", false)
     m.videoStateHasNoticeEpoch = false
+    m.audioTracksHaveNoticeEpoch = false
     if hasEpoch
         m.videoStateHasNoticeEpoch = renderer.ObserveField("state", "OnVideoState", ["playbackNoticeEpoch"])
+        m.audioTracksHaveNoticeEpoch = renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks", ["playbackNoticeEpoch"])
     end if
     if m.videoStateHasNoticeEpoch <> true then renderer.ObserveField("state", "OnVideoState")
     renderer.ObserveField("position", "OnPosition")
     renderer.ObserveField("videoFormat", "OnVideoFormat")
     renderer.ObserveField("audioFormat", "OnAudioFormat")
-    renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks")
+    if m.audioTracksHaveNoticeEpoch <> true then renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks")
 end sub
 
 function RenewTerminalVodRenderer() as Boolean
@@ -1508,7 +1510,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         m.rendererVodSeries = currentSeries
     end if
     ' Sólo se pueden identificar avisos encolados antes del cambio de fuente.
-    if m.videoStateHasNoticeEpoch = true then m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
+    if m.videoStateHasNoticeEpoch = true or m.audioTracksHaveNoticeEpoch = true then m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
     m.video.content = content
     if not isLive then m.vodSourceInstalled = true
     SetPlaybackUiState("loading")

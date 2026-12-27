@@ -5,6 +5,11 @@ sub OnAvailableAudioTracks(event as Object)
     src = event.GetRoSGNode()
     if src = invalid then return
     if not src.IsSameNode(m.video) then return
+    if m.audioTracksHaveNoticeEpoch = true
+        noticeInfo = event.GetInfo()
+        if noticeInfo = invalid then return
+        if noticeInfo.playbacknoticeepoch <> src.playbackNoticeEpoch then return
+    end if
     AutoSelectSpanishAudio()
     if m.menuOpen then RenderPlayerMenu()
 end sub

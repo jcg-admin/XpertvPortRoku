@@ -1,0 +1,10 @@
+PASS {"actual":0,"expected":0,"label":"Retired Video cannot trigger current track selection"}
+PASS {"actual":0,"expected":0,"label":"Ownerless notification cannot redraw current audio menu"}
+PASS {"actual":1,"expected":1,"label":"Current Video can apply track selection"}
+PASS {"actual":1,"expected":1,"label":"Current Video can redraw audio menu"}
+PASS {"actual":true,"expected":true,"label":"A queued prior attempt cannot select audio on the reused Video"}
+PASS {"actual":true,"expected":true,"label":"An epoch-aware observer ignores a missing context snapshot"}
+PASS {"actual":true,"expected":true,"label":"Current notice selects and redraws once"}
+PASS {"actual":true,"expected":true,"label":"Legacy observation still accepts an owned notice"}
+FAILURES= 0
+SUMMARY epoch-green 8 PASS 0 FAIL
