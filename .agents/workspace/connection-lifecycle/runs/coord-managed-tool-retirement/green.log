@@ -1,0 +1,5 @@
+test_active_tools_do_not_import_retired_modules (test_managed_tool_retirement.ManagedToolRetirementTest.test_active_tools_do_not_import_retired_modules) ... ok
+test_history_executables_are_absent (test_managed_tool_retirement.ManagedToolRetirementTest.test_history_executables_are_absent) ... ok
+test_toolchain_metadata_api_remains_available (test_managed_tool_retirement.ManagedToolRetirementTest.test_toolchain_metadata_api_remains_available) ... ok
+Ran 3 tests in 0.536s
+OK
