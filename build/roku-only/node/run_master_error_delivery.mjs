@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-const [source, brs] = process.argv.slice(2);
+const [source, brs, phase = 'green'] = process.argv.slice(2);
 function extract(path, name) {
     const script = readFileSync(join(source, path), "utf8");
     const re = new RegExp(`^sub ${name}\\([^\\n]*\\n[\\s\\S]*?^end sub\\r?$`, "gm");
@@ -27,8 +27,10 @@ try {
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, "");
-    assert.equal([...result.stdout.matchAll(/^PASS \{/gm)].length, 10);
-    assert.match(result.stdout, /FAILURES= 0\s*$/);
+    const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(match => match[1]);
+    const relative = phase === "red-relative" ? ["FAIL", "FAIL", "FAIL", "PASS"] : Array(4).fill("PASS");
+    assert.deepEqual(outcomes, [...Array(10).fill("PASS"), ...relative]);
+    assert.match(result.stdout, new RegExp(`FAILURES= ${phase === "red-relative" ? 3 : 0}\\s*$`));
     process.stdout.write(result.stdout);
 } finally {
     rmSync(dir, {recursive: true, force: true});

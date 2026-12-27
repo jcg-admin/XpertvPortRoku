@@ -68,5 +68,26 @@ sub Main()
     check_value("Proxy revoked before direct playback", true, m.retiredBeforePlay and owner.control = "STOP")
     OnProxyError(notice)
     check_value("Duplicate error cannot replay", 1, m.calls.Count())
+    CheckInitialOriginRelativePaths()
     print "FAILURES="; m.failures
+end sub
+
+sub CheckInitialOriginRelativePaths()
+    lineBreak = Chr(10)
+    for each segmentUri in ["fragments/first.ts?part=1", "/live/first.ts", "//media.invalid/live/first.ts", "https://media.invalid/live/first.ts"]
+        m.top = {error:""}
+        m.timeline = []
+        m.candIdx = 0
+        m.hasServedMedia = false
+        m.testMaster = false
+        m.testReason = ""
+        m.testBody = "#EXTM3U" + lineBreak + "#EXTINF:6," + lineBreak + segmentUri + lineBreak
+        client = {IsReadable:IsReadable, Receive:Receive, Close:Close, received:1, top:m.top, timeline:m.timeline}
+        ServeOne(client)
+        if Left(segmentUri, 8) = "https://"
+            check_value("Absolute primary segments still use the projected window", true, m.top.error = "" and Instr(1,m.timeline[0],segmentUri) > 0)
+        else
+            check_value("Initial relative URI delegates after closing loopback response: " + segmentUri, true, m.top.error = "relative_segments_require_native" and m.timeline.Join("|") = "send:|close:")
+        end if
+    end for
 end sub
