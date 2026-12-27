@@ -18,14 +18,14 @@ sub StartTsAudioProxy(url as String, headers as Dynamic, audioInfo as String, ta
     t.control = "RUN"
 end sub
 sub StopTsProxy()
-    if m.tsProxyTask <> invalid
-        m.tsProxyTask.UnobserveField("ready")
-        m.tsProxyTask.UnobserveField("error")
-        m.tsProxyTask.UnobserveField("detectedTracksJson")
-        m.tsProxyTask.stopReq = true
-        m.tsProxyTask.control = "STOP"
-        m.tsProxyTask = invalid
-    end if
+    retiringTask = m.tsProxyTask
+    m.tsProxyTask = invalid
+    if retiringTask = invalid then return
+    retiringTask.UnobserveField("ready")
+    retiringTask.UnobserveField("error")
+    retiringTask.UnobserveField("detectedTracksJson")
+    retiringTask.stopReq = true
+    retiringTask.control = "STOP"
 end sub
 sub OnTsProxyReady(event as Object)
     src = event.GetRoSGNode()

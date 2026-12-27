@@ -41,6 +41,9 @@ sub OnVodWatchdog(event as Object)
     m.playingVod = false
     m.vodSourceInstalled = false
     SetVodPlaybackState("PLAYBACK_FAILED")
+    ' El vencimiento terminal también retira los productores auxiliares.
+    if m.tsProxyTask <> invalid then StopTsProxy()
+    if m.vodDurTask <> invalid then StopVodDurTask()
     m.video.control = "stop"
     m.video.content = invalid
     m.top.lastErrorCode = -1006
