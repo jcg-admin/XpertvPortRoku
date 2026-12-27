@@ -16,6 +16,13 @@ Conciliación de la rama operativa
 * En esta conciliación no se consultó el remoto ni se hizo push.
   Un sucesor local no se considera publicado sin confirmación separada.
 
+Confirmación posterior (27 de diciembre)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Base de las dos entregas: ``469e840c96a8f9fe6a8e178f7fffb1c6b5c34881``.
+* Punta publicada informada: ``d5191d72e7a2c65a44bcbe44d9d755b68fe192f6``.
+* Ascendencia y 25 commits comprobados en Git local, sin push.
+
 La publicación Git no es admisión de construcción ni cualificación
 de los productos.
 

@@ -35,6 +35,10 @@ mediante ocho bundles. Coordinación comprobó en Git local la relación de
 ascendencia y los 87 commits del intervalo. El
 :doc:`registro de ramas </project-management/repository-branches>`
 distingue la confirmación de Dirección de la verificación local.
+El 27 de diciembre, Dirección confirmó como punta publicada
+``d5191d72e7a2c65a44bcbe44d9d755b68fe192f6``. El intervalo de las dos
+entregas confirmadas parte de ``469e840c``; comprobamos sus 25 commits y
+la ascendencia en Git local, sin consultar ni modificar el remoto.
 Los posibles incrementos posteriores de ingeniería se conservan por
 separado hasta una nueva publicación confirmada. La publicación de
 fuentes no admite construcción, cualificación ni distribución.
