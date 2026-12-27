@@ -3978,7 +3978,7 @@ sub OnSearchClosed(event as Object)
     dlg = event.GetRoSGNode()
     if dlg = invalid or m.searchDlg = invalid then return
     if not dlg.isSameNode(m.searchDlg) then return
-    term = m.searchText
+    term = dlg.text
     cancel = m.searchCancel
     m.searchDlg = invalid
     dlg.UnobserveField("text")

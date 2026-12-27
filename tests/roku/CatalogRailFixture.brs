@@ -25,6 +25,7 @@ sub RunSearch(term)
 end sub
 sub CloseSearch(text, cancel)
     m.searchText = text
+    m.searchDlg.text = text
     m.searchCancel = cancel
     OnSearchClosed({source:m.searchDlg, GetRoSGNode:SourceOf})
 end sub
