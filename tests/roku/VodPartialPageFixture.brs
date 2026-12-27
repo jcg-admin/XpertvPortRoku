@@ -115,6 +115,7 @@ sub Main()
     CheckSettingsPagination()
     CheckFilteredPageFailure()
     CheckFirstPageRetryFromRemote()
+    CheckFilterDuringFirstPage()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -231,4 +232,40 @@ sub CheckFirstPageRetryFromRemote()
         Select_()
         check_value(focusRegion + " advertised OK retries page one exactly once", true, m.retryCalls = 1 and FormatJson(m.requests) = "[1,1]" and m.gridState = "loading")
     end for
+end sub
+
+sub VodFilterPref_Save(value as String)
+    m.savedFixtureFilter = value
+end sub
+sub ShowUiNotice(message as String)
+end sub
+function VodFilterLabel() as String
+    return m.vodFilter
+end function
+sub StartPendingFirstVodPage()
+    PreparePage()
+    m.rawItems = []
+    m.items = []
+    m.vodPage = 0
+    m.vodTotal = 0
+    m.gridState = "loading"
+    m.requests = []
+    LoadVodPage(1)
+end sub
+sub CheckFilterDuringFirstPage()
+    StartPendingFirstVodPage()
+    prior = m.itemTask
+    CycleVodFilter()
+    check_value("Filter changes keep the same in-flight first page", true, m.itemTask.IsSameNode(prior) and m.vodLoadingMore and m.pendingVodPage = 1 and FormatJson(m.requests) = "[1]")
+    check_value("An in-flight first page is not reported as empty", "loading", m.gridState)
+    OnVodPageResp(EventFor(prior, {assetList:[],totalSize:0}))
+    check_value("A legitimately empty completed page settles without another request", true, m.gridState = "empty" and not m.vodLoadingMore and m.vodPage = 1 and m.requests.Count() = 1)
+    StartPendingFirstVodPage()
+    CycleVodFilter()
+    OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
+    check_value("An interrupted initial page still reports a retryable error", true, m.gridState = "error" and not m.vodLoadingMore and m.itemTask = invalid and m.requests.Count() = 1)
+    StartPendingFirstVodPage()
+    CycleVodFilter()
+    OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"new"}],totalSize:1}))
+    check_value("A valid first page becomes ready and keeps the new filter", true, m.gridState = "ready" and m.items.Count() = 1 and m.items[0].contentId = "new" and m.savedFixtureFilter = "hide_hevc" and not m.vodLoadingMore and m.requests.Count() = 1)
 end sub
