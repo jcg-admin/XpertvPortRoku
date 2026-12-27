@@ -1454,6 +1454,9 @@ sub HideOSD(event as Object)
     m.liveOsd.visible = false
 end sub
 sub OnVideoState(event as Object)
+    src = event.GetRoSGNode()
+    if src = invalid or m.video = invalid then return
+    if not src.IsSameNode(m.video) then return
     if m.osdMode = "vod"
         if m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
         ' El video sigue siendo de la sesión previa hasta la respuesta.
