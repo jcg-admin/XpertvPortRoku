@@ -2,15 +2,23 @@ sub StartLive(url as String, headers as Object, fbUrls = invalid as Dynamic, fbH
     RetireProxyForVod()
     m.lastDirectUrl = url
     m.streamHeaders = headers
-    m.proxyTask = createObject("roSGNode", "ManifestProxy")
-    m.proxyTask.generation = m.liveGen
-    m.proxyTask.ObserveField("ready", "OnProxyReady")
-    m.proxyTask.ObserveField("error", "OnProxyError")
-    m.proxyTask.srcUrl  = url
-    m.proxyTask.headers = headers
-    if fbUrls <> invalid then m.proxyTask.fallbackUrls = fbUrls
-    if fbHeaders <> invalid then m.proxyTask.fallbackHeaders = fbHeaders
-    m.proxyTask.control = "RUN"
+    proxy = createObject("roSGNode", "ManifestProxy")
+    if proxy <> invalid
+        proxy.generation = m.liveGen
+        if proxy.ObserveField("ready", "OnProxyReady")
+            if proxy.ObserveField("error", "OnProxyError")
+                proxy.srcUrl = url
+                proxy.headers = headers
+                if fbUrls <> invalid then proxy.fallbackUrls = fbUrls
+                if fbHeaders <> invalid then proxy.fallbackHeaders = fbHeaders
+                m.proxyTask = proxy
+                proxy.control = "RUN"
+                return
+            end if
+            proxy.UnobserveField("ready")
+        end if
+    end if
+    PlayUrl(url, headers)
 end sub
 sub OnProxyReady(event as Object)
     src = event.GetRoSGNode()
