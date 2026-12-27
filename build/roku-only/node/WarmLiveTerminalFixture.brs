@@ -214,6 +214,46 @@ sub Main()
         check_value("Fresh absolute backup can advance the retained window", true, Instr(1,m.servedBody,"https://media.invalid/live_9.ts") > 0 and Instr(1,m.servedBody,"live_8.ts") = 0 and m.nextIdx = 2)
         check_value("Backup promotion preserves source and header identity", true, m.srcUrl = m.secondary and m.headers.fixture = "absolute-backup" and m.top.nativeRecoveryUrl = "")
     end if
+    if CheckWarmPrimaryNative()
+        ResetWindow()
+        m.coldNativeHandoffPending = false
+        primaryHeaders = {fixture:"primary"}
+        owner = {id:"primary-native", generation:11, control:"RUN", IsSameNode:match_proxy, UnobserveField:IgnoreProxyRemoval, srcUrl:m.primary, headers:primaryHeaders}
+        m.top = owner
+        m.proxyTask = owner
+        m.candHeaders = [primaryHeaders,{fixture:"inert"}]
+        m.liveBackupUrls = []
+        m.liveBackupHeaders = []
+        m.routes = []
+        m.first = MediaPlaylist("7")
+        ServeOne(client)
+        m.first = MediaPlaylist("8").Replace("https://media.invalid/", "")
+        ServeOne(client)
+        loopback = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"
+        m.video.content = {url:loopback}
+        m.video.state = "error"
+        m.top = m.playerTop
+        notice = {GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error",GetInfo:NoticeContext,epoch:m.video.playbackNoticeEpoch}
+        owner.generation = 10
+        OnVideoState(notice)
+        owner.generation = 11
+        notice.epoch = m.video.playbackNoticeEpoch - 1
+        OnVideoState(notice)
+        notice.epoch = m.video.playbackNoticeEpoch
+        m.video.content.url = m.secondary
+        OnVideoState(notice)
+        check_value("Foreign generation, stale epoch and direct content do not consume primary", true, m.routes.Count() = 0 and m.proxyTask <> invalid)
+        m.video.content.url = loopback
+        OnVideoState(notice)
+        launched = ""
+        if m.routes.Count() > 0 then launched = m.routes[0].url + ":" + m.routes[0].selected
+        check_value("Current loopback terminal error restarts primary natively with its own map", m.primary + ":primary", launched)
+        check_value("Warm primary handoff revokes the proxy without spending any backup", true, owner.control = "STOP" and m.proxyTask = invalid and m.liveBackupUrls.Count() = 0)
+        OnVideoState(notice)
+        notice.epoch = m.video.playbackNoticeEpoch
+        OnVideoState(notice)
+        check_value("Duplicate and later native errors never relaunch primary", 1, m.routes.Count())
+    end if
     print "FAILURES="; m.failures
 end sub
 function MediaPlaylist(sequence as String) as String
