@@ -27,8 +27,8 @@ corte actual ni autorizan generar, instalar o publicar distribuibles.
 > acredita por separado; permanecen recuperables en el historial Git sin
 > volver a incorporar los binarios a la raíz.
 > El [procedimiento vigente](doc/engineering/build.rst) sólo prepara entradas
-> hasta que se autorice la construcción. Las notas de instalación de abajo
-> corresponden al port histórico, no a una nueva distribución.
+> hasta que se autorice la construcción. La instalación manual también
+> requiere autorización por operación.
 
 
 Port no oficial de **XuperTV** adaptado y optimizado para dispositivos **Roku** (Roku OS). Este proyecto permite ejecutar la interfaz y funcionalidades de XuperTV directamente en televisores y reproductores Roku mediante instalación manual (Sideloading / Modo Desarrollador).
@@ -48,14 +48,14 @@ Esta versión ha sido probada y verificada con éxito en los siguientes modelos:
 
 > **¿Lo probaste en otro modelo?** Si instalaste y testeaste este port en un dispositivo Roku diferente y quieres que lo agregue a la lista de compatibilidad, **escríbeme al privado** con el modelo exacto y tu experiencia.
 
-## ¿Cómo instalar? ##
-*Debes tener modo desarrollador encendido y configurado con su contraseña de resto no funcionará.*
+## Instalación y reemplazo
 
-> Si lo prefieres puedes ejecutar el .exe en tu ordenador, pc Laptop, para mejor eficiencia y rapidez, el mismo .exe te dará un paso guiado de como realizar la instalación, automáticamente busca tu equipo en la red y se conecta con la contraseña que tu mismo pusiste.
-De no preferir el .exe o hacerlo desde el móvil puedes solo descargarte el .zip conectandote por el navegador en la IP correspondiente y subiendo el archivo.
+El canal propio se carga manualmente con un ZIP verificado en el Development
+Application Installer de Roku. El [procedimiento vigente](doc/engineering/build.rst)
+describe la verificación, el reemplazo y la carga manual de un ZIP anterior.
+No requiere el antiguo Installer Desktop ni actualización OTA.
 
-
-## Nuevas versiones se publicaran acá mientras se solventa lo de actualización vía OTA ##
+## Nota histórica de la edición original
 
 *Versión Inicial 25-11-2026*
 *Edicion Manguangua, ya que esta version es modificada por modders venezolanos*
