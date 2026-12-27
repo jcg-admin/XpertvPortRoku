@@ -108,5 +108,15 @@ sub Main()
         CloseSearch("accepted", false)
         check_value("Confirmed Search closes Live preview exactly once before query", true, not m.previewActiveAtSubmit and m.previewCloseCount = 1)
     end if
+    if IncludeBlankQueryCase()
+        ArmCatalogFixture()
+        m.player.visible = true
+        outgoing = m.itemTask
+        m.navCursor = 2
+        EnterContent()
+        CloseSearch("  ", false)
+        keptLive = m.player.visible and m.section = "vivo" and outgoing.control = "RUN"
+        check_value("Whitespace query does not leave Live or submit search", true, keptLive and m.submitted = "")
+    end if
     print "FAILURES=";m.failures
 end sub
