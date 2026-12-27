@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 
 TOOL = Path(__file__).resolve().parents[1] / "integrate_bundles.py"
+LF_CHECKOUT = ("core.autocrlf=false", "core.eol=lf", "core.safecrlf=false")
 ENV = dict(os.environ, GIT_AUTHOR_NAME="Nestor Monroy",
            GIT_AUTHOR_EMAIL="46802445+NestorMonroy@users.noreply.github.com",
            GIT_COMMITTER_NAME="jcg-admin",
@@ -32,9 +33,12 @@ class IntegrateBundlesTests(unittest.TestCase):
         self.source = self.root / "source"
         self.source.mkdir()
         self.git(self.source, "init", "-q", "-b", "main")
+        for setting in LF_CHECKOUT:
+            key, value = setting.split("=", 1)
+            self.git(self.source, "config", "--local", key, value)
         self.base = self.commit("base", "Add the original source")
         self.local = self.root / "local"
-        self.git(self.root, "clone", "-q", str(self.source), str(self.local))
+        self.clone_fixture(self.local, settings=LF_CHECKOUT)
         self.one = self.commit("one", "Add the first increment")
         self.bundle("one.bundle", self.base)
         self.two = self.commit("two", "Add the second increment")
@@ -45,6 +49,17 @@ class IntegrateBundlesTests(unittest.TestCase):
     def git(self, repo, *args):
         return subprocess.check_output(["git", "-C", str(repo), *args],
                                        env=self.env, text=True, stderr=subprocess.PIPE).strip()
+
+    def clone_fixture(self, destination, branch="main", settings=()):
+        options = [item for setting in settings for item in ("--config", setting)]
+        self.git(self.root, "clone", "-q", "-b", branch, *options,
+                 str(self.source), str(destination))
+
+    def plumbing(self, *args, data):
+        return subprocess.run(
+            ["git", "-C", str(self.source), *args], input=data, env=self.env,
+            capture_output=True, check=True, timeout=15,
+        ).stdout.strip()
 
     def commit(self, path, subject):
         file = self.source / path
@@ -84,7 +99,7 @@ class IntegrateBundlesTests(unittest.TestCase):
         self.git(self.root, "config", "--global", "core.autocrlf", "true")
         self.git(self.source, "branch", "start", self.base)
         self.local = self.root / "local-crlf"
-        self.git(self.root, "clone", "-q", "-b", "start", str(self.source), str(self.local))
+        self.clone_fixture(self.local, branch="start")
         tracked = self.local / "base"
         self.assertIn(b"\r\n", tracked.read_bytes())
         self.assertFalse(self.git(self.local, "status", "--porcelain"))
@@ -105,12 +120,17 @@ class IntegrateBundlesTests(unittest.TestCase):
 
     def test_global_autocrlf_false_flows(self):
         self.git(self.root, "config", "--global", "core.autocrlf", "false")
+        self.git(self.source, "branch", "start", self.base)
+        self.local = self.root / "local-global-lf"
+        self.clone_fixture(self.local, branch="start")
         self.env.pop("GIT_CONFIG_GLOBAL")
         self.manifest()
         self.assertEqual(self.invoke("apply")["status"], "applied")
         self.assertNotIn(b"\r", (self.local / "two").read_bytes())
 
     def test_system_checkout_config_is_read_only_by_allowlist_lookup(self):
+        self.local = self.root / "local-system-config"
+        self.clone_fixture(self.local)
         spec = importlib.util.spec_from_file_location("integrator_fixture", TOOL)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
@@ -152,6 +172,9 @@ class IntegrateBundlesTests(unittest.TestCase):
         self.assertEqual(self.invoke("apply")["status"], "applied")
         self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), self.two)
         self.assertEqual(self.invoke("apply")["status"], "already_integrated")
+        for name in ("base", "one", "two"):
+            self.assertEqual((self.local / name).read_bytes(), (name + "\n").encode())
+            os.utime(self.local / name, (1, 1))
         self.assertFalse(self.git(self.local, "status", "--porcelain"))
 
     def test_duplicate_and_overlapping_bundles(self):
@@ -180,12 +203,33 @@ class IntegrateBundlesTests(unittest.TestCase):
         self.assertIn("divergent", self.invoke("apply", 2))
 
     def test_casefold_collision_blocks_apply(self):
-        self.commit("Module/first.txt", "Add the upper case module")
-        target = self.commit("module/second.txt", "Add the lower case module")
-        self.bundle("collision.bundle", self.base)
+        self.git(self.source, "config", "--local", "core.ignorecase", "true")
+        payload = self.plumbing("hash-object", "-w", "--stdin", data=b"fixture\n")
+        first = self.plumbing("mktree", "-z", data=b"100644 blob " + payload + b"\tfirst.txt\0")
+        second = self.plumbing("mktree", "-z", data=b"100644 blob " + payload + b"\tsecond.txt\0")
+        existing = subprocess.check_output(
+            ["git", "-C", str(self.source), "ls-tree", "-z", self.two], env=self.env,
+        )
+        tree = self.plumbing(
+            "mktree", "-z",
+            data=existing + b"040000 tree " + first + b"\tModule\0"
+            + b"040000 tree " + second + b"\tmodule\0",
+        ).decode("ascii")
+        target = self.git(self.source, "commit-tree", tree, "-p", self.two, "-m",
+                          "Add case-distinct tree entries", "-m",
+                          "Keep paths independent of filesystem casing.")
+        self.git(self.source, "update-ref", "refs/heads/collision", target)
+        paths = self.git(self.source, "ls-tree", "-r", "--name-only", target).splitlines()
+        self.assertEqual({path for path in paths if path.casefold().startswith("module/")},
+                         {"Module/first.txt", "module/second.txt"})
+        self.git(self.source, "bundle", "create", str(self.root / "collision.bundle"),
+                 "refs/heads/collision", "^" + self.base)
         self.manifest([self.entry("collision.bundle", self.base, target)], target)
-        self.assertIn("casefold collision", self.invoke("apply", 2))
-        self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), self.base)
+        for mode in ("plan", "apply"):
+            with self.subTest(mode=mode):
+                self.assertIn("casefold collision", self.invoke(mode, 2))
+                self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), self.base)
+                self.assertFalse(self.git(self.local, "status", "--porcelain"))
 
     def test_git_gate_rejects_invalid_message(self):
         target = self.commit("invalid", "invalid git gate subject")
