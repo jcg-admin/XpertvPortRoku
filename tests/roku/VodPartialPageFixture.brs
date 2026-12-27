@@ -127,6 +127,7 @@ sub Main()
     CheckFilteredContinuationNotice()
     CheckLockedCategoryRetiresVodPage()
     CheckMalformedLaterPage()
+    CheckFilterDuringPartialRetry()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -375,4 +376,18 @@ sub CheckLockedCategoryRetiresVodPage()
     check_value("Locked category retires the old page request", true, m.itemTask = invalid and previousPage.control = "STOP" and not m.vodLoadingMore)
     OnVodPageResp(EventFor(previousPage, {assetList:[{contentId:"C"}],totalSize:3}))
     check_value("Previous category cannot replace locked state or focus", true, m.gridState = "locked" and m.catIdx = 1 and m.vodPage = 1 and m.gridIdx = 1 and m.rowOffset = 3 and m.items.Count() = 2 and m.items[1].contentId = "B")
+end sub
+
+sub CheckFilterDuringPartialRetry()
+    PreparePage()
+    m.rawItems = [{contentId:"retained", fixtureCodec:"H.265/HEVC"}]
+    m.items = m.rawItems
+    m.gridIdx = 0
+    OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
+    RetryFailedVodPage()
+    active = m.itemTask
+    CycleVodFilter()
+    check_value("Filtering during an explicit retry does not show a finished empty catalog", true, m.gridState = "loading" and m.items.Count() = 0 and m.rawItems.Count() = 1 and m.itemTask.IsSameNode(active) and FormatJson(m.requests) = "[2,2]")
+    OnVodPageResp(EventFor(active, {assetList:[{contentId:"recovered", fixtureCodec:"H.264/AVC"}], totalSize:2}))
+    check_value("The retried page publishes under the newly saved codec filter", true, m.gridState = "ready" and m.items.Count() = 1 and m.items[0].contentId = "recovered" and m.vodPage = 2 and not m.vodLoadingMore)
 end sub
