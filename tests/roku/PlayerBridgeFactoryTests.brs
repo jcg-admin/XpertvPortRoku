@@ -53,8 +53,21 @@ sub Main()
     TryStartVodViaBridge(variant)
     check_value("Optional Bridge still launches the session", true, m.bridgeTask.action = "session" and m.bridgeTask.generation = 3 and m.bridgeTask.control = "RUN")
     check_value("Optional Bridge receives the same seek position", 19, m.bridgeTask.payload.startSec)
+    m.bridgeSessionHost = "fixture.invalid:8787"
     m.bridgeSid = "fixture-session"
+    m.host = "changed.invalid:8787"
     StopPcBridge()
     check_value("Optional Bridge stop retains the original host and SID", true, m.bridgeStopTask.bridgeHost = "fixture.invalid:8787" and m.bridgeStopTask.payload.sid = "fixture-session" and m.bridgeStopTask.control = "RUN")
+    if phase = "owner-red" or phase = "green"
+        priorConstructors = m.constructors
+        m.bridgeSid = "unbound-session"
+        StopPcBridge()
+        check_value("A saved host does not supply missing owner identity", priorConstructors, m.constructors)
+        priorConstructors = m.constructors
+        m.bridgeSessionHost = "fixture.invalid:8787"
+        StopPcBridge()
+        check_value("A missing SID does not stop the host globally", priorConstructors, m.constructors)
+        check_value("Incomplete identities still retire locally", true, m.bridgeSid = "" and m.bridgeSessionHost = "")
+    end if
     print "FAILURES=";m.failures
 end sub
