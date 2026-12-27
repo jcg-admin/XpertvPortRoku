@@ -534,6 +534,25 @@
         "kind": "bright_script",
         "passed": 55
       }
+    },
+    {
+      "key": "vod-timeout-retire-installed-bridge",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Solicitar STOP sólo para la sesión Bridge instalada cuando vence VOD.",
+      "outcome": "El arnés observa una solicitud con el host y SID de esa sesión; directo, Vivo y solicitudes pendientes quedan fuera.",
+      "residual": "No acredita entrega HTTP ni terminación remota; debe preservarse el reintento del usuario.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "c194a1783c1f11638beeea6e65d21e8009c12122",
+        "path": ".agents/workspace/playback-lifecycle/runs/coord-vod-bridge-timeout/green.log",
+        "sha256": "de55f2dbf84ac11a4c4a7560c344513e76febf407c375672a0d32744fe9bfd4b",
+        "kind": "bright_script",
+        "passed": 8
+      }
     }
   ]
 }
