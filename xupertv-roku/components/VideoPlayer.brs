@@ -1070,7 +1070,23 @@ sub OnLicResp(event as Object)
 end sub
 sub TryStartPlayback()
     if m.slbData = invalid or m.liveAddr = invalid then return
-    reqs = BuildStreamRequests(m.slbData, m.liveAddr)
+    slbData = m.slbData
+    liveAddr = m.liveAddr
+    slbTask = m.slbTask
+    licTask = m.licTask
+    ' La entrega consume el par y revoca ambos productores antes del relevo.
+    m.slbData = invalid
+    m.liveAddr = invalid
+    m.slbTask = invalid
+    m.licTask = invalid
+    for each task in [slbTask, licTask]
+        if task <> invalid
+            task.UnobserveField("rawResp")
+            task.UnobserveField("error")
+            task.control = "STOP"
+        end if
+    end for
+    reqs = BuildStreamRequests(slbData, liveAddr)
     SetPlaybackUiState("none")
     if reqs = invalid or reqs.Count() = 0
         m.slbCacheData = invalid

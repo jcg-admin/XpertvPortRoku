@@ -1,0 +1,10 @@
+PASS {"actual":true,"expected":true,"label":"License alone waits for CDN"}
+PASS {"actual":true,"expected":true,"label":"Pair launches with selected URL and header once"}
+PASS {"actual":true,"expected":true,"label":"Alternate keeps matching transport headers"}
+PASS {"actual":true,"expected":true,"label":"Handoff revokes both tasks and detaches observers"}
+PASS {"actual":true,"expected":true,"label":"Duplicate responses cannot rebuild or relaunch"}
+PASS {"actual":0,"expected":0,"label":"Late license error cannot request fallback"}
+PASS {"actual":"playing","expected":"playing","label":"Late CDN error cannot replace playback state"}
+PASS {"actual":true,"expected":true,"label":"Cached CDN still needs only the active license"}
+FAILURES= 0
+SUMMARY 8 PASS 0 FAIL
