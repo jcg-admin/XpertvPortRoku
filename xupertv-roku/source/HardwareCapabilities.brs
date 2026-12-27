@@ -20,6 +20,17 @@ end function
 function Hardware_CodecLabel(raw as Dynamic) as String
     value = LCase(SafeStr(raw)).Replace("_", " ").Replace("-", " ")
     if value = "" or value = "unknown" or value = "none" then return ""
+    if Instr(1, value, ",") > 0
+        family = ""
+        for each token in value.Split(",")
+            declared = Hardware_CodecLabel(token)
+            if declared <> ""
+                if family <> "" and family <> declared then return ""
+                family = declared
+            end if
+        end for
+        return family
+    end if
     if value.Trim().Replace(" ", "") = "mpeg4part10" then return "H.264/AVC"
     if Instr(1, value, "hevc") > 0 or Instr(1, value, "h265") > 0 or Instr(1, value, "h.265") > 0 or Instr(1, value, "hvc1") > 0 or Instr(1, value, "hev1") > 0 then return "H.265/HEVC"
     if Instr(1, value, "avc") > 0 or Instr(1, value, "h264") > 0 or Instr(1, value, "h.264") > 0 or Instr(1, value, "mpeg4 10") > 0 or Instr(1, value, "mpeg4 15") > 0 then return "H.264/AVC"
