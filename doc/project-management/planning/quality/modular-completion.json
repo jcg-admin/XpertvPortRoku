@@ -705,6 +705,82 @@
         "kind": "bright_script",
         "passed": 8
       }
+    },
+    {
+      "key": "vod-same-title-fresh-ownership",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Al recibir otro aviso para el mismo título, crear propietarios nuevos y rechazar respuestas de la licencia retirada.",
+      "outcome": "La película y el episodio conservan su identidad; sólo sus nuevas solicitudes habilitan sus rutas.",
+      "residual": "No se reanuda la posición anterior. Sigue sin probarse la entrega del aviso del mismo ID en Roku físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "4cb361635536c0555b6626c07f1e3126d569ada9",
+        "path": ".agents/workspace/product-characterization/runs/coord-same-title-retry/same-title.log",
+        "sha256": "0e8e3cd450c77e7d5c695cf3076f4d61fefc9ce9e5dac077dace3f0c47fd1d34",
+        "kind": "bright_script",
+        "passed": 19
+      }
+    },
+    {
+      "key": "home-explicit-vod-retry-context",
+      "parent": "scenegraph-navigation-controls",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Reabrir la película o episodio correcto sólo al elegir reintentar.",
+      "outcome": "La serie precede al aviso del título; Atrás y Cancelar no vuelven a iniciar reproducción.",
+      "residual": "No acredita despacho SceneGraph de un ID idéntico ni presentación en hardware.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "4cb361635536c0555b6626c07f1e3126d569ada9",
+        "path": ".agents/workspace/product-characterization/runs/coord-same-title-retry/home-retry.log",
+        "sha256": "fbb61d72cf58c7c8c64e35d3d20928442e5599b08edcfc18ed4410d4f4cb3a5a",
+        "kind": "bright_script",
+        "passed": 9
+      }
+    },
+    {
+      "key": "ts-audio-unmatched-roster",
+      "parent": "ts-proxy-audio-packets",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No aplicar idioma por posición si la cantidad declarada y la PMT no coinciden.",
+      "outcome": "El proxy conserva descriptores PMT y selección manual, sin etiquetar por posición cuando falta correspondencia.",
+      "residual": "La misma cardinalidad no demuestra mismo orden; capacidad y audio físico siguen pendientes.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "ca62ea1b4649174fbffcf4ff9c37d17ac451e182",
+        "path": ".agents/workspace/product-characterization/runs/coord-same-title-retry/ts-roster.log",
+        "sha256": "8b3a6d909d8eb116e5de9e50ca090d35bd00c414874a596c13e6d0703e7db2cb",
+        "kind": "bright_script",
+        "passed": 12
+      }
+    },
+    {
+      "key": "portal-activation-invalid-first-code",
+      "parent": "automatic-portal-access",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No persistir un primer elemento de lista inválido como código de Portal.",
+      "outcome": "El primer elemento conserva prioridad sólo si es válido; en otro caso se usa el campo directo o el predeterminado.",
+      "residual": "La ejecución con dobles no cubre conectividad ni activación con el proveedor real.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "4cb361635536c0555b6626c07f1e3126d569ada9",
+        "path": ".agents/workspace/product-characterization/runs/coord-same-title-retry/portal-activation.log",
+        "sha256": "5d947228494d5e21927b163ca81a3e71618dd582d949ca85d3500f4dcef0a009",
+        "kind": "bright_script",
+        "passed": 7
+      }
     }
   ]
 }
