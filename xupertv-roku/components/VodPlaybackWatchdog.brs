@@ -4,9 +4,9 @@ sub ArmVodWatchdog(kind as String)
     if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
     timer = CreateObject("roSGNode", "Timer")
     if timer = invalid then return
-    timer.AddField("vodGeneration", "integer", false)
-    timer.AddField("playbackAttempt", "integer", false)
-    timer.AddField("watchKind", "string", false)
+    if not timer.AddField("vodGeneration", "integer", false) then return
+    if not timer.AddField("playbackAttempt", "integer", false) then return
+    if not timer.AddField("watchKind", "string", false) then return
     timer.vodGeneration = m.vodGen
     timer.playbackAttempt = m.audioMenuPlaybackSerial
     timer.watchKind = kind
@@ -14,7 +14,7 @@ sub ArmVodWatchdog(kind as String)
     timer.duration = 15
     if kind = "buffering" then timer.duration = 20
     timer.repeat = false
-    timer.ObserveField("fire", "OnVodWatchdog")
+    if not timer.ObserveField("fire", "OnVodWatchdog") then return
     m.vodWatchTimer = timer
     timer.control = "start"
 end sub
