@@ -28,9 +28,19 @@ sub Main()
     m.vodVariants = [{format:"mp4"}]
     m.vodVariantIdx = 0
     m.launches = []
+    owner = m.probeTask
+    retired = {generation:14, attempt:4, tag:"retired", IsSameNode:SameProbe}
+    OnVodHostPicked({node:retired,url:"fixture-selected",GetRoSGNode:EventOwner,GetData:EventUrl})
+    check_value("Retired task with same fields and route cannot claim current playback", true, m.launches.Count() = 0 and owner.IsSameNode(m.probeTask))
+    owner.attempt = 3
+    OnVodHostPicked({node:owner,url:"fixture-selected",GetRoSGNode:EventOwner,GetData:EventUrl})
+    check_value("Current node with older attempt cannot consume its result", true, m.launches.Count() = 0 and owner.IsSameNode(m.probeTask))
+    owner.attempt = 4
     OnVodHostPicked({node:m.probeTask,url:"fixture-selected",GetRoSGNode:EventOwner,GetData:EventUrl})
     check_value("Probe winner keeps the selected route index", 1, m.vodUrlIdx)
     check_value("Probe winner launches with its own synthetic context", "fixture-selected:selected:mp4", m.launches[0])
+    OnVodHostPicked({node:owner,url:"fixture-selected",GetRoSGNode:EventOwner,GetData:EventUrl})
+    check_value("Duplicate identical route result cannot launch again", true, m.launches.Count() = 1 and m.probeTask = invalid)
     PlayVodUrlAt(0)
     check_value("Explicit retry preserves its own context", "fixture-start:initial:mp4", m.launches[1])
     PlayVodUrlAt(2)

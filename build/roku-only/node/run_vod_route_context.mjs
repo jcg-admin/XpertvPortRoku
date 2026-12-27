@@ -38,9 +38,9 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const fails = phase === "red" ? 0 : 0;
-  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(5-fails).fill("PASS")]);
+  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(8-fails).fill("PASS")]);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${5-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${8-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
