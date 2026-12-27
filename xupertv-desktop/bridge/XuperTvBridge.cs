@@ -524,7 +524,7 @@ namespace XuperTvBridge
             ProcessStartInfo psi = BuildTranscodeStartInfo(ffmpegPath, args);
 
             Process proc = new Process { StartInfo = psi, EnableRaisingEvents = true };
-            proc.ErrorDataReceived += (s, ev) => ObserveTranscodeDiagnostic(ev.Data);
+            proc.ErrorDataReceived += (s, ev) => ObserveTranscodeDiagnostic(proc, ev.Data);
             proc.Exited += (s, ev) => ObserveTranscodeExit(proc);
 
             lock (procLock)

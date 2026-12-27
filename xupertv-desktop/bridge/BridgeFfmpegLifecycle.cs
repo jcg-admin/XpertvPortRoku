@@ -18,10 +18,14 @@ namespace XuperTvBridge
             };
         }
 
-        private void ObserveTranscodeDiagnostic(string data)
+        private void ObserveTranscodeDiagnostic(Process producer, string data)
         {
-            if (data != null && data.IndexOf("Error", StringComparison.OrdinalIgnoreCase) >= 0)
-                Log("FFmpeg informó un error de transcodificación.");
+            if (data == null || data.IndexOf("Error", StringComparison.OrdinalIgnoreCase) < 0) return;
+            lock (procLock)
+            {
+                if (!ReferenceEquals(activeFfmpeg, producer)) return;
+            }
+            Log("FFmpeg informó un error de transcodificación.");
         }
 
         private void ObserveTranscodeExit(Process proc)
