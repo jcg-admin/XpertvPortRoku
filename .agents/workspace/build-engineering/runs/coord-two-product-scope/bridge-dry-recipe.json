@@ -30,7 +30,7 @@
   "compiler": "Roslyn 8.0.428",
   "execution": "NOT_AUTHORIZED",
   "framework_references_sha256": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
-  "git_revision": "716ef44cd18a49f8d3e8cc9c91f14ec4f433361c",
+  "git_revision": "976fc62bcc1ab886c8c11a01fcbeac66cd910e80",
   "outputs": {
     "bridge": "XuperTV-Bridge-2.0.57.exe"
   },

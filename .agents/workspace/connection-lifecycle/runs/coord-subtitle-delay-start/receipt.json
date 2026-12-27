@@ -1,7 +1,7 @@
 {
   "base_commit": "7bccb09f445579ff7bd57880d880ae4f1da22be0",
   "base_source_revision": "c028fa7569e3c22cdd2090d2e3e3778292ce0417",
-  "source_revision": "b3ac63e193d0fc52dfea83d56ab72ea489418718",
+  "source_revision": "be63533c2e4e9407a522487fb61825caf7f47b5f",
   "physical": "NOT_RUN",
   "package_generated": false,
   "remaining_python": 46,
@@ -16,14 +16,14 @@
         "xupertv-roku/components/VideoPlayer.brs"
       ],
       "red": {
-        "revision": "d4d83a2034bb2b36d4a2986e252d3003a5c17721",
+        "revision": "50fc9f558ccd6fe349b9a4042b001c0fe27999eb",
         "path": "build/roku-only/node/subtitle_delay_start.red.log",
         "sha256": "aaf440c0107cadddde89ca1dcd63a8e0743cc33c715535cf53805e167cb282ee",
         "pass": 2,
         "fail": 2
       },
       "green": {
-        "revision": "b3ac63e193d0fc52dfea83d56ab72ea489418718",
+        "revision": "be63533c2e4e9407a522487fb61825caf7f47b5f",
         "path": "build/roku-only/node/subtitle_delay_start.green.log",
         "sha256": "221531a6a50ed01b907344a917ad05ccd1fbb37d9669aaf0cea24a4cbfa82308",
         "pass": 4,
