@@ -45,6 +45,11 @@ def main():
     fragment = policy + response + extract(
                        "        private static bool IsHlsSessionCurrent", "        private static string GetBridgeTempRoot") + extract(
                        "        private static string ReadSharedText", "        private static bool ReadHttpRequest")
+    retirement = src.with_name("BridgeSessionRetirement.cs")
+    if retirement.is_file():
+        retired_source = retirement.read_text(encoding="utf-8-sig")
+        fragment += retired_source[retired_source.index("        private long KillActiveStream("):
+                                   retired_source.rindex("\n    }")] + "\n"
     if args.mutant:
         old = "            if (current != null && !current()) return false;"
         if fragment.count(old) != 2:

@@ -122,6 +122,11 @@ def run(source, original, harness=RACE):
                        ("void HandleHlsFile(", "static string GetBridgeTempRoot("),
                        ("static string ReadSharedText(", "static Dictionary<string, string> ToStrDict(")]:
         methods.append(source[source.index("private " + start):source.index("private " + end)])
+    retirement = SOURCE.with_name("BridgeSessionRetirement.cs")
+    if not original and retirement.is_file():
+        retirement_source = retirement.read_text(encoding="utf-8")
+        methods.append(retirement_source[retirement_source.index("private long KillActiveStream("):
+                                         retirement_source.rindex("\n    }")])
     for marker in ("body = ReadSharedText(full);", "data = ReadSharedBytes(full);"):
         if methods[1].count(marker) != 1:
             raise RuntimeError("Revisar el marcador de sincronización")

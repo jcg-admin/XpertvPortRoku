@@ -99,7 +99,8 @@ def main():
     source = SOURCE.read_text()
     methods = []
     for start, end in [("void HandleClient(", "void HandleSession("),
-                       ("void HandleHlsFile(", "long KillActiveStream("),
+                       ("void HandleHlsFile(", "long KillActiveStream(" if "private long KillActiveStream(" in source
+                        else "static string GetBridgeTempRoot("),
                        ("static string ReadSharedText(", "static Dictionary<string, string> ToStrDict(")]:
         methods.append(source[source.index("private " + start):source.index("private " + end)])
     response_path = SOURCE.with_name("BridgeHttpResponse.cs")

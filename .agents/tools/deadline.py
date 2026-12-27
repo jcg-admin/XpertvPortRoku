@@ -115,7 +115,13 @@ if historical:
 else:
     # Compilar el método completo de arranque con un proceso falso.
     session = excerpt("Stopwatch budget =", "private void HandleHlsFile")
-    kill = excerpt("private long KillActiveStream(", "private static string GetBridgeTempRoot")
+    retirement = desktop_source_path(ROOT, "bridge").with_name("BridgeSessionRetirement.cs")
+    if retirement.is_file():
+        retirement_source = retirement.read_text(encoding="utf-8")
+        kill = retirement_source[retirement_source.index("private long KillActiveStream("):
+                                 retirement_source.rindex("\n    }")]
+    else:
+        kill = excerpt("private long KillActiveStream(", "private static string GetBridgeTempRoot")
     program = PROGRAM[:PROGRAM.index("// SESSION")] + session + kill + PROGRAM[PROGRAM.index("public static void Main()"):]
     program = (program.replace("using System;", "using System; using System.Text; using System.Diagnostics;")
                .replace("class Process {", """

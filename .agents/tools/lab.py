@@ -144,6 +144,11 @@ def main():
                        ("void HandleHlsFile(", "static string GetBridgeTempRoot("),
                        ("static string ReadSharedText(", "static Dictionary<string, string> ToStrDict(")]:
         methods.append(source[source.index("private " + start):source.index("private " + end)])
+    retirement = SOURCE.with_name("BridgeSessionRetirement.cs")
+    if not historical and retirement.is_file():
+        retirement_source = retirement.read_text(encoding="utf-8")
+        methods.append(retirement_source[retirement_source.index("private long KillActiveStream("):
+                                         retirement_source.rindex("\n    }")])
     # Notificar el primer ciclo de espera sin alterar sus condiciones.
     marker = "Thread.Sleep(40);"
     if methods[1].count(marker) != 1:

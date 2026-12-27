@@ -15,6 +15,7 @@
     <Compile Include="BridgeHlsReadiness.cs" />
     <Compile Include="BridgeHttpResponse.cs" />
     <Compile Include="BridgeSessionPolicy.cs" />
+    <Compile Include="BridgeSessionRetirement.cs" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Web.Extensions" />
