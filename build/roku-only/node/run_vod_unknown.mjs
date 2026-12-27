@@ -38,7 +38,7 @@ const dir = mkdtempSync(join(tmpdir(), "xpr-vod-unknown-"));
 try {
   for (const [name, body, count, oldError] of cases) {
     const file = join(dir, "probe.brs");
-    writeFileSync(file, [...parts, support, here("vod_unknown_fixture.brs"),
+    writeFileSync(file, [...parts, support, here("VodUnknownFixture.brs"),
       here("../../../tests/roku/check_value.brs"),
       `sub Main()\nm.failures = 0\n${body}\nprint "FAILURES=";m.failures.ToStr()\nend sub`].join("\n"));
     const r = spawnSync(resolve(brs), ["-r", dir, file], {encoding:"utf8",timeout:15000});
