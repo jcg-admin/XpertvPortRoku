@@ -2635,6 +2635,7 @@ sub RetireVodDetailTask()
     task.control = "STOP"
 end sub
 sub OpenVodDetail(item as Object)
+    m.vodErrorActive = false
     RetireVodDetailTask()
     m.vodDetailItem = item
     m.vodDetailData = invalid
