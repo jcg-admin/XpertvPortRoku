@@ -30,7 +30,10 @@ def test(baseline):
     historical = subprocess.check_output(["git", "show", BASE + ":" + SOURCE.relative_to(ROOT).as_posix()],
                                          cwd=ROOT, text=True)
     source = historical if baseline else SOURCE.read_text()
-    method = source[source.index("private static string DetectEncoder("):source.index("private void SetStreamLabel(")]
+    end = source.find("private void SetStreamLabel(")
+    if end < 0:
+        end = source.rindex("\n    }")
+    method = source[source.index("private static string DetectEncoder("):end]
     code = ("using System; using System.Diagnostics; class Test { " + method +
             "static void Main(string[] args){Console.WriteLine(DetectEncoder(args[0]));} }")
     sdk = Path(shutil.which("dotnet")).resolve()

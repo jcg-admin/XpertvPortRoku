@@ -18,6 +18,7 @@
     <Compile Include="BridgeSessionRetirement.cs" />
     <Compile Include="BridgeFfmpegLifecycle.cs" />
     <Compile Include="BridgeHlsFileReads.cs" />
+    <Compile Include="BridgeUiUpdates.cs" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Web.Extensions" />
