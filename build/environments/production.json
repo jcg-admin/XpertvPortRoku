@@ -1,0 +1,25 @@
+{
+  "profile": "production",
+  "purpose": "Reservar construcción, promoción y distribución a Dirección.",
+  "external_authority": "Direccion",
+  "grants_authority": false,
+  "constraints": [
+    "C06",
+    "Quality Gate",
+    "BLD07"
+  ],
+  "inputs": [
+    "direction_authorization_required",
+    "approved_quality_gate",
+    "adjudicated_exact_revision"
+  ],
+  "outputs": [
+    "none_while_blocked"
+  ],
+  "operations": {
+    "provision": "blocked",
+    "verify": "blocked",
+    "package": "blocked",
+    "deploy": "blocked"
+  }
+}
