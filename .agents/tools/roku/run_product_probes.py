@@ -15,8 +15,8 @@ SUITES = {
         "components/17c82.brs": ["SetGridError"],
         "source/d29a3.brs": ["SafeStr"],
     }),
-    "poster-provenance": (3, {
-        "components/17c82.brs": ["UrlHost", "RewriteUrlHost", "ExpandPosterFallbacks"],
+    "poster-provenance": (9, {
+        "components/17c82.brs": ["UrlHost", "RewriteUrlHost", "ExpandPosterFallbacks", "OnPosterLoadStatus"],
         "source/d29a3.brs": ["SafeStr"],
     }),
     "session-renewal": (4, {
@@ -47,6 +47,12 @@ LABELS = {
         "E36 public poster origin ordering",
         "E37 other poster paths do not change origin",
         "E38 poster scheme preserved and URLs deduplicated",
+        "Intermediate status keeps the requested poster",
+        "Poster failure selects the next source",
+        "Poster readiness remembers one successful host",
+        "Alternate readiness records the original host as unavailable",
+        "Poster exhaustion retries the original source once",
+        "Exhausted poster does not start an unbounded retry",
     },
     "session-renewal": {
         "renewed callback consumes signal and replaces task",
@@ -86,7 +92,8 @@ def assemble(suite, revision=None):
                     raise ValueError("Unexpected dialog adapter boundary")
                 body = body.replace(boundary, b"FakeDialog()")
             output.append(body)
-    output.append((HERE / "fixtures" / "product-probes" / (suite + ".brs")).read_bytes())
+    filename = "PosterProvenanceFixture.brs" if suite == "poster-provenance" else suite + ".brs"
+    output.append((HERE / "fixtures" / "product-probes" / filename).read_bytes())
     return b"\n".join(output)
 
 

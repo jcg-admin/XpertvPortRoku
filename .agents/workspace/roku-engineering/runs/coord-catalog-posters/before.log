@@ -1,0 +1,11 @@
+SUITE poster-provenance
+PASS {"actual":"https://working.invalid/public/synthetic.png https://retired.invalid/public/synthetic.png","expected":"https://working.invalid/public/synthetic.png https://retired.invalid/public/synthetic.png","label":"E36 public poster origin ordering"}
+PASS {"actual":"https://retired.invalid/private/synthetic.png","expected":"https://retired.invalid/private/synthetic.png","label":"E37 other poster paths do not change origin"}
+PASS {"actual":"http://working.invalid/public/synthetic.png http://retired.invalid/public/synthetic.png","expected":"http://working.invalid/public/synthetic.png http://retired.invalid/public/synthetic.png","label":"E38 poster scheme preserved and URLs deduplicated"}
+PASS {"actual":"https://poster.invalid/public/sample.png","expected":"https://poster.invalid/public/sample.png","label":"Intermediate status keeps the requested poster"}
+PASS {"actual":true,"expected":true,"label":"Poster failure selects the next source"}
+PASS {"actual":"backup.invalid","expected":"backup.invalid","label":"Poster readiness remembers one successful host"}
+PASS {"actual":true,"expected":true,"label":"Alternate readiness records the original host as unavailable"}
+PASS {"actual":true,"expected":true,"label":"Poster exhaustion retries the original source once"}
+PASS {"actual":"","expected":"","label":"Exhausted poster does not start an unbounded retry"}
+FAILURES= 0
