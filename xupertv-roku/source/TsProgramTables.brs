@@ -106,6 +106,8 @@ sub PatchPmtPacket(buf as Object, pktOff as Integer)
 
     if curIdx <> esEnd then return
     audioCount = audioEntries.Count()
+    ' Con inventarios de tamaño distinto no hay asociación ordinal fiable.
+    useVariantOrder = m.varTokens.Count() = audioCount
     pickIdx = -1
     if audioCount = 1 then pickIdx = 0
     if audioCount > 1
@@ -116,7 +118,7 @@ sub PatchPmtPacket(buf as Object, pktOff as Integer)
             bestRank = 999
             for i = 0 to audioEntries.Count() - 1
                 r = ProxyAudioPenalty(audioEntries[i].lang)
-                if r = 1000 and i < m.varTokens.Count()
+                if r = 1000 and useVariantOrder
                     rVar = ProxyAudioPenalty(m.varTokens[i])
                     if rVar < r then r = rVar
                 end if
@@ -158,7 +160,7 @@ sub PatchPmtPacket(buf as Object, pktOff as Integer)
     for i = 0 to audioEntries.Count() - 1
         ae = audioEntries[i]
         lblCode = ae.lang
-        if (lblCode = "" or lblCode = "und") and i < m.varTokens.Count()
+        if (lblCode = "" or lblCode = "und") and useVariantOrder
             lblCode = LCase(m.varTokens[i])
         end if
         trackList.Push({ idx: i, pid: ae.pid, lang: lblCode })
