@@ -1,0 +1,4 @@
+PASS Owned failure sends its original 502 outside the lock
+FAIL Replacement during status presentation suppresses stale failure
+FAIL Stop during status presentation suppresses stale failure
+FAIL Replacement during header does not send the retired body
