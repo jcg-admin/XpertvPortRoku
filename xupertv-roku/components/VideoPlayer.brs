@@ -1244,8 +1244,10 @@ sub OnVodStreamError(event as Object)
     m.top.state = "error"
 end sub
 sub OnSlbResp(event as Object)
+    if m.osdMode <> "live" then return
     src = event.GetRoSGNode()
-    if src = invalid then return
+    if src = invalid or m.slbTask = invalid then return
+    if not src.IsSameNode(m.slbTask) then return
     if src.generation <> m.liveGen then return
     data = Api_ParseOp(event.GetData())
     if data = invalid or data.cdn_list = invalid
@@ -1260,8 +1262,10 @@ sub OnSlbResp(event as Object)
     TryStartPlayback()
 end sub
 sub OnLicResp(event as Object)
+    if m.osdMode <> "live" then return
     src = event.GetRoSGNode()
-    if src = invalid then return
+    if src = invalid or m.licTask = invalid then return
+    if not src.IsSameNode(m.licTask) then return
     if src.generation <> m.liveGen then return
     data = Api_ParseOp(event.GetData())
     if data = invalid or data.liveAddressList = invalid or data.liveAddressList.Count() = 0
