@@ -1,0 +1,14 @@
+..F..
+======================================================================
+FAIL: test_git_bound_copies_do_not_count_as_separate_results (test_modular_completion.ModularCompletionTest.test_git_bound_copies_do_not_count_as_separate_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".agents/tools/tests/test_modular_completion.py", line 76, in test_git_bound_copies_do_not_count_as_separate_results
+    with self.assertRaisesRegex(ValueError, "Duplicate evidence"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.072s
+
+FAILED (failures=1)

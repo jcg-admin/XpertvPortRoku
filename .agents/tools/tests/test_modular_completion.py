@@ -1,7 +1,9 @@
 """Pruebas de adjudicación acotada y no aditiva."""
 
 from pathlib import Path
+import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -45,3 +47,34 @@ class ModularCompletionTest(unittest.TestCase):
     def test_do_not_double_count_identical_execution_evidence(self):
         with self.assertRaisesRegex(ValueError, "Duplicate evidence"):
             self.verify([self.record, dict(self.record, key="same-campaign")])
+
+    def test_git_bound_copies_do_not_count_as_separate_results(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            subprocess.run(["git", "init", "-q", directory], check=True)
+            original = b'PASS {"actual":2,"expected":2,"label":"original"}\nFAILURES=0\n'
+            distinct = b'PASS {"actual":3,"expected":3,"label":"distinct"}\nFAILURES=0\n'
+            paths = {"original.log": original, "copied.log": original, "distinct.log": distinct}
+            for path, raw in paths.items():
+                (root / path).write_bytes(raw)
+            completion.audit.git(root, "add", "--", *paths)
+            completion.audit.git(root, "-c", "user.name=Fixture", "-c",
+                                 "user.email=fixture@example.invalid", "commit", "-qm", "Fixture logs")
+            revision = completion.audit.git(root, "rev-parse", "HEAD").decode().strip()
+
+            def record(key, path):
+                return dict(self.record, key=key, evidence={
+                    "path": path, "sha256": completion.audit.digest(paths[path]),
+                    "revision": revision, "kind": "bright_script", "passed": 1,
+                })
+
+            first = record("original-case", "original.log")
+            second = record("distinct-case", "distinct.log")
+            self.assertEqual(len(completion.rows_from_records(
+                root, [first, second], self.parents, self.obligations
+            )), 2)
+            with self.assertRaisesRegex(ValueError, "Duplicate evidence"):
+                completion.rows_from_records(
+                    root, [first, record("copied-case", "copied.log")],
+                    self.parents, self.obligations,
+                )
