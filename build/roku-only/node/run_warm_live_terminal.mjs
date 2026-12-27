@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-promotion", "red-content", "red-cold-alternate", "green"].includes(phase),
+assert.ok(source && brs && ["red", "red-promotion", "red-content", "red-cold-alternate", "red-pending", "pending", "green"].includes(phase),
   "Usage: node run_live_current_error.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -26,7 +26,7 @@ const projection = existsSync(projectionPath) ? readFileSync(projectionPath, "ut
 const watchdogPath = join(source, "components/VodPlaybackWatchdog.brs");
 const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
 const trans = read("components/LiveManifestTransport.brs");
-const parts = [routine(player, "OnVideoState"), routine(trans, "OnProxyError"), routine(trans, "RetireProxyForVod"), routine(projection, "SetPlaybackUiState"),
+const parts = [`function CheckPendingNativeHandoff() as Boolean\nreturn ${phase.endsWith("pending")}\nend function`, routine(player, "OnVideoState"), routine(trans, "OnProxyError"), routine(trans, "RetireProxyForVod"), routine(projection, "SetPlaybackUiState"),
   readFileSync(new URL("WarmLiveTerminalFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (watchdog.includes("sub OnVodWatchdog(")) {
@@ -50,6 +50,8 @@ try {
   if (phase === "red-promotion") expected[20] = expected[21] = "FAIL";
   if (phase === "red-content") expected[26] = expected[27] = "FAIL";
   if (phase === "red-cold-alternate") expected[36] = expected[38] = "FAIL";
+  if (phase.endsWith("pending")) expected.splice(37, 0, phase === "red-pending" ? "FAIL" : "PASS");
+  if (phase === "red-pending") expected[39] = "FAIL";
   const fails = expected.filter((outcome) => outcome === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

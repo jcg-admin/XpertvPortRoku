@@ -141,6 +141,15 @@ sub Main()
     client = {IsReadable:IsReadable,Receive:Receive,Close:Close}
     ServeOne(client)
     check_value("Relative alternate is never exposed through loopback", true, m.servedBody = "" and owner.error = "relative_segments_require_native")
+    if CheckPendingNativeHandoff()
+        m.second = ""
+        m.third = MediaPlaylist("9").Replace("https://media.invalid/", "")
+        m.candUrls.Push("https://third.invalid/video")
+        m.candHeaders.Push({fixture:"third"})
+        requestCount = m.requests.Count()
+        ServeOne(client)
+        check_value("Repeated loopback request does not replace a pending native handoff", true, m.requests.Count() = requestCount and m.servedBody = "")
+    end if
     foreign = {id:"old",generation:11,IsSameNode:match_proxy}
     OnProxyError({GetRoSGNode:source_node,node:foreign})
     owner.generation = 10
