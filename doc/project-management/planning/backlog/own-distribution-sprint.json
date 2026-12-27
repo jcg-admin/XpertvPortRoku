@@ -209,7 +209,7 @@
         ".agents/workspace/build-engineering/runs/coord-two-product-scope/roku-packaging-blocked.json"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
-      "residual": "Para sólo Roku y Bridge: concluir empaquetado reproducible, verificar insumos offline net48 para Bridge, y adjudicar revisión, acción y evidencia funcional, multimedia y delta offline. La cualificación exacta sigue después de construir.",
+      "residual": "Verificar la receta reproducible sin generar distribuibles; comprobar insumos offline net48/MSBuild/NuGet para Bridge y adjudicar la evidencia funcional, multimedia y de delta offline para la revisión y acción exactas. La cualificación de artefactos sigue después de construir.",
       "priority": "P0"
     },
     {
@@ -243,7 +243,7 @@
         {
           "id": "MANIFEST-INTEGRITY",
           "state": "verified_local",
-          "done": "Comprobar revisión, versión, tamaño y SHA-256 de ZIP Roku, EXE Bridge y manifiesto de dos productos."
+          "done": "Verificador probado con entradas controladas. Comprobar revisión, versión, tamaño y SHA-256 de los dos artefactos reales y su manifiesto únicamente después de la construcción autorizada."
         },
         {
           "id": "VERIFIED-PRODUCT-OUTPUTS",
