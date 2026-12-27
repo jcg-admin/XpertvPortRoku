@@ -203,7 +203,7 @@ sub IngestManifest(body as String, origin as String)
             else if Left(ln, 8) = "#EXTINF:"
                 expectSegment = true
                 pending = pending + ln + Chr(10)
-            else if ln = "#EXT-X-GAP"
+            else if ln = "#EXT-X-GAP" or Left(ln, 25) = "#EXT-X-PROGRAM-DATE-TIME:"
                 pending = pending + ln + Chr(10)
             else if Left(ln, 22) = "#EXT-X-TARGETDURATION:" or Left(ln, 15) = "#EXT-X-VERSION:"
                 ' Estos metadatos pertenecen a toda la lista, no al segmento.
