@@ -254,6 +254,47 @@ sub Main()
         OnVideoState(notice)
         check_value("Duplicate and later native errors never relaunch primary", 1, m.routes.Count())
     end if
+    if CheckPrimaryExhaustion()
+        for each kind in ["last_alternate", "invalid_headers", "missing_flag"]
+            ResetWindow()
+            m.coldNativeHandoffPending = false
+            primaryHeaders = {fixture:"primary"}
+            owner = {id:"primary-exhaustion", generation:11, control:"RUN", IsSameNode:match_proxy, UnobserveField:IgnoreProxyRemoval, srcUrl:m.primary, headers:primaryHeaders}
+            m.top = owner
+            m.proxyTask = owner
+            m.candHeaders = [primaryHeaders,{fixture:"alternate"}]
+            m.liveBackupUrls = []
+            m.liveBackupHeaders = []
+            m.routes = []
+            m.first = MediaPlaylist("7")
+            ServeOne(client)
+            m.first = MediaPlaylist("8").Replace("https://media.invalid/", "")
+            ServeOne(client)
+            check_value(kind + ": relative primary is marked before the terminal notice", true, owner.warmPrimaryNeedsNative = true)
+            if kind = "last_alternate"
+                m.liveBackupUrls.Push(m.secondary)
+                m.liveBackupHeaders.Push({fixture:"alternate"})
+            else if kind = "invalid_headers"
+                owner.headers = "not-a-map"
+            else
+                owner.Delete("warmPrimaryNeedsNative")
+            end if
+            m.top = m.playerTop
+            m.video.state = "error"
+            m.video.content = {url:"http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"}
+            notice = {GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error",GetInfo:NoticeContext,epoch:m.video.playbackNoticeEpoch}
+            OnVideoState(notice)
+            if kind = "last_alternate"
+                check_value("Last queued alternate takes precedence with its own headers", true, m.routes.Count() = 1 and m.routes[0].url = m.secondary and m.routes[0].selected = "alternate" and m.liveBackupUrls.Count() = 0)
+                m.video.content = {url:m.secondary}
+                notice.epoch = m.video.playbackNoticeEpoch
+                OnVideoState(notice)
+                check_value("Exhausted alternate cannot revive primary from a retired proxy", true, m.routes.Count() = 1 and m.proxyTask = invalid and owner.control = "STOP")
+            else
+                check_value(kind + ": invalid recovery field never starts playback", 0, m.routes.Count())
+            end if
+        end for
+    end if
     print "FAILURES="; m.failures
 end sub
 function MediaPlaylist(sequence as String) as String
