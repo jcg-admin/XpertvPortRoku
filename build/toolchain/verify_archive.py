@@ -31,22 +31,30 @@ def parse_manifest(path, algorithm):
     return records
 
 
+def require_archive(path):
+    """Rechaza originales que no sean archivos regulares."""
+    try:
+        entry = path.lstat()
+    except FileNotFoundError as exc:
+        raise ValueError(f"archive_missing: {path.name}") from exc
+    if (not stat.S_ISREG(entry.st_mode) or
+            getattr(entry, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+        raise ValueError(f"archive_not_regular: {path.name}")
+
+
+def verify_archive(path, algorithm, digest):
+    """Comprueba un archivo regular contra una huella ya interpretada."""
+    require_archive(path)
+    if sha(path, algorithm) != digest:
+        raise ValueError(f"checksum_mismatch: {path.name}")
+
+
 def verify_archives(manifest, root, algorithm):
-    """Comprueba los bytes originales y devuelve los nombres sólo si pasan todos."""
-    verified = []
-    for name, digest in parse_manifest(manifest, algorithm).items():
-        path = root / name
-        try:
-            entry = path.lstat()
-        except FileNotFoundError as exc:
-            raise ValueError(f"archive_missing: {name}") from exc
-        if (not stat.S_ISREG(entry.st_mode) or
-                getattr(entry, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
-            raise ValueError(f"archive_not_regular: {name}")
-        if sha(path, algorithm) != digest:
-            raise ValueError(f"checksum_mismatch: {name}")
-        verified.append(name)
-    return verified
+    """Devuelve los nombres sólo si se verificaron todos los archivos."""
+    records = parse_manifest(manifest, algorithm)
+    for name, digest in records.items():
+        verify_archive(root / name, algorithm, digest)
+    return list(records)
 
 
 def main():
