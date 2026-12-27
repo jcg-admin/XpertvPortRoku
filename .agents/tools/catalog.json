@@ -193,7 +193,7 @@
       "path": ".agents/tools/desktop_check.py",
       "purpose": "Verificar la salida explícita de Bridge sin ejecutarla.",
       "disposition": "requires_explicit_artifact_authority",
-      "sha256": "41290cba1a95f63eb7c13efb75af4c00a209317ffac621ff4bfb821ca3accf20"
+      "sha256": "581c31f6f0cf0eb3c9f81bfe2d052c477f2c01da4f1e3f5c61b12c62c396e04e"
     },
     {
       "path": ".agents/tools/device_order.py",
