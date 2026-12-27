@@ -1,51 +1,43 @@
-"""Presenta una nueva revalidación de producto sin volver a contar la población."""
+"""Presenta la evidencia histórica sin calificar las fuentes sucesoras."""
 
 from collections import Counter
+import json
 from pathlib import Path
 
 import project_management_reconciliation as audit
 from project_management_populations import outcomes
-from project_management_source_paths import (
-    DESKTOP_TRANSITION_RECEIPT, current_path, historical_desktop_bytes,
-)
 
 ROOT = ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/"
 RECEIPT = ROOT + "independent-product-regression.json"
 REVISION = "b010ee7ab999ccb9a661de00bf87150fc0b9e497"
-DESKTOP_MOVE = "24500f1710e667b6df255dfc191176e5cc5dd303"
-LANGUAGE_CHECK = ".agents/tools/languages.py"
 
 
-def verify_replay_binding(root, path, expected, actual):
-    """Conserva el resultado histórico después de cambiar sólo su localizador."""
-    if actual == expected:
-        return
-    if path == LANGUAGE_CHECK:
-        audit.git(root, "merge-base", "--is-ancestor", DESKTOP_MOVE, "HEAD")
-        committed = audit.git(root, "show", f"{DESKTOP_MOVE}:{path}")
-        projection = actual.replace(
-            b"from audio import ROOT, check, run, tone, tracks\n"
-            b"from desktop_source_layout import desktop_source_path\n",
-            b"from audio import APP, check, run, tone, tracks\n",
-        ).replace(b'desktop_source_path(ROOT, "bridge").read_text()',
-                  b'(APP / "installer/XuperTvBridge.cs").read_text()')
-        if actual == committed and projection == expected:
-            return
-    raise ValueError(f"Product changes invalidate the replay: {path}")
+def committed_evidence(root, path):
+    """Lee el original y rechaza cambios a su copia activa."""
+    data = (root / path).read_bytes()
+    if data != audit.git(root, "show", f"{REVISION}:{path}"):
+        raise ValueError(f"Replay evidence differs from its committed bytes: {path}")
+    return data
+
+
+def historical_attestation(root):
+    """Valida sólo el corte recibido; no compara ni acredita su sucesor."""
+    audit.git(root, "merge-base", "--is-ancestor", REVISION, "HEAD")
+    receipt_bytes = committed_evidence(root, RECEIPT)
+    receipt = json.loads(receipt_bytes)
+    sources = {path: audit.digest(audit.git(root, "show", f"{REVISION}:{path}"))
+               for path in receipt["changed_paths"]}
+    return receipt, sources
 
 
 def apply(root, sheets, summary):
-    """Exige equivalencia y vigencia de fuentes para presentar la repetición."""
-    receipt = audit.read(root, RECEIPT)
-    for path in receipt["changed_paths"]:
-        expected = audit.git(root, "show", f"{REVISION}:{path}")
-        active = current_path(root, path).read_bytes()
-        verify_replay_binding(root, path, expected, historical_desktop_bytes(root, path, active))
+    """Proyecta el resultado histórico sin atribuirlo al árbol actual."""
+    receipt, sources = historical_attestation(root)
     records = sheets["Test Cases"]
     records["headers"].extend(["Latest checked revision", "Latest checked result"])
-    if (root / DESKTOP_TRANSITION_RECEIPT).is_file():
-        records["note"] = (records.get("note", "") + " El replay Desktop corresponde al corte de su "
-                           "recibo histórico; las fuentes Desktop sucesoras no heredan esa ejecución.")
+    records["note"] = (records.get("note", "") + " El replay de producto acredita sólo "
+                       "la revisión y los insumos de su recibo histórico. Las fuentes "
+                       "sucesoras no heredan la ejecución.")
     cases = records["rows"]
     if any(len(r) != len(records["headers"]) - 2 for r in cases):
         raise ValueError("Unexpected replay projection columns")
@@ -65,9 +57,7 @@ def apply(root, sheets, summary):
         if not desktop and (profile != "Roku local vigente" or name not in suite_counts):
             raise ValueError(f"Unexpected profile in replay: {profile} / {name}")
         path = ROOT + ("portable-final.log" if desktop else f"roku/{name}")
-        raw = (root / path).read_bytes()
-        if raw != audit.git(root, "show", f"{REVISION}:{path}"):
-            raise ValueError(f"Replay evidence differs from its committed bytes: {path}")
+        raw = committed_evidence(root, path)
         expected = outcomes((root / old).read_bytes())
         observed = outcomes(raw)
         group.sort(key=lambda r: int(r[6].rsplit(":", 1)[1]))
@@ -83,8 +73,8 @@ def apply(root, sheets, summary):
             total[profile] += 1
     if total != {"Desktop portable vigente": 78, "Roku local vigente": 362}:
         raise ValueError("Product replay is incomplete")
-    red = audit.read(root, ROOT + "roku-range-red.json")
-    green = audit.read(root, ROOT + "roku-range-green.json")
+    red = json.loads(committed_evidence(root, ROOT + "roku-range-red.json"))
+    green = json.loads(committed_evidence(root, ROOT + "roku-range-green.json"))
     if ([r["id"] for r in red] != [r["id"] for r in green]
             or Counter(r["result"] for r in red) != {"PASS": 17, "FAIL": 3}
             or Counter(r["result"] for r in green) != {"PASS": 20}):
@@ -96,7 +86,7 @@ def apply(root, sheets, summary):
     ]:
         authority = (ROOT.removesuffix("product/") if filename == "qualification-evidence.json"
                      else ROOT) + filename
-        data = (root / authority).read_bytes()
+        data = committed_evidence(root, authority)
         sheets["Evidence Register"]["rows"].append([
             target, filename, authority, audit.digest(data), len(data), "XPR-COORD-01",
             REVISION, "available", "verified_local_scope", "scoped_product_replay", RECEIPT,
@@ -106,6 +96,8 @@ def apply(root, sheets, summary):
         ])
     summary["latest_product_replay"] = {
         "revision": REVISION, "case_counts": dict(total), "additional_cases_counted": 0,
+        "scope": "historical_revision_only", "current_sources_qualified": False,
+        "source_sha256": sources,
         "focal_range": {"red_fail": 3, "green_pass": 20},
         "windows_native": "NOT_RUN", "roku_physical": "NOT_RUN",
     }
