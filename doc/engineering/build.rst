@@ -11,7 +11,7 @@ compatibles.
 El Installer Desktop y sus fuentes son históricos, no un entregable ni
 puerta de aceptación. No existe obligación de OTA.
 Para resolver referencias y ejecutar los arneses en Windows sin
-construir el producto, consulta :doc:`windows-verification`.
+construir el producto, consulta :doc:`/quality/windows-verification`.
 
 Fija el OID completo, versión, herramientas, dependencias y pruebas.
 ``sh build/check_sources.sh`` comprueba la estructura sin compilar.

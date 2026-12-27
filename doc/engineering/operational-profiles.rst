@@ -108,4 +108,4 @@ herramientas por consumidor. C06, Quality Gate y BLD07 conservan su alcance.
   Seleccionar este perfil no desbloquea ninguna operación.
 
 No se restaura desde red como consecuencia de iniciar pruebas. Para preparar
-las pruebas nativas sin empaquetar Bridge, consulta :doc:`windows-verification`.
+las pruebas nativas sin empaquetar Bridge, consulta :doc:`/quality/windows-verification`.

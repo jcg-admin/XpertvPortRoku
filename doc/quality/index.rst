@@ -14,6 +14,7 @@ Verificación y evidencia diferenciadas por alcance y revisión.
    :maxdepth: 1
 
    verification-model
+   windows-verification
    qualification-register
    experiments/index
    /quality/desktop-check

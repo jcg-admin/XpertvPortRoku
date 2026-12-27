@@ -151,7 +151,7 @@
         "build/environments/staging.json",
         "build/environments/production.json",
         "tests/toolchain/test_environment_profiles.py",
-        "doc/engineering/windows-verification.rst",
+        "doc/quality/windows-verification.rst",
         "build/toolchain/downloads.sha512",
         "build/toolchain/verify_archive.py",
         "tests/desktop/run_windows_verification.ps1",

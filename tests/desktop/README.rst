@@ -17,7 +17,7 @@ ejecuta: python -B .agents/tools/desktop_check.py --bridge RUTA_EXE.
 La instalación del canal se realiza en Roku sin un ejecutable Desktop.
 
 Consulta la `verificación local en Windows
-<../../doc/engineering/windows-verification.rst>`_. Los arneses no
+<../../doc/quality/windows-verification.rst>`_. Los arneses no
 construyen el Bridge.
 
 Para revalidar el predicado HLS del Bridge actual con Roslyn C# 5 y el
