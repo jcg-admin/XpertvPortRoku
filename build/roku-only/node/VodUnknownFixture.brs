@@ -43,3 +43,24 @@ sub RejectUnsupportedWithoutHelper()
     check_value("Current source and control remain selected and active", true, m.vodVariantIdx = 0 and m.vodUrlIdx = 1 and m.top.detectedVideoCodec = "H.264/AVC" and m.video.control = "play" and m.playingVod and m.pendingVodSeek = 0 and m.subLangIdx = 0)
     check_value("Incompatibility identifies the selected codec", "Formato incompatible: AV1", m.notice)
 end sub
+
+sub CheckRejectedAudioChoice()
+    m.osdMode = "vod"
+    m.vodVariants = [{codec:"H.264/AVC"},{codec:"AV1"}]
+    m.vodVariantIdx = 0
+    m.hardwareInfo = {avc:true,av1:false}
+    m.host = ""
+    m.top = {}
+    m.video = {control:"pause",position:5}
+    m.subLangIdx = -1
+    m.manualAudioSet = false
+    m.directCalls = 0
+    ApplyAudioChoice({kind:"variant",varIdx:0,label:"active"})
+    check_value("Selecting the active variant is not a new manual choice", true, not m.manualAudioSet)
+    m.manualAudioSet = false
+    ApplyAudioChoice({kind:"variant",varIdx:1,label:"unsupported"})
+    check_value("Rejected variant does not disable current automatic audio", true, not m.manualAudioSet)
+    m.hardwareInfo.av1 = true
+    ApplyAudioChoice({kind:"variant",varIdx:1,label:"supported"})
+    check_value("Accepted variant still selects manual audio", true, m.manualAudioSet and m.directCalls = 1 and m.vodVariantIdx = 1)
+end sub

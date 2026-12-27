@@ -11,7 +11,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-resume", "red-manual", "red-nohelper", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-resume", "red-manual", "red-nohelper", "audio-red", "green"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -21,7 +21,7 @@ let support = here("../../../.agents/workspace/product-characterization/runs/coo
 support = support.replace(routine(support, "Hardware_CodecSupported"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"))
   .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1}");
-const parts = ["TryStartVod", "VodVariantScore", "SwitchVodVariantByIndex", "CurPos"].map((name) => routine(player, name));
+const parts = ["TryStartVod", "VodVariantScore", "SwitchVodVariantByIndex", "ApplyAudioChoice", "CurPos"].map((name) => routine(player, name));
 const cases = [
   ["start unknown", 'm.av1 = invalid\nRouteCase("start unknown", false, "bridge.invalid",[Variant("AV1")],"AV1",1,0)', 3, true],
   ["switch unknown", 'SwitchCase("switch unknown", invalid, 1, 0)', 3, true],
@@ -35,6 +35,7 @@ const cases = [
   ["mixed hardware compatible", 'SwitchCase("mixed hardware compatible", true, 1, 0, 5, 5, true)', 3, false],
   ["mixed hardware unknown", 'SwitchCase("mixed hardware unknown", invalid, 1, 0, 5, 5, true)', 3, false],
   ["compatible without helper", 'SwitchCase("compatible without helper", true, 1, 0, 5, 5, true, "")', 3, false],
+  ["rejected manual audio", 'CheckRejectedAudioChoice()', 3, false],
   ["unsupported without helper", 'RejectUnsupportedWithoutHelper()', 3, false],
 ];
 if (player.includes("ReadVideoBridgeHost(")) {
@@ -68,6 +69,11 @@ try {
       assert.match(r.stdout, /FAILURES= 3\s*$/);
       assert.equal([...r.stdout.matchAll(/^FAIL \{/gm)].length, 3);
       console.log("RED unsupported without helper: 0 PASS 3 FAIL");
+    } else if (phase === "audio-red" && name === "rejected manual audio") {
+      assert.equal(r.stderr, "");
+      assert.match(r.stdout, /FAILURES= 2\s*$/);
+      assert.equal([...r.stdout.matchAll(/^FAIL \{/gm)].length, 2);
+      process.stdout.write(r.stdout);
     } else {
       assert.equal(r.stderr, "");
       assert.equal([...r.stdout.matchAll(/^PASS \{/gm)].length, count, r.stdout);
