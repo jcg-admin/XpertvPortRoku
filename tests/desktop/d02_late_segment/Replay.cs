@@ -70,13 +70,30 @@ internal sealed partial class Replay
                     response.Contains("application/vnd.apple.mpegurl") && response.EndsWith(playlist),
                     "Published playlist remains available");
             }
+            using (var transport = new MemoryStream())
+            {
+                bool readUnlocked = false;
+                bridge.HandleHlsFile(transport, "/hls/same/seg.ts", path =>
+                {
+                    readUnlocked = !System.Threading.Monitor.IsEntered(bridge.procLock);
+                    return ReadSharedBytes(path);
+                });
+                Check(readUnlocked && Encoding.ASCII.GetString(transport.ToArray()).EndsWith("retired-fixture"),
+                    "Current segment read runs outside the session lock");
+            }
             Action delayedCleanup = null;
             using (var transport = new FirstWrite())
             {
                 transport.AfterHeader = () =>
                 {
                     // Dispara STOP real mientras el doble entrega el encabezado.
-                    long epoch = bridge.KillActiveStream(null, "same", 7L, action => delayedCleanup = action);
+                    long epoch = bridge.KillActiveStream(null, "same", 7L, action =>
+                    {
+                        Check(!System.Threading.Monitor.IsEntered(bridge.procLock) &&
+                            bridge.activeSid == null && bridge.activeDir == null,
+                            "STOP schedules cleanup after detach and lock release");
+                        delayedCleanup = action;
+                    });
                     if (epoch != 8L || bridge.activeSid != null || delayedCleanup == null)
                         throw new InvalidOperationException("STOP did not detach the retired session");
                     bridge.activeSid = "same";
