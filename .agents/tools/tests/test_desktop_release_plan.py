@@ -20,16 +20,21 @@ class DesktopReleasePlanTest(unittest.TestCase):
         self.root = Path(temp.name).resolve()
         self.env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
         bridge = Path("xupertv-desktop/bridge")
-        for name in ("XuperTvBridge.cs", "XuperTvBridge.csproj", "BridgeAudioMapping.cs"):
+        for name in ("XuperTvBridge.cs", "XuperTvBridge.csproj", "BridgeAudioMapping.cs",
+                     "BridgeEncoderArguments.cs"):
             relative = bridge / name
             source = ROOT / relative
             target = self.root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            content = source.read_bytes() if source.exists() else b"// Audio mapping fixture\n"
+            content = source.read_bytes() if source.exists() else b"// Companion source fixture\n"
             if name.endswith(".csproj") and b'<Compile Include="BridgeAudioMapping.cs"' not in content:
                 content = content.replace(b'<Compile Include="XuperTvBridge.cs" />',
                                           b'<Compile Include="XuperTvBridge.cs" />\n'
                                           b'    <Compile Include="BridgeAudioMapping.cs" />')
+            if name.endswith(".csproj") and b'<Compile Include="BridgeEncoderArguments.cs"' not in content:
+                content = content.replace(b'<Compile Include="BridgeAudioMapping.cs" />',
+                                          b'<Compile Include="BridgeAudioMapping.cs" />\n'
+                                          b'    <Compile Include="BridgeEncoderArguments.cs" />')
             target.write_bytes(content)
         self.git("init", "-q")
         self.git("config", "--local", "core.autocrlf", "false")
@@ -53,6 +58,7 @@ class DesktopReleasePlanTest(unittest.TestCase):
         self.assertEqual([entry["path"] for entry in plan["bridge"]["compile_inputs"]], [
             "xupertv-desktop/bridge/XuperTvBridge.cs",
             "xupertv-desktop/bridge/BridgeAudioMapping.cs",
+            "xupertv-desktop/bridge/BridgeEncoderArguments.cs",
         ])
         self.assertFalse(any("XprChannelPackage" in flag for flag in plan["bridge"]["msbuild_arguments"]))
         self.assertNotIn("installer", plan)
@@ -98,7 +104,8 @@ class DesktopReleasePlanTest(unittest.TestCase):
         evaluated = msbuild("-getItem:Compile")
         self.assertEqual(evaluated.returncode, 0, evaluated.stdout + evaluated.stderr)
         paths = [Path(item["FullPath"]) for item in json.loads(evaluated.stdout)["Items"]["Compile"]]
-        self.assertEqual(paths, [project.with_suffix(".cs"), project.with_name("BridgeAudioMapping.cs")])
+        self.assertEqual(paths, [project.with_suffix(".cs"), project.with_name("BridgeAudioMapping.cs"),
+                                 project.with_name("BridgeEncoderArguments.cs")])
 
         restored = msbuild("-t:Restore")
         self.assertEqual(restored.returncode, 0, restored.stdout + restored.stderr)
