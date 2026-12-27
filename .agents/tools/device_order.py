@@ -1,5 +1,7 @@
 """Sólo se ejecuta el callback de UI con el resultado sintético ya disponible."""
-from installer import ROOT, SOURCE
+from desktop_source_layout import desktop_source_path
+from installer import ROOT
+from project_management_source_paths import HISTORICAL_APP
 from partial_read import BASE
 from pathlib import Path
 import shutil
@@ -65,8 +67,8 @@ def check(source):
 
 if __name__ == "__main__":
     print(BASE, flush=True)
-    before = check(subprocess.check_output(["git", "show", BASE+":"+str(SOURCE)], cwd=ROOT, text=True))
+    before = check(subprocess.check_output(["git", "show", f"{BASE}:{HISTORICAL_APP}/installer/XuperTvInstaller.cs"], cwd=ROOT, text=True))
     print("Actual", flush=True)
-    after = check((ROOT/SOURCE).read_text())
+    after = check(desktop_source_path(ROOT, "installer").read_text())
     if (before, after) != (3, 0):
         raise AssertionError((before, after))
