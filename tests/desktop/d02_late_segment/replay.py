@@ -42,8 +42,10 @@ def main():
         policy = policies[policy_start:policies.rindex("\n    }")] + "\n"
     else:
         policy = extract("        private static bool IsCurrentOwner", encoder_boundary)
+    hls_end = ("        private static string GetBridgeTempRoot" if "        private static string GetBridgeTempRoot" in text
+               else "        private static bool ReadHttpRequest")
     fragment = policy + response + extract(
-                       "        private static bool IsHlsSessionCurrent", "        private static string GetBridgeTempRoot")
+                       "        private static bool IsHlsSessionCurrent", hls_end)
     reader = src.with_name("BridgeHlsFileReads.cs")
     if reader.is_file():
         shared_reads = reader.read_text(encoding="utf-8-sig")

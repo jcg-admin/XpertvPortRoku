@@ -143,8 +143,10 @@ def main():
     read_path = SOURCE.with_name("BridgeHlsFileReads.cs")
     split_reads = not historical and read_path.is_file()
     read_start = "static bool ReadHttpRequest(" if split_reads else "static string ReadSharedText("
+    hls_end = ("static string GetBridgeTempRoot(" if "private static string GetBridgeTempRoot(" in source
+               else "static bool ReadHttpRequest(")
     for start, end in [("void HandleClient(", "void HandleSession("),
-                       ("void HandleHlsFile(", "static string GetBridgeTempRoot("),
+                       ("void HandleHlsFile(", hls_end),
                        (read_start, "static Dictionary<string, string> ToStrDict(")]:
         methods.append(source[source.index("private " + start):source.index("private " + end)])
     if split_reads:

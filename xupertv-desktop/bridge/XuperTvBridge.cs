@@ -706,26 +706,6 @@ namespace XuperTvBridge
             }
         }
 
-        private static string GetBridgeTempRoot()
-        {
-            string root = Path.Combine(Path.GetTempPath(), "XuperTvBridge");
-            Directory.CreateDirectory(root);
-            return root;
-        }
-
-        private static void CleanupOldTempDirs()
-        {
-            try
-            {
-                string root = GetBridgeTempRoot();
-                foreach (string d in Directory.GetDirectories(root))
-                {
-                    try { Directory.Delete(d, true); } catch { }
-                }
-            }
-            catch { }
-        }
-
         private static bool ReadHttpRequest(NetworkStream ns, out string method, out string path, out Dictionary<string, string> headers, out byte[] body)
         {
             method = "";
