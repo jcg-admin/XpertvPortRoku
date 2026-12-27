@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 -B .agents/tools/git_gate.py --staged

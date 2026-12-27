@@ -60,12 +60,33 @@ def revisions(spec):
     return commits
 
 
+def check_staged():
+    """Inspecciona sólo el índice efectivo que Git entregó al hook."""
+    from integrate_bundles import verify_paths
+
+    status = subprocess.run(
+        ["git", "-c", "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+         "diff", "--cached", "--check", "--no-ext-diff", "--no-renames", "--"],
+        check=False,
+    ).returncode
+    if status:
+        return status
+    # Git puede entregar un índice temporal en commits parciales; no se
+    # sustituye su entorno al calcular el árbol. ls-tree opera sobre su OID.
+    tree = git("write-tree").strip()
+    verify_paths(Path.cwd(), tree)
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("revision", nargs="?", help="SHA o rango base..punta")
     group.add_argument("--message", type=Path, help="Archivo del hook commit-msg")
+    group.add_argument("--staged", action="store_true", help="Validate only the staged Git index")
     args = parser.parse_args()
+    if args.staged:
+        return check_staged()
     if args.message:
         message = args.message.read_text(encoding="utf-8")
         # Omite comentarios de la plantilla interactiva de Git.
