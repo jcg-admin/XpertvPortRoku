@@ -74,5 +74,15 @@ sub Main()
     m.video.availableAudioTracks = [{Track:"french", Language:"fra", Description:"Español Latino"}, {Track:"spanish", Language:"spa"}]
     OnAvailableAudioTracks(signal)
     check_value("Explicit Spanish wins over a misleading descriptive label", true, m.autoAudioPicked and m.video.audioTrack = "spanish")
+    m.autoAudioPicked = false
+    m.video.audioTrack = "english"
+    m.vodVariants = [{audioInfo:"eng,es-MX,fra"}]
+    m.video.availableAudioTracks = [eng, {Track:"ambiguous", Language:"und"}]
+    OnAvailableAudioTracks(signal)
+    check_value("Sparse native roster cannot consume ordinal VOD preference", true, not m.autoAudioPicked and m.video.audioTrack = "english")
+    m.video.audioTrack = "english"
+    m.video.availableAudioTracks = [eng, {Track:"spanish", Language:"spa"}]
+    OnAvailableAudioTracks(signal)
+    check_value("Explicit Spanish still applies even with unequal rosters", true, m.autoAudioPicked and m.video.audioTrack = "spanish")
     print "FAILURES="; m.failures.ToStr()
 end sub
