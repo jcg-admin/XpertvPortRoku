@@ -16,13 +16,9 @@ end sub
 sub Fill()
     ai = CreateObject("roAppInfo")
     k  = v4a21()
-    otaSource = false
     kitVersion = invalid
-    if k <> invalid
-        otaSource = (SafeStr(k._source) = "ota")
-        kitVersion = k.kitVersion
-    end if
-    t = BuildDebugStatusHeader(ReadAppTitleVersionLabel(ai), otaSource, kitVersion)
+    if k <> invalid then kitVersion = k.kitVersion
+    t = BuildDebugStatusHeader(ReadAppTitleVersionLabel(ai), kitVersion)
     home = m.top.GetScene().FindNode("homeScreen")
     hw = invalid
     currentFormat = ""
