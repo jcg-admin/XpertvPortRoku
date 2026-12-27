@@ -7,6 +7,7 @@
   <script type="text/brightscript" uri="pkg:/source/HardwareCapabilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/ProtocolAndParentalControls.brs" />
   <script type="text/brightscript" uri="pkg:/source/VisualTheme.brs" />
+  <script type="text/brightscript" uri="pkg:/source/SettingsOptionNavigation.brs" />
   <script type="text/brightscript" uri="pkg:/source/SettingsCodecPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/SettingsConnectionPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />

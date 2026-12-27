@@ -87,20 +87,14 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         m.top.action = "close"
         return true
     end if
-    if key = "up"
-        nxt = m.idx - 1
-        while nxt >= 0 and not m.labels[nxt].visible
-            nxt = nxt - 1
-        end while
-        if nxt >= 0 then m.idx = nxt : HighlightSettings()
-        return true
-    end if
-    if key = "down"
-        nxt = m.idx + 1
-        while nxt <= 4 and not m.labels[nxt].visible
-            nxt = nxt + 1
-        end while
-        if nxt <= 4 then m.idx = nxt : HighlightSettings()
+    if key = "up" or key = "down"
+        delta = 1
+        if key = "up" then delta = -1
+        nextIndex = NextVisibleSettingsOption(m.labels, m.idx, delta)
+        if nextIndex <> m.idx
+            m.idx = nextIndex
+            HighlightSettings()
+        end if
         return true
     end if
     if key = "OK" then ActivateSetting() : return true
