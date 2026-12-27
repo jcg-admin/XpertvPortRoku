@@ -2,7 +2,7 @@ Construcción y recuperación de candidatos
 ==========================================
 
 Preparación vigente del ZIP Roku y Bridge opcional
-------------------------------------------------
+--------------------------------------------------
 
 El ZIP propio es el distribuible principal. Bridge EXE es el segundo
 entregable del sprint y un complemento opcional en operación; Roku no
@@ -48,7 +48,7 @@ ni funcionamiento nativo. Para el PE/CLR Bridge, usa
 ``python -B .agents/tools/desktop_check.py --bridge RUTA_EXE``.
 
 Instalación, reemplazo y reversión manuales en Roku
---------------------------------------------------
+---------------------------------------------------
 
 La guía oficial de Roku_ documenta el Development Application Installer
 en el navegador. Roku indica que sólo puede haber una aplicación de
