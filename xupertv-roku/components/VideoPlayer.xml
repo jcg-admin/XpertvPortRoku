@@ -52,6 +52,7 @@
   <script type="text/brightscript" uri="pkg:/components/ApplicationSubtitles.brs" />
   <script type="text/brightscript" uri="pkg:/components/LiveManifestTransport.brs" />
   <script type="text/brightscript" uri="pkg:/components/VodPlaybackWatchdog.brs" />
+  <script type="text/brightscript" uri="pkg:/components/CaptionTrackSelection.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer.brs" />
   <children>
     <Rectangle id="playerBg" width="1920" height="1080" color="0x000000FF" />
