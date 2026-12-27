@@ -1,12 +1,12 @@
 {
-  "revision": "92bef8ed879eae00af3246d6df7fae138117a768",
-  "local_head": "92bef8ed879eae00af3246d6df7fae138117a768",
+  "revision": "50df2bed7df4a1fc2d18039adb9d32fc07f71ab9",
+  "local_head": "50df2bed7df4a1fc2d18039adb9d32fc07f71ab9",
   "scope": "Git leaves plus local ignored/untracked leaves",
   "counts_by_presence": {
-    "tracked_at_revision": 477
+    "tracked_at_revision": 478
   },
   "counts_by_category": {
-    "configuration": 42,
+    "configuration": 43,
     "script": 184,
     "fixture": 94,
     "historical": 57,
@@ -67,6 +67,15 @@
       "git_mode": "100644",
       "git_object_type": "blob",
       "git_object": "ddf2f09a77dca6fe4264ca9e96300b22f12c546f"
+    },
+    {
+      "path": "build/distribution-layout.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4ee3c5356a3e719972290218dfda53cc8f4a26c9"
     },
     {
       "path": "build/env.sh",
