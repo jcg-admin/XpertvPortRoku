@@ -52,7 +52,7 @@ function GetCatId(cat as Object) as Integer
 end function
 function Api_OpTask(operation as String, args as Object) as Dynamic
     m.networkCalls = m.networkCalls + 1
-    return invalid
+    return m.futureTask
 end function
 sub LoadVodPage(page as Integer)
 end sub
@@ -126,5 +126,30 @@ sub Main()
     CheckLocalCategory(false, "cached")
     CheckLocalCategory(true, "favorite")
     if CheckMalformedRecovery() then VerifyMalformedReplyRecovery()
+    if CheckUnavailableStart() then VerifyUnavailableStart()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub ObserveFixtureTask(field as String, observer as String)
+end sub
+
+sub VerifyUnavailableStart()
+    m.NAV = [{id:"live"}]
+    m.navIdx = 0
+    m.categories = [{id:23, favorite:false}]
+    m.catIdx = 0
+    m.itemCache = {}
+    m.items = [{id:"previous"}]
+    m.fullPanelWaiting = true
+    m.fullPanelMode = "loading"
+    m.fullPanelRendered = 0
+    m.errorCount = 0
+    m.futureTask = invalid
+    LoadItemsForCurrentCategory()
+    check_value("Unavailable request releases the waiting fullscreen panel", true, not m.fullPanelWaiting and m.fullPanelMode = "categories" and m.fullPanelRendered = 1)
+    check_value("Unavailable request leaves no ownership or cache entry", true, m.itemTask = invalid and m.activeItemCacheKey = invalid and m.itemCache.Count() = 0 and m.errorCount = 1)
+    m.futureTask = {id:"fresh", IsSameNode:SameNode, ObserveField:ObserveFixtureTask}
+    LoadItemsForCurrentCategory()
+    OnItemsResp({owner:m.futureTask, value:{channelList:[{id:"recovered"}]}, GetRoSGNode:EventNode, GetData:EventData})
+    check_value("A new request can restore the current rows", true, m.gridState = "ready" and m.items[0].id = "recovered" and m.itemCache["live:23"][0].id = "recovered")
 end sub
