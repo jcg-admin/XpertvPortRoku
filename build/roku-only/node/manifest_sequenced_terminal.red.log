@@ -1,0 +1,6 @@
+FAIL {"actual":false,"expected":true,"label":"URI query: changed segment does not close the retained window"}
+PASS {"actual":true,"expected":true,"label":"URI query: exact terminal replay still closes"}
+FAIL {"actual":false,"expected":true,"label":"byte range: changed segment does not close the retained window"}
+PASS {"actual":true,"expected":true,"label":"byte range: exact terminal replay still closes"}
+PASS {"actual":true,"expected":true,"label":"New terminal segment advances and closes the window"}
+FAILURES= 2
