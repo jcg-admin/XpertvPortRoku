@@ -1,0 +1,27 @@
+PASS {"actual":true,"expected":true,"label":"Live keeps guide, favorites and exit without quality"}
+PASS {"actual":true,"expected":true,"label":"Live rows summarize chosen audio and available captions"}
+PASS {"actual":true,"expected":true,"label":"VOD begins with resume and quality while paused"}
+PASS {"actual":"1080p (2 disp.)","expected":"1080p (2 disp.)","label":"Quality summary uses active short label and candidate count"}
+PASS {"actual":true,"expected":true,"label":"VOD exposes subtitle settings, screen layout and exit"}
+PASS {"actual":true,"expected":true,"label":"Playing exposes pause and default audio if no row is active"}
+FAILURES= 0
+SUMMARY 6 PASS 0 FAIL
+PASS {"actual":false,"expected":false,"label":"Options closes audio submenu and parent"}
+PASS {"actual":false,"expected":false,"label":"Options closes a menu even if rows have disappeared"}
+PASS {"actual":"","expected":"","label":"Back returns to the menu parent"}
+PASS {"actual":true,"expected":true,"label":"Back keeps the parent menu open"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+PASS {"actual":"","expected":"","label":"Stale confirm must not select a replacement subtitle ID"}
+PASS {"actual":"","expected":"","label":"Stale confirm must not cross playback attempts with equal tracks"}
+PASS {"actual":"A","expected":"A","label":"Explicit re-confirmation selects current subtitle"}
+PASS {"actual":"B","expected":"B","label":"Stable rendered subtitle selects on first confirm"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+PASS {"actual":4,"expected":4,"label":"Repeated native track has one selectable row"}
+PASS {"actual":"cc-es","expected":"cc-es","label":"Quick cycle from English advances to Spanish"}
+PASS {"actual":"off","expected":"off","label":"Off is retained independently"}
+PASS {"actual":"srt","expected":"srt","label":"External SRT with the same language remains independent"}
+PASS {"actual":"English (CC):cc-en","expected":"English (CC):cc-en","label":"First native row keeps its display label and identity"}
+FAILURES= 0
+SUMMARY green 5 PASS 0 FAIL

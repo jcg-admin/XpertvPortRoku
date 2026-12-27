@@ -14,7 +14,7 @@ function routine(data, symbol) {
 const [source, brs] = process.argv.slice(2);
 assert.ok(source && brs);
 const read = (path) => readFileSync(join(source, path), "utf8");
-const owner = read("components/VideoPlayer.brs");
+const owner = read("components/PlaybackMenuRows.brs");
 const parts = [
   ...["BuildPlayerMenuRows", "ActiveLabelOf"].map((name) => routine(owner, name)),
   readFileSync(new URL("PlayerMenuRowsFixture.brs", import.meta.url), "utf8"),
