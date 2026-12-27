@@ -26,6 +26,11 @@ la reserva que abrió para este intento. Una interrupción abrupta exige
 reconciliar ambos destinos antes de repetir; no hay transacción entre dos
 archivos. La operación no empaqueta ni sustituye la cualificación.
 
+Para comprobar las fuentes con el compilador fijado, sin escribir staging,
+generar ZIP ni desplegar, usa ``node build/roku/compile_sources.mjs
+--toolchain DIRECTORIO``. Es una verificación de fuentes; la generación
+de los tres distribuibles sigue pendiente de autorización.
+
 El primer comando inventaría las fuentes de ``xupertv-roku/`` sin generar
 un ZIP ni acreditar funcionamiento Roku-only. La preparación de fuentes
 Roku-only parte de un SHA Git completo, comprueba los constructores
@@ -60,9 +65,10 @@ separa los productos y las herramientas de construcción:
   proyectos Desktop. Las fuentes y sus proyectos ya se trasladaron sin
   cambiar los bytes; los recibos históricos conservan las rutas originales.
 * ``build/roku/`` y ``build/desktop/``: el verificador de cualificación
-  Roku y el preflight Desktop ya se ejecutan desde estas rutas. El perfil
-  versionado y los verificadores que aún tienen consumidores o recibos
-  pendientes de migrar conservan sus rutas actuales.
+  Roku, el compilador de fuentes sin paquetes y el preflight Desktop
+  ya se ejecutan desde estas rutas. El perfil de preparación versionado
+  y los verificadores que aún tienen consumidores o recibos pendientes
+  de migrar conservan sus rutas actuales.
 * ``tests/roku/`` y ``tests/desktop/``: verificaciones por producto;
   ``doc/`` y ``.agents/`` conservan documentación y controles compartidos.
 
@@ -93,7 +99,9 @@ Después de una construcción autorizada, usa Python 3.11 o posterior::
 
    python -B build/verify_distribution.py dist --revision OID_ESPERADO
 
-Usa el OID Git completo de la decisión externa. El verificador contrasta
+Usa el OID Git completo de la decisión externa. Con ``--repo RAIZ_GIT``
+puedes comprobar sin red que ese OID existe como objeto commit exacto.
+Su existencia no vincula por sí sola los bytes del artefacto a esas fuentes. El verificador contrasta
 los nombres, tamaños y SHA-256 de los tres archivos, el manifiesto y la
 cobertura exacta de la lista SHA-256. El manifiesto debe declarar en
 ``dependencies.installer_roku`` la ruta relativa y el SHA-256 de la salida

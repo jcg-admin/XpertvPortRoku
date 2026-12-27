@@ -1,0 +1,40 @@
+{
+  "base_commit": "ba9354aee08a7dfe098040c0492bdcd127019492",
+  "base_source_revision": "33b7a8b5192fa76617ae4fffafe4d248d67c00e1",
+  "source_revision": "454c7ed4049e80fc6561c0d628056d300a744d00",
+  "physical": "NOT_RUN",
+  "package_generated": false,
+  "remaining_python": 46,
+  "changed_paths": [
+    "xupertv-roku/components/VideoPlayer.brs"
+  ],
+  "scopes": [
+    {
+      "scope": "active_live_proxy_handoff",
+      "label": "Retirar el proxy anterior al fallback Live directo",
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "red": {
+        "revision": "ca043d84816b5a5868d7a45db86a4a5b7a5a4a63",
+        "path": "build/roku-only/node/active_proxy_handoff.red.log",
+        "sha256": "8885a9ed868d5d1de75e9971a646b5a605ac37bfd252971dea10fe109130db53",
+        "pass": 2,
+        "fail": 2
+      },
+      "green": {
+        "revision": "454c7ed4049e80fc6561c0d628056d300a744d00",
+        "path": "build/roku-only/node/active_proxy_handoff.green.log",
+        "sha256": "c94312b4fbf76bf0495d973534e5577f2d2bfdb17f8cd9fa0d3e7e4ae38b6ce3",
+        "pass": 4,
+        "fail": 0
+      }
+    }
+  ],
+  "characterizations": [],
+  "evidence": {
+    "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
+    "python-guard.json": "1531584cf928c0ef203819122cbfabce49a6efa78a1cb865b8a6e74955ddc1a4",
+    "runtime-current.log": "beb9318a5f8e58b8ef49d158f0b907e551de1537fd8e41cb6c7664f791d83a8d"
+  }
+}

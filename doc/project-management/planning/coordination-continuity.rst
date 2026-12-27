@@ -51,7 +51,7 @@ prevalece sobre las instrucciones de despacho anteriores, sin extender
 permisos de publicación, intervención externa ni OTA.
 
 Integración y custodia
-----------------------
+~~~~~~~~~~~~~~~~~~~~~~
 
 * Roku: candidato eeff970cc62aa9134d4f416ade1135fcfe906dac integrado.
   352/352 aserciones locales y 11 suites reproducidas por Coordinación;
@@ -76,7 +76,7 @@ estado Git, controles de custodia, evidencia y fuentes de reproducción.
 No hay sustitución de los ZIP y EXE históricos.
 
 Orden de trabajo directo
-------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 #. Corregir D05: retiro seguro por identidad de archivo y recuperación
    durable. Reproducir sustitución de ruta, fallo y reintento, acceso

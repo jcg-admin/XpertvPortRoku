@@ -3,7 +3,12 @@ Cartera operativa de Coordinación
 
 :Autoridad local: XPR-COORD-01, Assignment XPR-COORD-A0001.
 :Línea base aceptada para continuidad: 963a2d4.
-:Límite: no se reactivan Workers, no hay push, cambios a BLD07, OTA real ni sustitución del libro operativo.
+:Límite histórico: no se reactivan Workers, no hay push, cambios a BLD07, OTA real ni sustitución del libro operativo.
+
+Esta cartera conserva el corte 963a2d4. Para la delegación actual, el alcance
+de operaciones Git y su autoridad, consulta :doc:`coordination-continuity`.
+Los criterios y estados vigentes del sprint se registran en
+``backlog/own-distribution-sprint.json``.
 
 Universo y reglas de ejecución
 -------------------------------
