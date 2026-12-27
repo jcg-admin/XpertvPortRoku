@@ -160,7 +160,9 @@
         ".agents/workspace/build-engineering/runs/coord-engineering-environments/strict-crlf-reproduction.log",
         "build/toolchain/intake_archives.py",
         "tests/toolchain/test_intake_archives.py",
-        ".agents/workspace/product-characterization/runs/coord-offline-cache-and-recovery/toolchain.log"
+        ".agents/workspace/product-characterization/runs/coord-offline-cache-and-recovery/toolchain.log",
+        "build/provision.sh",
+        ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/provision.log"
       ],
       "done": "Conservar la aceptación exclusiva del integrador; normalizar automatizaciones Git y de preflight sencillas y verificar su portabilidad con las protecciones vigentes.",
       "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. Siguen pendientes el aprovisionamiento completo por plataforma y el recibo Windows nativo de la verificación sin red. El pin Windows y el ejecutor offline ya están versionados. Se probaron los insumos sintéticos y el contrato estático, sin ejecutar PowerShell ni los arneses en Windows. La incorporación offline del perfil windows-x64 reutiliza una caché verificada; faltan adquisición idempotente por red y la prueba de la caché en NTFS.",

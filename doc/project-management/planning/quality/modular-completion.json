@@ -1883,6 +1883,25 @@
         "kind": "bright_script",
         "passed": 24
       }
+    },
+    {
+      "key": "live-fallback-keeps-target-duration",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar la duración objetivo publicada cuando una alterna declara un valor menor.",
+      "outcome": "Los segmentos largos retenidos no quedan por encima de una duración objetivo reducida; un proxy nuevo usa su propio valor.",
+      "residual": "No acredita RFC 8216 completo, una alterna con segmentos más largos ni reproducción física.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "6df0fcb16c4729d9e1419071868db11d11164d44",
+        "path": ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/hls-target.log",
+        "sha256": "11338c324ee9745b9d8a1cc9f433afd23d8721ce7b52aabf07af83b7ca253218",
+        "kind": "bright_script",
+        "passed": 4
+      }
     }
   ]
 }

@@ -1047,7 +1047,11 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-diagnostic-owner/green.log",
         ".agents/workspace/product-characterization/runs/coord-offline-cache-and-recovery/bridge-exit-red.log",
         ".agents/workspace/product-characterization/runs/coord-offline-cache-and-recovery/bridge-exit.log",
-        ".agents/workspace/product-characterization/runs/coord-offline-cache-and-recovery/bridge-net48.log"
+        ".agents/workspace/product-characterization/runs/coord-offline-cache-and-recovery/bridge-net48.log",
+        ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/session-red.log",
+        ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/session-portable.log",
+        ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/session-net48.log",
+        ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/stage-contract.log"
       ],
       "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"
