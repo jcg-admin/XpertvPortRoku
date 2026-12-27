@@ -295,8 +295,48 @@ sub Main()
             end if
         end for
     end if
+    if CheckLongAlternate()
+        for each kind in ["native", "projectable"]
+            ResetWindow()
+            m.coldNativeHandoffPending = false
+            owner = {id:"long-alternate", generation:11, control:"RUN", IsSameNode:match_proxy, UnobserveField:IgnoreProxyRemoval}
+            m.top = owner
+            m.proxyTask = owner
+            m.candHeaders = [{fixture:"primary"},{fixture:"long"}]
+            nextUrl = "https://short.invalid/video"
+            m.liveBackupUrls = [nextUrl, m.secondary]
+            m.liveBackupHeaders = [{fixture:"short"},{fixture:"long"}]
+            m.routes = []
+            m.first = DurationPlaylist("7", "4", "4")
+            ServeOne(client)
+            starting = m.servedBody
+            m.first = ""
+            m.second = DurationPlaylist("8", "5", "4.500")
+            if kind = "projectable"
+                m.candUrls.Push(nextUrl)
+                m.candHeaders.Push({fixture:"short"})
+                m.third = DurationPlaylist("9", "4", "4")
+            end if
+            ServeOne(client)
+            if kind = "native"
+                check_value("An over-limit alternate cannot change the served playlist", true, m.servedBody = starting and m.nextIdx = 1 and m.candIdx = 0)
+                check_value("The original alternate is hinted without issuing a playback error", true, owner.nativeRecoveryUrl = m.secondary and owner.error = invalid)
+                m.top = m.playerTop
+                m.video.content = {url:"http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"}
+                m.video.state = "error"
+                notice = {GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error",GetInfo:NoticeContext,epoch:m.video.playbackNoticeEpoch}
+                OnVideoState(notice)
+                check_value("Current loopback error chooses the exact longer URL and headers", true, m.routes.Count() = 1 and m.routes[0].url = m.secondary and m.routes[0].selected = "long" and m.liveBackupUrls[0] = nextUrl)
+            else
+                check_value("A later projectable alternate wins and clears the hint", true, m.candIdx = 2 and m.headers.fixture = "short" and owner.nativeRecoveryUrl = "" and Instr(1,m.servedBody,"live_9.ts") > 0 and Instr(1,m.servedBody,"live_8.ts") = 0)
+            end if
+        end for
+    end if
     print "FAILURES="; m.failures
 end sub
+function DurationPlaylist(sequence as String, target as String, duration as String) as String
+    return MediaPlaylist(sequence).Replace("#EXTM3U", "#EXTM3U" + Chr(10) + "#EXT-X-TARGETDURATION:" + target).Replace("#EXTINF:6,", "#EXTINF:" + duration + ",")
+end function
 function MediaPlaylist(sequence as String) as String
     lf = Chr(10)
     return "#EXTM3U" + lf + "#EXT-X-MEDIA-SEQUENCE:" + sequence + lf + "#EXTINF:6," + lf + "https://media.invalid/live_" + sequence + ".ts" + lf
