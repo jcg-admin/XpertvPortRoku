@@ -90,5 +90,9 @@ class BridgeMetadataReplayLayoutTests(BridgeResponseReplayLayoutTests):
     entry = "tests/desktop/d03_metadata_boundary"
 
 
+class BridgeDuplicateStreamReplayLayoutTests(BridgeResponseReplayLayoutTests):
+    entry = "tests/desktop/d03_duplicate_stream"
+
+
 if __name__ == "__main__":
     unittest.main()
