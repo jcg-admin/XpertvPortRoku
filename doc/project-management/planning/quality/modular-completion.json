@@ -1934,9 +1934,9 @@
       "physical": "NOT_RUN",
       "parent_closed": false,
       "evidence": {
-        "revision": "a80b96480a8724e3d4af549cc7d0f5e429d4c6d9",
-        "path": ".agents/workspace/product-characterization/runs/coord-longer-variant-and-favorite/favorite.log",
-        "sha256": "faed14225429474f3a46f3b96898f3147d1c6d1424e98435f707306ffba7fc92",
+        "revision": "d3c143eba2645c58f21715154d6122d74daec548",
+        "path": ".agents/workspace/product-characterization/runs/coord-longer-variant-and-favorite/favorite-unique.log",
+        "sha256": "c0738a10cdcc17694ef32af0b9f01dd59490c806e051f0a90cb52004854826b9",
         "kind": "bright_script",
         "passed": 19
       }
