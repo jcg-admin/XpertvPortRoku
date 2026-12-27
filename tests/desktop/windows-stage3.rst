@@ -1,0 +1,221 @@
+Etapa 3: verificación local en Windows
+======================================
+
+Usa un worktree aislado de la revisión entregada para esta etapa. No
+repitas Stage 2 en ``44b92712``: sus 31 controles portables ya se
+adjudicaron. Ejecuta este procedimiento sin proveedor, Roku físico,
+Installer ni OTA. No autoriza construir o iniciar Bridge, crear un ZIP
+ni publicar. Los únicos ejecutables producidos son arneses descartables.
+
+Entradas y captura
+------------------
+
+Necesitas Windows con .NET Framework 4.8, un disco local NTFS, Git,
+Python 3, SDK Windows 8.0.428 y referencias verificadas de
+``Microsoft.NETFramework.ReferenceAssemblies.net48`` 1.0.3.
+Verifica el SHA-256 del SDK Windows contra su comprobante oficial y las
+huellas de FFmpeg y FFprobe contra la custodia aprobada de sus binarios.
+No uses la huella de la distribución Linux del SDK para Windows.
+El SHA-256 del ``net48.nupkg`` fijado está en
+``build/toolchain/downloads.sha256``. Extrae sus referencias en una
+carpeta nueva; no las reemplaces por las de otro SDK instalado.
+Para Roku verifica Node 22.16.0, brs 0.45.0 instalado desde su lock
+y BSC 0.73.9; una instalación de Node 24 no cubre ese perfil.
+
+En una sesión PowerShell local, desde la raíz y con conexión externa
+deshabilitada tras provisionar herramientas, fija las rutas y el OID
+completo del bundle Stage 3. Los parámetros de esta sesión no cambian la
+configuración global de Git. Conserva el estado de salida de cada comando.
+
+.. code-block:: powershell
+
+   $ErrorActionPreference = 'Stop'
+   $expected = 'OID_COMPLETO_DEL_BUNDLE'
+   $sdk = (Resolve-Path 'C:\XPR-tools\dotnet-8.0.428').Path
+   $refRoot = (Resolve-Path 'C:\XPR-tools\net48-1.0.3\build').Path
+   $refs = Join-Path $refRoot '.NETFramework\v4.8'
+   $dotnet = Join-Path $sdk 'dotnet.exe'
+   $msbuild = Join-Path $sdk 'sdk\8.0.428\MSBuild.dll'
+   $root = (git rev-parse --show-toplevel).Trim()
+   $head = (git rev-parse HEAD).Trim()
+   if ($head -ne $expected -or (git status --porcelain)) {
+       throw 'Revisión inesperada o árbol modificado'
+   }
+   $lab = Join-Path $env:TEMP ('xpr-stage3-' + [guid]::NewGuid())
+   New-Item -ItemType Directory $lab | Out-Null
+   $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($lab))
+   if ($drive.DriveFormat -ne 'NTFS' -or $drive.DriveType -ne 'Fixed') {
+       throw 'Se requiere un volumen NTFS fijo y local'
+   }
+   $head | Set-Content (Join-Path $lab 'revision.txt')
+   Get-CimInstance Win32_OperatingSystem |
+       Select-Object Caption,Version,OSArchitecture |
+       ConvertTo-Json | Set-Content (Join-Path $lab 'windows.json')
+   $drive.DriveFormat | Set-Content (Join-Path $lab 'volume-format.txt')
+   (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full').Release |
+       Set-Content (Join-Path $lab 'net48-release.txt')
+   if ((& $dotnet --version) -ne '8.0.428') { throw 'SDK incorrecto' }
+
+Restore y ResolveReferences, sin compilación
+---------------------------------------------
+
+.. code-block:: powershell
+
+   foreach ($d in 'home','feed','packages','obj','products') {
+       New-Item -ItemType Directory (Join-Path $lab $d) | Out-Null
+   }
+   $cfg = Join-Path $lab 'NuGet.Config'
+   '<configuration><packageSources><clear/></packageSources></configuration>' |
+       Set-Content -Encoding Ascii $cfg
+   $env:DOTNET_ROOT = $sdk
+   $env:DOTNET_CLI_HOME = Join-Path $lab 'home'
+   $env:NUGET_PACKAGES = Join-Path $lab 'packages'
+   $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+   $env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE = 'true'
+   $env:MSBuildEnableWorkloadResolver = 'false'
+   $project = Join-Path $root 'xupertv-desktop\bridge\XuperTvBridge.csproj'
+   $baseArgs = @($msbuild, $project, '-nologo',
+       "-p:FrameworkPathOverride=$refs", "-p:TargetFrameworkRootPath=$refRoot/",
+       "-p:RestoreConfigFile=$cfg", "-p:RestoreSources=$lab/feed",
+       '-p:RestoreFallbackFolders=', '-p:NuGetAudit=false',
+       "-p:BaseIntermediateOutputPath=$lab/obj/", "-p:OutputPath=$lab/products/",
+       '-p:ImportDirectoryBuildProps=false', '-p:ImportDirectoryBuildTargets=false')
+   & $dotnet @baseArgs '-t:Restore' > (Join-Path $lab 'restore.log')
+   $LASTEXITCODE | Set-Content (Join-Path $lab 'restore.exit')
+   if ($LASTEXITCODE -ne 0) { throw 'Restore falló' }
+   & $dotnet @baseArgs '-t:ResolveReferences' '-getItem:ReferencePath' > `
+       (Join-Path $lab 'references.json')
+   $LASTEXITCODE | Set-Content (Join-Path $lab 'references.exit')
+   if ($LASTEXITCODE -ne 0) { throw 'ResolveReferences falló' }
+   $resolved = (Get-Content -Raw (Join-Path $lab 'references.json') |
+       ConvertFrom-Json).Items.ReferencePath
+   $prefix = [IO.Path]::GetFullPath($refs).TrimEnd('\') + '\'
+   if (@($resolved).Count -ne 12 -or
+       @($resolved.FullPath | Sort-Object -Unique).Count -ne 12) {
+       throw 'Se esperaban 12 referencias distintas'
+   }
+   foreach ($item in $resolved) {
+       if (-not $item.FullPath.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) {
+           throw 'Referencia ajena al conjunto fijado'
+       }
+       Get-FileHash -Algorithm SHA256 -LiteralPath $item.FullPath |
+           Select-Object @{Name='Name';Expression={Split-Path $_.Path -Leaf}},Hash |
+           ConvertTo-Json -Compress | Add-Content (Join-Path $lab 'reference-hashes.jsonl')
+   }
+   if ((Get-ChildItem (Join-Path $lab 'products')) -or
+       (Get-ChildItem (Join-Path $lab 'obj') -Recurse -Filter '*.exe')) {
+       throw 'Salida no permitida'
+   }
+
+Se esperan ambos códigos en cero y 12 referencias en las entradas net48
+verificadas. No se admite ``Build``, ``CoreCompile`` ni cambiar la guarda
+de construcción si falla el comando. Si aparece un bloqueo, registra el
+mensaje sin sustituir referencias ni activar repositorios remotos.
+
+Escenarios net48 con archivos NTFS y loopback
+--------------------------------------------
+
+Los siguientes comandos ejecutan únicamente los arneses compilados
+contra net48, no ``XuperTV-Bridge.exe``. El primero prueba nueve
+controles TCP con la lógica productiva del listener. El segundo prueba
+19 controles de propietario, STOP, SID reutilizado, limpieza y archivos
+temporales con fuentes productivas, procesos simulados y flujos en
+memoria. A diferencia de Stage 2, se ejecutan bajo net48; no acreditan
+WinForms, procesos FFmpeg de una sesión real ni el criterio ACL D05.
+
+.. code-block:: powershell
+
+   $oldTemp = $env:TEMP
+   $oldTmp = $env:TMP
+   try {
+       $env:TEMP = $lab
+       $env:TMP = $lab
+       foreach ($name in 'listener','session') {
+           $out = Join-Path $lab $name
+           if ($name -eq 'listener') {
+               $runner = 'tests/desktop/bridge_tcp_lifecycle/replay.py'
+               $options = @('--loopback')
+               $count = 9
+           } else {
+               $runner = 'tests/desktop/d02_late_segment/replay.py'
+               $options = @()
+               $count = 19
+           }
+           python -B $runner $sdk $out @options --net48-references $refs *> `
+               (Join-Path $lab "$name-compile.log")
+           $LASTEXITCODE | Set-Content (Join-Path $lab "$name-compile.exit")
+           if ($LASTEXITCODE -ne 0) { throw "No compiló el arnés $name" }
+           $exe = Join-Path $out 'Replay.exe'
+           $stdout = Join-Path $lab "$name.stdout.log"
+           $stderr = Join-Path $lab "$name.stderr.log"
+           (Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash |
+               Set-Content (Join-Path $lab "$name.sha256")
+           $p = Start-Process -FilePath $exe -PassThru -NoNewWindow `
+               -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+           if (-not $p.WaitForExit(30000)) {
+               Stop-Process -InputObject $p -ErrorAction SilentlyContinue
+               $null = $p.WaitForExit(5000)
+               'TIMEOUT' | Set-Content (Join-Path $lab "$name.exit")
+               throw "Tiempo agotado en $name"
+           }
+           $p.ExitCode | Set-Content (Join-Path $lab "$name.exit")
+           if ($p.ExitCode -ne 0 -or @(Select-String -Path $stdout -Pattern '^PASS ').Count -ne $count) {
+               throw "Salida inesperada en $name"
+           }
+       }
+   } finally {
+       $env:TEMP = $oldTemp
+       $env:TMP = $oldTmp
+   }
+
+Conserva las etiquetas exactas, no sólo el total. Compilar el fixture
+no es ejecutar net48. Si faltan los insumos, registra ``NOT_RUN``; no
+uses otro runtime como sustituto.
+
+BrightScript, FFmpeg, entrega HLS y huellas
+------------------------------------------
+
+Selecciona binarios FFmpeg y FFprobe comprobados, con ``libx264`` y AAC.
+El ejecutor lanza ambos procesos con plazos, genera video de patrones y
+silencio, sirve los recursos terminados sólo en ``127.0.0.1`` y limpia
+sus temporales. No observa el cambio de nombre mientras FFmpeg escribe;
+el observador Linux de ``bridge_hls_publication`` no acredita ese orden
+en NTFS. El criterio de sesión real con FFmpeg y WinForms queda abierto.
+
+.. code-block:: powershell
+
+   $brs = (Resolve-Path 'C:\XPR-tools\brs\node_modules\brs\bin\cli.js').Path
+   $bsc = (Resolve-Path 'C:\XPR-tools\bsc').Path
+   $ffmpeg = (Resolve-Path 'C:\XPR-tools\ffmpeg\bin\ffmpeg.exe').Path
+   $ffprobe = (Resolve-Path 'C:\XPR-tools\ffmpeg\bin\ffprobe.exe').Path
+   Get-FileHash -Algorithm SHA256 -LiteralPath $ffmpeg,$ffprobe |
+       Format-List | Out-File (Join-Path $lab 'media-tools.txt')
+   if ((node --version) -ne 'v22.16.0') { throw 'Node incorrecto' }
+   if ((node $brs --version) -ne '0.45.0') { throw 'brs incorrecto' }
+   node build/roku/compile_sources.mjs --toolchain $bsc > (Join-Path $lab 'roku-source.log')
+   $LASTEXITCODE | Set-Content (Join-Path $lab 'roku-source.exit')
+   if ($LASTEXITCODE -ne 0) { throw 'Falló la compilación de fuentes Roku' }
+   node build/roku-only/hls/run_direct_media.mjs $brs $ffmpeg $ffprobe > `
+       (Join-Path $lab 'media-loopback.json')
+   $LASTEXITCODE | Set-Content (Join-Path $lab 'media-loopback.exit')
+   if ($LASTEXITCODE -ne 0) { throw 'Falló el control HTTP/media' }
+   python -B build/source_identity.py $root $head xupertv-desktop/bridge/XuperTvBridge.cs > `
+       (Join-Path $lab 'bridge-source-identity.json')
+   if ($LASTEXITCODE -ne 0) { throw 'No se pudieron leer ambas huellas' }
+   git ls-files --eol -- xupertv-desktop/bridge/XuperTvBridge.cs |
+       Set-Content (Join-Path $lab 'bridge-eol.txt')
+   git status --porcelain | Set-Content (Join-Path $lab 'final-status.txt')
+
+Se esperan cuatro casos de medio: MP4, TS progresivo, HLS/TS y HLS/fMP4,
+con H.264/AAC, entrega HTTP de segmentos, control de recurso faltante y
+``physical=NOT_RUN``. El BSC sólo compila fuentes. La identidad registra
+separadamente SHA-256 canónico del blob Git y SHA-256 de bytes del
+checkout; una diferencia es observable, no se atribuye a CRLF sin
+cotejo de la conversión y del estado Git.
+
+Antes de entregar, revisa que los logs no expongan usuarios, rutas
+privadas, direcciones o credenciales. Conserva la revisión, huellas,
+conteos, salidas y códigos; no adjuntes ``Replay.exe``, DLL o medios.
+Guarda evidencia autorizada de la etapa en ``Library/Roku/evidence/``
+en su propia carpeta por revisión. No reemplaza los dos originales
+de Stage 1 y Stage 2.
