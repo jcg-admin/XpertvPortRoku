@@ -1,0 +1,98 @@
+sub ArrangeLiveStartup()
+    m.startupActive = true
+    m.startupPlayback = false
+    m.startupFallbackUsed = false
+    m.startupTriedCats = {}
+    m.startupRecord = invalid
+    m.resumeLiveOnLoad = false
+    m.liveSessionChannelId = ""
+    m.categories = [{id:-99, name:"Favoritos"}, {id:2, name:"Restricted", adult:true}, {id:3, name:"First"}, {id:4, name:"Second"}]
+    m.favList = []
+    m.items = []
+    m.catIdx = 0
+    m.loaded = []
+    m.played = []
+    m.gridState = "loading"
+end sub
+
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    if Type(value) = "String" then return value
+    return value.ToStr()
+end function
+function IsCatAdult(category as Object) as Boolean
+    return category.adult = true
+end function
+function IsFavCat(category as Object) as Boolean
+    return category.id = -99
+end function
+function GetCatId(category as Object) as Integer
+    return category.id
+end function
+function LiveStableId(item as Object) as String
+    return SafeStr(item.id)
+end function
+function LiveProviderId() as String
+    return "fixture-provider"
+end function
+function IsLocked(item as Object) as Boolean
+    return item.locked = true
+end function
+sub LoadItemsForCurrentCategory()
+    m.loaded.Push(m.categories[m.catIdx].id)
+end sub
+sub PlayLiveItem(index as Integer, fullscreen as Boolean)
+    m.played.Push(m.items[index].id)
+end sub
+sub RenderHeader()
+end sub
+sub RenderCategories()
+end sub
+sub RenderGrid()
+end sub
+sub RenderRail()
+end sub
+sub EnsureLiveChannelVisible()
+end sub
+
+sub Main()
+    m.failures = 0
+    ArrangeLiveStartup()
+    m.startupRecord = {provider:"fixture-provider", categoryId:"4", channelId:"resume"}
+    BeginLiveStartup()
+    check_value("Matching provider starts in the retained category", "[4]", FormatJson(m.loaded))
+    m.items = [{id:"other"}, {id:"resume"}]
+    ContinueLiveStartup()
+    check_value("Matching retained channel is selected and startup is consumed", true, not m.startupActive and m.startupPlayback and FormatJson(m.played) = "[""resume""]")
+
+    ArrangeLiveStartup()
+    m.startupRecord = {provider:"another-provider", categoryId:"4", channelId:"unrelated"}
+    BeginLiveStartup()
+    check_value("Foreign provider does not select the retained category", "[3]", FormatJson(m.loaded))
+    ContinueLiveStartup()
+    ContinueLiveStartup()
+    check_value("Empty results try the next eligible category once, then settle", true, FormatJson(m.loaded) = "[3,4]" and not m.startupActive and m.gridState = "empty")
+
+    ArrangeLiveStartup()
+    m.startupRecord = {provider:"fixture-provider", categoryId:"2", channelId:"locked"}
+    BeginLiveStartup()
+    check_value("Startup never selects an adult category", "[3]", FormatJson(m.loaded))
+    m.items = [{id:"locked",locked:true}, {id:"allowed"}, {id:"fallback"}]
+    ContinueLiveStartup()
+    firstFallback = TryStartupFallback()
+    secondFallback = TryStartupFallback()
+    check_value("Playback fallback skips locked items and runs once", true, firstFallback and not secondFallback and FormatJson(m.played) = "[""allowed"",""fallback""]")
+
+    ArrangeLiveStartup()
+    m.resumeLiveOnLoad = true
+    m.liveSessionChannelId = "resume"
+    m.items = [{id:"resume",locked:true}]
+    ContinueLiveResume()
+    check_value("A locked saved channel does not resume", true, m.played.Count() = 0 and not m.resumeLiveOnLoad)
+    m.resumeLiveOnLoad = true
+    m.items = [{id:"resume"}]
+    ContinueLiveResume()
+    ContinueLiveResume()
+    check_value("An allowed saved channel resumes only once", true, m.region = "grid" and FormatJson(m.played) = "[""resume""]")
+    print "FAILURES="; m.failures
+end sub
