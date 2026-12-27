@@ -1,0 +1,175 @@
+function UrlHost(url as String) as String
+    u = LCase(SafeStr(url).Trim())
+    if Left(u, 8) = "https://"
+        rest = Mid(u, 9)
+    else if Left(u, 7) = "http://"
+        rest = Mid(u, 8)
+    else
+        return ""
+    end if
+    sp = Instr(1, rest, "/")
+    if sp > 0 then return Left(rest, sp - 1)
+    return rest
+end function
+
+function RewriteUrlHost(url as String, newHost as String) as String
+    u = SafeStr(url).Trim()
+    schemeLen = 0
+    if Left(LCase(u), 8) = "https://"
+        schemeLen = 8
+    else if Left(LCase(u), 7) = "http://"
+        schemeLen = 7
+    else
+        return ""
+    end if
+    rest = Mid(u, schemeLen + 1)
+    sp = Instr(1, rest, "/")
+    if sp <= 0 then return ""
+    return Left(u, schemeLen) + newHost + Mid(rest, sp)
+end function
+
+function ExpandPosterFallbacks(rawUrls as Object) as Object
+    out = []
+    seen = {}
+    if rawUrls = invalid then return out
+    for each raw in rawUrls
+        u = SafeStr(raw).Trim()
+        if u <> ""
+            h = UrlHost(u)
+            isDead = (h <> "" and m.deadImageHosts <> invalid and m.deadImageHosts[h] <> invalid)
+            hasPublicPath = (Instr(1, LCase(u), "/public/") > 0)
+            if isDead and hasPublicPath and m.workingImageHosts <> invalid
+                for each wh in m.workingImageHosts
+                    if wh <> h
+                        alt = RewriteUrlHost(u, wh)
+                        if alt <> "" and seen[alt] = invalid
+                            seen[alt] = true
+                            out.Push(alt)
+                        end if
+                    end if
+                end for
+            end if
+            if seen[u] = invalid
+                seen[u] = true
+                out.Push(u)
+            end if
+            if not isDead and hasPublicPath and m.workingImageHosts <> invalid
+                for each wh in m.workingImageHosts
+                    if wh <> h
+                        alt = RewriteUrlHost(u, wh)
+                        if alt <> "" and seen[alt] = invalid
+                            seen[alt] = true
+                            out.Push(alt)
+                        end if
+                    end if
+                end for
+            end if
+        end if
+    end for
+    return out
+end function
+
+sub SetupPoster(p as Object, itemOrUri as Dynamic, w as Integer, h as Integer, displayMode as String)
+    if p = invalid then return
+    p.width = w
+    p.height = h
+    p.loadWidth = w
+    p.loadHeight = h
+    p.loadDisplayMode = displayMode
+    rawUrls = []
+    if GetInterface(itemOrUri, "ifString") <> invalid
+        u = SafeStr(itemOrUri).Trim()
+        if u <> "" then rawUrls.Push(u)
+    else if itemOrUri <> invalid
+        rawUrls = ImageUrlsForItem(itemOrUri)
+    end if
+    urls = ExpandPosterFallbacks(rawUrls)
+    if urls.Count() = 0
+        p.uri = ""
+        return
+    end if
+    p.AddField("fallbackUrls", "stringarray", false)
+    p.AddField("fallbackIdx", "integer", false)
+    p.AddField("retried", "boolean", false)
+    p.AddField("origHost", "string", false)
+    p.fallbackUrls = urls
+    p.fallbackIdx = 0
+    p.retried = false
+    p.origHost = UrlHost(rawUrls[0])
+    p.ObserveField("loadStatus", "OnPosterLoadStatus")
+    p.uri = urls[0]
+end sub
+
+sub OnPosterLoadStatus(event as Object)
+    p = event.GetRoSGNode()
+    if p = invalid then return
+    st = SafeStr(event.GetData())
+    if st = "ready"
+        curHost = UrlHost(p.uri)
+        if curHost <> "" and m.workingImageHostSet <> invalid and m.workingImageHostSet[curHost] = invalid
+            m.workingImageHostSet[curHost] = true
+            m.workingImageHosts.Push(curHost)
+        end if
+        if p.origHost <> "" and curHost <> "" and curHost <> p.origHost
+            m.deadImageHosts[p.origHost] = true
+        end if
+        return
+    end if
+    if st <> "failed" then return
+    urls = p.fallbackUrls
+    if urls = invalid or urls.Count() = 0 then return
+    nextIdx = p.fallbackIdx + 1
+    if nextIdx < urls.Count()
+        p.fallbackIdx = nextIdx
+        p.uri = urls[nextIdx]
+    else if not p.retried
+        p.retried = true
+        cur = SafeStr(urls[0])
+        if cur <> ""
+            p.uri = ""
+            p.uri = cur
+        end if
+    end if
+end sub
+
+function ImageUrlsForItem(it as Object) as Object
+    urls = []
+    seen = {}
+    if it = invalid then return urls
+    for each field in ["showIconUrl", "posterUrl", "showPosterUrl", "poster", "image", "iconUrl", "icon", "coverUrl", "cover", "imageUrl", "backdropUrl", "backdrop", "landscapeUrl", "landscape", "wideImage", "bannerImage", "showBackdropUrl"]
+        v = it[field]
+        if v <> invalid and GetInterface(v, "ifString") <> invalid
+            u = SafeStr(v).Trim()
+            if u <> "" and seen[u] = invalid
+                seen[u] = true
+                urls.Push(u)
+            end if
+        end if
+    end for
+    if it.posterList <> invalid and it.posterList.Count() > 0
+        icons = []
+        others = []
+        for each p in it.posterList
+            if p <> invalid and p.fileUrl <> invalid
+                u = SafeStr(p.fileUrl).Trim()
+                if u <> "" and seen[u] = invalid
+                    seen[u] = true
+                    if LCase(SafeStr(p.fileType)) = "icon"
+                        icons.Push(u)
+                    else
+                        others.Push(u)
+                    end if
+                end if
+            end if
+        end for
+        for each u in icons : urls.Push(u) : end for
+        for each u in others : urls.Push(u) : end for
+    end if
+    return urls
+end function
+
+function FirstImageUrl(it as Object) as String
+    urls = ImageUrlsForItem(it)
+    if urls.Count() > 0 then return urls[0]
+    return ""
+end function

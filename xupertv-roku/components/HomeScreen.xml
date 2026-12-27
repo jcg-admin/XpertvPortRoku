@@ -28,6 +28,7 @@
   <script type="text/brightscript" uri="pkg:/components/LivePlaybackRecovery.brs" />
   <script type="text/brightscript" uri="pkg:/components/LiveRemoteNavigation.brs" />
   <script type="text/brightscript" uri="pkg:/components/SearchCatalog.brs" />
+  <script type="text/brightscript" uri="pkg:/components/CatalogPosterArtwork.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen.brs" />
   <children>
     <Rectangle id="background" width="1920" height="1080" color="0x06070BFF" />

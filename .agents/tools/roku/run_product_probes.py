@@ -78,6 +78,10 @@ def assemble(suite, revision=None):
     for path, routine_names in SUITES[suite][1].items():
         raw = (current(ROOT / APP, path).read_bytes() if revision is None
                else revision_bytes(ROOT, revision, path))
+        if suite == "poster-provenance" and path.startswith("components/") and b"function UrlHost(" not in raw:
+            artwork = "components/CatalogPosterArtwork.brs"
+            raw = (current(ROOT / APP, artwork).read_bytes() if revision is None
+                   else revision_bytes(ROOT, revision, artwork))
         if suite == "vod-cta" and b"sub RetireVodDetailWarning(" in raw:
             routine_names = [*routine_names, "RetireVodDetailWarning"]
         for routine in routine_names:
