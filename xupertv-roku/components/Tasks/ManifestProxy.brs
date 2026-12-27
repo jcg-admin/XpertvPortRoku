@@ -44,6 +44,7 @@ sub RunProxy()
     end if
     m.candIdx  = 0
     m.hits     = 0
+    m.hasServedMedia = false
     m.segKeys  = []       ' índices locales únicos en orden de aceptación
     m.segBlk   = {}       ' contador -> bloque de texto del segmento (#EXTINF + url, etc.)
     m.idxOf    = {}       ' contador -> indice de secuencia (MEDIA-SEQUENCE monotono)
@@ -83,6 +84,22 @@ sub ServeOne(c as Object)
     end for
     if got
         body = AccumulateAndBuild()
+        if body <> "" and m.candIdx = 0 and m.hasServedMedia <> true
+            ' En el arranque, Roku conserva la base efectiva del origen.
+            for each raw in body.Split(Chr(10))
+                uri = raw.Trim()
+                if uri <> "" and Left(uri, 1) <> "#"
+                    prefix = LCase(uri)
+                    if Left(prefix, 7) <> "http://" and Left(prefix, 8) <> "https://"
+                        m.directHandoffReason = "relative_segments_require_native"
+                        m.requiresDirectMaster = true
+                        body = ""
+                        exit for
+                    end if
+                end if
+            end for
+        end if
+        if body <> "" then m.hasServedMedia = true
         m.hits = m.hits + 1
         SendManifest(c, body)
     end if

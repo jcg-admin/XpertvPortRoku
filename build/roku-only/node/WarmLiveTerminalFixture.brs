@@ -133,9 +133,10 @@ sub Main()
 end sub
 function MediaPlaylist(sequence as String) as String
     lf = Chr(10)
-    return "#EXTM3U" + lf + "#EXT-X-MEDIA-SEQUENCE:" + sequence + lf + "#EXTINF:6," + lf + "live_" + sequence + ".ts" + lf
+    return "#EXTM3U" + lf + "#EXT-X-MEDIA-SEQUENCE:" + sequence + lf + "#EXTINF:6," + lf + "https://media.invalid/live_" + sequence + ".ts" + lf
 end function
 sub ResetWindow()
+    m.hasServedMedia = false
     m.primary = "https://main.invalid/video"
     m.secondary = "https://backup.invalid/video"
     m.candUrls = [m.primary, m.secondary]
