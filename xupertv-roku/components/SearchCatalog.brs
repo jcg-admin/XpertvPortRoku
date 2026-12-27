@@ -18,6 +18,7 @@ sub RunSearch(term as String)
     m.region = "grid"
     m.gridIdx = 0
     m.rowOffset = 0
+    m.rawItems = []
     m.items = []
     m.gridState = "loading"
     m.sectionTitle.text = "Buscar: " + term
