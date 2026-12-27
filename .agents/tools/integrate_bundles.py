@@ -1,0 +1,239 @@
+"""Planea o aplica una cadena de bundles Git locales sin publicar."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+
+SCHEMA = "xpr_git_bundle_chain_v1"
+GATE = Path(__file__).resolve().with_name("git_gate.py")
+OID = re.compile(r"[0-9a-f]{40}")
+DIGEST = re.compile(r"[0-9a-f]{64}")
+TARGET_REF = "refs/xpr/verified-bundle-target"
+
+
+class IntegrationError(ValueError):
+    """Rechaza el plan antes de modificar la rama."""
+
+
+def process(args, repo):
+    env = {key: value for key, value in os.environ.items()
+           if not key.startswith("GIT_")}
+    env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_NOSYSTEM": "1",
+                "GIT_CONFIG_GLOBAL": os.devnull, "GIT_NO_REPLACE_OBJECTS": "1",
+                "GIT_NO_LAZY_FETCH": "1"})
+    return subprocess.run(args, cwd=repo, env=env, capture_output=True, timeout=180)
+
+
+def git_result(repo, *args):
+    return process(["git", "-c", "protocol.allow=never", "-c",
+                    "protocol.file.allow=always", "-c", f"core.hooksPath={os.devnull}",
+                    "-c", "core.fsmonitor=false", "-c", "gc.auto=0",
+                    "-c", "maintenance.auto=false", *map(str, args)], repo)
+
+
+def git(repo, *args):
+    result = git_result(repo, *args)
+    if result.returncode:
+        raise IntegrationError(result.stderr.decode("utf-8", "replace").strip()
+                               or "Git command failed")
+    return result.stdout
+
+
+def ancestor(repo, earlier, later):
+    result = git_result(repo, "merge-base", "--is-ancestor", earlier, later)
+    if result.returncode not in (0, 1):
+        raise IntegrationError("Unknown commit in ancestry check")
+    return result.returncode == 0
+
+
+def no_duplicates(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise IntegrationError(f"Duplicate manifest field: {key}")
+        result[key] = value
+    return result
+
+
+def matches(pattern, value):
+    return isinstance(value, str) and pattern.fullmatch(value) is not None
+
+
+def read_manifest(manifest):
+    record = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=no_duplicates)
+    if not isinstance(record, dict) or set(record) != {"schema", "base", "target", "bundles"}:
+        raise IntegrationError("Invalid manifest fields")
+    if record["schema"] != SCHEMA or not all(matches(OID, record[key]) for key in ("base", "target")):
+        raise IntegrationError("Invalid manifest schema or commit")
+    if not isinstance(record["bundles"], list) or not record["bundles"]:
+        raise IntegrationError("Expected a nonempty bundle list")
+    for entry in record["bundles"]:
+        if (not isinstance(entry, dict) or set(entry) != {"path", "sha256", "base", "head"}
+                or not isinstance(entry["path"], str)
+                or not matches(DIGEST, entry["sha256"])
+                or not all(matches(OID, entry[key]) for key in ("base", "head"))):
+            raise IntegrationError("Invalid bundle entry")
+    return record
+
+
+def stage_bundle(entry, directory, destination):
+    name = entry["path"]
+    path = PurePosixPath(name)
+    if (not path.parts or path.is_absolute() or ".." in path.parts
+            or "\\" in name or ":" in name or path.as_posix() != name):
+        raise IntegrationError("Invalid bundle path; use a relative POSIX path")
+    source = directory / name
+    if source.resolve(strict=True) != source or not source.is_file():
+        raise IntegrationError("Bundle must be a regular file next to the manifest")
+    digest = hashlib.sha256()
+    with source.open("rb") as reader, destination.open("xb") as writer:
+        while chunk := reader.read(1024 * 1024):
+            digest.update(chunk)
+            writer.write(chunk)
+    if digest.hexdigest() != entry["sha256"]:
+        raise IntegrationError(f"sha256 mismatch: {name}")
+    return destination
+
+
+def verify_paths(repo, revision):
+    values = git(repo, "ls-tree", "-rz", "--name-only", revision).split(b"\0")
+    seen = {}
+    for raw in filter(None, values):
+        parts = raw.decode("utf-8").split("/")
+        for count in range(1, len(parts) + 1):
+            path = "/".join(parts[:count])
+            key = path.casefold()
+            other = seen.setdefault(key, path)
+            if other != path:
+                raise IntegrationError(f"Windows casefold collision: {other!r}, {path!r}")
+
+
+def current_checkout(repo):
+    head = git(repo, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
+    branch = git_result(repo, "symbolic-ref", "--quiet", "HEAD")
+    if branch.returncode:
+        raise IntegrationError("A local branch is required; detached HEAD")
+    if git(repo, "status", "--porcelain=v1", "-z", "--untracked-files=all",
+           "--ignore-submodules=none"):
+        raise IntegrationError("dirty working tree or index")
+    for name in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply", "sequencer"):
+        marker = Path(os.fsdecode(git(repo, "rev-parse", "--git-path", name).strip()))
+        if (repo / marker).exists():
+            raise IntegrationError(f"Git operation in progress: {name}")
+    return head, branch.stdout.decode().strip()
+
+
+def stage_chain(repo, record, directory, workspace):
+    entries = []
+    seen = {}
+    pending = []
+    for index, entry in enumerate(record["bundles"]):
+        local = stage_bundle(entry, directory, workspace / f"input-{index}.bundle")
+        row = dict(entry)
+        entries.append(row)
+        key = row["sha256"]
+        if key in seen:
+            if (row["base"], row["head"]) != seen[key]:
+                raise IntegrationError("Duplicate digest with conflicting metadata")
+            row["status"] = "duplicate"
+            continue
+        seen[key] = (row["base"], row["head"])
+        heads = [line.split(b" ", 1) for line in git(repo, "bundle", "list-heads", local).splitlines()]
+        if not heads or any(parts[0].decode() != row["head"] for parts in heads):
+            raise IntegrationError("Bundle advertised refs do not match the declared head")
+        branch = next((ref for _, ref in heads if ref.startswith(b"refs/heads/")), None)
+        if branch is None:
+            raise IntegrationError("Bundle must advertise a branch")
+        pending.append((row, local, branch.decode()))
+    while pending:
+        deferred = []
+        for row, local, branch in pending:
+            if git_result(repo, "bundle", "verify", local).returncode:
+                deferred.append((row, local, branch))
+                continue
+            already = git_result(repo, "cat-file", "-e", row["head"] + "^{commit}").returncode == 0
+            git(repo, "fetch", "--no-tags", "--no-write-fetch-head", "--", local, branch)
+            if (not ancestor(repo, record["base"], row["base"])
+                    or not ancestor(repo, row["base"], row["head"])
+                    or row["base"] == row["head"]):
+                raise IntegrationError("Bundle scope does not extend its declared base")
+            row["status"] = "already_available" if already else "verified"
+        if len(deferred) == len(pending):
+            raise IntegrationError("Missing prerequisite or invalid bundle data")
+        pending = deferred
+    target = record["target"]
+    if git_result(repo, "cat-file", "-e", target + "^{commit}").returncode:
+        raise IntegrationError("incomplete chain: declared target unavailable")
+    if not ancestor(repo, record["base"], target):
+        raise IntegrationError("Divergent manifest base and target")
+    for row in entries:
+        if not ancestor(repo, row["head"], target):
+            raise IntegrationError("Bundle scope diverges from the declared target")
+    return entries
+
+
+def integrate(mode, repo, manifest):
+    root = Path(os.fsdecode(git(repo, "rev-parse", "--show-toplevel").strip())).resolve()
+    manifest = manifest.resolve(strict=True)
+    record = read_manifest(manifest)
+    head, branch = current_checkout(root)
+    target = record["target"]
+    with TemporaryDirectory(prefix="xpr-git-integration-") as directory:
+        work = Path(directory)
+        lab = work / "verify"
+        git(work, "clone", "--quiet", "--no-checkout", "--shared", "--", root, lab)
+        entries = stage_chain(lab, record, manifest.parent, work)
+        if not ancestor(lab, record["base"], head):
+            raise IntegrationError("divergent checkout: HEAD is outside the declared chain")
+        integrated = ancestor(lab, target, head)
+        if not integrated and not ancestor(lab, head, target):
+            raise IntegrationError("divergent checkout: fast-forward is not possible")
+        verify_paths(lab, target)
+        git(lab, "update-ref", TARGET_REF, target)
+        git(lab, "fsck", "--strict", target)
+        if not integrated:
+            gate = process([sys.executable, "-B", str(GATE), f"{head}..{target}"], lab)
+            if gate.returncode:
+                raise IntegrationError("Git Gate failed: " +
+                                       (gate.stdout + gate.stderr).decode("utf-8", "replace"))
+        status = "already_integrated" if integrated else "ready"
+        if mode == "apply" and not integrated:
+            if current_checkout(root) != (head, branch):
+                raise IntegrationError("Checkout changed after verification")
+            git(root, "fetch", "--no-tags", "--no-write-fetch-head", "--", lab, TARGET_REF)
+            if current_checkout(root) != (head, branch):
+                raise IntegrationError("Checkout changed before fast-forward")
+            git(root, "merge", "--ff-only", "--no-autostash", "--", target)
+            if current_checkout(root) != (target, branch):
+                raise IntegrationError("Fast-forward did not leave the expected clean checkout")
+            status = "applied"
+        return {"status": status, "base": record["base"], "original_head": head,
+                "target": target, "branch": branch, "bundles": entries,
+                "fsck": "passed", "git_gate": "not_needed" if integrated else "passed",
+                "human_git_review": "pending"}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("plan", "apply"))
+    parser.add_argument("--repo", type=Path, default=Path.cwd())
+    parser.add_argument("--manifest", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        report = integrate(args.mode, args.repo.resolve(strict=True), args.manifest)
+    except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+        print(error, file=sys.stderr)
+        return 2
+    print(json.dumps(report, ensure_ascii=True, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
