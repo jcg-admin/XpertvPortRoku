@@ -1,0 +1,14 @@
+FAIL {"actual":"variant","expected":"none","label":"Provisional license cannot expose an executable quality"}
+FAIL {"actual":2,"expected":1,"label":"Provisional license cannot expose an external caption"}
+[XuperVOD] variant code= first  codec= H.264/AVC  fmt= mp4  audio= spa  q= 1080  score= 0
+[XuperVOD] variant code= first  codec= H.264/AVC  fmt= ts  audio= spa  q= 1080  score= 500
+[XuperVOD] variant code= second  codec= H.264/AVC  fmt= mp4  audio= spa  q= 1080  score= 0
+[XuperVOD] variant code= second  codec= H.264/AVC  fmt= ts  audio= spa  q= 1080  score= 500
+PASS {"actual":true,"expected":true,"label":"Current pair prepares a route without changing title"}
+FAIL {"actual":"variant","expected":"none","label":"Pending probe hides a second quality selection"}
+FAIL {"actual":2,"expected":1,"label":"Pending probe hides external captions until installed"}
+FAIL {"actual":false,"expected":true,"label":"Stale manual choice cannot supersede a pending probe"}
+FAIL {"actual":1,"expected":0,"label":"Stale subtitle choice cannot start a pending download"}
+PASS {"actual":true,"expected":true,"label":"After probe, routable qualities and current captions become visible"}
+PASS {"actual":true,"expected":true,"label":"Current manual audio still switches and preserves title"}
+FAILURES= 6
