@@ -12,7 +12,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red-transaction", "green", "handoff"].includes(phase));
+assert.ok(source && brs && ["red-transaction", "red-retry-scope", "green", "handoff"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/VideoPlayer.brs");
 const launch = routine(player, "PlayUrl");
@@ -38,7 +38,8 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = [...Array(6).fill("PASS"),
-    phase === "red-transaction" ? "FAIL" : "PASS", "PASS"];
+    phase === "red-transaction" ? "FAIL" : "PASS", "PASS",
+    ...Array(3).fill(phase.startsWith("red-") ? "FAIL" : "PASS")];
   if (phase === "handoff") expected.push(...Array(3).fill("PASS"));
   const fails = expected.filter((mark) => mark === "FAIL").length;
   assert.deepEqual(outcomes, expected);

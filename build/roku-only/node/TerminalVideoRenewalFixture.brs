@@ -62,7 +62,10 @@ sub SetupRenderer(state as String)
     m.playWrites = 0
     m.osdMode = "vod"
     m.menuOpen = false
-    m.top = {displayMode:"embedded"}
+    m.top = {displayMode:"embedded",vodContentId:"title-a",vodSeriesContentId:"series-a"}
+    m.rendererVodTitle = "title-a"
+    m.rendererVodSeries = "series-a"
+    m.vodVariants = [{format:"mp4"}]
     m.progressFill = {}
     m.preserveSubsOnPlay = false
     m.audioMenuPlaybackSerial = 3
@@ -92,7 +95,7 @@ sub Main()
     check_value("Old video is cleared and unobserved after replacement", true, m.videoFrame.removed <> invalid and original.content = invalid and original.control = "stop" and original.unobserved.Count() = 5)
     check_value("Replacement inherits viewport and five observers", true, m.video.observers <> invalid and m.video.observers.Count() = 5 and m.video.width = 1044 and m.video.height = 588 and m.video.translation[0] = 340)
     check_value("One install enters normal playback and watchdog", true, m.video.control = "play" and m.watchdogs = 1 and m.playWrites = 1 and m.audioMenuPlaybackSerial = 4 and m.projection = "loading")
-    SetupRenderer("finished")
+    SetupRenderer("error")
     m.createFails = true
     PlayUrl("synthetic", invalid, false, "mp4")
     check_value("Creation failure reuses the previous renderer without loss", true, m.video.identity = "original" and m.video.unobserved.Count() = 0 and m.video.control = "play" and m.watchdogs = 1)
@@ -105,6 +108,17 @@ sub Main()
     PlayUrl("synthetic", invalid, false, "mp4")
     check_value("Rejected replacement keeps original node and never adds a child", true, m.video.identity = "original" and m.videoFrame.children.Count() = 2 and m.videoFrame.children[0].identity = "decoy" and m.videoFrame.children[1].identity = "original" and m.video.observers.Count() = 5)
     check_value("Rejected replacement performs exactly one launch write", 1, m.playWrites)
+    SetupRenderer("finished")
+    PlayUrl("synthetic", invalid, false, "mp4")
+    check_value("Normal finish does not renew the renderer", true, m.video.identity = "original" and m.playWrites = 1)
+    SetupRenderer("error")
+    m.top.vodContentId = "title-b"
+    PlayUrl("synthetic", invalid, false, "mp4")
+    check_value("Different title after failure does not renew the renderer", true, m.video.identity = "original" and m.playWrites = 1)
+    SetupRenderer("error")
+    m.top.vodSeriesContentId = "series-b"
+    PlayUrl("synthetic", invalid, false, "mp4")
+    check_value("Same episode ID in different series is not a retry", true, m.video.identity = "original" and m.playWrites = 1)
     if CheckRendererHandoff()
         SetupRenderer("error")
         original = m.video
