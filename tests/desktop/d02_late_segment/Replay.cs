@@ -203,6 +203,36 @@ internal sealed partial class Replay
         }
     }
 
+    private static void CheckExceptionalLaunch(bool replaced)
+    {
+        var bridge = new Replay();
+        int disposed = 0, successorEffects = 0;
+        var successor = new Process { Exited = true, Observe = _ => successorEffects++ };
+        bool thrown = false;
+        try
+        {
+            bridge.LaunchForTest(() =>
+            {
+                bridge.activeFfmpeg = new Process { Exited = true, Observe = step =>
+                {
+                    if (step == "dispose") disposed++;
+                } };
+                if (replaced)
+                {
+                    bridge.KillActiveStream(null, null, 7L);
+                    bridge.activeSid = "same";
+                    bridge.activeFfmpeg = successor;
+                }
+                throw new InvalidOperationException("synthetic launch failure");
+            }, 7L, "same");
+        }
+        catch (InvalidOperationException ex) { thrown = ex.Message == "synthetic launch failure"; }
+        Check(thrown && disposed == 1 &&
+            (replaced ? bridge.activeFfmpeg == successor && successorEffects == 0 : bridge.activeFfmpeg == null),
+            replaced ? "Exceptional retired launch preserves the successor with reused SID" :
+                "Exceptional launch retires a partially installed producer");
+    }
+
     private void StopTcpListener() { running = false; }
 
     private static void CheckFormShutdown()
@@ -314,6 +344,8 @@ internal sealed partial class Replay
             CheckAbandonedStartup(true);
             CheckAbandonedStartup(false);
             CheckStartupPresentationFailure();
+            CheckExceptionalLaunch(true);
+            CheckExceptionalLaunch(false);
 
             var repeatedStop = new Replay { activeDir = successor };
             int queued = 0;

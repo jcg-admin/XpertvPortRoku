@@ -77,6 +77,14 @@ def main():
         + text[success_start:success_end] + "\n"
         + "}\n"
     )
+    launch_line = next(line.strip() for line in text.splitlines()
+                       if "operations.Launch(" in line and "&& CanStart(owner, budget)" in line)
+    launch_expression = launch_line.removeprefix("if (").split(" && CanStart(owner, budget)", 1)[0]
+    call = "operations.Launch(sid, dir, title, srcUrl, hdrs, enc, startSec, owner, budget, audioMap)"
+    if launch_expression.count(call) != 1:
+        raise ValueError("Unexpected session launch expression")
+    fragment += ("private bool LaunchForTest(Func<bool> launch, long owner, string sid) { return "
+                 + launch_expression.replace(call, "launch()") + "; }\n")
     declarations = output / "Declarations.cs"
     fixture = HERE / "Replay.cs"
     preamble = ("using System; using System.IO; using System.Text; using System.Diagnostics; using System.Threading;\n"
