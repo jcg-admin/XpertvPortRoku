@@ -189,7 +189,8 @@ function CodecCache_Load() as Object
     reg = CreateObject("roRegistrySection", "xuper_vod_codecs")
     if reg = invalid or not reg.Exists("map") then return out
     parsed = ParseJSON(reg.Read("map"))
-    if parsed = invalid or parsed.items = invalid then return out
+    if Type(parsed) <> "roAssociativeArray" then return out
+    if Type(parsed.items) <> "roAssociativeArray" then return out
     for each k in parsed.items
         lbl = CodecCache_CodeToLabel(SafeStr(parsed.items[k]))
         if lbl <> "" then out[k] = lbl
