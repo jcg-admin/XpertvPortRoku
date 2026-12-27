@@ -15,5 +15,6 @@
   </interface>
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/TsAudioLanguagePolicy.brs" />
+  <script type="text/brightscript" uri="pkg:/source/TsProgramTables.brs" />
   <script type="text/brightscript" uri="pkg:/components/Tasks/TsAudioProxy.brs" />
 </component>
