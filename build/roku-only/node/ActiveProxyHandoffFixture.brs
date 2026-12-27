@@ -1,3 +1,5 @@
+sub IgnoreProxyRemoval(field as String)
+end sub
 function PROXY_PORT() as Integer
     return 8765
 end function
@@ -22,7 +24,7 @@ sub Main()
     m.lastDirectUrl = "synthetic-direct-url"
     m.streamHeaders = {fixture:"existing-source-context"}
     m.launches = []
-    former = {tag:"retired",generation:11,control:"RUN",IsSameNode:SameProxy}
+    former = {tag:"retired",generation:11,control:"RUN",IsSameNode:SameProxy,UnobserveField:IgnoreProxyRemoval}
     m.proxyTask = former
     OnProxyError(Notice(former,"socket_bind_failed"))
     check_value("Terminal proxy fallback relinquishes ownership before retry", true, m.proxyTask = invalid and former.control = "STOP")
@@ -30,7 +32,7 @@ sub Main()
     OnProxyError(Notice(former,"socket_bind_failed"))
     check_value("Duplicate retired callbacks cannot interrupt direct playback", 1, m.launches.Count())
     check_value("Direct playback keeps its prior URL and context", "synthetic-direct-url:existing-source-context", m.launches[0].url + ":" + m.launches[0].context)
-    current = {tag:"current",generation:11,control:"RUN",IsSameNode:SameProxy}
+    current = {tag:"current",generation:11,control:"RUN",IsSameNode:SameProxy,UnobserveField:IgnoreProxyRemoval}
     m.proxyTask = current
     m.launches = []
     OnProxyReady(Notice(current,true))

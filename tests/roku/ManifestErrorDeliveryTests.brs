@@ -1,3 +1,5 @@
+sub IgnoreProxyRemoval(field as String)
+end sub
 function IsReadable() as Boolean
     return true
 end function
@@ -51,7 +53,7 @@ sub Main()
     m.liveGen = 13
     m.lastDirectUrl = "https://source.invalid/original.m3u8"
     m.streamHeaders = {fixture:"original"}
-    owner = {generation:13, identity:"current", control:"RUN", IsSameNode:SameNode}
+    owner = {generation:13, identity:"current", control:"RUN", IsSameNode:SameNode, UnobserveField:IgnoreProxyRemoval}
     m.proxyTask = owner
     stale = {generation:12, identity:"retired", control:"RUN", IsSameNode:SameNode}
     OnProxyError({GetRoSGNode:EventNode,sender:stale})

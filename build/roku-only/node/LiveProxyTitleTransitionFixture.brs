@@ -1,3 +1,5 @@
+sub IgnoreProxyRemoval(field as String)
+end sub
 function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
     return value.ToStr()
@@ -68,7 +70,7 @@ sub Main()
     m.directoLbl = {}
     m.progressFill = {}
     m.lastDirectUrl = "fixture-old-live"
-    retired = {tag:"old-live-proxy", generation:11, control:"RUN", IsSameNode:SameTask}
+    retired = {tag:"old-live-proxy", generation:11, control:"RUN", IsSameNode:SameTask,UnobserveField:IgnoreProxyRemoval}
     m.proxyTask = retired
     readyEvent = {node:retired, GetRoSGNode:Owner, GetData:Ready}
     OnProxyReady(readyEvent)

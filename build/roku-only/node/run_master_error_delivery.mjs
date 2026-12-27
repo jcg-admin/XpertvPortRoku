@@ -19,6 +19,7 @@ try {
     writeFileSync(entry, [
         extract("components/Tasks/ManifestProxy.brs", "ServeOne"),
         extract("components/LiveManifestTransport.brs", "OnProxyError"),
+        extract("components/LiveManifestTransport.brs", "RetireProxyForVod"),
         ...["ManifestErrorDeliveryTests.brs", "check_value.brs"].map(
             name => readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"))
     ].join("\n"));

@@ -1,7 +1,7 @@
 sub StartLive(url as String, headers as Object, fbUrls = invalid as Dynamic, fbHeaders = invalid as Dynamic)
+    RetireProxyForVod()
     m.lastDirectUrl = url
     m.streamHeaders = headers
-    if m.proxyTask <> invalid then m.proxyTask.control = "STOP"
     m.proxyTask = createObject("roSGNode", "ManifestProxy")
     m.proxyTask.generation = m.liveGen
     m.proxyTask.ObserveField("ready", "OnProxyReady")
@@ -29,13 +29,17 @@ sub OnProxyError(event as Object)
     if not src.isSameNode(m.proxyTask) then return
     if src.generation <> m.liveGen then return
     if m.lastDirectUrl <> invalid and m.lastDirectUrl <> ""
-        m.proxyTask = invalid
-        src.control = "STOP"
-        PlayUrl(m.lastDirectUrl, m.streamHeaders)
+        directUrl = m.lastDirectUrl
+        directHeaders = m.streamHeaders
+        RetireProxyForVod()
+        PlayUrl(directUrl, directHeaders)
     end if
 end sub
 sub RetireProxyForVod()
     proxyOwner = m.proxyTask
     m.proxyTask = invalid
-    if proxyOwner <> invalid then proxyOwner.control = "STOP"
+    if proxyOwner = invalid then return
+    proxyOwner.UnobserveField("ready")
+    proxyOwner.UnobserveField("error")
+    proxyOwner.control = "STOP"
 end sub

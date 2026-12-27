@@ -1,3 +1,5 @@
+sub IgnoreProxyRemoval(field as String)
+end sub
 function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
     return value.ToStr()
@@ -60,7 +62,7 @@ sub Main()
     m.liveBackupUrls = ["synthetic-alternate"]
     m.liveBackupHeaders = [{fixture:"alternate-context"}]
     m.routes = []
-    owner = {id:"first-live-proxy", IsSameNode:match_proxy, generation:11, control:"RUN"}
+    owner = {id:"first-live-proxy", IsSameNode:match_proxy, generation:11, control:"RUN",UnobserveField:IgnoreProxyRemoval}
     m.proxyTask = owner
     m.lastDirectUrl = "synthetic-original"
     m.video.state = "error"
