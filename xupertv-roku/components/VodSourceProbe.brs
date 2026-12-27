@@ -56,6 +56,9 @@ sub PlayVodUrlAt(idx as Integer)
         m.top.state = "error"
         return
     end if
+    retiredProbe = m.probeTask
+    m.probeTask = invalid
+    if retiredProbe <> invalid then retiredProbe.control = "STOP"
     h = ResolveVodRouteContext(idx, m.vodUrlHeaders, m.vodHeaders)
     m.playingVod = true
     LaunchVodStream(m.vodUrls[idx], h, m.vodVariants[m.vodVariantIdx].format)
