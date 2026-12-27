@@ -33,13 +33,21 @@ namespace XuperTvBridge
                 try
                 {
                     TcpClient client = owner.AcceptTcpClient();
-                    ThreadPool.QueueUserWorkItem(_ =>
+                    bool handedOff = false;
+                    try
                     {
-                        if (running && ReferenceEquals(listener, owner))
-                            HandleClient(client);
-                        else
-                            client.Dispose();
-                    });
+                        handedOff = ThreadPool.QueueUserWorkItem(_ =>
+                        {
+                            if (running && ReferenceEquals(listener, owner))
+                                HandleClient(client);
+                            else
+                                client.Dispose();
+                        });
+                    }
+                    finally
+                    {
+                        if (!handedOff) client.Dispose();
+                    }
                 }
                 catch
                 {
