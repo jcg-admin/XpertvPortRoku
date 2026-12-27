@@ -18,6 +18,7 @@ BRIDGE_COMPANION_SOURCES = (
     "BridgeAudioMapping.cs",
     "BridgeEncoderArguments.cs",
     "BridgeHlsReadiness.cs",
+    "BridgeHttpResponse.cs",
 )
 EXPECTED = "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
 
