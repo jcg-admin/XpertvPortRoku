@@ -54,9 +54,14 @@ def check_r03_source_binding(root, base):
     predecessor = receipt["base_source_revision"]
     app = revision_app(root, predecessor)
     previous_path = f"{app}/{app_relative(PROXY)}"
-    require(original == audit.git(root, "show", f"{predecessor}:{previous_path}")
-            and verified_source_revision(root) == receipt["source_revision"],
+    current = verified_source_revision(root)
+    successor = receipt["source_revision"]
+    require(current is not None
+            and original == audit.git(root, "show", f"{predecessor}:{previous_path}")
+            and audit.git(root, "show", f"{successor}:{revision_app(root, successor)}/{app_relative(PROXY)}")
+            == current_path(root, PROXY).read_bytes(),
             "R03 source differs without verified equivalent extraction")
+    audit.git(root, "merge-base", "--is-ancestor", successor, current)
 
 
 def apply(root, sheets, summary):

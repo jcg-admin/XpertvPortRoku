@@ -1,0 +1,362 @@
+PASS request current GET
+PASS request current HEAD
+PASS request stale generation
+PASS request invalid method
+PASS request incomplete
+PASS request invalid protocol
+PASS audio Latin Spanish
+PASS audio Spanish
+PASS audio Castilian
+PASS audio English
+PASS audio unknown
+PASS audio Portuguese
+PASS audio token count
+PASS audio token identity
+PASS HTTP explicit port
+PASS HTTP request path
+PASS HTTP rejects HTTPS
+PASS range digits
+PASS range invalid digits
+PASS HLS initial segments
+PASS HLS initial sequence
+PASS HLS local sequence
+PASS HLS replay does not append
+PASS HLS stale header preserved
+PASS HLS stale sequence preserved
+PASS HLS gap appends one segment
+PASS HLS gap marks discontinuity
+PASS HLS discontinuity count
+PASS HLS fallback keeps local sequence
+PASS HLS fallback marks discontinuity
+PASS HLS fallback count
+PASS {"actual":"","expected":"","label":"Empty response"}
+PASS {"actual":-1,"expected":-1,"label":"Empty sequence"}
+PASS {"actual":"#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:1\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:1.000000,\ns092.ts\n#EXTINF:1.000000,\ns093.ts\n","expected":"#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:1\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:1.000000,\ns092.ts\n#EXTINF:1.000000,\ns093.ts\n","label":"Same origin rewind ignored"}
+PASS {"actual":2,"expected":2,"label":"Same bytes after rewind"}
+PASS {"actual":6,"expected":6,"label":"Replacement accepts lower epoch"}
+PASS {"actual":1,"expected":1,"label":"One boundary after replacement"}
+PASS {"actual":2,"expected":2,"label":"Replacement starts at old tail"}
+PASS {"actual":"#EXT-X-DISCONTINUITY\n#EXTINF:1.000000,\ns090.ts\n","expected":"#EXT-X-DISCONTINUITY\n#EXTINF:1.000000,\ns090.ts\n","label":"Replacement segment boundary"}
+PASS {"actual":2,"expected":2,"label":"Repeated URI at new sequence"}
+PASS {"actual":7,"expected":7,"label":"Declared epoch before transition"}
+PASS {"actual":"#EXT-X-DISCONTINUITY\n#EXT-X-GAP\nsame.ts\n","expected":"#EXT-X-DISCONTINUITY\n#EXT-X-GAP\nsame.ts\n","label":"CRLF gap stays with segment"}
+PASS {"actual":8,"expected":8,"label":"Replay counts marker once"}
+PASS {"actual":3,"expected":3,"label":"Overlap appends only new tail"}
+PASS {"actual":"next.ts\n","expected":"next.ts\n","label":"Overlap does not add marker"}
+PASS {"actual":9,"expected":9,"label":"Removed boundary detected"}
+PASS {"actual":10,"expected":10,"label":"Gap plus marker increments once"}
+PASS {"actual":"#EXT-X-DISCONTINUITY\njump.ts\n","expected":"#EXT-X-DISCONTINUITY\njump.ts\n","label":"Single line for gap"}
+PASS {"actual":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:20\n#EXT-X-DISCONTINUITY-SEQUENCE:10\ns16.ts\ns17.ts\ns18.ts\ns19.ts\ns20.ts\ns21.ts\n","expected":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:20\n#EXT-X-DISCONTINUITY-SEQUENCE:10\ns16.ts\ns17.ts\ns18.ts\ns19.ts\ns20.ts\ns21.ts\n","label":"Rendered sliding window"}
+PASS {"actual":24,"expected":24,"label":"Retained segment count"}
+PASS {"actual":true,"expected":true,"label":"First evicted block"}
+PASS {"actual":true,"expected":true,"label":"Second evicted epoch"}
+PASS {"actual":2,"expected":2,"label":"First retained index"}
+PASS {"actual":6,"expected":6,"label":"Served segment count"}
+PASS {"actual":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\nmain.ts\n","expected":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\nmain.ts\n","label":"Primary playlist"}
+PASS {"actual":1,"expected":1,"label":"Primary read count"}
+PASS {"actual":1,"expected":1,"label":"Primary repeated segment once"}
+PASS {"actual":"primary","expected":"primary","label":"Primary header sent"}
+PASS {"actual":5,"expected":5,"label":"Fallback attempts"}
+PASS {"actual":"http://origin.invalid/live.m3u8","expected":"http://origin.invalid/live.m3u8","label":"Retry before switching"}
+PASS {"actual":"http://alternate.invalid/live.m3u8","expected":"http://alternate.invalid/live.m3u8","label":"Next origin requested"}
+PASS {"actual":"alternate","expected":"alternate","label":"Alternate header sent"}
+PASS {"actual":1,"expected":1,"label":"Alternate becomes current"}
+PASS {"actual":"http://alternate.invalid/live.m3u8","expected":"http://alternate.invalid/live.m3u8","label":"Alternate URL retained"}
+PASS {"actual":"alternate","expected":"alternate","label":"Alternate fields retained"}
+PASS {"actual":7,"expected":7,"label":"Lower sequence retained"}
+PASS {"actual":2,"expected":2,"label":"One segment per origin"}
+PASS {"actual":"#EXT-X-DISCONTINUITY\nother.ts\n","expected":"#EXT-X-DISCONTINUITY\nother.ts\n","label":"One switching marker"}
+PASS {"actual":1,"expected":1,"label":"One alternate epoch"}
+PASS {"actual":"http://alternate.invalid/live.m3u8","expected":"http://alternate.invalid/live.m3u8","label":"Alternate stays preferred"}
+PASS {"actual":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-DISCONTINUITY-SEQUENCE:0\nmain.ts\n#EXT-X-DISCONTINUITY\nother.ts\n","expected":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-DISCONTINUITY-SEQUENCE:0\nmain.ts\n#EXT-X-DISCONTINUITY\nother.ts\n","label":"Repeated fallback stable"}
+PASS {"actual":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-DISCONTINUITY-SEQUENCE:0\nmain.ts\n#EXT-X-DISCONTINUITY\nother.ts\n","expected":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-DISCONTINUITY-SEQUENCE:0\nmain.ts\n#EXT-X-DISCONTINUITY\nother.ts\n","label":"Both unavailable preserve window"}
+PASS {"actual":"http://alternate.invalid/live.m3u8","expected":"http://alternate.invalid/live.m3u8","label":"Both unavailable retain owner"}
+PASS {"actual":14,"expected":14,"label":"Both unavailable retry count"}
+PASS {"actual":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-DISCONTINUITY-SEQUENCE:0\nmain.ts\n#EXT-X-DISCONTINUITY\nother.ts\n#EXT-X-DISCONTINUITY\nreturn.ts\n","expected":"#EXTM3U\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-DISCONTINUITY-SEQUENCE:0\nmain.ts\n#EXT-X-DISCONTINUITY\nother.ts\n#EXT-X-DISCONTINUITY\nreturn.ts\n","label":"Restored playlist tail"}
+PASS {"actual":0,"expected":0,"label":"Primary restored"}
+PASS {"actual":"primary","expected":"primary","label":"Primary fields restored"}
+PASS {"actual":2,"expected":2,"label":"Restored epoch"}
+PASS {"actual":3,"expected":3,"label":"Restored segment count"}
+PASS {"actual":"initial","expected":"initial","label":"Unarmed live state ignored"}
+PASS {"actual":0,"expected":0,"label":"Foreign proxy cannot play"}
+PASS {"actual":0,"expected":0,"label":"Old epoch cannot fall back"}
+PASS {"actual":0,"expected":0,"label":"False ready cannot play"}
+PASS {"actual":1,"expected":1,"label":"Live proxy starts once"}
+PASS {"actual":"http://127.0.0.1:8888/live.m3u8","expected":"http://127.0.0.1:8888/live.m3u8","label":"Local playlist URL"}
+PASS {"actual":"hls","expected":"hls","label":"Local playlist format"}
+PASS {"actual":"play","expected":"play","label":"Live control write"}
+PASS {"actual":true,"expected":true,"label":"Live buffering after play"}
+PASS {"actual":"http://direct.invalid/live.m3u8","expected":"http://direct.invalid/live.m3u8","label":"Direct fallback"}
+PASS {"actual":2,"expected":2,"label":"Fallback changes serial"}
+PASS {"actual":false,"expected":false,"label":"Disarmed on stop"}
+PASS {"actual":"buffering","expected":"buffering","label":"Late live state ignored"}
+PASS {"actual":"initial","expected":"initial","label":"Early terminal stays internal"}
+PASS {"actual":"finished","expected":"finished","label":"Early terminal recorded"}
+PASS {"actual":false,"expected":false,"label":"Buffering lifts guard"}
+PASS {"actual":31,"expected":31,"label":"Buffering preserves seek"}
+PASS {"actual":"PLAYBACK_PLAYING","expected":"PLAYBACK_PLAYING","label":"Playing state"}
+PASS {"actual":false,"expected":false,"label":"Playing ends spinner"}
+PASS {"actual":31,"expected":31,"label":"Applied pending position"}
+PASS {"actual":0,"expected":0,"label":"Seek consumed"}
+PASS {"actual":-1,"expected":-1,"label":"Duplicate playing does not seek again"}
+PASS {"actual":true,"expected":true,"label":"Paused indicator"}
+PASS {"actual":"PLAYBACK_FINISHED","expected":"PLAYBACK_FINISHED","label":"Finished state"}
+PASS {"actual":0,"expected":0,"label":"Foreign playing consumes seek"}
+PASS {"actual":31,"expected":31,"label":"Foreign playing writes current video"}
+PASS {"actual":13,"expected":13,"label":"VOD publishes live generation"}
+PASS {"actual":"PLAYBACK_CANCELLED","expected":"PLAYBACK_CANCELLED","label":"VOD cancellation"}
+PASS {"actual":"PLAYBACK_CANCELLED","expected":"PLAYBACK_CANCELLED","label":"Playing after stop ignored"}
+PASS {"actual":"stop","expected":"stop","label":"Player control still stopped"}
+PASS {"actual":"PLAYBACK_CANCELLED","expected":"PLAYBACK_CANCELLED","label":"Same video after stop ignored"}
+PASS {"actual":"missing_host","expected":"missing_host","label":"No host before transport"}
+PASS {"actual":17,"expected":17,"label":"Missing host generation"}
+PASS {"actual":true,"expected":true,"label":"Transfer bound to port"}
+PASS {"actual":"http://service.invalid/session","expected":"http://service.invalid/session","label":"Session endpoint"}
+PASS {"actual":13,"expected":13,"label":"Seek in POST"}
+PASS {"actual":18000,"expected":18000,"label":"Session deadline"}
+PASS {"actual":true,"expected":true,"label":"Session success"}
+PASS {"actual":17,"expected":17,"label":"Reply generation"}
+PASS {"actual":"returned","expected":"returned","label":"Reply SID"}
+PASS {"actual":"http://media.invalid/current.m3u8","expected":"http://media.invalid/current.m3u8","label":"Reply URL"}
+PASS {"actual":0,"expected":0,"label":"Success never cancels"}
+PASS {"actual":true,"expected":true,"label":"URL alone accepted"}
+PASS {"actual":"","expected":"","label":"Missing SID becomes empty"}
+PASS {"actual":"transcode_failed","expected":"transcode_failed","label":"URL required"}
+PASS {"actual":"https://other.invalid/stop","expected":"https://other.invalid/stop","label":"Stop endpoint"}
+PASS {"actual":"active","expected":"active","label":"Stop SID header"}
+PASS {"actual":"{}","expected":"{}","label":"Stop POST body"}
+PASS {"actual":1200,"expected":1200,"label":"Stop deadline"}
+PASS {"actual":true,"expected":true,"label":"Stop confirms success"}
+PASS {"actual":false,"expected":false,"label":"Empty SID omits header"}
+PASS {"actual":"invalid_response","expected":"invalid_response","label":"Stop refusal"}
+PASS {"actual":"http_503","expected":"http_503","label":"HTTP rejection"}
+PASS {"actual":"unexpected_event","expected":"unexpected_event","label":"Unexpected event"}
+PASS {"actual":"async_request_failed","expected":"async_request_failed","label":"Post refused"}
+PASS {"actual":0,"expected":0,"label":"No wait after refusal"}
+PASS {"actual":0,"expected":0,"label":"No cancel after refusal"}
+PASS {"actual":"timeout","expected":"timeout","label":"session timeout"}
+PASS {"actual":17,"expected":17,"label":"session timeout epoch"}
+PASS {"actual":1,"expected":1,"label":"session cancel count"}
+PASS {"actual":"timeout","expected":"timeout","label":"stop timeout"}
+PASS {"actual":17,"expected":17,"label":"stop timeout epoch"}
+PASS {"actual":1,"expected":1,"label":"stop cancel count"}
+PASS {"actual":"http_503","expected":"http_503","label":"Rejected session error"}
+PASS {"actual":17,"expected":17,"label":"Rejected session epoch"}
+PASS {"actual":false,"expected":false,"label":"Rejected session status"}
+PASS {"actual":"session","expected":"session","label":"Session request"}
+PASS {"actual":13,"expected":13,"label":"Seek transferred to session"}
+PASS {"actual":0,"expected":0,"label":"Session consumes pending seek"}
+PASS {"actual":8,"expected":8,"label":"Session generation"}
+PASS {"actual":"PLAYBACK_LOADING","expected":"PLAYBACK_LOADING","label":"Loading before SID"}
+PASS {"actual":"STOP","expected":"STOP","label":"Pending task stop requested"}
+PASS {"actual":true,"expected":true,"label":"Pending owner detached"}
+PASS {"actual":true,"expected":true,"label":"No global stop issued"}
+PASS {"actual":"","expected":"","label":"Pending host cleared"}
+PASS {"actual":9,"expected":9,"label":"Stop advances VOD epoch"}
+PASS {"actual":"","expected":"","label":"Late SID after stop ignored"}
+PASS {"actual":0,"expected":0,"label":"Late success cannot play"}
+PASS {"actual":"PLAYBACK_CANCELLED","expected":"PLAYBACK_CANCELLED","label":"Still cancelled"}
+PASS {"actual":"STOP","expected":"STOP","label":"Retirement stops first task"}
+PASS {"actual":true,"expected":true,"label":"No stop on retirement"}
+PASS {"actual":8,"expected":8,"label":"Retirement keeps generation"}
+PASS {"actual":false,"expected":false,"label":"Distinct task identity"}
+PASS {"actual":"","expected":"","label":"Old owner same generation"}
+PASS {"actual":true,"expected":true,"label":"Old error keeps successor loading"}
+PASS {"actual":0,"expected":0,"label":"Current owner old generation"}
+PASS {"actual":"current","expected":"current","label":"Current SID stored"}
+PASS {"actual":"second.invalid","expected":"second.invalid","label":"Current host stored"}
+PASS {"actual":"hls","expected":"hls","label":"Session starts HLS"}
+PASS {"actual":"http://media.invalid/current.m3u8","expected":"http://media.invalid/current.m3u8","label":"Session routes current URL"}
+PASS {"actual":1,"expected":1,"label":"One accepted result"}
+PASS {"actual":"PLAYBACK_LOADING","expected":"PLAYBACK_LOADING","label":"Play still loading"}
+PASS {"actual":1,"expected":1,"label":"Duplicate success ignored"}
+PASS {"actual":"current","expected":"current","label":"Queued duplicate keeps SID"}
+PASS {"actual":1,"expected":1,"label":"Queued duplicate keeps serial"}
+PASS {"actual":"stop","expected":"stop","label":"Targeted stop action"}
+PASS {"actual":"second.invalid","expected":"second.invalid","label":"Stop captures host"}
+PASS {"actual":"current","expected":"current","label":"Stop captures SID"}
+PASS {"actual":"","expected":"","label":"Local SID cleared"}
+PASS {"actual":true,"expected":true,"label":"No second stop"}
+PASS {"actual":1,"expected":1,"label":"Stopped result cannot replay"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Timeout state"}
+PASS {"actual":"nocodec","expected":"nocodec","label":"Failure published"}
+PASS {"actual":-1005,"expected":-1005,"label":"Bridge error code"}
+PASS {"actual":0,"expected":0,"label":"Timeout does not restore seek"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Late success keeps failed state"}
+PASS {"actual":"","expected":"","label":"Late success cannot adopt SID"}
+PASS {"actual":0,"expected":0,"label":"Late success cannot start playback"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Failure preserved"}
+PASS {"actual":"","expected":"","label":"SID absent on success"}
+PASS {"actual":1,"expected":1,"label":"URL accepted without SID"}
+PASS {"actual":true,"expected":true,"label":"No untargeted stop"}
+PASS {"actual":"","expected":"","label":"Previous SID ignored while waiting"}
+PASS {"actual":true,"expected":true,"label":"Successor retains ownership"}
+PASS {"actual":true,"expected":true,"label":"Loading remains visible"}
+PASS {"actual":0,"expected":0,"label":"No play while waiting"}
+PASS {"actual":"current","expected":"current","label":"Waiting successor accepted"}
+PASS {"actual":"STOP","expected":"STOP","label":"Replaced task stopped"}
+PASS {"actual":17,"expected":17,"label":"Same generation"}
+PASS {"actual":"service.invalid","expected":"service.invalid","label":"Same server"}
+PASS {"actual":false,"expected":false,"label":"Independent owners"}
+PASS {"actual":"current","expected":"current","label":"Early success SID"}
+PASS {"actual":"previous","expected":"previous","label":"Late success SID"}
+PASS {"actual":17,"expected":17,"label":"Current epoch"}
+PASS {"actual":17,"expected":17,"label":"Prior epoch"}
+PASS {"actual":"current","expected":"current","label":"Successor adopted"}
+PASS {"actual":1,"expected":1,"label":"First play issued"}
+PASS {"actual":"current","expected":"current","label":"Late result leaves SID"}
+PASS {"actual":"http://service.invalid/current/index.m3u8","expected":"http://service.invalid/current/index.m3u8","label":"Late result leaves URL"}
+PASS {"actual":1,"expected":1,"label":"Late result cannot replay"}
+PASS {"actual":true,"expected":true,"label":"No premature stop"}
+PASS {"actual":1,"expected":1,"label":"Queued reply plays once"}
+PASS {"actual":true,"expected":true,"label":"Terminal owner released"}
+PASS {"actual":"current","expected":"current","label":"Stop stays targeted"}
+PASS {"actual":"","expected":"","label":"Late result cannot revive SID"}
+PASS {"actual":"stop","expected":"stop","label":"Late result cannot resume"}
+PASS {"actual":"previous","expected":"previous","label":"Retired session targeted"}
+PASS {"actual":1,"expected":1,"label":"Prior session played"}
+PASS {"actual":"","expected":"","label":"New SID pending"}
+PASS {"actual":"PLAYBACK_LOADING","expected":"PLAYBACK_LOADING","label":"Pending session stays loading"}
+PASS {"actual":true,"expected":true,"label":"Pending spinner retained"}
+PASS {"actual":"","expected":"","label":"Pending SID still absent"}
+PASS {"actual":"PLAYBACK_LOADING","expected":"PLAYBACK_LOADING","label":"Old finish cannot end wait"}
+PASS {"actual":true,"expected":true,"label":"Pending owner retained"}
+PASS {"actual":"current","expected":"current","label":"Successor SID after wait"}
+PASS {"actual":2,"expected":2,"label":"Current session played once"}
+PASS {"actual":"PLAYBACK_PLAYING","expected":"PLAYBACK_PLAYING","label":"Playing admitted after success"}
+PASS {"actual":"current","expected":"current","label":"New session stopped by SID"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Session rejection terminal"}
+PASS {"actual":-1005,"expected":-1005,"label":"Failure classified"}
+PASS {"actual":"","expected":"","label":"No SID after queued success"}
+PASS {"actual":"nocodec","expected":"nocodec","label":"Failed status remains public"}
+PASS {"actual":false,"expected":false,"label":"Failure keeps spinner off"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Failed session stays failed"}
+PASS {"actual":"nocodec","expected":"nocodec","label":"Failure status retained"}
+PASS {"actual":1,"expected":1,"label":"No additional play"}
+PASS {"actual":true,"expected":true,"label":"No global stop after failure"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Failure survives stop"}
+PASS {"actual":true,"expected":true,"label":"Stopped content absent"}
+PASS {"actual":"stop","expected":"stop","label":"No restart after failed stop"}
+PASS {"actual":"PLAYBACK_PLAYING","expected":"PLAYBACK_PLAYING","label":"Retry starts fresh playback"}
+PASS {"actual":"current","expected":"current","label":"Retry adopts SID"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Stop retains original failure"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Stopped failure rejects play"}
+PASS {"actual":"nocodec","expected":"nocodec","label":"Stopped failure keeps status"}
+PASS {"actual":1,"expected":1,"label":"No play after failed stop"}
+PASS {"actual":"STOP","expected":"STOP","label":"Pending task canceled by stop"}
+PASS {"actual":true,"expected":true,"label":"Pending stop has no unscoped remote stop"}
+PASS {"actual":0,"expected":0,"label":"Canceled result cannot play"}
+PASS {"actual":true,"expected":true,"label":"Retry advances epoch"}
+PASS {"actual":"","expected":"","label":"Current node cannot admit stale epoch"}
+PASS {"actual":true,"expected":true,"label":"Stale epoch leaves retry subscribed"}
+PASS {"actual":true,"expected":true,"label":"Stale epoch keeps spinner visible"}
+PASS {"actual":"","expected":"","label":"Fresh epoch cannot admit canceled node"}
+PASS {"actual":"current","expected":"current","label":"Retry accepts its own epoch and SID"}
+PASS {"actual":1,"expected":1,"label":"Retry issues exactly one play"}
+PASS {"actual":false,"expected":false,"label":"Wait for more tracks"}
+PASS {"actual":"local","expected":"local","label":"Prefer Mexican Spanish"}
+PASS {"actual":"original","expected":"original","label":"Do not auto pick twice"}
+PASS {"actual":"original","expected":"original","label":"Respect manual choice"}
+PASS {"actual":false,"expected":false,"label":"Retired content ignored"}
+PASS {"actual":"RUN","expected":"RUN","label":"First proxy requested"}
+PASS {"actual":1,"expected":1,"label":"Initial selection"}
+PASS {"actual":263,"expected":263,"label":"Initial selected PID"}
+PASS {"actual":true,"expected":true,"label":"Prior stop requested"}
+PASS {"actual":"STOP","expected":"STOP","label":"Prior control"}
+PASS {"actual":false,"expected":false,"label":"Replacement has new identity"}
+PASS {"actual":8,"expected":8,"label":"Owner keeps generation"}
+PASS {"actual":0,"expected":0,"label":"Owner target changes"}
+PASS {"actual":2,"expected":2,"label":"Serial advances on transfer"}
+PASS {"actual":263,"expected":263,"label":"Prior inventory still visible"}
+PASS {"actual":2,"expected":2,"label":"Old notification rejected"}
+PASS {"actual":2,"expected":2,"label":"Invalid index rejected"}
+PASS {"actual":0,"expected":0,"label":"Corrected index accepted"}
+PASS {"actual":270,"expected":270,"label":"New inventory admitted"}
+PASS {"actual":1,"expected":1,"label":"Old JSON rejected"}
+PASS {"actual":-1,"expected":-1,"label":"Inventory without selection"}
+PASS {"actual":0,"expected":0,"label":"Empty notification admitted"}
+PASS {"actual":0,"expected":0,"label":"Earlier generation ignored"}
+PASS {"actual":"http://proxy.invalid/next.ts","expected":"http://proxy.invalid/next.ts","label":"Current TS URL"}
+PASS {"actual":"ts","expected":"ts","label":"TS content format"}
+PASS {"actual":4,"expected":4,"label":"Repeated ready invokes play"}
+PASS {"actual":true,"expected":true,"label":"Stale error ignored"}
+PASS {"actual":true,"expected":true,"label":"Failure requests stop"}
+PASS {"actual":true,"expected":true,"label":"Failure detaches owner"}
+PASS {"actual":true,"expected":true,"label":"Failure clears tracks"}
+PASS {"actual":-1,"expected":-1,"label":"Failure clears target"}
+PASS {"actual":false,"expected":false,"label":"Failure clears manual mode"}
+PASS {"actual":"http://media.invalid/first.ts","expected":"http://media.invalid/first.ts","label":"Direct fallback after failure"}
+PASS {"actual":5,"expected":5,"label":"Late ready cannot play"}
+PASS {"actual":800,"expected":800,"label":"Player classifies English"}
+PASS {"actual":50,"expected":50,"label":"Player prefers Spanish"}
+PASS {"actual":true,"expected":true,"label":"Selection delegated to proxy"}
+PASS {"actual":"American English / spa","expected":"American English / spa","label":"Proxy receives original hint"}
+PASS {"actual":-1,"expected":-1,"label":"Proxy gets automatic mode"}
+PASS {"actual":"","expected":"","label":"Cancelled before URL check"}
+PASS {"actual":"url_no_http","expected":"url_no_http","label":"Unsupported source scheme"}
+PASS {"actual":true,"expected":true,"label":"Current path with headers"}
+PASS {"actual":false,"expected":false,"label":"Extra query rejected"}
+PASS {"actual":false,"expected":false,"label":"Old path rejected"}
+PASS {"actual":false,"expected":false,"label":"Previous request expires"}
+PASS {"actual":4096,"expected":4096,"label":"PAT maps PMT PID"}
+PASS {"actual":false,"expected":false,"label":"Bad CRC leaves inventory unpublished"}
+PASS {"actual":2,"expected":2,"label":"Complete audio inventory"}
+PASS {"actual":1,"expected":1,"label":"Manual ordinal"}
+PASS {"actual":263,"expected":263,"label":"Forward PID"}
+PASS {"actual":7,"expected":7,"label":"Forward output PID low byte"}
+PASS {"actual":24,"expected":24,"label":"Forward PMT reduced"}
+PASS {"actual":0,"expected":0,"label":"Rewritten CRC"}
+PASS {"actual":1,"expected":1,"label":"Manual ordinal retained"}
+PASS {"actual":257,"expected":257,"label":"Reordered PID"}
+PASS {"actual":1,"expected":1,"label":"Reordered output PID low byte"}
+PASS {"actual":263,"expected":263,"label":"Single survivor PID"}
+PASS {"actual":0,"expected":0,"label":"Missing ordinal falls back"}
+PASS {"actual":"[]","expected":"[]","label":"Video only inventory"}
+PASS {"actual":-1,"expected":-1,"label":"Video only selection"}
+PASS {"actual":0,"expected":0,"label":"Equal language prefers first"}
+PASS {"actual":false,"expected":false,"label":"PMT before PAT ignored"}
+PASS {"actual":35,"expected":35,"label":"Orphan length preserved"}
+PASS {"actual":-1,"expected":-1,"label":"Invalid PAT cannot own PMT"}
+PASS {"actual":false,"expected":false,"label":"Other PMT PID ignored"}
+PASS {"actual":35,"expected":35,"label":"Other PID bytes preserved"}
+PASS {"actual":false,"expected":false,"label":"Partial packet withheld"}
+PASS {"actual":true,"expected":true,"label":"Owner publishes inventory"}
+PASS {"actual":1,"expected":1,"label":"Owner selects ordinal"}
+PASS {"actual":7,"expected":7,"label":"Owner keeps chosen PID"}
+PASS {"actual":true,"expected":true,"label":"Foreign inventory ignored"}
+PASS {"actual":263,"expected":263,"label":"Prior audio PID retained"}
+PASS {"actual":1,"expected":1,"label":"Foreign ordinal ignored"}
+PASS {"actual":35,"expected":35,"label":"Foreign PMT intact"}
+PASS {"actual":true,"expected":true,"label":"Empty probe finishes"}
+PASS {"actual":true,"expected":true,"label":"Empty probe emits nothing"}
+PASS {"actual":"MPEG-2","expected":"MPEG-2","label":"Transport stream signature"}
+PASS {"actual":false,"expected":false,"label":"Recognized but unsupported"}
+PASS {"actual":true,"expected":true,"label":"Supported codec"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"AVC stream type"}
+PASS {"actual":true,"expected":true,"label":"AVC capability"}
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"HEVC stream type"}
+PASS {"actual":false,"expected":false,"label":"HEVC capability"}
+PASS {"actual":"","expected":"","label":"Audio has no video label"}
+PASS {"actual":"","expected":"","label":"Incomplete sample"}
+PASS {"actual":true,"expected":true,"label":"Unknown capability is indeterminate"}
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"HEVC entry"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"AVC sample entry"}
+PASS {"actual":"","expected":"","label":"Unknown sample entry"}
+PASS {"actual":"","expected":"","label":"Short entry not scanned"}
+PASS {"actual":"","expected":"","label":"PMT needs PAT"}
+PASS {"actual":"","expected":"","label":"Foreign PMT not classified"}
+PASS {"actual":"","expected":"","label":"Incomplete PMT withheld"}
+PASS {"actual":"","expected":"","label":"Wrong alignment ignored"}
+PASS {"actual":"MPEG-2","expected":"MPEG-2","label":"Realigned probe"}
+PASS {"actual":false,"expected":false,"label":"Realigned unsupported"}
+PASS {"actual":true,"expected":true,"label":"Realigned supported"}
+PASS {"actual":800,"expected":800,"label":"English label priority"}
+PASS {"actual":263,"expected":263,"label":"Plain English leaves Spanish"}
+PASS {"actual":263,"expected":263,"label":"Explicit selection respected"}
+PASS {"actual":257,"expected":257,"label":"Latin preference"}
+PASS {"actual":800,"expected":800,"label":"Regional English penalty"}
+PASS {"actual":0,"expected":0,"label":"Latin American Spanish penalty"}
+PASS {"actual":257,"expected":257,"label":"Latin region retained"}
+PASS {"actual":257,"expected":257,"label":"Manual first track"}
+PASS {"actual":50,"expected":50,"label":"Generic Spanish retained"}
+PASS {"actual":263,"expected":263,"label":"American English leaves Spanish"}

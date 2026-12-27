@@ -6,6 +6,7 @@ import argparse
 from contextlib import contextmanager
 import hashlib
 import json
+import re
 from pathlib import Path, PurePosixPath
 import shutil
 import stat
@@ -34,8 +35,26 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def validate_inventory(items):
+    keys, names = set(), set()
+    if not isinstance(items, list) or not items:
+        raise ValueError("Missing pinned reference inventory")
+    for record in items:
+        filename = record["filename"]
+        if (not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", record["key"])
+                or not re.fullmatch(r"[A-Za-z0-9_.-]+\.(?:tar\.gz|zip)", filename)
+                or record["library_path"] != f"/Roku/References/{filename}"
+                or not re.fullmatch(r"[a-f0-9]{64}", record["sha256"])
+                or type(record["bytes"]) is not int or record["bytes"] < 1
+                or record["key"] in keys or filename.casefold() in names):
+            raise ValueError("Invalid pinned reference identity")
+        keys.add(record["key"])
+        names.add(filename.casefold())
+
+
 def plan_download(items, envelope, destination):
     """Usa la lista original y selecciona únicamente las cinco rutas exactas."""
+    validate_inventory(items)
     data = envelope
     while "items" not in data and "structuredContent" in data:
         data = data["structuredContent"]
@@ -129,11 +148,17 @@ def verify(path, record):
 
 def restore(records, custody, incoming=None):
     """Conserva original y fuentes por SHA; una ejecución posterior usa los mismos bytes."""
+    validate_inventory(records)
+    if custody.is_symlink():
+        raise ValueError("Reference custody cannot be a symbolic link")
     custody.mkdir(parents=True, mode=0o700, exist_ok=True)
+    custody = custody.resolve(strict=True)
     result = []
     for record in records:
         filename = record["filename"]
         saved = custody / "objects" / record["sha256"] / filename
+        if not saved.resolve().is_relative_to(custody):
+            raise ValueError("Archive object leaves reference custody")
         if incoming is not None:
             original = incoming / record["library_path"].lstrip("/")
             verify(original, record)
@@ -146,6 +171,8 @@ def restore(records, custody, incoming=None):
                     stage.replace(saved)
         verify(saved, record)
         tree = custody / "sources" / record["key"] / record["sha256"]
+        if not tree.resolve().is_relative_to(custody) or tree.is_symlink():
+            raise ValueError("Source tree leaves reference custody")
         tree.parent.mkdir(parents=True, exist_ok=True)
         if not tree.exists():
             with tempfile.TemporaryDirectory(dir=tree.parent) as directory:
@@ -162,7 +189,10 @@ def restore(records, custody, incoming=None):
         if actual != expected | {".source-receipt.json"}:
             raise ValueError(f"Source inventory mismatch: {filename}")
         for entry in receipt["files"]:
-            verify(tree / safe_member(entry["path"]), dict(entry, filename=entry["path"]))
+            member = tree / safe_member(entry["path"])
+            if not member.resolve().is_relative_to(tree):
+                raise ValueError("Source member leaves reference custody")
+            verify(member, dict(entry, filename=entry["path"]))
         result.append({"filename": filename, "sha256": record["sha256"],
                        "bytes": record["bytes"], "source_files": len(expected),
                        "object": saved.relative_to(custody).as_posix(),

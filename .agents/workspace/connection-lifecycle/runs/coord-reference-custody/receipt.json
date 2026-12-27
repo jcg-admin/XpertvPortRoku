@@ -1,0 +1,70 @@
+{
+  "base_commit": "3791fc1004c26ceb8c4f10a36bf34ecffb805a7b",
+  "base_source_revision": "b6391ad4973f47fc9f37acff4f862f6298b1dc39",
+  "source_revision": "4d18e28ba959915f319c61f36572ea5beb491d81",
+  "physical": "NOT_RUN",
+  "package_generated": false,
+  "remaining_python": 46,
+  "changed_paths": [
+    "xupertv-roku/components/SettingsScreen.brs",
+    "xupertv-roku/components/Tasks/ManifestProxy.brs",
+    "xupertv-roku/components/Tasks/ManifestProxy.xml",
+    "xupertv-roku/source/ManifestWindowLayout.brs"
+  ],
+  "scopes": [
+    {
+      "scope": "settings_snapshot_event_owner",
+      "label": "Ajustes ignora una apertura tardía si la vista ya cerró",
+      "green_product_paths": [
+        "xupertv-roku/components/SettingsScreen.brs"
+      ],
+      "red": {
+        "revision": "8cb3c0677a3dd2c9d41f74320d498f5c288b9f28",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-settings-snapshot-owner/red.log",
+        "sha256": "42b36d6779e7caa682caa33b5390234c8f6d1942e6859bf7ac97dcfa8fed10b1",
+        "pass": 2,
+        "fail": 2
+      },
+      "green": {
+        "revision": "4d18e28ba959915f319c61f36572ea5beb491d81",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-settings-snapshot-owner/green.log",
+        "sha256": "12756a2d202c5e7849422dc373d88ddbd341f35fa75eccb9cc6d1e2b5c846ee2",
+        "pass": 4,
+        "fail": 0
+      }
+    }
+  ],
+  "characterizations": [
+    {
+      "scope": "manifest_window_layout",
+      "product_paths": [
+        "xupertv-roku/components/Tasks/ManifestProxy.brs",
+        "xupertv-roku/components/Tasks/ManifestProxy.xml",
+        "xupertv-roku/source/ManifestWindowLayout.brs"
+      ],
+      "before": {
+        "revision": "1dc5160e94027e41e65e73a109bd515e93063873",
+        "path": "build/roku-only/node/manifest_window_layout.before.log",
+        "sha256": "6eb27612522d1029f4fa7217752a07ed4fb286cae818a819c6edc254d780b3a9"
+      },
+      "after": {
+        "revision": "50d0cc0d7754d71e0f8f454982a032a9e7c8149f",
+        "path": "build/roku-only/node/manifest_window_layout.after.log",
+        "sha256": "6eb27612522d1029f4fa7217752a07ed4fb286cae818a819c6edc254d780b3a9"
+      }
+    }
+  ],
+  "evidence": {
+    "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
+    "custody-tests.log": "38bf320bde0206302c1e57a1b42621b895232f0c74ebfec8c7b81ec6681fa5a0",
+    "custody.json": "aadc579e39c9726a6e4d53e20d0685b2c35f656850a24ba120329e6ed149400e",
+    "hls-explicit.log": "d2441716ef5c2c68595f13461c25c76b7e817bcfc8b781c1f35e7ce713b86ff6",
+    "hls-implicit.log": "064e3d315e4e1d6af4effb3e38c0f3591fda1b7856f33ea4f263bc585c9d946f",
+    "hls-window.log": "82a35f5098f77bda8eb12421289cb32e203c428acb4232ef3d18af3773f90ed0",
+    "node.log": "077a5efdb2fbc296708b38599868c9f61e969cd39322e44e75530f4d7e6498a4",
+    "python-guard.json": "1531584cf928c0ef203819122cbfabce49a6efa78a1cb865b8a6e74955ddc1a4",
+    "runtime-current.log": "beb9318a5f8e58b8ef49d158f0b907e551de1537fd8e41cb6c7664f791d83a8d",
+    "settings-owner.log": "12756a2d202c5e7849422dc373d88ddbd341f35fa75eccb9cc6d1e2b5c846ee2",
+    "transfer.json": "a7298663b33a2ee82b5b5f1e3204565186f4289a7e388ea8c92f1ec593023cc4"
+  }
+}

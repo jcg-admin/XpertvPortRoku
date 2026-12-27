@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+REFERENCE_CUSTODY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-reference-custody/receipt.json"
 INTEGRAL_BACKLOG_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-integral-backlog/receipt.json"
 SELECTION_BOUNDARIES_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-selection-boundaries/receipt.json"
 MODULAR_PLAYBACK_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-modular-playback/receipt.json"
@@ -161,7 +162,7 @@ def verified_source_revision(root):
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
                     RESPONSIBILITY_SPLIT_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT,
-                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT):
+                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -173,7 +174,7 @@ def verified_source_revision(root):
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
-                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT):
+                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -219,6 +220,9 @@ def verified_source_revision(root):
             check_selection_loopback(root, locator)
         if locator == INTEGRAL_BACKLOG_RECEIPT:
             check_mixed_characterization(root, receipt, {"ts_audio_language_policy": 19})
+        if locator == REFERENCE_CUSTODY_RECEIPT:
+            check_mixed_characterization(root, receipt, {"manifest_window_layout": 19})
+            check_reference_custody(root, locator)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -604,3 +608,21 @@ def check_selection_loopback(root, locator):
             or (mp4["correct"], mp4["generic"], mp4["contradictory"])
             != ("video/mp4", "application/octet-stream", "video/mp2t")):
         raise ValueError("Selection change controls differ")
+
+
+
+def check_reference_custody(root, locator):
+    """Concilia las cinco identidades sin exigir custodia privada en Git."""
+    folder = (root / locator).parent.relative_to(root)
+    inventory = audit.index_unique(
+        audit.read(root, "doc/engineering/multiplatform-reference-inventory.json")["items"], "filename")
+    observed = audit.index_unique(audit.read(root, str(folder / "custody.json")), "filename")
+    transfers = audit.read(root, str(folder / "transfer.json"))["current_transfer"]
+    if (len(inventory) != 5 or inventory.keys() != observed.keys()
+            or any(observed[k]["sha256"] != row["sha256"] or observed[k]["bytes"] != row["bytes"]
+                   for k, row in inventory.items())
+            or any(item["source_files"] <= 0 for item in observed.values())
+            or sum(item["source_files"] for item in observed.values()) != transfers["source_files"]
+            or transfers["physical"] != "NOT_RUN" or transfers["executed_reference_code"]
+            or transfers["embedded_reference_sources_in_bundle"]):
+        raise ValueError("Reference custody evidence differs")
