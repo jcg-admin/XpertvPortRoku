@@ -54,5 +54,10 @@ sub Main()
         HistoryAdd({name:"Second anonymous movie"}, "vod")
         check_value("Unidentified films are not assumed to be the same entry", "vod:Second anonymous movie,vod:First anonymous movie", DescribeHistory())
     end if
+    if IncludeNestedKeyCase()
+        m.registry.data.history = FormatJson([{contentId:{bad:"nested"},name:"Malformed old entry",_historyKind:"vod"}, {contentId:"ok",name:"Valid prior",_historyKind:"vod"}])
+        HistoryAdd({contentId:"new",name:"New valid movie"},"vod")
+        check_value("Valid write survives a malformed old identity", "vod:New valid movie,vod:Valid prior", DescribeHistory())
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub

@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red","green","shape-red","missing-key-green"].includes(phase));
+assert.ok(source && brs && ["red","green","shape-red","missing-key-green","nested-key-green"].includes(phase));
 function extract(filename, names) {
   const text = readFileSync(join(source, filename), "utf8");
   return names.map(name => {
@@ -16,12 +16,16 @@ function extract(filename, names) {
     return matches[0][0];
   });
 }
-const history = extract("components/HomeScreen.brs", ["HistoryItems","HistoryAdd","ItemCode","IsLocked"]).join("\n");
+const home = "components/HomeScreen.brs";
+const names = ["HistoryItems","HistoryAdd","ItemCode","IsLocked"];
+if (/^function HasValidHistoryIdentity\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("HasValidHistoryIdentity");
+const history = extract(home, names).join("\n");
 const registry = 'CreateObject("roRegistrySection", "jglcustoms")';
 assert.equal(history.split(registry).length,3);
 const code = [
   `function IncludeStoredShapeCase() as Boolean\nreturn ${phase !== "red"}\nend function`,
   `function IncludeMissingKeyCase() as Boolean\nreturn ${phase === "missing-key-green"}\nend function`,
+  `function IncludeNestedKeyCase() as Boolean\nreturn ${phase === "nested-key-green"}\nend function`,
   history.replaceAll(registry,"FixtureRegistry()"),
   ...extract("source/ChannelUtilities.brs",["SafeStr"]),
   ...["HistoryListIdentityFixture.brs","check_value.brs"].map(name =>
@@ -37,7 +41,7 @@ try {
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
   const marks = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(phase === "missing-key-green" ? 7 : 6).fill("PASS"));
+  assert.deepEqual(marks, phase === "red" ? ["FAIL","FAIL","PASS","PASS"] : phase === "shape-red" ? [...Array(4).fill("PASS"), "FAIL", "PASS"] : Array(["missing-key-green", "nested-key-green"].includes(phase) ? 7 : 6).fill("PASS"));
   const failures = marks.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
   console.log(`SUMMARY ${phase} ${marks.filter(mark => mark === "PASS").length} PASS ${failures} FAIL`);
