@@ -1,0 +1,4 @@
+FAIL {"actual":false,"expected":true,"label":"Unprojectable AUDIO group delegates original master"}
+FAIL {"actual":false,"expected":true,"label":"Unprojectable SUBTITLES group delegates original master"}
+PASS {"actual":true,"expected":true,"label":"MEDIA-SEQUENCE does not trigger master delegation"}
+FAILURES= 2
