@@ -5,7 +5,7 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 const [interpreter, phase] = process.argv.slice(2);
-assert.ok(["before", "after"].includes(phase));
+assert.ok(["before", "after", "intent-red"].includes(phase));
 const root = new URL("../../../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 const home = "xupertv-roku/components/HomeScreen";
@@ -23,10 +23,13 @@ append(home + ".brs", ["Move", "IsLiveSection"]);
 const constants = read(theme).split("\n").filter((line) => /^function (GRID_COLS|VISIBLE_ROWS)\(/.test(line));
 assert.equal(constants.length, 2);
 program.push(...constants);
-if (phase === "after") {
+program.push(`function CheckRailIntent() as Boolean\nreturn ${phase !== "before"}\nend function`);
+if (phase !== "before") {
+  append(home + ".brs", ["MaybeEnterPending"]);
   assert.match(read(home + ".xml"), /uri="pkg:\/source\/CatalogViewport\.brs"/);
   append("xupertv-roku/source/CatalogViewport.brs", ["NextCatalogGridIndex"]);
 }
+if (phase === "before") program.push("sub MaybeEnterPending()\nend sub");
 const lab = mkdtempSync(join(tmpdir(), "xpr-grid-direction-"));
 try {
   writeFileSync(join(lab, "manifest"), "title=Catalog grid direction\nmajor_version=1\n");
@@ -38,7 +41,9 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(9).fill("PASS"));
+  const expected = Array(9).fill("PASS");
+  if (phase !== "before") expected.push(phase === "intent-red" ? "FAIL" : "PASS", "PASS");
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), expected);
 } finally {
   rmSync(lab, {recursive: true, force: true});
 }

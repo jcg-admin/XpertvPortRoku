@@ -28,6 +28,31 @@ sub Verify(key as String, start as Integer, expected as Integer, redraw as Integ
     Move(key)
     check_value(label, true, m.gridIdx = expected and m.renders = redraw and m.scrolls = redraw and m.backs = backs)
 end sub
+sub EnterContent()
+    m.entered += 1
+end sub
+sub PreparePendingRail()
+    m.NAV = [{id:"home"}, {id:"movies"}]
+    m.navIdx = 1
+    m.navCursor = 1
+    m.region = "nav"
+    m.gridState = "loading"
+    m.pendingEnter = true
+    m.entered = 0
+end sub
+sub CheckPendingRailIntent()
+    PreparePendingRail()
+    Move("up")
+    Move("down")
+    m.gridState = "ready"
+    MaybeEnterPending()
+    check_value("Leaving and returning to the rail item cancels the old entry", true, m.navCursor = 1 and m.entered = 0)
+    PreparePendingRail()
+    Move("down")
+    m.gridState = "ready"
+    MaybeEnterPending()
+    check_value("A blocked edge move keeps the active entry", 1, m.entered)
+end sub
 sub Main()
     m.failures = 0
     Verify("left", 0, 0, 0, 1, "Left at first column retains Back path")
@@ -39,5 +64,6 @@ sub Main()
     Verify("up", 2, 2, 0, 0, "Up at top row is inert")
     Verify("down", 2, 7, 1, 0, "Down keeps column in incomplete row")
     Verify("down", 3, 3, 0, 0, "Down ignores absent tile in incomplete row")
+    if CheckRailIntent() then CheckPendingRailIntent()
     print "FAILURES="; m.failures
 end sub
