@@ -43,7 +43,7 @@ sub UntrackObserver(field as String)
 end sub
 function CreateFixtureRenderer() as Dynamic
     if m.createFails then return invalid
-    return {identity:"replacement", visible:true, SetHttpAgent:SetHttpAgent, ObserveField:TrackObserver, observers:{}}
+    return {identity:"replacement", visible:true, IsSameNode:SameRenderer, SetHttpAgent:SetHttpAgent, ObserveField:TrackObserver, observers:{}}
 end function
 function AppendRenderer(node as Object) as Boolean
     m.attached = node
@@ -72,6 +72,17 @@ sub SetupRenderer(state as String)
     m.createFails = false
     m.pendingVodSeek = 0
 end sub
+function RendererNoticeNode() as Object
+    return m.sender
+end function
+function RendererNoticeData() as String
+    return m.value
+end function
+sub SetVodPlaybackState(value as String)
+    m.vodPlaybackState = value
+end sub
+sub AutoSelectSpanishAudio()
+end sub
 sub Main()
     m.failures = 0
     SetupRenderer("error")
@@ -94,5 +105,21 @@ sub Main()
     PlayUrl("synthetic", invalid, false, "mp4")
     check_value("Rejected replacement keeps original node and never adds a child", true, m.video.identity = "original" and m.videoFrame.children.Count() = 2 and m.videoFrame.children[0].identity = "decoy" and m.videoFrame.children[1].identity = "original" and m.video.observers.Count() = 5)
     check_value("Rejected replacement performs exactly one launch write", 1, m.playWrites)
+    if CheckRendererHandoff()
+        SetupRenderer("error")
+        original = m.video
+        oldNotice = {sender:original, value:"playing", GetRoSGNode:RendererNoticeNode, GetData:RendererNoticeData}
+        m.playStartedAt = 0
+        m.osd = {visible:false}
+        m.vodPlaybackState = "PLAYBACK_LOADING"
+        PlayUrl("handoff", invalid, false, "mp4")
+        m.video.state = "playing"
+        OnVideoState(oldNotice)
+        check_value("Equal playing from the detached renderer cannot publish", true, m.projection = "loading" and m.vodPlaybackState = "PLAYBACK_LOADING")
+        OnVideoState({sender:m.video, value:"playing", GetRoSGNode:RendererNoticeNode, GetData:RendererNoticeData})
+        check_value("Equal playing from the mounted renderer can publish", true, m.projection = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING")
+        wired = m.video.observers
+        check_value("The mounted renderer observes the five production fields", true, wired.state = "OnVideoState" and wired.position = "OnPosition" and wired.videoFormat = "OnVideoFormat" and wired.audioFormat = "OnAudioFormat" and wired.availableAudioTracks = "OnAvailableAudioTracks")
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub

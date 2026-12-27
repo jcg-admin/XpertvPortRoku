@@ -12,17 +12,17 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-transaction", "green"].includes(phase));
+assert.ok(source && brs && ["red-transaction", "green", "handoff"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/VideoPlayer.brs");
 const launch = routine(player, "PlayUrl");
 const playWrite = 'm.video.control = "play"';
 assert.equal(launch.split(playWrite).length, 2);
 const parts = [launch.replace(playWrite, "RecordPlayWrite()\n    " + playWrite)];
-if (phase !== "red") {
-  parts.push(routine(player, "ObserveVideoRenderer"), routine(player, "RenewTerminalVodRenderer")
-    .replace('CreateObject("roSGNode", "Video")', 'CreateFixtureRenderer()'));
-}
+parts.push(`function CheckRendererHandoff() as Boolean\nreturn ${phase === "handoff"}\nend function`);
+if (phase === "handoff") parts.push(routine(player, "OnVideoState"));
+parts.push(routine(player, "ObserveVideoRenderer"), routine(player, "RenewTerminalVodRenderer")
+  .replace('CreateObject("roSGNode", "Video")', 'CreateFixtureRenderer()'));
 parts.push(routine(read("source/ChannelUtilities.brs"), "SafeStr"),
   readFileSync(new URL("TerminalVideoRenewalFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
@@ -37,8 +37,9 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = [...Array(3).fill(phase === "red" ? "FAIL" : "PASS"), ...Array(3).fill("PASS"),
+  const expected = [...Array(6).fill("PASS"),
     phase === "red-transaction" ? "FAIL" : "PASS", "PASS"];
+  if (phase === "handoff") expected.push(...Array(3).fill("PASS"));
   const fails = expected.filter((mark) => mark === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
