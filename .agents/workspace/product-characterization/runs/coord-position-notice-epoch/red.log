@@ -1,0 +1,14 @@
+PASS {"actual":0,"expected":0,"label":"Retired node cannot move the progress bar"}
+PASS {"actual":0,"expected":0,"label":"Delayed position cannot displace current subtitles"}
+PASS {"actual":0,"expected":0,"label":"Withdrawn content cannot update progress"}
+PASS {"actual":21.5,"expected":21.5,"label":"Current source still updates progress"}
+PASS {"actual":true,"expected":true,"label":"Previous content cannot move subtitles or progress before replacement"}
+PASS {"actual":true,"expected":true,"label":"Installed replacement may publish same fractional clock value"}
+PASS {"actual":true,"expected":true,"label":"Absent optional bridge does not start a session"}
+PASS {"actual":true,"expected":true,"label":"Pending optional route does not project previous direct position"}
+PASS {"actual":true,"expected":true,"label":"Configured optional helper still starts its request"}
+FAIL {"actual":false,"expected":true,"label":"Queued equal position cannot update captions or current retry progress"}
+FAIL {"actual":false,"expected":true,"label":"Missing context cannot publish a position on an epoch-aware observer"}
+PASS {"actual":true,"expected":true,"label":"Current fractional position updates display and current retry snapshot"}
+FAILURES= 2
+SUMMARY epoch-red 10 PASS 2 FAIL

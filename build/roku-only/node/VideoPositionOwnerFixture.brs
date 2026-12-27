@@ -82,5 +82,40 @@ sub Main()
     OnPosition(PositionEvent(m.video,7.5))
     check_value("Pending optional route does not project previous direct position", true, m.progress = 0 and m.subPos = 0)
     check_value("Configured optional helper still starts its request", true, m.bridgeTask.control = "RUN" and m.bridgeTask.bridgeHost = "synthetic-helper" and m.vodPlaybackState = "PLAYBACK_LOADING")
+    if CheckPositionEpoch() then CheckPositionInReusedVideo()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+function ReadPositionContext() as Dynamic
+    return m.context
+end function
+function PositionWithContext(src as Object, pos as Dynamic, context as Dynamic) as Object
+    notice = PositionEvent(src, pos)
+    notice.GetInfo = ReadPositionContext
+    notice.context = context
+    return notice
+end function
+sub CheckPositionInReusedVideo()
+    m.positionHasNoticeEpoch = true
+    m.video.playbackNoticeEpoch = 8
+    m.vodSourceInstalled = true
+    m.vodIgnoreTerminal = false
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.playingBridge = false
+    m.bridgeUsed = false
+    m.bridgeTask = invalid
+    m.top.vodContentId = "current-title"
+    m.audioMenuPlaybackSerial = 8
+    m.subPos = 0
+    m.progress = 0
+    m.vodRetryProgress = invalid
+    OnPosition(PositionWithContext(m.video,7.5,{playbackNoticeEpoch:7}))
+    check_value("Queued equal position cannot update captions or current retry progress", true, m.progress = 0 and m.subPos = 0 and m.vodRetryProgress = invalid)
+    m.subPos = 0
+    m.progress = 0
+    m.vodRetryProgress = invalid
+    OnPosition(PositionWithContext(m.video,7.5,invalid))
+    check_value("Missing context cannot publish a position on an epoch-aware observer", true, m.progress = 0 and m.subPos = 0 and m.vodRetryProgress = invalid)
+    OnPosition(PositionWithContext(m.video,7.5,{playbackNoticeEpoch:8}))
+    check_value("Current fractional position updates display and current retry snapshot", true, m.progress = 7.5 and m.subPos = 7.5 and m.vodRetryProgress.position = 7 and m.vodRetryProgress.contentId = "current-title")
 end sub
