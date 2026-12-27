@@ -134,8 +134,8 @@ const metrics = [
   ...(model.sheets["Modular Completion"] ? [
     ["Criterios con cierre local", has("Modular Completion", "C", "completed_local"),
       "Resultado terminado en alcance local; no cierra su incremento padre"],
-    ["Criterios listos para cualificación", has("Modular Completion", "C", "awaiting_qualification"),
-      "Implementación local verificada; no equivale a aceptación nativa"],
+    ["Criterios pendientes de cualificación", has("Modular Completion", "C", "awaiting_qualification"),
+      "Implementación local verificada; no otorga entrada al Quality Gate ni aceptación nativa"],
     ["Incrementos con evidencia parcial y residual", `COUNTIFS(${range("Modular Backlog","Q")},"increment",${range("Modular Backlog","H")},"in_progress")`,
       "Trabajo modular con evidencia de ejecución que no cumple todo el criterio de terminación"],
   ] : []),
@@ -498,7 +498,7 @@ if (model.summary.remaining_work) {
 }
 if (model.summary.modular_completion) {
   expected_populations["Criterios con cierre local"] = model.summary.modular_completion.completed_local;
-  expected_populations["Criterios listos para cualificación"] = model.summary.modular_completion.awaiting_qualification;
+  expected_populations["Criterios pendientes de cualificación"] = model.summary.modular_completion.awaiting_qualification;
   expected_populations["Incrementos con evidencia parcial y residual"] = model.summary.modular_backlog.in_progress;
 }
 if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
