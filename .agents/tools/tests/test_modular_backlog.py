@@ -24,14 +24,18 @@ class ModularBacklogTest(unittest.TestCase):
     def rows(self):
         return modular.validated_rows(self.plan, PBIS, TASKS)
 
-    def test_separate_initial_population(self):
+    def test_separate_modular_population_and_archived_scope(self):
         rows = self.rows()
         self.assertEqual(sum(row[16] == "workstream" for row in rows), 8)
         self.assertEqual(sum(row[16] == "increment" for row in rows), 26)
         self.assertEqual(len({row[0] for row in rows}), 34)
         self.assertEqual({row[1] for row in rows}, {"roku", "desktop"})
-        self.assertEqual(sum(row[7] == "queued" and row[16] == "increment" for row in rows)
-                         + sum(row[7] == "in_progress" and row[16] == "increment" for row in rows), 26)
+        archived = {row[0] for row in rows if row[7] == "archived" and row[16] == "increment"}
+        self.assertEqual(archived, {"installer-package-authority", "installer-retirement-state"})
+        self.assertEqual(sum(row[16] == "increment" and row[7] != "archived" for row in rows), 24)
+        for item in self.plan["items"]:
+            if item["key"] in archived:
+                self.assertTrue(all((ROOT / evidence).is_file() for evidence in item["evidence"]))
         self.assertEqual({row[13] for row in rows}, {"not_granted"})
 
     def test_rejects_reported_progress_without_evidence(self):
