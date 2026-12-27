@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-zero-bound", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-zero-bound", "green", "source-red", "source"].includes(phase));
 const progress = readFileSync(join(source, "components/VodProgressPresentation.brs"), "utf8");
 const transport = readFileSync(join(source, "components/PlaybackTransportControls.brs"), "utf8");
 const routines = ["SeekBy", "SyncVodDurationFromVideo"].map((name) => {
@@ -19,7 +19,7 @@ try {
   const program = join(stage, "Probe.brs");
   writeFileSync(join(stage, "manifest"), "title=Seek direction\nmajor_version=1\n");
   writeFileSync(program, [...routines, ...["VodSeekDirectionTests.brs", "check_value.brs"]
-    .map((name) => readFileSync(new URL(`tests/roku/${name}`, root), "utf8"))].join("\n"));
+    .map((name) => readFileSync(new URL(`tests/roku/${name}`, root), "utf8").replace("source-test-mode", String(phase.startsWith("source"))))].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", stage, program], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
@@ -29,10 +29,11 @@ try {
   const expected = [
     ...Array(3).fill(phase === "red" ? "FAIL" : "PASS"),
     ...Array(3).fill("PASS"),
-    phase === "green" ? "PASS" : "FAIL",
+    !phase.startsWith("red") ? "PASS" : "FAIL",
     "PASS",
-    phase === "green" ? "PASS" : "FAIL",
+    !phase.startsWith("red") ? "PASS" : "FAIL",
   ];
+  if (phase.startsWith("source")) expected.push(phase === "source-red" ? "FAIL" : "PASS", "PASS");
   assert.deepEqual(marks, expected);
   const fails = expected.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`^FAILURES= ${fails}\\s*$`, "m"));

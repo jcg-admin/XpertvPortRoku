@@ -45,5 +45,15 @@ sub Main()
     m.notice = ""
     SeekBy(15)
     check_value("No forward room at start emits no misleading jump notice", true, m.video.seek = invalid and m.notice = "" and m.video.control = "play")
+    if "source-test-mode" = "true"
+        m.video = { state:"paused", position:90, duration:30, control:"pause" }
+        m.vodDuration = 180
+        m.vodPreviousNativeDuration = 30
+        SeekBy(-15)
+        check_value("Retained duration cannot turn rewind into a jump across the new source", true, m.video.seek = 75 and m.vodDuration = 180 and m.video.control = "pause")
+        m.video.duration = 120
+        SeekBy(-15)
+        check_value("Changed native duration replaces metadata without changing pause", true, m.video.seek = 75 and m.vodDuration = 120 and m.video.control = "pause")
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
