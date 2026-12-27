@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [interpreter, path, phase] = process.argv.slice(2);
-assert.ok(["red", "green"].includes(phase));
+assert.ok(["red", "green", "payload-red", "payload-green"].includes(phase));
 let code = readFileSync(path, "utf8").match(/^function ProbeOp\([^(\r\n]*\)[\s\S]*?^end function/m)?.[0];
 assert.ok(code);
 for (const [original, fixture] of [
@@ -25,16 +25,23 @@ try {
   const fragments = ["catalog_timeout/TransportFixture.brs", "CodecPortalPolicyTests.brs", "check_value.brs"]
     .map((name) => readFileSync(new URL(name, tests), "utf8"));
   fragments[0] = fragments[0].split("sub Main()")[0];
+  const payloadCases = phase.startsWith("payload-");
+  fragments[1] = fragments[1].replace("m.failures = 0", "m.failures = 0\n    m.checkPayloadPreference = " + payloadCases);
   writeFileSync(entry, [code, ...fragments].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
-  if (phase === "green") assert.equal(result.stderr, "");
+  if (phase !== "red") assert.equal(result.stderr, "");
   else assert.match(result.stderr.trim(), /^BRIGHTSCRIPT: ERROR: ParseJSON:[^\n]*$/);
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
-  assert.equal(outcomes.length, 15);
-  assert.equal(outcomes.filter((mark) => mark === "FAIL").length, phase === "red" ? 11 : 0);
+  if (payloadCases) {
+    const expected = [...Array(15).fill("PASS"), ...Array(3).fill(phase === "payload-red" ? "FAIL" : "PASS")];
+    assert.deepEqual(outcomes, expected);
+  } else {
+    assert.equal(outcomes.length, 15);
+    assert.equal(outcomes.filter((mark) => mark === "FAIL").length, phase === "red" ? 11 : 0);
+  }
 } finally {
   rmSync(lab, {recursive: true, force: true});
 }

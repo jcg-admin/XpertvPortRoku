@@ -58,5 +58,13 @@ sub Main()
     reset_net([], [{code:503, body:""}, {code:200, body:"{""returnCode"":""denied""}"}])
     response = ProbeOp({},"columns",{})
     check_value("Valid provider rejection is not persisted as a success", 0, m.localSelection)
+    if m.checkPayloadPreference = true
+        for each payload in ["", ",""data"":null", ",""data"":"""""]
+            body = "{""returnCode"":""0""" + payload + "}"
+            reset_net([], [{code:503, body:""}, {code:200, body:body}])
+            response = ProbeOp({},"columns",{})
+            check_value("An alternate with no payload is not remembered: " + payload, true, m.sent.Count() = 2 and m.localSelection = 0)
+        end for
+    end if
     print "FAILURES=";m.failures
 end sub
