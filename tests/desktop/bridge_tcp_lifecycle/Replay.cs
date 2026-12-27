@@ -49,11 +49,17 @@ internal sealed partial class Replay
     {
         public static readonly List<object> Dispatches = new List<object>();
         public static Action BeforeDispatch;
-        public static void QueueUserWorkItem(Action<object> callback)
+        public static bool RejectDispatch;
+        public static bool ThrowOnDispatch;
+
+        public static bool QueueUserWorkItem(Action<object> callback)
         {
             Dispatches.Add(null);
             if (BeforeDispatch != null) BeforeDispatch();
+            if (ThrowOnDispatch) throw new InvalidOperationException("Dispatch unavailable");
+            if (RejectDispatch) return false;
             callback(null);
+            return true;
         }
     }
 
@@ -108,6 +114,23 @@ internal sealed partial class Replay
             Check(original.Client.Disposals == 1 && fixture.handled == 0 &&
                 fixture.running == restart && (!restart || fixture.listener.Accepted == 0),
                 restart ? "Dispose queued client after restart" : "Dispose queued client after stop");
+        }
+        foreach (bool throws in new[] { false, true })
+        {
+            var unavailable = new Replay();
+            unavailable.StartTcpListener();
+            ThreadPool.BeforeDispatch = unavailable.StopTcpListener;
+            ThreadPool.RejectDispatch = !throws;
+            ThreadPool.ThrowOnDispatch = throws;
+            try { unavailable.acceptThread.Run(); }
+            finally
+            {
+                ThreadPool.BeforeDispatch = null;
+                ThreadPool.RejectDispatch = false;
+                ThreadPool.ThrowOnDispatch = false;
+            }
+            Check(unavailable.listener.Client.Disposals == 1 && unavailable.handled == 0,
+                throws ? "Throwing dispatch disposes unassigned client" : "Rejected dispatch disposes unassigned client");
         }
         return 0;
     }
