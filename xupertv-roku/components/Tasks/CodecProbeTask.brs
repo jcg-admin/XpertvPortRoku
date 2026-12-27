@@ -338,6 +338,7 @@ function ProbeOp(k as Object, op as String, args as Object) as Dynamic
                 end if
                 if status > 0 and status <> 408 and status <> 502 and status <> 503 and status <> 504 then return invalid
             else
+                req.AsyncCancel()
                 return invalid
             end if
         end if
