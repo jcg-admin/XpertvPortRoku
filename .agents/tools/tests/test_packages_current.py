@@ -45,6 +45,16 @@ class CurrentPackageTests(unittest.TestCase):
             self.assertEqual(plan["files"], 5)
             self.assertFalse(plan["package_generated"])
 
+    def test_structure_uses_current_entrypoint_case(self):
+        with TemporaryDirectory() as directory, redirect_stdout(StringIO()):
+            app = Path(directory)
+            for name in ("manifest", "source/Main.brs", "components/MainScene.xml"):
+                path = app / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(b"synthetic")
+            with patch.object(verify, "APP", app):
+                verify.inspect("structure")
+
     def test_gate_no_longer_dispatches_legacy_comparisons(self):
         with TemporaryDirectory() as directory, redirect_stdout(StringIO()), \
              patch.object(verify.shutil, "which", return_value="fixture"), \

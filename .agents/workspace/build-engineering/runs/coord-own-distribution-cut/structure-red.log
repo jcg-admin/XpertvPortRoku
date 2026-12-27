@@ -1,0 +1,15 @@
+...E
+======================================================================
+ERROR: test_structure_uses_current_entrypoint_case (test_packages_current.CurrentPackageTests.test_structure_uses_current_entrypoint_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".agents/tools/tests/test_packages_current.py", line 56, in test_structure_uses_current_entrypoint_case
+    verify.inspect("structure")
+  File ".agents/tools/verify.py", line 30, in inspect
+    raise ValueError(missing)
+ValueError: ['source/main.brs']
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.014s
+
+FAILED (errors=1)
