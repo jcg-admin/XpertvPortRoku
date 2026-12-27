@@ -1,0 +1,55 @@
+function ReadVideoNode() as Object
+    return m.node
+end function
+function SameVideoNode(node as Object) as Boolean
+    return m.identity = node.identity
+end function
+function HasVideoField(field as String) as Boolean
+    return m.DoesExist(field)
+end function
+sub RenderPlayerMenu()
+end sub
+sub Main()
+    m.failures = 0
+    m.menuOpen = false
+    m.osdMode = "vod"
+    m.vodVariantIdx = 0
+    m.vodVariants = [{audioInfo: "English,es-MX"}]
+    m.autoAudioPicked = false
+    m.manualAudioSet = false
+    m.video = {identity: "active", IsSameNode: SameVideoNode, HasField: HasVideoField, content: {}, audioTrack: "english"}
+    signal = {GetRoSGNode: ReadVideoNode, node: m.video}
+    eng = {Track: "english", Language: "en"}
+    lat = {Track: "latin", Language: "es-MX"}
+    esp = {Track: "spain", Language: "es-ES"}
+    m.video.availableAudioTracks = [eng]
+    OnAvailableAudioTracks(signal)
+    check_value("Single existing track waits for additional tracks", true, not m.autoAudioPicked and m.video.audioTrack = "english")
+    m.video.availableAudioTracks = [eng, esp, lat]
+    OnAvailableAudioTracks({GetRoSGNode: ReadVideoNode, node: {identity: "retired", IsSameNode: SameVideoNode}})
+    check_value("Retired Video cannot choose from the current list", true, not m.autoAudioPicked and m.video.audioTrack = "english")
+    OnAvailableAudioTracks(signal)
+    check_value("Owned tracks select Latin American Spanish over Spain", true, m.autoAudioPicked and m.video.audioTrack = "latin")
+    m.video.audioTrack = "spain"
+    OnAvailableAudioTracks(signal)
+    check_value("Repeated current notification does not reapply preference", "spain", m.video.audioTrack)
+    m.autoAudioPicked = false
+    m.manualAudioSet = true
+    m.video.audioTrack = "english"
+    OnAvailableAudioTracks(signal)
+    check_value("Manual audio remains selected", true, not m.autoAudioPicked and m.video.audioTrack = "english")
+    m.manualAudioSet = false
+    m.video.availableAudioTracks = [eng, {Track: "metadata", Language: "und"}]
+    OnAvailableAudioTracks(signal)
+    check_value("VOD unnamed track uses current variant language metadata", true, m.autoAudioPicked and m.video.audioTrack = "metadata")
+    m.autoAudioPicked = false
+    m.osdMode = "live"
+    m.video.audioTrack = "english"
+    OnAvailableAudioTracks(signal)
+    check_value("Live ignores residual VOD metadata", true, not m.autoAudioPicked and m.video.audioTrack = "english")
+    m.video.content = invalid
+    m.video.availableAudioTracks = [eng, lat]
+    OnAvailableAudioTracks(signal)
+    check_value("Video without content ignores delayed current-node event", true, not m.autoAudioPicked and m.video.audioTrack = "english")
+    print "FAILURES="; m.failures.ToStr()
+end sub
