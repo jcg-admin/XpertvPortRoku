@@ -10,7 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[3]
 LEGACY = "xupertv-roku/installer/XuperTvBridge.cs"
-STANDALONE = "desktop/bridge/XuperTvBridge.cs"
+STANDALONE = "xupertv-desktop/bridge/XuperTvBridge.cs"
 
 
 class DeadlineSourceLayoutTests(unittest.TestCase):

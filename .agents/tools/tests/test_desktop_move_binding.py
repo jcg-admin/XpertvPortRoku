@@ -13,7 +13,7 @@ class DesktopMoveBindingTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "xupertv-roku").mkdir()
-            target = root / "desktop/bridge/XuperTvBridge.cs"
+            target = root / "xupertv-desktop/bridge/XuperTvBridge.cs"
             target.parent.mkdir(parents=True)
             target.write_bytes(b"unchanged declarations")
             old = f"{HISTORICAL_APP}/installer/XuperTvBridge.cs"
@@ -31,8 +31,8 @@ class DesktopMoveBindingTest(unittest.TestCase):
             f'<Compile Include="../../{HISTORICAL_APP}/installer/XuperTvInstaller.cs" Link="i" />\n'
         ).encode()
         new = (
-            b'<Compile Include="../../desktop/bridge/XuperTvBridge.cs" Link="b" />\n'
-            b'<Compile Include="../../desktop/installer/XuperTvInstaller.cs" Link="i" />\n'
+            b'<Compile Include="../../xupertv-desktop/bridge/XuperTvBridge.cs" Link="b" />\n'
+            b'<Compile Include="../../xupertv-desktop/installer/XuperTvInstaller.cs" Link="i" />\n'
         )
         self.assertEqual(historical_compiler_input("tests/desktop/DesktopCharacterization.csproj", new), old)
         changed = new.replace(b'Link="b"', b'Link="different"')

@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = ("compile_net48_characterization.sh", "run_portable_characterization.sh")
 LEGACY = ("xupertv-roku/installer/XuperTvBridge.cs", "xupertv-roku/installer/XuperTvInstaller.cs")
-CURRENT = ("desktop/bridge/XuperTvBridge.cs", "desktop/installer/XuperTvInstaller.cs")
+CURRENT = ("xupertv-desktop/bridge/XuperTvBridge.cs", "xupertv-desktop/installer/XuperTvInstaller.cs")
 
 
 class DesktopShellLayoutTests(unittest.TestCase):

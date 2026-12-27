@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 class BridgeResponseReplayLayoutTests(unittest.TestCase):
     legacy = "xupertv-roku/installer/XuperTvBridge.cs"
-    current = "desktop/bridge/XuperTvBridge.cs"
+    current = "xupertv-desktop/bridge/XuperTvBridge.cs"
     entry = "tests/desktop/bridge_json_result"
     component = "bridge"
 
@@ -72,7 +72,7 @@ class BridgeResponseReplayLayoutTests(unittest.TestCase):
 
 class InstallerManifestReplayLayoutTests(BridgeResponseReplayLayoutTests):
     legacy = "xupertv-roku/installer/XuperTvInstaller.cs"
-    current = "desktop/installer/XuperTvInstaller.cs"
+    current = "xupertv-desktop/installer/XuperTvInstaller.cs"
     entry = "tests/desktop/d04_manifest_text"
     component = "installer"
 

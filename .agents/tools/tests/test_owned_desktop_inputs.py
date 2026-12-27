@@ -21,11 +21,11 @@ class OwnedDesktopInputTest(unittest.TestCase):
         workspace = TemporaryDirectory()
         self.addCleanup(workspace.cleanup)
         self.root = Path(workspace.name)
-        self.bridge_source = self.write("desktop/bridge/XuperTvBridge.cs", b"bridge source")
-        self.installer_source = self.write("desktop/installer/XuperTvInstaller.cs", b"installer source")
-        self.bridge_project = self.write("desktop/bridge/XuperTvBridge.csproj", b"bridge project")
+        self.bridge_source = self.write("xupertv-desktop/bridge/XuperTvBridge.cs", b"bridge source")
+        self.installer_source = self.write("xupertv-desktop/installer/XuperTvInstaller.cs", b"installer source")
+        self.bridge_project = self.write("xupertv-desktop/bridge/XuperTvBridge.csproj", b"bridge project")
         self.installer_project = self.write(
-            "desktop/installer/XuperTvInstaller.csproj", b"installer project"
+            "xupertv-desktop/installer/XuperTvInstaller.csproj", b"installer project"
         )
         self.bridge = self.write("owned/Bridge.exe", b"synthetic bridge")
         self.installer = self.write("owned/Installer.exe", b"synthetic installer")

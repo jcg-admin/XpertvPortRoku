@@ -207,7 +207,7 @@
       "group": "desktop-product",
       "executor": "XPR-COORD-01",
       "executor_scope": "assigned",
-      "context": "desktop/installer/XuperTvInstaller.cs",
+      "context": "xupertv-desktop/installer/XuperTvInstaller.cs",
       "disposition": "preparación Desktop verificada localmente; sin compilar"
     },
     {
@@ -763,7 +763,7 @@
         ".agents/workspace/connection-lifecycle/runs/coord-reused-sid-layout/green.log",
         ".agents/workspace/build-engineering/runs/coord-desktop-physical/layout-current.log"
       ],
-      "context": "desktop/bridge/XuperTvBridge.cs",
+      "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
       "disposition": "criterio local comprobado; alcance integral abierto"
     },
     {
@@ -786,7 +786,7 @@
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
       "evidence": [],
-      "context": "desktop/bridge/XuperTvBridge.cs",
+      "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
     },
     {
@@ -809,7 +809,7 @@
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
       "evidence": [],
-      "context": "desktop/installer/XuperTvInstaller.cs",
+      "context": "xupertv-desktop/installer/XuperTvInstaller.cs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
     },
     {
@@ -832,7 +832,7 @@
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
       "evidence": [],
-      "context": "desktop/installer/XuperTvInstaller.cs",
+      "context": "xupertv-desktop/installer/XuperTvInstaller.cs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
     },
     {
@@ -939,8 +939,8 @@
         "decision": "superseded",
         "reason": "Los proyectos propios sustituyen el traslado exhaustivo como requisito operativo.",
         "evidence": [
-          "desktop/bridge/XuperTvBridge.csproj",
-          "desktop/installer/XuperTvInstaller.csproj",
+          "xupertv-desktop/bridge/XuperTvBridge.csproj",
+          "xupertv-desktop/installer/XuperTvInstaller.csproj",
           ".agents/tools/desktop_source_layout.py"
         ],
         "links": [
@@ -960,8 +960,8 @@
         "decision": "sprint",
         "reason": "Sólo importa un consumidor demostrado de la construcción propia, no las 36 rutas originales.",
         "evidence": [
-          "desktop/bridge/XuperTvBridge.csproj",
-          "desktop/installer/XuperTvInstaller.csproj",
+          "xupertv-desktop/bridge/XuperTvBridge.csproj",
+          "xupertv-desktop/installer/XuperTvInstaller.csproj",
           ".agents/tools/desktop_source_layout.py",
           ".agents/tools/tests/test_owned_desktop_inputs.py"
         ],
@@ -1020,7 +1020,7 @@
         "reason": "La regresión de segmento tardío utiliza hoy la fuente Bridge activa.",
         "evidence": [
           "tests/desktop/d02_late_segment/replay.py",
-          "desktop/bridge/XuperTvBridge.csproj"
+          "xupertv-desktop/bridge/XuperTvBridge.csproj"
         ],
         "links": [
           "bridge-session-lifetime",
@@ -1039,7 +1039,7 @@
         "decision": "future",
         "reason": "No hay dependencia confirmada de las tres herramientas antiguas para el binario propio.",
         "evidence": [
-          "desktop/bridge/XuperTvBridge.csproj",
+          "xupertv-desktop/bridge/XuperTvBridge.csproj",
           "tests/desktop/d02_late_segment/replay.py"
         ],
         "links": [
@@ -1076,7 +1076,7 @@
         "decision": "sprint",
         "reason": "Tiene valor rastrear el límite nativo de la fuente propia, no reescribir el inventario antiguo.",
         "evidence": [
-          "desktop/bridge/XuperTvBridge.csproj",
+          "xupertv-desktop/bridge/XuperTvBridge.csproj",
           "tests/desktop/d02_late_segment/replay.py"
         ],
         "links": [
@@ -1097,7 +1097,7 @@
         "decision": "sprint",
         "reason": "Hay valor al verificar argumentos actuales, no atribuir ejecución de GPU al modelo.",
         "evidence": [
-          "desktop/bridge/XuperTvBridge.csproj",
+          "xupertv-desktop/bridge/XuperTvBridge.csproj",
           "tests/desktop/d03_duplicate_stream/replay.py"
         ],
         "links": [
@@ -1136,7 +1136,7 @@
         "decision": "sprint",
         "reason": "Sólo consumidores activos que cambien por el traslado Desktop.",
         "evidence": [
-          "desktop/bridge/XuperTvBridge.csproj",
+          "xupertv-desktop/bridge/XuperTvBridge.csproj",
           ".agents/tools/desktop_source_layout.py",
           "tests/desktop/d03_duplicate_stream/replay.py"
         ],
@@ -1194,7 +1194,7 @@
         "decision": "superseded",
         "reason": "El proyecto separado y el paquete explícito aportan valor; trasladar 68 rutas no es criterio vigente.",
         "evidence": [
-          "desktop/installer/XuperTvInstaller.csproj",
+          "xupertv-desktop/installer/XuperTvInstaller.csproj",
           "tests/desktop/d04_manifest_text/replay.py",
           ".agents/tools/tests/test_owned_desktop_inputs.py"
         ],
@@ -1214,7 +1214,7 @@
         "decision": "sprint",
         "reason": "Ruta activa y paquete propio explícito son indispensables.",
         "evidence": [
-          "desktop/installer/XuperTvInstaller.csproj",
+          "xupertv-desktop/installer/XuperTvInstaller.csproj",
           ".agents/tools/tests/test_owned_desktop_inputs.py",
           ".agents/tools/desktop_source_layout.py"
         ],
@@ -1235,7 +1235,7 @@
         "decision": "future",
         "reason": "Las diez retiradas históricas no son requisito del producto propio.",
         "evidence": [
-          "desktop/installer/XuperTvInstaller.csproj",
+          "xupertv-desktop/installer/XuperTvInstaller.csproj",
           ".agents/tools/tests/test_owned_desktop_inputs.py"
         ],
         "links": [
@@ -1254,7 +1254,7 @@
         "decision": "superseded",
         "reason": "La separación Desktop no exige repetir 18 traslados ni volver a ejecutar modelos.",
         "evidence": [
-          "desktop/installer/XuperTvInstaller.csproj",
+          "xupertv-desktop/installer/XuperTvInstaller.csproj",
           "tests/desktop/d05_acl_flags/test_flags.py"
         ],
         "links": [
@@ -1274,7 +1274,7 @@
         "decision": "sprint",
         "reason": "Importa comprobar el recurso del programa propio, no reabrir las rutas antiguas.",
         "evidence": [
-          "desktop/installer/XuperTvInstaller.csproj",
+          "xupertv-desktop/installer/XuperTvInstaller.csproj",
           ".agents/tools/tests/test_owned_desktop_inputs.py",
           "tests/desktop/d05_acl_flags/test_flags.py"
         ],
@@ -1296,7 +1296,7 @@
         "decision": "future",
         "reason": "El arnés anterior no es la construcción vigente; la reserva STA tiene alcance propio.",
         "evidence": [
-          "desktop/installer/XuperTvInstaller.csproj",
+          "xupertv-desktop/installer/XuperTvInstaller.csproj",
           "tests/desktop/d05_acl_flags/test_flags.py"
         ],
         "links": [
@@ -1316,7 +1316,7 @@
         "decision": "future",
         "reason": "La reubicación no autoriza cambiar el criterio ACL.",
         "evidence": [
-          "desktop/installer/XuperTvInstaller.csproj",
+          "xupertv-desktop/installer/XuperTvInstaller.csproj",
           "tests/desktop/d05_acl_flags/test_flags.py",
           ".agents/tools/desktop_source_layout.py"
         ],
@@ -2039,7 +2039,7 @@
         "decision": "superseded",
         "reason": "El Bridge separado y la regresión activa cubren la ruta operacional; no hace falta componer el arnés histórico.",
         "evidence": [
-          "desktop/bridge/XuperTvBridge.csproj",
+          "xupertv-desktop/bridge/XuperTvBridge.csproj",
           "tests/desktop/d02_late_segment/replay.py"
         ],
         "links": [
@@ -2059,7 +2059,7 @@
         "reason": "El consumidor actual de metadatos y su regresión reemplazan la topología antigua en la operación.",
         "evidence": [
           "tests/desktop/d03_duplicate_stream/replay.py",
-          "desktop/bridge/XuperTvBridge.csproj"
+          "xupertv-desktop/bridge/XuperTvBridge.csproj"
         ],
         "links": [
           "bridge-active-source-consumers"

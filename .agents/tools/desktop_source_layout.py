@@ -5,9 +5,10 @@ from pathlib import Path
 
 
 _SOURCE_PATHS = {
-    "bridge": ("desktop/bridge/XuperTvBridge.cs", "xupertv-roku/installer/XuperTvBridge.cs",
+    "bridge": ("xupertv-desktop/bridge/XuperTvBridge.cs", "desktop/bridge/XuperTvBridge.cs", "xupertv-roku/installer/XuperTvBridge.cs",
                "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs"),
     "installer": (
+        "xupertv-desktop/installer/XuperTvInstaller.cs",
         "desktop/installer/XuperTvInstaller.cs",
         "xupertv-roku/installer/XuperTvInstaller.cs",
         "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",

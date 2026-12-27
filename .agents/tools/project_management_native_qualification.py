@@ -63,9 +63,10 @@ def historical_compiler_input(name, actual):
     if name == "tests/desktop/DesktopCharacterization.csproj":
         for component, filename in (("bridge", "XuperTvBridge.cs"),
                                     ("installer", "XuperTvInstaller.cs")):
-            current = f'Include="../../desktop/{component}/{filename}"'.encode()
             historical = f'Include="../../{HISTORICAL_APP}/installer/{filename}"'.encode()
-            actual = actual.replace(current, historical)
+            for product_root in ("xupertv-desktop", "desktop"):
+                current = f'Include="../../{product_root}/{component}/{filename}"'.encode()
+                actual = actual.replace(current, historical)
     return actual.replace((CURRENT_APP + "/").encode(), (HISTORICAL_APP + "/").encode())
 
 

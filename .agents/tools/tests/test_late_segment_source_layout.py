@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[3]
 HARNESS = "tests/desktop/d02_late_segment/replay.py"
 HELPER = ".agents/tools/desktop_source_layout.py"
 LEGACY = "xupertv-roku/installer/XuperTvBridge.cs"
-STANDALONE = "desktop/bridge/XuperTvBridge.cs"
+STANDALONE = "xupertv-desktop/bridge/XuperTvBridge.cs"
 
 
 class LateSegmentSourceLayoutTests(unittest.TestCase):
