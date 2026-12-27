@@ -1222,10 +1222,14 @@ function IsFormatError() as Boolean
     return false
 end function
 sub OnStreamError(event as Object)
+    if m.osdMode <> "live" then return
     src = event.GetRoSGNode()
     if src = invalid then return
     if src.generation <> m.liveGen then return
-    if m.licTask <> invalid and src.isSameNode(m.licTask) and RetryLiveLicenseFallback() then return
+    ownsLicense = m.licTask <> invalid and src.isSameNode(m.licTask)
+    ownsSlb = m.slbTask <> invalid and src.isSameNode(m.slbTask)
+    if not ownsLicense and not ownsSlb then return
+    if ownsLicense and RetryLiveLicenseFallback() then return
     SetPlaybackUiState("none")
     m.top.stateGeneration = m.liveGen
     SetPlaybackUiState("error")
