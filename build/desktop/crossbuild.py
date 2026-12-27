@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / ".agents/tools"))
 from desktop_source_layout import desktop_source_path
 VERSION = re.compile(r"(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2}")
+OWNED_BRIDGE_SOURCE = "xupertv-desktop/bridge/XuperTvBridge.cs"
+BRIDGE_AUDIO_MAPPING = "BridgeAudioMapping.cs"
 EXPECTED = "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
 
 
@@ -32,7 +34,7 @@ def valid_version(value):
     )
 
 
-def verify_compile_input(project, source):
+def verify_compile_input(project, sources):
     """Comprueba las declaraciones locales; no evalúa ni ejecuta MSBuild."""
     try:
         tree = ET.fromstring(project.read_bytes())
@@ -46,7 +48,8 @@ def verify_compile_input(project, source):
               for item in group.findall("./Compile")]
     if (tree.tag != "Project" or defaults != direct_defaults
             or [item.text for item in defaults] != ["false"] or direct != includes
-            or [item.attrib for item in includes] != [{"Include": source.name}]):
+            or [item.attrib for item in includes] != [{"Include": source.name} for source in sources]
+            or any(len(item) or (item.text or "").strip() for item in includes)):
         raise ValueError(f"Unexpected compile source in Desktop project: {project.name}")
     versions = list(tree.iter("Version"))
     direct_versions = [item for group in tree.findall("./PropertyGroup") if not group.attrib
@@ -69,9 +72,16 @@ def source_plan(root):
     project = path.with_suffix(".csproj")
     if not project.is_file() or project.resolve(strict=True) != project:
         raise ValueError(f"Missing or indirect Desktop project: {project.relative_to(root)}")
-    version = verify_compile_input(project, path)
+    sources = (path,)
+    if path.relative_to(root).as_posix() == OWNED_BRIDGE_SOURCE:
+        sources += (path.with_name(BRIDGE_AUDIO_MAPPING),)
+    version = verify_compile_input(project, sources)
+    for source in sources:
+        if not source.is_file() or source.resolve(strict=True) != source:
+            raise ValueError(f"Missing or indirect Desktop compile source: {source.relative_to(root)}")
     plan["bridge"] = dict(file_identity(root, path), version=version)
     plan["bridge"]["project"] = file_identity(root, project)
+    plan["bridge"]["compile_inputs"] = [file_identity(root, source) for source in sources]
     return plan
 
 

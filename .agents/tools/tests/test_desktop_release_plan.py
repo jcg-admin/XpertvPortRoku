@@ -19,12 +19,18 @@ class DesktopReleasePlanTest(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
         self.env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
-        for part, stem in (("bridge", "Bridge"),):
-            for suffix in ("cs", "csproj"):
-                relative = Path("xupertv-desktop") / part / f"XuperTv{stem}.{suffix}"
-                target = self.root / relative
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes((ROOT / relative).read_bytes())
+        bridge = Path("xupertv-desktop/bridge")
+        for name in ("XuperTvBridge.cs", "XuperTvBridge.csproj", "BridgeAudioMapping.cs"):
+            relative = bridge / name
+            source = ROOT / relative
+            target = self.root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            content = source.read_bytes() if source.exists() else b"// Audio mapping fixture\n"
+            if name.endswith(".csproj") and b'<Compile Include="BridgeAudioMapping.cs"' not in content:
+                content = content.replace(b'<Compile Include="XuperTvBridge.cs" />',
+                                          b'<Compile Include="XuperTvBridge.cs" />\n'
+                                          b'    <Compile Include="BridgeAudioMapping.cs" />')
+            target.write_bytes(content)
         self.git("init", "-q")
         self.git("config", "--local", "core.autocrlf", "false")
         self.git("add", "--all")
@@ -44,6 +50,10 @@ class DesktopReleasePlanTest(unittest.TestCase):
         self.assertEqual(plan["outputs"], {
             "bridge": "XuperTV-Bridge-2.0.57.exe",
         })
+        self.assertEqual([entry["path"] for entry in plan["bridge"]["compile_inputs"]], [
+            "xupertv-desktop/bridge/XuperTvBridge.cs",
+            "xupertv-desktop/bridge/BridgeAudioMapping.cs",
+        ])
         self.assertFalse(any("XprChannelPackage" in flag for flag in plan["bridge"]["msbuild_arguments"]))
         self.assertNotIn("installer", plan)
         self.assertNotIn("installer_resource", plan)
@@ -84,11 +94,16 @@ class DesktopReleasePlanTest(unittest.TestCase):
                 [str(sdk / "dotnet"), str(sdk / "sdk/8.0.428/MSBuild.dll"), str(project),
                  "-nologo", *options, *args], cwd=self.root, env=env, check=False,
                 text=True, capture_output=True, timeout=60)
+        import json
+        evaluated = msbuild("-getItem:Compile")
+        self.assertEqual(evaluated.returncode, 0, evaluated.stdout + evaluated.stderr)
+        paths = [Path(item["FullPath"]) for item in json.loads(evaluated.stdout)["Items"]["Compile"]]
+        self.assertEqual(paths, [project.with_suffix(".cs"), project.with_name("BridgeAudioMapping.cs")])
+
         restored = msbuild("-t:Restore")
         self.assertEqual(restored.returncode, 0, restored.stdout + restored.stderr)
         resolution = msbuild("-t:ResolveReferences", "-getItem:ReferencePath")
         self.assertEqual(resolution.returncode, 0, resolution.stdout + resolution.stderr)
-        import json
         paths = [Path(item["FullPath"]) for item in json.loads(resolution.stdout)["Items"]["ReferencePath"]]
         self.assertGreaterEqual(len(paths), 6)
         self.assertTrue(all(path.is_file() and path.is_relative_to(framework) for path in paths), paths)
