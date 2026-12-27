@@ -15,6 +15,11 @@ def digest(data):
 
 
 def members(root):
+    notice = root / "NOTICE.txt"
+    if notice.exists() or notice.is_symlink():
+        if notice.is_symlink() or not notice.is_file():
+            raise ValueError("Unsafe NOTICE.txt member")
+        yield notice.name, notice.read_bytes()
     for name in ("manifest", "components", "images", "rsc", "source"):
         base = root / name
         if base.is_symlink():
