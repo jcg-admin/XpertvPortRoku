@@ -1,14 +1,15 @@
 Nombres y contratos de XuperTV para Roku
 ========================================
 
-El nombre base de cada archivo BrightScript productivo en
-``xupertv-roku/`` usa inglés descriptivo y PascalCase, tanto para scripts
-de componentes SceneGraph como para módulos compartidos en ``source/``.
-Cuando un componente tiene un script local, el tipo SceneGraph, su archivo
-XML y ese script mantienen la misma forma PascalCase. Los consumidores
-respetan las mayúsculas de cada tipo y ruta. Las funciones nuevas usan
-inglés descriptivo en PascalCase; variables, parámetros y campos propios,
-camelCase; constantes, UPPER_SNAKE_CASE.
+Los archivos propios de BrightScript (``.brs``) y BrighterScript
+(``.bs``) usan un nombre base descriptivo en inglés y PascalCase. La regla
+abarca producción y código de prueba propio, incluidos los fixtures y mocks
+escritos en esos lenguajes. Los tipos SceneGraph, sus archivos XML y sus
+scripts locales mantienen el mismo nombre PascalCase; los consumidores
+respetan la grafía exacta de cada tipo y ruta. Las funciones y subrutinas
+propias usan PascalCase; los parámetros, las variables y los campos
+propios usan camelCase; las constantes usan UPPER_SNAKE_CASE. No se
+trasladan por defecto las convenciones de Python a código Roku.
 
 Los códigos internos de error son snake_case en inglés. Los menús, géneros,
 botones, etiquetas y mensajes visibles permanecen en español de México. Los
@@ -24,12 +25,25 @@ nombres fijados por revisión. Las pruebas locales no son aceptación física.
 Alcance de aplicación
 ---------------------
 
-La regla aplica a fuentes BrightScript de producto y sus referencias
-vigentes; no renombra herramientas, fixtures, contratos externos,
-identificadores de protocolo, claves persistentes ni evidencia archivada.
-Registrar las equivalencias por revisión y separar los traslados de los
-cambios funcionales; verificar referencias, conservación de bytes cuando
-el traslado sea puro y compilación con el perfil vigente.
+Se conserva la grafía exacta de nombres y datos externos, contratos,
+identificadores de protocolo, claves persistentes, dependencias de terceros
+y evidencia histórica. Un fixture que reproduce un contrato externo no
+cambia los nombres del contrato. No se exige renombrar herramientas de
+otros lenguajes ni normalizar retrospectivamente rutas archivadas.
+
+Antes de confirmar, revisa las altas y los renombres preparados en el
+índice Git (``git diff --cached --name-status -M``). Para cada destino
+propio comprueba su nombre, las referencias activas afectadas y, cuando
+corresponda, la coincidencia de tipo SceneGraph, XML y script. Un cambio
+sólo de mayúsculas también debe quedar reflejado en el índice. Si Git
+presenta el traslado como baja y alta, comprueba ambas rutas. Registra las
+equivalencias por revisión, separa el traslado del cambio funcional y
+verifica compilación, pruebas y conservación de bytes en traslados puros.
+
+Esta norma apoya la integración del
+`:download:`Sprint de distribución propia <../project-management/planning/backlog/own-distribution-sprint.json>`
+sin cambiar su objetivo ni sustituir los criterios funcionales, de
+construcción o de cualificación de sus entregables.
 
 No se exige TDD retroactivo ni se fabrican resultados RED para cambios
 históricos o renombres sin alteración funcional. Se preservan y vuelven a

@@ -26,6 +26,13 @@ La planificación reside en doc/project-management/planning/. Para nuevas
 investigaciones utiliza .agents/workspace/ y la finalidad de la actividad, no
 la identidad del agente, como organización de rutas. Consulta .agents/README.md.
 
+Para código Roku, incluidas las pruebas, fixtures y mocks propios escritos en
+BrightScript o BrighterScript, aplica
+[la norma de nombres de Roku](doc/standards/roku-naming.rst).
+No apliques convenciones de Python a esos archivos ni renombres contratos
+externos o evidencia histórica. Revisa las altas y renombres en el índice Git
+antes de confirmar, junto con sus referencias activas.
+
 ## Coordinación y continuidad
 
 Usa las especialidades de [.agents/roles/](.agents/roles/README.md) y la
