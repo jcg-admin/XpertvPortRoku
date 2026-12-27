@@ -650,10 +650,7 @@ namespace XuperTvBridge
 
         private static bool IsHlsReady(string playlist, long segmentLength)
         {
-            return !string.IsNullOrEmpty(playlist) &&
-                playlist.IndexOf(".ts", StringComparison.OrdinalIgnoreCase) >= 0 &&
-                segmentLength > 2048 &&
-                playlist.IndexOf("#EXTINF:0.000000", StringComparison.OrdinalIgnoreCase) < 0;
+            return BridgeHlsReadiness.IsReady(playlist, segmentLength);
         }
 
         private static bool IsHlsSessionCurrent(string currentSid, string currentDir,
