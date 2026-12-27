@@ -4,3 +4,6 @@
 .githooks/pre-push text eol=lf
 .githooks/pre-rebase text eol=lf
 .githooks/pre-merge-commit text eol=lf
+
+# Keep the Windows SDK checksum record portable across checkouts.
+build/toolchain/downloads.sha512 text eol=lf
