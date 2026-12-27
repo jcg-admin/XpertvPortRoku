@@ -393,7 +393,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/Tasks/ManifestProxy.brs en el corte vigente.",
       "done": "Clasificar segmento ausente vs ventana expirada y acotar reintentos; preservar PTS, contexto y URL del manifiesto vigente.",
       "test": "Servidor local con 404 temporal, segmentos adelantados y restablecimiento; no contar ffprobe como recuperación Roku.",
-      "residual": "Un master inicial sin ventana propia se delega una vez a Video nativo. Quedan orden nativo de avisos, recargas superpuestas y continuidad física. ENDLIST implícito exige coincidencia de origen y último bloque aceptado, incluido el rango de bytes resuelto; no acredita reproducción física. Si no hay ventana local, una lista principal con mapa de inicio se delega íntegra a Video; no resuelve URI ni rangos por inferencia. La reconstrucción local fMP4, la selección de variantes y la reproducción en hardware quedan pendientes.",
+      "residual": "Un master inicial sin ventana propia se delega una vez a Video nativo. Quedan orden nativo de avisos, recargas superpuestas y continuidad física. ENDLIST implícito exige coincidencia de origen y último bloque aceptado, incluido el rango de bytes resuelto; no acredita reproducción física. Si no hay ventana local, una lista principal con mapa de inicio se delega íntegra a Video; no resuelve URI ni rangos por inferencia. La reconstrucción local fMP4, la selección de variantes y la reproducción en hardware quedan pendientes. Cuando un alterno promovido por TS cambia a master o mapa de inicio, se retienen la ventana y el contexto del alterno. Falta distinguir recuperación transitoria de ventana vencida; el plazo de transferencia no acredita caducidad.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/manifest_segment_range.green.log",
@@ -410,7 +410,8 @@
         ".agents/workspace/product-characterization/runs/coord-scenegraph-retirement/stop-proxy-green.log",
         ".agents/workspace/product-characterization/runs/coord-autonomy-ownership-wave/hls-range-green.log",
         ".agents/workspace/product-characterization/runs/coord-native-init-map/map-green.log",
-        ".agents/workspace/product-characterization/runs/coord-native-init-map/delivery-green.log"
+        ".agents/workspace/product-characterization/runs/coord-native-init-map/delivery-green.log",
+        "build/roku-only/node/manifest_warm_topology.log"
       ],
       "context": "xupertv-roku/components/Tasks/ManifestProxy.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"
