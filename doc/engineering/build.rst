@@ -48,7 +48,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        23 controles equivalentes. La preparación reconoce un solo
        sitio de loopback Live en la ruta versionada correspondiente y
        rechaza sitios duplicados y otros literales privados: 15/15 y
-       validación real de preparación, sin generar ZIP. Evidencia:
+       validación real de preparación, sin generar ZIP. Un control
+       posterior amplió la suite a 17/17: el CLI exige un commit local
+       exacto y rechazó un identificador de árbol real antes de generar
+       salidas. Evidencia:
        ``.agents/workspace/build-engineering/runs/coord-owned-live-transport-stage/checks.log``.
      - Los nombres con guion bajo ya no aparecen en los scripts de
        producto de este corte; todavía quedan pruebas propias con esa
@@ -106,7 +109,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        filas base antes de recibir un filtro tardío; quedan vacíos
        ambos estados: RED 9/11; GREEN 11/11. Si el catálogo está
        cargando o en error, terminar la sonda de códec no oculta
-       ese estado: RED 6/8; GREEN 8/8.
+       ese estado: RED 6/8; GREEN 8/8. Una respuesta diferida no
+       abre la ruta sólo resaltada (5/5), y un temporizador retirado
+       no borra un aviso de filtro vigente (RED 1/4; GREEN 4/4).
      - Confirmar catálogo Live/VOD, selección y retorno de foco con control
        remoto, recuperación tras cambio de red y respuesta tardía sin
        sustituir el estado vigente. Separar silencio de red, rechazo y
@@ -162,7 +167,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        la misma generación, y un error Live no interrumpe VOD:
        RED 6/8; GREEN 8/8. Una respuesta exitosa de una tarea Live
        retirada no se aplica a otra selección ni durante VOD:
-       RED 4/8; GREEN 8/8. Aún falta atribuir avisos escalares
+       RED 4/8; GREEN 8/8. ``VodDurationProbe.brs`` separa la
+       sonda de duración: ocho controles equivalentes atribuyen
+       un dato al nodo de origen aun con el mismo valor y generación.
+       En otras notificaciones aún falta atribuir avisos escalares
        idénticos del mismo título e intento aparente.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
        distinguir primer cuadro/audio de continuidad, cambiar fuente o
@@ -183,8 +191,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        sockets Linux de loopback con puerto efímero, incluidos dos ciclos
        consecutivos de parada, espera y reinicio. El worker conserva
        el listener que lo inició: cinco controles con dobles y seis
-       de loopback secuencial. No acredita clientes ya encolados ni
-       parada y arranque de UI concurrentes. El preflight
+       de loopback secuencial. Un cliente ya encolado antes de
+       parar no se despacha después: RED con cinco controles y
+       fallo de parada; GREEN 7/7, más 6/6 en loopback.
+       No acredita parada y arranque de UI concurrentes. El preflight
        verificó once fuentes y 12 referencias net48 fuera de línea;
        se conservaron 29 controles de disposición, sin generar EXE.
      - Verificar el parser HTTP y el listener TCP en Windows sin alterar
