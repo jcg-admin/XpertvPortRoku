@@ -72,6 +72,33 @@ antes de extraerlo temporalmente. Se conservan la invocación de Roslyn
 y las referencias explícitas. Crear proyectos, manifiestos de herramientas
 o restauraciones NuGet paralelas duplicaría la selección de entradas.
 
+Caché offline de archivos Windows x64
+-------------------------------------
+
+En **Development**, recupera por separado los insumos autorizados. Pon
+``dotnet-sdk-8.0.428-win-x64.zip`` y ``net48.nupkg`` en una carpeta privada de
+entrada. El nombre del segundo archivo es el alias local fijado: sus
+bytes corresponden a las referencias net48 1.0.3. Desde la raíz de un
+clon, con Python 3.11 o superior, incorpora los archivos a otra carpeta
+privada fuera de Git::
+
+   python -B build/toolchain/intake_archives.py --profile windows-x64 \
+       --staging "/ruta/insumos Windows" --cache "/ruta/cache XPR"
+
+``--staging`` es sólo la carpeta de recepción; no selecciona el ambiente
+**Staging**. El comando no usa red, no extrae archivos y no instala.
+Verifica SHA-512 del SDK y SHA-256 del paquete net48. Reutiliza archivos
+válidos aunque se retire la carpeta de entrada. Si halla corrupción,
+detiene la operación sin sustituir archivos. La publicación exige que
+el volumen de la caché admita enlaces duros; no hay copia de respaldo
+que pueda sobrescribir un destino existente.
+
+En **Test**, pasa las copias verificadas al
+:doc:`procedimiento de verificación local en Windows </quality/windows-verification>`.
+El ejecutor comprueba de nuevo las huellas antes de extraer. La caché
+no concede aprobación para Staging, Production ni los lotes de BLD07.
+
+
 Entorno Python y controles funcionales
 ---------------------------------------
 

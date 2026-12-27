@@ -59,6 +59,10 @@ Entradas y captura
 Necesitas Windows con .NET Framework 4.8, un disco local NTFS, Git,
 Python 3, SDK Windows 8.0.428 y referencias verificadas de
 ``Microsoft.NETFramework.ReferenceAssemblies.net48`` 1.0.3.
+Si ya recibiste ambos archivos, puedes preparar una caché reutilizable
+mediante :doc:`el procedimiento de aprovisionamiento </engineering/toolchain>`.
+En Test, el ejecutor consume sólo archivos locales; no intenta
+recuperarlos si faltan.
 Verifica el SHA-512 del ZIP Windows x64 contra
 ``build/toolchain/downloads.sha512``, fijado a partir de los
 `metadatos oficiales de Microsoft <https://builds.dotnet.microsoft.com/dotnet/release-metadata/8.0/releases.json>`__.
