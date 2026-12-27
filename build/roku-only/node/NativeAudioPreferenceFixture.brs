@@ -51,5 +51,16 @@ sub Main()
     m.video.availableAudioTracks = [eng, lat]
     OnAvailableAudioTracks(signal)
     check_value("Video without content ignores delayed current-node event", true, not m.autoAudioPicked and m.video.audioTrack = "english")
+    m.osdMode = "vod"
+    m.vodIgnoreTerminal = true
+    m.vodSourceInstalled = false
+    m.video.content = {kind:"previous"}
+    OnAvailableAudioTracks(signal)
+    check_value("Previous audio list does not consume replacement preference", true, not m.autoAudioPicked and m.video.audioTrack = "english")
+    m.vodSourceInstalled = true
+    m.video.content = {kind:"replacement"}
+    m.video.audioTrack = "english"
+    OnAvailableAudioTracks(signal)
+    check_value("Installed replacement applies preference to its available tracks", true, m.autoAudioPicked and m.video.audioTrack = "latin")
     print "FAILURES="; m.failures.ToStr()
 end sub
