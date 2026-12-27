@@ -1653,20 +1653,26 @@ sub OnVideoState(event as Object)
     end if
     if state = "error" and m.osdMode = "live" and m.liveBackupUrls <> invalid and m.liveBackupUrls.Count() > 0
         fallbackIndex = 0
-        if m.videoStateHasNoticeEpoch = true and m.proxyTask <> invalid
-            if m.proxyTask.generation = m.liveGen and m.liveBackupHeaders <> invalid
-                preferredUrl = m.proxyTask.nativeRecoveryUrl
-                if preferredUrl <> invalid and preferredUrl <> "" and m.liveBackupHeaders.Count() = m.liveBackupUrls.Count()
-                    matchIndex = -1
-                    matchCount = 0
-                    for i = 0 to m.liveBackupUrls.Count() - 1
-                        if m.liveBackupUrls[i] = preferredUrl
-                            matchIndex = i
-                            matchCount = matchCount + 1
+        if m.videoStateHasNoticeEpoch = true and m.proxyTask <> invalid and m.video.content <> invalid
+            contentUrl = m.video.content.url
+            if contentUrl <> invalid and contentUrl <> ""
+                localProxyUrl = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"
+                if contentUrl = localProxyUrl
+                    if m.proxyTask.generation = m.liveGen and m.liveBackupHeaders <> invalid
+                        preferredUrl = m.proxyTask.nativeRecoveryUrl
+                        if preferredUrl <> invalid and preferredUrl <> "" and m.liveBackupHeaders.Count() = m.liveBackupUrls.Count()
+                            matchIndex = -1
+                            matchCount = 0
+                            for i = 0 to m.liveBackupUrls.Count() - 1
+                                if m.liveBackupUrls[i] = preferredUrl
+                                    matchIndex = i
+                                    matchCount = matchCount + 1
+                                end if
+                            end for
+                            if matchCount = 1
+                                if Type(m.liveBackupHeaders[matchIndex]) = "roAssociativeArray" then fallbackIndex = matchIndex
+                            end if
                         end if
-                    end for
-                    if matchCount = 1
-                        if Type(m.liveBackupHeaders[matchIndex]) = "roAssociativeArray" then fallbackIndex = matchIndex
                     end if
                 end if
             end if
