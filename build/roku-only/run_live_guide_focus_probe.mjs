@@ -17,7 +17,7 @@ const work = mkdtempSync(join(tmpdir(), "xpr-live-guide-focus-"));
 try {
   writeFileSync(join(work, "manifest"), "title=Live guide focus probe\nmajor_version=1\n");
   const script = join(work, "probe.brs");
-  writeFileSync(script, [...code, ...["live_guide_focus_fixture.brs", "check_value.brs"].map(
+  writeFileSync(script, [...code, ...["LiveGuideFocusFixture.brs", "check_value.brs"].map(
     (name) => readFileSync(new URL(name, base), "utf8"))].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);
