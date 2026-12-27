@@ -1,0 +1,2 @@
+Bridge_sha256=d4990f8c29ccd6e8da7c4ebeb86d42dcb89ac2896c1030349a5f95d0c565cf54
+PASS GET /ping dispatch, JSON and EOF

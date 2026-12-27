@@ -323,14 +323,8 @@ namespace XuperTvBridge
 
                     if (method == "GET" && path == "/ping")
                     {
-                        string json = new JavaScriptSerializer().Serialize(new
-                        {
-                            ok = true,
-                            name = "XuperTV-Puente-PC",
-                            encoder = encoderName,
-                            ip = localIp,
-                            port = DefaultPort
-                        });
+                        string json = new JavaScriptSerializer().Serialize(
+                            BuildPingStatus(encoderName, localIp, DefaultPort));
                         SendJson(ns, 200, json);
                         return;
                     }
@@ -367,6 +361,11 @@ namespace XuperTvBridge
                 }
             }
             catch { }
+        }
+
+        private static object BuildPingStatus(string encoder, string ip, int port)
+        {
+            return new { ok = true, name = "XuperTV-Puente-PC", encoder, ip, port };
         }
 
         // Permite controlar las fronteras de proceso y presentación sin sustituir
