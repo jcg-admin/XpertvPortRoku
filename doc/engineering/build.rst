@@ -19,8 +19,12 @@ duplicarlos. Si Git Bash expone Python con otro nombre, usa por ejemplo
 
 Para preparar sólo el árbol del canal desde la revisión adjudicada, usa
 ``python -B build/roku/prepare_sources.py --revision OID --proof RECIBO DIRECTORIO``.
-El directorio temporal de salida debe ser nuevo y estar fuera de
-``dist/``. Esta operación no empaqueta ni reemplaza la cualificación.
+Usa dos destinos directos, nuevos y separados: el recibo no puede estar
+dentro del árbol y ninguno debe estar en ``dist/``. La preparación
+rechaza un recibo existente antes de tocar la salida. Si falla, elimina
+la reserva que abrió para este intento. Una interrupción abrupta exige
+reconciliar ambos destinos antes de repetir; no hay transacción entre dos
+archivos. La operación no empaqueta ni sustituye la cualificación.
 
 El primer comando inventaría las fuentes de ``xupertv-roku/`` sin generar
 un ZIP ni acreditar funcionamiento Roku-only. La preparación de fuentes

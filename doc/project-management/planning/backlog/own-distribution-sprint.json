@@ -46,7 +46,8 @@
         ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/stage-proof.json",
         ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/owned-directplay.log",
         ".agents/workspace/connection-lifecycle/runs/coord-value-sprint/receipt.json",
-        ".agents/workspace/connection-lifecycle/runs/coord-detail-codec-owner/receipt.json"
+        ".agents/workspace/connection-lifecycle/runs/coord-detail-codec-owner/receipt.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-grid-probe-result/receipt.json"
       ],
       "done": "Resolver defectos críticos conocidos de activación, Live y VOD.",
       "residual": "Ventana terminal HLS y avance VOD corregidos localmente. Falta observar activación, Live/VOD, subtítulos, audio y recuperación en Roku físico con revisión exacta.",
@@ -79,7 +80,7 @@
         "build/roku/prepare_sources.py"
       ],
       "done": "Consolidar xupertv-roku/, xupertv-desktop/, build/{roku,desktop}/, tests/{roku,desktop}/, doc/ y .agents/; separar fuentes, pruebas y herramientas auxiliares.",
-      "residual": "Fuentes separadas; preparación y gate Roku y preflight Desktop viven en sus rutas de producto. La preparación mantiene 98 miembros sobre la misma entrada Git. Falta cualificar las rutas de construcción autorizada y completar la separación de pruebas de producto y expedientes.",
+      "residual": "La preparación exige árbol y recibo nuevos, directos y separados. Los 98 miembros conservan identidad. Falta cualificar las rutas de construcción autorizada y completar la separación de pruebas de producto y expedientes.",
       "priority": "P0"
     },
     {
@@ -109,7 +110,7 @@
         "build/desktop/crossbuild.py"
       ],
       "done": "Independizar Bridge e Installer en xupertv-desktop/{bridge,installer}/ con sus proyectos net48, recursos y pruebas propias.",
-      "residual": "El plan Desktop verifica el C# declarado por sus proyectos net48 y el recurso del Installer sigue sujeto al paquete propio. Faltan construcción autorizada y cualificación Windows.",
+      "residual": "El plan Desktop exige un Compile directo e incondicional en los proyectos net48. El recurso del Installer sigue sujeto al paquete propio. Faltan construcción autorizada y cualificación Windows.",
       "priority": "P0"
     },
     {
@@ -225,7 +226,7 @@
         "build/test_verify_distribution.py"
       ],
       "done": "Construir en dist/ los tres distribuibles propios autorizados y verificar procedencia Git, versiones, herramientas, dependencias, resultados y SHA-256.",
-      "residual": "Verificador de manifiesto y hashes probado en fixtures; no otorga autorización ni cualificación. Falta usarlo sobre las tres salidas autorizadas y verificar el recurso embebido real.",
+      "residual": "El verificador confronta los mismos bytes del manifiesto que analiza y valida los hashes del producto. Sigue pendiente usarlo sobre salidas autorizadas y verificar el recurso embebido real.",
       "priority": "P0",
       "criteria": [
         {
