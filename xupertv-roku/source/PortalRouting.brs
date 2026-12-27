@@ -48,14 +48,19 @@ function Api_PortalHosts(config = invalid as Dynamic) as Object
     end if
     return Api_DefaultPortalHosts()
 end function
+function Api_RemovePortalUrlScheme(url as String) as String
+    if LCase(Left(url, 8)) = "https://" then return Mid(url, 9)
+    if LCase(Left(url, 7)) = "http://" then return Mid(url, 8)
+    return url
+end function
 function Api_HostFromUrl(u as String) as String
-    s = SafeStr(u).Replace("https://", "").Replace("http://", "")
+    s = Api_RemovePortalUrlScheme(u)
     sp = Instr(1, s, "/")
     if sp > 0 then s = Left(s, sp - 1)
     return s.Trim()
 end function
 function Api_BasePathOf(baseUrl as String) as String
-    s = SafeStr(baseUrl).Replace("https://", "").Replace("http://", "")
+    s = Api_RemovePortalUrlScheme(baseUrl)
     sp = Instr(1, s, "/")
     if sp > 0 then return Mid(s, sp)
     return "/api/portalCore"
