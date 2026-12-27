@@ -43,6 +43,7 @@
         ".agents/workspace/product-characterization/runs/coord-renderer-retry/handoff-green.log",
         "build/roku-only/node/terminal_video_retry_scope.green.log",
         "build/roku-only/node/direct_vod_retry.green.log",
+        "build/roku-only/node/video_state_context.green.log",
         ".agents/workspace/product-characterization/runs/coord-media-specialties/network-green.log"
       ],
       "kind": "workstream",
@@ -532,7 +533,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "Separar instalación, buffering, playing, recuperación y cierre; explicitar los eventos indistinguibles.",
       "test": "Cambio A→B, error antes y después del primer buffering, STOP y respuesta de una fuente retirada.",
-      "residual": "Posición y formato de A no proyectan durante la ventana anterior a instalar B. Sigue pendiente distinguir avisos escalares idénticos de A y B después de instalar la nueva fuente en el mismo nodo.",
+      "residual": "Posición y formato de A no se publican antes de instalar B. Para state, GetInfo descarta el contexto anterior cuando el aviso ya estaba encolado. Si el productor A escribe después del cambio en el mismo nodo, la captura pertenece a B y sigue sin identificar al productor.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/live_proxy_title_transition.green.log",

@@ -323,3 +323,19 @@ dato. No se usaron medios del ejemplo. Red conserva el timeout de 6 s
 y cancela el sondeo incompleto ante un aviso ajeno en su puerto privado.
 Es limpieza defensiva probada con dobles, no evidencia de una fuga o de
 recuperación real de red.
+
+### Estado encolado al reutilizar Video
+
+Desde Roku OS 9.3, [ifSGNodeField](https://developer.roku.com/dev/docs/ifsgnodefield)
+permite pedir contexto al registrar un observador. El aviso de `state`
+captura la marca de instalación del nodo cuando cambia el campo. Si
+ambos registros se confirman, un aviso ya encolado con la marca anterior
+no modifica el intento nuevo aunque coincidan emisor y valor. Si no se
+puede registrar el contexto, sigue activa la observación convencional.
+
+La marca no identifica al decodificador que escribió el estado. Si el
+productor anterior modifica el mismo nodo después de instalar el nuevo
+contenido, el aviso puede traer la marca nueva. La prueba dirigida
+conserva ese caso como indistinguible; no lo contabiliza como problema
+resuelto. No se extendió el filtro a posición, formato ni pistas.
+Entrega de avisos, memoria y continuidad del hardware siguen `NOT_RUN`.
