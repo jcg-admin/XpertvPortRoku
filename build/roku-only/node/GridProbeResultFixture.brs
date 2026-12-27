@@ -21,6 +21,7 @@ sub SaveVodCodec(key as String, itemId as String, codec as String)
     m.writes = m.writes + 1
 end sub
 sub ApplyTileCodecBadge(bg as Object, lbl as Object, codec as String)
+    lbl.applied = codec
 end sub
 sub RenderVodDetail()
 end sub
@@ -59,5 +60,27 @@ sub Main()
     OnGridCodecProbeDone(Notice(activeNode,true))
     OnCodecProbeResult(Notice(activeNode,result))
     check_value("Queued result for the completed batch is still delivered", 2, m.writes)
+    CheckEditionBadge(activeNode)
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckEditionBadge(owner as Object)
+    m.codecResultOwner = owner
+    m.writes = 0
+    label = {applied:""}
+    m.renderedTiles = [{code:"title",key:"title|edition-new",codecBg:{},codecLbl:label}]
+    OnCodecProbeResult(Notice(owner,{generation:11,key:"title|edition-old",id:"title",codec:"H.265/HEVC"}))
+    check_value("A result for another edition cannot paint the visible badge", "", label.applied)
+    label.applied = ""
+    OnCodecProbeResult(Notice(owner,{generation:11,key:"",id:"title",codec:"H.265/HEVC"}))
+    check_value("An unkeyed result cannot paint a versioned badge", "", label.applied)
+    OnCodecProbeResult(Notice(owner,{generation:11,key:"title|edition-new",id:"title",codec:"H.264/AVC"}))
+    check_value("Exact version paints while all owned observations reach the existing cache", true, label.applied = "H.264/AVC" and m.writes = 3)
+    m.detailProbeTask = owner
+    m.detailProbeGen = 22
+    label.applied = ""
+    OnDetailCodecProbeResult(Notice(owner,{generation:22,key:"title|edition-old",id:"title",codec:"H.265/HEVC"}))
+    check_value("A detail probe cannot paint a grid tile from another edition", "", label.applied)
+    OnDetailCodecProbeResult(Notice(owner,{generation:22,key:"title|edition-new",id:"title",codec:"H.264/AVC"}))
+    check_value("A matching detail probe still paints the grid badge", "H.264/AVC", label.applied)
 end sub
