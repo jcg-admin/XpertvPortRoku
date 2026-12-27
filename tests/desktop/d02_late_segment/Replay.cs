@@ -43,6 +43,33 @@ internal sealed partial class Replay
             File.WriteAllText(Path.Combine(former, "seg.ts"), "retired-fixture");
             File.WriteAllText(Path.Combine(successor, "seg.ts"), "successor-fixture");
             var bridge = new Replay { activeDir = former };
+            foreach (string temporary in new[] { "seg.ts.tmp", "index.m3u8.TMP" })
+            {
+                File.WriteAllText(Path.Combine(former, temporary), "unpublished-characters");
+                using (var transport = new MemoryStream())
+                {
+                    bool read = false;
+                    bridge.HandleHlsFile(transport, "/hls/same/" + temporary, _ =>
+                    {
+                        read = true;
+                        return Encoding.ASCII.GetBytes("unpublished-characters");
+                    });
+                    string response = Encoding.ASCII.GetString(transport.ToArray());
+                    Check(!read && response.StartsWith("HTTP/1.1 404") &&
+                        response.IndexOf("unpublished-characters", StringComparison.Ordinal) < 0,
+                        "Temporary HLS name is rejected before reading: " + temporary);
+                }
+            }
+            using (var transport = new MemoryStream())
+            {
+                const string playlist = "#EXTM3U\n#EXTINF:2.0,\nseg.ts\n";
+                File.WriteAllText(Path.Combine(former, "index.m3u8"), playlist);
+                bridge.HandleHlsFile(transport, "/hls/same/index.m3u8");
+                string response = Encoding.ASCII.GetString(transport.ToArray());
+                Check(response.StartsWith("HTTP/1.1 200") &&
+                    response.Contains("application/vnd.apple.mpegurl") && response.EndsWith(playlist),
+                    "Published playlist remains available");
+            }
             Action delayedCleanup = null;
             using (var transport = new FirstWrite())
             {
