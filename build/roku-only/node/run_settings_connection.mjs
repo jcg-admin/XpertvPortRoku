@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {dirname, join, resolve} from "node:path";
 
 const [interpreter, file, phase] = process.argv.slice(2);
-assert.ok(["red", "green", "characterize"].includes(phase));
+assert.ok(["red", "green", "characterize", "reopened"].includes(phase));
 const code = readFileSync(file, "utf8");
 const bodies = [code.match(/^sub OnSettingsShown\([^(\r\n]*\)[\s\S]*?^end sub/m)?.[0]];
 if (code.includes("sub ShowConnectionSnapshot(")) {
@@ -30,15 +30,20 @@ try {
     ...bodies.map((body) => body.replaceAll('CreateObject("roDeviceInfo")', "FixtureNetwork()")),
     ...["SettingsConnectionTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
-        .replace("m.failures = 0", "m.failures = 0\n    m.checkSamples = " + (phase === "characterize"))),
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkSamples = " + (["characterize", "reopened"].includes(phase)) + "\n    m.checkReopen = " + (phase === "reopened"))),
   ].join("\n"));
+  if (phase === "reopened") {
+    assert.match(bodies[0], /ShowConnectionSnapshot\(CreateObject\("roDeviceInfo"\)\)/);
+    assert.match(bodies[1], /deviceInfo\.GetInternetStatus\(\)/);
+    assert.doesNotMatch(bodies.slice(0, 2).join("\n"), /(?:Bridge|roUrlTransfer|roRegistrySection|GetIpAddress)/i);
+  }
   const result = spawnSync(resolve(interpreter), ["-r", root, script], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
-  assert.deepEqual(outcomes, Array(phase === "characterize" ? 7 : 5).fill(phase === "red" ? "FAIL" : "PASS"));
+  assert.deepEqual(outcomes, Array(phase === "reopened" ? 12 : phase === "characterize" ? 7 : 5).fill(phase === "red" ? "FAIL" : "PASS"));
 } finally {
   rmSync(root, {recursive: true, force: true});
 }

@@ -74,5 +74,21 @@ sub Main()
         OnSettingsShown({GetData:FixtureVisibility,shown:false})
         check_value("A hidden refresh samples no status", 2, device.samples)
     end if
+    if m.checkReopen = true
+        m.top.visible = true
+        m.device.online = false
+        OnSettingsShown({GetData:FixtureVisibility,shown:true})
+        check_value("Reopened Settings can report cached offline", "Internet (estado guardado por Roku): sin conexión.", m.diagnostic.text)
+        m.top.visible = false
+        m.device.online = true
+        OnSettingsShown({GetData:FixtureVisibility,shown:false})
+        OnSettingsShown({GetData:FixtureVisibility,shown:true})
+        check_value("Queued show callback while hidden cannot update the snapshot", 3, device.samples)
+        check_value("Cached offline remains displayed while hidden", "Internet (estado guardado por Roku): sin conexión.", m.diagnostic.text)
+        m.top.visible = true
+        OnSettingsShown({GetData:FixtureVisibility,shown:true})
+        check_value("Reopening reads the recovered Roku cache exactly once", 4, device.samples)
+        check_value("Reopening displays cached recovery, not live provider status", "Internet (estado guardado por Roku): con conexión.", m.diagnostic.text)
+    end if
     print "FAILURES=";m.failures
 end sub
