@@ -2358,9 +2358,10 @@ sub CycleVodFilter()
     firstPagePending = firstPageUnresolved and m.vodLoadingMore = true and m.itemTask <> invalid
     firstPageError = firstPageUnresolved and m.vodPage = 0 and m.gridState = "error"
     searchPending = m.NAV[m.navIdx].id = "search" and m.searchTask <> invalid and m.gridState = "loading"
+    searchError = m.NAV[m.navIdx].id = "search" and m.gridState = "error" and m.gridErrorScope = "search"
     ApplyVodFilter(true)
     if firstPagePending or searchPending then m.gridState = "loading"
-    if firstPageError then m.gridState = "error"
+    if firstPageError or searchError then m.gridState = "error"
     ShowUiNotice("Filtro: " + VodFilterLabel() + " (" + m.items.Count().ToStr() + " títulos)")
     RenderHeader() : RenderGrid()
     MaybeLoadMoreVod()
