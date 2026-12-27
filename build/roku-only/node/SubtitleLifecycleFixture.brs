@@ -83,5 +83,31 @@ sub Main()
         LoadSub("missing-task")
         check_value("Missing subtitle task gives a controlled notice", true, m.srtTask = invalid and not m.subGroup.visible and m.notice = "No se pudieron cargar los subtítulos")
     end if
+    if CheckSubtitleUrlIdentity()
+        CheckExactSubtitleUrlCache()
+    end if
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckExactSubtitleUrlCache()
+    ResetSubContent()
+    m.subLangIdx = 0
+    m.video.position = 0.75
+    upperUrl = "https://media.example.invalid/Captions.srt?track=Es"
+    lowerUrl = "https://media.example.invalid/captions.srt?track=es"
+    firstTask = {ObserveField:ObserveFixtureCues, IsSameNode:SameTask, UnobserveField:StopObserving, observeAccepted:true}
+    nextTask = {ObserveField:ObserveFixtureCues, IsSameNode:SameTask, UnobserveField:StopObserving, observeAccepted:true}
+    m.nextSubtitleTask = firstTask
+    LoadSub(upperUrl)
+    OnSrtParsed({GetRoSGNode:ReadNode, GetData:ReadCues, node:firstTask, cues:[{s:0.5, e:1.0, t:"Upper"}]})
+    m.nextSubtitleTask = invalid
+    LoadSub(upperUrl)
+    check_value("An identical subtitle URL reuses the cached cues", true, m.srtTask = invalid and m.subLabel.text = "Upper")
+    m.nextSubtitleTask = nextTask
+    LoadSub(lowerUrl)
+    check_value("A distinct case-sensitive URL requests its own cues", true, m.srtTask <> invalid and nextTask.control = "RUN" and not m.subGroup.visible)
+    OnSrtParsed({GetRoSGNode:ReadNode, GetData:ReadCues, node:nextTask, cues:[{s:0.5, e:1.0, t:"Lower"}]})
+    check_value("A differently cased URL renders its own cues", "Lower", m.subLabel.text)
+    LoadSub(upperUrl)
+    check_value("Both exact subtitle URLs retain separate cache entries", true, m.subCache.Count() = 2 and m.subLabel.text = "Upper")
 end sub
