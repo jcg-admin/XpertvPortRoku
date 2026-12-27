@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
+import stat
 import subprocess
 import sys
 
@@ -24,10 +25,25 @@ def source_identity(root: Path, revision: str, path: str) -> dict:
     ).decode("ascii").strip()
     if resolved != revision:
         raise ValueError("Expected an exact commit object")
+    mode = subprocess.check_output(
+        [*git, "--literal-pathspecs", "ls-tree", "--format=%(objectmode)",
+         revision, "--", path], timeout=10
+    ).strip()
+    if mode not in (b"100644", b"100755"):
+        raise ValueError("Expected a regular Git source file")
+    local = root
+    for part in portable.parts:
+        local /= part
+        entry = local.lstat()
+        attrs = getattr(entry, "st_file_attributes", 0)
+        if stat.S_ISLNK(entry.st_mode) or attrs & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError("Expected a regular checkout path without links")
+    if not stat.S_ISREG(entry.st_mode):
+        raise ValueError("Expected a regular checkout source file")
     canonical = subprocess.check_output(
         [*git, "cat-file", "blob", f"{revision}:{path}"], timeout=10
     )
-    worktree = root.joinpath(*portable.parts).read_bytes()
+    worktree = local.read_bytes()
     return {
         "revision": revision,
         "path": path,
