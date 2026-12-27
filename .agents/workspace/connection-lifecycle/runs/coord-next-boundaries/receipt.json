@@ -1,0 +1,106 @@
+{
+  "base_commit": "03beb27a0a359835c5cdc9e3c55a8f1833b3d0f3",
+  "base_source_revision": "c2660477b967cca10bb8a71e1e150ddb94ba5676",
+  "source_revision": "5db53a88d5c035f24e51917df137b271bc8b6738",
+  "physical": "NOT_RUN",
+  "package_generated": false,
+  "remaining_python": 46,
+  "changed_paths": [
+    "xupertv-roku/components/DebugScreen.brs",
+    "xupertv-roku/components/DebugScreen.xml",
+    "xupertv-roku/components/HomeScreen.brs",
+    "xupertv-roku/components/Tasks/ManifestProxy.brs",
+    "xupertv-roku/components/Tasks/SubtitleTask.brs",
+    "xupertv-roku/source/DebugStatusPresentation.brs"
+  ],
+  "scopes": [
+    {
+      "scope": "srt_whitespace_separator",
+      "label": "Separar cues SRT con espacios o tabuladores",
+      "green_product_paths": [
+        "xupertv-roku/components/Tasks/SubtitleTask.brs"
+      ],
+      "red": {
+        "revision": "d35393d3862671774be5e56c1c4344968eee6286",
+        "path": "build/roku-only/node/srt_separator.red.log",
+        "sha256": "692db8a60eaecb131ad0c643f0ab983f427fd04d4665833faec04c49a74d79c5",
+        "pass": 2,
+        "fail": 2
+      },
+      "green": {
+        "revision": "dc5f63718d5240c5be01d604cecb8c39775edba0",
+        "path": "build/roku-only/node/srt_separator.green.log",
+        "sha256": "28af927c6c2a0c75b096f5832187e8c1747549a2f3b61f939e7b46009efff5d4",
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "hls_opaque_sequence",
+      "label": "Conservar segmentos sin extensión en secuencia HLS explícita",
+      "green_product_paths": [
+        "xupertv-roku/components/Tasks/ManifestProxy.brs"
+      ],
+      "red": {
+        "revision": "fd4b7554eb19481e942d33a6bd19e5a4994b1730",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-opaque-manifest/red.log",
+        "sha256": "40352b754bc2c26e8b965aba0dd6635b31360f8b0dd3476f0f55b451a322520f",
+        "pass": 2,
+        "fail": 2
+      },
+      "green": {
+        "revision": "a169cf2042884d8f9278ffcd0ea46cd8eb4b3e2d",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-opaque-manifest/green.log",
+        "sha256": "cf40648b248a7d67dcd9f9170590c7edc67a6ec2bd1c2eda37b1459336852ed9",
+        "pass": 4,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "vod_malformed_page_rows",
+      "label": "Excluir las entradas no objeto de las filas VOD",
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ],
+      "red": {
+        "revision": "a6c5bb39e19d4355d9ba7b6b108a8ed6a5025283",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-vod-page-row-shape/red.log",
+        "sha256": "53978e93bac064a209b682ecb8fe303a2acc10f3b4cc8f571138fa2a293ad7ab",
+        "pass": 1,
+        "fail": 3
+      },
+      "green": {
+        "revision": "28042862bfa530858d0af80d96a041395b5a241c",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-vod-page-row-shape/green.log",
+        "sha256": "78f49e680e873b63d995bf20eaf929cc44d83d625ed5d758d4cf6e076405e78c",
+        "pass": 4,
+        "fail": 0
+      }
+    }
+  ],
+  "characterizations": [
+    {
+      "scope": "debug_header_presentation",
+      "product_paths": [
+        "xupertv-roku/components/DebugScreen.brs",
+        "xupertv-roku/components/DebugScreen.xml",
+        "xupertv-roku/source/DebugStatusPresentation.brs"
+      ],
+      "before": {
+        "revision": "1276e23bdc2402cd43ef1b160798070020aa1f0c",
+        "path": ".agents/workspace/product-characterization/runs/coord-debug-header/before.log",
+        "sha256": "90e848627dac8af74639fe24fed9ec3e74538ba92f71e4f322e4c3a307c010fe"
+      },
+      "after": {
+        "revision": "5db53a88d5c035f24e51917df137b271bc8b6738",
+        "path": ".agents/workspace/product-characterization/runs/coord-debug-header/after.log",
+        "sha256": "90e848627dac8af74639fe24fed9ec3e74538ba92f71e4f322e4c3a307c010fe"
+      }
+    }
+  ],
+  "evidence": {
+    "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
+    "python-guard.json": "1531584cf928c0ef203819122cbfabce49a6efa78a1cb865b8a6e74955ddc1a4",
+    "runtime-current.log": "beb9318a5f8e58b8ef49d158f0b907e551de1537fd8e41cb6c7664f791d83a8d"
+  }
+}

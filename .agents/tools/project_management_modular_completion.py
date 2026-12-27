@@ -6,6 +6,7 @@ import re
 
 import project_management_reconciliation as audit
 from project_management_remaining_work import named_rows
+from project_management_runtime_moves import validate_fmp4_truncation
 
 SOURCE = "doc/project-management/planning/quality/modular-completion.json"
 STATES = {"completed_local", "awaiting_qualification"}
@@ -40,6 +41,10 @@ def verify_observation(root, record):
         if not (any(re.fullmatch(rf"Ran {count} tests? in .+", line) for line in lines)
                 and lines[-1:] == ["OK"]):
             raise ValueError("Invalid scoped simulated Desktop completion count")
+    elif evidence["kind"] == "local_fmp4_fragment_probe":
+        if count != 1 or record["state"] != "completed_local":
+            raise ValueError("A loopback fixture is one local observation")
+        validate_fmp4_truncation(json.loads(raw))
     else:
         raise ValueError("Unknown modular completion medium")
     return str(path), revision, count, evidence["kind"], evidence["sha256"]

@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+NEXT_BOUNDARIES_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-next-boundaries/receipt.json"
 CURRENT_SCOPE_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-current-scope/receipt.json"
 BOUNDED_COMPLETION_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-bounded-completion/receipt.json"
 PARALLEL_C06_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/receipt.json"
@@ -166,7 +167,7 @@ def verified_source_revision(root):
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
                     RESPONSIBILITY_SPLIT_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT,
-                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT):
+                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT, NEXT_BOUNDARIES_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -178,7 +179,7 @@ def verified_source_revision(root):
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
-                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT):
+                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT, NEXT_BOUNDARIES_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -244,6 +245,8 @@ def verified_source_revision(root):
         if locator == CURRENT_SCOPE_RECEIPT:
             check_mixed_characterization(root, receipt, {"settings_option_navigation": 8})
             check_local_fmp4_truncation(root, locator)
+        if locator == NEXT_BOUNDARIES_RECEIPT:
+            check_mixed_characterization(root, receipt, {"debug_header_presentation": 11})
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -612,11 +615,23 @@ def check_local_fmp4_truncation(root, locator):
     """No equipara el éxito HTTP con continuidad ni reproducción en Roku."""
     folder = Path(locator).parent
     report = audit.read(root, str(folder / "fmp4-loopback.json"))
+    validate_fmp4_truncation(report)
+
+
+def validate_fmp4_truncation(report):
+    """Verifica reducción y restauración del fixture, sin admitir resultados nativos."""
     case = report["fmp4FragmentTruncation"]
+    endpoint = case["member"]
+    responses = [row["bytes"] for row in report["requests"]
+                 if row["path"] == endpoint and row["status"] == 200]
     if (report["physical"] != "NOT_RUN" or report["native_video_node"] != "NOT_RUN"
             or case["httpStatus"] != 200 or case["truncated"]["frames"] != 24
             or case["restored"]["frames"] != 48 or case["prefixPtsIdentical"] is not True
-            or not 0 < case["truncatedBytes"] < case["completeBytes"]):
+            or not 0 < case["truncatedBytes"] < case["completeBytes"]
+            or responses[-2:] != [case["truncatedBytes"], case["completeBytes"]]
+            or case["restored"] != report["fmp4InitLoss"]["complete"]
+            or case["truncated"]["firstPts"] != case["restored"]["firstPts"]
+            or case["truncated"]["lastPts"] >= case["restored"]["lastPts"]):
         raise ValueError("Local fMP4 fragment evidence differs")
 
 

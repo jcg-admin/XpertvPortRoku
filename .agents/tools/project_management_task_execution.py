@@ -7,7 +7,7 @@ import project_management_reconciliation as audit
 from project_management_runtime_moves import (
     CATALOG_CONTEXT_RECEIPT, CATALOG_PLAYBACK_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
     MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-    CURRENT_SCOPE_RECEIPT, BOUNDED_COMPLETION_RECEIPT, PARALLEL_C06_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, REFERENCE_CUSTODY_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SEARCH_OVERLAY_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT, RESPONSIBILITY_SPLIT_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
+    NEXT_BOUNDARIES_RECEIPT, CURRENT_SCOPE_RECEIPT, BOUNDED_COMPLETION_RECEIPT, PARALLEL_C06_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, REFERENCE_CUSTODY_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SEARCH_OVERLAY_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT, RESPONSIBILITY_SPLIT_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
 )
 
 C06 = "XPR-TSK-ASIS-C06-01"
@@ -79,6 +79,8 @@ def apply(root, sheets, summary):
                           if (root / BOUNDED_COMPLETION_RECEIPT).is_file() else None)
     current_scope = (audit.read(root, CURRENT_SCOPE_RECEIPT)
                      if (root / CURRENT_SCOPE_RECEIPT).is_file() else None)
+    next_boundaries = (audit.read(root, NEXT_BOUNDARIES_RECEIPT)
+                       if (root / NEXT_BOUNDARIES_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -258,6 +260,10 @@ def apply(root, sheets, summary):
                 revision = current_scope["source_revision"]
                 active = "Correcciones locales de VOD, TS, subtítulos y catálogo; extracción en Ajustes."
                 progress = "Cinco ciclos TDD, una caracterización equivalente y fMP4 sintético; sin Roku físico."
+            if next_boundaries:
+                revision = next_boundaries["source_revision"]
+                active = "Controles de HLS, paginación VOD, SRT y texto diagnóstico."
+                progress = "Tres correcciones probadas y una extracción equivalente; sin cualificación Roku."
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,
                     blocker or None, following])

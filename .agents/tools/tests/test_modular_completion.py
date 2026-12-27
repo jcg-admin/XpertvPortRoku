@@ -12,6 +12,20 @@ sys.path.insert(0, str(TOOLS))
 import project_management_modular_completion as completion
 
 
+class LoopbackCompletionTest(unittest.TestCase):
+    def test_fmp4_probe_requires_body_contrast_and_local_scope(self):
+        root = TOOLS.parents[1]
+        path = (".agents/workspace/connection-lifecycle/runs/"
+                "coord-current-scope/fmp4-loopback.json")
+        completion.validate_fmp4_truncation(completion.audit.read(root, path))
+        for field in ("physical", "native_video_node", "requests"):
+            with self.subTest(field=field):
+                report = completion.audit.read(root, path)
+                report[field] = [] if field == "requests" else "PASS"
+                with self.assertRaisesRegex(ValueError, "Local fMP4 fragment evidence"):
+                    completion.validate_fmp4_truncation(report)
+
+
 class ModularCompletionTest(unittest.TestCase):
     def setUp(self):
         self.parents = {"existing": {"Planning kind": "increment", "PBI": "PBI"}}

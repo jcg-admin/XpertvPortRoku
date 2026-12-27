@@ -1,6 +1,6 @@
 {
   "authority": "XPR-COORD-01",
-  "cutoff_base": "f5dd43ded06278f97701413d7245958dae6653d9",
+  "cutoff_base": "03beb27a0a359835c5cdc9e3c55a8f1833b3d0f3",
   "scope": "local_deliverable_criteria_not_parent_acceptance",
   "items": [
     {
@@ -286,6 +286,120 @@
         "sha256": "b435430d1a49fcbff765c47b8c2b8c29f5b48367d0f1c778e370415beef6f416",
         "kind": "simulated_desktop_layout",
         "passed": 2
+      }
+    },
+    {
+      "key": "srt-whitespace-separation",
+      "parent": "subtitle-position-boundary",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Una línea separadora con espacios o tabuladores no une cues SRT.",
+      "outcome": "Cuatro pruebas del parser productivo distinguen separadores comunes, con espacios, con tabulador y el cue final.",
+      "residual": "Faltan visualización, selección y persistencia real de pistas.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "dc5f63718d5240c5be01d604cecb8c39775edba0",
+        "path": "build/roku-only/node/srt_separator.green.log",
+        "sha256": "28af927c6c2a0c75b096f5832187e8c1747549a2f3b61f939e7b46009efff5d4",
+        "kind": "bright_script",
+        "passed": 4
+      }
+    },
+    {
+      "key": "hls-opaque-sequenced-segments",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar las URI opacas con EXTINF y secuencia explícita sin admitir líneas aisladas.",
+      "outcome": "Cuatro pruebas del ingestor preservan bloques y parámetros del segmento.",
+      "residual": "No demuestra reproducción ni reconexión del nodo Video Roku.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "a169cf2042884d8f9278ffcd0ea46cd8eb4b3e2d",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-opaque-manifest/green.log",
+        "sha256": "cf40648b248a7d67dcd9f9170590c7edc67a6ec2bd1c2eda37b1459336852ed9",
+        "kind": "bright_script",
+        "passed": 4
+      }
+    },
+    {
+      "key": "vod-page-object-entries",
+      "parent": "catalog-pagination-owner",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Las entradas no objeto no se incorporan ni crean avance ficticio en la página VOD.",
+      "outcome": "Cuatro controles del consumidor conservan orden válido, objetos sin ID y deduplicación.",
+      "residual": "Faltan recorridos completos de sección y transportes del proveedor.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "28042862bfa530858d0af80d96a041395b5a241c",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-vod-page-row-shape/green.log",
+        "sha256": "78f49e680e873b63d995bf20eaf929cc44d83d625ed5d758d4cf6e076405e78c",
+        "kind": "bright_script",
+        "passed": 4
+      }
+    },
+    {
+      "key": "ts-partial-write-cursor",
+      "parent": "ts-proxy-transfer-lifetime",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Preservar el cursor al escribir parcialmente, reintentar y cancelar sin duplicar bytes.",
+      "outcome": "Nueve comprobaciones con el productor y dobles de socket verifican bytes, posición, longitud y cancelación.",
+      "residual": "No acredita el cierre con sockets Roku ni la temporización física.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "ea6ff5b07ba9edba5187fd6601238d69def2dcdc",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-ts-partial-write/current.log",
+        "sha256": "d039d9f2e3683ed230fb6a6ccf609b35d4fc8cf7a0197c78b2038bf3923e8885",
+        "kind": "bright_script",
+        "passed": 9
+      }
+    },
+    {
+      "key": "bridge-sid-replay-source-location",
+      "parent": "bridge-active-source-consumers",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Resolver la fuente de Bridge para el arnés SID en ambos árboles y rechazar duplicación.",
+      "outcome": "Dos controles con SDK inerte extraen las mismas declaraciones o bloquean antes de lanzar procesos.",
+      "residual": "Pendientes otros consumidores y cualificación Windows.",
+      "qualification_obligation": "XPR-COORD-OBL-PROFILES",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "0efdf65f549201e5144890a28c875e52da7cf0dc",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-reused-sid-layout/green.log",
+        "sha256": "59a878c070d1ff15ce9aa553c0803e5e8b58bd2eeb4054a2d44028f357e1aff7",
+        "kind": "simulated_desktop_layout",
+        "passed": 2
+      }
+    },
+    {
+      "key": "fmp4-http-success-truncated-fragment",
+      "parent": "manifest-segment-recovery",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Detectar un fragmento incompleto pese a recibir HTTP 200 y restablecer cuadros con una nueva sonda.",
+      "outcome": "Una prueba HTTP local obtiene 24 de 48 cuadros y recupera la secuencia al restituir los bytes.",
+      "residual": "No acredita recuperación en la misma sesión ni calidad del CDN o reproducción Roku.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "03beb27a0a359835c5cdc9e3c55a8f1833b3d0f3",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-current-scope/fmp4-loopback.json",
+        "sha256": "ff24b68bef261650af3fd342c05f8cc3f9a4a01ef053231608027ffaa4b86244",
+        "kind": "local_fmp4_fragment_probe",
+        "passed": 1
       }
     }
   ]
