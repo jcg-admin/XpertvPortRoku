@@ -125,6 +125,7 @@ sub Main()
     CheckFilterAfterFirstPageError()
     CheckContinueFilteredCatalog()
     CheckFilteredContinuationNotice()
+    CheckLockedCategoryRetiresVodPage()
     CheckMalformedLaterPage()
     print "FAILURES="; m.failures.ToStr()
 end sub
@@ -356,4 +357,22 @@ sub CheckNestedVodIdentities()
     invalidGroup = [{contentId:{id:"bad"}}, {contentId:["bad"]}]
     OnVodPageResp(EventFor(m.itemTask, {assetList:invalidGroup,totalSize:10}))
     check_value("Page of nested IDs stays retryable", true, m.vodPage = 1 and m.vodFailedPage = 2 and m.rawItems.Count() = 2 and m.gridIdx = 1)
+end sub
+
+function IsCatAdult(category as Object) as Boolean
+    return category.tag = "locked"
+end function
+sub ClosePlayer()
+end sub
+sub CheckLockedCategoryRetiresVodPage()
+    PreparePage()
+    m.categories.Push({tag:"locked"})
+    m.player = {visible:false}
+    m.adultUnlocked = false
+    m.liveFullscreen = false
+    previousPage = m.itemTask
+    ChooseCat(1)
+    check_value("Locked category retires the old page request", true, m.itemTask = invalid and previousPage.control = "STOP" and not m.vodLoadingMore)
+    OnVodPageResp(EventFor(previousPage, {assetList:[{contentId:"C"}],totalSize:3}))
+    check_value("Previous category cannot replace locked state or focus", true, m.gridState = "locked" and m.catIdx = 1 and m.vodPage = 1 and m.gridIdx = 1 and m.rowOffset = 3 and m.items.Count() = 2 and m.items[1].contentId = "B")
 end sub

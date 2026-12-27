@@ -6,8 +6,9 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
 const [brs, source, requestedPhase] = process.argv.slice(2);
+const categoryRetirement = requestedPhase === "category-retirement";
 const identityRows = ["identity-red", "identity-green"].includes(requestedPhase);
-const phase = identityRows || ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
+const phase = categoryRetirement || identityRows || ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
 assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "filtered-red", "filtered-page-red", "first-page-red", "filter-pending-red", "filter-error-red", "green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
@@ -27,6 +28,7 @@ function extract(name, fallback) {
   return matches[0][0];
 }
 if (["filter-pending-red", "filter-error-red", "green"].includes(phase)) symbols.push("CycleVodFilter");
+if (categoryRetirement) symbols.push("ChooseCat");
 const blocks = symbols.map(name => extract(name)).concat(Object.entries(optional)
   .map(([name, fallback]) => extract(name, fallback)));
 if (app.includes("MergeVodPageRows(")) {
@@ -52,6 +54,7 @@ try {
     : continuation.replace("    CheckFilteredContinuationNotice()", "");
   const later = ["malformed-later-red", "malformed-later-green"].includes(requestedPhase);
   let fixtureCode = later ? notices : notices.replace("    CheckMalformedLaterPage()\n", "");
+  if (!categoryRetirement) fixtureCode = fixtureCode.replace("    CheckLockedCategoryRetiresVodPage()\n", "");
   if (identityRows) {
     const utilities = readFileSync(join(dirname(source), "../source/ChannelUtilities.brs"), "utf8");
     const safeStr = utilities.match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m)?.[0];
@@ -72,7 +75,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(outcomes, identityRows ? Array(3).fill("PASS") : phase === "red" ?
+  assert.deepEqual(outcomes, categoryRetirement ? Array(54).fill("PASS") : identityRows ? Array(3).fill("PASS") : phase === "red" ?
     ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS","FAIL","FAIL"] :
     phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : phase === "settings-red" ? [...Array(12).fill("PASS"), "PASS", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL"] :
     phase === "filtered-red" ? [...Array(21).fill("PASS"), "FAIL", "PASS"] :
