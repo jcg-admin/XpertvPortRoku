@@ -3,6 +3,9 @@ import argparse
 import os
 from pathlib import Path
 import subprocess
+import sys
+
+from integrate_bundles_publish import verify_pre_push
 
 REPO = "jcg-admin/XpertvPortRoku"
 URL = "https://github.com/" + REPO + ".git"
@@ -75,6 +78,12 @@ def main():
     audit(args.command == "install")
     if args.command == "push":
         require(args.remote == "origin" and args.url == URL)
+        try:
+            verify_pre_push(Path.cwd(), sys.stdin.buffer.read(4097))
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            detail = (error.stderr or error.stdout or str(error)).strip() if isinstance(
+                error, subprocess.CalledProcessError) else str(error)
+            require(False, detail)
     if args.command == "pr":
         git("check-ref-format", "refs/heads/" + args.branch)
         require(git("branch", "--show-current") == [args.branch])

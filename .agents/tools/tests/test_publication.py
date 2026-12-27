@@ -11,6 +11,9 @@ sys.path.insert(0, str(_ToolPath(__file__).resolve().parents[1]))
 
 ROOT = Path(__file__).resolve().parents[3]
 OWN = "https://github.com/jcg-admin/XpertvPortRoku.git"
+BRANCH = "xpr-coord-operational-milestone"
+REF = "refs/heads/" + BRANCH
+ZERO = "0" * 40
 OTHER = "https://github.com/hgarpersonal-ops/XpertvPortRoku.git"
 
 
@@ -25,7 +28,8 @@ class Publication(unittest.TestCase):
         self.git("init", "-q")
         shutil.copytree(ROOT / ".githooks", self.root / ".githooks")
         (self.root / ".agents/tools").mkdir(parents=True)
-        shutil.copy(ROOT / ".agents/tools/publication.py", self.root / ".agents/tools")
+        for name in ("publication.py", "integrate_bundles_publish.py", "git_gate.py"):
+            shutil.copy(ROOT / ".agents/tools" / name, self.root / ".agents/tools")
         self.git("add", "--chmod=+x", ".githooks/pre-push")
         self.git("remote", "add", "origin", OWN)
         self.git("remote", "add", "upstream", OTHER)
@@ -33,9 +37,9 @@ class Publication(unittest.TestCase):
             subprocess.run([sys.executable, "-B", ".agents/tools/publication.py", "install"],
                            cwd=self.root, check=True)
 
-    def hook(self, remote, url, accepted=False):
-        result = subprocess.run(["git", "hook", "run", "pre-push", "--", remote, url],
-                                cwd=self.root, capture_output=True, text=True)
+    def hook(self, remote, url, accepted=False, records=""):
+        result = subprocess.run(["sh", ".githooks/pre-push", remote, url],
+                                cwd=self.root, capture_output=True, input=records, text=True)
         self.assertEqual(result.returncode == 0, accepted, result.stderr)
         if not accepted:
             self.assertIn("G02", result.stderr)
@@ -84,7 +88,6 @@ class Publication(unittest.TestCase):
     def test_read_only(self):
         self.assertEqual(self.git("remote", "get-url", "upstream"), OTHER)
         self.assertEqual(self.git("remote", "get-url", "--push", "upstream"), "file:///dev/null")
-        self.hook("origin", OWN, True)
         self.hook("upstream", OTHER)
         self.hook(OTHER, OTHER)
         self.hook("origin", OTHER)
@@ -101,3 +104,54 @@ class Publication(unittest.TestCase):
     def test_unprotected_remote(self):
         self.git("remote", "add", "mirror", OTHER)
         self.hook("origin", OWN)
+
+    def commit(self, message="Record local fixture"):
+        env = {**os.environ,
+               "GIT_AUTHOR_NAME": "Nestor Monroy",
+               "GIT_AUTHOR_EMAIL": "46802445+NestorMonroy@users.noreply.github.com",
+               "GIT_COMMITTER_NAME": "jcg-admin",
+               "GIT_COMMITTER_EMAIL": "169318663+jcg-admin@users.noreply.github.com"}
+        self.git("add", "-A")
+        subprocess.run(["git", "-c", "core.hooksPath=.git/hooks", "commit", "-qm", message, "-m", "Exercise a real local Git object."], cwd=self.root, env=env, check=True)
+        return self.git("rev-parse", "HEAD")
+
+    def fixture(self):
+        self.git("switch", "-qc", BRANCH)
+        legacy = self.root / "XuperTV-v3-fixed.zip"
+        legacy.write_text("Synthetic obsolete artifact", encoding="ascii")
+        old = self.commit()
+        bare = self.root.parent / (self.root.name + "-remote.git")
+        self.addCleanup(shutil.rmtree, bare, True)
+        subprocess.run(["git", "clone", "-q", "--bare", str(self.root), str(bare)], check=True)
+        observed = self.git("ls-remote", str(bare), REF).split()[0]
+        self.assertEqual(old, observed)
+        legacy.unlink()
+        return old, self.commit("Retire fixture archive")
+
+    def test_authorized_fast_forward_and_raw_sha(self):
+        old, new = self.fixture()
+        for source in (REF, new):
+            self.hook("origin", OWN, True, f"{source} {new} {REF} {old}\n")
+
+    def test_invalid_ranges_refspecs_and_empty_input(self):
+        old, new = self.fixture()
+        for records in (
+            "", "bad protocol\n", f"{REF} {new} {REF} {old}",
+            f"(delete) {ZERO} {REF} {old}\n", f"{REF} {new} {REF} {ZERO}\n",
+            f"{REF} {old} {REF} {new}\n", f"{REF} {new} refs/heads/main {old}\n",
+            f"refs/heads/main {new} {REF} {old}\n", f"{REF} {new} {REF} {old}\n" * 2,
+            f"{REF} {'f' * 40} {REF} {old}\n",
+        ):
+            with self.subTest(records=records):
+                self.hook("origin", OWN, records=records)
+
+    def test_reject_restricted_path_whitespace_and_gate(self):
+        _, old = self.fixture()
+        for name, content, title in (("private.zip", "fixture\n", "Add fixture file"),
+                                     ("tracked.txt", "trailing  \n", "Add fixture file"),
+                                     ("normal.txt", "fixture\n", "invalid")):
+            with self.subTest(name=name):
+                self.git("reset", "--hard", old)
+                (self.root / name).write_text(content, encoding="ascii")
+                new = self.commit(title)
+                self.hook("origin", OWN, records=f"{REF} {new} {REF} {old}\n")
