@@ -102,8 +102,10 @@ Restore y ResolveReferences, sin compilación
            Select-Object @{Name='Name';Expression={Split-Path $_.Path -Leaf}},Hash |
            ConvertTo-Json -Compress | Add-Content (Join-Path $lab 'reference-hashes.jsonl')
    }
-   if ((Get-ChildItem (Join-Path $lab 'products')) -or
-       (Get-ChildItem (Join-Path $lab 'obj') -Recurse -Filter '*.exe')) {
+   $assemblies = @(Get-ChildItem (Join-Path $lab 'obj') -Recurse -File |
+       Where-Object { $_.Extension -in '.exe','.dll' })
+   if (@(Get-ChildItem (Join-Path $lab 'products')).Count -ne 0 -or
+       $assemblies.Count -ne 0) {
        throw 'Salida no permitida'
    }
 
@@ -159,7 +161,10 @@ WinForms, procesos FFmpeg de una sesión real ni el criterio ACL D05.
                throw "Tiempo agotado en $name"
            }
            $p.ExitCode | Set-Content (Join-Path $lab "$name.exit")
-           if ($p.ExitCode -ne 0 -or @(Select-String -Path $stdout -Pattern '^PASS ').Count -ne $count) {
+           $passed = @(Select-String -Path $stdout -Pattern '^PASS ')
+           $failed = @(Select-String -Path $stdout -Pattern '^FAIL(?:\s|$)')
+           if ($p.ExitCode -ne 0 -or $passed.Count -ne $count -or
+               $failed.Count -ne 0 -or (Get-Item -LiteralPath $stderr).Length -ne 0) {
                throw "Salida inesperada en $name"
            }
        }
