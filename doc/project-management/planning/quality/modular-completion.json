@@ -1712,6 +1712,101 @@
         "kind": "bright_script",
         "passed": 47
       }
+    },
+    {
+      "key": "vod-watchdog-requires-registration",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Armar el temporizador VOD sólo si se registran sus tres campos y su observador.",
+      "outcome": "Si falla un registro no queda un dueño falso; el temporizador siguiente conserva intento, generación y plazo.",
+      "residual": "No mide planificación de Timer ni timeout en Roku físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "2e536d7a16a49aa3d3dcece985e81da7ae91b38c",
+        "path": ".agents/workspace/product-characterization/runs/coord-owned-startup/watchdog.log",
+        "sha256": "23e9a07b7c343e273c02134eaf3b9a37b4edd975ab048a306ea412d60f70de76",
+        "kind": "bright_script",
+        "passed": 5
+      }
+    },
+    {
+      "key": "live-proxy-ready-opens-once",
+      "parent": "manifest-reload-ownership",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Abrir loopback una sola vez ante avisos ready del mismo arranque.",
+      "outcome": "La segunda entrega sintética no reinicia Video; el error posterior aún permite recuperación nativa.",
+      "residual": "No acredita que el firmware duplique eventos ni el orden físico de entrega.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "2e536d7a16a49aa3d3dcece985e81da7ae91b38c",
+        "path": ".agents/workspace/product-characterization/runs/coord-owned-startup/live-ready.log",
+        "sha256": "e3c2e71a51edc0c8624974ecbb9746b4088a9330977feaf5f4b453f38d42c96f",
+        "kind": "bright_script",
+        "passed": 10
+      }
+    },
+    {
+      "key": "portal-blank-input-preserves-fallback",
+      "parent": "portal-response-boundary",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No permitir que una URL de sólo espacios oculte la ruta singular válida.",
+      "outcome": "Sin URL utilizable se devuelve missing_url y no se abre una solicitud; se conserva el orden de entradas válidas.",
+      "residual": "No reproduce datos del Portal autorizado ni acredita transporte real.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "2e536d7a16a49aa3d3dcece985e81da7ae91b38c",
+        "path": ".agents/workspace/product-characterization/runs/coord-owned-startup/portal-blank.log",
+        "sha256": "3eaf229e661b61b213af0a48b5023464700b5cbbbaf7c873c7656e6afa46b385",
+        "kind": "bright_script",
+        "passed": 8
+      }
+    },
+    {
+      "key": "vod-other-category-retires-partial-retry",
+      "parent": "catalog-pagination-owner",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Cancelar el reintento parcial al seleccionar otra categoría y no mezclar resultados.",
+      "outcome": "El flujo productivo vuelve a página 1 y sólo la respuesta nueva publica filas y foco.",
+      "residual": "Caracterización con dobles; no acredita navegación física ni catálogo real.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "2e536d7a16a49aa3d3dcece985e81da7ae91b38c",
+        "path": ".agents/workspace/product-characterization/runs/coord-owned-startup/category.log",
+        "sha256": "a9575983973c8f95acc7317ec5b601884ebf7a109a47050da3a4770628647ca2",
+        "kind": "bright_script",
+        "passed": 56
+      }
+    },
+    {
+      "key": "history-ignore-malformed-identity",
+      "parent": "application-state-restoration",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Omitir identificadores compuestos de historial sin impedir un registro nuevo válido.",
+      "outcome": "Los registros vecinos válidos se conservan, sin exigir una migración del almacenamiento.",
+      "residual": "No verifica persistencia después de reiniciar un Roku físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "2e536d7a16a49aa3d3dcece985e81da7ae91b38c",
+        "path": ".agents/workspace/product-characterization/runs/coord-owned-startup/history.log",
+        "sha256": "9473492c4a2c6ed25e7976b6fe65eb94fa05db4b0fa184f74db7c2c3bd884901",
+        "kind": "bright_script",
+        "passed": 7
+      }
     }
   ]
 }
