@@ -5,7 +5,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 
-internal static partial class Replay
+internal partial class Replay
 {
     private static int Main()
     {

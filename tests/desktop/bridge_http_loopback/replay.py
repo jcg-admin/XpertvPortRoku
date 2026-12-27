@@ -16,7 +16,9 @@ def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("sdk", type=Path)
     cli.add_argument("output", type=Path)
-    cli.add_argument("--mutant", action="store_true")
+    variant = cli.add_mutually_exclusive_group()
+    variant.add_argument("--mutant", action="store_true")
+    variant.add_argument("--ping", action="store_true")
     args = cli.parse_args()
     sdk = args.sdk.resolve(strict=True)
     output = args.output.resolve()
@@ -36,10 +38,22 @@ def main():
         if fragment.count(old) != 1:
             raise ValueError("Could not apply exact original mutation")
         fragment = fragment.replace(old, "contentType, data.Length + 1, extraHeaders")
+    fixture = "Replay.cs"
+    if args.ping:
+        def extract(start, stop):
+            offset = text.index(start)
+            return text[offset:text.index(stop, offset)]
+
+        fragment += extract("        private void HandleClient(", "        // Permite controlar")
+        fragment += extract(
+            "        private static bool ReadHttpRequest(",
+            "        private static Dictionary<string, string> ToStrDict("
+        )
+        fixture = "PingReplay.cs"
     declarations = output / "Declarations.cs"
     declarations.write_text(
-        "using System; using System.IO; using System.Text;\n"
-        "internal static partial class Replay {\n" + fragment + "}\n"
+        "using System; using System.IO; using System.Text; using System.Net.Sockets; using System.Collections.Generic;\n"
+        "internal partial class Replay {\n" + fragment + "}\n"
     )
     config = output / "Replay.runtimeconfig.json"
     config.write_text('{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"8.0.34"}}}')
@@ -47,7 +61,7 @@ def main():
     cmd = [str(sdk/"dotnet"), str(sdk/"sdk/8.0.428/Roslyn/bincore/csc.dll"),
            "-nologo", "-nostdlib+", "-target:exe", "-deterministic+", "-langversion:5",
            f"-out:{output/'Replay.dll'}", *("-r:"+str(p) for p in sorted(paths.glob("*.dll"))),
-           str(declarations), str(HERE/"Replay.cs")]
+           str(declarations), str(HERE / fixture)]
     env = dict(os.environ, DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(output/"home"),
                DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
     subprocess.run(cmd, env=env, check=True, timeout=30)
