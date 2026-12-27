@@ -1,0 +1,68 @@
+function ReadState() as String
+    return m.data
+end function
+
+sub CaptureFocus(value as Boolean)
+    m.focused = value
+end sub
+
+sub ClosePlayer()
+    m.player.visible = false
+    m.playerCloses = m.playerCloses + 1
+end sub
+
+sub RenderVodDetail()
+    m.detailRenders = m.detailRenders + 1
+end sub
+
+sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String)
+    m.starts.Push({ title: item.contentId, seriesMode: seriesMode, seriesId: seriesId })
+end sub
+
+sub PrepareVodFailure()
+    m.NAV = [{ id: "vod" }]
+    m.navIdx = 0
+    m.liveFullscreen = false
+    m.player = { visible: true }
+    m.top = { SetFocus: CaptureFocus, focused: false }
+    m.startupPlayback = false
+    m.switchingLive = false
+    m.vodErrorActive = false
+    m.vodDetailMode = "episode"
+    m.vodDetailOverlay = { visible: false }
+    m.content = { visible: false }
+    m.rail = { visible: false }
+    m.detailRenders = 0
+    m.playerCloses = 0
+    m.starts = []
+    m.lastVodPlaybackItem = { contentId: "same-title" }
+    m.lastVodPlaybackSeriesMode = true
+    m.lastVodPlaybackSeriesId = "same-series"
+end sub
+
+sub Main()
+    m.failures = 0
+    terminal = { GetData: ReadState, data: "error" }
+    PrepareVodFailure()
+    OnPlayerState(terminal)
+    check_value("Terminal error surfaces current detail", true, m.vodErrorActive and m.vodDetailOverlay.visible)
+    check_value("Terminal error is playback failure", "VOD-002", m.vodErrorCode)
+    check_value("Terminal error closes player once", 1, m.playerCloses)
+    check_value("Terminal error does not reload", 0, m.starts.Count())
+    OnPlayerState(terminal)
+    check_value("Duplicate terminal error while modal open does not reload or close", true, m.starts.Count() = 0 and m.playerCloses = 1)
+    m.top.focused = false
+    HandleVodErrorKey("back")
+    check_value("Back restores detail and focus without reload", true, not m.vodErrorActive and m.vodDetailOverlay.visible and m.top.focused and m.detailRenders = 2 and m.starts.Count() = 0)
+    PrepareVodFailure()
+    OnPlayerState(terminal)
+    HandleVodErrorKey("OK")
+    check_value("Explicit retry starts once", true, not m.vodErrorActive and m.starts.Count() = 1)
+    if m.starts.Count() = 1
+        retry = m.starts[0]
+        check_value("Retry preserves title and series context", true, retry.title = "same-title" and retry.seriesMode and retry.seriesId = "same-series")
+    else
+        check_value("Retry preserves title and series context", true, false)
+    end if
+    print "FAILURES="; m.failures.ToStr()
+end sub
