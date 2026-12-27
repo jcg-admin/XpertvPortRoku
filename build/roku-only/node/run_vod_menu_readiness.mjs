@@ -10,7 +10,7 @@ function routine(data, name) {
   return code;
 }
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual", "caption-red", "caption"].includes(phase));
+assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual", "probe-stop", "caption-red", "caption"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -26,7 +26,8 @@ const recovery = phase === "characterize";
 const sameRetry = phase === "same-retry";
 const manual = ["manual-red", "manual"].includes(phase);
 const bounded = ["bounded-red", "bounded", "manual-red", "manual"].includes(phase);
-const progress = ["progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual"].includes(phase);
+const probeStop = phase === "probe-stop";
+const progress = probeStop || ["progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual"].includes(phase);
 if (recovery || sameRetry || progress) {
   oldFixture = oldFixture.replace(routine(oldFixture, "VodCollectCdns"), routine(player, "VodCollectCdns"));
   parts.push(...["OnVodContentSet", "GetCachedSlb", "HostOf"].map((name) => routine(player, name)));
@@ -43,6 +44,10 @@ if (progress) {
   const home = read("components/HomeScreen.brs");
   parts.push(...["StartVodPlayback", "OnPlayerState", "ShowVodPlaybackError", "HandleVodErrorKey", "IsLiveSection"]
     .map((name) => routine(home, name)));
+  if (probeStop) {
+    oldFixture = oldFixture.replace(routine(oldFixture, "SetVodPlaybackState"), routine(player, "SetVodPlaybackState"));
+    parts.push(routine(read("components/VodSourceProbe.brs"), "OnVodHostPicked"));
+  } else parts.push("sub OnVodHostPicked(event as Object)\nend sub");
   parts.push(...["OnPosition", "OnVideoState"].map((name) => routine(player, name)));
   parts.push(routine(read("source/VisualTheme.brs"), "Tern"));
   if (phase !== "progress-red") {
@@ -65,6 +70,7 @@ else parts.push("sub CharacterizeManualRetry()\nend sub");
 parts.push(`function CheckManualVodRetry() as Boolean\nreturn ${manual}\nend function`);
 const caption = ["caption-red", "caption"].includes(phase);
 parts.push(`function CheckPendingBridgeCaptions() as Boolean\nreturn ${caption}\nend function`);
+parts.push(`function CheckVodProbeStop() as Boolean\nreturn ${probeStop}\nend function`);
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-menu-readiness-"));
 try {
   const entry = join(dir, "Probe.brs");
@@ -87,6 +93,7 @@ try {
     ...(recovery ? Array(6).fill("PASS") : []),
     ...(sameRetry ? Array(10).fill("PASS") : []),
     ...(progress ? [...Array(3).fill(phase === "progress-red" ? "FAIL" : "PASS"), ...Array(9).fill("PASS")] : []),
+    ...(probeStop ? Array(3).fill("PASS") : []),
     ...(bounded ? [...Array(2).fill(phase === "bounded-red" ? "FAIL" : "PASS"), ...Array(6).fill("PASS"),
       ...Array(2).fill(phase === "bounded-red" ? "FAIL" : "PASS")] : []),
     ...(manual ? ["PASS", phase === "manual-red" ? "FAIL" : "PASS", "PASS"] : []),

@@ -171,4 +171,20 @@ sub CharacterizeProgressRetry()
     StartVodPlayback(m.lastVodPlaybackItem, true, "series-owned")
     ApplyFixtureOpen()
     check_value("STOP during a waiting retry cancels its position on the next normal opening", true, QueuedFixtureResume() = 0 and m.vodRetryProgress = invalid)
+    if CheckVodProbeStop()
+        NewProgressFixture()
+        m.vodPlaybackState = "PLAYBACK_LOADING"
+        m.vodProbeAttempt = 3
+        probe = VodPortalTask("current")
+        probe.generation = m.vodGen
+        probe.attempt = m.vodProbeAttempt
+        m.probeTask = probe
+        OnVodHostPicked(VodPortalNotice(probe, ""))
+        check_value("Exhausted probe emits a failed state without launching media", true, m.top.state = "error" and m.top.vodPlaybackState = "PLAYBACK_FAILED" and m.directCalls = 0)
+        ReportFixtureError()
+        check_value("Home STOP preserves the reason for closing the failed title", true, m.top.vodPlaybackState = "PLAYBACK_FAILED" and m.video.content = invalid and m.vodErrorActive)
+        HandleVodErrorKey("OK")
+        ApplyFixtureOpen()
+        check_value("Explicit retry starts a fresh selection without inheriting a seek", true, m.top.vodPlaybackState = "PLAYBACK_LOADING" and m.licTask.generation = m.vodGen and QueuedFixtureResume() = 0)
+    end if
 end sub
