@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 CHANNEL = "XuperTV Roku vmanguangua fixed"
@@ -41,6 +42,12 @@ PRIVATE = rb"\b(?:127\.\d{1,3}|10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2[0-9]|3[01])
 
 
 OWNED_CHANNEL = "xupertv-roku"
+OWNED_ENTRYPOINT = "source/Main.brs"
+LEGACY_ENTRYPOINT = "source/main.brs"
+OWNED_VIDEO_LOOPBACK_SITE = (
+    b'    url = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"'
+)
+
 OWNED_OMIT = frozenset(OMIT - {"components/03fa1.brs"} | {
     "components/DebugScreen.brs",
 })
@@ -67,7 +74,7 @@ def admitted(name):
             and path.suffix in ALLOWED.get(path.parts[0], set()))
 
 
-def validate(stage, inventory):
+def validate(stage, inventory, *, owned=False):
     """Rechaza referencias rotas, herramientas y destinos privados fijos."""
     for path in sorted(inventory):
         data = (stage / path).read_bytes()
@@ -75,6 +82,12 @@ def validate(stage, inventory):
             continue
         allowed_loopback = {"components/5ac93.brs", "components/Tasks/TsAudioProxy.brs"}
         scan = data.replace(b"127.0.0.1", b"localhost") if path in allowed_loopback else data
+        if owned and path == "components/VideoPlayer.brs":
+            lines = scan.splitlines(keepends=True)
+            sites = [line for line in lines if line.rstrip(b"\r\n") == OWNED_VIDEO_LOOPBACK_SITE]
+            if len(sites) == 1:
+                scan = b"".join(line.replace(b"127.0.0.1", b"localhost") if line == sites[0] else line
+                                for line in lines)
         if re.search(PRIVATE, scan) or re.search(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----", data):
             raise ValueError(f"Private literal in {path}")
         if re.search(rb'CreateObject\("roSGNode",\s*"(?:BridgeTask|OtaKitTask)"', data, re.I):
@@ -96,7 +109,10 @@ def validate(stage, inventory):
             raise ValueError(f"Invalid candidate manifest: {line}")
     if not (stage / "components/Tasks/XuperTask.xml").is_file():
         raise ValueError("Missing product transport")
-    if not {"source/main.brs", "components/MainScene.xml", "manifest"} <= inventory:
+    entrypoint = OWNED_ENTRYPOINT if owned else LEGACY_ENTRYPOINT
+    if {OWNED_ENTRYPOINT, LEGACY_ENTRYPOINT} <= inventory:
+        raise ValueError("Ambiguous sideload entrypoint")
+    if not {entrypoint, "components/MainScene.xml", "manifest"} <= inventory:
         raise ValueError("Missing sideload entrypoint")
 
 
@@ -158,12 +174,20 @@ def stage_owned_sources(revision, stage):
     return names
 
 
+def require_owned_scene_components(stage, inventory):
+    """No retire el componente de desarrollo dejando un nodo activo sin tipo."""
+    scene = ET.parse(stage / "components/MainScene.xml").getroot()
+    if scene.find("./children/DebugScreen") is not None and "components/DebugScreen.xml" not in inventory:
+        raise ValueError("Missing staged DebugScreen component required by MainScene")
+
+
 def prepare_owned_stage(revision, output):
     """Valida el árbol propio; no crea ZIP ni sustituye perfiles registrados."""
     with tempfile.TemporaryDirectory(prefix="xpr-owned-roku-") as tmp:
         staged = Path(tmp)
         inventory = stage_owned_sources(revision, staged)
-        validate(staged, inventory)
+        validate(staged, inventory, owned=True)
+        require_owned_scene_components(staged, inventory)
         shutil.copytree(staged, output)
     return {
         "source_revision": revision,
