@@ -4021,7 +4021,12 @@ sub EnterContent()
             return
         else if target.id = "settings"
             SuspendCatalogForSettings()
+            searchInterrupted = m.NAV[m.navIdx].id = "search" and m.gridState = "loading" and m.searchTask <> invalid
             RetireSearchTask()
+            if searchInterrupted
+                m.region = "grid"
+                SetGridError("search", "settings_interrupted")
+            end if
             ' Ajustes abre una pantalla modal; no toma propiedad del catálogo.
             m.navCursor = m.navIdx
             RenderRail() : RenderHeader()
