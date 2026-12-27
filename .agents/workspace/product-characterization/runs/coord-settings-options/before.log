@@ -1,0 +1,9 @@
+PASS {"actual":true,"expected":true,"label":"Release is neither handled nor changes highlight"}
+PASS {"actual":true,"expected":true,"label":"Down skips hidden option"}
+PASS {"actual":true,"expected":true,"label":"Last option does not wrap or redraw"}
+PASS {"actual":true,"expected":true,"label":"Up skips hidden option"}
+PASS {"actual":true,"expected":true,"label":"Visible option is selectable again"}
+PASS {"actual":true,"expected":true,"label":"OK activates selected index unchanged"}
+PASS {"actual":true,"expected":true,"label":"Back retains ping retirement and close action"}
+PASS {"actual":true,"expected":true,"label":"Consecutive hidden options are skipped"}
+FAILURES= 0
