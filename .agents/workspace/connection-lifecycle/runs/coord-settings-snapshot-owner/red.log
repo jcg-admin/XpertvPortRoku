@@ -1,0 +1,5 @@
+PASS {"actual":"Internet (estado guardado por Roku): con conexión.","expected":"Internet (estado guardado por Roku): con conexión.","label":"Opening Settings shows only Roku cached state"}
+FAIL {"actual":"Internet (estado guardado por Roku): sin conexión.","expected":"Internet (estado guardado por Roku): con conexión.","label":"Queued show after close cannot repaint a hidden snapshot"}
+FAIL {"actual":"","expected":"preserved","label":"Queued show after close cannot clear status"}
+PASS {"actual":"Internet (estado guardado por Roku): sin conexión.","expected":"Internet (estado guardado por Roku): sin conexión.","label":"Real reopen refreshes cached state"}
+FAILURES= 2
