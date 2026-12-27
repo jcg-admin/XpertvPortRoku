@@ -10,13 +10,14 @@ assert.ok(source && brs && ["red", "green"].includes(phase));
 const component = readFileSync(join(source, "components/VodVariantRecovery.brs"), "utf8");
 const callback = component.match(/^sub OnVodFallbackTimer\([^\n]*\n[\s\S]*?^end sub\r?$/m);
 assert.ok(callback);
+const retire = component.match(/^sub RetireVodFallbackTimer\([^\n]*\n[\s\S]*?^end sub\r?$/m);
 const tests = new URL("../../../tests/roku/", import.meta.url);
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-fallback-retirement-"));
 try {
   const file = join(dir, "Probe.brs");
   const fixtures = ["VodFallbackTimerRetirementTests.brs", "check_value.brs"].map(name =>
     readFileSync(new URL(name, tests), "utf8"));
-  writeFileSync(file, [callback[0], ...fixtures].join("\n"));
+  writeFileSync(file, [callback[0], ...(retire ? [retire[0]] : []), ...fixtures].join("\n"));
   const run = spawnSync(resolve(brs), ["-r", dir, file], {encoding:"utf8", timeout:15000});
   assert.ifError(run.error);
   assert.equal(run.status, 0, run.stderr);

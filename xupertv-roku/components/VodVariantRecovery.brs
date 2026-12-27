@@ -29,8 +29,14 @@ sub OnVodFallbackTimer(event as Object)
     sender = event.GetRoSGNode()
     if timer = invalid or sender = invalid then return
     if not timer.IsSameNode(sender) then return
+    RetireVodFallbackTimer()
+    PlayVodUrl()
+end sub
+
+sub RetireVodFallbackTimer()
+    timer = m.vodFallbackTimer
     m.vodFallbackTimer = invalid
+    if timer = invalid then return
     timer.UnobserveField("fire")
     timer.control = "stop"
-    PlayVodUrl()
 end sub

@@ -29,6 +29,9 @@ const parts = [routine(player, "PlayUrl"), routine(player, "OnVideoState"), rout
 
   readFileSync(new URL("VodWatchdogFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+if (player.includes("RetireVodFallbackTimer()")) {
+  parts.push(routine(read("components/VodVariantRecovery.brs"), "RetireVodFallbackTimer"));
+}
 const enabled = watchdog.includes("sub OnVodWatchdog(");
 if (enabled) {
   parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map(name => routine(watchdog, name)));

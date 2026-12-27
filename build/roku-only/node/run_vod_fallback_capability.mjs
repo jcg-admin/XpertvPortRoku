@@ -26,6 +26,7 @@ const parts = [routine(recovery, "TryNextVodVariant"), routine(recovery, "OnVodF
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"),
   readFileSync(new URL("VodFallbackCapabilityFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+if (recovery.includes("sub RetireVodFallbackTimer(")) parts.push(routine(recovery, "RetireVodFallbackTimer"));
 if (recovery.includes("FindNextDirectVodVariant(")) {
   parts.push(routine(read("source/VodFallbackSelection.brs"), "FindNextDirectVodVariant"));
 }

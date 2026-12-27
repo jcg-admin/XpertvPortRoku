@@ -722,8 +722,7 @@ sub RetireVodSelection()
     m.tsAudioTracks = invalid
     m.vodDirectUrl = ""
     m.vodDirectHeaders = invalid
-    if m.vodFallbackTimer <> invalid then m.vodFallbackTimer.control = "stop"
-    m.vodFallbackTimer = invalid
+    RetireVodFallbackTimer()
     if m.probeTask <> invalid then m.probeTask.control = "STOP"
     m.probeTask = invalid
     if m.bridgeTask <> invalid then m.bridgeTask.control = "STOP"
@@ -1716,12 +1715,11 @@ sub OnControlChanged(event as Object)
         if m.bridgeTask <> invalid then m.bridgeTask.control = "STOP"
         StopTsProxy()
         StopVodDurTask()
-        if m.vodFallbackTimer <> invalid then m.vodFallbackTimer.control = "stop"
+        RetireVodFallbackTimer()
         m.slbTask = invalid
         m.licTask = invalid
         m.probeTask = invalid
         m.bridgeTask = invalid
-        m.vodFallbackTimer = invalid
         m.vodIgnoreTerminal = false
         m.video.control = "stop"
         m.video.content = invalid

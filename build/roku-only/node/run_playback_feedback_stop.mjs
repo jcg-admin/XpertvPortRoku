@@ -21,15 +21,23 @@ if (player.includes("RetireProxyForVod()")) {
   assert.ok(retire, "RetireProxyForVod");
   parts.push(retire[0]);
 }
-if (fallbackCase) {
+if (fallbackCase || player.includes("RetireVodFallbackTimer()")) {
   const recovery = readFileSync(join(source, "components/VodVariantRecovery.brs"), "utf8");
-  const callback = recovery.match(/^sub OnVodFallbackTimer\([^\n]*\n[\s\S]*?^end sub\r?$/m);
-  assert.ok(callback);
-  parts.push(callback[0]);
-  const utilities = readFileSync(join(source, "source/ChannelUtilities.brs"), "utf8");
-  const safeString = utilities.match(/^function SafeStr.*(\n[^\n]*)*?\nend function/m);
-  assert.ok(safeString);
-  parts.push(safeString[0]);
+  const retire = recovery.match(/^sub RetireVodFallbackTimer\([^\n]*\n[\s\S]*?^end sub\r?$/m);
+  if (player.includes("RetireVodFallbackTimer()")) {
+    assert.ok(retire);
+    parts.push(retire[0]);
+  }
+  if (!fallbackCase) parts.push("sub OnVodFallbackTimer(event as Object)\nend sub");
+  else {
+    const callback = recovery.match(/^sub OnVodFallbackTimer\([^\n]*\n[\s\S]*?^end sub\r?$/m);
+    assert.ok(callback);
+    parts.push(callback[0]);
+    const utilities = readFileSync(join(source, "source/ChannelUtilities.brs"), "utf8");
+    const safeString = utilities.match(/^function SafeStr.*(\n[^\n]*)*?\nend function/m);
+    assert.ok(safeString);
+    parts.push(safeString[0]);
+  }
 } else parts.push("sub OnVodFallbackTimer(event as Object)\nend sub");
 parts.push(`function CheckFallbackStop() as Boolean\nreturn ${fallbackCase}\nend function`);
 parts.push(`function CheckProxyStop() as Boolean\nreturn ${proxyCase}\nend function`);
