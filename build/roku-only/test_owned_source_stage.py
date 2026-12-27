@@ -1,5 +1,7 @@
 """Pruebas del árbol propio; no requieren originales ajenos ni ZIP."""
 
+import contextlib
+import io
 import tempfile
 import unittest
 from pathlib import Path
@@ -57,6 +59,17 @@ class OwnedSourceStageTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Prohibited task constructor"):
                 self.prepare(output)
             self.assertFalse(output.exists())
+
+    def test_help_advertises_only_source_staging(self):
+        stdout = io.StringIO()
+        with patch("sys.argv", ["build_candidate.py", "--help"]), contextlib.redirect_stdout(stdout):
+            with self.assertRaises(SystemExit) as stopped:
+                candidate.main()
+        self.assertEqual(stopped.exception.code, 0)
+        help_text = stdout.getvalue()
+        self.assertNotIn("--profile", help_text)
+        self.assertNotIn("--bsc", help_text)
+        self.assertNotIn("0006", help_text)
 
     def test_unsafe_git_member_is_rejected(self):
         self.files["source/symlink.brs"] = b"synthetic target"
