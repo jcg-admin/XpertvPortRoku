@@ -1,0 +1,9 @@
+PASS Round 1 bound only to loopback on an ephemeral port
+PASS Round 1 accepted and dispatched the local connection
+PASS Round 1 stopped and released its accept thread
+PASS Round 2 bound only to loopback on an ephemeral port
+PASS Round 2 accepted and dispatched the local connection
+PASS Round 2 stopped and released its accept thread
+PASS Handler entered before stopping listener
+PASS Stop returns and accept thread ends
+PASS Handler can read its accepted client after listener stop
