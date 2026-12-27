@@ -33,6 +33,7 @@ function IsVodFilterContext() as Boolean
     return true
 end function
 function VodCodecForItem(item as Object) as String
+    if item.fixtureCodec <> invalid then return item.fixtureCodec
     return "H.264/AVC"
 end function
 function CatalogViewportOffset(row as Integer, offset as Integer, visible as Integer) as Integer
@@ -115,6 +116,7 @@ sub Main()
         check_value("Explicit retry waits for navigation: " + filter, true, FormatJson(m.requests) = "[2,2]" and m.rawItems.Count() = 3 and m.vodPage = 2 and not m.vodLoadingMore)
     end for
     CheckSettingsPagination()
+    CheckFilteredPageFailure()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -188,4 +190,23 @@ sub CheckSettingsPagination()
     OpenSettingsFromCatalog()
     check_value("Settings stops filtered loading with no visible rows", "empty", m.gridState)
     check_value("Settings preserves filtered rows and their retry page", true, m.rawItems.Count() = 2 and m.vodFilter = "only_hevc" and m.vodFailedPage = 2 and not m.vodLoadingMore)
+end sub
+
+sub CheckFilteredPageFailure()
+    for each failureKind in ["timeout", "malformed"]
+        PreparePage()
+        m.vodFilter = "only_h264"
+        m.rawItems = [{contentId:"A", fixtureCodec:"H.265/HEVC"}]
+        m.items = []
+        OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"B", fixtureCodec:"H.265/HEVC"}], totalSize:10}))
+        check_value(failureKind + " starts the real filtered auto-fetch", true, m.rawItems.Count() = 2 and m.items.Count() = 0 and m.pendingVodPage = 3 and m.vodLoadingMore and m.gridState = "loading")
+        owner = m.itemTask
+        if failureKind = "timeout"
+            OnVodPageError(EventFor(owner, "timeout_20s"))
+        else
+            OnVodPageResp(EventFor(owner, {assetList:invalid}))
+        end if
+        check_value(failureKind + " preserves cached rows and the explicit retry", true, m.itemTask = invalid and not m.vodLoadingMore and m.vodFailedPage = 3 and m.vodPage = 2 and m.rawItems.Count() = 2 and FormatJson(m.requests) = "[2,3]")
+        check_value(failureKind + " removes the ownerless spinner", "empty", m.gridState)
+    end for
 end sub
