@@ -889,7 +889,8 @@ sub HistoryAdd(it as Object, kind as String)
     for each old in history
         oldKey = ItemCode(old)
         if oldKey = "" then oldKey = SafeStr(old.contentId)
-        if oldKey <> key and out.Count() < 10 then out.Push(old)
+        sameEntry = oldKey = key and SafeStr(old._historyKind) = kind
+        if not sameEntry and out.Count() < 10 then out.Push(old)
     end for
     reg = CreateObject("roRegistrySection", "jglcustoms")
     reg.Write("history", FormatJson(out))
