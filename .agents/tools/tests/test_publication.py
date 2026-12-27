@@ -21,12 +21,16 @@ DESTINATION_POLICY = "Revisar origen, destinos y hooks."
 
 class Publication(unittest.TestCase):
     def git(self, *args):
-        return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
+        return subprocess.check_output(["git", *args], cwd=self.root, env=self.env, text=True).strip()
 
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
+        self.env = {key: value for key, value in os.environ.items()
+                    if not key.startswith("GIT_")}
+        self.env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+                        PYTHONIOENCODING="utf-8", LC_ALL="C", LANG="C")
         self.git("init", "-q")
         self.git("config", "--local", "core.autocrlf", "true")
         shutil.copy2(ROOT / ".gitattributes", self.root / ".gitattributes")
@@ -39,11 +43,11 @@ class Publication(unittest.TestCase):
         self.git("remote", "add", "upstream", OTHER)
         for _ in range(2):
             subprocess.run([sys.executable, "-B", ".agents/tools/publication.py", "install"],
-                           cwd=self.root, check=True)
+                           cwd=self.root, env=self.env, check=True)
 
     def hook(self, remote, url, records=b"", *, reason=None):
         result = subprocess.run(["sh", ".githooks/pre-push", remote, url],
-                                cwd=self.root, capture_output=True, input=records)
+                                cwd=self.root, env=self.env, capture_output=True, input=records)
         stderr = result.stderr.decode("utf-8", errors="replace")
         self.assertEqual(result.returncode == 0, reason is None, stderr)
         if reason is not None:
@@ -53,7 +57,7 @@ class Publication(unittest.TestCase):
     def check_policy(self, accepted):
         result = subprocess.run(
             [sys.executable, "-B", ".agents/tools/publication.py", "check"],
-            cwd=self.root, capture_output=True, text=True)
+            cwd=self.root, env=self.env, capture_output=True, text=True)
         self.assertEqual(result.returncode == 0, accepted, result.stderr)
         return result
 
@@ -80,14 +84,14 @@ class Publication(unittest.TestCase):
             [sys.executable, "-B", "-c",
              "import sys; sys.path.insert(0, '.agents/tools'); "
              "from publication import verify_hook; verify_hook('nt')"],
-            cwd=self.root, capture_output=True, text=True)
+            cwd=self.root, env=self.env, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.git("update-index", "--chmod=-x", ".githooks/pre-push")
         result = subprocess.run(
             [sys.executable, "-B", "-c",
              "import sys; sys.path.insert(0, '.agents/tools'); "
              "from publication import verify_hook; verify_hook('nt')"],
-            cwd=self.root, capture_output=True, text=True)
+            cwd=self.root, env=self.env, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("100755", result.stderr)
 
@@ -112,7 +116,7 @@ class Publication(unittest.TestCase):
         self.hook("origin", OWN, reason=DESTINATION_POLICY)
 
     def commit(self, message="Record local fixture"):
-        env = {**os.environ,
+        env = {**self.env,
                "GIT_AUTHOR_NAME": "Nestor Monroy",
                "GIT_AUTHOR_EMAIL": "46802445+NestorMonroy@users.noreply.github.com",
                "GIT_COMMITTER_NAME": "jcg-admin",
@@ -128,7 +132,7 @@ class Publication(unittest.TestCase):
         old = self.commit()
         bare = self.root.parent / (self.root.name + "-remote.git")
         self.addCleanup(shutil.rmtree, bare, True)
-        subprocess.run(["git", "clone", "-q", "--bare", str(self.root), str(bare)], check=True)
+        subprocess.run(["git", "clone", "-q", "--bare", str(self.root), str(bare)], env=self.env, check=True)
         observed = self.git("ls-remote", str(bare), REF).split()[0]
         self.assertEqual(old, observed)
         legacy.unlink()
