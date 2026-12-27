@@ -127,6 +127,7 @@ sub Main()
     CheckFilteredContinuationNotice()
     CheckLockedCategoryRetiresVodPage()
     CheckMalformedLaterPage()
+    CheckPartialBackFocus()
     CheckFilterDuringPartialRetry()
     print "FAILURES="; m.failures.ToStr()
 end sub
@@ -390,4 +391,13 @@ sub CheckFilterDuringPartialRetry()
     check_value("Filtering during an explicit retry does not show a finished empty catalog", true, m.gridState = "loading" and m.items.Count() = 0 and m.rawItems.Count() = 1 and m.itemTask.IsSameNode(active) and FormatJson(m.requests) = "[2,2]")
     OnVodPageResp(EventFor(active, {assetList:[{contentId:"recovered", fixtureCodec:"H.264/AVC"}], totalSize:2}))
     check_value("The retried page publishes under the newly saved codec filter", true, m.gridState = "ready" and m.items.Count() = 1 and m.items[0].contentId = "recovered" and m.vodPage = 2 and not m.vodLoadingMore)
+end sub
+
+sub CheckPartialBackFocus()
+    PreparePage()
+    OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
+    handled = MoveBack()
+    check_value("Back opens the current categories without retrying the failed page", true, handled and m.region = "cats" and m.vodFailedPage = 2 and FormatJson(m.requests) = "[2]")
+    Select_()
+    check_value("Reentering partial results preserves the selected row and retry", true, m.region = "grid" and m.gridIdx = 1 and m.rowOffset = 3 and m.items[m.gridIdx].contentId = "B" and m.vodFailedPage = 2 and FormatJson(m.requests) = "[2]")
 end sub

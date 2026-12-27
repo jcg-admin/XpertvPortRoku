@@ -8,8 +8,9 @@ import { dirname, join, resolve } from "node:path";
 const [brs, source, requestedPhase] = process.argv.slice(2);
 const categoryRetirement = requestedPhase === "category-retirement";
 const retryFilter = requestedPhase === "retry-filter-green";
+const partialBack = requestedPhase === "partial-back-green";
 const identityRows = ["identity-red", "identity-green"].includes(requestedPhase);
-const phase = retryFilter || categoryRetirement || identityRows || ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
+const phase = partialBack || retryFilter || categoryRetirement || identityRows || ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
 assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "filtered-red", "filtered-page-red", "first-page-red", "filter-pending-red", "filter-error-red", "green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
@@ -30,10 +31,17 @@ function extract(name, fallback) {
 }
 if (["filter-pending-red", "filter-error-red", "green"].includes(phase)) symbols.push("CycleVodFilter");
 if (categoryRetirement) symbols.push("ChooseCat");
+if (partialBack) symbols.push("MoveBack");
 const blocks = symbols.map(name => extract(name)).concat(Object.entries(optional)
   .map(([name, fallback]) => extract(name, fallback)));
 if (app.includes("MergeVodPageRows(")) {
   blocks.push(readFileSync(join(dirname(source), "../source/VodCatalogPageData.brs"), "utf8"));
+}
+if (partialBack) {
+  const viewport = readFileSync(join(dirname(source), "../source/CatalogViewport.brs"), "utf8");
+  const backRegion = viewport.match(/^function CatalogGridBackRegion\([^\n]*\)[\s\S]*?^end function/m);
+  assert.ok(backRegion);
+  blocks.push(backRegion[0]);
 }
 const fixture = readFileSync(new URL("../../../tests/roku/VodPartialPageFixture.brs", import.meta.url), "utf8");
 const check = readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8");
@@ -57,6 +65,7 @@ try {
   let fixtureCode = later ? notices : notices.replace("    CheckMalformedLaterPage()\n", "");
   if (!categoryRetirement) fixtureCode = fixtureCode.replace("    CheckLockedCategoryRetiresVodPage()\n", "");
   if (!retryFilter) fixtureCode = fixtureCode.replace("    CheckFilterDuringPartialRetry()\n", "");
+  if (!partialBack) fixtureCode = fixtureCode.replace("    CheckPartialBackFocus()\n", "");
   if (identityRows) {
     const utilities = readFileSync(join(dirname(source), "../source/ChannelUtilities.brs"), "utf8");
     const safeStr = utilities.match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m)?.[0];
@@ -77,7 +86,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(outcomes, retryFilter ? Array(54).fill("PASS") : categoryRetirement ? Array(54).fill("PASS") : identityRows ? Array(3).fill("PASS") : phase === "red" ?
+  assert.deepEqual(outcomes, partialBack ? Array(54).fill("PASS") : retryFilter ? Array(54).fill("PASS") : categoryRetirement ? Array(54).fill("PASS") : identityRows ? Array(3).fill("PASS") : phase === "red" ?
     ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS","FAIL","FAIL"] :
     phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : phase === "settings-red" ? [...Array(12).fill("PASS"), "PASS", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL"] :
     phase === "filtered-red" ? [...Array(21).fill("PASS"), "FAIL", "PASS"] :
