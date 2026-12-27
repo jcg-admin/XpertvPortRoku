@@ -752,37 +752,6 @@ namespace XuperTvBridge
             catch { }
         }
 
-        private static string ReadSharedText(string path)
-        {
-            try
-            {
-                using (FileStream fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
-                using (StreamReader sr = new StreamReader(fs, Encoding.UTF8))
-                {
-                    return sr.ReadToEnd();
-                }
-            }
-            catch { return ""; }
-        }
-
-        private static byte[] ReadSharedBytes(string path)
-        {
-            for (int i = 0; i < 6; i++)
-            {
-                try
-                {
-                    using (FileStream fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
-                    using (MemoryStream ms = new MemoryStream())
-                    {
-                        fs.CopyTo(ms);
-                        return ms.ToArray();
-                    }
-                }
-                catch { Thread.Sleep(35); }
-            }
-            return null;
-        }
-
         private static bool ReadHttpRequest(NetworkStream ns, out string method, out string path, out Dictionary<string, string> headers, out byte[] body)
         {
             method = "";

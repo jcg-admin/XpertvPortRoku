@@ -140,10 +140,16 @@ def main():
     source = (subprocess.check_output(["git", "show", BASE + ":" + SOURCE.relative_to(ROOT).as_posix()],
                                       cwd=ROOT, text=True) if historical else SOURCE.read_text())
     methods = []
+    read_path = SOURCE.with_name("BridgeHlsFileReads.cs")
+    split_reads = not historical and read_path.is_file()
+    read_start = "static bool ReadHttpRequest(" if split_reads else "static string ReadSharedText("
     for start, end in [("void HandleClient(", "void HandleSession("),
                        ("void HandleHlsFile(", "static string GetBridgeTempRoot("),
-                       ("static string ReadSharedText(", "static Dictionary<string, string> ToStrDict(")]:
+                       (read_start, "static Dictionary<string, string> ToStrDict(")]:
         methods.append(source[source.index("private " + start):source.index("private " + end)])
+    if split_reads:
+        reads = read_path.read_text(encoding="utf-8")
+        methods.append(reads[reads.index("private static string ReadSharedText("):reads.rindex("\n    }")])
     retirement = SOURCE.with_name("BridgeSessionRetirement.cs")
     if not historical and retirement.is_file():
         retirement_source = retirement.read_text(encoding="utf-8")

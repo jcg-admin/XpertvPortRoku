@@ -98,11 +98,17 @@ class LocalBridge {
 def main():
     source = SOURCE.read_text()
     methods = []
+    read_path = SOURCE.with_name("BridgeHlsFileReads.cs")
+    split_reads = read_path.is_file()
+    read_start = "static bool ReadHttpRequest(" if split_reads else "static string ReadSharedText("
     for start, end in [("void HandleClient(", "void HandleSession("),
                        ("void HandleHlsFile(", "long KillActiveStream(" if "private long KillActiveStream(" in source
                         else "static string GetBridgeTempRoot("),
-                       ("static string ReadSharedText(", "static Dictionary<string, string> ToStrDict(")]:
+                       (read_start, "static Dictionary<string, string> ToStrDict(")]:
         methods.append(source[source.index("private " + start):source.index("private " + end)])
+    if split_reads:
+        reads = read_path.read_text(encoding="utf-8")
+        methods.append(reads[reads.index("private static string ReadSharedText("):reads.rindex("\n    }")])
     response_path = SOURCE.with_name("BridgeHttpResponse.cs")
     if response_path.is_file():
         response = response_path.read_text(encoding="utf-8")

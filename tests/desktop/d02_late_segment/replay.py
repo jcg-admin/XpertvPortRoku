@@ -43,8 +43,14 @@ def main():
     else:
         policy = extract("        private static bool IsCurrentOwner", encoder_boundary)
     fragment = policy + response + extract(
-                       "        private static bool IsHlsSessionCurrent", "        private static string GetBridgeTempRoot") + extract(
-                       "        private static string ReadSharedText", "        private static bool ReadHttpRequest")
+                       "        private static bool IsHlsSessionCurrent", "        private static string GetBridgeTempRoot")
+    reader = src.with_name("BridgeHlsFileReads.cs")
+    if reader.is_file():
+        shared_reads = reader.read_text(encoding="utf-8-sig")
+        fragment += shared_reads[shared_reads.index("        private static string ReadSharedText("):
+                                 shared_reads.rindex("\n    }")] + "\n"
+    else:
+        fragment += extract("        private static string ReadSharedText", "        private static bool ReadHttpRequest")
     retirement = src.with_name("BridgeSessionRetirement.cs")
     if retirement.is_file():
         retired_source = retirement.read_text(encoding="utf-8-sig")

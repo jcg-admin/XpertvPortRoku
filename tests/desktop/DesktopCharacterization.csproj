@@ -26,6 +26,7 @@
     <Compile Include="../../xupertv-desktop/bridge/BridgeSessionPolicy.cs" Link="Product/BridgeSessionPolicy.cs" />
     <Compile Include="../../xupertv-desktop/bridge/BridgeSessionRetirement.cs" Link="Product/BridgeSessionRetirement.cs" />
     <Compile Include="../../xupertv-desktop/bridge/BridgeFfmpegLifecycle.cs" Link="Product/BridgeFfmpegLifecycle.cs" />
+    <Compile Include="../../xupertv-desktop/bridge/BridgeHlsFileReads.cs" Link="Product/BridgeHlsFileReads.cs" />
     <Compile Include="../../xupertv-desktop/installer/XuperTvInstaller.cs" Link="Product/XuperTvInstaller.cs" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />

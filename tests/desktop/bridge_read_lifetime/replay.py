@@ -26,10 +26,14 @@ def main():
     output.mkdir()
     original = src.read_bytes()
     text = original.decode("utf-8-sig")
+    companion = src.with_name("BridgeHlsFileReads.cs")
+    if companion.is_file():
+        text = companion.read_text(encoding="utf-8-sig")
     playlist_start = text.index("        private static string ReadSharedText")
     start = text.index("        private static byte[] ReadSharedBytes", playlist_start)
     playlist = text[playlist_start:start]
-    stop = text.index("        private static bool ReadHttpRequest", start)
+    stop = (text.rindex("\n    }") if companion.is_file() else
+            text.index("        private static bool ReadHttpRequest", start))
     fragment = text[start:stop]
     if args.mutant:
         old = "using (FileStream fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))"

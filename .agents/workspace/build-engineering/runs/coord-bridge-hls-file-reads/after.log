@@ -1,0 +1,13 @@
+Bridge_sha256=d02d74081c9550d09161d38374977532c721efe1df56222e47d5c78ef86f6d22
+PASS UTF-8 playlist removes the encoding marker and preserves the text
+PASS Empty bytes differ from a missing segment; text retains its sentinel
+Fixture handles remaining=0
+Bridge_sha256=d02d74081c9550d09161d38374977532c721efe1df56222e47d5c78ef86f6d22
+PASS Temporary HLS name is rejected before reading: seg.ts.tmp
+PASS Temporary HLS name is rejected before reading: index.m3u8.TMP
+PASS Published playlist remains available
+PASS Current segment read runs outside the session lock
+PASS STOP schedules cleanup after detach and lock release
+PASS STOP during segment header suppresses retired bytes
+PASS Delayed STOP cleanup preserves successor directory
+PASS Reused SID delivers only successor segment
