@@ -28,6 +28,10 @@ end function
 function SameTimer(other as Object) as Boolean
     return m.id = other.id
 end function
+sub UnobserveStopProxy(field as String)
+    m.detached.Push(field)
+    if m.scene.proxyTask = invalid then m.ownerCleared += 1
+end sub
 sub Main()
     m.failures = 0
     m.avInfo = {text:"Audio", visible:true}
@@ -43,6 +47,10 @@ sub Main()
     m.bridgeUsed = false
     OnControlChanged({GetData:ReadControl, command:"play"})
     check_value("Non-stop command preserves current feedback", true, m.avInfo.visible and timer.control = "start")
+    if CheckProxyStop()
+        oldProxy = {control:"RUN", UnobserveField:UnobserveStopProxy, detached:[], scene:m, ownerCleared:0}
+        m.proxyTask = oldProxy
+    end if
     OnControlChanged({GetData:ReadControl, command:"stop"})
     check_value("Stop still clears video and advances both generations", true, m.video.content = invalid and m.video.control = "stop" and m.liveGen = 4 and m.vodGen = 3 and m.panelState = "none")
     check_value("Stop clears on-screen feedback", false, m.avInfo.visible)
@@ -53,5 +61,9 @@ sub Main()
     m.liveOsd.visible = true
     HideOSD({GetRoSGNode:TimerNode,node:oldOsd})
     check_value("Queued old OSD fire cannot hide a newly shown overlay", true, m.osd.visible and m.liveOsd.visible)
+    if CheckProxyStop()
+        check_value("Stop removes both Live proxy observers", "ready,error", oldProxy.detached.Join(","))
+        check_value("Stop revokes the Live proxy before detaching its observers", true, m.proxyTask = invalid and oldProxy.ownerCleared = 2 and oldProxy.control = "STOP")
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
