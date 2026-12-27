@@ -53,18 +53,18 @@ fi
         return subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=15), trace
 
     def test_both_layouts_feed_the_same_source_to_compiler(self):
-        self.copy(LEGACY, LEGACY)
+        self.copy(STANDALONE, LEGACY)
         old, old_trace = self.replay("legacy.cs")
         self.assertEqual(old.returncode, 0, old.stderr)
         (self.lab / LEGACY).unlink()
-        self.copy(LEGACY, STANDALONE)
+        self.copy(STANDALONE, STANDALONE)
         new, new_trace = self.replay("standalone.cs")
         self.assertEqual(new.returncode, 0, new.stderr)
         self.assertEqual(old_trace.read_bytes(), new_trace.read_bytes())
 
     def test_duplicate_sources_do_not_reach_the_compiler(self):
-        self.copy(LEGACY, LEGACY)
-        self.copy(LEGACY, STANDALONE)
+        self.copy(STANDALONE, LEGACY)
+        self.copy(STANDALONE, STANDALONE)
         duplicate, trace = self.replay("duplicate.cs")
         self.assertNotEqual(duplicate.returncode, 0)
         self.assertIn("Expected exactly one bridge source", duplicate.stderr)

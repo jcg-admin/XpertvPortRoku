@@ -55,7 +55,7 @@ class DesktopShellLayoutTests(unittest.TestCase):
         outputs = {}
         for paths in (LEGACY, CURRENT):
             layout = paths[0].split("/")[0]
-            for source, target in zip(LEGACY, paths):
+            for source, target in zip(CURRENT, paths):
                 self.copy(source, target)
             for script in SCRIPTS:
                 with self.subTest(layout=layout, script=script):
@@ -77,9 +77,9 @@ class DesktopShellLayoutTests(unittest.TestCase):
             self.assertEqual(*outputs.values())
 
     def test_duplicate_source_stops_before_compiler(self):
-        for source, target in zip(LEGACY, CURRENT):
+        for source, target in zip(CURRENT, CURRENT):
             self.copy(source, target)
-        self.copy(LEGACY[1])
+        self.copy(CURRENT[1], LEGACY[1])
         for script in SCRIPTS:
             with self.subTest(script=script):
                 result, out = self.run_script(script, "duplicate")

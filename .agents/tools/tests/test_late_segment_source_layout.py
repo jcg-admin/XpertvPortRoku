@@ -32,7 +32,7 @@ class LateSegmentSourceLayoutTests(unittest.TestCase):
         for layout in layouts:
             target = self.root / layout
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / LEGACY, target)
+            shutil.copyfile(ROOT / STANDALONE, target)
         output = self.root / label
         runner = runpy.run_path(str(self.root / HARNESS))
         with patch.object(sys, "argv", [HARNESS, str(self.root), str(output)]):

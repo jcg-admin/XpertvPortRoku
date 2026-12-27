@@ -36,7 +36,7 @@ class BridgeResponseReplayLayoutTests(unittest.TestCase):
     def copy(self, original, target=None):
         path = self.root / (target or original)
         path.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / original, path)
+        shutil.copyfile(ROOT / (self.current if original == self.legacy else original), path)
 
     def replay(self, label):
         output = self.root / label
