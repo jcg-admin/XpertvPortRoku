@@ -115,6 +115,70 @@ class IntegrateBundlesTests(unittest.TestCase):
         self.assertIn("casefold collision", self.invoke("apply", 2))
         self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), self.base)
 
+    def test_git_gate_rejects_invalid_message(self):
+        target = self.commit("invalid", "invalid git gate subject")
+        self.bundle("bad-gate.bundle", self.base)
+        self.manifest([self.entry("bad-gate.bundle", self.base, target)], target)
+        self.assertIn("Git Gate failed", self.invoke("apply", 2))
+        self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), self.base)
+
+    def test_scope_rejects_an_off_chain_tip(self):
+        self.git(self.source, "switch", "-qc", "side", self.base)
+        detached = self.commit("side", "Add an unrelated branch")
+        bundle = self.root / "side.bundle"
+        self.git(self.source, "bundle", "create", str(bundle), "refs/heads/side", "^" + self.base)
+        self.manifest([self.entry("combined.bundle", self.base, self.two),
+                       self.entry("side.bundle", self.base, detached)])
+        self.assertIn("scope diverges", self.invoke("apply", 2))
+        self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), self.base)
+
+    def test_apply_starts_at_intermediate_and_preserves_ahead_commits(self):
+        self.git(self.local, "fetch", "-q", str(self.root / "one.bundle"), "main")
+        self.git(self.local, "merge", "--ff-only", "FETCH_HEAD")
+        self.manifest()
+        self.assertEqual(self.invoke("apply")["original_head"], self.one)
+        self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), self.two)
+        ahead = self.local / "ahead.txt"
+        ahead.write_bytes(b"new local work")
+        self.git(self.local, "add", ahead.name)
+        self.git(self.local, "commit", "-qm", "Add later local work", "-m", "Keep new local work.")
+        later = self.git(self.local, "rev-parse", "HEAD")
+        self.assertEqual(self.invoke("apply")["status"], "already_integrated")
+        self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), later)
+
+    def discovery(self, mode, target=None, expected=0):
+        args = [sys.executable, "-B", str(TOOL), mode, "--repo", str(self.local),
+                "--bundle-dir", str(self.root)]
+        if target:
+            args += ["--target", target]
+        result = subprocess.run(args, capture_output=True, env=ENV, text=True, timeout=45)
+        self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+        return json.loads(result.stdout) if not expected else result.stderr
+
+    def test_discovery_accepts_head_and_short_target(self):
+        (self.root / "combined.bundle").unlink()
+        self.git(self.source, "bundle", "create", str(self.root / "head.bundle"), "HEAD", "^" + self.one)
+        report = self.discovery("plan", self.two[:7])
+        self.assertEqual(report["target"], self.two)
+        self.assertEqual(report["sha256_authority"], "calculated_no_external_manifest")
+        self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), self.base)
+        self.assertEqual(self.discovery("apply", self.two[:7])["status"], "applied")
+
+    def test_discovery_requires_a_target_for_divergent_tips(self):
+        self.git(self.source, "switch", "-qc", "alternative", self.base)
+        self.commit("alternate", "Add an alternate destination")
+        self.git(self.source, "bundle", "create", str(self.root / "alt.bundle"), "HEAD", "^" + self.base)
+        self.assertIn("divergent", self.discovery("plan", expected=2))
+        report = self.discovery("plan", self.two[:7])
+        self.assertEqual(report["target"], self.two)
+        self.assertIn("extra_off_target", [row["status"] for row in report["bundles"]])
+
+    def test_discovery_reports_missing_prerequisite(self):
+        (self.root / "one.bundle").unlink()
+        (self.root / "combined.bundle").unlink()
+        self.assertIn("prerequisite", self.discovery("plan", expected=2))
+        self.assertIn("incomplete", self.discovery("plan", self.two[:7], expected=2))
+
     def test_unadvertised_target_and_branch_are_rejected(self):
         self.manifest([self.entry("one.bundle", self.base, self.two)])
         self.assertIn("advertised", self.invoke("plan", 2))
