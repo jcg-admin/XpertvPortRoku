@@ -10,7 +10,7 @@ function routine(data, name) {
   return code;
 }
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress"].includes(phase));
+assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress", "bounded-red", "bounded"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -24,7 +24,8 @@ const captions = read("components/CaptionTrackSelection.brs");
 parts.push(routine(captions, "GetSubChoices"), routine(captions, "ApplySubChoice"));
 const recovery = phase === "characterize";
 const sameRetry = phase === "same-retry";
-const progress = ["progress-red", "progress"].includes(phase);
+const bounded = ["bounded-red", "bounded"].includes(phase);
+const progress = ["progress-red", "progress", "bounded-red", "bounded"].includes(phase);
 if (recovery || sameRetry || progress) {
   oldFixture = oldFixture.replace(routine(oldFixture, "VodCollectCdns"), routine(player, "VodCollectCdns"));
   parts.push(...["OnVodContentSet", "GetCachedSlb", "HostOf"].map((name) => routine(player, name)));
@@ -42,15 +43,21 @@ if (progress) {
     .map((name) => routine(home, name)));
   parts.push(...["OnPosition", "OnVideoState"].map((name) => routine(player, name)));
   parts.push(routine(read("source/VisualTheme.brs"), "Tern"));
-  if (phase === "progress") {
+  if (phase !== "progress-red") {
     assert.match(read("components/VideoPlayer.xml"), /<field id="vodRetryRequest"[^>]*type="assocarray"/);
     assert.match(read("components/VideoPlayer.xml"), /<function name="GetVodRetrySnapshot"/);
     parts.push(routine(player, "GetVodRetrySnapshot"));
   } else {
     parts.push("function GetVodRetrySnapshot() as Dynamic\nreturn invalid\nend function");
   }
+  for (const name of ["BindVodRetrySeek", "ApplyVodRetrySeek"]) {
+    if (player.includes(`sub ${name}(`)) parts.push(routine(player, name));
+    else if (name === "BindVodRetrySeek") parts.push("sub BindVodRetrySeek(isLive as Boolean)\nend sub");
+  }
 } else parts.push("sub CharacterizeProgressRetry()\nend sub");
 parts.push(`function CheckVodProgressRetry() as Boolean\nreturn ${progress}\nend function`);
+parts.push(`function CheckBoundedVodRetry() as Boolean\nreturn ${bounded}\nend function`);
+if (!bounded) parts.push("sub CharacterizeBoundedRetry()\nend sub");
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-menu-readiness-"));
 try {
   const entry = join(dir, "Probe.brs");
@@ -58,6 +65,7 @@ try {
     ...((recovery || sameRetry || progress) ? [here("VodMenuTitleRecoveryFixture.brs")] : []),
     ...((sameRetry || progress) ? [here("VodSameTitleRetryFixture.brs")] : []),
     ...(progress ? [here("VodProgressRetryFixture.brs")] : []),
+    ...(bounded ? [here("VodBoundedRetryFixture.brs")] : []),
     here("../../../tests/roku/check_value.brs")].join("\n"));
   const run = spawnSync(resolve(brs), ["-r", dir, entry], { encoding: "utf8", timeout: 15000 });
   assert.ifError(run.error);
@@ -71,8 +79,10 @@ try {
     ...(recovery ? Array(6).fill("PASS") : []),
     ...(sameRetry ? Array(10).fill("PASS") : []),
     ...(progress ? [...Array(3).fill(phase === "progress-red" ? "FAIL" : "PASS"), ...Array(8).fill("PASS")] : []),
+    ...(bounded ? [...Array(2).fill(phase === "bounded-red" ? "FAIL" : "PASS"), ...Array(6).fill("PASS"),
+      ...Array(2).fill(phase === "bounded-red" ? "FAIL" : "PASS")] : []),
   ]);
-  assert.match(run.stdout, phase === "red" ? /FAILURES= 6\s*$/ : phase === "progress-red" ? /FAILURES= 3\s*$/ : /FAILURES= 0\s*$/);
+  assert.match(run.stdout, phase === "red" ? /FAILURES= 6\s*$/ : phase === "progress-red" ? /FAILURES= 3\s*$/ : phase === "bounded-red" ? /FAILURES= 4\s*$/ : /FAILURES= 0\s*$/);
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
