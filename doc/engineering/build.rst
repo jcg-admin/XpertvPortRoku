@@ -19,7 +19,10 @@ Si se necesita persistir una preparación, usa
 ``python -B build/roku/prepare_sources.py --revision OID --proof RECIBO
 DIRECTORIO`` con destinos nuevos, separados y fuera de ``dist/``.
 ``node build/roku/compile_sources.mjs --toolchain DIRECTORIO`` sólo verifica
-fuentes. Ninguno construye un distribuible ni acredita ejecución nativa.
+fuentes. El recibo identifica las rutas, bytes y opciones de compilación
+cubiertas mediante SHA-256. Ocho controles locales incluyen el cotejo
+entre árboles sintéticos independientes y cambios de código o recurso.
+La huella no identifica un paquete ni acredita ejecución nativa.
 
 Alcance y controles antes de la entrega
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -80,6 +83,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        reintento: RED 27/29; GREEN 29/29. En búsqueda, OK en la
        cuadrícula reintenta el término vigente; sin término, abre el
        teclado: RED 23/26; GREEN 26/26.
+       El detalle de series omite entradas inválidas y conserva los
+       episodios válidos en orden. RED: ocho controles de propiedad
+       y aborto del callback; GREEN: doce controles, incluida la
+       salida de carga tras una respuesta mixta.
        ``CatalogPosterArtwork.brs`` separa el estado y la recuperación
        de imágenes del catálogo: nueve controles equivalentes.
        ``VodCatalogPageData.brs`` separa la fusión de filas y la
@@ -170,6 +177,12 @@ recibo; no acredita la cualificación del ZIP o EXE.
        RED 4/8; GREEN 8/8. ``VodDurationProbe.brs`` separa la
        sonda de duración: ocho controles equivalentes atribuyen
        un dato al nodo de origen aun con el mismo valor y generación.
+       ``VodVariantRecovery.brs`` separa el temporizador de alternativa:
+       diez controles conservaron su salida. Cuatro controles de
+       diagnóstico de portada conservaron su resultado y el registro
+       dejó de emitir sus URLs (dos emisiones pasan a cero).
+       Al mostrar el OSD VOD se conservan posición y duración, pero
+       ya no se registra la URL de portada (cinco controles, 1→0).
        En otras notificaciones aún falta atribuir avisos escalares
        idénticos del mismo título e intento aparente.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
@@ -194,6 +207,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
        de loopback secuencial. Un cliente ya encolado antes de
        parar no se despacha después: RED con cinco controles y
        fallo de parada; GREEN 7/7, más 6/6 en loopback.
+       La nueva caracterización suma tres controles a los seis
+       secuenciales: con parada ordinaria, el handler sintético ya
+       despachado conserva su socket y puede leer tras finalizar el
+       hilo de aceptación (9/9). No prueba el parser HTTP ni que una
+       solicitud productiva anterior no afecte a la sesión sucesora.
        No acredita parada y arranque de UI concurrentes. El preflight
        verificó once fuentes y 12 referencias net48 fuera de línea;
        se conservaron 29 controles de disposición, sin generar EXE.

@@ -18,13 +18,15 @@
       "entry": "Un cambio de fuente sintético con callbacks tardíos reproducibles.",
       "done": "Retirar nodo y temporizadores anteriores; aislar callbacks y contexto; reintentar de forma acotada sin afectar la fuente vigente.",
       "test": "BrightScript sobre VideoPlayer: A→B, error tardío de A, error actual de B y agotamiento; separar pruebas físicas.",
-      "residual": "Arranque, propiedad y retiro de proxy Live caracterizados tras la extracción. No acredita recargas superpuestas ni continuidad en Roku físico.",
+      "residual": "Temporizador de alternativa VOD extraído con equivalencia local. Quedan recargas superpuestas, avisos escalares idénticos y continuidad en Roku físico.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/vod_first_error.green.log",
         "build/roku-only/node/live_current_error.green.log",
         "build/roku-only/node/live_manifest_transport.before.log",
-        "build/roku-only/node/live_manifest_transport.after.log"
+        "build/roku-only/node/live_manifest_transport.after.log",
+        "build/roku-only/node/vod_fallback_module.before.log",
+        "build/roku-only/node/vod_fallback_module.after.log"
       ],
       "kind": "workstream",
       "group": "playback",
@@ -236,7 +238,7 @@
       "entry": "Disposición Desktop caracterizada, contratos de API e identidad de archivos establecidos.",
       "done": "Separar sesiones y transportes conservando contratos de Bridge; Installer queda fuera del sprint.",
       "test": "Pruebas dirigidas y portables sobre fuentes C#; Roku local inicia fuentes compatibles sin Bridge; Windows NTFS se adjudica aparte. Plan de fuentes y controles de salidas propias explícitas sin los EXE o ZIP históricos.",
-      "residual": "Listener asociado a su worker y cliente encolado retirado tras STOP, comprobado con dobles y loopback Linux. Quedan concurrencia UI, parser y ejecución nativa Windows.",
+      "residual": "Se distinguió cliente encolado del handler que ya ingresó con socket real Linux y lógica sintética. Quedan los efectos de solicitudes HTTP productivas en curso sobre una sesión sucesora y Windows/WinForms.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-desktop-layout-fixtures/replay.log",
@@ -264,7 +266,9 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-queued-owner/red.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-queued-owner/green.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-queued-owner/loopback.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-queued-owner/preflight.json"
+        ".agents/workspace/build-engineering/runs/coord-bridge-queued-owner/preflight.json",
+        ".agents/workspace/build-engineering/runs/coord-bridge-active-client/before.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-active-client/after.log"
       ],
       "kind": "workstream",
       "group": "desktop-product",
@@ -665,12 +669,17 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/HomeScreen.brs en el corte vigente.",
       "done": "Transformaciones puras para categorías, búsqueda y títulos; conservar orden, permisos y datos válidos.",
       "test": "Filas sintéticas válidas y malformadas, filtro del proveedor, control parental y restauración de selección.",
-      "residual": "Estado y recuperación de imágenes de catálogo caracterizados tras la extracción. Faltan permisos, filtros y render completo del catálogo.",
+      "residual": "Preparación de imágenes y OSD sin URLs en el diagnóstico. Detalle de series conserva episodios válidos ante respuestas mixtas. Faltan permisos, filtros y render completo del catálogo.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-category-display-fallback/green.log",
         ".agents/workspace/roku-engineering/runs/coord-catalog-posters/before.log",
-        ".agents/workspace/roku-engineering/runs/coord-catalog-posters/after.log"
+        ".agents/workspace/roku-engineering/runs/coord-catalog-posters/after.log",
+        ".agents/workspace/product-characterization/runs/coord-vod-cover-diagnostics/red.log",
+        ".agents/workspace/product-characterization/runs/coord-vod-cover-diagnostics/green.log",
+        ".agents/workspace/product-characterization/runs/coord-vod-osd-diagnostics/green.log",
+        ".agents/workspace/product-characterization/runs/coord-vod-detail-shape/red.log",
+        ".agents/workspace/product-characterization/runs/coord-vod-detail-shape/green.log"
       ],
       "context": "xupertv-roku/components/HomeScreen.brs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"
