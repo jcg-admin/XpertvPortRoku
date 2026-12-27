@@ -24,6 +24,9 @@ support = support.replace(routine(support, "Hardware_CodecSupported"),
 const parts = ["TryStartVod", "VodVariantScore", "ExtractVodLicense", "VodFirstStr",
   "VodTrackNumber", "VodTrackBitrate", "VodTrackHeight", "VodDurationOf"].map((name) => routine(player, name));
 parts.push(routine(hardware, "Hardware_CodecLabel"), routine(hardware, "Hardware_CodecFromMetadata"));
+if (player.includes("ReadVideoBridgeHost(")) {
+  parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-unknown-"));
 try {
   const file = join(dir, "probe.brs");

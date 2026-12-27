@@ -14,6 +14,14 @@ const blocks = ["TryStartVodViaBridge", "StopPcBridge"].map((name) => {
   assert.ok(routine, name);
   return routine.replace('CreateObject("roSGNode", "BridgeTask")', "CreateVideoBridgeTask()");
 });
+if (phase === "green") {
+  assert.doesNotMatch(player, /CreateObject\("roSGNode", "BridgeTask"\)|PcBridge_LoadHost\(/);
+  assert.match(read("xupertv-roku/components/VideoPlayer.xml"), /pkg:\/source\/VideoBridgeFactory\.brs/);
+  const hostSource = read("xupertv-roku/source/VideoBridgeFactory.brs");
+  const host = hostSource.match(/^function ReadVideoBridgeHost\(\)[^\n]*\n[\s\S]*?^end function/m)?.[0];
+  assert.ok(host);
+  blocks.push(host);
+}
 const lab = mkdtempSync(join(tmpdir(), "xpr-player-bridge-factory-"));
 try {
   writeFileSync(join(lab, "manifest"), "title=Video bridge factory fixture\nmajor_version=1\n");

@@ -28,6 +28,9 @@ const parts = [routine(player, "TryNextVodVariant"), routine(player, "OnVodFallb
 if (player.includes("FindNextDirectVodVariant(")) {
   parts.push(routine(read("source/VodFallbackSelection.brs"), "FindNextDirectVodVariant"));
 }
+if (player.includes("ReadVideoBridgeHost(")) {
+  parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-fallback-capability-"));
 try {
   mkdirSync(join(dir, "components"));

@@ -28,6 +28,9 @@ const cases = [
   ["switch explicit", 'SwitchCase("switch explicit", false, 0, 1)', 2, false],
   ["switch supported", 'SwitchCase("switch supported", true, 1, 0)', 2, false],
 ];
+if (player.includes("ReadVideoBridgeHost(")) {
+  parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-unknown-"));
 try {
   for (const [name, body, count, oldError] of cases) {

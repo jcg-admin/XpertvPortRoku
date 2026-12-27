@@ -1,0 +1,8 @@
+PASS {"actual":0,"expected":0,"label":"Unconfigured optional Bridge does not construct a task"}
+PASS {"actual":true,"expected":true,"label":"Unavailable composition never claims Bridge playback"}
+PASS {"actual":19,"expected":19,"label":"Unavailable composition does not consume a pending seek"}
+PASS {"actual":true,"expected":true,"label":"Unavailable stop still retires local ownership"}
+PASS {"actual":true,"expected":true,"label":"Optional Bridge still launches the session"}
+PASS {"actual":19,"expected":19,"label":"Optional Bridge receives the same seek position"}
+PASS {"actual":true,"expected":true,"label":"Optional Bridge stop retains the original host and SID"}
+FAILURES= 0

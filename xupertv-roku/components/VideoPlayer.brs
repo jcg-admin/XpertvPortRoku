@@ -655,7 +655,7 @@ function VodVariantScore(v as Object, hw as Object, containerPenalty as Integer)
     rawEnc = SafeStr(v.rawEncode)
     supported = Hardware_CodecSupported(hw, codecName)
     hevcOk = (hw <> invalid and hw.hevc = true)
-    bridgeReady = (PcBridge_LoadHost() <> "")
+    bridgeReady = (ReadVideoBridgeHost() <> "")
     if supported = false
         if (Instr(1, codecName, "HEVC") > 0 or Instr(1, codecName, "H.265") > 0) and bridgeReady
             score = score + 300
@@ -714,7 +714,7 @@ sub TryStartVod()
         return
     end if
     playable = []
-    bridgeHost = PcBridge_LoadHost()
+    bridgeHost = ReadVideoBridgeHost()
     skipIncompatibleHevc = false
     if bridgeHost = "" and m.hardwareInfo <> invalid
         ' Sin capacidad comprobada no se cambia el comportamiento indeterminado.
@@ -826,8 +826,10 @@ sub RetireVodSelection()
 end sub
 sub TryStartVodViaBridge(variant as Object)
     RetireVodSelection()
-    host = PcBridge_LoadHost()
-    if host = "" or variant = invalid
+    host = ReadVideoBridgeHost()
+    t = invalid
+    if host <> "" and variant <> invalid then t = CreateVideoBridgeTask()
+    if t = invalid
         SetVodPlaybackState("PLAYBACK_FAILED")
         SetPlaybackUiState("nocodec")
         m.top.state = "nocodec"
@@ -840,13 +842,12 @@ sub TryStartVodViaBridge(variant as Object)
     m.playingBridge = false
     SetPlaybackUiState("loading")
     SetVodPlaybackState("PLAYBACK_LOADING")
-    FlashAV("Conectando con Puente PC…")
+    FlashAV("Preparando una ruta alternativa…")
     seekStart = 0
     if m.pendingVodSeek <> invalid and m.pendingVodSeek > 0
         seekStart = m.pendingVodSeek
         m.pendingVodSeek = 0
     end if
-    t = CreateObject("roSGNode", "BridgeTask")
     t.generation = m.vodGen
     t.action = "session"
     t.bridgeHost = host
@@ -877,7 +878,7 @@ sub OnBridgeSessionResult(event as Object)
         m.playingBridge = true
         enc = SafeStr(res.encoder)
         if enc = "" then enc = "H.264"
-        FlashAV("Puente PC activo (" + enc + ")")
+        FlashAV("Ruta alternativa activa (" + enc + ")")
         print "[XuperBridge] Playing HLS enc="; enc
         PlayUrl(SafeStr(res.playUrl), invalid, false, "hls")
         return
@@ -887,7 +888,7 @@ sub OnBridgeSessionResult(event as Object)
     m.playingBridge = false
     SetVodPlaybackState("PLAYBACK_FAILED")
     m.top.lastErrorCode = -1005
-    m.top.lastErrorMessage = "Puente PC no disponible. Verifica que esté conectado e inténtalo de nuevo."
+    m.top.lastErrorMessage = "No se pudo iniciar la reproducción por una ruta alternativa."
     SetPlaybackUiState("nocodec")
     m.top.state = "nocodec"
 end sub
@@ -897,9 +898,10 @@ sub StopPcBridge()
     m.bridgeTask = invalid
     m.bridgeSessionHost = ""
     m.bridgeSid = ""
-    if host = "" then host = PcBridge_LoadHost()
+    if host = "" then host = ReadVideoBridgeHost()
     if host = "" then return
-    t = CreateObject("roSGNode", "BridgeTask")
+    t = CreateVideoBridgeTask()
+    if t = invalid then return
     t.action = "stop"
     t.bridgeHost = host
     if sid <> "" then t.payload = { sid: sid }
@@ -1146,7 +1148,7 @@ function TryNextVodVariant(reason as String) as Boolean
         m.vodFallbackTimer.control = "start"
         return true
     end if
-    if not m.bridgeUsed and m.bestBridgeVariant <> invalid and PcBridge_LoadHost() <> ""
+    if not m.bridgeUsed and m.bestBridgeVariant <> invalid and ReadVideoBridgeHost() <> ""
         print "[XuperBridge] Pistas directas fallaron ("; reason; "); intentando Puente PC"
         TryStartVodViaBridge(m.bestBridgeVariant)
         return true
@@ -2705,7 +2707,7 @@ sub SwitchVodVariantByIndex(targetIdx as Integer)
     if SafeStr(vSel.codec) <> "" then m.top.detectedVideoCodec = SafeStr(vSel.codec)
     UpdateVodOsdMeta()
     supported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(vSel.codec))
-    if not hevcOk and supported <> invalid and (vSel.score >= 20000 or supported = false) and PcBridge_LoadHost() <> ""
+    if not hevcOk and supported <> invalid and (vSel.score >= 20000 or supported = false) and ReadVideoBridgeHost() <> ""
         TryStartVodViaBridge(vSel)
     else
         PlayVodUrl()
