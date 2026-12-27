@@ -1,8 +1,11 @@
 function Hardware_Decode(di as Object, spec as Object) as Dynamic
     if di = invalid then return invalid
     answer = di.CanDecodeVideo(spec)
-    if answer = invalid or answer.result = invalid then return invalid
-    return (answer.result = true)
+    if Type(answer) <> "roAssociativeArray" then return invalid
+    decision = answer.result
+    decisionType = Type(decision)
+    if decisionType <> "Boolean" and decisionType <> "roBoolean" then return invalid
+    return decision
 end function
 function HardwareSupportStatusText(value as Dynamic) as String
     if value = invalid then return "No determinado"
