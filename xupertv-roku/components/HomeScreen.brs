@@ -4288,11 +4288,13 @@ sub Move(d as String)
         if d = "up"
             if m.navCursor > 0
                 m.navCursor = m.navCursor - 1
+                m.pendingEnter = false
                 RenderRail()
             end if
         else if d = "down"
             if m.navCursor < m.NAV.Count() - 1
                 m.navCursor = m.navCursor + 1
+                m.pendingEnter = false
                 RenderRail()
             end if
         else if d = "right"
