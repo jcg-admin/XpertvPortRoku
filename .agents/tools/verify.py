@@ -22,7 +22,7 @@ def inspect(mode):
             raise ValueError("Componentes XML")
         print(len(nodes), "componentes")
     elif mode == "structure":
-        required = {"manifest", "source/main.brs", "components/MainScene.xml"}
+        required = {"manifest", "source/Main.brs", "components/MainScene.xml"}
         for p in APP.rglob("*.xml"):
             required.update(re.findall(r'uri="pkg:/([^"]+)"', p.read_text()))
         missing = sorted(p for p in required if not (APP / p).is_file())
