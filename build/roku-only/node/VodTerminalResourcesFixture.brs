@@ -31,6 +31,21 @@ sub Main()
     duration = TimeoutNode("duration")
     m.tsProxyTask = proxy
     m.vodDurTask = duration
+    if TestNaturalFinish()
+        m.video.state = "paused"
+        OnVideoState(TimeoutEvent(m.video, "finished"))
+        check_value("A queued finish cannot retire the currently paused source", true, m.tsProxyTask.IsSameNode(proxy) and m.vodDurTask.IsSameNode(duration))
+        m.video.state = "finished"
+        OnVideoState(TimeoutEvent(m.video, "finished"))
+        check_value("Natural finish retires the current TS and duration tasks", true, m.tsProxyTask = invalid and proxy.control = "STOP" and m.vodDurTask = invalid and duration.control = "STOP")
+        OnTsProxyError(TimeoutEvent(proxy, "fixture"))
+        OnVodDurDone(TimeoutEvent(duration, 450))
+        check_value("Late TS notice cannot reopen the finished title", 0, m.playRequests.Count())
+        check_value("Late duration cannot update the finished title", 0, m.durationUpdates)
+        check_value("Natural finish is not converted into a playback error", true, m.vodPlaybackState = "PLAYBACK_FINISHED" and m.top.state = "finished")
+        print "FAILURES=";m.failures
+        return
+    end if
     OnVideoState(TimeoutEvent(m.video, "error"))
     check_value("Available alternate still wins before terminal cleanup", true, m.alternate = 1 and m.tsProxyTask.IsSameNode(proxy))
     OnVideoState(TimeoutEvent(m.video, "error"))
