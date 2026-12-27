@@ -171,6 +171,14 @@ internal sealed partial class Replay
             CheckRetirement(true);
             CheckRetirement(false);
             CheckRetiredSessionCannotStopSuccessor(successor);
+
+            var repeatedStop = new Replay { activeDir = successor };
+            int queued = 0;
+            long first = repeatedStop.KillActiveStream(null, "same", 7L, _ => queued++);
+            long repeated = repeatedStop.KillActiveStream(null, "same", 8L, _ => queued++);
+            Check(first == 8L && repeated == -1L && repeatedStop.sessionEpoch == 8L &&
+                queued == 1 && repeatedStop.activeSid == null && repeatedStop.activeDir == null,
+                "Repeated STOP for a retired session has no additional effects");
             return 0;
         }
         finally { Directory.Delete(root, true); }
