@@ -1,0 +1,6 @@
+PASS {"actual":true,"expected":true,"label":"Replacement arms its own timer and stops the old one"}
+FAIL {"actual":false,"expected":true,"label":"Retired or missing timer cannot clear the current notice"}
+FAIL {"actual":false,"expected":true,"label":"Current expiry clears its notice and retires its timer"}
+FAIL {"actual":6,"expected":3,"label":"Duplicate expiry does not render again"}
+FAILURES= 3
+SUMMARY red 1 PASS 3 FAIL
