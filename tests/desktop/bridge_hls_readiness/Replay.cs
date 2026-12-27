@@ -34,6 +34,8 @@ internal static partial class Replay
             "#EXTM3U\r\n#EXT-X-VERSION:3\r\n#EXTINF:2.000000,\r\nseg_00000.ts\r\n", 2049, true);
         Check("allow playlist comments between a real entry",
             "#EXTM3U\n#EXTINF:1.5,\n# synthetic entry\nseg_00000.ts\n", 2049, true);
+        Check("Accept a finite playlist with its available first segment", ready + "#EXT-X-ENDLIST\n", 2049, true);
+        Check("End of an empty playlist does not indicate readiness", "#EXTM3U\n#EXT-X-ENDLIST\n", 2049, false);
         return failures == 0 ? 0 : 1;
     }
 }
