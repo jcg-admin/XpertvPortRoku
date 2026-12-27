@@ -1,0 +1,45 @@
+/** Usa el arranque productivo sin ejecutar la activación ni un instalador. */
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join, resolve} from "node:path";
+
+const [source, brs] = process.argv.slice(2);
+const read = (name) => readFileSync(join(source, name), "utf8");
+const scene = read("components/MainScene.brs");
+const matchSub = (name) => {
+  const match = scene.match(new RegExp("^sub " + name + "\\([^\\n]*\\n[\\s\\S]*?^end sub", "m"));
+  assert.ok(match, name);
+  return match[0];
+};
+const manifest = Object.fromEntries(read("manifest").split(/\r?\n/).filter((line) => /^[a-z_]+=/.test(line)).map((line) => {
+  const index = line.indexOf("=");
+  return [line.slice(0,index),line.slice(index+1)];
+}));
+const {title, major_version, minor_version, build_version} = manifest;
+assert.ok([title, major_version, minor_version, build_version].every(Boolean));
+const quote = (value) => '"' + value.replaceAll('"','""') + '"';
+const files = [matchSub("init").replace("sub init()", "sub InitScene()"),
+  ...["FinishIntro", "TryEnterHome", "ShowHome"].map(matchSub),
+  read("source/AppTitleVersionLabel.brs"),
+  "function FixtureManifest() as Object\nreturn {title:" + quote(title) +
+    ",major_version:" + quote(major_version) + ",minor_version:" + quote(minor_version) +
+    ",build_version:" + quote(build_version) + "}\nend function",
+  "function FixtureIdentity() as String\nreturn " + quote(title + " " + [major_version,minor_version,build_version].join(".")) + "\nend function",
+  ...["OwnedColdStartupFixture.brs","check_value.brs"].map((name) =>
+    readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"))];
+const temp = mkdtempSync(join(tmpdir(),"xpr-owned-cold-startup-"));
+try {
+  const script = join(temp,"probe.brs");
+  writeFileSync(script,files.join("\n"));
+  const result = spawnSync(resolve(brs),["-r",temp,script],{encoding:"utf8",timeout:15000});
+  assert.ifError(result.error);
+  assert.equal(result.status,0,result.stderr);
+  assert.equal(result.stderr,"");
+  process.stdout.write(result.stdout);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,5);
+  assert.match(result.stdout,/FAILURES= 0\s*$/);
+} finally {
+  rmSync(temp,{recursive:true,force:true});
+}

@@ -1,0 +1,23 @@
+test_production_tree_has_no_ota_task_or_consumer (__main__.OwnSceneStartupTest.test_production_tree_has_no_ota_task_or_consumer) ... FAIL
+test_startup_has_no_update_task_or_entry_point (__main__.OwnSceneStartupTest.test_startup_has_no_update_task_or_entry_point) ... ok
+
+======================================================================
+FAIL: test_production_tree_has_no_ota_task_or_consumer (__main__.OwnSceneStartupTest.test_production_tree_has_no_ota_task_or_consumer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/xpr-ota-retired.2SOsN6/project/build/roku-only/test_owned_scene_startup.py", line 25, in test_production_tree_has_no_ota_task_or_consumer
+    self.assertEqual((artifacts, consumers), ([], []))
+AssertionError: Tuples differ: (['components/Tasks/OtaKitTask.brs', 'compo[61 chars]ml']) != ([], [])
+
+First differing element 0:
+['components/Tasks/OtaKitTask.brs', 'components/Tasks/OtaKitTask.xml']
+[]
+
++ ([], [])
+- (['components/Tasks/OtaKitTask.brs', 'components/Tasks/OtaKitTask.xml'],
+-  ['components/Tasks/OtaKitTask.xml'])
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.033s
+
+FAILED (failures=1)
