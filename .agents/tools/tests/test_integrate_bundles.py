@@ -1,6 +1,7 @@
 """Comprueba el flujo sobre repositorios y bundles Git locales reales."""
 
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -8,6 +9,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 TOOL = Path(__file__).resolve().parents[1] / "integrate_bundles.py"
 ENV = dict(os.environ, GIT_AUTHOR_NAME="Nestor Monroy",
@@ -107,6 +109,39 @@ class IntegrateBundlesTests(unittest.TestCase):
         self.manifest()
         self.assertEqual(self.invoke("apply")["status"], "applied")
         self.assertNotIn(b"\r", (self.local / "two").read_bytes())
+
+    def test_system_checkout_config_is_read_only_by_allowlist_lookup(self):
+        spec = importlib.util.spec_from_file_location("integrator_fixture", TOOL)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        system = self.root / "system.gitconfig"
+        system.write_bytes(b"[core]\n    autocrlf = true\n")
+        actual_run = subprocess.run
+        examined = []
+
+        def simulate_installed_git_binary(command, **kwargs):
+            env = kwargs["env"]
+            self.assertNotIn("GIT_CONFIG_SYSTEM", env)
+            self.assertNotIn("GIT_CONFIG_COUNT", env)
+            if command[1] == "config":
+                self.assertNotIn("GIT_CONFIG_NOSYSTEM", env)
+                examined.append(command[-1])
+                # El doble hace que Git real lea un archivo de sistema sintético.
+                env["GIT_CONFIG_SYSTEM"] = str(system)
+            else:
+                self.assertEqual(env["GIT_CONFIG_NOSYSTEM"], "1")
+            return actual_run(command, **kwargs)
+
+        with patch.dict(os.environ, self.env, clear=True), \
+             patch.dict(os.environ, {"GIT_CONFIG_SYSTEM": "injected",
+                                     "GIT_CONFIG_COUNT": "1",
+                                     "GIT_CONFIG_KEY_0": "core.autocrlf",
+                                     "GIT_CONFIG_VALUE_0": "false"}), \
+             patch.object(module.subprocess, "run", side_effect=simulate_installed_git_binary):
+            options = module.verified_checkout_options(self.local)
+            self.assertEqual(options, ("-c", "core.autocrlf=true"))
+            self.assertEqual(examined, ["core.autocrlf", "core.eol", "core.safecrlf"])
+            module.current_checkout(self.local, options)
 
     def test_out_of_order_plan_and_fast_forward(self):
         self.manifest()
