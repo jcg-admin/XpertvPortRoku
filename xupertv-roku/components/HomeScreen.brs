@@ -2726,8 +2726,10 @@ end sub
 
 sub OnGridCodecProbeDone(event as Object)
     src = event.GetRoSGNode()
-    if src = invalid or src.generation <> m.codecProbeGen then return
-    if event.GetData() <> true then return
+    if src = invalid or m.codecProbeTask = invalid then return
+    if not src.IsSameNode(m.codecProbeTask) then return
+    if src.generation <> m.codecProbeGen or event.GetData() <> true then return
+    m.codecProbeTask = invalid
     if not IsVodFilterContext() then return
     if m.vodFilter <> "all"
         ApplyVodFilter(true)
