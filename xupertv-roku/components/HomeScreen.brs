@@ -161,6 +161,7 @@ sub init()
     m.renderedTiles = []
     m.tileGridSignature = ""
     m.codecProbeTask = invalid
+    m.codecResultOwner = invalid
     m.codecProbeTimer = invalid
     m.codecProbeGen = 0
     m.detailProbeTask = invalid
@@ -2708,6 +2709,7 @@ sub OnGridCodecProbeTimer(event as Object)
 end sub
 
 sub StartGridCodecProbe(queue as Object)
+    m.codecResultOwner = invalid
     m.codecProbeGen = m.codecProbeGen + 1
     if m.codecProbeTask <> invalid
         m.codecProbeTask.UnobserveField("probeResult")
@@ -2721,6 +2723,7 @@ sub StartGridCodecProbe(queue as Object)
     t.ObserveField("probeResult", "OnCodecProbeResult")
     t.ObserveField("done", "OnGridCodecProbeDone")
     m.codecProbeTask = t
+    m.codecResultOwner = t
     t.control = "RUN"
 end sub
 
@@ -2776,6 +2779,9 @@ sub ProbeDetailItemCodec(item as Object, seriesMode = false as Boolean, seriesId
 end sub
 
 sub OnCodecProbeResult(event as Object)
+    src = event.GetRoSGNode()
+    if src = invalid or m.codecResultOwner = invalid then return
+    if not src.IsSameNode(m.codecResultOwner) then return
     res = event.GetData()
     if res = invalid or res.generation <> m.codecProbeGen then return
     codec = SafeStr(res.codec)
