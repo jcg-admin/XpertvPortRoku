@@ -4456,6 +4456,8 @@ sub Select_()
                 m.adultPendingCat = m.catIdx
                 PinDispatch()
             end if
+        else if m.gridState = "error" and IsVodSection(m.NAV[m.navIdx].id)
+            LoadItemsForCurrentCategory()
         else if m.gridState = "ready" and m.items.Count() > 0
             m.region  = "grid"
             m.gridIdx = 0
