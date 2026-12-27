@@ -94,6 +94,48 @@ internal sealed partial class Replay
         Check(epoch == 8L && successorIntact(), "Retired producer owner cannot detach successor");
     }
 
+    private static void CheckFailedProducerReplacement(string root)
+    {
+        string incomplete = Path.Combine(root, "failed-before-segment");
+        string replacement = Path.Combine(root, "replacement-after-failure");
+        Directory.CreateDirectory(incomplete);
+        Directory.CreateDirectory(replacement);
+        File.WriteAllText(Path.Combine(incomplete, "index.m3u8.tmp"), "partial");
+        string first = Path.Combine(replacement, "seg.ts");
+        File.WriteAllText(first, "replacement");
+        var bridge = new Replay { activeDir = incomplete };
+        int successorEffects = 0, staleJobs = 0;
+        Action cleanup = null;
+        var next = new Process { Observe = _ => successorEffects++ };
+        var retiredSteps = new StringBuilder();
+        bridge.activeFfmpeg = new Process
+        {
+            FailKill = true,
+            Observe = step =>
+            {
+                retiredSteps.Append(step).Append(';');
+                // La nueva sesión toma propiedad durante el retiro del productor anterior.
+                if (step != "kill") return;
+                Check(!Monitor.IsEntered(bridge.procLock) &&
+                    bridge.KillActiveStream(null, null, 7L) == 8L,
+                    "Replacement acquires ownership during failed producer retirement");
+                bridge.activeSid = "same";
+                bridge.activeDir = replacement;
+                bridge.activeFfmpeg = next;
+            }
+        };
+        bridge.KillActiveStream(7L, queueCleanup: job => cleanup = job);
+        bridge.KillActiveStream(7L, queueCleanup: _ => staleJobs++);
+        Check(retiredSteps.ToString() == "has-exited;kill;wait:1000;dispose;" && cleanup != null &&
+            Directory.Exists(incomplete) && bridge.activeFfmpeg == next &&
+            bridge.activeDir == replacement && staleJobs == 0 && successorEffects == 0,
+            "Failed startup releases only the old producer and late retry cannot queue successor cleanup");
+        cleanup();
+        Check(!Directory.Exists(incomplete) && File.ReadAllText(first) == "replacement" &&
+            bridge.sessionEpoch == 8L && successorEffects == 0,
+            "Delayed cleanup removes the partial workspace and leaves successor bytes intact");
+    }
+
     private void StopTcpListener() { running = false; }
 
     private static void CheckFormShutdown()
@@ -201,6 +243,7 @@ internal sealed partial class Replay
             CheckRetirement(true);
             CheckRetirement(false);
             CheckRetiredSessionCannotStopSuccessor(successor);
+            CheckFailedProducerReplacement(root);
 
             var repeatedStop = new Replay { activeDir = successor };
             int queued = 0;
