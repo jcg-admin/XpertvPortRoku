@@ -1902,6 +1902,44 @@
         "kind": "bright_script",
         "passed": 4
       }
+    },
+    {
+      "key": "live-long-alternate-native-on-owned-error",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No mezclar segmentos de una alterna que superan el objetivo ya publicado; conservar la recuperación nativa.",
+      "outcome": "La ventana previa queda igual, se prefiere otra alterna proyectable y sólo un error vigente habilita el par URL y encabezados de la alterna larga.",
+      "residual": "Dobles de red y Video; faltan listas que cambian en el mismo origen, temporización física y cualificación HLS completa.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "a80b96480a8724e3d4af549cc7d0f5e429d4c6d9",
+        "path": ".agents/workspace/product-characterization/runs/coord-longer-variant-and-favorite/long-alternate.log",
+        "sha256": "67a477f1b981f6733b211fca90149e8b5cd45ea70071af90e5ba8f0e29c16430",
+        "kind": "bright_script",
+        "passed": 44
+      }
+    },
+    {
+      "key": "live-favorites-skip-unidentified-row",
+      "parent": "catalog-presentation-transform",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No anunciar una baja de Favoritos si el canal seleccionado no tiene identificador.",
+      "outcome": "El handler no modifica la lista ni muestra un aviso falso, con los demás flujos de Favoritos preservados.",
+      "residual": "No acredita persistencia ni renderizado reales en Roku físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "a80b96480a8724e3d4af549cc7d0f5e429d4c6d9",
+        "path": ".agents/workspace/product-characterization/runs/coord-longer-variant-and-favorite/favorite.log",
+        "sha256": "faed14225429474f3a46f3b96898f3147d1c6d1424e98435f707306ffba7fc92",
+        "kind": "bright_script",
+        "passed": 19
+      }
     }
   ]
 }
