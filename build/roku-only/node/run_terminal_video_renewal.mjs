@@ -12,11 +12,14 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-transaction", "green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/VideoPlayer.brs");
-const parts = [routine(player, "PlayUrl")];
-if (phase === "green") {
+const launch = routine(player, "PlayUrl");
+const playWrite = 'm.video.control = "play"';
+assert.equal(launch.split(playWrite).length, 2);
+const parts = [launch.replace(playWrite, "RecordPlayWrite()\n    " + playWrite)];
+if (phase !== "red") {
   parts.push(routine(player, "ObserveVideoRenderer"), routine(player, "RenewTerminalVodRenderer")
     .replace('CreateObject("roSGNode", "Video")', 'CreateFixtureRenderer()'));
 }
@@ -34,10 +37,12 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 3 : 0;
-  assert.deepEqual(outcomes, [...Array(3).fill(fails ? "FAIL" : "PASS"), ...Array(3).fill("PASS")]);
+  const expected = [...Array(3).fill(phase === "red" ? "FAIL" : "PASS"), ...Array(3).fill("PASS"),
+    phase === "red-transaction" ? "FAIL" : "PASS", "PASS"];
+  const fails = expected.filter((mark) => mark === "FAIL").length;
+  assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${6-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${expected.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
