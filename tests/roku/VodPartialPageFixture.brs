@@ -174,6 +174,13 @@ sub CheckSettingsPagination()
     OpenSettingsFromCatalog()
     check_value("Settings cancels an initial load without leaving a spinner", true, m.gridState = "error" and m.region = "grid" and not m.vodLoadingMore and m.vodFailedPage = 1)
 
+    RetryFailedVodPage()
+    check_value("First page remains explicitly retryable", true, m.requests.Count() = 2 and m.requests[1] = 1)
+    if m.itemTask <> invalid
+        OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"first"}],totalSize:2}))
+    end if
+    check_value("Valid first page restores navigation without another fetch", true, m.vodPage = 1 and m.gridState = "ready" and m.items.Count() = 1 and m.items[0].contentId = "first" and not m.vodLoadingMore and m.vodFailedPage = invalid and m.requests.Count() = 2)
+
     PreparePage()
     m.items = []
     m.vodFilter = "only_hevc"

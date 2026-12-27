@@ -42,8 +42,8 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
   assert.deepEqual(outcomes, phase === "red" ?
     ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS","FAIL","FAIL"] :
-    phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : phase === "settings-red" ? [...Array(12).fill("PASS"), "PASS", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "FAIL", "FAIL", "FAIL"] :
-    phase === "filtered-red" ? [...Array(19).fill("PASS"), "FAIL", "PASS"] : Array(21).fill("PASS"));
+    phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : phase === "settings-red" ? [...Array(12).fill("PASS"), "PASS", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL"] :
+    phase === "filtered-red" ? [...Array(21).fill("PASS"), "FAIL", "PASS"] : Array(23).fill("PASS"));
   const fails = outcomes.filter(result => result === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));
   console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);
