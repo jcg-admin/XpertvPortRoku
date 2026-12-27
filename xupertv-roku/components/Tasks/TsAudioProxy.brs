@@ -514,18 +514,20 @@ function StreamAndPatch(c as Object, upSock as Object, initBytes as Object, init
                 workBuf[j] = workBuf[fullLen + j]
             end for
             carry = remBytes
-        else if eof
-            if carry > firstSkip
-                resSend = SendBytesNonBlocking(c, workBuf, firstSkip, carry - firstSkip)
-                if resSend <> invalid then return resSend
-            end if
-            exit while
-        else if carry > 0
+        else if carry > 0 and not eof
             if m.listener.IsReadable()
                 nc = PendingProxyClient()
                 if nc <> invalid then return nc
             end if
             ProxyWait(15)
+        end if
+
+        if eof
+            if carry > firstSkip
+                resSend = SendBytesNonBlocking(c, workBuf, firstSkip, carry - firstSkip)
+                if resSend <> invalid then return resSend
+            end if
+            exit while
         end if
     end while
     return invalid
