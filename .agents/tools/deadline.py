@@ -118,7 +118,8 @@ else:
         long? admissionEpoch = null;
         var operations = new SessionOperations {
             Log = Log, Label = SetStreamLabel, Probe = ProbeAudioTracks,
-            Launch = LaunchTranscode, TempRoot = GetBridgeTempRoot,
+            Launch = LaunchTranscode, TempRoot = () =>
+                mode == "cancel-probe" ? RetiredWorkspace() : GetBridgeTempRoot(),
             ResponseElapsedMilliseconds = _ => ms
         };
     """ + excerpt("Stopwatch budget =", "private void HandleHlsFile")
@@ -149,7 +150,17 @@ else:
                .replace("class Process {", """
     long sessionEpoch;
     string ffmpegPath="fake", audioHints="";
-    string ProbeAudioTracks(string url, Dictionary<string,string> h, string hints, long o, Stopwatch b) => "-map 0:a?";
+    int probeCount;
+    string RetiredWorkspace() {
+        throw new InvalidOperationException("Retired session prepared a workspace");
+    }
+    string ProbeAudioTracks(string url, Dictionary<string,string> h, string hints, long o, Stopwatch b) {
+        if (mode=="cancel-probe") {
+            if (++probeCount!=1) throw new InvalidOperationException("Retired session probed again");
+            KillActiveStream();
+        }
+        return "-map 0:a?";
+    }
     string BuildTranscodeArguments(string dir, string url, Dictionary<string,string> headers,
                                    string encoder, int startSec, string audio) => "";
     class Process {
@@ -161,7 +172,7 @@ else:
         public void BeginErrorReadLine() {}
     """)
                .replace("proc.Start();", "starts++; if(ms>=120) afterStop++; if(mode==\"fail\") throw new Exception();")
-               .replace('new[]{"fast"', 'new[]{"fail","fast"')
+               .replace('new[]{"fast"', 'new[]{"cancel-probe","fail","fast"')
                .replace("pToKill = activeFfmpeg;", 'if(activeSid=="new") lostNew=true; pToKill = activeFfmpeg;')
                .replace("ser.Serialize", "Serialize").replace("budget.ElapsedMilliseconds", "ms")
                .replace("File.Exists", "Exists").replace("Thread.Sleep(120)", "Tick(120)")
@@ -192,7 +203,7 @@ with tempfile.TemporaryDirectory() as tmp:
         "timeout 84240 6 502 5 False", "stop 70320 6 502 5 False",
         "replace 84240 6 502 5 True", "shutdown 120 6 502 5 False",
     ] if historical else [
-        "fail 0 6 502 0 False", "fast 0 1 200 0 False", "late 15600 2 502 1 False",
+        "cancel-probe 0 0 0 0 False", "fail 0 6 502 0 False", "fast 0 1 200 0 False", "late 15600 2 502 1 False",
         "timeout 15600 2 502 1 False", "stop 120 1 0 0 False",
         "replace 120 1 0 0 False", "shutdown 120 1 0 0 False",
     ]
