@@ -107,7 +107,7 @@ function ProbeSingleItem(k as Object, cdns as Object, item as Object) as String
     detectedFallback = ""
     seen = {}
     for each tm in ep.totalMovieList
-        if tm.movieList <> invalid
+        if Type(tm.movieList) = "roArray"
             for each mv in tm.movieList
                 mediaCode = SafeStr(mv.contentId)
                 license = ""
