@@ -38,7 +38,7 @@ sub AutoSelectSpanishAudio()
         end if
         if rank = 1000 and unknownLanguage and m.vodVariants <> invalid and m.vodVariants.Count() > 0
             if varTokens = invalid then varTokens = VodVariantAudioTokens()
-            if i < varTokens.Count() then rank = AudioTokenPenalty(varTokens[i])
+            if at.Count() = varTokens.Count() then rank = AudioTokenPenalty(varTokens[i])
         end if
         ' Solo auto-seleccionar si la pista es español/latino/castellano (<= 200)
         if tid <> "" and rank <= 200 and rank < bestRank
