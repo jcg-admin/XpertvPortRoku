@@ -2792,6 +2792,9 @@ sub OnCodecProbeResult(event as Object)
 end sub
 
 sub OnDetailCodecProbeResult(event as Object)
+    src = event.GetRoSGNode()
+    if src = invalid or m.detailProbeTask = invalid then return
+    if not src.IsSameNode(m.detailProbeTask) then return
     res = event.GetData()
     if res = invalid or res.generation <> m.detailProbeGen then return
     codec = SafeStr(res.codec)
