@@ -18,7 +18,6 @@ REVISION = "1" * 40
 OUTPUTS = {
     "roku": "XuperTV-Roku-2.0.50.zip",
     "bridge": "XuperTV-Bridge-2.0.50.exe",
-    "installer": "XuperTV-Installer-2.0.50.exe",
 }
 
 
@@ -35,10 +34,7 @@ class VerifyDistributionTest(unittest.TestCase):
         }
         self.manifest = {
             "git_revision": REVISION, "products": products,
-            "toolchain": {"fixture": "0"}, "dependencies": {
-                "installer_roku": {"path": products["roku"]["path"],
-                                   "sha256": products["roku"]["sha256"]},
-            },
+            "toolchain": {"fixture": "0"}, "dependencies": {},
             "verification": {"fixture": "PASS"}, "direction_authorization": "fixture-only",
         }
         self.write_fixture()
@@ -71,6 +67,7 @@ class VerifyDistributionTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         report = json.loads(result.stdout)
         self.assertEqual(report["integrity"], "PASS")
+        self.assertEqual(report["products"], 2)
         self.assertEqual(report["authorization"], "NOT_VERIFIED")
         self.assertEqual(report["qualification"], "NOT_VERIFIED")
         self.assertEqual({p.name: p.read_bytes() for p in self.root.iterdir()}, before)
@@ -83,10 +80,16 @@ class VerifyDistributionTest(unittest.TestCase):
     def test_rejects_manifest_inconsistent_with_expected_revision(self):
         self.rejected("git_revision", "2" * 40)
 
-    def test_rejects_any_installer_input_other_than_own_roku(self):
-        self.manifest["dependencies"]["installer_roku"]["sha256"] = "a" * 64
+    def test_rejects_retired_installer_dependency(self):
+        self.manifest["dependencies"]["installer_roku"] = {
+            "path": OUTPUTS["roku"], "sha256": sha256(self.payload[OUTPUTS["roku"]]).hexdigest(),
+        }
         self.write_fixture()
         self.rejected("installer_roku")
+
+    def test_rejects_installer_as_an_extra_output(self):
+        (self.root / "XuperTV-Installer-2.0.50.exe").write_bytes(b"synthetic historic artifact")
+        self.rejected("directory contents")
 
     def test_rejects_duplicate_checksum_rows(self):
         with self.checksums.open("ab") as stream:

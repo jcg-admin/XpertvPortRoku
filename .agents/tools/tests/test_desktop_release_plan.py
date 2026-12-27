@@ -19,7 +19,7 @@ class DesktopReleasePlanTest(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
         self.env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
-        for part, stem in (("bridge", "Bridge"), ("installer", "Installer")):
+        for part, stem in (("bridge", "Bridge"),):
             for suffix in ("cs", "csproj"):
                 relative = Path("xupertv-desktop") / part / f"XuperTv{stem}.{suffix}"
                 target = self.root / relative
@@ -42,12 +42,11 @@ class DesktopReleasePlanTest(unittest.TestCase):
         self.assertEqual(plan["execution"], "NOT_AUTHORIZED")
         self.assertFalse(plan["built"])
         self.assertEqual(plan["outputs"], {
-            "bridge": "XuperTV-Bridge-2.0.57.exe", "installer": "XuperTV-Installer-2.0.57.exe",
+            "bridge": "XuperTV-Bridge-2.0.57.exe",
         })
         self.assertFalse(any("XprChannelPackage" in flag for flag in plan["bridge"]["msbuild_arguments"]))
-        self.assertIn("-p:XprChannelPackage=<authorized-roku-zip>", plan["installer"]["msbuild_arguments"])
-        self.assertIn("-p:XprChannelPackageSha256=<authorized-roku-sha256>",
-                      plan["installer"]["msbuild_arguments"])
+        self.assertNotIn("installer", plan)
+        self.assertNotIn("installer_resource", plan)
         self.assertNotIn("-p:XprDesktopBuildAuthorized=true", str(plan))
         self.assertEqual(self.git("status", "--porcelain"), before)
         self.assertFalse((self.root / "dist").exists())

@@ -23,7 +23,7 @@ class CrossbuildLocationTest(unittest.TestCase):
         plan = json.loads(result.stdout)
         self.assertIs(plan["built"], False)
         self.assertIs(plan["package_generated"], False)
-        for product, stem in (("bridge", "XuperTvBridge"), ("installer", "XuperTvInstaller")):
-            prefix = f"xupertv-desktop/{product}/{stem}"
-            self.assertEqual(plan[product]["path"], f"{prefix}.cs")
-            self.assertEqual(plan[product]["project"]["path"], f"{prefix}.csproj")
+        prefix = "xupertv-desktop/bridge/XuperTvBridge"
+        self.assertEqual(plan["bridge"]["path"], f"{prefix}.cs")
+        self.assertEqual(plan["bridge"]["project"]["path"], f"{prefix}.csproj")
+        self.assertNotIn("installer", plan)

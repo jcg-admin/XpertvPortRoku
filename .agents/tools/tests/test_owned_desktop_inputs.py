@@ -53,22 +53,23 @@ class OwnedDesktopInputTest(unittest.TestCase):
     def test_plan_reads_only_own_desktop_sources(self):
         result = crossbuild.source_plan(self.root)
         self.assertEqual(result["bridge"]["path"], self.bridge_source.relative_to(self.root).as_posix())
-        self.assertEqual(result["installer"]["path"], self.installer_source.relative_to(self.root).as_posix())
+        self.assertNotIn("installer", result)
+        self.assertNotIn("installer_resource", result)
         self.assertFalse(result["package_generated"])
 
     def test_plan_records_the_projects_that_control_the_build(self):
         result = crossbuild.source_plan(self.root)
-        for component, project in (
-            ("bridge", self.bridge_project),
-            ("installer", self.installer_project),
-        ):
-            with self.subTest(component=component):
-                data = project.read_bytes()
-                self.assertEqual(result[component]["project"], {
-                    "path": project.relative_to(self.root).as_posix(),
-                    "bytes": len(data),
-                    "sha256": hashlib.sha256(data).hexdigest(),
-                })
+        data = self.bridge_project.read_bytes()
+        self.assertEqual(result["bridge"]["project"], {
+            "path": self.bridge_project.relative_to(self.root).as_posix(),
+            "bytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
+        })
+
+    def test_plan_does_not_need_a_historical_installer_checkout(self):
+        self.installer_project.unlink()
+        self.installer_source.unlink()
+        self.assertIn("bridge", crossbuild.source_plan(self.root))
 
     def test_missing_project_stops_preflight(self):
         self.bridge_project.unlink()
