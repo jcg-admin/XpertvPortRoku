@@ -1655,6 +1655,63 @@
         "kind": "bright_script",
         "passed": 9
       }
+    },
+    {
+      "key": "vod-bridge-start-requires-result-observer",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No iniciar la sesión Bridge opcional sin observador de resultado.",
+      "outcome": "La negativa no deja tarea activa ni consume el salto VOD pendiente. La ruta normal conserva su contexto.",
+      "residual": "No verifica una sesión Bridge real, el comportamiento nativo ni tiempos de envío.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "da0e11d7804ce599da17f0814d196e843bb28aad",
+        "path": ".agents/workspace/product-characterization/runs/coord-bridge-result-observer/green.log",
+        "sha256": "50c6c1bacb1a5da201b2be07b85fc21178d70ffd7d907fdb8e1610e9f2db9e2b",
+        "kind": "bright_script",
+        "passed": 12
+      }
+    },
+    {
+      "key": "vod-partial-back-preserves-selection",
+      "parent": "catalog-pagination-owner",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar la selección válida de VOD al volver desde categorías tras un fallo de página.",
+      "outcome": "La fila y desplazamiento no se restablecen si se vuelve a la lista parcial; el reintento permanece disponible.",
+      "residual": "No verifica renderizado o entrega de teclas en Roku físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "6f46f109a60faa499716478751417b0fd7b5a5e2",
+        "path": ".agents/workspace/product-characterization/runs/coord-bridge-result-observer/partial-back.log",
+        "sha256": "09266aeb908fffbe1e49b75aa981c32d6522ca3dfc1befc46d8214e6bbd38991",
+        "kind": "bright_script",
+        "passed": 54
+      }
+    },
+    {
+      "key": "live-last-native-alternate-exhaustion",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No reactivar un proxy retirado al agotar la última alterna nativa.",
+      "outcome": "Una alterna pendiente conserva precedencia y su error no puede disparar recuperación del proxy anterior.",
+      "residual": "No mide la reproducción ni el orden físico de avisos. No se creó otra política de fallback.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "6f46f109a60faa499716478751417b0fd7b5a5e2",
+        "path": ".agents/workspace/product-characterization/runs/coord-bridge-result-observer/live-exhaustion.log",
+        "sha256": "b9087238ef943ba432399294ef211fe6361d8a3b3a9ae98a17614bc55ae3cca1",
+        "kind": "bright_script",
+        "passed": 47
+      }
     }
   ]
 }
