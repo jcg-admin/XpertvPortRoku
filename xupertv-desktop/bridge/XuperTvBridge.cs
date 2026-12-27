@@ -894,8 +894,8 @@ namespace XuperTvBridge
                         {
                             if (!p.HasExited)
                             {
-                                p.Kill();
-                                p.WaitForExit(500);
+                                try { p.Kill(); }
+                                finally { p.WaitForExit(500); }
                             }
                         }
                     }
