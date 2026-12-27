@@ -44,5 +44,60 @@ sub Main()
     m.failures = 0
     RunReturnCheck(0, "history")
     RunReturnCheck(1, "search")
+    CheckInterruptedSearch()
     print "FAILURES="; m.failures
+end sub
+
+sub ObserveSearchField(field as String, callback as String)
+end sub
+function SameSearchTask(other as Object) as Boolean
+    return m.serial = other.serial
+end function
+function SearchEventNode() as Object
+    return m.owner
+end function
+function Api_OpTask(operation as String, arguments as Object) as Object
+    if operation <> "search" then stop
+    m.searchStarts.Push(arguments.value)
+    return {serial:m.searchStarts.Count(), ObserveField:ObserveSearchField, IsSameNode:SameSearchTask}
+end function
+function Api_ParseOp(raw as String) as Dynamic
+    m.parsedSearchResponses += 1
+    return invalid
+end function
+sub LoadItemsForCurrentCategory()
+    m.categoryStarts += 1
+end sub
+sub ShowSearchDialog()
+    m.keyboardOpens += 1
+end sub
+sub CheckInterruptedSearch()
+    m.NAV = [{id:"search"}, {id:"settings"}]
+    m.navIdx = 0
+    m.section = "search"
+    m.sectionTitle = {text:""}
+    m.searchTask = invalid
+    m.itemTask = invalid
+    m.searchStarts = []
+    m.categoryStarts = 0
+    m.keyboardOpens = 0
+    m.parsedSearchResponses = 0
+    m.top = {scene:{showSettings:false}, GetScene:FixtureScene}
+    m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
+    m.settingsScreen = {visible:true}
+    term = "Consulta sintética"
+    RunSearch(term)
+    prior = m.searchTask
+    m.region = "nav"
+    m.navCursor = 1
+    EnterContent()
+    OnSettingsAction({value:"close",GetData:EventData})
+    check_value("Settings stops the interrupted Search task", true, m.searchTask = invalid and prior.control = "STOP")
+    check_value("Settings returns HomeScreen focus with the same term", true, m.homeScreen.focusCount = 1 and m.lastSearch = term)
+    check_value("Interrupted Search returns to its explicit retry", true, m.gridState = "error" and m.region = "grid" and Instr(1,m.errorDetail,"Ajustes") > 0)
+    check_value("Closing Settings does not start another search", 1, m.searchStarts.Count())
+    Select_()
+    check_value("One OK repeats only the retained Search term", true, m.searchStarts.Count() = 2 and m.searchStarts[1] = term and m.categoryStarts = 0 and m.keyboardOpens = 0)
+    OnSearchResp({owner:prior, GetRoSGNode:SearchEventNode, value:"retired", GetData:EventData})
+    check_value("Retired response cannot be parsed after return", 0, m.parsedSearchResponses)
 end sub

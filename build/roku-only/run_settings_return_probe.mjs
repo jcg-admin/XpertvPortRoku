@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 const [brs, source, sceneSource, phase = "green"] = process.argv.slice(2);
-assert.ok(["green", "red"].includes(phase));
+assert.ok(["green", "red", "search-settings-red"].includes(phase));
 let app = readFileSync(source, "utf8");
 if (!/^sub RetireSearchTask\(/mi.test(app)) {
   app += "\n" + readFileSync(join(dirname(source), "SearchCatalog.brs"), "utf8");
@@ -17,6 +17,13 @@ const code = ["EnterContent", "RetireSearchTask", "RetireCatalogItemTask"].map((
 });
 if (app.includes("sub SuspendCatalogForSettings(")) {
   for (const name of ["SuspendCatalogForSettings", "IsVodSection", "SetGridError"]) {
+    const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
+    assert.ok(match, name);
+    code.push(match[0]);
+  }
+}
+if (phase !== "red") {
+  for (const name of ["Select_", "RunSearch", "OnSearchResp", "TakeOwnedSearchTask"]) {
     const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
     assert.ok(match, name);
     code.push(match[0]);
@@ -35,14 +42,19 @@ try {
   writeFileSync(join(work, "manifest"), "title=Settings return probe\nmajor_version=1\n");
   const script = join(work, "probe.brs");
   writeFileSync(script, [...code, ...["SettingsReturnFixture.brs", "check_value.brs"].map(
-    (name) => readFileSync(new URL(name, base), "utf8"))].join("\n"));
+    (name) => {
+      const fixture = readFileSync(new URL(name, base), "utf8");
+      return phase === "red" ? fixture.replace("    CheckInterruptedSearch()", "") : fixture;
+    })].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   const observed = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map((row) => row[1]);
   console.log(result.stdout.trim());
-  assert.equal(observed.length, 10);
-  assert.equal(observed.filter((row) => row === "FAIL").length, phase === "red" ? 4 : 0);
+  assert.equal(observed.length, phase === "red" ? 10 : 16);
+  const count = observed.filter((row) => row === "FAIL").length;
+  assert.equal(count, phase === "red" ? 4 : phase === "search-settings-red" ? 2 : 0);
+  console.log(`SUMMARY ${phase} ${observed.length - count} PASS ${count} FAIL`);
 } finally {
   rmSync(work, {recursive:true,force:true});
 }
