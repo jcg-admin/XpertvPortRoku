@@ -154,6 +154,23 @@ function AccumulateAndBuild() as String
                 if idx = m.candIdx then m.directHandoffReason = "init_map_requires_native"
                 exit for
             end if
+            if body <> "" and m.hasServedMedia = true
+                needsNative = false
+                for each raw in body.Split(Chr(10))
+                    uri = LCase(raw.Trim())
+                    if uri <> "" and Left(uri, 1) <> "#"
+                        if Left(uri, 7) <> "http://" and Left(uri, 8) <> "https://"
+                            needsNative = true
+                            exit for
+                        end if
+                    end if
+                end for
+                if needsNative
+                    ' No incorporar referencias que cambiarían de base en loopback.
+                    if idx = m.candIdx then m.directHandoffReason = "warm_relative_segments_require_native"
+                    exit for
+                end if
+            end if
             if body <> ""
                 nextBefore = m.nextIdx
                 IngestManifest(body, curUrl)
