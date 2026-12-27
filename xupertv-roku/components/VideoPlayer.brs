@@ -758,6 +758,8 @@ sub TryStartVodViaBridge(variant as Object)
         m.top.state = "nocodec"
         return
     end if
+    m.vodIgnoreTerminal = true
+    m.vodSourceInstalled = false
     m.bridgeUsed = true
     m.bridgeSid = ""
     m.bridgeSessionHost = host
