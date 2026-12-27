@@ -143,11 +143,13 @@ end function
 function IsHlsMasterPlaylist(body as String) as Boolean
     marker = "#EXT-X-STREAM-INF:"
     iframeMarker = "#EXT-X-I-FRAME-STREAM-INF:"
-    if Instr(1, body, marker) = 0 and Instr(1, body, iframeMarker) = 0 then return false
+    groupMarker = "#EXT-X-MEDIA:"
+    if Instr(1, body, marker) = 0 and Instr(1, body, iframeMarker) = 0 and Instr(1, body, groupMarker) = 0 then return false
     for each raw in body.Split(Chr(10))
         line = raw.Trim()
         if Left(line, Len(marker)) = marker then return true
         if Left(line, Len(iframeMarker)) = iframeMarker then return true
+        if Left(line, Len(groupMarker)) = groupMarker then return true
     end for
     return false
 end function
