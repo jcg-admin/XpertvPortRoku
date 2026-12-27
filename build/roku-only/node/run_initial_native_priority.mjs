@@ -11,7 +11,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-capability", "green"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -25,6 +25,9 @@ const cases = [
  ["unknown native before unsupported Bridge", 'v = Variant("AV1")\nv.height = 2160\nv.frameRate = 60\nv.bitrateKbps = 10000\nRouteCase("unknown native before unsupported Bridge", false, "bridge.invalid", [Variant("H.265/HEVC"),v],"AV1",1,0)', 3],
  ["known native over Bridge", 'v = Variant("H.264/AVC")\nv.height = 2160\nv.frameRate = 60\nv.bitrateKbps = 10000\nRouteCase("known native over Bridge", false, "bridge.invalid", [Variant("H.265/HEVC"),v],"H.264/AVC",1,0)', 3],
  ["incompatible Bridge fallback", 'RouteCase("incompatible Bridge fallback", false, "bridge.invalid", [Variant("H.265/HEVC")],"H.265/HEVC",0,1)', 3],
+ ["unsupported AV1 without Bridge", 'm.av1 = false\nRouteCase("unsupported AV1 without Bridge", false, "", [Variant("AV1")],"",0,0)', 5],
+ ["unknown AV1 without Bridge", 'm.av1 = invalid\nRouteCase("unknown AV1 without Bridge", false, "", [Variant("AV1")],"AV1",1,0)', 3],
+ ["AV1-only Bridge with HEVC-capable hardware", 'm.av1 = false\nRouteCase("AV1-only Bridge with HEVC-capable hardware", true, "bridge.invalid", [Variant("AV1")],"AV1",0,1)', 3],
 ];
 if (player.includes("ReadVideoBridgeHost(")) {
   parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
@@ -33,7 +36,7 @@ const dir = mkdtempSync(join(tmpdir(), "xpr-vod-unknown-"));
 try {
   for (const [name, body, count] of cases) {
     const file = join(dir, "probe.brs");
-    writeFileSync(file, [...parts, support,
+    writeFileSync(file, [...parts, support, "sub SetPlaybackUiState(value as String)\nend sub",
       here("../../../tests/roku/check_value.brs"),
       `sub Main()\nm.failures = 0\n${body}\nprint "FAILURES=";m.failures.ToStr()\nend sub`].join("\n"));
     const r = spawnSync(resolve(brs), ["-r", dir, file], {encoding:"utf8",timeout:15000});
@@ -42,8 +45,15 @@ try {
     assert.equal(r.stderr, "");
     process.stdout.write(r.stdout);
     const checks = [...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
-    assert.equal(checks.length, count);
-    assert.equal(checks.filter(x=>x==="FAIL").length, phase==="red" && name==="unknown native before unsupported Bridge" ? 3 : 0);
+    const oldCapability = phase === "red-capability" || phase === "red";
+    if (oldCapability && name === "unsupported AV1 without Bridge") {
+      assert.deepEqual(checks, ["FAIL", "FAIL", "FAIL", "FAIL", "PASS"]);
+    } else {
+      assert.equal(checks.length, count);
+      const expectedFailures = phase === "red" && name === "unknown native before unsupported Bridge" ? 3
+        : oldCapability && name === "AV1-only Bridge with HEVC-capable hardware" ? 2 : 0;
+      assert.equal(checks.filter((outcome) => outcome === "FAIL").length, expectedFailures);
+    }
   }
 } finally {
   rmSync(dir, {recursive:true, force:true});
