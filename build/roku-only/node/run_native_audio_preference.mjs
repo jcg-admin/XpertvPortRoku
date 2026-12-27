@@ -37,14 +37,15 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.ok(["red", "red-preinstall", "red-language", "red-roster", "red-region", "green"].includes(phase));
+  assert.ok(["red", "red-preinstall", "red-language", "red-roster", "red-region", "red-tie", "green"].includes(phase));
   const expected = [...Array(8).fill("PASS"),
     phase === "red-preinstall" ? "FAIL" : "PASS",
-    (phase === "green" || phase === "red-region") || phase === "red-language" || phase === "red-roster" ? "PASS" : "FAIL",
+    (phase === "green" || phase === "red-region" || phase === "red-tie") || phase === "red-language" || phase === "red-roster" ? "PASS" : "FAIL",
     phase === "red-preinstall" ? "FAIL" : "PASS",
-    ...Array(2).fill((phase === "green" || phase === "red-region") || phase === "red-roster" ? "PASS" : "FAIL"),
-    (phase === "green" || phase === "red-region") ? "PASS" : "FAIL", (phase === "green" || phase === "red-region") ? "PASS" : "FAIL",
-    ...Array(2).fill(phase === "green" ? "PASS" : "FAIL")];
+    ...Array(2).fill((phase === "green" || phase === "red-region" || phase === "red-tie") || phase === "red-roster" ? "PASS" : "FAIL"),
+    (phase === "green" || phase === "red-region" || phase === "red-tie") ? "PASS" : "FAIL", (phase === "green" || phase === "red-region" || phase === "red-tie") ? "PASS" : "FAIL",
+    ...Array(2).fill(phase === "green" || phase === "red-tie" ? "PASS" : "FAIL"),
+    phase === "green" ? "PASS" : "FAIL", "PASS"];
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${outcomes.filter(x => x === "FAIL").length}\\s*$`));
   console.log(`SUMMARY ${phase} ${outcomes.filter(x => x === "PASS").length} PASS ${outcomes.filter(x => x === "FAIL").length} FAIL`);
