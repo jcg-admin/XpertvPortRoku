@@ -161,13 +161,46 @@ internal sealed partial class Replay
                 bridge.activeSid = "same";
                 bridge.activeFfmpeg = successor;
             };
-            try { bridge.SendStartup(transport, 7L, "same", () => true); }
+            try { bridge.SendStartup(transport, 7L, "same"); }
             catch (IOException) { ioFailed = true; }
         }
         Check(ioFailed && retired == 3 &&
             (replaced ? bridge.activeFfmpeg == successor && successorEffects == 0 : bridge.activeFfmpeg == null),
             replaced ? "Abandoned response cannot retire successor with reused SID" :
                 "Failed response write retires the startup producer");
+    }
+
+    private sealed class StartupPresentation
+    {
+        public Action<string> Label;
+        public Func<System.Diagnostics.Stopwatch, long> ResponseElapsedMilliseconds;
+        public void Log(string label) { }
+    }
+
+    private sealed class StartupSerializer
+    {
+        public string Serialize(object data) { return "{}"; }
+    }
+
+    private static void CheckStartupPresentationFailure()
+    {
+        var bridge = new Replay();
+        int disposals = 0;
+        bridge.activeFfmpeg = new Process { Exited = true, Observe = step =>
+        {
+            if (step == "dispose") disposals++;
+        } };
+        using (var transport = new MemoryStream())
+        {
+            bool failed = false;
+            try
+            {
+                bridge.SendStartup(transport, 7L, "same", _ => { throw new InvalidOperationException("presentation closed"); });
+            }
+            catch (InvalidOperationException e) { failed = e.Message == "presentation closed"; }
+            Check(failed && transport.Length == 0 && disposals == 1 && bridge.activeFfmpeg == null,
+                "Failure before the first write releases the owned producer");
+        }
     }
 
     private void StopTcpListener() { running = false; }
@@ -280,6 +313,7 @@ internal sealed partial class Replay
             CheckFailedProducerReplacement(root);
             CheckAbandonedStartup(true);
             CheckAbandonedStartup(false);
+            CheckStartupPresentationFailure();
 
             var repeatedStop = new Replay { activeDir = successor };
             int queued = 0;

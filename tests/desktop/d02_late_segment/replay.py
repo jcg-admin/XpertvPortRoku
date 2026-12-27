@@ -67,11 +67,13 @@ def main():
             raise ValueError("Could not apply exact original mutation")
         last = fragment.rindex(old)
         fragment = fragment[:last] + fragment[last:].replace(old, "", 1)
-    success_start = text.index("                        // No bloquear la sustitución")
+    success_start = text.index("\n", text.index("                        string playUrl = ")) + 1
     success_end = text.index("\n                        return;", success_start)
     fragment += (
-        "private void SendStartup(Stream ns, long owner, string sid, Func<bool> current) {\n"
-        + 'const string okJson = "{}";\n'
+        "private void SendStartup(Stream ns, long owner, string sid, Action<string> present = null) {\n"
+        + 'const string enc = "test", title = "fixture", playUrl = "fixture";\n'
+        + 'var operations = new StartupPresentation { Label = present ?? (_ => {}) };\n'
+        + 'var ser = new StartupSerializer(); var budget = Stopwatch.StartNew();\n'
         + text[success_start:success_end] + "\n"
         + "}\n"
     )
