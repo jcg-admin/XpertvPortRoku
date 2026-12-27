@@ -3869,6 +3869,7 @@ sub ClearFavoritesMemory()
     RenderRail() : RenderHeader() : RenderGrid()
 end sub
 sub ToggleFav()
+    if m.gridState <> "ready" then return
     navId = m.NAV[m.navIdx].id
     if (m.region <> "grid" and m.region <> "grid_fav" and m.region <> "preview") or IsVodSection(navId) or navId = "search" then return
     if m.gridIdx < 0 or m.gridIdx >= m.items.Count() then return
