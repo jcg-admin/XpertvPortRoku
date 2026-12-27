@@ -48,6 +48,7 @@ sub SeekBy(secs as Integer)
         if secs > 0 and posn >= lastSafePosition then return
         if target > lastSafePosition then target = lastSafePosition
     end if
+    m.vodRetrySeek = invalid
     m.video.seek = target
     UpdateVodProgress(target)
     FlashAV(Tern(secs > 0, "Avance +", "Retroceso -") + Abs(secs).ToStr() + "s")

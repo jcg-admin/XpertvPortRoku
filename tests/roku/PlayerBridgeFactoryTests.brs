@@ -58,7 +58,7 @@ sub Main()
     m.host = "changed.invalid:8787"
     StopPcBridge()
     check_value("Optional Bridge stop retains the original host and SID", true, m.bridgeStopTask.bridgeHost = "fixture.invalid:8787" and m.bridgeStopTask.payload.sid = "fixture-session" and m.bridgeStopTask.control = "RUN")
-    if phase = "owner-red" or phase = "green"
+    if phase = "owner-red" or phase = "green" or phase = "bounded"
         priorConstructors = m.constructors
         m.bridgeSid = "unbound-session"
         StopPcBridge()
@@ -68,6 +68,16 @@ sub Main()
         StopPcBridge()
         check_value("A missing SID does not stop the host globally", priorConstructors, m.constructors)
         check_value("Incomplete identities still retire locally", true, m.bridgeSid = "" and m.bridgeSessionHost = "")
+    end if
+    if phase = "bounded"
+        m.vodRetrySeek = { generation:3, position:45 }
+        TryStartVodViaBridge(variant)
+        check_value("Unbound historical ticket becomes only the Bridge start offset", true, m.bridgeTask.payload.startSec = 45 and m.pendingVodSeek = 0 and m.vodRetrySeek = invalid)
+        TryStartVodViaBridge(variant)
+        check_value("A consumed ticket cannot start Bridge at the same offset twice", 0, m.bridgeTask.payload.startSec)
+        m.vodRetrySeek = { generation:3, position:45, attempt:6 }
+        TryStartVodViaBridge(variant)
+        check_value("A ticket bound to an earlier native source cannot offset Bridge", 0, m.bridgeTask.payload.startSec)
     end if
     print "FAILURES=";m.failures
 end sub
