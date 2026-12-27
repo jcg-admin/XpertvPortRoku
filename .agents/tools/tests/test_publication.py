@@ -10,6 +10,8 @@ import sys
 from pathlib import Path as _ToolPath
 sys.path.insert(0, str(_ToolPath(__file__).resolve().parents[1]))
 
+import integrate_bundles_publish as target
+
 ROOT = Path(__file__).resolve().parents[3]
 OWN = "https://github.com/jcg-admin/XpertvPortRoku.git"
 BRANCH = "xpr-coord-operational-milestone"
@@ -156,6 +158,40 @@ class Publication(unittest.TestCase):
 
         with patch.object(subprocess, "run", side_effect=force_crlf_in_text_stdin):
             self.hook("origin", OWN, f"{REF} {new} {REF} {old}\n".encode("ascii"))
+
+    def test_publication_range_reads_utf8_under_legacy_parent_encoding(self):
+        _, old = self.fixture()
+        (self.root / "normal.txt").write_bytes(b"Fixture data\n")
+        new = self.commit("invalid")
+        with patch.dict(os.environ, {**self.env, "PYTHONIOENCODING": "utf-8"}, clear=True):
+            git, options = target.publication_commands(self.root)
+            with patch.object(subprocess, "_text_encoding", return_value="cp1252"):
+                with self.assertRaises(subprocess.CalledProcessError) as rejected:
+                    target.verify_publication_range(git, options, old, new)
+            raw = git("ls-tree", "-r", "-z", new, raw=True)
+        self.assertEqual(rejected.exception.returncode, 1)
+        self.assertIn("El asunto debe comenzar con mayúscula", rejected.exception.stdout)
+        self.assertIn("Revisión humana pendiente", rejected.exception.stdout)
+        self.assertIsInstance(raw, bytes)
+        self.assertIn(b"normal.txt\0", raw)
+
+    def test_publication_child_ignores_inherited_legacy_stream_encoding(self):
+        _, old = self.fixture()
+        (self.root / "normal.txt").write_bytes(b"Fixture data\n")
+        new = self.commit("invalid")
+        with patch.dict(os.environ, {**self.env, "PYTHONIOENCODING": "cp1252"}, clear=True):
+            git, options = target.publication_commands(self.root)
+            with self.assertRaises(subprocess.CalledProcessError) as rejected:
+                target.verify_publication_range(git, options, old, new)
+        self.assertIn("El asunto debe comenzar con mayúscula", rejected.exception.stdout)
+
+    def test_pre_push_emits_utf8_under_legacy_stream_encoding(self):
+        _, old = self.fixture()
+        (self.root / "normal.txt").write_bytes(b"Fixture data\n")
+        new = self.commit("invalid")
+        self.env["PYTHONIOENCODING"] = "cp1252"
+        records = f"{REF} {new} {REF} {old}\n".encode("ascii")
+        self.hook("origin", OWN, records, reason="El asunto debe comenzar con mayúscula")
 
     def test_invalid_ranges_refspecs_and_empty_input(self):
         old, new = self.fixture()
