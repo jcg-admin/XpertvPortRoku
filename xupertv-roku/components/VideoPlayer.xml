@@ -13,6 +13,7 @@
     <field id="vodTitle"         type="string" />
     <field id="vodSeriesContentId" type="string" />
     <field id="vodContentId"     type="string" alwaysNotify="true" />
+    <field id="vodRetryRequest"  type="assocarray" />
     <field id="state"            type="string" alwaysNotify="true" />
     <field id="control"          type="string" alwaysNotify="true" />
     <field id="poke"             type="boolean" alwaysNotify="true" />
@@ -30,6 +31,7 @@
     <field id="vodPlaybackState" type="string" />
     <field id="menuOpen"         type="boolean" value="false" />
     <field id="menuAction"       type="string" alwaysNotify="true" />
+    <function name="GetVodRetrySnapshot" />
     <function name="OpenPlayerMenu" />
     <function name="ClosePlayerMenu" />
     <function name="HandleMenuKey" />

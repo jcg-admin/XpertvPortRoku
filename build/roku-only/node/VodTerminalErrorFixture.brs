@@ -33,7 +33,11 @@ sub RenderVodDetail()
     m.detailRenders = m.detailRenders + 1
 end sub
 
-sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String)
+function ReadEmptyVodRetrySnapshot(name as String) as Dynamic
+    return invalid
+end function
+
+sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
     m.starts.Push({ title: item.contentId, seriesMode: seriesMode, seriesId: seriesId })
 end sub
 
@@ -41,7 +45,7 @@ sub PrepareVodFailure()
     m.NAV = [{ id: "vod" }]
     m.navIdx = 0
     m.liveFullscreen = false
-    m.player = { probeIdentity: "current", IsSameNode: SamePlayer, visible: true, state: "error" }
+    m.player = { probeIdentity: "current", IsSameNode: SamePlayer, CallFunc: ReadEmptyVodRetrySnapshot, visible: true, state: "error" }
     m.top = { SetFocus: CaptureFocus, focused: false }
     m.startupPlayback = false
     m.switchingLive = false

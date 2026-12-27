@@ -144,6 +144,7 @@ sub init()
     m.vodErrorChoice = 0
     m.vodErrorCode = "VOD-002"
     m.lastVodPlaybackItem = invalid
+    m.vodRetrySnapshot = invalid
     m.lastVodPlaybackSeriesMode = false
     m.lastVodPlaybackSeriesId = ""
     m.pinContext = ""
@@ -3153,13 +3154,17 @@ function HandleVodErrorKey(key as String) as Boolean
     else if key = "OK" or key = "play"
         if m.vodErrorChoice = 0
             m.vodErrorActive = false
-            StartVodPlayback(m.lastVodPlaybackItem, m.lastVodPlaybackSeriesMode, m.lastVodPlaybackSeriesId)
+            retry = m.vodRetrySnapshot
+            m.vodRetrySnapshot = invalid
+            StartVodPlayback(m.lastVodPlaybackItem, m.lastVodPlaybackSeriesMode, m.lastVodPlaybackSeriesId, retry)
         else
             m.vodErrorActive = false
+            m.vodRetrySnapshot = invalid
             CloseVodDetail()
         end if
     else if key = "back"
         m.vodErrorActive = false
+        m.vodRetrySnapshot = invalid
         RenderVodDetail()
         m.top.SetFocus(true)
     end if
@@ -3305,7 +3310,8 @@ sub DoOpenItem(idx as Integer)
     end if
     StartVodPlayback(it, seriesMode, seriesId)
 end sub
-sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String)
+sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String, retry = invalid as Dynamic)
+    m.vodRetrySnapshot = invalid
     m.lastVodPlaybackItem = it
     m.lastVodPlaybackSeriesMode = seriesMode
     m.lastVodPlaybackSeriesId = seriesId
@@ -3338,6 +3344,8 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String)
     m.player.channelNumber = ""
     m.player.columnId = Tern(seriesMode, 0, 87026)
     m.player.vodSeriesContentId = Tern(seriesMode, seriesId, "")
+    if retry = invalid then retry = {}
+    m.player.vodRetryRequest = retry
     m.player.vodContentId = SafeStr(it.contentId)
     it["_historySeriesMode"] = seriesMode
     it["_historySeriesContentId"] = seriesId
@@ -3488,6 +3496,7 @@ sub OnPlayerState(event as Object)
         end if
         if m.vodErrorActive then return
         m.vodErrorActive = true
+        m.vodRetrySnapshot = m.player.CallFunc("GetVodRetrySnapshot")
         ClosePlayer()
         ShowVodPlaybackError(true)
     else if state = "error"
@@ -3502,6 +3511,7 @@ sub OnPlayerState(event as Object)
         end if
         if m.vodErrorActive then return
         m.vodErrorActive = true
+        m.vodRetrySnapshot = m.player.CallFunc("GetVodRetrySnapshot")
         ClosePlayer()
         ShowVodPlaybackError(false)
     else if (state = "stopped" or state = "closed" or state = "finished") and m.player.visible

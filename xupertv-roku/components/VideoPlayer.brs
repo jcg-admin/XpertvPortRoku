@@ -85,6 +85,7 @@ sub init()
     m.vodWatchdogEnabled = true
     m.vodIgnoreTerminal = false
     m.vodSourceInstalled = false
+    m.vodRetryProgress = invalid
     m.pendingVodSeek = 0
     m.preserveSubsOnPlay = false
     m.autoAudioPicked = false
@@ -232,6 +233,18 @@ end sub
 sub OnVodContentSet(event as Object)
     contentId = event.GetData()
     if contentId = invalid or contentId = "" or contentId <> m.top.vodContentId then return
+    retry = m.top.vodRetryRequest
+    m.top.vodRetryRequest = {}
+    retryPosition = 0
+    if type(retry) = "roAssociativeArray"
+        ' STOP revoca la generación fallida antes de que el usuario confirme el reintento.
+        if retry.generation <> invalid and retry.generation + 1 = m.vodGen
+            if retry.contentId = contentId and retry.seriesId = SafeStr(m.top.vodSeriesContentId)
+                if retry.position <> invalid and retry.position > 0 then retryPosition = Int(retry.position)
+            end if
+        end if
+    end if
+    m.vodRetryProgress = invalid
     RetireProxyForVod()
     ClosePlayerMenu()
     ResetSubContent()
@@ -247,7 +260,7 @@ sub OnVodContentSet(event as Object)
         m.video.content = invalid
     end if
     m.osdMode = "vod"
-    m.pendingVodSeek = 0
+    m.pendingVodSeek = retryPosition
     m.preserveSubsOnPlay = false
     m.autoAudioPicked = false
     m.manualAudioSet = false
@@ -743,6 +756,7 @@ sub TryStartVod()
     PlayVodUrl()
 end sub
 sub RetireVodSelection()
+    m.vodRetryProgress = invalid
     RetireVodWatchdog()
     StopVodDurTask()
     StopTsProxy()
@@ -1412,6 +1426,7 @@ end function
 
 sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "hls" as String)
     RetireVodWatchdog()
+    m.vodRetryProgress = invalid
     directVod = not isLive and m.osdMode = "vod" and fmt <> "ts"
     directVod = directVod and m.bridgeUsed <> true and m.playingBridge <> true and m.tsProxyTask = invalid
     currentTitle = m.top.vodContentId
@@ -1749,6 +1764,13 @@ sub OnPosition(event as Object)
     if not src.IsSameNode(m.video) then return
     posn = event.GetData()
     if posn = invalid or posn <> m.video.position then return
+    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING"
+        ' La posición de Bridge puede ser relativa al inicio de su sesión.
+        if m.playingBridge <> true and m.bridgeUsed <> true
+            m.vodRetryProgress = { contentId:SafeStr(m.top.vodContentId), seriesId:SafeStr(m.top.vodSeriesContentId),
+                generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:Int(posn) }
+        end if
+    end if
     if m.autoAudioPicked <> true and m.manualAudioSet <> true and posn < 15
         AutoSelectSpanishAudio()
     end if
@@ -1767,6 +1789,14 @@ function FmtTime(s as Integer) as String
     end if
     return mn.ToStr() + ":" + ss
 end function
+function GetVodRetrySnapshot() as Dynamic
+    progress = m.vodRetryProgress
+    if progress = invalid or m.osdMode <> "vod" then return invalid
+    if progress.generation <> m.vodGen or progress.attempt <> m.audioMenuPlaybackSerial then return invalid
+    if progress.contentId = "" or progress.contentId <> SafeStr(m.top.vodContentId) then return invalid
+    if progress.seriesId <> SafeStr(m.top.vodSeriesContentId) or progress.position <= 0 then return invalid
+    return progress
+end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
         RetireOsdTimer()
@@ -1776,6 +1806,7 @@ sub OnControlChanged(event as Object)
         RetireVodWatchdog()
         SetPlaybackUiState("none")
         ClosePlayerMenu()
+        m.vodRetryProgress = invalid
         m.pendingVodSeek = 0
         m.preserveSubsOnPlay = false
         m.vodGen = m.vodGen + 1
