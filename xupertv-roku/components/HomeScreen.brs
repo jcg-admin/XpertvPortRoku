@@ -3886,6 +3886,7 @@ sub ToggleFav()
     if navId = "history" and SafeStr(it._historyKind) = "vod" then return
     if IsLocked(it) then return
     if m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]) then return
+    if ItemCode(it) = "" then return
     added = ToggleFavItem(it)
     if m.player.visible and SafeStr(m.player.channelCode) <> "" and SafeStr(m.player.channelCode) = SafeStr(it.channelCode)
         m.player.isFavorite = added
