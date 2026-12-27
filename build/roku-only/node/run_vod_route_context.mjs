@@ -24,6 +24,9 @@ const player = read("components/VideoPlayer.brs");
 const parts = [routine(player, "OnVodHostPicked"), routine(player, "PlayVodUrlAt"),
   readFileSync(new URL("vod_route_context_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+if (player.includes("ResolveVodRouteContext(")) {
+  parts.push(read("source/VodRouteContext.brs"));
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
   const program = join(dir, "probe.brs");

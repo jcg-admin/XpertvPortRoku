@@ -957,10 +957,7 @@ sub OnVodHostPicked(event as Object)
     for i = 0 to m.vodUrls.Count() - 1
         if m.vodUrls[i] = url then m.vodUrlIdx = i
     end for
-    h = m.vodHeaders
-    if m.vodUrlHeaders <> invalid and m.vodUrlIdx < m.vodUrlHeaders.Count() and m.vodUrlHeaders[m.vodUrlIdx] <> invalid
-        h = m.vodUrlHeaders[m.vodUrlIdx]
-    end if
+    h = ResolveVodRouteContext(m.vodUrlIdx, m.vodUrlHeaders, m.vodHeaders)
     SetPlaybackUiState("none")
     m.playingVod = true
     LaunchVodStream(url, h, m.vodVariants[m.vodVariantIdx].format)
@@ -971,10 +968,7 @@ sub PlayVodUrlAt(idx as Integer)
         m.top.state = "error"
         return
     end if
-    h = m.vodHeaders
-    if m.vodUrlHeaders <> invalid and idx < m.vodUrlHeaders.Count() and m.vodUrlHeaders[idx] <> invalid
-        h = m.vodUrlHeaders[idx]
-    end if
+    h = ResolveVodRouteContext(idx, m.vodUrlHeaders, m.vodHeaders)
     m.playingVod = true
     LaunchVodStream(m.vodUrls[idx], h, m.vodVariants[m.vodVariantIdx].format)
 end sub
