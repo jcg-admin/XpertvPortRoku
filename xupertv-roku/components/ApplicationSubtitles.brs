@@ -56,8 +56,8 @@ sub OnSrtParsed(event as Object)
     src = event.GetRoSGNode()
     if src = invalid then return
     if not src.isSameNode(m.srtTask) then return
-    src.UnobserveField("cues")
     m.srtTask = invalid
+    src.UnobserveField("cues")
     cues = event.GetData()
     if cues = invalid then cues = []
     if cues.Count() > 0 then m.subCache[src.url] = cues
