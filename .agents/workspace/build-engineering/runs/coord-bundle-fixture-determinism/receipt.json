@@ -35,8 +35,32 @@
       "fail": 0
     }
   ],
-  "windows_retest": "NOT_RUN",
-  "real_publication": "NOT_RUN",
+  "windows_retest": {
+    "status": "PASS",
+    "authority": "Dirección",
+    "environment": "Windows/Git Bash",
+    "revision": "c877f22882e18641185642f36b405cc03ab6a735",
+    "duration_seconds": 81.311,
+    "integration": {
+      "pass": 15,
+      "fail": 0
+    },
+    "simulated_publication": {
+      "pass": 5,
+      "fail": 0
+    },
+    "previous_failures_reproduced": false
+  },
+  "real_publication": {
+    "status": "BLOCKED",
+    "authority": "Dirección",
+    "revision": "c877f22882e18641185642f36b405cc03ab6a735",
+    "check": "git diff --check",
+    "path": ".agents/workspace/build-engineering/runs/coord-bundle-fixture-determinism/red.log",
+    "line": 3,
+    "cause": "trailing_whitespace",
+    "push_performed": false
+  },
   "production_integrator_changed": false,
   "evidence": {
     "green-full-1.log": "fd097b0b305a3b6e70a6e1c01fcdf6a725b279bfb72843314c35937346f22fda",
@@ -45,6 +69,11 @@
     "independent-1.log": "0a0f9a3410da340988ca1142b957e1e890cffa58f2060ee25641c6d134ddc88d",
     "independent-2.log": "0a0f9a3410da340988ca1142b957e1e890cffa58f2060ee25641c6d134ddc88d",
     "independent-3.log": "0a0f9a3410da340988ca1142b957e1e890cffa58f2060ee25641c6d134ddc88d",
-    "red.log": "5b4e6459c65b7a099e4ede4769755ff31054635b794e154ee871a5828b09cfa5"
+    "red.log": "a01b908e6bec95cfb8ceb6382cf0d8a1f1fd504f6cb7297beadc5394fd7bc5b6"
+  },
+  "red_log_format_repair": {
+    "original_git_revision": "2d98655136b694d4f2d7e4c68cb55ddb5af4337a",
+    "original_sha256": "5b4e6459c65b7a099e4ede4769755ff31054635b794e154ee871a5828b09cfa5",
+    "transformation": "remove one trailing ASCII space on line 3; no change to findings"
   }
 }
