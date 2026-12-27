@@ -635,18 +635,18 @@
       "parent": "playback-track-controls",
       "state": "awaiting_qualification",
       "owner": "XPR-COORD-01",
-      "criterion": "Publicar variantes y subtítulos externos tras preparar rutas, no al recibir licencia provisional.",
-      "outcome": "Durante el sondeo, una elección anterior no relanza selección ni marca audio manual.",
-      "residual": "Una ruta preparada no confirma que responda. Falta Roku físico y el recorrido tras error.",
+      "criterion": "Publicar variantes y subtítulos externos tras preparar rutas, no al recibir licencia provisional. Una selección nueva no reutiliza la licencia de un título fallido.",
+      "outcome": "Durante el sondeo, una elección anterior no relanza selección ni marca audio manual. El título nuevo conserva sólo sus rutas, subtítulos y duración.",
+      "residual": "Faltan acceso real a CDN, prueba física y reintento del mismo título tras error.",
       "qualification_obligation": "XPR-COORD-OBL-NATIVE",
       "physical": "NOT_RUN",
       "parent_closed": false,
       "evidence": {
-        "revision": "d4a6b45f276208515a2ebbc825e6a580b36b2c64",
-        "path": ".agents/workspace/playback-lifecycle/runs/coord-vod-menu-readiness/green.log",
-        "sha256": "d17bb754b64a9513ab59444fa4d70d887cde37773afe312b6ae247993a90cd37",
+        "revision": "1935f905f1f1934d9c30ae80065b995b5f541e29",
+        "path": ".agents/workspace/playback-lifecycle/runs/coord-vod-menu-readiness/new-title-characterization.log",
+        "sha256": "6433f914f1df19779e57d560c66988c524f3fbc6ade5ebe15277a30ba173cf4d",
         "kind": "bright_script",
-        "passed": 9
+        "passed": 15
       }
     },
     {
