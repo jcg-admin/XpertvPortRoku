@@ -8,8 +8,10 @@ end function
 sub RequestFullLiveChannel(idx as Integer)
     m.requested = idx
 end sub
-sub SelectFullLiveCategory()
-    m.selected = m.fullPanelCursor
+sub LoadItemsForCurrentCategory()
+    m.categoryLoads += 1
+end sub
+sub PinDispatch()
 end sub
 sub CloseFullLivePanel()
     m.fullPanelMode = ""
@@ -106,5 +108,18 @@ sub Main()
     m.fullPanelCursor = 1
     handled = HandleFullLiveKey("OK")
     check_value("Channel confirmation remembers cursor and requests selection", true, handled and m.fullPanelMode = "" and m.fullPanelPositions.synthetic = 1 and m.requested = 1)
+    m.navIdx = 0
+    m.fullPanelMode = "categories"
+    m.fullPanelCursor = 0
+    m.categoryLoads = 0
+    m.gridState = "error"
+    HandleFullLiveKey("OK")
+    check_value("Retry the failed category instead of revealing previous channels", true, m.categoryLoads = 1 and m.fullPanelMode = "loading" and m.fullPanelWaiting)
+    m.gridState = "ready"
+    m.fullPanelMode = "categories"
+    m.fullPanelCursor = 0
+    m.categoryLoads = 0
+    HandleFullLiveKey("OK")
+    check_value("A current ready category opens its channels without a reload", true, m.categoryLoads = 0 and m.fullPanelMode = "channels" and not m.fullPanelWaiting)
     print "FAILURES="; m.failures.ToStr()
 end sub
