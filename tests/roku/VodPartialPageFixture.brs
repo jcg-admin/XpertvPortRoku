@@ -123,6 +123,10 @@ function GetFixtureScene() as Object
 end function
 sub RetireSearchTask()
 end sub
+function Tern(condition as Boolean, yes as Dynamic, no as Dynamic) as Dynamic
+    if condition then return yes
+    return no
+end function
 sub RenderRail()
 end sub
 sub RenderCategories()

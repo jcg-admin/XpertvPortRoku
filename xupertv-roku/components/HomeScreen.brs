@@ -4149,10 +4149,15 @@ sub SuspendCatalogForSettings()
     RetireCatalogItemTask()
     m.vodLoadingMore = false
     m.vodFailedPage = retryPage
-    if retryPage <> invalid and m.rawItems.Count() = 0 and m.gridState = "loading"
-        m.pendingEnter = false
-        m.region = "grid"
-        SetGridError("filter", "settings_interrupted")
+    if retryPage <> invalid and m.gridState = "loading"
+        if m.rawItems.Count() = 0
+            m.pendingEnter = false
+            m.region = "grid"
+            SetGridError("filter", "settings_interrupted")
+        else
+            m.gridState = Tern(m.items.Count() > 0, "ready", "empty")
+            RenderGrid()
+        end if
     end if
 end sub
 sub SetSection(i as Integer)
