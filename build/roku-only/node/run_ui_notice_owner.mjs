@@ -11,6 +11,7 @@ const player = phase.startsWith("player-");
 const component = player ? "VideoPlayer" : "HomeScreen";
 const names = player ? ["FlashAV", "HideAV"] : ["ShowUiNotice", "OnUiNoticeHide"];
 const app = readFileSync(join(source, "components", component + ".brs"), "utf8");
+if (player && app.includes("sub ClearAvFeedback(")) names.push("ClearAvFeedback");
 const code = names.map(name => {
   const found = [...app.matchAll(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "gm"))];
   assert.equal(found.length, 1, name);

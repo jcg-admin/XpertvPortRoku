@@ -1,0 +1,5 @@
+PASS {"actual":true,"expected":true,"label":"Non-stop command preserves current feedback"}
+PASS {"actual":true,"expected":true,"label":"Stop still clears video and advances both generations"}
+PASS {"actual":false,"expected":false,"label":"Stop clears on-screen feedback"}
+PASS {"actual":true,"expected":true,"label":"Stop detaches and retires the feedback timer"}
+FAILURES= 0

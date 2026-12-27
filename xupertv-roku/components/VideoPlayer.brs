@@ -1458,10 +1458,16 @@ sub HideAV(event as Object)
     timer = event.GetRoSGNode()
     if timer = invalid or m.avTimer = invalid then return
     if not timer.IsSameNode(m.avTimer) then return
+    ClearAvFeedback()
+end sub
+sub ClearAvFeedback()
+    timer = m.avTimer
     m.avTimer = invalid
-    timer.UnobserveField("fire")
-    timer.control = "stop"
-    m.avInfo.visible = false
+    if timer <> invalid
+        timer.UnobserveField("fire")
+        timer.control = "stop"
+    end if
+    if m.avInfo <> invalid then m.avInfo.visible = false
 end sub
 sub ShowOSD()
     if m.top.displayMode = "embedded"
@@ -1787,6 +1793,7 @@ function FmtTime(s as Integer) as String
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        ClearAvFeedback()
         RetireVodWatchdog()
         SetPlaybackUiState("none")
         ClosePlayerMenu()
