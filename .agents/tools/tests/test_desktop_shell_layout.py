@@ -6,6 +6,8 @@ import subprocess
 import tempfile
 import unittest
 
+from desktop_layout_fixtures import bridge_paths, remove_staged, stage_bridge, stage_installer
+
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = ("compile_net48_characterization.sh", "run_portable_characterization.sh")
 LEGACY = ("xupertv-roku/installer/XuperTvBridge.cs", "xupertv-roku/installer/XuperTvInstaller.cs")
@@ -28,13 +30,15 @@ class DesktopShellLayoutTests(unittest.TestCase):
             'for arg; do\n'
             '  case "$arg" in\n'
             '    -out:*) echo stub > "${arg#-out:}" ;;\n'
-            '    */XuperTvBridge.cs|*/XuperTvInstaller.cs) test -f "$arg" ;;\n'
+            '    *.cs) test -f "$arg" ;;\n'
             '  esac\n'
             'done\n',
         )
         stub.chmod(0o755)
-        for name in (*SCRIPTS, "DesktopCharacterization.cs"):
+        for name in SCRIPTS:
             self.copy(f"tests/desktop/{name}")
+        for source in sorted((ROOT / "tests/desktop").glob("*.cs")):
+            self.copy(source.relative_to(ROOT))
         self.copy(".agents/tools/desktop_source_layout.py")
 
     def copy(self, source, destination=None):
@@ -55,14 +59,24 @@ class DesktopShellLayoutTests(unittest.TestCase):
         outputs = {}
         for paths in (LEGACY, CURRENT):
             layout = paths[0].split("/")[0]
-            for source, target in zip(CURRENT, paths):
-                self.copy(source, target)
+            staged = stage_bridge(self.root, paths[0]) + stage_installer(self.root, paths[1])
             for script in SCRIPTS:
                 with self.subTest(layout=layout, script=script):
                     result, out = self.run_script(script, layout)
                     self.assertEqual(result.returncode, 0, result.stderr)
                     if script.startswith("compile_net48"):
                         identities = (out / "compiler.log").read_text()
+                        expected = [Path(paths[0]).with_name(p.name).as_posix()
+                                    for p in bridge_paths()] + [paths[1]]
+                        folders = {str(Path(name).parent.as_posix()) for name in paths}
+                        actual = []
+                        for arg in identities.splitlines():
+                            portable_arg = arg.replace("\\", "/")
+                            matching = [folder for folder in folders
+                                        if f"/{folder}/" in portable_arg]
+                            if matching:
+                                actual.append(matching[0] + "/" + portable_arg.rsplit("/", 1)[-1])
+                        self.assertEqual(actual, expected)
                     else:
                         identities = (out / "identities.sha256").read_text()
                         outputs[layout] = tuple(
@@ -71,15 +85,14 @@ class DesktopShellLayoutTests(unittest.TestCase):
                         )
                     for name in paths:
                         self.assertIn(name, identities)
-            for name in paths:
-                (self.root / name).unlink()
+            remove_staged(staged)
         if len(outputs) == 2:
             self.assertEqual(*outputs.values())
 
     def test_duplicate_source_stops_before_compiler(self):
-        for source, target in zip(CURRENT, CURRENT):
-            self.copy(source, target)
-        self.copy(CURRENT[1], LEGACY[1])
+        stage_bridge(self.root, CURRENT[0])
+        stage_installer(self.root, CURRENT[1])
+        stage_installer(self.root, LEGACY[1])
         for script in SCRIPTS:
             with self.subTest(script=script):
                 result, out = self.run_script(script, "duplicate")

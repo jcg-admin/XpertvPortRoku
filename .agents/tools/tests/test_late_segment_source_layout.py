@@ -9,6 +9,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from desktop_layout_fixtures import remove_staged, stage_bridge
+
 
 ROOT = Path(__file__).resolve().parents[3]
 HARNESS = "tests/desktop/d02_late_segment/replay.py"
@@ -29,10 +31,9 @@ class LateSegmentSourceLayoutTests(unittest.TestCase):
             shutil.copyfile(ROOT / name, destination)
 
     def stage(self, layouts, label):
+        self.staged = []
         for layout in layouts:
-            target = self.root / layout
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / STANDALONE, target)
+            self.staged.extend(stage_bridge(self.root, layout))
         output = self.root / label
         runner = runpy.run_path(str(self.root / HARNESS))
         with patch.object(sys, "argv", [HARNESS, str(self.root), str(output)]):
@@ -46,7 +47,7 @@ class LateSegmentSourceLayoutTests(unittest.TestCase):
     def test_both_layouts_generate_identical_declarations(self):
         legacy, count = self.stage((LEGACY,), "old")
         self.assertEqual(count, 2)
-        (self.root / LEGACY).unlink()
+        remove_staged(self.staged)
         current, count = self.stage((STANDALONE,), "new")
         self.assertEqual(count, 2)
         self.assertEqual(legacy, current)

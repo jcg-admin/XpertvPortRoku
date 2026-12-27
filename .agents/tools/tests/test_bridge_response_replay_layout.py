@@ -7,6 +7,8 @@ import sys
 import tempfile
 import unittest
 
+from desktop_layout_fixtures import remove_staged, stage_bridge, stage_installer
+
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -33,10 +35,14 @@ class BridgeResponseReplayLayoutTests(unittest.TestCase):
         )
         dotnet.chmod(0o755)
 
-    def copy(self, original, target=None):
-        path = self.root / (target or original)
+    def copy(self, original):
+        path = self.root / original
         path.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / (self.current if original == self.legacy else original), path)
+        shutil.copyfile(ROOT / original, path)
+
+    def stage(self, path):
+        materialize = stage_bridge if self.component == "bridge" else stage_installer
+        return materialize(self.root, path)
 
     def replay(self, label):
         output = self.root / label
@@ -48,12 +54,12 @@ class BridgeResponseReplayLayoutTests(unittest.TestCase):
         return result, output
 
     def test_layouts_preserve_extraction(self):
-        self.copy(self.legacy)
+        staged = self.stage(self.legacy)
         legacy, legacy_out = self.replay("legacy")
         self.assertEqual(legacy.returncode, 0, legacy.stderr)
         self.assertEqual((legacy_out / "sdk-calls.log").read_text().splitlines(), ["called"] * 2)
-        (self.root / self.legacy).unlink()
-        self.copy(self.legacy, self.current)
+        remove_staged(staged)
+        self.stage(self.current)
         current, current_out = self.replay("current")
         self.assertEqual(current.returncode, 0, current.stderr)
         self.assertEqual((current_out / "sdk-calls.log").read_text().splitlines(), ["called"] * 2)
@@ -62,8 +68,8 @@ class BridgeResponseReplayLayoutTests(unittest.TestCase):
                          (current_out / "Declarations.cs").read_bytes())
 
     def test_duplicate_rejected_before_sdk(self):
-        self.copy(self.legacy)
-        self.copy(self.legacy, self.current)
+        self.stage(self.legacy)
+        self.stage(self.current)
         result, out = self.replay("duplicate")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn(f"Expected exactly one {self.component} source", result.stderr)
