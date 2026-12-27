@@ -821,13 +821,13 @@ sub StopPcBridge()
     m.bridgeTask = invalid
     m.bridgeSessionHost = ""
     m.bridgeSid = ""
-    if host = "" then host = ReadVideoBridgeHost()
-    if host = "" then return
+    ' La preferencia actual no identifica al dueño de una sesión anterior.
+    if host = "" or sid = "" then return
     t = CreateVideoBridgeTask()
     if t = invalid then return
     t.action = "stop"
     t.bridgeHost = host
-    if sid <> "" then t.payload = { sid: sid }
+    t.payload = { sid: sid }
     m.bridgeStopTask = t
     t.control = "RUN"
 end sub
