@@ -1,0 +1,104 @@
+.. _xpr-bundle-integration:
+
+Integración local de bundles Git
+================================
+
+El ejecutor vigente es ``.agents/tools/integrate_bundles.py``. Su destino
+operativo es la copia local de ``jcg-admin/XpertvPortRoku`` en la rama
+``xpr-coord-operational-milestone``. ``--repo`` identifica la copia **que se
+quiere avanzar**, no la carpeta de descargas. La herramienta no selecciona la
+rama automáticamente: ``plan`` y ``apply`` operan sobre la rama local que
+esté abierta. Corrige una rama equivocada antes de invocarla.
+
+Usa Python 3 y Git disponibles en la terminal. Conserva los bundles y, si
+se entregó, el manifiesto al lado de los bundles, **fuera de la copia Git**.
+Usa el ejecutor y su ``git_gate.py`` vecino desde una revisión verificada que
+ya los incluya; si la copia destino es anterior, usa una segunda copia
+verificada e indica el destino con ``--repo``.
+
+Planear y aplicar
+-----------------
+
+En Windows PowerShell, ajusta las rutas locales y toma el commit objetivo del
+recibo autorizado, no del nombre o de la fecha del bundle:
+
+.. code-block:: powershell
+
+   $Repo = 'C:\Work\XpertvPortRoku'
+   $InputDir = 'C:\Downloads\XPR bundles'
+   $Tool = Join-Path $Repo '.agents\tools\integrate_bundles.py'
+   $Target = Read-Host 'Commit objetivo autorizado'
+   $Branch = 'xpr-coord-operational-milestone'
+   if ((git -C $Repo branch --show-current) -ne $Branch) { throw 'Wrong local branch' }
+   python -B $Tool plan --repo $Repo --bundle-dir $InputDir --target $Target
+   if ($LASTEXITCODE -ne 0) { throw 'Bundle plan failed' }
+
+En Git Bash, las mismas comprobaciones y entradas:
+
+.. code-block:: bash
+
+   repo='/c/Work/XpertvPortRoku'
+   input_dir='/c/Downloads/XPR bundles'
+   tool="$repo/.agents/tools/integrate_bundles.py"
+   read -r -p 'Commit objetivo autorizado: ' target
+   test "$(git -C "$repo" branch --show-current)" = xpr-coord-operational-milestone || exit 1
+   python -B "$tool" plan --repo "$repo" --bundle-dir "$input_dir" --target "$target" || exit $?
+
+Si hay manifiesto entregado, en la misma llamada sustituye
+``--bundle-dir $InputDir`` por ``--manifest (Join-Path $InputDir 'manifest.json')``
+en PowerShell, o ``--bundle-dir "$input_dir"`` por
+``--manifest "$input_dir/manifest.json"`` en Git Bash. Las opciones de entrada
+son excluyentes. La autoridad de SHA-256 es ``external_manifest`` sólo cuando
+se verifica el manifiesto entregado. Sin él, la herramienta reporta
+``calculated_no_external_manifest``: el hash calculado no autentica una entrega.
+
+Revisa el JSON y los cambios propuestos. Deben coincidir rama, ``original_head``
+y ``target``; espera ``fsck: passed`` y el resultado de Git Gate. El campo
+``human_git_review: pending`` no desaparece por un PASS técnico. Si el
+resultado es ``ready`` y el avance está autorizado, repite **la misma llamada**
+con ``apply`` en lugar de ``plan``. Comprueba que el JSON marque ``applied``, que
+``git rev-parse HEAD`` coincida con el objetivo completo y que
+``git status --short`` esté vacío. Si ya es ancestro de HEAD, el resultado
+``already_integrated`` conserva el avance local posterior; no hay que aplicar
+ni retroceder.
+
+Entradas, autoridad y casos
+---------------------------
+
+* ``--target`` admite un prefijo hexadecimal en minúsculas de 7 a 40
+  caracteres. Con manifiesto debe corresponder a su ``target``; sin
+  manifiesto selecciona un destino alcanzable desde un bundle verificado
+  o ya integrado. Sin destino explícito en modo directorio se exige una
+  única punta máxima y no pueden quedar prerrequisitos sin resolver.
+* Un manifiesto usa ``schema: xpr_git_bundle_chain_v1`` y sólo contiene
+  ``schema``, ``base``, ``target`` y ``bundles`` (lista no vacía).
+  Cada entrada contiene sólo ``path``, ``sha256``, ``base`` y ``head``.
+  Los commits son SHA completos de 40 hexadecimales en minúsculas y
+  ``sha256`` tiene 64. ``path`` es relativo POSIX al directorio del
+  manifiesto: no una ruta absoluta ni con separadores de Windows.
+* Las entregas pueden llegar fuera de orden. Los bytes repetidos se
+  identifican como ``duplicate``; no se duplican commits. En modo directorio
+  con destino explícito, ``extends_target``, ``extra_off_target`` e
+  ``incomplete_unselected`` señalan entradas no necesarias para esa entrega,
+  no una adjudicación general de esas entradas.
+* No fuerces una copia divergente, con cambios, en HEAD separado, con una
+  operación Git en curso o con colisiones de mayúsculas/minúsculas. Conserva
+  cambios y commits en la copia actual; resuelve la divergencia aparte o usa
+  una copia limpia sobre la genealogía autorizada. Si faltan prerrequisitos,
+  SHA o alcance verificable, recupera los archivos y su recibo; no cambies
+  el destino ni reinicies la rama para hacer pasar la revisión.
+
+``plan`` verifica en un laboratorio temporal y no cambia referencias ni
+archivos de la copia destino. ``apply`` repite la verificación, comprueba que
+no cambió la copia y sólo avanza por fast-forward; importar objetos no es
+lo mismo que haber avanzado la rama. Ninguno de los dos publica. El código
+de salida ``0`` significa operación concluida (incluido ``already_integrated``);
+``2`` rechaza sintaxis, entradas, integridad, política o ejecución. En errores
+operativos revisa ``detail`` del JSON en stderr (la sintaxis inválida usa
+la ayuda de argumentos). No deduzcas éxito de la presencia de objetos
+importados: comprueba HEAD y estado de la rama.
+
+``publish`` es una operación separada que no acepta entradas de bundles.
+Sólo corresponde a una publicación explícitamente autorizada hacia
+``origin/refs/heads/xpr-coord-operational-milestone``; no se ejecuta como
+parte de este procedimiento local.

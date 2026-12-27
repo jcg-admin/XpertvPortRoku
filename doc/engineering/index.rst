@@ -13,6 +13,7 @@ Ingeniería
 
    documentation-strategy
    semantic-baseline
+   bundle-integration
    multiplatform-reference-custody
    document-disposition
    document-transition
