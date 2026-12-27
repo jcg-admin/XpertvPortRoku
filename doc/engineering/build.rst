@@ -43,7 +43,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        Ocho fixtures de transporte se migraron sin cambiar sus bytes;
        69 aserciones dieron la misma salida antes y después. Otros siete
        fixtures de navegación conservaron sus bytes y 57 controles
-       produjeron la misma salida antes y después.
+       produjeron la misma salida antes y después. En un lote posterior,
+       seis fixtures de transporte conservaron su comportamiento en
+       23 controles equivalentes.
      - Los nombres con guion bajo ya no aparecen en los scripts de
        producto de este corte; todavía quedan pruebas propias con esa
        grafía, por ejemplo ``bridge_transport.brs`` y
@@ -55,6 +57,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
      - Hay controles dirigidos en ``CatalogViewportTests.brs``,
        ``LiveCatalogErrorOwnerTests.brs`` y
        ``tests/roku/catalog_timeout/run_attempt_lifecycle.mjs``.
+       ``LiveRemoteNavigation.brs`` separa cinco rutinas de navegación
+       Live a pantalla completa: menú, foco y favoritos, retorno, cursor
+       y selección. Ocho controles dieron salida idéntica antes y
+       después; otros diez controles de guía existentes conservaron sus
+       resultados al apuntar al módulo nuevo.
      - Confirmar catálogo Live/VOD, selección y retorno de foco con control
        remoto, recuperación tras cambio de red y respuesta tardía sin
        sustituir el estado vigente. Separar silencio de red, rechazo y
@@ -106,8 +113,14 @@ recibo; no acredita la cualificación del ZIP o EXE.
        Después se corrigieron siete falsos positivos: la duración debe
        ser positiva y corresponder al segmento inicial esperado, no a
        un comentario u otra entrada. Pasaron los 17 controles locales.
-       Esto no demuestra publicación atómica de archivos ni separa el
-       servicio HLS o el ciclo de vida del proceso.
+       El productor C# habilita la escritura temporal de FFmpeg. Con
+       FFmpeg 7.1.6 y entrada sintética en Linux se observó creación y
+       cierre del temporal antes de moverlo al nombre definitivo. El
+       endpoint HLS sólo sirve nombres M3U8 y TS: seis controles D02
+       cubren, entre otros, rechazo de dos temporales antes de leer y
+       respuesta M3U8 válida; cuatro controles separan el SID reutilizado.
+       No demuestra entrega de extremo a extremo, política en NTFS ni
+       separación del servicio HLS o del proceso.
        :doc:`/architecture/bridge` conserva los límites del diagnóstico.
      - Separar el ciclo de vida del proceso y el servicio HLS sin cambiar
        su contrato. En Windows, fijar binario y huella de FFmpeg; comprobar
