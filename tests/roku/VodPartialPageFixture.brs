@@ -116,6 +116,7 @@ sub Main()
     CheckFilteredPageFailure()
     CheckFirstPageRetryFromRemote()
     CheckFilterDuringFirstPage()
+    CheckFilterAfterFirstPageError()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -268,4 +269,15 @@ sub CheckFilterDuringFirstPage()
     CycleVodFilter()
     OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"new"}],totalSize:1}))
     check_value("A valid first page becomes ready and keeps the new filter", true, m.gridState = "ready" and m.items.Count() = 1 and m.items[0].contentId = "new" and m.savedFixtureFilter = "hide_hevc" and not m.vodLoadingMore and m.requests.Count() = 1)
+end sub
+
+sub CheckFilterAfterFirstPageError()
+    StartPendingFirstVodPage()
+    m.retryCalls = 0
+    OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
+    CycleVodFilter()
+    check_value("Changing filter preserves the uncompleted first-page error", "error", m.gridState)
+    check_value("Changing filter persists preference without starting a request", true, m.savedFixtureFilter = "hide_hevc" and m.requests.Count() = 1 and m.itemTask = invalid)
+    Select_()
+    check_value("OK still retries the first page once after changing filter", true, m.retryCalls = 1 and FormatJson(m.requests) = "[1,1]" and m.vodLoadingMore)
 end sub
