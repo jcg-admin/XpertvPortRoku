@@ -88,7 +88,8 @@ sub ServeOne(c as Object)
     end if
     c.Close()
     ' Permitir que el Video nativo resuelva las variantes del origen actual.
-    if got and m.requiresDirectMaster then m.top.error = "master_playlist_requires_native"
+    if not got then return
+    if m.requiresDirectMaster then m.top.error = "master_playlist_requires_native"
 end sub
 function AccumulateAndBuild() as String
     WINDOW_N = 6
