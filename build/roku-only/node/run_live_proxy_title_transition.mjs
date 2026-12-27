@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
+assert.ok(source && brs && ["red", "red-vod-selection", "green"].includes(phase),
   "Usage: node run_live_proxy_title_transition.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -35,10 +35,15 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 3 : 0;
-  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(5-fails).fill("PASS")]);
+  const expected = [
+    ...Array(3).fill(phase === "red" ? "FAIL" : "PASS"),
+    ...Array(3).fill("PASS"),
+    ...Array(2).fill(phase === "green" ? "PASS" : "FAIL"),
+  ];
+  const fails = expected.filter((outcome) => outcome === "FAIL").length;
+  assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${5-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${expected.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
