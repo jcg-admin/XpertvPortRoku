@@ -1,0 +1,6 @@
+FAIL {"actual":1,"expected":0,"label":"Superseded Live notice cannot plan an old channel"}
+FAIL {"actual":false,"expected":true,"label":"Superseded Live notice cannot stop or close the active playback"}
+PASS {"actual":"fixture-B:37","expected":"fixture-B:37","label":"Current Live notice uses matching channel and metadata"}
+PASS {"actual":9,"expected":9,"label":"Current request keeps its own playback generation"}
+FAILURES= 2
+SUMMARY red 2 PASS 2 FAIL

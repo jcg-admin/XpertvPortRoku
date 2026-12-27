@@ -206,7 +206,10 @@
         ".agents/workspace/build-engineering/runs/coord-integrator-windows-eol/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-value-sprint/owned-input-parity.json",
         ".agents/workspace/build-engineering/runs/coord-owned-recipes/receipt.json",
-        ".agents/workspace/build-engineering/runs/coord-two-product-scope/roku-packaging-blocked.json"
+        ".agents/workspace/build-engineering/runs/coord-two-product-scope/roku-packaging-blocked.json",
+        ".agents/workspace/build-engineering/runs/coord-first-owned-build-preflight/evidence-for-review.json",
+        ".agents/workspace/build-engineering/runs/coord-first-owned-build-preflight/quality-gate.json",
+        ".agents/workspace/build-engineering/runs/coord-first-owned-build-preflight/bridge-preflight.json"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
       "residual": "Verificar la receta reproducible sin generar distribuibles; comprobar insumos offline net48/MSBuild/NuGet para Bridge y adjudicar la evidencia funcional, multimedia y de delta offline para la revisión y acción exactas. La cualificación de artefactos sigue después de construir.",
@@ -237,7 +240,7 @@
         "build/desktop/crossbuild.py"
       ],
       "done": "Construir sólo los dos productos autorizados: ZIP Roku y EXE Bridge. Emitir manifiesto y checksums vinculados a la revisión exacta.",
-      "residual": "Plan Roku sin empaquetado y plan MSBuild de Bridge sin recursos Installer. Falta completar empaquetado reproducible, adjudicar insumos offline y aprobar la revisión exacta.",
+      "residual": "Receta Roku reproducible probada con fixtures, sin ZIP del producto. Bridge requiere terminar Restore y ResolveReferences offline. Faltan las versiones adjudicadas, la revisión exacta y la aprobación expresa de construcción.",
       "priority": "P0",
       "criteria": [
         {
