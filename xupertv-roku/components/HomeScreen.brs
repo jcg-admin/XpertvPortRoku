@@ -881,7 +881,9 @@ function HistoryItems() as Object
     if items = invalid or Type(items) <> "roArray" then return []
     safe = []
     for each item in items
-        if not IsLocked(item) then safe.Push(item)
+        if Type(item) = "roAssociativeArray"
+            if not IsLocked(item) then safe.Push(item)
+        end if
     end for
     return safe
 end function
