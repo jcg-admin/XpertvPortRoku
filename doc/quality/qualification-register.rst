@@ -234,3 +234,24 @@ pendiente o completar la captura de salida del listener. No hay que
 repetir Restore ni ResolveReferences en ese worktree y con los mismos
 insumos verificados. Esta adjudicación no cierra C06 ni autoriza
 construcción, ejecución física o distribución.
+
+
+Complemento nativo del mismo corte
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El `recibo complementario <../project-management/planning/quality/windows-desktop-resume.json>`__
+acredita 9 de 9 controles del listener y 19 de 19 de sesiones en
+``d7566996``. En ambos se verificaron las etiquetas, el código de
+salida 0 y stderr vacío. El SHA-256 registrado del listener coincide
+con el de la compilación ya acreditada. No se repitieron Restore ni
+ResolveReferences. La evidencia parcial se conserva, pero sus nueve
+etiquetas no se suman de nuevo al total de 28. Tampoco se añaden
+a Stage 2 ni al kit Windows 0007.
+
+Las 28 etiquetas siguen en el catálogo portable declarado en el corte
+posterior. El listener conserva nueve controles y sesiones añade doce,
+sobre retiro, fallos de arranque o respuesta y archivos temporales.
+El código y los arneses ya no coinciden con ``d7566996``: la evidencia
+histórica no cualifica el sucesor. Deben revalidarse 9 de listener y 31
+de sesión en el nuevo corte; la aprobación no cubre WinForms, FFmpeg
+real ni la aplicación completa.

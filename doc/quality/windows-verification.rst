@@ -53,6 +53,12 @@ red por sí solo. No incluye Roku, FFmpeg ni empaquetado. Los bloques
 manuales siguientes siguen disponibles para diagnóstico. La ejecución
 completa de este ejecutor en Windows sigue pendiente de cualificación.
 
+Para los arneses nativos del corte vigente, el ejecutor delega sólo la
+captura del proceso hijo a Python. Exige código cero en el lanzador y
+en el archivo de salida del propio arnés; preserva stdout y stderr sin
+convertir bytes. MSBuild y la compilación siguen usando su captura
+separada. Esto no cambia la revisión a la que pertenece cada recibo.
+
 Reanudación por arnés
 ~~~~~~~~~~~~~~~~~~~~~
 
@@ -73,6 +79,11 @@ mantiene ``NOT_RUN`` en los pasos no seleccionados.
 
 Continuación de la ejecución histórica Stage 3
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El complemento de ``d7566996`` ya acreditó los 9 y 19 controles.
+No repitas esa ejecución para intentar cualificar el corte actual. El
+bloque histórico sólo sirve para reproducir aquel corte con sus
+insumos y una carpeta de evidencia independiente.
 
 Si el worktree sigue en
 ``d75669961f3fecc70651d15ce5680bfbdeebde7f``, no uses el ejecutor moderno
