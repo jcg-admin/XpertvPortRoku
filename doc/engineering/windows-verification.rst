@@ -34,9 +34,20 @@ Entradas y captura
 Necesitas Windows con .NET Framework 4.8, un disco local NTFS, Git,
 Python 3, SDK Windows 8.0.428 y referencias verificadas de
 ``Microsoft.NETFramework.ReferenceAssemblies.net48`` 1.0.3.
-Verifica el SHA-256 del SDK Windows contra su comprobante oficial y las
-huellas de FFmpeg y FFprobe contra la custodia aprobada de sus binarios.
-No uses la huella de la distribución Linux del SDK para Windows.
+Verifica el SHA-512 del ZIP Windows x64 contra
+``build/toolchain/downloads.sha512``, fijado a partir de los
+`metadatos oficiales de Microsoft <https://builds.dotnet.microsoft.com/dotnet/release-metadata/8.0/releases.json>`__.
+No generes un archivo auxiliar SHA-512 mediante escritura en modo texto.
+La copia en Git usa LF y el verificador interpreta LF o CRLF sin cambiar
+los bytes del archivo verificado. Desde Git Bash, con Python 3.11 o superior::
+
+   python3 -B build/toolchain/verify_archive.py \
+       build/toolchain/downloads.sha512 --artifact-root "/ruta/insumos Windows"
+
+La verificación no descarga ni extrae archivos. Adquiere los insumos
+por separado y verifica las huellas de FFmpeg y FFprobe contra la
+custodia aprobada si se incluyen en la ejecución. No uses la huella
+de la distribución Linux del SDK para Windows.
 El SHA-256 del ``net48.nupkg`` fijado está en
 ``build/toolchain/downloads.sha256``. Extrae sus referencias en una
 carpeta nueva; no las reemplaces por las de otro SDK instalado.
