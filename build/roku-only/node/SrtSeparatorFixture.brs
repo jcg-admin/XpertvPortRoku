@@ -29,5 +29,27 @@ sub Main()
         unorderedTies = ParseSrt(second + lf + lf + sameStart + lf + lf + first)
         check_value("Reordering preserves precedence for tied cues", "Dos", unorderedTies[1].t)
     end if
+    if CheckCueFraction() then CheckFractionalCueTimes()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckFractionalCueTimes()
+    lineBreak = Chr(10)
+    first = "00:00:01,1 --> 00:00:02,050" + lineBreak + "Breve"
+    nextCue = "00:00:04.1250 --> 00:00:05.25" + lineBreak + "Preciso"
+    m.subCues = ParseSrt(first + lineBreak + lineBreak + nextCue)
+    m.subLangIdx = 0
+    m.subCueIdx = 0
+    m.subOffset = 0
+    m.subLabel = {text:""}
+    m.subShadow = {text:""}
+    check_value("Both supported decimal separators still produce cues", 2, m.subCues.Count())
+    RenderSubAt(1.05)
+    check_value("One decimal digit does not start the cue too early", "", m.subLabel.text)
+    RenderSubAt(4.2)
+    check_value("An extra fractional digit does not move the cue by seconds", "Preciso", m.subLabel.text)
+    RenderSubAt(5.1)
+    check_value("Two decimal digits keep the cue visible until its real end", "Preciso", m.subLabel.text)
+    RenderSubAt(1.5)
+    check_value("An ordinary three digit endpoint still accepts a rewind", "Breve", m.subLabel.text)
 end sub

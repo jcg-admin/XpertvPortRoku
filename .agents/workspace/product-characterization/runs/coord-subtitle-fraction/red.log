@@ -1,0 +1,11 @@
+PASS {"actual":2,"expected":2,"label":"Whitespace-only separator keeps two independent cues"}
+PASS {"actual":true,"expected":true,"label":"First cue does not display a second cue index or timestamp"}
+PASS {"actual":2,"expected":2,"label":"Ordinary empty separators remain supported"}
+PASS {"actual":"Dos","expected":"Dos","label":"Final cue still needs no terminating newline"}
+FAIL {"actual":1,"expected":2,"label":"Both supported decimal separators still produce cues"}
+FAIL {"actual":"Breve","expected":"","label":"One decimal digit does not start the cue too early"}
+FAIL {"actual":"","expected":"Preciso","label":"An extra fractional digit does not move the cue by seconds"}
+FAIL {"actual":"","expected":"Preciso","label":"Two decimal digits keep the cue visible until its real end"}
+PASS {"actual":"Breve","expected":"Breve","label":"An ordinary three digit endpoint still accepts a rewind"}
+FAILURES= 4
+SUMMARY fraction-red 5 PASS 4 FAIL

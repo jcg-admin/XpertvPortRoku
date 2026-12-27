@@ -13,8 +13,8 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "order-red", "order-green"].includes(phase),
-  "Usage: node run_srt_separator.mjs SOURCE BRS red|green|order-red|order-green");
+assert.ok(source && brs && ["red", "green", "order-red", "order-green", "fraction-red", "fraction-green"].includes(phase),
+  "Usage: node run_srt_separator.mjs SOURCE BRS red|green|order-red|order-green|fraction-red|fraction-green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
@@ -22,10 +22,12 @@ const read = (...names) => {
 };
 const player = read("components/Tasks/SubtitleTask.brs");
 const ordering = phase.startsWith("order-");
+const fraction = phase.startsWith("fraction-");
 const parts = [routine(player, "ParseSrt"), routine(player, "ParseBlock"), routine(player, "HmsToSec"),
   `function CheckCueOrdering() as Boolean\nreturn ${ordering}\nend function`,
-  ...(ordering ? [routine(read("components/ApplicationSubtitles.brs"), "RenderSubAt")] : []),
-  readFileSync(new URL("srt_separator_fixture.brs", import.meta.url), "utf8"),
+  `function CheckCueFraction() as Boolean\nreturn ${fraction}\nend function`,
+  ...(ordering || fraction ? [routine(read("components/ApplicationSubtitles.brs"), "RenderSubAt")] : []),
+  readFileSync(new URL("SrtSeparatorFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
@@ -42,6 +44,8 @@ try {
     green: Array(4).fill("PASS"),
     "order-red": [...Array(4).fill("PASS"), "FAIL", "PASS", "FAIL", "PASS", "FAIL"],
     "order-green": Array(9).fill("PASS"),
+    "fraction-red": [...Array(4).fill("PASS"), ...Array(4).fill("FAIL"), "PASS"],
+    "fraction-green": Array(9).fill("PASS"),
   };
   assert.deepEqual(outcomes, phaseExpected[phase]);
   const fails = outcomes.filter(mark => mark === "FAIL").length;
