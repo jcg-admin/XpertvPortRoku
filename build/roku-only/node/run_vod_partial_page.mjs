@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
 const [brs, source, requestedPhase] = process.argv.slice(2);
-const phase = ["continue-red", "hint-red"].includes(requestedPhase) ? "green" : requestedPhase;
+const phase = ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
 assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "filtered-red", "filtered-page-red", "first-page-red", "filter-pending-red", "filter-error-red", "green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
@@ -49,7 +49,9 @@ try {
   const continuation = phase === "green" ? filterError : filterError.replace("    CheckContinueFilteredCatalog()", "");
   const notices = phase === "green" && requestedPhase !== "continue-red" ? continuation
     : continuation.replace("    CheckFilteredContinuationNotice()", "");
-  writeFileSync(program, [...blocks, notices, check].join("\n"));
+  const later = ["malformed-later-red", "malformed-later-green"].includes(requestedPhase);
+  const fixtureCode = later ? notices : notices.replace("    CheckMalformedLaterPage()\n", "");
+  writeFileSync(program, [...blocks, fixtureCode, check].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
@@ -63,7 +65,7 @@ try {
     phase === "filtered-page-red" ? [...Array(25).fill("PASS"), "FAIL", "PASS", "PASS", "FAIL"] :
     phase === "first-page-red" ? [...Array(30).fill("PASS"), "FAIL", "PASS", "PASS"] :
     phase === "filter-pending-red" ? [...Array(34).fill("PASS"), "FAIL", ...Array(3).fill("PASS")] :
-    phase === "filter-error-red" ? [...Array(38).fill("PASS"), "FAIL", "PASS", "FAIL"] : requestedPhase === "continue-red" ? [...Array(42).fill("PASS"), "FAIL", "FAIL"] : requestedPhase === "hint-red" ? [...Array(46).fill("PASS"), "FAIL", ...Array(5).fill("PASS")] : Array(52).fill("PASS"));
+    phase === "filter-error-red" ? [...Array(38).fill("PASS"), "FAIL", "PASS", "FAIL"] : requestedPhase === "continue-red" ? [...Array(42).fill("PASS"), "FAIL", "FAIL"] : requestedPhase === "hint-red" ? [...Array(46).fill("PASS"), "FAIL", ...Array(5).fill("PASS")] : later ? [...Array(52).fill("PASS"), ...Array(3).fill(requestedPhase === "malformed-later-red" ? "FAIL" : "PASS")] : Array(52).fill("PASS"));
   const fails = outcomes.filter(result => result === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));
   console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);

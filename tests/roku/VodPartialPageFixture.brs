@@ -120,6 +120,7 @@ sub Main()
     CheckFilterAfterFirstPageError()
     CheckContinueFilteredCatalog()
     CheckFilteredContinuationNotice()
+    CheckMalformedLaterPage()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -327,4 +328,15 @@ sub CheckFilteredContinuationNotice()
     m.vodTotal = 3
     m.vodFilter = "all"
     check_value("Unfiltered empty catalog does not advertise OK", "", VodPartialPageNotice())
+end sub
+
+sub CheckMalformedLaterPage()
+    PreparePage()
+    OnVodPageResp(EventFor(m.itemTask, {assetList:[false, 11],totalSize:20}))
+    intact = m.vodPage = 1 and m.vodFailedPage = 2 and m.rawItems.Count() = 2 and m.gridIdx = 1 and m.rowOffset = 3
+    check_value("Malformed later page remains uncommitted with current focus", true, intact)
+    retried = RetryFailedVodPage()
+    check_value("Malformed later page can retry the exact page", true, retried and FormatJson(m.requests) = "[2,2]")
+    if retried then OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"C"}],totalSize:3}))
+    check_value("Corrected later page appends without skipping its cursor", true, m.vodPage = 2 and m.rawItems.Count() = 3)
 end sub
