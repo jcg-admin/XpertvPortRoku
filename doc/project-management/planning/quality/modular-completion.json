@@ -1560,6 +1560,101 @@
         "kind": "bright_script",
         "passed": 12
       }
+    },
+    {
+      "key": "live-warm-primary-native-after-terminal",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Reintentar una vez el primario relativo tras error del Video vigente en loopback y sin alternas.",
+      "outcome": "La ventana no mezcla URI. Al confirmar error se retira el proxy antes de reproducir el par primario original.",
+      "residual": "No acredita el terminal real, redirecciones ni reproducción física.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "f4f28fb561f26aa3a56b0be5735fffd578553820",
+        "path": ".agents/workspace/product-characterization/runs/coord-position-notice-epoch/primary-native.log",
+        "sha256": "71406e0de1bc1484ea973fc38ebde7f7252ddd09206b283dead9ec5ccb2516b1",
+        "kind": "bright_script",
+        "passed": 44
+      }
+    },
+    {
+      "key": "vod-position-notice-epoch",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No mover subtítulos, progreso ni marca de reintento con avisos de posición de la época anterior.",
+      "outcome": "Un valor igual no basta con contexto habilitado; el aviso vigente conserva posición fraccionaria.",
+      "residual": "No identifica escrituras tardías ocurridas después del cambio de época ni acredita firmware.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "a845df80715367a2a6e9cc0949a18524ffaf4540",
+        "path": ".agents/workspace/product-characterization/runs/coord-position-notice-epoch/green.log",
+        "sha256": "5caebc5392cfd09dc9de5dcca4b351c98189a06848712f81ec26ef6e783a35b9",
+        "kind": "bright_script",
+        "passed": 12
+      }
+    },
+    {
+      "key": "vod-partial-retry-preserve-loading",
+      "parent": "catalog-pagination-owner",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Mantener el estado de carga cuando cambiar filtro oculta todas las filas durante reintento.",
+      "outcome": "El resultado nuevo se aplica con el filtro vigente y no se duplica la consulta.",
+      "residual": "Estado lógico probado; no evalúa catálogo real o visualización física.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "f4f28fb561f26aa3a56b0be5735fffd578553820",
+        "path": ".agents/workspace/product-characterization/runs/coord-position-notice-epoch/catalog-retry.log",
+        "sha256": "2a2f5f9813850e46508e125680f4eef58301c2434c0f1e3928da19911513f5ab",
+        "kind": "bright_script",
+        "passed": 54
+      }
+    },
+    {
+      "key": "portal-distinguish-http-and-transport",
+      "parent": "portal-access-lifecycle",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Distinguir respuesta HTTP de un fallo de transporte en la renovación.",
+      "outcome": "Acceso denegado y otros errores HTTP no se muestran como desconexión; el plazo no cambia.",
+      "residual": "No prueba proveedor ni red real.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "f4f28fb561f26aa3a56b0be5735fffd578553820",
+        "path": ".agents/workspace/product-characterization/runs/coord-position-notice-epoch/portal-diagnostic.log",
+        "sha256": "547ee0333527bf5ddedb36929c7b125cd41c0685f7f0cbd823609ebe6d288fb4",
+        "kind": "bright_script",
+        "passed": 17
+      }
+    },
+    {
+      "key": "vod-stop-revoke-menu-options",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Descartar las opciones de calidad y pistas TS del título cuando se solicita STOP.",
+      "outcome": "La elección anterior no puede relanzar la sonda del título detenido.",
+      "residual": "No verifica eventos de control remoto ni el calendario de avisos en Roku.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "f4f28fb561f26aa3a56b0be5735fffd578553820",
+        "path": ".agents/workspace/product-characterization/runs/coord-position-notice-epoch/vod-stop.log",
+        "sha256": "09693e0f317ed435476481fd8c13cf65b2ef2ce3bd32409b9027b4a7bc856058",
+        "kind": "bright_script",
+        "passed": 9
+      }
     }
   ]
 }
