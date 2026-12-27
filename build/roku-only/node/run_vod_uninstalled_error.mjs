@@ -24,6 +24,9 @@ const player = read("components/VideoPlayer.brs");
 const parts = [routine(player, "OnVideoState"), routine(player, "SetPlaybackUiState"),
   readFileSync(new URL("vod_uninstalled_error_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+if (player.includes("sub OnVodWatchdog(")) {
+  parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map((name) => routine(player, name)));
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-playing-notice-"));
 try {
   const program = join(dir, "probe.brs");

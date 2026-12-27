@@ -29,6 +29,9 @@ parts.push(routine(read("source/HardwareCapabilities.brs", "source/hardware_capa
   routine(read("source/ChannelUtilities.brs", "source/channel_utilities.brs"), "SafeStr"),
   readFileSync(new URL("media_reset_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
+if (player.includes("sub OnVodWatchdog(")) {
+  parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map((name) => routine(player, name)));
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-media-reset-"));
 try {
   const program = join(dir, "probe.brs");
