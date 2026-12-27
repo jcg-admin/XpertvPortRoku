@@ -18,7 +18,7 @@ namespace XuperTvBridge
         }
 
         private static bool SendBytes(Stream ns, int code, string contentType, byte[] data,
-            string extraHeaders = "", Func<bool> current = null)
+            string extraHeaders = "", Func<bool> current = null, bool omitBody = false)
         {
             string statusText = code == 200 ? "OK" : (code == 404 ? "Not Found" : (code == 503 ? "Service Unavailable" : "Error"));
             string head = string.Format(
@@ -30,7 +30,7 @@ namespace XuperTvBridge
             // Si se revocó la propiedad durante el encabezado, no enviar el cuerpo.
             // La conexión se cierra con una respuesta incompleta, no un éxito válido.
             if (current != null && !current()) return false;
-            if (data.Length > 0) ns.Write(data, 0, data.Length);
+            if (!omitBody && data.Length > 0) ns.Write(data, 0, data.Length);
             return true;
         }
     }

@@ -353,7 +353,10 @@ namespace XuperTvBridge
                             return;
                         }
 
-                        SendText(ns, 404, "text/plain", "Not Found");
+                        if (method == "HEAD")
+                            SendBytes(ns, 404, "text/plain", Encoding.UTF8.GetBytes("Not Found"), omitBody: true);
+                        else
+                            SendText(ns, 404, "text/plain", "Not Found");
                     }
                 }
             }
