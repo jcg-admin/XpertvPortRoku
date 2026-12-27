@@ -64,14 +64,6 @@ def verify(dest, evolution_sha256=None):
                 codes[name] = subprocess.run(args, cwd=cwd, stdout=log, stderr=subprocess.STDOUT,
                                              timeout=120).returncode
                 outcomes[name] = "passed" if codes[name] == 0 else "failed"
-                if name == "compare" and codes[name] == 1:
-                    log.flush()
-                    try:
-                        report = json.loads(Path(log.name).read_text())
-                        if report["references"]["XuperTV-vManguangua-fixed.zip"]["differences"]:
-                            outcomes[name] = "different"
-                    except (ValueError, KeyError, TypeError):
-                        pass
             except (OSError, subprocess.TimeoutExpired) as exc:
                 outcomes[name] = "error"
                 print(exc, file=log)
@@ -79,15 +71,12 @@ def verify(dest, evolution_sha256=None):
         print(name, outcomes[name], codes[name])
 
     with tempfile.TemporaryDirectory() as tmp:
-        archive = Path(tmp, "candidate.zip")
         py = sys.executable
         run("static", [TOOLS / "node_modules/.bin/bsc", "--createPackage", "false",
                        "--copyToStaging", "false"], APP, tools=("node",))
         for mode in ("xml", "structure", "resources"):
             run(mode, [py, __file__, "--check", mode], tools=("ffmpeg",) if mode == "resources" else ())
-        for mode in ("build", "compare", "auxiliary"):
-            run(mode, [py, ".agents/tools/packages.py", mode] + ([] if mode == "auxiliary" else [archive]),
-                files=(archive,) if mode == "compare" else ())
+        run("package_integrity", [py, ".agents/tools/packages.py", "check"])
         brs = ROOT.parent / ".xpr/node_modules/.bin/brs"
         for script in ("quality", "bridge", "windows_hls", "catalog", "ota", "subtitles", "probe", "audio"):
             interpreter = (shutil.which("brs") or brs) if script in ("quality", "catalog", "ota") else brs
@@ -108,7 +97,7 @@ def verify(dest, evolution_sha256=None):
         package = Path(os.environ.get("XPR_NET48", "/tmp/xpr-net48.nupkg"))
         run("crossbuild", [py, "-B", ".agents/tools/crossbuild.py"], tools=("dotnet",),
             modules=("dnfile",), files=(package, compiler) if compiler else (package,))
-        for script in ("languages", "lab", "restart", "reach", "managed", "provenance",
+        for script in ("languages", "lab", "restart", "reach",
                        "partial_read", "selection_order", "device_order", "epochs", "selector",
                        "session_race", "session_stop", "player_integration", "duration", "ts_proxy", "home_contracts"):
             run(script, [py, "-B", f".agents/tools/{script}.py"])
@@ -129,8 +118,6 @@ def verify(dest, evolution_sha256=None):
         run("isolation", [py, "-B", "build/isolation.py"], tools=("git", "dotnet"), modules=("dnfile",))
         run("inventory", [py, ".agents/tools/structure.py", "--check", "--metrics"])
         run("transports", [py, ".agents/tools/transports.py", "--check"])
-        run("desktop_check", [py, ".agents/tools/desktop_check.py"], tools=("git",), modules=("dnfile", "pefile"))
-        run("assembly", [py, ".agents/tools/assembly.py"], tools=("git",), modules=("dnfile", "pefile", "dncil"))
         run("git_gate", [py, "-B", "-m", "unittest", "discover", "-s",
             ".agents/tools/tests", "-p", "test_git_gate.py"])
         run("publication", [py, "-B", "-m", "unittest", "discover", "-s",

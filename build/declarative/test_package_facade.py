@@ -1,4 +1,4 @@
-"""Contratos de fachada sin repetir las construcciones históricas."""
+"""Verifica la fachada de empaquetado con insumos sintéticos."""
 import hashlib
 import json
 from pathlib import Path
@@ -30,18 +30,15 @@ class PackageTests(unittest.TestCase):
     def run_pack(self, digest=None, revision=None, profile=None):
         return target.pack(self.stage,self.output,self.auth,digest or self.digest,revision or self.revision,profile or self.profile)
 
-    def test_delegate_exact_once(self):
-        with patch.object(target.subprocess,'run') as run:
-            target.historical('XuperTV-v3-fixed.zip',self.output)
-        run.assert_called_once_with(['bash',str(target.ROOT/'build/historical-zip.sh'),'ART-003',str(self.output)],check=True)
-
-    def test_delegate_propagates_failure(self):
-        with patch.object(target.subprocess,'run',side_effect=subprocess.CalledProcessError(2,'target')):
-            with self.assertRaises(subprocess.CalledProcessError):
-                target.historical('XuperTV-vManguangua-fixed.zip',self.output)
-
-    def test_unknown_historical(self):
-        with self.assertRaises(ValueError): target.historical('Channel.zip',self.output)
+    def test_historical_profile_is_not_dispatched(self):
+        import sys
+        result = subprocess.run(
+            [sys.executable, str(Path(target.__file__)), "--historical", "XuperTV-v3-fixed.zip",
+             "--destination", str(self.output)], text=True, capture_output=True,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("unrecognized arguments", result.stderr)
+        self.assertFalse(self.output.exists())
 
     def test_experimental_success(self):
         self.assertEqual(self.run_pack(),json.loads(self.auth.read_text())['output'])

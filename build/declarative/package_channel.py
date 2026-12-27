@@ -1,4 +1,4 @@
-"""Fachada del target histórico activo y empaquetado experimental admitido."""
+"""Empaqueta fuentes adjudicadas y verifica sus propias identidades."""
 import argparse
 import hashlib
 import json
@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT/'research'))
+sys.path.insert(0, str(ROOT/'.agents/tools'))
 import packages
 
 
@@ -22,15 +22,6 @@ def identity(data):
 def inventory(stage):
     return {name: {'size': len(data), 'sha256': identity(data)['sha256']}
             for name, data in packages.members(stage)}
-
-
-def historical(name, output):
-    """Sólo traduce la interfaz: W01 conserva construcción y aceptación."""
-    artifacts = dict(zip(packages.REFERENCES, ('ART-003', 'ART-004')))
-    if name not in artifacts:
-        raise ValueError('Perfil histórico no reconocido')
-    subprocess.run(['bash', str(ROOT/'build/historical-zip.sh'), artifacts[name],
-                    str(Path(output).absolute())], check=True)
 
 
 def pack(stage, output, authorization, digest, revision, profile):
@@ -88,13 +79,7 @@ if __name__ == '__main__':
     p.add_argument('stage', nargs='?'); p.add_argument('output', nargs='?')
     p.add_argument('authorization', nargs='?')
     p.add_argument('--authorization-sha256'); p.add_argument('--revision'); p.add_argument('--profile')
-    p.add_argument('--historical', choices=packages.REFERENCES); p.add_argument('--destination')
     a = p.parse_args()
-    if a.historical:
-        if not a.destination or any((a.stage,a.output,a.authorization,a.authorization_sha256,a.revision,a.profile)):
-            p.error('Indicar únicamente perfil histórico y destino')
-        historical(a.historical,a.destination)
-    else:
-        if not all((a.stage,a.output,a.authorization,a.authorization_sha256,a.revision,a.profile)) or a.destination:
-            p.error('Indicar staging, destino, autorización, digest, revisión y perfil')
-        print(json.dumps(pack(a.stage,a.output,a.authorization,a.authorization_sha256,a.revision,a.profile)))
+    if not all((a.stage, a.output, a.authorization, a.authorization_sha256, a.revision, a.profile)):
+        p.error('Indicar staging, destino, autorización, digest, revisión y perfil')
+    print(json.dumps(pack(a.stage, a.output, a.authorization, a.authorization_sha256, a.revision, a.profile)))
