@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 import shutil
+import sys
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
@@ -124,6 +125,30 @@ class StageHookTest(unittest.TestCase):
         self.assertNotEqual(status, 0, output)
         self.assertIn("Conventional Commits", output)
         self.assertEqual(self.git("rev-parse", "HEAD")[1].strip(), old)
+
+    def test_real_subject_without_body_requires_active_commit_msg_and_range_gate(self):
+        base = self.start()
+        subject = "Trace versioned delivery and qualification"
+        self.stage("release-fixture.txt", b"fixture\n")
+        result = self.git("commit", "-qm", subject)
+        self.assertNotEqual(result[0], 0, result[1])
+        self.assertIn("Falta el cuerpo explicativo", result[1])
+        self.assertEqual(self.git("rev-parse", "HEAD", expected=0)[1].strip(), base)
+
+        # Una copia que sólo tiene .sample no activa hooks versionados.
+        self.git("config", "--unset", "core.hooksPath", expected=0)
+        self.git("commit", "-qm", subject, expected=0)
+        invalid = self.git("rev-parse", "HEAD", expected=0)[1].strip()
+        self.git("config", "core.hooksPath", ".githooks", expected=0)
+        self.stage("later.txt", b"later\n")
+        status, output = self.commit("Record a subsequent valid change")
+        self.assertEqual(status, 0, output)
+        gate = subprocess.run(
+            [sys.executable, "-B", ".agents/tools/git_gate.py", base + "..HEAD"],
+            cwd=self.repo, env=self.env, capture_output=True, timeout=20,
+        )
+        self.assertEqual(gate.returncode, 1, gate.stdout + gate.stderr)
+        self.assertIn(invalid.encode() + b" Falta el cuerpo explicativo", gate.stdout)
 
     def test_pre_merge_commit_reuses_staged_check(self):
         old = self.start()
