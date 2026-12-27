@@ -34,6 +34,25 @@ sub OnProxyError(event as Object)
     if request <> invalid and request.url <> invalid and request.url <> ""
         directUrl = request.url
         directHeaders = request.headers
+        ' La entrega nativa ya intenta esta fuente; retira sólo el par inequívoco.
+        if m.liveBackupUrls <> invalid and m.liveBackupHeaders <> invalid
+            if m.liveBackupUrls.Count() = m.liveBackupHeaders.Count()
+                matchIndex = -1
+                matchCount = 0
+                for i = 0 to m.liveBackupUrls.Count() - 1
+                    if m.liveBackupUrls[i] = directUrl
+                        matchIndex = i
+                        matchCount = matchCount + 1
+                    end if
+                end for
+                if matchCount = 1
+                    if Type(m.liveBackupHeaders[matchIndex]) = "roAssociativeArray"
+                        m.liveBackupUrls.Delete(matchIndex)
+                        m.liveBackupHeaders.Delete(matchIndex)
+                    end if
+                end if
+            end if
+        end if
     end if
     if directUrl <> invalid and directUrl <> ""
         RetireProxyForVod()
