@@ -28,9 +28,14 @@ sub OnProxyError(event as Object)
     if m.proxyTask = invalid then return
     if not src.isSameNode(m.proxyTask) then return
     if src.generation <> m.liveGen then return
-    if m.lastDirectUrl <> invalid and m.lastDirectUrl <> ""
-        directUrl = m.lastDirectUrl
-        directHeaders = m.streamHeaders
+    directUrl = m.lastDirectUrl
+    directHeaders = m.streamHeaders
+    request = src.coldNativeRequest
+    if request <> invalid and request.url <> invalid and request.url <> ""
+        directUrl = request.url
+        directHeaders = request.headers
+    end if
+    if directUrl <> invalid and directUrl <> ""
         RetireProxyForVod()
         PlayUrl(directUrl, directHeaders)
     end if

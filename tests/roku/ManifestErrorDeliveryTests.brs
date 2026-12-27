@@ -29,7 +29,7 @@ sub PlayUrl(url as String, headers as Object)
 end sub
 sub Main()
     m.failures = 0
-    for each scenario in [{bytes:1, master:true, body:""}, {bytes:1, master:true, body:"", reason:"init_map_requires_native"}, {bytes:1, master:false, body:"media"}, {bytes:0, master:false, body:""}]
+    for each scenario in [{bytes:1, master:true, body:""}, {bytes:1, master:true, body:"", reason:"init_map_requires_native"}, {bytes:1, master:false, body:"https://media.invalid/clip.ts"}, {bytes:0, master:false, body:""}]
         m.top = {error:""}
         m.timeline = []
         m.hits = 0

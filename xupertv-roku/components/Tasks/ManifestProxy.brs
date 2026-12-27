@@ -83,8 +83,9 @@ sub ServeOne(c as Object)
         sleep(5)
     end for
     if got
+        m.top.coldNativeRequest = {}
         body = AccumulateAndBuild()
-        if body <> "" and m.candIdx = 0 and m.hasServedMedia <> true
+        if body <> "" and m.hasServedMedia <> true
             ' En el arranque, Roku conserva la base efectiva del origen.
             for each raw in body.Split(Chr(10))
                 uri = raw.Trim()
@@ -93,6 +94,7 @@ sub ServeOne(c as Object)
                     if Left(prefix, 7) <> "http://" and Left(prefix, 8) <> "https://"
                         m.directHandoffReason = "relative_segments_require_native"
                         m.requiresDirectMaster = true
+                        if m.candIdx <> invalid and m.candIdx > 0 then m.top.coldNativeRequest = {url: m.srcUrl, headers: m.headers}
                         body = ""
                         exit for
                     end if
@@ -108,7 +110,7 @@ sub ServeOne(c as Object)
     if not got then return
     recoveryUrl = ""
     if m.candIdx <> invalid and m.candIdx > 0
-        if m.directHandoffReason <> "" and m.servedN > 0 then recoveryUrl = m.srcUrl
+        if m.directHandoffReason <> "relative_segments_require_native" and m.directHandoffReason <> "" and m.servedN > 0 then recoveryUrl = m.srcUrl
     end if
     if m.top.nativeRecoveryUrl <> recoveryUrl then m.top.nativeRecoveryUrl = recoveryUrl
     if m.requiresDirectMaster
