@@ -119,6 +119,73 @@ class StageHookTest(unittest.TestCase):
         self.assertIn("casefold collision", output)
         self.assertEqual(self.git("rev-parse", "HEAD")[1].strip(), old)
 
+    def test_rejects_new_brightscript_names_across_owned_routes(self):
+        for name in ("xupertv-roku/source/wrongName.brs", "tests/roku/wrong_name.bs",
+                     "build/roku-only/node/wrong-name.brs", "doc/examples/Wrong Name.brs",
+                     "research/external-not-preserved/Invalid.BS", "tests/roku/42Name.brs",
+                     ".agents/workspace/example/frozen_looking.brs", "tests/roku/.brs"):
+            with self.subTest(name=name):
+                self.stage(name, b"valid source\n")
+        status, output = self.commit()
+        self.assertNotEqual(status, 0, output)
+        self.assertIn("PascalCase", output)
+        for filename in ("wrongName.brs", "wrong_name.bs", "wrong-name.brs",
+                         "Wrong Name.brs", "Invalid.BS", "42Name.brs", "frozen_looking.brs",
+                         "tests/roku/.brs"):
+            self.assertIn(filename, output)
+        self.assertNotEqual(self.git("rev-parse", "--verify", "HEAD")[0], 0)
+
+    def test_accepts_pascal_case_and_ignores_unstaged_brightscript(self):
+        self.stage("xupertv-roku/source/MediaSource.brs", b"valid source\n")
+        self.stage("tests/roku/MediaSourceTests.bs", b"valid source\n")
+        unstaged = self.repo / "tests/roku/unstaged_test.brs"
+        unstaged.write_bytes(b"not staged\n")
+        self.git("add", "--intent-to-add", "--", unstaged.relative_to(self.repo).as_posix(),
+                 expected=0)
+        status, output = self.commit()
+        self.assertEqual(status, 0, output)
+
+    def test_legacy_path_can_be_edited_deleted_or_renamed_to_pascal_case(self):
+        original = "tests/roku/legacy_name.brs"
+        removed = "tests/roku/old_fixture.bs"
+        self.stage(original, b"legacy source\n")
+        self.stage(removed, b"legacy source\n")
+        self.assertEqual(self.commit(fixture_only=True)[0], 0)
+        self.stage(original, b"corrected source\n")
+        self.git("rm", "--", removed, expected=0)
+        status, output = self.commit()
+        self.assertEqual(status, 0, output)
+        self.git("mv", "--", original, "tests/roku/LegacyName.brs", expected=0)
+        status, output = self.commit()
+        self.assertEqual(status, 0, output)
+
+    def test_case_only_rename_checks_new_index_path(self):
+        original = "tests/roku/TaskProbe.brs"
+        temporary = "tests/roku/staged_temporary"
+        destination = "tests/roku/taskProbe.brs"
+        self.stage(original, b"valid source\n")
+        old = self.commit()
+        self.assertEqual(old[0], 0, old[1])
+        self.git("mv", "--", original, temporary, expected=0)
+        self.git("mv", "--", temporary, destination, expected=0)
+        self.assertIn(destination, self.git("diff", "--cached", "--name-only")[1])
+        status, output = self.commit()
+        self.assertNotEqual(status, 0, output)
+        self.assertIn("PascalCase", output)
+        self.assertIn(destination, output)
+
+    def test_brightscript_name_check_rejects_malformed_git_records(self):
+        command = ("import sys; sys.path.insert(0, '.agents/tools'); "
+                   "from git_gate import check_brightscript_names; "
+                   "check_brightscript_names(sys.stdin.buffer.read())")
+        for raw in (b"TaskProbe.brs", b"\0TaskProbe.brs\0", b"TaskProbe.brs\0\0"):
+            with self.subTest(raw=raw):
+                result = subprocess.run([sys.executable, "-B", "-c", command],
+                                        cwd=self.repo, input=raw, env=self.env,
+                                        capture_output=True, timeout=20)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(b"Malformed staged Git path records", result.stderr)
+
     def test_commit_msg_tim_pope_still_runs(self):
         old = self.start()
         self.stage("valid.txt", b"valid\n")
