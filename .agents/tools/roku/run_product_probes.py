@@ -86,6 +86,10 @@ def assemble(suite, revision=None):
             page_data = "source/VodCatalogPageData.brs"
             output.append(current(ROOT / APP, page_data).read_bytes() if revision is None
                           else revision_bytes(ROOT, revision, page_data))
+        if suite == "startup-provider" and path.startswith("components/") and b"function FindStartupChannel(" not in raw:
+            startup = "components/LiveStartupRecovery.brs"
+            raw = (current(ROOT / APP, startup).read_bytes() if revision is None
+                   else revision_bytes(ROOT, revision, startup))
         if suite == "vod-cta" and b"sub RetireVodDetailWarning(" in raw:
             routine_names = [*routine_names, "RetireVodDetailWarning"]
         for routine in routine_names:
