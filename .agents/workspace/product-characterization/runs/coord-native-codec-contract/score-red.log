@@ -1,0 +1,7 @@
+FAIL {"actual":false,"expected":true,"label":"HEVC support cannot promote 4K AVC"}
+FAIL {"actual":false,"expected":true,"label":"Codec support without a 4K profile favors 1080p HEVC"}
+PASS {"actual":true,"expected":true,"label":"An accepted 4K HEVC profile preserves the UHD preference"}
+FAIL {"actual":300,"expected":20000,"label":"An optional host does not change the unknown native score"}
+FAIL {"actual":300,"expected":20000,"label":"An optional host does not change the rejected native score"}
+FAIL {"actual":false,"expected":true,"label":"Unknown decode evidence still ranks before rejection"}
+FAILURES= 5
