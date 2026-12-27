@@ -14,9 +14,11 @@ function routine(data, symbol) {
 const [source, brs] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_vod_duration_owner.mjs SOURCE BRS");
 const read = (path) => readFileSync(join(source, path), "utf8");
+const durationProbe = read("components/VodDurationProbe.brs");
 const player = read("components/VideoPlayer.brs");
 const parts = [
-  ...["StopVodDurTask", "OnVodDurDone", "CurPos"].map((name) => routine(player, name)),
+  ...["StopVodDurTask", "OnVodDurDone"].map((name) => routine(durationProbe, name)),
+  routine(player, "CurPos"),
   readFileSync(new URL("VodDurationOwnerFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];

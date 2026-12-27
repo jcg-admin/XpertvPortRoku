@@ -1,0 +1,10 @@
+PASS {"actual":true,"expected":true,"label":"Retirement stops old duration task and removes its observer"}
+PASS {"actual":true,"expected":true,"label":"Retired task cannot publish the same duration as its replacement"}
+PASS {"actual":30,"expected":30,"label":"Matching node with retired generation cannot publish duration"}
+PASS {"actual":30,"expected":30,"label":"Existing probe quality threshold remains unchanged"}
+PASS {"actual":120,"expected":120,"label":"Current task publishes the same duration"}
+PASS {"actual":1,"expected":1,"label":"Current task refreshes metadata once"}
+PASS {"actual":true,"expected":true,"label":"Progress refresh keeps whole-second playhead"}
+PASS {"actual":true,"expected":true,"label":"Ownerless queued result does not reappear after clearing"}
+FAILURES= 0
+SUMMARY 8 PASS 0 FAIL
