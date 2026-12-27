@@ -13,8 +13,8 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
-  "Usage: node run_audio_tracks_owner.mjs SOURCE BRS red|green");
+assert.ok(source && brs && ["red", "green", "epoch-red", "epoch-green"].includes(phase),
+  "Usage: node run_audio_tracks_owner.mjs SOURCE BRS red|green|epoch-red|epoch-green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
@@ -23,7 +23,8 @@ const read = (...names) => {
 const path = join(source, "components/NativeAudioPreference.brs");
 const audio = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
 const parts = [routine(audio, "OnAvailableAudioTracks"),
-  readFileSync(new URL("audio_tracks_owner_fixture.brs", import.meta.url), "utf8"),
+  `function CheckAudioNoticeEpoch() as Boolean\nreturn ${phase.startsWith("epoch-")}\nend function`,
+  readFileSync(new URL("AudioTracksOwnerFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-audio-tracks-owner-"));
 try {
@@ -35,10 +36,16 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 2 : 0;
-  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(4-fails).fill("PASS")]);
+  const expected = {
+    red: ["FAIL", "FAIL", "PASS", "PASS"],
+    green: Array(4).fill("PASS"),
+    "epoch-red": [...Array(4).fill("PASS"), "FAIL", "FAIL", "PASS", "PASS"],
+    "epoch-green": Array(8).fill("PASS"),
+  }[phase];
+  assert.deepEqual(outcomes, expected);
+  const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${4-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${expected.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
