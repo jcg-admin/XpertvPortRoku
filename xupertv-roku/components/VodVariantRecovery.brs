@@ -2,6 +2,11 @@ function TryNextVodVariant(reason as String) as Boolean
     if m.vodVariants = invalid then return false
     nextIdx = FindNextDirectVodVariant(m.vodVariants, m.vodVariantIdx, m.hardwareInfo)
     if nextIdx >= 0
+        fallbackTimer = CreateObject("roSGNode", "Timer")
+        if fallbackTimer = invalid then return false
+        fallbackTimer.duration = 0.25
+        fallbackTimer.repeat = false
+        if not fallbackTimer.ObserveField("fire", "OnVodFallbackTimer") then return false
         RetireVodSelection()
         m.vodVariantIdx = nextIdx
         m.vodUrlIdx = 0
@@ -10,11 +15,8 @@ function TryNextVodVariant(reason as String) as Boolean
         m.playingVod = false
         SetVodPlaybackState("PLAYBACK_LOADING")
         SetPlaybackUiState("loading")
-        m.vodFallbackTimer = CreateObject("roSGNode", "Timer")
-        m.vodFallbackTimer.duration = 0.25
-        m.vodFallbackTimer.repeat = false
-        m.vodFallbackTimer.ObserveField("fire", "OnVodFallbackTimer")
-        m.vodFallbackTimer.control = "start"
+        m.vodFallbackTimer = fallbackTimer
+        fallbackTimer.control = "start"
         return true
     end if
     if reason = "format" and not m.bridgeUsed and m.bestBridgeVariant <> invalid and ReadVideoBridgeHost() <> ""
