@@ -42,6 +42,7 @@
         ".agents/workspace/product-characterization/runs/coord-renderer-retry/transaction-green.log",
         ".agents/workspace/product-characterization/runs/coord-renderer-retry/handoff-green.log",
         "build/roku-only/node/terminal_video_retry_scope.green.log",
+        "build/roku-only/node/direct_vod_retry.green.log",
         ".agents/workspace/product-characterization/runs/coord-media-specialties/network-green.log"
       ],
       "kind": "workstream",

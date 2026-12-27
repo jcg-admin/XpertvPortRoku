@@ -303,3 +303,23 @@ Se emplean fuentes verificadas de Library como referencias, sin copiar
 código o dependencias. Las comprobaciones nativas de estos casos
 siguen `NOT_RUN`; los dobles no acreditan orden de SceneGraph, audio
 audible, liberación del decoder ni conectividad del dispositivo.
+
+#### Resultado local de la ronda
+
+La renovación quedó limitada a un error del mismo título y serie
+cuando vuelve a entrar una ruta directa elegible. El fin normal y el
+título distinto no recrean Video. La prueba de montaje conservó X/Y,
+ancho, alto y el orden entre hermanos; comprobó también que el doble
+retira suscripciones y que un reemplazo rechazado restaura las cinco.
+La prueba de flujo conduce un error del nodo vigente a la URL directa
+alterna y observa un solo `play`, un watchdog y el rechazo del error
+tardío del nodo retirado. No cubre el retorno tras un STOP de la UI ni
+autoriza extender la renovación al fallback diferido si ya no hay error.
+
+Audio protege también las llamadas directas a la autoelección previa a
+la instalación. El SDK y el ejemplo Dolby orientan una futura consulta
+de un códec verificado; las etiquetas de las pistas actuales no son ese
+dato. No se usaron medios del ejemplo. Red conserva el timeout de 6 s
+y cancela el sondeo incompleto ante un aviso ajeno en su puerto privado.
+Es limpieza defensiva probada con dobles, no evidencia de una fuga o de
+recuperación real de red.
