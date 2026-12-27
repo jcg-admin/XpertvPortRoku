@@ -1,6 +1,36 @@
 Continuidad directa de Coordinación
 ====================================
 
+Disposición vigente del 26 de diciembre de 2026
+-------------------------------------------------
+
+Dirección mantiene a XPR-COORD-01 como responsable de coordinación e
+integración local. Se reutilizan agentes nativos con especialidades separadas
+de Roku, Desktop, Build, Calidad y Documentación. Las definiciones canónicas
+están en ``.agents/roles/README.md``; no requieren perfiles de proveedor.
+Cada encargo utiliza una revisión de partida, rutas exclusivas, evidencia
+y criterios verificables. Ningún agente reactiva los despachos históricos.
+
+Las decisiones reservadas de construcción, cualificación física y
+distribución siguen a cargo de Dirección. C06, Quality Gate y BLD07
+conservan su alcance. La publicación Git se rige por la autorización
+vigente y G02; no equivale a distribución ni promoción. La aceptación del
+integrador se limita al alcance cualificado. No se autoriza OTA ni se
+sustituye el libro operativo.
+
+Conserva el checkout íntegro y continúa por Git. Recupera sólo en caso
+necesario desde una base publicada o respaldo autorizado, por avance rápido
+y con Git Gate e integridad verificada; conserva la custodia por separado.
+Los bundles incrementales y las instantáneas anteriores se conservan según
+su propósito. No emitas una nueva instantánea sin necesidad de custodia
+o solicitud específica de Dirección.
+
+Antecedente de continuidad directa
+----------------------------------
+
+El control del 24 de diciembre se preserva como antecedente de la retirada
+de Workers históricos, no como prohibición de delegar a los agentes actuales.
+
 :Control: XPR-COORD-SNAPSHOT-0001
 :Fecha: 24 de diciembre de 2026.
 :Agente ejecutor: XPR-COORD-01.
@@ -8,8 +38,8 @@ Continuidad directa de Coordinación
 :Estado: continuidad directa; candidato local no promovido.
 :Base: coord-0036, b1995ac69a0ef9e1514610f72d2092c6e16d0a20.
 
-Disposición vigente
--------------------
+Disposición de aquel corte
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Por instrucción expresa de Dirección se cierra la modalidad de trabajo con
 Workers. No se enviarán los despachos CHARACTERIZATION-0002 (W01),

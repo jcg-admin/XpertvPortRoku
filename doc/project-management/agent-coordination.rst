@@ -4,11 +4,16 @@
 Coordinación de agentes
 =======================
 
-:Estado: Propuesta de organización; no constituye aprobación de producto.
+:Estado: Coordinación con roles activos y expedientes históricos separados.
 :Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
 :Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
 
-Dirección conserva decisiones reservadas; Coordinación recibe, reproduce y concilia; Workers ejecutan dentro de sus Assignment originales. No se crean nuevas asignaciones en esta actividad.
+Dirección conserva las decisiones reservadas. Coordinación asigna frentes
+independientes conforme a las responsabilidades de ``.agents/roles/README.md``
+y concilia las evidencias. Véase :doc:`/project-management/planning/coordination-continuity`.
+
+Los siguientes Assignments son históricos; no identifican agentes o
+despachos vigentes.
 
 .. list-table::
    :header-rows: 1
