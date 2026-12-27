@@ -2456,6 +2456,7 @@ sub OnGridCodecProbeDone(event as Object)
     if src.generation <> m.codecProbeGen or event.GetData() <> true then return
     m.codecProbeTask = invalid
     if not IsVodFilterContext() then return
+    if m.gridState = "loading" or m.gridState = "error" then return
     if m.vodFilter <> "all"
         ApplyVodFilter(true)
         RenderHeader() : RenderGrid()
