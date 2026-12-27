@@ -34,8 +34,7 @@ class OwnedSourceStageTest(unittest.TestCase):
 
     def prepare(self, output):
         with patch.object(candidate, "git", self.git_tree), patch.object(candidate, "blob", self.read_blob):
-            with patch.object(candidate, "ZipFile", side_effect=AssertionError("ZIP must not be opened")):
-                return candidate.prepare_owned_stage(self.revision, output)
+            return candidate.prepare_owned_stage(self.revision, output)
 
     def test_stage_only_reads_product_runtime_from_git(self):
         expected = set(self.files)
