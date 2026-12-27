@@ -1,0 +1,7 @@
+test_partial_scope_and_rejection_of_changed_receipt (test_windows_desktop_partial.PartialWindowsEvidenceTests.test_partial_scope_and_rejection_of_changed_receipt) ... ok
+test_resume_does_not_add_to_existing_native_campaign (test_windows_desktop_resume.WindowsResumeProjectionTests.test_resume_does_not_add_to_existing_native_campaign) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.009s
+
+OK
