@@ -1,0 +1,19 @@
+PASS {"actual":"[4]","expected":"[4]","label":"Matching provider starts in the retained category"}
+PASS {"actual":true,"expected":true,"label":"Matching retained channel is selected and startup is consumed"}
+PASS {"actual":"[3]","expected":"[3]","label":"Foreign provider does not select the retained category"}
+PASS {"actual":true,"expected":true,"label":"Empty results try the next eligible category once, then settle"}
+PASS {"actual":"[3]","expected":"[3]","label":"Startup never selects an adult category"}
+PASS {"actual":true,"expected":true,"label":"Playback fallback skips locked items and runs once"}
+PASS {"actual":true,"expected":true,"label":"A locked saved channel does not resume"}
+PASS {"actual":true,"expected":true,"label":"An allowed saved channel resumes only once"}
+PASS {"actual":"["available"]","expected":"["available"]","label":"Startup skips a saved channel without a playable identifier"}
+PASS {"actual":true,"expected":true,"label":"An unusable Live category moves to the next eligible route"}
+PASS {"actual":"["alternate"]","expected":"["alternate"]","label":"Startup fallback skips entries without a channel identifier"}
+PASS {"actual":true,"expected":true,"label":"Resuming a missing Live route leaves playback unchanged"}
+FAILURES= 0
+SUITE startup-provider
+PASS {"actual":0,"expected":0,"label":"foreign provider with same category"}
+PASS {"actual":1,"expected":1,"label":"current provider recovery"}
+PASS {"actual":1,"expected":1,"label":"legacy record without provider marker"}
+PASS {"actual":0,"expected":0,"label":"locked recovered channel"}
+FAILURES= 0

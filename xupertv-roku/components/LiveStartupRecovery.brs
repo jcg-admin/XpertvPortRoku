@@ -60,6 +60,9 @@ function TryNextStartupCategory() as Boolean
     m.startupActive = false
     return false
 end function
+function LiveStartupPlayable(item as Object) as Boolean
+    return SafeStr(item.channelCode).Trim() <> "" and not IsLocked(item)
+end function
 function FindStartupChannel() as Integer
     wanted = ""
     rec = m.startupRecord
@@ -73,11 +76,11 @@ function FindStartupChannel() as Integer
             same = (LiveStableId(m.items[i]) = wanted)
             if not same and SafeStr(rec.apiId) <> "" then same = (SafeStr(m.items[i].id) = SafeStr(rec.apiId))
             if not same and SafeStr(rec.channelCode) <> "" then same = (SafeStr(m.items[i].channelCode) = SafeStr(rec.channelCode))
-            if same and not IsLocked(m.items[i]) then return i
+            if same and LiveStartupPlayable(m.items[i]) then return i
         end for
     end if
     for i = 0 to m.items.Count() - 1
-        if not IsLocked(m.items[i]) then return i
+        if LiveStartupPlayable(m.items[i]) then return i
     end for
     return -1
 end function
@@ -111,7 +114,7 @@ function TryStartupFallback() as Boolean
     startIdx = m.gridIdx
     for offset = 1 to m.items.Count() - 1
         idx = (startIdx + offset) mod m.items.Count()
-        if not IsLocked(m.items[idx])
+        if LiveStartupPlayable(m.items[idx])
             PlayLiveItem(idx, false)
             return true
         end if
@@ -123,7 +126,7 @@ sub ContinueLiveResume()
     m.resumeLiveOnLoad = false
     if m.liveSessionChannelId = "" then return
     for i = 0 to m.items.Count() - 1
-        if LiveStableId(m.items[i]) = m.liveSessionChannelId and not IsLocked(m.items[i])
+        if LiveStableId(m.items[i]) = m.liveSessionChannelId and LiveStartupPlayable(m.items[i])
             m.region = "grid" : m.gridIdx = i : m.rowOffset = 0
             EnsureLiveChannelVisible()
             RenderRail() : RenderCategories() : RenderGrid()

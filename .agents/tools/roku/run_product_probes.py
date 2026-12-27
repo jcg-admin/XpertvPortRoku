@@ -92,6 +92,8 @@ def assemble(suite, revision=None):
                    else revision_bytes(ROOT, revision, startup))
         if suite == "vod-cta" and b"sub RetireVodDetailWarning(" in raw:
             routine_names = [*routine_names, "RetireVodDetailWarning"]
+        if suite == "startup-provider" and b"function LiveStartupPlayable(" in raw:
+            routine_names = [*routine_names, "LiveStartupPlayable"]
         for routine in routine_names:
             regex = rb"^(function|sub) " + routine.encode() + rb"\(.*?^end \1\r?(?:\n|$)"
             matches = list(re.finditer(regex, raw, re.M | re.S))
