@@ -6,13 +6,16 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
-const [interpreter, file] = process.argv.slice(2);
+const [interpreter, file, phase = "green"] = process.argv.slice(2);
+assert.ok(["green", "scheme-red", "scheme-green"].includes(phase));
+const schemeCases = phase.startsWith("scheme-");
 const supplied = readFileSync(file, "utf8");
 const source = /^function Api_BuildPortalUrls\(/m.test(supplied)
   ? supplied
   : readFileSync(join(dirname(file), "PortalRouting.brs"), "utf8");
 const names = ["Api_DefaultPortalHosts", "Api_PortalHosts", "Api_NormalizePortalHost",
   "Api_BuildPortalUrls", "Api_HostFromUrl", "Api_BasePathOf"];
+if (source.includes("function Api_RemovePortalUrlScheme(")) names.push("Api_RemovePortalUrlScheme");
 const bodies = names.map((name) => {
   const found = [...source.matchAll(new RegExp("^function " + name + "\\([^\\n]*\\n[\\s\\S]*?^end function\\r?$", "gm"))];
   assert.equal(found.length, 1, name);
@@ -44,14 +47,17 @@ const lab = mkdtempSync(join(tmpdir(), "xpr-portal-inventory-boundary-"));
 try {
   writeFileSync(join(lab, "manifest"), "title=Synthetic Portal routing\nmajor_version=1\n");
   const file = join(lab, "Probe.brs");
-  writeFileSync(file, [...bodies, read("PortalInventoryBoundaryTests.brs"), read("check_value.brs")].join("\n"));
+  const fixture = read("PortalInventoryBoundaryTests.brs").replace("m.failures = 0", "m.failures = 0\n    m.checkBaseScheme = " + schemeCases);
+  writeFileSync(file, [...bodies, fixture, read("check_value.brs")].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", lab, file], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   const rows = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]);
-  assert.deepEqual(rows, Array(6).fill("PASS"));
-  assert.match(result.stdout, /^FAILURES=\s*0\s*$/m);
+  const expected = Array(6).fill("PASS");
+  if (schemeCases) expected.push(...Array(5).fill(phase === "scheme-red" ? "FAIL" : "PASS"));
+  assert.deepEqual(rows, expected);
+  assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "scheme-red" ? "5" : "0") + "\\s*$", "m"));
   console.log(result.stdout.trim());
 } finally {
   rmSync(lab, {recursive:true, force:true});
