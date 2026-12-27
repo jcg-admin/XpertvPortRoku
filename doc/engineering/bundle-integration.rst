@@ -103,6 +103,14 @@ Sólo corresponde a una publicación explícitamente autorizada hacia
 ``origin/refs/heads/xpr-coord-operational-milestone``; no se ejecuta como
 parte de este procedimiento local.
 
+El control recorre los cambios de todos los commits pendientes, no sólo
+el delta entre el origen y el destino. Si rechaza una publicación, el
+campo detail del JSON identifica la ruta, la operación y el commit. La
+excepción de retiro se limita a las cuatro rutas raíz autorizadas que
+existían en la base publicada y no existen en la revisión objetivo. No
+autoriza modificarlas, reintroducirlas ni mover sus contenidos. Tampoco
+cambia las restricciones de BLD07, custodia privada u OTA.
+
 Nueva cualificación de fines de línea
 -------------------------------------
 
