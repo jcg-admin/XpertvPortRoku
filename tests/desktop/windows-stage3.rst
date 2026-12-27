@@ -188,9 +188,11 @@ WinForms, procesos FFmpeg de una sesión real ni el criterio ACL D05.
            }
            $p.ExitCode | Set-Content (Join-Path $lab "$name.exit")
            $passed = @(Select-String -Path $stdout -Pattern '^PASS ')
+           $uniquePassed = @($passed.Line | Sort-Object -CaseSensitive -Unique)
            $failed = @(Select-String -Path $stdout -Pattern '^FAIL(?:\s|$)')
            if ($p.ExitCode -ne 0 -or $passed.Count -ne $count -or
-               $failed.Count -ne 0 -or (Get-Item -LiteralPath $stderr).Length -ne 0) {
+               $uniquePassed.Count -ne $count -or $failed.Count -ne 0 -or
+               (Get-Item -LiteralPath $stderr).Length -ne 0) {
                throw "Salida inesperada en $name"
            }
        }
@@ -199,7 +201,8 @@ WinForms, procesos FFmpeg de una sesión real ni el criterio ACL D05.
        $env:TMP = $oldTmp
    }
 
-Conserva las etiquetas exactas y el recibo de ambos archivos C# del
+Una etiqueta PASS repetida no sustituye un caso faltante. Conserva las
+etiquetas exactas y el recibo de ambos archivos C# del
 arnés de sesión, no sólo el total ni la huella del ejecutable. Compilar el fixture
 no es ejecutar net48. El recibo ``COMPILED_NOT_RUN`` sólo acredita
 compilación; registra por separado salida y etiquetas de ``Replay.exe``.
