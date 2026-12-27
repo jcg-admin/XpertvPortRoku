@@ -288,7 +288,14 @@ try {
             $exe = Join-Path $output 'Replay.exe'
             Get-Sha256 $exe | Set-Content -LiteralPath (Join-Path $lab "$name.sha256")
             $receipt[$name] = 'RUN_INCOMPLETE'
-            Invoke-VerificationProcess $exe @() $name 30
+            # Capturar desde Python solo la ejecucion nativa del arnes.
+            $capture = Join-Path $PSScriptRoot 'harness_process.py'
+            & $pythonExe -B $capture $repo $lab $name 30 $exe
+            $captureExit = $LASTEXITCODE
+            $childExit = Get-Content -Raw -LiteralPath (Join-Path $lab "$name.exit")
+            if ($captureExit -isnot [int] -or $captureExit -ne 0 -or $childExit.Trim() -cne '0') {
+                throw "Native harness did not return confirmed success: $name"
+            }
             $run = @(Get-Content -LiteralPath (Join-Path $lab "$name.stdout.log"))
             $passed = @($run -cmatch '^PASS ')
             if ($passed.Count -ne $cases -or @($passed | Sort-Object -CaseSensitive -Unique).Count -ne $cases -or
