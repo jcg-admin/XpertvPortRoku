@@ -64,6 +64,8 @@ recibo; no acredita la cualificación del ZIP o EXE.
        resultados al apuntar al módulo nuevo. Al volver de Ajustes,
        VOD conserva filas, filtro y página de reintento sin dejar una
        carga pendiente: 15/19 y 20/21 en RED, 19/19 y 21/21 en GREEN.
+       Dos pruebas adicionales verificaron el reintento exitoso de la
+       primera página sin encadenar otra solicitud (23/23).
        ``SearchCatalog.brs`` separa la propiedad de solicitudes de
        búsqueda: 20 controles equivalentes, más ocho de barra de
        navegación y diez de retorno de Ajustes.

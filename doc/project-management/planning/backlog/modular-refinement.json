@@ -101,6 +101,7 @@
       "evidence": [
         ".agents/workspace/roku-engineering/runs/coord-settings-vod-catalog/green.log",
         ".agents/workspace/roku-engineering/runs/coord-settings-vod-catalog/filtered-green.log",
+        ".agents/workspace/roku-engineering/runs/coord-settings-vod-catalog/initial-page-retry.log",
         ".agents/workspace/roku-engineering/runs/coord-search-catalog-component/after.log"
       ],
       "kind": "workstream",
@@ -210,7 +211,8 @@
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
         ".agents/workspace/build-engineering/runs/coord-desktop-physical/physical-layout.json",
         ".agents/workspace/build-engineering/runs/coord-bridge-http-response/before.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-http-response/after.log"
+        ".agents/workspace/build-engineering/runs/coord-bridge-http-response/after.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-http-response/preflight.json"
       ],
       "kind": "workstream",
       "group": "desktop-product",
