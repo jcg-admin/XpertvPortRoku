@@ -271,8 +271,11 @@ sub IngestManifest(body as String, origin as String)
         if declaredDisc then m.emitDiscSeq = true
         m.windowEnded = declaredEnd
     else if declaredEnd and sawSeg and origin = m.segmentOrigin
-        if sourceSeq > 0 and sourceSeq - 1 = m.lastSourceSeq then m.windowEnded = true
-        if sourceSeq < 0 and m.lastSourceSeq < 0 and lastListedSegmentIdentity <> "" and lastListedSegmentIdentity = m.lastAcceptedSegmentIdentity then m.windowEnded = true
+        ' Una secuencia repetida no demuestra que se conservó el último segmento.
+        if lastListedSegmentIdentity <> "" and lastListedSegmentIdentity = m.lastAcceptedSegmentIdentity
+            if sourceSeq > 0 and sourceSeq - 1 = m.lastSourceSeq then m.windowEnded = true
+            if sourceSeq < 0 and m.lastSourceSeq < 0 then m.windowEnded = true
+        end if
     end if
 end sub
 function HlsSafeRangeInteger(raw as String) as Dynamic
