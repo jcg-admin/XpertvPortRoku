@@ -24,6 +24,7 @@ sub OnSettingsShown(event as Object)
         if m.top.visible <> true then RetireBridgePing()
         return
     end if
+    if m.top.visible = false then return
     ShowConnectionSnapshot(CreateObject("roDeviceInfo"))
     hw = Hardware_Detect()
     name = SafeStr(hw.modelName)
