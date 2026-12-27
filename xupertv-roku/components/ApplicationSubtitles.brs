@@ -24,10 +24,11 @@ sub ResetSubContent()
     m.vodSubs = []
 end sub
 sub SubOff()
-    if m.srtTask <> invalid
-        m.srtTask.UnobserveField("cues")
-        m.srtTask.control = "STOP"
-        m.srtTask = invalid
+    retiringTask = m.srtTask
+    m.srtTask = invalid
+    if retiringTask <> invalid
+        retiringTask.UnobserveField("cues")
+        retiringTask.control = "STOP"
     end if
     m.subCues = []
     m.subCueIdx = 0
