@@ -1441,7 +1441,10 @@ end sub
 sub RetireOsdTimer()
     previousTimer = m.osdTimer
     m.osdTimer = invalid
-    if previousTimer <> invalid then previousTimer.control = "stop"
+    if previousTimer <> invalid
+        previousTimer.UnobserveField("fire")
+        previousTimer.control = "stop"
+    end if
 end sub
 sub HideOSD(event as Object)
     timer = event.GetRoSGNode()
@@ -1612,6 +1615,9 @@ function FmtTime(s as Integer) as String
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        RetireOsdTimer()
+        m.osd.visible = false
+        m.liveOsd.visible = false
         ClearAvFeedback()
         RetireVodWatchdog()
         SetPlaybackUiState("none")
