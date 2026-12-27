@@ -33,7 +33,13 @@ internal sealed partial class Replay
     private readonly string localIp = "127.0.0.1", encoderName = "fixture";
     private bool running;
     private int starts;
-    private void StartTcpListener() { running = true; starts++; }
+    private bool failBeforeBinding;
+    private void StartTcpListener()
+    {
+        starts++;
+        if (failBeforeBinding) throw new InvalidOperationException("synthetic bind failure");
+        running = true;
+    }
     private void StopTcpListener() { running = false; stopOrder.Add("listener"); }
     private void KillActiveStream() { stopOrder.Add("stream"); }
 
@@ -89,6 +95,17 @@ internal sealed partial class Replay
         startup.StartServer();
         Check(startup.running && startup.starts == 2 && startup.btnToggle.Text == "Detener Puente",
             "Fresh start succeeds after presentation rollback");
+        var unavailable = new Replay { failBeforeBinding = true };
+        unavailable.StartServer();
+        Check(!unavailable.running && unavailable.starts == 1 && unavailable.stopOrder.Count == 0 &&
+            unavailable.lblStatus.Text == "No se pudo abrir el puerto " + DefaultPort &&
+            unavailable.btnToggle.Text == "Iniciar Puente",
+            "Failure before binding reports the port and skips rollback of unowned resources");
+        unavailable.failBeforeBinding = false;
+        unavailable.StartServer();
+        Check(unavailable.running && unavailable.starts == 2 && unavailable.stopOrder.Count == 0 &&
+            unavailable.btnToggle.Text == "Detener Puente",
+            "A later bind can start without inheriting the earlier failure");
         return 0;
     }
 }
