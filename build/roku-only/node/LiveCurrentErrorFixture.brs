@@ -1,3 +1,7 @@
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value.ToStr()
+end function
 function match_proxy(other as Object) as Boolean
     return m.id = other.id
 end function
@@ -56,9 +60,16 @@ sub Main()
     m.liveBackupUrls = ["synthetic-alternate"]
     m.liveBackupHeaders = [{fixture:"alternate-context"}]
     m.routes = []
+    owner = {id:"first-live-proxy", IsSameNode:match_proxy, generation:11, control:"RUN"}
+    m.proxyTask = owner
+    m.lastDirectUrl = "synthetic-original"
     m.video.state = "error"
     OnVideoState({GetData:state_data,data:"error"})
     check_value("Current Live error starts the alternate exactly once", 1, m.routes.Count())
     check_value("Current Live recovery preserves the alternate context", "synthetic-alternate:alternate-context", m.routes[0].url + ":" + m.routes[0].selected)
+    check_value("Direct alternate retires previous proxy owner", true, m.proxyTask = invalid and owner.control = "STOP")
+    m.video.state = "playing"
+    OnProxyError({GetRoSGNode:source_node,node:owner})
+    check_value("Late proxy failure cannot displace the direct alternate", 1, m.routes.Count())
     print "FAILURES="; m.failures.ToStr()
 end sub
