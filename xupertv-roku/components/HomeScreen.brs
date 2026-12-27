@@ -502,7 +502,13 @@ sub FinishVodPageFailure(detail as Dynamic)
         SetGridError("filter", detail)
     else
         m.vodFailedPage = m.pendingVodPage
-        RenderHeader()
+        if m.gridState = "loading"
+            ' La página falló, pero el filtro sigue activo sobre las filas válidas.
+            m.gridState = Tern(m.items.Count() > 0, "ready", "empty")
+            RenderGrid()
+        else
+            RenderHeader()
+        end if
     end if
 end sub
 function RetryFailedVodPage() as Boolean
