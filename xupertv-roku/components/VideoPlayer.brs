@@ -304,6 +304,7 @@ end sub
 sub OnVodContentSet(event as Object)
     contentId = event.GetData()
     if contentId = "" then return
+    RetireProxyForVod()
     ClosePlayerMenu()
     ResetSubContent()
     m.vodGen = m.vodGen + 1
