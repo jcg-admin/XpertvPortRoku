@@ -30,7 +30,7 @@ try {
   assert.equal(result.stderr, "");
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((outcome) => outcome[1]);
   console.log(result.stdout.trim());
-  const expected = phase === "red" ? ["FAIL", "FAIL", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "PASS"] : Array(10).fill("PASS");
+  const expected = phase === "red" ? ["FAIL", "FAIL", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "PASS"] : Array(13).fill("PASS");
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "5" : "0") + "\\s*$", "m"));
 } finally {

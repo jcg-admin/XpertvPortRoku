@@ -109,7 +109,10 @@ sub Main()
     check_value("Setup retires retry timer before allocating registration", true, old.control = "stop" and old.observers.Count() = 0 and not m.allocationWithOldOwner)
     OnRetryTick({owner:old, GetRoSGNode:FixtureEventNode})
     check_value("Queued old timer does not prevent running registration", true, m.renewing and m.regTask.IsSameNode(m.nextTask))
-    if m.checkLateSuccess = true then CheckLateRegistrationSuccess()
+    if m.checkLateSuccess = true
+        CheckLateRegistrationSuccess()
+        CheckSetupBackoffReset()
+    end if
     print "FAILURES=";m.failures
 end sub
 
@@ -127,4 +130,20 @@ sub CheckLateRegistrationSuccess()
     m.nextTask = activation
     OnRenewSnToken({owner:current, GetRoSGNode:FixtureEventNode, payload:"current-token", GetData:FixtureEventData})
     check_value("Only replacement registration starts activation", true, m.parses = 1 and m.newSnToken = "current-token" and m.lastOperation = "active" and m.regTask = invalid and m.actTask.IsSameNode(activation) and activation.control = "RUN")
+end sub
+
+sub CheckSetupBackoffReset()
+    ResetSetup()
+    m.portalRenewalRequired = false
+    m.retryDelay = 60
+    RenewFailed("timeout_11s")
+    retiring = m.retryTimer
+    ShowSetup()
+    replacement = m.retryTimer
+    check_value("Setup restart abandons old backoff and starts at five seconds", true, retiring.duration = 60 and retiring.control = "stop" and replacement.duration = 5 and not replacement.IsSameNode(retiring))
+    m.nextTask = FixtureNode("", {})
+    OnRetryTick({owner:retiring, GetRoSGNode:FixtureEventNode})
+    check_value("Retired schedule cannot consume a replacement after setup failure", true, m.regTask = invalid and m.retryTimer.IsSameNode(replacement))
+    OnRetryTick({owner:replacement, GetRoSGNode:FixtureEventNode})
+    check_value("New schedule starts registration when transport returns", true, m.retryTimer = invalid and m.regTask.IsSameNode(m.nextTask) and m.nextTask.control = "RUN")
 end sub
