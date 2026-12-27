@@ -657,6 +657,7 @@ namespace XuperTvBridge
             {
                 for (int k = 0; k < 8; k++)
                 {
+                    if (!IsCurrentHlsOwner(owner, sid, dirNow)) break;
                     if (readText == null)
                     {
                         body = ReadSharedText(full);
