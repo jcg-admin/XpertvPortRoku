@@ -622,7 +622,7 @@ namespace XuperTvBridge
                 }
             }
 
-            string firstSegPath = Path.Combine(dir, "seg_00000.ts");
+            string firstSegPath = Path.Combine(dir, BridgeHlsReadiness.FirstSegmentName);
             long deadline = budget.ElapsedMilliseconds + 14000;
             while (budget.ElapsedMilliseconds < deadline && CanStart(owner, budget))
             {
