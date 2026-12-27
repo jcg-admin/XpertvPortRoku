@@ -1,0 +1,135 @@
+{
+  "base_commit": "83edab8ee057e55f4c82ddd0af7179a2d0b2492c",
+  "base_source_revision": "8694cf9ee0e6031a7b8dd8d64a604020f4e7feb5",
+  "source_revision": "5de005f4415eb1e54c062067490a96fe3e47280f",
+  "physical": "NOT_RUN",
+  "package_generated": false,
+  "remaining_python": 46,
+  "changed_paths": [
+    "xupertv-roku/components/HomeScreen.brs",
+    "xupertv-roku/components/HomeScreen.xml",
+    "xupertv-roku/components/Tasks/TsAudioProxy.brs",
+    "xupertv-roku/components/VideoPlayer.brs",
+    "xupertv-roku/components/VideoPlayer.xml",
+    "xupertv-roku/source/CatalogViewport.brs",
+    "xupertv-roku/source/PortalApi.brs",
+    "xupertv-roku/source/VodRouteContext.brs"
+  ],
+  "scopes": [
+    {
+      "scope": "live_proxy_retirement_on_vod_title",
+      "label": "Retirar el proxy Live antes de iniciar un título VOD",
+      "green_product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs"
+      ],
+      "red": {
+        "revision": "c2cb32a235532d7a6d88252227ddcdd9f3d86363",
+        "path": "build/roku-only/node/live_proxy_title_transition.red.log",
+        "sha256": "d1dcc9e8b2211118aa63fa000d238872332158288ad39311cdeb1356d384897f",
+        "pass": 2,
+        "fail": 3
+      },
+      "green": {
+        "revision": "6fb2aaa242f8816a8d9de783179c4574b5620710",
+        "path": "build/roku-only/node/live_proxy_title_transition.green.log",
+        "sha256": "8792569568744d02d24ced821ad0d247e276e78179891ea91eeb8a56fd39b83a",
+        "pass": 5,
+        "fail": 0
+      }
+    },
+    {
+      "scope": "ts_proxy_stop_during_pending_client",
+      "label": "No transferir después de observar STOP durante la espera",
+      "green_product_paths": [
+        "xupertv-roku/components/Tasks/TsAudioProxy.brs"
+      ],
+      "red": {
+        "revision": "a4f9ea409d9259cbf6beed82fc35f0c076438981",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/ts-stop-red.log",
+        "sha256": "3181c8203a24c11a826e2cfc0ba64dd9e59c436624382dfeb8019de7ae0133bf",
+        "pass": 3,
+        "fail": 2
+      },
+      "green": {
+        "revision": "5de005f4415eb1e54c062067490a96fe3e47280f",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/ts-stop-green.log",
+        "sha256": "f36d0a574a537ea8475b4fe9545400ecdb2f7d5aa0411fed55fd3ce6c4501759",
+        "pass": 5,
+        "fail": 0
+      }
+    }
+  ],
+  "characterizations": [
+    {
+      "scope": "vod_route_context",
+      "product_paths": [
+        "xupertv-roku/components/VideoPlayer.brs",
+        "xupertv-roku/components/VideoPlayer.xml",
+        "xupertv-roku/source/VodRouteContext.brs"
+      ],
+      "before": {
+        "revision": "5b85324d2fc7020bd32c837b41b8f130ec87be61",
+        "path": "build/roku-only/node/vod_route_context.before.log",
+        "sha256": "9876d115c51d72f8c1fdd3a2e4be9527cb796c25b89fa2246b65efc853bc602e"
+      },
+      "after": {
+        "revision": "40ccf316c41c64c5e61f9e96c0e9544443e94c94",
+        "path": "build/roku-only/node/vod_route_context.after.log",
+        "sha256": "9876d115c51d72f8c1fdd3a2e4be9527cb796c25b89fa2246b65efc853bc602e"
+      }
+    },
+    {
+      "scope": "catalog_viewport",
+      "product_paths": [
+        "xupertv-roku/components/HomeScreen.brs",
+        "xupertv-roku/components/HomeScreen.xml",
+        "xupertv-roku/source/CatalogViewport.brs"
+      ],
+      "before": {
+        "revision": "1daa6a8537d09232047d035377dde7c131a3b38f",
+        "path": ".agents/workspace/product-characterization/runs/coord-catalog-viewport/before.log",
+        "sha256": "98c25250b2121c5af1dd92d0e087b094d018a84dbe182a024c084595beb93e59"
+      },
+      "after": {
+        "revision": "f53b9e6d8c35719745534fbd1e99af30546d7036",
+        "path": ".agents/workspace/product-characterization/runs/coord-catalog-viewport/after.log",
+        "sha256": "98c25250b2121c5af1dd92d0e087b094d018a84dbe182a024c084595beb93e59"
+      }
+    },
+    {
+      "scope": "portal_reachable_integer_contract",
+      "product_paths": [
+        "xupertv-roku/source/PortalApi.brs"
+      ],
+      "before": {
+        "revision": "5723681ad57c040a01f22bef8ce776b9e34866b0",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/portal-before.log",
+        "sha256": "68d950b9883ab967d984239f1330ef1c057c0d6bc87b0dc5b17f938e0d2a8226"
+      },
+      "after": {
+        "revision": "19d1e9b8c03cfb4526363a3e0a087789be5c5a9b",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/portal-after.log",
+        "sha256": "68d950b9883ab967d984239f1330ef1c057c0d6bc87b0dc5b17f938e0d2a8226"
+      }
+    }
+  ],
+  "evidence": {
+    "README.rst": "778297f7578bbf61754b207c8b5df77a5dd508f600ff53f73fff78e3092a3b20",
+    "catalog-viewport.log": "98c25250b2121c5af1dd92d0e087b094d018a84dbe182a024c084595beb93e59",
+    "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
+    "desktop-layout-red.log": "eb5ba3707b960dfe56763d3a6058bf2f02efce9a09aa97df4041eab57428ca9a",
+    "desktop-layout.log": "6d5e1bbf4b22090df0551f8f6b28be6ad57db9176ba3263ac6e659d9635a29f3",
+    "live-vod-current.log": "8792569568744d02d24ced821ad0d247e276e78179891ea91eeb8a56fd39b83a",
+    "naming-inventory.json": "986105619e4fe63695eb482ca73260ef5c752d61c2706a93e567c3bd3078c735",
+    "node.log": "1fd470d7408d5efb9d400909d97d381801b2bf118b7ba5ed66129d71c8a412a0",
+    "portal-after.log": "68d950b9883ab967d984239f1330ef1c057c0d6bc87b0dc5b17f938e0d2a8226",
+    "portal-before.log": "68d950b9883ab967d984239f1330ef1c057c0d6bc87b0dc5b17f938e0d2a8226",
+    "portal-quote-reachability.log": "5ca1881b1a19020f77e94c5ae2979a143ece8628bfcffe2324abc05b9d3a2fab",
+    "python-guard.json": "1531584cf928c0ef203819122cbfabce49a6efa78a1cb865b8a6e74955ddc1a4",
+    "runtime-current.log": "beb9318a5f8e58b8ef49d158f0b907e551de1537fd8e41cb6c7664f791d83a8d",
+    "ts-stop-current.log": "f36d0a574a537ea8475b4fe9545400ecdb2f7d5aa0411fed55fd3ce6c4501759",
+    "ts-stop-green.log": "f36d0a574a537ea8475b4fe9545400ecdb2f7d5aa0411fed55fd3ce6c4501759",
+    "ts-stop-red.log": "3181c8203a24c11a826e2cfc0ba64dd9e59c436624382dfeb8019de7ae0133bf",
+    "vod-route.log": "9876d115c51d72f8c1fdd3a2e4be9527cb796c25b89fa2246b65efc853bc602e"
+  }
+}

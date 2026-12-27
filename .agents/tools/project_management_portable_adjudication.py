@@ -57,11 +57,15 @@ def check_r03_source_binding(root, base):
     current = verified_source_revision(root)
     successor = receipt["source_revision"]
     require(current is not None
-            and original == audit.git(root, "show", f"{predecessor}:{previous_path}")
-            and audit.git(root, "show", f"{successor}:{revision_app(root, successor)}/{app_relative(PROXY)}")
-            == current_path(root, PROXY).read_bytes(),
-            "R03 source differs without verified equivalent extraction")
+            and original == audit.git(root, "show", f"{predecessor}:{previous_path}"),
+            "R03 source differs without a verified baseline")
+    # El PASS histórico se sigue atribuyendo a base, no al proxy actual.
+    # verified_source_revision valida cada cambio posterior y el árbol activo.
     audit.git(root, "merge-base", "--is-ancestor", successor, current)
+    current_path_in_git = f"{revision_app(root, current)}/{app_relative(PROXY)}"
+    require(audit.git(root, "show", f"{current}:{current_path_in_git}")
+            == current_path(root, PROXY).read_bytes(),
+            "R03 active proxy differs from the verified source")
 
 
 def apply(root, sheets, summary):

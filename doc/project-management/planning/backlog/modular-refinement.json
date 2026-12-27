@@ -265,20 +265,22 @@
       "parent_task": "XPR-TSK-ASIS-R03-05",
       "owner": "XPR-COORD-01",
       "executor": "XPR-COORD-01",
-      "executor_scope": "owner_pending_assignment",
+      "executor_scope": "assigned",
       "kind": "increment",
       "group": "playback",
       "priority": "P0",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [],
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/Tasks/TsAudioProxy.brs en el corte vigente.",
       "done": "Un cliente o upstream retirado no modifica otro; cierre idempotente en cancelación, EOF y desconexión parcial.",
       "test": "BrightScript con dobles de socket: EOF, cierre simultáneo, escritura corta y evento tardío.",
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/ts-stop-green.log"
+      ],
       "context": "xupertv-roku/components/Tasks/TsAudioProxy.brs",
-      "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
+      "disposition": "revalidada cancelación después de comprobar cliente pendiente; no acredita tiempos nativos"
     },
     {
       "key": "ts-proxy-audio-packets",
@@ -361,20 +363,23 @@
       "parent_task": "XPR-TSK-ASIS-R02-05",
       "owner": "XPR-COORD-01",
       "executor": "XPR-COORD-01",
-      "executor_scope": "owner_pending_assignment",
+      "executor_scope": "assigned",
       "kind": "increment",
       "group": "playback",
       "priority": "P0",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [],
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "Separar instalación, buffering, playing, recuperación y cierre; explicitar los eventos indistinguibles.",
       "test": "Cambio A→B, error antes y después del primer buffering, STOP y respuesta de una fuente retirada.",
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        "build/roku-only/node/live_proxy_title_transition.green.log",
+        "build/roku-only/node/vod_route_context.after.log"
+      ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
-      "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
+      "disposition": "retiro de proxy Live y contexto VOD comprobados en modelo local"
     },
     {
       "key": "audio-track-ownership",
@@ -573,20 +578,22 @@
       "parent_task": "XPR-TSK-ASIS-C06-01",
       "owner": "XPR-COORD-01",
       "executor": "XPR-COORD-01",
-      "executor_scope": "owner_pending_assignment",
+      "executor_scope": "assigned",
       "kind": "increment",
       "group": "navigation",
       "priority": "P1",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [],
       "entry": "Caracterizar el contrato actual en xupertv-roku/source/SceneOverlayNavigation.brs en el corte vigente.",
       "done": "La navegación conserva foco y selección vigentes sin arrancar otra fuente ni volver a solicitar credenciales.",
       "test": "Secuencia Home→detalle→Video→Atrás y Home→Ajustes→Home; retirar diálogos y eventos tardíos.",
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        ".agents/workspace/product-characterization/runs/coord-catalog-viewport/after.log"
+      ],
       "context": "xupertv-roku/source/SceneOverlayNavigation.brs",
-      "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
+      "disposition": "cálculo del desplazamiento caracterizado; resta evidencia de foco en Roku"
     },
     {
       "key": "storage-preferences-boundary",
@@ -654,7 +661,8 @@
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
       "evidence": [
-        ".agents/workspace/connection-lifecycle/runs/coord-integral-backlog/inventory.json"
+        ".agents/workspace/connection-lifecycle/runs/coord-integral-backlog/inventory.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/naming-inventory.json"
       ],
       "context": "doc/engineering/semantic-baseline.rst",
       "disposition": "avance verificable local; el criterio integral permanece abierto"
@@ -727,7 +735,8 @@
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
       "evidence": [
-        ".agents/workspace/connection-lifecycle/runs/coord-selection-boundaries/desktop-layout.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-selection-boundaries/desktop-layout.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/desktop-layout.log"
       ],
       "context": "xupertv-roku/installer/XuperTvBridge.cs",
       "disposition": "implementación con evidencia local"
