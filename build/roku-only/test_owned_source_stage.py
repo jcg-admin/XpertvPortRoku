@@ -18,7 +18,10 @@ class OwnedSourceStageTest(unittest.TestCase):
             "NOTICE.txt": b"Synthetic notice",
             "source/Main.brs": b"sub Main()\nend sub\n",
             "components/MainScene.xml": b"<component />",
-            "components/Tasks/XuperTask.xml": b"<component />",
+            "components/Tasks/PortalRequestTask.xml": (
+                b'<component name="PortalRequestTask" extends="Task"><script '
+                b'uri="pkg:/components/Tasks/PortalRequestTask.brs" /></component>'),
+            "components/Tasks/PortalRequestTask.brs": b"sub Main()\nend sub\n",
         }
 
     def git_tree(self, *args):
@@ -103,6 +106,13 @@ class OwnedSourceStageTest(unittest.TestCase):
             self.assertIn("return invalid", factory)
             self.assertNotIn("CreateObject", factory)
             self.assertIn("CreateObject", self.files["source/VideoBridgeFactory.brs"].decode())
+
+    def test_transport_must_be_the_owned_task_component(self):
+        path = "components/Tasks/PortalRequestTask.xml"
+        self.files[path] = self.files[path].replace(b'extends="Task"', b'extends="Group"')
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "Invalid owned product transport"):
+                self.prepare(Path(tmp) / "stage")
 
     def test_help_advertises_only_source_staging(self):
         stdout = io.StringIO()
