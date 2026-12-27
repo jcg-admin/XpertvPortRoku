@@ -94,7 +94,7 @@ def verify(dest, evolution_sha256=None):
             files=(compiler,) if compiler else ())
         run("deadline", [py, ".agents/tools/deadline.py"], tools=("dotnet",),
             files=(compiler,) if compiler else ())
-        run("desktop_plan", [py, "-B", ".agents/tools/crossbuild.py"])
+        run("desktop_plan", [py, "-B", "build/desktop/crossbuild.py"])
         for script in ("languages", "lab", "restart", "reach",
                        "partial_read", "selection_order", "device_order", "epochs", "selector",
                        "session_race", "session_stop", "player_integration", "duration", "ts_proxy", "home_contracts"):

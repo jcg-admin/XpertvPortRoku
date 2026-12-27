@@ -9,7 +9,7 @@ admisión. Los originales se conservan en Git. Antes de autorizar la
 construcción sólo se prepara y verifica el alcance de entrada::
 
    python3 -B .agents/tools/packages.py plan
-   python3 -B .agents/tools/crossbuild.py
+   python3 -B build/desktop/crossbuild.py
    python3 -B .agents/tools/verify.py --check structure
 
 El primer comando inventaría las fuentes de ``xupertv-roku/`` sin generar
@@ -19,8 +19,8 @@ excluidos e incluye ``xupertv-roku/NOTICE.txt`` como ``NOTICE.txt`` en el
 árbol preparado. Conserva su SHA-256 en el inventario de esa preparación.
 
 Bridge e Installer tienen fuentes y proyectos Desktop separados del árbol
-Roku: ``desktop/bridge/XuperTvBridge.csproj`` y
-``desktop/installer/XuperTvInstaller.csproj``. Ambos apuntan a
+Roku: ``xupertv-desktop/bridge/XuperTvBridge.csproj`` y
+``xupertv-desktop/installer/XuperTvInstaller.csproj``. Ambos apuntan a
 ``net48`` y a su fuente C# local. El segundo comando sólo identifica
 esas fuentes y el perfil esperado: no compila ni activa un SDK. Bridge
 no incorpora el canal. Installer exige la ruta y el SHA-256 del paquete

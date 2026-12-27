@@ -15,7 +15,7 @@ conjuntamente otros consumidores::
    bash build/provision.sh --discover brs
    # Tras recepción, instalación y cualificación adjudicadas:
    source build/env.sh
-   "$XPR_PYTHON_ANALYSIS" -B .agents/tools/crossbuild.py
+   "$XPR_PYTHON_ANALYSIS" -B build/desktop/crossbuild.py
    "$XPR_PYTHON_ANALYSIS" -I -B build/toolchain/inventory.py > /tmp/tools.tsv
 
 .agents/tools/bootstrap.sh propaga los argumentos. Las invocaciones sin

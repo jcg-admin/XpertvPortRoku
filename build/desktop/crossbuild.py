@@ -3,12 +3,12 @@
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
-from desktop_source_layout import desktop_source_path
-
-
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / ".agents/tools"))
+from desktop_source_layout import desktop_source_path
 EXPECTED = "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
 
 

@@ -50,7 +50,7 @@ Usar dnfile 0.17.0 y pefile 2024.8.26 como en :doc:`/quality/desktop-check`::
 
    export XPR_NET48=/tmp/xpr-net48.nupkg
    curl -fsSL https://api.nuget.org/v3-flatcontainer/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg -o "$XPR_NET48"
-   python3 -B .agents/tools/crossbuild.py
+   python3 -B build/desktop/crossbuild.py
 
 El verificador exige la huella de la referencia, compila ambos formularios
 en un directorio temporal y comprueba puntos de entrada CLR y contenido

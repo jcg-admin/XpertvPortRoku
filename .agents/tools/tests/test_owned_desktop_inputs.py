@@ -11,6 +11,7 @@ from unittest.mock import Mock, patch
 
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
+sys.path.insert(0, str(TOOLS.parents[1] / "build/desktop"))
 with patch.dict(sys.modules, {"dnfile": ModuleType("dnfile")}):
     import crossbuild
     import desktop_check
