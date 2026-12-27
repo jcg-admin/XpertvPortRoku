@@ -1,0 +1,6 @@
+PASS Direct label
+PASS Deferred label and log
+PASS Ordered UI callbacks and CRLF
+PASS Direct log
+PASS Stop retires resources before publishing stopped presentation
+Unhandled exception. System.InvalidOperationException: Failed startup presentation rolls back the listener and session

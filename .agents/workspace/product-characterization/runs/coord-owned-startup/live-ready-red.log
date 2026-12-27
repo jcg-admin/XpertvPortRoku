@@ -1,0 +1,11 @@
+PASS {"actual":"ready,error","expected":"ready,error","label":"Remove both retirement observers"}
+PASS {"actual":2,"expected":2,"label":"Observer removal never sees the retired task as current"}
+PASS {"actual":true,"expected":true,"label":"Old proxy stops and new proxy observes both fields"}
+PASS {"actual":0,"expected":0,"label":"Old readiness never launches the new attempt"}
+PASS {"actual":true,"expected":true,"label":"The new owner plays with its own context"}
+FAIL {"actual":2,"expected":1,"label":"Duplicate readiness cannot relaunch the same proxy"}
+PASS {"actual":true,"expected":true,"label":"Owned error still opens direct playback once"}
+PASS {"actual":true,"expected":true,"label":"Owned error retires the proxy and both observers"}
+PASS {"actual":3,"expected":3,"label":"Retired readiness cannot reopen loopback"}
+PASS {"actual":true,"expected":true,"label":"The replacement still opens loopback with its own headers"}
+FAILURES= 1
