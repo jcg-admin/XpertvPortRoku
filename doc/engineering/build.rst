@@ -58,6 +58,59 @@ comprueba archivos explícitos mediante el contrato PE/CLR. La cualificación
 en Roku físico y en Windows/net48 se acredita por separado, sin inferirla
 del inventario ni de las pruebas locales.
 
+Lista de decisión para las tres recetas propias
+----------------------------------------------
+
+1. **Fijar la entrada.** Registra el OID completo, versión de cada
+   producto, herramientas y dependencias, pruebas del mismo corte y
+   rutas de salida nuevas. Los comandos de la sección anterior
+   comprueban insumos y fuentes: no construyen ni certifican ejecución
+   nativa.
+
+2. **Resolver el Gate sin construir.** Para Roku, valida el expediente
+   concreto con ``python -B build/roku/verify_qualification_gate.py
+   EVIDENCIA_JSON --action packaging``. Verifica las pruebas funcionales
+   RED/GREEN, multimedia loopback y delta de fuentes reproducible. La
+   política vigente ``build/roku-only/qualification_gate.json`` tiene
+   ``admission: null``; el corte no admite empaquetado. Un rechazo detiene
+   la receta. Un PASS del Gate tampoco sustituye la autorización explícita
+   de Dirección ni la revisión de insumos Desktop.
+
+3. **Construir sólo en el alcance autorizado.** Las entradas siguientes
+   identifican cada receta; no son una orden para ejecutarla.
+
+   * **Roku:** ``build/roku/prepare_sources.py`` prepara el árbol propio,
+     con recibo y ``NOTICE.txt``; ``build/roku/compile_sources.mjs``
+     comprueba fuentes sin generar un ZIP. Ambos son controles previos,
+     no un constructor de entrega. El inventario ``.agents/tools/packages.py
+     plan`` tampoco construye. No recurrir a una receta histórica como
+     sustituto del empaquetado propio autorizado.
+   * **Bridge:** entrada SDK/MSBuild
+     ``xupertv-desktop/bridge/XuperTvBridge.csproj``, para ``net48``.
+     Exige la propiedad ``XprDesktopBuildAuthorized``, cuyo valor técnico
+     sólo puede fijarse en el contexto de una decisión autorizada. No recibe
+     el ZIP Roku ni necesita tener un Installer construido.
+   * **Installer:** entrada SDK/MSBuild
+     ``xupertv-desktop/installer/XuperTvInstaller.csproj``, para ``net48``.
+     Además del mismo guard de construcción exige ``XprChannelPackage``
+     (ruta exacta del ZIP propio ya construido y adjudicado) y
+     ``XprChannelPackageSha256`` (SHA-256 de esos bytes). El recurso
+     embebido conserva su nombre lógico histórico, no la dependencia del
+     archivo heredado. Así, el ZIP propio precede al Installer, mientras
+     Bridge tiene su propia entrada independiente.
+
+4. **Verificar salidas y cualificar.** Reúne los tres distribuibles de la
+   sección siguiente y verifica el manifiesto y sus SHA-256 contra los
+   bytes e identidades del corte. Para los ejecutables, el lector
+   ``.agents/tools/desktop_check.py`` recibe por separado ``--bridge``,
+   ``--installer``, ``--channel``, ``--authorization``,
+   ``--authorization-sha256``, ``--revision`` y ``--profile``.
+   El lector verifica PE/CLR y el canal embebido sin ejecutar los archivos.
+   Después registra aparte los resultados sobre Roku físico y
+   Windows/net48/NTFS cuando corresponda. Las pruebas locales, los
+   hashes y la presencia del recurso no demuestran uso nativo correcto,
+   ni autorizan publicar o sustituir los originales.
+
 Arquitectura objetivo del Sprint
 --------------------------------
 
@@ -120,7 +173,15 @@ Retiro de referencias de la raíz
 El commit ``15c9f554`` retira las cuatro rutas raíz después del preflight
 sin ellas. Conserva sus identidades en el recibo del retiro. La regla
 vigente de publicación de bundles restringe rutas ZIP y EXE, incluidas
-estas eliminaciones; el retiro local no sustituye su adjudicación de Git.
+estas eliminaciones; el filtro revisa los nombres en todos los commits
+pendientes, no sólo los archivos que siguen presentes en HEAD. Si ese
+delta contiene ``15c9f554``, el control vigente lo rechaza aunque Git Gate
+local pase y los blobs históricos sigan recuperables. Es una diferencia
+entre retiro local autorizado y publicación remota autorizada. Mantén
+el delta y el recibo ``.agents/workspace/build-engineering/runs/
+coord-legacy-root-retirement/receipt.json`` sin reescribir el historial.
+No se resuelve con una publicación manual para eludir el filtro; requiere
+una adjudicación separada de la política de publicación.
 
 El expediente del retiro debe identificar el commit anterior y el commit
 que elimina las rutas. Debe comprobar que las comprobaciones de fuentes
