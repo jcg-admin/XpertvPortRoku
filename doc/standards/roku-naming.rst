@@ -36,7 +36,11 @@ Antes de confirmar, revisa las altas y los renombres preparados en el
 propio comprueba su nombre, las referencias activas afectadas y, cuando
 corresponda, la coincidencia de tipo SceneGraph, XML y script. Un cambio
 sólo de mayúsculas también debe quedar reflejado en el índice. Si Git
-presenta el traslado como baja y alta, comprueba ambas rutas. Registra las
+presenta el traslado como baja y alta, comprueba ambas rutas. El pre-commit
+rechaza rutas nuevas con nombres fuera de la regla, sin bloquear ediciones
+en rutas ya inventariadas. El ingreso posterior de referencias externas
+de nombre no conforme debe adjudicarse individualmente; no hay excepciones
+automáticas por directorio. Registra las
 equivalencias por revisión, separa el traslado del cambio funcional y
 verifica compilación, pruebas y conservación de bytes en traslados puros.
 

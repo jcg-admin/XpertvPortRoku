@@ -142,7 +142,9 @@
         "doc/engineering/bundle-integration.rst",
         "build/check_sources.sh",
         "build/test_check_sources.py",
-        ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/hooks-linux.json"
+        ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/hooks-linux.json",
+        "doc/standards/roku-naming.rst",
+        ".agents/workspace/build-engineering/runs/coord-brightscript-naming/inventory-receipt.json"
       ],
       "done": "Conservar la aceptación exclusiva del integrador; normalizar automatizaciones Git y de preflight sencillas y verificar su portabilidad con las protecciones vigentes.",
       "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente.",
