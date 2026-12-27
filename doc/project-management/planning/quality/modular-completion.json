@@ -1313,6 +1313,82 @@
         "kind": "bright_script",
         "passed": 7
       }
+    },
+    {
+      "key": "live-cold-relative-alternate-pair",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Delegar una alterna fría relativa con su propio par URL y encabezados.",
+      "outcome": "Una petición repetida no modifica el par pendiente; dueño retirado o generación distinta no relanza.",
+      "residual": "No cubre redirecciones reales, cola tras fallo del intento nativo o entrega física de SceneGraph.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "518d74e5ff1743081fa21816a94d0204f204be6b",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-fallback-observer/cold-pending.log",
+        "sha256": "14c6249a0abe745566e5016fadfd8656e6da82aba502e1ad64d7fe66d7c318f2",
+        "kind": "bright_script",
+        "passed": 41
+      }
+    },
+    {
+      "key": "vod-fallback-requires-observed-timer",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No declarar un reintento VOD programado sin observador del temporizador.",
+      "outcome": "Si falla el registro, conservar la selección previa y devolver el error al flujo llamador.",
+      "residual": "Registro observado con dobles y brs; no acredita fallos o tiempos de tarea en Roku.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "87c22c1095ccf2ed70c697ec067ecf9c562b8c09",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-fallback-observer/green.log",
+        "sha256": "faba2e7abe27e012080fd883b61a721e94f85031aa08120c3580cbbfa70dcb1a",
+        "kind": "bright_script",
+        "passed": 16
+      }
+    },
+    {
+      "key": "vod-resume-osd-timeout",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Restablecer el cierre del indicador al reanudar VOD.",
+      "outcome": "El aviso Playing vigente rearma el tiempo de cierre sin cambiar la pausa ni el plazo establecido.",
+      "residual": "No verifica movimiento de foco ni tiempo perceptible del indicador en Roku.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "d65c8bffb2dca810a56896bba6862b59c2f2de51",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-fallback-observer/resume-osd.log",
+        "sha256": "e34e97e224ef0f2db6b58bdbc8f7662324a424bf4096ce4da6f2df7b8bd9bbe6",
+        "kind": "bright_script",
+        "passed": 3
+      }
+    },
+    {
+      "key": "history-episode-series-identity",
+      "parent": "catalog-presentation-transform",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar el contexto de serie al abrir un episodio de Historial.",
+      "outcome": "Reapertura entrega episodio y serie; un detalle ordinario no usa datos de Historial.",
+      "residual": "El arnés sustituye la llamada al reproductor; no acredita reproducción nativa.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "d65c8bffb2dca810a56896bba6862b59c2f2de51",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-fallback-observer/history-episode.log",
+        "sha256": "b15193da8c1a925d0a2352be41c510bbf686a07f88db43636862ea2eb7d9a8d5",
+        "kind": "bright_script",
+        "passed": 16
+      }
     }
   ]
 }
