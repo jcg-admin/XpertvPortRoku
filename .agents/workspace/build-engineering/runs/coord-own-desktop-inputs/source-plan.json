@@ -1,0 +1,17 @@
+{
+  "bridge": {
+    "bytes": 51603,
+    "path": "xupertv-roku/installer/XuperTvBridge.cs",
+    "sha256": "2648982ff6a70c98c9da61dcde0ee89b16b41716708804f1c8ebba66fd3dc883"
+  },
+  "built": false,
+  "compiler": "Roslyn 8.0.428",
+  "framework_references_sha256": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
+  "installer": {
+    "bytes": 94005,
+    "path": "xupertv-roku/installer/XuperTvInstaller.cs",
+    "sha256": "89b4d675b4b0f03dd577af968c8ad99c6c9ddeee9e4917fa74cf22df31fc32c2"
+  },
+  "installer_resource": "explicit_authorized_channel",
+  "package_generated": false
+}
