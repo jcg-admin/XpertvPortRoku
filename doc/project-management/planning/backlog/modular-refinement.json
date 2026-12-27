@@ -248,7 +248,7 @@
         ".agents/workspace/product-characterization/runs/coord-search-live-preview/green.log",
         ".agents/workspace/product-characterization/runs/coord-blank-search/red.log",
         ".agents/workspace/product-characterization/runs/coord-blank-search/green.log",
-        ".agents/workspace/product-characterization/runs/coord-search-response-shape/green.log",
+        ".agents/workspace/product-characterization/runs/coord-search-response-shape/search-green.log",
         ".agents/workspace/product-characterization/runs/coord-catalog-view-seams/favorites.before.log",
         ".agents/workspace/product-characterization/runs/coord-catalog-view-seams/favorites.after.log",
         ".agents/workspace/product-characterization/runs/coord-catalog-view-seams/back.before.log",

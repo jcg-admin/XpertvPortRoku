@@ -1,4 +1,4 @@
-"""Comprueba la custodia Windows Windows x64 en directorios locales sintéticos."""
+"""Comprueba la custodia Windows x64 en directorios locales sintéticos."""
 import hashlib
 from pathlib import Path
 import shutil
