@@ -11,8 +11,8 @@ function routine(data, symbol) {
   return matches[0][0];
 }
 
-const [source, brs] = process.argv.slice(2);
-assert.ok(source && brs, "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
+const [source, brs, phase = "green"] = process.argv.slice(2);
+assert.ok(source && brs && ["red", "green"].includes(phase), "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
 const subtitles = readFileSync(join(source, "components/ApplicationSubtitles.brs"), "utf8");
 const parts = [
   ...["OnSrtParsed", "SubOff", "LoadSub", "ResetSubContent", "SubtitlePosition", "RenderSubAt"]
@@ -30,9 +30,11 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, Array(8).fill("PASS"));
-  assert.match(result.stdout, /FAILURES= 0\s*$/);
-  console.log("SUMMARY 8 PASS 0 FAIL");
+  const tail = phase === "red" ? ["FAIL", "FAIL"] : ["PASS", "PASS"];
+  assert.deepEqual(outcomes, [...Array(8).fill("PASS"), ...tail]);
+  const fails = tail.filter((mark) => mark === "FAIL").length;
+  assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
+  console.log(`SUMMARY ${10-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }

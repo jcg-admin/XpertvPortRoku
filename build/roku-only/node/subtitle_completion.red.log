@@ -1,0 +1,4 @@
+FAIL {"actual":2,"expected":1,"label":"Completed subtitle ownership is consumed before observer detachment"}
+FAIL {"actual":false,"expected":true,"label":"A duplicate empty completion cannot flash an error beside valid captions"}
+FAILURES= 2
+SUMMARY 8 PASS 2 FAIL

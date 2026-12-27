@@ -10,6 +10,11 @@ end function
 sub StopObserving(field as String)
     m.observed = field
 end sub
+sub DeliverDuplicateDuringDetach(field as String)
+    m.detachCount += 1
+    if m.detachCount <> 1 then return
+    OnSrtParsed({GetRoSGNode:ReadNode, GetData:ReadCues, node:m, cues:[]})
+end sub
 sub FlashAV(message as String)
     m.notice = message
 end sub
@@ -47,5 +52,13 @@ sub Main()
     m.srtTask = stale
     ResetSubContent()
     check_value("Title reset retires pending task and invalidates title cache", true, stale.control = "STOP" and stale.observed = "cues" and m.srtTask = invalid and m.subCache.Count() = 0 and m.subLangIdx = -1)
+    m.notice = ""
+    m.subLangIdx = 0
+    m.video.position = 0.75
+    reentrant = {url:"owned", IsSameNode:SameTask, UnobserveField:DeliverDuplicateDuringDetach, detachCount:0}
+    m.srtTask = reentrant
+    OnSrtParsed({GetRoSGNode:ReadNode, GetData:ReadCues, node:reentrant, cues:cues})
+    check_value("Completed subtitle ownership is consumed before observer detachment", 1, reentrant.detachCount)
+    check_value("A duplicate empty completion cannot flash an error beside valid captions", true, m.notice = "" and m.subGroup.visible and m.subLabel.text = "Cue A" and m.subCache.owned.Count() = 2)
     print "FAILURES="; m.failures.ToStr()
 end sub
