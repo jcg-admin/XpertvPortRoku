@@ -68,15 +68,26 @@ recibo; no acredita la cualificación del ZIP o EXE.
        primera página sin encadenar otra solicitud (23/23).
        ``SearchCatalog.brs`` separa la propiedad de solicitudes de
        búsqueda: 20 controles equivalentes, más ocho de barra de
-       navegación y diez de retorno de Ajustes.
+       navegación y diez de retorno de Ajustes. En timeout o página
+       inválida de VOD filtrado termina la carga sin perder filas ni
+       reintento: RED 27/29; GREEN 29/29.
      - Confirmar catálogo Live/VOD, selección y retorno de foco con control
        remoto, recuperación tras cambio de red y respuesta tardía sin
        sustituir el estado vigente. Separar silencio de red, rechazo y
        recuperación; no atribuirles éxito físico por los dobles.
+   * - Roku: rutas de Portal
+     - ``PortalRouting.brs`` separa el conjunto de hosts, la preferencia
+       guardada y el orden de rutas sin cambiar hosts predeterminados:
+       12 controles de inventario y seis de límites equivalentes.
+     - Verificar transporte, renovación y entrega al dueño vigente.
+       La extracción no acredita acceso real.
    * - Roku: Live, VOD, audio y subtítulos
      - ``LivePlaybackRecovery.brs`` agrupa siete rutinas de recuperación
        de Live. Los 20 controles locales de transición y vigilancia
        tuvieron salida idéntica antes y después de la extracción.
+       ``LiveManifestTransport.brs`` separa el arranque y la propiedad
+       del proxy Live y su retiro al pasar a VOD: 15 controles
+       equivalentes, sin cualificar el transporte nativo.
        Los recibos locales sin OTA separan regresiones, loopback y
        compilación. El resultado en ``stale_player_modal.green.log``
        (11/11 controles locales) cubre aviso terminal legítimo, duplicado,
@@ -112,6 +123,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
      - Los casos ``SessionResponseCharacterization.cs`` y
        ``SessionSequenceCharacterization.cs`` son evidencia de
        caracterización, no prueba del EXE de este Sprint.
+       ``BridgeSessionPolicy.cs`` separa predicados de STOP, epoch y SID:
+       14 controles C# portables equivalentes. El ciclo de vida,
+       el bloqueo y el transporte no se movieron.
      - Queda separar la vida de sesión y la liberación de recursos
        temporales del formulario. Abrir dos sesiones sucesivas; verificar
        que STOP de una no retire
