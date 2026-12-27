@@ -1,0 +1,7 @@
+revision: fc610b062e0c28a4168868819494a4978c9557cd
+source_members: 112
+source_inventory_sha256: d799dd566c8d42bbca919c9f80e3e6dc9089c6d67d94ea905f32f25573873f1d
+source_validation: PASS (exact Live loopback site)
+stage_test_cases: 15 PASS
+native: NOT_RUN
+package_generated: false
