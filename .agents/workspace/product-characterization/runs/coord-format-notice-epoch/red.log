@@ -1,0 +1,10 @@
+PASS {"actual":"","expected":"","label":"Current empty format clears previous audio evidence"}
+PASS {"actual":"ac3","expected":"ac3","label":"Current positive format updates evidence"}
+PASS {"actual":"ac3","expected":"ac3","label":"Queued empty format cannot erase a current format"}
+PASS {"actual":"ac3","expected":"ac3","label":"Retired node cannot clear current owner's evidence"}
+FAIL {"actual":"aac","expected":"","label":"Equal audio value cannot revive evidence from a retired attempt"}
+FAIL {"actual":false,"expected":true,"label":"Equal video value cannot label a different attempt"}
+FAIL {"actual":"aac","expected":"","label":"A missing playback snapshot cannot publish format evidence"}
+PASS {"actual":true,"expected":true,"label":"Current audio and video values still project"}
+FAILURES= 3
+SUMMARY epoch-red 5 PASS 3 FAIL

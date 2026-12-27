@@ -13,21 +13,22 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
-  "Usage: node run_audio_format_clear.mjs SOURCE BRS red|green");
+assert.ok(source && brs && ["red", "green", "epoch-red", "epoch-green"].includes(phase),
+  "Usage: node run_audio_format_clear.mjs SOURCE BRS red|green|epoch-red|epoch-green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
-const parts = ["OnAudioFormat"].map((name) => routine(player, name));
+const parts = ["OnAudioFormat", "OnVideoFormat"].map((name) => routine(player, name));
+parts.push(`function CheckFormatEpoch() as Boolean\nreturn ${phase.startsWith("epoch-")}\nend function`);
 if (player.includes("function OwnsVideoFormatEvent(")) {
   parts.push(routine(player, "OwnsVideoFormatEvent"));
 }
 parts.push(routine(read("source/HardwareCapabilities.brs", "source/hardware_capabilities.brs"), "Hardware_CodecLabel"),
   routine(read("source/ChannelUtilities.brs", "source/channel_utilities.brs"), "SafeStr"),
-  readFileSync(new URL("audio_format_clear_fixture.brs", import.meta.url), "utf8"),
+  readFileSync(new URL("AudioFormatClearFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-video-format-owner-"));
 try {
@@ -39,10 +40,12 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 1 : 0;
-  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(4-fails).fill("PASS")]);
+  const expected = phase === "red" ? ["FAIL", "PASS", "PASS", "PASS"] : Array(4).fill("PASS");
+  if (phase.startsWith("epoch-")) expected.push(...Array(3).fill(phase === "epoch-red" ? "FAIL" : "PASS"), "PASS");
+  const fails = expected.filter(mark => mark === "FAIL").length;
+  assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${4-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${expected.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
