@@ -106,5 +106,25 @@ sub Main()
     check_value("Successful activation stores new user and ends renewal", true, m.savedUser = "local-user" and m.renewing = false)
     RenewFailed("timeout_11s")
     check_value("Successful activation clears forced retry mode", true, m.retryTimer = invalid)
+    if m.checkHttpRearm = true then CheckHttpRenewalRearm()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckHttpRenewalRearm()
+    OnSessionStale({payload:true, GetData:FixtureEventData})
+    retired = FixtureNewTimer()
+    m.actTask = retired
+    OnRenewError({owner:retired, GetRoSGNode:FixtureEventNode, payload:"http_204", GetData:FixtureEventData})
+    owner = m.retryTimer
+    check_value("Owned HTTP 204 keeps cached user and schedules renewal", true, owner <> invalid and m.savedUser = "local-user")
+    if owner <> invalid then OnRetryTick({owner:owner, GetRoSGNode:FixtureEventNode})
+    current = FixtureNewTimer()
+    m.regTask = current
+    OnRenewActive({owner:retired, GetRoSGNode:FixtureEventNode, payload:{userId:"obsolete"}, GetData:FixtureEventData})
+    OnRenewError({owner:retired, GetRoSGNode:FixtureEventNode, payload:"http_204", GetData:FixtureEventData})
+    check_value("Retired activation callbacks cannot supersede registration", true, m.started = 4 and m.savedUser = "local-user" and m.renewing = true and m.retryTimer = invalid and m.regTask.IsSameNode(current))
+    m.regTask = invalid
+    m.actTask = FixtureNewTimer()
+    OnRenewActive({owner:m.actTask, GetRoSGNode:FixtureEventNode, payload:{portalCodeList:[{portalCode:"test"}]}, GetData:FixtureEventData})
+    check_value("Partial activation cannot replace user and rearms renewal", true, m.savedUser = "local-user" and m.retryTimer <> invalid and m.renewing = false)
 end sub

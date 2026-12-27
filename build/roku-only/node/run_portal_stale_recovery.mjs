@@ -19,7 +19,8 @@ try {
   writeFileSync(script, [
     ...bodies.map((body) => body.replaceAll('CreateObject("roSGNode", "Timer")', "FixtureNewTimer()")),
     ...["PortalStaleRecoveryTests.brs", "check_value.brs"].map((path) =>
-      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")),
+      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkHttpRearm = " + (phase === "green"))),
   ].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", root, script], { encoding: "utf8", timeout: 15000 });
   assert.ifError(result.error);
@@ -30,7 +31,7 @@ try {
   const expectedByPhase = {
     red: ["PASS", "PASS", "FAIL", "PASS", "FAIL", "PASS", "PASS", "PASS"],
     "pending-red": ["PASS", "PASS", "PASS", "PASS", "FAIL", "PASS", "PASS", "FAIL"],
-    green: Array(8).fill("PASS"),
+    green: Array(11).fill("PASS"),
   };
   const expected = expectedByPhase[phase];
   assert.deepEqual(outcomes, expected);
