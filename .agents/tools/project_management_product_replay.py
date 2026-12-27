@@ -10,6 +10,26 @@ from project_management_source_paths import current_path
 ROOT = ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/"
 RECEIPT = ROOT + "independent-product-regression.json"
 REVISION = "b010ee7ab999ccb9a661de00bf87150fc0b9e497"
+DESKTOP_MOVE = "24500f1710e667b6df255dfc191176e5cc5dd303"
+LANGUAGE_CHECK = ".agents/tools/languages.py"
+
+
+def verify_replay_binding(root, path, expected, actual):
+    """Conserva el resultado histórico después de cambiar sólo su localizador."""
+    if actual == expected:
+        return
+    if path == LANGUAGE_CHECK:
+        audit.git(root, "merge-base", "--is-ancestor", DESKTOP_MOVE, "HEAD")
+        committed = audit.git(root, "show", f"{DESKTOP_MOVE}:{path}")
+        projection = actual.replace(
+            b"from audio import ROOT, check, run, tone, tracks\n"
+            b"from desktop_source_layout import desktop_source_path\n",
+            b"from audio import APP, check, run, tone, tracks\n",
+        ).replace(b'desktop_source_path(ROOT, "bridge").read_text()',
+                  b'(APP / "installer/XuperTvBridge.cs").read_text()')
+        if actual == committed and projection == expected:
+            return
+    raise ValueError(f"Product changes invalidate the replay: {path}")
 
 
 def apply(root, sheets, summary):
@@ -17,8 +37,7 @@ def apply(root, sheets, summary):
     receipt = audit.read(root, RECEIPT)
     for path in receipt["changed_paths"]:
         expected = audit.git(root, "show", f"{REVISION}:{path}")
-        if expected != current_path(root, path).read_bytes():
-            raise ValueError(f"Product changes invalidate the replay: {path}")
+        verify_replay_binding(root, path, expected, current_path(root, path).read_bytes())
     records = sheets["Test Cases"]
     records["headers"].extend(["Latest checked revision", "Latest checked result"])
     cases = records["rows"]
