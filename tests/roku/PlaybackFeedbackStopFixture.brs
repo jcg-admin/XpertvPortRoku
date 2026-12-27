@@ -69,6 +69,16 @@ sub Main()
         stoppedFallback = CreateObservedFallback("stop")
         m.vodFallbackTimer = stoppedFallback
     end if
+    if CheckDataStop()
+        m.osdMode = "vod"
+        m.vodVariants = [{codec:"fixture-a"}, {codec:"fixture-b"}]
+        m.vodVariantIdx = 0
+        m.subLangIdx = -1
+        m.tsSelectable = true
+        m.tsAudioTracks = [{idx:0}]
+        m.fallbackStarts = 0
+        m.top = {}
+    end if
     OnControlChanged({GetData:ReadControl, command:"stop"})
     check_value("Stop still clears video and advances both generations", true, m.video.content = invalid and m.video.control = "stop" and m.liveGen = 4 and m.vodGen = 3 and m.panelState = "none")
     check_value("Stop clears on-screen feedback", false, m.avInfo.visible)
@@ -96,5 +106,24 @@ sub Main()
         OnVodFallbackTimer(oldNotice)
         check_value("Reentrant and queued cancelled notices do not launch or consume the successor", true, m.fallbackStarts = 0 and m.vodFallbackTimer.id = "current")
     end if
+    if CheckDataStop()
+        check_value("Stop retires the prior title's offered variants and TS tracks", true, m.vodVariants.Count() = 0 and not m.tsSelectable and m.tsAudioTracks = invalid)
+        SwitchVodVariantByIndex(1)
+        check_value("A retired quality choice cannot reopen a stopped title", 0, m.fallbackStarts)
+    end if
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+function Hardware_CodecSupported(info as Dynamic, codec as String) as Boolean
+    return true
+end function
+function ReadVideoBridgeHost() as String
+    return ""
+end function
+function CurPos() as Integer
+    return 0
+end function
+sub FlashAV(message as String)
+end sub
+sub UpdateVodOsdMeta()
 end sub
