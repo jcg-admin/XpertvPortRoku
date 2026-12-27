@@ -25,6 +25,15 @@ internal sealed partial class Replay
         internal void Dispose() { Observe("dispose"); }
     }
 
+    private static class ThreadPool
+    {
+        internal static Func<bool> Accept = () => true;
+        internal static bool QueueUserWorkItem(Action<object> callback)
+        {
+            return Accept();
+        }
+    }
+
     private sealed class FirstWrite : MemoryStream
     {
         internal Action AfterHeader;
@@ -228,6 +237,23 @@ internal sealed partial class Replay
                 shutdown.activeFfmpeg == null && shutdown.activeSid == null && disposalSteps == 3,
                 "Internal shutdown still releases producer after listener stops");
             CheckFormShutdown();
+            string unqueued = Path.Combine(root, "unqueued");
+            Directory.CreateDirectory(unqueued);
+            string retained = Path.Combine(root, "retained");
+            Directory.CreateDirectory(retained);
+            var unqueuedStop = new Replay { activeDir = unqueued };
+            int schedulingAttempts = 0;
+            ThreadPool.Accept = () =>
+            {
+                schedulingAttempts++;
+                Check(!System.Threading.Monitor.IsEntered(unqueuedStop.procLock) &&
+                    unqueuedStop.activeDir == null, "Retired cleanup scheduling is outside the lock");
+                return false;
+            };
+            long unqueuedEpoch = unqueuedStop.KillActiveStream(null, "same", 7L);
+            Check(unqueuedEpoch == 8L && schedulingAttempts == 1 &&
+                !Directory.Exists(unqueued) && Directory.Exists(retained),
+                "Rejected cleanup scheduling still removes only the retired workspace");
             return 0;
         }
         finally { Directory.Delete(root, true); }
