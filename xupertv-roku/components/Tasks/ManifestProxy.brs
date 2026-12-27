@@ -195,15 +195,12 @@ sub IngestManifest(body as String, origin as String)
                         if ln = previousRangeUri and not transition then rangeOffset = previousRangeEnd
                     end if
                     if rangeLength <> invalid and rangeLength > 0 and rangeOffset <> invalid
-                        rangeEnd = CDbl(rangeLength) + CDbl(rangeOffset)
-                        if rangeEnd <= 2147483647
-                            rangeEnd = CInt(rangeEnd)
+                        if rangeOffset <= 2147483647 - rangeLength
+                            rangeEnd = rangeOffset + rangeLength
                             if separator = 0
                                 explicitTag = rangeTag + "@" + rangeOffset.ToStr()
                                 block = block.Replace(rangeTag + Chr(10), explicitTag + Chr(10))
                             end if
-                        else
-                            rangeEnd = invalid
                         end if
                     end if
                 end if
@@ -241,9 +238,8 @@ function HlsSafeRangeInteger(raw as String) as Dynamic
         digit = Asc(Mid(raw, digitIndex, 1))
         if digit < 48 or digit > 57 then return invalid
     end for
-    numeric = Val(raw)
-    if numeric > 2147483647 then return invalid
-    return CInt(numeric)
+    if Len(raw) = 10 and raw > "2147483647" then return invalid
+    return raw.ToInt()
 end function
 function IsSegmentLine(ln as String) as Boolean
     if Left(ln, 1) = "#" then return false
