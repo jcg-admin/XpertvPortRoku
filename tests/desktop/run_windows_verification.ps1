@@ -234,7 +234,7 @@ try {
             } else {
                 $test = 'tests/desktop/d02_late_segment'
                 $options = @()
-                $cases = 29
+                $cases = 31
                 $declarations = Join-Path $output 'Declarations.cs'
                 $fixture = Join-Path $repo "$test/Replay.cs"
             }
