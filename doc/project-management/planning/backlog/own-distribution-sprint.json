@@ -102,7 +102,8 @@
         "doc/engineering/build.rst",
         "xupertv-desktop/installer/XuperTvInstaller.csproj",
         ".agents/workspace/build-engineering/runs/coord-sprint-physical-layout/desktop-plan.json",
-        ".agents/workspace/build-engineering/runs/coord-sprint-physical-layout/product-renames.tsv"
+        ".agents/workspace/build-engineering/runs/coord-sprint-physical-layout/product-renames.tsv",
+        ".agents/tools/tests/test_desktop_project_resource_contract.py"
       ],
       "done": "Independizar Bridge e Installer en xupertv-desktop/{bridge,installer}/ con sus proyectos net48, recursos y pruebas propias.",
       "residual": "Cuatro archivos trasladados con bytes idénticos; consumidores activos proyectados a la ruta canónica. Installer exige SHA-256 de canal propio. Faltan construcción autorizada y cualificación Windows.",
@@ -128,8 +129,8 @@
         ".agents/workspace/build-engineering/runs/coord-bundle-fixture-determinism/receipt.json",
         "doc/engineering/bundle-integration.rst"
       ],
-      "done": "Preferir POSIX Shell para automatización sencilla, mantener un integrador único y verificar 20 casos en Windows/Git Bash con las protecciones vigentes.",
-      "residual": "Dirección observó 14/15 y 18/20 sobre b5653d15, con 5/5 de publicación simulada. Se corrigieron los fixtures de colisión y EOL sin cambiar el integrador. Pendiente calificar el nuevo corte en Windows/Git Bash; sin publicación real.",
+      "done": "Verificar integración por avance rápido en Windows/Git Bash y preservar las protecciones, incluida la regresión de revisión previa al push.",
+      "residual": "Dirección calificó c877f228 con 20/20 en Windows/Git Bash. Se corrigió en un commit posterior el formato de la única evidencia que bloqueaba el push; falta cualificar en Windows la nueva prueba de rechazo y verificar una publicación real.",
       "priority": "P1"
     },
     {
@@ -181,7 +182,7 @@
         ".agents/workspace/connection-lifecycle/runs/coord-value-sprint/owned-input-parity.json"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
-      "residual": "98 insumos Roku coinciden por SHA-256, incluido NOTICE. Faltan aceptación Windows del integrador, autorización de construcción y pruebas de los entregables propios.",
+      "residual": "Roku conserva la paridad local de insumos. La suite del integrador en c877f228 quedó calificada en Windows. Faltan autorización de construcción y pruebas de los entregables propios.",
       "priority": "P0"
     },
     {

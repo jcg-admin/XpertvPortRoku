@@ -110,8 +110,11 @@ En Windows/Git Bash, el corte b5653d15 obtuvo 14/15 en el primer
 intento de integración y 18/20 en el segundo intento combinado, con la
 publicación simulada en 5/5. Fallaron la prueba de colisión de mayúsculas
 y, de forma intermitente, el avance de bundles fuera de orden.
-Desde la raíz del nuevo corte, en PowerShell o Git Bash, ejecuta las
-20 pruebas sin cambiar la configuración de Git de la máquina::
+En el corte c877f228, Dirección obtuvo 20/20 en Windows/Git Bash
+(15 de integración y 5 de publicación simulada, 81.311 segundos).
+No reaparecieron los fallos de nombres o de fines de línea.
+Desde la raíz, en PowerShell o Git Bash, ejecuta la suite sin cambiar
+la configuración de Git de la máquina::
 
    python -B -m unittest discover -s .agents/tools/tests -p 'test_integrate_bundles*.py' -v
 
@@ -126,11 +129,30 @@ La suite de publicación simulada es independiente::
 Los controles locales requieren una copia limpia y conservan únicamente
 core.autocrlf, core.eol y core.safecrlf al revisar o actualizar el checkout.
 Los comandos de objetos siguen aislados de esa configuración. Guarda el
-conteo y la salida de las 20 pruebas para la adjudicación Windows; una
-reproducción local satisfactoria no sustituye ese resultado. Los fixtures
+conteo y la salida por revisión para la adjudicación Windows; una
+reproducción local satisfactoria no sustituye ese resultado. La suite
+actual suma un control de rechazo previo al push, no ejecutado en
+aquella campaña Windows. Los fixtures
 ordinarios declaran sus opciones en cada repositorio temporal. La prueba
 de colisión verifica el árbol por objetos Git, sin crear directorios que
 sólo difieran por mayúsculas en el checkout.
+
+Revisión de evidencia antes de publicar
+---------------------------------------
+
+Verifica el delta completo desde el OID remoto confirmado, no sólo el
+último commit. Con la referencia remota reportada para este corte::
+
+   git diff --check 337a80c..HEAD
+
+No continúes con la publicación si Git devuelve un código distinto de
+cero. Una bitácora versionada debe conservar los diagnósticos, pero no
+agregar espacios de formato al final de sus líneas. Si un generador
+aplana saltos de línea, recorta sólo el sufijo de formato que introduce.
+Si el formato cambia después de versionar, conserva el OID Git y el
+SHA-256 del original, registra el nuevo digest y corrige por medio de un
+commit adicional. No cambies la política de whitespace ni reescribas
+commits para pasar el control.
 
 Criterio de automatización multiplataforma
 ------------------------------------------
