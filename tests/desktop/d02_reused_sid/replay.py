@@ -35,8 +35,14 @@ def main():
     encoder_boundary = "        private static string BuildVideoEncoderArguments"
     if encoder_boundary not in text:
         encoder_boundary = "        private bool LaunchTranscode"
-    fragment = extract("        private static bool IsCurrentOwner",
-                       encoder_boundary) + response
+    session = src.with_name("BridgeSessionPolicy.cs")
+    if session.is_file():
+        policies = session.read_text(encoding="utf-8-sig")
+        policy_start = policies.index("        private static bool IsCurrentOwner")
+        policy = policies[policy_start:policies.rindex("\n    }")] + "\n"
+    else:
+        policy = extract("        private static bool IsCurrentOwner", encoder_boundary)
+    fragment = policy + response
     if args.mutant:
         old = "return isRunning && epoch == owner;"
         if fragment.count(old) != 1:

@@ -541,31 +541,6 @@ namespace XuperTvBridge
         }
 
         // Predicados sin transporte: se invocan bajo el bloqueo existente.
-        private static bool IsCurrentOwner(bool isRunning, long epoch, long owner)
-        {
-            return isRunning && epoch == owner;
-        }
-
-        private static bool IsSessionBudgetAvailable(long elapsedMilliseconds)
-        {
-            return elapsedMilliseconds < 15500;
-        }
-
-        private static bool CanSendSessionResponse(bool isRunning, long epoch,
-            long owner, string activeSid, string requestedSid, long elapsedMilliseconds)
-        {
-            return IsCurrentOwner(isRunning, epoch, owner) &&
-                activeSid == requestedSid && IsSessionBudgetAvailable(elapsedMilliseconds);
-        }
-
-        private static bool CanReplaceSession(bool isRunning, long epoch,
-            long? admissionEpoch, string activeSid, string expectedSid)
-        {
-            return (!admissionEpoch.HasValue ||
-                IsCurrentOwner(isRunning, epoch, admissionEpoch.Value)) &&
-                (expectedSid == null || expectedSid == activeSid);
-        }
-
         private bool LaunchTranscode(string sid, string dir, string title, string srcUrl, Dictionary<string, string> hdrs, string enc, int startSec, long owner, Stopwatch budget, string audioMap)
         {
             string args = BuildTranscodeArguments(dir, srcUrl, hdrs, enc, startSec, audioMap);
