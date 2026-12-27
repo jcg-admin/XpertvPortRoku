@@ -3783,6 +3783,13 @@ end sub
 function IsViewingFavorites(sectionId as String) as Boolean
     return (sectionId = "favs" or (sectionId = "vivo" and m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsFavCat(m.categories[m.catIdx])))
 end function
+sub ResetEmptyFavoritesView(clearVisibleItems as Boolean)
+    if m.player.visible and not m.liveFullscreen then ClosePlayer()
+    if clearVisibleItems then m.items = []
+    m.gridIdx = 0
+    m.rowOffset = 0
+    m.gridState = "empty"
+end sub
 sub ClearFavoritesMemory()
     m.favList = []
     m.favs = {}
@@ -3790,9 +3797,7 @@ sub ClearFavoritesMemory()
     if m.player.visible then m.player.isFavorite = false
     inFavList = IsViewingFavorites(m.NAV[m.navIdx].id)
     if inFavList
-        if m.player.visible and not m.liveFullscreen then ClosePlayer()
-        m.items = []
-        m.gridIdx = 0 : m.rowOffset = 0 : m.gridState = "empty"
+        ResetEmptyFavoritesView(true)
         if m.region = "grid" or m.region = "grid_fav" or m.region = "preview"
             m.region = "nav"
             m.navCursor = m.navIdx
@@ -3817,10 +3822,7 @@ sub ToggleFav()
     if viewingFavs
         m.items = FavItems()
         if m.items.Count() = 0
-            if m.player.visible and not m.liveFullscreen then ClosePlayer()
-            m.gridIdx = 0
-            m.rowOffset = 0
-            m.gridState = "empty"
+            ResetEmptyFavoritesView(false)
             m.region = "nav"
         else
             if m.gridIdx >= m.items.Count() then m.gridIdx = m.items.Count() - 1
