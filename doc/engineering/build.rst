@@ -79,7 +79,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
        guarda la ausente en caché y permite reintentar las columnas
        con OK. RED 8/11; GREEN 11/11. Al entrar a Ajustes se retira
        la búsqueda pendiente y al regresar queda disponible el
-       reintento: RED 14/16; GREEN 16/16.
+       reintento: RED 14/16; GREEN 16/16. El regreso a Live tras
+       interrumpir una lista en Ajustes permite reintentar sin perder
+       el contexto: RED 20/22; GREEN 22/22. Cambiar el filtro VOD
+       mientras llega la primera página conserva el estado de carga
+       y la solicitud vigente: RED 37/38; GREEN 38/38.
      - Confirmar catálogo Live/VOD, selección y retorno de foco con control
        remoto, recuperación tras cambio de red y respuesta tardía sin
        sustituir el estado vigente. Separar silencio de red, rechazo y
@@ -117,6 +121,8 @@ recibo; no acredita la cualificación del ZIP o EXE.
        caché y renderizado de subtítulos de aplicación: 16 controles
        equivalentes y 13 controles adyacentes locales. No acredita
        subtítulos visibles, audibilidad ni sincronía en Roku físico.
+       ``CaptionTrackSelection.brs`` separa la selección de pistas:
+       25 controles locales conservaron su salida.
        Dos intentos con el mismo estado todavía requieren un evento
        que identifique al intento que lo emitió.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
@@ -173,6 +179,12 @@ recibo; no acredita la cualificación del ZIP o EXE.
        endpoint HLS sólo sirve nombres M3U8 y TS: seis controles D02
        cubren, entre otros, rechazo de dos temporales antes de leer y
        respuesta M3U8 válida; cuatro controles separan el SID reutilizado.
+       ``BridgeHlsFileReads.cs`` separa la lectura de listas y segmentos.
+       En Linux, tras 32 lecturas repetidas quedaron cero descriptores
+       del fixture y 32 en la variante que no los libera. Ocho controles
+       D02 preservaron la propiedad y el acceso bajo STOP. El preflight
+       exacto de Bridge resolvió nueve fuentes y doce referencias net48
+       con Restore y ResolveReferences offline, sin construir el EXE.
        No demuestra entrega de extremo a extremo, política en NTFS ni
        separación del servicio HLS o del proceso.
        :doc:`/architecture/bridge` conserva los límites del diagnóstico.
