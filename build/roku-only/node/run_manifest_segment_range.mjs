@@ -14,6 +14,9 @@ const sourceParts = ["AccumulateAndBuild", "IngestManifest", "IsSegmentLine", "A
     assert.equal(matches.length, 1, name);
     return matches[0][0];
 });
+if (original.includes("BuildManifestWindow(")) {
+    sourceParts.push(readFileSync(join(source, "source/ManifestWindowLayout.brs"), "utf8"));
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-first-window-"));
 try {
     const program = join(dir, "probe.brs");

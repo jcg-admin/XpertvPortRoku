@@ -123,27 +123,10 @@ function AccumulateAndBuild() as String
         m.idxOf.Delete(oldKey)
         m.discBefore.Delete(oldKey)
     end while
-    n = m.segKeys.Count()
-    if n = 0
-        m.servedSeq = -1
-        m.servedN   = 0
-        return ""
-    end if
-    startI = n - WINDOW_N
-    if startI < 0 then startI = 0
-    firstKey = m.segKeys[startI]
-    seqBase = m.idxOf[firstKey]
-    out = m.headerTpl
-    out = out + "#EXT-X-MEDIA-SEQUENCE:" + seqBase.ToStr() + Chr(10)
-    if m.emitDiscSeq
-        out = out + "#EXT-X-DISCONTINUITY-SEQUENCE:" + m.discBefore[firstKey].ToStr() + Chr(10)
-    end if
-    for i = startI to n - 1
-        out = out + m.segBlk[m.segKeys[i]]
-    end for
-    m.servedSeq = seqBase
-    m.servedN   = n - startI
-    return out
+    window = BuildManifestWindow(m.segKeys, m.idxOf, m.segBlk, m.discBefore, m.headerTpl, m.emitDiscSeq, WINDOW_N)
+    m.servedSeq = window.sequence
+    m.servedN = window.count
+    return window.body
 end function
 sub IngestManifest(body as String, origin as String)
     nextBefore = m.nextIdx
