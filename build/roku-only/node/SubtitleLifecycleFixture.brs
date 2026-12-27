@@ -19,6 +19,12 @@ sub FlashAV(message as String)
     m.notice = message
 end sub
 
+function CreateFixtureSubtitleTask() as Object
+    return m.nextSubtitleTask
+end function
+function ObserveFixtureCues(field as String, callback as String) as Boolean
+    return m.observeAccepted
+end function
 sub Main()
     m.failures = 0
     m.subLabel = {text: ""}
@@ -60,5 +66,15 @@ sub Main()
     OnSrtParsed({GetRoSGNode:ReadNode, GetData:ReadCues, node:reentrant, cues:cues})
     check_value("Completed subtitle ownership is consumed before observer detachment", 1, reentrant.detachCount)
     check_value("A duplicate empty completion cannot flash an error beside valid captions", true, m.notice = "" and m.subGroup.visible and m.subLabel.text = "Cue A" and m.subCache.owned.Count() = 2)
+    if CheckSubtitleStartup()
+        rejected = {ObserveField:ObserveFixtureCues, UnobserveField:StopObserving, observeAccepted:false}
+        m.nextSubtitleTask = rejected
+        LoadSub("unobserved")
+        check_value("Rejected subtitle observer cannot leave an active or running task", true, m.srtTask = invalid and rejected.control <> "RUN")
+        accepted = {ObserveField:ObserveFixtureCues, observeAccepted:true}
+        m.nextSubtitleTask = accepted
+        LoadSub("new-caption")
+        check_value("A subsequent observed subtitle starts normally", true, m.srtTask.url = "new-caption" and accepted.control = "RUN" and not m.subGroup.visible)
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
