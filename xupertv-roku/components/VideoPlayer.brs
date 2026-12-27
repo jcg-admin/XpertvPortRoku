@@ -938,60 +938,6 @@ function StreamFormatForUrl(url as String) as String
     if Right(path, 4) = ".ism" then return "smooth"
     return "hls"
 end function
-sub PlayVodUrl()
-    if m.vodVariants = invalid or m.vodVariantIdx < 0 or m.vodVariantIdx >= m.vodVariants.Count()
-        SetPlaybackUiState("error")
-        m.top.state = "error"
-        return
-    end if
-    variant = m.vodVariants[m.vodVariantIdx]
-    m.vodUrls = variant.urls
-    m.vodUrlHeaders = variant.urlHeaders
-    m.vodHeaders = variant.headers
-    m.vodDuration = variant.duration
-    if SafeStr(variant.codec) <> "" then m.top.detectedVideoCodec = SafeStr(variant.codec)
-    if m.probeTask <> invalid then m.probeTask.control = "STOP"
-    m.vodProbeAttempt = m.vodProbeAttempt + 1
-    m.probeTask = createObject("roSGNode", "VodProbeTask")
-    m.probeTask.generation = m.vodGen
-    m.probeTask.attempt = m.vodProbeAttempt
-    m.probeTask.ObserveField("okUrl", "OnVodHostPicked")
-    m.probeTask.urls       = m.vodUrls
-    m.probeTask.headers    = m.vodHeaders
-    m.probeTask.headerList = m.vodUrlHeaders
-    m.probeTask.control = "RUN"
-end sub
-sub OnVodHostPicked(event as Object)
-    src = event.GetRoSGNode()
-    if src = invalid or m.probeTask = invalid then return
-    if not src.isSameNode(m.probeTask) then return
-    if src.generation <> m.vodGen or src.attempt <> m.vodProbeAttempt then return
-    m.probeTask = invalid
-    url = SafeStr(event.GetData())
-    if url = ""
-        SetPlaybackUiState("error")
-        m.top.state = "error"
-        return
-    end if
-    m.vodUrlIdx = 0
-    for i = 0 to m.vodUrls.Count() - 1
-        if m.vodUrls[i] = url then m.vodUrlIdx = i
-    end for
-    h = ResolveVodRouteContext(m.vodUrlIdx, m.vodUrlHeaders, m.vodHeaders)
-    SetPlaybackUiState("none")
-    m.playingVod = true
-    LaunchVodStream(url, h, m.vodVariants[m.vodVariantIdx].format)
-end sub
-sub PlayVodUrlAt(idx as Integer)
-    if m.vodUrls = invalid or idx < 0 or idx >= m.vodUrls.Count()
-        SetPlaybackUiState("error")
-        m.top.state = "error"
-        return
-    end if
-    h = ResolveVodRouteContext(idx, m.vodUrlHeaders, m.vodHeaders)
-    m.playingVod = true
-    LaunchVodStream(m.vodUrls[idx], h, m.vodVariants[m.vodVariantIdx].format)
-end sub
 sub LaunchVodStream(url as String, headers as Dynamic, fmt as String)
     StopVodDurTask()
     m.tsSelectable = (fmt = "ts" and Left(LCase(url), 7) = "http://")
