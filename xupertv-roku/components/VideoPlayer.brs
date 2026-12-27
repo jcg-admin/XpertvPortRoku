@@ -64,7 +64,7 @@ sub init()
     m.vodPlaybackState = "PLAYBACK_CANCELLED"
     m.top.vodPlaybackState = m.vodPlaybackState
     m.acceptLiveVideoEvents = true
-    m.liveSourcePlayed = false
+    m.liveSourceObservedLoad = false
     m.video.enableUI = false
     m.video.enableTrickPlay = false
     m.clockTimer = CreateObject("roSGNode", "Timer")
@@ -256,7 +256,7 @@ sub OnVodContentSet(event as Object)
     SetVodPlaybackState("PLAYBACK_LOADING")
     ClearPlaybackError()
     m.acceptLiveVideoEvents = false
-    m.liveSourcePlayed = false
+    m.liveSourceObservedLoad = false
     if m.video <> invalid
         m.video.control = "stop"
         m.video.content = invalid
@@ -973,7 +973,7 @@ sub OnChannelCodeSet(event as Object)
     m.liveGen = m.top.requestGeneration
     m.vodGen = m.vodGen + 1
     m.acceptLiveVideoEvents = false
-    m.liveSourcePlayed = false
+    m.liveSourceObservedLoad = false
     RetireVodSelection()
     m.video.control = "stop"
     m.video.content = invalid
@@ -1435,7 +1435,7 @@ function RenewTerminalVodRenderer() as Boolean
 end function
 
 sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "hls" as String)
-    m.liveSourcePlayed = false
+    m.liveSourceObservedLoad = false
     RetireVodWatchdog()
     m.vodRetryProgress = invalid
     directVod = not isLive and m.osdMode = "vod" and fmt <> "ts"
@@ -1717,14 +1717,14 @@ sub OnVideoState(event as Object)
     end if
     liveInterrupted = false
     if m.osdMode = "live"
-        if state = "playing" and currentState = state and m.video.content <> invalid
-            m.liveSourcePlayed = true
+        if (state = "playing" or state = "buffering") and currentState = state and m.video.content <> invalid
+            m.liveSourceObservedLoad = true
         else if state = "stopped" or state = "closed"
-            ' Evita gastar otra fuente por un cierre durante el arranque o el relevo.
-            liveInterrupted = m.videoStateHasNoticeEpoch = true and m.liveSourcePlayed = true and currentState = state and m.video.content <> invalid
-            m.liveSourcePlayed = false
+            ' Exige una señal del intento actual antes de gastar otra fuente.
+            liveInterrupted = m.videoStateHasNoticeEpoch = true and m.liveSourceObservedLoad = true and currentState = state and m.video.content <> invalid
+            m.liveSourceObservedLoad = false
         else if state = "error" or state = "finished"
-            m.liveSourcePlayed = false
+            m.liveSourceObservedLoad = false
         end if
     end if
     if (state = "error" or liveInterrupted) and m.osdMode = "live" and m.liveBackupUrls <> invalid and m.liveBackupUrls.Count() > 0
@@ -1860,7 +1860,7 @@ end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
         m.acceptLiveVideoEvents = false
-        m.liveSourcePlayed = false
+        m.liveSourceObservedLoad = false
         RetireOsdTimer()
         m.osd.visible = false
         m.liveOsd.visible = false
