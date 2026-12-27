@@ -22,7 +22,7 @@ class DesktopReleasePlanTest(unittest.TestCase):
         bridge = Path("xupertv-desktop/bridge")
         for name in ("XuperTvBridge.cs", "XuperTvBridge.csproj", "BridgeAudioMapping.cs",
                      "BridgeEncoderArguments.cs", "BridgeHlsReadiness.cs", "BridgeHttpResponse.cs",
-                     "BridgeSessionPolicy.cs"):
+                     "BridgeSessionPolicy.cs", "BridgeSessionRetirement.cs"):
             relative = bridge / name
             source = ROOT / relative
             target = self.root / relative
@@ -48,6 +48,10 @@ class DesktopReleasePlanTest(unittest.TestCase):
                 content = content.replace(b'<Compile Include="BridgeHttpResponse.cs" />',
                                           b'<Compile Include="BridgeHttpResponse.cs" />\n'
                                           b'    <Compile Include="BridgeSessionPolicy.cs" />')
+            if name.endswith(".csproj") and b'<Compile Include="BridgeSessionRetirement.cs"' not in content:
+                content = content.replace(b'<Compile Include="BridgeSessionPolicy.cs" />',
+                                          b'<Compile Include="BridgeSessionPolicy.cs" />\n'
+                                          b'    <Compile Include="BridgeSessionRetirement.cs" />')
             target.write_bytes(content)
         self.git("init", "-q")
         self.git("config", "--local", "core.autocrlf", "false")
@@ -75,6 +79,7 @@ class DesktopReleasePlanTest(unittest.TestCase):
             "xupertv-desktop/bridge/BridgeHlsReadiness.cs",
             "xupertv-desktop/bridge/BridgeHttpResponse.cs",
             "xupertv-desktop/bridge/BridgeSessionPolicy.cs",
+            "xupertv-desktop/bridge/BridgeSessionRetirement.cs",
         ])
         self.assertFalse(any("XprChannelPackage" in flag for flag in plan["bridge"]["msbuild_arguments"]))
         self.assertNotIn("installer", plan)
@@ -124,7 +129,8 @@ class DesktopReleasePlanTest(unittest.TestCase):
                                  project.with_name("BridgeEncoderArguments.cs"),
                                  project.with_name("BridgeHlsReadiness.cs"),
                                  project.with_name("BridgeHttpResponse.cs"),
-                                 project.with_name("BridgeSessionPolicy.cs")])
+                                 project.with_name("BridgeSessionPolicy.cs"),
+                                 project.with_name("BridgeSessionRetirement.cs")])
 
         restored = msbuild("-t:Restore")
         self.assertEqual(restored.returncode, 0, restored.stdout + restored.stderr)

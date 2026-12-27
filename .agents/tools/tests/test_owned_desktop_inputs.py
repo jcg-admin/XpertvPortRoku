@@ -29,6 +29,8 @@ class OwnedDesktopInputTest(unittest.TestCase):
                                       b"fixture HTTP response")
         self.session_source = self.write("xupertv-desktop/bridge/BridgeSessionPolicy.cs",
                                          b"fixture session policy")
+        self.retirement_source = self.write(
+            "xupertv-desktop/bridge/BridgeSessionRetirement.cs", b"fixture session retirement")
         raw = (TOOLS.parents[1] / "xupertv-desktop/bridge/XuperTvBridge.csproj").read_bytes()
         if b'<Compile Include="BridgeAudioMapping.cs"' not in raw:
             raw = raw.replace(b'<Compile Include="XuperTvBridge.cs" />',
@@ -50,6 +52,10 @@ class OwnedDesktopInputTest(unittest.TestCase):
             raw = raw.replace(b'<Compile Include="BridgeHttpResponse.cs" />',
                               b'<Compile Include="BridgeHttpResponse.cs" />\n'
                               b'    <Compile Include="BridgeSessionPolicy.cs" />')
+        if b'<Compile Include="BridgeSessionRetirement.cs"' not in raw:
+            raw = raw.replace(b'<Compile Include="BridgeSessionPolicy.cs" />',
+                              b'<Compile Include="BridgeSessionPolicy.cs" />\n'
+                              b'    <Compile Include="BridgeSessionRetirement.cs" />')
         self.bridge_project = self.write("xupertv-desktop/bridge/XuperTvBridge.csproj", raw)
 
     def write(self, relative, data):
@@ -72,13 +78,14 @@ class OwnedDesktopInputTest(unittest.TestCase):
              "bytes": len(source.read_bytes()),
              "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
             for source in (self.bridge_source, self.audio_source, self.encoder_source, self.readiness_source, self.http_source,
-                           self.session_source)
+                           self.session_source, self.retirement_source)
         ])
 
     def test_canonical_project_requires_all_compile_members(self):
         original = self.bridge_project.read_bytes()
         for required in ("XuperTvBridge.cs", "BridgeAudioMapping.cs", "BridgeEncoderArguments.cs",
-                         "BridgeHlsReadiness.cs", "BridgeHttpResponse.cs", "BridgeSessionPolicy.cs"):
+                         "BridgeHlsReadiness.cs", "BridgeHttpResponse.cs", "BridgeSessionPolicy.cs",
+                         "BridgeSessionRetirement.cs"):
             declaration = f'<Compile Include="{required}" />'.encode("ascii")
             self.assertIn(declaration, original)
             with self.subTest(required=required):
@@ -88,23 +95,23 @@ class OwnedDesktopInputTest(unittest.TestCase):
 
     def test_unexpected_compile_sequence_is_not_admitted(self):
         original = self.bridge_project.read_bytes()
-        changed = original.replace(b"BridgeHttpResponse.cs", b"__HTTP__").replace(
-            b"BridgeSessionPolicy.cs", b"BridgeHttpResponse.cs").replace(
-            b"__HTTP__", b"BridgeSessionPolicy.cs")
+        changed = original.replace(b"BridgeSessionPolicy.cs", b"__POLICY__").replace(
+            b"BridgeSessionRetirement.cs", b"BridgeSessionPolicy.cs").replace(
+            b"__POLICY__", b"BridgeSessionRetirement.cs")
         self.bridge_project.write_bytes(changed)
         with self.assertRaisesRegex(ValueError, "compile source"):
             crossbuild.source_plan(self.root)
 
     def test_extra_or_nonliteral_compile_members_fail(self):
         original = self.bridge_project.read_bytes()
-        expected = b'<Compile Include="BridgeSessionPolicy.cs" />'
+        expected = b'<Compile Include="BridgeSessionRetirement.cs" />'
         for extra in (
             b'<Compile Include="" />',
             b'<Compile Include="*.cs" />',
-            b'<Compile Include="bridgesessionpolicy.cs" />',
-            b'<Compile Include="sub/BridgeSessionPolicy.cs" />',
-            b'<Compile Include="BridgeSessionPolicy.cs" Condition="false" />',
-            b'<Compile Include="BridgeSessionPolicy.cs"><Link>Other.cs</Link></Compile>',
+            b'<Compile Include="bridgesessionretirement.cs" />',
+            b'<Compile Include="sub/BridgeSessionRetirement.cs" />',
+            b'<Compile Include="BridgeSessionRetirement.cs" Condition="false" />',
+            b'<Compile Include="BridgeSessionRetirement.cs"><Link>Other.cs</Link></Compile>',
             expected + b'<Compile Include="More.cs" />',
             expected + expected,
         ):
@@ -115,7 +122,7 @@ class OwnedDesktopInputTest(unittest.TestCase):
 
     def test_missing_companion_source_fails_even_if_declared(self):
         for source in (self.audio_source, self.encoder_source, self.readiness_source, self.http_source,
-                           self.session_source):
+                           self.session_source, self.retirement_source):
             with self.subTest(source=source):
                 raw = source.read_bytes()
                 source.unlink()
