@@ -162,6 +162,7 @@ sub OnFavoriteChanged(event as Object)
 end sub
 sub OnStatusMessage(event as Object)
     msg = SafeStr(event.GetData())
+    if msg <> SafeStr(m.top.statusMessage) then return
     m.liveStatusLabel.text = msg
     m.liveStatus.visible = (msg <> "" and m.top.displayMode = "fullscreen")
 end sub
