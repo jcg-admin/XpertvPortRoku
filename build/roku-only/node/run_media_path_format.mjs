@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "path-red", "path-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "path-red", "path-green", "mov-red"].includes(phase),
   "Usage: node run_media_path_format.mjs SOURCE BRS red|green|path-red|path-green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -36,10 +36,15 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 2 : phase === "path-red" ? 1 : 0;
+  const fails = phase === "red" ? 4 : phase === "path-red" ? 1 : phase === "mov-red" ? 2 : 0;
   const expected = pathMode
     ? [phase === "path-red" ? "FAIL" : "PASS", "PASS", "PASS"]
-    : phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS", "PASS"] : Array(5).fill("PASS");
+    : [
+      ...Array(2).fill(phase === "red" ? "FAIL" : "PASS"),
+      ...Array(3).fill("PASS"),
+      phase === "green" ? "PASS" : "FAIL", "PASS",
+      phase === "green" ? "PASS" : "FAIL", "PASS",
+    ];
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
   console.log(`SUMMARY ${phase} ${expected.length-fails} PASS ${fails} FAIL`);
