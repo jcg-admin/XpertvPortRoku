@@ -109,6 +109,16 @@ Lista de decisión para las tres recetas propias
      archivo heredado. Así, el ZIP propio precede al Installer, mientras
      Bridge tiene su propia entrada independiente.
 
+   Para obtener ambos planes Desktop sin ejecutarlos, usa
+   ``python -B build/desktop/crossbuild.py --revision OID --version A.B.C``
+   desde una copia limpia del OID exacto y con la versión adjudicada.
+   El plan calcula nombres de salida y argumentos MSBuild, pero declara
+   ``execution: NOT_AUTHORIZED``: no restaura, compila ni escribe
+   distribuibles. Define rutas de salida e intermedios aisladas por
+   producto y requiere por separado las referencias net48 y la
+   configuración NuGet offline verificadas. Los marcadores de autorización,
+   ruta y SHA del ZIP Roku no son credenciales ni permisos.
+
 4. **Verificar salidas y cualificar.** Reúne los tres distribuibles de la
    sección siguiente y verifica el manifiesto y sus SHA-256 contra los
    bytes e identidades del corte. Para los ejecutables, el lector
