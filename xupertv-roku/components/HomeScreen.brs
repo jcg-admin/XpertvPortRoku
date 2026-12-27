@@ -635,6 +635,10 @@ sub OnItemsResp(event as Object)
         if foundAlias and not foundList then failure = "invalid_list"
     end if
     if failure <> ""
+        if m.startupActive = true
+            if TryNextStartupCategory() then return
+            m.startupActive = false
+        end if
         if m.fullPanelWaiting = true
             m.fullPanelWaiting = false
             m.fullPanelMode = "categories"
