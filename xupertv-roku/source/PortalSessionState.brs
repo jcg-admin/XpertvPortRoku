@@ -12,9 +12,6 @@ function v4a20() as String
     b = q9([199,196,124,186,184,195,124,177,187,190,177,124,197,128],79)
     return Left(v4a16(a + q9([167],43) + b) + v4a16(b + a), 48)
 end function
-function v4a19_otaPaths() as Object
-    return ["cachefs:/4d91_ota.dat", "tmp:/4d91_ota.dat"]
-end function
 function v4a21_parseHex(raw as String) as Dynamic
     if raw = invalid then return invalid
     s = raw.Trim()
@@ -25,104 +22,17 @@ function v4a21_parseHex(raw as String) as Dynamic
     if k = invalid or k.ops = invalid or not IsValidStr(SafeStr(k.key)) then return invalid
     return k
 end function
-function v4a19_otaPref(key as String) as String
-    reg = CreateObject("roRegistrySection", "xuper_prefs")
-    if reg <> invalid and reg.Exists(key)
-        return SafeStr(reg.Read(key)).Trim()
-    end if
-    return ""
-end function
-sub v4a19_setOtaPref(otaPath as String, otaGen as String)
-    reg = CreateObject("roRegistrySection", "xuper_prefs")
-    if reg = invalid then return
-    if otaPath = ""
-        reg.Delete("ota_path")
-        reg.Delete("ota_gen")
-    else
-        reg.Write("ota_path", otaPath)
-        reg.Write("ota_gen", otaGen)
-    end if
-    reg.Flush()
-end sub
-function v4a21_readRawActive() as String
-    pkgRaw = SafeStr(ReadAsciiFile(v4a19())).Trim()
-    pkgKit = v4a21_parseHex(pkgRaw)
-    pkgVer = 0
-    if pkgKit <> invalid and pkgKit.kitVersion <> invalid then pkgVer = CoerceInteger(pkgKit.kitVersion)
-    p = v4a19_otaPref("ota_path")
-    if p <> ""
-        otaRaw = SafeStr(ReadAsciiFile(p)).Trim()
-        if otaRaw <> ""
-            otaKit = v4a21_parseHex(otaRaw)
-            if otaKit <> invalid and CoerceInteger(otaKit.kitVersion) >= pkgVer
-                return otaRaw
-            end if
-        end if
-    end if
-    return pkgRaw
-end function
-function v4a21_saveOta(rawHex as String) as Object
-    s = SafeStr(rawHex).Trim()
-    otaKit = v4a21_parseHex(s)
-    if otaKit = invalid then return { ok: false, updated: false, kit: invalid }
-    pkgKit = v4a21_parseHex(SafeStr(ReadAsciiFile(v4a19())))
-    pkgVer = 0
-    if pkgKit <> invalid and pkgKit.kitVersion <> invalid then pkgVer = CoerceInteger(pkgKit.kitVersion)
-    if CoerceInteger(otaKit.kitVersion) < pkgVer
-        return { ok: false, updated: false, kit: invalid }
-    end if
-    curRaw = v4a21_readRawActive()
-    isChanged = (curRaw <> s)
-    savedPath = ""
-    for each p in v4a19_otaPaths()
-        if WriteAsciiFile(p, s)
-            chk = SafeStr(ReadAsciiFile(p)).Trim()
-            if chk = s
-                savedPath = p
-                exit for
-            end if
-        end if
-    end for
-    if savedPath = "" then return { ok: false, updated: false, kit: invalid }
-    v4a19_setOtaPref(savedPath, CreateObject("roDateTime").AsSeconds().ToStr())
-    m.kitCache = invalid
-    m.kitCacheGen = ""
-    return { ok: true, updated: isChanged, kit: otaKit }
-end function
-sub v4a21_resetCache()
-    m.kitCache = invalid
-    m.kitCacheGen = ""
-end sub
 function v4a21_activeKv() as String
     k = v4a21()
     if k <> invalid and IsValidStr(SafeStr(k.kv)) then return SafeStr(k.kv)
     return "49920"
 end function
 function v4a21() as Dynamic
-    curGen = v4a19_otaPref("ota_gen")
-    if m.kitCache <> invalid and SafeStr(m.kitCacheGen) = curGen then return m.kitCache
+    if m.kitCache <> invalid and m.kitCache._source = "pkg" then return m.kitCache
     pkgKit = v4a21_parseHex(SafeStr(ReadAsciiFile(v4a19())))
-    pkgVer = 0
-    if pkgKit <> invalid and pkgKit.kitVersion <> invalid then pkgVer = CoerceInteger(pkgKit.kitVersion)
-    p = v4a19_otaPref("ota_path")
-    if p <> ""
-        otaRaw = SafeStr(ReadAsciiFile(p)).Trim()
-        if otaRaw <> ""
-            otaKit = v4a21_parseHex(otaRaw)
-            if otaKit <> invalid and CoerceInteger(otaKit.kitVersion) >= pkgVer
-                otaKit._source = "ota"
-                m.kitCache = otaKit
-                m.kitCacheGen = curGen
-                return otaKit
-            end if
-        end if
-        ' Si estaba guardado un cachefs/tmp de una versión vieja menor a pkgVer, limpiarlo
-        if pkgKit <> invalid then v4a19_setOtaPref("", "")
-    end if
     if pkgKit = invalid then return invalid
     pkgKit._source = "pkg"
     m.kitCache = pkgKit
-    m.kitCacheGen = curGen
     return pkgKit
 end function
 function v4a22() as Boolean

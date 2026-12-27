@@ -69,6 +69,22 @@ class OwnedSourceStageTest(unittest.TestCase):
                 with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "version"):
                     self.prepare(Path(tmp) / "invalid")
 
+    def test_owned_gate_rejects_legacy_ota_runtime_dependencies(self):
+        literals = (
+            b"hgarpersonal-ops/XpertvPortRoku",
+            b"ota_path",
+            b"ota_gen",
+            b"cachefs:/4d91_ota.dat",
+            b"tmp:/4d91_ota.dat",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            for token in literals:
+                with self.subTest(token=token):
+                    self.files["source/Main.brs"] = b'sub Main()\n    value = "' + token + b'"\nend sub'
+                    with self.assertRaisesRegex(ValueError, "Legacy OTA dependency"):
+                        self.prepare(Path(tmp) / token.hex())
+                    self.assertFalse((Path(tmp) / token.hex()).exists())
+
     def test_unchanged_gate_blocks_bridge_constructor(self):
         self.files["source/Main.brs"] = b'CreateObject("roSGNode", "BridgeTask")'
         with tempfile.TemporaryDirectory() as tmp:

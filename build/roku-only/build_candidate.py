@@ -85,6 +85,11 @@ def validate(stage, inventory, *, owned=False):
         data = (stage / path).read_bytes()
         if PurePosixPath(path).suffix not in {".brs", ".xml", ".json"} and path != "manifest":
             continue
+        if owned and re.search(
+            rb"hgarpersonal-ops/XpertvPortRoku|\bota_(?:path|gen)\b|(?:cachefs|tmp):/4d91_ota\.dat",
+            data, re.IGNORECASE,
+        ):
+            raise ValueError(f"Legacy OTA dependency in {path}")
         allowed_loopback = {"components/5ac93.brs", "components/Tasks/TsAudioProxy.brs"}
         scan = data.replace(b"127.0.0.1", b"localhost") if path in allowed_loopback else data
         if owned and path == "components/VideoPlayer.brs":
