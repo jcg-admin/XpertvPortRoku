@@ -13,8 +13,8 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
-  "Usage: node run_vod_poster_notify.mjs SOURCE BRS red|green");
+assert.ok(source && brs && ["red", "green", "privacy-red", "privacy-green"].includes(phase),
+  "Usage: node run_vod_poster_notify.mjs SOURCE BRS red|green|privacy-red|privacy-green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
@@ -32,11 +32,20 @@ try {
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
-  process.stdout.write(result.stdout);
+  if (!phase.startsWith("privacy-")) process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const fails = phase === "red" ? 2 : 0;
   assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(4-fails).fill("PASS")]);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
+  if (phase.startsWith("privacy-")) {
+    const coverLines = result.stdout.split(/\r?\n/).filter((line) => line.startsWith("[XuperCover]"));
+    assert.equal(coverLines.length, 2);
+    const rawPayloadCount = coverLines.filter((line) =>
+      /fixture-valid-update|fixture-current-logo/.test(line)).length;
+    const expectedRawCount = phase === "privacy-red" ? 2 : 0;
+    assert.equal(rawPayloadCount, expectedRawCount, "Unexpected number of raw cover payloads");
+    console.log(`COVER_DIAGNOSTICS ${coverLines.length} RAW_PAYLOADS ${rawPayloadCount}`);
+  }
   console.log(`SUMMARY ${phase} ${4-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
