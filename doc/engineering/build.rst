@@ -45,7 +45,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
        fixtures de navegación conservaron sus bytes y 57 controles
        produjeron la misma salida antes y después. En un lote posterior,
        seis fixtures de transporte conservaron su comportamiento en
-       23 controles equivalentes.
+       23 controles equivalentes. La preparación reconoce un solo
+       sitio de loopback Live en la ruta versionada correspondiente y
+       rechaza sitios duplicados y otros literales privados: 15/15 y
+       validación real de preparación, sin generar ZIP. Evidencia:
+       ``.agents/workspace/build-engineering/runs/coord-owned-live-transport-stage/checks.log``.
      - Los nombres con guion bajo ya no aparecen en los scripts de
        producto de este corte; todavía quedan pruebas propias con esa
        grafía, por ejemplo ``bridge_transport.brs`` y
@@ -95,7 +99,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        de Live: ocho controles dirigidos y cuatro de arranque
        conservaron su salida. Borrar Historial retira también las
        filas base antes de recibir un filtro tardío; quedan vacíos
-       ambos estados: RED 9/11; GREEN 11/11.
+       ambos estados: RED 9/11; GREEN 11/11. Si el catálogo está
+       cargando o en error, terminar la sonda de códec no oculta
+       ese estado: RED 6/8; GREEN 8/8.
      - Confirmar catálogo Live/VOD, selección y retorno de foco con control
        remoto, recuperación tras cambio de red y respuesta tardía sin
        sustituir el estado vigente. Separar silencio de red, rechazo y
@@ -104,6 +110,8 @@ recibo; no acredita la cualificación del ZIP o EXE.
      - ``PortalRouting.brs`` separa el conjunto de hosts, la preferencia
        guardada y el orden de rutas sin cambiar hosts predeterminados:
        12 controles de inventario y seis de límites equivalentes.
+       ``PortalRetrySchedule.brs`` separa la programación de
+       reintentos: 11 controles equivalentes, sin acceso real.
      - Verificar transporte, renovación y entrega al dueño vigente.
        La extracción no acredita acceso real.
    * - Roku: Live, VOD, audio y subtítulos
@@ -145,8 +153,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        retirada cuando la selección vigente no está reproduciendo
        (RED 18/20; GREEN 20/20). VOD descarta avisos con identidad
        de título reemplazada o eliminada (RED 6/8; GREEN 8/8).
-       Dos intentos del mismo título y con el mismo estado todavía requieren un evento
-       que identifique al intento que lo emitió.
+       Los errores de un nodo Live retirado se descartan incluso con
+       la misma generación, y un error Live no interrumpe VOD:
+       RED 6/8; GREEN 8/8. Aún falta atribuir avisos escalares
+       idénticos del mismo título e intento aparente.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
        distinguir primer cuadro/audio de continuidad, cambiar fuente o
        canal, y comprobar pista de audio, subtítulos y recuperación.
@@ -162,11 +172,14 @@ recibo; no acredita la cualificación del ZIP o EXE.
        del formulario: cuatro controles equivalentes con dobles, sin
        ejecutar WinForms. ``BridgeTcpListenerLifecycle.cs`` separa
        enlace, despacho y parada del listener: tres controles
-       equivalentes con dobles, sin sockets reales. El preflight
+       equivalentes con dobles. Seis controles adicionales ejecutaron
+       sockets Linux de loopback con puerto efímero, incluidos dos ciclos
+       consecutivos de parada, espera y reinicio, sin cambios a la
+       fuente productiva validada en el preflight anterior. El preflight
        verificó once fuentes y 12 referencias net48 fuera de línea;
        se conservaron 29 controles de disposición, sin generar EXE.
-     - Verificar el parser HTTP y el listener TCP real sin alterar el
-       contrato. La separación del listener no acredita el parser.
+     - Verificar el parser HTTP y el listener TCP en Windows sin alterar
+       el contrato. Loopback de Linux no acredita el parser.
        La equivalencia del escritor no acredita esa separación ni
        el funcionamiento de WinForms en Windows.
        Con el EXE propio en Windows, abrir/cerrar la UI e iniciar/detener
