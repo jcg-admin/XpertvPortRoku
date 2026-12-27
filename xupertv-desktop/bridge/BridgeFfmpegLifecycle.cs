@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics;
 
 namespace XuperTvBridge
@@ -15,6 +16,12 @@ namespace XuperTvBridge
                 RedirectStandardOutput = false,
                 CreateNoWindow = true
             };
+        }
+
+        private void ObserveTranscodeDiagnostic(string data)
+        {
+            if (data != null && data.IndexOf("Error", StringComparison.OrdinalIgnoreCase) >= 0)
+                Log("FFmpeg informó un error de transcodificación.");
         }
 
         private void ObserveTranscodeExit(Process proc)

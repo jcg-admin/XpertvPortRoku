@@ -522,11 +522,7 @@ namespace XuperTvBridge
             ProcessStartInfo psi = BuildTranscodeStartInfo(ffmpegPath, args);
 
             Process proc = new Process { StartInfo = psi, EnableRaisingEvents = true };
-            proc.ErrorDataReceived += (s, ev) =>
-            {
-                if (ev.Data != null && ev.Data.IndexOf("Error", StringComparison.OrdinalIgnoreCase) >= 0)
-                    Log("FFmpeg informó un error de transcodificación.");
-            };
+            proc.ErrorDataReceived += (s, ev) => ObserveTranscodeDiagnostic(ev.Data);
             proc.Exited += (s, ev) => ObserveTranscodeExit(proc);
 
             lock (procLock)
