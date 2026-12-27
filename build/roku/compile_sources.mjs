@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const root = resolve(here, "../../..");
+const root = resolve(here, "../..");
 const profile = join(here, "compile-profile.json");
 const publishedLock = join(root, "build/toolchain/bsc/package-lock.json");
 const expectedKeys = ["copyToStaging", "createPackage", "deploy", "node", "purpose", "schema"];

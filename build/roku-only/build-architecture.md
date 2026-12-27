@@ -30,7 +30,7 @@ Con Node 22.16.0 y npm 10.9.2 ya cualificados:
     cp build/toolchain/bsc/package.json build/toolchain/bsc/package-lock.json "$toolchain/"
     npm ci --prefix "$toolchain" --ignore-scripts --no-audit --no-fund
     XPR_BSC_TOOLCHAIN="$toolchain" node --test build/roku-only/node/compile_sources*.test.mjs
-    node build/roku-only/node/compile_sources.mjs --toolchain "$toolchain"
+    node build/roku/compile_sources.mjs --toolchain "$toolchain"
     python -B build/roku-only/verify_product_identity_stage.py --toolchain "$toolchain"
 
 El driver coteja versión y lock, crea un proyecto temporal controlado y

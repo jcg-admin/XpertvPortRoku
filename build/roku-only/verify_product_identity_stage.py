@@ -142,7 +142,7 @@ def main():
         stage = Path(directory)
         original, active = stage_identity(stage)
         result = subprocess.run(
-            ["node", str(Path(__file__).resolve().parent / "node/compile_sources.mjs"),
+            ["node", str(Path(__file__).resolve().parents[1] / "roku/compile_sources.mjs"),
              "--source", str(stage), "--toolchain", str(toolchain)],
             check=True, capture_output=True, text=True, timeout=150)
         compiler = json.loads(result.stdout)

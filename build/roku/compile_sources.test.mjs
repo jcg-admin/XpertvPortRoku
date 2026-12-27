@@ -4,7 +4,7 @@ import test from "node:test";
 import { compilerArgs, flags, validatePolicy, verifyLock } from "./compile_sources.mjs";
 
 const policy = JSON.parse(readFileSync(new URL("compile-profile.json", import.meta.url), "utf8"));
-const locked = readFileSync(new URL("../../toolchain/bsc/package-lock.json", import.meta.url));
+const locked = readFileSync(new URL("../toolchain/bsc/package-lock.json", import.meta.url));
 
 test("Validation cannot opt into packaging, staging, deployment or plugins", () => {
   validatePolicy(policy);
