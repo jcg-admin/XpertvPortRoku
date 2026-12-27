@@ -6,7 +6,11 @@ Actividades al 12 de diciembre de 2026
    Para la recepción Windows del 27 de diciembre, consulta
    :doc:`planning/execution-populations`. Stage 2 registra 31
    controles portables en Windows en una población separada.
-   No modifica indicadores vigentes, Windows 0007 ni cualificación nativa.
+   En el corte histórico ``d7566996`` se verificaron aparte 9 controles
+   TCP de listener y 19 de sesión con arneses .NET Framework en Windows.
+   Los 28 controles no se agregan a Stage 2, a Windows 0007 ni a la
+   cualificación del producto actual. WinForms, FFmpeg real y Roku
+   físico no quedan acreditados por estos arneses.
 
 Base de trabajo
 ---------------

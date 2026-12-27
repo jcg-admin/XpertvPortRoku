@@ -117,10 +117,11 @@
         ".agents/workspace/build-engineering/runs/coord-owned-recipes/receipt.json",
         ".agents/tools/tests/test_bridge_desktop_output.py",
         ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/bridge-preflight.json",
-        "doc/project-management/planning/quality/windows-desktop-partial.json"
+        "doc/project-management/planning/quality/windows-desktop-partial.json",
+        "doc/project-management/planning/quality/windows-desktop-resume.json"
       ],
       "done": "Construir y verificar Bridge como producto net48 opcional, sin exigirlo para reproducción Roku.",
-      "residual": "Bridge propio 2.0.57: Restore y ResolveReferences offline aprobados en Linux, con 12 referencias del paquete net48 fijado. Cualificación Windows de transporte, sesión y STOP pendiente. En el corte d7566996 se acreditan Restore, ResolveReferences y compilación del listener. Las nueve etiquetas nativas no cierran el listener sin un código de salida; sesiones (19 en ese corte) no ejecutadas.",
+      "residual": "Bridge propio 2.0.57: Restore y ResolveReferences offline aprobados en Linux con 12 referencias fijadas. La recepción complementaria d7566996 verifica 9 controles TCP del listener y 19 de sesión bajo .NET Framework en Windows; no se transfieren al Bridge vigente. Quedan cualificación del producto actual, WinForms, FFmpeg real y ejecución integral de sesión.",
       "priority": "P0"
     },
     {
@@ -321,10 +322,11 @@
       "evidence": [
         "doc/project-management/planning/backlog/direct-obligations.json",
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
-        "doc/project-management/planning/execution-populations.rst"
+        "doc/project-management/planning/execution-populations.rst",
+        "doc/project-management/planning/quality/windows-desktop-resume.json"
       ],
       "done": "Cualificar el ZIP por carga manual con Roku físico y Bridge en Windows por revisión exacta y SHA-256.",
-      "residual": "No repetir 0007 ni heredar sus resultados. Registrar carga, reemplazo o recarga manual verificada de Roku y los casos de Bridge Windows en poblaciones separadas. Stage 1 acredita preparación y Stage 2 documenta 31 controles portables en Windows; ninguno ejecuta la cualificación net48/WinForms ni Roku físico.",
+      "residual": "No repetir 0007 ni heredar sus resultados. Registrar carga, reemplazo o recarga manual verificada de Roku y los casos de Bridge Windows en poblaciones separadas. Stage 1 acredita preparación y Stage 2 documenta 31 controles portables en Windows. El corte histórico d7566996 acredita 9 controles TCP y 19 de sesión con arneses .NET Framework; no acredita el Bridge actual, WinForms ni Roku físico.",
       "priority": "P0"
     },
     {

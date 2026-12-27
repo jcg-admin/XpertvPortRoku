@@ -172,9 +172,51 @@ def apply_windows_desktop_partial(root, sheets, summary):
     ])
 
 
+RESUME_RECEIPT = "doc/project-management/planning/quality/windows-desktop-resume.json"
+RESUME_AUTHORITY = "8c813b76f25f1d81ba6b6fa7b0bb82c4f372502c"
+RESUME_ARCHIVE_SHA = "d2147cadde9684e34c32a511aa273954bd5f82355250a6ef45133c528e5c9fab"
+
+
+def apply_windows_desktop_resume(root, sheets, summary):
+    """Proyecta el complemento 9+19 sin sumar otras campañas."""
+    path = root / RESUME_RECEIPT
+    if not path.is_file():
+        return
+    raw = path.read_bytes()
+    require(raw == audit.git(root, "show", f"{RESUME_AUTHORITY}:{RESUME_RECEIPT}"),
+            "Windows resume receipt differs from its committed bytes")
+    receipt = json.loads(raw)
+    require(receipt["record"] == "XPR-WIN-D756-NATIVE-RESUME"
+            and receipt["revision"] == PARTIAL_REVISION
+            and receipt["previous_receipt"] == PARTIAL_RECEIPT
+            and receipt["archive"]["sha256"] == RESUME_ARCHIVE_SHA
+            and receipt["disposition"] == "VERIFIED_NATIVE_HARNESSES_SCOPED"
+            and receipt["native_reexecuted"] is False
+            and receipt["product_acceptance"] is False
+            and receipt["successor"]["disposition"] == "REVALIDATION_REQUIRED",
+            "Windows resume receipt scope")
+    for name, count in (("listener", 9), ("session", 19)):
+        check = receipt["checks"][name]
+        require((check["state"], check["exit_code"], check["pass_labels"], check["stderr_bytes"])
+                == ("PASS", 0, count, 0), f"Windows resume {name} results")
+    summary["windows_desktop_resume"] = {
+        "record": receipt["record"], "revision": PARTIAL_REVISION,
+        "scope": "historical_harnesses_only", "listener_pass": 9, "session_pass": 19,
+        "native_harness_pass": 28, "additional_current_cases": 0,
+        "native_reexecuted": False, "product_acceptance": False,
+        "successor": "REVALIDATION_REQUIRED",
+    }
+    sheets["Traceability Matrix"]["rows"].append([
+        RESUME_RECEIPT, "EVIDENCES", "XPR-COORD-OBL-NATIVE",
+        "9 TCP y 19 de sesión en corte histórico; sin cualificación del sucesor.",
+        RESUME_RECEIPT,
+    ])
+
+
 def apply(root, sheets, summary):
     """Registra la campaña única y sus límites, sin cambiar las 113 filas históricas."""
     apply_windows_desktop_partial(root, sheets, summary)
+    apply_windows_desktop_resume(root, sheets, summary)
     report, results = verify_campaign(root)
     evidence = RUN + "native-stdout.log"
     receipt = RUN + "xpr-native-0007-final-verification.json"
