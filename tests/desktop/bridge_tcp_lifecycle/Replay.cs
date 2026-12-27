@@ -41,7 +41,12 @@ internal sealed partial class Replay
         public bool IsBackground { get; set; }
         public bool Started { get; private set; }
         public Thread(Action entry) { this.entry = entry; }
-        public void Start() { Started = true; }
+        internal static bool FailStart;
+        public void Start()
+        {
+            if (FailStart) throw new InvalidOperationException("Fixture worker start rejected");
+            Started = true;
+        }
         public void Run() { entry(); }
     }
 
@@ -132,6 +137,20 @@ internal sealed partial class Replay
             Check(unavailable.listener.Client.Disposals == 1 && unavailable.handled == 0,
                 throws ? "Throwing dispatch disposes unassigned client" : "Rejected dispatch disposes unassigned client");
         }
+        var failed = new Replay();
+        Thread.FailStart = true;
+        bool reported = false;
+        try { failed.StartTcpListener(); }
+        catch (InvalidOperationException error)
+        {
+            reported = error.Message == "Fixture worker start rejected";
+        }
+        finally { Thread.FailStart = false; }
+        Check(reported && !failed.running && failed.listener.Stops == 1 && failed.acceptThread == null,
+            "Failed accept worker rolls back listener startup");
+        failed.StartTcpListener();
+        Check(failed.running && failed.acceptThread.Started, "Listener can start after worker startup failure");
+        failed.StopTcpListener();
         return 0;
     }
 }
