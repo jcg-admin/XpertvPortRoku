@@ -5,7 +5,7 @@ function PlayerCall(name as String, value as String) as Boolean
     m.calls.Push(name + ":" + value)
     return false
 end function
-sub RequestFullLiveChannel(idx as Integer)
+sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     m.requested = idx
 end sub
 sub LoadItemsForCurrentCategory()
@@ -102,6 +102,7 @@ sub Main()
     check_value("Loading guide consumes direction without changing cursor", true, handled and m.fullPanelMode = "loading" and m.fullPanelCursor = 0)
     m.fullPanelMode = "channels"
     m.fullPanelCursor = 1
+    m.gridState = "ready"
     handled = HandleFullLiveKey("OK")
     check_value("Channel confirmation remembers cursor and requests selection", true, handled and m.fullPanelMode = "" and m.fullPanelPositions.synthetic = 1 and m.requested = 1)
     m.navIdx = 0
@@ -126,6 +127,20 @@ sub Main()
         m.gridState = "ready"
         HandleFullLiveKey("right")
         check_value("Ready grid opens the focused channel favorite control", true, m.fullPanelMode = "channels" and m.fullPanelCursor = m.gridIdx and m.fullPanelFavFocus)
+    end if
+    if IncludeClosedGuideCases()
+        m.fullPanelMode = "channels"
+        m.fullPanelFavFocus = false
+        m.gridState = "error"
+        m.requested = invalid
+        HandleFullLiveKey("back")
+        HandleFullLiveKey("back")
+        before = m.cancelCount
+        HandleFullLiveKey("down")
+        check_value("Closed guide cannot tune stale channels or cancel current recovery", true, m.fullPanelMode = "" and m.requested = invalid and m.cancelCount = before)
+        m.gridState = "ready"
+        HandleFullLiveKey("down")
+        check_value("Ready catalog can still tune the next channel", 1, m.requested)
     end if
     print "FAILURES="; m.failures.ToStr()
 end sub

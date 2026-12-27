@@ -17,6 +17,8 @@ const navigation = readFileSync(join(source, "components/LiveRemoteNavigation.br
 const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
 const parts = [
   routine(home, "OpenFullLivePanel"),
+  routine(navigation, "RequestFullLiveChannel"),
+  `function IncludeClosedGuideCases() as Boolean\nreturn ${!["red", "guide-red"].includes(phase)}\nend function`,
   `function IncludeOpenGuideCases() as Boolean\nreturn ${phase !== "red"}\nend function`,
   ...["HandleFullLiveKey", "ShowFullLiveCategories", "ExitLiveFullscreen", "SelectFullLiveCategory"]
     .map((name) => routine(navigation, name)),
@@ -35,6 +37,7 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = [...Array(8).fill("PASS"), phase === "red" ? "FAIL" : "PASS", "PASS"];
   if (phase !== "red") expected.push(phase === "guide-red" ? "FAIL" : "PASS", "PASS");
+  if (!["red", "guide-red"].includes(phase)) expected.push(phase === "channel-red" ? "FAIL" : "PASS", "PASS");
   assert.deepEqual(outcomes, expected);
   const failures = outcomes.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
