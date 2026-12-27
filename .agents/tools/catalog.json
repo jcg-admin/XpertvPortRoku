@@ -175,7 +175,7 @@
       "path": "build/desktop/crossbuild.py",
       "purpose": "Plan de entradas Desktop propias sin activar compiladores",
       "disposition": "source_only",
-      "sha256": "a9024da4931cdfbff2d279cb2eb8e17e44f1906460827070c64d243ca366d3a4"
+      "sha256": "531aa7874622c885176c6a718d82577b8777cb780e23eeaff0c912226bfda21f"
     },
     {
       "path": ".agents/tools/deadline.py",

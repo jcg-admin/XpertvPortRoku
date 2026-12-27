@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,6 +23,18 @@ def file_identity(root, path):
     }
 
 
+def verify_compile_input(project, source):
+    """Comprueba las declaraciones locales; no evalúa ni ejecuta MSBuild."""
+    try:
+        tree = ET.fromstring(project.read_bytes())
+    except ET.ParseError as error:
+        raise ValueError(f"Invalid Desktop project XML: {project.name}") from error
+    defaults = [item.text for item in tree.findall("./PropertyGroup/EnableDefaultCompileItems")]
+    includes = [item.attrib for item in tree.iter("Compile")]
+    if tree.tag != "Project" or defaults != ["false"] or includes != [{"Include": source.name}]:
+        raise ValueError(f"Unexpected compile source in Desktop project: {project.name}")
+
+
 def source_plan(root):
     """Identifica fuentes y proyectos activos sin construir artefactos."""
     root = root.resolve(strict=True)
@@ -37,6 +50,7 @@ def source_plan(root):
         project = path.with_suffix(".csproj")
         if not project.is_file() or project.resolve(strict=True) != project:
             raise ValueError(f"Missing or indirect Desktop project: {project.relative_to(root)}")
+        verify_compile_input(project, path)
         plan[component] = file_identity(root, path)
         plan[component]["project"] = file_identity(root, project)
     return plan
