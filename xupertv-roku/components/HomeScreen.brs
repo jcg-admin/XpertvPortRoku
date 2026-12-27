@@ -4225,6 +4225,8 @@ sub Select_()
             else
                 LoadItemsForCurrentCategory()
             end if
+        else if m.gridState = "empty" and m.vodFilter <> "all" and m.rawItems.Count() > 0
+            MaybeLoadMoreVod()
         else if m.gridState = "ready"
             OpenItem(m.gridIdx)
         end if
