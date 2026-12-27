@@ -1567,7 +1567,12 @@ sub OnVideoState(event as Object)
         if m.osdMode = "vod" and m.pendingVodSeek <> invalid and m.pendingVodSeek > 0
             seekTarget = m.pendingVodSeek
             m.pendingVodSeek = 0
-            m.video.seek = seekTarget
+            duration = m.video.duration
+            if duration <> invalid and duration > 0
+                lastSafePosition = Int(duration) - 2
+                if seekTarget > lastSafePosition then seekTarget = lastSafePosition
+            end if
+            if seekTarget > 0 then m.video.seek = seekTarget
         end if
         if m.osdMode = "vod" and m.osd.visible
             UpdateVodOsdMeta()
