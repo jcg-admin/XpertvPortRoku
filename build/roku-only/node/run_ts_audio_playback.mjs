@@ -14,7 +14,7 @@ function routine(data, symbol) {
 const [source, brs] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_ts_audio_playback.mjs SOURCE BRS");
 const read = (path) => readFileSync(join(source, path), "utf8");
-const player = read("components/VideoPlayer.brs");
+const player = read("components/TsAudioPlayback.brs");
 const parts = [
   ...["StopTsProxy", "OnTsProxyReady", "OnTsProxyError", "OnTsProxyTracks"]
     .map((name) => routine(player, name)),
