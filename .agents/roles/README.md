@@ -8,6 +8,29 @@ Coordinación integra y resuelve discrepancias. Calidad revisa de forma
 independiente el resultado que no produjo. Dirección conserva las decisiones
 reservadas descritas en [Continuidad](../../doc/project-management/planning/coordination-continuity.rst).
 
+## Asignación dinámica
+
+Un rol define responsabilidades; una instancia ejecuta un encargo. El número
+de roles no limita las instancias: abre otra del mismo rol si hay rutas o
+verificaciones independientes, hay capacidad real y la coordinación cuesta
+menos que esperar. Registra por separado asignación, ejecución y resultado.
+Aísla los cambios que puedan coincidir y reasigna al terminar. No cuentes
+como concurrente un encargo sin ejecución simultánea comprobada.
+
+Define un rol permanente aquí sólo si queda una responsabilidad sin cubrir,
+sus criterios del Sprint y fronteras de archivos están claros, reasignar no
+basta y se puede verificar su aporte. Una comprobación puntual, como
+reproducir el paso del proxy HLS al reproductor, basta como otra instancia de
+Quality; no requiere un sexto rol. Crea una Skill canónica sólo para una
+capacidad recurrente que no cubran las herramientas o Skills existentes.
+
+Mantén `AGENTS.md` y `.agents/` como autoridad. Las adaptaciones para el
+motor, si hacen falta, se derivan de ésta, de preferencia fuera del repositorio.
+Referencias: [AGENTS.md](https://agents.md/),
+[Agent Skills](https://agentskills.io/specification),
+[Codex](https://developers.openai.com/codex/multi-agent) y
+[Claude Code](https://code.claude.com/docs/en/sub-agents).
+
 ## Roku Engineering
 
 - **Responsabilidad y alcance:** evolucionar el canal, SceneGraph y su autonomía
