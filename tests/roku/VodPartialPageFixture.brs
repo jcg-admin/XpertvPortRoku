@@ -126,6 +126,7 @@ sub Main()
     CheckContinueFilteredCatalog()
     CheckFilteredContinuationNotice()
     CheckLockedCategoryRetiresVodPage()
+    CheckActualVodCategorySwitch()
     CheckMalformedLaterPage()
     CheckPartialBackFocus()
     CheckFilterDuringPartialRetry()
@@ -400,4 +401,24 @@ sub CheckPartialBackFocus()
     check_value("Back opens the current categories without retrying the failed page", true, handled and m.region = "cats" and m.vodFailedPage = 2 and FormatJson(m.requests) = "[2]")
     Select_()
     check_value("Reentering partial results preserves the selected row and retry", true, m.region = "grid" and m.gridIdx = 1 and m.rowOffset = 3 and m.items[m.gridIdx].contentId = "B" and m.vodFailedPage = 2 and FormatJson(m.requests) = "[2]")
+end sub
+
+function IsFavCat(category as Object) as Boolean
+    return false
+end function
+sub CheckActualVodCategorySwitch()
+    PreparePage()
+    m.player = {visible:false}
+    m.categories.Push({tag:"different-category"})
+    OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
+    RetryFailedVodPage()
+    previousRetry = m.itemTask
+    ChooseCat(1)
+    currentCategory = m.itemTask
+    check_value("Changing category stops the explicit retry", true, previousRetry.control = "STOP" and not currentCategory.IsSameNode(previousRetry))
+    check_value("New category starts page one without inheriting rows or retry", true, m.catIdx = 1 and m.items.Count() = 0 and m.vodPage = 0 and m.pendingVodPage = 1 and m.vodFailedPage = invalid and FormatJson(m.requests) = "[2,2,1]")
+    OnVodPageResp(EventFor(previousRetry, {assetList:[{contentId:"late-old-category"}],totalSize:3}))
+    check_value("Retired retry cannot consume the current category task", true, m.itemTask.IsSameNode(currentCategory) and m.items.Count() = 0 and m.gridState = "loading")
+    OnVodPageResp(EventFor(currentCategory, {assetList:[{contentId:"current-category"}],totalSize:1}))
+    check_value("Only the current category owns published rows", true, m.items.Count() = 1 and m.items[0].contentId = "current-category" and m.gridIdx = 0 and m.rowOffset = 0)
 end sub
