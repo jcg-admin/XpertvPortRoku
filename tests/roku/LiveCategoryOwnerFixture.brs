@@ -127,6 +127,7 @@ sub Main()
     CheckLocalCategory(true, "favorite")
     if CheckMalformedRecovery() then VerifyMalformedReplyRecovery()
     if CheckUnavailableStart() then VerifyUnavailableStart()
+    if IncludeStartupMalformedCase() then VerifyStartupMalformedReply()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -152,4 +153,20 @@ sub VerifyUnavailableStart()
     LoadItemsForCurrentCategory()
     OnItemsResp({owner:m.futureTask, value:{channelList:[{id:"recovered"}]}, GetRoSGNode:EventNode, GetData:EventData})
     check_value("A new request can restore the current rows", true, m.gridState = "ready" and m.items[0].id = "recovered" and m.itemCache["live:23"][0].id = "recovered")
+end sub
+
+function TryNextStartupCategory() as Boolean
+    m.startupAttempts += 1
+    return true
+end function
+
+sub VerifyStartupMalformedReply()
+    m.startupActive = true
+    m.startupAttempts = 0
+    m.errorCount = 0
+    owner = {id:"startup", IsSameNode:SameNode}
+    m.itemTask = owner
+    m.activeItemCacheKey = "first"
+    OnItemsResp({owner:owner, value:{channelList:[false]}, GetRoSGNode:EventNode, GetData:EventData})
+    check_value("Malformed startup response tries the next category without publishing", true, m.startupAttempts = 1 and m.errorCount = 0 and m.itemTask = invalid and m.activeItemCacheKey = invalid)
 end sub
