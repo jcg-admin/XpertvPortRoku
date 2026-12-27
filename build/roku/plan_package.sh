@@ -1,16 +1,18 @@
 #!/bin/sh
-# Prepara el plan o consulta autoridad; nunca ejecuta build ni empaquetado.
+# Prepara fuentes y empaqueta sólo con ambas autorizaciones verificadas.
 set -eu
 
 usage() {
     printf '%s\n' 'Usage: sh build/roku/plan_package.sh plan FULL_COMMIT' \
-        '       sh build/roku/plan_package.sh check-authority FULL_COMMIT EVIDENCE_JSON' >&2
+        '       sh build/roku/plan_package.sh check-authority FULL_COMMIT EVIDENCE_JSON' \
+        '       sh build/roku/plan_package.sh package FULL_COMMIT EVIDENCE_JSON AUTH_JSON AUTH_SHA256 OUTPUT' >&2
     exit 2
 }
 
 case "${1-}" in
     plan) [ "$#" -eq 2 ] || usage ;;
     check-authority) [ "$#" -eq 3 ] || usage ;;
+    package) [ "$#" -eq 6 ] || usage ;;
     *) usage ;;
 esac
 mode=$1
@@ -36,10 +38,25 @@ if [ "$mode" = check-authority ]; then
     exec "$python" -B "$root/build/roku/verify_qualification_gate.py" "$3" \
         --revision "$revision" --action packaging
 fi
+if [ "$mode" = package ]; then
+    if gate_result=$("$python" -B "$root/build/roku/verify_qualification_gate.py" "$3" \
+        --revision "$revision" --action packaging); then
+        printf '%s\n' "$gate_result" >&2
+    else
+        status=$?
+        printf '%s\n' "$gate_result"
+        exit "$status"
+    fi
+fi
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/xpr-roku-package-plan.XXXXXX")
 trap 'rm -rf "$work"' 0
 trap 'exit 1' HUP INT TERM
 "$python" -B "$root/build/roku/prepare_sources.py" --revision "$revision" \
     --proof "$work/receipt.json" "$work/source"
-cat "$work/receipt.json"
+if [ "$mode" = plan ]; then
+    cat "$work/receipt.json"
+else
+    "$python" -B "$root/build/declarative/package_channel.py" "$work/source" "$6" "$4" \
+        --authorization-sha256 "$5" --revision "$revision" --profile owned-roku --gate-evidence "$3"
+fi

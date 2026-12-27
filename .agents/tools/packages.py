@@ -41,6 +41,16 @@ def build(root, target):
             archive.writestr(zipfile.ZipInfo(name), data, zipfile.ZIP_DEFLATED, 6)
 
 
+def build_canonical(root, target):
+    """Empaqueta miembros ordenados sin variaciones de zlib o plataforma."""
+    with zipfile.ZipFile(target, "x", compression=zipfile.ZIP_STORED) as archive:
+        for name, data in sorted(members(root)):
+            item = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+            item.create_system = 3
+            item.external_attr = 0o100644 << 16
+            archive.writestr(item, data)
+
+
 def inventory(path):
     entries = {}
     with zipfile.ZipFile(path) as archive:
