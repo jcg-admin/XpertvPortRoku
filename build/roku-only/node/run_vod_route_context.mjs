@@ -13,8 +13,8 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["green", "index-red"].includes(phase),
-  "Usage: node run_vod_route_context.mjs SOURCE BRS green|index-red");
+assert.ok(source && brs && ["green", "index-red", "producer"].includes(phase),
+  "Usage: node run_vod_route_context.mjs SOURCE BRS green|index-red|producer");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
@@ -22,10 +22,14 @@ const read = (...names) => {
 };
 const path = join(source, "components/VodSourceProbe.brs");
 const probe = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
-const parts = [routine(probe, "OnVodHostPicked"), routine(probe, "PlayVodUrlAt"),
-  readFileSync(new URL("VodRouteContextFixture.brs", import.meta.url), "utf8"),
-  readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
-if (probe.includes("ResolveVodRouteContext(")) {
+const producer = phase === "producer";
+const parts = producer
+  ? [routine(read("components/Tasks/VodProbeTask.brs"), "Probe")]
+  : [routine(probe, "OnVodHostPicked"), routine(probe, "PlayVodUrlAt")];
+const fixture = producer ? "VodProbeSelectionFixture.brs" : "VodRouteContextFixture.brs";
+parts.push(readFileSync(new URL(fixture, import.meta.url), "utf8"),
+  readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
+if (!producer && probe.includes("ResolveVodRouteContext(")) {
   parts.push(read("source/VodRouteContext.brs"));
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
@@ -38,7 +42,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = phase === "index-red" ? [...Array(8).fill("PASS"),"FAIL","PASS","FAIL"] : Array(11).fill("PASS");
+  const expected = phase === "index-red" ? [...Array(8).fill("PASS"),"FAIL","PASS","FAIL"] : Array(producer ? 3 : 11).fill("PASS");
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter((status) => status === "FAIL").length;
   assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), "FAILURES= " + fails);
