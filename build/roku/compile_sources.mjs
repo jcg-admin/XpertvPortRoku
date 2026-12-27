@@ -11,6 +11,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../..");
 const profile = join(here, "compile-profile.json");
 const publishedLock = join(root, "build/toolchain/bsc/package-lock.json");
+// Conserva los mismos globs del BrighterScript fijado; ahora son explícitos.
+const compileGlobs = ["source/**/*.*", "components/**/*.*", "images/**/*.*", "locale/**/*", "manifest"];
+const sourceDirectories = ["source", "components", "images", "locale"];
+const compileOptions = { files: compileGlobs, plugins: [], createPackage: false,
+  copyToStaging: false, deploy: false };
+const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const expectedKeys = ["copyToStaging", "createPackage", "deploy", "node", "purpose", "schema"];
 
 export function validatePolicy(policy) {
@@ -65,38 +71,61 @@ function invoke(compiler, args, cwd) {
   return result.stdout.trim();
 }
 
-export function validateSourceRoot(path) {
+function inspectSourceRoot(path) {
   const source = realpathSync(path);
   const manifest = lstatSync(join(source, "manifest"));
-  const sourceDir = lstatSync(join(source, "source"));
-  const components = lstatSync(join(source, "components"));
-  if ([manifest, sourceDir, components].some((entry) => entry.isSymbolicLink())) {
+  if (manifest.isSymbolicLink()) {
     throw new Error("Symbolic links are not admitted in the Roku source tree");
   }
-  if (!manifest.isFile() || !sourceDir.isDirectory() || !components.isDirectory()) {
-    throw new Error("Expected a complete Roku source root");
+  if (!manifest.isFile()) throw new Error("Expected a complete Roku source root");
+  const paths = ["manifest"];
+  const pending = [];
+  for (const name of sourceDirectories) {
+    const entry = lstatSync(join(source, name), { throwIfNoEntry: false });
+    if (!entry && (name === "images" || name === "locale")) continue;
+    if (entry?.isSymbolicLink()) {
+      throw new Error("Symbolic links are not admitted in the Roku source tree");
+    }
+    if (!entry?.isDirectory()) throw new Error("Expected a complete Roku source root");
+    pending.push(name);
   }
-  const pending = ["source", "components"];
   while (pending.length) {
     const current = pending.pop();
     for (const entry of readdirSync(join(source, current), { withFileTypes: true })) {
+      const name = `${current}/${entry.name}`;
       if (entry.isSymbolicLink()) {
         throw new Error("Symbolic links are not admitted in the Roku source tree");
       }
-      if (entry.isDirectory()) pending.push(join(current, entry.name));
-      else if (!entry.isFile()) throw new Error("Unexpected Roku source file type");
+      if (entry.isDirectory()) pending.push(name);
+      else if (entry.isFile()) paths.push(name);
+      else throw new Error("Unexpected Roku source file type");
     }
   }
-  return source;
+  return { source, paths: paths.sort() };
+}
+
+export function validateSourceRoot(path) {
+  return inspectSourceRoot(path).source;
+}
+
+function snapshot(path, profileDigest) {
+  const { source, paths } = inspectSourceRoot(path);
+  // Cubre las entradas de los globs y todos los archivos regulares en sus raíces.
+  const members = paths.map((name) => [name, hash(readFileSync(join(source, name)))]);
+  const settings = [profileDigest, compileOptions, compilerArgs("<generated-config>")];
+  return { source, files: members.length, digest: hash(JSON.stringify([settings, members])) };
 }
 
 export function compileSources(options) {
-  const policy = JSON.parse(readFileSync(profile, "utf8"));
+  const profileBytes = readFileSync(profile);
+  const policy = JSON.parse(profileBytes);
+  const profileDigest = hash(profileBytes);
   validatePolicy(policy);
   if (process.versions.node !== policy.node) {
     throw new Error(`Expected Node ${policy.node}; found ${process.versions.node}`);
   }
-  const source = validateSourceRoot(options.source);
+  const inputs = snapshot(options.source, profileDigest);
+  const { source } = inputs;
   const toolchain = realpathSync(options.toolchain);
   const lock = readFileSync(publishedLock);
   const compilerVersion = verifyLock(lock, readFileSync(join(toolchain, "package-lock.json")));
@@ -112,15 +141,21 @@ export function compileSources(options) {
   try {
     const config = join(workspace, "bsconfig.json");
     writeFileSync(config, JSON.stringify({
-      rootDir: source, plugins: [], createPackage: false, copyToStaging: false, deploy: false,
+      rootDir: source, ...compileOptions,
     }), { flag: "wx" });
     invoke(compiler, compilerArgs(config), workspace);
   } finally {
     rmSync(workspace, { recursive: true, force: true });
   }
+  const after = snapshot(options.source, profileDigest);
+  if (after.source !== source || inputs.digest !== after.digest) {
+    throw new Error("Roku compile inputs changed during source validation");
+  }
   return {
+    compile_input_sha256: inputs.digest, compile_input_files: inputs.files,
+    compile_input_globs: compileGlobs, compile_profile_sha256: profileDigest,
     scope: "bright_script_source_compile", compile: "PASS", node: policy.node,
-    brighterscript: compilerVersion, lock_sha256: createHash("sha256").update(lock).digest("hex"),
+    brighterscript: compilerVersion, lock_sha256: hash(lock),
     package_generated: false, staging_written: false, deploy: false, physical: "NOT_RUN",
   };
 }
