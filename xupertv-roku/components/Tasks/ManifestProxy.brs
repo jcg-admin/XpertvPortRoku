@@ -205,6 +205,9 @@ sub IngestManifest(body as String, origin as String)
                 pending = pending + ln + Chr(10)
             else if ln = "#EXT-X-GAP"
                 pending = pending + ln + Chr(10)
+            else if Left(ln, 22) = "#EXT-X-TARGETDURATION:" or Left(ln, 15) = "#EXT-X-VERSION:"
+                ' Estos metadatos pertenecen a toda la lista, no al segmento.
+                header = header + ln + Chr(10)
             else if Left(ln, 7) = "#EXTM3U" or Left(ln, 7) = "#EXT-X-"
                 if not sawSeg
                     header = header + ln + Chr(10)
