@@ -25,9 +25,12 @@ function TryNextVodVariant(reason as String) as Boolean
     return false
 end function
 sub OnVodFallbackTimer(event as Object)
-    if m.vodFallbackTimer = invalid then return
-    if not m.vodFallbackTimer.isSameNode(event.GetRoSGNode()) then return
-    m.vodFallbackTimer.control = "stop"
+    timer = m.vodFallbackTimer
+    sender = event.GetRoSGNode()
+    if timer = invalid or sender = invalid then return
+    if not timer.IsSameNode(sender) then return
     m.vodFallbackTimer = invalid
+    timer.UnobserveField("fire")
+    timer.control = "stop"
     PlayVodUrl()
 end sub
