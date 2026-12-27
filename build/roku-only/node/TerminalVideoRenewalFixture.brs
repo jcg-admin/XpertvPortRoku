@@ -1,0 +1,71 @@
+sub RetireVodWatchdog()
+end sub
+sub ArmVodWatchdog(kind as String)
+    m.watchdogs = m.watchdogs + 1
+end sub
+sub UpdateVodProgress(position as Dynamic)
+end sub
+sub ShowOSD()
+end sub
+sub ApplyScreenFormat()
+end sub
+sub SetPlaybackUiState(state as String)
+    m.projection = state
+end sub
+sub SubOff()
+end sub
+sub SetHttpAgent(agent as Object)
+end sub
+sub TrackObserver(field as String, callback as String)
+    m.observers[field] = callback
+end sub
+sub UntrackObserver(field as String)
+    m.unobserved.Push(field)
+end sub
+function CreateFixtureRenderer() as Dynamic
+    if m.createFails then return invalid
+    return {identity:"replacement", visible:true, SetHttpAgent:SetHttpAgent, ObserveField:TrackObserver, observers:{}}
+end function
+function AppendRenderer(node as Object) as Boolean
+    m.attached = node
+    return true
+end function
+function RemoveRenderer(node as Object) as Boolean
+    m.removed = node
+    m.cleanRemoval = node.content = invalid and node.control = "stop" and node.unobserved.Count() = 5
+    return true
+end function
+sub SetupRenderer(state as String)
+    m.video = {id:"video", identity:"original", state:state, width:1044, height:588, translation:[340,146], enableUI:false, enableTrickPlay:false, control:"stop", content:{}, SetHttpAgent:SetHttpAgent, UnobserveField:UntrackObserver, unobserved:[]}
+    m.videoFrame = {AppendChild:AppendRenderer, RemoveChild:RemoveRenderer}
+    m.osdMode = "vod"
+    m.menuOpen = false
+    m.top = {displayMode:"embedded"}
+    m.progressFill = {}
+    m.preserveSubsOnPlay = false
+    m.audioMenuPlaybackSerial = 3
+    m.vodDuration = 60
+    m.subLangIdx = -1
+    m.watchdogs = 0
+    m.createFails = false
+    m.pendingVodSeek = 0
+end sub
+sub Main()
+    m.failures = 0
+    SetupRenderer("error")
+    original = m.video
+    PlayUrl("synthetic", invalid, false, "mp4")
+    check_value("Terminal direct attempt installs a different renderer", "replacement", m.video.identity)
+    check_value("Old video is cleared and unobserved before detaching", true, m.videoFrame.removed <> invalid and m.videoFrame.cleanRemoval = true)
+    check_value("Replacement inherits viewport and five observers", true, m.video.observers <> invalid and m.video.observers.Count() = 5 and m.video.width = 1044 and m.video.height = 588 and m.video.translation[0] = 340)
+    check_value("One install enters normal playback and watchdog", true, m.video.control = "play" and m.watchdogs = 1 and m.audioMenuPlaybackSerial = 4 and m.projection = "loading")
+    SetupRenderer("finished")
+    m.createFails = true
+    PlayUrl("synthetic", invalid, false, "mp4")
+    check_value("Creation failure reuses the previous renderer without loss", true, m.video.identity = "original" and m.video.unobserved.Count() = 0 and m.video.control = "play" and m.watchdogs = 1)
+    SetupRenderer("error")
+    m.pendingVodSeek = 17
+    PlayUrl("synthetic", invalid, false, "mp4")
+    check_value("Pending seek keeps the existing renderer and request", true, m.video.identity = "original" and m.pendingVodSeek = 17 and m.video.control = "play")
+    print "FAILURES="; m.failures.ToStr()
+end sub
