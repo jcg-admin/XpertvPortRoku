@@ -8,7 +8,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[3]
-HOOKS = ("pre-commit", "commit-msg", "pre-push", "pre-rebase")
+HOOKS = ("pre-commit", "commit-msg", "pre-push", "pre-rebase", "pre-merge-commit")
 ENV = {
     **os.environ,
     "GIT_CONFIG_NOSYSTEM": "1",
