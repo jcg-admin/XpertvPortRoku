@@ -50,6 +50,14 @@ internal sealed partial class Replay
         current.RaiseExit();
         Check(fixture.activeExited && fixture.activeExitCode == 42 && current.ReadCount == 1,
             "Current process event records the real exit code");
+        retired.RaiseExit();
+        Check(fixture.activeExited && fixture.activeExitCode == 42 && retired.ReadCount == 0,
+            "Late retired exit leaves the successor completion intact");
+        fixture.activeFfmpeg = null;
+        current.RaiseExit();
+        Check(fixture.activeExitCode == 42 && current.ReadCount == 1,
+            "Exit arriving after detach does not inspect the retired process");
+        fixture.activeFfmpeg = current;
         fixture.activeExited = false;
         current.Unavailable = true;
         current.RaiseExit();
