@@ -1,0 +1,4 @@
+FAIL {"actual":"","expected":"fire","label":"Retirement removes the timer observer"}
+FAIL {"actual":false,"expected":true,"label":"Ownership ends before detaching and stopping"}
+PASS {"actual":true,"expected":true,"label":"A late fire does not consume the new timer or fail VOD"}
+FAILURES= 2
