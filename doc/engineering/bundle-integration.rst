@@ -113,6 +113,10 @@ y, de forma intermitente, el avance de bundles fuera de orden.
 En el corte c877f228, Dirección obtuvo 20/20 en Windows/Git Bash
 (15 de integración y 5 de publicación simulada, 81.311 segundos).
 No reaparecieron los fallos de nombres o de fines de línea.
+Dirección confirmó en deb6dadb el 21/21 en Windows/Git Bash y la
+publicación efectiva de 132 commits. La aceptación se limita al
+integrador verificado; no cierra el frente de automatización ni Quality Gate.
+
 Desde la raíz, en PowerShell o Git Bash, ejecuta la suite sin cambiar
 la configuración de Git de la máquina::
 

@@ -30,6 +30,7 @@ def apply(root, sheets, summary):
     edges = sheets["Traceability Matrix"]["rows"]
     references = {pbi: [] for pbi in pbis}
     result = []
+    criterion_ids = set()
     value_links = summary.get("product_value_review", {}).get("sprint_tasks", {})
     for ordinal, key in enumerate(ORDER, 1):
         item = items[key]
@@ -53,6 +54,18 @@ def apply(root, sheets, summary):
                 if (path.is_absolute() or ".." in path.parts
                         or not candidate.is_file() or not candidate.resolve().is_relative_to(root.resolve())):
                     raise ValueError(f"Evidencia de sprint inválida: {key}")
+        criteria = item.get("criteria", [])
+        for criterion in criteria:
+            criterion_id = criterion["id"]
+            if (not re.fullmatch(r"[A-Z][A-Z0-9-]+", criterion_id)
+                    or criterion_id in criterion_ids
+                    or criterion["state"] not in STATES | {"accepted"}
+                    or not criterion["done"].strip()):
+                raise ValueError(f"Criterio de sprint inválido: {criterion_id}")
+            criterion_ids.add(criterion_id)
+        if item["state"] == "verified_local" and any(
+                criterion["state"] not in {"verified_local", "accepted"} for criterion in criteria):
+            raise ValueError(f"Hay criterios pendientes en el frente: {key}")
         identity = "SPRINT-OWN-" + key.upper()
         for pbi in related:
             references[pbi].append(identity)
@@ -60,14 +73,15 @@ def apply(root, sheets, summary):
         result.append([identity, ordinal, item["front"], item["owner"], ", ".join(related),
                        item["state"], ", ".join(deps), item["done"], item["residual"],
                        " | ".join(item["evidence"]), " | ".join(value_links.get(identity, [])),
-                       item["priority"]])
+                       item["priority"], " | ".join(
+                           f"{c['id']} [{c['state']}] {c['done']}" for c in criteria)])
     sheets["Product Backlog"]["headers"].append("Own distribution sprint")
     for pbi, row in pbis.items():
         row.append(" | ".join(references[pbi]))
     sheets["Sprint Backlog"] = {
         "headers": ["Sprint criterion", "Order", "Workstream", "Owner", "PBI scope", "State",
                     "Dependencies", "Definition of Done", "Residual", "Evidence",
-                    "Historical value tasks", "Priority"],
+                    "Historical value tasks", "Priority", "Criteria"],
         "rows": result, "note": plan["sprint_goal"] + " No sustituye los PBI ni acepta el producto.",
     }
     counts = Counter(item["state"] for item in items.values())

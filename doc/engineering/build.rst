@@ -12,6 +12,16 @@ construcción sólo se prepara y verifica el alcance de entrada::
    python3 -B build/desktop/crossbuild.py
    python3 -B .agents/tools/verify.py --check structure
 
+Para las dos comprobaciones de estructura sin compilador, usa
+``sh build/check_sources.sh``. Invoca los controles existentes sin
+duplicarlos. Si Git Bash expone Python con otro nombre, usa por ejemplo
+``PYTHON=python sh build/check_sources.sh``.
+
+Para preparar sólo el árbol del canal desde la revisión adjudicada, usa
+``python -B build/roku/prepare_sources.py --revision OID --proof RECIBO DIRECTORIO``.
+El directorio temporal de salida debe ser nuevo y estar fuera de
+``dist/``. Esta operación no empaqueta ni reemplaza la cualificación.
+
 El primer comando inventaría las fuentes de ``xupertv-roku/`` sin generar
 un ZIP ni acreditar funcionamiento Roku-only. La preparación de fuentes
 Roku-only parte de un SHA Git completo, comprueba los constructores
@@ -71,6 +81,22 @@ Preparación, Quality Gate y autorización son condiciones
 distintas: sin autorización explícita no se construye. La cualificación y
 la sustitución verificable de los cuatro originales quedan después de la
 construcción; su historial Git se conserva.
+
+Verificar una entrega existente
+-------------------------------
+
+Después de una construcción autorizada, usa Python 3.11 o posterior::
+
+   python -B build/verify_distribution.py dist --revision OID_ESPERADO
+
+Usa el OID Git completo de la decisión externa. El verificador contrasta
+los nombres, tamaños y SHA-256 de los tres archivos, el manifiesto y la
+cobertura exacta de la lista SHA-256. El manifiesto debe declarar en
+``dependencies.installer_roku`` la ruta relativa y el SHA-256 de la salida
+Roku. No escribe archivos. Un PASS acredita consistencia de los bytes y
+de la declaración de dependencia, no autenticidad de la autorización,
+contenido del recurso embebido ni aceptación funcional. Verifica estos
+aspectos por separado antes de una publicación o sustitución.
 
 Registro histórico XPR-EXEC-02
 -----------------------------

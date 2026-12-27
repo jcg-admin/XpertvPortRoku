@@ -1,0 +1,40 @@
+{
+  "base_commit": "deb6dadb6e48c5325152849dafea5a56913cbf82",
+  "base_source_revision": "f0756d7aee56bb484700b838a93313106c6742d4",
+  "source_revision": "d6bc5505b675709e7aba0356ef9b42b551c37fbf",
+  "physical": "NOT_RUN",
+  "package_generated": false,
+  "remaining_python": 46,
+  "changed_paths": [
+    "xupertv-roku/components/HomeScreen.brs"
+  ],
+  "scopes": [
+    {
+      "scope": "catalog_probe_completion_ownership",
+      "label": "Procesar un solo fin de sondeo del catálogo vigente",
+      "green_product_paths": [
+        "xupertv-roku/components/HomeScreen.brs"
+      ],
+      "red": {
+        "revision": "2e31cc3aec63e324f11b0357107950ef55f81ee2",
+        "path": "build/roku-only/node/grid_probe_done.red.log",
+        "sha256": "5a02885dc11aff2f85232866f0bc690d4f1daa7d04ac2b89bf50781894a8f3d4",
+        "pass": 2,
+        "fail": 2
+      },
+      "green": {
+        "revision": "d6bc5505b675709e7aba0356ef9b42b551c37fbf",
+        "path": "build/roku-only/node/grid_probe_done.green.log",
+        "sha256": "9f438fa0c8f0fe93ba8f1d7e7fcb9471af55f43c83a77b66afca6cdea7efe83d",
+        "pass": 4,
+        "fail": 0
+      }
+    }
+  ],
+  "characterizations": [],
+  "evidence": {
+    "compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196",
+    "python-guard.json": "1531584cf928c0ef203819122cbfabce49a6efa78a1cb865b8a6e74955ddc1a4",
+    "runtime-current.log": "beb9318a5f8e58b8ef49d158f0b907e551de1537fd8e41cb6c7664f791d83a8d"
+  }
+}
