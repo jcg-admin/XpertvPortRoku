@@ -83,8 +83,9 @@ sub Main()
     SetUpWarmRoute()
     DeliverLiveState("buffering")
     check_value("Startup buffering leaves the available source for later", true, m.routes.Count() = 1 and m.top.state = "buffering" and m.liveBackupUrls.Count() = 1)
+    SetUpWarmRoute()
     DeliverLiveState("stopped")
-    check_value("Stopped before any Playing keeps the existing terminal", true, m.routes.Count() = 1 and m.top.state = "stopped" and m.liveBackupUrls.Count() = 1)
+    check_value("Stopped before any startup evidence keeps the existing terminal", true, m.routes.Count() = 1 and m.top.state = "stopped" and m.liveBackupUrls.Count() = 1)
     ProbeWarmInterruption("stopped")
     ProbeWarmInterruption("closed")
     SetUpWarmRoute()
@@ -124,5 +125,33 @@ sub Main()
     m.videoStateHasNoticeEpoch = false
     DeliverLiveState("error")
     check_value("Legacy error without epoch context still tries an alternate", true, m.routes.Count() = 2 and m.liveBackupUrls.Count() = 0)
+    for each terminal in ["stopped", "closed"]
+        SetUpWarmRoute()
+        DeliverLiveState("buffering")
+        DeliverLiveState(terminal)
+        recovered = false
+        if m.routes.Count() = 2 then recovered = m.routes[1].headers.tag = "second"
+        check_value("Observed startup buffering permits alternate on " + terminal, true, recovered and m.top.state = "buffering")
+    end for
+    SetUpWarmRoute()
+    DeliverLiveState("buffering")
+    OnControlChanged({GetData:ReadStopNotice})
+    DeliverLiveState("closed")
+    check_value("STOP after startup buffering cannot spend the remaining alternate", true, m.routes.Count() = 1 and m.liveBackupUrls.Count() = 1)
+    SetUpWarmRoute()
+    m.videoStateHasNoticeEpoch = false
+    DeliverLiveState("buffering")
+    DeliverLiveState("closed")
+    check_value("Startup without context continues terminal projection", true, m.routes.Count() = 1 and m.top.state = "closed" and m.top.stateGeneration = 11)
+    SetUpWarmRoute()
+    DeliverLiveState("buffering")
+    m.liveBackupUrls = []
+    DeliverLiveState("closed")
+    check_value("Startup without another origin projects terminal unchanged", true, m.routes.Count() = 1 and m.top.state = "closed" and m.top.stateGeneration = 11)
+    SetUpWarmRoute()
+    DeliverLiveState("buffering")
+    PlayUrl("https://fixture.invalid/new", {tag:"new"})
+    DeliverLiveState("stopped")
+    check_value("New source cannot inherit earlier buffering", true, m.routes.Count() = 2 and m.top.state = "stopped" and m.liveBackupUrls.Count() = 1)
     print "FAILURES=";m.failures
 end sub
