@@ -51,6 +51,44 @@ def roku_version(stage):
     return ".".join(fields[key][0] for key in keys)
 
 
+def unique_members(pairs):
+    content = {}
+    for key, value in pairs:
+        if key in content:
+            raise ValueError(f"Duplicate authorization field: {key}")
+        content[key] = value
+    return content
+
+
+def validate_owned_contract(record):
+    """Sólo la primera construcción puede prescindir del hash de un ZIP previo."""
+    fields = {"revision", "profile", "version", "inputs"}
+    mode = record.get("mode", "rebuild")
+    if "mode" in record:
+        fields.add("mode")
+    if mode == "rebuild":
+        fields.add("output")
+    if mode not in {"first_construction", "rebuild"} or record.keys() != fields:
+        raise ValueError("Invalid owned Roku authorization fields or mode")
+    inputs = record["inputs"]
+    if not isinstance(inputs, dict) or not inputs:
+        raise ValueError("Invalid owned Roku authorization inputs")
+    for metadata in inputs.values():
+        if (not isinstance(metadata, dict) or metadata.keys() != {"size", "sha256"}
+                or type(metadata["size"]) is not int or metadata["size"] < 0
+                or not isinstance(metadata["sha256"], str)
+                or not re.fullmatch(r"[0-9a-f]{64}", metadata["sha256"])):
+            raise ValueError("Invalid owned Roku authorization input identity")
+    if mode == "rebuild":
+        output = record["output"]
+        if (not isinstance(output, dict) or output.keys() != {"bytes", "sha256"}
+                or type(output["bytes"]) is not int or output["bytes"] <= 0
+                or not isinstance(output["sha256"], str)
+                or not re.fullmatch(r"[0-9a-f]{64}", output["sha256"])):
+            raise ValueError("Invalid owned Roku authorization output identity")
+    return mode
+
+
 def pack(stage, output, authorization, digest, revision, profile, *, gate_evidence=None):
     owned = profile == "owned-roku"
     if owned:
@@ -69,7 +107,10 @@ def pack(stage, output, authorization, digest, revision, profile, *, gate_eviden
     raw = authorization.read_bytes()
     if not re.fullmatch('[a-f0-9]{64}', digest) or identity(raw)['sha256'] != digest:
         raise ValueError('Identidad de autorización distinta')
-    record = json.loads(raw)
+    record = json.loads(raw, object_pairs_hook=unique_members) if owned else json.loads(raw)
+    if owned and not isinstance(record, dict):
+        raise ValueError("Invalid owned Roku authorization fields or mode")
+    mode = validate_owned_contract(record) if owned else "rebuild"
     if not re.fullmatch('[a-f0-9]{40}', revision) or (record['revision'], record['profile']) != (revision, profile):
         raise ValueError('Revisión o perfil no autorizado')
     subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor',
@@ -106,10 +147,13 @@ def pack(stage, output, authorization, digest, revision, profile, *, gate_eviden
             if actual != expected:
                 raise ValueError('Contenido ZIP distinto de entradas')
         actual = identity(temporary.read_bytes())
-        if actual != record['output']:
+        if mode == 'rebuild' and actual != record['output']:
             raise ValueError('Identidad de salida distinta')
         # Enlace exclusivo en el mismo sistema de archivos: no reemplazo.
         os.link(temporary, output)
+    if mode == "first_construction":
+        return dict(actual, git_revision=revision, version=version, mode=mode,
+                    qualification="NOT_VERIFIED", distribution="NOT_RUN")
     return actual
 
 
