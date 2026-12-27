@@ -40,3 +40,46 @@ def revision_app(root, revision):
     if len(matches) != 1:
         raise ValueError(f"Expected one application root in {revision}: {matches}")
     return matches[0]
+
+
+DESKTOP_TRANSITION_RECEIPT = (
+    ".agents/workspace/build-engineering/runs/coord-legacy-root-retirement/receipt.json"
+)
+DESKTOP_TRANSITION_PATHS = {
+    "XuperTvBridge.cs": "bridge",
+    "XuperTvInstaller.cs": "installer",
+}
+
+
+def historical_desktop_bytes(root, locator, active):
+    """Aclara la preimagen histórica sin cualificar las fuentes nuevas."""
+    import hashlib
+    import json
+    import subprocess
+
+    prefix, separator, filename = locator.partition("/installer/")
+    component = DESKTOP_TRANSITION_PATHS.get(filename)
+    receipt_path = root / DESKTOP_TRANSITION_RECEIPT
+    if prefix not in APP_ROOTS or not separator or component is None or not receipt_path.is_file():
+        return active
+
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(root), *args])
+
+    receipt = json.loads(receipt_path.read_bytes())
+    before = receipt["base_commit"]
+    after = receipt["desktop_transition"]["source_revision"]
+    scope = receipt["desktop_transition"]
+    expected_path = f"xupertv-desktop/{component}/{filename}"
+    git("merge-base", "--is-ancestor", before, after)
+    git("merge-base", "--is-ancestor", after, "HEAD")
+    earlier = git("show", f"{before}:{expected_path}")
+    latest = git("show", f"{after}:{expected_path}")
+    witness = scope["sources"][component]
+    if (scope["physical"] != "NOT_RUN" or scope["built"] is not False
+            or after != receipt["tested_source_revision"] or after == before
+            or hashlib.sha256(earlier).hexdigest() != witness["before_sha256"]
+            or hashlib.sha256(latest).hexdigest() != witness["after_sha256"]
+            or active != latest):
+        raise ValueError(f"Desktop successor bytes are not admitted: {expected_path}")
+    return earlier

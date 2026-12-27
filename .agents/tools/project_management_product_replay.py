@@ -5,7 +5,9 @@ from pathlib import Path
 
 import project_management_reconciliation as audit
 from project_management_populations import outcomes
-from project_management_source_paths import current_path
+from project_management_source_paths import (
+    DESKTOP_TRANSITION_RECEIPT, current_path, historical_desktop_bytes,
+)
 
 ROOT = ".agents/workspace/agent-engineering/runs/coord-post-milestone/product/"
 RECEIPT = ROOT + "independent-product-regression.json"
@@ -37,9 +39,13 @@ def apply(root, sheets, summary):
     receipt = audit.read(root, RECEIPT)
     for path in receipt["changed_paths"]:
         expected = audit.git(root, "show", f"{REVISION}:{path}")
-        verify_replay_binding(root, path, expected, current_path(root, path).read_bytes())
+        active = current_path(root, path).read_bytes()
+        verify_replay_binding(root, path, expected, historical_desktop_bytes(root, path, active))
     records = sheets["Test Cases"]
     records["headers"].extend(["Latest checked revision", "Latest checked result"])
+    if (root / DESKTOP_TRANSITION_RECEIPT).is_file():
+        records["note"] = (records.get("note", "") + " El replay Desktop corresponde al corte de su "
+                           "recibo histórico; las fuentes Desktop sucesoras no heredan esa ejecución.")
     cases = records["rows"]
     if any(len(r) != len(records["headers"]) - 2 for r in cases):
         raise ValueError("Unexpected replay projection columns")

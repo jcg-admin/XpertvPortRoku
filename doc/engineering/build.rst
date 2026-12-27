@@ -44,7 +44,10 @@ Roku: ``xupertv-desktop/bridge/XuperTvBridge.csproj`` y
 ``net48`` y a su fuente C# local. El segundo comando sólo identifica
 esas fuentes y el perfil esperado: no compila ni activa un SDK. Bridge
 no incorpora el canal. Installer exige la ruta y el SHA-256 del paquete
-propio adjudicado, aunque conserva el nombre lógico histórico del recurso.
+propio adjudicado, aunque conserva el nombre lógico histórico del recurso. El Installer sólo
+lee el recurso embebido; no busca archivos con ese nombre en disco ni abre
+la selección manual o consultas OTA. La versión que muestra la ventana
+es la del propio ensamblado, separada de la compilación del canal.
 
 Los inventarios, la estructura y las pruebas de entradas propias alimentan
 el Quality Gate; no lo sustituyen ni autorizan construir. Registra el
@@ -113,6 +116,11 @@ aspectos por separado antes de una publicación o sustitución.
 
 Retiro de referencias de la raíz
 --------------------------------
+
+El commit ``15c9f554`` retira las cuatro rutas raíz después del preflight
+sin ellas. Conserva sus identidades en el recibo del retiro. La regla
+vigente de publicación de bundles restringe rutas ZIP y EXE, incluidas
+estas eliminaciones; el retiro local no sustituye su adjudicación de Git.
 
 El expediente del retiro debe identificar el commit anterior y el commit
 que elimina las rutas. Debe comprobar que las comprobaciones de fuentes

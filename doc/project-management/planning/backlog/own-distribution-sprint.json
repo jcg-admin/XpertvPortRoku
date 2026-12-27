@@ -48,7 +48,8 @@
         ".agents/workspace/connection-lifecycle/runs/coord-value-sprint/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-detail-codec-owner/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-grid-probe-result/receipt.json",
-        ".agents/workspace/connection-lifecycle/runs/coord-active-proxy-handoff/receipt.json"
+        ".agents/workspace/connection-lifecycle/runs/coord-active-proxy-handoff/receipt.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-display-mode-owner/receipt.json"
       ],
       "done": "Resolver defectos críticos conocidos de activación, Live y VOD.",
       "residual": "Ventana terminal HLS y avance VOD corregidos localmente. Falta observar activación, Live/VOD, subtítulos, audio y recuperación en Roku físico con revisión exacta.",
@@ -112,10 +113,11 @@
         ".agents/workspace/build-engineering/runs/coord-sprint-physical-layout/desktop-plan.json",
         ".agents/workspace/build-engineering/runs/coord-sprint-physical-layout/product-renames.tsv",
         ".agents/tools/tests/test_desktop_project_resource_contract.py",
-        "build/desktop/crossbuild.py"
+        "build/desktop/crossbuild.py",
+        ".agents/tools/tests/test_desktop_owned_product_identity.py"
       ],
       "done": "Independizar Bridge e Installer en xupertv-desktop/{bridge,installer}/ con sus proyectos net48, recursos y pruebas propias.",
-      "residual": "El plan exige tanto Compile directo como desactivación incondicional de fuentes implícitas. El recurso del Installer sigue sujeto al paquete propio. Falta evaluar la construcción autorizada y cualificar Windows.",
+      "residual": "Bridge e Installer separan identidad de ensamblado y de canal. Installer consume sólo el recurso embebido adjudicado al construir, sin fallback de disco, ZIP manual ni consulta OTA. Fuentes sucesoras sin cualificación nativa.",
       "priority": "P0"
     },
     {
@@ -168,13 +170,14 @@
       "dependencies": [
         "integration"
       ],
-      "state": "in_progress",
+      "state": "verified_local",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
-        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/without-originals.log"
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/without-originals.log",
+        ".agents/workspace/build-engineering/runs/coord-legacy-root-retirement/receipt.json"
       ],
-      "done": "Eliminar dependencias operativas de cuatro binarios heredados.",
-      "residual": "El preflight sin originales no acredita ejecución ni salidas. Verificar que las rutas operativas Roku y Desktop no requieren los binarios heredados; mantener los cuatro originales en Git.",
+      "done": "Eliminar dependencia operativa de la raíz y verificar procedencia Git de los cuatro originales retirados.",
+      "residual": "El preflight sin originales pasó 48 controles. Se retiraron cuatro rutas; sus blobs siguen en Git. La publicación del retiro requiere revisar la regla vigente de rutas restringidas.",
       "priority": "P0"
     },
     {
@@ -285,10 +288,11 @@
       ],
       "state": "blocked",
       "evidence": [
-        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
+        ".agents/workspace/build-engineering/runs/coord-legacy-root-retirement/receipt.json"
       ],
-      "done": "Retirar cuatro originales del árbol vigente preservando historial Git, sólo tras sustituir verificablemente.",
-      "residual": "Retiro no autorizado por la mera independencia del preflight. Demostrar sustitución de los cuatro originales y conservar sus identidades y recuperación Git antes de retirar rutas.",
+      "done": "Acreditar sustitución funcional de los distribuibles propios tras su construcción, cualificación y autorización.",
+      "residual": "El retiro de raíz fue autorizado y ejecutado en local. Faltan las correspondencias funcionales de los tres distribuibles propios y el dictamen final.",
       "priority": "P0",
       "criteria": [
         {
@@ -297,9 +301,9 @@
           "done": "Acreditar cada salida por revisión y SHA-256 en Roku físico, Windows/net48 y NTFS según su alcance."
         },
         {
-          "id": "LEGACY-BLOB-HANDOFF",
-          "state": "blocked",
-          "done": "Con aprobación separada, demostrar sustitución de cuatro rutas, cero consumidores activos y recuperación por SHA de los cuatro blobs."
+          "id": "LEGACY-ROOT-RETIREMENT",
+          "state": "verified_local",
+          "done": "Verificar preflight sin originales y las cuatro identidades recuperables de Git, sin reescritura."
         }
       ]
     }

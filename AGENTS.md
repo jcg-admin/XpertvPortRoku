@@ -8,7 +8,9 @@ a cada incremento, incluidos los de subagentes y herramientas. Usa Tim Pope
 en inglés y las cuatro variables explícitas del documento. No uses
 Conventional Commits, reescritura publicada ni force push.
 
-Conserva los ZIP y EXE de referencia. Usa datos sintéticos y evita secretos.
+Conserva la procedencia Git y los avisos de los ZIP y EXE de referencia.
+No materialices de nuevo las rutas raíz retiradas por Dirección. Usa datos
+sintéticos y evita secretos.
 Documenta en español de México con reStructuredText, Sphinx, Furo y PlantUML
 con SVG. Ejecuta las comprobaciones independientes de doc/quality/recovery-verification.rst. Distingue resultados simulados de pruebas físicas.
 

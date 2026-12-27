@@ -119,6 +119,7 @@ DETAIL_CODEC_OWNER_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-
 GRID_PROBE_DONE_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-grid-probe-done/receipt.json"
 GRID_PROBE_RESULT_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-grid-probe-result/receipt.json"
 ACTIVE_PROXY_HANDOFF_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-active-proxy-handoff/receipt.json"
+DISPLAY_MODE_OWNER_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-display-mode-owner/receipt.json"
 OWNED_INDEPENDENCE_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/receipt.json"
 OWN_SPRINT_ROKU_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/receipt.json"
 NEXT_BOUNDARIES_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-next-boundaries/receipt.json"
@@ -175,7 +176,7 @@ def verified_source_revision(root):
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
                     RESPONSIBILITY_SPLIT_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT,
-                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT, NEXT_BOUNDARIES_RECEIPT, OWN_SPRINT_ROKU_RECEIPT, OWNED_INDEPENDENCE_RECEIPT, VALUE_SPRINT_RECEIPT, GRID_CODEC_TIMER_RECEIPT, DETAIL_CODEC_OWNER_RECEIPT, GRID_PROBE_DONE_RECEIPT, GRID_PROBE_RESULT_RECEIPT, ACTIVE_PROXY_HANDOFF_RECEIPT):
+                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT, NEXT_BOUNDARIES_RECEIPT, OWN_SPRINT_ROKU_RECEIPT, OWNED_INDEPENDENCE_RECEIPT, VALUE_SPRINT_RECEIPT, GRID_CODEC_TIMER_RECEIPT, DETAIL_CODEC_OWNER_RECEIPT, GRID_PROBE_DONE_RECEIPT, GRID_PROBE_RESULT_RECEIPT, ACTIVE_PROXY_HANDOFF_RECEIPT, DISPLAY_MODE_OWNER_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -187,7 +188,7 @@ def verified_source_revision(root):
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
-                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT, NEXT_BOUNDARIES_RECEIPT, OWN_SPRINT_ROKU_RECEIPT, OWNED_INDEPENDENCE_RECEIPT, VALUE_SPRINT_RECEIPT, GRID_CODEC_TIMER_RECEIPT, DETAIL_CODEC_OWNER_RECEIPT, GRID_PROBE_DONE_RECEIPT, GRID_PROBE_RESULT_RECEIPT, ACTIVE_PROXY_HANDOFF_RECEIPT):
+                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT, NEXT_BOUNDARIES_RECEIPT, OWN_SPRINT_ROKU_RECEIPT, OWNED_INDEPENDENCE_RECEIPT, VALUE_SPRINT_RECEIPT, GRID_CODEC_TIMER_RECEIPT, DETAIL_CODEC_OWNER_RECEIPT, GRID_PROBE_DONE_RECEIPT, GRID_PROBE_RESULT_RECEIPT, ACTIVE_PROXY_HANDOFF_RECEIPT, DISPLAY_MODE_OWNER_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -260,7 +261,7 @@ def verified_source_revision(root):
         if locator == OWNED_INDEPENDENCE_RECEIPT:
             paths = check_owned_independence(root, receipt, locator)
             check_mixed_characterization(root, receipt, {}, paths)
-        if locator in (VALUE_SPRINT_RECEIPT, GRID_CODEC_TIMER_RECEIPT, DETAIL_CODEC_OWNER_RECEIPT, GRID_PROBE_DONE_RECEIPT, GRID_PROBE_RESULT_RECEIPT, ACTIVE_PROXY_HANDOFF_RECEIPT):
+        if locator in (VALUE_SPRINT_RECEIPT, GRID_CODEC_TIMER_RECEIPT, DETAIL_CODEC_OWNER_RECEIPT, GRID_PROBE_DONE_RECEIPT, GRID_PROBE_RESULT_RECEIPT, ACTIVE_PROXY_HANDOFF_RECEIPT, DISPLAY_MODE_OWNER_RECEIPT):
             check_mixed_characterization(root, receipt, {})
         revision = current
     tree = revision_app(root, revision)
@@ -769,6 +770,7 @@ def check_owned_independence(root, receipt, locator):
             or set(records) != {"bridge", "installer"}):
         raise ValueError("Invalid Desktop source migration scope")
     from desktop_source_layout import desktop_source_path
+    from project_management_source_paths import historical_desktop_bytes
 
     paths = set(factory["paths"])
     for component, name in (("bridge", "XuperTvBridge.cs"), ("installer", "XuperTvInstaller.cs")):
@@ -778,7 +780,8 @@ def check_owned_independence(root, receipt, locator):
         raw = audit.git(root, "show", f"{base}:{original}")
         if (row["path"] != destination or row["source_sha256"] != audit.digest(raw)
                 or row["resource_required"] is not (component == "installer")
-                or (root / original).exists() or raw != desktop_source_path(root, component).read_bytes()
+                or (root / original).exists()
+                or raw != historical_desktop_bytes(root, original, desktop_source_path(root, component).read_bytes())
                 or raw != audit.git(root, "show", f"{move['revision']}:{destination}")):
             raise ValueError("Desktop sources are not byte-identical after move")
         paths.add(original)
