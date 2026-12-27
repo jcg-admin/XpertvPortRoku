@@ -353,13 +353,16 @@ sub SaveCachedSlb(data as Object)
     m.slbCacheAt = CreateObject("roDateTime").AsSeconds()
 end sub
 sub OnVodSlbResp(event as Object)
+    if m.osdMode <> "vod" then return
     src = event.GetRoSGNode()
-    if src = invalid or src.generation <> m.vodGen then return
+    if src = invalid or m.slbTask = invalid then return
+    if not src.IsSameNode(m.slbTask) or src.generation <> m.vodGen then return
+    m.slbTask = invalid
+    DetachVodPortalTask(src)
     data = Api_ParseOp(event.GetData())
     if data = invalid or data.cdn_list = invalid
         m.slbCacheData = invalid
-        SetPlaybackUiState("error")
-        m.top.state = "error"
+        FailVodPortalSelection()
         return
     end if
     SaveCachedSlb(data)
@@ -367,12 +370,15 @@ sub OnVodSlbResp(event as Object)
     TryStartVod()
 end sub
 sub OnVodLicResp(event as Object)
+    if m.osdMode <> "vod" then return
     src = event.GetRoSGNode()
-    if src = invalid or src.generation <> m.vodGen then return
+    if src = invalid or m.licTask = invalid then return
+    if not src.IsSameNode(m.licTask) or src.generation <> m.vodGen then return
+    m.licTask = invalid
+    DetachVodPortalTask(src)
     lic = ExtractVodLicense(Api_ParseOp(event.GetData()))
     if lic = invalid
-        SetPlaybackUiState("error")
-        m.top.state = "error"
+        FailVodPortalSelection()
         return
     end if
     m.vodVariants  = lic.variants
@@ -380,6 +386,24 @@ sub OnVodLicResp(event as Object)
     m.vodSubs      = lic.subs        ' [{lang, url}] subtítulos .srt externos
     m.vodDuration  = lic.duration
     TryStartVod()
+end sub
+sub DetachVodPortalTask(task as Object)
+    if task = invalid then return
+    task.UnobserveField("rawResp")
+    task.UnobserveField("error")
+    task.control = "STOP"
+end sub
+sub FailVodPortalSelection()
+    slbTask = m.slbTask
+    licTask = m.licTask
+    m.slbTask = invalid
+    m.licTask = invalid
+    DetachVodPortalTask(slbTask)
+    DetachVodPortalTask(licTask)
+    SetPlaybackUiState("none")
+    m.playingVod = false
+    SetPlaybackUiState("error")
+    m.top.state = "error"
 end sub
 function ExtractVodLicense(data as Object) as Dynamic
     if data = invalid or data.episodeList = invalid or data.episodeList.Count() = 0 then return invalid
@@ -1018,12 +1042,13 @@ sub OnStreamError(event as Object)
     m.top.state = "error"
 end sub
 sub OnVodStreamError(event as Object)
+    if m.osdMode <> "vod" then return
     src = event.GetRoSGNode()
     if src = invalid or src.generation <> m.vodGen then return
-    SetPlaybackUiState("none")
-    m.playingVod = false
-    SetPlaybackUiState("error")
-    m.top.state = "error"
+    ownsLicense = m.licTask <> invalid and src.IsSameNode(m.licTask)
+    ownsSlb = m.slbTask <> invalid and src.IsSameNode(m.slbTask)
+    if not ownsLicense and not ownsSlb then return
+    FailVodPortalSelection()
 end sub
 sub OnSlbResp(event as Object)
     if m.osdMode <> "live" then return
