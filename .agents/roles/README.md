@@ -31,6 +31,24 @@ Referencias: [AGENTS.md](https://agents.md/),
 [Codex](https://developers.openai.com/codex/multi-agent) y
 [Claude Code](https://code.claude.com/docs/en/sub-agents).
 
+## Perfiles de encargos
+
+Selecciona un perfil según el criterio del encargo, no según disponibilidad
+de un proveedor. Estos perfiles concretan los cinco roles siguientes y no
+conceden reservas, permisos ni capacidad adicionales.
+
+- [Video](roku/video-engineer.md) · Roku Engineering
+- [Media](roku/media-engineer.md) · Roku Engineering
+- [Audio](roku/audio-engineer.md) · Roku Engineering
+- [Red](roku/network-engineer.md) · Roku Engineering
+- [Portal](roku/portal-engineer.md) · Roku Engineering
+- [Catálogo](roku/catalog-engineer.md) · Roku Engineering
+- [SceneGraph](roku/scenegraph-engineer.md) · Roku Engineering
+- [Bridge](desktop/bridge-engineer.md) · Desktop Engineering
+- [Build](build-engineer.md) · Build Engineering
+- [Quality](quality-engineer.md) · Quality Engineering
+- [Documentación](documentation-engineer.md) · Documentation Engineering
+
 ## Roku Engineering
 
 - **Responsabilidad y alcance:** evolucionar el canal, SceneGraph y su autonomía
