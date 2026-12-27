@@ -29,6 +29,7 @@ sub ResetEpisodeProbe()
     m.itemTask = {key:"current",IsSameNode:FixtureSameNode,control:"RUN"}
     m.seriesMode = true
     m.seriesContentId = "fixture-series"
+    m.episodeErrorSeriesId = m.seriesContentId
     m.parsed = 0
     m.savedGrid = {rawItems:[{name:"Catálogo anterior"}], items:[{name:"Catálogo anterior"}],
                   gridIdx:3,rowOffset:1,title:"Series"}
