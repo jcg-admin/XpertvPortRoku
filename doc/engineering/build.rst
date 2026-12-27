@@ -40,6 +40,8 @@ recibo; no acredita la cualificación del ZIP o EXE.
    * - Roku: módulos y nombres
      - Separación en fuentes, pruebas y preparación; la norma
        :doc:`/standards/roku-naming` distingue código propio e historia.
+       Ocho fixtures de transporte se migraron sin cambiar sus bytes;
+       69 aserciones dieron la misma salida antes y después.
      - Los nombres con guion bajo ya no aparecen en los scripts de
        producto de este corte; todavía quedan pruebas propias con esa
        grafía, por ejemplo ``bridge_transport.brs`` y
@@ -61,7 +63,12 @@ recibo; no acredita la cualificación del ZIP o EXE.
        (11/11 controles locales) cubre aviso terminal legítimo, duplicado,
        retorno y reintento. Un error retirado no cierra el título activo,
        un aviso de formato retirado no cierra el título en búfer y un error
-       en cola no reabre la ficha cerrada. No prueba decodificación nativa.
+       en cola no reabre la ficha cerrada. El caso posterior
+       ``vod_retired_terminal.green.log`` agrega seis controles:
+       ``stopped``, ``closed`` y ``finished`` sólo cierran VOD si
+       corresponden al estado vigente. No prueba decodificación nativa.
+       Dos intentos con el mismo estado todavía requieren un evento
+       que identifique al intento que lo emitió.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
        distinguir primer cuadro/audio de continuidad, cambiar fuente o
        canal, y comprobar pista de audio, subtítulos y recuperación.
@@ -83,18 +90,21 @@ recibo; no acredita la cualificación del ZIP o EXE.
        a la otra, que las respuestas tardías no mezclen sesiones y que el
        proceso, sus streams y recursos temporales efectivamente se liberen.
    * - Bridge: FFmpeg, audio y HLS
-     - ``BridgeAudioMapping.cs`` separa el análisis de pistas y el mapeo
-       de audio del formulario; no cambia el contrato con Roku. La
-       caracterización C# 5 no mide audio audible.
+     - ``BridgeAudioMapping.cs`` y ``BridgeEncoderArguments.cs`` separan
+       el mapeo de audio y la construcción de argumentos de FFmpeg en
+       fuentes explícitas de MSBuild. Se mantiene el tipo parcial para
+       conservar los consumidores existentes. Las pruebas C# 5 y la
+       conversión sintética local no acreditan WinForms ni audio en Roku.
        :doc:`/architecture/bridge` conserva los límites del diagnóstico.
-     - Separar y verificar los argumentos del encoder y el servicio HLS
-       sin cambiar su contrato. En Windows, fijar binario y huella de FFmpeg; comprobar encoder
-       efectivo y pista seleccionada con material sintético. Verificar
+     - Separar el ciclo de vida del proceso y el servicio HLS sin cambiar
+       su contrato. En Windows, fijar binario y huella de FFmpeg; comprobar
+       encoder efectivo y pista seleccionada con material sintético. Verificar
        playlist y segmentos de la sesión activa y cierre de HLS tras STOP.
        La capacidad anunciada no demuestra el encoder utilizado.
    * - Quality Gate y cualificación
      - Los controles de preparación se mantienen separados de la decisión
-       de admisión; el último expediente sin OTA no admite empaquetado.
+       de admisión. ``90d68237`` se conserva como propuesta provisional;
+       no es el corte definitivo ni admite empaquetado.
      - Vincular resultados y huellas a revisión y acción exactas; no
        construir sin Dirección. Verificar por separado el ZIP en Roku
        físico y el EXE en Windows por SHA-256, sin heredar otra campaña.
