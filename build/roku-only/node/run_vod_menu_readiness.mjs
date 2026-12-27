@@ -10,7 +10,7 @@ function routine(data, name) {
   return code;
 }
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual"].includes(phase));
+assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual", "caption-red", "caption"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -62,6 +62,8 @@ if (!bounded) parts.push("sub CharacterizeBoundedRetry()\nend sub");
 if (manual) parts.push(routine(read("components/PlaybackTransportControls.brs"), "SeekBy"));
 else parts.push("sub CharacterizeManualRetry()\nend sub");
 parts.push(`function CheckManualVodRetry() as Boolean\nreturn ${manual}\nend function`);
+const caption = ["caption-red", "caption"].includes(phase);
+parts.push(`function CheckPendingBridgeCaptions() as Boolean\nreturn ${caption}\nend function`);
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-menu-readiness-"));
 try {
   const entry = join(dir, "Probe.brs");
@@ -87,8 +89,9 @@ try {
     ...(bounded ? [...Array(2).fill(phase === "bounded-red" ? "FAIL" : "PASS"), ...Array(6).fill("PASS"),
       ...Array(2).fill(phase === "bounded-red" ? "FAIL" : "PASS")] : []),
     ...(manual ? ["PASS", phase === "manual-red" ? "FAIL" : "PASS", "PASS"] : []),
+    ...(caption ? [...Array(2).fill(phase === "caption-red" ? "FAIL" : "PASS"), "PASS"] : []),
   ]);
-  assert.match(run.stdout, phase === "red" ? /FAILURES= 6\s*$/ : phase === "progress-red" ? /FAILURES= 3\s*$/ : phase === "bounded-red" ? /FAILURES= 4\s*$/ : phase === "manual-red" ? /FAILURES= 1\s*$/ : /FAILURES= 0\s*$/);
+  assert.match(run.stdout, phase === "red" ? /FAILURES= 6\s*$/ : phase === "progress-red" ? /FAILURES= 3\s*$/ : phase === "bounded-red" ? /FAILURES= 4\s*$/ : phase === "manual-red" ? /FAILURES= 1\s*$/ : phase === "caption-red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

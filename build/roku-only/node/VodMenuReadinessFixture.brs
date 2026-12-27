@@ -66,5 +66,17 @@ sub Main()
     if CheckVodProgressRetry() then CharacterizeProgressRetry()
     if CheckBoundedVodRetry() then CharacterizeBoundedRetry()
     if CheckManualVodRetry() then CharacterizeManualRetry()
+    if CheckPendingBridgeCaptions()
+        m.loadedSubtitles = 0
+        m.subLangIdx = -1
+        m.bridgeTask = VodPortalTask("bridge-session")
+        check_value("Pending Bridge session does not expose title captions", 1, GetSubChoices().Count())
+        ApplySubChoice({kind:"srt",idx:0,url:"fixture.srt",label:"fixture"})
+        check_value("An old menu choice cannot fetch captions before Bridge installs", true, m.loadedSubtitles = 0 and m.subLangIdx = -1)
+        m.loadedSubtitles = 0
+        m.bridgeTask = invalid
+        ApplySubChoice({kind:"srt",idx:0,url:"fixture.srt",label:"fixture"})
+        check_value("Installed session can still select the title caption", true, m.loadedSubtitles = 1 and m.subLangIdx = 0)
+    end if
     print "FAILURES="; m.failures
 end sub
