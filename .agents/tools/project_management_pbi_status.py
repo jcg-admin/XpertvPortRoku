@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from hashlib import sha256
+import json
 
 import project_management_reconciliation as audit
 import project_management_modular_backlog
@@ -16,14 +17,35 @@ RETAINED_CUSTODY = {"XPR-PLN-PBI-0008", "XPR-PLN-PBI-0009"}
 PRIMARY_DOCUMENTARY = {"XPR-PBI-ASIS-" + name for name in ("D01", "D05", "C02", "C03", "C04", "C05", "Q03")}
 
 
+def verify_criterion_authorities(root, control, sources):
+    """Separa notas operativas del original fijado, sin cambiar sus criterios."""
+    digests = control["source_sha256"]
+    if set(digests) != set(sources):
+        raise ValueError("PBI criterion authority population changed")
+    for path in sources:
+        original = audit.git(root, "show", f"{control['decision_cut']}:{path}")
+        if sha256(original).hexdigest() != digests[path]:
+            raise ValueError(f"Invalid original PBI authority digest: {path}")
+        current = (root / path).read_bytes()
+        if current == original:
+            continue
+        if path == PRODUCT:
+            historical, active = json.loads(original), json.loads(current)
+            old_notes = historical.pop("notes", None)
+            new_notes = active.pop("notes", None)
+            if (historical == active and isinstance(old_notes, list)
+                    and isinstance(new_notes, list) and all(isinstance(n, str) for n in new_notes)):
+                continue
+        raise ValueError(f"PBI criterion authority bytes changed: {path}")
+
+
 def individual_criteria(root, sources, known, projection):
     """Verifica población, texto original y evidencia de cada disposición."""
     control = audit.read(root, ADJUDICATION)
     if control["authority"] != "XPR-COORD-01":
         raise ValueError("PBI criterion review authority differs")
     audit.git(root, "merge-base", "--is-ancestor", control["decision_cut"], "HEAD")
-    if control["source_sha256"] != {p: sha256((root / p).read_bytes()).hexdigest() for p in sources}:
-        raise ValueError("PBI criterion authority bytes changed")
+    verify_criterion_authorities(root, control, sources)
     decisions = {}
     for record in control["criteria"]:
         pbi, ordinal = record["pbi"], record["ordinal"]
