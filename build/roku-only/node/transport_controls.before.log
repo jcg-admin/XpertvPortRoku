@@ -1,0 +1,47 @@
+vod_seek_direction
+PASS {"actual":true,"expected":true,"label":"Forward near the end does not set a backward seek"}
+PASS {"actual":119,"expected":119,"label":"Ignored forward command keeps the visible progress"}
+PASS {"actual":"","expected":"","label":"Ignored forward command does not announce a false jump"}
+PASS {"actual":104,"expected":104,"label":"Backward command still leaves the end zone"}
+PASS {"actual":"play","expected":"play","label":"Manual seek does not change play control"}
+PASS {"actual":118,"expected":118,"label":"Forward command below the end zone keeps the safe clamp"}
+PASS {"actual":true,"expected":true,"label":"Forward does not rewind when the safe end position is zero"}
+PASS {"actual":true,"expected":true,"label":"Explicit backward still reaches zero on a two-second clip"}
+PASS {"actual":true,"expected":true,"label":"No forward room at start emits no misleading jump notice"}
+FAILURES= 0
+SUMMARY green 9 PASS 0 FAIL
+caption_clock
+PASS {"actual":"fractional","expected":"fractional","label":"Remote caption sync keeps fractional playhead"}
+PASS {"actual":"fractional","expected":"fractional","label":"Shadow tracks exact same caption"}
+PASS {"actual":"","expected":"","label":"Next offset clears ended cue"}
+PASS {"actual":1,"expected":1,"label":"Remote nudge retains selected offset"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+short_native_duration
+PASS {"actual":38,"expected":38,"label":"Short current Video duration bounds VOD forward seek"}
+PASS {"actual":58,"expected":58,"label":"Sixty-second current Video overrides old duration"}
+PASS {"actual":63,"expected":63,"label":"Unknown duration retains an existing VOD bound"}
+PASS {"actual":45,"expected":45,"label":"Buffering does not claim a new authoritative duration"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+seek_context
+PASS {"actual":0,"expected":0,"label":"Delayed VOD seek does not reach a Live source"}
+PASS {"actual":0,"expected":0,"label":"Withdrawn content ignores queued VOD seeks"}
+PASS {"actual":15,"expected":15,"label":"Current paused VOD receives seek forward"}
+PASS {"actual":-15,"expected":-15,"label":"Current playing VOD receives seek backward"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+transport_guard
+PASS {"actual":"stop","expected":"stop","label":"Cancelled content does not accept pause"}
+PASS {"actual":"stop","expected":"stop","label":"Terminal Video does not report a pause"}
+PASS {"actual":"pause","expected":"pause","label":"Active playback can still pause"}
+PASS {"actual":"resume","expected":"resume","label":"Paused active playback can still resume"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+finite_seek
+PASS {"actual":true,"expected":true,"label":"Short paused VOD forward avoids a non-forward seek"}
+PASS {"actual":0.5,"expected":0.5,"label":"Short VOD progress remains nonnegative and unchanged"}
+PASS {"actual":58,"expected":58,"label":"Long VOD retains its end guard"}
+PASS {"actual":"pause","expected":"pause","label":"Manual seeking does not change pause control"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
