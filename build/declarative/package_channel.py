@@ -24,12 +24,18 @@ def inventory(stage):
             for name, data in packages.members(stage)}
 
 
-def require_roku_gate(evidence, revision):
+def require_roku_gate(evidence, revision, digest):
     if evidence is None:
         raise ValueError("Owned Roku requires Quality Gate evidence")
     gate = ROOT / "build/roku/verify_qualification_gate.py"
-    subprocess.run([sys.executable, "-B", str(gate), str(evidence),
-                    "--revision", revision, "--action", "packaging"], check=True)
+    result = subprocess.run(
+        [sys.executable, "-B", str(gate), str(evidence),
+         "--revision", revision, "--action", "packaging", "--package-authorization-sha256", digest],
+        capture_output=True, text=True, check=False,
+    )
+    if result.returncode:
+        raise ValueError("Owned Roku Quality Gate denied packaging: " +
+                         (result.stdout or result.stderr).strip())
 
 
 def roku_version(stage):
@@ -48,7 +54,7 @@ def roku_version(stage):
 def pack(stage, output, authorization, digest, revision, profile, *, gate_evidence=None):
     owned = profile == "owned-roku"
     if owned:
-        require_roku_gate(gate_evidence, revision)
+        require_roku_gate(gate_evidence, revision, digest)
     elif gate_evidence is not None:
         raise ValueError("Quality Gate evidence is only accepted for owned Roku packaging")
     stage, output, authorization = (Path(p).absolute() for p in

@@ -40,7 +40,7 @@ if [ "$mode" = check-authority ]; then
 fi
 if [ "$mode" = package ]; then
     if gate_result=$("$python" -B "$root/build/roku/verify_qualification_gate.py" "$3" \
-        --revision "$revision" --action packaging); then
+        --revision "$revision" --action packaging --package-authorization-sha256 "$5"); then
         printf '%s\n' "$gate_result" >&2
     else
         status=$?

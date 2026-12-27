@@ -116,7 +116,7 @@ class PackageTests(unittest.TestCase):
             self.assertFalse(wrong.exists())
             target.pack(self.stage, output, self.auth, digest, self.revision,
                         "owned-roku", gate_evidence=evidence)
-            gate.assert_called_with(evidence, self.revision)
+            gate.assert_called_with(evidence, self.revision, digest)
         self.assertEqual(output.read_bytes(), first.read_bytes())
 
 

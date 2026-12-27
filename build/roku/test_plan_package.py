@@ -76,5 +76,7 @@ class PlanPackageTest(unittest.TestCase):
         result = self.invoke("package", self.revision, evidence.name, "does_not_exist.json",
                              "0" * 64, "XuperTV-Roku-2.0.56.zip")
         self.assertEqual(result.returncode, 2, result.stderr)
-        self.assertIn("direction_admission_absent", json.loads(result.stdout)["blockers"])
+        blockers = json.loads(result.stdout)["blockers"]
+        self.assertIn("direction_admission_absent", blockers)
+        self.assertIn("package_authorization_not_adjudicated", blockers)
         self.assertEqual(list(self.work.iterdir()), [evidence])
