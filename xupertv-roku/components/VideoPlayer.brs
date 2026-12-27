@@ -1398,6 +1398,8 @@ sub OnProxyError(event as Object)
     if not src.isSameNode(m.proxyTask) then return
     if src.generation <> m.liveGen then return
     if m.lastDirectUrl <> invalid and m.lastDirectUrl <> ""
+        m.proxyTask = invalid
+        src.control = "STOP"
         PlayUrl(m.lastDirectUrl, m.streamHeaders)
     end if
 end sub
