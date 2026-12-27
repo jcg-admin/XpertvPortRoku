@@ -670,6 +670,12 @@ namespace XuperTvBridge
             }
             string sid = parts[1];
             string file = Path.GetFileName(parts[2]);
+            bool playlist = file.EndsWith(".m3u8", StringComparison.OrdinalIgnoreCase);
+            if (!playlist && !file.EndsWith(".ts", StringComparison.OrdinalIgnoreCase))
+            {
+                SendText(ns, 404, "text/plain", "File not found");
+                return;
+            }
 
             string dirNow;
             long owner;
@@ -707,7 +713,6 @@ namespace XuperTvBridge
                 return;
             }
 
-            bool playlist = file.EndsWith(".m3u8", StringComparison.OrdinalIgnoreCase);
             string body = "";
             byte[] data = null;
             if (playlist)

@@ -90,7 +90,7 @@ namespace XpertvPortRoku.Tests
                     "-vf \"scale=-2:min(1080\\,ih),format=yuv420p\" -c:v libx264 " +
                     "-profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48 " +
                     "-c:a aac -ac 2 -b:a 192k -f hls -hls_time 2 -hls_list_size 0 " +
-                    "-hls_playlist_type event -hls_segment_filename \"";
+                    "-hls_playlist_type event -hls_flags temp_file -hls_segment_filename \"";
                 Equal(expectedPrefix + System.IO.Path.Combine(root, "seg_%05d.ts") +
                     "\" \"" + System.IO.Path.Combine(root, "index.m3u8") + "\"", result);
                 headers.Clear();
