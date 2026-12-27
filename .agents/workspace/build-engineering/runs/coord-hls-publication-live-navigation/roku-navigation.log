@@ -1,0 +1,18 @@
+PASS {"actual":true,"expected":true,"label":"back returns to category guide"}
+PASS {"actual":3,"expected":3,"label":"back remembers row for selected category"}
+PASS {"actual":true,"expected":true,"label":"back resets waiting and focuses the category"}
+PASS {"actual":true,"expected":true,"label":"back renders once with category width"}
+PASS {"actual":true,"expected":true,"label":"left returns to category guide"}
+PASS {"actual":3,"expected":3,"label":"left remembers row for selected category"}
+PASS {"actual":true,"expected":true,"label":"left resets waiting and focuses the category"}
+PASS {"actual":true,"expected":true,"label":"left renders once with category width"}
+PASS {"actual":true,"expected":true,"label":"Back from loading returns without saving a channel row"}
+PASS {"actual":true,"expected":true,"label":"Left first leaves the favorite affordance"}
+FAILURES= 0
+SUMMARY 8 PASS 0 FAIL
+SUMMARY green 5 PASS 0 FAIL
+SUMMARY path-green 3 PASS 0 FAIL
+SUMMARY green 4 PASS 0 FAIL
+SUMMARY green 3 PASS 0 FAIL
+SUMMARY green 3 PASS 0 FAIL
+SUMMARY green 5 PASS 0 FAIL

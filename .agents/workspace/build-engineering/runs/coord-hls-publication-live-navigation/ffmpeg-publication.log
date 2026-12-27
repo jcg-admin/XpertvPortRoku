@@ -1,0 +1,6 @@
+RED: before temp_file
+Observed: [('seg_00000.ts', 256), ('seg_00000.ts', 8)]
+AssertionError: Final segment became visible without a closed staging file
+GREEN: production argv with temp_file
+Observed: [('seg_00000.ts.tmp', 256), ('seg_00000.ts.tmp', 8), ('seg_00000.ts', 128)]
+PASS Bridge producer publishes the final name after staging closes
