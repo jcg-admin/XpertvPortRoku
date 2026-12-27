@@ -1066,6 +1066,63 @@
         "kind": "bright_script",
         "passed": 13
       }
+    },
+    {
+      "key": "subtitle-cache-exact-url",
+      "parent": "subtitle-position-boundary",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar entradas SRT separadas aunque sus URL difieran sólo por mayúsculas.",
+      "outcome": "Reutilizar la misma URL conserva su cue; elegir otra solicita y muestra su propio cue.",
+      "residual": "No se hicieron descargas reales ni se midió sincronía de subtítulos en Roku.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "8cd0627c23733c1863d2ddd66c47f31ebbd582db",
+        "path": ".agents/workspace/product-characterization/runs/coord-subtitle-cache-identity/green.log",
+        "sha256": "47216f288a50a86d6d0a1bcd28c6edf4708972056d8683932035bd6d96c805d2",
+        "kind": "bright_script",
+        "passed": 14
+      }
+    },
+    {
+      "key": "live-origin-watchdog-budget",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar el reloj de arranque durante la rotación de fuentes del mismo canal.",
+      "outcome": "Dos alternas mantienen el reloj original; agotarlas conserva el timeout; playing de una alterna retira el reloj.",
+      "residual": "El arnés entrega el evento a Home explícitamente; no confirma orden nativo ni recuperación física.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "c27f26b96abe11a80ca74f517162086a4dc818a0",
+        "path": ".agents/workspace/product-characterization/runs/coord-subtitle-cache-identity/watchdog.log",
+        "sha256": "74d3b96094529990fbc2ce27f8243400283bcf2caca7967f26ed809ab1ef4fb3",
+        "kind": "bright_script",
+        "passed": 23
+      }
+    },
+    {
+      "key": "hls-discontinuity-sequence-trim",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Preservar secuencias y discontinuidades al recortar una ventana HLS.",
+      "outcome": "Secuencia local 0, 1 y 2; discontinuidad base 20, 20 y 21 sin volver a emitir una transición expulsada.",
+      "residual": "No acredita continuidad de decodificación ni reproducción en Roku físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "c27f26b96abe11a80ca74f517162086a4dc818a0",
+        "path": ".agents/workspace/product-characterization/runs/coord-subtitle-cache-identity/manifest-timeline.log",
+        "sha256": "f685d54d7ea38c6ca6f3a07fb2efe3e3a0e28440a644e248fb0f332900029179",
+        "kind": "bright_script",
+        "passed": 7
+      }
     }
   ]
 }
