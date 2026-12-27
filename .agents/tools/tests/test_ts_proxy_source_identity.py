@@ -6,11 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from ts_proxy import SOURCE
-
-def source_input(path):
-    text = path.read_text(encoding="utf-8")
-    return text, sha256(text.encode()).hexdigest()
+from ts_proxy import source_input
 
 
 class TsSourceIdentityTest(unittest.TestCase):

@@ -76,6 +76,12 @@ sub Main()
 """
 
 
+def source_input(path):
+    """Normaliza texto para el arnés y conserva la identidad del original."""
+    raw = path.read_bytes()
+    return raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n"), hashlib.sha256(raw).hexdigest()
+
+
 def verify(tmp):
     def run(*args):
         return subprocess.check_output(args, cwd=tmp, timeout=45)
@@ -110,10 +116,11 @@ def verify(tmp):
         "bad_pointer": pat + change(pmt, 4, 255),
         "bad_adaptation": pat + change(change(pmt, 3, 48), 4, 255)
     }
-    src = SOURCE.read_text()
+    src, source_digest = source_input(SOURCE)
     code = src[src.index("function ValidProxyRequest"):src.index("function PendingProxyClient")]
-    tables = PROGRAM_TABLES.read_text()
-    code += src[src.index("function StreamAndPatch"):] + LANGUAGE_POLICY.read_text() + tables + MOCK
+    tables, tables_digest = source_input(PROGRAM_TABLES)
+    language, language_digest = source_input(LANGUAGE_POLICY)
+    code += src[src.index("function StreamAndPatch"):] + language + tables + MOCK
     # brs carece de roByteArray. Sustituir solamente la reserva del búfer.
     code = code.replace('workBuf = CreateObject("roByteArray")', "workBuf = []")
     for name, data in cases.items():
@@ -159,9 +166,9 @@ end sub
                           crc="0376e6e7", reads=[189, 190, 0], max_send=17, skip=7,
                           input_sha256=hashlib.sha256(raw).hexdigest(),
                           output_sha256=hashlib.sha256(patched).hexdigest(),
-                          source_sha256=hashlib.sha256(src.encode()).hexdigest(),
-                          language_policy_sha256=hashlib.sha256(LANGUAGE_POLICY.read_bytes()).hexdigest(),
-                          program_tables_sha256=hashlib.sha256(tables.encode()).hexdigest()), indent=2))
+                          source_sha256=source_digest,
+                          language_policy_sha256=language_digest,
+                          program_tables_sha256=tables_digest), indent=2))
 
 
 if __name__ == "__main__":
