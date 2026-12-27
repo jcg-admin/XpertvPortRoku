@@ -27,7 +27,7 @@ if (player.includes("function OwnsVideoFormatEvent(")) {
 }
 parts.push(routine(read("source/HardwareCapabilities.brs", "source/hardware_capabilities.brs"), "Hardware_CodecLabel"),
   routine(read("source/ChannelUtilities.brs", "source/channel_utilities.brs"), "SafeStr"),
-  readFileSync(new URL("video_format_owner_fixture.brs", import.meta.url), "utf8"),
+  readFileSync(new URL("VideoFormatOwnerFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-video-format-owner-"));
 try {
