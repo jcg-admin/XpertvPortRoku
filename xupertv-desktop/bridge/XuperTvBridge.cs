@@ -453,12 +453,14 @@ namespace XuperTvBridge
 
             for (int ui = 0; ui < maxUrls; ui++)
             {
+                if (!CanStart(owner, budget)) break;
                 string srcUrl = urls[ui];
                 Dictionary<string, string> hdrs = (ui < headerList.Count && headerList[ui].Count > 0) ? headerList[ui] : defaultHeaders;
 
                 string audioMap = operations.Probe(srcUrl, hdrs, audioHints, owner, budget);
                 foreach (string enc in encodersToTry)
                 {
+                    if (!CanStart(owner, budget)) break;
                     string sid = Guid.NewGuid().ToString("N").Substring(0, 12);
                     string dir = Path.Combine(operations.TempRoot(), sid);
                     if (!CanStart(owner, budget)) break;
