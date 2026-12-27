@@ -1548,6 +1548,9 @@ sub OnVideoState(event as Object)
             nextLiveHeaders = m.liveBackupHeaders.Shift()
         end if
         if nextLiveUrl <> invalid and nextLiveUrl <> ""
+            retiredProxy = m.proxyTask
+            m.proxyTask = invalid
+            if retiredProxy <> invalid then retiredProxy.control = "STOP"
             SetPlaybackUiState("loading")
             PlayUrl(nextLiveUrl, nextLiveHeaders)
             return

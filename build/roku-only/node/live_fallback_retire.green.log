@@ -1,0 +1,9 @@
+PASS {"actual":true,"expected":true,"label":"Discrepant Live error leaves the alternate pair pending"}
+PASS {"actual":0,"expected":0,"label":"Discrepant Live error does not restart current source"}
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":1,"expected":1,"label":"Current Live error starts the alternate exactly once"}
+PASS {"actual":"synthetic-alternate:alternate-context","expected":"synthetic-alternate:alternate-context","label":"Current Live recovery preserves the alternate context"}
+PASS {"actual":true,"expected":true,"label":"Direct alternate retires previous proxy owner"}
+PASS {"actual":1,"expected":1,"label":"Late proxy failure cannot displace the direct alternate"}
+FAILURES= 0
+SUMMARY green 6 PASS 0 FAIL
