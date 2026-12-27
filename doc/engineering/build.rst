@@ -76,6 +76,16 @@ Lista de decisión para las tres recetas propias
    la receta. Un PASS del Gate tampoco sustituye la autorización explícita
    de Dirección ni la revisión de insumos Desktop.
 
+   El envoltorio POSIX ``sh build/roku/plan_package.sh plan OID``
+   produce un recibo JSON de fuentes en stdout y elimina su árbol temporal.
+   ``sh build/roku/plan_package.sh check-authority OID EVIDENCIA_JSON``
+   verifica el mismo Gate y fija la revisión solicitada; no escribe un
+   paquete ni concede autoridad. Con la política vigente, devuelve
+   código 2 y ``direction_admission_absent``. Ambas operaciones usan Git y
+   Python; ``PYTHON`` permite señalar el ejecutable disponible. El control
+   del envoltorio se ejecutó en Linux; no equivale a cualificación del
+   envoltorio en Windows o macOS.
+
 3. **Construir sólo en el alcance autorizado.** Las entradas siguientes
    identifican cada receta; no son una orden para ejecutarla.
 
