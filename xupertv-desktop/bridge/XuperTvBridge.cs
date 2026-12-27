@@ -474,7 +474,7 @@ namespace XuperTvBridge
                     string dir = Path.Combine(operations.TempRoot(), sid);
                     if (!CanStart(owner, budget)) break;
 
-                    if (operations.Launch(sid, dir, title, srcUrl, hdrs, enc, startSec, owner, budget, audioMap) && CanStart(owner, budget))
+                    if (StartSessionProducer(() => operations.Launch(sid, dir, title, srcUrl, hdrs, enc, startSec, owner, budget, audioMap), owner, sid) && CanStart(owner, budget))
                     {
                         string hostHeader = !string.IsNullOrWhiteSpace(reqHost) ? reqHost : (localIp + ":" + DefaultPort);
                         string playUrl = "http://" + hostHeader + "/hls/" + sid + "/index.m3u8";

@@ -32,6 +32,19 @@ namespace XuperTvBridge
             return epoch;
         }
 
+        private bool StartSessionProducer(Func<bool> launch, long owner, string sid)
+        {
+            try
+            {
+                return launch();
+            }
+            catch
+            {
+                KillActiveStream(owner, sid);
+                throw;
+            }
+        }
+
         private static void ScheduleRetiredDirectoryCleanup(string directory, Action<Action> queueCleanup)
         {
             if (!string.IsNullOrEmpty(directory))
