@@ -1,0 +1,26 @@
+{
+  "subject_revision": "a8ad09ab11f1d782d2142705d5f11cfc9a341444",
+  "roku_provisional_build_revision": "90d68237866135f9aeed1566b38b3f22e9ae86b0",
+  "release_admission": "NOT_REQUESTED",
+  "package_generated": false,
+  "roku_physical": "NOT_RUN",
+  "bridge_windows_net48": "NOT_RUN",
+  "local_evidence": {
+    "roku_baseline_regressions_passed": 362,
+    "roku_catalog_naming_characterization_passed_each_side": 69,
+    "roku_vod_terminal_passed": 17,
+    "roku_native_runner_offline_passed": 84,
+    "roku_source_stage_sha256": "18fe4f27a109dea8f79cc1c1645cbc682d1b489175b250dec1f99f10f04868cc",
+    "bridge_audio_characterization_passed_each_side": 7,
+    "bridge_session_response_passed": 7,
+    "bridge_multimedia_ffmpeg_synthetic": "PASS",
+    "bridge_compile_inputs_evaluated": 3,
+    "bridge_net48_references_resolved": 12
+  },
+  "proofs": {
+    "bridge-characterization.log": "27968c68d2340645fedcbe74ea5b1d316c2e9c1c804f6e838eb4b4c25eff5ade",
+    "bridge-preflight.json": "f9650947f3f2cfe4f00bb61cd267be39688193bdff8255218a0ea44ab8fe54bc",
+    "roku-regressions.log": "4d132a0a8a12425440199c674252e387ac784396d8c90540c1140987d1cbeac2",
+    "roku-source-compile.json": "ede5012424f9681529ddeda542bb9581145f33092fcda188d4253474766fc196"
+  }
+}
