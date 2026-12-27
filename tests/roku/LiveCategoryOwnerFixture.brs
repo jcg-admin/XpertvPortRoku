@@ -128,6 +128,7 @@ sub Main()
     if CheckMalformedRecovery() then VerifyMalformedReplyRecovery()
     if CheckUnavailableStart() then VerifyUnavailableStart()
     if IncludeStartupMalformedCase() then VerifyStartupMalformedReply()
+    if IncludeEmptyEnvelopeCase() then VerifyEmptyEnvelope()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -169,4 +170,22 @@ sub VerifyStartupMalformedReply()
     m.activeItemCacheKey = "first"
     OnItemsResp({owner:owner, value:{channelList:[false]}, GetRoSGNode:EventNode, GetData:EventData})
     check_value("Malformed startup response tries the next category without publishing", true, m.startupAttempts = 1 and m.errorCount = 0 and m.itemTask = invalid and m.activeItemCacheKey = invalid)
+end sub
+
+sub VerifyEmptyEnvelope()
+    m.startupActive = false
+    m.fullPanelWaiting = false
+    m.itemCache = {}
+    m.items = [{id:"previous"}]
+    m.errorCount = 0
+    owner = {id:"current-envelope", IsSameNode:SameNode}
+    m.itemTask = owner
+    m.activeItemCacheKey = "current"
+    OnItemsResp({owner:owner, value:{}, GetRoSGNode:EventNode, GetData:EventData})
+    check_value("Missing channel list cannot evict rows or write an empty cache", true, m.errorCount = 1 and m.items.Count() = 1 and m.itemCache.current = invalid)
+    m.errorCount = 0
+    m.itemTask = owner
+    m.activeItemCacheKey = "current"
+    OnItemsResp({owner:owner, value:{channelList:[]}, GetRoSGNode:EventNode, GetData:EventData})
+    check_value("Explicit empty channel list may be cached", true, m.errorCount = 0 and m.items.Count() = 0 and Type(m.itemCache.current) = "roArray")
 end sub
