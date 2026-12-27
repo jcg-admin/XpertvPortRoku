@@ -74,6 +74,18 @@ internal sealed partial class Replay
         fixture.acceptThread.Run();
         Check(fixture.listener.Accepted == 1 && fixture.handled == 1 && ThreadPool.Dispatches.Count == 1 &&
             !fixture.running && fixture.listener.Stops == 1, "Dispatch and stop");
+
+        fixture = new Replay();
+        fixture.StartTcpListener();
+        var retiredThread = fixture.acceptThread;
+        fixture.StopTcpListener();
+        fixture.StartTcpListener();
+        retiredThread.Run();
+        Check(fixture.running && fixture.listener.Accepted == 0 && fixture.handled == 0,
+            "Delayed retired worker leaves restarted listener alone");
+        fixture.acceptThread.Run();
+        Check(!fixture.running && fixture.listener.Accepted == 1 && fixture.handled == 1,
+            "Current worker owns the restarted listener");
         return 0;
     }
 }
