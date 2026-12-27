@@ -1,4 +1,4 @@
-"""Planea o aplica una cadena de bundles Git locales sin publicar."""
+"""Planea, integra y publica cadenas Git con operaciones separadas."""
 
 import argparse
 import hashlib
@@ -292,7 +292,7 @@ def integrate(mode, repo, manifest=None, bundle_dir=None, requested_target=None)
             git(root, "fetch", "--no-tags", "--no-write-fetch-head", "--", lab, TARGET_REF)
             if current_checkout(root) != (head, branch):
                 raise IntegrationError("Checkout changed before fast-forward")
-            git(root, "merge", "--ff-only", "--no-autostash", "--", target)
+            git(root, "merge", "--ff-only", "--no-autostash", "--no-overwrite-ignore", "--", target)
             if current_checkout(root) != (target, branch):
                 raise IntegrationError("Fast-forward did not leave the expected clean checkout")
             status = "applied"
@@ -304,18 +304,34 @@ def integrate(mode, repo, manifest=None, bundle_dir=None, requested_target=None)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("plan", "apply"))
+    parser.add_argument("mode", choices=("plan", "apply", "publish"))
     parser.add_argument("--repo", type=Path, default=Path.cwd())
-    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs = parser.add_mutually_exclusive_group()
     inputs.add_argument("--manifest", type=Path)
     inputs.add_argument("--bundle-dir", type=Path)
     parser.add_argument("--target")
     args = parser.parse_args()
+    if args.mode == "publish" and (args.manifest or args.bundle_dir or args.target):
+        parser.error("publish does not accept bundle inputs")
+    if args.mode != "publish" and not (args.manifest or args.bundle_dir):
+        parser.error("plan/apply require --bundle-dir or --manifest")
     try:
-        report = integrate(args.mode, args.repo.resolve(strict=True), args.manifest,
-                           args.bundle_dir, args.target)
+        repo = args.repo.resolve(strict=True)
+        if args.mode == "publish":
+            from integrate_bundles_publish import publish
+
+            root = Path(os.fsdecode(git(repo, "rev-parse", "--show-toplevel").strip())).resolve()
+            report = publish(root)
+        else:
+            report = integrate(args.mode, repo, args.manifest, args.bundle_dir, args.target)
+    except subprocess.CalledProcessError as error:
+        print(json.dumps({"status": "failed", "operation": args.mode,
+                          "command_exit_code": error.returncode,
+                          "detail": (error.stderr or error.stdout or "").strip()}), file=sys.stderr)
+        return 2
     except (OSError, ValueError, subprocess.TimeoutExpired) as error:
-        print(error, file=sys.stderr)
+        print(json.dumps({"status": "failed", "operation": args.mode,
+                          "detail": str(error)}), file=sys.stderr)
         return 2
     print(json.dumps(report, ensure_ascii=True, indent=2))
     return 0
