@@ -6,7 +6,8 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
 const [brs, source, requestedPhase] = process.argv.slice(2);
-const phase = ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
+const identityRows = ["identity-red", "identity-green"].includes(requestedPhase);
+const phase = identityRows || ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
 assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "filtered-red", "filtered-page-red", "first-page-red", "filter-pending-red", "filter-error-red", "green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
@@ -50,15 +51,28 @@ try {
   const notices = phase === "green" && requestedPhase !== "continue-red" ? continuation
     : continuation.replace("    CheckFilteredContinuationNotice()", "");
   const later = ["malformed-later-red", "malformed-later-green"].includes(requestedPhase);
-  const fixtureCode = later ? notices : notices.replace("    CheckMalformedLaterPage()\n", "");
+  let fixtureCode = later ? notices : notices.replace("    CheckMalformedLaterPage()\n", "");
+  if (identityRows) {
+    const utilities = readFileSync(join(dirname(source), "../source/ChannelUtilities.brs"), "utf8");
+    const safeStr = utilities.match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m)?.[0];
+    assert.ok(safeStr);
+    fixtureCode = fixtureCode.replace(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m, safeStr)
+      .replace("m.failures = 0", "m.failures = 0\n    m.identityRowsCase = true");
+  }
   writeFileSync(program, [...blocks, fixtureCode, check].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
+  if (requestedPhase === "identity-red") {
+    process.stdout.write(result.stdout);
+    process.stderr.write(result.stderr);
+    assert.match(result.stderr + result.stdout, /ToStr.*not a function/i);
+    assert.doesNotMatch(result.stdout, /^PASS |^FAILURES=/m);
+  } else {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(outcomes, phase === "red" ?
+  assert.deepEqual(outcomes, identityRows ? Array(3).fill("PASS") : phase === "red" ?
     ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS","FAIL","FAIL"] :
     phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : phase === "settings-red" ? [...Array(12).fill("PASS"), "PASS", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL"] :
     phase === "filtered-red" ? [...Array(21).fill("PASS"), "FAIL", "PASS"] :
@@ -69,6 +83,7 @@ try {
   const fails = outcomes.filter(result => result === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));
   console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);
+  }
 } finally {
   rmSync(dir,{ recursive:true, force:true });
 }

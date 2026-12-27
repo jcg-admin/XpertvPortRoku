@@ -80,6 +80,11 @@ sub PreparePage()
 end sub
 sub Main()
     m.failures = 0
+    if m.identityRowsCase = true
+        CheckNestedVodIdentities()
+        print "FAILURES="; m.failures
+        return
+    end if
     PreparePage()
     retired = m.itemTask
     OnVodPageError(EventFor(retired, "timeout_20s"))
@@ -339,4 +344,16 @@ sub CheckMalformedLaterPage()
     check_value("Malformed later page can retry the exact page", true, retried and FormatJson(m.requests) = "[2,2]")
     if retried then OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"C"}],totalSize:3}))
     check_value("Corrected later page appends without skipping its cursor", true, m.vodPage = 2 and m.rawItems.Count() = 3)
+end sub
+
+sub CheckNestedVodIdentities()
+    PreparePage()
+    rows = [{contentId:{id:"bad"}}, {contentId:["bad"]}, {contentId:"A"}, {contentId:"a"}, {name:"anonymous"}, {contentId:7}]
+    OnVodPageResp(EventFor(m.itemTask, {assetList:rows,totalSize:10}))
+    check_value("Nested IDs cannot discard valid siblings", true, m.vodPage = 2 and m.rawItems.Count() = 5 and m.items[m.gridIdx].contentId = "B")
+    check_value("Keep case-distinct anonymous and numeric IDs", true, m.rawItems[2].contentId = "a" and m.rawItems[3].name = "anonymous" and m.rawItems[4].contentId = 7)
+    PreparePage()
+    invalidGroup = [{contentId:{id:"bad"}}, {contentId:["bad"]}]
+    OnVodPageResp(EventFor(m.itemTask, {assetList:invalidGroup,totalSize:10}))
+    check_value("Page of nested IDs stays retryable", true, m.vodPage = 1 and m.vodFailedPage = 2 and m.rawItems.Count() = 2 and m.gridIdx = 1)
 end sub
