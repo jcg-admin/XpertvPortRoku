@@ -1,0 +1,110 @@
+sub SetFocus(focused as Boolean)
+    m.focused = focused
+end sub
+function PlayerCall(name as String, value as String) as Boolean
+    m.calls.Push(name + ":" + value)
+    return false
+end function
+sub RequestFullLiveChannel(idx as Integer)
+    m.requested = idx
+end sub
+sub SelectFullLiveCategory()
+    m.selected = m.fullPanelCursor
+end sub
+sub CloseFullLivePanel()
+    m.fullPanelMode = ""
+    m.closeCount = m.closeCount + 1
+end sub
+sub OpenFullLivePanel(focusFav as Boolean)
+    m.fullPanelMode = "channels"
+    m.fullPanelFavFocus = focusFav
+end sub
+sub RenderFullLivePanel()
+    m.renderCount = m.renderCount + 1
+end sub
+sub CalculateFullPanelWidth(mode as String)
+    m.sized = mode
+end sub
+sub RecoveryCancel()
+    m.cancelCount = m.cancelCount + 1
+end sub
+sub RenderRail()
+end sub
+sub RenderHeader()
+end sub
+sub RenderGrid()
+end sub
+sub ClosePlayer()
+end sub
+sub ShowFavToast(text as String)
+end sub
+function ToggleFavItem(item as Object) as Boolean
+    return true
+end function
+function FavItems() as Object
+    return []
+end function
+function IsFavCat(cat as Object) as Boolean
+    return false
+end function
+function IsLocked(item as Object) as Boolean
+    return false
+end function
+function IsCatAdult(item as Object) as Boolean
+    return false
+end function
+function Tern(flag as Boolean, yes as String, no as String) as String
+    if flag then return yes
+    return no
+end function
+function SafeStr(value as Dynamic) as String
+    return value.ToStr()
+end function
+function GetCatId(category as Object) as String
+    return category.id
+end function
+sub Main()
+    m.failures = 0
+    m.NAV = [{id: "vivo"}, {id: "favs"}]
+    m.navIdx = 0
+    m.player = {menuOpen: true, CallFunc: PlayerCall, calls: [], displayMode: "fullscreen"}
+    m.top = {SetFocus: SetFocus, focused: false}
+    m.content = {visible: false}
+    m.rail = {visible: false}
+    m.cancelCount = 0
+    m.closeCount = 0
+    m.renderCount = 0
+    m.gridIdx = 0
+    m.catIdx = 0
+    m.items = [{channelCode: "one"}, {channelCode: "two"}]
+    m.categories = [{id: "synthetic"}]
+    m.fullPanelMode = "channels"
+    m.fullPanelCursor = 1
+    m.fullPanelFavFocus = true
+    m.fullPanelPositions = {}
+    m.liveFullscreen = true
+    handled = HandleFullLiveKey("back")
+    check_value("Open player menu exclusively owns Back", true, not handled and m.player.calls.Count() = 1 and m.player.calls[0] = "HandleMenuKey:back" and m.fullPanelFavFocus)
+    m.player.menuOpen = false
+    handled = HandleFullLiveKey("back")
+    check_value("First Back moves from favorite control to channel list", true, handled and not m.fullPanelFavFocus and m.fullPanelMode = "channels" and m.renderCount = 1)
+    handled = HandleFullLiveKey("back")
+    check_value("Next Back restores categories and remembers channel cursor", true, handled and m.fullPanelMode = "categories" and m.fullPanelCursor = 0 and m.fullPanelPositions.synthetic = 1 and m.sized = "categories")
+    handled = HandleFullLiveKey("back")
+    check_value("Back from categories closes guide without leaving fullscreen", true, handled and m.fullPanelMode = "" and m.liveFullscreen and m.closeCount = 1)
+    handled = HandleFullLiveKey("back")
+    check_value("Back from fullscreen restores embedded view and focus", true, handled and not m.liveFullscreen and m.player.displayMode = "embedded" and m.content.visible and m.rail.visible and m.top.focused and m.cancelCount = 1)
+    m.liveFullscreen = true
+    m.navIdx = 1
+    m.fullPanelMode = "channels"
+    handled = HandleFullLiveKey("back")
+    check_value("Favorites Back closes the panel directly", true, handled and m.fullPanelMode = "" and m.liveFullscreen)
+    m.fullPanelMode = "loading"
+    handled = HandleFullLiveKey("down")
+    check_value("Loading guide consumes direction without changing cursor", true, handled and m.fullPanelMode = "loading" and m.fullPanelCursor = 0)
+    m.fullPanelMode = "channels"
+    m.fullPanelCursor = 1
+    handled = HandleFullLiveKey("OK")
+    check_value("Channel confirmation remembers cursor and requests selection", true, handled and m.fullPanelMode = "" and m.fullPanelPositions.synthetic = 1 and m.requested = 1)
+    print "FAILURES="; m.failures.ToStr()
+end sub
