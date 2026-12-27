@@ -114,6 +114,49 @@ class OwnedSourceStageTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid owned product transport"):
                 self.prepare(Path(tmp) / "stage")
 
+    def invoke_cli(self, output, proof):
+        args = ["prepare_sources.py", "--revision", self.revision, "--proof", str(proof), str(output)]
+        with patch("sys.argv", args), patch.object(candidate, "git", self.git_tree), \
+             patch.object(candidate, "blob", self.read_blob):
+            return candidate.main()
+
+    def test_existing_proof_is_not_overwritten_or_staged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            proof = root / "receipt.json"
+            proof.write_bytes(b"existing receipt")
+            caught = False
+            try:
+                self.invoke_cli(root / "stage", proof)
+            except SystemExit as error:
+                caught = error.code == 2
+            self.assertTrue(caught)
+            self.assertEqual(proof.read_bytes(), b"existing receipt")
+            self.assertFalse((root / "stage").exists())
+
+    def test_proof_cannot_be_a_member_of_staged_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp).resolve() / "stage"
+            for proof in (output, output / "untracked-receipt.json"):
+                with self.subTest(proof=proof.name):
+                    caught = False
+                    try:
+                        self.invoke_cli(output, proof)
+                    except (SystemExit, OSError) as error:
+                        caught = isinstance(error, SystemExit) and error.code == 2
+                    self.assertTrue(caught)
+                    self.assertFalse(output.exists())
+
+    def test_failed_stage_removes_its_proof_reservation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            proof = root / "receipt.json"
+            self.files["source/Main.brs"] = b'CreateObject("roSGNode", "BridgeTask")'
+            with self.assertRaisesRegex(ValueError, "Prohibited task constructor"):
+                self.invoke_cli(root / "stage", proof)
+            self.assertFalse(proof.exists())
+            self.assertFalse((root / "stage").exists())
+
     def test_help_advertises_only_source_staging(self):
         stdout = io.StringIO()
         with patch("sys.argv", ["prepare_sources.py", "--help"]), contextlib.redirect_stdout(stdout):
