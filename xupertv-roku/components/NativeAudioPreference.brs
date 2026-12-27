@@ -1,4 +1,5 @@
 sub OnAvailableAudioTracks(event as Object)
+    if m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
     ' Una notificación en cola puede llegar después de retirar el contenido.
     if m.video = invalid or m.video.content = invalid then return
     src = event.GetRoSGNode()
