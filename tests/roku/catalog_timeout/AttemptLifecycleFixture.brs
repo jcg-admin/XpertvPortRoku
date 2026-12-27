@@ -16,5 +16,12 @@ sub Main()
     PortalRequestTask()
     check_value("Every rejected start avoids waits and cancellation", true, m.waits.Count() = 0 and not m.sent[0].cancelled and not m.sent[1].cancelled)
     check_value("Exhausted start failures preserve exact terminal error", "async_request_failed", m.top.error)
+    reset_net(candidates,[-999])
+    m.rejectCount = 0
+    m.responses = []
+    PortalRequestTask()
+    check_value("Unexpected event cancels the pending transfer", true, m.sent[0].started and m.sent[0].cancelled)
+    check_value("Unexpected event never starts the alternate", 1, m.sent.Count())
+    check_value("Unexpected event neither publishes data nor saves origin", true, m.top.error = "unexpected_event" and m.top.rawResp = "" and m.localSelection = 0)
     print "FAILURES=";m.failures
 end sub
