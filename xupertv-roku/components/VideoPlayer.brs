@@ -708,9 +708,11 @@ sub TryStartVod()
     n = playable.Count()
     for i = 0 to n - 2
         for j = i + 1 to n - 1
-            leftNative = (Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[i].codec)) = true)
-            rightNative = (Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[j].codec)) = true)
-            if (rightNative and not leftNative) or (leftNative = rightNative and playable[j].score < playable[i].score)
+            leftSupport = Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[i].codec))
+            rightSupport = Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[j].codec))
+            nativePriority = (rightSupport = true and leftSupport <> true)
+            unknownPriority = (rightSupport = invalid and leftSupport = false)
+            if nativePriority or unknownPriority or (leftSupport = rightSupport and playable[j].score < playable[i].score)
                 tmp = playable[i]
                 playable[i] = playable[j]
                 playable[j] = tmp
