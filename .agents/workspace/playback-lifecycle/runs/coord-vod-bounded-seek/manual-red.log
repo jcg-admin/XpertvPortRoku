@@ -1,0 +1,52 @@
+PASS {"actual":"none","expected":"none","label":"Provisional license cannot expose an executable quality"}
+PASS {"actual":1,"expected":1,"label":"Provisional license cannot expose an external caption"}
+[XuperVOD] variant code= first  codec= H.264/AVC  fmt= mp4  audio= spa  q= 1080  score= 0
+[XuperVOD] variant code= first  codec= H.264/AVC  fmt= ts  audio= spa  q= 1080  score= 500
+[XuperVOD] variant code= second  codec= H.264/AVC  fmt= mp4  audio= spa  q= 1080  score= 0
+[XuperVOD] variant code= second  codec= H.264/AVC  fmt= ts  audio= spa  q= 1080  score= 500
+PASS {"actual":true,"expected":true,"label":"Current pair prepares a route without changing title"}
+PASS {"actual":"none","expected":"none","label":"Pending probe hides a second quality selection"}
+PASS {"actual":1,"expected":1,"label":"Pending probe hides external captions until installed"}
+PASS {"actual":true,"expected":true,"label":"Stale manual choice cannot supersede a pending probe"}
+PASS {"actual":0,"expected":0,"label":"Stale subtitle choice cannot start a pending download"}
+PASS {"actual":true,"expected":true,"label":"After probe, routable qualities and current captions become visible"}
+PASS {"actual":true,"expected":true,"label":"Current manual audio still switches and preserves title"}
+PASS {"actual":true,"expected":true,"label":"Home retains owned progress before STOP clears Video"}
+PASS {"actual":true,"expected":true,"label":"Explicit same-episode retry accepts the saved position and fresh license"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"First accepted Playing consumes seek once"}
+PASS {"actual":0,"expected":0,"label":"Replay from an older generation cannot seek"}
+PASS {"actual":0,"expected":0,"label":"Back then normal same-title opening cannot resume"}
+PASS {"actual":true,"expected":true,"label":"Cancel neither reopens nor retains retry snapshot"}
+PASS {"actual":0,"expected":0,"label":"Same title under a different series cannot seek"}
+PASS {"actual":0,"expected":0,"label":"Prestart residual Video position cannot seek"}
+PASS {"actual":0,"expected":0,"label":"Zero or no usable position cannot seek"}
+PASS {"actual":0,"expected":0,"label":"Bridge-relative source position cannot seek"}
+PASS {"actual":0,"expected":0,"label":"Other title cannot accept the earlier position"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":-1,"expected":-1,"label":"History does not seek while native duration is unknown"}
+PASS {"actual":true,"expected":true,"label":"Only a current notice applies the pending resume inside the native bound"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":-1,"expected":-1,"label":"Subsequent events cannot replay the historical seek"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":-1,"expected":-1,"label":"Very short source consumes without seeking past its end"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":-1,"expected":-1,"label":"A replacement source cannot inherit a consumed ticket"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":-1,"expected":-1,"label":"Source change invalidates a still waiting ticket"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":-1,"expected":-1,"label":"Title change invalidates a still waiting ticket"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":16,"expected":16,"label":"Ordinary manual seek keeps the prior unknown-duration behavior"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":-1,"expected":-1,"label":"A retained positive duration and duplicate notices cannot authorize a seek"}
+PASS {"actual":23,"expected":23,"label":"Changed duration after source installation authorizes one bounded seek"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":20,"expected":20,"label":"Explicit transport seek still applies during indefinite duration"}
+FAIL {"actual":45,"expected":20,"label":"A late duration cannot supersede the user's manual seek"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":45,"expected":45,"label":"Observed duration reset permits the same positive duration anew"}
+FAILURES= 1

@@ -65,5 +65,6 @@ sub Main()
     if CheckSameVodRetry() then CharacterizeSameVodTitle()
     if CheckVodProgressRetry() then CharacterizeProgressRetry()
     if CheckBoundedVodRetry() then CharacterizeBoundedRetry()
+    if CheckManualVodRetry() then CharacterizeManualRetry()
     print "FAILURES="; m.failures
 end sub
