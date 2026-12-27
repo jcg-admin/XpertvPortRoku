@@ -87,16 +87,15 @@ def verify(dest, evolution_sha256=None):
         runtime = shutil.which("dotnet")
         compiler = (Path(runtime).resolve().parent / "sdk/8.0.428/Roslyn/bincore/csc.dll"
                     if runtime else None)
-        for mode, flags in [("installer", []), ("installer_versions", ["--versions"])]:
-            run(mode, [py, ".agents/tools/installer.py", *flags], tools=("dotnet",),
-                files=(compiler,) if compiler else ())
+        run("desktop_owned_identity", [py, "-B", "-m", "unittest", "discover",
+            "-s", ".agents/tools/tests", "-p", "test_desktop_owned_product_identity.py"])
         run("loopback", [py, ".agents/tools/loopback.py"], tools=("dotnet", "ffmpeg"),
             files=(compiler,) if compiler else ())
         run("deadline", [py, ".agents/tools/deadline.py"], tools=("dotnet",),
             files=(compiler,) if compiler else ())
         run("desktop_plan", [py, "-B", "build/desktop/crossbuild.py"])
         for script in ("languages", "lab", "restart", "reach",
-                       "partial_read", "selection_order", "device_order", "epochs", "selector",
+                       "partial_read", "device_order", "epochs", "selector",
                        "session_race", "session_stop", "player_integration", "duration", "ts_proxy", "home_contracts"):
             run(script, [py, "-B", f".agents/tools/{script}.py"])
         if evolution_sha256:

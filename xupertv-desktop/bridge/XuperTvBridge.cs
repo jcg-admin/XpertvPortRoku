@@ -74,7 +74,7 @@ namespace XuperTvBridge
 
         private void InitializeUi()
         {
-            this.Text = "XuperTV · Puente PC (HEVC → H.264) · v47 Edición Manguangua";
+            this.Text = "XuperTV Bridge · Puente PC (HEVC → H.264) · versión " + typeof(BridgeForm).Assembly.GetName().Version;
             this.Size = new Size(640, 520);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.BackColor = BgDark;
@@ -87,7 +87,7 @@ namespace XuperTvBridge
             header.Controls.Add(new Panel { Dock = DockStyle.Bottom, Height = 2, BackColor = AccentBlue });
             header.Controls.Add(new Label
             {
-                Text = "XuperTV  ·  Puente PC para Películas y Series HEVC",
+                Text = "XuperTV Bridge · Puente PC para películas y series HEVC",
                 Font = new Font("Segoe UI", 13.5f, FontStyle.Bold),
                 ForeColor = TextLight,
                 Location = new Point(20, 11),
@@ -95,7 +95,7 @@ namespace XuperTvBridge
             });
             header.Controls.Add(new Label
             {
-                Text = "Edición Manguangua (by wastrike)  ·  Convierte H.265 a H.264 al vuelo para tu Roku",
+                Text = "Convierte H.265 a H.264 al vuelo para tu Roku · Crédito histórico: wastrike",
                 Font = new Font("Segoe UI", 9.2f),
                 ForeColor = AccentBlue,
                 Location = new Point(22, 40),

@@ -19,9 +19,9 @@ bridge=$(python3 -B .agents/tools/desktop_source_layout.py "$PWD" bridge)
     printf '%s\n' 'using System;' 'using System.IO;' 'using System.IO.Compression;' 'using System.Collections.Generic;' 'using System.Security.Cryptography;' 'using System.Runtime.InteropServices;' 'using Microsoft.Win32.SafeHandles;' 'using System.Text;' 'using System.Text.RegularExpressions;' 'namespace XuperTvInstaller {'
     awk '/^    internal sealed class PackageSelection</{copy=1} /^    public class MainForm : Form/{copy=0} copy' "$source"
     printf '%s\n' 'internal static class MainForm {'
-    awk '/^        private sealed class UpdateAuthority/{copy=1} /^        private volatile UpdateAuthority/{copy=0} copy' "$source"
+    awk '/^        private sealed class UpdateAuthority/{copy=1} /^        private static void RequireUpdate/{copy=0} copy' "$source"
     awk '/^        private static void RequireUpdate/{copy=1} /^        private static bool IsAdmittedUpdateSource/{copy=0} copy' "$source"
-    awk '/^        private static int UpdateManifestVersion/{copy=1} /^        private bool CurrentUpdate/{copy=0} copy' "$source"
+    awk '/^        private static int UpdateManifestVersion/{copy=1} /^        private void RetireDownload/{copy=0} copy' "$source"
     printf '%s\n' '}}'
 } > "$out/ProductDeclarations.cs"
 # Predicados de Bridge utilizados en la frontera de respuesta; no se simula Form.

@@ -418,8 +418,6 @@ namespace XuperTvInstaller
         private Button btnTest;
         private Label lblDeviceStatus;
         private Label lblZipInfo;
-        private Button btnBrowseZip;
-        private Button btnUseBuiltIn;
         private Button btnInstall;
         private Button btnLaunch;
         private ProgressBar progressBar;
@@ -429,15 +427,8 @@ namespace XuperTvInstaller
             new PackageSelection<UpdateAuthority>();
         private const string EmbeddedZipResourceName = "XuperTV-v3-fixed.zip";
         private static readonly int EmbeddedBuildVersion = ReadEmbeddedBuildVersion();
-        private static readonly string BuildLabel = EmbeddedBuildVersion > 0
+        private static readonly string EmbeddedBuildLabel = EmbeddedBuildVersion > 0
             ? "Compilación v" + EmbeddedBuildVersion : "Versión sin identificar";
-        private const string GitHubManifestUrl = "https://raw.githubusercontent.com/hgarpersonal-ops/XpertvPortRoku/main/XuperTV%20Roku%20vmanguangua%20fixed/manifest";
-        private static readonly string[] GitHubZipUrls = new[]
-        {
-            "https://raw.githubusercontent.com/hgarpersonal-ops/XpertvPortRoku/main/XuperTV-vManguangua-fixed.zip",
-            "https://raw.githubusercontent.com/hgarpersonal-ops/XpertvPortRoku/main/XuperTV-v3-fixed.zip"
-        };
-        private Button btnCheckOta;
         private readonly List<RokuDevice> discovered = new List<RokuDevice>();
 
         private static readonly Color BgDark = Color.FromArgb(8, 14, 30);
@@ -458,20 +449,18 @@ namespace XuperTvInstaller
             LoadSavedConfig();
             this.FormClosed += (s, e) =>
             {
-                Interlocked.Increment(ref packageEpoch);
                 try { RetireDownload(); }
                 finally { packageSelection.Dispose(); }
             };
             this.Shown += (s, e) =>
             {
                 packageSelection.RetryRetirements(Log);
-                CheckGitHubUpdate(false);
             };
         }
 
         private void InitializeUi()
         {
-            this.Text = "XuperTV - " + BuildLabel + " Edición Manguangua (by wastrike)";
+            this.Text = "XuperTV Installer · versión " + typeof(MainForm).Assembly.GetName().Version;
             this.Size = new Size(740, 720);
             this.MinimumSize = new Size(700, 680);
             this.StartPosition = FormStartPosition.CenterScreen;
@@ -488,7 +477,7 @@ namespace XuperTvInstaller
 
             Label lblTitle = new Label
             {
-                Text = "XuperTV  ·  " + BuildLabel,
+                Text = "XuperTV Installer",
                 Font = new Font("Segoe UI", 15f, FontStyle.Bold),
                 ForeColor = TextLight,
                 Location = new Point(22, 12),
@@ -496,7 +485,7 @@ namespace XuperTvInstaller
             };
             Label lblSub = new Label
             {
-                Text = "Edición Manguangua (by wastrike)  ·  Instalador con OTA GitHub",
+                Text = "Instalación en red local desde un paquete integrado",
                 Font = new Font("Segoe UI", 9.5f),
                 ForeColor = AccentBlue,
                 Location = new Point(24, 42),
@@ -620,31 +609,12 @@ namespace XuperTvInstaller
 
             lblZipInfo = new Label
             {
-                Text = HasEmbeddedZip() ? "Paquete integrado: " + BuildLabel + " · Manguangua" : "Ningún paquete seleccionado",
+                Text = HasEmbeddedZip() ? "Paquete integrado: " + EmbeddedBuildLabel : "Paquete integrado no disponible",
                 ForeColor = SuccessGreen,
                 Location = new Point(14, 44),
                 Size = new Size(340, 24)
             };
             card3.Controls.Add(lblZipInfo);
-
-            btnCheckOta = CreateButton("GitHub OTA", 360, 40, 102, 28, InputBg);
-            btnCheckOta.Click += (s, e) => CheckGitHubUpdate(true);
-            card3.Controls.Add(btnCheckOta);
-
-            btnBrowseZip = CreateButton("Otro ZIP...", 468, 40, 96, 28, InputBg);
-            btnBrowseZip.Click += BtnBrowseZip_Click;
-            card3.Controls.Add(btnBrowseZip);
-
-            btnUseBuiltIn = CreateButton("Usar incluido", 572, 40, 96, 28, InputBg);
-            btnUseBuiltIn.Visible = HasEmbeddedZip();
-            btnUseBuiltIn.Click += (s, e) =>
-            {
-                Interlocked.Increment(ref packageEpoch);
-                packageSelection.SelectEmbedded(Log);
-                lblZipInfo.Text = "Paquete integrado: " + BuildLabel + " · Manguangua";
-                lblZipInfo.ForeColor = SuccessGreen;
-            };
-            card3.Controls.Add(btnUseBuiltIn);
 
             btnInstall = CreateButton("Instalar XuperTV en el Roku", 14, 78, 456, 38, AccentBlue);
             btnInstall.Font = new Font("Segoe UI", 10.5f, FontStyle.Bold);
@@ -749,8 +719,6 @@ namespace XuperTvInstaller
             btnTest.Enabled = !busy;
             btnInstall.Enabled = !busy;
             btnLaunch.Enabled = !busy;
-            btnBrowseZip.Enabled = !busy;
-            if (btnCheckOta != null) btnCheckOta.Enabled = !busy;
             progressBar.Value = Math.Max(0, Math.Min(100, progress));
         }
 
@@ -819,64 +787,21 @@ namespace XuperTvInstaller
 
         private byte[] GetPackageBytes(out string fileName)
         {
-            if (packageSelection.Path != null)
-            {
-                fileName = Path.GetFileName(packageSelection.Path);
-                return packageSelection.ReadSelected(() => updateAuthority, HasUpdateAuthority,
-                    (path, authority) =>
-                    {
-                        byte[] bytes = PackageSelection<UpdateAuthority>.ReadAuthorizedBytes(
-                            path, authority.Size, authority.Sha256);
-                        ValidateUpdatePackage(bytes, authority.Version, UpdateLimits);
-                        return bytes;
-                    });
-            }
-            using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream(EmbeddedZipResourceName))
-            {
-                if (s != null)
-                {
-                    fileName = EmbeddedZipResourceName;
-                    using (MemoryStream ms = new MemoryStream())
-                    {
-                        s.CopyTo(ms);
-                        return ms.ToArray();
-                    }
-                }
-            }
-            string localZip = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, EmbeddedZipResourceName);
-            if (File.Exists(localZip))
-            {
-                fileName = EmbeddedZipResourceName;
-                return File.ReadAllBytes(localZip);
-            }
+            // La identidad del recurso se adjudica al construir, no por nombre de archivo local.
             fileName = null;
-            return null;
-        }
-
-        private void BtnBrowseZip_Click(object sender, EventArgs e)
-        {
-            using (OpenFileDialog dlg = new OpenFileDialog())
+            using (Stream source = Assembly.GetExecutingAssembly().GetManifestResourceStream(EmbeddedZipResourceName))
             {
-                dlg.Filter = "Paquete Roku (*.zip)|*.zip";
-                dlg.Title = "Selecciona el archivo .zip de la aplicación Roku";
-                if (dlg.ShowDialog() == DialogResult.OK)
+                if (source == null) return null;
+                fileName = EmbeddedZipResourceName;
+                using (MemoryStream result = new MemoryStream())
                 {
-                    if (!packageSelection.SelectManual(dlg.FileName, Log))
-                    {
-                        Log("No se puede convertir un paquete administrado en manual.");
-                        return;
-                    }
-                    Interlocked.Increment(ref packageEpoch);
-                    lblZipInfo.Text = "Paquete externo: " + Path.GetFileName(packageSelection.Path);
-                    lblZipInfo.ForeColor = AccentBlue;
+                    source.CopyTo(result);
+                    return result.ToArray();
                 }
             }
         }
 
-        private long packageEpoch;
-
-        // La autoridad de actualización debe ser suministrada por un mecanismo
-        // independiente y autenticado. No existe una raíz de confianza admitida.
+        // Se conserva el contrato de los recibos y pruebas de paquetes históricas.
         private sealed class UpdateAuthority
         {
             internal readonly int Version;
@@ -913,8 +838,6 @@ namespace XuperTvInstaller
 
         private static readonly AdmissionLimits UpdateLimits = new AdmissionLimits(
             8 * 1024 * 1024, 8 * 1024 * 1024, 128, 2 * 1024 * 1024, 64, 64 * 1024);
-        private volatile UpdateAuthority updateAuthority = null;
-        private long updateEpoch;
 
         private static void RequireUpdate(bool condition, string reason)
         {
@@ -927,56 +850,6 @@ namespace XuperTvInstaller
             return Uri.TryCreate(source, UriKind.Absolute, out uri) &&
                 uri.Scheme == Uri.UriSchemeHttps && uri.UserInfo.Length == 0 &&
                 uri.Query.Length == 0 && uri.Fragment.Length == 0;
-        }
-
-        private bool HasUpdateAuthority(UpdateAuthority authority)
-        {
-            return authority != null && authority.Version > EmbeddedBuildVersion &&
-                authority.Size > 0 && authority.Size <= UpdateLimits.Archive &&
-                authority.Sha256 != null && Regex.IsMatch(authority.Sha256, "\\A[0-9a-f]{64}\\z") &&
-                authority.Revision != null && Regex.IsMatch(authority.Revision, "\\A[0-9a-f]{40}\\z") &&
-                authority.ManifestUrl == GitHubManifestUrl &&
-                Array.IndexOf(GitHubZipUrls, authority.PackageUrl) >= 0 &&
-                IsAdmittedUpdateSource(authority.ManifestUrl) &&
-                IsAdmittedUpdateSource(authority.PackageUrl);
-        }
-
-        private static byte[] ReadUpdateBytes(Stream source, int limit)
-        {
-            using (MemoryStream output = new MemoryStream())
-            {
-                byte[] buffer = new byte[8192];
-                int count;
-                while ((count = source.Read(buffer, 0, buffer.Length)) != 0)
-                {
-                    RequireUpdate(output.Length + count <= limit, "Límite de descarga");
-                    output.Write(buffer, 0, count);
-                }
-                return output.ToArray();
-            }
-        }
-
-        private static byte[] DownloadUpdateBytes(string url, int limit, int timeout,
-            string bust)
-        {
-            HttpWebRequest req = (HttpWebRequest)WebRequest.Create(url + "?_t=" + bust);
-            req.UserAgent = "XuperTV-Installer-OTA/1.0";
-            req.Timeout = timeout;
-            req.ReadWriteTimeout = timeout;
-            req.AllowAutoRedirect = false;
-            using (HttpWebResponse resp = (HttpWebResponse)req.GetResponse())
-            {
-                RequireUpdate(resp.StatusCode == HttpStatusCode.OK &&
-                    resp.ResponseUri == req.RequestUri, "Origen o estado HTTP no admitido");
-                RequireUpdate(resp.ContentLength <= limit, "Límite de descarga");
-                using (Stream stream = resp.GetResponseStream())
-                {
-                    byte[] bytes = ReadUpdateBytes(stream, limit);
-                    RequireUpdate(resp.ContentLength < 0 || resp.ContentLength == bytes.Length,
-                        "Longitud HTTP inconsistente");
-                    return bytes;
-                }
-            }
         }
 
         private static int UpdateManifestVersion(byte[] bytes, int limit)
@@ -1435,78 +1308,9 @@ namespace XuperTvInstaller
             PackageSelection<UpdateAuthority>.VerifyIdentity(bytes, authority.Size, authority.Sha256);
         }
 
-        private bool CurrentUpdate(long request, long selection, UpdateAuthority authority)
-        {
-            return Interlocked.Read(ref updateEpoch) == request &&
-                Interlocked.Read(ref packageEpoch) == selection &&
-                object.ReferenceEquals(updateAuthority, authority);
-        }
-
-
         private void RetireDownload()
         {
             packageSelection.SelectEmbedded(Log);
-        }
-
-        private void PostPackage(long request, long selection, UpdateAuthority authority, Action apply)
-        {
-            try
-            {
-                BeginInvoke(new Action(() =>
-                {
-                    if (CurrentUpdate(request, selection, authority)) apply();
-                }));
-            }
-            catch (InvalidOperationException) { } // El formulario ya no admite mensajes.
-        }
-
-        private void CheckGitHubUpdate(bool manual)
-        {
-            UpdateAuthority authority = updateAuthority;
-            if (!HasUpdateAuthority(authority))
-            {
-                if (manual) Log("No existe una identidad de actualización autorizada. Se conserva el paquete seleccionado.");
-                return;
-            }
-            long selection = Interlocked.Read(ref packageEpoch);
-            long request = Interlocked.Increment(ref updateEpoch);
-            ThreadPool.QueueUserWorkItem(_ =>
-            {
-                try
-                {
-                    if (!CurrentUpdate(request, selection, authority)) return;
-                    string bust = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString();
-                    byte[] manifest = DownloadUpdateBytes(authority.ManifestUrl,
-                        UpdateLimits.Manifest, 8000, bust);
-                    RequireUpdate(UpdateManifestVersion(manifest, UpdateLimits.Manifest) == authority.Version,
-                        "Versión remota no autorizada");
-                    if (!CurrentUpdate(request, selection, authority)) return;
-                    byte[] zipBytes = DownloadUpdateBytes(authority.PackageUrl, authority.Size, 25000, bust);
-                    VerifyUpdateIdentity(zipBytes, authority);
-                    ValidateUpdatePackage(zipBytes, authority.Version, UpdateLimits);
-                    if (!CurrentUpdate(request, selection, authority)) return;
-                    PostPackage(request, selection, authority, new Action(() =>
-                    {
-                        // El callback propietario vuelve a comprobar época y autoridad.
-                        string outZip = Path.Combine(PackageSelection<UpdateAuthority>.PackageRoot, "XuperTV-GitHub-v" + authority.Version + "-" + Guid.NewGuid().ToString("N") + ".zip");
-                        if (!packageSelection.Publish(outZip, zipBytes, authority,
-                            () => CurrentUpdate(request, selection, authority) && HasUpdateAuthority(authority),
-                            Log)) return;
-                        Interlocked.Increment(ref packageEpoch);
-                        lblZipInfo.Text = string.Format("GitHub OTA listo: v{0} (actualizado desde GitHub)", authority.Version);
-                        lblZipInfo.ForeColor = SuccessGreen;
-                        Log(string.Format("Actualización v{0} validada ({1:N0} bytes).", authority.Version, zipBytes.Length));
-                    }));
-                }
-                catch (Exception ex)
-                {
-                    WebException webError = ex as WebException;
-                    if (webError != null && webError.Response != null) webError.Response.Dispose();
-                    if (manual)
-                        PostPackage(request, selection, authority, new Action(() =>
-                            Log("Actualización rechazada; se conserva el paquete: " + ex.Message)));
-                }
-            });
         }
 
         private void BtnScan_Click(object sender, EventArgs e)
@@ -1785,7 +1589,6 @@ namespace XuperTvInstaller
                 MessageBox.Show("Ingresa la contraseña de desarrollador del Roku.", "Falta contraseña", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            Interlocked.Increment(ref packageEpoch);
             string pkgName;
             byte[] pkgBytes;
             try { pkgBytes = GetPackageBytes(out pkgName); }
