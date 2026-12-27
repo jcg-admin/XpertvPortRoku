@@ -63,6 +63,11 @@ def revisions(spec):
     return commits
 
 
+def is_pascal_brightscript_filename(name: str) -> bool:
+    """Comprueba un nombre base BrightScript propio con su extensión exacta."""
+    return BRIGHTSCRIPT_FILENAME.fullmatch(name) is not None
+
+
 def check_brightscript_names(paths):
     """Valida nombres de altas sin interpretar escapes ni nombres históricos."""
     if not paths:
@@ -75,7 +80,7 @@ def check_brightscript_names(paths):
         filename = path.rsplit("/", 1)[-1]
         _, _, extension = filename.rpartition(".")
         if (extension.lower() in BRIGHTSCRIPT_EXTENSIONS
-                and not BRIGHTSCRIPT_FILENAME.fullmatch(filename)):
+                and not is_pascal_brightscript_filename(filename)):
             rejected.append(ascii(path))
     if rejected:
         raise ValueError("BrightScript filenames must use PascalCase and .brs or .bs: "
