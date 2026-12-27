@@ -15,6 +15,7 @@ sub TryStartVodViaBridge(variant as Object)
 end sub
 sub PlayVodUrl()
     m.launched = m.vodVariantIdx
+    m.launches = m.launches + 1
 end sub
 function TimerOwner() as Object
     return m.node
@@ -25,6 +26,7 @@ sub ResetFixture(variants as Object)
     if m.vodFallbackTimer <> invalid then m.vodFallbackTimer.control = "stop"
     m.vodFallbackTimer = invalid
     m.launched = -1
+    m.launches = 0
 end sub
 sub Init()
     m.failures = 0
@@ -46,5 +48,16 @@ sub Init()
     result = TryNextVodVariant("format")
     check_value("Missing hardware probe evidence does not reject explicit codec", true, result)
     check_value("Unknown capability retains original candidate order", 1, m.vodVariantIdx)
+    first = m.vodFallbackTimer
+    ResetFixture([{codec:"H.264/AVC"}, {codec:"AV1"}])
+    scheduled = TryNextVodVariant("format")
+    current = m.vodFallbackTimer
+    check_value("Replacement timer keeps the same fallback index and interval", true, scheduled and m.vodVariantIdx = 1 and first.duration = current.duration)
+    OnVodFallbackTimer({node:first, GetRoSGNode:TimerOwner})
+    check_value("Retired timer cannot consume an identical replacement", true, m.launches = 0 and current.IsSameNode(m.vodFallbackTimer))
+    OnVodFallbackTimer({node:current, GetRoSGNode:TimerOwner})
+    check_value("Current timer consumes its owner and schedules one launch", true, m.launches = 1 and m.launched = 1 and m.vodFallbackTimer = invalid)
+    OnVodFallbackTimer({node:current, GetRoSGNode:TimerOwner})
+    check_value("Duplicate completed timer cannot launch again", 1, m.launches)
     print "FAILURES="; m.failures.ToStr()
 end sub
