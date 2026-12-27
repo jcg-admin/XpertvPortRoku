@@ -146,7 +146,7 @@ considerar cantidad de código Python, pruebas, archivos o tareas como
 medida de avance funcional. No establecer STOP general.
 
 Decisión TO-BE: autonomía de red del canal
-=========================================
+==========================================
 
 Dirección autorizó XPR-REQ-TOBE-ROKU-AUTONOMY el 25 de diciembre de 2026.
 Complementa el diseño adjudicado de C05 y se implementa y verifica en

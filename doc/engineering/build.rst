@@ -2,7 +2,7 @@ Construcción y recuperación de candidatos
 ==========================================
 
 Preparación vigente de distribuibles propios
--------------------------------------------
+--------------------------------------------
 
 Ninguna comparación contra los cuatro originales es un requisito de
 admisión. Los originales se conservan en Git. Antes de autorizar la
@@ -111,7 +111,7 @@ contenido del recurso embebido ni aceptación funcional. Verifica estos
 aspectos por separado antes de una publicación o sustitución.
 
 Registro histórico XPR-EXEC-02
------------------------------
+------------------------------
 
 Las instrucciones restantes documentan evidencia anterior al retiro, no
 el flujo vigente. Las herramientas retiradas se conservan en Git en

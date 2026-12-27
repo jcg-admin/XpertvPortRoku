@@ -32,6 +32,7 @@ y referencian identificadores de planificación, sin redefinirlos.
    continuity-loss-d05
    requirements-reconciliation
    d05-provisional-coverage
+   quality/d05-acl-flags-disposition
    execution-populations
    coordination-portfolio
    directed-coordination-adjudication

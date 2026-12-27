@@ -1,5 +1,5 @@
 Nombres y contratos de XuperTV para Roku
-=======================================
+========================================
 
 El nombre base de cada archivo BrightScript productivo en
 ``xupertv-roku/`` usa inglés descriptivo y PascalCase, tanto para scripts

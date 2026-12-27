@@ -1,5 +1,5 @@
 Responsabilidades de las fuentes activas
-=======================================
+========================================
 
 Esta revisión delimita los módulos de source/ y registra las dependencias que
 no se deben modificar mediante un renombrado masivo. No acredita ejecución
