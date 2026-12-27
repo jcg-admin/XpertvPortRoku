@@ -31,6 +31,8 @@ def main():
     cli.add_argument("sdk", type=Path)
     cli.add_argument("output", type=Path)
     cli.add_argument("--loopback", action="store_true")
+    cli.add_argument("--net48-references", type=Path,
+                     help="Compile against .NET Framework 4.8 references without running")
     args = cli.parse_args()
     sdk = args.sdk.resolve(strict=True)
     output = args.output.resolve()
@@ -48,18 +50,29 @@ def main():
         fixture = HERE / "Loopback.cs"
     program.write_text(imports + "internal sealed partial class Replay {\n" + source + "\n}\n",
                        encoding="utf-8")
-    runtime = {"runtimeOptions": {"tfm": "net8.0", "framework":
-               {"name": "Microsoft.NETCore.App", "version": "8.0.34"}}}
-    (output / "Replay.runtimeconfig.json").write_text(json.dumps(runtime), encoding="utf-8")
-    refs = sdk / "packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0"
-    dll = output / "Replay.dll"
-    command = [sdk / "dotnet", sdk / "sdk/8.0.428/Roslyn/bincore/csc.dll", "-nologo", "-nostdlib+",
-               "-target:exe", "-langversion:5", "-deterministic+", f"-out:{dll}",
-               *("-r:" + str(ref) for ref in sorted(refs.glob("*.dll"))), program, fixture]
+    if args.net48_references is None:
+        runtime = {"runtimeOptions": {"tfm": "net8.0", "framework":
+                   {"name": "Microsoft.NETCore.App", "version": "8.0.34"}}}
+        (output / "Replay.runtimeconfig.json").write_text(json.dumps(runtime), encoding="utf-8")
+        refs = sdk / "packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0"
+        assemblies = sorted(refs.glob("*.dll"))
+        assembly = output / "Replay.dll"
+    else:
+        refs = args.net48_references.resolve(strict=True)
+        assemblies = [(refs / name).resolve(strict=True)
+                      for name in ("mscorlib.dll", "System.dll", "System.Core.dll")]
+        assembly = output / "Replay.exe"
+    dotnet = sdk / ("dotnet.exe" if os.name == "nt" else "dotnet")
+    command = [dotnet, sdk / "sdk/8.0.428/Roslyn/bincore/csc.dll", "-nologo", "-nostdlib+",
+               "-target:exe", "-langversion:5", "-deterministic+", f"-out:{assembly}",
+               *("-r:" + str(ref) for ref in assemblies), program, fixture]
     env = dict(os.environ, DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(output / "home"),
                DOTNET_CLI_TELEMETRY_OPTOUT="1")
     subprocess.run(command, env=env, check=True, timeout=30)
-    subprocess.run([sdk / "dotnet", dll], env=env, check=True, timeout=15)
+    if args.net48_references is None:
+        subprocess.run([dotnet, assembly], env=env, check=True, timeout=15)
+    else:
+        print("COMPILED_NOT_RUN: net48 listener characterization")
 
 
 if __name__ == "__main__":
