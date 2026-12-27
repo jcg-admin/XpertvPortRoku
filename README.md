@@ -3,6 +3,13 @@ Port no oficial de XuperTV para Roku. Probado en Roku TV 32" (TCL), Roku Express
 
 # XuperTV para Roku
 
+> Los cuatro distribuibles originales son referencias históricas conservadas
+> en Git. No son insumos ni criterios de aceptación de los productos propios.
+> El [procedimiento vigente](doc/engineering/build.rst) sólo prepara entradas
+> hasta que se autorice la construcción. Las notas de instalación de abajo
+> corresponden al port histórico, no a una nueva distribución.
+
+
 Port no oficial de **XuperTV** adaptado y optimizado para dispositivos **Roku** (Roku OS). Este proyecto permite ejecutar la interfaz y funcionalidades de XuperTV directamente en televisores y reproductores Roku mediante instalación manual (Sideloading / Modo Desarrollador).
 
 ## Características principales

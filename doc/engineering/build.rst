@@ -1,6 +1,35 @@
 Construcción y recuperación de candidatos
 ==========================================
 
+Preparación vigente de distribuibles propios
+-------------------------------------------
+
+Ninguna comparación contra los cuatro originales es un requisito de
+admisión. Los originales se conservan en Git. Antes de autorizar la
+construcción sólo se prepara y verifica el alcance de entrada::
+
+   python3 -B .agents/tools/packages.py plan
+   python3 -B .agents/tools/crossbuild.py
+   python3 -B .agents/tools/verify.py --check structure
+
+El primer comando inventaría fuentes, no produce un ZIP ni acredita
+Roku-only. El segundo identifica las dos fuentes Desktop y el perfil
+esperado sin compilar ni activar un SDK. La preparación Roku-only acepta
+un SHA Git completo; el comprobador rechaza el árbol antes de preparar
+la salida si contiene constructores excluidos. El empaquetado sigue
+requiriendo autorización explícita. Cuando existan salidas propias,
+desktop_check.py valida archivos explícitos mediante el contrato PE/CLR
+vigente; Installer exige el recurso Roku adjudicado y Bridge no lo incorpora.
+
+Registro histórico XPR-EXEC-02
+-----------------------------
+
+Las instrucciones restantes documentan evidencia anterior al retiro, no
+el flujo vigente. Las herramientas retiradas se conservan en Git en
+be8bb8b59372c4b737f1e7587cbab1f64882c25f y en los cortes de sus recibos.
+build/recover.sh usa el corte histórico seleccionado y no forma parte de
+la admisión vigente.
+
 XPR-EXEC-02 · WS19 a WS24. La versión experimental 2.0.50 combina
 el SHA completo y el perfil. La evidencia se guarda en una revisión
 posterior a la entrada que identifica.

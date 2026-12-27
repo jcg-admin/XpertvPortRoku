@@ -20,8 +20,8 @@ Autoridades y fronteras
   proyectos MSBuild originales. La coincidencia de contenido no prueba
   la procedencia exacta de un proceso de construcción.
 * Reconstrucción experimental: build/profile.json, build/candidates.py,
-  build/recover.sh, build/contracts.py y build/reconcile.py son la
-  autoridad ejecutable actual. Los resultados históricos N4 no se
+  build/recover.sh, build/contracts.py y build/reconcile.py documentan el
+  procedimiento histórico. No son la autoridad ejecutable vigente. Los resultados históricos N4 no se
   transfieren a otra revisión, toolchain o perfil.
 * Perfil operativo: XPR-X02-PROFILES-0001 permite herramientas
   compatibles con identidad distinta, verificadas por consumidor.

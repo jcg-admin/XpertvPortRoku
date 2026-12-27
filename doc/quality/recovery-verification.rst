@@ -11,11 +11,9 @@ en un destino nuevo desde la raíz::
 
 Cada comando tiene su propia bitácora. Un código distinto de cero produce
 salida global 1 después de completar las otras verificaciones. Un valor
-nulo indica que no se obtuvo un código del proceso. La comparación devuelve
-1 si hay diferencias con Manguangua. Revisar el detalle antes de atribuir
-el cambio a un defecto. Los directorios temporales se descartan, las
-referencias se abren en modo lectura. El ZIP candidato normaliza marcas de
-tiempo y orden. Comparar el contenido de cada entrada además del hash global.
+nulo indica que no se obtuvo un código del proceso. El flujo vigente no compara con Manguangua ni construye un ZIP del
+producto. Verifica las entradas propias y distingue los resultados de
+la campaña histórica, que conserva su interpretación en el corte be8bb8b.
 
 La ejecución de referencia está en research/runs/current. Para comprobar
 la captura histórica sin mezclar revisiones::

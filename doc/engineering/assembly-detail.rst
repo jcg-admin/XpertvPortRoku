@@ -1,6 +1,12 @@
 B-02 · Procedencia y audio del puente
 ======================================
 
+.. note::
+
+   Evidencia de la comparación retirada. Los comandos históricos
+   corresponden al corte Git be8bb8b, no a la admisión vigente.
+   Consulta :doc:`/engineering/build` para la preparación propia.
+
 WS09, WS10 y WS11 · T07. El historial hasta 69f16db permite recuperar
 dos archivos C# introducidos en 69e04d3. **No se encontró otra revisión
 de esos archivos que corresponda a las funciones de audio del puente

@@ -1,6 +1,12 @@
 Selección de paquetes y cierre de respuestas
 =============================================
 
+.. note::
+
+   Evidencia de la comparación retirada. Los comandos históricos
+   corresponden al corte Git be8bb8b, no a la admisión vigente.
+   Consulta :doc:`/engineering/build` para la preparación propia.
+
 XPR-EXEC-03 · Instalador. En la revisión 497e95b se encontraron dos
 rutas en las que una respuesta HTTP de error quedaba sin liberar.
 En QueryDeviceInfo el resultado seguía siendo nulo. En BtnLaunch_Click

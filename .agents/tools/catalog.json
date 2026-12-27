@@ -1,20 +1,8 @@
 {
   "version": "0.3.1",
   "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
-  "status": "candidate_inventory",
+  "status": "candidate_inventory_without_retired_entrypoints",
   "tools": [
-    {
-      "path": "build/candidates.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "inspect_before_adaptation",
-      "sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672"
-    },
-    {
-      "path": "build/contracts.py",
-      "purpose": "Contratos de construcción",
-      "disposition": "reuse_in_place",
-      "sha256": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864"
-    },
     {
       "path": "build/declarative/managed_build.py",
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
@@ -46,18 +34,6 @@
       "sha256": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237"
     },
     {
-      "path": "build/historical-zip.sh",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "inspect_before_adaptation",
-      "sha256": "30e639567200a54c16e26da521a641b399528bd7dd8766f33aa6f0be49ac7745"
-    },
-    {
-      "path": "build/isolation.py",
-      "purpose": "Aislamiento de construcción",
-      "disposition": "reuse_in_place",
-      "sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e"
-    },
-    {
       "path": "build/node-tools.sh",
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
       "disposition": "inspect_before_adaptation",
@@ -68,12 +44,6 @@
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
       "disposition": "inspect_before_adaptation",
       "sha256": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78"
-    },
-    {
-      "path": "build/reconcile.py",
-      "purpose": "Conciliación de construcción",
-      "disposition": "reuse_in_place",
-      "sha256": "dd7b4dba9f526ab9367b7e39f81523a9d3e0ae1d5385680431a3135e2fe61a41"
     },
     {
       "path": "build/recover.sh",
@@ -166,22 +136,10 @@
       "sha256": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39"
     },
     {
-      "path": ".agents/tools/assembly.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
-      "sha256": "55145ad7cc6cce14e7660583992aec6a8d4f2bbb8cf9d9cb5854493a8681bf7c"
-    },
-    {
       "path": ".agents/tools/audio.py",
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
       "disposition": "relocated_candidate",
       "sha256": "fce8457cdfb53e14b09817f6fcfb5c6e8c251ebab7bd033895d27b95757e95de"
-    },
-    {
-      "path": ".agents/tools/audit.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
-      "sha256": "ed0e136d63f0ad78620ab34a27e902c699bfd3eb606e54bf2630aef6f1545fb2"
     },
     {
       "path": ".agents/tools/bootstrap.sh",
@@ -214,15 +172,9 @@
       "sha256": "35ab2b60e4a43c91a8b74ceee7f8a54938e5f0e48ff26f04167b5cb6a20c9f0f"
     },
     {
-      "path": ".agents/tools/check_context.py",
-      "purpose": "Comprobación de custodia privada",
-      "disposition": "relocated_candidate",
-      "sha256": "0e81f661b9737a30969c0717aec54ee66fdea53c53f3073cadb36cdf6d638c3e"
-    },
-    {
       "path": ".agents/tools/crossbuild.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
+      "purpose": "Plan de entradas Desktop propias sin activar compiladores",
+      "disposition": "source_only",
       "sha256": "67bced0356114901c7b7eb8aed93a2780bf435a4ffb267f3249eb7196980299d"
     },
     {
@@ -239,27 +191,15 @@
     },
     {
       "path": ".agents/tools/desktop_check.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
+      "purpose": "Admisión de salidas propias explícitas",
+      "disposition": "requires_explicit_artifact_authority",
       "sha256": "8606b05c16897695d156c1e87c31c0218cba25ad0b0c071a43ed25203a1fd5ae"
-    },
-    {
-      "path": ".agents/tools/desktop_delta.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
-      "sha256": "4339c09d16db751b6decb92ac191301c01e35465e66853870d851c57d78c71af"
     },
     {
       "path": ".agents/tools/device_order.py",
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
       "disposition": "relocated_candidate",
       "sha256": "1fb742e7c922f5dfc0441445dd67a395ee6281a73ccd487ad907d231401293c2"
-    },
-    {
-      "path": ".agents/tools/differential.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
-      "sha256": "788112b5cb3a2de61c10b4bf8aa9387ee8c5d69f66c44d1b01bbc6d5b0d46806"
     },
     {
       "path": ".agents/tools/dispatch_history.py",
@@ -278,12 +218,6 @@
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
       "disposition": "relocated_candidate",
       "sha256": "b124e645bb6ab026eda4001d3386f4f2a5334b7559f88632834e6950d6bed5af"
-    },
-    {
-      "path": ".agents/tools/external.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
-      "sha256": "6dd6aa04346fc7b3c19c7ffef6bdb9bd4eb0a80134c2ca2bc0c3f724cdeea343"
     },
     {
       "path": ".agents/tools/git_gate.py",
@@ -308,12 +242,6 @@
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
       "disposition": "relocated_candidate",
       "sha256": "33e853f038cda8071f28533743ba4aa303d5ff0e7338e0a2df53060c2becc6f2"
-    },
-    {
-      "path": ".agents/tools/installer_contracts.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
-      "sha256": "5a35c908392f340b3c4d1f48c33189c783e6d492e563aa0c0db4f890b9905012"
     },
     {
       "path": ".agents/tools/installer_roles.py",
@@ -352,18 +280,6 @@
       "sha256": "2847461e0cdae289b248a42fe65fb90534c01c0ee0972ab3d6df818c3bfe9662"
     },
     {
-      "path": ".agents/tools/managed.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
-      "sha256": "3f85276e27c073ca87e2c471c248bae835c28881e2f5ea154fb779f0ee871aba"
-    },
-    {
-      "path": ".agents/tools/method_context.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
-      "sha256": "fce9904c9a6ae0770d3c64e8d5b57fc24e9a643a310ae004753bb1f5b595d8c9"
-    },
-    {
       "path": ".agents/tools/ota.py",
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
       "disposition": "relocated_candidate",
@@ -371,8 +287,8 @@
     },
     {
       "path": ".agents/tools/packages.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
+      "purpose": "Inventario propio sin generar ZIP; escritor interno de la fachada autorizada",
+      "disposition": "source_only_cli",
       "sha256": "19db7320741ac99fa0749b8e3bb2637fbdedc96f13bd9600bd8527b04fe07d59"
     },
     {
@@ -406,22 +322,10 @@
       "sha256": "0400d48904dfaffe8e8df3f6ec45fcb01194d1404ba245ea0e39c37c9c0ea4a4"
     },
     {
-      "path": ".agents/tools/provenance.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
-      "sha256": "ca532de4d2c1189c3bec1b367746a8ac938f987b6e0a53548c48eb0fb41f8998"
-    },
-    {
       "path": ".agents/tools/publication.py",
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
       "disposition": "relocated_candidate",
       "sha256": "abcefaaed9b891c507a0c7a5e0984f310f675ab193329391cb593a1de990e2c5"
-    },
-    {
-      "path": ".agents/tools/qualification.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
-      "sha256": "45ee703586a81bd1396c4276b381d5cf973b6b04adf01638471e17967358942f"
     },
     {
       "path": ".agents/tools/quality.py",
@@ -436,15 +340,9 @@
       "sha256": "936bcaef673b3840afa1cbd2423a8110c13fe50c93ed9a7e575f2b9c4e2d9cf8"
     },
     {
-      "path": ".agents/tools/rebuild.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
-      "sha256": "ff5e7130cc5bc933001e2fa8062bd634ca53c76d36128c72a02eb0e9fcdea7fa"
-    },
-    {
       "path": ".agents/tools/recovery.py",
-      "purpose": "Recuperación de investigaciones",
-      "disposition": "relocated_candidate",
+      "purpose": "Inventario de custodia histórica, no verificación cotidiana de candidatos",
+      "disposition": "historical_only",
       "sha256": "c92f8501165bff8e998b3adce17802f3b18cecc0e6ef7a9adf74bfdfeae2113e"
     },
     {
@@ -470,12 +368,6 @@
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
       "disposition": "relocated_candidate",
       "sha256": "07bee650785e7f20d476e10bcbd1209138192208166d6f12c6cfe92d1a8a180e"
-    },
-    {
-      "path": ".agents/tools/semantics.py",
-      "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "relocated_candidate",
-      "sha256": "9aed9ae8af462d477ec0341df7cd9468467059945d9cff99f83fb27f07a87f5f"
     },
     {
       "path": ".agents/tools/session_race.py",
