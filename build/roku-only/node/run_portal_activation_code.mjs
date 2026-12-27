@@ -1,0 +1,37 @@
+/** Ejecuta las etapas de activación productivas con un Portal y nodos dobles. */
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const [interpreter, sourceRoot, phase] = process.argv.slice(2);
+assert.ok(["red", "green"].includes(phase));
+const scene = readFileSync(join(sourceRoot, "components", "MainScene.brs"), "utf8");
+const utilities = readFileSync(join(sourceRoot, "source", "ChannelUtilities.brs"), "utf8");
+const extract = (body, kind, name) =>
+  body.match(new RegExp("^" + kind + " " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end " + kind, "m"))?.[0];
+const steps = ["RegisterAccount", "OnRenewSnToken", "OnRenewActive"];
+const bodies = [...steps.map((name) => extract(scene, "sub", name)),
+  ...["IsValidStr", "SafeStr"].map((name) => extract(utilities, "function", name))];
+assert.ok(bodies.every(Boolean));
+const root = mkdtempSync(join(tmpdir(), "xpr-portal-activation-"));
+try {
+  const script = join(root, "Test.brs");
+  writeFileSync(script, [
+    ...bodies,
+    ...["PortalActivationCodeTests.brs", "check_value.brs"].map((path) =>
+      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")),
+  ].join("\n"));
+  const result = spawnSync(resolve(interpreter), ["-r", root, script], { encoding: "utf8", timeout: 15000 });
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  console.log(result.stdout.trim());
+  const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((outcome) => outcome[1]);
+  const expected = phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "PASS"] : Array(7).fill("PASS");
+  assert.deepEqual(outcomes, expected);
+  assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "2" : "0") + "\\s*$", "m"));
+} finally {
+  rmSync(root, { recursive: true, force: true });
+}

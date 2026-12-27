@@ -1,0 +1,108 @@
+function FixtureReadPayload() as Object
+    return m.payload
+end function
+
+function FixtureEventOwner() as Object
+    return m.owner
+end function
+
+function FixtureSameNode(other as Object) as Boolean
+    return m.fixtureId = other.fixtureId
+end function
+
+sub FixtureObserve(field as String, callback as String)
+end sub
+
+function FixtureEvent(node as Object, data as Object) as Object
+    return {owner:node, payload:data, GetRoSGNode:FixtureEventOwner, GetData:FixtureReadPayload}
+end function
+
+function Api_OpTask(operation as String, args as Object) as Object
+    m.operations.Push(operation)
+    return {fixtureId:m.operations.Count(), control:"", ObserveField:FixtureObserve, IsSameNode:FixtureSameNode}
+end function
+
+function Api_ParseOp(payload as Object) as Object
+    return payload
+end function
+
+function v4a27() as Object
+    return {drmId:"synthetic", reserve1:"synthetic"}
+end function
+
+function v4a34() as Object
+    return {}
+end function
+
+function v4a21() as Dynamic
+    m.unexpectedProfileRead = true
+    return {}
+end function
+
+function v4a16(input as String) as String
+    m.unexpectedProfileRead = true
+    return ""
+end function
+
+function v4a21_activeKv() as String
+    return "test"
+end function
+
+sub v4a23(session as Object)
+    m.session = session
+end sub
+
+sub RenewFailed(reason as String)
+    m.failure = reason
+    m.renewing = false
+end sub
+
+sub ShowHome()
+end sub
+
+sub TryEnterHome()
+    m.enteredHome = true
+end sub
+
+sub RunActivation(data as Object)
+    m.operations = []
+    m.session = invalid
+    m.failure = invalid
+    m.regTask = invalid
+    m.actTask = invalid
+    m.retryTimer = invalid
+    m.unexpectedProfileRead = false
+    m.setupScreen = {busy:true}
+    m.homeScreen = {}
+    m.enteredHome = false
+    m.authDone = false
+    RegisterAccount()
+    registration = m.regTask
+    OnRenewSnToken(FixtureEvent(registration, {snToken:"test-token", sn:"test-sn"}))
+    activation = m.actTask
+    OnRenewActive(FixtureEvent(activation, data))
+    m.completed = m.authDone and m.enteredHome and not m.renewing and m.failure = invalid and m.session <> invalid
+end sub
+
+sub Main()
+    m.failures = 0
+    RunActivation({userId:"test", portalCode:"direct-code", portalCodeList:[{portalCode:"listed-code"}]})
+    check_value("Automatic activation uses only Portal task operations", true, FormatJson(m.operations) = "[""snToken"",""active""]" and not m.unexpectedProfileRead)
+    check_value("Valid first listed code retains precedence", true, m.completed and m.session.portalCode = "listed-code")
+
+    RunActivation({userId:"test", portalCode:"direct-code", portalCodeList:[{}]})
+    check_value("Incomplete listed entry falls back to direct code", true, m.completed and m.session.portalCode = "direct-code")
+
+    RunActivation({userId:"test", portalCodeList:[{portalCode:8}]})
+    check_value("Non-text listed code falls back to established default", true, m.completed and m.session.portalCode = "masnew")
+
+    RunActivation({userId:"test", portalCode:"direct-code", portalCodeList:[]})
+    check_value("Empty list retains the direct Portal code", true, m.completed and m.session.portalCode = "direct-code")
+
+    RunActivation({userId:"test"})
+    check_value("Missing optional code retains the existing default", true, m.completed and m.session.portalCode = "masnew")
+
+    RunActivation({portalCode:"direct-code"})
+    check_value("Missing user still rejects activation", true, not m.completed and m.failure = "active sin userId")
+    print "FAILURES=";m.failures
+end sub
