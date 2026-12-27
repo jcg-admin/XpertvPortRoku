@@ -1,0 +1,79 @@
+using System;
+using System.Collections.Generic;
+
+internal sealed partial class Replay
+{
+    private const int DefaultPort = 8765;
+    private int handled;
+    private sealed class IPAddress
+    {
+        public static readonly IPAddress Any = new IPAddress();
+    }
+
+    private sealed class TcpClient {}
+
+    private sealed class TcpListener
+    {
+        public readonly IPAddress Address;
+        public readonly int Port;
+        public int Backlog;
+        public int Accepted;
+        public int Stops;
+        public TcpListener(IPAddress address, int port) { Address = address; Port = port; }
+        public void Start(int backlog) { Backlog = backlog; }
+        public TcpClient AcceptTcpClient()
+        {
+            if (++Accepted != 1) throw new InvalidOperationException("Unexpected accept");
+            return new TcpClient();
+        }
+
+        public void Stop() { Stops++; }
+    }
+
+    private sealed class Thread
+    {
+        private readonly Action entry;
+        public bool IsBackground { get; set; }
+        public bool Started { get; private set; }
+        public Thread(Action entry) { this.entry = entry; }
+        public void Start() { Started = true; }
+        public void Run() { entry(); }
+    }
+
+    private static class ThreadPool
+    {
+        public static readonly List<object> Dispatches = new List<object>();
+        public static void QueueUserWorkItem(Action<object> callback)
+        {
+            Dispatches.Add(null);
+            callback(null);
+        }
+    }
+
+    private void HandleClient(TcpClient client)
+    {
+        if (client == null) throw new InvalidOperationException();
+        handled++;
+        StopTcpListener();
+    }
+
+    private static void Check(bool valid, string label)
+    {
+        if (!valid) throw new InvalidOperationException(label);
+        Console.WriteLine("PASS " + label);
+    }
+
+    private static int Main()
+    {
+        var fixture = new Replay();
+        fixture.StartTcpListener();
+        Check(fixture.listener.Address == IPAddress.Any && fixture.listener.Port == DefaultPort &&
+            fixture.listener.Backlog == 32, "Listener binding and backlog");
+        Check(fixture.running && fixture.acceptThread.IsBackground && fixture.acceptThread.Started,
+            "Background accept startup");
+        fixture.acceptThread.Run();
+        Check(fixture.listener.Accepted == 1 && fixture.handled == 1 && ThreadPool.Dispatches.Count == 1 &&
+            !fixture.running && fixture.listener.Stops == 1, "Dispatch and stop");
+        return 0;
+    }
+}
