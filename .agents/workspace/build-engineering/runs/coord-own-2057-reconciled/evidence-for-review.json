@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "revision": "4461f37f3e20b7ef3779315a1ab74ec24ca538c5",
+    "sha256": "7d69b86a8c9c05b3f614fc5fede616d5ba8973588c89743668ebca637a988a95",
+    "version": "2.0.56"
+  },
+  "evidence": {
+    "functional_loopback": {
+      "kind": "real_media_integration",
+      "path": "functional_loopback.json",
+      "revision": "6aa41d6f75d5a13ca8df198480f3eb991f7b1538",
+      "sha256": "8f77cbe821be1c74bc553494e2dc7cea32ad450581096a4e90f54033b9538e32",
+      "status": "PASS"
+    },
+    "functional_red_green": {
+      "kind": "productive_behavior_regression",
+      "path": "functional_red_green.json",
+      "revision": "6aa41d6f75d5a13ca8df198480f3eb991f7b1538",
+      "sha256": "15d8f5255c9fafc3e9a5aded266da7446f0f453314b687a0ad01dd77cf76481c",
+      "status": "PASS"
+    },
+    "source_delta": {
+      "kind": "reproducible_offline_integration",
+      "path": "source_delta.json",
+      "revision": "6aa41d6f75d5a13ca8df198480f3eb991f7b1538",
+      "sha256": "452b6443b0b26a45158ce88445f0b61b27a5a4e1173dc3624624c49ecbe2e2be",
+      "status": "PASS"
+    }
+  },
+  "revision": "6aa41d6f75d5a13ca8df198480f3eb991f7b1538",
+  "scope": "local evidence for review, not a direction admission"
+}

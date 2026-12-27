@@ -74,6 +74,13 @@ la referencia remota confirmada y HEAD, no una base fija como
    python3 -B .agents/tools/git_gate.py "$published_oid..HEAD"
    git log --reverse --format='%H%n%an <%ae>%n%cn <%ce>%n%n%B' "$published_oid..HEAD"
 
+La presencia de un hook versionado no acredita su activación en un clon.
+La regresión del asunto ``Trace versioned delivery and qualification``
+comprueba que, sin activación, Git puede crear el commit con cuerpo vacío;
+activado, ``commit-msg`` lo rechaza. El Git Gate del rango completo debe
+terminar con código cero, aun si el último commit es válido. No canalices
+su salida a un resumen que oculte ese código antes de entregar un bundle.
+
 La protección del historial publicado se refiere a los commits
 alcanzables desde la referencia publicada confirmada. No reemplazar
 esos commits ni forzar un envío, aunque la secuencia local parezca

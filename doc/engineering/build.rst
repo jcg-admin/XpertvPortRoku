@@ -49,9 +49,15 @@ cualificación ni distribución.
 El preflight Bridge debe completar Restore y ResolveReferences
 sin red, con SDK 8.0.428, las referencias net48 1.0.3 verificadas y un
 NuGet.Config sin fuentes externas. Conserva los caminos resueltos y
-sus huellas antes de aprobar la compilación. Si Restore falla antes de
-resolver referencias, la identidad de los insumos no acredita el
-consumo por MSBuild.
+sus huellas antes de aprobar la compilación. En Linux, la ejecución con SDK 8.0.428 corrigió NuGet-Migrations
+al definir un directorio ``XDG_RUNTIME_DIR`` privado y escribible
+(0700), conforme a la guía oficial de Microsoft_. El preflight de 2.0.57
+restauró con una fuente local vacía y resolvió 12 referencias del net48
+fijado. Build, CoreCompile y CopyFilesToOutputDirectory permanecieron
+bloqueados sin autorización. Este preflight no equivale a una ejecución
+Windows ni acredita un EXE.
+
+.. _Microsoft: https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/11/named-mutexes-unix-default-scope
 
 Al autorizar construcción, las salidas se conservan fuera de Git, en
 ``dist/``: ``XuperTV-Roku-<version>.zip``, ``build-manifest.json`` y
