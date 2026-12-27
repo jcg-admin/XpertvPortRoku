@@ -618,12 +618,10 @@ sub OnItemsResp(event as Object)
     if Type(data) <> "roAssociativeArray"
         failure = "invalid_response"
     else
-        foundAlias = false
         foundList = false
         for each key in ["channelList", "liveList", "list"]
             candidate = data[key]
             if candidate <> invalid
-                foundAlias = true
                 ' Categorías y canales usan registros de catálogo con la misma forma.
                 if LiveCategoryArray(candidate)
                     foundList = true
@@ -632,7 +630,7 @@ sub OnItemsResp(event as Object)
                 end if
             end if
         end for
-        if foundAlias and not foundList then failure = "invalid_list"
+        if not foundList then failure = "invalid_list"
     end if
     if failure <> ""
         if m.startupActive = true
