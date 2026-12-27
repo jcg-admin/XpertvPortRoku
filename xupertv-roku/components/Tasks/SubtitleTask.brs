@@ -17,6 +17,11 @@ sub RunSrt()
     loaded = false
     if ok = 200 then loaded = ba.ReadFile(tmp)
     DeleteFile(tmp)
+    if ok <> 200
+        ' Sin una primera descarga válida no reinterpretar otra respuesta.
+        m.top.cues = []
+        return
+    end if
     if loaded
         text = BytesToUtf8(ba)
     else

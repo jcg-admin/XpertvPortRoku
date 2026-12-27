@@ -1,0 +1,24 @@
+PASS {"actual":"file","expected":"file","label":"404: no second transfer after failure"}
+PASS {"actual":0,"expected":0,"label":"404: no cues from failed transfer"}
+PASS {"actual":1,"expected":1,"label":"404: temp is removed"}
+PASS {"actual":"file","expected":"file","label":"410: no second transfer after failure"}
+PASS {"actual":0,"expected":0,"label":"410: no cues from failed transfer"}
+PASS {"actual":1,"expected":1,"label":"410: temp is removed"}
+PASS {"actual":"file","expected":"file","label":"503: no second transfer after failure"}
+PASS {"actual":0,"expected":0,"label":"503: no cues from failed transfer"}
+PASS {"actual":1,"expected":1,"label":"503: temp is removed"}
+PASS {"actual":"file","expected":"file","label":"0: no second transfer after failure"}
+PASS {"actual":0,"expected":0,"label":"0: no cues from failed transfer"}
+PASS {"actual":1,"expected":1,"label":"0: temp is removed"}
+PASS {"actual":"file|text","expected":"file|text","label":"Successful download retains fallback for local read failure"}
+PASS {"actual":"Texto de prueba","expected":"Texto de prueba","label":"Successful fallback still parses SRT"}
+PASS {"actual":1,"expected":1,"label":"200: temp is removed"}
+PASS {"actual":"file","expected":"file","label":"Successful byte path avoids a second transfer"}
+PASS {"actual":"Texto desde archivo","expected":"Texto desde archivo","label":"Successful byte path parses SRT"}
+FAILURES= 0
+PASS {"actual":2,"expected":2,"label":"Whitespace-only separator keeps two independent cues"}
+PASS {"actual":true,"expected":true,"label":"First cue does not display a second cue index or timestamp"}
+PASS {"actual":2,"expected":2,"label":"Ordinary empty separators remain supported"}
+PASS {"actual":"Dos","expected":"Dos","label":"Final cue still needs no terminating newline"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
