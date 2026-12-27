@@ -30,9 +30,13 @@ sub AutoSelectSpanishAudio()
         r2 = AudioTokenPenalty(tName)
         r3 = AudioTokenPenalty(desc)
         rank = r1
-        if r2 < rank then rank = r2
-        if r3 < rank then rank = r3
-        if rank = 1000 and (lang = "" or LCase(lang) = "und") and m.vodVariants <> invalid and m.vodVariants.Count() > 0
+        unknownLanguage = lang.Trim() = "" or LCase(lang.Trim()) = "und"
+        ' La etiqueta describe la pista; no anula su idioma explícito.
+        if unknownLanguage or r1 <= 200
+            if r2 < rank then rank = r2
+            if r3 < rank then rank = r3
+        end if
+        if rank = 1000 and unknownLanguage and m.vodVariants <> invalid and m.vodVariants.Count() > 0
             if varTokens = invalid then varTokens = VodVariantAudioTokens()
             if i < varTokens.Count() then rank = AudioTokenPenalty(varTokens[i])
         end if
