@@ -294,7 +294,7 @@ class ProjectManagementTest(unittest.TestCase):
         self.assertEqual(len(current), len({r[-1] for r in current}))
         self.assertEqual({r[-2] for r in current if r[1] == "Desktop portable vigente"}, {latest["revision"]})
         self.assertEqual({r[-2] for r in current if r[1] == "Roku local vigente"},
-                         {self.model["summary"]["functional_recheck"]["revision"]})
+                         {latest["revision"]})
         self.assertEqual(latest["case_counts"],
                          {"Desktop portable vigente": 78, "Roku local vigente": 362})
         self.assertEqual(latest["additional_cases_counted"], 0)

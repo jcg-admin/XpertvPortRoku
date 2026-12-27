@@ -1,21 +1,31 @@
 """Proyecta evidencia local por revisión, sin convertirla en prueba física."""
 
 from collections import Counter
-from project_management_source_paths import app_relative, current_path, revision_app
-import project_management_runtime_moves as runtime_moves
+from project_management_source_paths import revision_app
 
 import json
 from pathlib import Path
 
 import functional_coverage_audit as coverage
 import project_management_reconciliation as audit
-from project_management_roku_native import C06_ALIASES, checked_component_aliases
 from project_management_populations import outcomes
 
 CONTROL = (".agents/workspace/product-characterization/runs/"
            "coord-autonomy-network/functional-recheck.json")
 CURRENT = (".agents/workspace/product-characterization/runs/"
            "coord-roku-live-window/current-recheck.json")
+
+CONTROL_AUTHORITY = "8c718a4e1b4a4fd35a32f3c8e2db589d9e5fba7f"
+RECHECK_AUTHORITY = "51ac75e8287bbb4a8c865893afdb3e95777b5bee"
+
+
+def archival_receipt(root, path, authority):
+    """Verifica el recibo de la campaña original, no fuentes activas."""
+    audit.git(root, "merge-base", "--is-ancestor", authority, "HEAD")
+    raw = (root / path).read_bytes()
+    if raw != audit.git(root, "show", f"{authority}:{path}"):
+        raise ValueError(f"Functional archive receipt differs: {path}")
+    return json.loads(raw)
 
 
 def checked(root, entry):
@@ -57,10 +67,10 @@ def directed_rows(root, phase, duration):
 
 
 def apply(root: Path, sheets, summary):
-    """Conserva poblaciones y asigna la comprobación reciente de Roku a su revisión."""
-    receipt = audit.read(root, CONTROL)
+    """Presenta la comprobación histórica de Roku sin acreditar fuentes activas."""
+    receipt = archival_receipt(root, CONTROL, CONTROL_AUTHORITY)
     checked(root, receipt["prior_evidence"])
-    current = audit.read(root, CURRENT)
+    current = archival_receipt(root, CURRENT, RECHECK_AUTHORITY)
     historical_revision = receipt["source_revision"]
     if (current["supersedes_functional_source"] != historical_revision
             or set(current) != {"supersedes_functional_source", "source_revision",
@@ -82,19 +92,6 @@ def apply(root: Path, sheets, summary):
     source_census = json.loads(checked(root, receipt["source_census"]))
     if source_census != coverage.census(root, revision, traces):
         raise ValueError("Functional source census and trace do not reconcile")
-    prior_moves = [entry for entry in checked_component_aliases(
-        root, audit.read(root, C06_ALIASES)) if entry[-1]]
-    moves, consumers = runtime_moves.routes(root, prior_moves)
-    display_only = runtime_moves.visual_identity(root)
-    comparison_revision = runtime_moves.naming_baseline(root)
-    for source in source_census["production_sources"]:
-        original = source["path"]
-        actual = runtime_moves.sources(root, moves, consumers, original, revision=comparison_revision)
-        observed = audit.digest(actual)
-        allowed = display_only.get(app_relative(original), {})
-        expected = source["sha256"]
-        if observed != expected and not (allowed.get("before") == expected and allowed.get("after") == observed):
-            raise ValueError(f"Current product source differs from tested tree: {source['path']}")
     by_suite = {}
     for row in sheets["Test Cases"]["rows"]:
         if row[13] == "current" and row[1] == "Roku local vigente":
@@ -112,10 +109,9 @@ def apply(root: Path, sheets, summary):
                 or raw.decode().splitlines().count("FAILURES= 0") != 1):
             raise ValueError(f"Incomplete Roku recheck: {suite}")
         rows.sort(key=lambda row: int(row[6].rsplit(":", 1)[1]))
-        for row, (line, label, status) in zip(rows, observed, strict=True):
+        for row, (_, label, status) in zip(rows, observed, strict=True):
             if row[2] != label or row[3] != status or status != "PASS":
                 raise ValueError(f"Roku regression result differs: {row[0]}")
-            row[-2:] = [revision, f"{spec['log']['path']}:{line}"]
             count += 1
     if count != 362:
         raise ValueError("Known campaign not conserved")
@@ -176,10 +172,11 @@ def apply(root: Path, sheets, summary):
     sheets["Traceability Matrix"]["rows"].append([
         duration_log, "EXERCISES_SCOPE", "REC-04", "contradictory_etag_local_no_publish", CONTROL,
     ])
-    hybrid_readiness(root, sheets, summary, receipt, directed, moves)
+    hybrid_readiness(root, sheets, summary, receipt, directed)
     summary["audit_populations"]["directed_phase_records"] = len(directed)
     summary["functional_recheck"] = {
         "revision": revision, "roku_regression_pass": count, "additional_campaign_cases": 0,
+        "scope": "historical_revision_only", "current_sources_qualified": False,
         "directed_phases": {"/".join(key): n for key, n in sorted(buckets.items())},
         "files": source_census["file_counts"], "brs_declarations": source_census["brs_declarations"],
         "brs_observed": source_census["brs_declarations_hit_by_regression"],
@@ -187,7 +184,7 @@ def apply(root: Path, sheets, summary):
     }
 
 
-def hybrid_readiness(root, sheets, summary, receipt, directed, moves):
+def hybrid_readiness(root, sheets, summary, receipt, directed):
     """Mantiene las integraciones reales locales y las entregas nativas en ámbitos distintos."""
     inherited_revision = receipt["hybrid_scope_revision"]
     audit.git(root, "merge-base", "--is-ancestor", inherited_revision, "HEAD")
