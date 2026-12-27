@@ -70,6 +70,7 @@ sub NewProgressFixture()
     m.bridgeUsed = false
     m.playingBridge = false
     m.vodRetryProgress = invalid
+    m.vodRetrySeek = invalid
     m.vodRetrySnapshot = invalid
     m.video = { position:45.75, duration:110, content:{}, key:"renderer", IsSameNode:MatchVodPortalTask }
     for each key in ["osd", "liveOsd", "osdTitle", "osdCategory", "osdProgram", "osdChNumber", "osdLogo", "liveBadge", "liveBadgeLbl", "directoBadge", "directoLbl", "progressFill", "content", "rail", "liveCatOverlay", "vodDetailOverlay"]
@@ -83,6 +84,10 @@ end sub
 sub ApplyFixtureOpen()
     OnVodContentSet(VodPortalNotice(m.player, m.player.vodContentId))
 end sub
+function QueuedFixtureResume() as Integer
+    if m.vodRetrySeek <> invalid then return m.vodRetrySeek.position
+    return m.pendingVodSeek
+end function
 sub CharacterizeProgressRetry()
     NewProgressFixture()
     OnPosition(VodPortalNotice(m.video, 45.75))
@@ -92,25 +97,29 @@ sub CharacterizeProgressRetry()
     check_value("Home retains owned progress before STOP clears Video", true, captured <> invalid and m.video.content = invalid and captured.position = 45)
     HandleVodErrorKey("OK")
     ApplyFixtureOpen()
-    check_value("Explicit same-episode retry accepts the saved position and fresh license", true, m.pendingVodSeek = 45 and m.requested[1].seriesContentId = "series-owned" and m.licTask.generation = m.vodGen)
+    check_value("Explicit same-episode retry accepts the saved position and fresh license", true, QueuedFixtureResume() = 45 and m.requested[1].seriesContentId = "series-owned" and m.licTask.generation = m.vodGen)
     m.vodSourceInstalled = true
+    m.audioMenuPlaybackSerial = m.audioMenuPlaybackSerial + 1
+    m.video.duration = invalid
+    BindVodRetrySeek(false)
+    m.video.duration = 110
     m.video.content = {}
     m.video.state = "playing"
     OnVideoState(VodPortalNotice(m.video, "playing"))
     sought = m.video.seek
     m.video.seek = -1
     OnVideoState(VodPortalNotice(m.video, "playing"))
-    check_value("First accepted Playing consumes seek once", true, sought = 45 and m.pendingVodSeek = 0 and m.video.seek = -1)
+    check_value("First accepted Playing consumes seek once", true, sought = 45 and QueuedFixtureResume() = 0 and m.video.seek = -1)
     if captured <> invalid then m.top.vodRetryRequest = captured
     ApplyFixtureOpen()
-    check_value("Replay from an older generation cannot seek", 0, m.pendingVodSeek)
+    check_value("Replay from an older generation cannot seek", 0, QueuedFixtureResume())
     NewProgressFixture()
     OnPosition(VodPortalNotice(m.video, 45.75))
     ReportFixtureError()
     HandleVodErrorKey("back")
     StartVodPlayback(m.lastVodPlaybackItem, true, "series-owned")
     ApplyFixtureOpen()
-    check_value("Back then normal same-title opening cannot resume", 0, m.pendingVodSeek)
+    check_value("Back then normal same-title opening cannot resume", 0, QueuedFixtureResume())
     NewProgressFixture()
     OnPosition(VodPortalNotice(m.video, 45.75))
     ReportFixtureError()
@@ -123,33 +132,33 @@ sub CharacterizeProgressRetry()
     HandleVodErrorKey("OK")
     m.player.vodSeriesContentId = "other-series"
     ApplyFixtureOpen()
-    check_value("Same title under a different series cannot seek", 0, m.pendingVodSeek)
+    check_value("Same title under a different series cannot seek", 0, QueuedFixtureResume())
     NewProgressFixture()
     m.vodPlaybackState = "PLAYBACK_LOADING"
     OnPosition(VodPortalNotice(m.video, 45.75))
     ReportFixtureError()
     HandleVodErrorKey("OK")
     ApplyFixtureOpen()
-    check_value("Prestart residual Video position cannot seek", 0, m.pendingVodSeek)
+    check_value("Prestart residual Video position cannot seek", 0, QueuedFixtureResume())
     NewProgressFixture()
     m.video.position = 0
     OnPosition(VodPortalNotice(m.video, 0))
     ReportFixtureError()
     HandleVodErrorKey("OK")
     ApplyFixtureOpen()
-    check_value("Zero or no usable position cannot seek", 0, m.pendingVodSeek)
+    check_value("Zero or no usable position cannot seek", 0, QueuedFixtureResume())
     NewProgressFixture()
     m.playingBridge = true
     OnPosition(VodPortalNotice(m.video, 45.75))
     ReportFixtureError()
     HandleVodErrorKey("OK")
     ApplyFixtureOpen()
-    check_value("Bridge-relative source position cannot seek", 0, m.pendingVodSeek)
+    check_value("Bridge-relative source position cannot seek", 0, QueuedFixtureResume())
     NewProgressFixture()
     OnPosition(VodPortalNotice(m.video, 45.75))
     ReportFixtureError()
     HandleVodErrorKey("OK")
     m.player.vodContentId = "different-title"
     ApplyFixtureOpen()
-    check_value("Other title cannot accept the earlier position", 0, m.pendingVodSeek)
+    check_value("Other title cannot accept the earlier position", 0, QueuedFixtureResume())
 end sub

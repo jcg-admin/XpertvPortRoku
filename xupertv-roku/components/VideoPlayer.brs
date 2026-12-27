@@ -260,7 +260,9 @@ sub OnVodContentSet(event as Object)
         m.video.content = invalid
     end if
     m.osdMode = "vod"
-    m.pendingVodSeek = retryPosition
+    m.pendingVodSeek = 0
+    m.vodRetrySeek = invalid
+    if retryPosition > 0 then m.vodRetrySeek = { generation:m.vodGen, position:retryPosition }
     m.preserveSubsOnPlay = false
     m.autoAudioPicked = false
     m.manualAudioSet = false
@@ -756,6 +758,7 @@ sub TryStartVod()
     PlayVodUrl()
 end sub
 sub RetireVodSelection()
+    m.vodRetrySeek = invalid
     m.vodRetryProgress = invalid
     RetireVodWatchdog()
     StopVodDurTask()
@@ -775,7 +778,9 @@ sub RetireVodSelection()
     m.bridgeUsed = false
 end sub
 sub TryStartVodViaBridge(variant as Object)
+    retry = m.vodRetrySeek
     RetireVodSelection()
+    m.vodRetrySeek = invalid
     host = ReadVideoBridgeHost()
     t = invalid
     if host <> "" and variant <> invalid then t = CreateVideoBridgeTask()
@@ -799,6 +804,8 @@ sub TryStartVodViaBridge(variant as Object)
     if m.pendingVodSeek <> invalid and m.pendingVodSeek > 0
         seekStart = m.pendingVodSeek
         m.pendingVodSeek = 0
+    else if retry <> invalid and retry.generation = m.vodGen and retry.attempt = invalid
+        seekStart = retry.position
     end if
     t.generation = m.vodGen
     t.action = "session"
@@ -1440,7 +1447,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         if m.video.state = "error" and identifiableVod and m.videoFrame <> invalid
             if m.rendererVodTitle = currentTitle and m.rendererVodSeries = currentSeries
                 if m.manualAudioSet <> true and m.preserveSubsOnPlay <> true and m.subLangIdx < 0
-                    if SafeStr(m.nativeSubTrack) = "" and (m.pendingVodSeek = invalid or m.pendingVodSeek = 0)
+                    if SafeStr(m.nativeSubTrack) = "" and m.vodRetrySeek = invalid and (m.pendingVodSeek = invalid or m.pendingVodSeek = 0)
                         renewed = RenewTerminalVodRenderer()
                     end if
                 end if
@@ -1486,6 +1493,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     if isLive then m.acceptLiveVideoEvents = true
     if m.top.displayMode = "fullscreen" then ApplyScreenFormat()
     m.audioMenuPlaybackSerial = m.audioMenuPlaybackSerial + 1
+    if m.vodRetrySeek <> invalid then BindVodRetrySeek(isLive)
     ' Cada fuente debe aportar sus propias observaciones de Video.
     m.top.detectedVideoFormat = ""
     m.top.detectedAudioFormat = ""
@@ -1504,6 +1512,38 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     if not isLive then ArmVodWatchdog("startup")
     if not m.menuOpen then ShowOSD()
 end sub
+sub BindVodRetrySeek(isLive as Boolean)
+    retry = m.vodRetrySeek
+    if retry = invalid then return
+    if isLive or m.bridgeUsed = true or retry.generation <> m.vodGen or retry.attempt <> invalid
+        m.vodRetrySeek = invalid
+        return
+    end if
+    retry.attempt = m.audioMenuPlaybackSerial
+    retry.previousDuration = m.video.duration
+    m.vodRetrySeek = retry
+end sub
+
+sub ApplyVodRetrySeek()
+    retry = m.vodRetrySeek
+    if retry = invalid or m.osdMode <> "vod" or m.vodSourceInstalled <> true then return
+    if retry.generation <> m.vodGen or retry.attempt <> m.audioMenuPlaybackSerial then return
+    if m.video.state <> "playing" or m.video.content = invalid then return
+    duration = m.video.duration
+    if duration = invalid or duration <= 0
+        retry.previousDuration = invalid
+        m.vodRetrySeek = retry
+        return
+    end if
+    ' Si Video conserva la duración anterior, el aviso no acredita un nuevo límite.
+    if retry.previousDuration <> invalid and duration = retry.previousDuration then return
+    m.vodRetrySeek = invalid
+    target = retry.position
+    lastSafePosition = Int(duration) - 2
+    if target > lastSafePosition then target = lastSafePosition
+    if target > 0 then m.video.seek = target
+end sub
+
 function CurPos() as Integer
     p = m.video.position
     if p = invalid then return 0
@@ -1715,6 +1755,7 @@ sub OnVideoState(event as Object)
     end if
     if state = "playing" or state = "error" or state = "closed" then m.playingVod = false
     if m.osdMode = "vod"
+        if state = "error" or state = "finished" or state = "stopped" or state = "closed" then m.vodRetrySeek = invalid
         if state = "playing"
             SetVodPlaybackState("PLAYBACK_PLAYING")
         else if state = "error"
@@ -1730,6 +1771,7 @@ sub OnVideoState(event as Object)
         if m.osdMode = "vod" and m.pendingVodSeek <> invalid and m.pendingVodSeek > 0
             seekTarget = m.pendingVodSeek
             m.pendingVodSeek = 0
+            m.vodRetrySeek = invalid
             duration = m.video.duration
             if duration <> invalid and duration > 0
                 lastSafePosition = Int(duration) - 2
@@ -1737,6 +1779,7 @@ sub OnVideoState(event as Object)
             end if
             if seekTarget > 0 then m.video.seek = seekTarget
         end if
+        if m.vodRetrySeek <> invalid then ApplyVodRetrySeek()
         if m.osdMode = "vod" and m.osd.visible
             UpdateVodOsdMeta()
             UpdateVodProgress(CurPos())
@@ -1764,6 +1807,7 @@ sub OnPosition(event as Object)
     if not src.IsSameNode(m.video) then return
     posn = event.GetData()
     if posn = invalid or posn <> m.video.position then return
+    if m.vodRetrySeek <> invalid then ApplyVodRetrySeek()
     if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING"
         ' La posición de Bridge puede ser relativa al inicio de su sesión.
         if m.playingBridge <> true and m.bridgeUsed <> true
@@ -1807,6 +1851,7 @@ sub OnControlChanged(event as Object)
         SetPlaybackUiState("none")
         ClosePlayerMenu()
         m.vodRetryProgress = invalid
+        m.vodRetrySeek = invalid
         m.pendingVodSeek = 0
         m.preserveSubsOnPlay = false
         m.vodGen = m.vodGen + 1
