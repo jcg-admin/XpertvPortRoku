@@ -2,7 +2,7 @@
   "schema": "xpr_own_distribution_sprint_v1",
   "scope_revision": "7a72be04887749e367b6296e18daeec5f321c786",
   "authorized_input": "be8bb8b59372c4b737f1e7587cbab1f64882c25f",
-  "sprint_goal": "obtener primera versión propia desde fuentes integradas con independencia Roku y sustitución verificable.",
+  "sprint_goal": "Obtener la primera versión propia desde fuentes integradas, con Roku autónomo, Desktop independiente, estructura física por producto, construcción reproducible y sustitución verificable.",
   "authority": {
     "integration_and_evidence": "XPR-COORD-01",
     "construction_and_final_disposition": "Dirección"
@@ -23,7 +23,8 @@
         ".agents/workspace/build-engineering/runs/coord-bundle-publication/real-local-chain.json"
       ],
       "done": "Consolidar cadena hasta be8bb8b y sucesores autorizados.",
-      "residual": "Se restauró la cadena hasta be8bb8b y se integraron localmente los sucesores; publicación real reservada a una sesión válida y al gate G02."
+      "residual": "Se restauró la cadena hasta be8bb8b y se integraron localmente los sucesores; publicación real reservada a una sesión válida y al gate G02.",
+      "priority": "P0"
     },
     {
       "id": "roku",
@@ -43,10 +44,12 @@
         ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/stage-proof.json",
         ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/owned-directplay.log",
-        ".agents/workspace/connection-lifecycle/runs/coord-value-sprint/receipt.json"
+        ".agents/workspace/connection-lifecycle/runs/coord-value-sprint/receipt.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-detail-codec-owner/receipt.json"
       ],
       "done": "Resolver defectos críticos conocidos de activación, Live y VOD.",
-      "residual": "Ventana terminal HLS y avance VOD corregidos localmente. Falta observar activación, Live/VOD, subtítulos, audio y recuperación en Roku físico con revisión exacta."
+      "residual": "Ventana terminal HLS y avance VOD corregidos localmente. Falta observar activación, Live/VOD, subtítulos, audio y recuperación en Roku físico con revisión exacta.",
+      "priority": "P0"
     },
     {
       "id": "architecture",
@@ -65,10 +68,17 @@
       "evidence": [
         "doc/architecture/target-architecture-and-evolution.rst",
         "doc/project-management/planning/backlog/modular-refinement.json",
-        ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/stage-proof.json"
+        ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/stage-proof.json",
+        "doc/engineering/build.rst",
+        ".gitignore",
+        "build/roku/verify_qualification_gate.py",
+        "build/desktop/crossbuild.py",
+        ".agents/workspace/build-engineering/runs/coord-sprint-physical-layout/build-inventory.json",
+        ".agents/workspace/build-engineering/runs/coord-sprint-physical-layout/test-counts.log"
       ],
-      "done": "Completar separaciones necesarias para estabilidad.",
-      "residual": "Composición propia y separación opcional verificadas en la fuente; falta diagnóstico nativo y tiempo real de reproducción, sin reabrir extracciones no críticas."
+      "done": "Consolidar xupertv-roku/, xupertv-desktop/, build/{roku,desktop}/, tests/{roku,desktop}/, doc/ y .agents/; separar fuentes, pruebas y herramientas auxiliares.",
+      "residual": "Fuentes en árboles separados; verificador Roku y preflight Desktop ya viven en build/ por producto. Falta consolidar rutas de compilación y separar los consumidores que aún dependen del perfil previo.",
+      "priority": "P0"
     },
     {
       "id": "desktop",
@@ -88,10 +98,15 @@
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
         ".agents/workspace/build-engineering/runs/coord-late-segment-layout/green.log",
         ".agents/workspace/build-engineering/runs/coord-desktop-physical/physical-layout.json",
-        ".agents/workspace/build-engineering/runs/coord-desktop-physical/layout-current.log"
+        ".agents/workspace/build-engineering/runs/coord-desktop-physical/layout-current.log",
+        "doc/engineering/build.rst",
+        "xupertv-desktop/installer/XuperTvInstaller.csproj",
+        ".agents/workspace/build-engineering/runs/coord-sprint-physical-layout/desktop-plan.json",
+        ".agents/workspace/build-engineering/runs/coord-sprint-physical-layout/product-renames.tsv"
       ],
-      "done": "Independizar Bridge e Installer de fuentes y construcción Roku.",
-      "residual": "Fuentes separadas, byte idénticas, en dos proyectos net48. Bridge no incorpora Roku; Installer exige paquete y SHA-256 de canal propios. Falta construcción autorizada y cualificación Windows."
+      "done": "Independizar Bridge e Installer en xupertv-desktop/{bridge,installer}/ con sus proyectos net48, recursos y pruebas propias.",
+      "residual": "Cuatro archivos trasladados con bytes idénticos; consumidores activos proyectados a la ruta canónica. Installer exige SHA-256 de canal propio. Faltan construcción autorizada y cualificación Windows.",
+      "priority": "P0"
     },
     {
       "id": "automation",
@@ -113,8 +128,9 @@
         ".agents/workspace/build-engineering/runs/coord-bundle-fixture-determinism/receipt.json",
         "doc/engineering/bundle-integration.rst"
       ],
-      "done": "Integrar exclusivamente por avance rápido, conservar protecciones y verificar los 20 casos en Windows/Git Bash.",
-      "residual": "Dirección observó 14/15 y 18/20 sobre b5653d15, con 5/5 de publicación simulada. Se corrigieron los fixtures de colisión y EOL sin cambiar el integrador. Pendiente calificar el nuevo corte en Windows/Git Bash; sin publicación real."
+      "done": "Preferir POSIX Shell para automatización sencilla, mantener un integrador único y verificar 20 casos en Windows/Git Bash con las protecciones vigentes.",
+      "residual": "Dirección observó 14/15 y 18/20 sobre b5653d15, con 5/5 de publicación simulada. Se corrigieron los fixtures de colisión y EOL sin cambiar el integrador. Pendiente calificar el nuevo corte en Windows/Git Bash; sin publicación real.",
+      "priority": "P1"
     },
     {
       "id": "references",
@@ -134,7 +150,8 @@
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/without-originals.log"
       ],
       "done": "Eliminar dependencias operativas de cuatro binarios heredados.",
-      "residual": "El preflight sin originales no acredita ejecución ni salidas. Verificar que las rutas operativas Roku y Desktop no requieren los binarios heredados; mantener los cuatro originales en Git."
+      "residual": "El preflight sin originales no acredita ejecución ni salidas. Verificar que las rutas operativas Roku y Desktop no requieren los binarios heredados; mantener los cuatro originales en Git.",
+      "priority": "P0"
     },
     {
       "id": "quality-gate",
@@ -164,7 +181,8 @@
         ".agents/workspace/connection-lifecycle/runs/coord-value-sprint/owned-input-parity.json"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
-      "residual": "98 insumos Roku coinciden por SHA-256, incluido NOTICE. Faltan aceptación Windows del integrador, autorización de construcción y pruebas de los entregables propios."
+      "residual": "98 insumos Roku coinciden por SHA-256, incluido NOTICE. Faltan aceptación Windows del integrador, autorización de construcción y pruebas de los entregables propios.",
+      "priority": "P0"
     },
     {
       "id": "build",
@@ -182,10 +200,13 @@
       ],
       "state": "blocked",
       "evidence": [
-        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
+        "doc/engineering/build.rst",
+        "build/distribution-layout.json"
       ],
-      "done": "Generar nuestros tres distribuibles con procedencia/SHA verificables, previa autorización.",
-      "residual": "Requiere autorización explícita de Dirección después de la determinación del gate. No hay ZIP propio ni ejecutables propios acreditados para este corte."
+      "done": "Construir en dist/ los tres distribuibles propios autorizados y verificar procedencia Git, versiones, herramientas, dependencias, resultados y SHA-256.",
+      "residual": "Nombres y manifiesto definidos; pendiente validar con entradas reales adjudicadas y autorización explícita de Dirección. No se generaron salidas.",
+      "priority": "P0"
     },
     {
       "id": "qualification",
@@ -208,7 +229,8 @@
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
       ],
       "done": "pruebas físicas/nativas correspondientes.",
-      "residual": "Cualificar los tres distribuibles exactos con Roku físico y Windows/net48/NTFS cuando corresponda; XPR-COORD-OBL-NATIVE sigue como obligación residual."
+      "residual": "Cualificar los tres distribuibles exactos con Roku físico y Windows/net48/NTFS cuando corresponda; XPR-COORD-OBL-NATIVE sigue como obligación residual.",
+      "priority": "P0"
     },
     {
       "id": "replacement",
@@ -228,7 +250,8 @@
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
       ],
       "done": "Retirar cuatro originales del árbol vigente preservando historial Git, sólo tras sustituir verificablemente.",
-      "residual": "Retiro no autorizado por la mera independencia del preflight. Demostrar sustitución de los cuatro originales y conservar sus identidades y recuperación Git antes de retirar rutas."
+      "residual": "Retiro no autorizado por la mera independencia del preflight. Demostrar sustitución de los cuatro originales y conservar sus identidades y recuperación Git antes de retirar rutas.",
+      "priority": "P0"
     }
   ]
 }

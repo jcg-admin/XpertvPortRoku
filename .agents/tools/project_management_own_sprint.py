@@ -36,7 +36,8 @@ def apply(root, sheets, summary):
         related = [item["pbi"], *item["related_pbi"]]
         deps = item["dependencies"]
         if (item["order"] != ordinal or item["owner"] != "XPR-COORD-01"
-                or item["state"] not in STATES or set(related) - pbis.keys()
+                or item["state"] not in STATES or item["priority"] not in {"P0", "P1"}
+                or set(related) - pbis.keys()
                 or not set(deps).issubset(ORDER[:ordinal - 1])
                 or len(set(related)) != len(related) or len(set(deps)) != len(deps)
                 or not all(item[field].strip() for field in ("front", "done", "residual"))
@@ -58,14 +59,15 @@ def apply(root, sheets, summary):
             edges.append([identity, "FOCUSES", pbi, "sprint_delivery_scope_not_pbi_acceptance", SOURCE])
         result.append([identity, ordinal, item["front"], item["owner"], ", ".join(related),
                        item["state"], ", ".join(deps), item["done"], item["residual"],
-                       " | ".join(item["evidence"]), " | ".join(value_links.get(identity, []))])
+                       " | ".join(item["evidence"]), " | ".join(value_links.get(identity, [])),
+                       item["priority"]])
     sheets["Product Backlog"]["headers"].append("Own distribution sprint")
     for pbi, row in pbis.items():
         row.append(" | ".join(references[pbi]))
     sheets["Sprint Backlog"] = {
         "headers": ["Sprint criterion", "Order", "Workstream", "Owner", "PBI scope", "State",
                     "Dependencies", "Definition of Done", "Residual", "Evidence",
-                    "Historical value tasks"],
+                    "Historical value tasks", "Priority"],
         "rows": result, "note": plan["sprint_goal"] + " No sustituye los PBI ni acepta el producto.",
     }
     counts = Counter(item["state"] for item in items.values())

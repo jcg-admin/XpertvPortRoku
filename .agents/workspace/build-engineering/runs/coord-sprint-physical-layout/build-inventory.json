@@ -1,0 +1,4311 @@
+{
+  "revision": "92bef8ed879eae00af3246d6df7fae138117a768",
+  "local_head": "92bef8ed879eae00af3246d6df7fae138117a768",
+  "scope": "Git leaves plus local ignored/untracked leaves",
+  "counts_by_presence": {
+    "tracked_at_revision": 477
+  },
+  "counts_by_category": {
+    "configuration": 42,
+    "script": 184,
+    "fixture": 94,
+    "historical": 57,
+    "temporary": 100,
+    "distributable": 0
+  },
+  "entries": [
+    {
+      "path": "build/declarative/Package.proj",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e0262298c0a2f99dd3aa2a5ef4d74936732bb73e"
+    },
+    {
+      "path": "build/declarative/managed_build.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "481763403fee9904b67099221278bd1c3734f1fc"
+    },
+    {
+      "path": "build/declarative/package_channel.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c069cd1cfdbc38fbe6dbc52c8d95f4bdca5202fb"
+    },
+    {
+      "path": "build/declarative/test_managed_integration.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "29683447b259d1469ee9661146aa0ceb8a2ad8b4"
+    },
+    {
+      "path": "build/declarative/test_package_facade.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5016222e395f124b58e2cdb9ba5a45b7115abbde"
+    },
+    {
+      "path": "build/desktop/crossbuild.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ddf2f09a77dca6fe4264ca9e96300b22f12c546f"
+    },
+    {
+      "path": "build/env.sh",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "86e3813589d03127d953d0d07dd60824b46c17f5"
+    },
+    {
+      "path": "build/manifests/1d46b107e8f56407f8f8ebdc862860963d17285e-diagnostic/build-manifest.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "47eefdb46471222d296b398f14380414b49ee0e7"
+    },
+    {
+      "path": "build/manifests/1d46b107e8f56407f8f8ebdc862860963d17285e-diagnostic/checksums.sha256",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "13da5e90af53a308a17d3cf2490c908c061019b5"
+    },
+    {
+      "path": "build/manifests/1d46b107e8f56407f8f8ebdc862860963d17285e-diagnostic/sbom.cdx.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "bfd258ad1cdcce19f5978c8923b2a30473f5d255"
+    },
+    {
+      "path": "build/manifests/1d46b107e8f56407f8f8ebdc862860963d17285e-diagnostic/validation-report.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ad271bc382f9707d9480d155d3cd83c1dc0960fd"
+    },
+    {
+      "path": "build/manifests/1d46b107e8f56407f8f8ebdc862860963d17285e-optimized/build-manifest.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d8aa4c06a58e767a3b3c065c4c0a55ae4db55a85"
+    },
+    {
+      "path": "build/manifests/1d46b107e8f56407f8f8ebdc862860963d17285e-optimized/checksums.sha256",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "eaee763a0a81eba5e9bc7e1a74ee34c48b9d074d"
+    },
+    {
+      "path": "build/manifests/1d46b107e8f56407f8f8ebdc862860963d17285e-optimized/sbom.cdx.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6e38f9f45351d9ebb04fa2c309c66c0ac3a31231"
+    },
+    {
+      "path": "build/manifests/1d46b107e8f56407f8f8ebdc862860963d17285e-optimized/validation-report.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5e02b0d8d209ccdfe1aaef2f4c80812f5ecc53e6"
+    },
+    {
+      "path": "build/manifests/8d59c27ed385af220010ad872e6efe502d9154a1-diagnostic/build-manifest.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "de08f2e87be1d19bc9f706e4e93d3bc099a6c5e0"
+    },
+    {
+      "path": "build/manifests/8d59c27ed385af220010ad872e6efe502d9154a1-diagnostic/checksums.sha256",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5963aae0f1a67f06f14f6a80a3093d5315b0e606"
+    },
+    {
+      "path": "build/manifests/8d59c27ed385af220010ad872e6efe502d9154a1-diagnostic/sbom.cdx.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f85d130975b5fee2e22b30a9529da09525628ed2"
+    },
+    {
+      "path": "build/manifests/8d59c27ed385af220010ad872e6efe502d9154a1-diagnostic/validation-report.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8d95c0c1dda879f9fca1512ac7b205166abff6db"
+    },
+    {
+      "path": "build/manifests/8d59c27ed385af220010ad872e6efe502d9154a1-optimized/build-manifest.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ac6eca6633c4c8a2df54a52a7b0cad04d803e615"
+    },
+    {
+      "path": "build/manifests/8d59c27ed385af220010ad872e6efe502d9154a1-optimized/checksums.sha256",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4a34cad088772030704c79e35da0ce654847abbf"
+    },
+    {
+      "path": "build/manifests/8d59c27ed385af220010ad872e6efe502d9154a1-optimized/sbom.cdx.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6ed3642a97a04c6a608b2ef371de909b59e9d5c3"
+    },
+    {
+      "path": "build/manifests/8d59c27ed385af220010ad872e6efe502d9154a1-optimized/validation-report.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "51236476eed3ddb1182196ecc15ad1fb86345c88"
+    },
+    {
+      "path": "build/manifests/977f4dad21ab4b706a2e883cf3ead0f6d82cc866-diagnostic/build-manifest.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "de6cb580f87fe320e70ca8e40a5113099b24cd13"
+    },
+    {
+      "path": "build/manifests/977f4dad21ab4b706a2e883cf3ead0f6d82cc866-diagnostic/checksums.sha256",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d521b0ff0837a6fc622347b8d2b9fc3f0d8a877b"
+    },
+    {
+      "path": "build/manifests/977f4dad21ab4b706a2e883cf3ead0f6d82cc866-diagnostic/sbom.cdx.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6bd25666db5c1fc2dea82a3109485da6a6ac12ea"
+    },
+    {
+      "path": "build/manifests/977f4dad21ab4b706a2e883cf3ead0f6d82cc866-diagnostic/validation-report.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "afe841672c3086830076a67fe2ed105bb14d8a60"
+    },
+    {
+      "path": "build/manifests/977f4dad21ab4b706a2e883cf3ead0f6d82cc866-optimized/build-manifest.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f2db689cca186060447cecef095e1d4917a5b50e"
+    },
+    {
+      "path": "build/manifests/977f4dad21ab4b706a2e883cf3ead0f6d82cc866-optimized/checksums.sha256",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "465e184e6dd57e06ce18876ed8f3337a72bfe200"
+    },
+    {
+      "path": "build/manifests/977f4dad21ab4b706a2e883cf3ead0f6d82cc866-optimized/sbom.cdx.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "def9ac60ad98bbea4b01bc9706fbe068ada39323"
+    },
+    {
+      "path": "build/manifests/977f4dad21ab4b706a2e883cf3ead0f6d82cc866-optimized/validation-report.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "2d4f5d722f53ff860d0aa8dab3f9d6309afa2099"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/build-manifest.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "40919268a9256be4968a95de797c85d715dce8cd"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/checksums.sha256",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d7f71000d5c71eeaa98f89177e8f4714baaf6cfc"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/sbom.cdx.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1e5d127c43c9b42c986288991180ac9e927d536f"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/validation-report.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "756452de03cfead4a3b9839c50d44f2005f9a0df"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/build-manifest.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b68712b8159396ccb70920bcbcdbedc1d548188a"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/checksums.sha256",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f2824cfb44a7064c75625c5885367edf4ceb1c1f"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/sbom.cdx.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "7aa389aa1bbea2acef961ed338d939e63d7cb12b"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/validation-report.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "34155a52fd1d18183b1c27a6ee72fbdd8051026e"
+    },
+    {
+      "path": "build/manifests/b747458cf33731bba7d77dbbb3e68ad8f71035bb-diagnostic/build-manifest.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "caf78ec1eb9e7ecab49870cc59464e832f8dafde"
+    },
+    {
+      "path": "build/manifests/b747458cf33731bba7d77dbbb3e68ad8f71035bb-diagnostic/checksums.sha256",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b173d55abda430ea9460873ecfbfaaa720654bc4"
+    },
+    {
+      "path": "build/manifests/b747458cf33731bba7d77dbbb3e68ad8f71035bb-diagnostic/sbom.cdx.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4d86a8c51b8df8e49d7d95ff831cf1cb60febedf"
+    },
+    {
+      "path": "build/manifests/b747458cf33731bba7d77dbbb3e68ad8f71035bb-diagnostic/validation-report.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6f5603726779a030a5b7fdc5996e26d165cb3f49"
+    },
+    {
+      "path": "build/manifests/b747458cf33731bba7d77dbbb3e68ad8f71035bb-optimized/build-manifest.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c99401e5b21f3be472fbe1bde91cf6ca7d55bc20"
+    },
+    {
+      "path": "build/manifests/b747458cf33731bba7d77dbbb3e68ad8f71035bb-optimized/checksums.sha256",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "0efd50896928ef19efd890b9d4cae23ca67e974b"
+    },
+    {
+      "path": "build/manifests/b747458cf33731bba7d77dbbb3e68ad8f71035bb-optimized/sbom.cdx.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "16999d848225066c45f9c889d6e8f7c21fa96aa4"
+    },
+    {
+      "path": "build/manifests/b747458cf33731bba7d77dbbb3e68ad8f71035bb-optimized/validation-report.json",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "reproducibility_metadata_not_package",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4cede0967a9d6b3f23f5a037eedabf5b093ef1fd"
+    },
+    {
+      "path": "build/node-tools.sh",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "94d44fc97dc51077ef8b9a4a301b984515fc3d11"
+    },
+    {
+      "path": "build/profile.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b4b7aa68be60079ad71df1534210437c353d252c"
+    },
+    {
+      "path": "build/provision.sh",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100755",
+      "git_object_type": "blob",
+      "git_object": "050d543bc66a56f62258eb48f84d5c702f0c4098"
+    },
+    {
+      "path": "build/recover.sh",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "36382a9d0f0c8e6fcd2c19618e3625a9a7afadc0"
+    },
+    {
+      "path": "build/roku-only/build-architecture.md",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "active_architecture_contract",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "9527855cfc3993c9e1c6ad8aaf38318148391858"
+    },
+    {
+      "path": "build/roku-only/build_candidate.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "68b489b89f8c83e2f3e091d9dbf32b35bf5d774c"
+    },
+    {
+      "path": "build/roku-only/catalog-recovery.patch",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "candidate_profile_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "863acc5dbcecf098b8c47bf5f1130638ff535dae"
+    },
+    {
+      "path": "build/roku-only/channel-identity-0005.patch",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "candidate_profile_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ee3013b3072c55ada25d3f6db14e6f94e3f13fe8"
+    },
+    {
+      "path": "build/roku-only/channel-profile-0002.patch",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "candidate_profile_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "2ced18e30acfdf8929c0722efd9af50012d40d2a"
+    },
+    {
+      "path": "build/roku-only/channel-profile-0003-native.patch",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "candidate_profile_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f8a3f81e4fbf6612ce681c4282fe18e813de505b"
+    },
+    {
+      "path": "build/roku-only/channel-profile-0003.patch",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "candidate_profile_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "69e3ece35ed19159790bc8f70f5552ab21a4a01c"
+    },
+    {
+      "path": "build/roku-only/channel-profile.patch",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "candidate_profile_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c449d81a33e19ae0dbcb9b403011b1dfb6ec882f"
+    },
+    {
+      "path": "build/roku-only/channel_list_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "34cd84627ff750e91700ba87eeb127bc21954372"
+    },
+    {
+      "path": "build/roku-only/check_future_overlays.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "93f1322dc5e3cd4606dec52a4cdfe9682e97e5e6"
+    },
+    {
+      "path": "build/roku-only/component_names.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a0581f3138decace07370e9115aee64c379266f8"
+    },
+    {
+      "path": "build/roku-only/diagnostics/README.md",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "engineering_reference_not_acceptance",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "471ec7a577e81fc6c090374dcb43979384518e59"
+    },
+    {
+      "path": "build/roku-only/diagnostics/diagnostics_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "cc64f2dd84d58cddfea18218423858a54d144263"
+    },
+    {
+      "path": "build/roku-only/diagnostics/runtime/components/settings_diagnostics.brs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "diagnostic_runtime_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6c6e431265fb354d6d354b38b81de15fcd941da0"
+    },
+    {
+      "path": "build/roku-only/diagnostics/runtime/source/diagnostics.brs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "diagnostic_runtime_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c75aee910a51c50cffc4503fe49d959354c259bb"
+    },
+    {
+      "path": "build/roku-only/episode_owner_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "102a7b542376a0ce9e34182426fda73a8970f23b"
+    },
+    {
+      "path": "build/roku-only/future-channel-list-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1e4447ebe05f99a28f773aaec45d65a7baf81f17"
+    },
+    {
+      "path": "build/roku-only/future-episode-owner-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5a475560b66d3ecf8566723dd0498f0ed8239308"
+    },
+    {
+      "path": "build/roku-only/future-item-error-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "3c897a93aed273a93424ab604ebe7ef8ff0601bc"
+    },
+    {
+      "path": "build/roku-only/future-live-media-layout-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a54661ed950e60784a8ea24f9e15e0ff71fefe4b"
+    },
+    {
+      "path": "build/roku-only/future-live-opaque-segment-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f79c25add92523b7cfe69e59c7784ba1a2c84b49"
+    },
+    {
+      "path": "build/roku-only/future-live-proxy-owner-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4899e0888b9d4651e20d5791de540a7ca93d4d45"
+    },
+    {
+      "path": "build/roku-only/future-live-segment-origin-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8a7b5012385fc483c5793a4258e616e6a87f9fa7"
+    },
+    {
+      "path": "build/roku-only/future-live-state-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ac4fa711c9551c5bded5015b8d1be76db09dd222"
+    },
+    {
+      "path": "build/roku-only/future-live-watch-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "7c065152cea02083c8deacd7022bdaf4587b03a4"
+    },
+    {
+      "path": "build/roku-only/future-live-window-readiness-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "211b84670bae8cf1fe1b70f35be816bab498f8bd"
+    },
+    {
+      "path": "build/roku-only/future-native-diagnostics-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e25cf888baaeee11c2602dab3dd323dc9c5f9590"
+    },
+    {
+      "path": "build/roku-only/future-playback-observer-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4a160c921ff6acf63516600c3c24aca49ec6b82c"
+    },
+    {
+      "path": "build/roku-only/future-position-owner-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "70f84ca50f03c2eb4e2f989a507a76718b3e393f"
+    },
+    {
+      "path": "build/roku-only/future-subtitle-time-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5132c077447532d36ffd99c9b74a5f18eb56c6fb"
+    },
+    {
+      "path": "build/roku-only/future-video-failover-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "cca98b42ee394be4443666c36797805bf283722b"
+    },
+    {
+      "path": "build/roku-only/future-video-terminal-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d77a6d6b8d94291f70d9c82371b7998773b7fa8d"
+    },
+    {
+      "path": "build/roku-only/future-vod-codec-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "55b8a3bb654340feef7fc06c25e8efe777671949"
+    },
+    {
+      "path": "build/roku-only/future-vod-live-owner-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b9726ad2d8f24c780bbad7825eb74cfc81c5c2a0"
+    },
+    {
+      "path": "build/roku-only/future-vod-origin-response-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ff91fa95cbe24d86de5c6a2b14211a9d9e91fc39"
+    },
+    {
+      "path": "build/roku-only/future-vod-tristate-overlay.patch",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "candidate_source_overlay",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "06fa010399323697635a36a6d1f7b3cd0a602360"
+    },
+    {
+      "path": "build/roku-only/hls/architecture-notes.md",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "engineering_reference_not_acceptance",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5ab9dd87011b8f3bb4925a25fed04d3c1b59c0df"
+    },
+    {
+      "path": "build/roku-only/hls/live_vod_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "2eea4480ca384120305ec34c0409356774646020"
+    },
+    {
+      "path": "build/roku-only/hls/media_layout_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1a6dde7008e68b6cd3439f1742ec2b238665d486"
+    },
+    {
+      "path": "build/roku-only/hls/player_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "9f99ba771941244d30734bf80152fb3fb149b8f7"
+    },
+    {
+      "path": "build/roku-only/hls/probe_legacy.py",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "executable_legacy_reference",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "637f5232107b43d6a58a35475eeacf4ea0560c5f"
+    },
+    {
+      "path": "build/roku-only/hls/proxy_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "0dd3f35c0048b5367cb3f34a3221233bb20e1659"
+    },
+    {
+      "path": "build/roku-only/hls/run_direct_media.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1bb30eed05709156ca0b42fa5f261d73fca3a0b2"
+    },
+    {
+      "path": "build/roku-only/hls/run_fmp4_range.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d43269a0a1b53a3c9cc23b444523a8b86a68e67c"
+    },
+    {
+      "path": "build/roku-only/hls/run_http_transient.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f9cdeeea72771385378693225e11f09b91e0f283"
+    },
+    {
+      "path": "build/roku-only/hls/run_live_vod.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "07f52bc9115a8696af683497d26f1e746f602190"
+    },
+    {
+      "path": "build/roku-only/hls/run_media_layout.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "33c75ab8b7a541bb7c33b382858cba34779d57a7"
+    },
+    {
+      "path": "build/roku-only/hls/run_mixed_media.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c64695c7ad4cf38365fdd50f94cbc64b3e383b6a"
+    },
+    {
+      "path": "build/roku-only/hls/run_segment_http.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "578855f15dc719398e5d24ae0ac0662679df5d80"
+    },
+    {
+      "path": "build/roku-only/hls/run_segment_origin.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e6a1798bbfad6442dca97da5b02bb90c6cc068e4"
+    },
+    {
+      "path": "build/roku-only/hls/run_variants.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "864d844d2447b7c18f9b3dbd097f3ee8fc5f9d5d"
+    },
+    {
+      "path": "build/roku-only/hls/run_vod_origin_response.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "27a61830c959c3b570dbe28b4f4ee553978936d1"
+    },
+    {
+      "path": "build/roku-only/hls/segment_origin_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4089d3e0565977eef86c5de49258edb4d5c11b0a"
+    },
+    {
+      "path": "build/roku-only/hls/variant_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "616275628c8048a9132059180b3adce6d16de559"
+    },
+    {
+      "path": "build/roku-only/hls/vod_origin_response_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "60618479073066322fd36b9b739cc75e3ae5f21e"
+    },
+    {
+      "path": "build/roku-only/identity-migration.md",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "engineering_reference_not_acceptance",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c859c02968fc96c3e7d6079ca745f580753eb604"
+    },
+    {
+      "path": "build/roku-only/item_error_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e4b76dccd7d8eb44ae8afa1ccdc90fcaf83f36b7"
+    },
+    {
+      "path": "build/roku-only/live_state_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "900a3c3ccfe724782c6b3b5cad62001f8407787c"
+    },
+    {
+      "path": "build/roku-only/live_window_readiness_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "70f09a6210c77162ef6a75483145c86e1802e47a"
+    },
+    {
+      "path": "build/roku-only/master_handoff_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4c1546ed9d6dc11494bdc8a3840b355792b9cb53"
+    },
+    {
+      "path": "build/roku-only/node/active_watch.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "9b6bab1c28c5cdf0876a4a24af5bf249ad8a74a2"
+    },
+    {
+      "path": "build/roku-only/node/active_watch.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "399f7fe38b8ea9b944451d0c6936897f4fb87097"
+    },
+    {
+      "path": "build/roku-only/node/active_watch_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "9dc64bc1e06600029ed0a0fb304855f195376b69"
+    },
+    {
+      "path": "build/roku-only/node/audio_format_clear.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ec3c691b71fec9bafce2c9c51c817192c78feee0"
+    },
+    {
+      "path": "build/roku-only/node/audio_format_clear.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5216daec4d19c1e40ac887f2a11f465b658211eb"
+    },
+    {
+      "path": "build/roku-only/node/audio_format_clear_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "49b04e061416f6498d2a6b4d6a52fcde4ad99ff1"
+    },
+    {
+      "path": "build/roku-only/node/audio_tracks_owner.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "2c6df04df7c0c31f4a67ae5f1db8ce8766658292"
+    },
+    {
+      "path": "build/roku-only/node/audio_tracks_owner.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8a3f46d4dfb6bc9d41ee312c75ea24dd0b9fe9d5"
+    },
+    {
+      "path": "build/roku-only/node/audio_tracks_owner_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c0940bf0b3201dda05ef588eb441d690d965a1af"
+    },
+    {
+      "path": "build/roku-only/node/buffer_notice.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1dc6b87f1c652cda553d04a00730f211b98e0d36"
+    },
+    {
+      "path": "build/roku-only/node/buffer_notice.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "0f76f4c3742593e8fdd5f0f7d55eb0f1659828cb"
+    },
+    {
+      "path": "build/roku-only/node/buffer_notice_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "64d965a625062fbcaf3bdf5d387073f9e663c5c7"
+    },
+    {
+      "path": "build/roku-only/node/caption_clock.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "7a90168912e6eb61e4b2778d5aba136cb9cf0d73"
+    },
+    {
+      "path": "build/roku-only/node/caption_clock.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "34963d9dd2ea2c5a3d2e70da812540352a313498"
+    },
+    {
+      "path": "build/roku-only/node/caption_clock_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a618dd57fa4db2151a493c0f7bf0c1de73a000b3"
+    },
+    {
+      "path": "build/roku-only/node/caption_dedup.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "027d4b5a5d72609c384976ab8e4f902e077b2948"
+    },
+    {
+      "path": "build/roku-only/node/caption_dedup.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "80ea14cf6577486a1a907451c3b04c0bcf27130e"
+    },
+    {
+      "path": "build/roku-only/node/caption_dedup_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "dfd82614c1b33f03252bda3ddb6cf25d5bd8f8d6"
+    },
+    {
+      "path": "build/roku-only/node/caption_switch.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "877f88465a61d06adc4178a60984748ee51b3d79"
+    },
+    {
+      "path": "build/roku-only/node/caption_switch.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5fec005c6c6b4c6b89d9336ea6ddb833a563804b"
+    },
+    {
+      "path": "build/roku-only/node/caption_switch_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f8317b18ce571cb712df42dad3dadb43c4dad5a1"
+    },
+    {
+      "path": "build/roku-only/node/check_vod_catalog_access.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e28810e4650f27bf8b1da90da1bd6144851dd8a7"
+    },
+    {
+      "path": "build/roku-only/node/compile-profile.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "3fbd0925befdcc55b1e14b5400f478a9a4237202"
+    },
+    {
+      "path": "build/roku-only/node/compile_sources.integration.test.mjs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8a306bfc2b46dd1c5caab6e2f9c9a3f5d418e548"
+    },
+    {
+      "path": "build/roku-only/node/compile_sources.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "61c84b4cf21242af506e31408cfd390d89c87ea6"
+    },
+    {
+      "path": "build/roku-only/node/compile_sources.scope.test.mjs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8cea52f25b54360def21388357c577c21459a619"
+    },
+    {
+      "path": "build/roku-only/node/compile_sources.test.mjs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6c39e2acb4ee2aeb478d21bc64c161b4b3de59bb"
+    },
+    {
+      "path": "build/roku-only/node/cover_status.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "07e79dcb29f16f8c22dc0d9eae89f038e8031846"
+    },
+    {
+      "path": "build/roku-only/node/cover_status.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b44888b2459fdfe954d53f3f862d55eb859c88fb"
+    },
+    {
+      "path": "build/roku-only/node/cover_status_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "7d986b32e7b033513f15e107fa17ec4388c0b6bb"
+    },
+    {
+      "path": "build/roku-only/node/detail_probe_owner.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "2ee2fd0b6ea6c8d5dc2291ea2c28791b73abf8f6"
+    },
+    {
+      "path": "build/roku-only/node/detail_probe_owner.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "44dfbf8247615d7b4270623d9cadb9577f127263"
+    },
+    {
+      "path": "build/roku-only/node/detail_probe_owner_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5a6f3b1bcafa31417ba2cda2d9f721d02620214c"
+    },
+    {
+      "path": "build/roku-only/node/direct_format.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8864efdff5c175904fb1e889e877b92af419fae0"
+    },
+    {
+      "path": "build/roku-only/node/direct_format.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "863d74655063523e6d2cc8d0352d857331317270"
+    },
+    {
+      "path": "build/roku-only/node/direct_format_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "67b51d05b6816b86790a6fd95bc329320bc16034"
+    },
+    {
+      "path": "build/roku-only/node/direct_play_handoff_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "87254e0c66438dab4c1a0a448d1dd9510ca21d0a"
+    },
+    {
+      "path": "build/roku-only/node/finite_seek.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d976b1dd7931f5971c4c29083618ac814dd67cf8"
+    },
+    {
+      "path": "build/roku-only/node/finite_seek.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e057a3899bf656a1d5bbcc3911bf47ba4a87b7b5"
+    },
+    {
+      "path": "build/roku-only/node/finite_seek_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a9aa69dbbaa29f26be7bbea4c88c7b4aec71b3ab"
+    },
+    {
+      "path": "build/roku-only/node/grid_codec_timer.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "30e6acc2619bf498f59125289227d5e644e94f57"
+    },
+    {
+      "path": "build/roku-only/node/grid_codec_timer.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "329b7c7271f52f491cdb6d7473ccbc5c18ac45fb"
+    },
+    {
+      "path": "build/roku-only/node/grid_codec_timer_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "9f8eb7ff05c647155b4b7765245fa485d963a0c1"
+    },
+    {
+      "path": "build/roku-only/node/guard_roku_python.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "821f36fed2e7edc8990ba225360de1fdef892221"
+    },
+    {
+      "path": "build/roku-only/node/guard_roku_python.test.mjs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b212756fddd402a9791de5b5722fb8d184f3fe2d"
+    },
+    {
+      "path": "build/roku-only/node/hardware_support_text_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "553ac8acd49ca4858c6519f9ccce306508e230a7"
+    },
+    {
+      "path": "build/roku-only/node/legacy_python_snapshot.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c5d294d1792a7d199d6e6a458ffe37b3840bd45b"
+    },
+    {
+      "path": "build/roku-only/node/live_current_error.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a4599e57c637eb53b3589064ac6d87a1f0a4d7b6"
+    },
+    {
+      "path": "build/roku-only/node/live_current_error.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1d4888a35746b0b5595ca07c20ef1edac0cd9897"
+    },
+    {
+      "path": "build/roku-only/node/live_current_error_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "7774434d7801dca4cab7a9ff08470146ba4b94b7"
+    },
+    {
+      "path": "build/roku-only/node/live_proxy_title_transition.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c19c4b4317d02431c1d5272cc1dfc0f739d37ee0"
+    },
+    {
+      "path": "build/roku-only/node/live_proxy_title_transition.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b523bd8a8a4f4f70a279a28a098b1aa4fd0aa078"
+    },
+    {
+      "path": "build/roku-only/node/live_proxy_title_transition_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "cbfb1927cdab3efe8c1d967a5a84f75e57979676"
+    },
+    {
+      "path": "build/roku-only/node/manifest_endlist.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c6bcdb268e7cc4504f89ad0068e3c724c209044e"
+    },
+    {
+      "path": "build/roku-only/node/manifest_endlist.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "44f2f4028b2bb28d3c42884cbd547aa80eb70410"
+    },
+    {
+      "path": "build/roku-only/node/manifest_implicit_range.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d54d0bf57ec7e39f77521cb46643a49f64478948"
+    },
+    {
+      "path": "build/roku-only/node/manifest_implicit_range.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "7e9622f7a05805d89edc639f02595db2a435c03d"
+    },
+    {
+      "path": "build/roku-only/node/manifest_segment_range.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "fd730a5d4962be57adf529d5ca458c03a51f5421"
+    },
+    {
+      "path": "build/roku-only/node/manifest_segment_range.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "691cde699b0e62cd05e13ad6da2cd21d011c7df2"
+    },
+    {
+      "path": "build/roku-only/node/manifest_window_layout.after.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5fb4cfa32b480d4ee5d0ed753950950110873252"
+    },
+    {
+      "path": "build/roku-only/node/manifest_window_layout.before.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5fb4cfa32b480d4ee5d0ed753950950110873252"
+    },
+    {
+      "path": "build/roku-only/node/media_path_format.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c9de544f969c6c241cef00ef0f7f0a6452ffa163"
+    },
+    {
+      "path": "build/roku-only/node/media_path_format.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "2b9e26542af5ac1f979034513121b305a5b063e7"
+    },
+    {
+      "path": "build/roku-only/node/media_path_format_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "10909894d93a491faa02cd7248878faf5459c0c9"
+    },
+    {
+      "path": "build/roku-only/node/media_relative_path.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "7df03ce29dc118f36fe3a3105491094b844099ce"
+    },
+    {
+      "path": "build/roku-only/node/media_relative_path.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ffe00a3231fd69dff40542e1ed9fd42ed229e0c1"
+    },
+    {
+      "path": "build/roku-only/node/media_relative_path_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "12cc49e166ae3cfa3371525152ab247041e96830"
+    },
+    {
+      "path": "build/roku-only/node/media_reset.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "42ccb49536182d65ed1cf39de40164d76635dcdf"
+    },
+    {
+      "path": "build/roku-only/node/media_reset.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "de192dc6d6af835cf74caab463e0fb626ad9bf8d"
+    },
+    {
+      "path": "build/roku-only/node/media_reset_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "dfb08b7d6409328d293dc0452ed5de6518e3fa14"
+    },
+    {
+      "path": "build/roku-only/node/native_audio_track.after.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "09f6d329c1c583854384ec7b14a67f3f01db8ed9"
+    },
+    {
+      "path": "build/roku-only/node/native_audio_track.before.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "09f6d329c1c583854384ec7b14a67f3f01db8ed9"
+    },
+    {
+      "path": "build/roku-only/node/osd_timer_owner.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6382488f8a25c75f455a2992b357da77543dac25"
+    },
+    {
+      "path": "build/roku-only/node/osd_timer_owner.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "230e52688b32f570438077082a4668afc556298c"
+    },
+    {
+      "path": "build/roku-only/node/osd_timer_owner_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "26fbd929c13ed226700113d085545cfa1d96cd4c"
+    },
+    {
+      "path": "build/roku-only/node/pause_notice.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "45a4aff1bc4c5f2b831f34f5601725b4eadd6744"
+    },
+    {
+      "path": "build/roku-only/node/pause_notice.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5047d099ef7b13ec3dd659843a68e1a2caa22633"
+    },
+    {
+      "path": "build/roku-only/node/pause_notice_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "aa6d5451a1c358cd75bff22e9788206220fab40a"
+    },
+    {
+      "path": "build/roku-only/node/player_options.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "3ee5f62608152883b3543934986b183a9b9b8c2d"
+    },
+    {
+      "path": "build/roku-only/node/player_options.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "3f3c7b991f16ea747091fdecd3bae6a356b15806"
+    },
+    {
+      "path": "build/roku-only/node/player_options_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6044cbe7a8e4a6a33c6407666c350867e3f1ac68"
+    },
+    {
+      "path": "build/roku-only/node/playing_notice.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a6561e17987772652bcc9691d070dd1a85007f8e"
+    },
+    {
+      "path": "build/roku-only/node/playing_notice.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "27e2a5991755000f1fad79df65644f20abaf872e"
+    },
+    {
+      "path": "build/roku-only/node/playing_notice_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6fad26b8822ff93866d2a3ed45a73d4d99e4623f"
+    },
+    {
+      "path": "build/roku-only/node/run_active_audio_track.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "fea28968ba6447d7e11fa8ac30c62ae2bf23cfd3"
+    },
+    {
+      "path": "build/roku-only/node/run_active_watch.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ac897efb5a3caec9afa60929855edc0158ff54cc"
+    },
+    {
+      "path": "build/roku-only/node/run_audio_format_clear.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f2c106656b50406cfb36e9d2b5793c662419b704"
+    },
+    {
+      "path": "build/roku-only/node/run_audio_tracks_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "0f8ae024f8908789853a81ad61c75afc58d27ea8"
+    },
+    {
+      "path": "build/roku-only/node/run_buffer_notice.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "443f6f79e83248a997e1256a48ea666c48ae3563"
+    },
+    {
+      "path": "build/roku-only/node/run_caption_clock.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d1efba6c46dc77e3e9d52ed99dccb7c10d2c2c81"
+    },
+    {
+      "path": "build/roku-only/node/run_caption_dedup.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6cfdc0b73809eb69d1bbef0850086629dd4055da"
+    },
+    {
+      "path": "build/roku-only/node/run_caption_switch.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1bc09c02071d1adb06563d9e0243f23f8a9cd020"
+    },
+    {
+      "path": "build/roku-only/node/run_catalog_viewport.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "31ad1884ad9156945bf1ce099d89d5d629d041cd"
+    },
+    {
+      "path": "build/roku-only/node/run_category_display_name.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "43ebbe8d33f7b1fde2b3a3b2002addd84c4d5d8c"
+    },
+    {
+      "path": "build/roku-only/node/run_category_rail_layout.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "cefdeb42d83cb29b92a5a524e4daf65e621cc875"
+    },
+    {
+      "path": "build/roku-only/node/run_clock_display.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "571665640c705179d298029d700c09b3b3830998"
+    },
+    {
+      "path": "build/roku-only/node/run_clock_scope.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c7d7aae5cafe5143be7b247739f7f0a8d2ff35d8"
+    },
+    {
+      "path": "build/roku-only/node/run_codec_cache_read_shape.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "299c8760d861545458240c3f637e20b2a3925b1b"
+    },
+    {
+      "path": "build/roku-only/node/run_codec_cache_storage.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4dc4e523e9c3f1ae7e5987cbe86de812473304ef"
+    },
+    {
+      "path": "build/roku-only/node/run_codec_portal_policy.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e5def7baa914376ae14bec411aa222d179969b0c"
+    },
+    {
+      "path": "build/roku-only/node/run_codec_variant_evidence.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "382e77b3af351406fed81a4ae0a9597e1d5afa41"
+    },
+    {
+      "path": "build/roku-only/node/run_cover_status.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f1f23393a8adf64ed3e587e84eb7ca27f6ac3032"
+    },
+    {
+      "path": "build/roku-only/node/run_debug_screen_privacy.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "23af32a6ab3b6ede3d768ca7f6e63114c0611db2"
+    },
+    {
+      "path": "build/roku-only/node/run_declared_media_contract.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "be1885e51725750f47309b8ead13b893f1b42573"
+    },
+    {
+      "path": "build/roku-only/node/run_detail_probe_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "63f016dc0f2d35e8126a2c01e889036e0675938a"
+    },
+    {
+      "path": "build/roku-only/node/run_device_flag_contract.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "11216c71d2b7f28103c87dd0daebe0b04977f8f1"
+    },
+    {
+      "path": "build/roku-only/node/run_direct_format.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8a319e31aa73b893cebc4816614d150b9b78ff3b"
+    },
+    {
+      "path": "build/roku-only/node/run_direct_play_handoff.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "59f1c5c984ec6eb6475fb351cfff4dec15416d7e"
+    },
+    {
+      "path": "build/roku-only/node/run_encode_container_evidence.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "3333849c5b34691f6e734cb922aa768ef8a50fa2"
+    },
+    {
+      "path": "build/roku-only/node/run_favorite_toast_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d17cbbac6dba115ef8f5aabd657c037207128c2f"
+    },
+    {
+      "path": "build/roku-only/node/run_finite_seek.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "451ad232111d7e23357574d16fcc4de28c0261e3"
+    },
+    {
+      "path": "build/roku-only/node/run_grid_codec_timer.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f9461749c4c26f44fd3062799c71b80d7091fe52"
+    },
+    {
+      "path": "build/roku-only/node/run_grid_direction.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8ff186ce35f24a188e1a1ab4264ba47d89c9a460"
+    },
+    {
+      "path": "build/roku-only/node/run_hardware_support_text.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "df380484e8ec4e76433629876e6e4ee22a70cfd8"
+    },
+    {
+      "path": "build/roku-only/node/run_live_catalog_error_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "587c9b73ab3ddfd7cecd637a450e16cb62ec2b75"
+    },
+    {
+      "path": "build/roku-only/node/run_live_categories_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "89fe72c194eb5f2ae29b3a8e35123d1ce58e89d8"
+    },
+    {
+      "path": "build/roku-only/node/run_live_channel_schema.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8662005d7e5415d05ed8c151664065108fbadbbb"
+    },
+    {
+      "path": "build/roku-only/node/run_live_current_error.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "0c7ea4197b5cf80b2264c3a8433f314a3c16151b"
+    },
+    {
+      "path": "build/roku-only/node/run_live_guide_width.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4c2ad161fec1356397d34ad5106c2b0cba0a6b42"
+    },
+    {
+      "path": "build/roku-only/node/run_live_items_completion.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5204ce648b3fbab9dc0e643363a9c0b8aad89735"
+    },
+    {
+      "path": "build/roku-only/node/run_live_proxy_title_transition.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "9939706cb301417d7cf168c5742b35cc16a0ca28"
+    },
+    {
+      "path": "build/roku-only/node/run_manifest_endlist.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e0dcd52409cced29d2ea6b7631e45ba9a31c2084"
+    },
+    {
+      "path": "build/roku-only/node/run_manifest_first_window.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e0be76721e4ad096a0a402c6b45dd749d1635b39"
+    },
+    {
+      "path": "build/roku-only/node/run_manifest_implicit_range.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "82046a69a3d642015fc3d146e8fe28ea04134303"
+    },
+    {
+      "path": "build/roku-only/node/run_manifest_opaque_uri.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "fa5d907f1d59b95997799442ee0b1af99c3715ce"
+    },
+    {
+      "path": "build/roku-only/node/run_manifest_proxy_endpoint.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "58c411bc024cc02304f630beec4d12b782474a70"
+    },
+    {
+      "path": "build/roku-only/node/run_manifest_segment_range.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "0e7f1c9cf69e56f4d51d09fad7c92d3b7c8534c3"
+    },
+    {
+      "path": "build/roku-only/node/run_manifest_title_version.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a3f5a62615ac8b1c11541ed4099d8f5f494031ec"
+    },
+    {
+      "path": "build/roku-only/node/run_media_container_evidence.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6e5206a104336f4fc3848d6beb5b6eea9aad18e1"
+    },
+    {
+      "path": "build/roku-only/node/run_media_path_format.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5a6ad2e7fc53f5f1b2b90f325dfdc1ab1c73f678"
+    },
+    {
+      "path": "build/roku-only/node/run_media_reset.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f3d9faa254eba6aade5b339c23e6f6f5b2c3e0de"
+    },
+    {
+      "path": "build/roku-only/node/run_osd_timer_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "364f0375aa0338e78797c7e91a61e85351a9f856"
+    },
+    {
+      "path": "build/roku-only/node/run_owned_debug_isolation.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "18efaf2788bb1792737c4d978e5af5087c7fb7e0"
+    },
+    {
+      "path": "build/roku-only/node/run_pause_notice.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "42b773803eb7a7d5304ef0321f15a73bca32f48f"
+    },
+    {
+      "path": "build/roku-only/node/run_pin_error_focus.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ac1f8dd4d9aad44e91e127dc72f4372ce2eaee8b"
+    },
+    {
+      "path": "build/roku-only/node/run_player_bridge_factory.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "2ea569c0c0403e5bb156519350bf136ae8ad7386"
+    },
+    {
+      "path": "build/roku-only/node/run_player_options.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b092d72a413851c301a242f0e628df95b571942d"
+    },
+    {
+      "path": "build/roku-only/node/run_playing_notice.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b03a7771fc443c63e1731772bb3e59622bb66f32"
+    },
+    {
+      "path": "build/roku-only/node/run_portal_integer_contract.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "064d77000ca3602827a496cf46b68012e0ccbe88"
+    },
+    {
+      "path": "build/roku-only/node/run_portal_inventory.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c6e3bd3949441ebd3d56cae6b8c18c233bf72ab4"
+    },
+    {
+      "path": "build/roku-only/node/run_portal_inventory_boundary.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "165acc6bb5444abc925cbe85101157414d7123f6"
+    },
+    {
+      "path": "build/roku-only/node/run_portal_retry_rearm.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "cfcb5afc6b7ae5584b5722966387be593c3694de"
+    },
+    {
+      "path": "build/roku-only/node/run_portal_retry_timer.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d00a6999b101809808ee2a5ad46083e47b8ffea9"
+    },
+    {
+      "path": "build/roku-only/node/run_scene_overlay_navigation.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "803115a3b4d05fb4ee39b3b6fa5e5b5450ebd78e"
+    },
+    {
+      "path": "build/roku-only/node/run_search_result_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f0c68090309bbac2f621306d1d2c0170d1526ee5"
+    },
+    {
+      "path": "build/roku-only/node/run_seek_context.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "73f083834a8f80ebf5304e8d3b585fb88a43588f"
+    },
+    {
+      "path": "build/roku-only/node/run_series_episode_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8771da89516f24864055dee84904a2a0e345dad7"
+    },
+    {
+      "path": "build/roku-only/node/run_series_episode_shape.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c9921f0a31430b002d6eb38ae77cc0714cc6a09b"
+    },
+    {
+      "path": "build/roku-only/node/run_session_without_ota.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "7c861a4624f74f6fc1d8f94c9919252743b6de49"
+    },
+    {
+      "path": "build/roku-only/node/run_settings_bridge_example.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "3792ecc0368e369d3be6daa42b830719bad56e1f"
+    },
+    {
+      "path": "build/roku-only/node/run_settings_bridge_lifecycle.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e0cfd9c4ab37af5ba4487317a047a31d9a2a8a06"
+    },
+    {
+      "path": "build/roku-only/node/run_settings_bridge_ownership.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "70714db7e858692a9308117b9b69ef5b6e6b00f0"
+    },
+    {
+      "path": "build/roku-only/node/run_settings_codec_guidance.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "59e5f87b42c7eed17216137e3dbd34654a7e8f97"
+    },
+    {
+      "path": "build/roku-only/node/run_settings_connection.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a02640e171e7e459be604c341d504f4f2b2136ef"
+    },
+    {
+      "path": "build/roku-only/node/run_settings_identity_view.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "53a50ffe28a5b16321ac7c7daf0e3ad80249a6de"
+    },
+    {
+      "path": "build/roku-only/node/run_settings_options.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "30c897ec28084e2adce435b4f20f78d7c9c2a005"
+    },
+    {
+      "path": "build/roku-only/node/run_settings_snapshot_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c2f948ef775214a95aed5d9c388fb47df2995cde"
+    },
+    {
+      "path": "build/roku-only/node/run_settings_standalone.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "0a7526cff10a4a01ca46f9d17124a03f9c1b9c07"
+    },
+    {
+      "path": "build/roku-only/node/run_settings_storage.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8e0466ad0686dde7fa0aea835ce3223f447259e8"
+    },
+    {
+      "path": "build/roku-only/node/run_short_native_duration.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8d31b552fb6119c81ba03c2da374bffef8900ba4"
+    },
+    {
+      "path": "build/roku-only/node/run_srt_separator.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "21d82abc572e8d85c324d694c76d5c9d54389ae9"
+    },
+    {
+      "path": "build/roku-only/node/run_subtitle_menu.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "30067ea2de3297966ce5ceaafda24ea8289ebc59"
+    },
+    {
+      "path": "build/roku-only/node/run_subtitle_utf8.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "474cb902f46db308bf660af1ce3dae8562be4f41"
+    },
+    {
+      "path": "build/roku-only/node/run_transport_guard.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "70fe2b0d5677d65a329a43325e8ab96af05f9eed"
+    },
+    {
+      "path": "build/roku-only/node/run_ts_client_disconnect.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "911da2a24a7b1b2c1d81fea8ea5ff10bfa40d260"
+    },
+    {
+      "path": "build/roku-only/node/run_ts_eof_drain.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4fdfcba49215f56ed796539636a3364132ca9646"
+    },
+    {
+      "path": "build/roku-only/node/run_ts_partial_write.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "947ff5e742b9957010f65b1860bb274bed021ba7"
+    },
+    {
+      "path": "build/roku-only/node/run_ts_stop_transfer.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b0bb3700eea0fca4db8b11ec6734c36a7458e1c7"
+    },
+    {
+      "path": "build/roku-only/node/run_video_format_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "3517ea5763ae3c8da1a9beb1508d5ff508617889"
+    },
+    {
+      "path": "build/roku-only/node/run_video_position_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "67fd501b48be71cae9099627bee5c064b01d1e9e"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_audio_policy.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b9320712fc7051efa43db54d5250276a97d73c55"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_badge_layout.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1866af6a5c389128fa0ca50de5b47b2e6b790f8c"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_direct_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "9e25fbc726f5ef5e8fb38f739edbd57fb791607f"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_display_copy.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4a7ab99ebbadaa947ec69808a2741d84bc07bf05"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_error_codec.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8f445056fa24f802fd8414ba7a277f073e0b0682"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_error_notice.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "7269c7d6205ebcf563d3975e66e0543a661f5cc1"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_fallback_capability.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "cf06e18922a559162aab44fa00607d90dc80bd2c"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_first_error.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "7ddd52fa209be4a71f79dfec639b597e850a9622"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_hint_preflight.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "28f4baf512ec1b30ee0220e2d58753d585cb56a7"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_license_codec.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c9b78b61ee11d3dbd55275c54a58e95cc35f27ed"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_metadata.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1fdede3693c269f9369b3394e1e38acab0b8ed2c"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_poster_notify.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "bb6f7960700c74e0804388d1957638f63e053c47"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_route_context.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "fa3f275bc00d62eb294d6c3011d44343d9cc14c1"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_seasons.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "079757452819625ef709a8c26199f271e5dea323"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_seek_direction.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e76d6b56923611bc114a9d4d23e5e5f851afa250"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_uninstalled_error.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e3189cfc89fc92c4b9109280753c397027f95315"
+    },
+    {
+      "path": "build/roku-only/node/run_vod_unknown.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c1feda7d54a0b85c5bd604e2f454df402795c10b"
+    },
+    {
+      "path": "build/roku-only/node/run_watch_terminal.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "afb0c99303f3dedbd81624f4a9b72f15ed0ccbff"
+    },
+    {
+      "path": "build/roku-only/node/seek_context.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1465e6511b3d3c1c2be5bdfda401842e246a36c3"
+    },
+    {
+      "path": "build/roku-only/node/seek_context.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a3f6aa14cd22c627e8293a83540c31f7267e9fbc"
+    },
+    {
+      "path": "build/roku-only/node/seek_context_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "402ca4d334ece4b0243cd45214ec877d274393e5"
+    },
+    {
+      "path": "build/roku-only/node/session_without_ota_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "11f5ed63e1c4194bcc6de588026ae8f7a33cab2c"
+    },
+    {
+      "path": "build/roku-only/node/settings_standalone.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8e25e3f8de1daaeaced32b05fcd85494112af4e1"
+    },
+    {
+      "path": "build/roku-only/node/settings_standalone.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4c324845955ce5c72d77b1a69420919cbc5df16e"
+    },
+    {
+      "path": "build/roku-only/node/settings_standalone_codec.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ab9f0bf0e850dfcc7c639b8a008cb2fb395f196d"
+    },
+    {
+      "path": "build/roku-only/node/short_native_duration.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c86a38733ebed76ed1f063037b7030336d5335df"
+    },
+    {
+      "path": "build/roku-only/node/short_native_duration.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ac2a7d82fd011abb477f4140b262246cc4f8d66a"
+    },
+    {
+      "path": "build/roku-only/node/short_native_duration_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d23402d4f62ca1c4d5c1abeb035217eac26b3767"
+    },
+    {
+      "path": "build/roku-only/node/srt_separator.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "2aada5e805de389bea77b2b7f36693c6d42de057"
+    },
+    {
+      "path": "build/roku-only/node/srt_separator.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "2c913b5fe53c16baac0b7eab4d55c9640bd7adbb"
+    },
+    {
+      "path": "build/roku-only/node/srt_separator_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6d349f778fda1a0e91d2d7026cdb1f9481d832fd"
+    },
+    {
+      "path": "build/roku-only/node/subtitle_menu.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e1c7b5f1ddea6894869c4ae110587b58f2ba6129"
+    },
+    {
+      "path": "build/roku-only/node/subtitle_menu.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "7401a54fefd8cded9b38c6a4b8465cb1adb28cbd"
+    },
+    {
+      "path": "build/roku-only/node/subtitle_menu_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a48927607ce1465fc3f4ad774f6ea30481b12497"
+    },
+    {
+      "path": "build/roku-only/node/subtitle_utf8.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a5cecc47ba6a0d74ba5697534e13e457a6518c4e"
+    },
+    {
+      "path": "build/roku-only/node/subtitle_utf8.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1e9f3b0da43519cc698dc28245a6ac0ec8e3a62c"
+    },
+    {
+      "path": "build/roku-only/node/subtitle_utf8_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "2e6a2243a0f8d319fdd41dba11168c6b4df37915"
+    },
+    {
+      "path": "build/roku-only/node/transport_guard.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4e7472b91d5b77a030f94d8cb0bd46352598d92a"
+    },
+    {
+      "path": "build/roku-only/node/transport_guard.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e8141afc41c35b2dd861aa2889c4dbc363820e6e"
+    },
+    {
+      "path": "build/roku-only/node/transport_guard_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f7f85fc72490deaa6c6cdd40c5c04b3a394408b1"
+    },
+    {
+      "path": "build/roku-only/node/ts_client_disconnect_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "de4282b37390a6459ed4e78473fc9572cdfc2900"
+    },
+    {
+      "path": "build/roku-only/node/ts_eof_drain_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b5bdfd094e5979406d5ff0d71b4448fa5b44af58"
+    },
+    {
+      "path": "build/roku-only/node/ts_stop_transfer_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c1680b18041f8fce6648f58be37b2f0505eb0f81"
+    },
+    {
+      "path": "build/roku-only/node/video_format_owner.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "efadb6b3083eda7ec30cb83d2be6a324a4b3b84a"
+    },
+    {
+      "path": "build/roku-only/node/video_format_owner_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "19fb9220da423857445ced999c78569edc44c2f1"
+    },
+    {
+      "path": "build/roku-only/node/video_position_owner.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e3fffb9fe60485f7935726a1fb53cf9e0c0ac716"
+    },
+    {
+      "path": "build/roku-only/node/video_position_owner.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "677dcbab6bca4abb3e8958272bb2af3a9e11f807"
+    },
+    {
+      "path": "build/roku-only/node/video_position_owner_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4135e4e11976d243b1c9ca5082bed321cc3f500d"
+    },
+    {
+      "path": "build/roku-only/node/vod_audio_policy.after.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a0121f4b5a736147ee97932193e7bbc707069770"
+    },
+    {
+      "path": "build/roku-only/node/vod_audio_policy.before.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a0121f4b5a736147ee97932193e7bbc707069770"
+    },
+    {
+      "path": "build/roku-only/node/vod_audio_policy_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "190181da18e628d6439b0a53a8a91796e1ef6869"
+    },
+    {
+      "path": "build/roku-only/node/vod_direct_owner.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "697ac3f7765adaf9ddaa34e308f2cc8d2463dbf0"
+    },
+    {
+      "path": "build/roku-only/node/vod_direct_owner.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d8b0ffb46d206148545c9fbe9a14c722439f247c"
+    },
+    {
+      "path": "build/roku-only/node/vod_direct_owner_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ca790fa8b05c50f8fa61cff18e8b60123befe001"
+    },
+    {
+      "path": "build/roku-only/node/vod_error_codec.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "2c28baf0ab65fcf909071514ae21c8128fd5714c"
+    },
+    {
+      "path": "build/roku-only/node/vod_error_codec.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a59a69269955639dc55a11a2b7e37ff23aa3ed90"
+    },
+    {
+      "path": "build/roku-only/node/vod_error_codec_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a9ae24f460ed762c76e5b7c7a26c222a390ec29a"
+    },
+    {
+      "path": "build/roku-only/node/vod_error_notice.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "2e66563eb7c35367915a828dbcc39c8190d39d23"
+    },
+    {
+      "path": "build/roku-only/node/vod_error_notice.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c9cc064af054b0f15cefc8c8392e0a997b375c9a"
+    },
+    {
+      "path": "build/roku-only/node/vod_error_notice_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "352297dae3ba28f6d8ce4cf80b8000e87ba3fcfe"
+    },
+    {
+      "path": "build/roku-only/node/vod_fallback_capability.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b5cdc29f47c7b420751dc9f6c50b0b56a8815014"
+    },
+    {
+      "path": "build/roku-only/node/vod_fallback_capability.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c2082d0d8a897c0dadbee811ab8f5936c5522d37"
+    },
+    {
+      "path": "build/roku-only/node/vod_fallback_capability_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8ff8206e48551f0ffb3a3fa79f01857427e05434"
+    },
+    {
+      "path": "build/roku-only/node/vod_fallback_selection.after.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b5cdc29f47c7b420751dc9f6c50b0b56a8815014"
+    },
+    {
+      "path": "build/roku-only/node/vod_fallback_selection.before.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b5cdc29f47c7b420751dc9f6c50b0b56a8815014"
+    },
+    {
+      "path": "build/roku-only/node/vod_first_error.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4478a360c21074faa58b4db3080f30fd7db7cd21"
+    },
+    {
+      "path": "build/roku-only/node/vod_first_error.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4391ade04be16a56630a3e2974c3817c96e7a102"
+    },
+    {
+      "path": "build/roku-only/node/vod_first_error_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8eb1a1b4dd79900338d084a2c437cb37b69b9a57"
+    },
+    {
+      "path": "build/roku-only/node/vod_license_codec.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "071ecccbc1f1912a489a98ff05a4248c2a974e96"
+    },
+    {
+      "path": "build/roku-only/node/vod_license_codec.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "5cc4a93c63f06046625b3212feb0627e3066bc61"
+    },
+    {
+      "path": "build/roku-only/node/vod_license_codec_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "3c3b1d6db5a29090745aba601c10d7c907b80196"
+    },
+    {
+      "path": "build/roku-only/node/vod_notice_provenance.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "07cca312e6adfc6769e039a33dff6e2868dc9faa"
+    },
+    {
+      "path": "build/roku-only/node/vod_notice_provenance.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "72395264650447c6ecb0e629f2b71340ed3837d6"
+    },
+    {
+      "path": "build/roku-only/node/vod_poster_notify.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "64b4e4e2623f1086bf13351ef1886be4fc3b4aaa"
+    },
+    {
+      "path": "build/roku-only/node/vod_poster_notify.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4c5caba33e843e68a63e09d4e4aa1f4e593f602b"
+    },
+    {
+      "path": "build/roku-only/node/vod_poster_notify_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "0664da519f40cdfc6e4bb5839046c366680e718b"
+    },
+    {
+      "path": "build/roku-only/node/vod_route_context.after.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c07d8c9d621845bd272d6325bed0ecb39e597098"
+    },
+    {
+      "path": "build/roku-only/node/vod_route_context.before.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c07d8c9d621845bd272d6325bed0ecb39e597098"
+    },
+    {
+      "path": "build/roku-only/node/vod_route_context_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c8beaf6813e0940ba0ec27a5ab80a9254481e615"
+    },
+    {
+      "path": "build/roku-only/node/vod_uninstalled_error.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "54afa742267f7c7d0aa64711ac09e6e925a4df60"
+    },
+    {
+      "path": "build/roku-only/node/vod_uninstalled_error.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b6bf2358db67a8e8549ac41152961f57f00083e9"
+    },
+    {
+      "path": "build/roku-only/node/vod_uninstalled_error_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "27f2554a0bfa2bbe7213d2811251abccb651ac6e"
+    },
+    {
+      "path": "build/roku-only/node/vod_unknown.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "26c834b25d887f16015c3630a9242b5aee027837"
+    },
+    {
+      "path": "build/roku-only/node/vod_unknown.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "9ca88d5a1274de64d0730657b8fff5d784d240a2"
+    },
+    {
+      "path": "build/roku-only/node/vod_unknown_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ecb40b646f8fd243c53799f262882a6b3067cf62"
+    },
+    {
+      "path": "build/roku-only/node/watch_terminal.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "15edab5eef5034a746c3d75fe323f2849182fc6f"
+    },
+    {
+      "path": "build/roku-only/node/watch_terminal.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1ef5104b5c1cf1a54d9beaa076911fda5ae3ea6e"
+    },
+    {
+      "path": "build/roku-only/node/watch_terminal_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "9938a7c7547b0193c0349dee14267bad34f847a6"
+    },
+    {
+      "path": "build/roku-only/physical-matrix-0002.md",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "engineering_reference_not_acceptance",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "81cfd9bdfc646b63c15634aa5db081a9bd2742f5"
+    },
+    {
+      "path": "build/roku-only/physical-matrix-0003.md",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "engineering_reference_not_acceptance",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "16d46c62921670db9d712cdb4f1caac09b77c64b"
+    },
+    {
+      "path": "build/roku-only/physical-matrix-0004.md",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "engineering_reference_not_acceptance",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "cae3aa37bb1c25dcd2b515f8ad0592aa2c63195e"
+    },
+    {
+      "path": "build/roku-only/physical-matrix-0005.md",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "engineering_reference_not_acceptance",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "79fe2760c336638142d6dbd541f6083d31a8334e"
+    },
+    {
+      "path": "build/roku-only/physical-matrix-0006.md",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "engineering_reference_not_acceptance",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "93961f4aeaa13b6f6ecf981be623b0258f0eb383"
+    },
+    {
+      "path": "build/roku-only/physical-matrix.md",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "engineering_reference_not_acceptance",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a11a19a0fb64a5fc677cd3709538c324e631857f"
+    },
+    {
+      "path": "build/roku-only/playback_observer_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "22efe321545cb3310ce29c90a6b781233971f177"
+    },
+    {
+      "path": "build/roku-only/playback_ui_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "580f9eaf3bbd9319a852de1c78c0620fd0a3640f"
+    },
+    {
+      "path": "build/roku-only/position_owner_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "47ede89a7a1f2087b2cdf8232f1f4b63b50ea9b3"
+    },
+    {
+      "path": "build/roku-only/product_identity.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "68c90c519149fb360642b9f55dd31c3cf6eced89"
+    },
+    {
+      "path": "build/roku-only/product_identity.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1f7e506af47d8da125176b72e4f1e4b6cc1e0833"
+    },
+    {
+      "path": "build/roku-only/profile_script_paths.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4213e5acbbacab5dd0706fc8b4b029afe90be83e"
+    },
+    {
+      "path": "build/roku-only/profiles/VideoBridgeFactory.brs",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "standalone_profile_source_override",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ca186fa4faa88ae6d628cb20b24062a3d0b413b5"
+    },
+    {
+      "path": "build/roku-only/proxy_owner_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "3b9c0dc0bf671e556551aef9fcc419b3566f02cb"
+    },
+    {
+      "path": "build/roku-only/qualification_gate.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4f1c5e51afec3a018d7207ac2622e0337e97cfe5"
+    },
+    {
+      "path": "build/roku-only/roku_archive_entry.green.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "991773afbaf91773476642d34c1ffbfc1bcd75eb"
+    },
+    {
+      "path": "build/roku-only/roku_archive_entry.red.log",
+      "presence": "tracked_at_revision",
+      "category": "temporary",
+      "scope": "cache_or_work_output",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "9b93c57dd3c930aaec02dcc1fe3a2d0e595ce1f7"
+    },
+    {
+      "path": "build/roku-only/run_active_episode_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "2d398d64bb4914b83bf1a96b424b319b49a11484"
+    },
+    {
+      "path": "build/roku-only/run_candidate_probes.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "82056ce70804afed43f04778219422a8c4e75b0e"
+    },
+    {
+      "path": "build/roku-only/run_catalog_rail_probe.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b4da041c6c57a20b2a5d67ec77cc54121d3ffeea"
+    },
+    {
+      "path": "build/roku-only/run_channel_list_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4d0aa873b55d4e0d980b899a3886e0f36e36588d"
+    },
+    {
+      "path": "build/roku-only/run_codec_choice_owner_probe.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "afd260910691b1ecaa9c4b04a5b46219d3473d67"
+    },
+    {
+      "path": "build/roku-only/run_diagnostics_profile.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a2f62bfaed5b9b090ba3cb8d6a0cda5cb55f181a"
+    },
+    {
+      "path": "build/roku-only/run_episode_owner_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8428a5def23b6928471d73d8c1dd76c4a38f1c0a"
+    },
+    {
+      "path": "build/roku-only/run_favorites_view_probe.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "49e159a9df55c297882456fb67ba074f2daf2711"
+    },
+    {
+      "path": "build/roku-only/run_item_error_followup.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "66d9506c626353ca080caae6ab4ec0f12b0d05db"
+    },
+    {
+      "path": "build/roku-only/run_item_error_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d6618da0fe7974d5f9d36bab1a41ad9bb0a15375"
+    },
+    {
+      "path": "build/roku-only/run_list_clear_focus_probe.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6f52308a0c4d37fb57d806f018cfca3b1c5111e2"
+    },
+    {
+      "path": "build/roku-only/run_live_category_owner.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "60e78a3e8aa3c94d8e84fdcbf1b858c2b44f40b3"
+    },
+    {
+      "path": "build/roku-only/run_live_guide_focus_probe.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b484a154aac468c3bd74c1ca16d40b37075d0853"
+    },
+    {
+      "path": "build/roku-only/run_live_state_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "10dec76af63f79e4f2052cf99b491789e849065b"
+    },
+    {
+      "path": "build/roku-only/run_live_window_readiness_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "bab5ea89c41d67a88ec89664f15ee1207c934d0b"
+    },
+    {
+      "path": "build/roku-only/run_master_handoff_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "355139f7b19e167142c4a174a50b3fb341488296"
+    },
+    {
+      "path": "build/roku-only/run_playback_observer_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "74bbe24643de229debdbdf6a7a0a3befe68df5b8"
+    },
+    {
+      "path": "build/roku-only/run_playback_ui_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e959155e8b08c2e403f173478e092db7857c1482"
+    },
+    {
+      "path": "build/roku-only/run_position_owner_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f4ab68fe86020c950446677ce7b20f6848aad48f"
+    },
+    {
+      "path": "build/roku-only/run_proxy_owner_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "742c654892162ee0cf8ebbd6c53f08f635bdba0f"
+    },
+    {
+      "path": "build/roku-only/run_renewal_error_owner_probe.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "374ee8127931059c26b4c072678079335cc889c3"
+    },
+    {
+      "path": "build/roku-only/run_runtime_profile_regressions.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "76598adbab0773ef4f3e44a9e8f415556474230a"
+    },
+    {
+      "path": "build/roku-only/run_search_focus_probe.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "afb391d9dce09fefb56d453ccf688d489df6d746"
+    },
+    {
+      "path": "build/roku-only/run_search_navigation_probe.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e61d13e21a5b23c7b8e3ae7b3bad84b1aed951a6"
+    },
+    {
+      "path": "build/roku-only/run_semantic_stage.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "dc1bc166233ff4dca714e7bfef66b783967991e6"
+    },
+    {
+      "path": "build/roku-only/run_semantic_task_probes.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4c71c8e91b499444a312b016aff71b9285fff074"
+    },
+    {
+      "path": "build/roku-only/run_settings_return_probe.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "df3dafc90f73efc04c85498535ed50ba8b145563"
+    },
+    {
+      "path": "build/roku-only/run_subtitle_time_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "87f4a95a07002875761d0fcdea578cb7fb1f135c"
+    },
+    {
+      "path": "build/roku-only/run_transition_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "6bd115bf4cbdc8431db767dd40981ece90d9cf7f"
+    },
+    {
+      "path": "build/roku-only/run_video_failover_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "347cb28e6f466cfb5fb6345a9c8e6629b0400545"
+    },
+    {
+      "path": "build/roku-only/run_video_terminal_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "3c58c2e5522c167894bf6950b384a0d84c7128eb"
+    },
+    {
+      "path": "build/roku-only/run_vod_codec_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e9a01e9e734ca9c061a85499565fb7229e702619"
+    },
+    {
+      "path": "build/roku-only/run_vod_detail_owner_probe.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8b3df4e1f032c7bd707ee085463e771b3568d37a"
+    },
+    {
+      "path": "build/roku-only/run_vod_live_owner_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d4b776f08a9e608fa643c542852e26cd0a0f4fd7"
+    },
+    {
+      "path": "build/roku-only/run_vod_page_dedup.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "fbd3e7f63827a8896b104059293f0e776d6fe047"
+    },
+    {
+      "path": "build/roku-only/run_vod_page_row_shape.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "b9167d6113d5a4637fd87bb869d9c329466e3a8b"
+    },
+    {
+      "path": "build/roku-only/run_vod_page_total.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "42016f3dc17e08cbd99ece6ec77fbe9c8f72bf98"
+    },
+    {
+      "path": "build/roku-only/run_vod_tristate_probe.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "7ff847807c42ea880c7be35b1ae0c1bde2fc8515"
+    },
+    {
+      "path": "build/roku-only/run_vod_warning_owner_probe.mjs",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ac0cb94f9ef36e8fbdd6fe23b59ad62b2e5e0094"
+    },
+    {
+      "path": "build/roku-only/semantic/README.md",
+      "presence": "tracked_at_revision",
+      "category": "historical",
+      "scope": "engineering_reference_not_acceptance",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1a9e8c5c0bebb646de4cb840258c91f93bdbac63"
+    },
+    {
+      "path": "build/roku-only/semantic/check_theme_secondary_surface.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "bf58f8d5cba65f5dc3daaaf764abf7baf9ce1a48"
+    },
+    {
+      "path": "build/roku-only/semantic/component_names.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e6f5d1a12a1ccec4660a565f0e2b0882ac9326df"
+    },
+    {
+      "path": "build/roku-only/semantic/opaque_source_inventory.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "27b038f20de103efe2238ceaa09a84631ec92c60"
+    },
+    {
+      "path": "build/roku-only/semantic/runtime_source_moves.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "37fe294e511a15fa449a10a96ea6f5d93a9de1ca"
+    },
+    {
+      "path": "build/roku-only/semantic/source_names.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "af6a1b9528fbf00fd4ef276d006d9ac452173d8c"
+    },
+    {
+      "path": "build/roku-only/subtitle_task_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d948b73767e9915260f0d056c55763db8b47f62b"
+    },
+    {
+      "path": "build/roku-only/subtitle_time_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "800ef7ac9e09096e6cbec2422e507b01bf4fc336"
+    },
+    {
+      "path": "build/roku-only/test_channel_identity.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "15c2aa037132ed1490a6fd8e0264bccc1b751c27"
+    },
+    {
+      "path": "build/roku-only/test_owned_scene_startup.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8bdf60d9f28c1921e63c0390723d84c87a154bde"
+    },
+    {
+      "path": "build/roku-only/test_owned_source_stage.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "0356352c159cd02c75870666710f4d0434ec0e3f"
+    },
+    {
+      "path": "build/roku-only/test_verify_semantic_routes.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f0fb9ded4b6b1b0d39281c3521949bf2980e0841"
+    },
+    {
+      "path": "build/roku-only/tests/test_git_checkout_case.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "33f91951aae687dd5acedea010be37128e0bd6d0"
+    },
+    {
+      "path": "build/roku-only/tests/test_live_source_entrypoint.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e5219fb6d3596ea84bbb3ff1be37f4127c5dedfa"
+    },
+    {
+      "path": "build/roku-only/transition_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "18c9a62b6d66ac027fc0795e3f6f602f417c951c"
+    },
+    {
+      "path": "build/roku-only/verify_channel_identity.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f07623f0b6ee2c425493798291d87c8fa979dae8"
+    },
+    {
+      "path": "build/roku-only/verify_component_names.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "281ec068e9f3953760add8f68d08cfa82c529188"
+    },
+    {
+      "path": "build/roku-only/verify_git_checkout_case.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d329962bdfacb484d3ea00756455e43b42fa393c"
+    },
+    {
+      "path": "build/roku-only/verify_product_identity_stage.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "358b8efa108c11ebd91c75a48f19b72259993a58"
+    },
+    {
+      "path": "build/roku-only/verify_semantic_routes.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e15e7a4b66d21a850e1d7f2580213ad0cdfae7a8"
+    },
+    {
+      "path": "build/roku-only/video_failover_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "97c7f0f74f04f0d28a0be48e4b9ac59b60b1cf6c"
+    },
+    {
+      "path": "build/roku-only/video_terminal_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f77c3e83c26f1aa8f59caeab1d9e5d7fa7ead372"
+    },
+    {
+      "path": "build/roku-only/vod_codec_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "1d6b8062144b4c895384ba4d746c6d9b407afc77"
+    },
+    {
+      "path": "build/roku-only/vod_live_owner_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "9ef9d282d6677d69f8da4f9b03da091cc8122070"
+    },
+    {
+      "path": "build/roku-only/vod_probe_task_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "bb45af871cf08bb3f4300191f789ac4bb88fa6e4"
+    },
+    {
+      "path": "build/roku-only/vod_tristate_fixture.brs",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "9c1e0082f7c63afc1e6410a7938eafe2f0057308"
+    },
+    {
+      "path": "build/roku/test_qualification_gate.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "0ab2420091cfcabb3e6a5707b95288592e0d7997"
+    },
+    {
+      "path": "build/roku/verify_qualification_gate.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "70ced2a8537e600c0ee2f4e34dcdcdb1b589bd28"
+    },
+    {
+      "path": "build/toolchain/acquire_x02.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "a24c4522991efe8d23d91e3fa8d01a90c01f07c7"
+    },
+    {
+      "path": "build/toolchain/analysis.lock",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "fff359b24b9e013e1bd9b90b579028455b19a8b6"
+    },
+    {
+      "path": "build/toolchain/brs/package-lock.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d0396ee2fcd990684463e5664ebb70751586aa76"
+    },
+    {
+      "path": "build/toolchain/brs/package.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c43afbaf15d6268a265bf683ef12c7d62a3ce115"
+    },
+    {
+      "path": "build/toolchain/bsc/package-lock.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f5f4a146c96fe8b49ca76818b2ecc90139140556"
+    },
+    {
+      "path": "build/toolchain/bsc/package.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "17534607b1422452902a7af5f4dc5ab19b1c824d"
+    },
+    {
+      "path": "build/toolchain/compiler.sha256",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "7fe7e07a8293a43dd42ed27a4bd899df47a7b25f"
+    },
+    {
+      "path": "build/toolchain/downloads.sha256",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "c5b192dcd829440742960d9637f38dcadc95a98e"
+    },
+    {
+      "path": "build/toolchain/inventory.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "33b9cc04a28bf8611a8e1629ce30198635620f45"
+    },
+    {
+      "path": "build/toolchain/native_activation.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "427408e1d1fdd5c46b264a3e70365f6c0dbabe41"
+    },
+    {
+      "path": "build/toolchain/native_discovery.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "05b92f3e1776394099b26a452e3109bdb2e2133c"
+    },
+    {
+      "path": "build/toolchain/offline_provision.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "ebe27ca7413ef48b569dd998e249c8c4c033e096"
+    },
+    {
+      "path": "build/toolchain/private_node_restore.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "db85e5ec0a6f49fe6f0be933e3b6f3e053f6eea7"
+    },
+    {
+      "path": "build/toolchain/support.sha256",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "8e70e26b5b5703d1ee4a252cebdd4ae3856cc731"
+    },
+    {
+      "path": "build/toolchain/test_legacy_interfaces.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "21e4c2d66fd9dad567e7cfa412979b9a62729322"
+    },
+    {
+      "path": "build/toolchain/test_node_environment.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4b7e32ee49ba92dcfcbd1091a5a141327e780668"
+    },
+    {
+      "path": "build/toolchain/test_node_restore.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "29bea897d73d81b44740ea1c442cb07ad03211fe"
+    },
+    {
+      "path": "build/toolchain/test_offline_custody.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "d0703a34fb0fd418745d7acc43f482f7d474f05a"
+    },
+    {
+      "path": "build/toolchain/test_x02_ancestry.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "f789c304f4b48730fc6325b86ddb44d77c57b200"
+    },
+    {
+      "path": "build/toolchain/test_x02_host_gate.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "0ba904b8c1217c5128ddedd3bb7d4e97ad071212"
+    },
+    {
+      "path": "build/toolchain/test_x02_lots.py",
+      "presence": "tracked_at_revision",
+      "category": "fixture",
+      "scope": "executable_verification_source",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "4e487c630eef216fddc726100dfd28a02882b219"
+    },
+    {
+      "path": "build/toolchain/verify.py",
+      "presence": "tracked_at_revision",
+      "category": "script",
+      "scope": "build_or_verification_entrypoint",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "84cdbe1a3ebfd8f90fb2a674d14ef86ae23c7f39"
+    },
+    {
+      "path": "build/toolchain/x02-host.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "18ee9157ffa57249ee95e60b7a80a12b244360d7"
+    },
+    {
+      "path": "build/toolchain/x02-lots.json",
+      "presence": "tracked_at_revision",
+      "category": "configuration",
+      "scope": "contract_or_dependency_metadata",
+      "git_mode": "100644",
+      "git_object_type": "blob",
+      "git_object": "e83e772c1be90b20068675b7f3be8579d67b57c6"
+    }
+  ]
+}

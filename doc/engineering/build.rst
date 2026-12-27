@@ -43,12 +43,12 @@ separa los productos y las herramientas de construcción:
 
 * ``xupertv-roku/``: fuentes del canal autónomo.
 * ``xupertv-desktop/bridge/`` y ``xupertv-desktop/installer/``: fuentes y
-  proyectos Desktop. Sustituirán a las rutas vigentes bajo ``desktop/``
-  cuando se verifiquen las referencias y consumidores del nuevo árbol.
-* ``build/roku/`` y ``build/desktop/``: entradas de construcción activas
-  por producto. Trasladar sólo lo que supere pruebas equivalentes,
-  comprobación de consumidores y revisión de procedencia. No mover
-  expedientes históricos para completar este esquema.
+  proyectos Desktop. Las fuentes y sus proyectos ya se trasladaron sin
+  cambiar los bytes; los recibos históricos conservan las rutas originales.
+* ``build/roku/`` y ``build/desktop/``: el verificador de cualificación
+  Roku y el preflight Desktop ya se ejecutan desde estas rutas. El perfil
+  versionado y los verificadores que aún tienen consumidores o recibos
+  pendientes de migrar conservan sus rutas actuales.
 * ``tests/roku/`` y ``tests/desktop/``: verificaciones por producto;
   ``doc/`` y ``.agents/`` conservan documentación y controles compartidos.
 
@@ -57,13 +57,17 @@ Una construcción autorizada deposita en ``dist/`` las tres salidas propias:
 ``XuperTV-Installer-<version>.exe``, con ``build-manifest.json`` y
 ``checksums.sha256``. El manifiesto identifica versiones, revisión Git de
 fuentes, herramientas de construcción, dependencias y resultados de
-verificación. El Installer consume únicamente productos e insumos propios
+verificación. ``build/distribution-layout.json`` declara los nombres,
+campos y orden de autorización; es un contrato de entradas y salidas,
+no un manifiesto de ejecución. Generar ``checksums.sha256`` después del
+manifiesto con los tres distribuibles y el manifiesto, usando nombres
+relativos a ``dist/``. Verificar ambos registros contra los bytes exactos
+antes de cualificar. El Installer consume únicamente productos e insumos propios
 adjudicados, no los binarios heredados. ``dist/`` debe quedar ignorado por Git;
 el preflight no crea salidas simuladas, archivos de relleno ni paquetes.
 
-Las rutas objetivo y sus consumidores son pendientes de migración hasta
-que se comprueben sobre el mismo corte; no reemplazan las rutas vigentes
-por anticipado. Preparación, Quality Gate y autorización son condiciones
+Las rutas de compilación aún no verificadas no reemplazan las vigentes.
+Preparación, Quality Gate y autorización son condiciones
 distintas: sin autorización explícita no se construye. La cualificación y
 la sustitución verificable de los cuatro originales quedan después de la
 construcción; su historial Git se conserva.
