@@ -461,13 +461,15 @@ sub OnVodPageResp(event as Object)
             end if
         end if
     end for
+    retryingPartial = m.vodRetryInFlight = true
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false
     ' Conserva el bloqueo durante EnsureRowVisible y su llamada de paginación.
     ApplyVodFilter(true)
-    m.vodLoadingMore = false
     RenderHeader() : RenderGrid()
     MaybeEnterPending()
+    m.vodLoadingMore = false
+    if retryingPartial then return
     ' Sin avance no encadenamos otra petición automática; el cursor queda vigente.
     if m.rawItems.Count() = previousCount then return
     if m.vodFilter <> "all" and m.items.Count() < (GRID_COLS() * 2) and m.rawItems.Count() < m.vodTotal
