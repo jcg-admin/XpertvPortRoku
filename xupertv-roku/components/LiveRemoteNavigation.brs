@@ -1,6 +1,6 @@
 sub RequestFullLiveChannel(idx as Integer)
+    if m.gridState <> "ready" or m.items.Count() = 0 then return
     RecoveryCancel()
-    if m.items.Count() = 0 then return
     if idx < 0 then idx = m.items.Count() - 1
     if idx >= m.items.Count() then idx = 0
     protected = false
