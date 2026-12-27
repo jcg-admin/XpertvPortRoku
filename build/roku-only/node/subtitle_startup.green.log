@@ -1,0 +1,19 @@
+PASS {"actual":true,"expected":true,"label":"Retired task neither displays nor fills cache"}
+PASS {"actual":true,"expected":true,"label":"Owned result releases its observer and task"}
+PASS {"actual":true,"expected":true,"label":"Owned result caches cues and draws fractional position"}
+PASS {"actual":"Cue A","expected":"Cue A","label":"Queued duplicate cannot erase current caption"}
+PASS {"actual":true,"expected":true,"label":"Cached selection draws new position without creating a task"}
+PASS {"actual":true,"expected":true,"label":"Off clears caption and shadow without discarding title cache"}
+PASS {"actual":true,"expected":true,"label":"Empty owned result hides captions and emits notice"}
+PASS {"actual":true,"expected":true,"label":"Title reset retires pending task and invalidates title cache"}
+PASS {"actual":1,"expected":1,"label":"Completed subtitle ownership is consumed before observer detachment"}
+PASS {"actual":true,"expected":true,"label":"A duplicate empty completion cannot flash an error beside valid captions"}
+PASS {"actual":true,"expected":true,"label":"Rejected subtitle observer cannot leave an active or running task"}
+PASS {"actual":true,"expected":true,"label":"A subsequent observed subtitle starts normally"}
+PASS {"actual":true,"expected":true,"label":"Missing subtitle task gives a controlled notice"}
+FAILURES= 0
+SUMMARY 13 PASS 0 FAIL
+delay_start SUMMARY green 4 PASS 0 FAIL
+menu SUMMARY green 4 PASS 0 FAIL
+revoke FAILURES= 0
+utf8 SUMMARY green 8 PASS 0 FAIL

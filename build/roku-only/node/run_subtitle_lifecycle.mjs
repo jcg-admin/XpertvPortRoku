@@ -33,6 +33,7 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const tail = phase === "red" ? ["FAIL", "FAIL"] : ["PASS", "PASS"];
   if (phase.startsWith("startup-")) tail.push(phase === "startup-red" ? "FAIL" : "PASS", "PASS");
+  if (phase.startsWith("startup-")) tail.push("PASS");
   assert.deepEqual(outcomes, [...Array(8).fill("PASS"), ...tail]);
   const fails = tail.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

@@ -76,5 +76,12 @@ sub Main()
         LoadSub("new-caption")
         check_value("A subsequent observed subtitle starts normally", true, m.srtTask.url = "new-caption" and accepted.control = "RUN" and not m.subGroup.visible)
     end if
+    if CheckSubtitleStartup()
+        m.nextSubtitleTask = invalid
+        m.srtTask = invalid
+        m.notice = ""
+        LoadSub("missing-task")
+        check_value("Missing subtitle task gives a controlled notice", true, m.srtTask = invalid and not m.subGroup.visible and m.notice = "No se pudieron cargar los subtítulos")
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
