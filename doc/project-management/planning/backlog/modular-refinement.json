@@ -101,13 +101,15 @@
       "entry": "Caracterizar Vivo, VOD, Favoritos, búsqueda y paginación bajo el mismo catálogo sintético.",
       "done": "La vista conserva foco y filas válidas; sólo el dueño vigente modifica el estado; no duplicar páginas.",
       "test": "BrightScript sobre HomeScreen: página parcial, timeout, reapertura de caché y respuesta tardía tras navegar.",
-      "residual": "Regreso de Ajustes y propiedad de búsqueda verificados localmente; quedan la frontera de carga y caché de todas las secciones, la paginación completa y la navegación física.",
+      "residual": "Regreso de Ajustes, propiedad y reintento de búsqueda verificados localmente. Quedan carga y caché de todas las secciones, paginación completa y navegación física.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/roku-engineering/runs/coord-settings-vod-catalog/green.log",
         ".agents/workspace/roku-engineering/runs/coord-settings-vod-catalog/filtered-green.log",
         ".agents/workspace/roku-engineering/runs/coord-settings-vod-catalog/initial-page-retry.log",
-        ".agents/workspace/roku-engineering/runs/coord-search-catalog-component/after.log"
+        ".agents/workspace/roku-engineering/runs/coord-search-catalog-component/after.log",
+        ".agents/workspace/roku-engineering/runs/coord-search-retry/red.log",
+        ".agents/workspace/roku-engineering/runs/coord-search-retry/green.log"
       ],
       "kind": "workstream",
       "group": "catalog",
@@ -400,13 +402,15 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "Separar instalación, buffering, playing, recuperación y cierre; explicitar los eventos indistinguibles.",
       "test": "Cambio A→B, error antes y después del primer buffering, STOP y respuesta de una fuente retirada.",
-      "residual": "Falta contrastar eventos idénticos después de instalar contenido, buffering y transiciones en Roku. Una lista idéntica no prueba el origen del aviso ni el orden real de SceneGraph.",
+      "residual": "Vigilancia de VOD separada con equivalencia local. Falta contrastar eventos idénticos después de instalar contenido, buffering y transiciones en Roku; el estado no identifica al emisor.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/live_proxy_title_transition.green.log",
         "build/roku-only/node/vod_route_context.after.log",
         "build/roku-only/node/vod_uninstalled_error.green.log",
-        "build/roku-only/node/vod_poster_notify.green.log"
+        "build/roku-only/node/vod_poster_notify.green.log",
+        "build/roku-only/node/vod_watchdog_module.before.log",
+        "build/roku-only/node/vod_watchdog_module.after.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"
@@ -602,10 +606,12 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/HomeScreen.brs en el corte vigente.",
       "done": "Transformaciones puras para categorías, búsqueda y títulos; conservar orden, permisos y datos válidos.",
       "test": "Filas sintéticas válidas y malformadas, filtro del proveedor, control parental y restauración de selección.",
-      "residual": "Faltan los casos de permisos, filtros y render del catálogo.",
+      "residual": "Estado y recuperación de imágenes de catálogo caracterizados tras la extracción. Faltan permisos, filtros y render completo del catálogo.",
       "acceptance": "not_granted",
       "evidence": [
-        ".agents/workspace/connection-lifecycle/runs/coord-category-display-fallback/green.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-category-display-fallback/green.log",
+        ".agents/workspace/roku-engineering/runs/coord-catalog-posters/before.log",
+        ".agents/workspace/roku-engineering/runs/coord-catalog-posters/after.log"
       ],
       "context": "xupertv-roku/components/HomeScreen.brs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"
@@ -802,12 +808,16 @@
       "priority": "P1",
       "state": "queued",
       "dependencies": [],
-      "entry": "Caracterizar el contrato actual en xupertv-roku/installer/XuperTvBridge.cs en el corte vigente.",
+      "entry": "Caracterizar el contrato actual en xupertv-desktop/bridge/XuperTvBridge.cs en el corte vigente.",
       "done": "Aislar épocas, STOP y escritura en curso sin variar contrato de transporte ni crear dependencia Roku.",
       "test": "C# portable sobre selección, evento tardío y nuevo dueño; la prueba nativa residual pertenece a D02/R02.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "Desvinculación bajo bloqueo y retiro posterior caracterizados con dobles. Faltan terminación real de proceso, limpieza y cualificación Windows/NTFS.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        ".agents/workspace/build-engineering/runs/coord-bridge-session-retirement/before.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-session-retirement/after.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-session-retirement/preflight.json"
+      ],
       "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
     },

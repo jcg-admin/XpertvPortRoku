@@ -70,7 +70,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
        búsqueda: 20 controles equivalentes, más ocho de barra de
        navegación y diez de retorno de Ajustes. En timeout o página
        inválida de VOD filtrado termina la carga sin perder filas ni
-       reintento: RED 27/29; GREEN 29/29.
+       reintento: RED 27/29; GREEN 29/29. En búsqueda, OK en la
+       cuadrícula reintenta el término vigente; sin término, abre el
+       teclado: RED 23/26; GREEN 26/26.
+       ``CatalogPosterArtwork.brs`` separa el estado y la recuperación
+       de imágenes del catálogo: nueve controles equivalentes.
      - Confirmar catálogo Live/VOD, selección y retorno de foco con control
        remoto, recuperación tras cambio de red y respuesta tardía sin
        sustituir el estado vigente. Separar silencio de red, rechazo y
@@ -88,6 +92,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        ``LiveManifestTransport.brs`` separa el arranque y la propiedad
        del proxy Live y su retiro al pasar a VOD: 15 controles
        equivalentes, sin cualificar el transporte nativo.
+       ``VodPlaybackWatchdog.brs`` separa la vigilancia de VOD:
+       49 controles conservaron su salida, sin afirmar continuidad
+       física ni propiedad de eventos con el mismo estado.
        Los recibos locales sin OTA separan regresiones, loopback y
        compilación. El resultado en ``stale_player_modal.green.log``
        (11/11 controles locales) cubre aviso terminal legítimo, duplicado,
@@ -124,10 +131,14 @@ recibo; no acredita la cualificación del ZIP o EXE.
        ``SessionSequenceCharacterization.cs`` son evidencia de
        caracterización, no prueba del EXE de este Sprint.
        ``BridgeSessionPolicy.cs`` separa predicados de STOP, epoch y SID:
-       14 controles C# portables equivalentes. El ciclo de vida,
-       el bloqueo y el transporte no se movieron.
-     - Queda separar la vida de sesión y la liberación de recursos
-       temporales del formulario. Abrir dos sesiones sucesivas; verificar
+       14 controles C# portables equivalentes.
+       ``BridgeSessionRetirement.cs`` separa la decisión y desvinculación
+       bajo bloqueo del retiro posterior. Los 16 controles portables
+       conservaron su salida; no ejecutaron el cierre real del proceso.
+       La verificación fuera de línea de Restore y ResolveReferences
+       reunió siete fuentes y 12 referencias, sin generar el EXE.
+     - Queda verificar la ejecución real del retiro y su limpieza
+       en Windows, y separar el listener. Abrir dos sesiones sucesivas; verificar
        que STOP de una no retire
        a la otra, que las respuestas tardías no mezclen sesiones y que el
        proceso, sus streams y recursos temporales efectivamente se liberen.
