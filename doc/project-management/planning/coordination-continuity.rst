@@ -43,8 +43,10 @@ Dirección confirmó luego la publicación de
 ``e54ce0d2b07858ff32bb5c98061db6b05967aa90`` desde ``d5191d72``.
 La ascendencia y los 34 commits se comprobaron en Git local; esta
 confirmación sustituye sólo la punta publicada, no el historial.
-Los posibles incrementos posteriores de ingeniería se conservan por
-separado hasta una nueva publicación confirmada. La publicación de
+La última entrega anterior a esta tanda termina en
+``9e6e8d659616c9ea30275b90d99c7c55973266e1``, 24 commits después de
+``e54ce0d2``. Ese SHA es base entregada, no publicada. Los avances
+posteriores se conservan sin reenviar esos commits. La publicación de
 fuentes no admite construcción, cualificación ni distribución.
 
 Contraste local con referencias Roku
@@ -79,6 +81,22 @@ sólo prueba antes de comprobar las correcciones en el árbol combinado.
 Se verificó por separado el caso Bridge sobre el escritor productivo,
 sin ejecutar el producto Windows. No se copiaron logs de otras iniciativas
 ni se considera automática la recuperación de una instancia.
+
+Lección 09: rondas y verificación independiente
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La lección `Agent Swarm de LLM Architect
+<https://chatgpt.com/library?file_id=libfile_2d41d4ebddbc819187edc738545aa069&account_id=personal>`_
+(``lecture09-notes.es-mx.tex``, líneas 302–385) sí cubre colaboración
+multiagente. Las notas 7 y 10 no representaban todo el curso.
+La copia recuperada por lote se contrastó en esas líneas. Se reaprovechan
+sus rondas acotadas: integrar y repetir los controles de un lote listo
+sin esperar todos los frentes y reasignar una ruta ya liberada.
+La integración volvió a ejecutar HLS y Live mientras se revisaban
+Portal, búsqueda y la verificación del complemento. No se incorpora
+el scheduler, el modelo de evaluación ni una dependencia del proveedor.
+La latencia se puede comparar sólo si se registran los dos hitos;
+la duración de las pruebas aisladas no mide tiempo de espera.
 
 Antecedente de continuidad directa
 ----------------------------------

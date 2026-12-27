@@ -218,6 +218,7 @@
         ".agents/workspace/product-characterization/runs/coord-search-live-preview/green.log",
         ".agents/workspace/product-characterization/runs/coord-blank-search/red.log",
         ".agents/workspace/product-characterization/runs/coord-blank-search/green.log",
+        ".agents/workspace/product-characterization/runs/coord-search-response-shape/green.log",
         ".agents/workspace/product-characterization/runs/coord-catalog-view-seams/favorites.before.log",
         ".agents/workspace/product-characterization/runs/coord-catalog-view-seams/favorites.after.log",
         ".agents/workspace/product-characterization/runs/coord-catalog-view-seams/back.before.log",
@@ -368,7 +369,9 @@
         ".agents/workspace/connection-lifecycle/runs/coord-current-scope/fmp4-loopback.json",
         ".agents/workspace/connection-lifecycle/runs/coord-hls-master-handoff/red.log",
         ".agents/workspace/connection-lifecycle/runs/coord-hls-master-handoff/green.log",
-        ".agents/workspace/connection-lifecycle/runs/coord-hls-master-handoff/delivery.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-hls-master-handoff/delivery.log",
+        ".agents/workspace/product-characterization/runs/coord-hls-native-handoff/manifest-green.log",
+        ".agents/workspace/product-characterization/runs/coord-hls-native-handoff/live-green.log"
       ],
       "context": "xupertv-roku/components/Tasks/ManifestProxy.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"

@@ -208,9 +208,11 @@ de Roku no lo convierte en requisito del canal.
        que confirme ausencia de solicitudes a la computadora.
    * - Cambio de red o dirección IP
      - Ajustes no repinta estando oculto y al reabrir lee una vez el nuevo
-       estado guardado por Roku, con doble. No lee un host Desktop.
-     - Cambio real entre dos redes, nueva IP, conexión al origen y acceso
-       autorizado al catálogo sin reinstalar.
+       estado guardado por Roku, con doble. El evento de
+       `roDeviceInfo <https://developer.roku.com/dev/docs/rodeviceinfoevent>`_
+       refleja enlace o acceso a servicios de Roku, no a Portal o CDN.
+     - Cambio real de red/IP y recuperación de cada servicio por separado,
+       incluso cuando los indicadores de Roku no cambian.
    * - DirectPlay compatible
      - HLS y MP4 se entregan al nodo Video con su formato, contexto
        independiente y orden de arranque; se usan dobles de Video y HTTP.
@@ -219,8 +221,12 @@ de Roku no lo convierte en requisito del canal.
    * - Interrupción y recuperación
      - Los controles del reproductor, catálogos y callbacks prueban
        límites específicos; HTTP de loopback acredita transferencia.
-     - Cortar y restaurar conectividad de origen sin reiniciar ni usar
-       Desktop; confirmar continuidad y consumo de una sola respuesta.
+       En Vivo el proxy retirado no reabre la fuente anterior una vez
+       elegido el reemplazo directo. Una lista maestra con variantes
+       I-frame se distingue de una lista multimedia I-frames-only
+       (`RFC 8216 <https://www.rfc-editor.org/rfc/rfc8216.html>`_).
+     - Confirmar reproducción real de variantes normales y continuidad
+       al recuperar origen y Portal en distinto orden, sin Desktop.
    * - Formato incompatible sin Bridge
      - La selección manual no retira la fuente que funciona y muestra el
        códec incompatible. Lo desconocido no se declara compatible.
@@ -228,7 +234,9 @@ de Roku no lo convierte en requisito del canal.
        incompatible y una fuente compatible de control.
    * - Navegación y persistencia
      - Historial local descarta filas malformadas y conserva las válidas
-       y su orden con un doble del registro.
+       y su orden con un doble del registro. Búsqueda conserva los
+       grupos válidos, distingue listas malformadas de un resultado
+       vacío y conserva la exclusión parental.
      - Navegación, favoritos e historial tras cierre y reapertura
        físicos, sin servicio Desktop.
 
