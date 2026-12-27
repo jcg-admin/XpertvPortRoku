@@ -3398,7 +3398,7 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
 end sub
 sub OnPlayerState(event as Object)
     state = event.GetData()
-    if state = "error" or state = "nocodec"
+    if state = "error" or state = "nocodec" or state = "playing"
         if m.player = invalid or not m.player.visible or state <> m.player.state then return
     end if
     liveFull = (IsLiveSection(m.NAV[m.navIdx].id) and m.liveFullscreen and m.player.visible)
