@@ -1,0 +1,5 @@
+PASS Capture retains exactly the permitted size
+PASS Capture rejects a line whose terminator exceeds the limit
+PASS Live probe stops and waits within the existing budget
+PASS Exited probe needs no kill or wait
+PASS Wait remains bounded when probe termination fails

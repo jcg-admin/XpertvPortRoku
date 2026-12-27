@@ -1,0 +1,15 @@
+test_only_selected_harnesses_reach_the_native_loop (test_windows_harness_selection.HarnessSelectionTests.test_only_selected_harnesses_reach_the_native_loop) ... ok
+test_runbook_preserves_historical_revision_and_both_denominators (test_windows_harness_selection.HarnessSelectionTests.test_runbook_preserves_historical_revision_and_both_denominators) ... ok
+test_active_session_count_matches_runbook (test_windows_verification_executor.WindowsVerificationExecutorTests.test_active_session_count_matches_runbook) ... ok
+test_archive_gates_precede_extraction (test_windows_verification_executor.WindowsVerificationExecutorTests.test_archive_gates_precede_extraction) ... ok
+test_rejects_non_windows (test_windows_verification_executor.WindowsVerificationExecutorTests.test_rejects_non_windows) ... skipped 'Requiere PowerShell fuera de Windows'
+test_rejects_production_scope (test_windows_verification_executor.WindowsVerificationExecutorTests.test_rejects_production_scope) ... skipped 'PowerShell no disponible'
+test_runbook_does_not_recommend_the_incomplete_capture_path (test_windows_verification_executor.WindowsVerificationExecutorTests.test_runbook_does_not_recommend_the_incomplete_capture_path) ... ok
+test_scope_and_targets_are_closed (test_windows_verification_executor.WindowsVerificationExecutorTests.test_scope_and_targets_are_closed) ... ok
+test_completion_requires_known_numeric_exit_and_stream_drain (test_windows_verification_process.VerificationProcessTests.test_completion_requires_known_numeric_exit_and_stream_drain) ... ok
+test_zero_nonzero_and_timeout_capture (test_windows_verification_process.VerificationProcessTests.test_zero_nonzero_and_timeout_capture) ... skipped 'PowerShell no disponible'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK (skipped=3)
