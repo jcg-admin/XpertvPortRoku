@@ -11,6 +11,14 @@ están en ``.agents/roles/README.md``; no requieren perfiles de proveedor.
 Cada encargo utiliza una revisión de partida, rutas exclusivas, evidencia
 y criterios verificables. Ningún agente reactiva los despachos históricos.
 
+Para renovar Video, Roku Engineering implementa el montaje y retiro;
+otra instancia puede contrastar el contexto de eventos en un nodo
+reutilizado sin editar la misma ruta. Calidad reproduce el parche desde
+la revisión asignada y revisa fallas de montaje antes de que Coordinación
+integre. La instancia temporal concluye al aportar evidencia o un
+impedimento reproducible. No se crea un rol permanente para un
+contrato cubierto ni una Skill para una prueba puntual.
+
 Las decisiones reservadas de construcción, cualificación física y
 distribución siguen a cargo de Dirección. C06, Quality Gate y BLD07
 conservan su alcance. La publicación Git se rige por la autorización
