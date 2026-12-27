@@ -69,3 +69,14 @@ class PlanPackageTest(unittest.TestCase):
                 result = self.invoke("plan", revision)
                 self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
                 self.assertEqual(list(self.work.iterdir()), [])
+
+    def test_package_denial_never_reads_artifact_authorization_or_stages(self):
+        evidence = self.work / "test_evidence.json"
+        evidence.write_text(json.dumps({"revision": self.revision}))
+        result = self.invoke("package", self.revision, evidence.name, "does_not_exist.json",
+                             "0" * 64, "XuperTV-Roku-2.0.56.zip")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        blockers = json.loads(result.stdout)["blockers"]
+        self.assertIn("direction_admission_absent", blockers)
+        self.assertIn("package_authorization_not_adjudicated", blockers)
+        self.assertEqual(list(self.work.iterdir()), [evidence])

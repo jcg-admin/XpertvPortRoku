@@ -16,7 +16,7 @@ REQUIRED = {
 }
 
 
-def evaluate(policy, evidence, root, action):
+def evaluate(policy, evidence, root, action, *, package_authorization_sha256=None):
     """Sólo una decisión registrada en la política admite evidencia concreta."""
     blockers = []
     if (policy.get("schema") != "xpr_roku_qualification_gate_v1"
@@ -31,6 +31,12 @@ def evaluate(policy, evidence, root, action):
     if not isinstance(approved, dict):
         blockers.append("direction_admission_absent")
         approved = {}
+    if package_authorization_sha256 is not None and (
+        action != "packaging"
+        or not HEX.fullmatch(package_authorization_sha256)
+        or approved.get("package_authorization_sha256") != package_authorization_sha256
+    ):
+        blockers.append("package_authorization_not_adjudicated")
     if approved.get("revision") != revision or not approved.get("direction_reference"):
         blockers.append("revision_not_adjudicated")
     authorized = approved.get("authorized_actions")
@@ -76,6 +82,8 @@ def main():
     parser.add_argument("evidence", type=Path)
     parser.add_argument("--action", choices=ACTIONS, required=True)
     parser.add_argument("--revision", help="Require evidence for this exact Git commit")
+    parser.add_argument("--package-authorization-sha256",
+                        help="Require this exact package contract to be adjudicated")
     args = parser.parse_args()
     if args.revision is not None and not OID.fullmatch(args.revision):
         parser.error("Expected a full Git commit")
@@ -84,7 +92,8 @@ def main():
         data = json.loads(args.evidence.read_bytes())
         if not isinstance(policy, dict) or not isinstance(data, dict):
             raise ValueError
-        reasons = evaluate(policy, data, args.evidence.parent, args.action)
+        reasons = evaluate(policy, data, args.evidence.parent, args.action,
+                           package_authorization_sha256=args.package_authorization_sha256)
         if args.revision is not None and data.get("revision") != args.revision:
             reasons.append("requested_revision_mismatch")
     except (OSError, ValueError, RecursionError):

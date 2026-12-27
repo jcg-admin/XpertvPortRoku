@@ -24,7 +24,77 @@ def inventory(stage):
             for name, data in packages.members(stage)}
 
 
-def pack(stage, output, authorization, digest, revision, profile):
+def require_roku_gate(evidence, revision, digest):
+    if evidence is None:
+        raise ValueError("Owned Roku requires Quality Gate evidence")
+    gate = ROOT / "build/roku/verify_qualification_gate.py"
+    result = subprocess.run(
+        [sys.executable, "-B", str(gate), str(evidence),
+         "--revision", revision, "--action", "packaging", "--package-authorization-sha256", digest],
+        capture_output=True, text=True, check=False,
+    )
+    if result.returncode:
+        raise ValueError("Owned Roku Quality Gate denied packaging: " +
+                         (result.stdout or result.stderr).strip())
+
+
+def roku_version(stage):
+    keys = ("major_version", "minor_version", "build_version")
+    fields = {key: [] for key in keys}
+    for line in (stage / "manifest").read_text(encoding="utf-8").splitlines():
+        key, separator, value = line.partition("=")
+        if separator and key in fields:
+            fields[key].append(value)
+    if any(len(values) != 1 or not re.fullmatch(r"0|[1-9][0-9]{0,8}", values[0])
+           for values in fields.values()):
+        raise ValueError("Invalid owned Roku version fields")
+    return ".".join(fields[key][0] for key in keys)
+
+
+def unique_members(pairs):
+    content = {}
+    for key, value in pairs:
+        if key in content:
+            raise ValueError(f"Duplicate authorization field: {key}")
+        content[key] = value
+    return content
+
+
+def validate_owned_contract(record):
+    """Sólo la primera construcción puede prescindir del hash de un ZIP previo."""
+    fields = {"revision", "profile", "version", "inputs"}
+    mode = record.get("mode", "rebuild")
+    if "mode" in record:
+        fields.add("mode")
+    if mode == "rebuild":
+        fields.add("output")
+    if mode not in {"first_construction", "rebuild"} or record.keys() != fields:
+        raise ValueError("Invalid owned Roku authorization fields or mode")
+    inputs = record["inputs"]
+    if not isinstance(inputs, dict) or not inputs:
+        raise ValueError("Invalid owned Roku authorization inputs")
+    for metadata in inputs.values():
+        if (not isinstance(metadata, dict) or metadata.keys() != {"size", "sha256"}
+                or type(metadata["size"]) is not int or metadata["size"] < 0
+                or not isinstance(metadata["sha256"], str)
+                or not re.fullmatch(r"[0-9a-f]{64}", metadata["sha256"])):
+            raise ValueError("Invalid owned Roku authorization input identity")
+    if mode == "rebuild":
+        output = record["output"]
+        if (not isinstance(output, dict) or output.keys() != {"bytes", "sha256"}
+                or type(output["bytes"]) is not int or output["bytes"] <= 0
+                or not isinstance(output["sha256"], str)
+                or not re.fullmatch(r"[0-9a-f]{64}", output["sha256"])):
+            raise ValueError("Invalid owned Roku authorization output identity")
+    return mode
+
+
+def pack(stage, output, authorization, digest, revision, profile, *, gate_evidence=None):
+    owned = profile == "owned-roku"
+    if owned:
+        require_roku_gate(gate_evidence, revision, digest)
+    elif gate_evidence is not None:
+        raise ValueError("Quality Gate evidence is only accepted for owned Roku packaging")
     stage, output, authorization = (Path(p).absolute() for p in
                                      (stage, output, authorization))
     for path in (stage, output, authorization):
@@ -37,12 +107,21 @@ def pack(stage, output, authorization, digest, revision, profile):
     raw = authorization.read_bytes()
     if not re.fullmatch('[a-f0-9]{64}', digest) or identity(raw)['sha256'] != digest:
         raise ValueError('Identidad de autorización distinta')
-    record = json.loads(raw)
+    record = json.loads(raw, object_pairs_hook=unique_members) if owned else json.loads(raw)
+    if owned and not isinstance(record, dict):
+        raise ValueError("Invalid owned Roku authorization fields or mode")
+    mode = validate_owned_contract(record) if owned else "rebuild"
     if not re.fullmatch('[a-f0-9]{40}', revision) or (record['revision'], record['profile']) != (revision, profile):
         raise ValueError('Revisión o perfil no autorizado')
     subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor',
                     revision, 'HEAD'], check=True)
+    if owned:
+        version = roku_version(stage)
+        if record.get("version") != version or output.name != f"XuperTV-Roku-{version}.zip":
+            raise ValueError("Owned Roku version or output name differs")
     expected = record['inputs']
+    if owned and "NOTICE.txt" not in expected:
+        raise ValueError("Missing owned Roku notice")
     if inventory(stage) != expected:
         raise ValueError('Identidades de entrada distintas')
     # Copiar sólo miembros adjudicados y verificar nuevamente en privado.
@@ -55,7 +134,8 @@ def pack(stage, output, authorization, digest, revision, profile):
         if inventory(private) != expected:
             raise ValueError('Identidades de entrada privadas distintas')
         temporary = Path(directory)/'Channel.zip'
-        packages.build(private, temporary)
+        build = packages.build_canonical if owned else packages.build
+        build(private, temporary)
         with zipfile.ZipFile(temporary) as archive:
             if archive.testzip() is not None:
                 raise ValueError('CRC incorrecto')
@@ -67,10 +147,13 @@ def pack(stage, output, authorization, digest, revision, profile):
             if actual != expected:
                 raise ValueError('Contenido ZIP distinto de entradas')
         actual = identity(temporary.read_bytes())
-        if actual != record['output']:
+        if mode == 'rebuild' and actual != record['output']:
             raise ValueError('Identidad de salida distinta')
         # Enlace exclusivo en el mismo sistema de archivos: no reemplazo.
         os.link(temporary, output)
+    if mode == "first_construction":
+        return dict(actual, git_revision=revision, version=version, mode=mode,
+                    qualification="NOT_VERIFIED", distribution="NOT_RUN")
     return actual
 
 
@@ -79,6 +162,7 @@ if __name__ == '__main__':
     p.add_argument('stage', nargs='?'); p.add_argument('output', nargs='?')
     p.add_argument('authorization', nargs='?')
     p.add_argument('--authorization-sha256'); p.add_argument('--revision'); p.add_argument('--profile')
+    p.add_argument('--gate-evidence', type=Path)
     a = p.parse_args()
     if not all((a.stage, a.output, a.authorization, a.authorization_sha256, a.revision, a.profile)):
         p.error('Indicar staging, destino, autorización, digest, revisión y perfil')

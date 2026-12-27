@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+import zipfile
 import unittest
 from unittest.mock import patch
 import package_channel as target
@@ -81,5 +82,90 @@ class PackageTests(unittest.TestCase):
         outside=self.root/'external'; outside.write_bytes(data); file.symlink_to(outside)
         with self.assertRaises(ValueError): self.run_pack()
         self.assertFalse(self.output.exists())
+
+    def test_owned_roku_is_deterministic_and_requires_the_gate(self):
+        (self.stage / "manifest").write_bytes(b"major_version=2\nminor_version=0\nbuild_version=56\n")
+        (self.stage / "NOTICE.txt").write_bytes(b"synthetic notice")
+        first = self.root / "first.zip"
+        second = self.root / "second.zip"
+        target.packages.build_canonical(self.stage, first)
+        target.packages.build_canonical(self.stage, second)
+        self.assertEqual(first.read_bytes(), second.read_bytes())
+        with zipfile.ZipFile(first) as archive:
+            self.assertEqual(archive.namelist(), sorted(archive.namelist()))
+            for item in archive.infolist():
+                self.assertEqual(item.compress_type, zipfile.ZIP_STORED)
+                self.assertEqual(item.date_time, (1980, 1, 1, 0, 0, 0))
+                self.assertEqual(item.create_system, 3)
+                self.assertEqual(item.external_attr >> 16, 0o100644)
+        output = self.root / "XuperTV-Roku-2.0.56.zip"
+        self.auth.write_text(json.dumps({"revision": self.revision, "profile": "owned-roku",
+            "version": "2.0.56", "inputs": target.inventory(self.stage),
+            "output": target.identity(first.read_bytes())}))
+        digest = hashlib.sha256(self.auth.read_bytes()).hexdigest()
+        with self.assertRaisesRegex(ValueError, "Quality Gate evidence"):
+            target.pack(self.stage, output, self.auth, digest, self.revision, "owned-roku")
+        self.assertFalse(output.exists())
+        evidence = self.root / "synthetic-evidence.json"
+        evidence.write_bytes(b"{}")
+        with patch.object(target, "require_roku_gate") as gate:
+            wrong = self.root / "XuperTV-Roku-2.0.55.zip"
+            with self.assertRaisesRegex(ValueError, "version or output name"):
+                target.pack(self.stage, wrong, self.auth, digest, self.revision,
+                            "owned-roku", gate_evidence=evidence)
+            self.assertFalse(wrong.exists())
+            target.pack(self.stage, output, self.auth, digest, self.revision,
+                        "owned-roku", gate_evidence=evidence)
+            gate.assert_called_with(evidence, self.revision, digest)
+        self.assertEqual(output.read_bytes(), first.read_bytes())
+
+
+    def first_construction(self):
+        (self.stage / "manifest").write_bytes(b"major_version=2\nminor_version=0\nbuild_version=56\n")
+        (self.stage / "NOTICE.txt").write_bytes(b"synthetic notice")
+        return {"revision": self.revision, "profile": "owned-roku", "version": "2.0.56",
+                "mode": "first_construction", "inputs": target.inventory(self.stage)}
+
+    def pack_owned_fixture(self, contract, output):
+        self.auth.write_text(json.dumps(contract))
+        digest = hashlib.sha256(self.auth.read_bytes()).hexdigest()
+        with patch.object(target, "require_roku_gate") as gate:
+            result = target.pack(self.stage, output, self.auth, digest, self.revision,
+                                 "owned-roku", gate_evidence=self.auth)
+            gate.assert_called_once_with(self.auth, self.revision, digest)
+        return result
+
+    def test_first_construction_records_observed_bytes_without_output_pin(self):
+        contract = self.first_construction()
+        output = self.root / "XuperTV-Roku-2.0.56.zip"
+        receipt = self.pack_owned_fixture(contract, output)
+        identity = target.identity(output.read_bytes())
+        self.assertEqual(receipt["sha256"], identity["sha256"])
+        self.assertEqual(receipt["bytes"], identity["bytes"])
+        self.assertEqual(receipt["mode"], "first_construction")
+        self.assertEqual(receipt["qualification"], "NOT_VERIFIED")
+        self.assertEqual(receipt["distribution"], "NOT_RUN")
+        with zipfile.ZipFile(output) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(set(archive.namelist()), set(contract["inputs"]))
+
+    def test_first_construction_rejects_an_output_pin_or_unrecognized_fields(self):
+        contract = self.first_construction()
+        output = self.root / "XuperTV-Roku-2.0.56.zip"
+        for invalid in ({"output": {"bytes": 1, "sha256": "a" * 64}},
+                        {"extra": "not adjudicated"}, {"mode": "unknown"}):
+            with self.subTest(invalid=invalid):
+                with self.assertRaisesRegex(ValueError, "authorization fields or mode"):
+                    self.pack_owned_fixture({**contract, **invalid}, output)
+                self.assertFalse(output.exists())
+
+    def test_rebuild_still_requires_an_exact_output_pin(self):
+        contract = self.first_construction()
+        contract["mode"] = "rebuild"
+        output = self.root / "XuperTV-Roku-2.0.56.zip"
+        with self.assertRaisesRegex(ValueError, "authorization fields or mode"):
+            self.pack_owned_fixture(contract, output)
+        self.assertFalse(output.exists())
+
 
 if __name__=='__main__': unittest.main()

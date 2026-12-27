@@ -45,3 +45,17 @@ class GateTests(unittest.TestCase):
             record["evidence"]["functional_red_green"]["path"] = "../outside"
             self.assertIn("evidence_not_verified_functional_red_green",
                           evaluate(policy, record, root, "packaging"))
+
+    def test_package_contract_digest_has_independent_direction_binding(self):
+        policy = json.loads(POLICY.read_bytes())
+        digest = "a" * 64
+        reasons = evaluate(policy, {}, POLICY.parent, "packaging",
+                           package_authorization_sha256=digest)
+        self.assertIn("package_authorization_not_adjudicated", reasons)
+        policy["admission"] = {"package_authorization_sha256": digest}
+        matching = evaluate(policy, {}, POLICY.parent, "packaging",
+                            package_authorization_sha256=digest)
+        other = evaluate(policy, {}, POLICY.parent, "packaging",
+                         package_authorization_sha256="b" * 64)
+        self.assertNotIn("package_authorization_not_adjudicated", matching)
+        self.assertIn("package_authorization_not_adjudicated", other)
