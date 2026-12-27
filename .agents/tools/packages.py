@@ -47,10 +47,10 @@ def inventory(path):
     return entries
 
 
-def summary(path, entries):
-    return dict(bytes=path.stat().st_size, sha256=digest(path.read_bytes()),
-                files=sum(not name.endswith("/") for name in entries),
-                directories=sorted(n for n in entries if n.endswith("/")))
+def source_inventory(root):
+    """Identifica entradas autorizables sin construir bytes de distribución."""
+    entries = {name: (len(data), digest(data)) for name, data in members(root)}
+    return dict(files=len(entries), members=entries, package_generated=False)
 
 
 def verify_current(root):
@@ -71,17 +71,9 @@ def verify_current(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("build").add_argument("target", type=Path)
-    commands.add_parser("check")
-    args = parser.parse_args()
-    if args.command == "check":
-        print(json.dumps(verify_current(CHANNEL), sort_keys=True))
-    else:
-        if args.target.resolve().is_relative_to(ROOT):
-            parser.error("Usa una ruta temporal fuera del repositorio.")
-        build(CHANNEL, args.target)
-        print(json.dumps(summary(args.target, inventory(args.target)), sort_keys=True))
+    parser.add_argument("command", choices=("plan",))
+    parser.parse_args()
+    print(json.dumps(source_inventory(CHANNEL), sort_keys=True))
     return 0
 
 

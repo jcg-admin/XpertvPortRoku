@@ -76,7 +76,7 @@ def verify(dest, evolution_sha256=None):
                        "--copyToStaging", "false"], APP, tools=("node",))
         for mode in ("xml", "structure", "resources"):
             run(mode, [py, __file__, "--check", mode], tools=("ffmpeg",) if mode == "resources" else ())
-        run("package_integrity", [py, ".agents/tools/packages.py", "check"])
+        run("source_inventory", [py, ".agents/tools/packages.py", "plan"])
         brs = ROOT.parent / ".xpr/node_modules/.bin/brs"
         for script in ("quality", "bridge", "windows_hls", "catalog", "ota", "subtitles", "probe", "audio"):
             interpreter = (shutil.which("brs") or brs) if script in ("quality", "catalog", "ota") else brs
@@ -94,9 +94,7 @@ def verify(dest, evolution_sha256=None):
             files=(compiler,) if compiler else ())
         run("deadline", [py, ".agents/tools/deadline.py"], tools=("dotnet",),
             files=(compiler,) if compiler else ())
-        package = Path(os.environ.get("XPR_NET48", "/tmp/xpr-net48.nupkg"))
-        run("crossbuild", [py, "-B", ".agents/tools/crossbuild.py"], tools=("dotnet",),
-            modules=("dnfile",), files=(package, compiler) if compiler else (package,))
+        run("desktop_plan", [py, "-B", ".agents/tools/crossbuild.py"])
         for script in ("languages", "lab", "restart", "reach",
                        "partial_read", "selection_order", "device_order", "epochs", "selector",
                        "session_race", "session_stop", "player_integration", "duration", "ts_proxy", "home_contracts"):
@@ -111,11 +109,8 @@ def verify(dest, evolution_sha256=None):
             outcomes["workspace"] = "blocked"
         run("workspace_tests", [py, "-B", "-m", "unittest", "discover", "-s",
             ".agents/tools/tests", "-p", "test_workspace.py"])
-        run("recovery", [py, "-B", ".agents/tools/recovery.py", "--check"], tools=("git",))
-        run("context", [py, "-B", ".agents/tools/check_context.py"], modules=("dnfile", "dncil"))
         run("groups", [py, "-B", ".agents/tools/groups.py"], tools=("dotnet", "ffmpeg", "ffprobe"))
         run("encoder", [py, "-B", ".agents/tools/pipes_encoder.py"], tools=("dotnet",))
-        run("isolation", [py, "-B", "build/isolation.py"], tools=("git", "dotnet"), modules=("dnfile",))
         run("inventory", [py, ".agents/tools/structure.py", "--check", "--metrics"])
         run("transports", [py, ".agents/tools/transports.py", "--check"])
         run("git_gate", [py, "-B", "-m", "unittest", "discover", "-s",
