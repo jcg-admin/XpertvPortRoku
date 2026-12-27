@@ -7,11 +7,14 @@ import { join, resolve } from "node:path";
 const [brs, source, phase] = process.argv.slice(2);
 assert.ok(["before", "after"].includes(phase));
 const app = readFileSync(source, "utf8");
+const reset = /^sub ResetEmptyFavoritesView\([^\n]*\)[\s\S]*?^end sub/im;
 const code = ["ClearFavoritesMemory", "ToggleFav", ...(phase === "after" ? ["IsViewingFavorites"] : [])].map((name) => {
   const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
   assert.ok(match, name);
   return match[0];
 });
+const resetMatch = app.match(reset);
+if (resetMatch) code.push(resetMatch[0]);
 const base = new URL("../../tests/roku/", import.meta.url);
 const work = mkdtempSync(join(tmpdir(), "xpr-favorites-view-"));
 try {
@@ -24,7 +27,7 @@ try {
   assert.equal(result.stderr, "");
   const observed = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map((row) => row[1]);
   console.log(result.stdout.trim());
-  assert.equal(observed.length, 10);
+  assert.equal(observed.length, 18);
   assert.equal(observed.filter((mark) => mark === "FAIL").length, 0);
 } finally {
   rmSync(work, { recursive: true, force: true });
