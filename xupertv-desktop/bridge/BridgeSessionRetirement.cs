@@ -28,16 +28,21 @@ namespace XuperTvBridge
                 activeDir = null;
             }
             DisposeRetiredProducer(pToKill);
-            if (!string.IsNullOrEmpty(dirToClean))
+            ScheduleRetiredDirectoryCleanup(dirToClean, queueCleanup);
+            return epoch;
+        }
+
+        private static void ScheduleRetiredDirectoryCleanup(string directory, Action<Action> queueCleanup)
+        {
+            if (!string.IsNullOrEmpty(directory))
             {
                 Action cleanup = () =>
                 {
-                    try { if (Directory.Exists(dirToClean)) Directory.Delete(dirToClean, true); } catch { }
+                    try { if (Directory.Exists(directory)) Directory.Delete(directory, true); } catch { }
                 };
                 if (queueCleanup != null) queueCleanup(cleanup);
                 else ThreadPool.QueueUserWorkItem(_ => { Thread.Sleep(250); cleanup(); });
             }
-            return epoch;
         }
 
         private static void DisposeRetiredProducer(Process producer)
