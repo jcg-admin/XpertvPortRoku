@@ -3,19 +3,49 @@
 import argparse
 import json
 from pathlib import Path
+import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "roku-only"))
-from build_candidate import OMIT, OWNED_CHANNEL, admitted, blob, git, roku_version, sha, validate  # noqa: E402
+from build_candidate import (  # noqa: E402
+    OMIT, OWNED_CHANNEL, ROOT, admitted, roku_version, sha, validate,
+)
 
 
 OWNED_OMIT = frozenset(OMIT - {"components/03fa1.brs"} | {
     "components/DebugScreen.brs",
 })
+
+
+def git(*args):
+    """Lee sólo objetos de este repositorio local, sin reemplazos ni fetch."""
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    env.update(GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+    return subprocess.check_output(
+        ["git", "-c", "protocol.allow=never", *args], cwd=ROOT, env=env,
+        stderr=subprocess.PIPE,
+    )
+
+
+def blob(revision, path):
+    return git("show", f"{revision}:{path}")
+
+
+def require_local_commit(revision):
+    """Impide que una identidad de árbol, etiqueta o blob figure como commit."""
+    try:
+        if (git("cat-file", "-t", revision).strip() == b"commit"
+                and git("rev-parse", "--verify", "--end-of-options",
+                        revision + "^{commit}").strip() == revision.encode("ascii")):
+            return
+    except subprocess.CalledProcessError:
+        pass
+    raise ValueError("Expected the exact local Git commit")
 
 
 def stage_owned_sources(revision, stage):
@@ -114,6 +144,7 @@ def main():
     if not re.fullmatch("[a-f0-9]{40}", args.revision):
         parser.error("An exact Git commit is required")
     try:
+        require_local_commit(args.revision)
         output, proof = output_paths(args.output, args.proof)
         receipt = proof.open("x", encoding="utf-8", newline="\n")
     except (OSError, ValueError, RuntimeError) as error:

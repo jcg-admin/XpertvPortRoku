@@ -14,6 +14,7 @@ class OwnedSourceStageTest(unittest.TestCase):
     def setUp(self):
         self.revision = "0" * 40
         self.object_type = b"commit\n"
+        self.resolved_revision = self.revision
         self.files = {
             "manifest": b"major_version=2\nminor_version=0\nbuild_version=56\nbs_const=CONST_DEBUG=false\n",
             "NOTICE.txt": b"Synthetic notice",
@@ -28,6 +29,8 @@ class OwnedSourceStageTest(unittest.TestCase):
     def git_tree(self, *args):
         if args == ("cat-file", "-t", self.revision):
             return self.object_type
+        if args == ("rev-parse", "--verify", "--end-of-options", self.revision + "^{commit}"):
+            return self.resolved_revision.encode("ascii") + b"\n"
         self.assertEqual(args, ("ls-tree", "-r", "-z", self.revision, "--", "xupertv-roku"))
         modes = {"source/symlink.brs": b"120000"}
         return b"".join(modes.get(name, b"100644") + b" blob 0\txupertv-roku/"
@@ -195,6 +198,17 @@ class OwnedSourceStageTest(unittest.TestCase):
                     self.assertIn("Expected the exact local Git commit", errors.getvalue())
                     self.assertFalse(proof.exists())
                     self.assertFalse(output.exists())
+
+    def test_source_cli_rejects_a_different_resolved_commit(self):
+        self.resolved_revision = "a" * 40
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            errors = io.StringIO()
+            with contextlib.redirect_stderr(errors), self.assertRaises(SystemExit) as failed:
+                self.invoke_cli(root / "stage", root / "receipt.json")
+            self.assertEqual(failed.exception.code, 2)
+            self.assertIn("Expected the exact local Git commit", errors.getvalue())
+            self.assertFalse(list(root.iterdir()))
 
     def test_existing_proof_is_not_overwritten_or_staged(self):
         with tempfile.TemporaryDirectory() as tmp:
