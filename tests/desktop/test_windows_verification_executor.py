@@ -31,6 +31,10 @@ class WindowsVerificationExecutorTests(unittest.TestCase):
                                 runbook.read_text(encoding="utf-8"))
         self.assertEqual((session[1], documented), ("31", ["9", "31"]))
 
+    def test_runbook_does_not_recommend_the_incomplete_capture_path(self):
+        runbook = SCRIPT.parents[2] / "doc/quality/windows-verification.rst"
+        self.assertNotIn("$p.ExitCode", runbook.read_text(encoding="utf-8"))
+
     def test_archive_gates_precede_extraction(self):
         source = SCRIPT.read_text(encoding="utf-8")
         extract = source.index("::ExtractToDirectory(")
