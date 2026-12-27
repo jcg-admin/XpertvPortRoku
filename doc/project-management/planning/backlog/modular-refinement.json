@@ -220,7 +220,7 @@
       "entry": "Disposición Desktop caracterizada, contratos de API e identidad de archivos establecidos.",
       "done": "Separar sesiones y transportes conservando contratos de Bridge; Installer queda fuera del sprint.",
       "test": "Pruebas dirigidas y portables sobre fuentes C#; Roku local inicia fuentes compatibles sin Bridge; Windows NTFS se adjudica aparte. Plan de fuentes y controles de salidas propias explícitas sin los EXE o ZIP históricos.",
-      "residual": "Escritor HTTP y predicados de sesión separados y verificados con pruebas portables. Quedan listener, ciclo de vida de sesiones y recursos, y cualificación Windows autorizada.",
+      "residual": "Escritor HTTP y predicados de sesión separados; selección D03 reproducida con FFmpeg sintético en Linux. Quedan listener, ciclo de vida de sesiones y recursos y cualificación Windows autorizada.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
@@ -230,7 +230,8 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-http-response/preflight.json",
         ".agents/workspace/build-engineering/runs/coord-bridge-session-policy/before.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-session-policy/after.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-session-policy/preflight.json"
+        ".agents/workspace/build-engineering/runs/coord-bridge-session-policy/preflight.json",
+        ".agents/workspace/build-engineering/runs/coord-bridge-synthetic-tracks/replay.log"
       ],
       "kind": "workstream",
       "group": "desktop-product",
@@ -440,10 +441,12 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "La preferencia persiste; el ID efectivo, el formato observado y las pistas no pasan a otro contenido.",
       "test": "Dos fuentes con IDs iguales y pistas diferentes, cambio manual y preferencia desconocida.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "Observador de pista nativa y preferencia automática de idioma caracterizados tras la extracción. La audibilidad y continuidad físicas siguen pendientes.",
       "acceptance": "not_granted",
       "evidence": [
-        "build/roku-only/node/vod_audio_policy.after.log"
+        "build/roku-only/node/vod_audio_policy.after.log",
+        "build/roku-only/node/native_audio_module.before.log",
+        "build/roku-only/node/native_audio_module.after.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "preferencia VOD caracterizada; falta acreditar los cambios de pista y dueño en conjunto"
@@ -588,7 +591,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/HomeScreen.brs en el corte vigente.",
       "done": "No duplicar páginas ni reemplazar filas válidas; abortar solicitudes al cambiar de sección.",
       "test": "Página parcial, repetición, timeout, cambio de sección y resultado tardío sobre HomeScreen.",
-      "residual": "Timeout y página inválida del VOD filtrado verificados sin perder filas ni reintento. Faltan recorridos completos de sección y transportes del proveedor.",
+      "residual": "El modelo de datos y el reintento filtrado tras error de primera página quedaron verificados localmente. Faltan recorridos completos de sección y transportes del proveedor.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-vod-page-row-shape/green.log",
@@ -596,7 +599,10 @@
         ".agents/workspace/roku-engineering/runs/coord-filtered-page-failure/green.log",
         ".agents/workspace/roku-engineering/runs/coord-first-page-remote-retry/remote-category-green.log",
         ".agents/workspace/roku-engineering/runs/coord-vod-filter-pending/red.log",
-        ".agents/workspace/roku-engineering/runs/coord-vod-filter-pending/green.log"
+        ".agents/workspace/roku-engineering/runs/coord-vod-filter-pending/green.log",
+        ".agents/workspace/roku-engineering/runs/coord-vod-page-model/after.log",
+        ".agents/workspace/roku-engineering/runs/coord-vod-filter-error/red.log",
+        ".agents/workspace/roku-engineering/runs/coord-vod-filter-error/green.log"
       ],
       "context": "xupertv-roku/components/HomeScreen.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"

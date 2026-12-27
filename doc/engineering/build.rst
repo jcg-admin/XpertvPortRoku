@@ -75,6 +75,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
        teclado: RED 23/26; GREEN 26/26.
        ``CatalogPosterArtwork.brs`` separa el estado y la recuperación
        de imágenes del catálogo: nueve controles equivalentes.
+       ``VodCatalogPageData.brs`` separa la fusión de filas y la
+       validación de totales sin mover la propiedad de solicitudes de
+       HomeScreen: 53 controles equivalentes. Cambiar filtros tras el
+       error de primera página conserva el reintento hasta que se
+       solicite: RED 39/41; GREEN 41/41.
        Live distingue lista ausente de lista vacía explícita: no
        guarda la ausente en caché y permite reintentar las columnas
        con OK. RED 8/11; GREEN 11/11. Al entrar a Ajustes se retira
@@ -123,6 +128,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        subtítulos visibles, audibilidad ni sincronía en Roku físico.
        ``CaptionTrackSelection.brs`` separa la selección de pistas:
        25 controles locales conservaron su salida.
+       ``NativeAudioPreference.brs`` separa la observación de pistas
+       nativas y la selección automática de idioma: 12 controles
+       equivalentes, sin acreditar audibilidad física.
        Dos intentos con el mismo estado todavía requieren un evento
        que identifique al intento que lo emitió.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
@@ -193,6 +201,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        encoder efectivo y pista seleccionada con material sintético. Verificar
        playlist y segmentos de la sesión activa y cierre de HLS tras STOP.
        La capacidad anunciada no demuestra el encoder utilizado.
+       La repetición D03 en Linux usó argumentos productivos y material
+       sintético: cuatro escenarios vigentes y cuatro contrastes
+       históricos, con tres segmentos por escenario. No modificó el
+       código ni acredita Windows, hardware o cualificación Roku.
    * - Quality Gate y cualificación
      - Los controles de preparación se mantienen separados de la decisión
        de admisión. ``90d68237`` y su expediente son históricos; no hay
