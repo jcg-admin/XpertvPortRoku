@@ -213,7 +213,7 @@ namespace XpertvPortRoku.Tests
                 };
                 using (var output = new MemoryStream())
                 {
-                    InvokeBridge(form, "HandleHlsFile", output, "/hls/old/seg.ts", read);
+                    InvokeBridge(form, "HandleHlsFile", output, "/hls/old/seg.ts", read, null);
                     Equal(true, Encoding.UTF8.GetString(output.ToArray()).StartsWith("HTTP/1.1 404"));
                     Equal(successor, BridgeField(form, "activeDir"));
                 }
@@ -232,7 +232,7 @@ namespace XpertvPortRoku.Tests
                 };
                 using (var output = new MemoryStream())
                 {
-                    InvokeBridge(form, "HandleHlsFile", output, "/hls/same/seg.ts", read);
+                    InvokeBridge(form, "HandleHlsFile", output, "/hls/same/seg.ts", read, null);
                     Equal(true, Encoding.UTF8.GetString(output.ToArray()).StartsWith("HTTP/1.1 404"));
                 }
             }));

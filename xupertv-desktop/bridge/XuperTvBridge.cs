@@ -596,7 +596,8 @@ namespace XuperTvBridge
             return currentSid == requestedSid && currentDir == requestedDir;
         }
 
-        private void HandleHlsFile(Stream ns, string path, Func<string, byte[]> readBytes = null)
+        private void HandleHlsFile(Stream ns, string path,
+            Func<string, byte[]> readBytes = null, Func<string, string> readText = null)
         {
             // /hls/<sid>/<file>
             string[] parts = path.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries);
@@ -656,7 +657,14 @@ namespace XuperTvBridge
             {
                 for (int k = 0; k < 8; k++)
                 {
-                    body = ReadSharedText(full);
+                    if (readText == null)
+                    {
+                        body = ReadSharedText(full);
+                    }
+                    else
+                    {
+                        body = readText(full);
+                    }
                     if (!string.IsNullOrEmpty(body)) break;
                     Thread.Sleep(30);
                 }

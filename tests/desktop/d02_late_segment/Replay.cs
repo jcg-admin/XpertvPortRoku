@@ -254,6 +254,30 @@ internal sealed partial class Replay
             Check(unqueuedEpoch == 8L && schedulingAttempts == 1 &&
                 !Directory.Exists(unqueued) && Directory.Exists(retained),
                 "Rejected cleanup scheduling still removes only the retired workspace");
+            Directory.CreateDirectory(successor);
+            File.WriteAllText(Path.Combine(successor, "index.m3u8"), "");
+            var reading = new Replay { activeDir = successor };
+            using (var playlist = new MemoryStream())
+            {
+                int reads = 0;
+                reading.HandleHlsFile(playlist, "/hls/same/index.m3u8", null, path =>
+                {
+                    reads++;
+                    if (reads == 1) reading.KillActiveStream(null, "same", 7L, cleanup => {});
+                    return "";
+                });
+                Check(reads == 1 && Encoding.ASCII.GetString(playlist.ToArray()).StartsWith("HTTP/1.1 404"),
+                    "Retired playlist stops retrying disk reads");
+            }
+            var currentPlaylist = new Replay { activeDir = successor };
+            using (var playlist = new MemoryStream())
+            {
+                int reads = 0;
+                currentPlaylist.HandleHlsFile(playlist, "/hls/same/index.m3u8", null,
+                    path => ++reads == 1 ? "" : "#EXTM3U");
+                Check(reads == 2 && Encoding.ASCII.GetString(playlist.ToArray()).StartsWith("HTTP/1.1 200"),
+                    "Current playlist can recover after an empty read");
+            }
             return 0;
         }
         finally { Directory.Delete(root, true); }
