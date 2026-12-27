@@ -46,7 +46,7 @@ Desde la raíz, con brs 0.45.0 y BrighterScript 0.73.9:
 ```sh
 python -B build/roku-only/run_diagnostics_profile.py "$(command -v brs)" "$(command -v bsc)"
 python -B build/roku-only/hls/run_http_transient.py --checkout "$PWD" --brs "$(command -v brs)"
-python -B -m unittest discover -s build/roku-only -p test_qualification_gate.py
+python -B -m unittest discover -s build/roku -p test_qualification_gate.py
 ```
 
 El primer comando comprueba los blobs de 0006, los overlays y la

@@ -6,19 +6,19 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from verify_qualification_gate import HERE, REQUIRED, evaluate
+from verify_qualification_gate import POLICY, REQUIRED, evaluate
 
 
 class GateTests(unittest.TestCase):
     def test_real_policy_blocks_all_actions(self):
-        policy = json.loads((HERE / "qualification_gate.json").read_bytes())
+        policy = json.loads(POLICY.read_bytes())
         for action in ("packaging", "supervised_lab", "physical_request"):
-            self.assertIn("direction_admission_absent", evaluate(policy, {}, HERE, action))
+            self.assertIn("direction_admission_absent", evaluate(policy, {}, POLICY.parent, action))
 
     def test_separate_authority_and_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            policy = json.loads((HERE / "qualification_gate.json").read_bytes())
+            policy = json.loads(POLICY.read_bytes())
             rev = "1" * 40
             policy["admission"] = {"revision": rev, "direction_reference": "synthetic",
                                    "authorized_actions": ["packaging"],

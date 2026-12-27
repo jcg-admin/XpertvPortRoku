@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-HERE = Path(__file__).resolve().parent
+POLICY = Path(__file__).resolve().parents[1] / "roku-only" / "qualification_gate.json"
 HEX = re.compile(r"[a-f0-9]{64}")
 OID = re.compile(r"[a-f0-9]{40}")
 ACTIONS = ("packaging", "supervised_lab", "physical_request")
@@ -77,7 +77,7 @@ def main():
     parser.add_argument("--action", choices=ACTIONS, required=True)
     args = parser.parse_args()
     try:
-        policy = json.loads((HERE / "qualification_gate.json").read_bytes())
+        policy = json.loads(POLICY.read_bytes())
         data = json.loads(args.evidence.read_bytes())
         if not isinstance(policy, dict) or not isinstance(data, dict):
             raise ValueError
