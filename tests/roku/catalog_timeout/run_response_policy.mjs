@@ -39,15 +39,18 @@ const support = here("TransportFixture.brs").split("sub Main()")[0]
 const temp = mkdtempSync(join(tmpdir(), "xpr-portal-terminal-"));
 try {
   const file = join(temp, "probe.brs");
-  writeFileSync(file, [body, responsePolicy, attemptBudget, requestCandidates, support, here(boundary ? "TransportBoundaryFixture.brs" : "ResponsePolicyFixture.brs"), here("../check_value.brs")].join("\n"));
+  const fixture = here(boundary ? "TransportBoundaryFixture.brs" : "ResponsePolicyFixture.brs");
+  const source = phase === "boundary-red" ? fixture.replace("    CheckCompletedHttpBoundaries()\n", "") : fixture;
+  writeFileSync(file, [body, responsePolicy, attemptBudget, requestCandidates, support, source, here("../check_value.brs")].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", temp, file], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
-  if (phase === "red" || boundary) assert.equal(result.stderr, "");
+  if (phase === "red" || phase === "boundary-red") assert.equal(result.stderr, "");
+  else if (boundary) assert.equal(result.stderr, "BRIGHTSCRIPT: ERROR: ParseJSON: Data is empty\n");
   else assert.match(result.stderr, /^BRIGHTSCRIPT: ERROR: ParseJSON: [^\n]+\n$/);
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((entry) => entry[1]);
-  const expected = Array(boundary ? 7 : 18).fill("PASS");
+  const expected = Array(boundary ? (phase === "boundary-red" ? 7 : 13) : 18).fill("PASS");
   if (phase === "red") expected[0] = expected[2] = expected[4] = expected[5] = expected[11] = "FAIL";
   if (phase === "allowlist-red") expected[16] = "FAIL";
   if (phase === "boundary-red") expected[0] = expected[2] = expected[3] = expected[4] = "FAIL";
