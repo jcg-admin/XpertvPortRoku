@@ -10,7 +10,7 @@ const script = readFileSync(join(source, "components", "VideoPlayer.brs"), "utf8
 const routines = [...script.matchAll(/^sub PlayUrl\([^\n]*\n[\s\S]*?^end sub\r?$/gmi)];
 assert.equal(routines.length, 1);
 const routine = routines[0][0].replace(/\bCreateObject\(/gi, "CreateFixtureObject(");
-const fixture = readFileSync(new URL("direct_play_handoff_fixture.brs", import.meta.url), "utf8");
+const fixture = readFileSync(new URL("DirectPlayHandoffFixture.brs", import.meta.url), "utf8");
 const assertions = readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8");
 const dir = mkdtempSync(join(tmpdir(), "xpr-play-handoff-"));
 try {

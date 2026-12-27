@@ -59,3 +59,10 @@ end sub
 
 sub SubOff()
 end sub
+
+' El temporizador se prueba por separado; aquí se caracteriza el handoff nativo.
+sub RetireVodWatchdog()
+end sub
+
+sub ArmVodWatchdog(phase as String)
+end sub
