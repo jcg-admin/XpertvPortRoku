@@ -1552,7 +1552,7 @@ sub ShowOSD()
         m.osd.visible = true
         vdLog = 0
         if m.video <> invalid and m.video.duration <> invalid then vdLog = m.video.duration
-        print "[XuperOSD] pos="; CurPos(); " vodDur="; m.vodDuration; " videoDur="; vdLog; " cover="; SafeStr(m.vodCoverPoster.uri)
+        print "[XuperOSD] pos="; CurPos(); " vodDur="; m.vodDuration; " videoDur="; vdLog
     end if
     RetireOsdTimer()
     if m.osdMode = "vod" and m.video <> invalid and m.video.state = "paused"
