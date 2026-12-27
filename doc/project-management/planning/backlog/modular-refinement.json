@@ -28,7 +28,10 @@
         "build/roku-only/node/vod_fallback_module.before.log",
         "build/roku-only/node/vod_fallback_module.after.log",
         "build/roku-only/node/vod_route_module.before.log",
-        "build/roku-only/node/vod_route_module.after.log"
+        "build/roku-only/node/vod_route_module.after.log",
+        ".agents/workspace/product-characterization/runs/coord-vod-selected-route-index/red.log",
+        ".agents/workspace/product-characterization/runs/coord-vod-selected-route-index/green.log",
+        ".agents/workspace/product-characterization/runs/coord-vod-selected-route-index/producer.log"
       ],
       "kind": "workstream",
       "group": "playback",
@@ -201,7 +204,9 @@
         ".agents/workspace/product-characterization/runs/coord-player-av-notice-owner/red.log",
         ".agents/workspace/product-characterization/runs/coord-player-av-notice-owner/green.log",
         ".agents/workspace/product-characterization/runs/coord-playback-feedback-stop/red.log",
-        ".agents/workspace/product-characterization/runs/coord-playback-feedback-stop/green.log"
+        ".agents/workspace/product-characterization/runs/coord-playback-feedback-stop/green.log",
+        ".agents/workspace/product-characterization/runs/coord-search-live-preview/red.log",
+        ".agents/workspace/product-characterization/runs/coord-search-live-preview/green.log"
       ],
       "kind": "workstream",
       "group": "navigation",
@@ -280,7 +285,10 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-queued-owner/loopback.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-queued-owner/preflight.json",
         ".agents/workspace/build-engineering/runs/coord-bridge-active-client/before.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-active-client/after.log"
+        ".agents/workspace/build-engineering/runs/coord-bridge-active-client/after.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-ffmpeg-discovery/before.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-ffmpeg-discovery/after.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-ffmpeg-discovery/preflight.json"
       ],
       "kind": "workstream",
       "group": "desktop-product",
@@ -478,7 +486,9 @@
         "build/roku-only/node/live_response_owner.red.log",
         "build/roku-only/node/live_response_owner.green.log",
         "build/roku-only/node/playback_status_module.before.log",
-        "build/roku-only/node/playback_status_module.after.log"
+        "build/roku-only/node/playback_status_module.after.log",
+        "build/roku-only/node/vod_uninstalled_state.red.log",
+        "build/roku-only/node/vod_uninstalled_state.green.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"
@@ -798,7 +808,8 @@
         ".agents/workspace/connection-lifecycle/runs/coord-integral-backlog/inventory.json",
         ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/naming-inventory.json",
         ".agents/workspace/build-engineering/runs/coord-vod-active-fixture-names/equivalence.log",
-        ".agents/workspace/build-engineering/runs/coord-vod-seek-live-error-fixture-names/equivalence.log"
+        ".agents/workspace/build-engineering/runs/coord-vod-seek-live-error-fixture-names/equivalence.log",
+        ".agents/workspace/build-engineering/runs/coord-playback-status-fixture-names/equivalence.log"
       ],
       "context": "doc/engineering/semantic-baseline.rst",
       "disposition": "avance verificable local; el criterio integral permanece abierto"

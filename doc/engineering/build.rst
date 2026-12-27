@@ -54,7 +54,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        renombraron sin cambiar sus bytes; 27 controles conservaron
        la salida. Los fixtures de posicionamiento VOD con duración
        finita y errores Live también pasaron a PascalCase: ocho
-       resultados equivalentes, sin ampliar cobertura. La preparación reconoce un solo
+       resultados equivalentes, sin ampliar cobertura. Otros tres
+       fixtures de avisos pasaron a PascalCase y conservaron 14
+       resultados. La preparación reconoce un solo
        sitio de loopback Live en la ruta versionada correspondiente y
        rechaza sitios duplicados y otros literales privados: 15/15 y
        validación real de preparación, sin generar ZIP. Un control
@@ -96,6 +98,8 @@ recibo; no acredita la cualificación del ZIP o EXE.
        teclado: RED 23/26; GREEN 26/26. Al cerrar el teclado
        vigente se envía su texto final, no el valor encolado;
        se conserva cancelación y foco: RED 9/10; GREEN 10/10.
+       Confirmar una búsqueda cierra primero la vista previa Live;
+       cancelar o confirmar vacío la conserva: RED 10/11; GREEN 11/11.
        El catálogo conserva imágenes válidas con metadatos opcionales
        malformados y mantiene el orden de prioridad. RED: un control
        válido y aborto; GREEN: cinco controles, sin descargar imágenes.
@@ -218,6 +222,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        RED 2/4; GREEN 4/4. ``PlaybackStatusProjection.brs`` separa
        la presentación del estado: 56 controles conservaron su
        salida; la proyección no demuestra origen de la transición.
+       La selección de ruta VOD exige URL e índice coincidentes,
+       incluso con direcciones duplicadas: RED 9/11; GREEN 11/11.
+       El reemplazo VOD descarta estados anteriores mientras no
+       instala la fuente: RED 7/10; GREEN 10/10.
        En otras notificaciones aún falta atribuir avisos escalares
        idénticos del mismo título e intento aparente.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
@@ -294,6 +302,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        fuentes explícitas de MSBuild. Se mantiene el tipo parcial para
        conservar los consumidores existentes. Las pruebas C# 5 y la
        conversión sintética local no acreditan WinForms ni audio en Roku.
+       ``BridgeFfmpegDiscovery.cs`` separa la búsqueda del binario:
+       tres controles equivalentes con rutas de prueba, sin ejecutar
+       FFmpeg ni cualificar su instalación en Windows.
        ``BridgeFfmpegLifecycle.cs`` separa la observación de la salida:
        tres controles equivalentes distinguen proceso retirado, código
        de salida vigente y código no disponible con dobles. No se
