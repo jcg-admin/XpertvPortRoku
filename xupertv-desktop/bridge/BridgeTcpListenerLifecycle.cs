@@ -16,8 +16,17 @@ namespace XuperTvBridge
             listener.Start(32);
             running = true;
             TcpListener owner = listener;
-            acceptThread = new Thread(() => AcceptLoop(owner)) { IsBackground = true };
-            acceptThread.Start();
+            try
+            {
+                acceptThread = new Thread(() => AcceptLoop(owner)) { IsBackground = true };
+                acceptThread.Start();
+            }
+            catch
+            {
+                StopTcpListener();
+                acceptThread = null;
+                throw;
+            }
         }
 
         private void StopTcpListener()
