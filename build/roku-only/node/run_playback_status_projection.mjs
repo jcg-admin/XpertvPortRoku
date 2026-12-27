@@ -14,7 +14,7 @@ function routine(data, symbol) {
 const [source, brs] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_playback_status_projection.mjs SOURCE BRS");
 const read = (path) => readFileSync(join(source, path), "utf8");
-const player = read("components/VideoPlayer.brs");
+const player = read("components/PlaybackStatusProjection.brs");
 const parts = [
   routine(player, "SetPlaybackUiState"),
   readFileSync(new URL("PlaybackStatusProjectionFixture.brs", import.meta.url), "utf8"),

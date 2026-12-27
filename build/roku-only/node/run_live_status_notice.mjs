@@ -21,7 +21,9 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
-const parts = [routine(player, "OnStatusMessage"),
+const projectionPath = join(source, "components/PlaybackStatusProjection.brs");
+const projection = existsSync(projectionPath) ? readFileSync(projectionPath, "utf8") : player;
+const parts = [routine(projection, "OnStatusMessage"),
   readFileSync(new URL("LiveStatusNoticeFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
