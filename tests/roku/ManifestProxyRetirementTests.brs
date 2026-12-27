@@ -9,7 +9,7 @@ function ProxyReadyValue() as Boolean
 end function
 function ObserveManifestField(field as String, callback as String) as Boolean
     m.attached.Push(field)
-    return true
+    return field <> m.rejected
 end function
 sub UnobserveManifestField(field as String)
     m.detached.Push(field)
@@ -18,7 +18,7 @@ sub UnobserveManifestField(field as String)
 end sub
 function CreateProxyFixture() as Object
     m.created = m.created + 1
-    return {key:m.created.ToStr(), IsSameNode:SameManifestProxy, ObserveField:ObserveManifestField, attached:[], UnobserveField:UnobserveManifestField, scene:m, detached:[], retiredBeforeDetach:0}
+    return {key:m.created.ToStr(), rejected:m.rejectNextObserver, IsSameNode:SameManifestProxy, ObserveField:ObserveManifestField, attached:[], UnobserveField:UnobserveManifestField, scene:m, detached:[], retiredBeforeDetach:0}
 end function
 function PROXY_PORT() as Integer
     return 8765
@@ -60,5 +60,25 @@ sub Main()
     OnProxyError({node:newTask, GetRoSGNode:ProxyOrigin})
     OnProxyReady({node:m.proxyTask, GetRoSGNode:ProxyOrigin, GetData:ProxyReadyValue})
     check_value("The replacement still opens loopback with its own headers", true, m.plays.Count() = callsBeforeError + 2 and m.plays[m.plays.Count() - 1].label = "C")
+    if CheckInterruptedSourceSwitch()
+        interrupted = m.proxyTask
+        interrupted.coldNativeRequest = {url:"https://old.invalid/alternate", headers:{label:"old-alternate"}}
+        m.liveGen = m.liveGen + 1
+        m.liveBackupUrls = ["https://new.invalid/alternate"]
+        m.liveBackupHeaders = [{label:"new-alternate"}]
+        m.rejectNextObserver = "error"
+        callsBeforeSwitch = m.plays.Count()
+        StartLive("https://new.invalid/media", {label:"new"})
+        OnProxyError({node:interrupted, GetRoSGNode:ProxyOrigin})
+        check_value("Interrupted source is stopped and only new native source opens", true, interrupted.control = "STOP" and m.proxyTask = invalid and m.plays.Count() = callsBeforeSwitch + 1)
+        check_value("Rejected new proxy keeps its new native URL and header together", true, m.plays[callsBeforeSwitch].url = "https://new.invalid/media" and m.plays[callsBeforeSwitch].label = "new")
+        check_value("An old pending handoff cannot spend the new source queue", true, m.liveBackupUrls.Count() = 1 and m.liveBackupUrls[0] = "https://new.invalid/alternate" and m.liveBackupHeaders[0].label = "new-alternate")
+        m.rejectNextObserver = invalid
+        m.liveGen = m.liveGen + 1
+        StartLive("https://new.invalid/restored", {label:"restored"})
+        OnProxyError({node:interrupted, GetRoSGNode:ProxyOrigin})
+        OnProxyReady({node:m.proxyTask, GetRoSGNode:ProxyOrigin, GetData:ProxyReadyValue})
+        check_value("A restored source can open its own observed proxy", true, m.proxyTask.control = "RUN" and m.plays.Count() = callsBeforeSwitch + 2 and m.plays[callsBeforeSwitch + 1].label = "restored")
+    end if
     print "FAILURES=";m.failures
 end sub
