@@ -36,7 +36,7 @@ try {
   assert.equal(result.status, 0, result.stderr);
   if (phase === "green") assert.equal(result.stderr, "");
   else {
-    const issues = result.stderr.trim().split("\n");
+    const issues = result.stderr.trim().split(/\r?\n/);
     assert.equal(issues.length, 2);
     for (const issue of issues) assert.match(issue, /CurPos declares return value of type Integer$/);
     console.log("RED: CurPos rejected the two fractional playhead samples");
