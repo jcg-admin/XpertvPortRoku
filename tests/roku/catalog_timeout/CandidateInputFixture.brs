@@ -23,5 +23,15 @@ sub Main()
     reset_net([invalid,7,""],[])
     PortalRequestTask()
     check_value("No usable input keeps missing URL distinct from timeout", "missing_url:0", m.top.error+":"+m.sent.Count().ToStr())
+    reset_net(["   "],[0])
+    m.top.url = fallback
+    m.responses = [""]
+    PortalRequestTask()
+    check_value("Blank candidate cannot hide the singular route", "1:"+fallback, m.sent.Count().ToStr()+":"+m.sent[0].target)
+    reset_net([], [0])
+    m.top.url = "   "
+    m.responses = [""]
+    PortalRequestTask()
+    check_value("Blank singular input does not open a transfer", "missing_url:0", m.top.error+":"+m.sent.Count().ToStr())
     print "FAILURES=";m.failures
 end sub
