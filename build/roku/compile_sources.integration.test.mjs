@@ -9,13 +9,17 @@ import { fileURLToPath } from "node:url";
 const toolchain = process.env.XPR_BSC_TOOLCHAIN;
 const runner = fileURLToPath(new URL("compile_sources.mjs", import.meta.url));
 
-function sourceFixture(program, fn, { image = "image-fixture" } = {}) {
+function sourceFixture(program, fn, {
+  image = "image-fixture", imageName = "logo.png", excludedData = "fixture data",
+} = {}) {
   const root = mkdtempSync(join(tmpdir(), "xpr-source-compile-fixture-"));
   try {
     mkdirSync(join(root, "source"));
     mkdirSync(join(root, "components"));
     mkdirSync(join(root, "images"));
-    writeFileSync(join(root, "images/logo.png"), image);
+    writeFileSync(join(root, "images", imageName), image);
+    mkdirSync(join(root, "rsc"));
+    writeFileSync(join(root, "rsc", "excluded.dat"), excludedData);
     writeFileSync(join(root, "manifest"), "title=Fixture\nmajor_version=1\nminor_version=0\nbuild_version=0\n");
     writeFileSync(join(root, "source/main.brs"), program);
     // Si se leyera una configuración no autorizada, fallaría al cargar el plugin.
@@ -67,4 +71,21 @@ test("Real BSC receipts bind configured inputs across independent roots",
     assert.deepEqual(original, receipt("initial", "image-fixture"));
     assert.notEqual(original.compile_input_sha256, receipt("changed", "image-fixture").compile_input_sha256);
     assert.notEqual(original.compile_input_sha256, receipt("initial", "asset-changed").compile_input_sha256);
+  });
+
+test("Real BSC receipt distinguishes paths and excludes unconfigured resources",
+  { skip: !toolchain && "Set XPR_BSC_TOOLCHAIN to the locked installation" }, () => {
+    function receipt(options) {
+      let data;
+      sourceFixture("sub Main()\nend sub\n", (result) => {
+        assert.equal(result.status, 0, result.stderr);
+        data = JSON.parse(result.stdout);
+      }, options);
+      return data;
+    }
+    const original = receipt();
+    const renamed = receipt({ imageName: "wordmark.png" });
+    assert.notEqual(renamed.compile_input_sha256, original.compile_input_sha256);
+    assert.equal(renamed.compile_input_files, original.compile_input_files);
+    assert.deepEqual(receipt({ excludedData: "another unconfigured asset" }), original);
   });
