@@ -19,6 +19,7 @@ def main():
     variant = cli.add_mutually_exclusive_group()
     variant.add_argument("--mutant", action="store_true")
     variant.add_argument("--ping", action="store_true")
+    variant.add_argument("--head", action="store_true")
     args = cli.parse_args()
     sdk = args.sdk.resolve(strict=True)
     output = args.output.resolve()
@@ -39,7 +40,7 @@ def main():
             raise ValueError("Could not apply exact original mutation")
         fragment = fragment.replace(old, "contentType, data.Length + 1, extraHeaders")
     fixture = "Replay.cs"
-    if args.ping:
+    if args.ping or args.head:
         def extract(start, stop):
             offset = text.index(start)
             return text[offset:text.index(stop, offset)]
@@ -66,7 +67,7 @@ def main():
                DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
     subprocess.run(cmd, env=env, check=True, timeout=30)
     print("Bridge_sha256=" + hashlib.sha256(original).hexdigest(), flush=True)
-    return subprocess.run([str(sdk/"dotnet"), str(output/"Replay.dll")], env=env, timeout=15).returncode
+    return subprocess.run([str(sdk/"dotnet"), str(output/"Replay.dll"), *(["head"] if args.head else [])], env=env, timeout=15).returncode
 
 
 if __name__ == "__main__":

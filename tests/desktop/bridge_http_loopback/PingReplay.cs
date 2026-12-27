@@ -25,10 +25,11 @@ internal partial class Replay
         }
     }
 
-    private static int Main()
+    private static int Main(string[] args)
     {
         const string body = "{\"ok\":true,\"name\":\"XuperTV-Puente-PC\",\"encoder\":\"libx264\"," +
             "\"ip\":\"127.0.0.1\",\"port\":8787}";
+        bool head = args.Length == 1 && args[0] == "head";
         var listener = new TcpListener(IPAddress.Loopback, 0);
         listener.Start(1);
         try
@@ -45,14 +46,18 @@ internal partial class Replay
                 using (var response = new MemoryStream())
                 {
                     stream.ReadTimeout = 3000;
-                    byte[] request = Encoding.ASCII.GetBytes("GET /ping?source=fixture HTTP/1.1\r\nHost: localhost\r\n\r\n");
+                    byte[] request = Encoding.ASCII.GetBytes((head ? "HEAD /fixture-missing" : "GET /ping?source=fixture") +
+                        " HTTP/1.1\r\nHost: localhost\r\n\r\n");
                     stream.Write(request, 0, request.Length);
                     stream.CopyTo(response);
                     string expected = "HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\n" +
                         "Content-Length: " + Encoding.UTF8.GetByteCount(body) + "\r\nConnection: close\r\n\r\n" + body;
+                    if (head) expected = "HTTP/1.1 404 Not Found\r\nContent-Type: text/plain\r\n" +
+                        "Content-Length: 9\r\nConnection: close\r\n\r\n";
                     writer.GetAwaiter().GetResult();
                     bool passed = Encoding.UTF8.GetString(response.ToArray()) == expected;
-                    Console.WriteLine(passed ? "PASS GET /ping dispatch, JSON and EOF" : "FAIL GET /ping dispatch, JSON and EOF");
+                    Console.WriteLine((passed ? "PASS " : "FAIL ") +
+                        (head ? "HEAD missing resource sends headers only and EOF" : "GET /ping dispatch, JSON and EOF"));
                     return passed ? 0 : 1;
                 }
             }
