@@ -28,7 +28,8 @@ class PreRebaseTest(unittest.TestCase):
                  "https://github.com/jcg-admin/XpertvPortRoku.git")
         (self.repo / ".githooks").mkdir()
         (self.repo / ".agents/tools").mkdir(parents=True)
-        for relative in (".githooks/pre-rebase", ".agents/tools/pre_rebase.py"):
+        for relative in (".githooks/pre-rebase", ".agents/tools/pre_rebase.py",
+                         ".agents/tools/integrate_bundles_publish.py", ".agents/tools/publication.py"):
             if (ROOT / relative).exists():
                 shutil.copy2(ROOT / relative, self.repo / relative)
         self.base = self.commit("base")

@@ -7,8 +7,9 @@ import subprocess
 import sys
 
 
-ORIGIN = "https://github.com/jcg-admin/XpertvPortRoku.git"
-OPERATIONAL = "xpr-coord-operational-milestone"
+from integrate_bundles_publish import AUTHORIZED_BRANCH as OPERATIONAL
+from publication import URL as ORIGIN
+
 PROTECTED = frozenset({"main", OPERATIONAL})
 BRANCH_PREFIX = "refs/heads/"
 ORIGIN_PREFIX = "refs/remotes/origin/"
