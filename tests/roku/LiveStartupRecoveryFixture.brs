@@ -105,7 +105,7 @@ sub CheckMissingLiveRoutes()
     BeginLiveStartup()
     m.items = [{id:"missing"}, {id:"available",channelCode:"available-code"}]
     ContinueLiveStartup()
-    check_value("Startup skips a saved channel without a playable identifier", "[""available""]", FormatJson(m.played))
+    check_value("Startup skips a saved channel without a playable identifier", true, m.played.Count() = 1 and m.played[0] = "available")
 
     ArrangeLiveStartup()
     BeginLiveStartup()
@@ -117,7 +117,7 @@ sub CheckMissingLiveRoutes()
     m.gridIdx = 0
     m.items = [{id:"failing",channelCode:"failing-code"}, {id:"blank",channelCode:""}, {id:"alternate",channelCode:"alternate-code"}]
     TryStartupFallback()
-    check_value("Startup fallback skips entries without a channel identifier", "[""alternate""]", FormatJson(m.played))
+    check_value("Startup fallback skips entries without a channel identifier", true, m.played.Count() = 1 and m.played[0] = "alternate")
 
     ArrangeLiveStartup()
     m.resumeLiveOnLoad = true
