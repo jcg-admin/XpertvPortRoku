@@ -20,8 +20,6 @@ function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
     return value.ToStr()
 end function
-sub ApplyVodFilter(keepSelection as Boolean)
-end sub
 sub RenderHeader()
 end sub
 sub RenderGrid()
@@ -47,5 +45,48 @@ sub Main()
     check_value("The current completion schedules pending work once", 1, m.scheduled)
     OnGridCodecProbeDone(DoneNotice(current,true))
     check_value("Duplicate completion cannot reschedule the same work", 1, m.scheduled)
+    CheckCatalogStateAfterCodecDone(current)
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+function ItemCode(item as Object) as String
+    return item.contentId
+end function
+function GRID_COLS() as Integer
+    return 4
+end function
+function VisRows() as Integer
+    return 2
+end function
+function CatalogViewportOffset(row as Integer, offset as Integer, visible as Integer) as Integer
+    return offset
+end function
+sub CheckCatalogStateAfterCodecDone(owner as Object)
+    m.NAV = [{id:"movies"}]
+    m.navIdx = 0
+    m.vodFilter = "hide_hevc"
+    m.rawItems = []
+    m.items = []
+    m.gridIdx = 0
+    m.rowOffset = 0
+    m.vodPage = 0
+    m.vodTotal = 0
+    m.vodLoadingMore = true
+    m.gridState = "loading"
+    m.codecProbeTask = owner
+    OnGridCodecProbeDone(DoneNotice(owner,true))
+    check_value("Codec completion cannot mark a pending catalog empty", "loading", m.gridState)
+    check_value("Codec completion retires its own owner not the pending page", true, m.codecProbeTask = invalid and m.vodLoadingMore)
+    m.vodLoadingMore = false
+    SetGridError("filter", "timeout_20s")
+    m.codecProbeTask = owner
+    OnGridCodecProbeDone(DoneNotice(owner,true))
+    check_value("Codec completion preserves a real retryable catalog error", true, m.gridState = "error" and Instr(1,m.errorDetail,"no respondió") > 0)
+    m.rawItems = [{contentId:"A"},{contentId:"B"}]
+    m.items = m.rawItems
+    m.gridIdx = 1
+    m.gridState = "ready"
+    m.codecProbeTask = owner
+    OnGridCodecProbeDone(DoneNotice(owner,true))
+    check_value("Ready catalog refresh keeps its focused title", true, m.gridState = "ready" and m.items[m.gridIdx].contentId = "B")
 end sub
