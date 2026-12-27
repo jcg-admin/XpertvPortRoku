@@ -13,6 +13,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("sdk", type=Path)
     cli.add_argument("output", type=Path)
+    cli.add_argument("--net48-references", type=Path)
     args = cli.parse_args()
     sdk = args.sdk.resolve(strict=True)
     output = args.output.resolve()
@@ -22,8 +23,8 @@ def main():
     source = (companion if companion.is_file() else bridge / "XuperTvBridge.cs").read_text(encoding="utf-8-sig")
     methods = source[source.index("        private void SetStreamLabel("):source.rindex("\n    }")]
     main_source = (bridge / "XuperTvBridge.cs").read_text(encoding="utf-8-sig")
-    start = main_source.index("        private void StopServer()")
-    stop = main_source.index("        private void ShutdownAll()", start)
+    start = main_source.index("        private void StartServer()")
+    stop = main_source.index("        private string ProbeAudioTracks(", start)
     methods += "\n" + main_source[start:stop]
     if "        private void PresentStoppedServer()" in source:
         start = source.index("        private void PresentStoppedServer()")
@@ -37,13 +38,19 @@ def main():
     (output / "Replay.runtimeconfig.json").write_text(json.dumps(runtime), encoding="utf-8")
     refs = sdk / "packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0"
     dll = output / "Replay.dll"
+    if args.net48_references:
+        refs = args.net48_references
+        dll = output / "Replay.exe"
     cmd = [sdk / "dotnet", sdk / "sdk/8.0.428/Roslyn/bincore/csc.dll", "-nologo", "-nostdlib+",
            "-target:exe", "-deterministic+", "-langversion:5", f"-out:{dll}",
            *("-r:" + str(ref) for ref in sorted(refs.glob("*.dll"))), program, HERE / "Replay.cs"]
     env = dict(os.environ, DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(output / "home"),
                DOTNET_CLI_TELEMETRY_OPTOUT="1")
     subprocess.run(cmd, env=env, check=True, timeout=30)
-    subprocess.run([sdk / "dotnet", dll], env=env, check=True, timeout=15)
+    if args.net48_references:
+        print("COMPILED_NOT_RUN: net48 UI startup characterization")
+    else:
+        subprocess.run([sdk / "dotnet", dll], env=env, check=True, timeout=15)
 
 
 if __name__ == "__main__":

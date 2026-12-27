@@ -28,7 +28,13 @@ internal sealed partial class Replay
     private readonly TextControl btnToggle = new TextControl();
     private readonly List<string> stopOrder = new List<string>();
 
-    private void StopTcpListener() { stopOrder.Add("listener"); }
+    private static class Color { public static int FromArgb(int r, int g, int b) { return r; } }
+    private const int DefaultPort = 8787, SuccessGreen = 3, ErrorRed = 4;
+    private readonly string localIp = "127.0.0.1", encoderName = "fixture";
+    private bool running;
+    private int starts;
+    private void StartTcpListener() { running = true; starts++; }
+    private void StopTcpListener() { running = false; stopOrder.Add("listener"); }
     private void KillActiveStream() { stopOrder.Add("stream"); }
 
     private readonly Queue<Action> posted = new Queue<Action>();
@@ -69,6 +75,20 @@ internal sealed partial class Replay
             fixture.lblStream.Text == "Transmisión activa: detenida" &&
             fixture.txtLog.Text.EndsWith("] Puente detenido."),
             "Stop retires resources before publishing stopped presentation");
+        var startup = new Replay();
+        startup.txtLog.OnChanged = () =>
+        {
+            startup.txtLog.OnChanged = null;
+            throw new InvalidOperationException("synthetic presentation failure");
+        };
+        startup.StartServer();
+        Check(!startup.running && startup.starts == 1 &&
+            string.Join(";", startup.stopOrder) == "listener;stream" &&
+            startup.lblStatus.ForeColor == ErrorRed && startup.btnToggle.Text == "Iniciar Puente",
+            "Failed startup presentation rolls back the listener and session");
+        startup.StartServer();
+        Check(startup.running && startup.starts == 2 && startup.btnToggle.Text == "Detener Puente",
+            "Fresh start succeeds after presentation rollback");
         return 0;
     }
 }
