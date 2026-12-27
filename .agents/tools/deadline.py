@@ -45,7 +45,7 @@ class Case {
         public void WaitForExit(int n) {}
         public void Dispose() {}
     }
-    class ThreadPool { public static void QueueUserWorkItem(Action<object> f) {} }
+    class ThreadPool { public static bool QueueUserWorkItem(Action<object> f) { return true; } }
     class Directory {
         public static void CreateDirectory(string path) {}
         public static bool Exists(string path)=>false;
