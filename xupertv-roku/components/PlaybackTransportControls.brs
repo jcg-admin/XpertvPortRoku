@@ -1,5 +1,8 @@
 sub OnTransport(event as Object)
     cmd = event.GetData()
+    if m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false
+        if cmd = "playpause" or cmd = "seekfwd" or cmd = "seekback" then return
+    end if
     if cmd = "cyclesub"
         CycleSub()
     else if cmd = "playpause"
