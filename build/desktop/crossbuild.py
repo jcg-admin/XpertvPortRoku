@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import json
+import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -62,10 +64,60 @@ def source_plan(root):
     return plan
 
 
+def release_plan(root, revision, version):
+    """Vincula una receta no ejecutable a insumos Git y versión exactos."""
+    if not re.fullmatch(r"(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2}", version) or any(
+            int(part) > 65534 for part in version.split(".")):
+        raise ValueError("Expected a three-part assembly version")
+
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
+
+    if not re.fullmatch(r"[0-9a-f]{40}", revision) or git("rev-parse", "HEAD") != revision:
+        raise ValueError("Expected the exact checkout revision")
+    if git("status", "--porcelain=v1", "--untracked-files=all"):
+        raise ValueError("Desktop release planning requires a clean checkout")
+
+    result = source_plan(root)
+    layout = json.loads((ROOT / "build/distribution-layout.json").read_bytes())
+    result.update(git_revision=revision, version=version, execution="NOT_AUTHORIZED", outputs={},
+                  required_evidence=["direction_authorization", "offline_sdk_and_net48",
+                                     "verified_product_inputs", "post_build_output_verification"])
+    for component in ("bridge", "installer"):
+        info = result[component]
+        artifact = layout["products"][component]["filename"].replace("<version>", version)
+        result["outputs"][component] = artifact
+        info["msbuild_arguments"] = [
+            info["project"]["path"], "-restore", "-t:Build", "-nologo",
+            "-p:Configuration=Release", f"-p:Version={version}", f"-p:AssemblyVersion={version}.0",
+            f"-p:AssemblyName={artifact.removesuffix('.exe')}",
+            "-p:FrameworkPathOverride=<verified-net48-reference-directory>",
+            "-p:RestoreConfigFile=<verified-offline-nuget-config>",
+            "-p:ImportDirectoryBuildProps=false", "-p:ImportDirectoryBuildTargets=false",
+            "-p:OutputPath=<isolated-product-output-directory>",
+            "-p:BaseIntermediateOutputPath=<isolated-intermediate-directory-with-trailing-separator>",
+            "-p:XprDesktopBuildAuthorized=<explicit-direction-authorization>",
+        ]
+        if component == "installer":
+            info["msbuild_arguments"].extend([
+                "-p:XprChannelPackage=<authorized-roku-zip>",
+                "-p:XprChannelPackageSha256=<authorized-roku-sha256>",
+            ])
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
-    print(json.dumps(source_plan(ROOT), indent=2, sort_keys=True))
+    parser.add_argument("--revision", help="exact Git checkout revision for an inert release recipe")
+    parser.add_argument("--version", help="adjudicated three-part Desktop assembly version")
+    args = parser.parse_args()
+    if bool(args.revision) != bool(args.version):
+        parser.error("--revision and --version are required together")
+    try:
+        result = release_plan(ROOT, args.revision, args.version) if args.revision else source_plan(ROOT)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.error(str(error))
+    print(json.dumps(result, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
