@@ -3971,8 +3971,15 @@ sub RetireCatalogItemTask()
     if previousTask <> invalid then previousTask.control = "STOP"
 end sub
 sub SuspendCatalogForSettings()
-    if not IsVodSection(m.NAV[m.navIdx].id) or m.seriesMode = true
+    sectionId = m.NAV[m.navIdx].id
+    if not IsVodSection(sectionId) or m.seriesMode = true
+        interruptedLiveList = sectionId = "vivo" and m.gridState = "loading" and m.itemTask <> invalid and m.activeItemCacheKey <> invalid
         RetireCatalogItemTask()
+        if interruptedLiveList
+            m.pendingEnter = false
+            m.region = "grid"
+            SetGridError("channelList", "settings_interrupted")
+        end if
         return
     end if
     retryPage = m.vodFailedPage

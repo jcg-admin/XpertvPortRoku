@@ -1,0 +1,24 @@
+PASS {"actual":"history","expected":"history","label":"history keeps its content identity"}
+PASS {"actual":0,"expected":0,"label":"history returns rail cursor to active section"}
+PASS {"actual":"synthetic-row","expected":"synthetic-row","label":"history retains catalog rows"}
+PASS {"actual":true,"expected":true,"label":"history returns focus once"}
+PASS {"actual":true,"expected":true,"label":"history keeps request retirement"}
+PASS {"actual":"search","expected":"search","label":"search keeps its content identity"}
+PASS {"actual":1,"expected":1,"label":"search returns rail cursor to active section"}
+PASS {"actual":"synthetic-row","expected":"synthetic-row","label":"search retains catalog rows"}
+PASS {"actual":true,"expected":true,"label":"search returns focus once"}
+PASS {"actual":true,"expected":true,"label":"search keeps request retirement"}
+PASS {"actual":true,"expected":true,"label":"Settings stops the interrupted Search task"}
+PASS {"actual":true,"expected":true,"label":"Settings returns HomeScreen focus with the same term"}
+PASS {"actual":true,"expected":true,"label":"Interrupted Search returns to its explicit retry"}
+PASS {"actual":1,"expected":1,"label":"Closing Settings does not start another search"}
+PASS {"actual":true,"expected":true,"label":"One OK repeats only the retained Search term"}
+PASS {"actual":0,"expected":0,"label":"Retired response cannot be parsed after return"}
+PASS {"actual":true,"expected":true,"label":"Settings retires only the interrupted Live item request"}
+PASS {"actual":true,"expected":true,"label":"Settings returns focus without discarding Live rows"}
+PASS {"actual":true,"expected":true,"label":"Interrupted Live list returns to explicit retry"}
+PASS {"actual":0,"expected":0,"label":"Settings return does not automatically restart Live list"}
+PASS {"actual":true,"expected":true,"label":"OK retries the same Live category once"}
+PASS {"actual":true,"expected":true,"label":"Retired Live callback cannot parse or replace rows"}
+FAILURES= 0
+SUMMARY green 22 PASS 0 FAIL
