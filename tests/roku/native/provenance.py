@@ -12,6 +12,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 MAX_ARCHIVE = 16 * 1024 * 1024
 MAX_EXPANDED = 48 * 1024 * 1024
+LEGACY_ENTRY_POINT = "source/main.brs"
+PACKAGE_ENTRY_POINTS = (LEGACY_ENTRY_POINT, "source/Main.brs")
 
 
 class NativeError(Exception):
@@ -32,6 +34,9 @@ def identify(path, version, root=ROOT):
     if record is None:
         raise NativeError("unregistered_version")
     try:
+        entry_point = record.get("entry_point", LEGACY_ENTRY_POINT)
+        if entry_point not in PACKAGE_ENTRY_POINTS:
+            raise NativeError("invalid_archive_entry_point")
         with path.open("rb") as handle:
             raw = handle.read(MAX_ARCHIVE + 1)
         digest = hashlib.sha256(raw).hexdigest()
@@ -59,7 +64,10 @@ def identify(path, version, root=ROOT):
                         or stat.S_ISLNK(member.external_attr >> 16) or expanded > MAX_EXPANDED):
                     raise NativeError("unexpected_archive_member")
                 found[name] = hashlib.sha256(book.read(member)).hexdigest()
-            if found != proof["files"] or not {"manifest", "source/main.brs", "components/MainScene.xml"} <= found.keys():
+            entry_aliases = {name for name in found if name.casefold() == LEGACY_ENTRY_POINT}
+            mandatory = {"manifest", entry_point, "components/MainScene.xml"}
+            if (found != proof["files"] or not mandatory <= found.keys()
+                    or entry_aliases != {entry_point}):
                 raise NativeError("archive_inventory_mismatch")
             attrs = {}
             for line in book.read("manifest").decode("utf-8").splitlines():
