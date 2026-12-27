@@ -27,7 +27,7 @@ bridge=$(python3 -B .agents/tools/desktop_source_layout.py "$PWD" bridge)
 # Predicados de Bridge utilizados en la frontera de respuesta; no se simula Form.
 {
     printf '%s\n' 'using System;' 'using System.IO;' 'using System.Text;' 'namespace XuperTvBridge { internal static class BridgeForm {'
-    awk '/^        private static bool IsCurrentOwner/{copy=1} /^        private static string BuildVideoEncoderArguments/{copy=0} copy' "$bridge"
+    awk '/^        private static bool IsCurrentOwner/{copy=1} /^        private (static string BuildVideoEncoderArguments|bool LaunchTranscode)/{copy=0} copy' "$bridge"
     awk '/^        private static bool SendJson/{copy=1} /^        private static Dictionary<string, string> ToStrDict/{copy=0} copy' "$bridge"
     printf '%s\n' '}}'
 } > "$out/BridgeDeclarations.cs"

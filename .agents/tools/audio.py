@@ -42,16 +42,27 @@ def tone(tmp, path, index):
     return sum(a <= 0 < b for a, b in zip(samples, samples[1:]))
 
 
-def current_arguments(source, tmp):
-    """Compila sólo el constructor puro y usa exclusivamente su salida local."""
+def encoder_declarations(bridge):
+    """Selecciona el bloque productivo exacto en el árbol activo o histórico."""
+    companion = bridge.with_name("BridgeEncoderArguments.cs")
+    if companion.is_file():
+        source = companion.read_text(encoding="utf-8-sig")
+        stop = source.rindex("\n    }")
+    else:
+        source = bridge.read_text(encoding="utf-8-sig")
+        stop = source.index("private bool LaunchTranscode(")
     start = source.index("private static string BuildVideoEncoderArguments(")
-    stop = source.index("private bool LaunchTranscode(", start)
+    return source[start:stop]
+
+
+def current_arguments(bridge, tmp):
+    """Compila sólo el constructor puro y usa exclusivamente su salida local."""
     program = (
         "using System; using System.Collections.Generic; using System.IO; using System.Text;\n"
         "class Contract { public static void Main() { "
         'Console.WriteLine(BuildTranscodeArguments(".", "input.ts", '
         'new Dictionary<string, string>(), "libx264", 0, "-map 0:a?")); }\n'
-        + source[start:stop] + "}"
+        + encoder_declarations(bridge) + "\n}"
     )
     executable = shutil.which("dotnet")
     check(executable is not None, "Se requiere el SDK .NET 8.0.428 en PATH")
@@ -86,11 +97,11 @@ def current_arguments(source, tmp):
 def arguments(original, tmp=None):
     path = APP / "installer/XuperTvBridge.cs"
     if not original:
-        source = desktop_source_path(ROOT, "bridge").read_text()
+        bridge = desktop_source_path(ROOT, "bridge")
         if tmp is not None:
-            return current_arguments(source, tmp)
+            return current_arguments(bridge, tmp)
         with tempfile.TemporaryDirectory() as folder:
-            return current_arguments(source, Path(folder))
+            return current_arguments(bridge, Path(folder))
     src = run(ROOT, "git", "show", "69f16dbf8b92c69e951904a8552827864980c98d:" +
               str(path.relative_to(ROOT)).replace("xupertv-roku", HISTORICAL_APP, 1)).decode()
     method = src.split("private bool LaunchTranscode(", 1)[1].split("ProcessStartInfo psi", 1)[0]

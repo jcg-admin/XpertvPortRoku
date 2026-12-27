@@ -26,8 +26,11 @@ def main():
     text = original.decode("utf-8-sig")
     def extract(start, stop):
         return text[text.index(start):text.index(stop)]
+    encoder_boundary = "        private static string BuildVideoEncoderArguments"
+    if encoder_boundary not in text:
+        encoder_boundary = "        private bool LaunchTranscode"
     fragment = extract("        private static bool IsCurrentOwner",
-                       "        private static string BuildVideoEncoderArguments") + extract(
+                       encoder_boundary) + extract(
                        "        private static bool SendJson",
                        "        private static Dictionary<string, string> ToStrDict")
     if args.mutant:

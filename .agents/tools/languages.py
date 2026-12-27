@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from audio import ROOT, check, run, tone, tracks
+from audio import ROOT, check, encoder_declarations, run, tone, tracks
 from desktop_source_layout import desktop_source_path
 
 HARNESS = r"""
@@ -48,8 +48,7 @@ def compile_test(tmp, sdk):
         subset += source[source.index("private string ProbeAudioTracks"):source.index("private void HandleClient(")]
     else:
         subset = source[source.index("private sealed class AudioTrack"):source.index("private void HandleClient(")]
-    transcode = source[source.index("private static string BuildVideoEncoderArguments("):
-                       source.index("private bool LaunchTranscode(")]
+    transcode = encoder_declarations(bridge)
     (tmp / "Contract.cs").write_text(
         HARNESS.replace("// TRACKS", subset).replace("// TRANSCODE", transcode))
     (tmp / "Contract.runtimeconfig.json").write_text(

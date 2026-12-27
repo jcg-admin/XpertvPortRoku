@@ -14,6 +14,8 @@ bridge=$(python3 -B .agents/tools/desktop_source_layout.py "$PWD" bridge)
 bridge_sources=("$bridge")
 audio="$(dirname "$bridge")/BridgeAudioMapping.cs"
 if [[ -f "$audio" ]]; then bridge_sources+=("$audio"); fi
+encoder="$(dirname "$bridge")/BridgeEncoderArguments.cs"
+if [[ -f "$encoder" ]]; then bridge_sources+=("$encoder"); fi
 export DOTNET_ROOT="$sdk" DOTNET_CLI_HOME="$out/home"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
 refs=()
