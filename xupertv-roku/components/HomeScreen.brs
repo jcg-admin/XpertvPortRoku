@@ -3059,6 +3059,10 @@ sub StartVodDetailPlayback()
     seriesPlayback = (m.vodDetailMode = "episode")
     seriesId = ""
     if seriesPlayback and m.vodDetailSeries <> invalid then seriesId = SafeStr(m.vodDetailSeries.contentId)
+    if not seriesPlayback and m.NAV[m.navIdx].id = "history" and it._historySeriesMode = true
+        seriesPlayback = true
+        seriesId = SafeStr(it._historySeriesContentId)
+    end if
     m.vodDetailOverlay.visible = false
     StartVodPlayback(it, seriesPlayback, seriesId)
 end sub
