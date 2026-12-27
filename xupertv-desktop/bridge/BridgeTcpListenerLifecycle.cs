@@ -15,7 +15,8 @@ namespace XuperTvBridge
             listener = new TcpListener(IPAddress.Any, DefaultPort);
             listener.Start(32);
             running = true;
-            acceptThread = new Thread(AcceptLoop) { IsBackground = true };
+            TcpListener owner = listener;
+            acceptThread = new Thread(() => AcceptLoop(owner)) { IsBackground = true };
             acceptThread.Start();
         }
 
@@ -25,18 +26,18 @@ namespace XuperTvBridge
             try { if (listener != null) listener.Stop(); } catch { }
         }
 
-        private void AcceptLoop()
+        private void AcceptLoop(TcpListener owner)
         {
-            while (running)
+            while (running && ReferenceEquals(listener, owner))
             {
                 try
                 {
-                    TcpClient client = listener.AcceptTcpClient();
+                    TcpClient client = owner.AcceptTcpClient();
                     ThreadPool.QueueUserWorkItem(_ => HandleClient(client));
                 }
                 catch
                 {
-                    if (!running) break;
+                    if (!running || !ReferenceEquals(listener, owner)) break;
                 }
             }
         }
