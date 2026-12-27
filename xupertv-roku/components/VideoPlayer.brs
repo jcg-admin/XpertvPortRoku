@@ -166,6 +166,12 @@ function OwnsVideoFormatEvent(event as Object, field as String) as Boolean
     src = event.GetRoSGNode()
     if src = invalid then return false
     if not src.IsSameNode(m.video) then return false
+    hasEpoch = (field = "audioFormat" and m.audioFormatHasNoticeEpoch = true) or (field = "videoFormat" and m.videoFormatHasNoticeEpoch = true)
+    if hasEpoch
+        noticeInfo = event.GetInfo()
+        if noticeInfo = invalid then return false
+        if noticeInfo.playbacknoticeepoch <> src.playbackNoticeEpoch then return false
+    end if
     return SafeStr(event.GetData()) = SafeStr(m.video[field])
 end function
 sub OnVideoFormat(event as Object)
@@ -1387,14 +1393,18 @@ sub ObserveVideoRenderer(renderer as Object)
     if not hasEpoch then hasEpoch = renderer.AddField("playbackNoticeEpoch", "integer", false)
     m.videoStateHasNoticeEpoch = false
     m.audioTracksHaveNoticeEpoch = false
+    m.audioFormatHasNoticeEpoch = false
+    m.videoFormatHasNoticeEpoch = false
     if hasEpoch
         m.videoStateHasNoticeEpoch = renderer.ObserveField("state", "OnVideoState", ["playbackNoticeEpoch"])
         m.audioTracksHaveNoticeEpoch = renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks", ["playbackNoticeEpoch"])
+        m.videoFormatHasNoticeEpoch = renderer.ObserveField("videoFormat", "OnVideoFormat", ["playbackNoticeEpoch"])
+        m.audioFormatHasNoticeEpoch = renderer.ObserveField("audioFormat", "OnAudioFormat", ["playbackNoticeEpoch"])
     end if
     if m.videoStateHasNoticeEpoch <> true then renderer.ObserveField("state", "OnVideoState")
     renderer.ObserveField("position", "OnPosition")
-    renderer.ObserveField("videoFormat", "OnVideoFormat")
-    renderer.ObserveField("audioFormat", "OnAudioFormat")
+    if m.videoFormatHasNoticeEpoch <> true then renderer.ObserveField("videoFormat", "OnVideoFormat")
+    if m.audioFormatHasNoticeEpoch <> true then renderer.ObserveField("audioFormat", "OnAudioFormat")
     if m.audioTracksHaveNoticeEpoch <> true then renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks")
 end sub
 
@@ -1510,7 +1520,9 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         m.rendererVodSeries = currentSeries
     end if
     ' Sólo se pueden identificar avisos encolados antes del cambio de fuente.
-    if m.videoStateHasNoticeEpoch = true or m.audioTracksHaveNoticeEpoch = true then m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
+    if m.videoStateHasNoticeEpoch = true or m.audioTracksHaveNoticeEpoch = true or m.audioFormatHasNoticeEpoch = true or m.videoFormatHasNoticeEpoch = true
+        m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
+    end if
     m.vodPreviousNativeDuration = m.video.duration
     m.video.content = content
     if not isLive then m.vodSourceInstalled = true

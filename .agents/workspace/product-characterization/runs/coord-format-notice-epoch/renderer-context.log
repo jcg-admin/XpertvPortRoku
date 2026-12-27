@@ -1,0 +1,37 @@
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+PASS {"actual":"replacement","expected":"replacement","label":"Terminal direct attempt installs a different renderer"}
+PASS {"actual":true,"expected":true,"label":"Old video is cleared and unobserved after replacement"}
+PASS {"actual":true,"expected":true,"label":"Replacement inherits viewport and five observers"}
+PASS {"actual":true,"expected":true,"label":"Replacement occupies the same slot between siblings"}
+PASS {"actual":true,"expected":true,"label":"VOD enables trick play but keeps native UI disabled"}
+PASS {"actual":true,"expected":true,"label":"One install enters normal playback and watchdog"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Creation failure reuses the previous renderer without loss"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Pending seek keeps the existing renderer and request"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Rejected replacement keeps original node and never adds a child"}
+PASS {"actual":1,"expected":1,"label":"Rejected replacement performs exactly one launch write"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Normal finish does not renew the renderer"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Different title after failure does not renew the renderer"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Same episode ID in different series is not a retry"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Same node and state cannot publish an older queue snapshot"}
+PASS {"actual":"loading","expected":"loading","label":"An empty snapshot cannot publish a contextual state"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":"playing","expected":"playing","label":"A current snapshot publishes matching state"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"State remains playable after rejected field"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"State remains playable after rejected subscription"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":"playing","expected":"playing","label":"A change after the epoch switch carries no producer identity"}
+FAILURES= 0
+SUMMARY context 19 PASS 0 FAIL
