@@ -107,7 +107,17 @@ def validate(stage, inventory, *, owned=False):
     for line in (*version_lines, "bs_const=CONST_DEBUG=false"):
         if manifest.splitlines().count(line) != 1:
             raise ValueError(f"Invalid candidate manifest: {line}")
-    if not (stage / "components/Tasks/XuperTask.xml").is_file():
+    if owned:
+        transport = "components/Tasks/PortalRequestTask.xml"
+        script = "components/Tasks/PortalRequestTask.brs"
+        if not {transport, script} <= inventory:
+            raise ValueError("Missing owned product transport")
+        node = ET.parse(stage / transport).getroot()
+        if (node.tag != "component" or node.get("name") != "PortalRequestTask"
+                or node.get("extends") != "Task"
+                or not any(child.get("uri") == "pkg:/" + script for child in node.findall("script"))):
+            raise ValueError("Invalid owned product transport")
+    elif not (stage / "components/Tasks/XuperTask.xml").is_file():
         raise ValueError("Missing product transport")
     entrypoint = OWNED_ENTRYPOINT if owned else LEGACY_ENTRYPOINT
     if {OWNED_ENTRYPOINT, LEGACY_ENTRYPOINT} <= inventory:
