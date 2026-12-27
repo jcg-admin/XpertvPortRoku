@@ -5,8 +5,8 @@ sub init()
     m.avcMark = m.top.FindNode("avcMark")
     m.hevcMark = m.top.FindNode("hevcMark")
     m.status = m.top.FindNode("status")
-    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3"), m.top.FindNode("opt4")]
-    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3"), m.top.FindNode("optBg4")]
+    m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3")]
+    m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3")]
     m.idx = 0
     m.confirmAction = ""
     m.pinDlg = invalid
@@ -15,15 +15,10 @@ sub init()
     m.pinResetTimer = invalid
     m.pinResetDlg = invalid
     m.pinResetMessage = ""
-    m.bridgeDlg = invalid
-    m.bridgePingTask = invalid
     m.top.ObserveField("visible", "OnSettingsShown")
 end sub
 sub OnSettingsShown(event as Object)
-    if event.GetData() <> true
-        if m.top.visible <> true then RetireBridgePing()
-        return
-    end if
+    if event.GetData() <> true then return
     if m.top.visible = false then return
     ShowConnectionSnapshot(CreateObject("roDeviceInfo"))
     hw = Hardware_Detect()
@@ -40,15 +35,14 @@ sub OnSettingsShown(event as Object)
     m.codec.color = guidance.color
     m.codec.text = guidance.text
     m.codec2.text = ""
-    if guidance.needsBridgeNote
+    if guidance.alternativeNote <> ""
         m.codec2.color = "0x56CCF2FF"
-        m.codec2.text = SettingsBridgeCodecNote(PcBridge_LoadHost() <> "")
+        m.codec2.text = guidance.alternativeNote
     end if
     m.labels[2].text = Tern(v4a10(), "   PIN +18 configurado", "   Configurar PIN +18")
     m.labels[3].visible = v4a10()
     m.bgs[3].visible = m.labels[3].visible
-    if not m.labels[3].visible and m.idx = 3 then m.idx = 4
-    RefreshBridgeLabel()
+    if not m.labels[3].visible and m.idx = 3 then m.idx = 2
     m.status.text = ""
     HighlightSettings()
 end sub
@@ -60,21 +54,13 @@ sub ShowConnectionSnapshot(deviceInfo as Object)
     m.top.FindNode("networkDiagnostic").text = presentation.networkText
     m.top.FindNode("observabilityDiagnostic").text = presentation.limitsText
 end sub
-sub RefreshBridgeLabel()
-    bh = PcBridge_LoadHost()
-    if bh = ""
-        m.labels[4].text = "   Puente PC (para HEVC): Desactivado   (OK para configurar)"
-    else
-        m.labels[4].text = "   Puente PC (para HEVC): " + bh + "   (OK probar / cambiar IP)"
-    end if
-end sub
 function CodecMarkColor(value as Dynamic) as String
     if value = invalid then return "0x94A3B8FF"
     if value = true then return "0x34D399FF"
     return "0xFF5A6EFF"
 end function
 sub HighlightSettings()
-    for i = 0 to 4
+    for i = 0 to m.labels.Count() - 1
         active = (i = m.idx and m.labels[i].visible)
         m.bgs[i].color = Tern(active, THEME_ACCENT(), "0x0D162BFF")
         m.labels[i].color = Tern(active, "0xFFFFFFFF", "0xE2E8F0FF")
@@ -83,7 +69,6 @@ end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
     if key = "back"
-        RetireBridgePing()
         m.top.action = "close"
         return true
     end if
@@ -123,93 +108,8 @@ sub ActivateSetting()
         m.top.GetScene().dialog = dlg
     else if m.idx = 2 and not v4a10()
         OpenPin("create1", "Crear PIN +18", "Escribe un PIN numérico de 4 dígitos.")
-    else if m.idx = 4
-        OpenBridgeDialog()
     else
         OpenPin("current", "Cambiar PIN +18", "Escribe el PIN actual.")
-    end if
-end sub
-sub OpenBridgeDialog()
-    dlg = CreateObject("roSGNode", "StandardKeyboardDialog")
-    dlg.title = "Puente PC para HEVC"
-    cur = PcBridge_LoadHost()
-    dlg.message = ["Con XuperTV-Puente-PC abierto, escribe la dirección de tu PC en formato IP:puerto."]
-    dlg.text = cur
-    dlg.buttons = ["Probar y Guardar", "Desactivar", "Cancelar"]
-    m.bridgeDlg = dlg
-    dlg.ObserveField("buttonSelected", "OnBridgeDlgButton")
-    dlg.ObserveField("wasClosed", "OnBridgeDlgClosed")
-    m.top.GetScene().dialog = dlg
-end sub
-sub OnBridgeDlgButton(event as Object)
-    dlg = event.GetRoSGNode()
-    if dlg = invalid or m.bridgeDlg = invalid or not dlg.isSameNode(m.bridgeDlg) then return
-    idx = event.GetData()
-    textVal = SafeStr(dlg.text).Trim()
-    CloseBridgeDlg(dlg)
-    if idx = 0
-        if textVal = "" then return
-        PcBridge_SaveHost(textVal)
-        RefreshBridgeLabel()
-        TestBridgeConnection()
-    else if idx = 1
-        RetireBridgePing()
-        PcBridge_SaveHost("off")
-        RefreshBridgeLabel()
-        m.status.color = "0x94A3B8FF"
-        m.status.text = "Puente PC desactivado."
-    end if
-end sub
-sub OnBridgeDlgClosed(event as Object)
-    dlg = event.GetRoSGNode()
-    if dlg = invalid or m.bridgeDlg = invalid or not dlg.isSameNode(m.bridgeDlg) then return
-    CloseBridgeDlg(dlg)
-end sub
-sub CloseBridgeDlg(dlg as Object)
-    dlg.UnobserveField("buttonSelected")
-    dlg.UnobserveField("wasClosed")
-    dlg.close = true
-    m.bridgeDlg = invalid
-    m.top.SetFocus(true)
-end sub
-sub RetireBridgePing()
-    task = m.bridgePingTask
-    m.bridgePingTask = invalid
-    if task = invalid then return
-    task.UnobserveField("result")
-    task.control = "STOP"
-end sub
-sub TestBridgeConnection()
-    RetireBridgePing()
-    host = PcBridge_LoadHost()
-    if host = "" then return
-    m.status.color = "0x56CCF2FF"
-    m.status.text = "Probando conexión con Puente PC (" + host + ")..."
-    t = CreateObject("roSGNode", "BridgeTask")
-    t.action = "ping"
-    t.bridgeHost = host
-    t.ObserveField("result", "OnBridgePingResult")
-    m.bridgePingTask = t
-    t.control = "RUN"
-end sub
-sub OnBridgePingResult(event as Object)
-    if m.top.visible <> true then return
-    task = m.bridgePingTask
-    if task = invalid then return
-    source = event.GetRoSGNode()
-    if source = invalid then return
-    if not task.IsSameNode(source) then return
-    host = PcBridge_LoadHost()
-    RetireBridgePing()
-    if host = "" or host <> task.bridgeHost then return
-    res = event.GetData()
-    if res <> invalid and res.ok = true
-        enc = SafeStr(res.encoder)
-        m.status.color = "0x34D399FF"
-        m.status.text = "✓ Puente PC conectado en " + host + " (codificador: " + enc + "). Listo para películas HEVC."
-    else
-        m.status.color = "0xFF5A6EFF"
-        m.status.text = "No responde el Puente PC en " + host + ". Abre XuperTV-Puente-PC.exe en tu PC (y permite puerto 8787 en Firewall)."
     end if
 end sub
 sub OnConfirmChoice(event as Object)

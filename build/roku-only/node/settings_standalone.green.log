@@ -1,0 +1,5 @@
+PASS {"actual":0,"expected":0,"label":"Standalone Settings never reads an optional desktop host"}
+PASS {"actual":true,"expected":true,"label":"Codec guidance stays native without desktop instructions"}
+PASS {"actual":2,"expected":2,"label":"Hidden Change PIN returns focus to Configure PIN"}
+PASS {"actual":true,"expected":true,"label":"H.264 native capability remains visible"}
+FAILURES= 0

@@ -61,11 +61,6 @@
       <Font role="font" uri="font:BoldSystemFontFile" size="26" />
     </Label>
 
-    <Rectangle id="optBg4" translation="[190,800]" width="1540" height="64" color="0x0D162BFF" />
-    <Label id="opt4" text="   Puente PC (HEVC): 192.168.0.37:8787" translation="[190,800]" width="1540" height="64" vertAlign="center" color="0xFFFFFFFF">
-      <Font role="font" uri="font:BoldSystemFontFile" size="26" />
-    </Label>
-
     <Label id="status" translation="[190,878]" width="1540" height="62" color="0x94A3B8FF" wrap="true">
       <Font role="font" uri="font:SystemFontFile" size="22" />
     </Label>
