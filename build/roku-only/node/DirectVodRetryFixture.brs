@@ -15,7 +15,7 @@ sub Main()
     m.vodUrls = ["synthetic-original", "synthetic-alternate"]
     m.vodHeaders = {testContext:"default"}
     m.vodUrlHeaders = [{testContext:"original"}, {testContext:"alternate"}]
-    sourceError = {sender:original, value:"error", GetRoSGNode:RendererNoticeNode, GetData:RendererNoticeData}
+    sourceError = CaptureRendererState(original, "error")
     OnVideoState(sourceError)
     check_value("Owned error advances to the direct alternate index", 1, m.vodUrlIdx)
     check_value("Fallback preserves the alternate route and matching context", true, m.vodDirectUrl = "synthetic-alternate" and m.vodDirectHeaders.testContext = "alternate")

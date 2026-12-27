@@ -35,16 +35,27 @@ sub SubOff()
 end sub
 sub SetHttpAgent(agent as Object)
 end sub
-sub TrackObserver(field as String, callback as String)
+function HasRendererField(field as String) as Boolean
+    return m.DoesExist(field)
+end function
+function AddRendererField(field as String, fieldType as String, alwaysNotify as Boolean) as Boolean
+    if m.rejectAddField = true then return false
+    m[field] = 0
+    return true
+end function
+function TrackObserver(field as String, callback as String, infoFields = invalid as Dynamic) as Boolean
+    if infoFields <> invalid and m.rejectContextObserver = true then return false
     m.observers[field] = callback
-end sub
+    if field = "state" then m.stateContextFields = infoFields
+    return true
+end function
 sub UntrackObserver(field as String)
     m.unobserved.Push(field)
     m.observers.Delete(field)
 end sub
 function CreateFixtureRenderer() as Dynamic
     if m.createFails then return invalid
-    return {identity:"replacement", visible:true, IsSameNode:SameRenderer, SetHttpAgent:SetHttpAgent, ObserveField:TrackObserver, observers:{}}
+    return {identity:"replacement", visible:true, IsSameNode:SameRenderer, SetHttpAgent:SetHttpAgent, ObserveField:TrackObserver, HasField:HasRendererField, AddField:AddRendererField, observers:{}}
 end function
 function AppendRenderer(node as Object) as Boolean
     m.attached = node
@@ -58,7 +69,7 @@ function RemoveRenderer(node as Object) as Boolean
     return true
 end function
 sub SetupRenderer(state as String)
-    m.video = {id:"video", identity:"original", state:state, width:1044, height:588, translation:[340,146], enableUI:false, enableTrickPlay:false, control:"stop", content:{}, SetHttpAgent:SetHttpAgent, UnobserveField:UntrackObserver, unobserved:[], ObserveField:TrackObserver, observers:{}, IsSameNode:SameRenderer}
+    m.video = {id:"video", identity:"original", state:state, width:1044, height:588, translation:[340,146], enableUI:false, enableTrickPlay:false, control:"stop", content:{}, SetHttpAgent:SetHttpAgent, UnobserveField:UntrackObserver, unobserved:[], ObserveField:TrackObserver, HasField:HasRendererField, AddField:AddRendererField, observers:{}, IsSameNode:SameRenderer}
     m.videoFrame = {AppendChild:AppendRenderer, RemoveChild:RemoveRenderer, ReplaceChild:ReplaceRenderer, GetChildCount:GetRendererCount, GetChild:GetRenderer, children:[{identity:"before", IsSameNode:SameRenderer},m.video,{identity:"after", IsSameNode:SameRenderer}]}
     ObserveVideoRenderer(m.video)
     m.playWrites = 0
@@ -86,7 +97,9 @@ sub DispatchFreshRendererState(renderer as Object, state as String)
 end sub
 function CaptureRendererState(renderer as Object, state as String) as Object
     info = {}
-    if renderer.playbackNoticeEpoch <> invalid then info.playbacknoticeepoch = renderer.playbackNoticeEpoch
+    if renderer.stateContextFields <> invalid
+        if renderer.stateContextFields[0] = "playbackNoticeEpoch" then info.playbacknoticeepoch = renderer.playbackNoticeEpoch
+    end if
     return {sender:renderer, value:state, info:info, GetRoSGNode:RendererNoticeNode, GetData:RendererNoticeData, GetInfo:RendererNoticeInfo}
 end function
 function RendererNoticeInfo() as Object
@@ -138,7 +151,7 @@ sub Main()
     if CheckRendererHandoff()
         SetupRenderer("error")
         original = m.video
-        oldNotice = {sender:original, value:"playing", GetRoSGNode:RendererNoticeNode, GetData:RendererNoticeData}
+        oldNotice = CaptureRendererState(original, "playing")
         m.playStartedAt = 0
         m.osd = {visible:false}
         m.vodPlaybackState = "PLAYBACK_LOADING"
@@ -182,6 +195,34 @@ sub Main()
         check_value("An empty snapshot cannot publish a contextual state", "loading", m.projection)
         OnVideoState(freshNotice)
         check_value("A current snapshot publishes matching state", "playing", m.projection)
+    end if
+    if CheckContextRegistrationFallback()
+        for each rejectedOperation in ["field", "subscription"]
+            SetupRenderer("finished")
+            original = m.video
+            original.observers.Clear()
+            original.Delete("playbackNoticeEpoch")
+            original.rejectAddField = rejectedOperation = "field"
+            original.rejectContextObserver = rejectedOperation = "subscription"
+            ObserveVideoRenderer(original)
+            m.playStartedAt = 0
+            m.osd = {visible:false}
+            m.vodPlaybackState = "PLAYBACK_LOADING"
+            PlayUrl("legacy-observer", invalid, false, "mp4")
+            original.state = "playing"
+            DispatchFreshRendererState(original, "playing")
+            check_value("State remains playable after rejected " + rejectedOperation, true, m.videoStateHasNoticeEpoch = false and original.stateContextFields = invalid and m.projection = "playing")
+        end for
+        SetupRenderer("finished")
+        original = m.video
+        m.playStartedAt = 0
+        m.osd = {visible:false}
+        m.vodPlaybackState = "PLAYBACK_LOADING"
+        PlayUrl("new-source", invalid, false, "mp4")
+        original.state = "playing"
+        oldProducerAfterSwitch = CaptureRendererState(original, "playing")
+        OnVideoState(oldProducerAfterSwitch)
+        check_value("A change after the epoch switch carries no producer identity", "playing", m.projection)
     end if
     print "FAILURES="; m.failures.ToStr()
 end sub

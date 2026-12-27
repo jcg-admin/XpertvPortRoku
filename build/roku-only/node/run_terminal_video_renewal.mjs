@@ -21,6 +21,7 @@ assert.equal(launch.split(playWrite).length, 2);
 const parts = [launch.replace(playWrite, "RecordPlayWrite()\n    " + playWrite)];
 parts.push(`function CheckRendererHandoff() as Boolean\nreturn ${phase === "handoff"}\nend function`);
 parts.push(`function CheckQueuedNoticeContext() as Boolean\nreturn ${phase.endsWith("context")}\nend function`);
+parts.push(`function CheckContextRegistrationFallback() as Boolean\nreturn ${phase === "context"}\nend function`);
 if (phase === "handoff" || phase.endsWith("context")) parts.push(routine(player, "OnVideoState"));
 else parts.push("sub OnVideoState(event as Object)\nend sub");
 parts.push(routine(player, "ObserveVideoRenderer"), routine(player, "RenewTerminalVodRenderer")
@@ -44,6 +45,7 @@ try {
     ...Array(3).fill(phase === "red-transaction" || phase === "red-retry-scope" ? "FAIL" : "PASS")];
   if (phase === "handoff") expected.push(...Array(4).fill("PASS"));
   if (phase.endsWith("context")) expected.push(phase === "red-context" ? "FAIL" : "PASS", phase === "red-context" ? "FAIL" : "PASS", "PASS");
+  if (phase === "context") expected.push(...Array(3).fill("PASS"));
   const fails = expected.filter((mark) => mark === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

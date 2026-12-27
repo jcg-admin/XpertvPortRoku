@@ -1314,7 +1314,13 @@ sub OnVodUrlSet(event as Object)
     PlayUrl(url, invalid, false, StreamFormatForUrl(url))
 end sub
 sub ObserveVideoRenderer(renderer as Object)
-    renderer.ObserveField("state", "OnVideoState")
+    hasEpoch = renderer.HasField("playbackNoticeEpoch")
+    if not hasEpoch then hasEpoch = renderer.AddField("playbackNoticeEpoch", "integer", false)
+    m.videoStateHasNoticeEpoch = false
+    if hasEpoch
+        m.videoStateHasNoticeEpoch = renderer.ObserveField("state", "OnVideoState", ["playbackNoticeEpoch"])
+    end if
+    if m.videoStateHasNoticeEpoch <> true then renderer.ObserveField("state", "OnVideoState")
     renderer.ObserveField("position", "OnPosition")
     renderer.ObserveField("videoFormat", "OnVideoFormat")
     renderer.ObserveField("audioFormat", "OnAudioFormat")
@@ -1429,6 +1435,8 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         m.rendererVodTitle = currentTitle
         m.rendererVodSeries = currentSeries
     end if
+    ' Sólo se pueden identificar avisos encolados antes del cambio de fuente.
+    if m.videoStateHasNoticeEpoch = true then m.video.playbackNoticeEpoch = m.video.playbackNoticeEpoch + 1
     m.video.content = content
     if not isLive then m.vodSourceInstalled = true
     SetPlaybackUiState("loading")
@@ -1523,6 +1531,11 @@ sub OnVideoState(event as Object)
     src = event.GetRoSGNode()
     if src = invalid or m.video = invalid then return
     if not src.IsSameNode(m.video) then return
+    if m.videoStateHasNoticeEpoch = true
+        noticeInfo = event.GetInfo()
+        if noticeInfo = invalid then return
+        if noticeInfo.playbacknoticeepoch <> src.playbackNoticeEpoch then return
+    end if
     if m.osdMode = "vod"
         if m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
         ' El video sigue siendo de la sesión previa hasta la respuesta.
