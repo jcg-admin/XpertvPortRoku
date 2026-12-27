@@ -1,0 +1,4 @@
+FAIL {"actual":4,"expected":2,"label":"Episode rows cannot contain scalar payload entries"}
+PASS {"actual":"fixture-poster","expected":"fixture-poster","label":"First episode still inherits its series poster"}
+PASS {"actual":true,"expected":true,"label":"Terminal response consumes owned task"}
+FAILURES= 1
