@@ -6,7 +6,10 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 const [brs, source, sceneSource, phase = "green"] = process.argv.slice(2);
 assert.ok(["green", "red"].includes(phase));
-const app = readFileSync(source, "utf8");
+let app = readFileSync(source, "utf8");
+if (!/^sub RetireSearchTask\(/mi.test(app)) {
+  app += "\n" + readFileSync(join(dirname(source), "SearchCatalog.brs"), "utf8");
+}
 const code = ["EnterContent", "RetireSearchTask", "RetireCatalogItemTask"].map((name) => {
   const match = app.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "im"));
   assert.ok(match, name);

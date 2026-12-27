@@ -3,10 +3,13 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 const [brs, source, phase = "green"] = process.argv.slice(2);
 assert.ok(["green", "red"].includes(phase));
-const app = readFileSync(source, "utf8");
+let app = readFileSync(source, "utf8");
+if (!/^sub RetireSearchTask\(/mi.test(app)) {
+  app += "\n" + readFileSync(join(dirname(source), "SearchCatalog.brs"), "utf8");
+}
 const code = ["EnterContent", "SetSection", "OnSearchClosed", "RetireSearchTask", ...(phase === "green" ? ["RetireCatalogItemTask"] : [])].map((name) => {
   const match = app.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "im"));
   assert.ok(match, name);

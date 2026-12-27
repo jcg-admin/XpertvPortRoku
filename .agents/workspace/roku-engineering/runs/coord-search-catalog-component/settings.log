@@ -1,0 +1,11 @@
+PASS {"actual":"history","expected":"history","label":"history keeps its content identity"}
+PASS {"actual":0,"expected":0,"label":"history returns rail cursor to active section"}
+PASS {"actual":"synthetic-row","expected":"synthetic-row","label":"history retains catalog rows"}
+PASS {"actual":true,"expected":true,"label":"history returns focus once"}
+PASS {"actual":true,"expected":true,"label":"history keeps request retirement"}
+PASS {"actual":"search","expected":"search","label":"search keeps its content identity"}
+PASS {"actual":1,"expected":1,"label":"search returns rail cursor to active section"}
+PASS {"actual":"synthetic-row","expected":"synthetic-row","label":"search retains catalog rows"}
+PASS {"actual":true,"expected":true,"label":"search returns focus once"}
+PASS {"actual":true,"expected":true,"label":"search keeps request retirement"}
+FAILURES= 0

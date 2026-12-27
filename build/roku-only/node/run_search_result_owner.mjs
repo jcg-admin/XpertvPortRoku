@@ -7,7 +7,10 @@ import {dirname, join, resolve} from "node:path";
 
 const [interpreter, path, phase] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
-const source = readFileSync(path, "utf8");
+let source = readFileSync(path, "utf8");
+if (!/^sub RetireSearchTask\(/mi.test(source) && phase === "green") {
+  source += "\n" + readFileSync(join(dirname(path), "SearchCatalog.brs"), "utf8");
+}
 const nodes = [...source.matchAll(/^(?:sub|function) (?:OnSearchResp|OnSearchErr|TakeOwnedSearchTask|AppendSearchRows|IsLocked)\([^\r\n]*\)[\s\S]*?^end (?:sub|function)/gm)];
 assert.equal(nodes.length, phase === "green" ? 5 : 4);
 const utilities = readFileSync(join(dirname(path), "../source/ChannelUtilities.brs"), "utf8");
