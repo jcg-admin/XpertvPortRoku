@@ -23,6 +23,7 @@ BRIDGE_COMPANION_SOURCES = (
     "BridgeSessionRetirement.cs",
     "BridgeFfmpegLifecycle.cs",
     "BridgeHlsFileReads.cs",
+    "BridgeUiUpdates.cs",
 )
 EXPECTED = "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
 
