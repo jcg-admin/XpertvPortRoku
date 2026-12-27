@@ -99,6 +99,53 @@ El ejecutor comprueba de nuevo las huellas antes de extraer. La caché
 no concede aprobación para Staging, Production ni los lotes de BLD07.
 
 
+Custodia offline de FFmpeg y FFprobe para Windows x64
+---------------------------------------------------
+
+FFmpeg y FFprobe deben proceder de **una sola distribución y versión
+adjudicadas** para Windows x64. Las huellas de ``support.sha256``
+identifican insumos históricos; no son pines de Windows. No hay un par
+Windows admitido en este corte. Antes de usarlo, coteja la procedencia
+y la huella de la distribución con la fuente oficial o el distribuidor
+adjudicado y conserva la autorización junto con las huellas exactas
+de ambos ejecutables. No uses sólo el nombre, una versión declarada o la
+primera coincidencia en ``PATH``.
+
+El manifiesto adjudicado usa este contrato (los valores son ejemplos,
+no pines operativos):
+
+.. code-block:: json
+
+   {
+     "schema": "xpr_media_tools_v1",
+     "platform": "windows-x64",
+     "version": "VERSION_EXACTA",
+     "source_url": "https://distribuidor.example.invalid/ffmpeg-release.zip",
+     "sha256": {
+       "ffmpeg.exe": "SHA256_DE_FFMPEG",
+       "ffprobe.exe": "SHA256_DE_FFPROBE"
+     }
+   }
+
+Con el SHA-256 del **manifiesto completo** adjudicado por un canal
+independiente, verifica los dos archivos de la misma carpeta privada::
+
+   python3 -B build/toolchain/verify_media_tools.py \
+       --manifest "/ruta/pines multimedia.json" \
+       --manifest-sha256 SHA256_DEL_MANIFIESTO_ADJUDICADO \
+       --artifact-root "/ruta/insumos multimedia/bin"
+
+El verificador no descarga, extrae, instala ni ejecuta archivos.
+``VERIFIED_BYTES_ONLY`` sólo confirma coincidencia con los pines; no
+demuestra por sí solo la autenticidad de la URL, la versión reportada,
+el funcionamiento en Windows ni los codificadores necesarios. Para
+activar el perfil de prueba todavía se requiere corroborar en Windows
+la versión de los dos binarios verificados y las capacidades de
+FFmpeg (entre ellas ``libx264`` y AAC), y ejecutar el control local con
+medios sintéticos por separado. No habilita acceso a proveedor,
+distribución ni Roku físico.
+
+
 Entorno Python y controles funcionales
 ---------------------------------------
 
