@@ -48,5 +48,11 @@ sub Main()
         end for
         check_value("Keep valid neighboring history rows in order", "First,Second", labels.Join(","))
     end if
+    if IncludeMissingKeyCase()
+        m.registry.data = {}
+        HistoryAdd({name:"First anonymous movie"}, "vod")
+        HistoryAdd({name:"Second anonymous movie"}, "vod")
+        check_value("Unidentified films are not assumed to be the same entry", "vod:Second anonymous movie,vod:First anonymous movie", DescribeHistory())
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
