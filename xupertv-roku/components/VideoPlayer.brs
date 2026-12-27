@@ -253,6 +253,8 @@ sub SeekBy(secs as Integer)
     if m.vodDuration > 0
         lastSafePosition = m.vodDuration - 2
         if lastSafePosition < 0 then lastSafePosition = 0
+        ' Un avance al final no debe devolver la reproducción hacia atrás.
+        if secs > 0 and lastSafePosition > 0 and posn >= lastSafePosition then return
         if target > lastSafePosition then target = lastSafePosition
     end if
     m.video.seek = target
