@@ -61,5 +61,21 @@ sub Main()
     check_value("Current playing applies pending seek", 32, m.video.seek)
     check_value("Current playing retires pending seek", 0, m.pendingVodSeek)
     check_value("Current playing publishes playback", "PLAYBACK_PLAYING", m.vodPlaybackState)
+    for each oldState in ["playing", "buffering", "paused"]
+        m.vodIgnoreTerminal = true
+        m.vodSourceInstalled = false
+        m.vodPlaybackState = "PLAYBACK_LOADING"
+        m.top.state = "loading"
+        m.video = {state:oldState, content:{title:"previous"}, seek:0}
+        m.pendingVodSeek = 32
+        m.uiPaused = false
+        m.spinner.visible = true
+        OnVideoState({GetData:state_data,data:oldState})
+        check_value("Previous " + oldState + " cannot project before source installation", true, m.top.state = "loading" and m.vodPlaybackState = "PLAYBACK_LOADING" and m.vodIgnoreTerminal and m.pendingVodSeek = 32 and m.video.seek = 0 and not m.uiPaused and m.spinner.visible)
+    end for
+    m.vodSourceInstalled = true
+    m.video.state = "playing"
+    OnVideoState({GetData:state_data,data:"playing"})
+    check_value("Installed source publishes playing and applies its seek", true, m.top.state = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.pendingVodSeek = 0 and m.video.seek = 32)
     print "FAILURES="; m.failures.ToStr()
 end sub
