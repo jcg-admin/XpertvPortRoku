@@ -44,11 +44,18 @@ try {
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
-  console.log(result.stdout.trim());
   const expected = Array(9).fill("PASS");
   if (phase !== "before") expected.push(phase === "intent-red" ? "FAIL" : "PASS", "PASS");
   if (checkTrailing) expected.push(phase === "trailing-red" ? "FAIL" : "PASS", "PASS", "PASS");
   assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), expected);
+  const stdout = result.stdout.trim();
+  const summary = [...stdout.matchAll(/^FAILURES=[ \t]*(\d+)[ \t]*\r?$/gm)];
+  assert.equal(summary.length, 1, "Expected exactly one failure summary");
+  assert.equal(summary[0].index + summary[0][0].length, stdout.length,
+    "Expected failure summary as the final output record");
+  assert.equal(Number(summary[0][1]), expected.filter((row) => row === "FAIL").length,
+    "Failure summary disagrees with the expected outcomes");
+  console.log(stdout);
 } finally {
   rmSync(lab, {recursive: true, force: true});
 }
