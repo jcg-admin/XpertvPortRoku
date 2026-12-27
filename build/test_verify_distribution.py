@@ -7,6 +7,9 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+
+import verify_distribution as verifier
 
 
 VERIFIER = Path(__file__).with_name("verify_distribution.py")
@@ -92,6 +95,26 @@ class VerifyDistributionTest(unittest.TestCase):
         self.manifest["products"]["roku"]["version"] = "../outside"
         self.write_fixture()
         self.rejected("version")
+
+    def test_checksums_cover_the_bytes_parsed_as_manifest(self):
+        filename = "build-manifest.json"
+        replacement = json.dumps({**self.manifest, "git_revision": "2" * 40}).encode()
+        checksums = self.checksums.read_bytes().replace(
+            sha256((self.root / filename).read_bytes()).hexdigest().encode(),
+            sha256(replacement).hexdigest().encode(),
+        )
+        read = verifier.read_small
+
+        def read_and_replace(path):
+            data = read(path)
+            if path.name == filename:
+                path.write_bytes(replacement)
+                self.checksums.write_bytes(checksums)
+            return data
+
+        with patch.object(verifier, "read_small", side_effect=read_and_replace):
+            with self.assertRaisesRegex(ValueError, "Digest differs: build-manifest.json"):
+                verifier.verify(self.root, REVISION)
 
     def test_rejects_extraneous_file(self):
         (self.root / "untracked-release.txt").touch()
