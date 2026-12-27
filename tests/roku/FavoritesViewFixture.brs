@@ -34,8 +34,10 @@ function Tern(cond as Boolean, yes as String, no as String) as String
     return no
 end function
 sub ShowUiNotice(message as String)
+    m.lastNotice = message
 end sub
 function ToggleFavItem(item as Object) as Boolean
+    if ItemCode(item) = "" then return false
     m.favList = []
     return false
 end function
@@ -49,7 +51,7 @@ sub Configure(section as String, category as Integer, favorite as Boolean)
     m.navCursor = 0
     m.catIdx = category
     m.categories = [{isFav:favorite}]
-    m.items = [{name:"synthetic"}]
+    m.items = [{name:"synthetic", channelCode:"channel-1"}]
     m.favList = m.items
     m.gridIdx = 0
     m.rowOffset = 0
@@ -94,6 +96,13 @@ sub Main()
             ToggleFav()
             check_value("Inline category in " + state + " cannot mutate a retained favorite", 1, m.favList.Count())
         end for
+    end if
+    if IncludeMissingFavoriteId()
+        Configure("vivo", 0, false)
+        m.items = [{name:"Unavailable source"}]
+        m.lastNotice = ""
+        ToggleFav()
+        check_value("An unidentified channel does not announce a favorite removal", "", m.lastNotice)
     end if
     print "FAILURES="; m.failures
 end sub
