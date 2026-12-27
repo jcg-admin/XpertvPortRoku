@@ -136,6 +136,40 @@ internal sealed partial class Replay
             "Delayed cleanup removes the partial workspace and leaves successor bytes intact");
     }
 
+    private sealed class AbandonedWrite : MemoryStream
+    {
+        internal Action BeforeFailure;
+        public override void Write(byte[] buffer, int offset, int count)
+        {
+            if (BeforeFailure != null) BeforeFailure();
+            throw new IOException("synthetic disconnect");
+        }
+    }
+
+    private static void CheckAbandonedStartup(bool replaced)
+    {
+        var bridge = new Replay();
+        int retired = 0, successorEffects = 0;
+        bridge.activeFfmpeg = new Process { Exited = true, Observe = _ => retired++ };
+        var successor = new Process { Exited = true, Observe = _ => successorEffects++ };
+        bool ioFailed = false;
+        using (var transport = new AbandonedWrite())
+        {
+            if (replaced) transport.BeforeFailure = () =>
+            {
+                bridge.KillActiveStream(null, null, 7L);
+                bridge.activeSid = "same";
+                bridge.activeFfmpeg = successor;
+            };
+            try { bridge.SendStartup(transport, 7L, "same", () => true); }
+            catch (IOException) { ioFailed = true; }
+        }
+        Check(ioFailed && retired == 3 &&
+            (replaced ? bridge.activeFfmpeg == successor && successorEffects == 0 : bridge.activeFfmpeg == null),
+            replaced ? "Abandoned response cannot retire successor with reused SID" :
+                "Failed response write retires the startup producer");
+    }
+
     private void StopTcpListener() { running = false; }
 
     private static void CheckFormShutdown()
@@ -244,6 +278,8 @@ internal sealed partial class Replay
             CheckRetirement(false);
             CheckRetiredSessionCannotStopSuccessor(successor);
             CheckFailedProducerReplacement(root);
+            CheckAbandonedStartup(true);
+            CheckAbandonedStartup(false);
 
             var repeatedStop = new Replay { activeDir = successor };
             int queued = 0;

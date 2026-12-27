@@ -67,6 +67,14 @@ def main():
             raise ValueError("Could not apply exact original mutation")
         last = fragment.rindex(old)
         fragment = fragment[:last] + fragment[last:].replace(old, "", 1)
+    success_start = text.index("                        // No bloquear la sustitución")
+    success_end = text.index("\n                        return;", success_start)
+    fragment += (
+        "private void SendStartup(Stream ns, long owner, string sid, Func<bool> current) {\n"
+        + 'const string okJson = "{}";\n'
+        + text[success_start:success_end] + "\n"
+        + "}\n"
+    )
     declarations = output / "Declarations.cs"
     fixture = HERE / "Replay.cs"
     preamble = ("using System; using System.IO; using System.Text; using System.Diagnostics; using System.Threading;\n"
