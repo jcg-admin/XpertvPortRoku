@@ -1,7 +1,7 @@
 """Comprueba el orden de publicación sin operaciones remotas reales."""
 
-from pathlib import Path
 import os
+from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -95,7 +95,8 @@ class BundlePublicationTest(unittest.TestCase):
             home.mkdir()
             env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
             env.update(HOME=str(home), USERPROFILE=str(home), XDG_CONFIG_HOME=str(home),
-                       GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=str(home / ".gitconfig"))
+                       GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=str(home / ".gitconfig"),
+                       LC_ALL="C", LANG="C")
             real_run = subprocess.run
 
             def local_git(*arguments):
