@@ -102,10 +102,10 @@ def check_publication_paths(git, upstream, head):
 def publication_commands(root):
     """Comparte el entorno y la lectura Git entre el integrador y el hook."""
     binary_options = dict(
-        cwd=root, check=True, capture_output=True,
+        cwd=root, check=True, capture_output=True, text=False,
         env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_NO_REPLACE_OBJECTS": "1"},
     )
-    text_options = {**binary_options, "encoding": "utf-8"}
+    text_options = {**binary_options, "text": True, "encoding": "utf-8"}
     python_options = {
         **text_options,
         "env": {**binary_options["env"], "PYTHONIOENCODING": "utf-8"},

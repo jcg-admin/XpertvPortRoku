@@ -148,6 +148,8 @@ class BundlePublicationTest(unittest.TestCase):
         def fail_tree(args, **options):
             if "ls-tree" in args:
                 self.assertFalse(options["text"])
+                self.assertNotIn("encoding", options)
+                self.assertNotIn("errors", options)
                 raise subprocess.CalledProcessError(128, args, stderr=b"missing tree: \xff\n")
             return self.runner(args, **options)
 

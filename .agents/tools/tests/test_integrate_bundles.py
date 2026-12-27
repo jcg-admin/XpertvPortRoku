@@ -235,7 +235,11 @@ class IntegrateBundlesTests(unittest.TestCase):
         target = self.commit("invalid", "invalid git gate subject")
         self.bundle("bad-gate.bundle", self.base)
         self.manifest([self.entry("bad-gate.bundle", self.base, target)], target)
-        self.assertIn("Git Gate failed", self.invoke("apply", 2))
+        self.env["PYTHONIOENCODING"] = "cp1252"
+        detail = json.loads(self.invoke("apply", 2))["detail"]
+        self.assertIn("Git Gate failed", detail)
+        self.assertIn("El asunto debe comenzar con mayúscula", detail)
+        self.assertIn("Revisión humana pendiente", detail)
         self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), self.base)
 
     def test_scope_rejects_an_off_chain_tip(self):
