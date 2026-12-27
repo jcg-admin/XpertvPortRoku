@@ -26,13 +26,17 @@ const stringify = utilities.match(/^function SafeStr\([^\r\n]*\)[\s\S]*?^end fun
 assert.equal(stringify?.length, 1);
 const lab = mkdtempSync(join(tmpdir(), "xpr-search-result-"));
 try {
-  const support = readFileSync(join(dirname(path), "../source/VodCatalogPageData.brs"), "utf8");
+  const support = nodes.some((node) => node[0].includes("MergeVodPageRows(")) ?
+    [readFileSync(join(dirname(path), "../source/VodCatalogPageData.brs"), "utf8")] : [];
   const fixtureRoot = new URL("../../../tests/roku/", import.meta.url);
   writeFileSync(join(lab, "manifest"), "title=Search response ownership\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
-  writeFileSync(entry, [...nodes.map((node) => node[0]), ...stringify, support, ...["SearchResultOwnerTests.brs", "check_value.brs"]
+  writeFileSync(entry, [...nodes.map((node) => node[0]), ...stringify, ...support, ...["SearchResultOwnerTests.brs", "check_value.brs"]
     .map((name) => {
-      const fixture = readFileSync(new URL(name, fixtureRoot), "utf8");
+      let fixture = readFileSync(new URL(name, fixtureRoot), "utf8");
+      if (phase === "red" || phase === "retry-red") {
+        fixture = fixture.replace(/    ConfigureFixture\("search"\)\n    OnSearchResp\(ResultEvent\(m.searchTask, "duplicate_hits"\)\)[\s\S]*?(?=    print "FAILURES=")/, "");
+      }
       return phase === "red" ? fixture.replace(/    ConfigureFixture\("search"\)\n    OnSearchResp\(ResultEvent\(m.searchTask, "bad_groups"\)\)[\s\S]*?    CheckSearchRetry\(\)/, "") : fixture;
     })].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
