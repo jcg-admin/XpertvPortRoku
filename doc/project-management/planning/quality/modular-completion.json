@@ -914,6 +914,25 @@
         "kind": "bright_script",
         "passed": 19
       }
+    },
+    {
+      "key": "vod-deferred-retry-seek-duration",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Acotar la reanudación explícita a una duración observada para el intento actual.",
+      "outcome": "La duración ausente o retenida no autoriza saltar; un cambio o reset observado da lugar a un solo salto acotado. La búsqueda manual lo cancela.",
+      "residual": "No hay salto sin nuevos avisos vigentes. Falta identificar el origen real del dato de duración en un Video reutilizado y verificar el salto físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "e6142eb0cdefc6f51fdfb8f68c959ca61e5dd92c",
+        "path": ".agents/workspace/product-characterization/runs/coord-bounded-vod-seek/bounded-green.log",
+        "sha256": "89d056b487fb06a4c7af0c7735346c60236acac96372a67794a8da1b69a94348",
+        "kind": "bright_script",
+        "passed": 33
+      }
     }
   ]
 }
