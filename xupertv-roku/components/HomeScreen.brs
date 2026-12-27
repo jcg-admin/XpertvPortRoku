@@ -2444,9 +2444,12 @@ sub CycleVodFilter()
     end if
     VodFilterPref_Save(m.vodFilter)
     m.vodAutoFetchCount = 0
-    firstPagePending = IsVodSection(m.NAV[m.navIdx].id) and not m.seriesMode and m.vodLoadingMore = true and m.itemTask <> invalid and m.pendingVodPage = 1 and m.rawItems.Count() = 0
+    firstPageUnresolved = IsVodSection(m.NAV[m.navIdx].id) and not m.seriesMode and m.pendingVodPage = 1 and m.rawItems.Count() = 0
+    firstPagePending = firstPageUnresolved and m.vodLoadingMore = true and m.itemTask <> invalid
+    firstPageError = firstPageUnresolved and m.vodPage = 0 and m.gridState = "error"
     ApplyVodFilter(true)
     if firstPagePending then m.gridState = "loading"
+    if firstPageError then m.gridState = "error"
     ShowUiNotice("Filtro: " + VodFilterLabel() + " (" + m.items.Count().ToStr() + " títulos)")
     RenderHeader() : RenderGrid()
     MaybeLoadMoreVod()
