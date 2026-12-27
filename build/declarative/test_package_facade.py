@@ -120,4 +120,52 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(output.read_bytes(), first.read_bytes())
 
 
+    def first_construction(self):
+        (self.stage / "manifest").write_bytes(b"major_version=2\nminor_version=0\nbuild_version=56\n")
+        (self.stage / "NOTICE.txt").write_bytes(b"synthetic notice")
+        return {"revision": self.revision, "profile": "owned-roku", "version": "2.0.56",
+                "mode": "first_construction", "inputs": target.inventory(self.stage)}
+
+    def pack_owned_fixture(self, contract, output):
+        self.auth.write_text(json.dumps(contract))
+        digest = hashlib.sha256(self.auth.read_bytes()).hexdigest()
+        with patch.object(target, "require_roku_gate") as gate:
+            result = target.pack(self.stage, output, self.auth, digest, self.revision,
+                                 "owned-roku", gate_evidence=self.auth)
+            gate.assert_called_once_with(self.auth, self.revision, digest)
+        return result
+
+    def test_first_construction_records_observed_bytes_without_output_pin(self):
+        contract = self.first_construction()
+        output = self.root / "XuperTV-Roku-2.0.56.zip"
+        receipt = self.pack_owned_fixture(contract, output)
+        identity = target.identity(output.read_bytes())
+        self.assertEqual(receipt["sha256"], identity["sha256"])
+        self.assertEqual(receipt["bytes"], identity["bytes"])
+        self.assertEqual(receipt["mode"], "first_construction")
+        self.assertEqual(receipt["qualification"], "NOT_VERIFIED")
+        self.assertEqual(receipt["distribution"], "NOT_RUN")
+        with zipfile.ZipFile(output) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(set(archive.namelist()), set(contract["inputs"]))
+
+    def test_first_construction_rejects_an_output_pin_or_unrecognized_fields(self):
+        contract = self.first_construction()
+        output = self.root / "XuperTV-Roku-2.0.56.zip"
+        for invalid in ({"output": {"bytes": 1, "sha256": "a" * 64}},
+                        {"extra": "not adjudicated"}, {"mode": "unknown"}):
+            with self.subTest(invalid=invalid):
+                with self.assertRaisesRegex(ValueError, "authorization fields or mode"):
+                    self.pack_owned_fixture({**contract, **invalid}, output)
+                self.assertFalse(output.exists())
+
+    def test_rebuild_still_requires_an_exact_output_pin(self):
+        contract = self.first_construction()
+        contract["mode"] = "rebuild"
+        output = self.root / "XuperTV-Roku-2.0.56.zip"
+        with self.assertRaisesRegex(ValueError, "authorization fields or mode"):
+            self.pack_owned_fixture(contract, output)
+        self.assertFalse(output.exists())
+
+
 if __name__=='__main__': unittest.main()
