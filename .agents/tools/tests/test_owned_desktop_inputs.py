@@ -19,11 +19,7 @@ class OwnedDesktopInputTest(unittest.TestCase):
         self.addCleanup(workspace.cleanup)
         self.root = Path(workspace.name).resolve()
         self.bridge_source = self.write("xupertv-desktop/bridge/XuperTvBridge.cs", b"bridge source")
-        self.installer_source = self.write("xupertv-desktop/installer/XuperTvInstaller.cs", b"installer source")
         self.bridge_project = self.write("xupertv-desktop/bridge/XuperTvBridge.csproj", (TOOLS.parents[1] / "xupertv-desktop/bridge/XuperTvBridge.csproj").read_bytes())
-        self.installer_project = self.write(
-            "xupertv-desktop/installer/XuperTvInstaller.csproj", (TOOLS.parents[1] / "xupertv-desktop/installer/XuperTvInstaller.csproj").read_bytes()
-        )
 
     def write(self, relative, data):
         target = self.root / relative
@@ -48,9 +44,10 @@ class OwnedDesktopInputTest(unittest.TestCase):
         })
 
     def test_plan_does_not_need_a_historical_installer_checkout(self):
-        self.installer_project.unlink()
-        self.installer_source.unlink()
-        self.assertIn("bridge", crossbuild.source_plan(self.root))
+        plan = crossbuild.source_plan(self.root)
+        self.write("xupertv-desktop/installer/XuperTvInstaller.cs", b"historical source decoy")
+        self.write("xupertv-desktop/installer/XuperTvInstaller.csproj", b"historical project decoy")
+        self.assertEqual(crossbuild.source_plan(self.root), plan)
 
     def test_missing_project_stops_preflight(self):
         self.bridge_project.unlink()
