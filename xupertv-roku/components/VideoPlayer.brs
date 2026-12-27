@@ -2031,12 +2031,11 @@ sub SwitchVodVariantByIndex(targetIdx as Integer)
     if m.video <> invalid then m.video.control = "stop"
     SetVodPlaybackState("PLAYBACK_LOADING")
     SetPlaybackUiState("loading")
-    hevcOk = (m.hardwareInfo <> invalid and m.hardwareInfo.hevc = true)
     vSel = m.vodVariants[targetIdx]
     if SafeStr(vSel.codec) <> "" then m.top.detectedVideoCodec = SafeStr(vSel.codec)
     UpdateVodOsdMeta()
     supported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(vSel.codec))
-    if not hevcOk and supported <> invalid and (vSel.score >= 20000 or supported = false) and ReadVideoBridgeHost() <> ""
+    if supported = false and ReadVideoBridgeHost() <> ""
         TryStartVodViaBridge(vSel)
     else
         PlayVodUrl()
