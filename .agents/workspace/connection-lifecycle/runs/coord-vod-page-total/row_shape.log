@@ -1,0 +1,5 @@
+PASS {"actual":1,"expected":1,"label":"Malformed entries never publish catalog rows"}
+PASS {"actual":0,"expected":0,"label":"Malformed entries cannot cause automatic pagination"}
+PASS {"actual":true,"expected":true,"label":"Response still settles without resetting the cursor"}
+PASS {"actual":"first,new,anonymous","expected":"first,new,anonymous","label":"Mixed page keeps first valid occurrences and anonymous records"}
+FAILURES= 0

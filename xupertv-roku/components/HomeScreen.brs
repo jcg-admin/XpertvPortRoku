@@ -438,7 +438,11 @@ sub OnVodPageResp(event as Object)
     m.vodPage = m.pendingVodPage
     newItems = data.assetList
     previousCount = m.rawItems.Count()
-    if data <> invalid and data.totalSize <> invalid then m.vodTotal = data.totalSize
+    total = data.totalSize
+    totalType = LCase(Type(total))
+    if totalType = "integer" or totalType = "roint" or totalType = "longinteger" or totalType = "rolonginteger" or totalType = "float" or totalType = "rofloat" or totalType = "double" or totalType = "rodouble"
+        if total >= 0 then m.vodTotal = total
+    end if
     ' Conserva el primero; no colapsa IDs con distinta capitalización.
     seenIds = {}
     seenIds.SetModeCaseSensitive()
