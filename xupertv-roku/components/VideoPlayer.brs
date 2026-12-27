@@ -1701,6 +1701,8 @@ sub OnVideoState(event as Object)
         CapturePlaybackError()
         m.playingVod = false
         if TryNextVodVariant("format") then return
+        if m.tsProxyTask <> invalid then StopTsProxy()
+        if m.vodDurTask <> invalid then StopVodDurTask()
         SetVodPlaybackState("PLAYBACK_FAILED")
         SetPlaybackUiState("nocodec")
         m.top.state = "nocodec"
@@ -1776,6 +1778,8 @@ sub OnVideoState(event as Object)
             SetVodPlaybackState("PLAYBACK_PLAYING")
         else if state = "error"
             CapturePlaybackError()
+            if m.tsProxyTask <> invalid then StopTsProxy()
+            if m.vodDurTask <> invalid then StopVodDurTask()
             SetVodPlaybackState("PLAYBACK_FAILED")
         else if state = "finished"
             SetVodPlaybackState("PLAYBACK_FINISHED")
