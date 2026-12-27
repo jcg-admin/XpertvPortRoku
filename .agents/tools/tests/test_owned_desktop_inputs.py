@@ -1,5 +1,6 @@
 """Prueba preparación y control de salidas sin construir ni ejecutar PE."""
 
+import hashlib
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -22,6 +23,10 @@ class OwnedDesktopInputTest(unittest.TestCase):
         self.root = Path(workspace.name)
         self.bridge_source = self.write("desktop/bridge/XuperTvBridge.cs", b"bridge source")
         self.installer_source = self.write("desktop/installer/XuperTvInstaller.cs", b"installer source")
+        self.bridge_project = self.write("desktop/bridge/XuperTvBridge.csproj", b"bridge project")
+        self.installer_project = self.write(
+            "desktop/installer/XuperTvInstaller.csproj", b"installer project"
+        )
         self.bridge = self.write("owned/Bridge.exe", b"synthetic bridge")
         self.installer = self.write("owned/Installer.exe", b"synthetic installer")
         self.channel = self.write("owned/Channel.zip", b"synthetic own channel")
@@ -49,6 +54,25 @@ class OwnedDesktopInputTest(unittest.TestCase):
         self.assertEqual(result["bridge"]["path"], self.bridge_source.relative_to(self.root).as_posix())
         self.assertEqual(result["installer"]["path"], self.installer_source.relative_to(self.root).as_posix())
         self.assertFalse(result["package_generated"])
+
+    def test_plan_records_the_projects_that_control_the_build(self):
+        result = crossbuild.source_plan(self.root)
+        for component, project in (
+            ("bridge", self.bridge_project),
+            ("installer", self.installer_project),
+        ):
+            with self.subTest(component=component):
+                data = project.read_bytes()
+                self.assertEqual(result[component]["project"], {
+                    "path": project.relative_to(self.root).as_posix(),
+                    "bytes": len(data),
+                    "sha256": hashlib.sha256(data).hexdigest(),
+                })
+
+    def test_missing_project_stops_preflight(self):
+        self.bridge_project.unlink()
+        with self.assertRaisesRegex(ValueError, "project"):
+            crossbuild.source_plan(self.root)
 
     def test_ambiguous_source_stops_preflight(self):
         self.write("xupertv-roku/installer/XuperTvBridge.cs", b"duplicate")
