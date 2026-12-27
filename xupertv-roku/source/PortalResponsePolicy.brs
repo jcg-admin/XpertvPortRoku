@@ -12,15 +12,12 @@ function ClassifyPortalEnvelope(response as Dynamic) as Object
     if Type(parsed) <> "roAssociativeArray" then return {errorCode: "non_json_response", successful: false}
     resultCode = parsed.returnCode
     resultType = LCase(Type(resultCode))
-    ' Sólo los sobres estructuralmente válidos llegan al consumidor.
-    if resultCode = invalid or resultType = "roarray" or resultType = "roassociativearray"
-        return {errorCode: "invalid_response", successful: false}
-    end if
-    successful = false
+    ' Sólo texto y enteros representan un código de aplicación.
     if resultType = "string" or resultType = "rostring"
-        successful = resultCode = "0"
-    else if resultType = "integer" or resultType = "roint" or resultType = "longinteger"
-        successful = resultCode = 0
+        return {errorCode: "", successful: resultCode = "0"}
     end if
-    return {errorCode: "", successful: successful}
+    if resultType = "integer" or resultType = "roint" or resultType = "longinteger" or resultType = "rolonginteger"
+        return {errorCode: "", successful: resultCode = 0}
+    end if
+    return {errorCode: "invalid_response", successful: false}
 end function
