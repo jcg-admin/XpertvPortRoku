@@ -1,0 +1,14 @@
+PASS {"actual":0,"expected":0,"label":"Unconfigured optional Bridge does not construct a task"}
+PASS {"actual":true,"expected":true,"label":"Unavailable composition never claims Bridge playback"}
+PASS {"actual":19,"expected":19,"label":"Unavailable composition does not consume a pending seek"}
+PASS {"actual":true,"expected":true,"label":"Unavailable stop still retires local ownership"}
+PASS {"actual":true,"expected":true,"label":"Optional Bridge still launches the session"}
+PASS {"actual":19,"expected":19,"label":"Optional Bridge receives the same seek position"}
+PASS {"actual":true,"expected":true,"label":"Optional Bridge stop retains the original host and SID"}
+PASS {"actual":4,"expected":4,"label":"A saved host does not supply missing owner identity"}
+PASS {"actual":4,"expected":4,"label":"A missing SID does not stop the host globally"}
+PASS {"actual":true,"expected":true,"label":"Incomplete identities still retire locally"}
+PASS {"actual":true,"expected":true,"label":"Unbound historical ticket becomes only the Bridge start offset"}
+PASS {"actual":0,"expected":0,"label":"A consumed ticket cannot start Bridge at the same offset twice"}
+PASS {"actual":0,"expected":0,"label":"A ticket bound to an earlier native source cannot offset Bridge"}
+FAILURES= 0

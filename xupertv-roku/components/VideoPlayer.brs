@@ -792,6 +792,9 @@ sub TryStartVodViaBridge(variant as Object)
     host = ReadVideoBridgeHost()
     t = invalid
     if host <> "" and variant <> invalid then t = CreateVideoBridgeTask()
+    if t <> invalid
+        if not t.ObserveField("result", "OnBridgeSessionResult") then t = invalid
+    end if
     if t = invalid
         SetVodPlaybackState("PLAYBACK_FAILED")
         SetPlaybackUiState("nocodec")
@@ -826,7 +829,6 @@ sub TryStartVodViaBridge(variant as Object)
         audioInfo: SafeStr(variant.audioInfo),
         startSec: seekStart
     }
-    t.ObserveField("result", "OnBridgeSessionResult")
     m.bridgeTask = t
     t.control = "RUN"
 end sub
