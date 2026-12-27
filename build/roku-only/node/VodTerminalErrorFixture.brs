@@ -23,7 +23,7 @@ sub PrepareVodFailure()
     m.NAV = [{ id: "vod" }]
     m.navIdx = 0
     m.liveFullscreen = false
-    m.player = { visible: true }
+    m.player = { visible: true, state: "error" }
     m.top = { SetFocus: CaptureFocus, focused: false }
     m.startupPlayback = false
     m.switchingLive = false
@@ -64,5 +64,17 @@ sub Main()
     else
         check_value("Retry preserves title and series context", true, false)
     end if
+    PrepareVodFailure()
+    m.player.state = "playing"
+    OnPlayerState(terminal)
+    check_value("Retired error cannot close a currently playing title", true, m.player.visible and not m.vodErrorActive and m.playerCloses = 0)
+    PrepareVodFailure()
+    m.player.state = "buffering"
+    OnPlayerState({ GetData: ReadState, data: "nocodec" })
+    check_value("Retired format notice cannot close the new buffering title", true, m.player.visible and not m.vodErrorActive and m.playerCloses = 0)
+    PrepareVodFailure()
+    m.player.visible = false
+    OnPlayerState(terminal)
+    check_value("A queued error cannot reopen a dismissed title", true, not m.vodErrorActive and m.detailRenders = 0 and m.playerCloses = 0)
     print "FAILURES="; m.failures.ToStr()
 end sub
