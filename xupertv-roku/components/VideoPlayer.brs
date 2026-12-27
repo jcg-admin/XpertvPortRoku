@@ -708,7 +708,9 @@ sub TryStartVod()
     n = playable.Count()
     for i = 0 to n - 2
         for j = i + 1 to n - 1
-            if playable[j].score < playable[i].score
+            leftNative = (Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[i].codec)) = true)
+            rightNative = (Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[j].codec)) = true)
+            if (rightNative and not leftNative) or (leftNative = rightNative and playable[j].score < playable[i].score)
                 tmp = playable[i]
                 playable[i] = playable[j]
                 playable[j] = tmp
@@ -721,7 +723,7 @@ sub TryStartVod()
     m.bestBridgeVariant = playable[0]
     hevcOk = (m.hardwareInfo <> invalid and m.hardwareInfo.hevc = true)
     bestSupported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[0].codec))
-    if not hevcOk and bestSupported <> invalid and (playable[0].score >= 20000 or bestSupported = false) and bridgeHost <> ""
+    if not hevcOk and bestSupported = false and bridgeHost <> ""
         print "[XuperBridge] Sin pista H.264 nativa; usando integración opcional"
         TryStartVodViaBridge(playable[0])
         return
