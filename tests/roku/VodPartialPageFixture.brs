@@ -43,6 +43,7 @@ function VisRows() as Integer
     return 2
 end function
 sub RenderHeader()
+    m.renderedPartialNotice = VodPartialPageNotice()
 end sub
 sub RenderGrid()
 end sub
@@ -118,6 +119,7 @@ sub Main()
     CheckFilterDuringFirstPage()
     CheckFilterAfterFirstPageError()
     CheckContinueFilteredCatalog()
+    CheckFilteredContinuationNotice()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -299,4 +301,30 @@ sub CheckContinueFilteredCatalog()
         OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"C", fixtureCodec:"H.264/AVC"}], totalSize:3}))
     end if
     check_value("Continuation exposes a matching title on the next page", true, m.gridState = "ready" and m.items.Count() = 1)
+end sub
+
+sub CheckFilteredContinuationNotice()
+    PreparePage()
+    m.vodFilter = "only_h264"
+    m.rawItems = [{contentId:"A", fixtureCodec:"H.265/HEVC"}]
+    m.items = []
+    OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
+    check_value("Failed page keeps the existing Play hint", "Catálogo parcial · ▶ Reintentar página", VodPartialPageNotice())
+    RetryFailedVodPage()
+    check_value("Retry in progress keeps the existing loading notice", "Catálogo parcial · Reintentando página…", VodPartialPageNotice())
+    OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"B", fixtureCodec:"H.265/HEVC"}], totalSize:3}))
+    check_value("Header renders the next-page OK hint after retry settles", "Sin coincidencias · OK para cargar más", m.renderedPartialNotice)
+    m.vodLoadingMore = true
+    check_value("An active page hides the OK hint", "", VodPartialPageNotice())
+    m.vodLoadingMore = false
+    m.gridState = "error"
+    check_value("An error does not use the OK continuation hint", "", VodPartialPageNotice())
+    m.gridState = "ready"
+    check_value("Visible results do not use the empty-grid hint", "", VodPartialPageNotice())
+    m.gridState = "empty"
+    m.vodTotal = 2
+    check_value("Completed catalog does not advertise OK", "", VodPartialPageNotice())
+    m.vodTotal = 3
+    m.vodFilter = "all"
+    check_value("Unfiltered empty catalog does not advertise OK", "", VodPartialPageNotice())
 end sub
