@@ -3407,14 +3407,18 @@ sub OnEpisodesResp(event as Object)
     m.episodeErrorSeriesId = ""
     data = Api_ParseOp(event.GetData())
     eps = []
-    if data <> invalid
+    if Type(data) = "roAssociativeArray"
         ad = data.assetData
         if ad = invalid then ad = data
-        if ad.simpleProgramList <> invalid then eps = ad.simpleProgramList
+        if Type(ad) = "roAssociativeArray" and Type(ad.simpleProgramList) = "roArray"
+            for each episode in ad.simpleProgramList
+                if Type(episode) = "roAssociativeArray"
+                    if FirstImageUrl(episode) = "" then episode.posterUrl = m.seriesPoster
+                    eps.Push(episode)
+                end if
+            end for
+        end if
     end if
-    for each e in eps
-        if FirstImageUrl(e) = "" then e.posterUrl = m.seriesPoster
-    end for
     m.rawItems  = eps
     m.gridIdx   = 0
     m.rowOffset = 0
