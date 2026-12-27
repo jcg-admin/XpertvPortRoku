@@ -153,5 +153,6 @@ sub Main()
     PlayUrl("https://fixture.invalid/new", {tag:"new"})
     DeliverLiveState("stopped")
     check_value("New source cannot inherit earlier buffering", true, m.routes.Count() = 2 and m.top.state = "stopped" and m.liveBackupUrls.Count() = 1)
+    CheckLiveOriginWatchdog()
     print "FAILURES=";m.failures
 end sub

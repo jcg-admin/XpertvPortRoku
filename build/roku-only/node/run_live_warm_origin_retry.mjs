@@ -10,7 +10,7 @@ function routine(data, name) {
   return code;
 }
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "epoch-red", "startup-red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "epoch-red", "startup-red", "watchdog", "green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -26,6 +26,12 @@ const parts = [
   here("LiveWarmOriginRetryFixture.brs"),
   here("../../../tests/roku/check_value.brs"),
 ];
+if (phase === "watchdog") {
+  for (const name of ["OnPlayerState", "IsLiveSection"])
+    parts.push(routine(read("components/HomeScreen.brs"), name));
+  parts.push(routine(read("components/LivePlaybackRecovery.brs"), "OnRecoveryWatch"));
+  parts.push(here("LiveOriginWatchdogFixture.brs"));
+} else parts.push("sub CheckLiveOriginWatchdog()\nend sub");
 const dir = mkdtempSync(join(tmpdir(), "xpr-live-warm-origin-"));
 try {
   const entry = join(dir, "Probe.brs");
@@ -37,7 +43,7 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const warm = phase === "red" ? "FAIL" : "PASS";
-  assert.deepEqual(outcomes, ["PASS", "PASS", warm, warm, "PASS", "PASS", "PASS", "PASS", "PASS", "PASS", phase === "epoch-red" ? "FAIL" : warm, "PASS", ...Array(2).fill(phase === "startup-red" ? "FAIL" : "PASS"), "PASS", "PASS", "PASS", "PASS"]);
+  assert.deepEqual(outcomes, ["PASS", "PASS", warm, warm, "PASS", "PASS", "PASS", "PASS", "PASS", "PASS", phase === "epoch-red" ? "FAIL" : warm, "PASS", ...Array(2).fill(phase === "startup-red" ? "FAIL" : "PASS"), "PASS", "PASS", "PASS", "PASS", ...(phase === "watchdog" ? Array(5).fill("PASS") : [])]);
   assert.match(result.stdout, phase === "red" ? /FAILURES= 3\s*$/ : phase === "epoch-red" ? /FAILURES= 1\s*$/ : phase === "startup-red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
 } finally {
   rmSync(dir, {recursive:true, force:true});
