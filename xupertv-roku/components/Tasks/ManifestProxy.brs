@@ -185,8 +185,8 @@ function AccumulateAndBuild() as String
                     end if
                     exit for
                 end if
-                ' No fijar un origen vacío durante el arranque.
-                if idx = m.candIdx and m.segKeys.Count() > 0 then gotAny = true
+                ' Una recarga repetida conserva el origen; una lista vacía no.
+                if idx = m.candIdx and m.segKeys.Count() > 0 and m.lastIngestHasMedia then gotAny = true
             end if
         end for
         if gotAny then exit for
@@ -219,6 +219,7 @@ function IsHlsMasterPlaylist(body as String) as Boolean
 end function
 sub IngestManifest(body as String, origin as String)
     nextBefore = m.nextIdx
+    m.lastIngestHasMedia = false
     declaredDisc = false
     declaredEnd = false
     lines = body.Split(Chr(10))
@@ -295,6 +296,7 @@ sub IngestManifest(body as String, origin as String)
                 rangeTag = ""
                 key = SegKey(ln)
                 if sourceSeq >= 0 or key <> ""
+                    m.lastIngestHasMedia = true
                     switching = m.segmentOrigin <> origin and m.nextIdx > 0
                     if m.segmentOrigin <> origin
                         m.segmentOrigin = origin
