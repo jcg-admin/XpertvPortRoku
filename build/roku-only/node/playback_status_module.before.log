@@ -1,0 +1,105 @@
+PASS {"actual":true,"expected":true,"label":"loading projects expected indicator and message"}
+PASS {"actual":true,"expected":true,"label":"buffering projects expected indicator and message"}
+PASS {"actual":true,"expected":true,"label":"playing projects expected indicator and message"}
+PASS {"actual":true,"expected":true,"label":"timeout projects expected indicator and message"}
+PASS {"actual":true,"expected":true,"label":"error projects expected indicator and message"}
+PASS {"actual":true,"expected":true,"label":"nocodec projects expected indicator and message"}
+PASS {"actual":true,"expected":true,"label":"paused projects expected indicator and message"}
+PASS {"actual":true,"expected":true,"label":"none projects expected indicator and message"}
+FAILURES= 0
+SUMMARY 8 PASS 0 FAIL
+SUITE run_buffer_notice.mjs
+PASS {"actual":"playing","expected":"playing","label":"Queued buffering cannot replace current Live playback"}
+PASS {"actual":false,"expected":false,"label":"Queued buffering cannot raise a false loading indicator"}
+PASS {"actual":"buffering","expected":"buffering","label":"Current buffering remains visible to the scene"}
+PASS {"actual":true,"expected":true,"label":"Current buffering still shows its loading indicator"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+SUITE run_live_current_error.mjs
+PASS {"actual":true,"expected":true,"label":"Discrepant Live error leaves the alternate pair pending"}
+PASS {"actual":0,"expected":0,"label":"Discrepant Live error does not restart current source"}
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":1,"expected":1,"label":"Current Live error starts the alternate exactly once"}
+PASS {"actual":"synthetic-alternate:alternate-context","expected":"synthetic-alternate:alternate-context","label":"Current Live recovery preserves the alternate context"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+SUITE run_live_status_notice.mjs
+PASS {"actual":"","expected":"","label":"Superseded Live status cannot replace current cleared label"}
+PASS {"actual":false,"expected":false,"label":"Superseded Live status cannot reopen cleared overlay"}
+PASS {"actual":true,"expected":true,"label":"Current fullscreen notice still appears"}
+PASS {"actual":false,"expected":false,"label":"Current blank notice still dismisses the overlay"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+SUITE run_live_vod_recovery_scope.mjs
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":true,"expected":true,"label":"Live failure does not launch a leftover VOD alternate"}
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":true,"expected":true,"label":"Live format error does not publish stale VOD nocodec"}
+[XuperVideo] state=error mode= vod  errCode= invalid
+PASS {"actual":1,"expected":1,"label":"Current VOD still launches its own alternate"}
+[XuperVideo] state=error mode= vod  errCode= invalid
+PASS {"actual":"nocodec","expected":"nocodec","label":"Current VOD still publishes terminal incompatible format"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+SUITE run_pause_notice.mjs
+PASS {"actual":"buffering","expected":"buffering","label":"Queued pause cannot replace new Live state"}
+PASS {"actual":true,"expected":true,"label":"Queued pause cannot hide the buffering indicator"}
+PASS {"actual":"buffering","expected":"buffering","label":"Already guarded old terminal state stays ignored"}
+PASS {"actual":"paused","expected":"paused","label":"Genuine current pause is still projected"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+SUITE run_playing_notice.mjs
+PASS {"actual":32,"expected":32,"label":"Queued playing does not consume pending VOD seek"}
+PASS {"actual":true,"expected":true,"label":"Queued playing does not hide current loading spinner"}
+PASS {"actual":"PLAYBACK_LOADING","expected":"PLAYBACK_LOADING","label":"Queued playing does not publish playback"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":32,"expected":32,"label":"Current playing applies pending seek"}
+PASS {"actual":0,"expected":0,"label":"Current playing retires pending seek"}
+PASS {"actual":"PLAYBACK_PLAYING","expected":"PLAYBACK_PLAYING","label":"Current playing publishes playback"}
+FAILURES= 0
+SUMMARY green 6 PASS 0 FAIL
+SUITE run_vod_error_notice.mjs
+PASS {"actual":0,"expected":0,"label":"Late Video error cannot advance current DirectPlay origin"}
+PASS {"actual":0,"expected":0,"label":"Late Video error cannot restart current buffering"}
+[XuperVideo] state=error mode= vod  errCode= invalid
+PASS {"actual":1,"expected":1,"label":"Current error advances to the available alternate"}
+PASS {"actual":1,"expected":1,"label":"Current error launches alternate once"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+SUITE run_vod_first_error.mjs
+[XuperVideo] state=error mode= vod  errCode= invalid
+PASS {"actual":0,"expected":0,"label":"Old Video error before a replacement is installed is ignored"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+[XuperVideo] state=error mode= vod  errCode= invalid
+PASS {"actual":1,"expected":1,"label":"Replacement error before buffering starts its next origin"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+PASS {"actual":0,"expected":0,"label":"Discrepant late error cannot consume replacement alternate"}
+PASS {"actual":"buffering","expected":"buffering","label":"Transient stopped remains suppressed during replacement"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+SUITE run_vod_uninstalled_error.mjs
+PASS {"actual":"PLAYBACK_LOADING","expected":"PLAYBACK_LOADING","label":"Error before current VOD content cannot mark title failed"}
+PASS {"actual":"loading","expected":"loading","label":"Source selection keeps its loading state"}
+[XuperVideo] state=error mode= vod  errCode= invalid
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Matching Video error after installation still fails title"}
+PASS {"actual":"error","expected":"error","label":"Matching installed Video error remains publicly visible"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL
+SUITE run_vod_watchdog.mjs
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Installed VOD starts a bounded startup timer"}
+PASS {"actual":true,"expected":true,"label":"Repeated buffering cannot reset the startup deadline"}
+PASS {"actual":"PLAYBACK_FAILED:error","expected":"PLAYBACK_FAILED:error","label":"Owned expiration produces one actionable VOD failure"}
+PASS {"actual":true,"expected":true,"label":"Timeout closes busy indicator and explains the wait"}
+PASS {"actual":true,"expected":true,"label":"Elapsed same timer remains retired"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"Playing cancels startup timeout"}
+PASS {"actual":true,"expected":true,"label":"Manual pause cancels buffering timeout"}
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+[XuperPlay] isLive= false  fmt= mp4  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Superseded source timer cannot fail the new attempt"}
+PASS {"actual":true,"expected":true,"label":"Retiring VOD cancels timeout without publishing an error"}
+PASS {"actual":0,"expected":0,"label":"Timeout never launches a silent alternative request"}
+FAILURES= 0
+SUMMARY green 10 PASS 0 FAIL
