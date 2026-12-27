@@ -857,6 +857,63 @@
         "kind": "bright_script",
         "passed": 18
       }
+    },
+    {
+      "key": "search-invalid-nested-result-groups",
+      "parent": "catalog-presentation-transform",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Distinguir grupos con IDs inválidos de una búsqueda genuinamente vacía.",
+      "outcome": "Ante grupos inválidos se informa error sin reemplazar los resultados ni la selección.",
+      "residual": "Pendiente comprobar la presentación con el catálogo real en Roku.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "8b3d3ff9d0bf458e6a44e298819c32d84c58e615",
+        "path": ".agents/workspace/product-characterization/runs/coord-bounded-vod-seek/search-green.log",
+        "sha256": "05c682c0219423ee89e5ee0b582241f2eb8ca5db9f08520c0f35debebc3581c7",
+        "kind": "bright_script",
+        "passed": 38
+      }
+    },
+    {
+      "key": "captions-rewind-overlapping-cues",
+      "parent": "subtitle-position-boundary",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Recalcular subtítulos solapados al retroceder en el tiempo efectivo.",
+      "outcome": "Llegar a la misma posición desde antes o después conserva la precedencia del cue.",
+      "residual": "No acredita sincronía visual ni latencia de Roku físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "8b3d3ff9d0bf458e6a44e298819c32d84c58e615",
+        "path": ".agents/workspace/product-characterization/runs/coord-bounded-vod-seek/caption-green.log",
+        "sha256": "b808a063a90d452aab39187f383557ce5122c069b3110d6308ad11f019d8b2f4",
+        "kind": "bright_script",
+        "passed": 7
+      }
+    },
+    {
+      "key": "portal-probe-cancel-unexpected-event",
+      "parent": "connectivity-diagnostics-provenance",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Emitir cancelación del POST de sonda aún activo al salir por un aviso inesperado.",
+      "outcome": "No se intenta otro host ni se altera la preferencia; un HTTP completado no se cancela.",
+      "residual": "La ejecución por dobles no acredita la entrega del aviso ni la cancelación de transporte en Roku.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "8b3d3ff9d0bf458e6a44e298819c32d84c58e615",
+        "path": ".agents/workspace/product-characterization/runs/coord-bounded-vod-seek/portal-green.log",
+        "sha256": "f0116253f76457a02cd9019ecc678848551dcfaa36e8697131b0d186b7165428",
+        "kind": "bright_script",
+        "passed": 19
+      }
     }
   ]
 }
