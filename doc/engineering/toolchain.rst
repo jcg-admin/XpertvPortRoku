@@ -82,7 +82,7 @@ bytes corresponden a las referencias net48 1.0.3. Desde la raíz de un
 clon, con Python 3.11 o superior, incorpora los archivos a otra carpeta
 privada fuera de Git::
 
-   python -B build/toolchain/intake_archives.py --profile windows-x64 \
+   bash build/provision.sh --intake-profile windows-x64 \
        --staging "/ruta/insumos Windows" --cache "/ruta/cache XPR"
 
 ``--staging`` es sólo la carpeta de recepción; no selecciona el ambiente
