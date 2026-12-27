@@ -173,11 +173,12 @@ class PublicationRetirementTest(unittest.TestCase):
             self.write(name, name.encode())
         self.base = self.commit("Record the published fixture")
 
-    def git(self, *args):
-        return subprocess.check_output(
-            ["git", "-C", str(self.repo), *args], text=True, env=self.env,
+    def git(self, *args, raw=False):
+        result = subprocess.check_output(
+            ["git", "-C", str(self.repo), *args], text=not raw, env=self.env,
             stderr=subprocess.PIPE, timeout=15,
-        ).strip()
+        )
+        return result if raw else result.strip()
 
     def write(self, name, data):
         path = self.repo / name
@@ -227,6 +228,23 @@ class PublicationRetirementTest(unittest.TestCase):
         (self.repo / name).rename(folder / "disguised.dat")
         head = self.commit("Relocate a published distributable")
         with self.assertRaisesRegex(ValueError, r"other/disguised\.dat"):
+            self.check(head)
+
+    def test_rejects_copy_then_delete_across_pending_commits(self):
+        name = self.LEGACY[2]
+        self.write("other/copy.dat", (self.repo / name).read_bytes())
+        self.commit("Copy a published distributable")
+        (self.repo / name).unlink()
+        head = self.commit("Remove the original root file")
+        with self.assertRaisesRegex(ValueError, r"other/copy\.dat"):
+            self.check(head)
+
+    def test_rejects_replacing_exact_artifact_with_directory(self):
+        name = self.LEGACY[0]
+        (self.repo / name).unlink()
+        self.write(name + "/note.txt", b"not a retired path")
+        head = self.commit("Replace a root artifact with a directory")
+        with self.assertRaisesRegex(ValueError, r"XuperTV-Instalador\.exe"):
             self.check(head)
 
     def test_rejects_addition_and_deletion_outside_exact_exemption(self):
