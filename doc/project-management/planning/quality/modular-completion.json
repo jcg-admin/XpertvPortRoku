@@ -1199,6 +1199,63 @@
         "kind": "bright_script",
         "passed": 4
       }
+    },
+    {
+      "key": "audio-notice-attempt-epoch",
+      "parent": "audio-track-ownership",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Descartar notificaciones de pistas registradas antes del cambio de intento en el mismo nodo Video.",
+      "outcome": "Con contexto de época se descartan avisos viejos y sin snapshot; sin soporte se mantiene el filtro por nodo.",
+      "residual": "No identifica escrituras tardías emitidas después de cambiar la época ni cualifica la entrega SceneGraph real.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "2b46611e8758ba232fcbff765eb95fa09638ad90",
+        "path": ".agents/workspace/product-characterization/runs/coord-audio-notice-epoch/green.log",
+        "sha256": "ae0bfb16b93012127fcf762831cf7ebce4e6aa2226c60b67cdd9452a8a3dadf0",
+        "kind": "bright_script",
+        "passed": 8
+      }
+    },
+    {
+      "key": "vod-finished-retire-producers",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Retirar proxy TS y sonda de duración al confirmar el final natural de VOD.",
+      "outcome": "Los avisos de recursos retirados no reinician playback ni cambian duración; una pausa vigente no se interpreta como final.",
+      "residual": "No prueba el orden nativo de eventos del firmware.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "3c5c3bc62f868831be1450345721ef5b3a256ed2",
+        "path": ".agents/workspace/product-characterization/runs/coord-audio-notice-epoch/vod-finished.log",
+        "sha256": "ddfec9fba482baadfb32cc6d11a9d5153348171504ed08df5081b496b9ec10fc",
+        "kind": "bright_script",
+        "passed": 5
+      }
+    },
+    {
+      "key": "vod-locked-retire-previous-page",
+      "parent": "catalog-pagination-owner",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Al elegir una categoría bloqueada, retirar la página en vuelo de la categoría anterior.",
+      "outcome": "Las filas retenidas y estado bloqueado no se sobrescriben al llegar la respuesta previa.",
+      "residual": "No mide entrega real del Task ni el foco físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "3c5c3bc62f868831be1450345721ef5b3a256ed2",
+        "path": ".agents/workspace/product-characterization/runs/coord-audio-notice-epoch/vod-category.log",
+        "sha256": "83ed1afcc8e6d3f5e7aaf4f0df9d6872071fadaffdfdf53bc36000d116cdc5a6",
+        "kind": "bright_script",
+        "passed": 54
+      }
     }
   ]
 }
