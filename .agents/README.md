@@ -11,6 +11,12 @@ Usa únicamente los procedimientos pertinentes a la actividad.
 - [Caracterización](skills/behavioral-characterization/SKILL.md) y [cualificación](skills/artifact-qualification/SKILL.md).
 - [Preservación por hito](skills/findings-preservation/SKILL.md) y [publicación](skills/git-workflow/SKILL.md).
 
+Para desarrollo productivo empieza por [TDD y depuración](skills/test-driven-development/SKILL.md)
+o [refactorización](skills/modular-refactoring/SKILL.md); el perfil del encargo
+enlaza el procedimiento técnico pertinente. Un perfil versionado se recupera
+desde Git para un encargo temporal, no mantiene un agente activo. Registra el
+SHA, el perfil y las Skills leídas en el contrato que ya existe.
+
 La [planificación adaptativa](../doc/project-management/planning/index.rst) reside en la única raíz de gestión documental. Consulta los destinos efectivos; no uses localizadores de revisiones previas como rutas operativas.
 
 ## Infraestructura candidata de ejecución

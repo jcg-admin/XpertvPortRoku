@@ -6,6 +6,7 @@ Completar en la actividad o en el encargo. Citar doc/project-management/dashboar
 |---|---|
 | Actividad y asignación | Identidad semántica, objetivo y procedencia del encargo |
 | Responsable | Rol, coordinación y dependencias entre responsables |
+| Perfil y Skills | Rutas leídas en el SHA canónico y procedimiento realmente utilizado |
 | Base | Repositorio, SHA de partida, dependencias satisfechas y hallazgos previos |
 | Alcance | Responsabilidad, rutas exclusivas, propuestas externas y exclusiones justificadas |
 | Entradas | Identidades, versiones, acceso, restricciones y dependencias |
