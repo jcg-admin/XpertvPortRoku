@@ -21,6 +21,16 @@ class WindowsVerificationExecutorTests(unittest.TestCase):
         self.assertIn("XprDesktopBuildAuthorized = 'false'", source)
         self.assertNotRegex(source, r"(?i)Invoke-WebRequest|Invoke-RestMethod|Start-BitsTransfer")
 
+    def test_active_session_count_matches_runbook(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        session = re.search(r"(?m)^\s*\$test = 'tests/desktop/d02_late_segment'\n"
+                            r"\s*\$options = @\(\)\n\s*\$cases = (\d+)$", source)
+        self.assertIsNotNone(session)
+        runbook = SCRIPT.parents[2] / "doc/quality/windows-verification.rst"
+        documented = re.findall(r"(?m)^\s*\$count = (\d+)$",
+                                runbook.read_text(encoding="utf-8"))
+        self.assertEqual((session[1], documented), ("31", ["9", "31"]))
+
     def test_archive_gates_precede_extraction(self):
         source = SCRIPT.read_text(encoding="utf-8")
         extract = source.index("::ExtractToDirectory(")
