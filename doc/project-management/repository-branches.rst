@@ -30,6 +30,15 @@ Confirmación de las entregas de autonomía
 * Punta publicada informada: ``e54ce0d2b07858ff32bb5c98061db6b05967aa90``.
 * 34 commits y ascendencia comprobados localmente; sin consulta ni push.
 
+Base publicada para la recepción Windows
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección confirmó la publicación de
+``44b92712e15d2cbd04c6ecc43d76f1251d21db7d`` en la rama operativa.
+``93f3f41b`` es una entrega local posterior, no una publicación.
+La revisión registrada por Stage 1 no se extrapola al árbol completo
+de Stage 2; véase :doc:`planning/execution-populations`.
+
 La publicación Git no es admisión de construcción ni cualificación
 de los productos.
 

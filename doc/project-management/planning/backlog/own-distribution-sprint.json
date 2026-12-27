@@ -282,10 +282,11 @@
       "state": "not_run",
       "evidence": [
         "doc/project-management/planning/backlog/direct-obligations.json",
-        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
+        "doc/project-management/planning/execution-populations.rst"
       ],
       "done": "Cualificar el ZIP por carga manual con Roku físico y Bridge en Windows por revisión exacta y SHA-256.",
-      "residual": "No repetir 0007 ni heredar sus resultados. Registrar carga, reemplazo o recarga manual verificada de Roku y los casos de Bridge Windows en poblaciones separadas.",
+      "residual": "No repetir 0007 ni heredar sus resultados. Registrar carga, reemplazo o recarga manual verificada de Roku y los casos de Bridge Windows en poblaciones separadas. Stage 1 acredita preparación y Stage 2 documenta 31 controles portables en Windows; ninguno ejecuta la cualificación net48/WinForms ni Roku físico.",
       "priority": "P0"
     },
     {

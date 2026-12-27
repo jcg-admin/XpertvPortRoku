@@ -25,3 +25,35 @@ regla global que compara HEAD con la postimagen congelada pertenece
 a otro control y permanece sin cambios. Los perfiles contractuales
 se identifican en el recibo local, no como admisión de BLD07 ni cierre
 de X02.
+
+Windows 27 de diciembre: preparación y ejecución portable
+----------------------------------------------------------
+
+Custodia de ambos expedientes: ``/Roku/evidence/windows-20261227-44b92712/``.
+No se incorporan archivos de los expedientes al repositorio.
+
+* **Stage 1**: ``xpr-windows-20261227-122841-evidence-20261227T123210.7z``,
+  SHA-256 ``14fa96ac04ac60903b76dcbb9b4ce2c30d4b883fb7f229424d7c0e5023692a61``.
+  Revisión ``44b92712e15d2cbd04c6ecc43d76f1251d21db7d``. Release net48
+  533509 acredita presencia, no ejecución. Node v24.14.1 y npm 11.11.0;
+  FFmpeg y ffprobe no disponibles (127). Se conservan los dos intentos
+  del plan Roku, códigos 1 y 0. Disposición, estructura y plan Desktop
+  terminaron con código 0; no ejecutaron el producto.
+* **Stage 2**: ``evidence-stage2-20261227-123715.7z``,
+  SHA-256 ``1db30cb25cf518908a530930aaacc506fe2526e2259c0ef997752b7734962262``.
+  Cinco suites con código 0: HTTP (1) y ping (1) en loopback real;
+  Late Segment (19) con propiedad y archivos controlados y dobles de
+  proceso; Deadline (7) con reloj sintético; Producer (3) sobre opciones
+  y diagnóstico, sin ejecutar FFmpeg. Configuraciones net8.0 v8.0.34.
+  Se aceptan 31 controles sólo como ejecución portátil en Windows.
+
+Stage 2 no incluye una bitácora de revisión. La atribución a la sesión
+de Dirección se corrobora sólo para el archivo Bridge en tres logs:
+SHA-256 ``5e0ac8d112d76520612eae9736cae730e57922115bc3f35673b2a016ad913dfe``,
+igual al convertir de LF a CRLF los bytes canónicos con SHA-256
+``48d8ff30b57b1f4efa74d1d78d8c1904b0aa67e56002210ebd2e282c42564357``.
+No es identidad del árbol completo.
+
+Este expediente no se suma a Windows 0007 ni modifica los totales del
+Dashboard. No acredita Bridge completo, ejecución net48, FFmpeg real,
+WinForms en Windows ni Roku físico.
