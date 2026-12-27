@@ -577,6 +577,10 @@ namespace XuperTvBridge
                 Thread.Sleep(120);
             }
 
+            lock (procLock)
+            {
+                if (!IsCurrentOwner(running, sessionEpoch, owner)) return false;
+            }
             Log(string.Format("Timeout esperando primer segmento ({0})", enc));
             return false;
         }
