@@ -28,6 +28,18 @@ falla si una entrada del segmento inicial se adjudica incorrectamente.
 Constata el anuncio del segmento, no su publicación atómica, integridad
 ni decodificación. No acredita ejecución nativa Windows.
 
+Para observar el cambio de nombre del segmento en Linux, coloca el SDK
+fijado y FFmpeg en ``PATH`` y ejecuta:
+
+.. code-block:: sh
+
+   python -B tests/desktop/bridge_hls_publication/replay.py
+
+El ejecutor usa material sintético y los argumentos de salida del Bridge.
+``inotify`` distingue el cierre del archivo temporal de la aparición del
+nombre final. No ejecuta Bridge, no prueba NTFS y no acredita la entrega
+HTTP de una sesión completa.
+
 
 Estado: ``LOCAL_COMPILED_DESKTOP_NOT_EXECUTED``. La suite actual de 57
 casos compila contra net48 con Roslyn 4.11.0; 57 NOT_RUN en ese runtime.
