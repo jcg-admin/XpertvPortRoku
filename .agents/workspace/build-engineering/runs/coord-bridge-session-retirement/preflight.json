@@ -1,0 +1,61 @@
+{
+  "build": "NOT_AUTHORIZED",
+  "compile_inputs": [
+    {
+      "bytes": 41080,
+      "path": "xupertv-desktop/bridge/XuperTvBridge.cs",
+      "sha256": "752cfd84f5c95ce24b0c1b2bc09dd7904ef8d0f463ee7b6c7b916b8c41bb37d7"
+    },
+    {
+      "bytes": 4605,
+      "path": "xupertv-desktop/bridge/BridgeAudioMapping.cs",
+      "sha256": "a514fb82f1db91ef5bc4095ced85eed8475a4785a21e88646587d55dce5a9e8a"
+    },
+    {
+      "bytes": 2213,
+      "path": "xupertv-desktop/bridge/BridgeEncoderArguments.cs",
+      "sha256": "05953a8458db8473bac75701f076ce0d4ab34c4ce94905224247ca2d9f58dcd9"
+    },
+    {
+      "bytes": 1747,
+      "path": "xupertv-desktop/bridge/BridgeHlsReadiness.cs",
+      "sha256": "39d41e2fcbda7d20adc748ddaadc243e1e3b8d811ad92861692c94ecf1400c79"
+    },
+    {
+      "bytes": 1648,
+      "path": "xupertv-desktop/bridge/BridgeHttpResponse.cs",
+      "sha256": "ac2743a668000e04dcb91feba3c070d684cb6fd3b0ea1a4afa44b4fa71c3652f"
+    },
+    {
+      "bytes": 1075,
+      "path": "xupertv-desktop/bridge/BridgeSessionPolicy.cs",
+      "sha256": "6e2350519bd3cd96338740283e7b54cf1402893dab8ac8d35ab7bffe255234c7"
+    },
+    {
+      "bytes": 1764,
+      "path": "xupertv-desktop/bridge/BridgeSessionRetirement.cs",
+      "sha256": "3a505b16e0ae68f4ebbc0219bf6b2250cbc6d33087b8760e0bde3c18e5d02cfa"
+    }
+  ],
+  "distributable_generated": false,
+  "reference_count": 12,
+  "reference_sha256": {
+    "System.Core.dll": "94a1fc97eb0d36f13acd209bb7207da504c8be10caf7e5096b2c46e671dc6fe2",
+    "System.Data.dll": "31812365198b0707ad98005e19e38a3d354b13fb5cdc272d5000bfe4b82a9b97",
+    "System.Drawing.dll": "65a42d3e5bd4508e3c75133cd1967301a84b5dae6698f300cd831ff79c54b611",
+    "System.IO.Compression.FileSystem.dll": "fe0f7dbdc68cc5668ffa8d20bac687fd9ea7bb113017218bbd6c1ef494f81037",
+    "System.Numerics.dll": "795bb8521f5fc76d64deb55ab3e608cf177e67217f16a10e825e3e6544862ebb",
+    "System.Runtime.Serialization.dll": "1077172f8d9d1356b162c1407c8d4eeda4edf698b247311b06fed63e8c314fcd",
+    "System.Web.Extensions.dll": "7512218c4a6a83de0cdbb8a25240b8b5ee542f93ff9b31acfbf9f7399394450e",
+    "System.Windows.Forms.dll": "0b0bc1f2ebfefe0cf827b2e2a0caa3fb8c772d84df26ab8e40abe98e0f2eb300",
+    "System.Xml.Linq.dll": "39e51b600362a070fbc231272d167072ecf74b2bbf0fd80bb8b37287683b29ac",
+    "System.Xml.dll": "00208e20e3d1d520c233e7ffc10e4e56f9e6b3920bf4a971faee864268c7e5a5",
+    "System.dll": "2fe343569f794f2ca92ee14a41875571a9f21bf92637b8f8ee86306534209cca",
+    "mscorlib.dll": "6b35530467b914b0b195146ca1d1485ddd219afaad6461103f16f54e952f75a9"
+  },
+  "resolve_references": "PASS",
+  "restore": "PASS",
+  "revision": "0ff24162c6ea207dcad3abc6c8e60df9b901f219",
+  "scope": "engineering_integration_only",
+  "windows": "NOT_RUN"
+}
