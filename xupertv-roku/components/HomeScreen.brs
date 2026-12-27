@@ -439,12 +439,19 @@ sub OnVodPageResp(event as Object)
         return
     end if
     newItems = data.assetList
-    previousCount = m.rawItems.Count()
-    MergeVodPageRows(m.rawItems, newItems)
-    if m.pendingVodPage = 1 and newItems.Count() > 0 and m.rawItems.Count() = 0
+    hasValidRow = newItems.Count() = 0
+    for each candidateRow in newItems
+        if Type(candidateRow) = "roAssociativeArray"
+            hasValidRow = true
+            exit for
+        end if
+    end for
+    if not hasValidRow
         FinishVodPageFailure("invalid_list")
         return
     end if
+    previousCount = m.rawItems.Count()
+    MergeVodPageRows(m.rawItems, newItems)
     m.vodPage = m.pendingVodPage
     m.vodTotal = ResolveVodPageTotal(data.totalSize, m.vodTotal)
     retryingPartial = m.vodRetryInFlight = true
