@@ -170,3 +170,25 @@ Los resultados de esta tanda ejercen rutinas productivas, con dobles
 para nodos y transporte. Aún no demuestran el orden real de callbacks
 ni la liberación de nodos en el dispositivo. Ningún ejemplo de pruebas
 se instaló ni sustituye 0006.
+
+### Contrato de capacidad y ruta: contraste con Emby
+
+En la copia archivada, `source/appMain.brs:44,72,93,102` lee versión y
+modelo; `source/capabilities.brs:35–46,51–75` usa el modelo en perfiles
+que luego emiten un valor fijo. `source/VideoMetadata.brs:129–141` distingue
+DirectPlay, DirectStream y Transcode por datos del servidor; `source/VideoPlayer.brs:211–217`
+consume esa decisión. El principio aprovechable es distinguir las
+decisiones, no copiar el modelo ni hacer depender Roku de un servidor.
+
+En XuperTV, el veredicto del
+[SDK de Roku](https://developer.roku.com/dev/docs/ifdeviceinfo)
+vale para los parámetros pedidos; una resolución alternativa no
+constituye aceptación de la resolución original. La preferencia UHD
+de VOD se limita al perfil HEVC probado y no favorece AVC UHD por
+similitud de dispositivo. La puntuación de reproducción directa no
+consulta Bridge. Una lista de metadatos que mezcla familias queda sin
+códec único; el agotamiento de orígenes se conserva como fallo directo,
+sin activar el complemento. Un fallo clasificado de formato todavía
+permite la opción explícitamente configurada. Las pruebas de estos
+flujos usan dobles, no contenidos del CDN, ni reproducción en el
+dispositivo, ni el selector interno de un máster HLS mixto.
