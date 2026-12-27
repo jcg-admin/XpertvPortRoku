@@ -6,19 +6,21 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [brs, source, phase] = process.argv.slice(2);
-assert.ok(brs && source && ["red", "retry-chain-red", "green"].includes(phase));
+assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
-  "ApplyVodFilter", "EnsureRowVisible"];
+  "ApplyVodFilter", "EnsureRowVisible", "EnterContent", "RetireCatalogItemTask"];
 const optional = {
   RetryFailedVodPage: "function RetryFailedVodPage() as Boolean\nreturn false\nend function",
   VodPartialPageNotice: 'function VodPartialPageNotice() as String\nreturn ""\nend function',
   FinishVodPageFailure: "",
+  SuspendCatalogForSettings: "",
 };
 function extract(name, fallback) {
   const matches = [...app.matchAll(new RegExp(
     "^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1\\b", "gmi"))];
-  if (phase === "red" && matches.length === 0 && fallback !== undefined) return fallback;
+  if (matches.length === 0 && fallback !== undefined &&
+      (phase === "red" || (name === "SuspendCatalogForSettings" && !app.includes("SuspendCatalogForSettings(")))) return fallback;
   assert.equal(matches.length, 1, name);
   return matches[0][0];
 }
@@ -29,7 +31,9 @@ const check = readFileSync(new URL("../../../tests/roku/check_value.brs", import
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-partial-"));
 try {
   const program = join(dir, "Probe.brs");
-  writeFileSync(program, [...blocks, fixture, check].join("\n"));
+  const settingsCases = ["settings-red", "green"].includes(phase);
+  const executableFixture = settingsCases ? fixture : fixture.replace("    CheckSettingsPagination()", "");
+  writeFileSync(program, [...blocks, executableFixture, check].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
@@ -38,7 +42,8 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
   assert.deepEqual(outcomes, phase === "red" ?
     ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS","FAIL","FAIL"] :
-    phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : Array(12).fill("PASS"));
+    phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : phase === "settings-red" ? [...Array(12).fill("PASS"), "PASS", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "FAIL"] :
+    Array(19).fill("PASS"));
   const fails = outcomes.filter(result => result === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));
   console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);

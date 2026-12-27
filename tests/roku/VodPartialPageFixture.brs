@@ -114,5 +114,59 @@ sub Main()
         OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"C"}],totalSize:10}))
         check_value("Explicit retry waits for navigation: " + filter, true, FormatJson(m.requests) = "[2,2]" and m.rawItems.Count() = 3 and m.vodPage = 2 and not m.vodLoadingMore)
     end for
+    CheckSettingsPagination()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+function GetFixtureScene() as Object
+    return m.scene
+end function
+sub RetireSearchTask()
+end sub
+sub RenderRail()
+end sub
+sub RenderCategories()
+end sub
+sub ShowSearchDialog()
+end sub
+sub EnsureLiveChannelVisible()
+end sub
+function IsLiveSection(section as String) as Boolean
+    return false
+end function
+sub SetSection(index as Integer)
+end sub
+sub OpenSettingsFromCatalog()
+    m.NAV.Push({id:"settings"})
+    m.region = "nav"
+    m.navCursor = 1
+    m.top = {scene:{showSettings:false}, GetScene:GetFixtureScene}
+    EnterContent()
+end sub
+sub CheckSettingsPagination()
+    PreparePage()
+    prior = m.itemTask
+    OpenSettingsFromCatalog()
+    check_value("Settings stops the previous page before releasing it", true, m.top.scene.showSettings and prior.control = "STOP" and m.itemTask = invalid)
+    check_value("Settings turns a pending page into one explicit retry", true, not m.vodLoadingMore and m.vodFailedPage = 2 and Instr(1, VodPartialPageNotice(), "Reintentar") > 0)
+    OnVodPageResp(EventFor(prior, {assetList:[{contentId:"stale"}],totalSize:10}))
+    check_value("Settings retains rows, cursor, selection and viewport", true, m.rawItems.Count() = 2 and m.vodPage = 1 and m.gridIdx = 1 and m.rowOffset = 3)
+    RetryFailedVodPage()
+    check_value("Settings return can restart the same page once", true, FormatJson(m.requests) = "[2,2]")
+    OnVodPageResp(EventFor(prior, {assetList:[{contentId:"stale"}],totalSize:10}))
+    check_value("A retired task never appends during the retry", 2, m.rawItems.Count())
+
+    PreparePage()
+    OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
+    OpenSettingsFromCatalog()
+    check_value("Settings preserves an existing failed-page retry", true, m.vodFailedPage = 2 and not m.vodLoadingMore and m.requests.Count() = 1)
+
+    PreparePage()
+    m.rawItems = []
+    m.items = []
+    m.gridState = "loading"
+    m.vodPage = 0
+    m.pendingVodPage = 1
+    OpenSettingsFromCatalog()
+    check_value("Settings cancels an initial load without leaving a spinner", true, m.gridState = "error" and m.region = "grid" and not m.vodLoadingMore and m.vodFailedPage = 1)
 end sub
