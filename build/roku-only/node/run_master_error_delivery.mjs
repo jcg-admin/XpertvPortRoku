@@ -18,6 +18,9 @@ try {
     writeFileSync(join(dir, "manifest"), "title=Proxy delivery model\nmajor_version=1\n");
     writeFileSync(entry, [
         extract("components/Tasks/ManifestProxy.brs", "ServeOne"),
+        extract("components/LiveManifestTransport.brs", "StartLive")
+            .replace('createObject("roSGNode", "ManifestProxy")', "MakeFixtureProxy()"),
+        `function CheckProxyStartup() as Boolean\nreturn ${phase.startsWith("startup-")}\nend function`,
         extract("components/LiveManifestTransport.brs", "OnProxyError"),
         extract("components/LiveManifestTransport.brs", "RetireProxyForVod"),
         ...["ManifestErrorDeliveryTests.brs", "check_value.brs"].map(
@@ -29,8 +32,10 @@ try {
     assert.equal(result.stderr, "");
     const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(match => match[1]);
     const relative = phase === "red-relative" ? ["FAIL", "FAIL", "FAIL", "PASS"] : Array(4).fill("PASS");
-    assert.deepEqual(outcomes, [...Array(10).fill("PASS"), ...relative]);
-    assert.match(result.stdout, new RegExp(`FAILURES= ${phase === "red-relative" ? 3 : 0}\\s*$`));
+    const startup = phase.startsWith("startup-")
+        ? [...Array(2).fill(phase === "startup-red" ? "FAIL" : "PASS"), "PASS"] : [];
+    assert.deepEqual(outcomes, [...Array(10).fill("PASS"), ...relative, ...startup]);
+    assert.match(result.stdout, new RegExp(`FAILURES= ${phase === "red-relative" ? 3 : phase === "startup-red" ? 2 : 0}\\s*$`));
     process.stdout.write(result.stdout);
 } finally {
     rmSync(dir, {recursive: true, force: true});

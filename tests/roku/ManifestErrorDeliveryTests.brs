@@ -69,6 +69,7 @@ sub Main()
     OnProxyError(notice)
     check_value("Duplicate error cannot replay", 1, m.calls.Count())
     CheckInitialOriginRelativePaths()
+    if CheckProxyStartup() then CheckNativeWhenProxyUnobserved()
     print "FAILURES="; m.failures
 end sub
 
@@ -90,4 +91,29 @@ sub CheckInitialOriginRelativePaths()
             check_value("Initial relative URI delegates after closing loopback response: " + segmentUri, true, m.top.error = "relative_segments_require_native" and m.timeline.Join("|") = "send:|close:")
         end if
     end for
+end sub
+
+function MakeFixtureProxy() as Object
+    return m.nextProxy
+end function
+function ObserveFixtureProxy(field as String, callback as String) as Boolean
+    return field <> m.rejected
+end function
+sub CheckNativeWhenProxyUnobserved()
+    sourceUrl = "https://media.invalid/live.m3u8"
+    headers = {fixture:"primary"}
+    for each field in ["ready", "error"]
+        m.calls = []
+        rejected = {rejected:field, ObserveField:ObserveFixtureProxy, UnobserveField:IgnoreProxyRemoval}
+        m.nextProxy = rejected
+        StartLive(sourceUrl, headers)
+        direct = m.calls.Count() = 1 and m.proxyTask = invalid and rejected.control <> "RUN"
+        if direct then direct = m.calls[0] = sourceUrl + ":primary"
+        check_value("Unobserved proxy starts native once when rejecting " + field, true, direct)
+    end for
+    m.calls = []
+    accepted = {rejected:"", ObserveField:ObserveFixtureProxy, UnobserveField:IgnoreProxyRemoval}
+    m.nextProxy = accepted
+    StartLive(sourceUrl, headers)
+    check_value("Observed proxy owns startup without direct play", true, m.calls.Count() = 0 and accepted.control = "RUN" and accepted.generation = m.liveGen)
 end sub
