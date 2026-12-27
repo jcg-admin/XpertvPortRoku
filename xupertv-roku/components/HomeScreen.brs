@@ -800,6 +800,11 @@ sub ShowUiNotice(msg as String)
     t.control = "start"
 end sub
 sub OnUiNoticeHide(event as Object)
+    if m.uiNoticeTimer = invalid then return
+    owner = event.GetRoSGNode()
+    if owner = invalid then return
+    if not m.uiNoticeTimer.IsSameNode(owner) then return
+    m.uiNoticeTimer = invalid
     m.uiNotice = ""
     RenderHeader()
 end sub
