@@ -1,0 +1,14 @@
+PASS {"actual":true,"expected":true,"label":"back returns to category guide"}
+PASS {"actual":3,"expected":3,"label":"back remembers row for selected category"}
+PASS {"actual":true,"expected":true,"label":"back resets waiting and focuses the category"}
+PASS {"actual":true,"expected":true,"label":"back renders once with category width"}
+PASS {"actual":true,"expected":true,"label":"left returns to category guide"}
+PASS {"actual":3,"expected":3,"label":"left remembers row for selected category"}
+PASS {"actual":true,"expected":true,"label":"left resets waiting and focuses the category"}
+PASS {"actual":true,"expected":true,"label":"left renders once with category width"}
+PASS {"actual":true,"expected":true,"label":"Back from loading returns without saving a channel row"}
+PASS {"actual":true,"expected":true,"label":"Left first leaves the favorite affordance"}
+PASS {"actual":0,"expected":0,"label":"Options only mutates a current channel: loading"}
+PASS {"actual":0,"expected":0,"label":"Options only mutates a current channel: error"}
+PASS {"actual":1,"expected":1,"label":"Options only mutates a current channel: ready"}
+FAILURES= 0

@@ -1,0 +1,19 @@
+PASS null playlist
+PASS empty playlist
+PASS no TS extension
+PASS below threshold
+PASS at threshold
+PASS over threshold
+PASS zero duration
+PASS lowercase extension
+PASS reject TS named only in a comment
+PASS reject URI without duration
+PASS reject alternate zero notation
+PASS reject a different segment
+PASS reject duration inherited across entries
+PASS reject unfinished playlist header
+PASS reject nonnumeric duration
+PASS accept FFmpeg-style CRLF manifest
+PASS allow playlist comments between a real entry
+PASS Accept a finite playlist with its available first segment
+PASS End of an empty playlist does not indicate readiness
