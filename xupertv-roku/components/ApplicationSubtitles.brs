@@ -32,6 +32,7 @@ sub SubOff()
     end if
     m.subCues = []
     m.subCueIdx = 0
+    m.lastSubtitleTime = invalid
     m.subLabel.text = ""
     m.subShadow.text = ""
     m.subGroup.visible = false
@@ -87,6 +88,9 @@ end function
 sub RenderSubAt(posn as Dynamic)
     if m.subLangIdx < 0 or m.subCues.Count() = 0 then return
     look = posn - m.subOffset
+    ' Al retroceder, una cue anterior puede solapar a la cue actual.
+    if m.lastSubtitleTime <> invalid and look < m.lastSubtitleTime then m.subCueIdx = 0
+    m.lastSubtitleTime = look
     if m.subCueIdx >= m.subCues.Count() then m.subCueIdx = 0
     if m.subCues[m.subCueIdx].s > look then m.subCueIdx = 0
     txt = ""
