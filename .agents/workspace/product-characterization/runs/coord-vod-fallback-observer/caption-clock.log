@@ -1,0 +1,6 @@
+PASS {"actual":"fractional","expected":"fractional","label":"Remote caption sync keeps fractional playhead"}
+PASS {"actual":"fractional","expected":"fractional","label":"Shadow tracks exact same caption"}
+PASS {"actual":"","expected":"","label":"Next offset clears ended cue"}
+PASS {"actual":1,"expected":1,"label":"Remote nudge retains selected offset"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL

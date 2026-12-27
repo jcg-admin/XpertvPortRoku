@@ -1,0 +1,18 @@
+PASS {"actual":0,"expected":0,"label":"Retired result is not parsed"}
+PASS {"actual":"current","expected":"current","label":"Retired result cannot repaint current title"}
+PASS {"actual":true,"expected":true,"label":"Current title keeps loading"}
+PASS {"actual":true,"expected":true,"label":"Retired error cannot retry or stop current task"}
+PASS {"actual":"fresh","expected":"fresh","label":"Current result renders the new title"}
+PASS {"actual":true,"expected":true,"label":"Current result consumes the owner"}
+PASS {"actual":"fresh","expected":"fresh","label":"Duplicate result cannot repaint title"}
+PASS {"actual":1,"expected":1,"label":"Current error preserves the existing retry"}
+PASS {"actual":true,"expected":true,"label":"A mixed episode list settles loading and consumes its task"}
+PASS {"actual":true,"expected":true,"label":"Valid episodes retain order despite a malformed sibling"}
+PASS {"actual":true,"expected":true,"label":"Malformed episode container keeps series data but no episode rows"}
+PASS {"actual":true,"expected":true,"label":"Malformed nested series cannot replace the current detail with a scalar"}
+PASS {"actual":true,"expected":true,"label":"New detail cannot render the previous playback error"}
+PASS {"actual":true,"expected":true,"label":"New detail opens the intended title"}
+PASS {"actual":true,"expected":true,"label":"History reopens a saved episode with its original series"}
+PASS {"actual":true,"expected":true,"label":"Regular movie details do not use history-only metadata"}
+FAILURES= 0
+SUMMARY history-episode-green 16 PASS 0 FAIL
