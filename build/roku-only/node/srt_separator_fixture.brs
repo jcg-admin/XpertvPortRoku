@@ -10,5 +10,22 @@ sub Main()
     cues = ParseSrt(first + lf + second)
     check_value("Ordinary empty separators remain supported", 2, cues.Count())
     check_value("Final cue still needs no terminating newline", "Dos", cues[1].t)
+    if CheckCueOrdering()
+        m.subCues = ParseSrt(second + lf + lf + first)
+        m.subLangIdx = 0
+        m.subCueIdx = 0
+        m.subOffset = 0
+        m.subLabel = {text:""}
+        m.subShadow = {text:""}
+        RenderSubAt(1.0)
+        check_value("An earlier cue displays despite reversed blocks", "Uno", m.subLabel.text)
+        RenderSubAt(3.5)
+        check_value("The following cue remains available", "Dos", m.subLabel.text)
+        RenderSubAt(1.0)
+        check_value("Seeking back reselects the earlier cue", "Uno", m.subLabel.text)
+        sameStart = "3" + lf + "00:00:03,000 --> 00:00:06,000" + lf + "Tres"
+        equalCues = ParseSrt(second + lf + lf + sameStart)
+        check_value("Cues with identical times retain source precedence", "Dos", equalCues[0].t)
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
