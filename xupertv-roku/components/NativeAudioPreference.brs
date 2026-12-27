@@ -9,8 +9,9 @@ sub OnAvailableAudioTracks(event as Object)
     if m.menuOpen then RenderPlayerMenu()
 end sub
 sub AutoSelectSpanishAudio()
+    if m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
+    if m.video = invalid or m.video.content = invalid then return
     if m.manualAudioSet = true or m.autoAudioPicked = true then return
-    if m.video = invalid then return
     at = m.video.availableAudioTracks
     if at = invalid or at.Count() = 0 then return
     ' La lista puede crecer después del primer aviso.
