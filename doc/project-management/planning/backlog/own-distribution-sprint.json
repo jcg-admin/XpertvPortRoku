@@ -16,13 +16,14 @@
       "pbi": "XPR-PBI-ASIS-C06",
       "related_pbi": [],
       "dependencies": [],
-      "state": "in_progress",
+      "state": "verified_local",
       "evidence": [
         "cb618a3ba0fcf4dcfbe6fcf75729523f6d6750e3",
-        ".agents/tools/git_gate.py"
+        ".agents/tools/git_gate.py",
+        ".agents/workspace/build-engineering/runs/coord-bundle-publication/real-local-chain.json"
       ],
       "done": "Consolidar cadena hasta be8bb8b y sucesores autorizados.",
-      "residual": "La cadena local incluye be8bb8b; falta cierre integrado del Sprint con gate y verificación de recuperación del corte seleccionado."
+      "residual": "Se restauró la cadena hasta be8bb8b y se integraron localmente los sucesores; publicación real reservada a una sesión válida y al gate G02."
     },
     {
       "id": "roku",
@@ -36,10 +37,12 @@
       ],
       "state": "in_progress",
       "evidence": [
-        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/receipt.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/stage-gate.log"
       ],
       "done": "Resolver defectos críticos conocidos de activación, Live y VOD.",
-      "residual": "Resolver el punto de admisión Roku-only en MainScene; verificar activación, Live y VOD del corte sin extrapolar pruebas locales a dispositivo."
+      "residual": "Renovación automática y catálogo verificados con dobles locales. El guard Roku-only bloquea BridgeTask en SettingsScreen; separar Ajustes, VideoPlayer y referencias restantes y verificar Live/VOD sin PC."
     },
     {
       "id": "architecture",
@@ -77,10 +80,11 @@
       ],
       "state": "in_progress",
       "evidence": [
-        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
+        ".agents/workspace/build-engineering/runs/coord-late-segment-layout/green.log"
       ],
       "done": "Independizar Bridge e Installer de fuentes y construcción Roku.",
-      "residual": "Se verificaron identidades de fuente, no binarios. Confirmar separación física, consumidores activos y construcción independiente de ambos componentes."
+      "residual": "Plan independiente y localizador activo verificados. Continúan enlaces de installer.py y DesktopCharacterization.csproj; separación física, construcción propia y cualificación pendientes."
     },
     {
       "id": "automation",
@@ -92,12 +96,14 @@
       "dependencies": [
         "integration"
       ],
-      "state": "queued",
+      "state": "verified_local",
       "evidence": [
-        ".agents/tools/git_gate.py"
+        ".agents/tools/git_gate.py",
+        ".agents/workspace/build-engineering/runs/coord-bundle-publication/integration-tests.log",
+        ".agents/workspace/build-engineering/runs/coord-bundle-publication/real-local-chain.json"
       ],
       "done": "Implementar/verificar integrador de bundles.",
-      "residual": "Git Gate es un insumo, no evidencia de un integrador terminado. Falta un integrador comprobado con base incorrecta, duplicados y un caso de avance válido."
+      "residual": "plan/apply verificados con Git y bundles reales; publish probado con remoto simulado. Sin autenticación real ni cualificación Windows."
     },
     {
       "id": "references",
@@ -138,10 +144,12 @@
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/source-structure.log",
-        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/without-originals.log"
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/without-originals.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/stage-gate.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/runtime-current.log"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
-      "residual": "Preflight dirigido comprobado; Roku-only sigue bloqueado y Desktop no compilado en ese corte. Falta resultado completo y determinación fundada de procedencia."
+      "residual": "362 regresiones locales pasan, pero el staging Roku-only rechaza Ajustes y las salidas Desktop no se han construido. No procede autorizar construcción aún."
     },
     {
       "id": "build",

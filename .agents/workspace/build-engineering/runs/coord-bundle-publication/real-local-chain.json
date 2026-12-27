@@ -1,0 +1,110 @@
+[
+  {
+    "status": "ready",
+    "base": "337a80c05ccadafead1499dab35f5091e5fa3be7",
+    "sha256_authority": "calculated_no_external_manifest",
+    "original_head": "337a80c05ccadafead1499dab35f5091e5fa3be7",
+    "target": "be8bb8b59372c4b737f1e7587cbab1f64882c25f",
+    "branch": "refs/heads/xpr-coord-operational-milestone",
+    "bundles": [
+      {
+        "path": "01-copy.bundle",
+        "sha256": "058e33cf1561418ae1932f38ad28aa85fffb4f1e7850e81aec20be5de2a2c76e",
+        "head": "be8bb8b59372c4b737f1e7587cbab1f64882c25f",
+        "status": "verified"
+      },
+      {
+        "path": "01.bundle",
+        "sha256": "058e33cf1561418ae1932f38ad28aa85fffb4f1e7850e81aec20be5de2a2c76e",
+        "status": "duplicate"
+      },
+      {
+        "path": "02.bundle",
+        "sha256": "6c2b6827ce80d90242d6fe19fc65ee28d9587191cf63bd8ddb1ea7a9f322387c",
+        "head": "03beb27a0a359835c5cdc9e3c55a8f1833b3d0f3",
+        "status": "verified"
+      },
+      {
+        "path": "03.bundle",
+        "sha256": "e0ecec7932a2f3c00e55fc1ec415864186f97eee2217dea0d974d1e11dfccd92",
+        "head": "f5dd43ded06278f97701413d7245958dae6653d9",
+        "status": "verified"
+      }
+    ],
+    "fsck": "passed",
+    "git_gate": "passed",
+    "human_git_review": "pending"
+  },
+  {
+    "status": "applied",
+    "base": "337a80c05ccadafead1499dab35f5091e5fa3be7",
+    "sha256_authority": "calculated_no_external_manifest",
+    "original_head": "337a80c05ccadafead1499dab35f5091e5fa3be7",
+    "target": "be8bb8b59372c4b737f1e7587cbab1f64882c25f",
+    "branch": "refs/heads/xpr-coord-operational-milestone",
+    "bundles": [
+      {
+        "path": "01-copy.bundle",
+        "sha256": "058e33cf1561418ae1932f38ad28aa85fffb4f1e7850e81aec20be5de2a2c76e",
+        "head": "be8bb8b59372c4b737f1e7587cbab1f64882c25f",
+        "status": "verified"
+      },
+      {
+        "path": "01.bundle",
+        "sha256": "058e33cf1561418ae1932f38ad28aa85fffb4f1e7850e81aec20be5de2a2c76e",
+        "status": "duplicate"
+      },
+      {
+        "path": "02.bundle",
+        "sha256": "6c2b6827ce80d90242d6fe19fc65ee28d9587191cf63bd8ddb1ea7a9f322387c",
+        "head": "03beb27a0a359835c5cdc9e3c55a8f1833b3d0f3",
+        "status": "verified"
+      },
+      {
+        "path": "03.bundle",
+        "sha256": "e0ecec7932a2f3c00e55fc1ec415864186f97eee2217dea0d974d1e11dfccd92",
+        "head": "f5dd43ded06278f97701413d7245958dae6653d9",
+        "status": "verified"
+      }
+    ],
+    "fsck": "passed",
+    "git_gate": "passed",
+    "human_git_review": "pending"
+  },
+  {
+    "status": "already_integrated",
+    "base": "be8bb8b59372c4b737f1e7587cbab1f64882c25f",
+    "sha256_authority": "calculated_no_external_manifest",
+    "original_head": "be8bb8b59372c4b737f1e7587cbab1f64882c25f",
+    "target": "be8bb8b59372c4b737f1e7587cbab1f64882c25f",
+    "branch": "refs/heads/xpr-coord-operational-milestone",
+    "bundles": [
+      {
+        "path": "01-copy.bundle",
+        "sha256": "058e33cf1561418ae1932f38ad28aa85fffb4f1e7850e81aec20be5de2a2c76e",
+        "head": "be8bb8b59372c4b737f1e7587cbab1f64882c25f",
+        "status": "already_integrated"
+      },
+      {
+        "path": "01.bundle",
+        "sha256": "058e33cf1561418ae1932f38ad28aa85fffb4f1e7850e81aec20be5de2a2c76e",
+        "status": "duplicate"
+      },
+      {
+        "path": "02.bundle",
+        "sha256": "6c2b6827ce80d90242d6fe19fc65ee28d9587191cf63bd8ddb1ea7a9f322387c",
+        "head": "03beb27a0a359835c5cdc9e3c55a8f1833b3d0f3",
+        "status": "already_integrated"
+      },
+      {
+        "path": "03.bundle",
+        "sha256": "e0ecec7932a2f3c00e55fc1ec415864186f97eee2217dea0d974d1e11dfccd92",
+        "head": "f5dd43ded06278f97701413d7245958dae6653d9",
+        "status": "already_integrated"
+      }
+    ],
+    "fsck": "passed",
+    "git_gate": "not_needed",
+    "human_git_review": "pending"
+  }
+]
