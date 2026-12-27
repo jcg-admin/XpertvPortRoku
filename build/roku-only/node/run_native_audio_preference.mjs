@@ -37,11 +37,11 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.ok(["red-preinstall", "green"].includes(phase));
+  assert.ok(["red", "red-preinstall", "green"].includes(phase));
   const fails = phase === "red-preinstall" ? 2 : 0;
-  assert.deepEqual(outcomes, [...Array(8).fill("PASS"), ...Array(2).fill(fails ? "FAIL" : "PASS")]);
-  assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${10-fails} PASS ${fails} FAIL`);
+  assert.deepEqual(outcomes, [...Array(8).fill("PASS"), fails ? "FAIL" : "PASS", phase === "green" ? "PASS" : "FAIL", fails ? "FAIL" : "PASS"]);
+  assert.match(result.stdout, new RegExp(`FAILURES= ${outcomes.filter(x => x === "FAIL").length}\\s*$`));
+  console.log(`SUMMARY ${phase} ${outcomes.filter(x => x === "PASS").length} PASS ${outcomes.filter(x => x === "FAIL").length} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }

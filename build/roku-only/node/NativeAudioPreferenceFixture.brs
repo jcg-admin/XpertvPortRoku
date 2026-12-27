@@ -57,6 +57,9 @@ sub Main()
     m.video.content = {kind:"previous"}
     OnAvailableAudioTracks(signal)
     check_value("Previous audio list does not consume replacement preference", true, not m.autoAudioPicked and m.video.audioTrack = "english")
+    AutoSelectSpanishAudio()
+    check_value("Direct audio preference cannot consume a preinstall track list", true, not m.autoAudioPicked and m.video.audioTrack = "english")
+    m.autoAudioPicked = false
     m.vodSourceInstalled = true
     m.video.content = {kind:"replacement"}
     m.video.audioTrack = "english"
