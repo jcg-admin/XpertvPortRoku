@@ -15,6 +15,9 @@ function Api_ParseOp(value as String) as Object
     if value = "bad_id_groups" then return {resourceResult:{resourceList:[{contentId:{nested:"bad"}}]}, seriesResult:{seriesList:[{contentId:["bad"]}]}}
     if value = "mixed_id_groups" then return {resourceResult:{resourceList:[{contentId:{nested:"bad"}},{contentId:"valid",title:"Valid movie"}]}, seriesResult:{seriesList:[{contentId:["bad"]},{contentId:"valid",title:"Valid series"}]}}
     if value = "bad_groups" then return {resourceResult:"bad", seriesResult:{seriesList:[17]}}
+    if value = "malformed_resources_empty_series" then return {resourceResult:"bad", seriesResult:{seriesList:[]}}
+    if value = "empty_resources_malformed_series" then return {resourceResult:{resourceList:[]}, seriesResult:{seriesList:[17]}}
+    if value = "malformed_resources_valid_series" then return {resourceResult:"bad", seriesResult:{seriesList:[{contentId:"series-1"}]}}
     if value = "explicit_empty" then return {resourceResult:{resourceList:[]}}
     if value = "omitted_groups" then return {}
     if value = "fully_locked" then return {resourceResult:{resourceList:[{isLock:true}]}}
@@ -120,6 +123,7 @@ sub Main()
     check_value("Duplicate identities do not multiply rows within one result kind", 3, m.items.Count())
     check_value("Search keeps first row, case distinction and cross-kind identity", "Primary|Distinct case|Different result kind", m.items[0].title + "|" + m.items[1].title + "|" + m.items[2].title)
     CheckMalformedSearchIdentities()
+    CheckPartialSearchGroups()
     print "FAILURES=";m.failures
 end sub
 
@@ -181,4 +185,15 @@ sub CheckMalformedSearchIdentities()
     ConfigureFixture("search")
     OnSearchResp(ResultEvent(m.searchTask, "mixed_id_groups"))
     check_value("Nested IDs do not hide valid resource and series", true, m.errorCode = "" and m.items.Count() = 2 and m.items[0].title = "Valid movie" and m.items[1].title = "Valid series")
+end sub
+
+sub CheckPartialSearchGroups()
+    for each name in ["malformed_resources_empty_series", "empty_resources_malformed_series"]
+        ConfigureFixture("search")
+        OnSearchResp(ResultEvent(m.searchTask, name))
+        check_value(name + " cannot prove an empty search", "error", m.gridState)
+    end for
+    ConfigureFixture("search")
+    OnSearchResp(ResultEvent(m.searchTask, "malformed_resources_valid_series"))
+    check_value("Malformed sibling preserves valid series", true, m.rawItems.Count() = 1 and m.rawItems[0].contentId = "series-1")
 end sub
