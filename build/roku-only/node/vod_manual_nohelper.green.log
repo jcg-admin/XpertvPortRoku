@@ -1,0 +1,13 @@
+PASS start unknown: 3/3
+PASS switch unknown: 3/3
+PASS start explicit: 3/3
+PASS switch explicit: 3/3
+PASS switch supported: 3/3
+PASS fractional resume: 3/3
+PASS early resume: 3/3
+PASS missing resume: 3/3
+PASS mixed hardware unsupported: 3/3
+PASS mixed hardware compatible: 3/3
+PASS mixed hardware unknown: 3/3
+PASS compatible without helper: 3/3
+PASS unsupported without helper: 3/3

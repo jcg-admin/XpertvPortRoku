@@ -2019,6 +2019,13 @@ end function
 sub SwitchVodVariantByIndex(targetIdx as Integer)
     if m.vodVariants = invalid or targetIdx < 0 or targetIdx >= m.vodVariants.Count() then return
     if targetIdx = m.vodVariantIdx then return
+    vSel = m.vodVariants[targetIdx]
+    codec = SafeStr(vSel.codec)
+    supported = Hardware_CodecSupported(m.hardwareInfo, codec)
+    if supported = false and ReadVideoBridgeHost() = ""
+        FlashAV("Formato incompatible: " + codec)
+        return
+    end if
     cur = CurPos()
     if cur > 3 then m.pendingVodSeek = cur
     m.preserveSubsOnPlay = (m.subLangIdx >= 0)
@@ -2031,11 +2038,9 @@ sub SwitchVodVariantByIndex(targetIdx as Integer)
     if m.video <> invalid then m.video.control = "stop"
     SetVodPlaybackState("PLAYBACK_LOADING")
     SetPlaybackUiState("loading")
-    vSel = m.vodVariants[targetIdx]
-    if SafeStr(vSel.codec) <> "" then m.top.detectedVideoCodec = SafeStr(vSel.codec)
+    if codec <> "" then m.top.detectedVideoCodec = codec
     UpdateVodOsdMeta()
-    supported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(vSel.codec))
-    if supported = false and ReadVideoBridgeHost() <> ""
+    if supported = false
         TryStartVodViaBridge(vSel)
     else
         PlayVodUrl()
