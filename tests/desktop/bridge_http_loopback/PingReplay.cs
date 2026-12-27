@@ -17,6 +17,7 @@ internal partial class Replay
     private void HandleHlsFile(Stream stream, string route) { throw new InvalidOperationException(); }
 
     // El serializador de net48 no está disponible en la prueba portable.
+#if !NET48
     private sealed class JavaScriptSerializer
     {
         public string Serialize(object value)
@@ -25,20 +26,40 @@ internal partial class Replay
         }
     }
 
+#endif
+
     private static int Main(string[] args)
     {
         const string body = "{\"ok\":true,\"name\":\"XuperTV-Puente-PC\",\"encoder\":\"libx264\"," +
             "\"ip\":\"127.0.0.1\",\"port\":8787}";
         bool head = args.Length == 1 && args[0] == "head";
+        bool disconnect = args.Length == 1 && args[0] == "disconnect";
         var listener = new TcpListener(IPAddress.Loopback, 0);
         listener.Start(1);
         try
         {
             var writer = Task.Run(() =>
             {
-                using (var peer = listener.AcceptTcpClient())
-                    new Replay().HandleClient(peer);
+                // Sólo HandleClient es dueño del cierre, no el arnés.
+                new Replay().HandleClient(listener.AcceptTcpClient());
+                if (disconnect) new Replay().HandleClient(listener.AcceptTcpClient());
             });
+            if (disconnect)
+            {
+                using (var idle = new TcpClient(AddressFamily.InterNetwork))
+                {
+                    idle.Connect(IPAddress.Loopback, ((IPEndPoint)listener.LocalEndpoint).Port);
+                    idle.ReceiveTimeout = 3000;
+                    NetworkStream idleStream = idle.GetStream();
+                    idle.Client.Shutdown(SocketShutdown.Send);
+                    if (idleStream.ReadByte() != -1)
+                    {
+                        Console.WriteLine("FAIL Empty client sees EOF without a response");
+                        return 1;
+                    }
+                    Console.WriteLine("PASS Empty client sees EOF without a response");
+                }
+            }
             using (var peer = new TcpClient(AddressFamily.InterNetwork))
             {
                 peer.Connect(IPAddress.Loopback, ((IPEndPoint)listener.LocalEndpoint).Port);
