@@ -14,7 +14,7 @@ class OwnedSourceStageTest(unittest.TestCase):
     def setUp(self):
         self.revision = "0" * 40
         self.files = {
-            "manifest": b"build_version=56\nbs_const=CONST_DEBUG=false\n",
+            "manifest": b"major_version=2\nminor_version=0\nbuild_version=56\nbs_const=CONST_DEBUG=false\n",
             "NOTICE.txt": b"Synthetic notice",
             "source/Main.brs": b"sub Main()\nend sub\n",
             "components/MainScene.xml": b"<component />",
@@ -55,6 +55,19 @@ class OwnedSourceStageTest(unittest.TestCase):
             self.assertEqual((output / "NOTICE.txt").read_bytes(), self.files["NOTICE.txt"])
             self.assertFalse(proof["package_generated"])
             self.assertFalse(list(Path(tmp).rglob("*.zip")))
+
+    def test_own_manifest_accepts_the_next_release_and_rejects_duplicates(self):
+        manifest = b"major_version=2\nminor_version=0\nbuild_version=57\nbs_const=CONST_DEBUG=false\n"
+        self.files["manifest"] = manifest
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp) / "new"
+            proof = self.prepare(stage)
+            self.assertEqual(proof["version"], "2.0.57")
+            self.assertEqual((stage / "manifest").read_bytes(), manifest)
+            for invalid in (manifest + b"minor_version=0\n", manifest.replace(b"=57", b"=057")):
+                self.files["manifest"] = invalid
+                with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "version"):
+                    self.prepare(Path(tmp) / "invalid")
 
     def test_unchanged_gate_blocks_bridge_constructor(self):
         self.files["source/Main.brs"] = b'CreateObject("roSGNode", "BridgeTask")'

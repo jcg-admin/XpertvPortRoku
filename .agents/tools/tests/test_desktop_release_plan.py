@@ -51,6 +51,54 @@ class DesktopReleasePlanTest(unittest.TestCase):
         self.assertEqual(self.git("status", "--porcelain"), before)
         self.assertFalse((self.root / "dist").exists())
 
+    def test_bridge_release_name_must_match_project_version(self):
+        self.assertEqual(crossbuild.source_plan(self.root)["bridge"]["version"], "2.0.57")
+        with self.assertRaisesRegex(ValueError, "project version"):
+            crossbuild.release_plan(self.root, self.head, "2.0.58")
+
+    @unittest.skipUnless(os.environ.get("XPR_BRIDGE_OFFLINE_LAB"),
+                         "Requires the verified SDK and net48 archives in an offline lab")
+    def test_native_offline_restore_resolve_and_build_denial(self):
+        lab = Path(os.environ["XPR_BRIDGE_OFFLINE_LAB"])
+        sdk = lab / "sdk"
+        work = self.root / "offline lab"
+        for name in ("obj", "out", "feed", "packages", "home", "runtime"):
+            (work / name).mkdir(parents=True, mode=0o700)
+        config = work / "NuGet.Config"
+        config.write_text("<configuration><packageSources><clear/></packageSources></configuration>")
+        framework = lab / "ref" / "build" / ".NETFramework" / "v4.8"
+        env = dict(os.environ, XDG_RUNTIME_DIR=str(work / "runtime"), HOME=str(work / "home"),
+                   DOTNET_CLI_HOME=str(work / "home"), XDG_DATA_HOME=str(work / "home"),
+                   NUGET_PACKAGES=str(work / "packages"), DOTNET_CLI_TELEMETRY_OPTOUT="1",
+                   DOTNET_NOLOGO="1", DOTNET_MULTILEVEL_LOOKUP="0", DOTNET_ROOT=str(sdk))
+        project = self.root / "xupertv-desktop/bridge/XuperTvBridge.csproj"
+        options = [
+            f"-p:FrameworkPathOverride={framework}", f"-p:TargetFrameworkRootPath={lab / 'ref/build'}/",
+            f"-p:RestoreConfigFile={config}", f"-p:RestoreSources={work / 'feed'}",
+            "-p:RestoreFallbackFolders=", "-p:NuGetAudit=false",
+            f"-p:BaseIntermediateOutputPath={work / 'obj'}/", f"-p:OutputPath={work / 'out'}/",
+            "-p:ImportDirectoryBuildProps=false", "-p:ImportDirectoryBuildTargets=false",
+        ]
+        def msbuild(*args):
+            return subprocess.run(
+                [str(sdk / "dotnet"), str(sdk / "sdk/8.0.428/MSBuild.dll"), str(project),
+                 "-nologo", *options, *args], cwd=self.root, env=env, check=False,
+                text=True, capture_output=True, timeout=60)
+        restored = msbuild("-t:Restore")
+        self.assertEqual(restored.returncode, 0, restored.stdout + restored.stderr)
+        resolution = msbuild("-t:ResolveReferences", "-getItem:ReferencePath")
+        self.assertEqual(resolution.returncode, 0, resolution.stdout + resolution.stderr)
+        import json
+        paths = [Path(item["FullPath"]) for item in json.loads(resolution.stdout)["Items"]["ReferencePath"]]
+        self.assertGreaterEqual(len(paths), 6)
+        self.assertTrue(all(path.is_file() and path.is_relative_to(framework) for path in paths), paths)
+        for target in ("Build", "CoreCompile", "CopyFilesToOutputDirectory"):
+            denied = msbuild("-t:" + target)
+            self.assertNotEqual(denied.returncode, 0, denied.stdout)
+            self.assertIn("Desktop build requires explicit authorization", denied.stdout + denied.stderr)
+        self.assertFalse(list((work / "out").rglob("*.exe")))
+        self.assertFalse(list((work / "obj").rglob("*.exe")))
+
     def test_rejects_dirty_worktree_and_unrelated_revision(self):
         with self.assertRaisesRegex(ValueError, "revision"):
             crossbuild.release_plan(self.root, "a" * 40, "2.0.57")
