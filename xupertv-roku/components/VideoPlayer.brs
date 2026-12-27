@@ -319,7 +319,7 @@ sub OnVodCoverStatus(event as Object)
 end sub
 sub OnVodContentSet(event as Object)
     contentId = event.GetData()
-    if contentId = "" then return
+    if contentId = invalid or contentId = "" or contentId <> m.top.vodContentId then return
     RetireProxyForVod()
     ClosePlayerMenu()
     ResetSubContent()
