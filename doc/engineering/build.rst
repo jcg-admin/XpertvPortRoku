@@ -93,7 +93,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        y filtrar no oculta la carga vigente: RED 4/6; GREEN 6/6.
        ``LiveStartupRecovery.brs`` separa el arranque y la recuperación
        de Live: ocho controles dirigidos y cuatro de arranque
-       conservaron su salida.
+       conservaron su salida. Borrar Historial retira también las
+       filas base antes de recibir un filtro tardío; quedan vacíos
+       ambos estados: RED 9/11; GREEN 11/11.
      - Confirmar catálogo Live/VOD, selección y retorno de foco con control
        remoto, recuperación tras cambio de red y respuesta tardía sin
        sustituir el estado vigente. Separar silencio de red, rechazo y
@@ -139,7 +141,11 @@ recibo; no acredita la cualificación del ZIP o EXE.
        ``TsAudioPlayback.brs`` separa la propiedad del proxy, el manejo
        de pistas y la alternativa directa: ocho controles equivalentes
        sin verificar transporte ni reproducción físicos.
-       Dos intentos con el mismo estado todavía requieren un evento
+       Un aviso tardío ``playing`` no confirma la selección Live
+       retirada cuando la selección vigente no está reproduciendo
+       (RED 18/20; GREEN 20/20). VOD descarta avisos con identidad
+       de título reemplazada o eliminada (RED 6/8; GREEN 8/8).
+       Dos intentos del mismo título y con el mismo estado todavía requieren un evento
        que identifique al intento que lo emitió.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
        distinguir primer cuadro/audio de continuidad, cambiar fuente o
@@ -154,10 +160,13 @@ recibo; no acredita la cualificación del ZIP o EXE.
        separadas y el Installer histórico, sólo como fixture local.
        ``BridgeUiUpdates.cs`` separa el despacho de etiquetas y registros
        del formulario: cuatro controles equivalentes con dobles, sin
-       ejecutar WinForms. No separa el listener TCP. El preflight
-       verificó diez fuentes y 12 referencias net48 fuera de línea;
+       ejecutar WinForms. ``BridgeTcpListenerLifecycle.cs`` separa
+       enlace, despacho y parada del listener: tres controles
+       equivalentes con dobles, sin sockets reales. El preflight
+       verificó once fuentes y 12 referencias net48 fuera de línea;
        se conservaron 29 controles de disposición, sin generar EXE.
-     - Aislar la interfaz y el listener TCP sin alterar el contrato.
+     - Verificar el parser HTTP y el listener TCP real sin alterar el
+       contrato. La separación del listener no acredita el parser.
        La equivalencia del escritor no acredita esa separación ni
        el funcionamiento de WinForms en Windows.
        Con el EXE propio en Windows, abrir/cerrar la UI e iniciar/detener
@@ -175,7 +184,7 @@ recibo; no acredita la cualificación del ZIP o EXE.
        La verificación fuera de línea de Restore y ResolveReferences
        reunió siete fuentes y 12 referencias, sin generar el EXE.
      - Queda verificar la ejecución real del retiro y su limpieza
-       en Windows, y separar el listener. Abrir dos sesiones sucesivas; verificar
+       en Windows. Abrir dos sesiones sucesivas; verificar
        que STOP de una no retire
        a la otra, que las respuestas tardías no mezclen sesiones y que el
        proceso, sus streams y recursos temporales efectivamente se liberen.
