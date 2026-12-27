@@ -12,6 +12,15 @@ sub Main()
     m.first = header + "live_7.ts" + lf + "#EXT-X-ENDLIST" + lf
     body = AccumulateAndBuild()
     check_value("An unchanged retained segment accepts terminal replay without explicit sequence", true, m.windowEnded and Instr(1, body, "#EXT-X-ENDLIST") > 0)
+    ResetWindow()
+    m.first = header + "#EXT-X-BYTERANGE:40@0" + lf + "live_7.ts" + lf
+    body = AccumulateAndBuild()
+    m.first = header + "#EXT-X-BYTERANGE:40@40" + lf + "live_7.ts" + lf + "#EXT-X-ENDLIST" + lf
+    body = AccumulateAndBuild()
+    check_value("A different range of the same URI cannot end the retained window", false, m.windowEnded)
+    m.first = header + "#EXT-X-BYTERANGE:40@0" + lf + "live_7.ts" + lf + "#EXT-X-ENDLIST" + lf
+    body = AccumulateAndBuild()
+    check_value("Exact retained range can end the same window", true, m.windowEnded and Instr(1, body, "#EXT-X-ENDLIST") > 0)
     print "FAILURES="; m.failures
 end sub
 
