@@ -1769,7 +1769,6 @@ end function
 sub RenderSubAt(posn as Dynamic)
     if m.subLangIdx < 0 or m.subCues.Count() = 0 then return
     look = posn - m.subOffset
-    if look < 0 then look = 0
     if m.subCueIdx >= m.subCues.Count() then m.subCueIdx = 0
     if m.subCues[m.subCueIdx].s > look then m.subCueIdx = 0
     txt = ""
