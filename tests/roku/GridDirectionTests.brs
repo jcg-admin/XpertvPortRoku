@@ -13,7 +13,7 @@ function MoveBack() as Boolean
     return true
 end function
 sub Configure(index as Integer)
-    m.NAV = [{id:"vod"}]
+    m.NAV = [{id:"history"}]
     m.navIdx = 0
     m.region = "grid"
     m.gridState = "ready"
@@ -53,6 +53,30 @@ sub CheckPendingRailIntent()
     MaybeEnterPending()
     check_value("A blocked edge move keeps the active entry", 1, m.entered)
 end sub
+sub LoadVodPage(page as Integer)
+    m.pages.Push(page)
+    m.vodLoadingMore = true
+end sub
+sub VerifyTrailingPage()
+    Configure(0)
+    m.NAV = [{id:"vod"}]
+    m.pages = []
+    m.items = [{contentId:"one"}]
+    m.rawItems = m.items
+    m.vodPage = 2
+    m.vodTotal = 3
+    m.vodFilter = "all"
+    m.seriesMode = false
+    m.vodLoadingMore = false
+    Move("down")
+    Move("down")
+    check_value("Down at last loaded row requests the next page once", "[3]", FormatJson(m.pages))
+    check_value("Pending page does not change focus or redraw the grid", true, m.gridIdx = 0 and m.renders = 0)
+    m.vodLoadingMore = false
+    m.vodTotal = 1
+    Move("down")
+    check_value("Down on a fully loaded catalog starts no request", true, not m.vodLoadingMore)
+end sub
 sub Main()
     m.failures = 0
     Verify("left", 0, 0, 0, 1, "Left at first column retains Back path")
@@ -65,5 +89,6 @@ sub Main()
     Verify("down", 2, 7, 1, 0, "Down keeps column in incomplete row")
     Verify("down", 3, 3, 0, 0, "Down ignores absent tile in incomplete row")
     if CheckRailIntent() then CheckPendingRailIntent()
+    if CheckTrailingPage() then VerifyTrailingPage()
     print "FAILURES="; m.failures
 end sub

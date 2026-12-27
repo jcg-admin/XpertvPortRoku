@@ -5,7 +5,7 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 const [interpreter, phase] = process.argv.slice(2);
-assert.ok(["before", "after", "intent-red"].includes(phase));
+assert.ok(["before", "after", "intent-red", "trailing-red"].includes(phase));
 const root = new URL("../../../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 const home = "xupertv-roku/components/HomeScreen";
@@ -19,7 +19,11 @@ function append(path, names) {
     program.push(routine[0]);
   }
 }
-append(home + ".brs", ["Move", "IsLiveSection"]);
+append(home + ".brs", ["Move", "IsLiveSection", "IsVodSection"]);
+const checkTrailing = ["after", "trailing-red"].includes(phase);
+program.push(`function CheckTrailingPage() as Boolean\nreturn ${checkTrailing}\nend function`);
+if (phase === "before") program.push("sub MaybeLoadMoreVod()\nend sub");
+else append(home + ".brs", ["MaybeLoadMoreVod"]);
 const constants = read(theme).split("\n").filter((line) => /^function (GRID_COLS|VISIBLE_ROWS)\(/.test(line));
 assert.equal(constants.length, 2);
 program.push(...constants);
@@ -43,6 +47,7 @@ try {
   console.log(result.stdout.trim());
   const expected = Array(9).fill("PASS");
   if (phase !== "before") expected.push(phase === "intent-red" ? "FAIL" : "PASS", "PASS");
+  if (checkTrailing) expected.push(phase === "trailing-red" ? "FAIL" : "PASS", "PASS", "PASS");
   assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), expected);
 } finally {
   rmSync(lab, {recursive: true, force: true});
