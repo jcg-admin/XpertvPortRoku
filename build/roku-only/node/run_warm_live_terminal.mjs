@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-promotion", "green"].includes(phase),
+assert.ok(source && brs && ["red", "red-promotion", "red-content", "green"].includes(phase),
   "Usage: node run_live_current_error.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -34,7 +34,7 @@ if (watchdog.includes("sub OnVodWatchdog(")) {
 }
 const proxy = read("components/Tasks/ManifestProxy.brs");
 parts.push(...["ServeOne", "AccumulateAndBuild", "IngestManifest", "IsSegmentLine", "AddSeg", "SegKey", "IsHlsMasterPlaylist", "HlsSafeRangeInteger"].map(name => routine(proxy, name)));
-parts.push(read("source/ManifestWindowLayout.brs"));
+parts.push(read("source/ManifestWindowLayout.brs"), read("source/ManifestProxyEndpoint.brs"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-playing-notice-"));
 try {
   const program = join(dir, "probe.brs");
@@ -45,9 +45,10 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = Array(24).fill("PASS");
+  const expected = Array(36).fill("PASS");
   if (phase === "red") expected[2] = expected[3] = "FAIL";
   if (phase === "red-promotion") expected[20] = expected[21] = "FAIL";
+  if (phase === "red-content") expected[26] = expected[27] = "FAIL";
   const fails = expected.filter((outcome) => outcome === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

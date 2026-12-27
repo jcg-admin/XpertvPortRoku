@@ -69,11 +69,13 @@ sub Main()
     m.playingVod = false
     m.video = {id:"active-video",IsSameNode:match_proxy,state:"error", content:{},playbackNoticeEpoch:1}
     lf = Chr(10)
-    for each kind in ["master", "missing_map", "fresh_media", "new_promotion"]
+    for each kind in ["master", "missing_map", "fresh_media", "new_promotion", "different_video_url", "ambiguous_url"]
         ResetWindow()
         m.top = {id:"proxy", generation:11, control:"RUN",UnobserveField:IgnoreProxyRemoval}
         m.proxyTask = m.top
         m.video.playbackNoticeEpoch = 1
+        m.video.content = {url:"http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"}
+        if kind = "different_video_url" then m.video.content.url = "https://nonproxy.invalid/direct"
         m.buf = invalid
         m.hits = 0
         m.playerTop = {state:"error"}
@@ -82,6 +84,10 @@ sub Main()
         m.liveBackupHeaders = [{fixture:"earlier"},{fixture:"active"}]
         m.candHeaders = [{fixture:"primary"},{fixture:"active"}]
         if kind = "missing_map" then m.liveBackupHeaders[1] = invalid
+        if kind = "ambiguous_url"
+            m.liveBackupUrls.Push(m.secondary)
+            m.liveBackupHeaders.Push({fixture:"different"})
+        end if
         m.routes = []
         m.streamHeaders = {fixture:"primary"}
         client = {IsReadable:IsReadable,Receive:Receive,Close:Close}
