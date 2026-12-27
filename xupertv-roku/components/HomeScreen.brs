@@ -3928,7 +3928,7 @@ sub MaybeEnterPending()
     if not m.pendingEnter then return
     if m.gridState = "loading" then return
     m.pendingEnter = false
-    if m.gridState = "ready" then EnterContent()
+    if m.gridState = "ready" and m.region = "nav" and m.navCursor = m.navIdx then EnterContent()
 end sub
 sub ShowSearchDialog()
     dlg = CreateObject("roSGNode", "KeyboardDialog")
