@@ -20,8 +20,9 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
-const parts = [routine(player, "OnAvailableAudioTracks"),
+const path = join(source, "components/NativeAudioPreference.brs");
+const audio = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
+const parts = [routine(audio, "OnAvailableAudioTracks"),
   readFileSync(new URL("audio_tracks_owner_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-audio-tracks-owner-"));

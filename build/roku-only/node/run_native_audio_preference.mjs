@@ -14,10 +14,12 @@ function routine(data, symbol) {
 const [source, brs] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_native_audio_preference.mjs SOURCE BRS");
 const read = (path) => readFileSync(join(source, path), "utf8");
+const audio = read("components/NativeAudioPreference.brs");
 const player = read("components/VideoPlayer.brs");
 const metadata = read("source/VodAudioPreference.brs");
 const parts = [
-  ...["OnAvailableAudioTracks", "AutoSelectSpanishAudio", "GetActiveAudioTrackId",
+  ...["OnAvailableAudioTracks", "AutoSelectSpanishAudio"].map((name) => routine(audio, name)),
+  ...["GetActiveAudioTrackId",
     "VodVariantAudioTokens"].map((name) => routine(player, name)),
   ...["AudioTokenPenalty", "SplitVodAudioMetadata"].map((name) => routine(metadata, name)),
   routine(read("source/ChannelUtilities.brs"), "SafeStr"),
