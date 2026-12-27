@@ -3869,6 +3869,7 @@ sub OnPlayerState(event as Object)
         ClosePlayer()
         ShowVodPlaybackError(false)
     else if (state = "stopped" or state = "closed" or state = "finished") and m.player.visible
+        if state <> m.player.state and not IsLiveSection(m.NAV[m.navIdx].id) then return
         if liveFull and not m.switchingLive and m.recoveryState <> "FAILED"
             RecoveryQueue("interrupted")
             return
