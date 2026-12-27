@@ -1,0 +1,10 @@
+PASS {"actual":2,"expected":2,"label":"Whitespace-only separator keeps two independent cues"}
+PASS {"actual":true,"expected":true,"label":"First cue does not display a second cue index or timestamp"}
+PASS {"actual":2,"expected":2,"label":"Ordinary empty separators remain supported"}
+PASS {"actual":"Dos","expected":"Dos","label":"Final cue still needs no terminating newline"}
+PASS {"actual":"Uno","expected":"Uno","label":"An earlier cue displays despite reversed blocks"}
+PASS {"actual":"Dos","expected":"Dos","label":"The following cue remains available"}
+PASS {"actual":"Uno","expected":"Uno","label":"Seeking back reselects the earlier cue"}
+PASS {"actual":"Dos","expected":"Dos","label":"Cues with identical times retain source precedence"}
+FAILURES= 0
+SUMMARY order-green 8 PASS 0 FAIL

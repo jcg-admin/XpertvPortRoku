@@ -113,11 +113,39 @@ function ParseSrt(text as String) as Object
     tsRx    = CreateObject("roRegex", "(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)", "")
     tagRx   = CreateObject("roRegex", "<[^>]+>|\{[^}]*\}", "")
     blocks = blockRx.Split(text)
+    needsSort = false
     for each block in blocks
         cue = ParseBlock(block, lineRx, tsRx, tagRx)
-        if cue <> invalid then cues.Push(cue)
+        if cue <> invalid
+            if cues.Count() > 0
+                if cue.s < cues[cues.Count() - 1].s then needsSort = true
+            end if
+            cues.Push(cue)
+        end if
     end for
-    return cues
+    if not needsSort then return cues
+    ' Agrupar inicios idénticos conserva el orden original de aparición.
+    groups = []
+    for index = 0 to cues.Count() - 1
+        groups.Push({start: cues[index].s, ordinal: index})
+    end for
+    groups.SortBy("start")
+    sorted = []
+    index = 0
+    while index < groups.Count()
+        sameStart = [groups[index]]
+        index += 1
+        while index < groups.Count()
+            if groups[index].start <> sameStart[0].start then exit while
+            sameStart.Push(groups[index])
+            index += 1
+        end while
+        if sameStart.Count() > 1 then sameStart.SortBy("ordinal")
+        for each entry in sameStart
+            sorted.Push(cues[entry.ordinal])
+        end for
+    end while
+    return sorted
 end function
 function ParseBlock(block as Dynamic, lineRx as Object, tsRx as Object, tagRx as Object) as Dynamic
     if block = invalid or Len(block) = 0 then return invalid
