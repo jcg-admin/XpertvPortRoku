@@ -487,8 +487,15 @@ namespace XuperTvBridge
                             }
                         };
                         // No bloquear la sustitución de sesión durante I/O de transporte.
-                        if (!SendJson(ns, 200, okJson, current))
-                            KillActiveStream(owner, sid);
+                        bool sent = false;
+                        try
+                        {
+                            sent = SendJson(ns, 200, okJson, current);
+                        }
+                        finally
+                        {
+                            if (!sent) KillActiveStream(owner, sid);
+                        }
                         return;
                     }
                     else
