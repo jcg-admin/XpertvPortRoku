@@ -135,6 +135,9 @@ sub Main()
     m.proxyTask = owner
     m.lastDirectUrl = m.primary
     m.streamHeaders = {fixture:"primary"}
+    nextUrl = "https://next.invalid/entry"
+    m.liveBackupUrls = [m.secondary, nextUrl]
+    m.liveBackupHeaders = [{fixture:"alternate"}, {fixture:"next"}]
     m.candHeaders = [m.streamHeaders,{fixture:"alternate"}]
     m.second = MediaPlaylist("8").Replace("https://media.invalid/", "")
     m.routes = []
@@ -160,6 +163,29 @@ sub Main()
     check_value("Cold handoff gives Video the precise alternate URL and headers", m.secondary + ":alternate", m.routes[0].url + ":" + m.routes[0].selected)
     OnProxyError({GetRoSGNode:source_node,node:owner})
     check_value("The retired cold proxy cannot launch again", true, m.routes.Count() = 1 and owner.control = "STOP" and m.proxyTask = invalid)
+    if CheckColdQueueConsumption()
+        check_value("The attempted source leaves the queue with its headers", true, m.liveBackupUrls.Count() = 1 and m.liveBackupUrls[0] = nextUrl and m.liveBackupHeaders[0].fixture = "next")
+        m.top = m.playerTop
+        m.video.content = {url:m.secondary}
+        notice = {GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error",GetInfo:NoticeContext,epoch:m.video.playbackNoticeEpoch}
+        OnVideoState(notice)
+        check_value("An error from the attempted source advances to the next pair", nextUrl + ":next", m.routes[1].url + ":" + m.routes[1].selected)
+        OnVideoState(notice)
+        check_value("The old video epoch cannot spend another source", 2, m.routes.Count())
+        for each kind in ["ambiguous", "misaligned"]
+            owner = {id:"guarded", generation:11, control:"RUN", IsSameNode:match_proxy, UnobserveField:IgnoreProxyRemoval, coldNativeRequest:{url:m.secondary, headers:{fixture:"alternate"}}}
+            m.proxyTask = owner
+            m.liveBackupUrls = [m.secondary, nextUrl]
+            m.liveBackupHeaders = [{fixture:"alternate"}]
+            if kind = "ambiguous"
+                m.liveBackupUrls[1] = m.secondary
+                m.liveBackupHeaders.Push({fixture:"second"})
+            end if
+            expectedHeaders = m.liveBackupHeaders.Count()
+            OnProxyError({GetRoSGNode:source_node,node:owner})
+            check_value(kind + ": no queue entry is consumed without a unique aligned pair", true, m.liveBackupUrls.Count() = 2 and m.liveBackupHeaders.Count() = expectedHeaders)
+        end for
+    end if
     print "FAILURES="; m.failures
 end sub
 function MediaPlaylist(sequence as String) as String
