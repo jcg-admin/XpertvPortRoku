@@ -1,0 +1,4 @@
+FAIL: test_exact_script_uri_is_unique_within_each_component (test_verify_component_names.VerifyComponentNamesTest.test_exact_script_uri_is_unique_within_each_component)
+AssertionError: ValueError not raised
+Ran 7 tests in 0.012s
+FAILED (failures=1)

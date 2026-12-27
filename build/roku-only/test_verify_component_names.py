@@ -63,3 +63,17 @@ class VerifyComponentNamesTest(TestCase):
             "source/Shared.bs": b"",
         }
         self.assertEqual(self.verify(files, windows_paths=True), 1)
+
+    def test_exact_script_uri_is_unique_within_each_component(self):
+        shared = b'<script type="text/brightscript" uri="pkg:/source/Shared.brs"/>'
+        def xml(name, scripts):
+            return b'<component name="' + name + b'" extends="Group">' + scripts + b"</component>"
+        files = {
+            "components/FirstView.xml": xml(b"FirstView", shared),
+            "components/SecondView.xml": xml(b"SecondView", shared),
+            "source/Shared.brs": b"",
+        }
+        self.assertEqual(self.verify(files), 2)
+        files["components/FirstView.xml"] = xml(b"FirstView", shared + shared)
+        with self.assertRaisesRegex(ValueError, "Duplicate script URI in FirstView.*Shared.brs"):
+            self.verify(files)
