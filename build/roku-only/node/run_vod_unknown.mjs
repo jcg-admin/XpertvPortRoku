@@ -11,7 +11,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-resume", "green"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -20,13 +20,16 @@ let support = here("../../../.agents/workspace/product-characterization/runs/coo
 support = support.replace(routine(support, "Hardware_CodecSupported"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"))
   .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1}");
-const parts = ["TryStartVod", "VodVariantScore", "SwitchVodVariantByIndex"].map((name) => routine(player, name));
+const parts = ["TryStartVod", "VodVariantScore", "SwitchVodVariantByIndex", "CurPos"].map((name) => routine(player, name));
 const cases = [
   ["start unknown", 'm.av1 = invalid\nRouteCase("start unknown", false, "bridge.invalid",[Variant("AV1")],"AV1",1,0)', 3, true],
-  ["switch unknown", 'SwitchCase("switch unknown", invalid, 1, 0)', 2, true],
+  ["switch unknown", 'SwitchCase("switch unknown", invalid, 1, 0)', 3, true],
   ["start explicit", 'm.av1 = false\nRouteCase("start explicit", false, "bridge.invalid",[Variant("AV1")],"AV1",0,1)', 3, false],
-  ["switch explicit", 'SwitchCase("switch explicit", false, 0, 1)', 2, false],
-  ["switch supported", 'SwitchCase("switch supported", true, 1, 0)', 2, false],
+  ["switch explicit", 'SwitchCase("switch explicit", false, 0, 1)', 3, false],
+  ["switch supported", 'SwitchCase("switch supported", true, 1, 0)', 3, false],
+  ["fractional resume", 'SwitchCase("fractional resume", true, 1, 0, 5.75, 5)', 3, false],
+  ["early resume", 'SwitchCase("early resume", true, 1, 0, 2.75, 0)', 3, false],
+  ["missing resume", 'SwitchCase("missing resume", true, 1, 0, invalid, 0)', 3, false],
 ];
 if (player.includes("ReadVideoBridgeHost(")) {
   parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
@@ -45,6 +48,9 @@ try {
       assert.match(r.stderr, /Attempting to NOT non-boolean value\.\s+value type: Invalid/);
       assert.doesNotMatch(r.stdout, /FAILURES=/);
       console.log(`RED ${name}: Invalid cannot be negated (interpreter exit 0)`);
+    } else if ((phase === "red-resume" || phase === "red") && ["fractional resume", "early resume"].includes(name)) {
+      assert.match(r.stderr, /CurPos declares return value of type Integer/);
+      console.log(`RED ${name}: CurPos rejects the fractional Video position`);
     } else {
       assert.equal(r.stderr, "");
       assert.equal([...r.stdout.matchAll(/^PASS \{/gm)].length, count, r.stdout);
