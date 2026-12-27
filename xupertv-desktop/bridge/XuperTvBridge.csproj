@@ -21,6 +21,7 @@
     <Compile Include="BridgeUiUpdates.cs" />
     <Compile Include="BridgeTcpListenerLifecycle.cs" />
     <Compile Include="BridgeTempWorkspace.cs" />
+    <Compile Include="BridgeFfmpegDiscovery.cs" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Web.Extensions" />

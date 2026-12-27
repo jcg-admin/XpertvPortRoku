@@ -34,6 +34,8 @@ listener="$(dirname "$bridge")/BridgeTcpListenerLifecycle.cs"
 if [[ -f "$listener" ]]; then bridge_sources+=("$listener"); fi
 temp_workspace="$(dirname "$bridge")/BridgeTempWorkspace.cs"
 if [[ -f "$temp_workspace" ]]; then bridge_sources+=("$temp_workspace"); fi
+ffmpeg_discovery="$(dirname "$bridge")/BridgeFfmpegDiscovery.cs"
+if [[ -f "$ffmpeg_discovery" ]]; then bridge_sources+=("$ffmpeg_discovery"); fi
 export DOTNET_ROOT="$sdk" DOTNET_CLI_HOME="$out/home"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
 refs=()
