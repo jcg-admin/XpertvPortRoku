@@ -99,10 +99,10 @@ def check_publication_paths(git, upstream, head):
         raise ValueError("Restricted publication paths in pending commits:\n" + "\n".join(blocked))
 
 
-def publish(root):
-    """Verifica controles locales, exige fast-forward y comprueba la lectura remota."""
+def publication_commands(root):
+    """Comparte el entorno y la lectura Git entre el integrador y el hook."""
     options = dict(cwd=root, check=True, text=True, capture_output=True,
-                   env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+                   env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_NO_REPLACE_OBJECTS": "1"})
 
     def git(*args, raw=False):
         try:
@@ -114,6 +114,52 @@ def publish(root):
             detail = (error.stderr or error.stdout or b"").decode("utf-8", "backslashreplace").strip()
             raise ValueError(f"Git {subcommand} failed: {detail or error.returncode}") from error
         return result if raw else result.strip()
+
+    return git, options
+
+
+def verify_publication_range(git, options, upstream, head):
+    """Comprueba un rango exacto, sin consultar ni escribir en el remoto."""
+    git("merge-base", "--is-ancestor", upstream, head)
+    if upstream != head:
+        span = upstream + ".." + head
+        git("diff", "--check", span)
+        check_publication_paths(git, upstream, head)
+        subprocess.run([sys.executable, "-B", str(TOOLS / "git_gate.py"), span], **options)
+    git("fsck", "--strict", "--no-dangling")
+
+
+def verify_pre_push(root, records):
+    """Exige una actualización de la rama autorizada, con objetos locales exactos."""
+    if not records:
+        raise ValueError("Pre-push input is empty")
+    record = re.fullmatch(rb"([^ ]+) ([0-9a-f]{40}) ([^ ]+) ([0-9a-f]{40})\n", records)
+    if not record or records.count(b"\n") != 1:
+        raise ValueError("Malformed pre-push records; expected one ref update")
+    source, head, destination, upstream = record.groups()
+    zero = b"0" * 40
+    if source == b"(delete)" or head == zero or upstream == zero:
+        raise ValueError("Branch deletion or creation is not authorized")
+    if destination != REMOTE_REF.encode("ascii") or source not in {destination, head}:
+        raise ValueError("Ref update does not identify the authorized branch")
+    head, upstream = head.decode("ascii"), upstream.decode("ascii")
+    git, options = publication_commands(root)
+    if git("branch", "--show-current") != AUTHORIZED_BRANCH:
+        raise ValueError("Pre-push requires the authorized local branch")
+    if git("rev-parse", "--verify", "HEAD") != head:
+        raise ValueError("Pre-push source does not identify the current branch tip")
+    for oid in (head, upstream):
+        if git("cat-file", "-t", oid) != "commit":
+            raise ValueError("Pre-push requires exact local commit objects")
+    verify_publication_range(git, options, upstream, head)
+    if (git("branch", "--show-current") != AUTHORIZED_BRANCH
+            or git("rev-parse", "--verify", "HEAD") != head):
+        raise ValueError("Local branch changed during pre-push verification")
+
+
+def publish(root):
+    """Verifica controles locales, exige fast-forward y comprueba la lectura remota."""
+    git, options = publication_commands(root)
 
     def remote_head():
         remote = git("ls-remote", "--exit-code", "origin", REMOTE_REF)
@@ -140,12 +186,7 @@ def publish(root):
 
     git("-c", "fetch.recurseSubmodules=false", "fetch", "--no-tags",
         "--no-write-fetch-head", "--refmap=", "origin", REMOTE_REF)
-    git("merge-base", "--is-ancestor", upstream, head)
-    span = upstream + ".." + head
-    git("diff", "--check", span)
-    check_publication_paths(git, upstream, head)
-    subprocess.run([sys.executable, "-B", str(TOOLS / "git_gate.py"), span], **options)
-    git("fsck", "--strict", "--no-dangling")
+    verify_publication_range(git, options, upstream, head)
     require_clean_branch()
     if git("rev-parse", "--verify", "HEAD") != head or remote_head() != upstream:
         raise ValueError("Local or remote HEAD changed before publication")
