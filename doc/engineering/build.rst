@@ -12,14 +12,28 @@ construcción sólo se prepara y verifica el alcance de entrada::
    python3 -B .agents/tools/crossbuild.py
    python3 -B .agents/tools/verify.py --check structure
 
-El primer comando inventaría fuentes, no produce un ZIP ni acredita
-Roku-only. El segundo identifica las dos fuentes Desktop y el perfil
-esperado sin compilar ni activar un SDK. La preparación Roku-only acepta
-un SHA Git completo; el comprobador rechaza el árbol antes de preparar
-la salida si contiene constructores excluidos. El empaquetado sigue
-requiriendo autorización explícita. Cuando existan salidas propias,
-desktop_check.py valida archivos explícitos mediante el contrato PE/CLR
-vigente; Installer exige el recurso Roku adjudicado y Bridge no lo incorpora.
+El primer comando inventaría las fuentes de ``xupertv-roku/`` sin generar
+un ZIP ni acreditar funcionamiento Roku-only. La preparación de fuentes
+Roku-only parte de un SHA Git completo, comprueba los constructores
+excluidos e incluye ``xupertv-roku/NOTICE.txt`` como ``NOTICE.txt`` en el
+árbol preparado. Conserva su SHA-256 en el inventario de esa preparación.
+
+Bridge e Installer tienen fuentes y proyectos Desktop separados del árbol
+Roku: ``desktop/bridge/XuperTvBridge.csproj`` y
+``desktop/installer/XuperTvInstaller.csproj``. Ambos apuntan a
+``net48`` y a su fuente C# local. El segundo comando sólo identifica
+esas fuentes y el perfil esperado: no compila ni activa un SDK. Bridge
+no incorpora el canal. Installer exige la ruta y el SHA-256 del paquete
+propio adjudicado, aunque conserva el nombre lógico histórico del recurso.
+
+Los inventarios, la estructura y las pruebas de entradas propias alimentan
+el Quality Gate; no lo sustituyen ni autorizan construir. Registra el
+resultado del Gate y las pruebas dirigidas del mismo corte. La construcción
+de los tres distribuibles requiere autorización explícita; el preflight no
+genera ninguno. Sólo cuando existan salidas autorizadas, ``desktop_check.py``
+comprueba archivos explícitos mediante el contrato PE/CLR. La cualificación
+en Roku físico y en Windows/net48 se acredita por separado, sin inferirla
+del inventario ni de las pruebas locales.
 
 Registro histórico XPR-EXEC-02
 -----------------------------
