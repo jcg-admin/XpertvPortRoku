@@ -170,7 +170,12 @@ recibo; no acredita la cualificación del ZIP o EXE.
        normaliza a segundos para reanudar y mantiene separado el
        reloj fraccionario de subtítulos: RED 6/8; GREEN 8/8 escenarios.
        Los recibos locales sin OTA separan regresiones, loopback y
-       compilación. El resultado en ``stale_player_modal.green.log``
+       compilación. Un master inicial sin ventana reproducible entrega
+       la URL y encabezados originales por la ruta nativa; no cambia una
+       ventana útil. La decisión (5/5) y el aviso único (8/8) se probaron
+       con dobles. VOD también bloquea posición y formatos del Video
+       anterior antes de instalar el sucesor. Sigue sin atribuir avisos
+       escalares iguales después de instalarlo. El resultado en ``stale_player_modal.green.log``
        (11/11 controles locales) cubre aviso terminal legítimo, duplicado,
        retorno y reintento. Un error retirado no cierra el título activo,
        un aviso de formato retirado no cierra el título en búfer y un error
@@ -200,7 +205,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        sin cambiar transiciones, búsqueda temporal ni comandos.
        Favoritos conserva el foco y el comportamiento al perder el
        último elemento (18 controles); la política de retorno de Atrás
-       se separó de render y foco (11 controles).
+       se separó de render y foco (11 controles). El catálogo VOD
+       filtrado que queda sin coincidencias después de reintentar
+       permite solicitar la siguiente página con OK y lo anuncia si
+       corresponde (52/52 controles dirigidos).
        ``TsProgramTables.brs`` separa el manejo de PAT y PMT de los
        sockets. Se conservaron 45 controles de pistas e idioma y
        14 casos sintéticos con 113 paquetes en el flujo FFmpeg/brs.

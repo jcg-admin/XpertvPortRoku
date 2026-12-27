@@ -43,6 +43,20 @@ Los posibles incrementos posteriores de ingeniería se conservan por
 separado hasta una nueva publicación confirmada. La publicación de
 fuentes no admite construcción, cualificación ni distribución.
 
+Contraste local con referencias Roku
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Recuperamos por lote las copias canónicas de Playlet 0.48.11 y
+SceneGraphDeveloperExtensions de ``Library/Roku/References/``. Las huellas
+SHA-256 coinciden con el recibo histórico (Playlet ``02a5a487``, SGDEX
+``0b127d10``). En ``VideoPlayer.bs`` de Playlet, el trabajo de contenido y
+el seguimiento del reproductor anterior conservan identidades de nodos
+distintas. Esto define una prueba futura de propiedad, no una atribución
+de eventos iguales en el mismo nodo de XuperTV. En SGDEX, ``ContentManager``
+cancela cargas al cerrar y ``ViewManager`` preserva el foco de la vista
+anterior; son referencias para pruebas de navegación. No se copiaron
+fuentes ni se añadieron dependencias.
+
 Antecedente de continuidad directa
 ----------------------------------
 

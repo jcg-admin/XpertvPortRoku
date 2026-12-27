@@ -351,14 +351,17 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/Tasks/ManifestProxy.brs en el corte vigente.",
       "done": "Clasificar segmento ausente vs ventana expirada y acotar reintentos; preservar PTS, contexto y URL del manifiesto vigente.",
       "test": "Servidor local con 404 temporal, segmentos adelantados y restablecimiento; no contar ffprobe como recuperación Roku.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "Un master inicial sin ventana propia se delega una vez a Video nativo. Quedan orden nativo de avisos, recargas superpuestas y continuidad física.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/manifest_segment_range.green.log",
         "build/roku-only/node/manifest_implicit_range.green.log",
         "build/roku-only/node/manifest_window_layout.after.log",
         ".agents/workspace/connection-lifecycle/runs/coord-opaque-manifest/green.log",
-        ".agents/workspace/connection-lifecycle/runs/coord-current-scope/fmp4-loopback.json"
+        ".agents/workspace/connection-lifecycle/runs/coord-current-scope/fmp4-loopback.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-hls-master-handoff/red.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-hls-master-handoff/green.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-hls-master-handoff/delivery.log"
       ],
       "context": "xupertv-roku/components/Tasks/ManifestProxy.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"
@@ -486,7 +489,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "Separar instalación, buffering, playing, recuperación y cierre; explicitar los eventos indistinguibles.",
       "test": "Cambio A→B, error antes y después del primer buffering, STOP y respuesta de una fuente retirada.",
-      "residual": "Respuestas y errores de tareas Live retiradas no se aplican a otra selección ni en VOD. Queda distinguir avisos escalares idénticos de A y B con el mismo título y nodo: un aviso tardío de A no altera B y el legítimo de B conserva su efecto. Estado o generación vigente no identifican al emisor.",
+      "residual": "Posición y formato de A no proyectan durante la ventana anterior a instalar B. Sigue pendiente distinguir avisos escalares idénticos de A y B después de instalar la nueva fuente en el mismo nodo.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/live_proxy_title_transition.green.log",
@@ -506,7 +509,11 @@
         "build/roku-only/node/vod_uninstalled_state.red.log",
         "build/roku-only/node/vod_uninstalled_state.green.log",
         "build/roku-only/node/transport_controls.before.log",
-        "build/roku-only/node/transport_controls.after.log"
+        "build/roku-only/node/transport_controls.after.log",
+        "build/roku-only/node/video_position_preinstall.red.log",
+        "build/roku-only/node/video_position_preinstall.green.log",
+        "build/roku-only/node/video_format_preinstall.red.log",
+        "build/roku-only/node/video_format_preinstall.green.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"
@@ -680,7 +687,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/HomeScreen.brs en el corte vigente.",
       "done": "No duplicar páginas ni reemplazar filas válidas; abortar solicitudes al cambiar de sección.",
       "test": "Página parcial, repetición, timeout, cambio de sección y resultado tardío sobre HomeScreen.",
-      "residual": "El modelo de datos y el reintento filtrado tras error de primera página quedaron verificados localmente. Faltan recorridos completos de sección y transportes del proveedor.",
+      "residual": "Un catálogo filtrado vacío permite OK y explica cómo continuar sólo si quedan páginas. Quedan recorridos completos de sección y transporte del proveedor.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-vod-page-row-shape/green.log",
@@ -691,7 +698,11 @@
         ".agents/workspace/roku-engineering/runs/coord-vod-filter-pending/green.log",
         ".agents/workspace/roku-engineering/runs/coord-vod-page-model/after.log",
         ".agents/workspace/roku-engineering/runs/coord-vod-filter-error/red.log",
-        ".agents/workspace/roku-engineering/runs/coord-vod-filter-error/green.log"
+        ".agents/workspace/roku-engineering/runs/coord-vod-filter-error/green.log",
+        ".agents/workspace/product-characterization/runs/coord-filtered-catalog-continue/continue.red.log",
+        ".agents/workspace/product-characterization/runs/coord-filtered-catalog-continue/continue.green.log",
+        ".agents/workspace/product-characterization/runs/coord-filtered-catalog-continue/hint.red.log",
+        ".agents/workspace/product-characterization/runs/coord-filtered-catalog-continue/hint.green.log"
       ],
       "context": "xupertv-roku/components/HomeScreen.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"
@@ -919,16 +930,16 @@
       "parent_task": "XPR-TSK-ASIS-D02-06",
       "owner": "XPR-COORD-01",
       "executor": "XPR-COORD-01",
-      "executor_scope": "owner_pending_assignment",
+      "executor_scope": "assigned",
       "kind": "increment",
       "group": "desktop-product",
       "priority": "P1",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [],
       "entry": "Caracterizar el contrato actual en xupertv-desktop/bridge/XuperTvBridge.cs en el corte vigente.",
       "done": "Aislar épocas, STOP y escritura en curso sin variar contrato de transporte ni crear dependencia Roku.",
       "test": "C# portable sobre selección, evento tardío y nuevo dueño; la prueba nativa residual pertenece a D02/R02.",
-      "residual": "Desvinculación, retiro y salida de FFmpeg caracterizados con dobles; lectura HLS y liberación de descriptores verificadas en Linux. Quedan terminación real, limpieza y cualificación Windows/NTFS.",
+      "residual": "Limpieza diferida y salida del productor retirado verificadas en C#5 portable. Quedan la solicitud HTTP en curso durante sustitución, terminación de proceso real y Windows/NTFS.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-bridge-session-retirement/before.log",
@@ -951,10 +962,13 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-temp-workspace/after.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-temp-workspace/d02.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-temp-workspace/preflight.json",
-        ".agents/workspace/build-engineering/runs/coord-bridge-repeat-stop/current.log"
+        ".agents/workspace/build-engineering/runs/coord-bridge-repeat-stop/current.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-directory-cleanup/before.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-directory-cleanup/after.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-retired-exit/current.log"
       ],
       "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
-      "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
+      "disposition": "avance local con criterio acotado; sin aceptación del incremento"
     },
     {
       "key": "installer-package-authority",
