@@ -12,6 +12,8 @@ function Api_ParseOp(value as String) as Object
     if value = "duplicate_hits"
         return {resourceResult:{resourceList:[{contentId:"hit",title:"Primary"}, {contentId:"hit",title:"Duplicate"}, {contentId:"HIT",title:"Distinct case"}]}, seriesResult:{seriesList:[{contentId:"hit",title:"Different result kind"}]}}
     end if
+    if value = "bad_id_groups" then return {resourceResult:{resourceList:[{contentId:{nested:"bad"}}]}, seriesResult:{seriesList:[{contentId:["bad"]}]}}
+    if value = "mixed_id_groups" then return {resourceResult:{resourceList:[{contentId:{nested:"bad"}},{contentId:"valid",title:"Valid movie"}]}, seriesResult:{seriesList:[{contentId:["bad"]},{contentId:"valid",title:"Valid series"}]}}
     if value = "bad_groups" then return {resourceResult:"bad", seriesResult:{seriesList:[17]}}
     if value = "explicit_empty" then return {resourceResult:{resourceList:[]}}
     if value = "omitted_groups" then return {}
@@ -117,6 +119,7 @@ sub Main()
     OnSearchResp(ResultEvent(m.searchTask, "duplicate_hits"))
     check_value("Duplicate identities do not multiply rows within one result kind", 3, m.items.Count())
     check_value("Search keeps first row, case distinction and cross-kind identity", "Primary|Distinct case|Different result kind", m.items[0].title + "|" + m.items[1].title + "|" + m.items[2].title)
+    CheckMalformedSearchIdentities()
     print "FAILURES=";m.failures
 end sub
 
@@ -168,4 +171,14 @@ sub CheckSearchRetry()
     m.gridState = "error"
     Select_()
     check_value("VOD grid errors continue retrying the category", true, m.categoryRequests = 1 and m.searchRequests.Count() = 0)
+end sub
+
+sub CheckMalformedSearchIdentities()
+    ConfigureFixture("search")
+    OnSearchResp(ResultEvent(m.searchTask, "bad_id_groups"))
+    check_value("Search rejects groups containing only nested IDs", "invalid_response", m.errorCode)
+    check_value("Invalid search identity preserves previous results and selection", true, m.items.Count() = 1 and m.items[0].title = "Fila actual" and m.gridIdx = 3 and m.searchTask = invalid)
+    ConfigureFixture("search")
+    OnSearchResp(ResultEvent(m.searchTask, "mixed_id_groups"))
+    check_value("Nested IDs do not hide valid resource and series", true, m.errorCode = "" and m.items.Count() = 2 and m.items[0].title = "Valid movie" and m.items[1].title = "Valid series")
 end sub
