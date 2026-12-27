@@ -42,6 +42,14 @@ def checked(root, ref, revision=None):
     return raw
 
 
+def verify_archived_fixtures(root, fixtures):
+    """Lee las entradas exactas del ejecutor histórico, no sus sucesoras."""
+    if set(fixtures) != set(CASES):
+        raise ValueError("Missing permanent Portal fixture")
+    for ref in fixtures.values():
+        checked(root, ref, HISTORIC_RUNNERS)
+
+
 def current_cases(raw):
     """Exige resultados individuales, un inventario exacto y aserciones concordantes."""
     results = []
@@ -74,11 +82,9 @@ def apply(root: Path, sheets, summary):
     audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
     if receipt["native_executed"] or receipt["new_campaign_rows"]:
         raise ValueError("Portal continuation is not native qualification")
-    if set(receipt["fixtures"]) != set(CASES):
-        raise ValueError("Missing permanent Portal fixture")
     checked(root, receipt["runner"], HISTORIC_RUNNERS)
-    for ref in [*receipt["fixtures"].values(),
-                receipt["historical_red"], *receipt["repeated_integrations"]]:
+    verify_archived_fixtures(root, receipt["fixtures"])
+    for ref in [receipt["historical_red"], *receipt["repeated_integrations"]]:
         checked(root, ref)
     prior = Path(CONTROL).parent.parent / "coord-hybrid-recheck"
     expected = [(prior / name).as_posix() for name in ("hls-loopback.json", "portal-loopback.json")]
