@@ -48,6 +48,7 @@
   <script type="text/brightscript" uri="pkg:/source/VodAudioPreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodRouteContext.brs" />
   <script type="text/brightscript" uri="pkg:/source/VideoBridgeFactory.brs" />
+  <script type="text/brightscript" uri="pkg:/components/ApplicationSubtitles.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer.brs" />
   <children>
     <Rectangle id="playerBg" width="1920" height="1080" color="0x000000FF" />

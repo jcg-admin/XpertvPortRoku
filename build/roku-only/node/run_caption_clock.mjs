@@ -21,10 +21,11 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
-const parts = [routine(player, "NudgeSub"), routine(player, "CurPos"), routine(player, "RenderSubAt"),
+const subtitles = read("components/ApplicationSubtitles.brs");
+const parts = [routine(player, "NudgeSub"), routine(player, "CurPos"), routine(subtitles, "RenderSubAt"),
   readFileSync(new URL("caption_clock_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
-if (player.includes("function SubtitlePosition(")) parts.push(routine(player, "SubtitlePosition"));
+parts.push(routine(subtitles, "SubtitlePosition"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-caption-clock-"));
 try {
   const program = join(dir, "probe.brs");
