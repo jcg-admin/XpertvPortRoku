@@ -67,6 +67,7 @@ def main():
         last = fragment.rindex(old)
         fragment = fragment[:last] + fragment[last:].replace(old, "", 1)
     declarations = output / "Declarations.cs"
+    fixture = HERE / "Replay.cs"
     declarations.write_text("using System; using System.IO; using System.Text; using System.Diagnostics; using System.Threading;\n"
                             "internal sealed partial class Replay {\n" + fragment + "}\n")
     if args.net48_references is None:
@@ -83,12 +84,14 @@ def main():
     cmd = [str(dotnet), str(sdk/"sdk/8.0.428/Roslyn/bincore/csc.dll"),
            "-nologo", "-nostdlib+", "-target:exe", "-deterministic+", "-langversion:5",
            f"-out:{assembly}", *("-r:" + str(ref) for ref in refs),
-           str(declarations), str(HERE/"Replay.cs")]
+           str(declarations), str(fixture)]
     env = dict(os.environ, DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(output/"home"),
                DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
     subprocess.run(cmd, env=env, check=True, timeout=30)
     print("Bridge_sha256=" + hashlib.sha256(original).hexdigest(), flush=True)
     if args.net48_references is not None:
+        print("Declarations_sha256=" + hashlib.sha256(declarations.read_bytes()).hexdigest())
+        print("Fixture_sha256=" + hashlib.sha256(fixture.read_bytes()).hexdigest())
         print("COMPILED_NOT_RUN: net48 session retirement characterization")
         return 0
     return subprocess.run([str(dotnet), str(assembly)], env=env, timeout=15).returncode
