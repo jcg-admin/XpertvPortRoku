@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
+    <Version>2.0.57</Version>
     <OutputType>WinExe</OutputType>
     <LangVersion>5</LangVersion>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
@@ -13,7 +14,7 @@
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Web.Extensions" />
   </ItemGroup>
-  <Target Name="RequireAuthorizedDesktopBuild" BeforeTargets="PrepareForBuild;PrepareResources;CoreCompile">
+  <Target Name="RequireAuthorizedDesktopBuild" BeforeTargets="Build;Rebuild;PrepareResources;CoreResGen;CoreCompile;CopyFilesToOutputDirectory;Publish;Pack">
     <Error Condition="'$(XprDesktopBuildAuthorized)' != 'true'" Text="Desktop build requires explicit authorization." />
   </Target>
 </Project>

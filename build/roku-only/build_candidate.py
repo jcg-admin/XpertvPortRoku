@@ -66,6 +66,19 @@ def admitted(name):
             and path.suffix in ALLOWED.get(path.parts[0], set()))
 
 
+def roku_version(stage):
+    keys = ("major_version", "minor_version", "build_version")
+    fields = {key: [] for key in keys}
+    for line in (stage / "manifest").read_text(encoding="utf-8").splitlines():
+        key, separator, value = line.partition("=")
+        if separator and key in fields:
+            fields[key].append(value)
+    if any(len(values) != 1 or not re.fullmatch(r"0|[1-9][0-9]{0,8}", values[0])
+           for values in fields.values()):
+        raise ValueError("Invalid owned Roku version fields")
+    return ".".join(fields[key][0] for key in keys)
+
+
 def validate(stage, inventory, *, owned=False):
     """Rechaza referencias rotas, herramientas y destinos privados fijos."""
     for path in sorted(inventory):
@@ -89,9 +102,11 @@ def validate(stage, inventory, *, owned=False):
                 raise ValueError(f"Missing packaged resource in {path}: {ref!r}")
     manifest = (stage / "manifest").read_text(encoding="utf-8")
     version_lines = {line for line in manifest.splitlines() if line.startswith("build_version=")}
-    if version_lines not in ({"build_version=50"}, {"build_version=51"}, {"build_version=52"}, {"build_version=53"}, {"build_version=54"}, {"build_version=55"}, {"build_version=56"}):
+    if owned:
+        roku_version(stage)
+    elif version_lines not in ({"build_version=50"}, {"build_version=51"}, {"build_version=52"}, {"build_version=53"}, {"build_version=54"}, {"build_version=55"}, {"build_version=56"}):
         raise ValueError("Unknown candidate profile version")
-    if version_lines != {"build_version=50"}:
+    if owned or version_lines != {"build_version=50"}:
         for name in inventory:
             if name.endswith((".brs", ".xml")) and re.search(
                     r"puente[ -]pc|puente-pc\.exe", (stage / name).read_text(encoding="utf-8"), re.I):

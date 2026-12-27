@@ -13,6 +13,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'.agents/tools'))
 import packages
+sys.path.insert(0, str(ROOT / "build/roku-only"))
+from build_candidate import roku_version
 
 
 def identity(data):
@@ -36,19 +38,6 @@ def require_roku_gate(evidence, revision, digest):
     if result.returncode:
         raise ValueError("Owned Roku Quality Gate denied packaging: " +
                          (result.stdout or result.stderr).strip())
-
-
-def roku_version(stage):
-    keys = ("major_version", "minor_version", "build_version")
-    fields = {key: [] for key in keys}
-    for line in (stage / "manifest").read_text(encoding="utf-8").splitlines():
-        key, separator, value = line.partition("=")
-        if separator and key in fields:
-            fields[key].append(value)
-    if any(len(values) != 1 or not re.fullmatch(r"0|[1-9][0-9]{0,8}", values[0])
-           for values in fields.values()):
-        raise ValueError("Invalid owned Roku version fields")
-    return ".".join(fields[key][0] for key in keys)
 
 
 def unique_members(pairs):

@@ -10,7 +10,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "roku-only"))
-from build_candidate import OMIT, OWNED_CHANNEL, admitted, blob, git, sha, validate  # noqa: E402
+from build_candidate import OMIT, OWNED_CHANNEL, admitted, blob, git, roku_version, sha, validate  # noqa: E402
 
 
 OWNED_OMIT = frozenset(OMIT - {"components/03fa1.brs"} | {
@@ -84,6 +84,7 @@ def prepare_owned_stage(revision, output):
     return {
         "source_revision": revision,
         "source_tree": OWNED_CHANNEL,
+        "version": roku_version(output),
         "files": {name: sha((output / name).read_bytes()) for name in sorted(inventory)},
         "package_generated": False,
         "native": "NOT_RUN",

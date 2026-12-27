@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / ".agents/tools"))
 from desktop_source_layout import desktop_source_path
+VERSION = re.compile(r"(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2}")
 EXPECTED = "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
 
 
@@ -23,6 +24,12 @@ def file_identity(root, path):
         "bytes": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),
     }
+
+
+def valid_version(value):
+    return isinstance(value, str) and VERSION.fullmatch(value) is not None and all(
+        int(part) <= 65534 for part in value.split(".")
+    )
 
 
 def verify_compile_input(project, source):
@@ -41,6 +48,12 @@ def verify_compile_input(project, source):
             or [item.text for item in defaults] != ["false"] or direct != includes
             or [item.attrib for item in includes] != [{"Include": source.name}]):
         raise ValueError(f"Unexpected compile source in Desktop project: {project.name}")
+    versions = list(tree.iter("Version"))
+    direct_versions = [item for group in tree.findall("./PropertyGroup") if not group.attrib
+                       for item in group.findall("./Version") if not item.attrib]
+    if versions != direct_versions or len(versions) != 1 or not valid_version(versions[0].text):
+        raise ValueError("Expected one unconditional Bridge project version")
+    return versions[0].text
 
 
 def source_plan(root):
@@ -56,16 +69,15 @@ def source_plan(root):
     project = path.with_suffix(".csproj")
     if not project.is_file() or project.resolve(strict=True) != project:
         raise ValueError(f"Missing or indirect Desktop project: {project.relative_to(root)}")
-    verify_compile_input(project, path)
-    plan["bridge"] = file_identity(root, path)
+    version = verify_compile_input(project, path)
+    plan["bridge"] = dict(file_identity(root, path), version=version)
     plan["bridge"]["project"] = file_identity(root, project)
     return plan
 
 
 def release_plan(root, revision, version):
     """Vincula una receta no ejecutable a insumos Git y versión exactos."""
-    if not re.fullmatch(r"(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2}", version) or any(
-            int(part) > 65534 for part in version.split(".")):
+    if not valid_version(version):
         raise ValueError("Expected a three-part assembly version")
 
     def git(*args):
@@ -77,6 +89,8 @@ def release_plan(root, revision, version):
         raise ValueError("Desktop release planning requires a clean checkout")
 
     result = source_plan(root)
+    if result["bridge"]["version"] != version:
+        raise ValueError("Requested version differs from the Bridge project version")
     layout = json.loads((ROOT / "build/distribution-layout.json").read_bytes())
     result.update(git_revision=revision, version=version, execution="NOT_AUTHORIZED", outputs={},
                   required_evidence=["direction_authorization", "offline_sdk_and_net48",
