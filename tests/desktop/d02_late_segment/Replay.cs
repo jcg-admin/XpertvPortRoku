@@ -179,6 +179,21 @@ internal sealed partial class Replay
             Check(first == 8L && repeated == -1L && repeatedStop.sessionEpoch == 8L &&
                 queued == 1 && repeatedStop.activeSid == null && repeatedStop.activeDir == null,
                 "Repeated STOP for a retired session has no additional effects");
+            var cleanupProbe = new Replay { activeDir = successor };
+            var order = new StringBuilder();
+            cleanupProbe.activeFfmpeg = new Process { Exited = true, Observe = step => order.Append(step).Append(";") };
+            Action deferred = null;
+            long cleanupEpoch = cleanupProbe.KillActiveStream(null, "same", 7L, action =>
+            {
+                Check(!System.Threading.Monitor.IsEntered(cleanupProbe.procLock) &&
+                    cleanupProbe.activeDir == null && order.ToString() == "has-exited;wait:1000;dispose;",
+                    "Directory cleanup is queued after producer disposal and lock release");
+                deferred = action;
+            });
+            Check(cleanupEpoch == 8L && deferred != null && Directory.Exists(successor),
+                "Queued directory remains available until cleanup runs");
+            deferred();
+            Check(!Directory.Exists(successor), "Deferred cleanup removes the retired directory");
             return 0;
         }
         finally { Directory.Delete(root, true); }
