@@ -170,6 +170,40 @@ try {
   assert.equal(digest(files.get(fmp4Init)), fmp4Hashes[fmp4Init]);
   assert.deepEqual(restoredPts, intactPts);
   const ptsSummary = (pts) => ({frames: pts.length, firstPts: pts[0], lastPts: pts.at(-1)});
+  // Un 200 no demuestra que el fragmento tenga sus cuadros: queda sólo styp.
+  const finalFragment = members.at(-1);
+  const fullFragment = files.get(finalFragment);
+  assert.equal(fullFragment.toString("ascii", 4, 8), "styp");
+  const prefixLength = fullFragment.readUInt32BE(0);
+  assert.ok(prefixLength >= 8 && prefixLength < fullFragment.length);
+  const truncated = fullFragment.subarray(0, prefixLength);
+  const truncationStart = requests.length;
+  files.set(finalFragment, truncated);
+  let truncatedPts;
+  try {
+    truncatedPts = await frameTimes(fmp4Playlist);
+    const trace = requests.slice(truncationStart);
+    for (const path of members) {
+      assert.ok(trace.some(row =>
+        row.path === path && row.status === 200 && row.bytes === files.get(path).length), path);
+      if (path !== finalFragment) assert.equal(digest(files.get(path)), fmp4Hashes[path]);
+    }
+    assert.ok(trace.every(row => row.status === 200));
+    assert.equal(truncatedPts.length, 24);
+    assert.deepEqual(truncatedPts, intactPts.slice(0, 24));
+  } finally {
+    files.set(finalFragment, fullFragment);
+  }
+  assert.equal(digest(files.get(finalFragment)), fmp4Hashes[finalFragment]);
+  const afterTruncationPts = await observeFmp4();
+  assert.deepEqual(afterTruncationPts, intactPts);
+  const fmp4FragmentTruncation = {
+    member: finalFragment, httpStatus: 200,
+    completeBytes: fullFragment.length, truncatedBytes: truncated.length,
+    truncatedSha256: digest(truncated),
+    truncated: ptsSummary(truncatedPts), restored: ptsSummary(afterTruncationPts),
+    prefixPtsIdentical: true,
+  };
   const fmp4InitLoss = {
     memberSha256: fmp4Hashes,
     complete: ptsSummary(intactPts),
@@ -219,7 +253,7 @@ try {
   const absent = await fetch(base+"/absent.ts");
   assert.equal(absent.status,404);
   await absent.arrayBuffer();
-  console.log(JSON.stringify({cases,requests,finalSegmentLoss,fmp4InitLoss,directMp4Metadata,scope:"format_selection_and_real_loopback_decode",
+  console.log(JSON.stringify({cases,requests,finalSegmentLoss,fmp4InitLoss,fmp4FragmentTruncation,directMp4Metadata,scope:"format_selection_and_real_loopback_decode",
     physical:"NOT_RUN", native_video_node:"NOT_RUN"},null,2));
 } finally {
   if (server.listening) await new Promise(done=>server.close(done));
