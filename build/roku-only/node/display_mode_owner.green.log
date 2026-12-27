@@ -1,0 +1,6 @@
+PASS {"actual":0,"expected":0,"label":"Superseded embedded notice does not close fullscreen menu"}
+PASS {"actual":1920,"expected":1920,"label":"Superseded embedded notice does not shrink fullscreen player"}
+PASS {"actual":1,"expected":1,"label":"Current embedded notice closes the obsolete fullscreen menu"}
+PASS {"actual":true,"expected":true,"label":"Current fullscreen notice restores geometry and format"}
+FAILURES= 0
+SUMMARY green 4 PASS 0 FAIL

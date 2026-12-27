@@ -185,6 +185,7 @@ sub OnAudioFormat(event as Object)
 end sub
 sub OnDisplayMode(event as Object)
     mode = SafeStr(event.GetData())
+    if mode <> SafeStr(m.top.displayMode) then return
     if mode = "embedded"
         ClosePlayerMenu()
         m.playerBg.translation = [340, 146]
