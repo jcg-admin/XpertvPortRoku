@@ -50,12 +50,12 @@ function Api_ParseOp(rawResp as String, status = invalid as Dynamic) as Dynamic
     if outer = invalid then return invalid
     rc = SafeStr(outer.returnCode)
     if rc <> "0"
+        sc = m.top.getScene()
+        ' No consumir el intervalo si no hay escena que reciba la renovación.
+        if sc = invalid then return invalid
         if v4a37(rc)
-            sc = m.top.getScene()
-            if sc <> invalid
-                if status <> invalid then status.renewing = true
-                sc.sessionStale = true
-            end if
+            if status <> invalid then status.renewing = true
+            sc.sessionStale = true
         end if
         return invalid
     end if
