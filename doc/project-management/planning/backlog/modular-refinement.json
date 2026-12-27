@@ -579,7 +579,8 @@
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-vod-page-row-shape/green.log",
         ".agents/workspace/roku-engineering/runs/coord-filtered-page-failure/red.log",
-        ".agents/workspace/roku-engineering/runs/coord-filtered-page-failure/green.log"
+        ".agents/workspace/roku-engineering/runs/coord-filtered-page-failure/green.log",
+        ".agents/workspace/roku-engineering/runs/coord-first-page-remote-retry/remote-category-green.log"
       ],
       "context": "xupertv-roku/components/HomeScreen.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"

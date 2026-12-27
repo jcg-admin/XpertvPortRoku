@@ -9,7 +9,7 @@ const [brs, source, phase] = process.argv.slice(2);
 assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "filtered-red", "filtered-page-red", "first-page-red", "green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
-  "ApplyVodFilter", "EnsureRowVisible", "EnterContent", "RetireCatalogItemTask", "Select_"];
+  "ApplyVodFilter", "EnsureRowVisible", "EnterContent", "RetireCatalogItemTask", "Select_", "IsVodSection"];
 const optional = {
   RetryFailedVodPage: "function RetryFailedVodPage() as Boolean\nreturn false\nend function",
   VodPartialPageNotice: 'function VodPartialPageNotice() as String\nreturn ""\nend function',

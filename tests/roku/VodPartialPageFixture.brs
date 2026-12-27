@@ -26,9 +26,6 @@ function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
     return value
 end function
-function IsVodSection(id as String) as Boolean
-    return id = "movies"
-end function
 function IsVodFilterContext() as Boolean
     return true
 end function
@@ -60,7 +57,7 @@ end function
 sub PreparePage()
     m.navIdx = 0
     m.catIdx = 0
-    m.NAV = [{id:"movies", vodCol:1}]
+    m.NAV = [{id:"vod", vodCol:1}]
     m.categories = [{tag:"sample"}]
     m.vodFilter = "all"
     m.seriesMode = false
@@ -223,10 +220,11 @@ sub CheckFirstPageRetryFromRemote()
         m.region = focusRegion
         m.rawItems = []
         m.items = []
-        m.pendingVodPage = 1
+        m.itemTask = invalid
         m.vodPage = 0
-        m.requests = [1]
+        m.requests = []
         m.retryCalls = 0
+        LoadVodPage(1)
         OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
         check_value(focusRegion + " first-page timeout shows an error", "error", m.gridState)
         Select_()
