@@ -19,7 +19,14 @@ class OwnedDesktopInputTest(unittest.TestCase):
         self.addCleanup(workspace.cleanup)
         self.root = Path(workspace.name).resolve()
         self.bridge_source = self.write("xupertv-desktop/bridge/XuperTvBridge.cs", b"bridge source")
-        self.bridge_project = self.write("xupertv-desktop/bridge/XuperTvBridge.csproj", (TOOLS.parents[1] / "xupertv-desktop/bridge/XuperTvBridge.csproj").read_bytes())
+        self.audio_source = self.write("xupertv-desktop/bridge/BridgeAudioMapping.cs",
+                                       b"fixture audio mapping")
+        raw = (TOOLS.parents[1] / "xupertv-desktop/bridge/XuperTvBridge.csproj").read_bytes()
+        if b'<Compile Include="BridgeAudioMapping.cs"' not in raw:
+            raw = raw.replace(b'<Compile Include="XuperTvBridge.cs" />',
+                              b'<Compile Include="XuperTvBridge.cs" />\n'
+                              b'    <Compile Include="BridgeAudioMapping.cs" />')
+        self.bridge_project = self.write("xupertv-desktop/bridge/XuperTvBridge.csproj", raw)
 
     def write(self, relative, data):
         target = self.root / relative
@@ -33,6 +40,45 @@ class OwnedDesktopInputTest(unittest.TestCase):
         self.assertNotIn("installer", result)
         self.assertNotIn("installer_resource", result)
         self.assertFalse(result["package_generated"])
+
+    def test_plan_records_both_explicit_compile_source_identities(self):
+        bridge = crossbuild.source_plan(self.root)["bridge"]
+        self.assertEqual(bridge["compile_inputs"], [
+            {"path": source.relative_to(self.root).as_posix(),
+             "bytes": len(source.read_bytes()),
+             "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
+            for source in (self.bridge_source, self.audio_source)
+        ])
+
+    def test_canonical_project_requires_both_compile_members(self):
+        self.bridge_project.write_bytes(self.bridge_project.read_bytes().replace(
+            b'<Compile Include="BridgeAudioMapping.cs" />', b""
+        ))
+        with self.assertRaisesRegex(ValueError, "compile source"):
+            crossbuild.source_plan(self.root)
+
+    def test_extra_or_nonliteral_compile_members_fail(self):
+        original = self.bridge_project.read_bytes()
+        expected = b'<Compile Include="BridgeAudioMapping.cs" />'
+        for extra in (
+            b'<Compile Include="" />',
+            b'<Compile Include="*.cs" />',
+            b'<Compile Include="bridgeaudiomapping.cs" />',
+            b'<Compile Include="sub/BridgeAudioMapping.cs" />',
+            b'<Compile Include="BridgeAudioMapping.cs" Condition="false" />',
+            b'<Compile Include="BridgeAudioMapping.cs"><Link>Other.cs</Link></Compile>',
+            expected + b'<Compile Include="More.cs" />',
+            expected + expected,
+        ):
+            with self.subTest(extra=extra):
+                self.bridge_project.write_bytes(original.replace(expected, extra))
+                with self.assertRaisesRegex(ValueError, "compile source"):
+                    crossbuild.source_plan(self.root)
+
+    def test_missing_audio_source_fails_even_if_declared(self):
+        self.audio_source.unlink()
+        with self.assertRaisesRegex(ValueError, "Missing or indirect Desktop compile source"):
+            crossbuild.source_plan(self.root)
 
     def test_plan_records_the_projects_that_control_the_build(self):
         result = crossbuild.source_plan(self.root)
