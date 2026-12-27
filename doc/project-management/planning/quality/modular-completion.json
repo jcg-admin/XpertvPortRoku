@@ -629,6 +629,82 @@
         "kind": "bright_script",
         "passed": 36
       }
+    },
+    {
+      "key": "vod-menu-ready-before-selection",
+      "parent": "playback-track-controls",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Publicar variantes y subtítulos externos tras preparar rutas, no al recibir licencia provisional.",
+      "outcome": "Durante el sondeo, una elección anterior no relanza selección ni marca audio manual.",
+      "residual": "Una ruta preparada no confirma que responda. Falta Roku físico y el recorrido tras error.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "d4a6b45f276208515a2ebbc825e6a580b36b2c64",
+        "path": ".agents/workspace/playback-lifecycle/runs/coord-vod-menu-readiness/green.log",
+        "sha256": "d17bb754b64a9513ab59444fa4d70d887cde37773afe312b6ae247993a90cd37",
+        "kind": "bright_script",
+        "passed": 9
+      }
+    },
+    {
+      "key": "hls-preserve-global-target-and-version",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar TARGETDURATION y VERSION como metadatos globales tras el primer segmento.",
+      "outcome": "La ventana conserva ambos metadatos y GAP permanece unido a su segmento.",
+      "residual": "No acredita recarga ni decodificación en Roku físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "99a0408fb7b009906bb60b1061ffc4e48ddfd375",
+        "path": "build/roku-only/node/manifest_global_tags.green.log",
+        "sha256": "c9de62f6087ac29ec4806d71293176b82a66a035c886645a202e1c541c27ba9a",
+        "kind": "bright_script",
+        "passed": 8
+      }
+    },
+    {
+      "key": "portal-recovery-needs-active-scene",
+      "parent": "portal-access-lifecycle",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No consumir la ventana de renovación al procesar una respuesta desde un nodo sin escena.",
+      "outcome": "Con la escena adjunta, el siguiente aviso conserva su oportunidad de renovar.",
+      "residual": "Pendientes temporización y errores reales del proveedor sobre Roku.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "2e21123bfbfa04197e33eb10883220343a0ab324",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-ready/portal-scene-green.log",
+        "sha256": "3f91c5a1a2edfa185b77af77a239aec8fa7c518f5147d1fcd3dfb347b64e6f83",
+        "kind": "bright_script",
+        "passed": 7
+      }
+    },
+    {
+      "key": "pin-reset-active-timer-focus",
+      "parent": "scenegraph-navigation-controls",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Consumir el reinicio del diálogo PIN sólo desde el temporizador propietario.",
+      "outcome": "Un aviso retirado no cambia mensaje ni foco y el temporizador vigente reinicia una sola vez.",
+      "residual": "Pendientes foco visible y eventos del control remoto en Roku.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "2e21123bfbfa04197e33eb10883220343a0ab324",
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-ready/pin-green.log",
+        "sha256": "85b61d81ce147048380166435080f08757e381aad8047c03e2759f13d2130a1c",
+        "kind": "bright_script",
+        "passed": 8
+      }
     }
   ]
 }
