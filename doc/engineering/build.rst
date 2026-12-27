@@ -61,7 +61,12 @@ recibo; no acredita la cualificación del ZIP o EXE.
        Live a pantalla completa: menú, foco y favoritos, retorno, cursor
        y selección. Ocho controles dieron salida idéntica antes y
        después; otros diez controles de guía existentes conservaron sus
-       resultados al apuntar al módulo nuevo.
+       resultados al apuntar al módulo nuevo. Al volver de Ajustes,
+       VOD conserva filas, filtro y página de reintento sin dejar una
+       carga pendiente: 15/19 y 20/21 en RED, 19/19 y 21/21 en GREEN.
+       ``SearchCatalog.brs`` separa la propiedad de solicitudes de
+       búsqueda: 20 controles equivalentes, más ocho de barra de
+       navegación y diez de retorno de Ajustes.
      - Confirmar catálogo Live/VOD, selección y retorno de foco con control
        remoto, recuperación tras cambio de red y respuesta tardía sin
        sustituir el estado vigente. Separar silencio de red, rechazo y
@@ -80,6 +85,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        ``stopped``, ``closed`` y ``finished`` sólo cierran VOD si
        corresponden al estado vigente. Los 17 controles VOD volvieron
        a pasar tras la extracción Live. No prueba decodificación nativa.
+       ``ApplicationSubtitles.brs`` separa selección, dueño de tarea,
+       caché y renderizado de subtítulos de aplicación: 16 controles
+       equivalentes y 13 controles adyacentes locales. No acredita
+       subtítulos visibles, audibilidad ni sincronía en Roku físico.
        Dos intentos con el mismo estado todavía requieren un evento
        que identifique al intento que lo emitió.
      - En el Roku objetivo, reproducir Live y VOD compatibles sin Bridge,
@@ -88,8 +97,12 @@ recibo; no acredita la cualificación del ZIP o EXE.
    * - Bridge: interfaz y HTTP/TCP
      - El proyecto net48 contiene WinForms y un listener TCP; la prueba
        ``tests/desktop/bridge_http_loopback/replay.py`` es local y acotada.
-     - Aislar las responsabilidades de interfaz y transporte sin alterar
-       el contrato HTTP/TCP; el control local no demuestra esa separación.
+       ``BridgeHttpResponse.cs`` separa la escritura HTTP, no el listener:
+       13 controles portables equivalentes y Restore/ResolveReferences
+       fuera de línea con cinco fuentes y 12 referencias.
+     - Aislar la interfaz y el listener TCP sin alterar el contrato.
+       La equivalencia del escritor no acredita esa separación ni
+       el funcionamiento de WinForms en Windows.
        Con el EXE propio en Windows, abrir/cerrar la UI e iniciar/detener
        el listener; verificar una solicitud válida y el rechazo de una
        inválida, sin confundir respuesta HTTP con operación cumplida.
