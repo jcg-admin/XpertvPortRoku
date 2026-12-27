@@ -438,11 +438,15 @@ sub OnVodPageResp(event as Object)
         FinishVodPageFailure("invalid_list")
         return
     end if
-    m.vodPage = m.pendingVodPage
     newItems = data.assetList
     previousCount = m.rawItems.Count()
-    m.vodTotal = ResolveVodPageTotal(data.totalSize, m.vodTotal)
     MergeVodPageRows(m.rawItems, newItems)
+    if m.pendingVodPage = 1 and newItems.Count() > 0 and m.rawItems.Count() = 0
+        FinishVodPageFailure("invalid_list")
+        return
+    end if
+    m.vodPage = m.pendingVodPage
+    m.vodTotal = ResolveVodPageTotal(data.totalSize, m.vodTotal)
     retryingPartial = m.vodRetryInFlight = true
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false
