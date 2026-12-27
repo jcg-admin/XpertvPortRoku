@@ -1,0 +1,10 @@
+FAIL {"actual":false,"expected":true,"label":"Valid four-byte subtitle code point is UTF-8"}
+FAIL {"actual":false,"expected":true,"label":"Valid highest four-byte code point is UTF-8"}
+FAIL {"actual":true,"expected":false,"label":"Overlong three-byte sequence is not UTF-8"}
+FAIL {"actual":true,"expected":false,"label":"Encoded surrogate is not valid UTF-8"}
+PASS {"actual":false,"expected":false,"label":"Truncated four-byte sequence is not UTF-8"}
+PASS {"actual":false,"expected":false,"label":"Out-of-range four-byte sequence is not UTF-8"}
+PASS {"actual":true,"expected":true,"label":"UTF-8 Latin accent remains valid"}
+PASS {"actual":false,"expected":false,"label":"CP1252 punctuation remains outside UTF-8"}
+FAILURES= 4
+SUMMARY red 4 PASS 4 FAIL
