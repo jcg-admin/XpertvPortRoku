@@ -145,10 +145,16 @@
         "build/test_check_sources.py",
         ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/hooks-linux.json",
         "doc/standards/roku-naming.rst",
-        ".agents/workspace/build-engineering/runs/coord-brightscript-naming/inventory-receipt.json"
+        ".agents/workspace/build-engineering/runs/coord-brightscript-naming/inventory-receipt.json",
+        "build/environments/development.json",
+        "build/environments/test.json",
+        "build/environments/staging.json",
+        "build/environments/production.json",
+        "tests/toolchain/test_environment_profiles.py",
+        "doc/engineering/windows-verification.rst"
       ],
       "done": "Conservar la aceptación exclusiva del integrador; normalizar automatizaciones Git y de preflight sencillas y verificar su portabilidad con las protecciones vigentes.",
-      "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente.",
+      "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. Siguen pendientes el aprovisionamiento completo por plataforma y el recibo Windows nativo de la verificación sin red.",
       "priority": "P1",
       "criteria": [
         {
@@ -160,6 +166,26 @@
           "id": "POSIX-PREFLIGHT",
           "state": "in_progress",
           "done": "Verificar las entradas lineales en sh POSIX con directorio de trabajo distinto, incluidas instalaciones Git Bash y una ruta con espacios."
+        },
+        {
+          "id": "TOOLCHAIN-PROVISION",
+          "state": "in_progress",
+          "done": "Build Engineering: recuperar por plataforma, arquitectura y perfil con adquisición explícita, caché idempotente y huellas verificadas antes de extraer. No habilitar lotes BLD07."
+        },
+        {
+          "id": "OFFLINE-WINDOWS-VERIFICATION",
+          "state": "in_progress",
+          "done": "Quality Engineering: ejecutar los arneses Windows sobre una revisión limpia, sin red ni producto, y registrar por separado referencias, ejecución y alcance nativo."
+        },
+        {
+          "id": "ENGINEERING-ENVIRONMENT-BOUNDARIES",
+          "state": "verified_local",
+          "done": "Documentation Engineering y Build Engineering: versionar los cuatro perfiles con entradas, salidas y operaciones; no sustituir C06, Quality Gate, BLD07 ni las decisiones de Dirección."
+        },
+        {
+          "id": "ARCHIVE-CHECKSUM-PORTABILITY",
+          "state": "in_progress",
+          "done": "Quality Engineering: comprobar bytes LF/CRLF, rutas con espacios, ausencia y corrupción; diferenciar Linux, reproducción determinista y Git Bash nativo."
         }
       ]
     },

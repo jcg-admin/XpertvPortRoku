@@ -89,3 +89,23 @@ Nota de cualificación XPR-TSK-ASIS-Q02-01
 Optimized (-optimize+) y diagnostic (-optimize-) conservan el mismo ZIP fijado y PE distintos; SDK 8.0.428, net48 1.0.3 y bsc 0.73.9 son las referencias históricas.
 
 Referencia: ``XPR-TSK-ASIS-Q02-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+
+Ambientes de ingeniería
+-----------------------
+
+Los perfiles de ``build/environments/`` delimitan entradas, resultados y
+operaciones. No son autorizaciones ni reemplazan los perfiles de
+herramientas por consumidor. C06, Quality Gate y BLD07 conservan su alcance.
+
+* **Development:** adquisición explícita de insumos autorizados y trabajo
+  sobre fuentes. El almacén de herramientas es privado.
+* **Test:** entradas verificadas ya disponibles y comprobaciones offline.
+  Los resultados identifican la revisión y el alcance; no son distribuibles.
+* **Staging:** revisión offline de entradas y evidencias de admisión.
+  La construcción y la instalación siguen bloqueadas.
+* **Production:** construcción, promoción y entrega reservadas a Dirección.
+  Seleccionar este perfil no desbloquea ninguna operación.
+
+No se restaura desde red como consecuencia de iniciar pruebas. Para preparar
+las pruebas nativas sin empaquetar Bridge, consulta :doc:`windows-verification`.
