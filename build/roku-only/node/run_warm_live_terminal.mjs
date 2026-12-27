@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-retire", "green"].includes(phase),
+assert.ok(source && brs && ["red", "red-promotion", "green"].includes(phase),
   "Usage: node run_live_current_error.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -45,8 +45,9 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = Array(18).fill("PASS");
+  const expected = Array(24).fill("PASS");
   if (phase === "red") expected[2] = expected[3] = "FAIL";
+  if (phase === "red-promotion") expected[20] = expected[21] = "FAIL";
   const fails = expected.filter((outcome) => outcome === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

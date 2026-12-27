@@ -69,7 +69,7 @@ sub Main()
     m.playingVod = false
     m.video = {id:"active-video",IsSameNode:match_proxy,state:"error", content:{},playbackNoticeEpoch:1}
     lf = Chr(10)
-    for each kind in ["master", "missing_map", "fresh_media"]
+    for each kind in ["master", "missing_map", "fresh_media", "new_promotion"]
         ResetWindow()
         m.top = {id:"proxy", generation:11, control:"RUN",UnobserveField:IgnoreProxyRemoval}
         m.proxyTask = m.top
@@ -96,6 +96,15 @@ sub Main()
         check_value(kind + ": master served the retained window", true, Instr(1,m.servedBody,"live_8.ts") > 0)
         if kind = "fresh_media"
             m.second = MediaPlaylist("9")
+            ServeOne(client)
+        end if
+        if kind = "new_promotion"
+            m.third = MediaPlaylist("9")
+            newOrigin = "https://new.invalid/video"
+            m.candUrls.Push(newOrigin)
+            m.candHeaders.Push({fixture:"new"})
+            m.liveBackupUrls.Push(newOrigin)
+            m.liveBackupHeaders.Push({fixture:"new"})
             ServeOne(client)
         end if
         owner = m.top
@@ -151,5 +160,6 @@ function FetchManifest(url as String, headers as Object) as String
     m.requests.Push(url)
     m.contexts.Push(headers.fixture)
     if url = m.primary then return m.first
-    return m.second
+    if url = m.secondary then return m.second
+    return m.third
 end function
