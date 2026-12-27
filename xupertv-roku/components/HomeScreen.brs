@@ -3987,7 +3987,7 @@ sub OnSearchClosed(event as Object)
     m.top.SetFocus(true)   ' devolver el foco a HomeScreen tras cerrar el teclado
     target = m.searchTargetIdx
     m.searchTargetIdx = invalid
-    if not cancel and term <> invalid and Len(term) > 0
+    if not cancel and term <> invalid and Len(term.Trim()) > 0
         if target <> invalid
             if target <> m.navIdx
                 RetireCatalogItemTask()
