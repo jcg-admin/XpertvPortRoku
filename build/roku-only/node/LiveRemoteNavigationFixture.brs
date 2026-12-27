@@ -17,10 +17,6 @@ sub CloseFullLivePanel()
     m.fullPanelMode = ""
     m.closeCount = m.closeCount + 1
 end sub
-sub OpenFullLivePanel(focusFav as Boolean)
-    m.fullPanelMode = "channels"
-    m.fullPanelFavFocus = focusFav
-end sub
 sub RenderFullLivePanel()
     m.renderCount = m.renderCount + 1
 end sub
@@ -121,5 +117,15 @@ sub Main()
     m.categoryLoads = 0
     HandleFullLiveKey("OK")
     check_value("A current ready category opens its channels without a reload", true, m.categoryLoads = 0 and m.fullPanelMode = "channels" and not m.fullPanelWaiting)
+    if IncludeOpenGuideCases()
+        m.fullPanelMode = ""
+        m.gridState = "error"
+        HandleFullLiveKey("right")
+        check_value("Failed grid opens the category guide without stale channel focus", true, m.fullPanelMode = "categories" and m.fullPanelCursor = m.catIdx and not m.fullPanelFavFocus)
+        m.fullPanelMode = ""
+        m.gridState = "ready"
+        HandleFullLiveKey("right")
+        check_value("Ready grid opens the focused channel favorite control", true, m.fullPanelMode = "channels" and m.fullPanelCursor = m.gridIdx and m.fullPanelFavFocus)
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub

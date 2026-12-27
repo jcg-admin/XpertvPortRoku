@@ -14,7 +14,10 @@ function routine(data, symbol) {
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_live_remote_navigation.mjs SOURCE BRS");
 const navigation = readFileSync(join(source, "components/LiveRemoteNavigation.brs"), "utf8");
+const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
 const parts = [
+  routine(home, "OpenFullLivePanel"),
+  `function IncludeOpenGuideCases() as Boolean\nreturn ${phase !== "red"}\nend function`,
   ...["HandleFullLiveKey", "ShowFullLiveCategories", "ExitLiveFullscreen", "SelectFullLiveCategory"]
     .map((name) => routine(navigation, name)),
   readFileSync(new URL("LiveRemoteNavigationFixture.brs", import.meta.url), "utf8"),
@@ -30,7 +33,9 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, [...Array(8).fill("PASS"), phase === "red" ? "FAIL" : "PASS", "PASS"]);
+  const expected = [...Array(8).fill("PASS"), phase === "red" ? "FAIL" : "PASS", "PASS"];
+  if (phase !== "red") expected.push(phase === "guide-red" ? "FAIL" : "PASS", "PASS");
+  assert.deepEqual(outcomes, expected);
   const failures = outcomes.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
   console.log(`SUMMARY ${outcomes.length - failures} PASS ${failures} FAIL`);
