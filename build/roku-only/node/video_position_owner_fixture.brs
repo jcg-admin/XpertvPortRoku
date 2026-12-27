@@ -37,5 +37,15 @@ sub Main()
     m.video.content = {}
     OnPosition(PositionEvent(m.video,21.5))
     check_value("Current source still updates progress", 21.5, m.progress)
+    m.vodIgnoreTerminal = true
+    m.vodSourceInstalled = false
+    m.video.position = 7.5
+    m.subPos = 0
+    m.progress = 0
+    OnPosition(PositionEvent(m.video,7.5))
+    check_value("Previous content cannot move subtitles or progress before replacement", true, m.subPos = 0 and m.progress = 0)
+    m.vodSourceInstalled = true
+    OnPosition(PositionEvent(m.video,7.5))
+    check_value("Installed replacement may publish same fractional clock value", true, m.subPos = 7.5 and m.progress = 7.5)
     print "FAILURES="; m.failures.ToStr()
 end sub
