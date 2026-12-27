@@ -30,24 +30,48 @@ function Invoke-VerificationProcess([string]$Executable, [string[]]$Arguments, [
     $process = New-Object Diagnostics.Process
     $process.StartInfo = $start
     $code = 'NOT_STARTED'
+    $started = $false
+    $outFile = $null
+    $errFile = $null
     try {
+        $outFile = [IO.File]::Open((Join-Path $lab "$Name.stdout.log"), 'CreateNew', 'Write', 'Read')
+        $errFile = [IO.File]::Open((Join-Path $lab "$Name.stderr.log"), 'CreateNew', 'Write', 'Read')
         if (-not $process.Start()) { throw "Could not start $Name" }
-        $stdout = $process.StandardOutput.ReadToEndAsync()
-        $stderr = $process.StandardError.ReadToEndAsync()
+        $started = $true
+        $code = 'EXIT_CODE_UNKNOWN'
+        $null = $process.Handle
+        # Drenar ambas tuberias como bytes incluso antes de que termine el hijo.
+        $stdout = $process.StandardOutput.BaseStream.CopyToAsync($outFile)
+        $stderr = $process.StandardError.BaseStream.CopyToAsync($errFile)
         if (-not $process.WaitForExit($Seconds * 1000)) {
             $code = 'TIMEOUT'
             try { if (-not $process.HasExited) { $process.Kill() } }
             catch { if (-not $process.HasExited) { throw } }
             if (-not $process.WaitForExit(5000)) { throw "$Name did not exit after termination" }
-        } else { $code = $process.ExitCode }
+        }
+        if ($code -ne 'TIMEOUT') {
+            $exitCode = $process.ExitCode
+            if ($exitCode -isnot [int]) { throw "Exit code unavailable for $Name" }
+        }
+        if ($code -ne 'TIMEOUT') { $code = 'CAPTURE_INCOMPLETE' }
         if (-not [Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]@($stdout, $stderr), 5000)) {
             throw "$Name output capture did not finish"
         }
-        [IO.File]::WriteAllText((Join-Path $lab "$Name.stdout.log"), $stdout.Result)
-        [IO.File]::WriteAllText((Join-Path $lab "$Name.stderr.log"), $stderr.Result)
+        $outFile.Flush()
+        $errFile.Flush()
+        if ($code -ne 'TIMEOUT') { $code = $exitCode }
     } finally {
-        $code | Set-Content -LiteralPath (Join-Path $lab "$Name.exit") -Encoding ASCII
-        $process.Dispose()
+        try {
+            if ($started -and -not $process.HasExited) {
+                try { $process.Kill(); [void]$process.WaitForExit(5000) }
+                catch { if (-not $process.HasExited) { Write-Warning "Could not terminate $Name" } }
+            }
+        } finally {
+            $process.Dispose()
+            if ($null -ne $outFile) { $outFile.Dispose() }
+            if ($null -ne $errFile) { $errFile.Dispose() }
+            $code | Set-Content -LiteralPath (Join-Path $lab "$Name.exit") -Encoding ASCII
+        }
     }
     if ($code -ne 0) { throw "$Name exited with $code" }
 }
