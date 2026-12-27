@@ -933,6 +933,82 @@
         "kind": "bright_script",
         "passed": 33
       }
+    },
+    {
+      "key": "live-fallback-after-owned-interruption",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Tras reproducir Vivo, reintentar una alterna sólo por el aviso terminal vigente con época comprobable.",
+      "outcome": "Se conserva el par URL/encabezados del alterno; sin contexto, alterna o reproducción previa, se conserva la ruta existente.",
+      "residual": "No resuelve los cierres anteriores a Playing de 0006 ni prueba el origen real de eventos en un nodo reutilizado.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "6b3bbffdecb24cf7f91ca1c4dc09fcb26246398a",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-continuity/live-green.log",
+        "sha256": "f8d321bf17fecebd2857802c130511b133c067a3dc0be90232f84d9c6082e42f",
+        "kind": "bright_script",
+        "passed": 12
+      }
+    },
+    {
+      "key": "live-startup-saved-category-identity",
+      "parent": "scenegraph-navigation-controls",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Restaurar la categoría guardada por ID antes de considerar nombres repetidos.",
+      "outcome": "La selección y el cursor apuntan al ID vigente; si desapareció, se recupera por nombre.",
+      "residual": "No valida el catálogo del proveedor ni el foco físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "75338013a4f0c7837598f6f2202be4e1f4083dbd",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-continuity/category-scoped.log",
+        "sha256": "f953b0381cf28a5d9e9cc27e87906b1dd5638cadef7ad0ba6a5577dad6556f36",
+        "kind": "bright_script",
+        "passed": 15
+      }
+    },
+    {
+      "key": "hls-explicit-sequence-terminal-identity",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Para ENDLIST repetido sin avance, exigir coincidencia de identidad además de la secuencia.",
+      "outcome": "Un cambio de URI o rango no cierra la ventana; un replay exacto o un segmento final nuevo sí.",
+      "residual": "Pendientes comportamiento de recarga y continuidad en Roku físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "6b3bbffdecb24cf7f91ca1c4dc09fcb26246398a",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-continuity/hls-terminal.log",
+        "sha256": "2fcb52750d3df26c2244606404373ee65dca429d1891e609aac306cc10aa6c92",
+        "kind": "bright_script",
+        "passed": 5
+      }
+    },
+    {
+      "key": "portal-retain-base-route-on-normalization",
+      "parent": "portal-access-lifecycle",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar ruta y base autorizada al normalizar el esquema HTTP(S).",
+      "outcome": "El replay respeta host preferido autorizado, ruta exacta y alternas sin ampliar inventario.",
+      "residual": "No verifica disponibilidad ni autenticación con el proveedor.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "6b3bbffdecb24cf7f91ca1c4dc09fcb26246398a",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-continuity/portal-scheme.log",
+        "sha256": "414c7a0553ab73e367b3249daeb31521dd056a0b6afec5c8dc827e89be8f0254",
+        "kind": "bright_script",
+        "passed": 11
+      }
     }
   ]
 }
