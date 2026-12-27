@@ -3989,7 +3989,10 @@ sub OnSearchClosed(event as Object)
     m.searchTargetIdx = invalid
     if not cancel and term <> invalid and Len(term) > 0
         if target <> invalid
-            if target <> m.navIdx then RetireCatalogItemTask()
+            if target <> m.navIdx
+                RetireCatalogItemTask()
+                if IsLiveSection(m.NAV[m.navIdx].id) and m.player.visible then ClosePlayer()
+            end if
             m.navIdx = target
             m.section = "search"
         end if

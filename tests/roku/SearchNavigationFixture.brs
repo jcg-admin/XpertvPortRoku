@@ -20,6 +20,12 @@ sub RenderCategories()
 end sub
 sub RenderGrid()
 end sub
+function IsLiveSection(id as String) as Boolean
+    return id = "vivo"
+end function
+sub ClosePlayer()
+    m.player.visible = false
+end sub
 sub RunSearch(term)
     m.submitted = term
 end sub
@@ -34,6 +40,7 @@ sub Main()
     m.NAV = [{id:"history"}, {id:"search"}]
     m.region = "nav"
     m.navIdx = 0
+    m.player = {visible:false}
     m.navCursor = 1
     m.section = "history"
     m.top = {focusCount:0, SetFocus:CountFocus}
