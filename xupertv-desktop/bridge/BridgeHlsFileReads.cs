@@ -24,6 +24,7 @@ namespace XuperTvBridge
         {
             for (int i = 0; i < 6; i++)
             {
+                if (current != null && !current()) return null;
                 try
                 {
                     using (FileStream fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
