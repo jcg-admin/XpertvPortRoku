@@ -3020,6 +3020,12 @@ sub OpenVodEpisodeDetail(ep as Object)
     ProbeDetailItemCodec(ep, true, seriesId)
 end sub
 sub ReturnToVodSeriesDetail()
+    previousProbe = m.detailProbeTask
+    m.detailProbeTask = invalid
+    if previousProbe <> invalid
+        previousProbe.UnobserveField("probeResult")
+        previousProbe.control = "STOP"
+    end if
     m.vodDetailMode = "series"
     m.vodDetailItem = m.vodDetailSeries
     m.vodDetailData = m.vodDetailSeriesData
