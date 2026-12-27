@@ -1,7 +1,17 @@
 # XpertvPortRoku
-Port no oficial de XuperTV para Roku. Probado en Roku TV 32" (TCL), Roku Express 4K y Roku 2 (si lo probaste en otro modelo, escríbeme al privado para agregarlo). Uso bajo tu propio riesgo: no me hago responsable por daños a tus sistemas/dispositivos ni por el mal uso o malas prácticas de la app.
 
-# XuperTV para Roku
+Port no oficial de XuperTV para Roku. El [aviso de atribución](NOTICE.txt)
+distingue el copyright histórico de XuperTV del crédito de la edición
+Manguangua. El [aviso del canal](xupertv-roku/NOTICE.txt) se conserva por
+separado para la preparación Roku. Ninguno concede una licencia nueva.
+
+Para trabajar en el corte vigente, consulta [Ingeniería](doc/engineering/index.rst)
+y el [flujo de integración local](doc/engineering/bundle-integration.rst).
+El canal vive en `xupertv-roku/`; Bridge e Installer, en `xupertv-desktop/`.
+Las instrucciones y los resultados históricos que siguen no cualifican el
+corte actual ni autorizan generar, instalar o publicar distribuibles.
+
+## Referencia histórica: XuperTV para Roku
 
 > Los cuatro distribuibles originales son referencias históricas conservadas
 > en Git. No son insumos ni criterios de aceptación de los productos propios.
