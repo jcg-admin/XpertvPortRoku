@@ -106,6 +106,24 @@ el scheduler, el modelo de evaluación ni una dependencia del proveedor.
 La latencia se puede comparar sólo si se registran los dos hitos;
 la duración de las pruebas aisladas no mide tiempo de espera.
 
+Especialidades temporales de Roku
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En la ronda posterior a ``cc2fbb12``, Video conservó en exclusiva
+el ciclo del nodo de reproducción; Audio, la elección nativa de pistas;
+y Red, el sondeo VOD. Cada cambio tuvo una copia aislada. Quality
+repitió los RED/GREEN sin producir los cambios. Se reasignó a un
+revisor de eventos para fortalecer el doble y a Audio y Red para
+contrastar sus contratos con el SDK. No hubo un nuevo rol permanente.
+
+Se usaron la lección 09 de LLM Architect (líneas 302–385) para
+rondas y verificación, Thyrox (secciones 6–7) para propiedad y
+aislamiento, y la lección 09 de Modern Agent (líneas 119–172 y
+247–296) para delimitar la recuperación de referencias, no para
+programar agentes. La plantilla de análisis de negocio conserva
+distintos matriz y reporte de cobertura. No se incorporó un
+ejecutor, índice RAG ni material privado de esos proyectos.
+
 Antecedente de continuidad directa
 ----------------------------------
 

@@ -18,7 +18,7 @@
       "entry": "Un cambio de fuente sintético con callbacks tardíos reproducibles.",
       "done": "Retirar nodo y temporizadores anteriores; aislar callbacks y contexto; reintentar de forma acotada sin afectar la fuente vigente.",
       "test": "BrightScript sobre VideoPlayer: A→B, error tardío de A, error actual de B y agotamiento; separar pruebas físicas.",
-      "residual": "STOP opcional sólo usa el par host/SID original; reloj durante instalación Bridge queda cercado. Quedan recargas y avisos escalares idénticos después de instalar, además de continuidad física.",
+      "residual": "STOP opcional sólo usa el par host/SID original; reloj durante instalación Bridge queda cercado. La renovación local queda limitada a reintento VOD directo del mismo título y serie tras error. Queda atribuir avisos escalares iguales cuando se reutiliza el mismo Video y verificar continuidad física.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/vod_first_error.green.log",
@@ -40,7 +40,9 @@
         ".agents/workspace/product-characterization/runs/coord-renderer-event-boundary/watchdog-green.log",
         ".agents/workspace/product-characterization/runs/coord-renderer-event-boundary/duration-green.log",
         ".agents/workspace/product-characterization/runs/coord-renderer-retry/transaction-green.log",
-        ".agents/workspace/product-characterization/runs/coord-renderer-retry/handoff-green.log"
+        ".agents/workspace/product-characterization/runs/coord-renderer-retry/handoff-green.log",
+        "build/roku-only/node/terminal_video_retry_scope.green.log",
+        ".agents/workspace/product-characterization/runs/coord-media-specialties/network-green.log"
       ],
       "kind": "workstream",
       "group": "playback",
@@ -189,7 +191,7 @@
       "entry": "Caracterizar selección de pistas, subtítulos externos y cambio A→B.",
       "done": "Extraer una responsabilidad por incremento con pruebas antes/después y sin transferir preferencias o eventos obsoletos.",
       "test": "BrightScript verifica pistas alternativas, SRT on/off, pausa, duración y posición tras cambiar de fuente.",
-      "residual": "Subtítulos, selección y duración de VOD separados; duración atribuye el nodo incluso para el mismo valor y generación. Quedan controles combinados y cualificación física.",
+      "residual": "Subtítulos, selección y duración de VOD separados; duración atribuye el nodo incluso para el mismo valor y generación. Autoelección nativa ignora llamadas antes de instalar la nueva fuente. Quedan avisos iguales del mismo nodo tras la instalación, controles combinados y cualificación física.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/subtitle_component.before.log",
@@ -203,7 +205,8 @@
         "build/roku-only/node/vod_progress.before.log",
         "build/roku-only/node/vod_progress.after.log",
         "build/roku-only/node/player_menu_rows.before.log",
-        "build/roku-only/node/player_menu_rows.after.log"
+        "build/roku-only/node/player_menu_rows.after.log",
+        ".agents/workspace/product-characterization/runs/coord-media-specialties/audio-green.log"
       ],
       "kind": "workstream",
       "group": "tracks",
