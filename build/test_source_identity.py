@@ -28,7 +28,7 @@ class SourceIdentityTests(unittest.TestCase):
             source.write_bytes(canonical)
             git("add", "--", source.name)
             git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
-                "commit", "-qm", "Add source fixture")
+                "commit", "--no-gpg-sign", "-qm", "Add source fixture")
             commit = git("rev-parse", "HEAD").decode().strip()
             git("config", "core.autocrlf", "true")
             for checkout in (canonical, canonical.replace(b"\n", b"\r\n")):
@@ -65,7 +65,7 @@ class SourceIdentityTests(unittest.TestCase):
             def commit():
                 git("add", "--", sample.name)
                 git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
-                    "commit", "-qm", "Record source fixture")
+                    "commit", "--no-gpg-sign", "-qm", "Record source fixture")
                 return git("rev-parse", "HEAD").decode().strip()
 
             sample.write_bytes(other.read_bytes())
