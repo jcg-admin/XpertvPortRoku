@@ -1,0 +1,7 @@
+Bridge_sha256=5d24dc6ac0751ebadc8360a3ec76effc438a6d7c113aaf12778ee6eb9aa5f715
+BridgeAudioMapping_sha256=a514fb82f1db91ef5bc4095ced85eed8475a4785a21e88646587d55dce5a9e8a
+PASS Sparse indices map physical audio ordinals and keep declared priority
+PASS Tied tracks retain their original audio ordinal order
+PASS Video language metadata cannot relabel the previous audio stream
+PASS Trailing subtitle metadata cannot relabel the last audio stream
+PASS Metadata attached to an audio stream remains effective
