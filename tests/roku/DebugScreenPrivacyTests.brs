@@ -8,7 +8,7 @@ function v4a25() as Object
     return {sn:"synthetic-serial", drmId:"fixture-device", userId:"synthetic-account", portalCode:"synthetic-portal"}
 end function
 function v4a21() as Object
-    return {_source:"ota", kitVersion:7}
+    return m.kit
 end function
 function CoerceInteger(value as Dynamic) as Integer
     return value
@@ -36,6 +36,7 @@ sub Main()
     home = {hardwareInfo:device, player:player, FindNode:FindPlayer}
     m.top = {scene:{otaInfo:"synthetic-endpoint", home:home, FindNode:FindHome}, GetScene:FixtureScene}
     m.info = {}
+    m.kit = {_source:"ota", kitVersion:7}
     Fill()
     output = m.info.text
     check_value("Account identity never rendered", true, Instr(1, output, "synthetic-account") = 0)
@@ -47,5 +48,11 @@ sub Main()
     check_value("Known kit mode and version remain usable", true, Instr(1, output, "GitHub OTA v7") > 0)
     check_value("Device model remains usable", true, Instr(1, output, "Modelo sintético") > 0)
     check_value("Known codec remains usable", true, Instr(1, output, "AVC") > 0)
+    m.kit = invalid
+    Fill()
+    check_value("Missing kit uses local label without a version", true, Instr(1, m.info.text, "auto-activado (paquete local)") > 0)
+    m.kit = {_source:"fixture-private-origin", kitVersion:0}
+    Fill()
+    check_value("Unknown origin stays local with its known numeric version", true, Instr(1, m.info.text, "auto-activado (paquete local v0)") > 0 and Instr(1, m.info.text, "fixture-private-origin") = 0)
     print "FAILURES="; m.failures
 end sub

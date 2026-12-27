@@ -17,12 +17,14 @@ function getRoutine(path, name) {
 const fill = getRoutine("xupertv-roku/components/DebugScreen.brs", "Fill")
   .replace('CreateObject("roAppInfo")', "FixtureApp()");
 const capabilities = "xupertv-roku/source/HardwareCapabilities.brs";
+const stateLabel = readFileSync(new URL(capabilities, root), "utf8").includes("function HardwareSupportStatusText(")
+  ? "HardwareSupportStatusText" : "Hardware_YesNo";
 const lab = mkdtempSync(join(tmpdir(), "xpr-debug-privacy-"));
 try {
   writeFileSync(join(lab, "manifest"), "title=Debug status privacy\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
   writeFileSync(entry, [fill, getRoutine(capabilities, "Hardware_DetailText"),
-    getRoutine(capabilities, "Hardware_YesNo"), getRoutine(capabilities, "Hardware_CodecLabel"),
+    getRoutine(capabilities, stateLabel), getRoutine(capabilities, "Hardware_CodecLabel"),
     ...["DebugScreenPrivacyTests.brs", "check_value.brs"].map(
       (file) => readFileSync(new URL("tests/roku/" + file, root), "utf8"))].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
@@ -31,7 +33,7 @@ try {
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]);
-  assert.equal(outcomes.length, 9);
+  assert.equal(outcomes.length, 11);
   assert.equal(outcomes.filter((mark) => mark === "FAIL").length, phase === "red" ? 5 : 0);
 } finally {
   rmSync(lab, {recursive: true, force: true});
