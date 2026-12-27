@@ -22,6 +22,10 @@ carpeta nueva; no las reemplaces por las de otro SDK instalado.
 Para Roku verifica Node 22.16.0, brs 0.45.0 instalado desde su lock
 y BSC 0.73.9; una instalación de Node 24 no cubre ese perfil.
 
+Usa PowerShell de 64 bits en Windows de 64 bits para leer la vista nativa
+del Registro. La puerta exige el valor mínimo de Release publicado por
+`Microsoft para .NET Framework 4.8 <https://learn.microsoft.com/es-mx/dotnet/framework/install/how-to-determine-which-versions-are-installed>`_: 528040. Una versión posterior supera el mínimo, pero no se reporta como 4.8 exacta.
+
 En una sesión PowerShell local, desde la raíz y con conexión externa
 deshabilitada tras provisionar herramientas, fija las rutas y el OID
 completo del bundle Stage 3. Los parámetros de esta sesión no cambian la
@@ -52,8 +56,14 @@ configuración global de Git. Conserva el estado de salida de cada comando.
        Select-Object Caption,Version,OSArchitecture |
        ConvertTo-Json | Set-Content (Join-Path $lab 'windows.json')
    $drive.DriveFormat | Set-Content (Join-Path $lab 'volume-format.txt')
-   (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full').Release |
-       Set-Content (Join-Path $lab 'net48-release.txt')
+   $frameworkPath = 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full'
+   $framework = Get-ItemProperty -LiteralPath $frameworkPath -ErrorAction SilentlyContinue
+   $release = $framework.Release
+   if ($null -eq $release) { $release = 'NOT_FOUND' }
+   $release | Set-Content (Join-Path $lab 'net48-release.txt')
+   if ($release -isnot [int] -or $release -lt 528040) {
+       throw 'Se requiere .NET Framework 4.8 o posterior; no se ejecutan los arneses'
+   }
    if ((& $dotnet --version) -ne '8.0.428') { throw 'SDK incorrecto' }
 
 Restore y ResolveReferences, sin compilación
