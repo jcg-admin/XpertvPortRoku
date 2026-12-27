@@ -87,5 +87,13 @@ sub Main()
         check_value("Last removal resets viewport and returns to rail", true, m.rowOffset = 0 and m.region = "nav" and m.gridState = "empty")
         check_value("Last removal only closes an inline player", fullscreen, m.player.visible)
     end for
+    if IncludeInlineRetired()
+        for each state in ["loading", "error"]
+            Configure("vivo", 0, false)
+            m.gridState = state
+            ToggleFav()
+            check_value("Inline category in " + state + " cannot mutate a retained favorite", 1, m.favList.Count())
+        end for
+    end if
     print "FAILURES="; m.failures
 end sub
