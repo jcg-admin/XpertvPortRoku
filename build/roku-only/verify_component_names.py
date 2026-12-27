@@ -35,7 +35,12 @@ def verify(root):
             raise ValueError(f"Unpaired or ambiguous component type: {component}")
         components[component.casefold()] = component
         documents.append(document)
-        imports = {item.get("uri") for item in document.iter("script")}
+        imports = set()
+        for item in document.iter("script"):
+            uri = item.get("uri")
+            if uri is not None and uri in imports:
+                raise ValueError(f"Duplicate script URI in {component}: {uri}")
+            imports.add(uri)
         siblings = [PurePosixPath(name).with_suffix(ext).as_posix() for ext in (".brs", ".bs")]
         siblings = [script for script in siblings if script in files]
         if len(siblings) > 1:
