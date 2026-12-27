@@ -39,6 +39,10 @@ El 27 de diciembre, Dirección confirmó como punta publicada
 ``d5191d72e7a2c65a44bcbe44d9d755b68fe192f6``. El intervalo de las dos
 entregas confirmadas parte de ``469e840c``; comprobamos sus 25 commits y
 la ascendencia en Git local, sin consultar ni modificar el remoto.
+Dirección confirmó luego la publicación de
+``e54ce0d2b07858ff32bb5c98061db6b05967aa90`` desde ``d5191d72``.
+La ascendencia y los 34 commits se comprobaron en Git local; esta
+confirmación sustituye sólo la punta publicada, no el historial.
 Los posibles incrementos posteriores de ingeniería se conservan por
 separado hasta una nueva publicación confirmada. La publicación de
 fuentes no admite construcción, cualificación ni distribución.

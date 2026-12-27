@@ -23,6 +23,13 @@ Confirmación posterior (27 de diciembre)
 * Punta publicada informada: ``d5191d72e7a2c65a44bcbe44d9d755b68fe192f6``.
 * Ascendencia y 25 commits comprobados en Git local, sin push.
 
+Confirmación de las entregas de autonomía
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Base: ``d5191d72e7a2c65a44bcbe44d9d755b68fe192f6``.
+* Punta publicada informada: ``e54ce0d2b07858ff32bb5c98061db6b05967aa90``.
+* 34 commits y ascendencia comprobados localmente; sin consulta ni push.
+
 La publicación Git no es admisión de construcción ni cualificación
 de los productos.
 
