@@ -1,0 +1,6 @@
+FAIL {"actual":false,"expected":true,"label":"Rejected vodGeneration cannot claim or start the timer"}
+FAIL {"actual":false,"expected":true,"label":"Rejected playbackAttempt cannot claim or start the timer"}
+FAIL {"actual":false,"expected":true,"label":"Rejected watchKind cannot claim or start the timer"}
+FAIL {"actual":false,"expected":true,"label":"Rejected fire cannot claim or start the timer"}
+PASS {"actual":true,"expected":true,"label":"Accepted timer owns the correct generation, attempt and duration"}
+FAILURES= 4
