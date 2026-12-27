@@ -120,7 +120,7 @@ Escenarios net48 con archivos NTFS y loopback
 Los siguientes comandos ejecutan únicamente los arneses compilados
 contra net48, no ``XuperTV-Bridge.exe``. El primero prueba nueve
 controles TCP con la lógica productiva del listener. El segundo prueba
-19 controles de propietario, STOP, SID reutilizado, limpieza y archivos
+21 controles de propietario, STOP, SID reutilizado, limpieza y archivos
 temporales con fuentes productivas, procesos simulados y flujos en
 memoria. A diferencia de Stage 2, se ejecutan bajo net48; no acreditan
 WinForms, procesos FFmpeg de una sesión real ni el criterio ACL D05.
@@ -141,12 +141,28 @@ WinForms, procesos FFmpeg de una sesión real ni el criterio ACL D05.
            } else {
                $runner = 'tests/desktop/d02_late_segment/replay.py'
                $options = @()
-               $count = 19
+               $count = 21
            }
            python -B $runner $sdk $out @options --net48-references $refs *> `
                (Join-Path $lab "$name-compile.log")
            $LASTEXITCODE | Set-Content (Join-Path $lab "$name-compile.exit")
            if ($LASTEXITCODE -ne 0) { throw "No compiló el arnés $name" }
+           if ($name -eq 'session') {
+               $compilerReceipt = Get-Content (Join-Path $lab "$name-compile.log")
+               $inputs = @{Declarations = 'Declarations.cs'
+                   Fixture = 'tests/desktop/d02_late_segment/Replay.cs'}
+               foreach ($key in $inputs.Keys) {
+                   if ($key -eq 'Declarations') {
+                       $inputFile = Join-Path $out $inputs[$key]
+                   } else {
+                       $inputFile = Join-Path $root $inputs[$key]
+                   }
+                   $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $inputFile).Hash.ToLowerInvariant()
+                   if (@($compilerReceipt -ceq ("${key}_sha256=" + $hash)).Count -ne 1) {
+                       throw "Huella inesperada para el insumo $key"
+                   }
+               }
+           }
            $exe = Join-Path $out 'Replay.exe'
            $stdout = Join-Path $lab "$name.stdout.log"
            $stderr = Join-Path $lab "$name.stderr.log"
@@ -173,7 +189,8 @@ WinForms, procesos FFmpeg de una sesión real ni el criterio ACL D05.
        $env:TMP = $oldTmp
    }
 
-Conserva las etiquetas exactas, no sólo el total. Compilar el fixture
+Conserva las etiquetas exactas y el recibo de ambos archivos C# del
+arnés de sesión, no sólo el total ni la huella del ejecutable. Compilar el fixture
 no es ejecutar net48. Si faltan los insumos, registra ``NOT_RUN``; no
 uses otro runtime como sustituto.
 
