@@ -2,6 +2,8 @@ function FixtureNetwork() as Object
     return m.device
 end function
 function FixtureInternetStatus() as Boolean
+    if m.samples = invalid then m.samples = 0
+    m.samples = m.samples + 1
     return m.online
 end function
 function FixtureVisibility() as Boolean
@@ -52,9 +54,11 @@ sub Main()
     m.labels = [{},{},{},{}]
     m.bgs = [{},{},{},{}]
     m.status = {}
-    m.device = {GetInternetStatus:FixtureInternetStatus, online:true}
+    device = {GetInternetStatus:FixtureInternetStatus, online:true, samples:0}
+    m.device = device
     OnSettingsShown({GetData:FixtureVisibility,shown:true})
     check_value("Online means cached Roku status only", "Internet (estado guardado por Roku): con conexión.", m.diagnostic.text)
+    if m.checkSamples = true then check_value("A visible refresh samples Roku once", 1, device.samples)
     check_value("Other layers are explicitly not observed", "Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor.", m.observability.text)
     m.device.online = false
     OnSettingsShown({GetData:FixtureVisibility,shown:true})
@@ -64,5 +68,11 @@ sub Main()
     check_value("Missing device state is not offline", "Internet (estado guardado por Roku): no disponible.", m.diagnostic.text)
     OnSettingsShown({GetData:FixtureVisibility,shown:false})
     check_value("Hidden settings retain last displayed snapshot", "Internet (estado guardado por Roku): no disponible.", m.diagnostic.text)
+    if m.checkSamples = true
+        m.device = device
+        m.top.visible = false
+        OnSettingsShown({GetData:FixtureVisibility,shown:false})
+        check_value("A hidden refresh samples no status", 2, device.samples)
+    end if
     print "FAILURES=";m.failures
 end sub

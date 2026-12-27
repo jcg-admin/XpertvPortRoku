@@ -1,0 +1,9 @@
+PASS {"actual":"El Puente PC está desactivado. Si hay una variante H.264 compatible, puedes reproducirla sin PC.","expected":"El Puente PC está desactivado. Si hay una variante H.264 compatible, puedes reproducirla sin PC.","label":"Disabled Bridge suggests a compatible alternative"}
+PASS {"actual":"El Puente PC está configurado, pero su disponibilidad no se ha verificado.","expected":"El Puente PC está configurado, pero su disponibilidad no se ha verificado.","label":"Configured Bridge is not reported as available"}
+PASS {"actual":"","expected":"","label":"Unknown codec does not inherit prior Bridge guidance"}
+PASS {"actual":"0x94A3B8FF","expected":"0x94A3B8FF","label":"Unknown support keeps its neutral color"}
+PASS {"actual":true,"expected":true,"label":"Two supported codecs stay in the positive state"}
+PASS {"actual":true,"expected":true,"label":"Two unsupported codecs stay in the warning state"}
+PASS {"actual":"0x94A3B8FF","expected":"0x94A3B8FF","label":"Unknown AVC remains distinct from a rejection"}
+PASS {"actual":2,"expected":2,"label":"Only AVC without HEVC needs Bridge guidance"}
+FAILURES= 0
