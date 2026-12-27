@@ -9,6 +9,7 @@ function FixtureData() as String
 end function
 function Api_ParseOp(payload as String, status as Object) as Dynamic
     m.parsed = m.parsed + 1
+    if m.response <> invalid then return m.response
     return {childColumnList:[{id:1}]}
 end function
 function Api_LicenseGone(payload as Dynamic) as Boolean
@@ -16,7 +17,7 @@ function Api_LicenseGone(payload as Dynamic) as Boolean
     return false
 end function
 sub SetGridError(op as String, payload as Dynamic)
-    m.gridState = "failed"
+    m.gridState = "error"
 end sub
 function InjectFavCategory(cats as Object) as Object
     return cats
@@ -37,6 +38,7 @@ end sub
 sub BeginLiveStartup()
 end sub
 sub LoadItemsForCurrentCategory()
+    if m.itemReloads <> invalid then m.itemReloads += 1
     m.gridState = "ready"
 end sub
 sub Main()
@@ -63,5 +65,74 @@ sub Main()
     OnCategoriesError(current)
     OnCategoriesError(current)
     check_value("Current failure reports once and retires", true, m.licenseChecks = 1 and m.catTask = invalid)
+    CheckColumnFailureAndRetry()
     print "FAILURES=";m.failures
+end sub
+
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value
+end function
+function IsVodSection(section as String) as Boolean
+    return section = "vod"
+end function
+function IsLiveSection(section as String) as Boolean
+    return section = "vivo"
+end function
+sub RenderGrid()
+end sub
+sub RenderRail()
+end sub
+sub LoadCategoriesForSection(retrying = false as Boolean)
+    m.categoryReloads += 1
+    m.gridState = "loading"
+end sub
+sub OpenItem(index as Integer)
+end sub
+sub EnterContent()
+    m.railActivations += 1
+end sub
+sub CheckColumnFailureAndRetry()
+    m.gridIdx = 0
+    m.region = "grid"
+    m.navCursor = 0
+    m.categoryReloads = 0
+    m.railActivations = 0
+    m.itemReloads = 0
+    old = [{id:7}]
+    m.catCache = {vivo:old}
+    m.categories = old
+    m.response = {}
+    currentTask = {fixtureId:2, IsSameNode:IsSameTask}
+    current = {sender:currentTask,GetRoSGNode:FixtureNode,GetData:FixtureData}
+    m.catTask = currentTask
+    OnCategoriesResp(current)
+    check_value("Missing category lists are not a successful empty catalogue", "error", m.gridState)
+    check_value("Invalid envelope keeps last valid categories and cache", true, m.categories.Count() = 1 and m.categories[0].id = 7 and m.catCache.vivo.Count() = 1)
+    check_value("Category callback releases its completed task", true, m.catTask = invalid)
+
+    m.catTask = currentTask
+    itemReloadsBeforeRetry = m.itemReloads
+    OnCategoriesError(current)
+    Select_()
+    Select_()
+    check_value("OK restarts columns once and never loads unrelated items", true, m.categoryReloads = 1 and m.itemReloads = itemReloadsBeforeRetry and m.gridState = "loading")
+
+    m.region = "nav"
+    m.navCursor = 1
+    m.catTask = currentTask
+    OnCategoriesError(current)
+    Select_()
+    check_value("An inactive rail item is not intercepted by category retry", 1, m.railActivations)
+
+    m.catTask = currentTask
+    m.response = {childColumnList:[], list:[]}
+    OnCategoriesResp(current)
+    check_value("Explicit empty category list is still accepted", true, m.categories.Count() = 0 and m.catCache.vivo.Count() = 0 and m.gridState = "ready")
+
+    m.region = "grid"
+    previousReloads = m.itemReloads
+    SetGridError("channelList", "timeout_20s")
+    Select_()
+    check_value("A channel-list error still retries items", previousReloads + 1, m.itemReloads)
 end sub

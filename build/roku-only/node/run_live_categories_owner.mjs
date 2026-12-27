@@ -6,13 +6,18 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [interpreter, file, phase] = process.argv.slice(2);
-assert.ok(["red", "green"].includes(phase));
+assert.ok(["red", "columns-red", "green"].includes(phase));
 const code = readFileSync(file, "utf8");
 const bodies = [
   code.match(/^sub OnCategoriesResp\(event as Object\)[\s\S]*?^end sub/m)?.[0],
   code.match(/^sub OnCategoriesError\(event as Object\)[\s\S]*?^end sub/m)?.[0],
   code.match(/^function LiveCategoryArray\(value as Dynamic\)[\s\S]*?^end function/m)?.[0],
 ];
+if (phase !== "red") {
+  for (const name of ["Select_", "SetGridError"]) {
+    bodies.push(code.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "m"))?.[0]);
+  }
+}
 assert.ok(bodies.every(Boolean));
 const root = mkdtempSync(join(tmpdir(), "xpr-live-categories-owner-"));
 try {
@@ -21,7 +26,8 @@ try {
   writeFileSync(script, [
     ...bodies,
     ...["LiveCategoriesOwnerTests.brs", "check_value.brs"].map((path) =>
-      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")),
+      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
+        .replace(phase === "red" ? "    CheckColumnFailureAndRetry()" : "sub SetGridError(op as String, payload as Dynamic)\n    m.gridState = \"error\"\nend sub", "")),
   ].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", root, script], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
@@ -29,7 +35,9 @@ try {
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
-  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "FAIL", "FAIL"] : Array(4).fill("PASS"));
+  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "FAIL", "FAIL"] :
+    phase === "columns-red" ? [...Array(4).fill("PASS"), "FAIL", "FAIL", "PASS", "FAIL", "PASS", "PASS", "PASS"] :
+    Array(11).fill("PASS"));
 } finally {
   rmSync(root, {recursive: true, force: true});
 }
