@@ -1361,10 +1361,18 @@ end function
 
 sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = "hls" as String)
     RetireVodWatchdog()
+    directVod = not isLive and m.osdMode = "vod" and fmt <> "ts"
+    directVod = directVod and m.bridgeUsed <> true and m.playingBridge <> true and m.tsProxyTask = invalid
+    currentTitle = m.top.vodContentId
+    currentSeries = m.top.vodSeriesContentId
+    identifiableVod = directVod and currentTitle <> invalid and currentTitle <> ""
+    if identifiableVod
+        identifiableVod = m.vodVariants <> invalid and m.vodVariants.Count() > 0
+    end if
     if m.video.state = "error" or m.video.state = "finished"
         renewed = false
-        if not isLive and m.osdMode = "vod" and m.videoFrame <> invalid and fmt <> "ts"
-            if m.bridgeUsed <> true and m.playingBridge <> true and m.tsProxyTask = invalid
+        if m.video.state = "error" and identifiableVod and m.videoFrame <> invalid
+            if m.rendererVodTitle = currentTitle and m.rendererVodSeries = currentSeries
                 if m.manualAudioSet <> true and m.preserveSubsOnPlay <> true and m.subLangIdx < 0
                     if SafeStr(m.nativeSubTrack) = "" and (m.pendingVodSeek = invalid or m.pendingVodSeek = 0)
                         renewed = RenewTerminalVodRenderer()
@@ -1415,6 +1423,12 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     ' Cada fuente debe aportar sus propias observaciones de Video.
     m.top.detectedVideoFormat = ""
     m.top.detectedAudioFormat = ""
+    m.rendererVodTitle = invalid
+    m.rendererVodSeries = invalid
+    if identifiableVod
+        m.rendererVodTitle = currentTitle
+        m.rendererVodSeries = currentSeries
+    end if
     m.video.content = content
     if not isLive then m.vodSourceInstalled = true
     SetPlaybackUiState("loading")
