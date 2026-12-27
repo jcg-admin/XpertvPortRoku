@@ -1,0 +1,11 @@
+PASS {"actual":"stop","expected":"stop","label":"Cancelled content does not accept pause"}
+PASS {"actual":"stop","expected":"stop","label":"Terminal Video does not report a pause"}
+PASS {"actual":"pause","expected":"pause","label":"Active playback can still pause"}
+PASS {"actual":"resume","expected":"resume","label":"Paused active playback can still resume"}
+FAIL {"actual":false,"expected":true,"label":"Pause cannot control previous content during replacement"}
+FAIL {"actual":15,"expected":null,"label":"Seek cannot dispatch against previous content during replacement"}
+PASS {"actual":0.5,"expected":0.5,"label":"Title subtitle synchronization remains adjustable"}
+PASS {"actual":"pause","expected":"pause","label":"Installed replacement can pause normally"}
+PASS {"actual":-15,"expected":-15,"label":"Installed replacement still dispatches backward seek"}
+FAILURES= 2
+SUMMARY red-preinstall 7 PASS 2 FAIL

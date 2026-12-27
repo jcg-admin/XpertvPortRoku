@@ -1,11 +1,13 @@
 function CommandOf() as String
-    return "playpause"
+    return m.command
 end function
 sub CycleSub()
 end sub
 sub SeekBy(seconds as Integer)
+    m.lastSeek = seconds
 end sub
 sub NudgeSub(delta as Float)
+    m.lastNudge = delta
 end sub
 sub ShowOSD()
 end sub
@@ -15,7 +17,7 @@ end sub
 sub Main()
     m.failures = 0
     m.menuOpen = false
-    evt = {GetData:CommandOf}
+    evt = {GetData:CommandOf, command:"playpause"}
     m.video = {state:"stopped",control:"stop",content:invalid}
     OnTransport(evt)
     check_value("Cancelled content does not accept pause", "stop", m.video.control)
@@ -28,5 +30,22 @@ sub Main()
     m.video.state = "paused"
     OnTransport(evt)
     check_value("Paused active playback can still resume", "resume", m.video.control)
+    m.osdMode = "vod"
+    m.vodIgnoreTerminal = true
+    m.vodSourceInstalled = false
+    m.video = {state:"playing",control:"stop",content:{kind:"previous"}}
+    m.notice = ""
+    OnTransport(evt)
+    check_value("Pause cannot control previous content during replacement", true, m.video.control = "stop" and m.notice = "")
+    OnTransport({GetData:CommandOf,command:"seekfwd"})
+    check_value("Seek cannot dispatch against previous content during replacement", invalid, m.lastSeek)
+    OnTransport({GetData:CommandOf,command:"sublater"})
+    check_value("Title subtitle synchronization remains adjustable", 0.5, m.lastNudge)
+    m.vodSourceInstalled = true
+    m.video.control = "play"
+    OnTransport(evt)
+    check_value("Installed replacement can pause normally", "pause", m.video.control)
+    OnTransport({GetData:CommandOf,command:"seekback"})
+    check_value("Installed replacement still dispatches backward seek", -15, m.lastSeek)
     print "FAILURES="; m.failures.ToStr()
 end sub
