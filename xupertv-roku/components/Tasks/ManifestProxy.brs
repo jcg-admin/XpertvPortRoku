@@ -87,12 +87,16 @@ sub ServeOne(c as Object)
         SendManifest(c, body)
     end if
     c.Close()
+    ' Permitir que el Video nativo resuelva las variantes del origen actual.
+    if got and m.requiresDirectMaster then m.top.error = "master_playlist_requires_native"
 end sub
 function AccumulateAndBuild() as String
     WINDOW_N = 6
     MAX_KEEP = 24
     MAX_TRIES = 3
     gotAny = false
+    currentMaster = false
+    m.requiresDirectMaster = false
     candCount = m.candUrls.Count()
     for ci = 0 to candCount - 1
         idx = (m.candIdx + ci) mod candCount
@@ -100,6 +104,10 @@ function AccumulateAndBuild() as String
         curHeaders = m.candHeaders[idx]
         for attempt = 1 to MAX_TRIES
             body = FetchManifest(curUrl, curHeaders)
+            if IsHlsMasterPlaylist(body)
+                if idx = m.candIdx then currentMaster = true
+                exit for
+            end if
             if body <> ""
                 nextBefore = m.nextIdx
                 IngestManifest(body, curUrl)
@@ -127,8 +135,17 @@ function AccumulateAndBuild() as String
     window = BuildManifestWindow(m.segKeys, m.idxOf, m.segBlk, m.discBefore, m.headerTpl, m.emitDiscSeq, WINDOW_N)
     m.servedSeq = window.sequence
     m.servedN = window.count
+    m.requiresDirectMaster = currentMaster and window.count = 0
     if window.count > 0 and m.windowEnded = true then return window.body + "#EXT-X-ENDLIST" + Chr(10)
     return window.body
+end function
+function IsHlsMasterPlaylist(body as String) as Boolean
+    marker = "#EXT-X-STREAM-INF:"
+    if Instr(1, body, marker) = 0 then return false
+    for each line in body.Split(Chr(10))
+        if Left(line.Trim(), Len(marker)) = marker then return true
+    end for
+    return false
 end function
 sub IngestManifest(body as String, origin as String)
     nextBefore = m.nextIdx

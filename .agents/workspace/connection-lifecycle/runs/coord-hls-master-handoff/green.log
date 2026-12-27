@@ -1,0 +1,6 @@
+PASS {"actual":"","expected":"","label":"Master cannot supply a local media window"}
+PASS {"actual":true,"expected":true,"label":"Cold master without media alternative is delegated to native Video"}
+PASS {"actual":true,"expected":true,"label":"Usable alternate media takes priority over handoff"}
+PASS {"actual":true,"expected":true,"label":"Master does not replace an already accepted local window"}
+PASS {"actual":false,"expected":false,"label":"Backup master alone does not mislabel the direct primary"}
+FAILURES= 0
