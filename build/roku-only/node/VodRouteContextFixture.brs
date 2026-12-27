@@ -63,5 +63,12 @@ sub Main()
     m.probeTask = owner
     OnVodHostPicked({node:owner,url:"fixture-repeat",GetRoSGNode:EventOwner,GetData:EventUrl})
     check_value("Out of range selection does not launch", true, m.launches.Count() = 6 and m.top.state = "error")
+    m.probeTask = owner
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    OnVodHostPicked({node:owner,url:"",GetRoSGNode:EventOwner,GetData:EventUrl})
+    check_value("Exhausted VOD probe records terminal VOD failure", "PLAYBACK_FAILED", m.vodPlaybackState)
     print "FAILURES="; m.failures.ToStr()
+end sub
+sub SetVodPlaybackState(value as String)
+    m.vodPlaybackState = value
 end sub
