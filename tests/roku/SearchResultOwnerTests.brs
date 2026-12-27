@@ -9,6 +9,9 @@ function SearchFixtureMatch(other as Object) as Boolean
 end function
 function Api_ParseOp(value as String) as Object
     m.parseCount += 1
+    if value = "duplicate_hits"
+        return {resourceResult:{resourceList:[{contentId:"hit",title:"Primary"}, {contentId:"hit",title:"Duplicate"}, {contentId:"HIT",title:"Distinct case"}]}, seriesResult:{seriesList:[{contentId:"hit",title:"Different result kind"}]}}
+    end if
     if value = "bad_groups" then return {resourceResult:"bad", seriesResult:{seriesList:[17]}}
     if value = "explicit_empty" then return {resourceResult:{resourceList:[]}}
     if value = "omitted_groups" then return {}
@@ -110,6 +113,10 @@ sub Main()
         check_value("Search legitimately has no error: " + name, "", m.errorCode)
     end for
     CheckSearchRetry()
+    ConfigureFixture("search")
+    OnSearchResp(ResultEvent(m.searchTask, "duplicate_hits"))
+    check_value("Duplicate identities do not multiply rows within one result kind", 3, m.items.Count())
+    check_value("Search keeps first row, case distinction and cross-kind identity", "Primary|Distinct case|Different result kind", m.items[0].title + "|" + m.items[1].title + "|" + m.items[2].title)
     print "FAILURES=";m.failures
 end sub
 

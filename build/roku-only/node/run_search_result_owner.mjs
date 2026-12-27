@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {dirname, join, resolve} from "node:path";
 
 const [interpreter, path, phase] = process.argv.slice(2);
-assert.ok(["red", "retry-red", "green"].includes(phase));
+assert.ok(["red", "retry-red", "dedup-red", "green"].includes(phase));
 let source = readFileSync(path, "utf8");
 if (!/^sub RetireSearchTask\(/mi.test(source) && phase !== "red") {
   source += "\n" + readFileSync(join(dirname(path), "SearchCatalog.brs"), "utf8");
@@ -26,10 +26,11 @@ const stringify = utilities.match(/^function SafeStr\([^\r\n]*\)[\s\S]*?^end fun
 assert.equal(stringify?.length, 1);
 const lab = mkdtempSync(join(tmpdir(), "xpr-search-result-"));
 try {
+  const support = readFileSync(join(dirname(path), "../source/VodCatalogPageData.brs"), "utf8");
   const fixtureRoot = new URL("../../../tests/roku/", import.meta.url);
   writeFileSync(join(lab, "manifest"), "title=Search response ownership\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
-  writeFileSync(entry, [...nodes.map((node) => node[0]), ...stringify, ...["SearchResultOwnerTests.brs", "check_value.brs"]
+  writeFileSync(entry, [...nodes.map((node) => node[0]), ...stringify, support, ...["SearchResultOwnerTests.brs", "check_value.brs"]
     .map((name) => {
       const fixture = readFileSync(new URL(name, fixtureRoot), "utf8");
       return phase === "red" ? fixture.replace(/    ConfigureFixture\("search"\)\n    OnSearchResp\(ResultEvent\(m.searchTask, "bad_groups"\)\)[\s\S]*?    CheckSearchRetry\(\)/, "") : fixture;
@@ -45,7 +46,7 @@ try {
     assert.equal(rows.filter((m) => m === "FAIL").length, 2);
   } else {
     assert.deepEqual(rows, phase === "retry-red" ?
-      [...Array(28).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL", "PASS"] : Array(33).fill("PASS"));
+      [...Array(28).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL", "PASS"] : phase === "dedup-red" ? [...Array(33).fill("PASS"), "FAIL", "FAIL"] : Array(35).fill("PASS"));
   }
 } finally {
   rmSync(lab, {recursive:true, force:true});
