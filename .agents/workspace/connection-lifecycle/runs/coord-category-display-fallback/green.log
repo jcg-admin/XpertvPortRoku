@@ -1,0 +1,5 @@
+PASS {"actual":"Categoría histórica","expected":"Categoría histórica","label":"Whitespace display label falls back to category name"}
+PASS {"actual":"  Estrenos  ","expected":"  Estrenos  ","label":"Nonempty customized text remains exact"}
+PASS {"actual":"fixture-tag:5","expected":"fixture-tag:5","label":"Presentation leaves provider fields untouched"}
+PASS {"actual":"Infantil","expected":"Infantil","label":"Missing presentation falls back to original name"}
+FAILURES= 0

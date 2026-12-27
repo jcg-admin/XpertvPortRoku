@@ -1,0 +1,10 @@
+PASS {"actual":"Uno:Dos","expected":"Uno:Dos","label":"Display names stay separate from category identity"}
+PASS {"actual":true,"expected":true,"label":"Unshifted chips keep measured width and gap"}
+PASS {"actual":true,"expected":true,"label":"Focused selected category gets the ring"}
+PASS {"actual":true,"expected":true,"label":"Selected chip outside categories has no focus ring"}
+PASS {"actual":3,"expected":3,"label":"Scrolling culls the leading offscreen chip"}
+PASS {"actual":true,"expected":true,"label":"Clipping preserves focus of original absolute selection"}
+PASS {"actual":1468,"expected":1468,"label":"Selected right edge keeps its viewport margin"}
+PASS {"actual":true,"expected":true,"label":"Live categories still use the dedicated overlay"}
+PASS {"actual":true,"expected":true,"label":"History still hides the category rail"}
+FAILURES= 0

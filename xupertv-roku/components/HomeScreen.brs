@@ -1161,7 +1161,7 @@ sub RenderHardwareSummary()
 end sub
 function CategoryDisplayName(category as Object) as String
     label = SafeStr(category.displayName)
-    if label <> "" then return label
+    if label.Trim() <> "" then return label
     return SafeStr(category.name)
 end function
 sub RenderCategories()
