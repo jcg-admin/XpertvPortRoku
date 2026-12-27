@@ -4,9 +4,12 @@ import hashlib
 import os
 from pathlib import Path
 import subprocess
+import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / ".agents/tools"))
+from desktop_source_layout import desktop_source_path
 
 
 def main():
@@ -18,7 +21,7 @@ def main():
     sdk = args.sdk.resolve(strict=True)
     output = args.output.resolve()
     output.mkdir()
-    src = ROOT / "xupertv-roku/installer/XuperTvBridge.cs"
+    src = desktop_source_path(ROOT, "bridge")
     original = src.read_bytes()
     text = original.decode("utf-8-sig")
     start = text.index("        private static bool SendJson")
