@@ -1,0 +1,9 @@
+Bridge_sha256=a46d1e5a44239bb7ee51010ac2080d352fe3bf6f0218c54fcc0f96106e6d8514
+PASS Temporary HLS name is rejected before reading: seg.ts.tmp
+PASS Temporary HLS name is rejected before reading: index.m3u8.TMP
+PASS Published playlist remains available
+PASS Current segment read runs outside the session lock
+PASS STOP schedules cleanup after detach and lock release
+PASS STOP during segment header suppresses retired bytes
+PASS Delayed STOP cleanup preserves successor directory
+PASS Reused SID delivers only successor segment

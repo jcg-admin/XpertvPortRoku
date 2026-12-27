@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 using System.Text;
-using System.Diagnostics;
+using System.Threading;
 
 internal sealed partial class Replay
 {
@@ -10,6 +10,20 @@ internal sealed partial class Replay
     private long sessionEpoch = 7;
     private string activeSid = "same", activeDir;
     private Process activeFfmpeg = null; // La prueba nunca inicia un productor.
+
+    private sealed class Process
+    {
+        internal bool Exited, FailKill;
+        internal Action<string> Observe;
+        internal bool HasExited { get { Observe("has-exited"); return Exited; } }
+        internal void Kill()
+        {
+            Observe("kill");
+            if (FailKill) throw new InvalidOperationException();
+        }
+        internal bool WaitForExit(int timeout) { Observe("wait:" + timeout); return Exited; }
+        internal void Dispose() { Observe("dispose"); }
+    }
 
     private sealed class FirstWrite : MemoryStream
     {
@@ -30,6 +44,28 @@ internal sealed partial class Replay
     {
         if (!ok) throw new InvalidOperationException(label);
         Console.WriteLine("PASS " + label);
+    }
+
+    private static void CheckRetirement(bool exited)
+    {
+        var bridge = new Replay();
+        var steps = new StringBuilder();
+        bool detachedAndUnlocked = true;
+        bridge.activeFfmpeg = new Process {
+            Exited = exited,
+            FailKill = !exited,
+            Observe = step =>
+            {
+                steps.Append(step).Append(';');
+                detachedAndUnlocked &= !Monitor.IsEntered(bridge.procLock) &&
+                    bridge.activeFfmpeg == null && bridge.activeSid == null;
+            }
+        };
+        long epoch = bridge.KillActiveStream(null, "same", 7L);
+        Check(epoch == 8L && detachedAndUnlocked &&
+            steps.ToString() == (exited ? "has-exited;wait:1000;dispose;" : "has-exited;kill;wait:1000;dispose;"),
+            exited ? "Exited producer is disposed without termination" :
+                "Termination failure still waits and disposes outside the session lock");
     }
 
     private static int Main()
@@ -115,6 +151,8 @@ internal sealed partial class Replay
                 Check(current.StartsWith("HTTP/1.1 200") && current.EndsWith("successor-fixture"),
                     "Reused SID delivers only successor segment");
             }
+            CheckRetirement(true);
+            CheckRetirement(false);
             return 0;
         }
         finally { Directory.Delete(root, true); }
