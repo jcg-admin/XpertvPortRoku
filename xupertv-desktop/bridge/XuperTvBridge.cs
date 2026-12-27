@@ -266,7 +266,7 @@ namespace XuperTvBridge
                     lock (report)
                     {
                         if (e.Data == null) complete = true;
-                        else if (report.Length + e.Data.Length > 65536) overflow = true;
+                        else if (e.Data.Length > 65536 - report.Length - Environment.NewLine.Length) overflow = true;
                         else report.AppendLine(e.Data);
                     }
                 };
