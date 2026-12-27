@@ -27,6 +27,14 @@ internal static partial class Replay
             ReadSharedText(empty) != "" || ReadSharedText(absent) != "")
             throw new InvalidOperationException("Empty and missing file contracts changed");
         Console.WriteLine("PASS Empty bytes differ from a missing segment; text retains its sentinel");
+        int checks = 0;
+        byte[] retired = ReadSharedBytes(absent, () => ++checks == 1);
+        if (retired != null || checks != 2)
+            throw new InvalidOperationException("Retired segment did not stop retrying");
+        byte[] current = ReadSharedBytes(path, () => true);
+        if (current == null || current.Length != 3 || current[1] != 42)
+            throw new InvalidOperationException("Current segment no longer readable");
+        Console.WriteLine("PASS Segment retry stops when its owner retires");
         int live = 0;
         foreach (string fd in Directory.EnumerateFiles("/proc/self/fd"))
             if (new FileInfo(fd).LinkTarget == path) live++;

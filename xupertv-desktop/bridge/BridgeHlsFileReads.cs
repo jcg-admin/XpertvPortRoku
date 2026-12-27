@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Text;
 using System.Threading;
@@ -19,7 +20,7 @@ namespace XuperTvBridge
             catch { return ""; }
         }
 
-        private static byte[] ReadSharedBytes(string path)
+        private static byte[] ReadSharedBytes(string path, Func<bool> current = null)
         {
             for (int i = 0; i < 6; i++)
             {

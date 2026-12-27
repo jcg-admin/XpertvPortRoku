@@ -672,7 +672,9 @@ namespace XuperTvBridge
             }
             else
             {
-                data = (readBytes ?? new Func<string, byte[]>(ReadSharedBytes))(full);
+                data = readBytes == null
+                    ? ReadSharedBytes(full, () => IsCurrentHlsOwner(owner, sid, dirNow))
+                    : readBytes(full);
             }
 
             // A replacement may have completed during disk I/O. Never hold
