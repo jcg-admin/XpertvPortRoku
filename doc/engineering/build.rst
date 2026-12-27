@@ -31,6 +31,28 @@ A.B.C`` es inerte y planifica sólo Bridge. La entrada es
 ``xupertv-desktop/bridge/XuperTvBridge.csproj`` (SDK/MSBuild, ``net48``),
 sin ZIP Roku embebido y con cualificación Windows independiente.
 
+Con la decisión de Dirección registrada, ejecuta la receta Roku así:
+
+.. code-block:: sh
+
+   sh build/roku/plan_package.sh package OID EVIDENCIA_JSON AUTH_JSON AUTH_SHA256 DESTINO
+
+El Gate vincula el contrato AUTH_JSON a la acción, la revisión y su
+SHA-256 adjudicado. Para la primera construcción, el contrato identifica
+versión, perfil :literal:`owned-roku` e insumos exactos, con modo
+:literal:`first_construction`; no exige un ZIP de referencia. La receta verifica
+miembros y CRC y genera la huella observada. Una reconstrucción sí coteja
+la huella previa. El nombre del destino deriva del manifest y debe ser
+nuevo; no sustituyas la referencia física 2.0.56. La receta no adjudica
+cualificación ni distribución.
+
+El preflight Bridge debe completar Restore y ResolveReferences
+sin red, con SDK 8.0.428, las referencias net48 1.0.3 verificadas y un
+NuGet.Config sin fuentes externas. Conserva los caminos resueltos y
+sus huellas antes de aprobar la compilación. Si Restore falla antes de
+resolver referencias, la identidad de los insumos no acredita el
+consumo por MSBuild.
+
 Al autorizar construcción, las salidas se conservan fuera de Git, en
 ``dist/``: ``XuperTV-Roku-<version>.zip``, ``build-manifest.json`` y
 ``checksums.sha256``, junto al ``XuperTV-Bridge-<version>.exe``.
