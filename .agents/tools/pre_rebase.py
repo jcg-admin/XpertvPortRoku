@@ -90,6 +90,13 @@ def evaluate(upstream, explicit):
     base = commit(upstream)
     published = origin_tips()
     selected = selected_revisions([target], [base])
+    refs = git("for-each-ref", "--format=%(refname) %(objectname)", BRANCH_PREFIX)
+    for row in refs.splitlines():
+        name, oid = row.split(" ", 1)
+        if not name.startswith(BRANCH_PREFIX) or OID.fullmatch(oid) is None:
+            raise ValueError("Invalid local branch ref")
+        if name.removeprefix(BRANCH_PREFIX).casefold() in PROTECTED and oid in selected:
+            raise ValueError("Selected commits include the tip of a protected branch")
     private = selected_revisions([target], [base, *published])
     if selected != private:
         raise ValueError("Selected commits are reachable from origin tracking refs")
