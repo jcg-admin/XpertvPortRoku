@@ -591,7 +591,14 @@ sub LoadItemsForCurrentCategory()
     m.activeItemCacheKey = cacheKey
     m.itemTask = Api_OpTask("channels", { columnId: GetCatId(cat) })
     if m.itemTask = invalid
-        SetGridError("channelList", "operation_unavailable") : return
+        m.activeItemCacheKey = invalid
+        if m.fullPanelWaiting = true
+            m.fullPanelWaiting = false
+            m.fullPanelMode = "categories"
+            RenderFullLivePanel()
+        end if
+        SetGridError("channelList", "operation_unavailable")
+        return
     end if
     m.itemTask.ObserveField("rawResp", "OnItemsResp")
     m.itemTask.ObserveField("error",   "OnItemsError")
