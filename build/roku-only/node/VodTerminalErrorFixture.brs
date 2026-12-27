@@ -90,5 +90,44 @@ sub Main()
         OnPlayerState({ GetData: ReadState, data: terminalStates[i] })
         check_value("Retired " + terminalStates[i] + " preserves current " + activeStates[i], true, m.player.visible and m.playerCloses = 0 and not m.vodErrorActive)
     end for
+    CheckPlayingOwnership()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub SavePendingLive()
+    m.saveCalls += 1
+    m.pendingLiveSave = invalid
+end sub
+
+sub PrepareLoadingLivePlayer()
+    PrepareVodFailure()
+    m.NAV = [{id:"vivo"}]
+    m.recoveryState = "LOADING"
+    m.recoveryWasPlaying = false
+    m.switchingLive = true
+    m.watchTimer = {control:"start"}
+    m.pendingLiveSave = {channelId:"current"}
+    m.player.statusMessage = "Cargando"
+    m.saveCalls = 0
+end sub
+
+sub CheckPlayingOwnership()
+    notification = {GetData:ReadState, data:"playing"}
+    PrepareLoadingLivePlayer()
+    m.player.visible = false
+    m.player.state = "playing"
+    m.recoveryState = "IDLE"
+    OnPlayerState(notification)
+    check_value("A hidden player cannot commit a queued playing event", true, m.recoveryState = "IDLE" and m.saveCalls = 0)
+
+    PrepareLoadingLivePlayer()
+    m.player.state = "buffering"
+    OnPlayerState(notification)
+    check_value("Retired playing preserves current loading, timer and pending save", true, m.recoveryState = "LOADING" and not m.recoveryWasPlaying and m.switchingLive and m.watchTimer <> invalid and m.saveCalls = 0 and m.player.statusMessage = "Cargando")
+
+    PrepareLoadingLivePlayer()
+    m.player.state = "playing"
+    timer = m.watchTimer
+    OnPlayerState(notification)
+    check_value("Current playing stops the startup timer and commits the channel", true, m.recoveryState = "PLAYING" and m.recoveryWasPlaying and not m.switchingLive and m.watchTimer = invalid and timer.control = "stop" and m.saveCalls = 1)
 end sub

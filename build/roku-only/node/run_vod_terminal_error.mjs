@@ -12,14 +12,15 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-retired-terminal", "green"].includes(phase), "Usage: node run_vod_terminal_error.mjs SOURCE BRS");
+assert.ok(source && brs && ["red", "red-retired-terminal", "red-playing", "green"].includes(phase), "Usage: node run_vod_terminal_error.mjs SOURCE BRS");
 const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
 const theme = readFileSync(join(source, "source/VisualTheme.brs"), "utf8");
 const parts = [
   ...["OnPlayerState", "ShowVodPlaybackError", "HandleVodErrorKey", "IsLiveSection"]
     .map((name) => routine(home, name)),
   routine(theme, "Tern"),
-  readFileSync(new URL("VodTerminalErrorFixture.brs", import.meta.url), "utf8"),
+  readFileSync(new URL("VodTerminalErrorFixture.brs", import.meta.url), "utf8")
+    .replace(phase === "red" || phase === "red-retired-terminal" ? "    CheckPlayingOwnership()" : "\0", ""),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-terminal-"));
@@ -36,7 +37,9 @@ try {
     ...Array(8).fill("PASS"),
     ...Array(3).fill(phase === "red" ? "FAIL" : "PASS"),
     ...Array(3).fill("PASS"),
-    ...Array(3).fill(phase === "green" ? "PASS" : "FAIL"),
+    ...Array(3).fill(phase === "green" || phase === "red-playing" ? "PASS" : "FAIL"),
+    ...(phase === "red-playing" ? ["FAIL", "FAIL", "PASS"] :
+      phase === "green" ? ["PASS", "PASS", "PASS"] : []),
   ];
   assert.deepEqual(outcomes, expected);
   const failed = expected.filter((status) => status === "FAIL").length;
