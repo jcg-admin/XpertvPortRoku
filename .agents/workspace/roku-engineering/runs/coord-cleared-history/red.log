@@ -1,0 +1,13 @@
+PASS {"actual":"nav","expected":"nav","label":"Cleared History returns selection to rail"}
+PASS {"actual":1,"expected":1,"label":"History rail highlights active section"}
+PASS {"actual":0,"expected":0,"label":"History no longer has rows"}
+PASS {"actual":"nav","expected":"nav","label":"Cleared Favorites returns selection to rail"}
+PASS {"actual":0,"expected":0,"label":"Favorites no longer has rows"}
+PASS {"actual":"cats","expected":"cats","label":"Live category selection stays usable"}
+PASS {"actual":2,"expected":2,"label":"Existing rail choice remains unchanged"}
+PASS {"actual":1,"expected":1,"label":"Other grids retain content"}
+FAIL {"actual":1,"expected":0,"label":"Clearing History also clears its underlying rows"}
+FAIL {"actual":false,"expected":true,"label":"Late filter refresh cannot resurrect the cleared rows"}
+PASS {"actual":true,"expected":true,"label":"Clearing History elsewhere keeps the current catalog rows"}
+FAILURES= 2
+SUMMARY history-cache-red 9 PASS 2 FAIL
