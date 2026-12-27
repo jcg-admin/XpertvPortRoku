@@ -41,6 +41,7 @@ def main():
                        + method("        private static ProcessStartInfo BuildTranscodeStartInfo(")
                        + "\nprivate void Bind(FakeProducer proc) {\n" + source[diag_start:diag_end]
                        + "}\n" + method("        private void ObserveTranscodeDiagnostic(")
+                       .replace("Process producer", "FakeProducer producer")
                        + "\n}\n", encoding="utf-8")
     runtime = {"runtimeOptions": {"tfm": "net8.0", "framework":
                {"name": "Microsoft.NETCore.App", "version": "8.0.34"}}}

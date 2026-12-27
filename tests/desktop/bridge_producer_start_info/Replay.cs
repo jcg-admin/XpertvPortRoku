@@ -17,11 +17,14 @@ internal sealed partial class Replay
         }
     }
 
+    private readonly object procLock = new object();
+    private FakeProducer activeFfmpeg;
     private int diagnosticCount;
     private string diagnostic;
 
     private void Log(string message)
     {
+        if (System.Threading.Monitor.IsEntered(procLock)) throw new InvalidOperationException("Log holds producer lock");
         diagnosticCount++;
         diagnostic = message;
     }
@@ -39,6 +42,7 @@ internal sealed partial class Replay
         var replay = new Replay();
         var producer = new FakeProducer();
         replay.Bind(producer);
+        replay.activeFfmpeg = producer;
         producer.Emit("frame=24");
         producer.Emit(null);
         bool quiet = replay.diagnosticCount == 0;
@@ -47,6 +51,16 @@ internal sealed partial class Replay
         bool error = replay.diagnosticCount == 1 &&
             replay.diagnostic == "FFmpeg informó un error de transcodificación.";
         Console.WriteLine((error ? "PASS " : "FAIL ") + "Report producer errors once without raw lines");
-        return passes && quiet && error ? 0 : 1;
+        var successor = new FakeProducer();
+        replay.Bind(successor);
+        replay.activeFfmpeg = successor;
+        producer.Emit("Error from retired fixture");
+        bool oldQuiet = replay.diagnosticCount == 1;
+        Console.WriteLine((oldQuiet ? "PASS " : "FAIL ") + "Retired producer cannot log for its successor");
+        int before = replay.diagnosticCount;
+        successor.Emit("Error from current fixture");
+        bool current = replay.diagnosticCount == before + 1;
+        Console.WriteLine((current ? "PASS " : "FAIL ") + "Current producer reports without holding the lock");
+        return passes && quiet && error && oldQuiet && current ? 0 : 1;
     }
 }
