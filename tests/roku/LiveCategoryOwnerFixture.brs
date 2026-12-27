@@ -81,6 +81,22 @@ sub CheckLocalCategory(favorite as Boolean, expected as String)
     check_value("Late response is not parsed or cached", true, m.parseCount = 0 and m.itemCache.old_category = invalid)
 end sub
 
+sub RenderFullLivePanel()
+    m.fullPanelRendered += 1
+end sub
+sub VerifyMalformedReplyRecovery()
+    m.fullPanelWaiting = true
+    m.fullPanelMode = "loading"
+    m.fullPanelRendered = 0
+    m.errorCount = 0
+    m.itemTask = {id:"current", IsSameNode:SameNode}
+    m.activeItemCacheKey = "malformed"
+    m.items = [{id:"previous"}]
+    owner = m.itemTask
+    OnItemsResp({owner:owner, value:{channelList:[false]}, GetRoSGNode:EventNode, GetData:EventData})
+    check_value("Malformed owned reply returns fullscreen panel to categories", true, not m.fullPanelWaiting and m.fullPanelMode = "categories" and m.fullPanelRendered = 1)
+    check_value("Malformed reply retains previous channels without caching", true, m.errorCount = 1 and m.items[0].id = "previous" and m.itemCache.malformed = invalid and m.itemTask = invalid)
+end sub
 sub Main()
     m.failures = 0
     m.parseCount = 0
@@ -109,5 +125,6 @@ sub Main()
     check_value("Active response drives pending focus once", 1, m.focusEffects)
     CheckLocalCategory(false, "cached")
     CheckLocalCategory(true, "favorite")
+    if CheckMalformedRecovery() then VerifyMalformedReplyRecovery()
     print "FAILURES="; m.failures.ToStr()
 end sub
