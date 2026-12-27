@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+OWNED_INDEPENDENCE_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/receipt.json"
 OWN_SPRINT_ROKU_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/receipt.json"
 NEXT_BOUNDARIES_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-next-boundaries/receipt.json"
 CURRENT_SCOPE_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-current-scope/receipt.json"
@@ -168,7 +169,7 @@ def verified_source_revision(root):
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
                     RESPONSIBILITY_SPLIT_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT,
-                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT, NEXT_BOUNDARIES_RECEIPT, OWN_SPRINT_ROKU_RECEIPT):
+                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT, NEXT_BOUNDARIES_RECEIPT, OWN_SPRINT_ROKU_RECEIPT, OWNED_INDEPENDENCE_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -180,7 +181,7 @@ def verified_source_revision(root):
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
-                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT, NEXT_BOUNDARIES_RECEIPT, OWN_SPRINT_ROKU_RECEIPT):
+                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT, CURRENT_SCOPE_RECEIPT, NEXT_BOUNDARIES_RECEIPT, OWN_SPRINT_ROKU_RECEIPT, OWNED_INDEPENDENCE_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -250,6 +251,9 @@ def verified_source_revision(root):
             check_mixed_characterization(root, receipt, {"debug_header_presentation": 11})
         if locator == OWN_SPRINT_ROKU_RECEIPT:
             check_mixed_characterization(root, receipt, {})
+        if locator == OWNED_INDEPENDENCE_RECEIPT:
+            paths = check_owned_independence(root, receipt, locator)
+            check_mixed_characterization(root, receipt, {}, paths)
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -718,3 +722,68 @@ def check_codec_cache_read_abort(root, receipt):
         if row["actual"] != row["expected"] or not row["label"]:
             raise ValueError("Invalid cache PASS record")
     return source
+
+def check_owned_independence(root, receipt, locator):
+    """Distingue los abortos del doble, el traslado exacto y la compilación local."""
+    base, source = receipt["base_commit"], receipt["source_revision"]
+    factory = receipt["video_factory"]
+    green = factory["green"]
+    product = "xupertv-roku"
+    seen = audit.git(root, "diff", "--name-only", green["revision"] + "^", green["revision"],
+                     "--", product).decode().splitlines()
+    if seen != factory["paths"] or len(factory["red"]) != 2:
+        raise ValueError("Unexpected optional factory product changes")
+    for evidence in [*factory["red"], green]:
+        raw = (root / evidence["path"]).read_bytes()
+        if (audit.digest(raw) != evidence["sha256"]
+                or raw != audit.git(root, "show", f"{evidence['revision']}:{evidence['path']}")):
+            raise ValueError("Optional factory evidence differs")
+        if evidence is not green:
+            audit.git(root, "merge-base", "--is-ancestor", base, evidence["revision"])
+            audit.git(root, "merge-base", "--is-ancestor", evidence["revision"], green["revision"])
+            lines = raw.splitlines()
+            if (len(lines) != 3 or not lines[0].startswith(b"PASS ")
+                    or b"Attempting to set property on non-iterable value" not in lines[1]
+                    or lines[2].strip() != b"left: Invalid"):
+                raise ValueError("Expected fixture abort before factory guard")
+        elif len(tdd_observations(root, evidence["path"])) != 7:
+            raise ValueError("Unexpected optional-factory green population")
+    audit.git(root, "merge-base", "--is-ancestor", green["revision"], source)
+
+    move = receipt["desktop_move"]
+    audit.git(root, "merge-base", "--is-ancestor", base, move["revision"])
+    audit.git(root, "merge-base", "--is-ancestor", move["revision"], source)
+    proof = audit.read(root, move["proof"])
+    records = audit.index_unique(proof["sources"], "component")
+    if (audit.digest((root / move["proof"]).read_bytes()) != move["sha256"]
+            or proof["physical"] != "NOT_RUN" or proof["compiled"] is not False
+            or proof["package_generated"] is not False or proof["historical_windows_outcomes"] != 120
+            or set(records) != {"bridge", "installer"}):
+        raise ValueError("Invalid Desktop source migration scope")
+    paths = set(factory["paths"])
+    for component, name in (("bridge", "XuperTvBridge.cs"), ("installer", "XuperTvInstaller.cs")):
+        original = f"{product}/installer/{name}"
+        destination = f"desktop/{component}/{name}"
+        row = records[component]
+        raw = audit.git(root, "show", f"{base}:{original}")
+        if (row["path"] != destination or row["source_sha256"] != audit.digest(raw)
+                or row["resource_required"] is not (component == "installer")
+                or (root / original).exists() or raw != (root / destination).read_bytes()
+                or raw != audit.git(root, "show", f"{move['revision']}:{destination}")):
+            raise ValueError("Desktop sources are not byte-identical after move")
+        paths.add(original)
+    folder = Path(locator).parent
+    stage = audit.read(root, str(folder / "stage-proof.json"))
+    audit.git(root, "merge-base", "--is-ancestor", source, stage["source_revision"])
+    audit.git(root, "merge-base", "--is-ancestor", stage["source_revision"], "HEAD")
+    staged = stage["files"]
+    if (stage["package_generated"] is not False or stage["network"] is not False
+            or stage["native"] != "NOT_RUN" or any(
+                item.startswith("installer/") or item.endswith(("BridgeTask.brs", "BridgeTask.xml",
+                "OtaKitTask.brs", "OtaKitTask.xml", "DebugScreen.brs", "DebugScreen.xml"))
+                for item in staged)
+            or staged["source/VideoBridgeFactory.brs"] != audit.digest(audit.git(
+                root, "show", f"{stage['source_revision']}:build/roku-only/profiles/VideoBridgeFactory.brs"))
+            or len(tdd_observations(root, str(folder / "owned-directplay.log"))) != 8):
+        raise ValueError("Standalone stage exceeds source-only authority")
+    return paths

@@ -197,16 +197,17 @@
       "entry": "Disposición Desktop caracterizada, contratos de API e identidad de archivos establecidos.",
       "done": "Separar sesiones/transportes y paquetes/retiro de archivos preservando contratos; sin dependencia Desktop en DirectPlay ni en catálogo Roku.",
       "test": "Pruebas dirigidas y portables sobre fuentes C#; Roku local inicia fuentes compatibles sin Bridge; Windows NTFS se adjudica aparte. Plan de fuentes y controles de salidas propias explícitas sin los EXE o ZIP históricos.",
-      "residual": "D05 ACL sigue en REVIEW; no ejecutar OTA ni repetir campañas aceptadas. Pendiente admisión PE propia y validación en Windows; la selección del recurso exige autoridad.",
+      "residual": "Las fuentes están separadas; falta admitir salidas PE propias y cualificar Windows con autorización.",
       "acceptance": "not_granted",
       "evidence": [
-        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json"
+        ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
+        ".agents/workspace/build-engineering/runs/coord-desktop-physical/physical-layout.json"
       ],
       "kind": "workstream",
       "group": "desktop-product",
       "executor": "XPR-COORD-01",
       "executor_scope": "assigned",
-      "context": "doc/architecture/target-architecture-and-evolution.rst",
+      "context": "desktop/installer/XuperTvInstaller.cs",
       "disposition": "preparación Desktop verificada localmente; sin compilar"
     },
     {
@@ -752,16 +753,17 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/installer/XuperTvBridge.cs en el corte vigente.",
       "done": "Resolver una ruta conocida por componente; conservar puntos de evidencia por revisión y rechazar ambigüedad.",
       "test": "Dos layouts y duplicados con SDK inerte; compilación real net48 se concilia con obligación existente.",
-      "residual": "Faltan consumidores por adaptar y comprobación de compilación Windows/net48. Pendientes consumidores restantes y cualificación de Bridge bajo Windows.",
+      "residual": "Los localizadores activos admiten el árbol separado; falta la salida propia y el pase nativo.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-selection-boundaries/desktop-layout.log",
         ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/desktop-layout.log",
         ".agents/workspace/connection-lifecycle/runs/coord-bounded-completion/desktop-duplicate-green.log",
         ".agents/workspace/connection-lifecycle/runs/coord-current-scope/bridge-loopback-layout-green.log",
-        ".agents/workspace/connection-lifecycle/runs/coord-reused-sid-layout/green.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-reused-sid-layout/green.log",
+        ".agents/workspace/build-engineering/runs/coord-desktop-physical/layout-current.log"
       ],
-      "context": "xupertv-roku/installer/XuperTvBridge.cs",
+      "context": "desktop/bridge/XuperTvBridge.cs",
       "disposition": "criterio local comprobado; alcance integral abierto"
     },
     {
@@ -784,7 +786,7 @@
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
       "evidence": [],
-      "context": "xupertv-roku/installer/XuperTvBridge.cs",
+      "context": "desktop/bridge/XuperTvBridge.cs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
     },
     {
@@ -807,7 +809,7 @@
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
       "evidence": [],
-      "context": "xupertv-roku/installer/XuperTvInstaller.cs",
+      "context": "desktop/installer/XuperTvInstaller.cs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
     },
     {
@@ -830,7 +832,7 @@
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
       "evidence": [],
-      "context": "xupertv-roku/installer/XuperTvInstaller.cs",
+      "context": "desktop/installer/XuperTvInstaller.cs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
     },
     {

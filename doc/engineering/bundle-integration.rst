@@ -102,3 +102,24 @@ importados: comprueba HEAD y estado de la rama.
 Sólo corresponde a una publicación explícitamente autorizada hacia
 ``origin/refs/heads/xpr-coord-operational-milestone``; no se ejecuta como
 parte de este procedimiento local.
+
+Nueva cualificación de fines de línea
+-------------------------------------
+
+En Windows/Git Bash, el corte anterior registró 1 PASS y 11 FAIL en
+la suite de integración real. La configuración de Git para Windows
+habilitaba autocrlf sin un core.eol explícito. No se pide cambiar la
+configuración de la máquina. Desde la raíz del repositorio, en PowerShell
+o Git Bash, vuelve a ejecutar exclusivamente la suite de integración::
+
+   python -B -m unittest discover -s .agents/tools/tests -p test_integrate_bundles.py -v
+
+La suite de publicación simulada es independiente::
+
+   python -B -m unittest discover -s .agents/tools/tests -p test_integrate_bundles_publish.py -v
+
+Los controles locales requieren una copia limpia y conservan únicamente
+core.autocrlf, core.eol y core.safecrlf al revisar o actualizar el checkout.
+Los comandos de objetos siguen aislados de esa configuración. Guarda el
+conteo y la salida del primer comando para la adjudicación Windows; una
+reproducción local satisfactoria no sustituye ese resultado.

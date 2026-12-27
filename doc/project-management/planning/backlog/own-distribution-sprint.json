@@ -1,6 +1,6 @@
 {
   "schema": "xpr_own_distribution_sprint_v1",
-  "scope_revision": "cb618a3ba0fcf4dcfbe6fcf75729523f6d6750e3",
+  "scope_revision": "7a72be04887749e367b6296e18daeec5f321c786",
   "authorized_input": "be8bb8b59372c4b737f1e7587cbab1f64882c25f",
   "sprint_goal": "obtener primera versión propia desde fuentes integradas con independencia Roku y sustitución verificable.",
   "authority": {
@@ -39,10 +39,13 @@
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
         ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/receipt.json",
-        ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/stage-gate.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/stage-gate.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/receipt.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/stage-proof.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/owned-directplay.log"
       ],
       "done": "Resolver defectos críticos conocidos de activación, Live y VOD.",
-      "residual": "Renovación automática y catálogo verificados con dobles locales. El guard Roku-only bloquea BridgeTask en SettingsScreen; separar Ajustes, VideoPlayer y referencias restantes y verificar Live/VOD sin PC."
+      "residual": "Ajustes autónomo y staging con fábrica inerte pasan localmente; faltan activación, recuperación y continuidad audiovisual Live/VOD en hardware."
     },
     {
       "id": "architecture",
@@ -60,10 +63,11 @@
       "state": "in_progress",
       "evidence": [
         "doc/architecture/target-architecture-and-evolution.rst",
-        "doc/project-management/planning/backlog/modular-refinement.json"
+        "doc/project-management/planning/backlog/modular-refinement.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/stage-proof.json"
       ],
       "done": "Completar separaciones necesarias para estabilidad.",
-      "residual": "Delimitar las extracciones restantes que afecten estabilidad y comprobar sus criterios. No equivale a completar toda la arquitectura objetivo."
+      "residual": "Composición propia y separación opcional verificadas en la fuente; falta diagnóstico nativo y tiempo real de reproducción, sin reabrir extracciones no críticas."
     },
     {
       "id": "desktop",
@@ -78,13 +82,15 @@
       "dependencies": [
         "integration"
       ],
-      "state": "in_progress",
+      "state": "verified_local",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
-        ".agents/workspace/build-engineering/runs/coord-late-segment-layout/green.log"
+        ".agents/workspace/build-engineering/runs/coord-late-segment-layout/green.log",
+        ".agents/workspace/build-engineering/runs/coord-desktop-physical/physical-layout.json",
+        ".agents/workspace/build-engineering/runs/coord-desktop-physical/layout-current.log"
       ],
       "done": "Independizar Bridge e Installer de fuentes y construcción Roku.",
-      "residual": "Plan independiente y localizador activo verificados. Continúan enlaces de installer.py y DesktopCharacterization.csproj; separación física, construcción propia y cualificación pendientes."
+      "residual": "Fuentes separadas, byte idénticas, en dos proyectos net48. Bridge no incorpora Roku; Installer exige paquete y SHA-256 de canal propios. Falta construcción autorizada y cualificación Windows."
     },
     {
       "id": "automation",
@@ -96,14 +102,17 @@
       "dependencies": [
         "integration"
       ],
-      "state": "verified_local",
+      "state": "in_progress",
       "evidence": [
         ".agents/tools/git_gate.py",
         ".agents/workspace/build-engineering/runs/coord-bundle-publication/integration-tests.log",
-        ".agents/workspace/build-engineering/runs/coord-bundle-publication/real-local-chain.json"
+        ".agents/workspace/build-engineering/runs/coord-bundle-publication/real-local-chain.json",
+        ".agents/workspace/build-engineering/runs/coord-integrator-windows-eol/receipt.json",
+        ".agents/workspace/build-engineering/runs/coord-integrator-windows-eol/combined-suite.log",
+        "doc/engineering/bundle-integration.rst"
       ],
       "done": "Implementar/verificar integrador de bundles.",
-      "residual": "plan/apply verificados con Git y bundles reales; publish probado con remoto simulado. Sin autenticación real ni cualificación Windows."
+      "residual": "Windows sobre 4feb84a: 1 PASS, 11 FAIL por el falso dirty CRLF. Corrección: 15 controles locales y 5 de publicación simulada pasan. Pendiente repetir Windows/Git Bash; sin publicación real."
     },
     {
       "id": "references",
@@ -146,10 +155,13 @@
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/source-structure.log",
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/without-originals.log",
         ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/stage-gate.log",
-        ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/runtime-current.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-own-sprint-roku/runtime-current.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/compile.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-owned-profile/runtime-current.log",
+        ".agents/workspace/build-engineering/runs/coord-integrator-windows-eol/receipt.json"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
-      "residual": "362 regresiones locales pasan, pero el staging Roku-only rechaza Ajustes y las salidas Desktop no se han construido. No procede autorizar construcción aún."
+      "residual": "Staging Roku-only y compilación sin paquete pasan; 362 regresiones locales conservadas. Sigue pendiente la aceptación Windows del integrador, la salida propia de Desktop y la adjudicación expresa de construcción."
     },
     {
       "id": "build",
