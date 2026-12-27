@@ -26,6 +26,7 @@ function Api_OpTask(op as String, args as Object) as Object
     return FixtureTask("retry")
 end function
 sub RenderVodDetail()
+    m.errorDuringRender = m.vodErrorActive
     m.renders += 1
 end sub
 function FirstImageUrl(item as Object) as String
@@ -77,6 +78,7 @@ sub Main()
     OnVodDetailError(DetailEvent(m.detailTask, invalid))
     check_value("Current error preserves the existing retry", 1, m.retries)
     CheckSeriesResponseShape()
+    if IncludeDetailErrorCase() then VerifyNewDetailDoesNotInheritError()
     print "FAILURES="; m.failures
 end sub
 
@@ -100,4 +102,19 @@ sub CheckSeriesResponseShape()
     ResetSeries()
     OnVodDetailResp(DetailEvent(m.detailTask, {assetData:4}))
     check_value("Malformed nested series cannot replace the current detail with a scalar", true, not m.vodDetailLoading and m.vodDetailData.title = "current")
+end sub
+
+sub ProbeDetailItemCodec(item as Object, seriesMode as Boolean, seriesId as String)
+end sub
+
+sub VerifyNewDetailDoesNotInheritError()
+    m.detailTask = invalid
+    m.vodErrorActive = true
+    m.lastVodPlaybackItem = {contentId:"old"}
+    m.content = {visible:true}
+    m.rail = {visible:true}
+    m.vodDetailOverlay = {visible:false}
+    OpenVodDetail({contentId:"new", programType:"movie"})
+    check_value("New detail cannot render the previous playback error", true, not m.errorDuringRender and not m.vodErrorActive)
+    check_value("New detail opens the intended title", true, m.vodDetailItem.contentId = "new" and m.vodDetailMode = "movie")
 end sub

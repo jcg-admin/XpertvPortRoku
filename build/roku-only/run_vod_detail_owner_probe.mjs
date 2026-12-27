@@ -5,9 +5,10 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 const [brs, source, phase = "green"] = process.argv.slice(2);
-assert.ok(["green", "red", "series-shape-red"].includes(phase));
+assert.ok(["green", "red", "series-shape-red", "detail-error-red"].includes(phase));
 const app = readFileSync(source, "utf8");
-const code = ["OnVodDetailResp", "OnVodDetailError", ...(phase !== "red" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
+const checkDetailError = ["green", "detail-error-red"].includes(phase);
+const code = ["OnVodDetailResp", "OnVodDetailError", ...(checkDetailError ? ["OpenVodDetail", "IsSeries"] : []), ...(phase !== "red" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
   const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
   assert.ok(match, name);
   return match[0];
@@ -17,7 +18,7 @@ const work = mkdtempSync(join(tmpdir(), "xpr-vod-detail-owner-"));
 try {
   writeFileSync(join(work, "manifest"), "title=VOD detail owner probe\nmajor_version=1\n");
   const script = join(work, "probe.brs");
-  writeFileSync(script, [...code, ...["VodDetailOwnerFixture.brs", "check_value.brs"].map(
+  writeFileSync(script, [...code, `function IncludeDetailErrorCase() as Boolean\nreturn ${checkDetailError}\nend function`, ...["VodDetailOwnerFixture.brs", "check_value.brs"].map(
     (name) => {
       const fixture = readFileSync(new URL(name, base), "utf8");
       return phase === "red" ? fixture.replace("    CheckSeriesResponseShape()", "") : fixture;
@@ -34,9 +35,9 @@ try {
     assert.doesNotMatch(result.stdout, /^FAILURES=/m);
     console.log("SUMMARY series-shape-red 8 PASS; callback aborted during shape controls");
   } else {
-    assert.equal(observed.length, phase === "red" ? 8 : 12);
+    assert.equal(observed.length, phase === "red" ? 8 : 14);
     const fails = observed.filter((row) => row === "FAIL").length;
-    assert.equal(fails, phase === "red" ? 6 : 0);
+    assert.equal(fails, phase === "red" ? 6 : phase === "detail-error-red" ? 1 : 0);
     console.log(`SUMMARY ${phase} ${observed.length-fails} PASS ${fails} FAIL`);
   }
 } finally {
