@@ -789,7 +789,14 @@ namespace XuperTvInstaller
         {
             // La identidad del recurso se adjudica al construir, no por nombre de archivo local.
             fileName = null;
-            using (Stream source = Assembly.GetExecutingAssembly().GetManifestResourceStream(EmbeddedZipResourceName))
+            Assembly sourceAssembly = Assembly.GetExecutingAssembly();
+            return ReadEmbeddedPackage(sourceAssembly.GetManifestResourceStream(EmbeddedZipResourceName), out fileName);
+        }
+
+        private static byte[] ReadEmbeddedPackage(Stream source, out string fileName)
+        {
+            fileName = null;
+            using (source)
             {
                 if (source == null) return null;
                 fileName = EmbeddedZipResourceName;
