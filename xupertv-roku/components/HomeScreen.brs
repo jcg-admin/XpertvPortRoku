@@ -2654,8 +2654,11 @@ sub ScheduleGridCodecProbe()
 end sub
 
 sub OnGridCodecProbeTimer(event as Object)
-    if m.codecProbeTimer <> invalid then m.codecProbeTimer.control = "stop"
+    timer = event.GetRoSGNode()
+    if timer = invalid or m.codecProbeTimer = invalid then return
+    if not timer.IsSameNode(m.codecProbeTimer) then return
     m.codecProbeTimer = invalid
+    timer.control = "stop"
     if not IsVodFilterContext() or m.items.Count() = 0 then return
     cols = GRID_COLS()
     firstIdx = m.rowOffset * cols
