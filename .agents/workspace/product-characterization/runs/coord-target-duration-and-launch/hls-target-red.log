@@ -1,0 +1,5 @@
+PASS {"actual":true,"expected":true,"label":"Initial playlist uses its own declared target"}
+FAIL {"actual":false,"expected":true,"label":"Fallback cannot lower target underneath the retained long segment"}
+FAIL {"actual":false,"expected":true,"label":"The same proxy keeps that target on the next current refresh"}
+PASS {"actual":true,"expected":true,"label":"An independent new window does not inherit the old target"}
+FAILURES= 2
