@@ -36,14 +36,14 @@ def main():
     runtime = {"runtimeOptions": {"tfm": "net8.0", "framework":
                {"name": "Microsoft.NETCore.App", "version": "8.0.34"}}}
     (output / "Replay.runtimeconfig.json").write_text(json.dumps(runtime), encoding="utf-8")
-    refs = sdk / "packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0"
+    refs = sorted((sdk / "packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0").glob("*.dll"))
     dll = output / "Replay.dll"
     if args.net48_references:
-        refs = args.net48_references
+        refs = [args.net48_references / name for name in ("mscorlib.dll", "System.dll", "System.Core.dll")]
         dll = output / "Replay.exe"
     cmd = [sdk / "dotnet", sdk / "sdk/8.0.428/Roslyn/bincore/csc.dll", "-nologo", "-nostdlib+",
            "-target:exe", "-deterministic+", "-langversion:5", f"-out:{dll}",
-           *("-r:" + str(ref) for ref in sorted(refs.glob("*.dll"))), program, HERE / "Replay.cs"]
+           *("-r:" + str(ref) for ref in refs), program, HERE / "Replay.cs"]
     env = dict(os.environ, DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(output / "home"),
                DOTNET_CLI_TELEMETRY_OPTOUT="1")
     subprocess.run(cmd, env=env, check=True, timeout=30)

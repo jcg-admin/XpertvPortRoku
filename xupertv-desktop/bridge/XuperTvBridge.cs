@@ -222,8 +222,14 @@ namespace XuperTvBridge
             }
             catch (Exception ex)
             {
-                lblStatus.Text = "No se pudo abrir el puerto " + DefaultPort;
+                bool listenerStarted = running;
+                if (listenerStarted) ShutdownAll();
+                lblStatus.Text = listenerStarted
+                    ? "No se pudo completar el inicio del Puente"
+                    : "No se pudo abrir el puerto " + DefaultPort;
                 lblStatus.ForeColor = ErrorRed;
+                btnToggle.Text = "Iniciar Puente";
+                btnToggle.BackColor = AccentBlue;
                 Log("Error iniciando puerto " + DefaultPort + ": " + ex.Message);
             }
         }
