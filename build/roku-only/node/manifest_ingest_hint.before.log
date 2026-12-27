@@ -1,0 +1,87 @@
+PASS {"actual":true,"expected":true,"label":"master: backup got promoted by real TS ingestion"}
+PASS {"actual":true,"expected":true,"label":"master: master served the retained window"}
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":"https://backup.invalid/video:active","expected":"https://backup.invalid/video:active","label":"master: native route keeps its own explicit pair"}
+PASS {"actual":"https://earlier.invalid/video","expected":"https://earlier.invalid/video","label":"master: only attempted route leaves pending queue"}
+PASS {"actual":true,"expected":true,"label":"master: the proxy was retired"}
+PASS {"actual":1,"expected":1,"label":"master: former epoch cannot relaunch"}
+PASS {"actual":true,"expected":true,"label":"missing_map: backup got promoted by real TS ingestion"}
+PASS {"actual":true,"expected":true,"label":"missing_map: master served the retained window"}
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":"https://earlier.invalid/video:earlier","expected":"https://earlier.invalid/video:earlier","label":"missing_map: native route keeps its own explicit pair"}
+PASS {"actual":"https://backup.invalid/video","expected":"https://backup.invalid/video","label":"missing_map: only attempted route leaves pending queue"}
+PASS {"actual":true,"expected":true,"label":"missing_map: the proxy was retired"}
+PASS {"actual":1,"expected":1,"label":"missing_map: former epoch cannot relaunch"}
+PASS {"actual":true,"expected":true,"label":"fresh_media: backup got promoted by real TS ingestion"}
+PASS {"actual":true,"expected":true,"label":"fresh_media: master served the retained window"}
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":"https://earlier.invalid/video:earlier","expected":"https://earlier.invalid/video:earlier","label":"fresh_media: native route keeps its own explicit pair"}
+PASS {"actual":"https://backup.invalid/video","expected":"https://backup.invalid/video","label":"fresh_media: only attempted route leaves pending queue"}
+PASS {"actual":true,"expected":true,"label":"fresh_media: the proxy was retired"}
+PASS {"actual":1,"expected":1,"label":"fresh_media: former epoch cannot relaunch"}
+PASS {"actual":true,"expected":true,"label":"new_promotion: backup got promoted by real TS ingestion"}
+PASS {"actual":true,"expected":true,"label":"new_promotion: master served the retained window"}
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":"https://earlier.invalid/video:earlier","expected":"https://earlier.invalid/video:earlier","label":"new_promotion: native route keeps its own explicit pair"}
+PASS {"actual":"https://backup.invalid/video","expected":"https://backup.invalid/video","label":"new_promotion: only attempted route leaves pending queue"}
+PASS {"actual":true,"expected":true,"label":"new_promotion: the proxy was retired"}
+PASS {"actual":1,"expected":1,"label":"new_promotion: former epoch cannot relaunch"}
+PASS {"actual":true,"expected":true,"label":"different_video_url: backup got promoted by real TS ingestion"}
+PASS {"actual":true,"expected":true,"label":"different_video_url: master served the retained window"}
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":"https://earlier.invalid/video:earlier","expected":"https://earlier.invalid/video:earlier","label":"different_video_url: native route keeps its own explicit pair"}
+PASS {"actual":"https://backup.invalid/video","expected":"https://backup.invalid/video","label":"different_video_url: only attempted route leaves pending queue"}
+PASS {"actual":true,"expected":true,"label":"different_video_url: the proxy was retired"}
+PASS {"actual":1,"expected":1,"label":"different_video_url: former epoch cannot relaunch"}
+PASS {"actual":true,"expected":true,"label":"ambiguous_url: backup got promoted by real TS ingestion"}
+PASS {"actual":true,"expected":true,"label":"ambiguous_url: master served the retained window"}
+[XuperVideo] state=error mode= live  errCode= invalid
+PASS {"actual":"https://earlier.invalid/video:earlier","expected":"https://earlier.invalid/video:earlier","label":"ambiguous_url: native route keeps its own explicit pair"}
+PASS {"actual":"https://backup.invalid/video","expected":"https://backup.invalid/video","label":"ambiguous_url: only attempted route leaves pending queue"}
+PASS {"actual":true,"expected":true,"label":"ambiguous_url: the proxy was retired"}
+PASS {"actual":1,"expected":1,"label":"ambiguous_url: former epoch cannot relaunch"}
+FAILURES= 0
+SUMMARY green 36 PASS 0 FAIL
+PASS {"actual":"","expected":"","label":"Master cannot supply a local media window"}
+PASS {"actual":true,"expected":true,"label":"Cold master without media alternative is delegated to native Video"}
+PASS {"actual":true,"expected":true,"label":"Usable alternate media takes priority over handoff"}
+PASS {"actual":true,"expected":true,"label":"Master does not replace an already accepted local window"}
+PASS {"actual":false,"expected":false,"label":"Backup master alone does not mislabel the direct primary"}
+PASS {"actual":true,"expected":true,"label":"Primary supplies a real TS window"}
+PASS {"actual":true,"expected":true,"label":"New TS segment promotes the alternate and its map"}
+PASS {"actual":true,"expected":true,"label":"Topology master_playlist_requires_native retains warm TS on request 1"}
+PASS {"actual":true,"expected":true,"label":"Selected origin and headers stay paired"}
+PASS {"actual":true,"expected":true,"label":"Topology master_playlist_requires_native retains warm TS on request 2"}
+PASS {"actual":true,"expected":true,"label":"Selected origin and headers stay paired"}
+PASS {"actual":true,"expected":true,"label":"Primary supplies a real TS window"}
+PASS {"actual":true,"expected":true,"label":"New TS segment promotes the alternate and its map"}
+PASS {"actual":true,"expected":true,"label":"Topology init_map_requires_native retains warm TS on request 1"}
+PASS {"actual":true,"expected":true,"label":"Selected origin and headers stay paired"}
+PASS {"actual":true,"expected":true,"label":"Topology init_map_requires_native retains warm TS on request 2"}
+PASS {"actual":true,"expected":true,"label":"Selected origin and headers stay paired"}
+FAILURES= 0
+PASS {"actual":true,"expected":true,"label":"Closed media window retains ENDLIST after its final segment"}
+PASS {"actual":true,"expected":true,"label":"A terminal update can finish the same last sequence"}
+PASS {"actual":false,"expected":false,"label":"A genuinely advancing open window is not marked terminal"}
+PASS {"actual":false,"expected":false,"label":"An older terminal window cannot close the current sequence"}
+PASS {"actual":"","expected":"","label":"A header with ENDLIST but no media is not a window"}
+FAILURES= 0
+PASS {"actual":true,"expected":true,"label":"First retained range has a usable explicit offset"}
+PASS {"actual":true,"expected":true,"label":"The first source segment was removed from output"}
+PASS {"actual":6,"expected":6,"label":"Output serves its bounded six-segment window"}
+PASS {"actual":true,"expected":true,"label":"Explicit ranges remain intact without eviction"}
+PASS {"actual":true,"expected":true,"label":"Different URI cannot supply an implicit offset"}
+PASS {"actual":true,"expected":true,"label":"No range offset is inferred across a discontinuity"}
+PASS {"actual":true,"expected":true,"label":"A prior playlist cannot supply an implicit offset"}
+PASS {"actual":true,"expected":true,"label":"Large offsets preserve precision above the float boundary"}
+PASS {"actual":true,"expected":true,"label":"Overflow cannot invent a range offset"}
+FAILURES= 0
+PASS {"actual":true,"expected":true,"label":"after: target duration is emitted in the playlist header"}
+PASS {"actual":true,"expected":true,"label":"after: version is emitted in the playlist header"}
+PASS {"actual":true,"expected":true,"label":"after: gap stays attached to its segment"}
+PASS {"actual":true,"expected":true,"label":"after: both segments are accepted without a native handoff"}
+PASS {"actual":true,"expected":true,"label":"before: target duration is emitted in the playlist header"}
+PASS {"actual":true,"expected":true,"label":"before: version is emitted in the playlist header"}
+PASS {"actual":true,"expected":true,"label":"before: gap stays attached to its segment"}
+PASS {"actual":true,"expected":true,"label":"before: both segments are accepted without a native handoff"}
+FAILURES= 0
