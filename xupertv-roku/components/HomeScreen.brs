@@ -3456,6 +3456,9 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     if fullscreen then m.player.poke = true
 end sub
 sub OnPlayerState(event as Object)
+    sender = event.GetRoSGNode()
+    if sender = invalid or m.player = invalid then return
+    if not sender.IsSameNode(m.player) then return
     state = event.GetData()
     if state = "error" or state = "nocodec" or state = "playing"
         if m.player = invalid or not m.player.visible or state <> m.player.state then return
