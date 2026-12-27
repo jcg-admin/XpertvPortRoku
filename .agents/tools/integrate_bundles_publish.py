@@ -17,13 +17,103 @@ RESTRICTED = re.compile(
 )
 
 
+LEGACY_ROOT_ARTIFACTS = frozenset({
+    "XuperTV-Instalador.exe",
+    "XuperTV-Puente-PC.exe",
+    "XuperTV-v3-fixed.zip",
+    "XuperTV-vManguangua-fixed.zip",
+})
+OBJECT_ID = re.compile(rb"[0-9a-f]{40}")
+FILE_MODE = re.compile(rb"[0-7]{6}")
+TRANSITION = re.compile(rb"[ADMT]")
+
+
+def nul_records(data):
+    """Lee nombres Git literalmente, incluidos espacios y saltos de línea."""
+    if not data:
+        return []
+    if not isinstance(data, bytes) or not data.endswith(b"\0"):
+        raise ValueError("Malformed NUL-delimited Git publication records")
+    records = data[:-1].split(b"\0")
+    if not all(records):
+        raise ValueError("Empty Git publication record")
+    return records
+
+
+def retirement_entries(git, revision):
+    entries = {}
+    raw = git("--literal-pathspecs", "ls-tree", "--full-tree", "-z", revision, "--",
+              *sorted(LEGACY_ROOT_ARTIFACTS), raw=True)
+    for entry in nul_records(raw):
+        metadata, separator, encoded_path = entry.partition(b"\t")
+        fields = metadata.split(b" ")
+        path = os.fsdecode(encoded_path)
+        if (not separator or len(fields) != 3 or path not in LEGACY_ROOT_ARTIFACTS
+                or path in entries or not FILE_MODE.fullmatch(fields[0])
+                or fields[1] not in {b"blob", b"tree", b"commit"}
+                or not OBJECT_ID.fullmatch(fields[2])):
+            raise ValueError("Malformed Git retirement tree record")
+        entries[path] = tuple(fields)
+    return entries
+
+
+def publication_changes(git, commit, parent):
+    args = [parent, commit] if parent else ["--root", commit]
+    raw = git("diff-tree", "--no-commit-id", "--raw", "--no-abbrev", "-r", "-z",
+              "--no-renames", "--no-ext-diff", "--ignore-submodules=none", *args, raw=True)
+    fields = nul_records(raw)
+    if len(fields) % 2:
+        raise ValueError("Malformed Git publication transition")
+    for metadata, encoded_path in zip(fields[::2], fields[1::2]):
+        values = metadata[1:].split(b" ")
+        if (not metadata.startswith(b":") or len(values) != 5
+                or not all(FILE_MODE.fullmatch(mode) for mode in values[:2])
+                or not all(OBJECT_ID.fullmatch(oid) for oid in values[2:4])
+                or not TRANSITION.fullmatch(values[4])):
+            raise ValueError("Malformed Git publication transition")
+        yield os.fsdecode(encoded_path), *values
+
+
+def check_publication_paths(git, upstream, head):
+    """Autoriza sólo las bajas exactas, verificando cada arista de la historia."""
+    baseline = retirement_entries(git, upstream)
+    final = retirement_entries(git, head)
+    originals = {path: (mode, oid) for path, (mode, kind, oid) in baseline.items()
+                 if kind == b"blob" and mode in {b"100644", b"100755"}}
+    retired_blobs = set(oid for mode, oid in originals.values())
+    blocked = []
+    history = git("log", "--topo-order", "--reverse", "--format=%H %P", "--no-show-signature",
+                  "--no-decorate", upstream + ".." + head)
+    for row in history.splitlines():
+        commit, *parents = row.split()
+        if not all(re.fullmatch(r"[0-9a-f]{40}", oid) for oid in [commit, *parents]):
+            raise ValueError("Malformed Git publication ancestry")
+        for parent in parents or [None]:
+            for path, old_mode, _, old_oid, new_oid, status in publication_changes(git, commit, parent):
+                if (status == b"D" and path not in final
+                        and originals.get(path) == (old_mode, old_oid)):
+                    continue
+                if RESTRICTED.search(path) or new_oid in retired_blobs:
+                    blocked.append(f"{status.decode()} {path!r} commit={commit} parent={parent or 'root'}")
+    if blocked:
+        raise ValueError("Restricted publication paths in pending commits:\n" + "\n".join(blocked))
+
+
 def publish(root):
     """Verifica controles locales, exige fast-forward y comprueba la lectura remota."""
     options = dict(cwd=root, check=True, text=True, capture_output=True,
                    env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
 
-    def git(*args):
-        return subprocess.run(["git", *args], **options).stdout.strip()
+    def git(*args, raw=False):
+        try:
+            result = subprocess.run(["git", *args], **(options | {"text": not raw})).stdout
+        except subprocess.CalledProcessError as error:
+            if not raw:
+                raise
+            subcommand = next((word for word in args if word in {"ls-tree", "diff-tree"}), "read")
+            detail = (error.stderr or error.stdout or b"").decode("utf-8", "backslashreplace").strip()
+            raise ValueError(f"Git {subcommand} failed: {detail or error.returncode}") from error
+        return result if raw else result.strip()
 
     def remote_head():
         remote = git("ls-remote", "--exit-code", "origin", REMOTE_REF)
@@ -53,9 +143,7 @@ def publish(root):
     git("merge-base", "--is-ancestor", upstream, head)
     span = upstream + ".." + head
     git("diff", "--check", span)
-    paths = git("log", "--format=", "--name-only", "-z", span).split("\0")
-    if any(RESTRICTED.search(path.strip("\n")) for path in paths):
-        raise ValueError("Restricted publication paths in pending commits")
+    check_publication_paths(git, upstream, head)
     subprocess.run([sys.executable, "-B", str(TOOLS / "git_gate.py"), span], **options)
     git("fsck", "--strict", "--no-dangling")
     require_clean_branch()
