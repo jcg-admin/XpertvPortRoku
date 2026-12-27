@@ -1,0 +1,34 @@
+PASS {"actual":"replacement","expected":"replacement","label":"Terminal direct attempt installs a different renderer"}
+PASS {"actual":true,"expected":true,"label":"Old video is cleared and unobserved after replacement"}
+PASS {"actual":true,"expected":true,"label":"Replacement inherits viewport and five observers"}
+PASS {"actual":true,"expected":true,"label":"Replacement occupies the same slot between siblings"}
+PASS {"actual":true,"expected":true,"label":"VOD enables trick play but keeps native UI disabled"}
+PASS {"actual":true,"expected":true,"label":"One install enters normal playback and watchdog"}
+PASS {"actual":true,"expected":true,"label":"Creation failure reuses the previous renderer without loss"}
+PASS {"actual":true,"expected":true,"label":"Pending seek keeps the existing renderer and request"}
+PASS {"actual":true,"expected":true,"label":"Rejected replacement keeps original node and never adds a child"}
+PASS {"actual":1,"expected":1,"label":"Rejected replacement performs exactly one launch write"}
+PASS {"actual":true,"expected":true,"label":"Normal finish does not renew the renderer"}
+PASS {"actual":true,"expected":true,"label":"Different title after failure does not renew the renderer"}
+PASS {"actual":true,"expected":true,"label":"Same episode ID in different series is not a retry"}
+PASS {"actual":true,"expected":true,"label":"Equal playing from the detached renderer cannot publish"}
+PASS {"actual":true,"expected":true,"label":"Equal playing from the mounted renderer can publish"}
+PASS {"actual":true,"expected":true,"label":"A fresh notice dispatches after subscription rollback"}
+PASS {"actual":true,"expected":true,"label":"The mounted renderer observes the five production fields"}
+SUMMARY handoff 17 PASS 0 FAIL
+
+Mutant rollback rejected:
+FAIL {"actual":false,"expected":true,"label":"Rejected replacement keeps original node and never adds a child"}
+FAIL {"actual":false,"expected":true,"label":"A fresh notice dispatches after subscription rollback"}
+
+Mutant removal rejected:
+FAIL {"actual":false,"expected":true,"label":"Old video is cleared and unobserved after replacement"}
+
+Mutant identity rejected:
+FAIL {"actual":false,"expected":true,"label":"Equal playing from the detached renderer cannot publish"}
+
+Mutant translation rejected:
+FAIL {"actual":false,"expected":true,"label":"Replacement inherits viewport and five observers"}
+
+Mutant slot rejected:
+FAIL {"actual":false,"expected":true,"label":"Replacement occupies the same slot between siblings"}

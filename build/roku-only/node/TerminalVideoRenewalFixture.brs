@@ -40,6 +40,7 @@ sub TrackObserver(field as String, callback as String)
 end sub
 sub UntrackObserver(field as String)
     m.unobserved.Push(field)
+    m.observers.Delete(field)
 end sub
 function CreateFixtureRenderer() as Dynamic
     if m.createFails then return invalid
@@ -58,7 +59,8 @@ function RemoveRenderer(node as Object) as Boolean
 end function
 sub SetupRenderer(state as String)
     m.video = {id:"video", identity:"original", state:state, width:1044, height:588, translation:[340,146], enableUI:false, enableTrickPlay:false, control:"stop", content:{}, SetHttpAgent:SetHttpAgent, UnobserveField:UntrackObserver, unobserved:[], ObserveField:TrackObserver, observers:{}, IsSameNode:SameRenderer}
-    m.videoFrame = {AppendChild:AppendRenderer, RemoveChild:RemoveRenderer, ReplaceChild:ReplaceRenderer, GetChildCount:GetRendererCount, GetChild:GetRenderer, children:[{identity:"decoy", IsSameNode:SameRenderer},m.video]}
+    m.videoFrame = {AppendChild:AppendRenderer, RemoveChild:RemoveRenderer, ReplaceChild:ReplaceRenderer, GetChildCount:GetRendererCount, GetChild:GetRenderer, children:[{identity:"before", IsSameNode:SameRenderer},m.video,{identity:"after", IsSameNode:SameRenderer}]}
+    ObserveVideoRenderer(m.video)
     m.playWrites = 0
     m.osdMode = "vod"
     m.menuOpen = false
@@ -78,6 +80,10 @@ end sub
 function RendererNoticeNode() as Object
     return m.sender
 end function
+sub DispatchFreshRendererState(renderer as Object, state as String)
+    if renderer.observers.state <> "OnVideoState" then return
+    OnVideoState({sender:renderer, value:state, GetRoSGNode:RendererNoticeNode, GetData:RendererNoticeData})
+end sub
 function RendererNoticeData() as String
     return m.value
 end function
@@ -92,8 +98,10 @@ sub Main()
     original = m.video
     PlayUrl("synthetic", invalid, false, "mp4")
     check_value("Terminal direct attempt installs a different renderer", "replacement", m.video.identity)
-    check_value("Old video is cleared and unobserved after replacement", true, m.videoFrame.removed <> invalid and original.content = invalid and original.control = "stop" and original.unobserved.Count() = 5)
-    check_value("Replacement inherits viewport and five observers", true, m.video.observers <> invalid and m.video.observers.Count() = 5 and m.video.width = 1044 and m.video.height = 588 and m.video.translation[0] = 340)
+    check_value("Old video is cleared and unobserved after replacement", true, m.videoFrame.removed <> invalid and original.content = invalid and original.control = "stop" and original.unobserved.Count() = 5 and original.observers.Count() = 0)
+    check_value("Replacement inherits viewport and five observers", true, m.video.observers <> invalid and m.video.observers.Count() = 5 and m.video.width = 1044 and m.video.height = 588 and m.video.translation[0] = 340 and m.video.translation[1] = 146)
+    check_value("Replacement occupies the same slot between siblings", true, m.videoFrame.children.Count() = 3 and m.videoFrame.children[0].identity = "before" and m.videoFrame.children[1].IsSameNode(m.video) and m.videoFrame.children[2].identity = "after")
+    check_value("VOD enables trick play but keeps native UI disabled", true, m.video.enableUI = false and m.video.enableTrickPlay = true and m.video.notificationInterval = 0.1)
     check_value("One install enters normal playback and watchdog", true, m.video.control = "play" and m.watchdogs = 1 and m.playWrites = 1 and m.audioMenuPlaybackSerial = 4 and m.projection = "loading")
     SetupRenderer("error")
     m.createFails = true
@@ -106,7 +114,7 @@ sub Main()
     SetupRenderer("error")
     m.videoFrame.rejectMount = true
     PlayUrl("synthetic", invalid, false, "mp4")
-    check_value("Rejected replacement keeps original node and never adds a child", true, m.video.identity = "original" and m.videoFrame.children.Count() = 2 and m.videoFrame.children[0].identity = "decoy" and m.videoFrame.children[1].identity = "original" and m.video.observers.Count() = 5)
+    check_value("Rejected replacement keeps original node and never adds a child", true, m.video.identity = "original" and m.videoFrame.children.Count() = 3 and m.videoFrame.children[0].identity = "before" and m.videoFrame.children[1].identity = "original" and m.videoFrame.children[2].identity = "after" and m.video.observers.Count() = 5)
     check_value("Rejected replacement performs exactly one launch write", 1, m.playWrites)
     SetupRenderer("finished")
     PlayUrl("synthetic", invalid, false, "mp4")
@@ -130,9 +138,19 @@ sub Main()
         m.video.state = "playing"
         OnVideoState(oldNotice)
         check_value("Equal playing from the detached renderer cannot publish", true, m.projection = "loading" and m.vodPlaybackState = "PLAYBACK_LOADING")
-        OnVideoState({sender:m.video, value:"playing", GetRoSGNode:RendererNoticeNode, GetData:RendererNoticeData})
+        DispatchFreshRendererState(m.video, "playing")
         check_value("Equal playing from the mounted renderer can publish", true, m.projection = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING")
         wired = m.video.observers
+        SetupRenderer("error")
+        original = m.video
+        m.videoFrame.rejectMount = true
+        m.playStartedAt = 0
+        m.osd = {visible:false}
+        m.vodPlaybackState = "PLAYBACK_LOADING"
+        PlayUrl("rollback", invalid, false, "mp4")
+        original.state = "playing"
+        DispatchFreshRendererState(original, "playing")
+        check_value("A fresh notice dispatches after subscription rollback", true, m.projection = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING")
         check_value("The mounted renderer observes the five production fields", true, wired.state = "OnVideoState" and wired.position = "OnPosition" and wired.videoFormat = "OnVideoFormat" and wired.audioFormat = "OnAudioFormat" and wired.availableAudioTracks = "OnAvailableAudioTracks")
     end if
     print "FAILURES="; m.failures.ToStr()

@@ -21,6 +21,7 @@ assert.equal(launch.split(playWrite).length, 2);
 const parts = [launch.replace(playWrite, "RecordPlayWrite()\n    " + playWrite)];
 parts.push(`function CheckRendererHandoff() as Boolean\nreturn ${phase === "handoff"}\nend function`);
 if (phase === "handoff") parts.push(routine(player, "OnVideoState"));
+else parts.push("sub OnVideoState(event as Object)\nend sub");
 parts.push(routine(player, "ObserveVideoRenderer"), routine(player, "RenewTerminalVodRenderer")
   .replace('CreateObject("roSGNode", "Video")', 'CreateFixtureRenderer()'));
 parts.push(routine(read("source/ChannelUtilities.brs"), "SafeStr"),
@@ -37,10 +38,10 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = [...Array(6).fill("PASS"),
+  const expected = [...Array(8).fill("PASS"),
     phase === "red-transaction" ? "FAIL" : "PASS", "PASS",
     ...Array(3).fill(phase.startsWith("red-") ? "FAIL" : "PASS")];
-  if (phase === "handoff") expected.push(...Array(3).fill("PASS"));
+  if (phase === "handoff") expected.push(...Array(4).fill("PASS"));
   const fails = expected.filter((mark) => mark === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
