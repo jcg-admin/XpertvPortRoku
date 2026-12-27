@@ -68,6 +68,23 @@ internal sealed partial class Replay
                 "Termination failure still waits and disposes outside the session lock");
     }
 
+    private static void CheckRetiredSessionCannotStopSuccessor(string successor)
+    {
+        var bridge = new Replay { sessionEpoch = 8L, activeDir = successor };
+        int processCalls = 0, cleanups = 0;
+        var producer = new Process { Exited = true, Observe = _ => processCalls++ };
+        bridge.activeFfmpeg = producer;
+        Action<Action> countCleanup = _ => cleanups++;
+        Func<bool> successorIntact = () => bridge.activeFfmpeg == producer &&
+            bridge.activeDir == successor && bridge.activeSid == "same" &&
+            bridge.sessionEpoch == 8L && processCalls == 0 && cleanups == 0;
+        long epoch = bridge.KillActiveStream(null, "same", 7L, countCleanup);
+        Check(epoch == -1 && successorIntact(),
+            "Stale STOP admission preserves successor with reused SID");
+        epoch = bridge.KillActiveStream(7L, queueCleanup: countCleanup);
+        Check(epoch == 8L && successorIntact(), "Retired producer owner cannot detach successor");
+    }
+
     private static int Main()
     {
         string root = Path.Combine(Path.GetTempPath(), "xpr-late-segment-" + Guid.NewGuid().ToString("N"));
@@ -153,6 +170,7 @@ internal sealed partial class Replay
             }
             CheckRetirement(true);
             CheckRetirement(false);
+            CheckRetiredSessionCannotStopSuccessor(successor);
             return 0;
         }
         finally { Directory.Delete(root, true); }
