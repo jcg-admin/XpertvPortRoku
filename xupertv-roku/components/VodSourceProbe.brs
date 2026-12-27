@@ -33,10 +33,18 @@ sub OnVodHostPicked(event as Object)
         m.top.state = "error"
         return
     end if
-    m.vodUrlIdx = 0
-    for i = 0 to m.vodUrls.Count() - 1
-        if m.vodUrls[i] = url then m.vodUrlIdx = i
-    end for
+    index = src.selectedIndex
+    if index = invalid or m.vodUrls = invalid
+        SetPlaybackUiState("error")
+        m.top.state = "error"
+        return
+    end if
+    if index < 0 or index >= m.vodUrls.Count() or m.vodUrls[index] <> url
+        SetPlaybackUiState("error")
+        m.top.state = "error"
+        return
+    end if
+    m.vodUrlIdx = index
     h = ResolveVodRouteContext(m.vodUrlIdx, m.vodUrlHeaders, m.vodHeaders)
     SetPlaybackUiState("none")
     m.playingVod = true

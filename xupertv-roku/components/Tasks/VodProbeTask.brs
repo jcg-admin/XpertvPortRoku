@@ -2,6 +2,7 @@ sub init()
     m.top.functionName = "Probe"
 end sub
 sub Probe()
+    m.top.selectedIndex = -1
     urls = m.top.urls
     if urls = invalid or urls.Count() = 0
         m.top.okUrl = ""
@@ -16,10 +17,12 @@ sub Probe()
             h = headerList[i]
         end if
         if TryHead(url, h)
+            m.top.selectedIndex = i
             m.top.okUrl = url
             return
         end if
     end for
+    m.top.selectedIndex = 0
     m.top.okUrl = urls[0]
 end sub
 function TryHead(url as String, headers as Object) as Boolean
