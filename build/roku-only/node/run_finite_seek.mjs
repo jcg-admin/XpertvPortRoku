@@ -22,7 +22,7 @@ const read = (...names) => {
 };
 const player = read("components/VideoPlayer.brs");
 const parts = [routine(player, "SeekBy"),
-  readFileSync(new URL("finite_seek_fixture.brs", import.meta.url), "utf8"),
+  readFileSync(new URL("FiniteSeekFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-finite-seek-"));
 try {

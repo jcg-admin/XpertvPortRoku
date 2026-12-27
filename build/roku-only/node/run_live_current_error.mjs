@@ -24,7 +24,7 @@ const player = read("components/VideoPlayer.brs");
 const watchdogPath = join(source, "components/VodPlaybackWatchdog.brs");
 const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
 const parts = [routine(player, "OnVideoState"), routine(player, "SetPlaybackUiState"),
-  readFileSync(new URL("live_current_error_fixture.brs", import.meta.url), "utf8"),
+  readFileSync(new URL("LiveCurrentErrorFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (watchdog.includes("sub OnVodWatchdog(")) {
   parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map((name) => routine(watchdog, name)));
