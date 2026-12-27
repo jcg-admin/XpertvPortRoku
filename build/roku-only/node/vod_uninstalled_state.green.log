@@ -1,0 +1,14 @@
+PASS {"actual":32,"expected":32,"label":"Queued playing does not consume pending VOD seek"}
+PASS {"actual":true,"expected":true,"label":"Queued playing does not hide current loading spinner"}
+PASS {"actual":"PLAYBACK_LOADING","expected":"PLAYBACK_LOADING","label":"Queued playing does not publish playback"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":32,"expected":32,"label":"Current playing applies pending seek"}
+PASS {"actual":0,"expected":0,"label":"Current playing retires pending seek"}
+PASS {"actual":"PLAYBACK_PLAYING","expected":"PLAYBACK_PLAYING","label":"Current playing publishes playback"}
+PASS {"actual":true,"expected":true,"label":"Previous playing cannot project before source installation"}
+PASS {"actual":true,"expected":true,"label":"Previous buffering cannot project before source installation"}
+PASS {"actual":true,"expected":true,"label":"Previous paused cannot project before source installation"}
+[XuperVideo] state=playing mode= vod  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"Installed source publishes playing and applies its seek"}
+FAILURES= 0
+SUMMARY green 10 PASS 0 FAIL

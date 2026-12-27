@@ -1622,6 +1622,9 @@ sub OnVideoState(event as Object)
         end if
     end if
     state = event.GetData()
+    if m.osdMode = "vod" and m.vodIgnoreTerminal and m.vodSourceInstalled = false
+        if state = "playing" or state = "buffering" or state = "paused" then return
+    end if
     if state = "error" and m.osdMode = "vod" and m.vodPlaybackState = "PLAYBACK_LOADING"
         if m.video.content = invalid then return
     end if
