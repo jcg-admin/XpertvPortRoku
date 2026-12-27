@@ -12,8 +12,18 @@ ROOT = Path(__file__).resolve().parents[2]
 EXPECTED = "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
 
 
+def file_identity(root, path):
+    """Registra los bytes exactos usados como entrada del plan."""
+    data = path.read_bytes()
+    return {
+        "path": path.relative_to(root).as_posix(),
+        "bytes": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
+    }
+
+
 def source_plan(root):
-    """Identifica sólo las dos fuentes activas; exige adjudicación para construir."""
+    """Identifica fuentes y proyectos activos sin construir artefactos."""
     root = root.resolve(strict=True)
     plan = {
         "compiler": "Roslyn 8.0.428",
@@ -24,11 +34,11 @@ def source_plan(root):
     }
     for component in ("bridge", "installer"):
         path = desktop_source_path(root, component)
-        data = path.read_bytes()
-        plan[component] = {
-            "path": path.relative_to(root).as_posix(), "bytes": len(data),
-            "sha256": hashlib.sha256(data).hexdigest(),
-        }
+        project = path.with_suffix(".csproj")
+        if not project.is_file() or project.resolve(strict=True) != project:
+            raise ValueError(f"Missing or indirect Desktop project: {project.relative_to(root)}")
+        plan[component] = file_identity(root, path)
+        plan[component]["project"] = file_identity(root, project)
     return plan
 
 
