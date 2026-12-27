@@ -1,0 +1,37 @@
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Startup buffering leaves the available source for later"}
+PASS {"actual":true,"expected":true,"label":"Stopped before any Playing keeps the existing terminal"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"stopped after Playing keeps recovery in the originating channel"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"closed after Playing keeps recovery in the originating channel"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"Exhausted warm source sends terminal state and generation to Home"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"Intentional STOP never consumes an alternate"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Queued terminal from the prior source cannot consume an alternate"}
+PASS {"actual":true,"expected":true,"label":"New source cannot inherit the old source's Playing"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"A nonmatching state cannot consume an alternate"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=error mode= live  errCode= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Owned startup error still tries its previous alternate"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"Without epoch context a warm terminal goes to Home without spending an alternate"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=error mode= live  errCode= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Legacy error without epoch context still tries an alternate"}
+FAILURES= 0

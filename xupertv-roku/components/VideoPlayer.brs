@@ -1721,7 +1721,7 @@ sub OnVideoState(event as Object)
             m.liveSourcePlayed = true
         else if state = "stopped" or state = "closed"
             ' Evita gastar otra fuente por un cierre durante el arranque o el relevo.
-            liveInterrupted = m.liveSourcePlayed = true and currentState = state and m.video.content <> invalid
+            liveInterrupted = m.videoStateHasNoticeEpoch = true and m.liveSourcePlayed = true and currentState = state and m.video.content <> invalid
             m.liveSourcePlayed = false
         else if state = "error" or state = "finished"
             m.liveSourcePlayed = false
