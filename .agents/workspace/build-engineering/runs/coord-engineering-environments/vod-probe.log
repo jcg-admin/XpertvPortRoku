@@ -1,0 +1,14 @@
+PASS {"actual":true,"expected":true,"label":"Retired task with same fields and route cannot claim current playback"}
+PASS {"actual":true,"expected":true,"label":"Current node with older attempt cannot consume its result"}
+PASS {"actual":1,"expected":1,"label":"Probe winner keeps the selected route index"}
+PASS {"actual":"fixture-selected:selected:mp4","expected":"fixture-selected:selected:mp4","label":"Probe winner launches with its own synthetic context"}
+PASS {"actual":true,"expected":true,"label":"Duplicate identical route result cannot launch again"}
+PASS {"actual":"fixture-start:initial:mp4","expected":"fixture-start:initial:mp4","label":"Explicit retry preserves its own context"}
+PASS {"actual":"fixture-index-missing:fallback:mp4|fixture-list-short:fallback:mp4","expected":"fixture-index-missing:fallback:mp4|fixture-list-short:fallback:mp4","label":"Absent entry and a short context list use the same fallback"}
+PASS {"actual":4,"expected":4,"label":"Invalid route does not launch derivative media"}
+PASS {"actual":"fixture-repeat:first-context:mp4","expected":"fixture-repeat:first-context:mp4","label":"Same URL retains the context of the admitted route"}
+PASS {"actual":"fixture-repeat:second-context:mp4","expected":"fixture-repeat:second-context:mp4","label":"Same URL can select its second route explicitly"}
+PASS {"actual":true,"expected":true,"label":"Out of range selection does not launch"}
+PASS {"actual":"PLAYBACK_FAILED","expected":"PLAYBACK_FAILED","label":"Exhausted VOD probe records terminal VOD failure"}
+FAILURES= 0
+SUMMARY green 12 PASS 0 FAIL

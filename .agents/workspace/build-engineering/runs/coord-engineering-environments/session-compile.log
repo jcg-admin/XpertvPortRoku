@@ -1,0 +1,5 @@
+fixture-check.TXt2M7/tests/desktop/d02_late_segment/Replay.cs(176,57): warning CS0649: Field 'Replay.StartupPresentation.ResponseElapsedMilliseconds' is never assigned to, and will always have its default value null
+Bridge_sha256=b38ab5c12680cd2042805c569f0eeeb596b26783a8fe56ad09b9d7b8ea5f62af
+Declarations_sha256=105b981f27961df4ff7c95630213ac25c255379d353aecdc72fcc156d128fd3b
+Fixture_sha256=e33ef72e4c46425d2df530f873ab6560f5b87f7dd1178fa116a04a53c99b149f
+COMPILED_NOT_RUN: net48 session retirement characterization
