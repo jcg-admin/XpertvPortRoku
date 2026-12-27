@@ -17,6 +17,7 @@ def main():
     cli.add_argument("sdk", type=Path)
     cli.add_argument("output", type=Path)
     cli.add_argument("--mutant", action="store_true")
+    cli.add_argument("--net48-references", type=Path, help="Compile only; do not run")
     args = cli.parse_args()
     sdk = args.sdk.resolve(strict=True)
     output = args.output.resolve()
@@ -68,18 +69,29 @@ def main():
     declarations = output / "Declarations.cs"
     declarations.write_text("using System; using System.IO; using System.Text; using System.Diagnostics; using System.Threading;\n"
                             "internal sealed partial class Replay {\n" + fragment + "}\n")
-    config = output / "Replay.runtimeconfig.json"
-    config.write_text('{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"8.0.34"}}}')
-    paths = sdk / "packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0"
-    cmd = [str(sdk/"dotnet"), str(sdk/"sdk/8.0.428/Roslyn/bincore/csc.dll"),
+    if args.net48_references is None:
+        config = output / "Replay.runtimeconfig.json"
+        config.write_text('{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"8.0.34"}}}')
+        refs = sorted((sdk / "packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0").glob("*.dll"))
+        assembly = output / "Replay.dll"
+    else:
+        root = args.net48_references.resolve(strict=True)
+        refs = [(root / name).resolve(strict=True)
+                for name in ("mscorlib.dll", "System.dll", "System.Core.dll")]
+        assembly = output / "Replay.exe"
+    dotnet = sdk / ("dotnet.exe" if os.name == "nt" else "dotnet")
+    cmd = [str(dotnet), str(sdk/"sdk/8.0.428/Roslyn/bincore/csc.dll"),
            "-nologo", "-nostdlib+", "-target:exe", "-deterministic+", "-langversion:5",
-           f"-out:{output/'Replay.dll'}", *("-r:"+str(p) for p in sorted(paths.glob("*.dll"))),
+           f"-out:{assembly}", *("-r:" + str(ref) for ref in refs),
            str(declarations), str(HERE/"Replay.cs")]
     env = dict(os.environ, DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(output/"home"),
                DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
     subprocess.run(cmd, env=env, check=True, timeout=30)
     print("Bridge_sha256=" + hashlib.sha256(original).hexdigest(), flush=True)
-    return subprocess.run([str(sdk/"dotnet"), str(output/"Replay.dll")], env=env, timeout=15).returncode
+    if args.net48_references is not None:
+        print("COMPILED_NOT_RUN: net48 session retirement characterization")
+        return 0
+    return subprocess.run([str(dotnet), str(assembly)], env=env, timeout=15).returncode
 
 
 if __name__ == "__main__":

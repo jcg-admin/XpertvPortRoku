@@ -1,0 +1,3 @@
+Portable .NET 8: 19 PASS; output unchanged.
+Pinned SDK 8.0.428, C# 5 with net48 1.0.3 refs.
+COMPILED_NOT_RUN: net48 session retirement characterization; no runtimeconfig.
