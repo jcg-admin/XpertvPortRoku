@@ -53,6 +53,162 @@ red por sí solo. No incluye Roku, FFmpeg ni empaquetado. Los bloques
 manuales siguientes siguen disponibles para diagnóstico. La ejecución
 completa de este ejecutor en Windows sigue pendiente de cualificación.
 
+Reanudación por arnés
+~~~~~~~~~~~~~~~~~~~~~
+
+Para ejecutar sólo sesiones sin repetir Restore, ResolveReferences ni el
+listener en una **revisión que ya contiene el ejecutor**, usa los mismos
+archivos fijados y una carpeta de salida nueva::
+
+   $out = 'D:\Pruebas XPR\bridge-session-retry'
+   & .\tests\desktop\run_windows_verification.ps1 `
+       -ExpectedRevision $head -OutputDirectory $out `
+       -SdkArchive $sdkZip -Net48Package $net48 -Python $pythonExe `
+       -OfflineConfirmed -Scope NativeHarnesses -Harness Session
+
+Para repetir sólo el listener usa ``-Harness Listener`` y otro destino
+nuevo. Sin ``-Harness``, el alcance nativo ejecuta ambos. El recibo nuevo
+registra los arneses seleccionados; no importa resultados anteriores y
+mantiene ``NOT_RUN`` en los pasos no seleccionados.
+
+Continuación de la ejecución histórica Stage 3
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Si el worktree sigue en
+``d75669961f3fecc70651d15ce5680bfbdeebde7f``, no uses el ejecutor moderno
+ni copies fixtures desde otra revisión. Esa revisión tiene 9 controles
+de listener y 19 de sesión, no 31 de sesión. Conserva la salida parcial
+del listener como evidencia sin adjudicarla PASS si falta el código de
+salida. No repitas Restore ni ResolveReferences: reutiliza el SDK, las
+referencias verificadas y la carpeta de evidencias anterior sin
+modificarlos. El listener puede reutilizar su ``Replay.exe`` anterior sólo si el
+archivo existe y su SHA-256 coincide con el registrado antes de la
+ejecución incompleta; si no puede comprobarse, recompila el arnés. No
+transfieras el resultado previo al recibo nuevo.
+
+En la misma sesión PowerShell x64 con red externa desconectada, vuelve
+al worktree histórico limpio. Usa ``$sdk`` y ``$refs`` ya verificados en
+esa ejecución y ``$lab`` como directorio anterior de evidencia. Si se
+cerró la sesión, asigna esas tres rutas explícitamente a sus ubicaciones
+anteriores antes de continuar. Ejecuta este bloque con ``session``;
+para obtener la salida completa del listener cambia sólo ``$harness``
+a ``listener``, lo cual crea otra carpeta de evidencia::
+
+   $expected = 'd75669961f3fecc70651d15ce5680bfbdeebde7f'
+   $revision = git rev-parse HEAD
+   if ($LASTEXITCODE -ne 0 -or $revision -cne $expected) {
+       throw 'Revisión histórica incorrecta'
+   }
+   $dirty = git status --porcelain --untracked-files=all
+   if ($LASTEXITCODE -ne 0 -or $dirty) { throw 'Worktree modificado' }
+   $harness = 'session'
+   $cases = @{ listener = 9; session = 19 }
+   if (-not $cases.ContainsKey($harness)) { throw 'Arnés desconocido' }
+   $pythonExe = (Get-Command python.exe).Source
+   $dotnetExe = Join-Path $sdk 'dotnet.exe'
+   if ((& $dotnetExe --version) -cne '8.0.428' -or $LASTEXITCODE -ne 0) {
+       throw 'SDK histórico incorrecto'
+   }
+   foreach ($dll in 'mscorlib.dll','System.dll','System.Core.dll') {
+       if (-not (Test-Path -LiteralPath (Join-Path $refs $dll) -PathType Leaf)) {
+           throw 'Verifica las referencias net48 previamente fijadas'
+       }
+   }
+   $previous = (Resolve-Path -LiteralPath $lab).ProviderPath
+   $parent = Split-Path -Parent $previous
+   $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($parent))
+   if ($drive.DriveType -ne 'Fixed' -or $drive.DriveFormat -ne 'NTFS') {
+       throw 'Se requiere un volumen NTFS local y fijo'
+   }
+   $run = Join-Path $parent ('stage3-d7566996-' + $harness + '-' + [guid]::NewGuid())
+   New-Item -ItemType Directory -Path $run -ErrorAction Stop | Out-Null
+   $revision | Set-Content -LiteralPath (Join-Path $run 'revision.txt')
+   if ($harness -eq 'listener') {
+       $test = 'tests/desktop/bridge_tcp_lifecycle'
+       $fixture = Join-Path $test 'Loopback.cs'
+       $generated = 'ListenerLifecycle.cs'
+       $extra = @('--loopback')
+   } else {
+       $test = 'tests/desktop/d02_late_segment'
+       $fixture = Join-Path $test 'Replay.cs'
+       $generated = 'Declarations.cs'
+       $extra = @()
+   }
+   $output = Join-Path $run 'fixture'
+   $reuseListener = $null
+   if ($harness -eq 'listener') {
+       $previousExe = Join-Path $previous 'listener/Replay.exe'
+       $priorHashPath = Join-Path $previous 'listener.sha256'
+       if ((Test-Path -LiteralPath $previousExe -PathType Leaf) -and
+           (Test-Path -LiteralPath $priorHashPath -PathType Leaf)) {
+           $recordedHash = (Get-Content -Raw -LiteralPath $priorHashPath).Trim()
+           $actualHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $previousExe).Hash
+           if ($recordedHash -match '^[a-fA-F0-9]{64}$' -and $actualHash -ieq $recordedHash) {
+               $reuseListener = $previousExe
+           }
+       }
+   }
+   $oldTemp = $env:TEMP
+   $oldTmp = $env:TMP
+   $oldPreference = $ErrorActionPreference
+   try {
+       $env:TEMP = $run
+       $env:TMP = $run
+       if ($reuseListener) {
+           $exe = $reuseListener
+           'REUSED_VERIFIED_EXECUTABLE' |
+               Set-Content -LiteralPath (Join-Path $run 'compile.disposition')
+           Get-FileHash -Algorithm SHA256 -LiteralPath $exe |
+               ConvertTo-Json | Set-Content -LiteralPath (Join-Path $run 'inputs.json')
+       } else {
+           $ErrorActionPreference = 'Continue'
+           $global:LASTEXITCODE = $null
+           & $pythonExe -B (Join-Path $test 'replay.py') $sdk $output @extra `
+               --net48-references $refs 1> (Join-Path $run 'compile.stdout.log') `
+               2> (Join-Path $run 'compile.stderr.log')
+           $compileExit = $LASTEXITCODE
+           $compileExit | Set-Content -LiteralPath (Join-Path $run 'compile.exit')
+           $ErrorActionPreference = 'Stop'
+           if ($null -eq $compileExit -or $compileExit -ne 0) {
+               throw 'Compilación del arnés no acreditada'
+           }
+           $exe = Join-Path $output 'Replay.exe'
+           Get-FileHash -Algorithm SHA256 -LiteralPath @(
+               $fixture, (Join-Path $output $generated), $exe
+           ) | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $run 'inputs.json')
+       }
+       $stdout = Join-Path $run 'native.stdout.log'
+       $stderr = Join-Path $run 'native.stderr.log'
+       $ErrorActionPreference = 'Continue'
+       $global:LASTEXITCODE = $null
+       & $exe 1> $stdout 2> $stderr
+       $exitCode = $LASTEXITCODE
+       $exitCode | Set-Content -LiteralPath (Join-Path $run 'native.exit')
+       $ErrorActionPreference = 'Stop'
+       if ($null -eq $exitCode -or $exitCode -ne 0) {
+           throw 'Ejecución nativa sin salida cero verificable'
+       }
+       $passed = @(Get-Content -LiteralPath $stdout | Where-Object { $_ -cmatch '^PASS ' })
+       $unique = @($passed | Sort-Object -CaseSensitive -Unique)
+       $failed = @(Get-Content -LiteralPath $stdout | Where-Object { $_ -cmatch '^FAIL(?:\s|$)' })
+       if ($passed.Count -ne $cases[$harness] -or $unique.Count -ne $cases[$harness] -or
+           $failed.Count -ne 0 -or (Get-Item -LiteralPath $stderr).Length -ne 0) {
+           throw 'Transcripción nativa no acreditada'
+       }
+       Write-Output $run
+   } finally {
+       $env:TEMP = $oldTemp
+       $env:TMP = $oldTmp
+       $ErrorActionPreference = $oldPreference
+   }
+
+Este bloque ejecuta el arnés de consola en primer plano. Si se
+interrumpe, conserva sus archivos y no lo declares PASS sin código cero
+y todas las etiquetas. Los hashes del bloque son observaciones de los
+archivos del worktree y del arnés generado; no los atribuyas al formato
+de recibo de una revisión posterior. Un nuevo resultado se adjudica
+sólo al OID ejecutado.
+
 Entradas y captura
 ------------------
 

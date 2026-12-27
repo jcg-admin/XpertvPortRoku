@@ -7,7 +7,8 @@ param(
     [Parameter(Mandatory)][string]$Net48Package,
     [Parameter(Mandatory)][string]$Python,
     [switch]$OfflineConfirmed,
-    [ValidateSet('References','NativeHarnesses')][string[]]$Scope = @('References','NativeHarnesses')
+    [ValidateSet('References','NativeHarnesses')][string[]]$Scope = @('References','NativeHarnesses'),
+    [ValidateSet('Listener','Session')][string[]]$Harness = @()
 )
 $ErrorActionPreference = 'Stop'
 
@@ -90,6 +91,18 @@ if (-not [Environment]::Is64BitProcess -or -not [Environment]::Is64BitOperatingS
 }
 if (-not $OfflineConfirmed) { throw 'Confirm offline isolation before executing' }
 if (@($Scope | Sort-Object -Unique).Count -ne $Scope.Count) { throw 'Duplicate verification scope' }
+$selectedHarnesses = @()
+if ($PSBoundParameters.ContainsKey('Harness')) {
+    if ($Scope -notcontains 'NativeHarnesses') {
+        throw 'Harness selection requires NativeHarnesses scope'
+    }
+    if ($Harness.Count -eq 0 -or @($Harness | Sort-Object -Unique).Count -ne $Harness.Count) {
+        throw 'Duplicate native harness selection or empty selection'
+    }
+    $selectedHarnesses = @($Harness | ForEach-Object { $_.ToLowerInvariant() })
+} elseif ($Scope -contains 'NativeHarnesses') {
+    $selectedHarnesses = @('listener','session')
+}
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).ProviderPath
 $head = Get-VerifiedHead
 $lab = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
@@ -150,6 +163,7 @@ $receipt = [ordered]@{
     net48_package_sha256 = $expectedPackage
     offline = 'OPERATOR_CONFIRMED'
     scope = $Scope
+    harnesses = $selectedHarnesses
     references = 'NOT_RUN'
     listener = 'NOT_RUN'
     session = 'NOT_RUN'
@@ -246,7 +260,7 @@ try {
     }
 
     if ($Scope -contains 'NativeHarnesses') {
-        foreach ($name in 'listener','session') {
+        foreach ($name in $selectedHarnesses) {
             $stage = $name
             $output = Join-Path $lab $name
             if ($name -eq 'listener') {
