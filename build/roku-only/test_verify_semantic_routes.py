@@ -27,3 +27,13 @@ class TestSemanticRoutes(unittest.TestCase):
         for target in ("../escape.brs", "/absolute.brs", "folder//alias.brs", "a.brs"):
             with self.subTest(target=target), self.assertRaisesRegex(ValueError, "invalid_rename_mapping"):
                 migrated(self.before, {"a.brs": target})
+
+    def test_xml_script_target_must_be_script_source(self):
+        files = {"source/Valid.bs": b"", "images/Poster.png": b"fixture"}
+        for target in ("source/Valid.bs", "images/Poster.png"):
+            files["Component.xml"] = f'<component><script uri="pkg:/{target}"/></component>'.encode()
+            if target.endswith(".bs"):
+                check_references(files)
+            else:
+                with self.assertRaisesRegex(ValueError, "invalid_xml_script_type"):
+                    check_references(files)
