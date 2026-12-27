@@ -3988,8 +3988,10 @@ sub EnterContent()
     else if id = "home" or id = "history"
         if m.gridState <> "ready" or m.items.Count() = 0 then return
         m.region  = "grid"
-        m.gridIdx = 0
-        m.rowOffset = 0
+        if id = "home" or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
+            m.gridIdx = 0
+            m.rowOffset = 0
+        end if
     else if IsLiveSection(id)
         if m.gridState <> "ready" or m.items.Count() = 0 then return
         m.region = "grid"
