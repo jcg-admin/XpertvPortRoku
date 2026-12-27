@@ -123,6 +123,7 @@ sub ServeOne(c as Object)
     if m.candIdx <> invalid and m.candIdx > 0
         if m.directHandoffReason <> "relative_segments_require_native" and m.directHandoffReason <> "" and m.servedN > 0 then recoveryUrl = m.srcUrl
     end if
+    if recoveryUrl = "" and m.warmLongAlternateUrl <> invalid then recoveryUrl = m.warmLongAlternateUrl
     if m.top.nativeRecoveryUrl <> recoveryUrl then m.top.nativeRecoveryUrl = recoveryUrl
     if m.requiresDirectMaster
         reason = m.directHandoffReason
@@ -136,6 +137,17 @@ function AccumulateAndBuild() as String
     MAX_TRIES = 3
     gotAny = false
     m.directHandoffReason = ""
+    m.warmLongAlternateUrl = ""
+    publishedTarget = invalid
+    if m.hasServedMedia = true and m.headerTpl <> invalid
+        for each headerLine in m.headerTpl.Split(Chr(10))
+            if Left(headerLine, 22) = "#EXT-X-TARGETDURATION:"
+                publishedTarget = HlsSafeRangeInteger(Mid(headerLine, 23))
+                exit for
+            end if
+        end for
+    end if
+    durationTag = CreateObject("roRegex", "^#EXTINF:([0-9]+)(\.([0-9]+))?,", "")
     playlistHeader = CreateObject("roRegex", "^#EXTM3U(\r?\n|$)", "")
     initMapTag = CreateObject("roRegex", "(^|\n)[ \t]*#EXT-X-MAP:", "")
     m.requiresDirectMaster = false
@@ -172,11 +184,43 @@ function AccumulateAndBuild() as String
                     exit for
                 end if
             end if
+            if body <> "" and publishedTarget <> invalid and idx <> m.candIdx
+                candidateTarget = invalid
+                pendingOverLimit = false
+                hasOverLimitSegment = false
+                for each raw in body.Split(Chr(10))
+                    line = raw.Trim()
+                    if Left(line, 22) = "#EXT-X-TARGETDURATION:"
+                        candidateTarget = HlsSafeRangeInteger(Mid(line, 23))
+                    else if Left(line, 8) = "#EXTINF:"
+                        pendingOverLimit = false
+                        durationParts = durationTag.Match(line)
+                        if durationParts.Count() > 0
+                            seconds = HlsSafeRangeInteger(durationParts[1])
+                            if seconds <> invalid
+                                pendingOverLimit = seconds > publishedTarget
+                                if seconds = publishedTarget and Len(durationParts[3]) > 0
+                                    pendingOverLimit = Left(durationParts[3], 1) >= "5"
+                                end if
+                            end if
+                        end if
+                    else if line <> "" and Left(line, 1) <> "#"
+                        if pendingOverLimit then hasOverLimitSegment = true
+                        pendingOverLimit = false
+                    end if
+                end for
+                if candidateTarget <> invalid and candidateTarget > publishedTarget and hasOverLimitSegment
+                    ' No cambiar el objetivo publicado ni mezclar segmentos fuera de él.
+                    if m.warmLongAlternateUrl = "" then m.warmLongAlternateUrl = curUrl
+                    exit for
+                end if
+            end if
             if body <> ""
                 nextBefore = m.nextIdx
                 IngestManifest(body, curUrl)
                 if m.nextIdx > nextBefore
                     m.directHandoffReason = ""
+                    m.warmLongAlternateUrl = ""
                     gotAny = true
                     if idx <> m.candIdx
                         m.candIdx = idx
