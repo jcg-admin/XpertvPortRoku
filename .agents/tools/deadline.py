@@ -125,8 +125,10 @@ else:
     lifecycle = retirement.with_name("BridgeFfmpegLifecycle.cs")
     if lifecycle.is_file():
         callbacks = lifecycle.read_text(encoding="utf-8")
-        session += callbacks[callbacks.index("private void ObserveTranscodeExit("):
-                             callbacks.rindex("\n    }")]
+        member = "private static ProcessStartInfo BuildTranscodeStartInfo("
+        if member not in callbacks:
+            member = "private void ObserveTranscodeExit("
+        session += callbacks[callbacks.index(member):callbacks.rindex("\n    }")]
     program = PROGRAM[:PROGRAM.index("// SESSION")] + session + kill + PROGRAM[PROGRAM.index("public static void Main()"):]
     program = (program.replace("using System;", "using System; using System.Text; using System.Diagnostics;")
                .replace("class Process {", """

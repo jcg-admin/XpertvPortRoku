@@ -519,15 +519,7 @@ namespace XuperTvBridge
         {
             string args = BuildTranscodeArguments(dir, srcUrl, hdrs, enc, startSec, audioMap);
             string m3u8Path = Path.Combine(dir, "index.m3u8");
-            ProcessStartInfo psi = new ProcessStartInfo
-            {
-                FileName = ffmpegPath,
-                Arguments = args,
-                UseShellExecute = false,
-                RedirectStandardError = true,
-                RedirectStandardOutput = false,
-                CreateNoWindow = true
-            };
+            ProcessStartInfo psi = BuildTranscodeStartInfo(ffmpegPath, args);
 
             Process proc = new Process { StartInfo = psi, EnableRaisingEvents = true };
             proc.ErrorDataReceived += (s, ev) =>
