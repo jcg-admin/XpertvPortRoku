@@ -4,6 +4,7 @@ import argparse
 import os
 from pathlib import Path
 import subprocess
+import sys
 
 
 def main():
@@ -13,6 +14,7 @@ def main():
     args = parser.parse_args()
     sdk, output = args.sdk.resolve(strict=True), args.output.resolve()
     output.mkdir()
+    dotnet = sdk / ("dotnet.exe" if sys.platform == "win32" else "dotnet")
     root = Path(__file__).resolve().parents[3]
     bridge = root / "xupertv-desktop/bridge/XuperTvBridge.cs"
     source = bridge.read_text(encoding="utf-8-sig")
@@ -35,14 +37,14 @@ def main():
     env = dict(os.environ, DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(output),
                DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
     subprocess.run(
-        [str(sdk / "dotnet"), str(sdk / "sdk/8.0.428/Roslyn/bincore/csc.dll"),
+        [str(dotnet), str(sdk / "sdk/8.0.428/Roslyn/bincore/csc.dll"),
          "-nologo", "-nostdlib+", "-deterministic+", "-target:exe", "-langversion:5",
          "-out:" + str(dll), *("-r:" + str(ref) for ref in refs), str(declarations),
          str(Path(__file__).with_name("Replay.cs")),
          *([str(companion)] if companion.is_file() else [])],
         check=True, timeout=30, env=env,
     )
-    return subprocess.run([str(sdk / "dotnet"), str(dll)], timeout=15, env=env).returncode
+    return subprocess.run([str(dotnet), str(dll)], timeout=15, env=env).returncode
 
 
 if __name__ == "__main__":
