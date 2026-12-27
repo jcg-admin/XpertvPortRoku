@@ -561,15 +561,7 @@ namespace XuperTvBridge
                 if (ev.Data != null && ev.Data.IndexOf("Error", StringComparison.OrdinalIgnoreCase) >= 0)
                     Log("FFmpeg informó un error de transcodificación.");
             };
-            proc.Exited += (s, ev) =>
-            {
-                lock (procLock)
-                {
-                    if (activeFfmpeg != proc) return;
-                    try { activeExitCode = proc.ExitCode; } catch { activeExitCode = -1; }
-                    activeExited = true;
-                }
-            };
+            proc.Exited += (s, ev) => ObserveTranscodeExit(proc);
 
             lock (procLock)
             {

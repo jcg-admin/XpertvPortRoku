@@ -122,6 +122,11 @@ else:
                                  retirement_source.rindex("\n    }")]
     else:
         kill = excerpt("private long KillActiveStream(", "private static string GetBridgeTempRoot")
+    lifecycle = retirement.with_name("BridgeFfmpegLifecycle.cs")
+    if lifecycle.is_file():
+        callbacks = lifecycle.read_text(encoding="utf-8")
+        session += callbacks[callbacks.index("private void ObserveTranscodeExit("):
+                             callbacks.rindex("\n    }")]
     program = PROGRAM[:PROGRAM.index("// SESSION")] + session + kill + PROGRAM[PROGRAM.index("public static void Main()"):]
     program = (program.replace("using System;", "using System; using System.Text; using System.Diagnostics;")
                .replace("class Process {", """

@@ -24,6 +24,8 @@ session="$(dirname "$bridge")/BridgeSessionPolicy.cs"
 if [[ -f "$session" ]]; then bridge_sources+=("$session"); fi
 retirement="$(dirname "$bridge")/BridgeSessionRetirement.cs"
 if [[ -f "$retirement" ]]; then bridge_sources+=("$retirement"); fi
+lifecycle="$(dirname "$bridge")/BridgeFfmpegLifecycle.cs"
+if [[ -f "$lifecycle" ]]; then bridge_sources+=("$lifecycle"); fi
 export DOTNET_ROOT="$sdk" DOTNET_CLI_HOME="$out/home"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
 refs=()
