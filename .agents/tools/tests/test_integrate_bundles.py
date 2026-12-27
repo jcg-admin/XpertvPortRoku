@@ -21,6 +21,12 @@ class IntegrateBundlesTests(unittest.TestCase):
         temporary = TemporaryDirectory(prefix="bundle contract ")
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
+        home = self.root / "home"
+        home.mkdir()
+        self.env = {key: value for key, value in ENV.items()
+                    if not key.startswith("GIT_") or key.startswith(("GIT_AUTHOR_", "GIT_COMMITTER_"))}
+        self.env.update(HOME=str(home), USERPROFILE=str(home), XDG_CONFIG_HOME=str(home),
+                        GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=str(home / ".gitconfig"))
         self.source = self.root / "source"
         self.source.mkdir()
         self.git(self.source, "init", "-q", "-b", "main")
@@ -36,7 +42,7 @@ class IntegrateBundlesTests(unittest.TestCase):
 
     def git(self, repo, *args):
         return subprocess.check_output(["git", "-C", str(repo), *args],
-                                       env=ENV, text=True, stderr=subprocess.PIPE).strip()
+                                       env=self.env, text=True, stderr=subprocess.PIPE).strip()
 
     def commit(self, path, subject):
         file = self.source / path
@@ -66,10 +72,41 @@ class IntegrateBundlesTests(unittest.TestCase):
         result = subprocess.run(
             [sys.executable, "-B", str(TOOL), mode, "--repo", str(self.local),
              "--manifest", str(self.complete)],
-            capture_output=True, env=ENV, text=True, timeout=45,
+            capture_output=True, env=self.env, text=True, timeout=45,
         )
         self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
         return json.loads(result.stdout) if not expected else result.stderr
+
+    def test_global_autocrlf_checkout_and_apply(self):
+        home = self.env["HOME"]
+        self.git(self.root, "config", "--global", "core.autocrlf", "true")
+        self.git(self.source, "branch", "start", self.base)
+        self.local = self.root / "local-crlf"
+        self.git(self.root, "clone", "-q", "-b", "start", str(self.source), str(self.local))
+        tracked = self.local / "base"
+        self.assertIn(b"\r\n", tracked.read_bytes())
+        self.assertFalse(self.git(self.local, "status", "--porcelain"))
+        os.utime(tracked, (1, 1))
+        self.manifest()
+        self.env.pop("GIT_CONFIG_GLOBAL")
+        self.env.update(GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="core.autocrlf",
+                        GIT_CONFIG_VALUE_0="false", HOME=home)
+        self.assertEqual(self.invoke("plan")["status"], "ready")
+        self.assertEqual(self.invoke("apply")["status"], "applied")
+        self.assertIn(b"\r\n", (self.local / "two").read_bytes())
+        self.env.pop("GIT_CONFIG_COUNT")
+        self.env.pop("GIT_CONFIG_KEY_0")
+        self.env.pop("GIT_CONFIG_VALUE_0")
+        self.assertFalse(self.git(self.local, "status", "--porcelain"))
+        (self.local / "two").write_bytes(b"edited\r\n")
+        self.assertIn("dirty", self.invoke("plan", 2))
+
+    def test_global_autocrlf_false_flows(self):
+        self.git(self.root, "config", "--global", "core.autocrlf", "false")
+        self.env.pop("GIT_CONFIG_GLOBAL")
+        self.manifest()
+        self.assertEqual(self.invoke("apply")["status"], "applied")
+        self.assertNotIn(b"\r", (self.local / "two").read_bytes())
 
     def test_out_of_order_plan_and_fast_forward(self):
         self.manifest()
@@ -151,7 +188,7 @@ class IntegrateBundlesTests(unittest.TestCase):
                 "--bundle-dir", str(self.root)]
         if target:
             args += ["--target", target]
-        result = subprocess.run(args, capture_output=True, env=ENV, text=True, timeout=45)
+        result = subprocess.run(args, capture_output=True, env=self.env, text=True, timeout=45)
         self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
         return json.loads(result.stdout) if not expected else result.stderr
 
