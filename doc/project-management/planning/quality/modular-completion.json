@@ -1,0 +1,159 @@
+{
+  "authority": "XPR-COORD-01",
+  "cutoff_base": "337a80c05ccadafead1499dab35f5091e5fa3be7",
+  "scope": "local_deliverable_criteria_not_parent_acceptance",
+  "items": [
+    {
+      "key": "vod-retired-live-callback-suppression",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Retirar el proxy Vivo anterior y bloquear su ready/error cuando comienza la selección VOD.",
+      "outcome": "Con las funciones productivas, el title VOD conserva la propiedad y ningún callback retirado inicia Vivo.",
+      "residual": "Contrastar callbacks en cambios repetidos en Roku real después del Quality Gate. No cubre eventos nativos indistinguibles.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "6fb2aaa242f8816a8d9de783179c4574b5620710",
+        "path": "build/roku-only/node/live_proxy_title_transition.green.log",
+        "sha256": "8792569568744d02d24ced821ad0d247e276e78179891ea91eeb8a56fd39b83a",
+        "kind": "bright_script",
+        "passed": 5
+      }
+    },
+    {
+      "key": "vod-uninstalled-error-suppression",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No marcar fallo por un error previo a instalar contenido VOD; procesar el error vigente tras instalación.",
+      "outcome": "El escenario sin ContentNode sigue cargando y el escenario activo conserva su respuesta al error.",
+      "residual": "Contrastar tiempos nativos, buffering y avisos idénticos tras instalar una fuente nueva.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "6b8bd983125b4a31a50c515d88a4e4f8c47342e4",
+        "path": "build/roku-only/node/vod_uninstalled_error.green.log",
+        "sha256": "7bbad766b17c8e1a6b7b820a41523c85a06df1d0627d87632d14211dcc0ea27d",
+        "kind": "bright_script",
+        "passed": 4
+      }
+    },
+    {
+      "key": "ts-stop-before-next-io",
+      "parent": "ts-proxy-transfer-lifetime",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "No leer ni escribir otra vez después de que la espera de cliente detecta STOP.",
+      "outcome": "Retorno tras solicitud pendiente termina la lectura y la escritura local; sin tráfico adicional en los dobles.",
+      "residual": "El incremento padre conserva desconexión parcial, idempotencia y planificación nativa.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "5de005f4415eb1e54c062067490a96fe3e47280f",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/ts-stop-green.log",
+        "sha256": "f36d0a574a537ea8475b4fe9545400ecdb2f7d5aa0411fed55fd3ce6c4501759",
+        "kind": "bright_script",
+        "passed": 5
+      }
+    },
+    {
+      "key": "ts-eof-single-drain",
+      "parent": "ts-proxy-transfer-lifetime",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Al observar EOF, vaciar una vez los bytes pendientes sin otra lectura del upstream.",
+      "outcome": "Un Receive, un paquete de 188 bytes y salida exacta de 191 bytes, sin duplicación.",
+      "residual": "Confirmar cierre y temporización de streaming real en Roku después del Quality Gate.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "0010c4e3610e1981441c39021a1a3bf3adfcf63d",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-bounded-completion/ts-eof-green.log",
+        "sha256": "f15c70dd4f7bf7b2e6f998e71cb410bba667e2878ceb15451e01127e905ae21f",
+        "kind": "bright_script",
+        "passed": 3
+      }
+    },
+    {
+      "key": "cache-malformed-array-fallback",
+      "parent": "media-evidence-freshness",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Un arreglo almacenado no reemplaza el mapa de códecs; conservar semilla y precedencia válida.",
+      "outcome": "La lectura termina con las entradas empacadas cuando el registro tiene una forma inválida.",
+      "residual": "No acredita vigencia de una observación, caducidad o precedencia de datos de CDN.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "46b1509277d5c65f8525f96bb274ba822c0a5126",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-codec-cache-read-shape/green.log",
+        "sha256": "98dcb7bc562e4ac893aba9d7c3d0da4561be38b31f9742186063ea594bf1c812",
+        "kind": "bright_script",
+        "passed": 4
+      }
+    },
+    {
+      "key": "catalog-viewport-equivalence",
+      "parent": "application-state-restoration",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar filas visibles, límites y paginación al calcular el desplazamiento de la vista.",
+      "outcome": "La extracción conserva índices y efectos de acuerdo con nueve controles iguales.",
+      "residual": "Foco, render y navegación física no están incluidos en el cierre local.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "f53b9e6d8c35719745534fbd1e99af30546d7036",
+        "path": ".agents/workspace/product-characterization/runs/coord-catalog-viewport/after.log",
+        "sha256": "98c25250b2121c5af1dd92d0e087b094d018a84dbe182a024c084595beb93e59",
+        "kind": "bright_script",
+        "passed": 9
+      }
+    },
+    {
+      "key": "vod-grid-direction-equivalence",
+      "parent": "application-state-restoration",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Calcular dirección VOD sin alterar Atrás, selección ni paginación en el borde de fila.",
+      "outcome": "Nueve respuestas y efectos idénticos antes y después para los mismos recorridos.",
+      "residual": "Falta ejecutar una restauración completa de foco tras volver del nodo Video real.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "97102c34d4c498531ac3e0a49beb2dfc72c3addb",
+        "path": ".agents/workspace/product-characterization/runs/coord-grid-direction/after.log",
+        "sha256": "b3fcc09cb3614dc83e746f297e6cb2e34ebb2897be9e430e439a1bcc5243e10e",
+        "kind": "bright_script",
+        "passed": 9
+      }
+    },
+    {
+      "key": "bridge-duplicate-replay-paths",
+      "parent": "bridge-active-source-consumers",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Extraer declaraciones idénticas en las dos rutas Bridge y rechazar duplicados antes del SDK.",
+      "outcome": "Dos controles de disposición pasan con SDK inerte y sin ejecutar el producto.",
+      "residual": "No acredita la compilación net48 en Windows, la activación de consumidores ni el movimiento de las fuentes.",
+      "qualification_obligation": "XPR-COORD-OBL-PROFILES",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "d17f1da2d68c893018ac80aeed12dbe73f338515",
+        "path": ".agents/workspace/connection-lifecycle/runs/coord-bounded-completion/desktop-duplicate-green.log",
+        "sha256": "6f12fb10ba0c1501e210ff7c31fa8a29f6b44c9af1ff6b389672c5dd7ea8be0d",
+        "kind": "simulated_desktop_layout",
+        "passed": 2
+      }
+    }
+  ]
+}

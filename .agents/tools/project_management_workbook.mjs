@@ -131,6 +131,14 @@ const metrics = [
     ["Obligaciones en cualificación", has("Remaining Work", "A", "qualification_scope"),
       "Identidades de Action Register; no sumar con el backlog"],
   ] : []),
+  ...(model.sheets["Modular Completion"] ? [
+    ["Criterios con cierre local", has("Modular Completion", "C", "completed_local"),
+      "Resultado terminado en alcance local; no cierra su incremento padre"],
+    ["Criterios listos para cualificación", has("Modular Completion", "C", "awaiting_qualification"),
+      "Implementación local verificada; no equivale a aceptación nativa"],
+    ["Incrementos con evidencia parcial y residual", `COUNTIFS(${range("Modular Backlog","Q")},"increment",${range("Modular Backlog","H")},"in_progress")`,
+      "Trabajo modular con evidencia de ejecución que no cumple todo el criterio de terminación"],
+  ] : []),
   ["Dependencias obligatorias resueltas", has("Dependencies", "E", "required_completion_verified"), "Aceptación explícita de la condición de entrada"],
   ["Casos del kit nativo candidato", has("Native Kit Catalog", "A", "kit_0006_candidate"), "Campaña Windows/NTFS separada; no se suma a 113 históricos"],
   ["Casos del kit sin ejecución nativa", `COUNTIFS(${range("Native Kit Catalog", "A")},"kit_0006_candidate",${range("Native Kit Catalog", "F")},"NOT_RUN")`, "El kit compilado no cuenta como ejecución"],
@@ -487,6 +495,11 @@ if (model.summary.remaining_work) {
   expected_populations["Histórico sin aceptación"] = model.summary.remaining_work.historical_open;
   expected_populations["Incrementos modulares registrados"] = model.summary.remaining_work.modular_increments;
   expected_populations["Obligaciones en cualificación"] = model.summary.remaining_work.qualification_scopes;
+}
+if (model.summary.modular_completion) {
+  expected_populations["Criterios con cierre local"] = model.summary.modular_completion.completed_local;
+  expected_populations["Criterios listos para cualificación"] = model.summary.modular_completion.awaiting_qualification;
+  expected_populations["Incrementos con evidencia parcial y residual"] = model.summary.modular_backlog.in_progress;
 }
 if (computed.some(n => typeof n !== "number") || expected.some((n, i) => n !== computed[i]) ||
     Object.entries(expected_populations).some(([label, n]) => calculated[label] !== n)) {

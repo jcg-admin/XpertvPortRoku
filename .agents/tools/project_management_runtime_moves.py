@@ -113,6 +113,7 @@ def verified_new_routes(root, prior):
 
 
 STRICT_TDD_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-strict-tdd/receipt.json"
+BOUNDED_COMPLETION_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-bounded-completion/receipt.json"
 PARALLEL_C06_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/receipt.json"
 PUBLICATION_CONTINUITY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-publication-continuity/receipt.json"
 REFERENCE_CUSTODY_RECEIPT = ".agents/workspace/connection-lifecycle/runs/coord-reference-custody/receipt.json"
@@ -164,7 +165,7 @@ def verified_source_revision(root):
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
                     RESPONSIBILITY_SPLIT_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT,
-                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, PARALLEL_C06_RECEIPT):
+                    VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT):
         if not (root / locator).is_file():
             continue
         receipt = audit.read(root, locator)
@@ -176,7 +177,7 @@ def verified_source_revision(root):
                     DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
                     PARALLEL_CONTINUITY_RECEIPT, MENUS_RECOVERY_RECEIPT, CATALOG_CONTEXT_RECEIPT,
                     SEMANTIC_WAVE_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT,
-                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PARALLEL_C06_RECEIPT):
+                    ATTEMPTS_AND_MEDIA_PATH_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, SEARCH_OVERLAY_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, REFERENCE_CUSTODY_RECEIPT, PARALLEL_C06_RECEIPT, BOUNDED_COMPLETION_RECEIPT):
             check_strict_tdd(root, receipt, revision, locator)
         if locator == DIRECT_PLAY_RECEIPT:
             check_direct_play_outcomes(root, receipt)
@@ -236,6 +237,9 @@ def verified_source_revision(root):
             check_mixed_characterization(root, receipt, {
                 "vod_route_context": 5, "catalog_viewport": 9, "portal_reachable_integer_contract": 6,
             })
+        if locator == BOUNDED_COMPLETION_RECEIPT:
+            abort_path = check_codec_cache_read_abort(root, receipt)
+            check_mixed_characterization(root, receipt, {"vod_grid_direction": 9}, {abort_path})
         revision = current
     tree = revision_app(root, revision)
     inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
@@ -589,13 +593,13 @@ def check_attempts_and_media_path(root, receipt):
     })
 
 
-def check_mixed_characterization(root, receipt, counts):
+def check_mixed_characterization(root, receipt, counts, verified_extra_paths=()):
     """Comprueba cobertura por ruta sin confundir los tipos de prueba."""
     check_parallel_continuity(root, receipt)
     check_semantic_characterizations(root, receipt, counts)
     cover = {path for item in receipt["characterizations"] for path in item["product_paths"]}
     cover.update(path for item in receipt["scopes"] for path in item["green_product_paths"])
-    if cover != set(receipt["changed_paths"]):
+    if cover | set(verified_extra_paths) != set(receipt["changed_paths"]):
         raise ValueError("Mixed product delta lacks directed evidence")
 
 
@@ -639,3 +643,44 @@ def check_reference_custody(root, locator):
             or transfers["physical"] != "NOT_RUN" or transfers["executed_reference_code"]
             or transfers["embedded_reference_sources_in_bundle"]):
         raise ValueError("Reference custody evidence differs")
+
+
+
+def check_codec_cache_read_abort(root, receipt):
+    """Registra un aborto del intérprete, no un FAIL de una aserción."""
+    spec = receipt["codec_cache_read_abort"]
+    red, green = spec["red"], spec["green"]
+    source = "xupertv-roku/source/HardwareCapabilities.brs"
+    tree = "xupertv-roku"
+    for parent, child in ((receipt["base_commit"], red["revision"]),
+                          (red["revision"], green["revision"]),
+                          (green["revision"], receipt["source_revision"])):
+        audit.git(root, "merge-base", "--is-ancestor", parent, child)
+    if (red["revision"] == green["revision"]
+            or audit.git(root, "diff", "--name-only", red["revision"] + "^", red["revision"], "--", tree)
+            or audit.git(root, "diff", "--name-only", green["revision"] + "^", green["revision"],
+                         "--", tree).decode().splitlines() != [source]):
+        raise ValueError("Codec cache abort chronology or source differs")
+    logs = []
+    for marker in (red, green):
+        path = Path(marker["path"])
+        if path.is_absolute() or ".." in path.parts:
+            raise ValueError("Unscoped codec cache log")
+        raw = (root / path).read_bytes()
+        if (audit.digest(raw) != marker["sha256"]
+                or raw != audit.git(root, "show", f"{marker['revision']}:{path}")):
+            raise ValueError("Codec cache abort log differs from its revision")
+        logs.append(raw.decode().splitlines())
+    early, corrected = logs
+    if (len(early) != 5 or early[:2] != corrected[:2] or len(corrected) != 5
+            or not re.fullmatch(r"Probe\.brs\(\d+,\d+-\d+\): Attempting to retrieve property from iterable with illegal index type",
+                                early[2])
+            or early[3:] != ["    left: Object", "    right: Object"]
+            or not all(line.startswith("PASS ") for line in corrected[:4])
+            or corrected[-1] != "FAILURES= 0"):
+        raise ValueError("Codec cache abort outcome differs")
+    for line in corrected[:4]:
+        row = json.loads(line[5:])
+        if row["actual"] != row["expected"] or not row["label"]:
+            raise ValueError("Invalid cache PASS record")
+    return source

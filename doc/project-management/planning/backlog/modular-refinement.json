@@ -274,13 +274,14 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/Tasks/TsAudioProxy.brs en el corte vigente.",
       "done": "Un cliente o upstream retirado no modifica otro; cierre idempotente en cancelación, EOF y desconexión parcial.",
       "test": "BrightScript con dobles de socket: EOF, cierre simultáneo, escritura corta y evento tardío.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "Faltan desconexión parcial, idempotencia de cierre y temporización nativa.",
       "acceptance": "not_granted",
       "evidence": [
-        ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/ts-stop-green.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/ts-stop-green.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-bounded-completion/ts-eof-green.log"
       ],
       "context": "xupertv-roku/components/Tasks/TsAudioProxy.brs",
-      "disposition": "revalidada cancelación después de comprobar cliente pendiente; no acredita tiempos nativos"
+      "disposition": "criterio local comprobado; el alcance integral del incremento permanece parcial"
     },
     {
       "key": "ts-proxy-audio-packets",
@@ -324,13 +325,14 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/source/HardwareCapabilities.brs en el corte vigente.",
       "done": "Distinguir etiqueta histórica, observación local y dato conflictivo; no rechazar una alternativa por evidencia antigua.",
       "test": "Caché legada, orden corrupto, fuente reemplazada, metadatos contradictorios y observación vigente.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "Falta vigencia y reconciliación de procedencia entre observación local y CDN.",
       "acceptance": "not_granted",
       "evidence": [
-        ".agents/workspace/connection-lifecycle/runs/coord-codec-cache-order-repair/green.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-codec-cache-order-repair/green.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-codec-cache-read-shape/green.log"
       ],
       "context": "xupertv-roku/source/HardwareCapabilities.brs",
-      "disposition": "avance verificable local; el criterio integral permanece abierto"
+      "disposition": "criterio local comprobado; el alcance integral del incremento permanece parcial"
     },
     {
       "key": "native-format-handoff",
@@ -372,14 +374,15 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "Separar instalación, buffering, playing, recuperación y cierre; explicitar los eventos indistinguibles.",
       "test": "Cambio A→B, error antes y después del primer buffering, STOP y respuesta de una fuente retirada.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "Falta contrastar eventos idénticos después de instalar contenido, buffering y transiciones en Roku.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/live_proxy_title_transition.green.log",
-        "build/roku-only/node/vod_route_context.after.log"
+        "build/roku-only/node/vod_route_context.after.log",
+        "build/roku-only/node/vod_uninstalled_error.green.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
-      "disposition": "retiro de proxy Live y contexto VOD comprobados en modelo local"
+      "disposition": "criterio local comprobado; el alcance integral del incremento permanece parcial"
     },
     {
       "key": "audio-track-ownership",
@@ -587,13 +590,14 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/source/SceneOverlayNavigation.brs en el corte vigente.",
       "done": "La navegación conserva foco y selección vigentes sin arrancar otra fuente ni volver a solicitar credenciales.",
       "test": "Secuencia Home→detalle→Video→Atrás y Home→Ajustes→Home; retirar diálogos y eventos tardíos.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "Falta recorrido completo de foco real al volver de Ajustes o del nodo Video.",
       "acceptance": "not_granted",
       "evidence": [
-        ".agents/workspace/product-characterization/runs/coord-catalog-viewport/after.log"
+        ".agents/workspace/product-characterization/runs/coord-catalog-viewport/after.log",
+        ".agents/workspace/product-characterization/runs/coord-grid-direction/after.log"
       ],
       "context": "xupertv-roku/source/SceneOverlayNavigation.brs",
-      "disposition": "cálculo del desplazamiento caracterizado; resta evidencia de foco en Roku"
+      "disposition": "criterio local comprobado; el alcance integral del incremento permanece parcial"
     },
     {
       "key": "storage-preferences-boundary",
@@ -732,14 +736,15 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/installer/XuperTvBridge.cs en el corte vigente.",
       "done": "Resolver una ruta conocida por componente; conservar puntos de evidencia por revisión y rechazar ambigüedad.",
       "test": "Dos layouts y duplicados con SDK inerte; compilación real net48 se concilia con obligación existente.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
+      "residual": "Faltan consumidores por adaptar y comprobación de compilación Windows/net48.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-selection-boundaries/desktop-layout.log",
-        ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/desktop-layout.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/desktop-layout.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-bounded-completion/desktop-duplicate-green.log"
       ],
       "context": "xupertv-roku/installer/XuperTvBridge.cs",
-      "disposition": "implementación con evidencia local"
+      "disposition": "criterio local comprobado; el alcance integral del incremento permanece parcial"
     },
     {
       "key": "bridge-session-lifetime",
