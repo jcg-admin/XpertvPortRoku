@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(["red", "green"].includes(phase));
+assert.ok(["red", "precision-red", "green"].includes(phase));
 const original = readFileSync(join(source, "components/Tasks/ManifestProxy.brs"), "utf8");
 const sourceParts = ["AccumulateAndBuild", "IngestManifest", "IsSegmentLine", "AddSeg", "SegKey", ...(original.includes("function HlsSafeRangeInteger(") ? ["HlsSafeRangeInteger"] : [])].map((name) => {
     const matches = [...original.matchAll(new RegExp(
@@ -26,8 +26,11 @@ try {
     assert.equal(run.stderr, "");
     process.stdout.write(run.stdout);
     const checks = [...run.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-    assert.deepEqual(checks, phase === "red" ? ["FAIL","PASS","PASS","PASS","PASS","PASS","PASS"] : Array(7).fill("PASS"));
-    assert.match(run.stdout, new RegExp(`FAILURES= ${phase === "red" ? 1 : 0}\\s*$`));
+    const expected = ["PASS","PASS","PASS","PASS","PASS","PASS","PASS","PASS","PASS"];
+    if (phase === "red") { expected[0] = "FAIL"; expected[7] = "FAIL"; }
+    if (phase === "precision-red") expected[7] = "FAIL";
+    assert.deepEqual(checks, expected);
+    assert.match(run.stdout, new RegExp(`FAILURES= ${expected.filter(value => value === "FAIL").length}\\s*$`));
 } finally {
     rmSync(dir, { recursive: true, force: true });
 }

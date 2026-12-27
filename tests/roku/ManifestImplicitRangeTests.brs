@@ -34,6 +34,16 @@ sub Main()
     m.first = header.Replace(":42",":43") + implicitRange
     body = AccumulateAndBuild()
     check_value("A prior playlist cannot supply an implicit offset", true, Instr(1, body, implicitRange) > 0)
+    ResetWindow()
+    firstLarge = "#EXTINF:6," + lf + "#EXT-X-BYTERANGE:4@16777217" + lf + "synthetic.ts" + lf
+    m.first = header + firstLarge + implicitRange
+    body = AccumulateAndBuild()
+    check_value("Large offsets preserve precision above the float boundary", true, Instr(1, body, "#EXT-X-BYTERANGE:400@16777221" + lf) > 0)
+    ResetWindow()
+    tooLarge = "#EXTINF:6," + lf + "#EXT-X-BYTERANGE:40@2147483646" + lf + "synthetic.ts" + lf
+    m.first = header + tooLarge + implicitRange
+    body = AccumulateAndBuild()
+    check_value("Overflow cannot invent a range offset", true, Instr(1, body, implicitRange) > 0)
     print "FAILURES="; m.failures
 end sub
 sub ResetWindow()
