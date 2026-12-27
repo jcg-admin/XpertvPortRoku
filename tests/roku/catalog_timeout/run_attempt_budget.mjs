@@ -45,7 +45,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((entry) => entry[1]);
-  const expected = Array(8).fill("PASS");
+  const expected = Array(10).fill("PASS");
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, /^FAILURES=\s*0\s*$/m);
   console.log("SUMMARY " + phase + " " + outcomes.filter((status) => status === "PASS").length + "/" + expected.length);

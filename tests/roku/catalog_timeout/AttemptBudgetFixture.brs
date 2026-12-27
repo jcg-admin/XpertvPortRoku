@@ -27,5 +27,11 @@ sub Main()
         if not req.cancelled then allCancelled = false
     end for
     check_value("All expired attempts are cancelled without selecting a host", true, allCancelled and m.localSelection = 0)
+    emptyList = "{""returnCode"":0,""data"":[]}"
+    reset_net(routes,[0,0,0,0,0,200,200])
+    m.responses = ["","","","","",emptyList,"{""returnCode"":0,""data"":[1]}"]
+    PortalRequestTask()
+    check_value("Sixth attempt completes within the existing wait budget", true, m.sent.Count() = 6 and m.sent[5].target = routes[5] and m.waits[5] = 11000 and not m.sent[5].cancelled)
+    check_value("Successful empty list is passed unchanged", true, m.top.rawResp = emptyList and m.top.error = "")
     print "FAILURES=";m.failures
 end sub
