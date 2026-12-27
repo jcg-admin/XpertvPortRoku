@@ -3754,6 +3754,7 @@ sub OnErrorDlgClosed(event as Object)
 end sub
 sub ClearHistoryMemory()
     if m.NAV[m.navIdx].id = "history"
+        m.rawItems = []
         m.items = []
         m.gridIdx = 0 : m.rowOffset = 0 : m.gridState = "empty"
         if m.region = "grid" or m.region = "grid_fav" or m.region = "preview"
