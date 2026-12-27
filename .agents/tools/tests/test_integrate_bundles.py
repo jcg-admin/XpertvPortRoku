@@ -1,0 +1,126 @@
+"""Comprueba el flujo sobre repositorios y bundles Git locales reales."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+TOOL = Path(__file__).resolve().parents[1] / "integrate_bundles.py"
+ENV = dict(os.environ, GIT_AUTHOR_NAME="Nestor Monroy",
+           GIT_AUTHOR_EMAIL="46802445+NestorMonroy@users.noreply.github.com",
+           GIT_COMMITTER_NAME="jcg-admin",
+           GIT_COMMITTER_EMAIL="169318663+jcg-admin@users.noreply.github.com")
+
+
+class IntegrateBundlesTests(unittest.TestCase):
+    def setUp(self):
+        temporary = TemporaryDirectory(prefix="bundle contract ")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.source = self.root / "source"
+        self.source.mkdir()
+        self.git(self.source, "init", "-q", "-b", "main")
+        self.base = self.commit("base", "Add the original source")
+        self.local = self.root / "local"
+        self.git(self.root, "clone", "-q", str(self.source), str(self.local))
+        self.one = self.commit("one", "Add the first increment")
+        self.bundle("one.bundle", self.base)
+        self.two = self.commit("two", "Add the second increment")
+        self.bundle("two.bundle", self.one)
+        self.bundle("combined.bundle", self.base)
+        self.complete = self.root / "manifest.json"
+
+    def git(self, repo, *args):
+        return subprocess.check_output(["git", "-C", str(repo), *args],
+                                       env=ENV, text=True, stderr=subprocess.PIPE).strip()
+
+    def commit(self, path, subject):
+        file = self.source / path
+        file.parent.mkdir(exist_ok=True, parents=True)
+        file.write_text(path + "\n")
+        self.git(self.source, "add", "--", path)
+        self.git(self.source, "commit", "-qm", subject, "-m", "Preserve a verifiable test fixture.")
+        return self.git(self.source, "rev-parse", "HEAD")
+
+    def bundle(self, name, base):
+        self.git(self.source, "bundle", "create", str(self.root / name), "main", "^" + base)
+
+    def entry(self, name, base, head):
+        return {"path": name, "sha256": hashlib.sha256((self.root / name).read_bytes()).hexdigest(),
+                "base": base, "head": head}
+
+    def manifest(self, entries=None, target=None):
+        if entries is None:
+            entries = [self.entry("two.bundle", self.one, self.two),
+                       self.entry("one.bundle", self.base, self.one)]
+        self.complete.write_text(json.dumps({
+            "schema": "xpr_git_bundle_chain_v1", "base": self.base,
+            "target": target or self.two, "bundles": entries,
+        }))
+
+    def invoke(self, mode, expected=0):
+        result = subprocess.run(
+            [sys.executable, "-B", str(TOOL), mode, "--repo", str(self.local),
+             "--manifest", str(self.complete)],
+            capture_output=True, env=ENV, text=True, timeout=45,
+        )
+        self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+        return json.loads(result.stdout) if not expected else result.stderr
+
+    def test_out_of_order_plan_and_fast_forward(self):
+        self.manifest()
+        refs = self.git(self.local, "show-ref")
+        self.assertEqual(self.invoke("plan")["status"], "ready")
+        self.assertEqual(self.git(self.local, "show-ref"), refs)
+        self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), self.base)
+        self.assertEqual(self.invoke("apply")["status"], "applied")
+        self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), self.two)
+        self.assertEqual(self.invoke("apply")["status"], "already_integrated")
+        self.assertFalse(self.git(self.local, "status", "--porcelain"))
+
+    def test_duplicate_and_overlapping_bundles(self):
+        one = self.entry("one.bundle", self.base, self.one)
+        self.manifest([self.entry("combined.bundle", self.base, self.two), one, dict(one)])
+        report = self.invoke("plan")
+        self.assertEqual(report["target"], self.two)
+        self.assertIn("duplicate", [item["status"] for item in report["bundles"]])
+
+    def test_missing_chain_and_checksum_fail_without_moving_head(self):
+        second = self.entry("two.bundle", self.one, self.two)
+        self.manifest([second])
+        self.assertIn("prerequisite", self.invoke("apply", 2))
+        second["sha256"] = "0" * 64
+        self.manifest([second])
+        self.assertIn("sha256", self.invoke("plan", 2))
+        self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), self.base)
+
+    def test_dirty_and_divergent_are_rejected(self):
+        self.manifest()
+        stray = self.local / "stray"
+        stray.write_bytes(b"untracked")
+        self.assertIn("dirty", self.invoke("apply", 2))
+        self.git(self.local, "add", "stray")
+        self.git(self.local, "commit", "-qm", "Add divergent content", "-m", "Keep work separate.")
+        self.assertIn("divergent", self.invoke("apply", 2))
+
+    def test_casefold_collision_blocks_apply(self):
+        self.commit("Module/first.txt", "Add the upper case module")
+        target = self.commit("module/second.txt", "Add the lower case module")
+        self.bundle("collision.bundle", self.base)
+        self.manifest([self.entry("collision.bundle", self.base, target)], target)
+        self.assertIn("casefold collision", self.invoke("apply", 2))
+        self.assertEqual(self.git(self.local, "rev-parse", "HEAD"), self.base)
+
+    def test_unadvertised_target_and_branch_are_rejected(self):
+        self.manifest([self.entry("one.bundle", self.base, self.two)])
+        self.assertIn("advertised", self.invoke("plan", 2))
+        self.manifest([self.entry("one.bundle", self.base, self.one)])
+        self.assertIn("incomplete", self.invoke("plan", 2))
+
+
+if __name__ == "__main__":
+    unittest.main()
