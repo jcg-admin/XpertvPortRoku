@@ -8,13 +8,17 @@ separado para la preparación Roku. Ninguno concede una licencia nueva.
 Para trabajar en el corte vigente, consulta [Ingeniería](doc/engineering/index.rst)
 y el [flujo de integración local](doc/engineering/bundle-integration.rst).
 El canal vive en `xupertv-roku/`; Bridge e Installer, en `xupertv-desktop/`.
+[.agents/](.agents/README.md) es la única estructura canónica del repositorio
+para roles, instrucciones y flujos de agentes. No se duplica por proveedor.
 Las instrucciones y los resultados históricos que siguen no cualifican el
 corte actual ni autorizan generar, instalar o publicar distribuibles.
 
 ## Referencia histórica: XuperTV para Roku
 
-> Los cuatro distribuibles originales son referencias históricas conservadas
-> en Git. No son insumos ni criterios de aceptación de los productos propios.
+> Los cuatro distribuibles originales no son insumos ni criterios de
+> aceptación de los productos propios. Su retiro del árbol vigente se
+> acredita por separado; permanecen recuperables en el historial Git sin
+> volver a incorporar los binarios a la raíz.
 > El [procedimiento vigente](doc/engineering/build.rst) sólo prepara entradas
 > hasta que se autorice la construcción. Las notas de instalación de abajo
 > corresponden al port histórico, no a una nueva distribución.

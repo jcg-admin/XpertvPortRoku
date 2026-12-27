@@ -5,8 +5,9 @@ Preparación vigente de distribuibles propios
 --------------------------------------------
 
 Ninguna comparación contra los cuatro originales es un requisito de
-admisión. Los originales se conservan en Git. Antes de autorizar la
-construcción sólo se prepara y verifica el alcance de entrada::
+admisión. Los originales se conservan en el historial Git, no como
+insumos del flujo vigente. Antes de autorizar la construcción sólo se
+prepara y verifica el alcance de entrada::
 
    python3 -B .agents/tools/packages.py plan
    python3 -B build/desktop/crossbuild.py
@@ -109,6 +110,26 @@ Roku. No escribe archivos. Un PASS acredita consistencia de los bytes y
 de la declaración de dependencia, no autenticidad de la autorización,
 contenido del recurso embebido ni aceptación funcional. Verifica estos
 aspectos por separado antes de una publicación o sustitución.
+
+Retiro de referencias de la raíz
+--------------------------------
+
+El expediente del retiro debe identificar el commit anterior y el commit
+que elimina las rutas. Debe comprobar que las comprobaciones de fuentes
+funcionan sin los cuatro originales y que sus objetos siguen recuperables
+desde Git, sin reescribir historia. La revisión anterior de referencia
+``f36f6e55c7b4870d1217e74a16c17caf0f7f607f`` conserva estas rutas:
+
+* ``XuperTV-Instalador.exe``
+* ``XuperTV-Puente-PC.exe``
+* ``XuperTV-v3-fixed.zip``
+* ``XuperTV-vManguangua-fixed.zip``
+
+La ausencia de estas rutas en una copia no acredita por sí sola un retiro
+verificado. El retiro de las rutas históricas tampoco satisface el criterio
+de publicación o sustitución funcional: siguen pendientes, por separado,
+los distribuibles propios autorizados, su procedencia y la cualificación
+aplicable. Los avisos de atribución de la raíz y del canal se conservan.
 
 Registro histórico XPR-EXEC-02
 ------------------------------
