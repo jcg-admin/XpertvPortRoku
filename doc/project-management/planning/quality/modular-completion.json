@@ -401,6 +401,82 @@
         "kind": "local_fmp4_fragment_probe",
         "passed": 1
       }
+    },
+    {
+      "key": "live-consume-portal-handoff",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Consumir una sola vez el par CDN/licencia de Vivo y revocar ambos productores.",
+      "outcome": "Los avisos tardíos de las tareas retiradas no relanzan la reproducción ni disparan un fallback.",
+      "residual": "Pendientes eventos del nodo Video y arranque real de Vivo.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "dc0257cffc26fce7668a01062fc06ec0b1eecca0",
+        "path": ".agents/workspace/playback-lifecycle/runs/coord-live-portal-handoff/green.log",
+        "sha256": "2f577675e6d2093494d74856a1866e33357bb2bdc9663699a37f35beab599302",
+        "kind": "bright_script",
+        "passed": 8
+      }
+    },
+    {
+      "key": "native-audio-equal-rank",
+      "parent": "audio-track-ownership",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Mantener la pista efectiva en un empate de prioridad sin alterar la elección manual.",
+      "outcome": "La selección automática conserva la pista efectiva y admite una preferencia superior.",
+      "residual": "Pendientes compatibilidad por pista y audio físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "e694cab96130c89b9ec6ee8fc329d2f46c48eb06",
+        "path": "build/roku-only/node/native_audio_tie.green.log",
+        "sha256": "5420f5641f82d1734296080423cc3764094b11b7c466a78960ee88cc7658335b",
+        "kind": "bright_script",
+        "passed": 19
+      }
+    },
+    {
+      "key": "search-deduplicate-result-kind",
+      "parent": "catalog-presentation-transform",
+      "state": "completed_local",
+      "owner": "XPR-COORD-01",
+      "criterion": "Deduplicar identidades por grupo después de aplicar control parental.",
+      "outcome": "Se conserva el primer resultado permitido, la distinción por capitalización y la separación de tipos.",
+      "residual": "Pendientes navegación, paginación y validación del catálogo real.",
+      "qualification_obligation": null,
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "9f4145a2c2b2246aab4dec156486e12bb75be8df",
+        "path": ".agents/workspace/product-characterization/runs/coord-direct-ownership/search-check.log",
+        "sha256": "f6a9c479b88e12b19ca6b13fee4d3e322a84e03b66dd7aaf071418a7c19a9bb1",
+        "kind": "bright_script",
+        "passed": 35
+      }
+    },
+    {
+      "key": "portal-preserve-renewal-backoff",
+      "parent": "portal-access-lifecycle",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Reintentar una renovación solicitada pese al contexto local y respetar el temporizador vigente.",
+      "outcome": "El timeout programa un reintento; una señal duplicada no lo adelanta y el éxito libera su dueño.",
+      "residual": "Pendientes temporización nativa, eventos de red y operación real con Portal.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "8a05c49d20b1193ae392bd9f458ada82af72700b",
+        "path": ".agents/workspace/product-characterization/runs/coord-direct-ownership/portal-backoff-check.log",
+        "sha256": "9362864b2c17e886e9af5e6b4dd7209e84c45df6ef45fb3e6388fe72a5c1c34b",
+        "kind": "bright_script",
+        "passed": 8
+      }
     }
   ]
 }
