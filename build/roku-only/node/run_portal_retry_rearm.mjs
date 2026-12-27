@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {dirname, join, resolve} from "node:path";
 
 const [interpreter, file, phase] = process.argv.slice(2);
-assert.ok(["red", "green"].includes(phase));
+assert.ok(["red", "green", "duplicates"].includes(phase));
 const scene = readFileSync(file, "utf8");
 const code = scene.includes("sub OnRetryTick(") ? scene :
   readFileSync(join(dirname(file), "PortalRetrySchedule.brs"), "utf8");
@@ -23,7 +23,8 @@ try {
   writeFileSync(script, [
     ...bodies,
     ...["PortalRetryRearmTests.brs", "check_value.brs"].map((path) =>
-      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")),
+      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkDuplicates = " + (phase === "duplicates"))),
   ].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", root, script], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
@@ -31,7 +32,7 @@ try {
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
-  assert.deepEqual(outcomes, phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "PASS"] : Array(7).fill("PASS"));
+  assert.deepEqual(outcomes, phase === "red" ? ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS", "PASS"] : Array(phase === "duplicates" ? 9 : 7).fill("PASS"));
 } finally {
   rmSync(root, {recursive: true, force: true});
 }

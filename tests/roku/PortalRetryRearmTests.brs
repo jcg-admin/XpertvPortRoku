@@ -41,6 +41,14 @@ sub Main()
     m.retryTimer = current
     OnRetryTick({timer:current, GetRoSGNode:EventSource})
     check_value("Current schedule starts one registration", 1, m.started)
+    if m.checkDuplicates
+        OnRetryTick({timer:current, GetRoSGNode:EventSource})
+        check_value("Duplicate fire does not start a second registration", 1, m.started)
+        RenewFailed("fixture")
+        successor = m.retryTimer
+        OnRetryTick({timer:current, GetRoSGNode:EventSource})
+        check_value("Late duplicate cannot consume the successor schedule", true, m.started = 1 and m.retryTimer.IsSameNode(successor))
+    end if
     for each delay in [20,40,60,60]
         RenewFailed("fixture")
     end for
