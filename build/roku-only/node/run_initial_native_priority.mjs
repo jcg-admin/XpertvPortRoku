@@ -22,6 +22,7 @@ support = support.replace(routine(support, "Hardware_CodecSupported"),
   .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1}");
 const parts = ["TryStartVod", "VodVariantScore"].map((name) => routine(player, name));
 const cases = [
+ ["unknown native before unsupported Bridge", 'v = Variant("AV1")\nv.height = 2160\nv.frameRate = 60\nv.bitrateKbps = 10000\nRouteCase("unknown native before unsupported Bridge", false, "bridge.invalid", [Variant("H.265/HEVC"),v],"AV1",1,0)', 3],
  ["known native over Bridge", 'v = Variant("H.264/AVC")\nv.height = 2160\nv.frameRate = 60\nv.bitrateKbps = 10000\nRouteCase("known native over Bridge", false, "bridge.invalid", [Variant("H.265/HEVC"),v],"H.264/AVC",1,0)', 3],
  ["incompatible Bridge fallback", 'RouteCase("incompatible Bridge fallback", false, "bridge.invalid", [Variant("H.265/HEVC")],"H.265/HEVC",0,1)', 3],
 ];
@@ -42,7 +43,7 @@ try {
     process.stdout.write(r.stdout);
     const checks = [...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
     assert.equal(checks.length, count);
-    assert.equal(checks.filter(x=>x==="FAIL").length, phase==="red" && name==="known native over Bridge" ? 3 : 0);
+    assert.equal(checks.filter(x=>x==="FAIL").length, phase==="red" && name==="unknown native before unsupported Bridge" ? 3 : 0);
   }
 } finally {
   rmSync(dir, {recursive:true, force:true});
