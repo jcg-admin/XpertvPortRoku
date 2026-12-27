@@ -67,6 +67,11 @@ E10, E13 y E14 · Ejecución reproducible
 
 Linux, Git 2.56.1, Python 3.12.14, Node 24.22.3, npm, file, strings, FFprobe 7.1.5, BrighterScript 0.73.9 y brs 0.45.0. Desde la raíz en /workspace, instalar solo las herramientas ausentes. Las versiones directas están fijadas. Las transitivas pueden variar.
 
+El ejecutor de esta caracterización fue retirado del árbol activo. Para reproducir
+este resultado histórico, usa una copia de trabajo separada del commit
+``be8bb8b59372c4b737f1e7587cbab1f64882c25f`` y ejecuta ahí los comandos
+originales. El procedimiento no califica la revisión vigente.
+
 .. code:: bash
 
    set -eu

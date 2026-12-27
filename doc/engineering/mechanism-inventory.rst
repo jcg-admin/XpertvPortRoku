@@ -23,8 +23,8 @@ Mecanismos existentes con responsabilidades comprobables, no equivalentes a cobe
    * - .agents/tools/bridge_roles.py / installer_roles.py
      - Roles por método y localizadores
      - :doc:`/architecture/bridge-flow`; :doc:`/architecture/installer-flow`
-   * - .agents/tools/provenance.py
-     - Correspondencia de originales y árboles
+   * - ``.agents/tools/provenance.py`` (histórico; sólo en el commit fijado)
+     - Correspondencia histórica de originales y árboles; no es un control vigente
      - :doc:`/engineering/provenance`
    * - build/toolchain/acquire_x02.py
      - Recepción de originales; duplicados candidato

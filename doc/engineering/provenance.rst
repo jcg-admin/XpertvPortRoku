@@ -13,7 +13,11 @@ nombre dejó de actualizarse.
 El recorrido abarca los 42 commits alcanzables desde d020980, incluidos
 los que sólo modificaron documentación. Al recuperar la base, el servidor
 anunció main y work en esa misma punta, sin etiquetas. Para reproducir con
-historial completo y dnfile 0.17.0 instalado como en :doc:`/engineering/assembly-detail`::
+historial completo y dnfile 0.17.0 instalado como en :doc:`/engineering/assembly-detail`,
+usa una copia de trabajo separada del commit
+``be8bb8b59372c4b737f1e7587cbab1f64882c25f``. El ejecutor fue retirado del
+árbol activo porque sólo reconstruye la revisión histórica ``d020980``.
+Desde la raíz de esa copia::
 
    python3 .agents/tools/provenance.py > /tmp/provenance.json
    diff -u research/runs/provenance.json /tmp/provenance.json
