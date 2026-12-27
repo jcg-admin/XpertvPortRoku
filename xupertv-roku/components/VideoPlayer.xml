@@ -58,6 +58,7 @@
   <script type="text/brightscript" uri="pkg:/components/VodDurationProbe.brs" />
   <script type="text/brightscript" uri="pkg:/components/VodVariantRecovery.brs" />
   <script type="text/brightscript" uri="pkg:/components/VodSourceProbe.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoViewportLayout.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer.brs" />
   <children>
     <Rectangle id="playerBg" width="1920" height="1080" color="0x000000FF" />
