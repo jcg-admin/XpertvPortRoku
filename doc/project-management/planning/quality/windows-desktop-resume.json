@@ -1,0 +1,84 @@
+{
+  "record": "XPR-WIN-D756-NATIVE-RESUME",
+  "revision": "d75669961f3fecc70651d15ce5680bfbdeebde7f",
+  "previous_receipt": "doc/project-management/planning/quality/windows-desktop-partial.json",
+  "disposition": "VERIFIED_NATIVE_HARNESSES_SCOPED",
+  "archive": {
+    "name": "xpr-windows-d7566996-native-resume.zip",
+    "sha256": "d2147cadde9684e34c32a511aa273954bd5f82355250a6ef45133c528e5c9fab",
+    "entries_verified": 11,
+    "library_file_id": "libfile_014ed627871c81918d52ac25d01cf721"
+  },
+  "checks": {
+    "listener": {
+      "state": "PASS",
+      "exit_code": 0,
+      "pass_labels": 9,
+      "stderr_bytes": 0,
+      "stdout_sha256": "d13c07f3ed86e2c4b63e9eb0b0af996eee39fc58fb16973c406893e61aa67d2c",
+      "executable_sha256_reported": "51fc2014d95b7fb409f8017db5d03247b4223127ec75e83b40c0226200523b35",
+      "exact_order_verified_against_source_fixture": true
+    },
+    "session": {
+      "state": "PASS",
+      "exit_code": 0,
+      "pass_labels": 19,
+      "stderr_bytes": 0,
+      "stdout_sha256": "6e09550c8c8c17096b8401f329d8ce89444b38622cdf19d9fceb8a72c7156f5c",
+      "executable_sha256_reported": "63b6ac5d6cbc3d88a8bbda162bfeb1f3a0ee5cf0678a0e7f5d13f73849136ed0",
+      "exact_order_verified_against_source_fixture": true
+    }
+  },
+  "compilation": {
+    "listener": {
+      "state": "PASS",
+      "source": "prior_receipt_matching_reported_executable_hash",
+      "exit_code": 0
+    },
+    "session": {
+      "state": "PASS",
+      "exit_code": 0,
+      "canonical_bridge_sha256": "48d8ff30b57b1f4efa74d1d78d8c1904b0aa67e56002210ebd2e282c42564357",
+      "checkout_bridge_sha256": "5e0ac8d112d76520612eae9736cae730e57922115bc3f35673b2a016ad913dfe",
+      "checkout_bytes_match_crlf_conversion": true
+    }
+  },
+  "acceptance": {
+    "native_harness_cases": 28,
+    "listener_prior_labels_counted_again": 0,
+    "restore_reexecuted": false,
+    "references_reexecuted": false,
+    "roku_media": "NOT_RUN"
+  },
+  "successor": {
+    "disposition": "REVALIDATION_REQUIRED",
+    "portable_label_comparison_revision": "047be24dc9915f0fc1eb8feae934c3c150c03b24",
+    "checked_unchanged_fixture_and_bridge_through": "534e91da2f654314efb7ee8cd9b63eba22ba0374",
+    "listener": {
+      "overlap": 9,
+      "later_total": 9,
+      "new_labels": []
+    },
+    "session": {
+      "overlap": 19,
+      "later_total": 31,
+      "new_labels": [
+        "Abandoned response cannot retire successor with reused SID",
+        "Current playlist can recover after an empty read",
+        "Delayed cleanup removes the partial workspace and leaves successor bytes intact",
+        "Exceptional launch retires a partially installed producer",
+        "Exceptional retired launch preserves the successor with reused SID",
+        "Failed response write retires the startup producer",
+        "Failed startup releases only the old producer and late retry cannot queue successor cleanup",
+        "Failure before the first write releases the owned producer",
+        "Rejected cleanup scheduling still removes only the retired workspace",
+        "Replacement acquires ownership during failed producer retirement",
+        "Retired cleanup scheduling is outside the lock",
+        "Retired playlist stops retrying disk reads"
+      ]
+    },
+    "native_cases_transferred": 0
+  },
+  "native_reexecuted": false,
+  "product_acceptance": false
+}
