@@ -1,0 +1,64 @@
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Startup buffering leaves the available source for later"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Stopped before any startup evidence keeps the existing terminal"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"stopped after Playing keeps recovery in the originating channel"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"closed after Playing keeps recovery in the originating channel"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"Exhausted warm source sends terminal state and generation to Home"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"Intentional STOP never consumes an alternate"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Queued terminal from the prior source cannot consume an alternate"}
+PASS {"actual":true,"expected":true,"label":"New source cannot inherit the old source's Playing"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"A nonmatching state cannot consume an alternate"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=error mode= live  errCode= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Owned startup error still tries its previous alternate"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"Without epoch context a warm terminal goes to Home without spending an alternate"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=error mode= live  errCode= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Legacy error without epoch context still tries an alternate"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Observed startup buffering permits alternate on stopped"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Observed startup buffering permits alternate on closed"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"STOP after startup buffering cannot spend the remaining alternate"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Startup without context continues terminal projection"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Startup without another origin projects terminal unchanged"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"New source cannot inherit earlier buffering"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+PASS {"actual":true,"expected":true,"label":"Two origins consume their matching headers in order"}
+PASS {"actual":true,"expected":true,"label":"Internal origin changes keep the original startup watchdog and generation"}
+PASS {"actual":true,"expected":true,"label":"Exhausted startup stops stay with the original watchdog"}
+PASS {"actual":true,"expected":true,"label":"Original watchdog can still dispatch startup recovery"}
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperPlay] isLive= true  fmt= hls  codec= invalid
+[XuperVideo] state=playing mode= live  videoFormat= invalid  audioFormat= invalid
+PASS {"actual":true,"expected":true,"label":"Playing from an alternate retires the initial watchdog"}
+FAILURES= 0
