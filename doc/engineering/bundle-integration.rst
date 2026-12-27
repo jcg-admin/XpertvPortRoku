@@ -131,3 +131,30 @@ reproducción local satisfactoria no sustituye ese resultado. Los fixtures
 ordinarios declaran sus opciones en cada repositorio temporal. La prueba
 de colisión verifica el árbol por objetos Git, sin crear directorios que
 sólo difieran por mayúsculas en el checkout.
+
+Criterio de automatización multiplataforma
+------------------------------------------
+
+Preferir POSIX Shell para orquestaciones Git sencillas y lineales, sin
+convertir el shell en analizador de datos. Git sigue siendo la autoridad:
+resuelve la raíz y los OID, verifica bundles y prerrequisitos, compara
+ancestros, valida objetos, aplica el avance rápido y comprueba la referencia
+remota. El integrador existente ya delega esas operaciones a Git.
+
+Se conserva un solo integrador, escrito en Python y basado en la biblioteca
+estándar. POSIX no especifica un analizador JSON con rechazo de claves
+duplicadas, cálculo SHA-256 sobre el archivo completo ni normalización
+Unicode para comparar capitalizaciones. El shell POSIX tampoco conserva
+registros separados por NUL en variables ni dispone de un lector con
+delimitador NUL estándar. Estos registros permiten inspeccionar nombres
+Git arbitrarios sin separar mal rutas que contengan saltos de línea.
+Los plazos de procesos, el directorio temporal aislado y la limpieza
+ante errores también requieren código adicional o utilidades no portables.
+Git Gate y los controles de publicación existentes seguirían requiriendo
+Python incluso con un orquestador alterno.
+
+No migrar plan/apply/publish mientras no exista una reducción comprobada
+de dependencias o de complejidad. Si se propone una sustitución, exigir
+equivalencia en Linux, macOS y Git Bash de Windows antes del retiro del
+ejecutor vigente: resultados JSON, discrepancias de manifiesto, cadenas
+fuera de orden, checkout sucio, divergencias, colisiones y EOL LF/CRLF.
