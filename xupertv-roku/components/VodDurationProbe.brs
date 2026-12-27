@@ -10,11 +10,12 @@ sub StartVodDurTask(url as String, headers as Dynamic)
     dt.control = "RUN"
 end sub
 sub StopVodDurTask()
-    if m.vodDurTask <> invalid
-        m.vodDurTask.UnobserveField("duration")
-        m.vodDurTask.cancelled = true
-        m.vodDurTask.control = "STOP"
-        m.vodDurTask = invalid
+    retiringTask = m.vodDurTask
+    m.vodDurTask = invalid
+    if retiringTask <> invalid
+        retiringTask.UnobserveField("duration")
+        retiringTask.cancelled = true
+        retiringTask.control = "STOP"
     end if
 end sub
 sub OnVodDurDone(event as Object)
