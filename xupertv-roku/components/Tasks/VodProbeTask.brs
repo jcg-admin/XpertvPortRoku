@@ -40,11 +40,10 @@ function TryHead(url as String, headers as Object) as Boolean
     req.SetMessagePort(port)
     if not req.AsyncGetToString() then return false
     msg = wait(6000, port)
-    if msg = invalid
+    if msg = invalid or type(msg) <> "roUrlEvent"
         req.AsyncCancel()
         return false
     end if
-    if type(msg) <> "roUrlEvent" then return false
     code = msg.GetResponseCode()
     return code >= 200 and code < 300
 end function
