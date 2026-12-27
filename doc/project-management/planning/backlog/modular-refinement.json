@@ -303,7 +303,7 @@
       "entry": "Disposición Desktop caracterizada, contratos de API e identidad de archivos establecidos.",
       "done": "Separar sesiones y transportes conservando contratos de Bridge; Installer queda fuera del sprint.",
       "test": "Pruebas dirigidas y portables sobre fuentes C#; Roku local inicia fuentes compatibles sin Bridge; Windows NTFS se adjudica aparte. Plan de fuentes y controles de salidas propias explícitas sin los EXE o ZIP históricos.",
-      "residual": "Fixtures de listener C# 5 compilados para net48, COMPILED_NOT_RUN; controles portables 7 y 9 en poblaciones separadas. No acredita Windows, WinForms ni la sesión HTTP completa. El despacho Bridge libera clientes cuando la cola rechaza o arroja una excepción; 9 controles con dobles y 9 por loopback. El fixture net48 se compiló, no se ejecutó.",
+      "residual": "Fixtures de listener C# 5 compilados para net48, COMPILED_NOT_RUN; controles portables 7 y 9 en poblaciones separadas. No acredita Windows, WinForms ni la sesión HTTP completa. El despacho Bridge libera clientes cuando la cola rechaza o arroja una excepción; 9 controles con dobles y 9 por loopback. El fixture net48 se compiló, no se ejecutó. El ámbito de liberación del socket empieza antes de configurar timeouts: cuatro controles dirigidos y un ping portable por loopback, no cualificación Windows.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/build-engineering/runs/coord-desktop-layout-fixtures/replay.log",
@@ -342,7 +342,9 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-stop-presentation/before.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-stop-presentation/after.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-tcp-net48/green.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-dispatch-owner/green.log"
+        ".agents/workspace/build-engineering/runs/coord-bridge-dispatch-owner/green.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-client-setup/red.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-client-setup/green.log"
       ],
       "kind": "workstream",
       "group": "desktop-product",
@@ -583,7 +585,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "La preferencia persiste; el ID efectivo, el formato observado y las pistas no pasan a otro contenido.",
       "test": "Dos fuentes con IDs iguales y pistas diferentes, cambio manual y preferencia desconocida.",
-      "residual": "El idioma explícito no español prevalece ante una etiqueta española contradictoria. No acredita preferencia regional estricta, compatibilidad de códec ni audibilidad nativa. La selección nativa no adivina el ordinal con la lista de interfaz incompleta; con tamaños iguales la correspondencia sigue siendo heurística.",
+      "residual": "El idioma explícito no español prevalece ante una etiqueta española contradictoria. No acredita preferencia regional estricta, compatibilidad de códec ni audibilidad nativa. La selección nativa no adivina el ordinal con la lista de interfaz incompleta; con tamaños iguales la correspondencia sigue siendo heurística. En los casos es-ES y es-MX, el idioma explícito prevalece sobre la descripción contradictoria y permite precisar el español genérico: 17 controles, no una regla universal de regiones ni de códecs.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/vod_audio_policy.after.log",
@@ -595,7 +597,9 @@
         "build/roku-only/node/native_audio_preinstall.green.log",
         "build/roku-only/node/native_audio_language.red.log",
         "build/roku-only/node/native_audio_language.green.log",
-        "build/roku-only/node/native_audio_roster.green.log"
+        "build/roku-only/node/native_audio_roster.green.log",
+        "build/roku-only/node/native_audio_region.red.log",
+        "build/roku-only/node/native_audio_region.green.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "preferencia VOD caracterizada; falta acreditar los cambios de pista y dueño en conjunto"
@@ -617,7 +621,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "La fuente retirada no deja duración, temporizador, salto ni SRT pendientes en el nuevo título.",
       "test": "SRT vigente y tardío, apagar pista, pausa, seek de clip corto y cambio de variante.",
-      "residual": "Pausa y seek del callback OnTransport no actúan sobre el video anterior antes de instalar el sucesor. Quedan otros puntos de entrada, obtención SRT, glifos y continuidad nativa. OnSrtParsed consume el dueño antes de retirar el observador; el control de reentrada es sintético.",
+      "residual": "Pausa y seek del callback OnTransport no actúan sobre el video anterior antes de instalar el sucesor. Quedan otros puntos de entrada, obtención SRT, glifos y continuidad nativa. OnSrtParsed consume el dueño antes de retirar el observador; el control de reentrada es sintético. La tarea de subtítulos sólo recibe RUN si existe y se pudo observar: 13 controles locales, sin evidencia física.",
       "acceptance": "not_granted",
       "evidence": [
         "build/roku-only/node/subtitle_utf8.green.log",
@@ -626,7 +630,9 @@
         "build/roku-only/node/vod_fractional_resume.green.log",
         "build/roku-only/node/transport_preinstall.red.log",
         "build/roku-only/node/transport_preinstall.green.log",
-        "build/roku-only/node/subtitle_completion.green.log"
+        "build/roku-only/node/subtitle_completion.green.log",
+        "build/roku-only/node/subtitle_startup.red.log",
+        "build/roku-only/node/subtitle_startup.green.log"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"
@@ -743,7 +749,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/HomeScreen.brs en el corte vigente.",
       "done": "No duplicar páginas ni reemplazar filas válidas; abortar solicitudes al cambiar de sección.",
       "test": "Página parcial, repetición, timeout, cambio de sección y resultado tardío sobre HomeScreen.",
-      "residual": "Un catálogo filtrado vacío permite OK si quedan páginas. Una primera página no vacía con todas sus filas malformadas permite reintento sin avanzar. Quedan transporte real y recorrido físico.",
+      "residual": "Un catálogo filtrado vacío permite OK si quedan páginas. Una primera página no vacía con todas sus filas malformadas permite reintento sin avanzar. Quedan transporte real y recorrido físico. En VOD, bajar desde la última fila visible reutiliza la política de paginación: 14 controles y 52 de regresión, sin cualificación física.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-vod-page-row-shape/green.log",
@@ -760,7 +766,8 @@
         ".agents/workspace/product-characterization/runs/coord-filtered-catalog-continue/hint.red.log",
         ".agents/workspace/product-characterization/runs/coord-filtered-catalog-continue/hint.green.log",
         ".agents/workspace/product-characterization/runs/coord-catalog-intent-and-initial-page/initial-page.red.log",
-        ".agents/workspace/product-characterization/runs/coord-catalog-intent-and-initial-page/initial-page.green.log"
+        ".agents/workspace/product-characterization/runs/coord-catalog-intent-and-initial-page/initial-page.green.log",
+        "tests/roku/GridDirectionTests.brs"
       ],
       "context": "xupertv-roku/components/HomeScreen.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"
