@@ -21,7 +21,7 @@ class DesktopReleasePlanTest(unittest.TestCase):
         self.env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
         bridge = Path("xupertv-desktop/bridge")
         for name in ("XuperTvBridge.cs", "XuperTvBridge.csproj", "BridgeAudioMapping.cs",
-                     "BridgeEncoderArguments.cs", "BridgeHlsReadiness.cs"):
+                     "BridgeEncoderArguments.cs", "BridgeHlsReadiness.cs", "BridgeHttpResponse.cs"):
             relative = bridge / name
             source = ROOT / relative
             target = self.root / relative
@@ -39,6 +39,10 @@ class DesktopReleasePlanTest(unittest.TestCase):
                 content = content.replace(b'<Compile Include="BridgeEncoderArguments.cs" />',
                                           b'<Compile Include="BridgeEncoderArguments.cs" />\n'
                                           b'    <Compile Include="BridgeHlsReadiness.cs" />')
+            if name.endswith(".csproj") and b'<Compile Include="BridgeHttpResponse.cs"' not in content:
+                content = content.replace(b'<Compile Include="BridgeHlsReadiness.cs" />',
+                                          b'<Compile Include="BridgeHlsReadiness.cs" />\n'
+                                          b'    <Compile Include="BridgeHttpResponse.cs" />')
             target.write_bytes(content)
         self.git("init", "-q")
         self.git("config", "--local", "core.autocrlf", "false")
@@ -64,6 +68,7 @@ class DesktopReleasePlanTest(unittest.TestCase):
             "xupertv-desktop/bridge/BridgeAudioMapping.cs",
             "xupertv-desktop/bridge/BridgeEncoderArguments.cs",
             "xupertv-desktop/bridge/BridgeHlsReadiness.cs",
+            "xupertv-desktop/bridge/BridgeHttpResponse.cs",
         ])
         self.assertFalse(any("XprChannelPackage" in flag for flag in plan["bridge"]["msbuild_arguments"]))
         self.assertNotIn("installer", plan)
@@ -111,7 +116,8 @@ class DesktopReleasePlanTest(unittest.TestCase):
         paths = [Path(item["FullPath"]) for item in json.loads(evaluated.stdout)["Items"]["Compile"]]
         self.assertEqual(paths, [project.with_suffix(".cs"), project.with_name("BridgeAudioMapping.cs"),
                                  project.with_name("BridgeEncoderArguments.cs"),
-                                 project.with_name("BridgeHlsReadiness.cs")])
+                                 project.with_name("BridgeHlsReadiness.cs"),
+                                 project.with_name("BridgeHttpResponse.cs")])
 
         restored = msbuild("-t:Restore")
         self.assertEqual(restored.returncode, 0, restored.stdout + restored.stderr)

@@ -25,6 +25,8 @@ class OwnedDesktopInputTest(unittest.TestCase):
                                          b"fixture encoder arguments")
         self.readiness_source = self.write("xupertv-desktop/bridge/BridgeHlsReadiness.cs",
                                            b"fixture HLS readiness")
+        self.http_source = self.write("xupertv-desktop/bridge/BridgeHttpResponse.cs",
+                                      b"fixture HTTP response")
         raw = (TOOLS.parents[1] / "xupertv-desktop/bridge/XuperTvBridge.csproj").read_bytes()
         if b'<Compile Include="BridgeAudioMapping.cs"' not in raw:
             raw = raw.replace(b'<Compile Include="XuperTvBridge.cs" />',
@@ -38,6 +40,10 @@ class OwnedDesktopInputTest(unittest.TestCase):
             raw = raw.replace(b'<Compile Include="BridgeEncoderArguments.cs" />',
                               b'<Compile Include="BridgeEncoderArguments.cs" />\n'
                               b'    <Compile Include="BridgeHlsReadiness.cs" />')
+        if b'<Compile Include="BridgeHttpResponse.cs"' not in raw:
+            raw = raw.replace(b'<Compile Include="BridgeHlsReadiness.cs" />',
+                              b'<Compile Include="BridgeHlsReadiness.cs" />\n'
+                              b'    <Compile Include="BridgeHttpResponse.cs" />')
         self.bridge_project = self.write("xupertv-desktop/bridge/XuperTvBridge.csproj", raw)
 
     def write(self, relative, data):
@@ -59,13 +65,13 @@ class OwnedDesktopInputTest(unittest.TestCase):
             {"path": source.relative_to(self.root).as_posix(),
              "bytes": len(source.read_bytes()),
              "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
-            for source in (self.bridge_source, self.audio_source, self.encoder_source, self.readiness_source)
+            for source in (self.bridge_source, self.audio_source, self.encoder_source, self.readiness_source, self.http_source)
         ])
 
     def test_canonical_project_requires_all_compile_members(self):
         original = self.bridge_project.read_bytes()
         for required in ("XuperTvBridge.cs", "BridgeAudioMapping.cs", "BridgeEncoderArguments.cs",
-                         "BridgeHlsReadiness.cs"):
+                         "BridgeHlsReadiness.cs", "BridgeHttpResponse.cs"):
             declaration = f'<Compile Include="{required}" />'.encode("ascii")
             self.assertIn(declaration, original)
             with self.subTest(required=required):
@@ -75,23 +81,23 @@ class OwnedDesktopInputTest(unittest.TestCase):
 
     def test_unexpected_compile_sequence_is_not_admitted(self):
         original = self.bridge_project.read_bytes()
-        changed = original.replace(b"BridgeEncoderArguments.cs", b"__ENCODER__").replace(
-            b"BridgeHlsReadiness.cs", b"BridgeEncoderArguments.cs").replace(
-            b"__ENCODER__", b"BridgeHlsReadiness.cs")
+        changed = original.replace(b"BridgeHlsReadiness.cs", b"__READINESS__").replace(
+            b"BridgeHttpResponse.cs", b"BridgeHlsReadiness.cs").replace(
+            b"__READINESS__", b"BridgeHttpResponse.cs")
         self.bridge_project.write_bytes(changed)
         with self.assertRaisesRegex(ValueError, "compile source"):
             crossbuild.source_plan(self.root)
 
     def test_extra_or_nonliteral_compile_members_fail(self):
         original = self.bridge_project.read_bytes()
-        expected = b'<Compile Include="BridgeHlsReadiness.cs" />'
+        expected = b'<Compile Include="BridgeHttpResponse.cs" />'
         for extra in (
             b'<Compile Include="" />',
             b'<Compile Include="*.cs" />',
-            b'<Compile Include="bridgehlsreadiness.cs" />',
-            b'<Compile Include="sub/BridgeHlsReadiness.cs" />',
-            b'<Compile Include="BridgeHlsReadiness.cs" Condition="false" />',
-            b'<Compile Include="BridgeHlsReadiness.cs"><Link>Other.cs</Link></Compile>',
+            b'<Compile Include="bridgehttpresponse.cs" />',
+            b'<Compile Include="sub/BridgeHttpResponse.cs" />',
+            b'<Compile Include="BridgeHttpResponse.cs" Condition="false" />',
+            b'<Compile Include="BridgeHttpResponse.cs"><Link>Other.cs</Link></Compile>',
             expected + b'<Compile Include="More.cs" />',
             expected + expected,
         ):
@@ -101,7 +107,7 @@ class OwnedDesktopInputTest(unittest.TestCase):
                     crossbuild.source_plan(self.root)
 
     def test_missing_companion_source_fails_even_if_declared(self):
-        for source in (self.audio_source, self.encoder_source, self.readiness_source):
+        for source in (self.audio_source, self.encoder_source, self.readiness_source, self.http_source):
             with self.subTest(source=source):
                 raw = source.read_bytes()
                 source.unlink()
