@@ -1651,7 +1651,7 @@ end sub
 function CurPos() as Integer
     p = m.video.position
     if p = invalid then return 0
-    return p
+    return Int(p)
 end function
 sub FlashAV(msg as String)
     m.avInfo.text = msg
