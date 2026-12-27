@@ -117,6 +117,7 @@ sub Main()
     end for
     CheckSettingsPagination()
     CheckFilteredPageFailure()
+    CheckFirstPageRetryFromRemote()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -208,5 +209,28 @@ sub CheckFilteredPageFailure()
         end if
         check_value(failureKind + " preserves cached rows and the explicit retry", true, m.itemTask = invalid and not m.vodLoadingMore and m.vodFailedPage = 3 and m.vodPage = 2 and m.rawItems.Count() = 2 and FormatJson(m.requests) = "[2,3]")
         check_value(failureKind + " removes the ownerless spinner", "empty", m.gridState)
+    end for
+end sub
+
+sub LoadItemsForCurrentCategory()
+    m.retryCalls += 1
+    m.gridState = "loading"
+    LoadVodPage(1)
+end sub
+sub CheckFirstPageRetryFromRemote()
+    for each focusRegion in ["cats", "grid"]
+        PreparePage()
+        m.region = focusRegion
+        m.rawItems = []
+        m.items = []
+        m.pendingVodPage = 1
+        m.vodPage = 0
+        m.requests = [1]
+        m.retryCalls = 0
+        OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
+        check_value(focusRegion + " first-page timeout shows an error", "error", m.gridState)
+        Select_()
+        Select_()
+        check_value(focusRegion + " advertised OK retries page one exactly once", true, m.retryCalls = 1 and FormatJson(m.requests) = "[1,1]" and m.gridState = "loading")
     end for
 end sub

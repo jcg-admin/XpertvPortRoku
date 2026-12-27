@@ -6,10 +6,10 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [brs, source, phase] = process.argv.slice(2);
-assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "filtered-red", "filtered-page-red", "green"].includes(phase));
+assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "filtered-red", "filtered-page-red", "first-page-red", "green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
-  "ApplyVodFilter", "EnsureRowVisible", "EnterContent", "RetireCatalogItemTask"];
+  "ApplyVodFilter", "EnsureRowVisible", "EnterContent", "RetireCatalogItemTask", "Select_"];
 const optional = {
   RetryFailedVodPage: "function RetryFailedVodPage() as Boolean\nreturn false\nend function",
   VodPartialPageNotice: 'function VodPartialPageNotice() as String\nreturn ""\nend function',
@@ -31,11 +31,13 @@ const check = readFileSync(new URL("../../../tests/roku/check_value.brs", import
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-partial-"));
 try {
   const program = join(dir, "Probe.brs");
-  const settingsCases = ["settings-red", "filtered-red", "filtered-page-red", "green"].includes(phase);
+  const settingsCases = ["settings-red", "filtered-red", "filtered-page-red", "first-page-red", "green"].includes(phase);
   const executableFixture = settingsCases ? fixture : fixture.replace("    CheckSettingsPagination()", "");
-  const filtered = ["filtered-page-red", "green"].includes(phase)
+  const filtered = ["filtered-page-red", "first-page-red", "green"].includes(phase)
     ? executableFixture : executableFixture.replace("    CheckFilteredPageFailure()", "");
-  writeFileSync(program, [...blocks, filtered, check].join("\n"));
+  const remoteRetry = ["first-page-red", "green"].includes(phase)
+    ? filtered : filtered.replace("    CheckFirstPageRetryFromRemote()", "");
+  writeFileSync(program, [...blocks, remoteRetry, check].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
@@ -46,7 +48,8 @@ try {
     ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS","FAIL","FAIL"] :
     phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : phase === "settings-red" ? [...Array(12).fill("PASS"), "PASS", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL"] :
     phase === "filtered-red" ? [...Array(21).fill("PASS"), "FAIL", "PASS"] :
-    phase === "filtered-page-red" ? [...Array(25).fill("PASS"), "FAIL", "PASS", "PASS", "FAIL"] : Array(29).fill("PASS"));
+    phase === "filtered-page-red" ? [...Array(25).fill("PASS"), "FAIL", "PASS", "PASS", "FAIL"] :
+    phase === "first-page-red" ? [...Array(30).fill("PASS"), "FAIL", "PASS", "PASS"] : Array(33).fill("PASS"));
   const fails = outcomes.filter(result => result === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));
   console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);
