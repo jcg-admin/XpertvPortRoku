@@ -54,5 +54,56 @@ sub Main()
     ConfigureList("movies", "grid")
     ClearHistoryMemory()
     check_value("Other grids retain content", 1, m.items.count())
+    CheckClearedHistoryCache()
     print "FAILURES="; m.failures
+end sub
+
+function FinishedProbeNode() as Object
+    return m.node
+end function
+function FinishedProbeValue() as Boolean
+    return true
+end function
+function SameHistoryProbe(other as Object) as Boolean
+    return m.identity = other.identity
+end function
+function ItemCode(item as Object) as String
+    return item.contentId
+end function
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value
+end function
+function VodCodecForItem(item as Object) as String
+    return "H.264/AVC"
+end function
+function CatalogViewportOffset(row as Integer, offset as Integer, visible as Integer) as Integer
+    return offset
+end function
+function GRID_COLS() as Integer
+    return 4
+end function
+function VisRows() as Integer
+    return 2
+end function
+sub ScheduleGridCodecProbe()
+    m.scheduledProbes += 1
+end sub
+sub CheckClearedHistoryCache()
+    ConfigureList("history", "grid")
+    m.rawItems = [{contentId:"cleared-history", name:"synthetic history row"}]
+    m.items = m.rawItems
+    m.vodFilter = "only_h264"
+    m.codecProbeGen = 2
+    m.codecProbeTask = {identity:"history",generation:2,IsSameNode:SameHistoryProbe}
+    m.scheduledProbes = 0
+    prior = m.codecProbeTask
+    ClearHistoryMemory()
+    check_value("Clearing History also clears its underlying rows", 0, m.rawItems.Count())
+    OnGridCodecProbeDone({node:prior,GetRoSGNode:FinishedProbeNode,GetData:FinishedProbeValue})
+    check_value("Late filter refresh cannot resurrect the cleared rows", true, m.items.Count() = 0 and m.gridState = "empty" and m.codecProbeTask = invalid and m.scheduledProbes = 0)
+    ConfigureList("movies", "grid")
+    m.rawItems = [{contentId:"current-catalog"}]
+    ClearHistoryMemory()
+    check_value("Clearing History elsewhere keeps the current catalog rows", true, m.rawItems.Count() = 1 and m.rawItems[0].contentId = "current-catalog")
 end sub
