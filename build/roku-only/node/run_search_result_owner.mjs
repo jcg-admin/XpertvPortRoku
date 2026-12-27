@@ -6,13 +6,21 @@ import {tmpdir} from "node:os";
 import {dirname, join, resolve} from "node:path";
 
 const [interpreter, path, phase] = process.argv.slice(2);
-assert.ok(["red", "green"].includes(phase));
+assert.ok(["red", "retry-red", "green"].includes(phase));
 let source = readFileSync(path, "utf8");
-if (!/^sub RetireSearchTask\(/mi.test(source) && phase === "green") {
+if (!/^sub RetireSearchTask\(/mi.test(source) && phase !== "red") {
   source += "\n" + readFileSync(join(dirname(path), "SearchCatalog.brs"), "utf8");
 }
 const nodes = [...source.matchAll(/^(?:sub|function) (?:OnSearchResp|OnSearchErr|TakeOwnedSearchTask|AppendSearchRows|IsLocked)\([^\r\n]*\)[\s\S]*?^end (?:sub|function)/gm)];
-assert.equal(nodes.length, phase === "green" ? 5 : 4);
+assert.equal(nodes.length, phase === "red" ? 4 : 5);
+const retryNames = ["Select_", "RunSearch", "RetireSearchTask"];
+if (phase !== "red") {
+  for (const name of retryNames) {
+    const matches = [...source.matchAll(new RegExp("^sub " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end sub", "gm"))];
+    assert.equal(matches.length, 1, name);
+    nodes.push(matches[0]);
+  }
+}
 const utilities = readFileSync(join(dirname(path), "../source/ChannelUtilities.brs"), "utf8");
 const stringify = utilities.match(/^function SafeStr\([^\r\n]*\)[\s\S]*?^end function/gm);
 assert.equal(stringify?.length, 1);
@@ -22,15 +30,23 @@ try {
   writeFileSync(join(lab, "manifest"), "title=Search response ownership\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
   writeFileSync(entry, [...nodes.map((node) => node[0]), ...stringify, ...["SearchResultOwnerTests.brs", "check_value.brs"]
-    .map((name) => readFileSync(new URL(name, fixtureRoot), "utf8"))].join("\n"));
+    .map((name) => {
+      const fixture = readFileSync(new URL(name, fixtureRoot), "utf8");
+      return phase === "red" ? fixture.replace("    CheckSearchRetry()", "") : fixture;
+    })].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const rows = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
-  assert.equal(rows.length, 20);
-  assert.equal(rows.filter((m) => m === "FAIL").length, phase === "red" ? 2 : 0);
+  if (phase === "red") {
+    assert.equal(rows.length, 20);
+    assert.equal(rows.filter((m) => m === "FAIL").length, 2);
+  } else {
+    assert.deepEqual(rows, phase === "retry-red" ?
+      [...Array(21).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL", "PASS"] : Array(26).fill("PASS"));
+  }
 } finally {
   rmSync(lab, {recursive:true, force:true});
 }

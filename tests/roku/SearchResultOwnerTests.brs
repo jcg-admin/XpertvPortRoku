@@ -96,5 +96,56 @@ sub Main()
     check_value("Search preserves parental exclusions across groups", 2, m.items.Count())
     check_value("Allowed movie still precedes allowed series", "Pelicula", m.items[0].title)
     check_value("Allowed series follows directly", "Serie", m.items[1].title)
+    CheckSearchRetry()
     print "FAILURES=";m.failures
+end sub
+
+sub ObserveSearchField(field as String, callback as String)
+end sub
+function Api_OpTask(operation as String, args as Object) as Object
+    m.searchRequests.Push({operation:operation, term:args.value, page:args.page})
+    return {key:"retry", IsSameNode:SearchFixtureMatch, ObserveField:ObserveSearchField}
+end function
+function IsLiveSection(section as String) as Boolean
+    return section = "vivo"
+end function
+sub RenderRail()
+end sub
+sub LoadItemsForCurrentCategory()
+    m.categoryRequests += 1
+end sub
+sub ShowSearchDialog()
+    m.keyboardShows += 1
+end sub
+sub ConfigureSearchRetry(section as String, term as Dynamic)
+    ConfigureFixture(section)
+    m.region = "grid"
+    m.lastSearch = term
+    m.searchRequests = []
+    m.sectionTitle = {text:""}
+    m.categoryRequests = 0
+    m.keyboardShows = 0
+end sub
+sub CheckSearchRetry()
+    ConfigureSearchRetry("search", "Título de prueba")
+    retired = m.searchTask
+    OnSearchErr(ResultEvent(retired, "http_503"))
+    check_value("Owned search failure offers recovery", "error", m.gridState)
+    Select_()
+    Select_()
+    check_value("OK retries the retained term only once", true, m.searchRequests.Count() = 1 and m.searchRequests[0].operation = "search" and m.searchRequests[0].term = "Título de prueba" and m.searchRequests[0].page = 1 and m.categoryRequests = 0)
+    OnSearchResp(ResultEvent(retired, "Anterior"))
+    check_value("Retired search cannot replace the retry", 0, m.parseCount)
+    if m.searchTask <> invalid then OnSearchResp(ResultEvent(m.searchTask, "Coincidencia nueva"))
+    check_value("New owner updates the search results", "Coincidencia nueva", m.items[0].title)
+
+    ConfigureSearchRetry("search", invalid)
+    OnSearchErr(ResultEvent(m.searchTask, "http_503"))
+    Select_()
+    check_value("Without a term OK opens search instead of loading a category", true, m.keyboardShows = 1 and m.searchRequests.Count() = 0 and m.categoryRequests = 0)
+
+    ConfigureSearchRetry("vod", "Búsqueda anterior")
+    m.gridState = "error"
+    Select_()
+    check_value("VOD grid errors continue retrying the category", true, m.categoryRequests = 1 and m.searchRequests.Count() = 0)
 end sub
