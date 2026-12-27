@@ -1,0 +1,11 @@
+PASS {"actual":true,"expected":true,"label":"Non-stop command preserves current feedback"}
+PASS {"actual":true,"expected":true,"label":"Stop still clears video and advances both generations"}
+PASS {"actual":false,"expected":false,"label":"Stop clears on-screen feedback"}
+PASS {"actual":true,"expected":true,"label":"Stop detaches and retires the feedback timer"}
+PASS {"actual":true,"expected":true,"label":"Stop hides both playback OSDs immediately"}
+PASS {"actual":true,"expected":true,"label":"Stop detaches the OSD timer observer"}
+PASS {"actual":true,"expected":true,"label":"Queued old OSD fire cannot hide a newly shown overlay"}
+PASS {"actual":"ready,error","expected":"ready,error","label":"Stop removes both Live proxy observers"}
+PASS {"actual":true,"expected":true,"label":"Stop revokes the Live proxy before detaching its observers"}
+FAILURES= 0
+SUMMARY proxy-green 9 PASS 0 FAIL

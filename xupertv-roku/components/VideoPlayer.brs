@@ -1655,10 +1655,7 @@ sub OnControlChanged(event as Object)
                 m.bridgeSessionHost = ""
             end if
         end if
-        if m.proxyTask <> invalid
-            m.proxyTask.control = "STOP"
-            m.proxyTask = invalid
-        end if
+        RetireProxyForVod()
     end if
 end sub
 sub SetVodPlaybackState(value as String)
