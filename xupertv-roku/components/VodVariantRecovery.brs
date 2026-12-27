@@ -1,0 +1,33 @@
+function TryNextVodVariant(reason as String) as Boolean
+    if m.vodVariants = invalid then return false
+    nextIdx = FindNextDirectVodVariant(m.vodVariants, m.vodVariantIdx, m.hardwareInfo)
+    if nextIdx >= 0
+        RetireVodSelection()
+        m.vodVariantIdx = nextIdx
+        m.vodUrlIdx = 0
+        m.vodIgnoreTerminal = true
+        m.vodSourceInstalled = false
+        m.playingVod = false
+        SetVodPlaybackState("PLAYBACK_LOADING")
+        SetPlaybackUiState("loading")
+        m.vodFallbackTimer = CreateObject("roSGNode", "Timer")
+        m.vodFallbackTimer.duration = 0.25
+        m.vodFallbackTimer.repeat = false
+        m.vodFallbackTimer.ObserveField("fire", "OnVodFallbackTimer")
+        m.vodFallbackTimer.control = "start"
+        return true
+    end if
+    if not m.bridgeUsed and m.bestBridgeVariant <> invalid and ReadVideoBridgeHost() <> ""
+        print "[XuperBridge] Pistas directas fallaron ("; reason; "); intentando integración opcional"
+        TryStartVodViaBridge(m.bestBridgeVariant)
+        return true
+    end if
+    return false
+end function
+sub OnVodFallbackTimer(event as Object)
+    if m.vodFallbackTimer = invalid then return
+    if not m.vodFallbackTimer.isSameNode(event.GetRoSGNode()) then return
+    m.vodFallbackTimer.control = "stop"
+    m.vodFallbackTimer = invalid
+    PlayVodUrl()
+end sub

@@ -20,15 +20,16 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
-const parts = [routine(player, "TryNextVodVariant"), routine(player, "OnVodFallbackTimer"),
+const path = join(source, "components/VodVariantRecovery.brs");
+const recovery = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
+const parts = [routine(recovery, "TryNextVodVariant"), routine(recovery, "OnVodFallbackTimer"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"),
   readFileSync(new URL("vod_fallback_capability_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
-if (player.includes("FindNextDirectVodVariant(")) {
+if (recovery.includes("FindNextDirectVodVariant(")) {
   parts.push(routine(read("source/VodFallbackSelection.brs"), "FindNextDirectVodVariant"));
 }
-if (player.includes("ReadVideoBridgeHost(")) {
+if (recovery.includes("ReadVideoBridgeHost(")) {
   parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-fallback-capability-"));
