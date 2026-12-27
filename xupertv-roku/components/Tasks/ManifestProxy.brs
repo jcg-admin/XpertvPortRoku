@@ -45,6 +45,7 @@ sub RunProxy()
     m.candIdx  = 0
     m.hits     = 0
     m.hasServedMedia = false
+    m.coldNativeHandoffPending = false
     m.segKeys  = []       ' índices locales únicos en orden de aceptación
     m.segBlk   = {}       ' contador -> bloque de texto del segmento (#EXTINF + url, etc.)
     m.idxOf    = {}       ' contador -> indice de secuencia (MEDIA-SEQUENCE monotono)
@@ -82,6 +83,12 @@ sub ServeOne(c as Object)
         end if
         sleep(5)
     end for
+    if got and m.coldNativeHandoffPending = true
+        ' No sustituir el par publicado mientras su dueño recibe el aviso.
+        SendManifest(c, "")
+        c.Close()
+        return
+    end if
     if got
         m.top.coldNativeRequest = {}
         body = AccumulateAndBuild()
@@ -94,7 +101,10 @@ sub ServeOne(c as Object)
                     if Left(prefix, 7) <> "http://" and Left(prefix, 8) <> "https://"
                         m.directHandoffReason = "relative_segments_require_native"
                         m.requiresDirectMaster = true
-                        if m.candIdx <> invalid and m.candIdx > 0 then m.top.coldNativeRequest = {url: m.srcUrl, headers: m.headers}
+                        if m.candIdx <> invalid and m.candIdx > 0
+                            m.top.coldNativeRequest = {url: m.srcUrl, headers: m.headers}
+                            m.coldNativeHandoffPending = true
+                        end if
                         body = ""
                         exit for
                     end if
