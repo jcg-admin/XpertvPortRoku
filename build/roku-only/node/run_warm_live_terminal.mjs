@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-promotion", "red-content", "red-cold-alternate", "red-pending", "pending", "red-consume", "green-consume", "green"].includes(phase),
+assert.ok(source && brs && ["red", "red-promotion", "red-content", "red-cold-alternate", "red-pending", "pending", "red-consume", "green-consume", "red-relative-refresh", "green-relative-refresh", "green"].includes(phase),
   "Usage: node run_live_current_error.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -27,7 +27,8 @@ const watchdogPath = join(source, "components/VodPlaybackWatchdog.brs");
 const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
 const trans = read("components/LiveManifestTransport.brs");
 const consume = phase.endsWith("consume");
-const parts = [`function CheckColdQueueConsumption() as Boolean\nreturn ${consume}\nend function`, `function CheckPendingNativeHandoff() as Boolean\nreturn ${phase.endsWith("pending")}\nend function`, routine(player, "OnVideoState"), routine(trans, "OnProxyError"), routine(trans, "RetireProxyForVod"), routine(projection, "SetPlaybackUiState"),
+const relativeRefresh = phase.endsWith("relative-refresh");
+const parts = [`function CheckWarmRelativeRefresh() as Boolean\nreturn ${relativeRefresh}\nend function`, `function CheckColdQueueConsumption() as Boolean\nreturn ${consume}\nend function`, `function CheckPendingNativeHandoff() as Boolean\nreturn ${phase.endsWith("pending")}\nend function`, routine(player, "OnVideoState"), routine(trans, "OnProxyError"), routine(trans, "RetireProxyForVod"), routine(projection, "SetPlaybackUiState"),
   readFileSync(new URL("WarmLiveTerminalFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (watchdog.includes("sub OnVodWatchdog(")) {
@@ -54,6 +55,7 @@ try {
   if (phase.endsWith("pending")) expected.splice(37, 0, phase === "red-pending" ? "FAIL" : "PASS");
   if (phase === "red-pending") expected[39] = "FAIL";
   if (consume) expected.push(...(phase === "red-consume" ? ["FAIL", "FAIL"] : ["PASS", "PASS"]), ...Array(3).fill("PASS"));
+  if (relativeRefresh) expected.splice(36, 0, "PASS", ...(phase === "red-relative-refresh" ? Array(3).fill("FAIL") : Array(3).fill("PASS")), "PASS", "PASS");
   const fails = expected.filter((outcome) => outcome === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

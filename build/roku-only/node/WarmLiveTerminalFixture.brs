@@ -69,7 +69,9 @@ sub Main()
     m.playingVod = false
     m.video = {id:"active-video",IsSameNode:match_proxy,state:"error", content:{},playbackNoticeEpoch:1}
     lf = Chr(10)
-    for each kind in ["master", "missing_map", "fresh_media", "new_promotion", "different_video_url", "ambiguous_url"]
+    recoveryKinds = ["master", "missing_map", "fresh_media", "new_promotion", "different_video_url", "ambiguous_url"]
+    if CheckWarmRelativeRefresh() then recoveryKinds.Push("relative_refresh")
+    for each kind in recoveryKinds
         ResetWindow()
         m.top = {id:"proxy", generation:11, control:"RUN",UnobserveField:IgnoreProxyRemoval}
         m.proxyTask = m.top
@@ -98,8 +100,13 @@ sub Main()
         ServeOne(client)
         check_value(kind + ": backup got promoted by real TS ingestion", true, m.candIdx = 1 and m.srcUrl = m.secondary)
         m.second = "#EXTM3U" + lf + "#EXT-X-STREAM-INF:BANDWIDTH=1200000" + lf + "video/low.m3u8" + lf
+        if kind = "relative_refresh" then m.second = MediaPlaylist("9").Replace("https://media.invalid/", "")
         ServeOne(client)
-        check_value(kind + ": master served the retained window", true, Instr(1,m.servedBody,"live_8.ts") > 0)
+        if kind = "relative_refresh"
+            check_value("A relative refresh keeps the absolute window without issuing immediate handoff", true, Instr(1,m.servedBody,"https://media.invalid/live_8.ts") > 0 and Instr(1,m.servedBody,"live_9.ts") = 0 and m.nextIdx = 2 and m.top.error = invalid)
+        else
+            check_value(kind + ": master served the retained window", true, Instr(1,m.servedBody,"live_8.ts") > 0)
+        end if
         if kind = "fresh_media"
             m.second = MediaPlaylist("9")
             ServeOne(client)
@@ -119,7 +126,7 @@ sub Main()
         OnVideoState(notice)
         selected = head + ":earlier"
         expectedRemaining = m.secondary
-        if kind = "master"
+        if kind = "master" or kind = "relative_refresh"
             selected = m.secondary + ":active"
             expectedRemaining = head
         end if
