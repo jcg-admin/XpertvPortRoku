@@ -77,7 +77,17 @@ function IsValidUtf8(ba as Object, start as Integer) as Boolean
             if i + 2 >= n then return false
             if ba[i+1] < 128 or ba[i+1] > 191 then return false
             if ba[i+2] < 128 or ba[i+2] > 191 then return false
+            if b = 224 and ba[i+1] < 160 then return false
+            if b = 237 and ba[i+1] > 159 then return false
             i = i + 3
+        else if b >= 240 and b <= 244
+            if i + 3 >= n then return false
+            if ba[i+1] < 128 or ba[i+1] > 191 then return false
+            if ba[i+2] < 128 or ba[i+2] > 191 then return false
+            if ba[i+3] < 128 or ba[i+3] > 191 then return false
+            if b = 240 and ba[i+1] < 144 then return false
+            if b = 244 and ba[i+1] > 143 then return false
+            i = i + 4
         else
             return false
         end if
