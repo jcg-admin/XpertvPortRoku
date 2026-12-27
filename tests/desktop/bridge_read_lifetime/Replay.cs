@@ -14,6 +14,19 @@ internal static partial class Replay
                 bytes[1] != 42 || bytes[2] != 9)
                 throw new InvalidOperationException("Read bytes mismatch");
         }
+        string playlist = Path.Combine(args[0], "playlist.fixture");
+        const string expected = "#EXTM3U\n# Título sintético\n";
+        File.WriteAllText(playlist, expected, new System.Text.UTF8Encoding(true));
+        if (ReadSharedText(playlist) != expected) throw new InvalidOperationException("Playlist text mismatch");
+        Console.WriteLine("PASS UTF-8 playlist removes the encoding marker and preserves the text");
+        string empty = Path.Combine(args[0], "empty.fixture");
+        string absent = Path.Combine(args[0], "absent.fixture");
+        File.WriteAllBytes(empty, new byte[0]);
+        byte[] emptyBytes = ReadSharedBytes(empty);
+        if (emptyBytes == null || emptyBytes.Length != 0 || ReadSharedBytes(absent) != null ||
+            ReadSharedText(empty) != "" || ReadSharedText(absent) != "")
+            throw new InvalidOperationException("Empty and missing file contracts changed");
+        Console.WriteLine("PASS Empty bytes differ from a missing segment; text retains its sentinel");
         int live = 0;
         foreach (string fd in Directory.EnumerateFiles("/proc/self/fd"))
             if (new FileInfo(fd).LinkTarget == path) live++;

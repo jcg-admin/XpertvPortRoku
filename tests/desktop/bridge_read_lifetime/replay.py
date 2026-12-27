@@ -26,7 +26,9 @@ def main():
     output.mkdir()
     original = src.read_bytes()
     text = original.decode("utf-8-sig")
-    start = text.index("        private static byte[] ReadSharedBytes")
+    playlist_start = text.index("        private static string ReadSharedText")
+    start = text.index("        private static byte[] ReadSharedBytes", playlist_start)
+    playlist = text[playlist_start:start]
     stop = text.index("        private static bool ReadHttpRequest", start)
     fragment = text[start:stop]
     if args.mutant:
@@ -39,8 +41,8 @@ def main():
                                      "; retained.Add(fs);"))
     declarations = output / "Declarations.cs"
     declarations.write_text(
-        "using System; using System.IO; using System.Threading;\n"
-        "internal static partial class Replay {\n" + fragment + "}\n"
+        "using System; using System.IO; using System.Text; using System.Threading;\n"
+        "internal static partial class Replay {\n" + playlist + fragment + "}\n"
     )
     config = output / "Replay.runtimeconfig.json"
     config.write_text('{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"8.0.34"}}}')
