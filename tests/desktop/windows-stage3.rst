@@ -191,7 +191,9 @@ WinForms, procesos FFmpeg de una sesión real ni el criterio ACL D05.
 
 Conserva las etiquetas exactas y el recibo de ambos archivos C# del
 arnés de sesión, no sólo el total ni la huella del ejecutable. Compilar el fixture
-no es ejecutar net48. Si faltan los insumos, registra ``NOT_RUN``; no
+no es ejecutar net48. El recibo ``COMPILED_NOT_RUN`` sólo acredita
+compilación; registra por separado salida y etiquetas de ``Replay.exe``.
+Si faltan los insumos, registra ``NOT_RUN``; no
 uses otro runtime como sustituto.
 
 BrightScript, FFmpeg, entrega HLS y huellas

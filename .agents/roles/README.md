@@ -49,6 +49,47 @@ conceden reservas, permisos ni capacidad adicionales.
 - [Quality](quality-engineer.md) · Quality Engineering
 - [Documentación](documentation-engineer.md) · Documentation Engineering
 
+## Activar un perfil desde Git
+
+Lo permanente es la definición del perfil, no su instancia ni su contexto.
+El perfil fija cuándo delegar, quién es responsable, qué contratos y rutas
+puede atender, qué excluye, qué Skills aplicar, qué comprobaciones lo
+validan y a quién entrega. No lleva credenciales, estado del trabajo,
+IDs de sesión, configuración de un motor ni autoridad para publicar.
+
+1. Fija la revisión base y completa el [encargo autónomo](../context/assignment-template.md).
+   Incluye la tarea, las entradas disponibles, rutas reservadas, controles,
+   entregable, criterio de salida y siguiente revisión. El encargo debe
+   bastar sin la conversación que lo originó.
+2. En una instancia del mecanismo disponible, carga en este orden
+   `AGENTS.md`, el índice y el perfil en el SHA fijado, y el encargo.
+   Carga sólo los `SKILL.md` pertinentes y las referencias que exija
+   el criterio. `git show "$base:$profile"` lee la definición exacta
+   sin depender del checkout en uso. Esto no es descubrimiento automático.
+3. Usa un worktree o una copia aislada para escribir; para reproducir de
+   forma independiente basta un conjunto de blobs exactos. Corre el
+   comando de aceptación y anota entorno, salida y límites. Para una
+   refactorización, caracteriza antes y después; para un defecto conserva
+   el fallo observado y el control que pasa. No inventes un RED.
+4. Entrega evidencia y cambios recuperables con base y huella. Coordinación
+   concilia el árbol integrado y Calidad verifica el alcance de manera
+   independiente. Libera las rutas al terminar o deja un relevo explícito.
+   Una instancia cerrada no es una tarea aceptada.
+
+El patrón combina el encargo autocontenido y las Skills comprobables de
+Modern Agent (lecciones 14 y 16), las rondas con roles separados de LLM
+Architect (lección 09) y el relevo recuperable de Thyrox (anexo swarm,
+secciones 4, 6 y 7). De Qwen se utiliza la separación visible entre
+[perfil de pruebas](https://github.com/QwenLM/qwen-code/blob/main/.qwen/agents/test-engineer.md)
+y [procedimiento](https://github.com/QwenLM/qwen-code/blob/main/.qwen/skills/structured-debugging/SKILL.md);
+el formato de Skill es el de Agent Skills. No se requiere un adaptador,
+scheduler ni almacén de tareas adicional.
+
+La [reproducción con instancias nuevas](../workspace/product-characterization/runs/coord-profile-activation/verification.md)
+registra la revisión y el resultado de los 11 perfiles. Comprobar un perfil
+por esta vía valida que puede reactivarse, no que toda su función esté
+cubierta ni que se haya cualificado el producto.
+
 ## Roku Engineering
 
 - **Responsabilidad y alcance:** evolucionar el canal, SceneGraph y su autonomía
