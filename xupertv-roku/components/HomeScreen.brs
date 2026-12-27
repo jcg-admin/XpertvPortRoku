@@ -3719,8 +3719,10 @@ sub PinScheduleReset(dlg as Object, message as String)
 end sub
 sub OnPinResetFire(event as Object)
     timer = event.GetRoSGNode()
-    if timer <> invalid then timer.UnobserveField("fire")
+    if timer = invalid or m.pinResetTimer = invalid then return
+    if not timer.IsSameNode(m.pinResetTimer) then return
     m.pinResetTimer = invalid
+    timer.UnobserveField("fire")
     dlg = m.pinResetDlg
     m.pinResetDlg = invalid
     if dlg = invalid or m.pinDlg = invalid or not dlg.isSameNode(m.pinDlg) then return
