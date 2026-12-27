@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 import sys
 from pathlib import Path as _ToolPath
 sys.path.insert(0, str(_ToolPath(__file__).resolve().parents[1]))
@@ -132,6 +133,20 @@ class Publication(unittest.TestCase):
         old, new = self.fixture()
         for source in (REF, new):
             self.hook("origin", OWN, True, f"{source} {new} {REF} {old}\n")
+
+    def test_valid_hook_input_survives_forced_text_newline_translation(self):
+        old, new = self.fixture()
+        real_run = subprocess.run
+
+        def force_crlf_in_text_stdin(*args, **kwargs):
+            # Modela el transporte de texto nativo de Windows sin requerirlo.
+            value = kwargs.get("input")
+            if kwargs.get("text") and isinstance(value, str):
+                kwargs["input"] = value.replace("\n", "\r\n")
+            return real_run(*args, **kwargs)
+
+        with patch.object(subprocess, "run", side_effect=force_crlf_in_text_stdin):
+            self.hook("origin", OWN, True, f"{REF} {new} {REF} {old}\n")
 
     def test_invalid_ranges_refspecs_and_empty_input(self):
         old, new = self.fixture()
