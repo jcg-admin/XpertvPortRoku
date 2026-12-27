@@ -860,7 +860,8 @@
   "assignment_reconciliation": ".agents/workspace/agent-engineering/runs/coord-as-is-readiness/assignment-reconciliation.json",
   "notes": [
     "No se ha conciliado exhaustivamente la población preliminar de 91 entradas; se conservan las 13 unidades contractuales originales y 12 líneas de control verificadas.",
-    "C05 y C06 son trabajo futuro dependiente, no diseño TO-BE ya aprobado.",
+    "La ficha histórica C05/C06 y sus criterios originales no se reescriben. Para la ejecución vigente de C06, aplicar doc/project-management/planning/quality/c06-operational-scope.json y doc/project-management/planning/backlog/own-distribution-sprint.json.",
+    "El cierre de distribución exige los entregables versionados ZIP Roku y EXE Bridge desde fuente adjudicada, manifiesto y SHA-256 verificables, seguida de cualificación independiente Roku físico y Windows/net48. Bridge es opcional en operación. Installer Desktop y OTA están fuera del alcance. Consultar doc/engineering/build.rst; este vínculo no concede aceptación ni autoriza construir o distribuir.",
     "Las vistas derivadas por Worker son sugerencias de refinamiento; no son Execution Backlogs autorizados.",
     "No hay nuevas actividades ejecutables por Workers."
   ]

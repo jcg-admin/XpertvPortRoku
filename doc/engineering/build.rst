@@ -47,6 +47,34 @@ del objeto Git es local; un recibo consistente no acredita una autorización
 ni funcionamiento nativo. Para el PE/CLR Bridge, usa
 ``python -B .agents/tools/desktop_check.py --bridge RUTA_EXE``.
 
+Entrega versionada y cualificación
+----------------------------------
+
+El contrato ``build/distribution-layout.json`` reúne los dos productos
+del Sprint. Bridge es un entregable separado y opcional **en operación**;
+su cualificación no prueba ni condiciona la autonomía del canal. El
+Installer Desktop no se entrega ni se cualifica como parte de este flujo.
+
+* Antes de construir, fija la revisión de fuentes, versión adjudicada,
+  pruebas del corte y resultado del Gate, y conserva la decisión
+  explícita de Dirección. El plan de empaquetado Roku y el plan MSBuild
+  Bridge no son pruebas de construcción; no generes ni distribuyas
+  salidas en esta etapa.
+* Tras una construcción autorizada, emite primero
+  ``build-manifest.json`` y después ``checksums.sha256``. La lista cubre
+  ambos distribuibles y el manifiesto, no se incluye a sí misma.
+  Comprueba el recibo con el verificador anterior y el OID esperado.
+  Mantén los archivos exactos en custodia versionada fuera de Git.
+* Cualifica el ZIP en Roku físico mediante carga manual, registrando
+  OID, versión, SHA-256, modelo y Roku OS, y los resultados por
+  criterio. Comprueba inicio, catálogo y reproducción compatible sin
+  Bridge. Cualifica el EXE Bridge de forma independiente en Windows
+  con la misma identificación por recibo y sus pruebas net48. La
+  inspección PE/CLR no sustituye estas ejecuciones.
+* La decisión de entrega o publicación es posterior y separada de la
+  verificación. No interpretes un Git Gate, una compilación o un recibo
+  consistente como aprobación de distribución. No se requiere OTA.
+
 Instalación, reemplazo y reversión manuales en Roku
 ---------------------------------------------------
 
