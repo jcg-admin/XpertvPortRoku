@@ -30,12 +30,24 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("sdk", type=Path)
     cli.add_argument("output", type=Path)
+    cli.add_argument("--loopback", action="store_true")
     args = cli.parse_args()
     sdk = args.sdk.resolve(strict=True)
     output = args.output.resolve()
     output.mkdir()
     program = output / "ListenerLifecycle.cs"
-    program.write_text("internal sealed partial class Replay {\n" + declarations() + "\n}\n", encoding="utf-8")
+    source = declarations()
+    fixture = HERE / "Replay.cs"
+    imports = ""
+    if args.loopback:
+        binding = "new TcpListener(IPAddress.Any, DefaultPort)"
+        if source.count(binding) != 1:
+            raise ValueError("Expected exactly one controlled listener binding")
+        source = source.replace(binding, "new TcpListener(IPAddress.Loopback, DefaultPort)")
+        imports = "using System.Net; using System.Net.Sockets; using System.Threading;\n"
+        fixture = HERE / "Loopback.cs"
+    program.write_text(imports + "internal sealed partial class Replay {\n" + source + "\n}\n",
+                       encoding="utf-8")
     runtime = {"runtimeOptions": {"tfm": "net8.0", "framework":
                {"name": "Microsoft.NETCore.App", "version": "8.0.34"}}}
     (output / "Replay.runtimeconfig.json").write_text(json.dumps(runtime), encoding="utf-8")
@@ -43,7 +55,7 @@ def main():
     dll = output / "Replay.dll"
     command = [sdk / "dotnet", sdk / "sdk/8.0.428/Roslyn/bincore/csc.dll", "-nologo", "-nostdlib+",
                "-target:exe", "-langversion:5", "-deterministic+", f"-out:{dll}",
-               *("-r:" + str(ref) for ref in sorted(refs.glob("*.dll"))), program, HERE / "Replay.cs"]
+               *("-r:" + str(ref) for ref in sorted(refs.glob("*.dll"))), program, fixture]
     env = dict(os.environ, DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(output / "home"),
                DOTNET_CLI_TELEMETRY_OPTOUT="1")
     subprocess.run(command, env=env, check=True, timeout=30)
