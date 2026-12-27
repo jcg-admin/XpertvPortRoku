@@ -108,7 +108,7 @@ function Cp1252(b as Integer) as Integer
 end function
 function ParseSrt(text as String) as Object
     cues = []
-    blockRx = CreateObject("roRegex", "\r?\n\r?\n+", "")
+    blockRx = CreateObject("roRegex", "\r?\n(?:[ \t]*\r?\n)+", "")
     lineRx  = CreateObject("roRegex", "\r?\n", "")
     tsRx    = CreateObject("roRegex", "(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)", "")
     tagRx   = CreateObject("roRegex", "<[^>]+>|\{[^}]*\}", "")
