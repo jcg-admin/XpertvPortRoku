@@ -22,7 +22,7 @@ const read = (...names) => {
 };
 const player = read("components/VideoPlayer.brs");
 const parts = [routine(player, "OnVodPosterUrlsChanged"), routine(player, "ApplyVodCoverUrls"),
-  readFileSync(new URL("vod_poster_notify_fixture.brs", import.meta.url), "utf8"),
+  readFileSync(new URL("VodPosterNotifyFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const osdPhase = phase.startsWith("osd-");
 if (osdPhase) {

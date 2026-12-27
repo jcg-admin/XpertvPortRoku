@@ -23,7 +23,7 @@ const read = (...names) => {
 const path = join(source, "components/VodSourceProbe.brs");
 const probe = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
 const parts = [routine(probe, "OnVodHostPicked"), routine(probe, "PlayVodUrlAt"),
-  readFileSync(new URL("vod_route_context_fixture.brs", import.meta.url), "utf8"),
+  readFileSync(new URL("VodRouteContextFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (probe.includes("ResolveVodRouteContext(")) {
   parts.push(read("source/VodRouteContext.brs"));

@@ -1,0 +1,4 @@
+route_context SUMMARY green 8 PASS 0 FAIL
+fallback_capability SUMMARY green 10 PASS 0 FAIL
+poster_notify SUMMARY privacy-green 4 PASS 0 FAIL
+poster_notify SUMMARY osd-green 5 PASS 0 FAIL
