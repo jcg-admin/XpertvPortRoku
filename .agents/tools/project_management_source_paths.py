@@ -52,6 +52,48 @@ DESKTOP_TRANSITION_PATHS = {
 }
 
 
+INSTALLER_ARCHIVE_RECEIPT = (
+    ".agents/workspace/build-engineering/runs/coord-two-product-scope/installer-retirement.json"
+)
+
+
+def desktop_evidence_bytes(root, locator):
+    """Lee el Installer sólo desde Git cuando se audita evidencia archivada."""
+    receipt_path = root / INSTALLER_ARCHIVE_RECEIPT
+    if not locator.endswith("/installer/XuperTvInstaller.cs") or not receipt_path.is_file():
+        return current_path(root, locator).read_bytes()
+
+    import hashlib
+    import json
+    import subprocess
+
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(root), *args])
+
+    receipt = json.loads(receipt_path.read_bytes())
+    if (receipt["scope"] != "installer_historical_not_required"
+            or receipt["authority"] != "Dirección" or receipt["prod_built"] is not False
+            or receipt["active_products"] != ["roku", "bridge"]
+            or receipt["new_native_execution"] != "NOT_RUN"):
+        raise ValueError("Installer history cannot stand for an active product")
+    revision = receipt["archive_commit"]
+    git("merge-base", "--is-ancestor", revision, "HEAD")
+    expected = "xupertv-desktop/installer/XuperTvInstaller.cs"
+    if expected not in receipt["archived_files"]:
+        raise ValueError("Missing archived Installer source")
+    for path, identity in receipt["archived_files"].items():
+        if (root / path).exists() or (root / path).is_symlink() or git("ls-tree", "HEAD", "--", path):
+            raise ValueError(f"Retired Installer path is still active: {path}")
+        blob = git("rev-parse", f"{revision}:{path}").decode().strip()
+        data = git("show", f"{revision}:{path}")
+        if identity != {"git_blob": blob, "sha256": hashlib.sha256(data).hexdigest(),
+                        "size_bytes": len(data)}:
+            raise ValueError(f"Archived Installer evidence differs: {path}")
+        if path == expected:
+            source = data
+    return source
+
+
 def historical_desktop_bytes(root, locator, active):
     """Aclara la preimagen histórica sin cualificar las fuentes nuevas."""
     import hashlib

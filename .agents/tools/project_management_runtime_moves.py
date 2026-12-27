@@ -770,8 +770,7 @@ def check_owned_independence(root, receipt, locator):
             or proof["package_generated"] is not False or proof["historical_windows_outcomes"] != 120
             or set(records) != {"bridge", "installer"}):
         raise ValueError("Invalid Desktop source migration scope")
-    from desktop_source_layout import desktop_source_path
-    from project_management_source_paths import historical_desktop_bytes
+    from project_management_source_paths import desktop_evidence_bytes, historical_desktop_bytes
 
     paths = set(factory["paths"])
     for component, name in (("bridge", "XuperTvBridge.cs"), ("installer", "XuperTvInstaller.cs")):
@@ -782,7 +781,7 @@ def check_owned_independence(root, receipt, locator):
         if (row["path"] != destination or row["source_sha256"] != audit.digest(raw)
                 or row["resource_required"] is not (component == "installer")
                 or (root / original).exists()
-                or raw != historical_desktop_bytes(root, original, desktop_source_path(root, component).read_bytes())
+                or raw != historical_desktop_bytes(root, original, desktop_evidence_bytes(root, original))
                 or raw != audit.git(root, "show", f"{move['revision']}:{destination}")):
             raise ValueError("Desktop sources are not byte-identical after move")
         paths.add(original)

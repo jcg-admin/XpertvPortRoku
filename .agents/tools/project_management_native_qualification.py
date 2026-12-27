@@ -2,7 +2,7 @@
 
 from collections import Counter
 from io import BytesIO
-from project_management_source_paths import CURRENT_APP, HISTORICAL_APP, current_path, historical_desktop_bytes
+from project_management_source_paths import CURRENT_APP, HISTORICAL_APP, desktop_evidence_bytes, historical_desktop_bytes
 
 import json
 from pathlib import PurePosixPath
@@ -98,7 +98,7 @@ def verify_campaign(root):
                     f"Native fixture identity: {name}")
         for name, sha in metadata["binding_verification"]["compiler_inputs_identical"].items():
             original = audit.git(root, "show", f"{BASE}:{name}")
-            actual = historical_desktop_bytes(root, name, current_path(root, name).read_bytes())
+            actual = historical_desktop_bytes(root, name, desktop_evidence_bytes(root, name))
             require(audit.digest(original) == sha, f"Historical compiler input changed: {name}")
             if name == NET48_LAUNCHER and (root / ".agents/tools/desktop_source_layout.py").is_file():
                 # El lanzador actual se verificó con SDK doble. No es el binario

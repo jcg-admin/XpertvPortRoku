@@ -1,6 +1,22 @@
 Caracterización directa de Bridge e Installer
 ============================================
 
+Alcance activo e histórico
+-------------------------
+
+Bridge es el único producto Desktop activo. Las campañas combinadas con
+Installer, el proyecto DesktopCharacterization.csproj y el arnés
+portable de 78 casos corresponden al corte histórico 7bccb09f y sus
+antecedentes. Ejecuta esas campañas sólo en un checkout independiente de
+la revisión fijada en su recibo; el Installer retirado no se restaura en
+el árbol activo. Los 120 casos de Windows 0007 conservan su población y
+no acreditan un binario Bridge actual.
+
+El control activo del Bridge acepta únicamente su propia salida y no la
+ejecuta: python -B .agents/tools/desktop_check.py --bridge RUTA_EXE.
+La instalación del canal se realiza en Roku sin un ejecutable Desktop.
+
+
 Estado: ``LOCAL_COMPILED_DESKTOP_NOT_EXECUTED``. La suite actual de 57
 casos compila contra net48 con Roslyn 4.11.0; 57 NOT_RUN en ese runtime.
 Nueve casos del arnés compartido pasan por separado en .NET 8 Linux,
