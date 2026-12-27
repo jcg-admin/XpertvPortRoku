@@ -129,6 +129,7 @@ sub Main()
     if CheckUnavailableStart() then VerifyUnavailableStart()
     if IncludeStartupMalformedCase() then VerifyStartupMalformedReply()
     if IncludeEmptyEnvelopeCase() then VerifyEmptyEnvelope()
+    if IncludeStartupTaskCase() then VerifyStartupTaskFailure()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -158,7 +159,7 @@ end sub
 
 function TryNextStartupCategory() as Boolean
     m.startupAttempts += 1
-    return true
+    return m.noNextStartupCategory <> true
 end function
 
 sub VerifyStartupMalformedReply()
@@ -188,4 +189,22 @@ sub VerifyEmptyEnvelope()
     m.activeItemCacheKey = "current"
     OnItemsResp({owner:owner, value:{channelList:[]}, GetRoSGNode:EventNode, GetData:EventData})
     check_value("Explicit empty channel list may be cached", true, m.errorCount = 0 and m.items.Count() = 0 and Type(m.itemCache.current) = "roArray")
+end sub
+
+sub VerifyStartupTaskFailure()
+    m.NAV = [{id:"vivo"}]
+    m.navIdx = 0
+    m.catIdx = 0
+    m.categories = [{id:23, favorite:false}]
+    m.itemCache = {}
+    m.futureTask = invalid
+    m.startupActive = true
+    m.startupAttempts = 0
+    m.errorCount = 0
+    m.noNextStartupCategory = false
+    LoadItemsForCurrentCategory()
+    check_value("Startup task allocation failure tries next category", true, m.startupAttempts = 1 and m.errorCount = 0 and m.activeItemCacheKey = invalid)
+    m.noNextStartupCategory = true
+    LoadItemsForCurrentCategory()
+    check_value("Exhausted startup reports failure and releases startup state", true, not m.startupActive and m.startupAttempts = 2 and m.errorCount = 1)
 end sub
