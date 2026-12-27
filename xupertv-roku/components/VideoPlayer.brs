@@ -1526,6 +1526,10 @@ sub FlashAV(msg as String)
     m.avInfo.text = msg
     m.avInfo.visible = true
     ShowOSD()
+    if m.avTimer <> invalid
+        m.avTimer.UnobserveField("fire")
+        m.avTimer.control = "stop"
+    end if
     m.avTimer = CreateObject("roSGNode", "Timer")
     m.avTimer.duration = 3
     m.avTimer.repeat = false
@@ -1533,6 +1537,12 @@ sub FlashAV(msg as String)
     m.avTimer.control = "start"
 end sub
 sub HideAV(event as Object)
+    timer = event.GetRoSGNode()
+    if timer = invalid or m.avTimer = invalid then return
+    if not timer.IsSameNode(m.avTimer) then return
+    m.avTimer = invalid
+    timer.UnobserveField("fire")
+    timer.control = "stop"
     m.avInfo.visible = false
 end sub
 sub ShowOSD()
