@@ -24,9 +24,9 @@ class OwnedDesktopInputTest(unittest.TestCase):
         self.root = Path(workspace.name)
         self.bridge_source = self.write("xupertv-desktop/bridge/XuperTvBridge.cs", b"bridge source")
         self.installer_source = self.write("xupertv-desktop/installer/XuperTvInstaller.cs", b"installer source")
-        self.bridge_project = self.write("xupertv-desktop/bridge/XuperTvBridge.csproj", b"bridge project")
+        self.bridge_project = self.write("xupertv-desktop/bridge/XuperTvBridge.csproj", (TOOLS.parents[1] / "xupertv-desktop/bridge/XuperTvBridge.csproj").read_bytes())
         self.installer_project = self.write(
-            "xupertv-desktop/installer/XuperTvInstaller.csproj", b"installer project"
+            "xupertv-desktop/installer/XuperTvInstaller.csproj", (TOOLS.parents[1] / "xupertv-desktop/installer/XuperTvInstaller.csproj").read_bytes()
         )
         self.bridge = self.write("owned/Bridge.exe", b"synthetic bridge")
         self.installer = self.write("owned/Installer.exe", b"synthetic installer")
@@ -73,6 +73,14 @@ class OwnedDesktopInputTest(unittest.TestCase):
     def test_missing_project_stops_preflight(self):
         self.bridge_project.unlink()
         with self.assertRaisesRegex(ValueError, "project"):
+            crossbuild.source_plan(self.root)
+
+    def test_project_cannot_name_a_different_compile_source(self):
+        raw = self.bridge_project.read_bytes().replace(
+            b'Include="XuperTvBridge.cs"', b'Include="OtherBridge.cs"'
+        )
+        self.bridge_project.write_bytes(raw)
+        with self.assertRaisesRegex(ValueError, "compile source"):
             crossbuild.source_plan(self.root)
 
     def test_ambiguous_source_stops_preflight(self):
