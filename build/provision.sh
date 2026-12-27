@@ -6,14 +6,20 @@ usage() {
     printf '%s\n' 'Uso: provision.sh --discover LOTE' \
         '     provision.sh --acquire-lot LOTE PAYLOAD --report INFORME' \
         '     provision.sh --verify-lot LOTE PAYLOAD --report INFORME' \
+        '     provision.sh --intake-profile PERFIL --staging ORIGEN --cache CUSTODIA' \
         '     provision.sh --offline-lot LOTE PAYLOAD APROBACION DESTINO --approval-sha256 HASH [--profile PERFIL] [--check-only]' \
         'La entrada histórica sin argumentos no instala globalmente; seleccione un lote.' >&2
     exit 2
 }
 [[ $# -ge 2 ]] || usage
 mode=$1
-lot=$2
+selection=$2
 shift 2
+# La custodia por perfil no concede autorización de adquisición ni instalación.
+if [[ $mode == --intake-profile ]]; then
+    exec python3 -B "$here/toolchain/intake_archives.py" --profile "$selection" "$@"
+fi
+lot=$selection
 case "$lot" in
     dotnet_and_net48|brs|bsc|python_analysis|python_diagnostics|python_docs|ilspy|plantuml) ;;
     *) usage ;;
