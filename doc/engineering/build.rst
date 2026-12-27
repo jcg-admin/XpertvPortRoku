@@ -4,8 +4,10 @@ Construcción y recuperación de candidatos
 Preparación vigente del ZIP Roku y Bridge opcional
 ------------------------------------------------
 
-El ZIP propio es el distribuible principal. Bridge EXE sólo se considera
-si Dirección lo incluye explícitamente; no es requisito de Roku autónomo.
+El ZIP propio es el distribuible principal. Bridge EXE es el segundo
+entregable del sprint y un complemento opcional en operación; Roku no
+depende de Bridge para iniciar, cargar el catálogo ni reproducir fuentes
+compatibles.
 El Installer Desktop y sus fuentes son históricos, no un entregable ni
 puerta de aceptación. No existe obligación de OTA.
 
@@ -25,19 +27,25 @@ distinguen pruebas funcionales RED/GREEN, multimedia loopback y delta
 reproducible; la política con ``admission: null`` rechaza el empaquetado. Un
 PASS del Gate no sustituye la decisión explícita de Dirección. El plan
 Desktop ``python -B build/desktop/crossbuild.py --revision OID --version
-A.B.C`` es inerte; sus referencias al Installer corresponden a un alcance
-anterior. Para Bridge opcional, la entrada es
+A.B.C`` es inerte y planifica sólo Bridge. La entrada es
 ``xupertv-desktop/bridge/XuperTvBridge.csproj`` (SDK/MSBuild, ``net48``),
 sin ZIP Roku embebido y con cualificación Windows independiente.
 
 Al autorizar construcción, las salidas se conservan fuera de Git, en
 ``dist/``: ``XuperTV-Roku-<version>.zip``, ``build-manifest.json`` y
-``checksums.sha256``. Añade ``XuperTV-Bridge-<version>.exe`` sólo cuando
-forme parte de la entrega. Registra versión, tamaño, SHA-256, OID,
-herramientas, dependencias y resultados por salida. Los validadores que
-todavía exigen tres productos corresponden al alcance anterior; no
-suplas un Installer ausente ni crees artefactos de relleno. Un recibo
-consistente no acredita autorización ni funcionamiento nativo.
+``checksums.sha256``, junto al ``XuperTV-Bridge-<version>.exe``.
+El verificador activo exige exactamente las dos salidas y el manifiesto
+en la cobertura de checksums:
+
+.. code-block:: sh
+
+   python -B build/verify_distribution.py dist --revision OID --repo RUTA_REPO
+
+Registra versión, tamaño, SHA-256, OID, herramientas, dependencias y
+resultados por salida. No crees un Installer de relleno. La comprobación
+del objeto Git es local; un recibo consistente no acredita una autorización
+ni funcionamiento nativo. Para el PE/CLR Bridge, usa
+``python -B .agents/tools/desktop_check.py --bridge RUTA_EXE``.
 
 Instalación, reemplazo y reversión manuales en Roku
 --------------------------------------------------
