@@ -142,6 +142,8 @@ recibo; no acredita la cualificación del ZIP o EXE.
        ``BridgeHttpResponse.cs`` separa la escritura HTTP, no el listener:
        13 controles portables equivalentes y Restore/ResolveReferences
        fuera de línea con cinco fuentes y 12 referencias.
+       Los 29 controles de rutas Desktop incluyen las fuentes Bridge
+       separadas y el Installer histórico, sólo como fixture local.
      - Aislar la interfaz y el listener TCP sin alterar el contrato.
        La equivalencia del escritor no acredita esa separación ni
        el funcionamiento de WinForms en Windows.

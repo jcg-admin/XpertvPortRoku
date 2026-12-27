@@ -223,6 +223,7 @@
       "residual": "Escritor HTTP y predicados de sesión separados; selección D03 reproducida con FFmpeg sintético en Linux. Quedan listener, ciclo de vida de sesiones y recursos y cualificación Windows autorizada.",
       "acceptance": "not_granted",
       "evidence": [
+        ".agents/workspace/build-engineering/runs/coord-desktop-layout-fixtures/replay.log",
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
         ".agents/workspace/build-engineering/runs/coord-desktop-physical/physical-layout.json",
         ".agents/workspace/build-engineering/runs/coord-bridge-http-response/before.log",
