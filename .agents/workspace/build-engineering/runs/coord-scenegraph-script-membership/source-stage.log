@@ -1,0 +1,7 @@
+source_revision=e319ebddd23d49a30076d0e520c7a3c47753bc80
+source_files=115
+compile_inputs=112
+compile_input_sha256=df8e755bbc10dceeca9e9cf9b622c37ea27deec4f3a0233bc2c0183af6376b71
+BridgeTask_and_OtaKitTask=absent
+package_generated=false
+PASS 15 SceneGraph components; exact scripts, type references and task callbacks

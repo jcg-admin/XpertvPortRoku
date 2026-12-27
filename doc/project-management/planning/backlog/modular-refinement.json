@@ -127,6 +127,8 @@
         ".agents/workspace/roku-engineering/runs/coord-search-active-query/green.log",
         ".agents/workspace/roku-engineering/runs/coord-cleared-history/red.log",
         ".agents/workspace/roku-engineering/runs/coord-cleared-history/green.log",
+        ".agents/workspace/product-characterization/runs/coord-history-item-kind/red.log",
+        ".agents/workspace/product-characterization/runs/coord-history-item-kind/green.log",
         ".agents/workspace/roku-engineering/runs/coord-codec-catalog-state/green.log",
         ".agents/workspace/roku-engineering/runs/coord-codec-catalog-state/red.log",
         ".agents/workspace/roku-engineering/runs/coord-live-startup-playable-route/red.log",
@@ -164,7 +166,9 @@
         "build/roku-only/node/caption_selection_module.before.log",
         "build/roku-only/node/caption_selection_module.after.log",
         "build/roku-only/node/vod_duration_owner.before.log",
-        "build/roku-only/node/vod_duration_owner.after.log"
+        "build/roku-only/node/vod_duration_owner.after.log",
+        "build/roku-only/node/vod_zero_seek_bound.red.log",
+        "build/roku-only/node/vod_zero_seek_bound.green.log"
       ],
       "kind": "workstream",
       "group": "tracks",
@@ -782,7 +786,8 @@
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-integral-backlog/inventory.json",
-        ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/naming-inventory.json"
+        ".agents/workspace/connection-lifecycle/runs/coord-parallel-c06/naming-inventory.json",
+        ".agents/workspace/build-engineering/runs/coord-vod-active-fixture-names/equivalence.log"
       ],
       "context": "doc/engineering/semantic-baseline.rst",
       "disposition": "avance verificable local; el criterio integral permanece abierto"
@@ -895,7 +900,9 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-ffmpeg-lifecycle/preflight.json",
         ".agents/workspace/build-engineering/runs/coord-bridge-hls-file-reads/after.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-hls-file-reads/lifetime-negative.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-hls-file-reads/preflight.json"
+        ".agents/workspace/build-engineering/runs/coord-bridge-hls-file-reads/preflight.json",
+        ".agents/workspace/build-engineering/runs/coord-bridge-retired-session/before.log",
+        ".agents/workspace/build-engineering/runs/coord-bridge-retired-session/after.log"
       ],
       "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"

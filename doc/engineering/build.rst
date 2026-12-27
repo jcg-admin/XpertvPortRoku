@@ -50,14 +50,21 @@ recibo; no acredita la cualificación del ZIP o EXE.
        fixtures de navegación conservaron sus bytes y 57 controles
        produjeron la misma salida antes y después. En un lote posterior,
        seis fixtures de transporte conservaron su comportamiento en
-       23 controles equivalentes. La preparación reconoce un solo
+       23 controles equivalentes. Tres fixtures VOD vigentes se
+       renombraron sin cambiar sus bytes; 27 controles conservaron
+       la salida. La preparación reconoce un solo
        sitio de loopback Live en la ruta versionada correspondiente y
        rechaza sitios duplicados y otros literales privados: 15/15 y
        validación real de preparación, sin generar ZIP. Un control
        posterior amplió la suite a 17/17: el CLI exige un commit local
        exacto y rechazó un identificador de árbol real antes de generar
-       salidas. Evidencia:
+       salidas. El control previo de loopback se conserva en
        ``.agents/workspace/build-engineering/runs/coord-owned-live-transport-stage/checks.log``.
+       La preparación del corte ``e319ebdd`` verificó 115 miembros
+       y 112 entradas de compilación, con exclusiones comprobadas.
+       El verificador distingue una importación duplicada del
+       uso compartido del mismo script entre componentes (18/18).
+       Sin distribuible ni despliegue.
      - Los nombres con guion bajo ya no aparecen en los scripts de
        producto de este corte; todavía quedan pruebas propias con esa
        grafía, por ejemplo ``bridge_transport.brs`` y
@@ -117,6 +124,8 @@ recibo; no acredita la cualificación del ZIP o EXE.
        conservaron su salida. El arranque omite canales sin código y
        conserva restricciones parentales: RED 8/12; GREEN 12/12;
        cuatro controles de recuperación de proveedor fueron verificados.
+       Historial distingue Vivo de VOD aunque compartan identificador:
+       RED 2/4; GREEN 4/4, con el mismo orden y límite de diez entradas.
        Borrar Historial retira también las
        filas base antes de recibir un filtro tardío; quedan vacíos
        ambos estados: RED 9/11; GREEN 11/11. Si el catálogo está
@@ -182,6 +191,9 @@ recibo; no acredita la cualificación del ZIP o EXE.
        RED 4/8; GREEN 8/8. ``VodDurationProbe.brs`` separa la
        sonda de duración: ocho controles equivalentes atribuyen
        un dato al nodo de origen aun con el mismo valor y generación.
+       Avanzar en un video de dos segundos o menos no lo devuelve
+       a cero ni anuncia un salto inexistente: RED 7/9; GREEN 9/9.
+       Se conservan la pausa y el retroceso explícito.
        ``VodVariantRecovery.brs`` separa el temporizador de alternativa:
        diez controles conservaron su salida. Cuatro controles de
        diagnóstico de portada conservaron su resultado y el registro
@@ -243,6 +255,10 @@ recibo; no acredita la cualificación del ZIP o EXE.
        La caracterización del retiro del productor conservó ocho
        controles y agregó dos, de salida natural y excepción al
        terminar, mediante dobles (10/10); no terminó un proceso real.
+       La rutina productiva de retiro también rechaza las épocas de
+       admisión STOP y productor retiradas ante un sucesor con el
+       mismo SID: diez controles preservados y dos dirigidos (12/12).
+       No se usó el parser HTTP ni Windows.
        La verificación fuera de línea de Restore y ResolveReferences
        reunió siete fuentes y 12 referencias, sin generar el EXE.
      - Queda verificar la ejecución real del retiro y su limpieza
