@@ -40,24 +40,31 @@ sub OnSearchResp(event as Object)
         return
     end if
     items = []
-    AppendSearchRows(items, data.resourceResult, "resourceList")
-    AppendSearchRows(items, data.seriesResult, "seriesList")
+    resourceValid = AppendSearchRows(items, data.resourceResult, "resourceList")
+    seriesValid = AppendSearchRows(items, data.seriesResult, "seriesList")
+    if (data.DoesExist("resourceResult") or data.DoesExist("seriesResult")) and not resourceValid and not seriesValid
+        SetGridError("search", "invalid_response")
+        return
+    end if
     m.rawItems = items
     m.gridIdx = 0
     m.rowOffset = 0
     ApplyVodFilter(false)
     RenderHeader() : RenderGrid()
 end sub
-sub AppendSearchRows(items as Object, group as Dynamic, listField as String)
-    if Type(group) <> "roAssociativeArray" then return
+function AppendSearchRows(items as Object, group as Dynamic, listField as String) as Boolean
+    if Type(group) <> "roAssociativeArray" then return false
     rows = group[listField]
-    if Type(rows) <> "roArray" then return
+    if Type(rows) <> "roArray" then return false
+    validGroup = rows.Count() = 0
     for each row in rows
         if Type(row) = "roAssociativeArray"
+            validGroup = true
             if not IsLocked(row) then items.Push(row)
         end if
     end for
-end sub
+    return validGroup
+end function
 sub OnSearchErr(event as Object)
     if not TakeOwnedSearchTask(event) then return
     if Api_LicenseGone(event.GetData()) then return
