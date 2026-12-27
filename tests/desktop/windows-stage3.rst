@@ -157,20 +157,22 @@ WinForms, procesos FFmpeg de una sesión real ni el criterio ACL D05.
                (Join-Path $lab "$name-compile.log")
            $LASTEXITCODE | Set-Content (Join-Path $lab "$name-compile.exit")
            if ($LASTEXITCODE -ne 0) { throw "No compiló el arnés $name" }
-           if ($name -eq 'session') {
-               $compilerReceipt = Get-Content (Join-Path $lab "$name-compile.log")
-               $inputs = @{Declarations = 'Declarations.cs'
-                   Fixture = 'tests/desktop/d02_late_segment/Replay.cs'}
-               foreach ($key in $inputs.Keys) {
-                   if ($key -eq 'Declarations') {
-                       $inputFile = Join-Path $out $inputs[$key]
-                   } else {
-                       $inputFile = Join-Path $root $inputs[$key]
-                   }
-                   $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $inputFile).Hash.ToLowerInvariant()
-                   if (@($compilerReceipt -ceq ("${key}_sha256=" + $hash)).Count -ne 1) {
-                       throw "Huella inesperada para el insumo $key"
-                   }
+           $compilerReceipt = Get-Content (Join-Path $lab "$name-compile.log")
+           if ($name -eq 'listener') {
+               $inputs = @{
+                   Declarations = (Join-Path $out 'ListenerLifecycle.cs')
+                   Fixture = (Join-Path $root 'tests/desktop/bridge_tcp_lifecycle/Loopback.cs')
+               }
+           } else {
+               $inputs = @{
+                   Declarations = (Join-Path $out 'Declarations.cs')
+                   Fixture = (Join-Path $root 'tests/desktop/d02_late_segment/Replay.cs')
+               }
+           }
+           foreach ($key in $inputs.Keys) {
+               $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $inputs[$key]).Hash.ToLowerInvariant()
+               if (@($compilerReceipt -ceq ("${key}_sha256=" + $hash)).Count -ne 1) {
+                   throw "Huella inesperada en $name para el insumo $key"
                }
            }
            $exe = Join-Path $out 'Replay.exe'
@@ -202,8 +204,8 @@ WinForms, procesos FFmpeg de una sesión real ni el criterio ACL D05.
    }
 
 Una etiqueta PASS repetida no sustituye un caso faltante. Conserva las
-etiquetas exactas y el recibo de ambos archivos C# del
-arnés de sesión, no sólo el total ni la huella del ejecutable. Compilar el fixture
+etiquetas exactas y el recibo de ambos archivos C# de
+cada arnés, no sólo el total ni la huella del ejecutable. Compilar el fixture
 no es ejecutar net48. El recibo ``COMPILED_NOT_RUN`` sólo acredita
 compilación; registra por separado salida y etiquetas de ``Replay.exe``.
 Si faltan los insumos, registra ``NOT_RUN``; no

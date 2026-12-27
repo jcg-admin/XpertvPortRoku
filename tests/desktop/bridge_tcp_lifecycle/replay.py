@@ -1,5 +1,6 @@
 """Ejecuta el ciclo de vida TCP productivo con dobles que no abren sockets."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -72,6 +73,8 @@ def main():
     if args.net48_references is None:
         subprocess.run([dotnet, assembly], env=env, check=True, timeout=15)
     else:
+        print("Declarations_sha256=" + hashlib.sha256(program.read_bytes()).hexdigest())
+        print("Fixture_sha256=" + hashlib.sha256(fixture.read_bytes()).hexdigest())
         print("COMPILED_NOT_RUN: net48 listener characterization")
 
 
