@@ -1256,6 +1256,63 @@
         "kind": "bright_script",
         "passed": 54
       }
+    },
+    {
+      "key": "live-primary-cold-relative-handoff",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No emitir la primera ventana primaria por loopback cuando sus segmentos necesitan una base de origen.",
+      "outcome": "Las URI relativas a ruta, raíz o esquema se delegan después de cerrar loopback; las HTTPS absolutas conservan la proyección.",
+      "residual": "No cambia alternas ni ventanas calientes. No acredita resolución luego de redirect real o reproducción Roku.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "42197e54b9cb5b03b54336f1566e4710754722c5",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-relative-handoff/green.log",
+        "sha256": "b6487bc3d5cc818cc4518cd6b85a6c97870467109c38348de138260f67812bff",
+        "kind": "bright_script",
+        "passed": 14
+      }
+    },
+    {
+      "key": "vod-ignore-retained-duration-when-rewinding",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Mantener el límite de la fuente elegida mientras el nodo conserva la duración anterior.",
+      "outcome": "Retroceder 15 s desde 90 lleva a 75, no a 28; aceptar una duración que cambió no quita la pausa.",
+      "residual": "Duraciones iguales entre intentos no prueban propiedad nativa; Roku físico pendiente.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "c0078728612682fdc9ca966fc532deb80b82f181",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-relative-handoff/vod-seek.log",
+        "sha256": "cddd88c7d07dd48f2fcc1f7404bed0f5d2229994c3e7049c89441543720fb972",
+        "kind": "bright_script",
+        "passed": 11
+      }
+    },
+    {
+      "key": "history-retain-unidentified-rows",
+      "parent": "catalog-presentation-transform",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "No deduplicar dos registros de historial sólo porque carecen de identificador.",
+      "outcome": "Conservar las filas independientes, orden, límite de diez entradas y ámbitos por tipo.",
+      "residual": "Registro y navegación reales en Roku no ejecutados.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "c0078728612682fdc9ca966fc532deb80b82f181",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-relative-handoff/history.log",
+        "sha256": "5f2d9f05fb411c7b4f91d1c2e1d44db84af1dc53b8703e4625e32c295672a20c",
+        "kind": "bright_script",
+        "passed": 7
+      }
     }
   ]
 }
