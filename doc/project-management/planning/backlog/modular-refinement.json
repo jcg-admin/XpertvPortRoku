@@ -1044,7 +1044,10 @@
         ".agents/workspace/build-engineering/runs/coord-bridge-replaced-failure/green.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-producer-start-info/after.log",
         ".agents/workspace/build-engineering/runs/coord-bridge-internal-shutdown/current.log",
-        ".agents/workspace/build-engineering/runs/coord-bridge-diagnostic-owner/green.log"
+        ".agents/workspace/build-engineering/runs/coord-bridge-diagnostic-owner/green.log",
+        ".agents/workspace/product-characterization/runs/coord-offline-cache-and-recovery/bridge-exit-red.log",
+        ".agents/workspace/product-characterization/runs/coord-offline-cache-and-recovery/bridge-exit.log",
+        ".agents/workspace/product-characterization/runs/coord-offline-cache-and-recovery/bridge-net48.log"
       ],
       "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"

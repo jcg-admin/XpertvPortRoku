@@ -1845,6 +1845,44 @@
         "kind": "bright_script",
         "passed": 14
       }
+    },
+    {
+      "key": "live-empty-refresh-keeps-alternate-eligible",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Permitir una alterna absoluta cuando una recarga válida no trae segmentos.",
+      "outcome": "La alterna conserva sus encabezados; si no aporta segmentos ninguna fuente, queda la ventana previa.",
+      "residual": "No acredita CDN real, continuidad temporal ni decodificación física.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "acc8f2b3648aa4285d489ac0e5e7678372712d70",
+        "path": ".agents/workspace/product-characterization/runs/coord-offline-cache-and-recovery/hls-empty.log",
+        "sha256": "18bae17c54674d4bfa784e88bc221d1203b0b8cb921b8c3a97a4ab4d8bbc1066",
+        "kind": "bright_script",
+        "passed": 4
+      }
+    },
+    {
+      "key": "vod-terminal-probe-stop-and-explicit-retry",
+      "parent": "live-vod-attempt-state",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar el fallo VOD a través de STOP y abrir un reintento explícito sin salto heredado.",
+      "outcome": "Home cierra la sonda agotada y el nuevo intento vuelve a pedir licencia con su propia generación.",
+      "residual": "No consulta proveedor ni mide el orden de avisos nativos.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "acc8f2b3648aa4285d489ac0e5e7678372712d70",
+        "path": ".agents/workspace/product-characterization/runs/coord-offline-cache-and-recovery/vod-terminal.log",
+        "sha256": "688dba9aad0397c78cbaadc6addc742dfd3d383b983ee2e2b170237ab9ca6d67",
+        "kind": "bright_script",
+        "passed": 24
+      }
     }
   ]
 }
