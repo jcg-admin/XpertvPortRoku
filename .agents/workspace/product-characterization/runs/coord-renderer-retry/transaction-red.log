@@ -1,6 +1,6 @@
 [XuperPlay] isLive= false  fmt= mp4  codec= invalid
 PASS {"actual":"replacement","expected":"replacement","label":"Terminal direct attempt installs a different renderer"}
-PASS {"actual":true,"expected":true,"label":"Old video is cleared and unobserved before detaching"}
+PASS {"actual":true,"expected":true,"label":"Old video is cleared and unobserved after replacement"}
 PASS {"actual":true,"expected":true,"label":"Replacement inherits viewport and five observers"}
 PASS {"actual":true,"expected":true,"label":"One install enters normal playback and watchdog"}
 [XuperPlay] isLive= false  fmt= mp4  codec= invalid

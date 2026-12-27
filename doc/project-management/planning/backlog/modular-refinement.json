@@ -38,7 +38,9 @@
         ".agents/workspace/product-characterization/runs/coord-native-codec-contract/recovery-green.log",
         ".agents/workspace/product-characterization/runs/coord-renderer-event-boundary/renderer-green.log",
         ".agents/workspace/product-characterization/runs/coord-renderer-event-boundary/watchdog-green.log",
-        ".agents/workspace/product-characterization/runs/coord-renderer-event-boundary/duration-green.log"
+        ".agents/workspace/product-characterization/runs/coord-renderer-event-boundary/duration-green.log",
+        ".agents/workspace/product-characterization/runs/coord-renderer-retry/transaction-green.log",
+        ".agents/workspace/product-characterization/runs/coord-renderer-retry/handoff-green.log"
       ],
       "kind": "workstream",
       "group": "playback",

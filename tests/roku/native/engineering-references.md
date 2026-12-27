@@ -247,3 +247,23 @@ idénticos del anterior y aceptación del emisor nuevo. La precarga y los
 marcadores se prueban por separado; no cambiar red, audio o subtítulos
 por implicación. Liberación real y costo de cambio siguen pendientes de
 cualificación física. No se habilitó una recreación general del nodo.
+
+### Renovación acotada del nodo tras estado terminal
+
+Al iniciar VOD directo tras error o fin, con padre válido y sin Bridge,
+proxy TS, subtítulos, pista manual ni salto pendiente, el reproductor
+intenta reemplazar el nodo en su mismo índice. Usa el
+[`ReplaceChild` de SceneGraph](https://developer.roku.com/dev/docs/ifsgnodechildren):
+primero invalida al dueño anterior y separa sus observadores. Si el
+montaje falla, restaura el dueño y las cinco suscripciones, sin añadir
+un segundo Video. Si pasa, conserva la geometría, detiene y limpia
+el nodo anterior y registra únicamente al nuevo. PlayUrl sigue
+preparando una sola fuente y emite una orden `play`.
+
+Calidad reprodujo por separado la falla de la versión que ignoraba
+`RemoveChild=false`, y verificó que ya no se repite con el reemplazo
+comprobado. La prueba integrada llama a PlayUrl y OnVideoState: dos
+emisores con `playing` igual no tienen el mismo efecto. Con rechazo del
+reemplazo se reutiliza el nodo; la distinción por identidad no cubre
+ese flujo. Las pruebas usan dobles. No acreditan liberación de decoder,
+orden temporal de SceneGraph ni renderizado en el Roku.
