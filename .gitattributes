@@ -3,3 +3,4 @@
 .githooks/commit-msg text eol=lf
 .githooks/pre-push text eol=lf
 .githooks/pre-rebase text eol=lf
+.githooks/pre-merge-commit text eol=lf

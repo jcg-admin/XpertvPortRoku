@@ -31,7 +31,9 @@ lo renombres ni lo ejecutes por rutina. En las plantillas de Git,
 restringir nombres no ASCII; ``commit-msg.sample`` detecta firmas
 ``Signed-off-by`` repetidas; ``pre-push.sample`` rechaza mensajes WIP; y
 ``pre-rebase.sample`` protege ramas ya integradas a la rama de publicación
-del ejemplo. Son referencias de comportamiento, no reglas de XPR.
+del ejemplo. El ejemplo ``pre-merge-commit.sample`` delega en el
+``pre-commit`` ejecutable antes de un commit de fusión. Son referencias
+de comportamiento, no reglas de XPR.
 
 En cada clon, revisa primero la configuración efectiva y los hooks
 locales. Si ya hay un hook activo o un ``core.hooksPath`` ajeno, concilia
@@ -51,7 +53,7 @@ revisa los demás remotos y utiliza el instalador G02 vigente::
    python3 -B -m unittest discover -s .agents/tools/tests -p test_git_gate.py
    python3 -B -m unittest discover -s .agents/tools/tests -p test_git_hook_attributes.py
 
-Los cuatro hooks POSIX declarados en ``.gitattributes`` conservan LF al
+Los cinco hooks POSIX declarados en ``.gitattributes`` conservan LF al
 hacer checkout. La regla no cambia el final de línea de otras rutas ni
 ordena renormalizar históricos. El modo ejecutable debe mantenerse en
 el índice Git. Las pruebas de checkout con configuración CRLF en Linux
