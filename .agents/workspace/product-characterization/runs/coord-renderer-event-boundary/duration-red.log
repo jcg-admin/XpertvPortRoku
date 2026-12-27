@@ -1,0 +1,3 @@
+FAIL {"actual":false,"expected":true,"label":"Notification during retirement cannot change duration or progress"}
+PASS {"actual":true,"expected":true,"label":"Retirement still cancels and stops the former owner"}
+FAILURES= 1

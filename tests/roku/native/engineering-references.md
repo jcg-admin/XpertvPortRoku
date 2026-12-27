@@ -218,3 +218,32 @@ Queda comparar explícitamente ambos casos y verificar en hardware
 el costo y comportamiento de renovar el nodo cuando se necesite.
 No se añadió precarga, dependencia de SGDEX ni una nueva ruta de
 persistencia de marcadores.
+
+### Segunda tanda: comprobar el emisor del estado Video
+
+El callback productivo de `state` ahora exige que el emisor sea el
+`Video` activo, antes de aplicar búsqueda, publicar estado o iniciar
+recuperación. La regresión captura dos nodos distintos con el mismo
+dato y no permite que el anterior consuma el seek ni publique error.
+También se desconectan temporizador VOD y sonda de duración al retirarlos;
+si una guía cerrada deja filas anteriores visibles en memoria, su lista
+no puede disparar una sintonización mientras el catálogo no esté listo.
+
+Queda la transición de dos intentos con el **mismo nodo**. Roku
+[documenta el contexto de observación](https://developer.roku.com/dev/docs/rosgnodeevent):
+`GetInfo()` devuelve los valores de campos solicitados al cambiar el
+campo observado. Podría ayudar con avisos que quedaron en cola antes
+de instalar la fuente nueva, pero no demuestra quién produjo un cambio
+si el decodificador anterior todavía escribe en el Video reutilizado.
+No se usa un contador leído al entregar el evento como prueba de origen.
+
+Para contrastar con SGDEX, el siguiente control de renovación del nodo
+debe recrearlo sólo en una transición delimitada, por ejemplo al
+reintentar VOD directo después de un fallo terminal. Mantener el
+contenedor recortado, geometría y overlays; reconstruir los cinco
+observadores y agente HTTP, no copiar duración, posición, formatos ni
+pistas leídas del anterior. Exigir un solo `play`, rechazo de avisos
+idénticos del anterior y aceptación del emisor nuevo. La precarga y los
+marcadores se prueban por separado; no cambiar red, audio o subtítulos
+por implicación. Liberación real y costo de cambio siguen pendientes de
+cualificación física. No se habilitó una recreación general del nodo.

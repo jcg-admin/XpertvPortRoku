@@ -35,7 +35,10 @@
         ".agents/workspace/roku-engineering/runs/coord-optional-stop-ownership/green.log",
         "build/roku-only/node/bridge_position_phase.green.log",
         ".agents/workspace/product-characterization/runs/coord-roku-lifecycle-references/resume-green.log",
-        ".agents/workspace/product-characterization/runs/coord-native-codec-contract/recovery-green.log"
+        ".agents/workspace/product-characterization/runs/coord-native-codec-contract/recovery-green.log",
+        ".agents/workspace/product-characterization/runs/coord-renderer-event-boundary/renderer-green.log",
+        ".agents/workspace/product-characterization/runs/coord-renderer-event-boundary/watchdog-green.log",
+        ".agents/workspace/product-characterization/runs/coord-renderer-event-boundary/duration-green.log"
       ],
       "kind": "workstream",
       "group": "playback",
