@@ -10,7 +10,11 @@ internal sealed partial class Replay
         public static readonly IPAddress Any = new IPAddress();
     }
 
-    private sealed class TcpClient {}
+    private sealed class TcpClient
+    {
+        public int Disposals;
+        public void Dispose() { Disposals++; }
+    }
 
     private sealed class TcpListener
     {
@@ -19,12 +23,13 @@ internal sealed partial class Replay
         public int Backlog;
         public int Accepted;
         public int Stops;
+        public readonly TcpClient Client = new TcpClient();
         public TcpListener(IPAddress address, int port) { Address = address; Port = port; }
         public void Start(int backlog) { Backlog = backlog; }
         public TcpClient AcceptTcpClient()
         {
             if (++Accepted != 1) throw new InvalidOperationException("Unexpected accept");
-            return new TcpClient();
+            return Client;
         }
 
         public void Stop() { Stops++; }
@@ -43,9 +48,11 @@ internal sealed partial class Replay
     private static class ThreadPool
     {
         public static readonly List<object> Dispatches = new List<object>();
+        public static Action BeforeDispatch;
         public static void QueueUserWorkItem(Action<object> callback)
         {
             Dispatches.Add(null);
+            if (BeforeDispatch != null) BeforeDispatch();
             callback(null);
         }
     }
@@ -86,6 +93,22 @@ internal sealed partial class Replay
         fixture.acceptThread.Run();
         Check(!fixture.running && fixture.listener.Accepted == 1 && fixture.handled == 1,
             "Current worker owns the restarted listener");
+        foreach (bool restart in new[] { false, true })
+        {
+            fixture = new Replay();
+            fixture.StartTcpListener();
+            TcpListener original = fixture.listener;
+            ThreadPool.BeforeDispatch = () =>
+            {
+                fixture.StopTcpListener();
+                if (restart) fixture.StartTcpListener();
+            };
+            fixture.acceptThread.Run();
+            ThreadPool.BeforeDispatch = null;
+            Check(original.Client.Disposals == 1 && fixture.handled == 0 &&
+                fixture.running == restart && (!restart || fixture.listener.Accepted == 0),
+                restart ? "Dispose queued client after restart" : "Dispose queued client after stop");
+        }
         return 0;
     }
 }
