@@ -1,0 +1,39 @@
+/** Verifica parser y cooldown productivos, con registro, escena y reloj dobles. */
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const [interpreter, sourceRoot, phase] = process.argv.slice(2);
+assert.ok(["red", "green"].includes(phase));
+const source = (path) => readFileSync(join(sourceRoot, "source", path), "utf8");
+const extract = (text, name) => text.match(new RegExp("^function " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end function", "m"))?.[0];
+const parser = extract(source("PortalApi.brs"), "Api_ParseOp");
+const cooldown = extract(source("PortalSessionState.brs"), "v4a37");
+assert.ok(parser && cooldown);
+const support = cooldown
+  .replace(/^    reg = CreateObject\(.+$/m, "    reg = FixtureRegistry()")
+  .replace(/^    now = CreateObject\(.+\.AsSeconds\(\)$/m, "    now = FixtureClockSeconds()");
+assert.match(support, /FixtureRegistry\(\)/);
+assert.match(support, /FixtureClockSeconds\(\)/);
+const root = mkdtempSync(join(tmpdir(), "xpr-portal-scene-recovery-"));
+try {
+  const script = join(root, "Test.brs");
+  writeFileSync(script, [
+    parser, support,
+    ...["PortalSceneRecoveryTests.brs", "check_value.brs"].map((path) =>
+      readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")),
+  ].join("\n"));
+  const result = spawnSync(resolve(interpreter), ["-r", root, script], { encoding: "utf8", timeout: 15000 });
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  console.log(result.stdout.trim());
+  const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((outcome) => outcome[1]);
+  const expected = phase === "red" ? ["PASS", "FAIL", "FAIL", "PASS", "PASS", "PASS", "PASS"] : Array(7).fill("PASS");
+  assert.deepEqual(outcomes, expected);
+  assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (phase === "red" ? "2" : "0") + "\\s*$", "m"));
+} finally {
+  rmSync(root, { recursive: true, force: true });
+}

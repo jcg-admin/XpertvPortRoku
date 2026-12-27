@@ -1,0 +1,77 @@
+function FixtureScene() as Dynamic
+    return m.scene
+end function
+
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value.ToStr()
+end function
+
+function FixtureClockSeconds() as Integer
+    return 4000
+end function
+
+function q9(values as Object, offset as Integer) as String
+    return "renewal_fixture"
+end function
+
+function FixtureExists(key as String) as Boolean
+    return m.timestamp <> invalid
+end function
+
+function FixtureRead(key as String) as String
+    return m.timestamp
+end function
+
+function FixtureWrite(key as String, value as String) as Boolean
+    m.timestamp = value
+    m.writes = m.writes + 1
+    return true
+end function
+
+function FixtureFlush() as Boolean
+    return true
+end function
+
+function FixtureRegistry() as Object
+    return m.registry
+end function
+
+function v4a36(code as String) as Boolean
+    return code = "fixture_expired"
+end function
+
+function v4a21() as Dynamic
+    return invalid
+end function
+
+function v4a05(data as String, key as Dynamic) as String
+    return ""
+end function
+
+sub Main()
+    m.failures = 0
+    m.registry = {Exists:FixtureExists, Read:FixtureRead, Write:FixtureWrite, Flush:FixtureFlush, writes:0}
+    m.top = {getScene:FixtureScene, scene:invalid}
+    refused = "{""returnCode"":""fixture_unclassified""}"
+    status = {renewing:false}
+    result = Api_ParseOp(refused, status)
+    check_value("Detached response yields no data or pending renewal", true, result = invalid and status.renewing = false)
+    check_value("Detached response does not consume retry cooldown", 0, m.registry.writes)
+
+    scene = {sessionStale:false}
+    m.top.scene = scene
+    Api_ParseOp(refused, status)
+    check_value("First attached refusal can still request recovery", true, scene.sessionStale and status.renewing)
+    check_value("Generic recovery persists cooldown exactly once", 1, m.registry.writes)
+
+    scene.sessionStale = false
+    status.renewing = false
+    Api_ParseOp(refused, status)
+    check_value("A second attached generic refusal respects cooldown", true, scene.sessionStale = false and status.renewing = false and m.registry.writes = 1)
+    Api_ParseOp("{""returnCode"":""fixture_expired""}", status)
+    check_value("Explicit expiry still signals during generic cooldown", true, scene.sessionStale and status.renewing and m.registry.writes = 1)
+    result = Api_ParseOp("{""returnCode"":0,""data"":{""items"":[1]}}", {})
+    check_value("Successful response still returns data", "[1]", FormatJson(result.items))
+    print "FAILURES=";m.failures
+end sub
