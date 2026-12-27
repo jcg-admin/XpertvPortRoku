@@ -143,8 +143,8 @@ remota. El integrador existente ya delega esas operaciones a Git.
 
 Se conserva un solo integrador, escrito en Python y basado en la biblioteca
 estándar. POSIX no especifica un analizador JSON con rechazo de claves
-duplicadas, cálculo SHA-256 sobre el archivo completo ni normalización
-Unicode para comparar capitalizaciones. El shell POSIX tampoco conserva
+duplicadas, cálculo SHA-256 sobre el archivo completo ni plegado de
+mayúsculas Unicode para comparar nombres. El shell POSIX tampoco conserva
 registros separados por NUL en variables ni dispone de un lector con
 delimitador NUL estándar. Estos registros permiten inspeccionar nombres
 Git arbitrarios sin separar mal rutas que contengan saltos de línea.

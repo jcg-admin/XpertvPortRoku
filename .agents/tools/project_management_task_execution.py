@@ -7,7 +7,7 @@ import project_management_reconciliation as audit
 from project_management_runtime_moves import (
     CATALOG_CONTEXT_RECEIPT, CATALOG_PLAYBACK_RECEIPT, DIRECT_PLAY_RECEIPT, LOCAL_CONTINUITY_RECEIPT,
     MENUS_RECOVERY_RECEIPT, PARALLEL_CONTINUITY_RECEIPT, PAUSE_CONTINUITY_RECEIPT,
-    VALUE_SPRINT_RECEIPT, NEXT_BOUNDARIES_RECEIPT, CURRENT_SCOPE_RECEIPT, BOUNDED_COMPLETION_RECEIPT, PARALLEL_C06_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, REFERENCE_CUSTODY_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SEARCH_OVERLAY_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT, RESPONSIBILITY_SPLIT_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
+    GRID_CODEC_TIMER_RECEIPT, VALUE_SPRINT_RECEIPT, NEXT_BOUNDARIES_RECEIPT, CURRENT_SCOPE_RECEIPT, BOUNDED_COMPLETION_RECEIPT, PARALLEL_C06_RECEIPT, PUBLICATION_CONTINUITY_RECEIPT, REFERENCE_CUSTODY_RECEIPT, INTEGRAL_BACKLOG_RECEIPT, SELECTION_BOUNDARIES_RECEIPT, MODULAR_PLAYBACK_RECEIPT, SEARCH_OVERLAY_RECEIPT, VOD_CAPABILITY_PRESENTATION_RECEIPT, ATTEMPTS_AND_MEDIA_PATH_RECEIPT, RESPONSIBILITY_SPLIT_RECEIPT, P0_PLAYBACK_PORTAL_RECEIPT, PLAYBACK_BOUNDARIES_RECEIPT, PLAYER_COMPOSITION_RECEIPT, PORTAL_ROUTING_RECEIPT, SEARCH_NATIVE_RECEIPT, SEMANTIC_WAVE_RECEIPT,
 )
 
 C06 = "XPR-TSK-ASIS-C06-01"
@@ -83,6 +83,8 @@ def apply(root, sheets, summary):
                        if (root / NEXT_BOUNDARIES_RECEIPT).is_file() else None)
     value_sprint = (audit.read(root, VALUE_SPRINT_RECEIPT)
                     if (root / VALUE_SPRINT_RECEIPT).is_file() else None)
+    grid_codec_timer = (audit.read(root, GRID_CODEC_TIMER_RECEIPT)
+                        if (root / GRID_CODEC_TIMER_RECEIPT).is_file() else None)
     board = sheets["Task Board"]
     indices = {header: i for i, header in enumerate(board["headers"])}
     execution = {row[0]: row for row in sheets["Execution Register"]["rows"]}
@@ -272,6 +274,11 @@ def apply(root, sheets, summary):
                 progress = "362 regresiones preservadas e inventario propio de 98 entradas concordante."
                 pending = "Faltan cualificación física Live/VOD y aceptación de la suite Windows."
                 following = "Adjudicar autorización de construcción y preparar la cualificación exacta de los tres productos."
+            if grid_codec_timer:
+                revision = grid_codec_timer["source_revision"]
+                active = "Propiedad del temporizador de códec del catálogo verificada localmente."
+                progress = "4 controles TDD dirigidos y 362 regresiones; sin cualificación física."
+                following = "Verificar continuidad Live/VOD sin ampliar los destinos de cabeceras."
         dispositions[disposition] += 1
         row.extend([disposition, active, progress, revision, pending or None,
                     blocker or None, following])

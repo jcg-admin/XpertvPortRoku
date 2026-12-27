@@ -110,10 +110,11 @@
         ".agents/workspace/build-engineering/runs/coord-bundle-publication/real-local-chain.json",
         ".agents/workspace/build-engineering/runs/coord-integrator-windows-eol/receipt.json",
         ".agents/workspace/build-engineering/runs/coord-integrator-windows-eol/combined-suite.log",
+        ".agents/workspace/build-engineering/runs/coord-bundle-fixture-determinism/receipt.json",
         "doc/engineering/bundle-integration.rst"
       ],
-      "done": "Implementar/verificar integrador de bundles.",
-      "residual": "Windows sobre 4feb84a: 1 PASS, 11 FAIL por el falso dirty CRLF. Corrección: 15 controles locales y 5 de publicación simulada pasan. Pendiente repetir Windows/Git Bash; sin publicación real."
+      "done": "Integrar exclusivamente por avance rápido, conservar protecciones y verificar los 20 casos en Windows/Git Bash.",
+      "residual": "Dirección observó 14/15 y 18/20 sobre b5653d15, con 5/5 de publicación simulada. Se corrigieron los fixtures de colisión y EOL sin cambiar el integrador. Pendiente calificar el nuevo corte en Windows/Git Bash; sin publicación real."
     },
     {
       "id": "references",

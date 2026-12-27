@@ -1,0 +1,50 @@
+{
+  "windows_reported": {
+    "revision": "b5653d15a95e1256a44dce4abc4092837b539b64",
+    "authority": "Dirección",
+    "first_integration": {
+      "pass": 14,
+      "fail": 1
+    },
+    "second_combined": {
+      "pass": 18,
+      "fail": 2
+    },
+    "simulated_publish": {
+      "pass": 5,
+      "fail": 0
+    },
+    "failed_cases": [
+      "test_casefold_collision_blocks_apply",
+      "test_out_of_order_plan_and_fast_forward"
+    ]
+  },
+  "red_revision": "2d98655136b694d4f2d7e4c68cb55ddb5af4337a",
+  "green_revision": "0683ab61d8e144c58340cf10580be9a36ba4bec1",
+  "linux_independent_runs": [
+    {
+      "pass": 20,
+      "fail": 0
+    },
+    {
+      "pass": 20,
+      "fail": 0
+    },
+    {
+      "pass": 20,
+      "fail": 0
+    }
+  ],
+  "windows_retest": "NOT_RUN",
+  "real_publication": "NOT_RUN",
+  "production_integrator_changed": false,
+  "evidence": {
+    "green-full-1.log": "fd097b0b305a3b6e70a6e1c01fcdf6a725b279bfb72843314c35937346f22fda",
+    "green-full-2.log": "788bdae3d38c5a4c5e0855b464c4907f1c41adc59197f34e8e59a02c84fa8e2b",
+    "green-full-3.log": "d2c0367d75781ff1dbd6e1e06ef246e1e6df9a3b42f761d14daf8ca1b3250c90",
+    "independent-1.log": "0a0f9a3410da340988ca1142b957e1e890cffa58f2060ee25641c6d134ddc88d",
+    "independent-2.log": "0a0f9a3410da340988ca1142b957e1e890cffa58f2060ee25641c6d134ddc88d",
+    "independent-3.log": "0a0f9a3410da340988ca1142b957e1e890cffa58f2060ee25641c6d134ddc88d",
+    "red.log": "5b4e6459c65b7a099e4ede4769755ff31054635b794e154ee871a5828b09cfa5"
+  }
+}
