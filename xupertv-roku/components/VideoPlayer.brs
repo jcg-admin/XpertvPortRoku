@@ -1751,6 +1751,24 @@ sub OnVideoState(event as Object)
             m.liveSourceObservedLoad = false
         end if
     end if
+    if state = "error" and currentState = "error" and m.osdMode = "live" and m.videoStateHasNoticeEpoch = true
+        if m.liveBackupUrls = invalid or m.liveBackupUrls.Count() = 0
+            proxyOwner = m.proxyTask
+            if proxyOwner <> invalid and m.video.content <> invalid
+                loopbackUrl = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"
+                if proxyOwner.generation = m.liveGen and proxyOwner.warmPrimaryNeedsNative = true and m.video.content.url = loopbackUrl
+                    primaryUrl = proxyOwner.srcUrl
+                    primaryHeaders = proxyOwner.headers
+                    if primaryUrl <> invalid and primaryUrl <> "" and Type(primaryHeaders) = "roAssociativeArray"
+                        RetireProxyForVod()
+                        SetPlaybackUiState("loading")
+                        PlayUrl(primaryUrl, primaryHeaders)
+                        return
+                    end if
+                end if
+            end if
+        end if
+    end if
     if (state = "error" or liveInterrupted) and m.osdMode = "live" and m.liveBackupUrls <> invalid and m.liveBackupUrls.Count() > 0
         fallbackIndex = 0
         if m.videoStateHasNoticeEpoch = true and m.proxyTask <> invalid and m.video.content <> invalid

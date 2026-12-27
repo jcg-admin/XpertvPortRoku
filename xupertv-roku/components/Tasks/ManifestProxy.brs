@@ -111,6 +111,7 @@ sub ServeOne(c as Object)
                 end if
             end for
         end if
+        m.top.warmPrimaryNeedsNative = m.candIdx <> invalid and m.candIdx = 0 and m.directHandoffReason = "warm_relative_segments_require_native"
         if body <> "" then m.hasServedMedia = true
         m.hits = m.hits + 1
         SendManifest(c, body)
