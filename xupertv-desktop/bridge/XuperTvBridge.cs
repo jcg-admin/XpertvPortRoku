@@ -296,9 +296,20 @@ namespace XuperTvBridge
                 catch (InvalidOperationException) { }
                 finally
                 {
-                    try { if (!probe.HasExited) { probe.Kill(); probe.WaitForExit(250); } }
+                    bool waitForExit = false;
+                    try
+                    {
+                        waitForExit = !probe.HasExited;
+                        if (waitForExit) probe.Kill();
+                    }
                     catch (System.ComponentModel.Win32Exception) { }
                     catch (InvalidOperationException) { }
+                    if (waitForExit)
+                    {
+                        try { probe.WaitForExit(250); }
+                        catch (System.ComponentModel.Win32Exception) { }
+                        catch (InvalidOperationException) { }
+                    }
                 }
             }
             return fallback;
