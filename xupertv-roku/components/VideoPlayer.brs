@@ -576,25 +576,11 @@ function VodVariantScore(v as Object, hw as Object, containerPenalty as Integer)
     codecName = SafeStr(v.codec)
     rawEnc = SafeStr(v.rawEncode)
     supported = Hardware_CodecSupported(hw, codecName)
-    hevcOk = (hw <> invalid and hw.hevc = true)
-    bridgeReady = (ReadVideoBridgeHost() <> "")
     if supported = false
-        if (Instr(1, codecName, "HEVC") > 0 or Instr(1, codecName, "H.265") > 0) and bridgeReady
-            score = score + 300
-        else
-            score = score + 20000
-        end if
-    else if Instr(1, codecName, "H.264") > 0 or Instr(1, codecName, "AVC") > 0
-        score = score + 0
-    else if Instr(1, codecName, "HEVC") > 0 or Instr(1, codecName, "H.265") > 0
-        if hevcOk
-            score = score + 80
-        else if bridgeReady
-            score = score + 300
-        else
-            score = score + 20000
-        end if
-    else
+        score = score + 20000
+    else if codecName = "H.265/HEVC" and supported = true
+        score = score + 80
+    else if codecName <> "H.264/AVC"
         score = score + 160
     end if
     if Instr(1, rawEnc, "av1") > 0 or Instr(1, rawEnc, "vp9") > 0 or Instr(1, rawEnc, "10bit") > 0 or Instr(1, rawEnc, "hdr") > 0
@@ -603,7 +589,12 @@ function VodVariantScore(v as Object, hw as Object, containerPenalty as Integer)
     score = score + VodAudioPenalty(SafeStr(v.audioInfo))
     h = 0
     if v.height <> invalid then h = v.height
-    if hevcOk
+    ' El perfil UHD probado sólo orienta la preferencia del mismo códec.
+    preferUhd = false
+    if hw <> invalid and codecName = "H.265/HEVC" and supported = true
+        preferUhd = (hw.hevcMain4k = true)
+    end if
+    if preferUhd
         if h >= 2000 then score = score + 0 else if h >= 1000 then score = score + 120 else if h >= 700 then score = score + 240 else if h > 0 then score = score + 360
     else
         if h >= 1000 and h < 2000
