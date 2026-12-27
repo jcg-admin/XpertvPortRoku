@@ -1,191 +1,67 @@
 Construcción y recuperación de candidatos
 ==========================================
 
-Preparación vigente de distribuibles propios
---------------------------------------------
+Preparación vigente del ZIP Roku y Bridge opcional
+------------------------------------------------
 
-Ninguna comparación contra los cuatro originales es un requisito de
-admisión. Los originales se conservan en el historial Git, no como
-insumos del flujo vigente. Antes de autorizar la construcción sólo se
-prepara y verifica el alcance de entrada::
+El ZIP propio es el distribuible principal. Bridge EXE sólo se considera
+si Dirección lo incluye explícitamente; no es requisito de Roku autónomo.
+El Installer Desktop y sus fuentes son históricos, no un entregable ni
+puerta de aceptación. No existe obligación de OTA.
 
-   python3 -B .agents/tools/packages.py plan
-   python3 -B build/desktop/crossbuild.py
-   python3 -B .agents/tools/verify.py --check structure
+Fija el OID completo, versión, herramientas, dependencias y pruebas.
+``sh build/check_sources.sh`` comprueba la estructura sin compilar.
+``sh build/roku/plan_package.sh plan OID`` sólo prepara e inventaría
+fuentes con ``NOTICE.txt``: emite el recibo JSON y elimina su árbol temporal.
+Si se necesita persistir una preparación, usa
+``python -B build/roku/prepare_sources.py --revision OID --proof RECIBO
+DIRECTORIO`` con destinos nuevos, separados y fuera de ``dist/``.
+``node build/roku/compile_sources.mjs --toolchain DIRECTORIO`` sólo verifica
+fuentes. Ninguno construye un distribuible ni acredita ejecución nativa.
 
-Para las dos comprobaciones de estructura sin compilador, usa
-``sh build/check_sources.sh``. Invoca los controles existentes sin
-duplicarlos. Si Git Bash expone Python con otro nombre, usa por ejemplo
-``PYTHON=python sh build/check_sources.sh``.
+Antes de construir, ``sh build/roku/plan_package.sh check-authority OID
+EVIDENCIA_JSON`` comprueba el Gate de empaquetado para esa revisión. Se
+distinguen pruebas funcionales RED/GREEN, multimedia loopback y delta
+reproducible; la política con ``admission: null`` rechaza el empaquetado. Un
+PASS del Gate no sustituye la decisión explícita de Dirección. El plan
+Desktop ``python -B build/desktop/crossbuild.py --revision OID --version
+A.B.C`` es inerte; sus referencias al Installer corresponden a un alcance
+anterior. Para Bridge opcional, la entrada es
+``xupertv-desktop/bridge/XuperTvBridge.csproj`` (SDK/MSBuild, ``net48``),
+sin ZIP Roku embebido y con cualificación Windows independiente.
 
-Para preparar sólo el árbol del canal desde la revisión adjudicada, usa
-``python -B build/roku/prepare_sources.py --revision OID --proof RECIBO DIRECTORIO``.
-Usa dos destinos directos, nuevos y separados: el recibo no puede estar
-dentro del árbol y ninguno debe estar en ``dist/``. La preparación
-rechaza un recibo existente antes de tocar la salida. Si falla, elimina
-la reserva que abrió para este intento. Una interrupción abrupta exige
-reconciliar ambos destinos antes de repetir; no hay transacción entre dos
-archivos. La operación no empaqueta ni sustituye la cualificación.
+Al autorizar construcción, las salidas se conservan fuera de Git, en
+``dist/``: ``XuperTV-Roku-<version>.zip``, ``build-manifest.json`` y
+``checksums.sha256``. Añade ``XuperTV-Bridge-<version>.exe`` sólo cuando
+forme parte de la entrega. Registra versión, tamaño, SHA-256, OID,
+herramientas, dependencias y resultados por salida. Los validadores que
+todavía exigen tres productos corresponden al alcance anterior; no
+suplas un Installer ausente ni crees artefactos de relleno. Un recibo
+consistente no acredita autorización ni funcionamiento nativo.
 
-Para comprobar las fuentes con el compilador fijado, sin escribir staging,
-generar ZIP ni desplegar, usa ``node build/roku/compile_sources.mjs
---toolchain DIRECTORIO``. Es una verificación de fuentes; la generación
-de los tres distribuibles sigue pendiente de autorización.
+Instalación, reemplazo y reversión manuales en Roku
+--------------------------------------------------
 
-El primer comando inventaría las fuentes de ``xupertv-roku/`` sin generar
-un ZIP ni acreditar funcionamiento Roku-only. La preparación de fuentes
-Roku-only parte de un SHA Git completo, comprueba los constructores
-excluidos e incluye ``xupertv-roku/NOTICE.txt`` como ``NOTICE.txt`` en el
-árbol preparado. Conserva su SHA-256 en el inventario de esa preparación.
+La guía oficial de Roku_ documenta el Development Application Installer
+en el navegador. Roku indica que sólo puede haber una aplicación de
+desarrollo cargada a la vez; cargar otra sustituye la anterior. Esta guía
+no autoriza una operación real.
 
-Bridge e Installer tienen fuentes y proyectos Desktop separados del árbol
-Roku: ``xupertv-desktop/bridge/XuperTvBridge.csproj`` y
-``xupertv-desktop/installer/XuperTvInstaller.csproj``. Ambos apuntan a
-``net48`` y a su fuente C# local. El segundo comando sólo identifica
-esas fuentes y el perfil esperado: no compila ni activa un SDK. Bridge
-no incorpora el canal. Installer exige la ruta y el SHA-256 del paquete
-propio adjudicado, aunque conserva el nombre lógico histórico del recurso. El Installer sólo
-lee el recurso embebido; no busca archivos con ese nombre en disco ni abre
-la selección manual o consultas OTA. La versión que muestra la ventana
-es la del propio ensamblado, separada de la compilación del canal.
+Antes de una sesión autorizada, confirma modelo y Roku OS, versión,
+OID y SHA-256 del ZIP entrante. Conserva un ZIP anterior ya adjudicado
+con su recibo. La persona autorizada selecciona el ZIP verificado en
+el Development Application Installer y registra si abre el canal.
+Instalación, arranque, catálogo, reproducción y permanencia en el menú
+son comprobaciones distintas.
 
-Los inventarios, la estructura y las pruebas de entradas propias alimentan
-el Quality Gate; no lo sustituyen ni autorizan construir. Registra el
-resultado del Gate y las pruebas dirigidas del mismo corte. La construcción
-de los tres distribuibles requiere autorización explícita; el preflight no
-genera ninguno. Sólo cuando existan salidas autorizadas, ``desktop_check.py``
-comprueba archivos explícitos mediante el contrato PE/CLR. La cualificación
-en Roku físico y en Windows/net48 se acredita por separado, sin inferirla
-del inventario ni de las pruebas locales.
+Si se autoriza volver a la versión anterior, comprueba de nuevo su
+SHA-256 y compatibilidad, y vuelve a cargar ese ZIP manualmente con el
+mismo instalador oficial. Comprueba la revisión que abre y registra el
+fallo y el resultado del retorno. No es una reversión automática ni
+garantiza conservar datos locales; no requiere Installer Desktop,
+Bridge u OTA.
 
-Lista de decisión para las tres recetas propias
-----------------------------------------------
-
-1. **Fijar la entrada.** Registra el OID completo, versión de cada
-   producto, herramientas y dependencias, pruebas del mismo corte y
-   rutas de salida nuevas. Los comandos de la sección anterior
-   comprueban insumos y fuentes: no construyen ni certifican ejecución
-   nativa.
-
-2. **Resolver el Gate sin construir.** Para Roku, valida el expediente
-   concreto con ``python -B build/roku/verify_qualification_gate.py
-   EVIDENCIA_JSON --action packaging``. Verifica las pruebas funcionales
-   RED/GREEN, multimedia loopback y delta de fuentes reproducible. La
-   política vigente ``build/roku-only/qualification_gate.json`` tiene
-   ``admission: null``; el corte no admite empaquetado. Un rechazo detiene
-   la receta. Un PASS del Gate tampoco sustituye la autorización explícita
-   de Dirección ni la revisión de insumos Desktop.
-
-   El envoltorio POSIX ``sh build/roku/plan_package.sh plan OID``
-   produce un recibo JSON de fuentes en stdout y elimina su árbol temporal.
-   ``sh build/roku/plan_package.sh check-authority OID EVIDENCIA_JSON``
-   verifica el mismo Gate y fija la revisión solicitada; no escribe un
-   paquete ni concede autoridad. Con la política vigente, devuelve
-   código 2 y ``direction_admission_absent``. Ambas operaciones usan Git y
-   Python; ``PYTHON`` permite señalar el ejecutable disponible. El control
-   del envoltorio se ejecutó en Linux; no equivale a cualificación del
-   envoltorio en Windows o macOS.
-
-3. **Construir sólo en el alcance autorizado.** Las entradas siguientes
-   identifican cada receta; no son una orden para ejecutarla.
-
-   * **Roku:** ``build/roku/prepare_sources.py`` prepara el árbol propio,
-     con recibo y ``NOTICE.txt``; ``build/roku/compile_sources.mjs``
-     comprueba fuentes sin generar un ZIP. Ambos son controles previos,
-     no un constructor de entrega. El inventario ``.agents/tools/packages.py
-     plan`` tampoco construye. No recurrir a una receta histórica como
-     sustituto del empaquetado propio autorizado.
-   * **Bridge:** entrada SDK/MSBuild
-     ``xupertv-desktop/bridge/XuperTvBridge.csproj``, para ``net48``.
-     Exige la propiedad ``XprDesktopBuildAuthorized``, cuyo valor técnico
-     sólo puede fijarse en el contexto de una decisión autorizada. No recibe
-     el ZIP Roku ni necesita tener un Installer construido.
-   * **Installer:** entrada SDK/MSBuild
-     ``xupertv-desktop/installer/XuperTvInstaller.csproj``, para ``net48``.
-     Además del mismo guard de construcción exige ``XprChannelPackage``
-     (ruta exacta del ZIP propio ya construido y adjudicado) y
-     ``XprChannelPackageSha256`` (SHA-256 de esos bytes). El recurso
-     embebido conserva su nombre lógico histórico, no la dependencia del
-     archivo heredado. Así, el ZIP propio precede al Installer, mientras
-     Bridge tiene su propia entrada independiente.
-
-   Para obtener ambos planes Desktop sin ejecutarlos, usa
-   ``python -B build/desktop/crossbuild.py --revision OID --version A.B.C``
-   desde una copia limpia del OID exacto y con la versión adjudicada.
-   El plan calcula nombres de salida y argumentos MSBuild, pero declara
-   ``execution: NOT_AUTHORIZED``: no restaura, compila ni escribe
-   distribuibles. Define rutas de salida e intermedios aisladas por
-   producto y requiere por separado las referencias net48 y la
-   configuración NuGet offline verificadas. Los marcadores de autorización,
-   ruta y SHA del ZIP Roku no son credenciales ni permisos.
-
-4. **Verificar salidas y cualificar.** Reúne los tres distribuibles de la
-   sección siguiente y verifica el manifiesto y sus SHA-256 contra los
-   bytes e identidades del corte. Para los ejecutables, el lector
-   ``.agents/tools/desktop_check.py`` recibe por separado ``--bridge``,
-   ``--installer``, ``--channel``, ``--authorization``,
-   ``--authorization-sha256``, ``--revision`` y ``--profile``.
-   El lector verifica PE/CLR y el canal embebido sin ejecutar los archivos.
-   Después registra aparte los resultados sobre Roku físico y
-   Windows/net48/NTFS cuando corresponda. Las pruebas locales, los
-   hashes y la presencia del recurso no demuestran uso nativo correcto,
-   ni autorizan publicar o sustituir los originales.
-
-Arquitectura objetivo del Sprint
---------------------------------
-
-Las rutas anteriores son las vigentes para el preflight. El objetivo físico
-separa los productos y las herramientas de construcción:
-
-* ``xupertv-roku/``: fuentes del canal autónomo.
-* ``xupertv-desktop/bridge/`` y ``xupertv-desktop/installer/``: fuentes y
-  proyectos Desktop. Las fuentes y sus proyectos ya se trasladaron sin
-  cambiar los bytes; los recibos históricos conservan las rutas originales.
-* ``build/roku/`` y ``build/desktop/``: el verificador de cualificación
-  Roku, el compilador de fuentes sin paquetes y el preflight Desktop
-  ya se ejecutan desde estas rutas. El perfil de preparación versionado
-  y los verificadores que aún tienen consumidores o recibos pendientes
-  de migrar conservan sus rutas actuales.
-* ``tests/roku/`` y ``tests/desktop/``: verificaciones por producto;
-  ``doc/`` y ``.agents/`` conservan documentación y controles compartidos.
-
-Una construcción autorizada deposita en ``dist/`` las tres salidas propias:
-``XuperTV-Roku-<version>.zip``, ``XuperTV-Bridge-<version>.exe`` y
-``XuperTV-Installer-<version>.exe``, con ``build-manifest.json`` y
-``checksums.sha256``. El manifiesto identifica versiones, revisión Git de
-fuentes, herramientas de construcción, dependencias y resultados de
-verificación. ``build/distribution-layout.json`` declara los nombres,
-campos y orden de autorización; es un contrato de entradas y salidas,
-no un manifiesto de ejecución. Generar ``checksums.sha256`` después del
-manifiesto con los tres distribuibles y el manifiesto, usando nombres
-relativos a ``dist/``. Verificar ambos registros contra los bytes exactos
-antes de cualificar. El Installer consume únicamente productos e insumos propios
-adjudicados, no los binarios heredados. ``dist/`` debe quedar ignorado por Git;
-el preflight no crea salidas simuladas, archivos de relleno ni paquetes.
-
-Las rutas de compilación aún no verificadas no reemplazan las vigentes.
-Preparación, Quality Gate y autorización son condiciones
-distintas: sin autorización explícita no se construye. La cualificación y
-la sustitución verificable de los cuatro originales quedan después de la
-construcción; su historial Git se conserva.
-
-Verificar una entrega existente
--------------------------------
-
-Después de una construcción autorizada, usa Python 3.11 o posterior::
-
-   python -B build/verify_distribution.py dist --revision OID_ESPERADO
-
-Usa el OID Git completo de la decisión externa. Con ``--repo RAIZ_GIT``
-puedes comprobar sin red que ese OID existe como objeto commit exacto.
-Su existencia no vincula por sí sola los bytes del artefacto a esas fuentes. El verificador contrasta
-los nombres, tamaños y SHA-256 de los tres archivos, el manifiesto y la
-cobertura exacta de la lista SHA-256. El manifiesto debe declarar en
-``dependencies.installer_roku`` la ruta relativa y el SHA-256 de la salida
-Roku. No escribe archivos. Un PASS acredita consistencia de los bytes y
-de la declaración de dependencia, no autenticidad de la autorización,
-contenido del recurso embebido ni aceptación funcional. Verifica estos
-aspectos por separado antes de una publicación o sustitución.
+.. _Roku: https://developer.roku.com/dev/docs/developer-setup
 
 Retiro de referencias de la raíz
 --------------------------------

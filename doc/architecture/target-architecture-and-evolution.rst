@@ -13,6 +13,17 @@ identifica; no es el AS-IS actualizado ni el diseño TO-BE Roku-only.
 El diseño futuro queda separado hasta conciliar el baseline en
 :doc:`as-is-code-baseline`.
 
+Alcance vigente de distribución
+-------------------------------
+
+El ZIP Roku-only es el producto principal. La carga, el reemplazo y la
+reversión de un ZIP verificado se prevén manualmente con el instalador
+oficial de desarrollo de Roku. Bridge Desktop es opcional y no condiciona
+el funcionamiento autónomo. El Installer Desktop y OTA se conservan sólo
+como antecedentes y no son obligaciones de entrega. Este alcance no acepta
+los candidatos históricos de abajo. Consulta :doc:`/engineering/build`
+para las puertas de construcción y cualificación.
+
 .. list-table::
    :header-rows: 1
    :widths: auto

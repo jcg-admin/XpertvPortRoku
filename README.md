@@ -10,6 +10,13 @@ y el [flujo de integración local](doc/engineering/bundle-integration.rst).
 El canal vive en `xupertv-roku/`; Bridge e Installer, en `xupertv-desktop/`.
 [.agents/](.agents/README.md) es la única estructura canónica del repositorio
 para roles, instrucciones y flujos de agentes. No se duplica por proveedor.
+El distribuible principal es el ZIP propio de Roku. La instalación, el
+reemplazo y la reversión se realizan manualmente mediante el
+[Development Application Installer oficial](https://developer.roku.com/dev/docs/developer-setup),
+con un ZIP verificado y autorización por operación. Bridge es opcional y
+no condiciona la autonomía del canal. El Installer Desktop se conserva
+como antecedente histórico: no es un entregable ni existe obligación OTA.
+
 Las instrucciones y los resultados históricos que siguen no cualifican el
 corte actual ni autorizan generar, instalar o publicar distribuibles.
 
