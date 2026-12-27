@@ -44,6 +44,12 @@ sub OnVodWatchdog(event as Object)
     ' El vencimiento terminal también retira los productores auxiliares.
     if m.tsProxyTask <> invalid then StopTsProxy()
     if m.vodDurTask <> invalid then StopVodDurTask()
+    ' Sólo una sesión instalada tiene dueño remoto conocido.
+    if m.playingBridge = true and m.bridgeTask = invalid
+        m.playingBridge = false
+        m.bridgeUsed = false
+        StopPcBridge()
+    end if
     m.video.control = "stop"
     m.video.content = invalid
     m.top.lastErrorCode = -1006
