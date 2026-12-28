@@ -155,6 +155,9 @@ test("Bootstrap XML rejects comments impersonating the declared Scene and script
       opening + script + script + '</component>',
       opening + '<children>' + script + '</children></component>',
       '<!DOCTYPE component>' + valid,
+      '<component name="BootstrapScene" name="Decoy" extends="Scene">' + script + '</component>',
+      '<component xmlns="urn:fixture" name="BootstrapScene" extends="Scene">' + script + '</component>',
+      opening + script.replace("uri=", 'uri="pkg:/decoy.brs" uri=') + '</component>',
     ]) {
       assert.throws(() => compileSource.validateBootstrapXml(Buffer.from(xml), parser),
         /exact BootstrapScene declaration and script/);

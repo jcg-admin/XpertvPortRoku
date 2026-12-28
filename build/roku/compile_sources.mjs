@@ -184,23 +184,29 @@ export function validateBootstrapXml(bytes, createParser) {
   const issue = "Expected the exact BootstrapScene declaration and script";
   const xml = bytes.toString("utf8");
   if (!Buffer.from(xml).equals(bytes)) throw new Error(issue);
-  const parser = createParser(true, { strictEntities: true });
+  const parser = createParser(true, { strictEntities: true, xmlns: true });
   let depth = 0;
   let roots = 0;
   let scripts = 0;
   const reject = () => { throw new Error(issue); };
   parser.onerror = reject;
   parser.ondoctype = reject;
+  const attributeNames = new Set();
+  parser.onopentagstart = () => { attributeNames.clear(); };
+  parser.onattribute = ({ name }) => {
+    if (attributeNames.has(name) || name === "xmlns" || name.includes(":")) reject();
+    attributeNames.add(name);
+  };
   parser.onopentag = ({ name, attributes }) => {
     if (depth === 0) {
       roots++;
-      if (name !== "component" || attributes.name !== "BootstrapScene"
-          || attributes.extends !== "Scene") reject();
+      if (name !== "component" || attributes.name?.value !== "BootstrapScene"
+          || attributes.extends?.value !== "Scene") reject();
     }
     if (name.toLowerCase() === "script") {
       scripts++;
-      if (depth !== 1 || name !== "script" || attributes.type !== "text/brightscript"
-          || attributes.uri !== "pkg:/components/BootstrapScene/BootstrapScene.brs") reject();
+      if (depth !== 1 || name !== "script" || attributes.type?.value !== "text/brightscript"
+          || attributes.uri?.value !== "pkg:/components/BootstrapScene/BootstrapScene.brs") reject();
     }
     depth++;
   };
