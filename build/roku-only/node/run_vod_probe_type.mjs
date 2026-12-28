@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "format-red", "format-green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "format-red", "format-green", "cdn-red", "cdn-green"].includes(phase));
 const tmp = mkdtempSync(join(tmpdir(), "xpr-vod-probe-type-"));
 try {
   let code = readFileSync(source, "utf8");
@@ -22,15 +22,31 @@ try {
   const script = join(tmp, "Probe.brs");
   writeFileSync(script, [code, `function CheckObservedFormats() as Boolean
 return ${phase.startsWith("format-")}
+end function
+function CheckCdnSignal() as Boolean
+return ${phase.startsWith("cdn-")}
 end function`, ...["VodProbeTypeFixture.brs", "../../../tests/roku/check_value.brs"].map(
     path => readFileSync(new URL(path, import.meta.url), "utf8"))].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", tmp, script], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
+  assert.doesNotMatch(result.stdout, /fixture-secret|fixture-private\.invalid|fixture-one|fixture-two/);
+  if (phase.startsWith("cdn-")) {
+    const diagnostic = result.stdout.split("CDN_FIXTURE_BEGIN\n")[1];
+    assert.ok(diagnostic);
+    const rows = diagnostic.split("\n").filter(line => line.startsWith("[XuperVodCdn]"));
+    assert.deepEqual(rows, phase === "cdn-red" ? [] : [
+      "[XuperVodCdn] http=206 mime=mp4",
+      "[XuperVodCdn] http=401 mime=unknown",
+      "[XuperVodCdn] http=200 mime=non_media",
+      "[XuperVodCdn] http=200 mime=non_media",
+    ]);
+    console.log(phase === "cdn-red" ? "CDN sanitized response signal: MISSING (expected RED)" : "CDN sanitized response signal: PASS");
+  }
   process.stdout.write(result.stdout);
   assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),
-    [...Array(4).fill(phase === "red" ? "FAIL" : "PASS"), "PASS", "PASS", ...(phase.startsWith("format-") ? Array(8).fill(phase === "format-red" ? "FAIL" : "PASS") : [])]);
+    [...Array(4).fill(phase === "red" ? "FAIL" : "PASS"), "PASS", "PASS", ...(phase.startsWith("format-") ? Array(8).fill(phase === "format-red" ? "FAIL" : "PASS") : []), ...(phase.startsWith("cdn-") ? Array(4).fill("PASS") : [])]);
 } finally {
   rmSync(tmp, {recursive:true, force:true});
 }

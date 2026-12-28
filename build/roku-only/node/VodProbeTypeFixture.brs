@@ -37,6 +37,13 @@ sub Main()
     CheckProbe("Missing content type keeps an otherwise successful response", [[200,{}]], 0, "", 1)
     CheckProbe("Generic content type retains compatibility", [[200,{"Content-Type":"application/octet-stream"}]], 0, "", 1)
     if CheckObservedFormats() then CheckObservedTypes()
+    if CheckCdnSignal()
+        print "CDN_FIXTURE_BEGIN"
+        CheckProbe("Typed response stays usable", [[206,{"content-type":"video/mp4; detail=fixture-secret","x-fixture":"fixture-private.invalid"}]], 0, "", 1)
+        CheckProbe("Denied access remains terminal", [[401,{"content-type":"application/json"}]], -1, "access_denied", 1)
+        CheckProbe("Out-of-range code does not change fallback", [[600,{}],invalid], 0, "", 2)
+        CheckProbe("Nonmedia classifications stay terminal", [[200,{"content-type":"text/html"}],[200,{"content-type":"application/json"}]], -1, "non_media", 2)
+    end if
     print "FAILURES=";m.failures
 end sub
 
