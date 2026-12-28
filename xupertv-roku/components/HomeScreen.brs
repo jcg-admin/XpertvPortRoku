@@ -992,7 +992,7 @@ sub RenderRail()
             lbl.color = "0xFFFFFFFF"
         else if active
             focus.blendColor = Tern(isFavNav, THEME_GOLD(), THEME_ACCENT_LT())
-            bg.blendColor = Tern(isFavNav, "0x241E0ED8", "0x2E1065AA")
+            bg.blendColor = Tern(isFavNav, "0x241E0ED8", "0x102B56AA")
             icon.blendColor = Tern(isFavNav, THEME_GOLD(), THEME_ACCENT_LT())
             icon.opacity = 1.0
             lbl.color = Tern(isFavNav, THEME_GOLD(), THEME_TEXT())
@@ -1181,14 +1181,14 @@ sub RenderCategories()
             ring.width = w + 8
             ring.height = CHIP_H + 8
             ring.translation = [-4, -4]
-            ring.blendColor = "0xD8B4FEFF"
+            ring.blendColor = "0x93C5FDFF"
         else
             borderChip = chip.CreateChild("Poster")
             borderChip.uri = "pkg:/images/ui/pill_white.9.png"
             borderChip.width = w + 2
             borderChip.height = CHIP_H + 2
             borderChip.translation = [-1, -1]
-            borderChip.blendColor = Tern(selected, "0xD8B4FE66", "0xFFFFFF2A")
+            borderChip.blendColor = Tern(selected, "0x93C5FD66", "0xFFFFFF2A")
         end if
         bg = chip.CreateChild("Poster")
         bg.uri = "pkg:/images/ui/pill_white.9.png"
@@ -1197,7 +1197,7 @@ sub RenderCategories()
         if focused
             bg.blendColor = THEME_ACCENT()
         else if selected
-            bg.blendColor = "0x2E1065EA"
+            bg.blendColor = "0x102B56EA"
         else
             bg.blendColor = "0x161B26D4"
         end if
@@ -1277,7 +1277,7 @@ sub RenderLiveCategories()
         bg.uri = "pkg:/images/ui/pill_white.9.png"
         bg.width = 420
         bg.height = 60
-        bg.blendColor = Tern(focused, Tern(isFavEntry, THEME_GOLD(), THEME_ACCENT()), Tern(selected, "0x2E1065D8", "0x1A2033D8"))
+        bg.blendColor = Tern(focused, Tern(isFavEntry, THEME_GOLD(), THEME_ACCENT()), Tern(selected, "0x102B56D8", "0x1A2033D8"))
         bar = row.CreateChild("Rectangle")
         bar.width = 5
         bar.height = 38
@@ -1424,7 +1424,7 @@ sub RenderFullLivePanel()
         if focusedPill
             bg.blendColor = Tern(isFavCatRow, THEME_GOLD(), THEME_ACCENT())
         else if active
-            bg.blendColor = "0x2E1065D8"
+            bg.blendColor = "0x102B56D8"
         else
             bg.blendColor = "0x1A2033D8"
         end if
@@ -2172,7 +2172,7 @@ sub MakeTileGrid(isPoster as Boolean)
         innerRing.width = TILE_W() + 4
         innerRing.height = tileH + labelH + 4
         innerRing.translation = [-2, -2]
-        innerRing.blendColor = "0xD8B4FEAA"
+        innerRing.blendColor = "0x93C5FDAA"
         innerRing.visible = focused
 
         wrap = tile.CreateChild("Poster")
@@ -2659,10 +2659,10 @@ sub AddVodTechnicalTags(root as Object, item as Object, data as Dynamic, x as In
     duration = VodTextValue(data, item, ["duration", "timeLen", "totalTime", "playTime", "length"])
     hevcSupported = (m.top.hardwareInfo <> invalid and m.top.hardwareInfo.hevc = true)
     if codec = "H.264/AVC"
-        x = AddVodTag(root, "H.264/AVC · Compatible ✓", x, y, "0x2E1065EA", "0xD8B4FEFF")
+        x = AddVodTag(root, "H.264/AVC · Compatible ✓", x, y, "0x102B56EA", "0x93C5FDFF")
     else if codec = "H.265/HEVC"
         if hevcSupported
-            x = AddVodTag(root, "H.265/HEVC · Compatible ✓", x, y, "0x2E1065EA", "0xD8B4FEFF")
+            x = AddVodTag(root, "H.265/HEVC · Compatible ✓", x, y, "0x102B56EA", "0x93C5FDFF")
         else
             x = AddVodTag(root, "H.265/HEVC · Solo Roku 4K ✕", x, y, "0x45121CFF", "0xFF6B7DFF")
         end if
@@ -2924,8 +2924,8 @@ sub RenderVodPlayableDetail(g as Object)
     pRing = g.CreateChild("Poster")
     pRing.uri = "pkg:/images/ui/card_white.9.png"
     pRing.translation = [97, 85] : pRing.width = 414 : pRing.height = 614 : pRing.blendColor = "0xFFFFFF66"
-    pPurp = g.CreateChild("Rectangle")
-    pPurp.translation = [100, 88] : pPurp.width = 408 : pPurp.height = 608 : pPurp.color = "0x4F01A3DD"
+    posterAccent = g.CreateChild("Rectangle")
+    posterAccent.translation = [100, 88] : posterAccent.width = 408 : posterAccent.height = 608 : posterAccent.color = "0x1D4ED8DD"
     pBg = g.CreateChild("Rectangle")
     pBg.translation = [103, 91] : pBg.width = 402 : pBg.height = 602 : pBg.color = "0x080B14FF"
     poster = g.CreateChild("Poster")
@@ -2987,8 +2987,8 @@ sub RenderVodSeriesDetail(g as Object)
     pRing = g.CreateChild("Poster")
     pRing.uri = "pkg:/images/ui/card_white.9.png"
     pRing.translation = [97, 85] : pRing.width = 274 : pRing.height = 404 : pRing.blendColor = "0xFFFFFF66"
-    pPurp = g.CreateChild("Rectangle")
-    pPurp.translation = [100, 88] : pPurp.width = 268 : pPurp.height = 398 : pPurp.color = "0x4F01A3DD"
+    posterAccent = g.CreateChild("Rectangle")
+    posterAccent.translation = [100, 88] : posterAccent.width = 268 : posterAccent.height = 398 : posterAccent.color = "0x1D4ED8DD"
     pBg = g.CreateChild("Rectangle")
     pBg.translation = [103, 91] : pBg.width = 262 : pBg.height = 392 : pBg.color = "0x080B14FF"
     poster = g.CreateChild("Poster")
@@ -3037,7 +3037,7 @@ sub RenderVodSeriesDetail(g as Object)
         row = g.CreateChild("Poster")
         row.uri = "pkg:/images/ui/pill_white.9.png"
         row.translation = [104, 570 + (i - firstSeason) * 58] : row.width = 320 : row.height = 50
-        row.blendColor = Tern(focused, THEME_ACCENT(), Tern(i = m.vodDetailSeasonIdx, "0x2E1065E8", "0x1A2033DC"))
+        row.blendColor = Tern(focused, THEME_ACCENT(), Tern(i = m.vodDetailSeasonIdx, "0x102B56E8", "0x1A2033DC"))
         label = g.CreateChild("Label")
         label.translation = [122, 570 + (i - firstSeason) * 58] : label.width = 282 : label.height = 50
         label.text = SafeStr(m.vodDetailSeasons[i].name) : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"

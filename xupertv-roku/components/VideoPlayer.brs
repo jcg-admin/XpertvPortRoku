@@ -2728,7 +2728,7 @@ sub RenderPlayerMenu()
         rbg.uri = "pkg:/images/ui/pill_white.9.png"
         rbg.translation = [PANEL_X + 26, ry]
         rbg.width = MAIN_W - 52 : rbg.height = ROW_H
-        rbg.blendColor = Tern(foc, Tern(hasSub, "0x2E1065EA", THEME_ACCENT()), "0x1A2033D8")
+        rbg.blendColor = Tern(foc, Tern(hasSub, "0x102B56EA", THEME_ACCENT()), "0x1A2033D8")
 
         if foc
             rbar = m.playerMenu.CreateChild("Rectangle")
@@ -2830,7 +2830,7 @@ sub RenderPlayerMenu()
             sbg.uri = "pkg:/images/ui/pill_white.9.png"
             sbg.translation = [SUB_X + 24, sy]
             sbg.width = SUB_W - 48 : sbg.height = ROW_H
-            sbg.blendColor = Tern(sfoc, THEME_ACCENT(), Tern(sact, "0x2E1065E8", "0x1A2033D8"))
+            sbg.blendColor = Tern(sfoc, THEME_ACCENT(), Tern(sact, "0x102B56E8", "0x1A2033D8"))
 
             prefix = Tern(sact, "✓  ", "    ")
             slbl = m.playerMenu.CreateChild("Label")

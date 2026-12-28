@@ -6,9 +6,9 @@ function THEME_RAIL()        as String : return "0x101422E8" : end function
 function THEME_TEXT()        as String : return "0xF8FAFCFF" : end function
 function THEME_MUTED()       as String : return "0x9CA3B8FF" : end function
 function THEME_MUTED2()      as String : return "0x6B7280FF" : end function
-function THEME_ACCENT()      as String : return "0x4F01A3FF" : end function
-function THEME_ACCENT_LT()   as String : return "0xD8B4FEFF" : end function
-function THEME_ACCENT2()     as String : return "0x7E22CEFF" : end function
+function THEME_ACCENT()      as String : return "0x1D4ED8FF" : end function
+function THEME_ACCENT_LT()   as String : return "0x93C5FDFF" : end function
+function THEME_ACCENT2()     as String : return "0x2563EBFF" : end function
 function THEME_LIVE()        as String : return "0xFF2E4CFF" : end function
 function THEME_GREEN()       as String : return "0x34D399FF" : end function
 function THEME_GOLD()        as String : return "0xFFC83DFF" : end function
