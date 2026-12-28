@@ -11,7 +11,8 @@ if len(sys.argv) not in (3, 4):
 sdk, out = (Path(value).resolve() for value in sys.argv[1:3])
 out.mkdir()
 source = Path(__file__).resolve().parents[3] / "xupertv-desktop/bridge/XuperTvBridge.cs"
-text = source.read_text(encoding="utf-8-sig")
+probe_source = source.with_name("BridgeAudioProbe.cs")
+text = (probe_source if probe_source.is_file() else source).read_text(encoding="utf-8-sig")
 start = text.index("                probe.ErrorDataReceived +=")
 end = text.index("\n                };", start) + len("\n                };")
 cleanup_start = text.index("                finally", end)

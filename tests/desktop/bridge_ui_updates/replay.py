@@ -24,7 +24,9 @@ def main():
     methods = source[source.index("        private void SetStreamLabel("):source.rindex("\n    }")]
     main_source = (bridge / "XuperTvBridge.cs").read_text(encoding="utf-8-sig")
     start = main_source.index("        private void StartServer()")
-    stop = main_source.index("        private string ProbeAudioTracks(", start)
+    shutdown_end = ("        private string ProbeAudioTracks(" if "private string ProbeAudioTracks(" in main_source
+                    else "        private void HandleClient(")
+    stop = main_source.index(shutdown_end, start)
     methods += "\n" + main_source[start:stop]
     if "        private void PresentStoppedServer()" in source:
         start = source.index("        private void PresentStoppedServer()")

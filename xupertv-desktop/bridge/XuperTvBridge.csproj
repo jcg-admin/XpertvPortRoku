@@ -11,6 +11,7 @@
   <ItemGroup>
     <Compile Include="XuperTvBridge.cs" />
     <Compile Include="BridgeAudioMapping.cs" />
+    <Compile Include="BridgeAudioProbe.cs" />
     <Compile Include="BridgeEncoderArguments.cs" />
     <Compile Include="BridgeHlsReadiness.cs" />
     <Compile Include="BridgeHttpResponse.cs" />

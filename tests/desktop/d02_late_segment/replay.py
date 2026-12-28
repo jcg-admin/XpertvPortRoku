@@ -60,7 +60,9 @@ def main():
         retired_source = retirement.read_text(encoding="utf-8-sig")
         fragment += retired_source[retired_source.index("        private long KillActiveStream("):
                                    retired_source.rindex("\n    }")] + "\n"
-    fragment += extract("        private void ShutdownAll()", "        private string ProbeAudioTracks(")
+    shutdown_end = ("        private string ProbeAudioTracks(" if "private string ProbeAudioTracks(" in text
+                    else "        private void HandleClient(")
+    fragment += extract("        private void ShutdownAll()", shutdown_end)
     if args.mutant:
         old = "            if (current != null && !current()) return false;"
         if fragment.count(old) != 2:
