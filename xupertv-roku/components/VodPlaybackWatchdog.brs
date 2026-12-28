@@ -85,7 +85,7 @@ sub OnVodWatchdog(event as Object)
     progress = m.vodRetryProgress
     if progress <> invalid and progress.position > 0 then beforeAdvance = false
     if beforeAdvance and (timer.watchKind = "startup" or timer.watchKind = "buffering")
-        if m.vodSourceInstalled = true and (m.playingVod = true or startupSeekUnconfirmed) and m.playingBridge <> true and m.bridgeUsed <> true
+        if m.vodSourceInstalled = true and (m.playingVod = true or timer.watchKind = "startup") and m.playingBridge <> true and m.bridgeUsed <> true
             if Type(m.vodUrls) = "roArray" and m.vodUrlIdx <> invalid and m.vodUrlIdx >= 0 and m.vodUrlIdx + 1 < m.vodUrls.Count()
                 ' Revoca este intento antes de que la ruta siguiente instale su Video.
                 m.vodIgnoreTerminal = true
