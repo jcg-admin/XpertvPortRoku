@@ -451,6 +451,7 @@ sub OnVodPageResp(event as Object)
         FinishVodPageFailure("invalid_list")
         return
     end if
+    m.itemTask = invalid
     previousCount = m.rawItems.Count()
     MergeVodPageRows(m.rawItems, newItems)
     m.vodPage = m.pendingVodPage
