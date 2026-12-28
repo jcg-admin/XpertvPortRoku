@@ -334,6 +334,9 @@ sub OnVodContentSet(event as Object)
         op = "playVodEp"
         args.seriesContentId = seriesContentId
     end if
+    previousSlb = m.slbTask
+    m.slbTask = invalid
+    DetachVodPortalTask(previousSlb)
     cachedSlb = GetCachedSlb()
     if cachedSlb <> invalid
         m.slbDataVod = cachedSlb
@@ -344,7 +347,6 @@ sub OnVodContentSet(event as Object)
             return
         end if
         slb.generation = m.vodGen
-        if m.slbTask <> invalid then DetachVodPortalTask(m.slbTask)
         m.slbTask = slb
         if not slb.ObserveField("rawResp", "OnVodSlbResp") or not slb.ObserveField("error", "OnVodStreamError")
             FailVodPortalSelection()
