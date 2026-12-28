@@ -42,6 +42,58 @@ de Stage 2; véase :doc:`planning/execution-populations`.
 La publicación Git no es admisión de construcción ni cualificación
 de los productos.
 
+Operación vigente y transición propuesta
+---------------------------------------
+
+La única rama operativa de publicación es
+``xpr-coord-operational-milestone``, dentro del alcance previamente
+autorizado. Coordinación integra por avance rápido; sólo se publica
+mediante el integrador y sobre la referencia autorizada. Una rama
+local o un worktree no concede escritura remota. Véase
+:doc:`repository-management-detail`.
+
+La siguiente separación es una **propuesta no habilitada**. No crea
+ramas, modifica protecciones ni cambia el destino de publicación.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Rama futura
+     - Responsabilidad propuesta
+   * - ``develop``
+     - Integrar incrementos revisados con base, evidencia y dueño
+       identificados; la integración no equivale a aceptación.
+   * - ``test``
+     - Fijar la revisión candidata para verificación independiente.
+       Sólo usa datos sintéticos y evidencia pública depurada; no
+       aloja insumos privados, artefactos de LAB ni credenciales.
+   * - ``main``
+     - Conservar únicamente el estado aprobado para ese destino.
+       Publicar Git no habilita construcción, instalación ni
+       distribución.
+
+Para encargos concurrentes, usa familias **locales** como
+``feature/<encargo>``, ``fix/<encargo>``, ``refactor/<encargo>``,
+``test/<encargo>`` y ``docs/<encargo>`` en worktrees aislados, con
+base exacta y rutas exclusivas. Entrega la evidencia y el diff o
+referencia al integrador; conserva el original si el incremento no
+se admite. Los nombres no reactivan Workers históricos ni autorizan
+crear las ramas futuras.
+
+Antes de habilitar la transición, Dirección debe poder cotejar:
+
+#. Repositorio, referencias, base y punta por SHA completo, con
+   ascendencia comprobada; autorización expresa por destino.
+#. Dueños y revisores con permisos y protecciones **acreditados**
+   por su configuración efectiva, no sólo por un archivo propuesto.
+#. Git Gate, integridad y pruebas del flujo aprobados en Linux y
+   Windows/Git Bash sobre el intervalo exacto.
+#. Separación comprobada entre el flujo de pruebas y la custodia
+   privada, sin secretos ni publicación automática de salidas.
+#. Retiro del permiso o pausa de promoción practicables sin forzar
+   referencias, reescribir historia publicada ni perder evidencia.
+   Si una comprobación falla, se conserva el flujo vigente.
+
 Antecedente de organización
 ---------------------------
 

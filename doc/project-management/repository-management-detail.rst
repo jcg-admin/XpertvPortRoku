@@ -1,6 +1,28 @@
 Persistencia incremental
 ========================
 
+Publicación vigente
+------------------
+
+Sólo se publica mediante el integrador sobre referencias expresamente
+autorizadas de ``jcg-admin/XpertvPortRoku``, conforme a G01/G02.
+La rama operativa vigente es ``xpr-coord-operational-milestone``.
+Para una publicación ya autorizada, desde la raíz y con el intervalo
+revisado, el punto de entrada es::
+
+   python3 -B .agents/tools/integrate_bundles.py publish
+
+Un resultado conforme no sustituye la autorización ni permite otro
+destino. Las ramas futuras y sus condiciones de transición se describen
+en :doc:`repository-branches`; no están habilitadas.
+
+Receta histórica, no operativa
+------------------------------
+
+El ejemplo siguiente conserva la práctica anterior con ``work`` y PR
+hacia ``main`` exclusivamente como antecedente. No ejecutar sus
+comandos como procedimiento vigente.
+
 G02 · Recuperar GitHub, planear un incremento, ejecutarlo, verificar,
 documentar, crear el commit según :doc:`/standards/governance-detail`, publicar, verificar
 en servidor y continuar. Revisar el diff y los archivos agregados para
@@ -56,8 +78,9 @@ elige origin por defecto y sustituye todos los destinos push de otros
 remotos por file:///dev/null. Conserva las URL de lectura. Revisar
 cualquier rechazo antes de continuar. El hook pre-push comprueba el
 nombre y la URL efectiva y rechaza destinos adicionales y reescrituras.
-Se prohíbe omitir los controles. Para crear un PR desde la rama publicada
-usar el comando con repositorio fijo y descripción por entrada estándar::
+Se prohíbe omitir los controles. El siguiente comando de PR se conserva
+como referencia de una capacidad histórica, no como ruta de publicación
+habilitada ni como autorización::
 
    python3 -B .agents/tools/publication.py pr "$(git branch --show-current)" "Título" < descripcion.txt
 
