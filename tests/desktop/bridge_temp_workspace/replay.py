@@ -25,7 +25,10 @@ body += bridge[startup:dispatch] + "            });\n        }\n"
 (out/"Probe.cs").write_text("using System; using System.IO; using System.Threading; internal class Probe {\n"+body+"""
     private string localIp, ffmpegPath;
     private string encoderName;
-    private static string DetectLanIp() { return "127.0.0.1"; }
+    private static class BridgeLanAddress
+    {
+        internal static string DetectLanIp() { return "127.0.0.1"; }
+    }
     private static string FindFfmpeg() { return ""; }
     private static class BridgeEncoderProbe
     {

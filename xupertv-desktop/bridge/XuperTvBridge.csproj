@@ -23,6 +23,7 @@
     <Compile Include="BridgeUiUpdates.cs" />
     <Compile Include="BridgeTcpListenerLifecycle.cs" />
     <Compile Include="BridgeClientConnection.cs" />
+    <Compile Include="BridgeLanAddress.cs" />
     <Compile Include="BridgeTempWorkspace.cs" />
     <Compile Include="BridgeFfmpegDiscovery.cs" />
     <Compile Include="BridgeEncoderProbe.cs" />
