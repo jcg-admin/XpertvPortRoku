@@ -1,0 +1,12 @@
+PASS {"actual":"Internet (estado guardado por Roku): con conexión.","expected":"Internet (estado guardado por Roku): con conexión.","label":"Online means cached Roku status only"}
+PASS {"actual":1,"expected":1,"label":"A visible refresh samples Roku once"}
+PASS {"actual":"Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor.","expected":"Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor.","label":"Other layers are explicitly not observed"}
+PASS {"actual":"Internet (estado guardado por Roku): sin conexión.","expected":"Internet (estado guardado por Roku): sin conexión.","label":"Offline stays distinct from Portal failure"}
+PASS {"actual":"Internet (estado guardado por Roku): no disponible.","expected":"Internet (estado guardado por Roku): no disponible.","label":"Missing device state is not offline"}
+PASS {"actual":"Internet (estado guardado por Roku): no disponible.","expected":"Internet (estado guardado por Roku): no disponible.","label":"Hidden settings retain last displayed snapshot"}
+PASS {"actual":2,"expected":2,"label":"A hidden refresh samples no status"}
+PASS {"actual":"Internet (estado guardado por Roku): sin conexión.","expected":"Internet (estado guardado por Roku): sin conexión.","label":"Reopened Settings can report cached offline"}
+PASS {"actual":3,"expected":3,"label":"Queued show callback while hidden cannot update the snapshot"}
+PASS {"actual":"Internet (estado guardado por Roku): sin conexión.","expected":"Internet (estado guardado por Roku): sin conexión.","label":"Cached offline remains displayed while hidden"}
+PASS {"actual":4,"expected":4,"label":"Reopening reads the recovered Roku cache exactly once"}
+PASS {"actual":"Internet (estado guardado por Roku): con conexión.","expected":"Internet (estado guardado por Roku): con conexión.","label":"Reopening displays cached recovery, not live provider status"}

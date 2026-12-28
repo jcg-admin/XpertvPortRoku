@@ -736,7 +736,8 @@
         ".agents/workspace/product-characterization/runs/coord-vod-source-before-video.json",
         ".agents/workspace/product-characterization/runs/coord-vod-portal-deadline.json",
         ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/receipt.json",
-        ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/receipt.json"
+        ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/receipt.json",
+        ".agents/workspace/connection-lifecycle/runs/coord-portal-evidence-layers/receipt.json"
       ],
       "context": "xupertv-roku/source/PortalApi.brs",
       "disposition": "planificador caracterizado; quedan las respuestas y la cualificación"
@@ -762,10 +763,11 @@
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/connection-lifecycle/runs/coord-settings-snapshot-owner/green.log",
-        ".agents/workspace/connection-lifecycle/runs/coord-settings-connection-presentation/after-connection.log"
+        ".agents/workspace/connection-lifecycle/runs/coord-settings-connection-presentation/after-connection.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-portal-evidence-layers/receipt.json"
       ],
       "context": "xupertv-roku/components/SettingsScreen.brs",
-      "disposition": "avance local: el snapshot sólo se actualiza mientras Ajustes está visible"
+      "disposition": "enlace local e Internet en caché separados; faltan observaciones de DNS, HTTP, Portal, CDN y reproducción en Ajustes"
     },
     {
       "key": "startup-remote-config-boundary",
@@ -833,6 +835,7 @@
         ".agents/workspace/product-characterization/runs/coord-catalog-intent-and-initial-page/initial-page.green.log",
         "tests/roku/GridDirectionTests.brs",
         ".agents/workspace/product-characterization/runs/coord-vod-edge-reload/green.log",
+        ".agents/workspace/connection-lifecycle/runs/coord-portal-evidence-layers/receipt.json",
         ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/receipt.json"
       ],
       "context": "xupertv-roku/components/HomeScreen.brs",

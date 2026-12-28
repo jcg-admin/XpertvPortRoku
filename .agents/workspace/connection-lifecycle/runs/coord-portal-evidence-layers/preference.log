@@ -1,0 +1,6 @@
+PASS {"actual":true,"expected":true,"label":"Allowed origin replaces previous preference durably"}
+PASS {"actual":true,"expected":true,"label":"Equivalent preferred origin is idempotent"}
+PASS {"actual":true,"expected":true,"label":"Removed origin cannot cause a persistence write"}
+PASS {"actual":true,"expected":true,"label":"Clear deletes and flushes only the preferred origin"}
+PASS {"actual":true,"expected":true,"label":"Repeated clear does not write or flush"}
+PASS {"actual":true,"expected":true,"label":"Allowed origin can be selected again after clear"}
