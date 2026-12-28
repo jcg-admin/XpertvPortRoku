@@ -17,7 +17,7 @@ const helper = (code, name) => {
 const names = ["BuildVodSeasons", "EpisodeSeasonKey", "OnVodDetailResp", "OnVodDetailError",
   "TakeVodDetailTask", "RetireVodDetailTask", "StartVodDetailRequest", "HasPlayableEpisodeId",
   "HandleVodDetailKey", "OpenVodEpisodeDetail", "ReturnToVodSeriesDetail", "StartVodDetailPlayback", "CloseVodDetail", "IsLocked"];
-const helpers = ["EnterVodSeasonEpisodes", "CancelVodSeasonRequest", "FinishVodSeasonResponse"];
+const helpers = ["EnterVodSeasonEpisodes", "CancelVodSeasonRequest", "FinishVodSeasonResponse", "IsAvailableVodSeasonRow"];
 const code = [
   ...names.map(name => helper(home, name)),
   ...helpers.filter(name => home.includes(name + "(")).map(name => helper(home, name)),

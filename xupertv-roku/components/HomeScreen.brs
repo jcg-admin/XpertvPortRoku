@@ -2680,7 +2680,7 @@ sub OnVodDetailResp(event as Object)
                 m.vodDetailEpisodes = episodes
                 BuildVodSeasons(episodes)
                 if Type(ad.sameSeasonSeriesList) = "roArray" and m.vodDetailSeries <> invalid
-                    MergeVodSeasonDirectory(m.vodDetailSeasons, ad.sameSeasonSeriesList, SafeStr(m.vodDetailSeries.contentId))
+                    MergeVodSeasonDirectory(m.vodDetailSeasons, ad.sameSeasonSeriesList, SafeStr(m.vodDetailSeries.contentId), HasPlayableEpisodeId, IsAvailableVodSeasonRow)
                 end if
             end if
         end if
@@ -3033,6 +3033,14 @@ sub EnterVodSeasonEpisodes()
     end if
     m.vodSeasonRequest = {task:m.detailTask, titleId:titleId, seasonId:season.seasonId, index:m.vodDetailSeasonIdx}
 end sub
+
+function IsAvailableVodSeasonRow(row as Object) as Boolean
+    restrictionType = Type(row.restricted)
+    lockType = Type(row.isLock)
+    if restrictionType = "roAssociativeArray" or restrictionType = "roArray" then return false
+    if lockType = "roAssociativeArray" or lockType = "roArray" then return false
+    return not IsLocked(row)
+end function
 
 sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
     request = m.vodSeasonRequest

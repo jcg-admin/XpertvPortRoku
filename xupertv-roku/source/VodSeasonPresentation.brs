@@ -18,33 +18,25 @@ function BuildVodSeasonGroups(episodes as Object, seasonKeyFor as Dynamic) as Ob
     return groups
 end function
 
-function IsAvailableVodSeasonRow(row as Object) as Boolean
-    restrictionType = Type(row.restricted)
-    lockType = Type(row.isLock)
-    if restrictionType = "roAssociativeArray" or restrictionType = "roArray" then return false
-    if lockType = "roAssociativeArray" or lockType = "roArray" then return false
-    return not IsLocked(row)
-end function
-
-sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as String)
+sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as String, validId as Dynamic, admitRow as Dynamic)
     seen = {}
     seen.SetModeCaseSensitive()
     keyCounts = {}
     initialCount = groups.Count()
     for each descriptor in directory
-        if Type(descriptor) = "roAssociativeArray" and HasPlayableEpisodeId(descriptor.contentId) and HasPlayableEpisodeId(descriptor.seasonNumber) and IsAvailableVodSeasonRow(descriptor)
+        if Type(descriptor) = "roAssociativeArray" and validId(descriptor.contentId) and validId(descriptor.seasonNumber) and admitRow(descriptor)
             key = SafeStr(descriptor.seasonNumber)
             if keyCounts[key] = invalid then keyCounts[key] = 0
             keyCounts[key] += 1
         end if
     end for
     for each descriptor in directory
-        if Type(descriptor) = "roAssociativeArray" and HasPlayableEpisodeId(descriptor.contentId) and IsAvailableVodSeasonRow(descriptor)
+        if Type(descriptor) = "roAssociativeArray" and validId(descriptor.contentId) and admitRow(descriptor)
             seasonId = SafeStr(descriptor.contentId)
             if not seen.DoesExist(seasonId)
                 seen[seasonId] = true
                 key = ""
-                if HasPlayableEpisodeId(descriptor.seasonNumber) then key = SafeStr(descriptor.seasonNumber)
+                if validId(descriptor.seasonNumber) then key = SafeStr(descriptor.seasonNumber)
                 matched = invalid
                 for each group in groups
                     if group.seasonId = invalid
