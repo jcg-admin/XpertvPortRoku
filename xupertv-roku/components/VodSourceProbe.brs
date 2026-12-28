@@ -38,6 +38,20 @@ sub OnVodHostPicked(event as Object)
     m.probeTask = invalid
     url = SafeStr(event.GetData())
     if url = ""
+        ' Un sondeo vacío no descarta una ruta directa ya admitida.
+        if Type(m.vodUrls) = "roArray" and Type(m.vodVariants) = "roArray" and m.vodVariantIdx <> invalid
+            if m.vodVariantIdx >= 0 and m.vodVariantIdx < m.vodVariants.Count()
+                directRoute = CreateObject("roRegex", "^https?://[^/?#\s]+", "i")
+                for i = 0 to m.vodUrls.Count() - 1
+                    candidate = SafeStr(m.vodUrls[i])
+                    if directRoute.IsMatch(candidate)
+                        m.vodUrlIdx = i
+                        PlayVodUrlAt(i)
+                        return
+                    end if
+                end for
+            end if
+        end if
         SetVodPlaybackState("PLAYBACK_FAILED")
         SetPlaybackUiState("error")
         m.top.state = "error"
