@@ -56,3 +56,14 @@ test("Tracked project config rejects ambiguous duplicate settings", () => {
     + '"copyToStaging":false,"deploy":false}';
   assert.throws(() => validateProjectConfig(duplicate), /source-only Roku project config/);
 });
+
+test("Bootstrap validation selects exactly one commit and no other input mode", () => {
+  const revision = "1".repeat(40);
+  assert.equal(flags(["--toolchain", ".", "--bootstrap-revision", revision]).bootstrapRevision, revision);
+  for (const args of [["--bootstrap-revision", "HEAD"],
+    ["--bootstrap-revision", revision, "--source", "channel"],
+    ["--bootstrap-revision", revision, "--independent-revision", revision],
+    ["--bootstrap-revision", revision, "--scene", "Other"]]) {
+    assert.throws(() => flags(["--toolchain", ".", ...args]));
+  }
+});
