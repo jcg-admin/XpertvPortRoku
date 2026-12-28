@@ -1,4 +1,6 @@
+using System;
 using System.IO;
+using System.Threading;
 
 namespace XuperTvBridge
 {
@@ -9,6 +11,16 @@ namespace XuperTvBridge
             string root = Path.Combine(Path.GetTempPath(), "XuperTvBridge");
             Directory.CreateDirectory(root);
             return root;
+        }
+
+        private static readonly string workspaceNamespace = Guid.NewGuid().ToString("N");
+        private static long workspaceSequence;
+
+        private static string NextSessionWorkspaceName()
+        {
+            long sequence = Interlocked.Increment(ref workspaceSequence);
+            if (sequence <= 0) throw new InvalidOperationException("Workspace sequence exhausted");
+            return "session-" + workspaceNamespace + "-" + sequence.ToString("x16");
         }
 
         private static void CleanupOldTempDirs()
