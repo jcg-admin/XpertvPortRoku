@@ -1,0 +1,16 @@
+PASS {"actual":true,"expected":true,"label":"Retired route response cannot replace selection in same generation"}
+PASS {"actual":true,"expected":true,"label":"Retired CDN response cannot save or start current playback"}
+PASS {"actual":true,"expected":true,"label":"Live route response cannot start playback in VOD"}
+PASS {"actual":true,"expected":true,"label":"Live CDN response cannot update playback or cache in VOD"}
+PASS {"actual":true,"expected":true,"label":"Current route response still advances playback"}
+PASS {"actual":true,"expected":true,"label":"Current CDN response still saves cache and advances playback"}
+PASS {"actual":true,"expected":true,"label":"Current invalid route still uses its existing fallback"}
+PASS {"actual":true,"expected":true,"label":"Matching node with retired generation cannot start playback"}
+PASS {"actual":true,"expected":true,"label":"Incomplete live routes retry instead of consuming the CDN pair"}
+PASS {"actual":true,"expected":true,"label":"Blank live code does not hide a usable route"}
+PASS {"actual":true,"expected":true,"label":"Nontext live code does not hide a usable route"}
+PASS {"actual":true,"expected":true,"label":"Malformed live response uses the normal retry"}
+PASS {"actual":true,"expected":true,"label":"Exhausted live retry publishes the active generation error"}
+PASS {"actual":true,"expected":true,"label":"Malformed entries and blank license cannot mask a usable route"}
+FAILURES= 0
+SUMMARY 14 PASS 0 FAIL

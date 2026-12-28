@@ -22,7 +22,7 @@ sub SetPlaybackUiState(state as String)
 end sub
 function RetryLiveLicenseFallback() as Boolean
     m.retries = m.retries + 1
-    return true
+    return m.retryAvailable
 end function
 function Event(node as Object, payload as Dynamic) as Object
     return {GetRoSGNode:ReadNode, GetData:ReadPayload, node:node, payload:payload}
@@ -32,6 +32,7 @@ sub ResetResponse()
     m.saved = 0
     m.starts = 0
     m.retries = 0
+    m.retryAvailable = true
     m.liveAddr = {name:"preserved"}
     m.slbData = {cdn_list:[], name:"preserved"}
     m.top.state = "buffering"
@@ -74,6 +75,11 @@ sub Main()
     m.licTask.generation = 6
     OnLicResp(Event(m.licTask, route))
     check_value("Matching node with retired generation cannot start playback", true, m.parsed = 0 and m.starts = 0)
+    CheckUsableLicenseRoutes()
+    print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckUsableLicenseRoutes()
     m.licTask.generation = 7
     ResetResponse()
     OnLicResp(Event(m.licTask, {liveAddressList:[{playCode:"first"}, {license:"second"}]}))
@@ -89,5 +95,20 @@ sub Main()
     invalidType = {name:"invalid", playCode:42, license:"synthetic-license"}
     OnLicResp(Event(m.licTask, {liveAddressList:[invalidType, usable]}))
     check_value("Nontext live code does not hide a usable route", true, m.retries = 0 and m.starts = 1 and m.liveAddr.name = "usable")
-    print "FAILURES="; m.failures.ToStr()
+    CheckLicenseRouteShapes(usable)
+end sub
+
+sub CheckLicenseRouteShapes(usable as Object)
+    ResetResponse()
+    OnLicResp(Event(m.licTask, "invalid_payload"))
+    check_value("Malformed live response uses the normal retry", true, m.retries = 1 and m.starts = 0)
+
+    ResetResponse()
+    m.retryAvailable = false
+    OnLicResp(Event(m.licTask, {liveAddressList:"invalid_list"}))
+    check_value("Exhausted live retry publishes the active generation error", true, m.retries = 1 and m.starts = 0 and m.top.state = "error" and m.top.stateGeneration = m.liveGen and m.ui = "error")
+
+    ResetResponse()
+    OnLicResp(Event(m.licTask, {liveAddressList:[invalid, "invalid_route", {playCode:"unusable", license:" "}, usable]}))
+    check_value("Malformed entries and blank license cannot mask a usable route", true, m.retries = 0 and m.starts = 1 and m.liveAddr.name = "usable")
 end sub

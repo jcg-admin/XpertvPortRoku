@@ -18,7 +18,9 @@ const player = read("components/VideoPlayer.brs");
 const parts = [
   ...["OnSlbResp", "OnLicResp"].map((name) => routine(player, name)),
   ...["SafeStr", "IsValidStr"].map((name) => routine(read("source/ChannelUtilities.brs"), name)),
-  readFileSync(new URL("LiveResponseOwnerFixture.brs", import.meta.url), "utf8"),
+  readFileSync(new URL("LiveResponseOwnerFixture.brs", import.meta.url), "utf8")
+    .replace(phase === "red" ? "    CheckUsableLicenseRoutes()" : "\0", "")
+    .replace(phase === "green" ? "\0" : "    CheckLicenseRouteShapes(usable)", ""),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
 const dir = mkdtempSync(join(tmpdir(), "xpr-live-response-owner-"));
@@ -32,7 +34,8 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   assert.deepEqual(outcomes, [...Array(4).fill(phase === "red" ? "FAIL" : "PASS"),
-    ...Array(4).fill("PASS"), ...Array(3).fill(phase === "route-red" ? "FAIL" : "PASS")]);
+    ...Array(4).fill("PASS"), ...Array(phase === "red" ? 0 : 3).fill(phase === "route-red" ? "FAIL" : "PASS"),
+    ...Array(phase === "green" ? 3 : 0).fill("PASS")]);
   const failures = outcomes.filter((status) => status === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
   console.log(`SUMMARY ${outcomes.length - failures} PASS ${failures} FAIL`);
