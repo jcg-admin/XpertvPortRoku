@@ -104,6 +104,7 @@ sub Main()
     OnVideoState({GetRoSGNode:source_node,node:retired,GetData:state_data,data:"error"})
     check_value("Foreign error with equal data cannot fail current playback", true, m.top.state = "loading" and m.vodPlaybackState = "PLAYBACK_LOADING")
     if CheckObservedTrace() then CheckOwnedTrace()
+    if CheckLegacyVideoTrace() then CheckLegacyOwnedState()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -130,4 +131,27 @@ sub CheckOwnedTrace()
         ' La revisión anterior imprime formatos sólo en playing.
         OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
     end if
+end sub
+
+sub CheckLegacyOwnedState()
+    print "FIXTURE_LEGACY_START"
+    m.osdMode = "live"
+    m.acceptLiveVideoEvents = false
+    m.video.state = "playing"
+    m.video.videoFormat = "TRACE_PRIVATE"
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
+    m.acceptLiveVideoEvents = true
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
+    m.video.state = "error"
+    m.video.errorCode = -3
+    retired = {id:"old-renderer",IsSameNode:match_proxy}
+    OnVideoState({GetRoSGNode:source_node,node:retired,GetData:state_data,data:"error"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
+    m.video.errorCode = "TRACE_PRIVATE"
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
+    m.osdMode = "vod"
+    m.vodSourceInstalled = true
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.video.errorCode = -5
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
 end sub

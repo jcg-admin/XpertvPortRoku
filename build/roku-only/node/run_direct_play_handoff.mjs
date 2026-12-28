@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "handoff-red", "handoff-green", "trace-red", "trace-green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "handoff-red", "handoff-green", "trace-red", "trace-green", "legacy-red", "legacy-green"].includes(phase));
 const script = readFileSync(join(source, "components", "VideoPlayer.brs"), "utf8");
 const routines = [...script.matchAll(/^sub PlayUrl\([^\n]*\n[\s\S]*?^end sub\r?$/gmi)];
 assert.equal(routines.length, 1);
@@ -19,7 +19,8 @@ if (markerCase) {
         '    if m.video.control = "play" and m.video.content.url = url then print "FIXTURE_VIDEO_ASSIGNED"',
     ].join("\n"));
 }
-const trace = phase.startsWith("trace-");
+const legacy = phase.startsWith("legacy-");
+const trace = phase.startsWith("trace-") || legacy;
 const fixture = readFileSync(new URL("DirectPlayHandoffFixture.brs", import.meta.url), "utf8") +
     `\nfunction CheckHandoffTrace() as Boolean\nreturn ${trace}\nend function`;
 const assertions = readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8");
@@ -43,6 +44,11 @@ try {
         assert.deepEqual(sequence, phase === "handoff-red"
             ? ["FIXTURE_VIDEO_ASSIGNED", "FIXTURE_VIDEO_ASSIGNED"]
             : ["FIXTURE_VIDEO_ASSIGNED", "FIXTURE_VIDEO_ASSIGNED", "XPR_NATIVE_VOD_HANDOFF"]);
+    }
+    if (legacy) {
+        const legacyLines = run.stdout.split(/\r?\n/).filter(line => line.startsWith("[XuperPlay]"));
+        assert.deepEqual(legacyLines, phase === "legacy-red" ? [] :
+            ["[XuperPlay] isLive=true fmt=hls", "[XuperPlay] isLive=false fmt=mp4", "[XuperPlay] isLive=false fmt=unknown"]);
     }
     if (trace) {
         const rows = run.stdout.split(/\r?\n/).filter(line => line.startsWith("XPR_VOD_TRACE "))
