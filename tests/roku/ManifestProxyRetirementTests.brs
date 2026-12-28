@@ -80,5 +80,24 @@ sub Main()
         OnProxyReady({node:m.proxyTask, GetRoSGNode:ProxyOrigin, GetData:ProxyReadyValue})
         check_value("A restored source can open its own observed proxy", true, m.proxyTask.control = "RUN" and m.plays.Count() = callsBeforeSwitch + 2 and m.plays[callsBeforeSwitch + 1].label = "restored")
     end if
+    if CheckColdHeaderPair() then VerifyColdHeaderPair()
     print "FAILURES=";m.failures
+end sub
+
+sub VerifyColdHeaderPair()
+    for each equal in [false,true]
+        owner = CreateProxyFixture()
+        owner.generation = m.liveGen
+        owner.coldNativeRequest = {url:"fixture-alternate", headers:{label:"handoff"}}
+        m.proxyTask = owner
+        m.liveBackupUrls = ["fixture-alternate"]
+        queued = "distinct"
+        if equal then queued = "handoff"
+        m.liveBackupHeaders = [{label:queued}]
+        calls = m.plays.Count()
+        OnProxyError({node:owner, GetRoSGNode:ProxyOrigin})
+        expected = 1
+        if equal then expected = 0
+        check_value("Only the exact cold handoff pair leaves the recovery queue", true, m.liveBackupUrls.Count() = expected and m.liveBackupHeaders.Count() = expected and m.plays.Count() = calls + 1 and m.plays[calls].label = "handoff" and owner.control = "STOP")
+    end for
 end sub
