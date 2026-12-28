@@ -88,6 +88,8 @@ function NativeAudioOrdinalMetadataMatches(tracks as Object, tokens as Object) a
         track = tracks[i]
         explicitRank = AudioTokenPenalty(NativeAudioFieldText(track.Language))
         metadataRank = AudioTokenPenalty(tokens[i])
+        ' Español genérico no contradice una región; dos regiones opuestas sí.
+        if (explicitRank = 0 and metadataRank = 200) or (explicitRank = 200 and metadataRank = 0) then return false
         if explicitRank <> 1000 and metadataRank <> 1000
             if explicitRank > 200 or metadataRank > 200
                 if explicitRank <> metadataRank then return false
