@@ -1562,6 +1562,11 @@ end sub
 sub RenderGrid()
     RenderHeader()
     nav = m.NAV[m.navIdx]
+    if m.gridState = "loading" and IsLiveSection(nav.id) and KeepLivePreviewDuringLoad()
+        ClearGridArea()
+        MakeLiveBrowser(true)
+        return
+    end if
     if m.gridState = "loading" or m.gridState = "empty" or m.gridState = "error"
         ClearGridArea()
         stateView = m.gridArea.CreateChild("CatalogStateView")
@@ -1640,25 +1645,40 @@ function CanFavoriteLivePreview() as Boolean
     end if
     return true
 end function
-sub MakeLiveBrowser()
-    if m.items.Count() = 0 then return
-    if m.gridIdx < 0 then m.gridIdx = 0
-    if m.gridIdx > m.items.Count() - 1 then m.gridIdx = m.items.Count() - 1
-    it = m.items[m.gridIdx]
-    isFav = IsChannelFav(it)
+function KeepLivePreviewDuringLoad() as Boolean
+    if m.liveFullscreen or not HasActiveLivePreview() then return false
+    owner = m.livePreviewOwner
+    if owner = invalid or owner.protected then return false
+    if IsLocked(owner.item) or IsLivePreviewCategoryProtected() then return false
+    return SafeStr(owner.item.channelCode) = SafeStr(m.player.channelCode)
+end function
+sub MakeLiveBrowser(categoryLoading = false as Boolean)
+    isFav = false
+    previewTitle = ""
+    previewArtwork = ""
+    it = invalid
+    if not categoryLoading
+        if m.items.Count() = 0 then return
+        if m.gridIdx < 0 then m.gridIdx = 0
+        if m.gridIdx > m.items.Count() - 1 then m.gridIdx = m.items.Count() - 1
+        it = m.items[m.gridIdx]
+        isFav = IsChannelFav(it)
+        previewTitle = SafeStr(it.name)
+        previewArtwork = it
+    end if
     playingCode = SafeStr(m.player.channelCode)
     activePreview = HasActiveLivePreview()
     canExpandPreview = false
     canFavoritePreview = true
-    previewTitle = SafeStr(it.name)
-    previewArtwork = it
     primaryAction = "Sintonizar canal"
     if activePreview
         isFav = m.player.isFavorite = true
         previewTitle = SafeStr(m.player.channelName)
         previewArtwork = SafeStr(m.player.channelLogo)
-        canExpandPreview = CanExpandLivePreview(LivePreviewRow())
-        canFavoritePreview = CanFavoriteLivePreview()
+        if not categoryLoading
+            canExpandPreview = CanExpandLivePreview(LivePreviewRow())
+            canFavoritePreview = CanFavoriteLivePreview()
+        end if
         primaryAction = Tern(canExpandPreview, "Pantalla completa", "Vista previa activa")
     end if
 
@@ -1758,6 +1778,16 @@ sub MakeLiveBrowser()
     name.height = 44
     name.ellipsisText = "..."
 
+    if categoryLoading
+        pending = m.gridArea.CreateChild("Label")
+        pending.text = "Cargando canales…"
+        pending.translation = [1108, 122]
+        pending.width = 480
+        pending.height = 48
+        pending.color = THEME_MUTED()
+        pending.font = ThemeFont(16, true)
+        return
+    end if
     btnCount = PreviewBtnCount()
     if m.previewBtnIdx >= btnCount then m.previewBtnIdx = btnCount - 1
     if m.previewBtnIdx < 0 then m.previewBtnIdx = 0
@@ -4402,6 +4432,7 @@ sub Select_()
         ToggleFav()
     else if m.region = "preview"
         if IsLiveSection(m.NAV[m.navIdx].id)
+            if m.gridState = "loading" then return
             if m.previewBtnIdx = 1
                 ToggleFav()
             else if m.previewBtnIdx = 2 and m.NAV[m.navIdx].id = "vivo" and m.categories.Count() > 0
