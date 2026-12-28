@@ -1,0 +1,67 @@
+"""Prueba la preparación offline con archivos ZIP inocuos."""
+
+import hashlib
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from zipfile import ZipFile
+
+from prepare_media_tools import prepare_media_tools
+from verify_media_tools import verify_media_tools
+
+
+class PrepareMediaToolsTests(unittest.TestCase):
+    def setUp(self):
+        temporary = TemporaryDirectory(prefix="xpr media archive ")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.archive = self.root / "example-release.zip"
+        self.name = self.archive.stem
+        self.output = self.root / "test tools"
+        self.payload = {"ffmpeg.exe": b"fixture-ffmpeg", "ffprobe.exe": b"fixture-ffprobe"}
+
+    def make_archive(self, entries):
+        with ZipFile(self.archive, "w") as archive:
+            for key, data in entries.items():
+                archive.writestr(key, data)
+        return {
+            "archive_filename": self.archive.name,
+            "archive_size_bytes": self.archive.stat().st_size,
+            "archive_sha256": hashlib.sha256(self.archive.read_bytes()).hexdigest(),
+            "version": "n1.2.3-fixture",
+            "source_url": "https://example.invalid/example-release.zip",
+        }
+
+    def exact_entries(self):
+        return {f"{self.name}/bin/{name}": data for name, data in self.payload.items()}
+
+    def test_prepare_exact_pair_for_existing_verifier(self):
+        entries = self.exact_entries()
+        entries["../unrelated.txt"] = b"not consumed"
+        pin = self.make_archive(entries)
+        receipt = prepare_media_tools(self.archive, self.output, pin)
+        manifest = self.output / "media-tools.json"
+        self.assertEqual(receipt["status"], "PREPARED_PENDING_APPROVAL")
+        self.assertEqual(receipt["media_execution"], "NOT_RUN")
+        for name, data in self.payload.items():
+            self.assertEqual((self.output / "bin" / name).read_bytes(), data)
+        self.assertFalse((self.root / "unrelated.txt").exists())
+        self.assertEqual(verify_media_tools(manifest, receipt["manifest_sha256"],
+                                            self.output / "bin")["status"], "VERIFIED_BYTES_ONLY")
+        with self.assertRaises(FileExistsError):
+            prepare_media_tools(self.archive, self.output, pin)
+
+    def test_wrong_digest_blocks_before_even_parsing_zip(self):
+        pin = self.make_archive(self.exact_entries())
+        self.archive.write_bytes(b"X" * pin["archive_size_bytes"])
+        with self.assertRaisesRegex(ValueError, "media_archive_checksum_mismatch"):
+            prepare_media_tools(self.archive, self.output, pin)
+        self.assertFalse(self.output.exists())
+
+    def test_rejects_member_from_mixed_release(self):
+        entries = self.exact_entries()
+        entries["another/bin/ffprobe.exe"] = entries.pop(f"{self.name}/bin/ffprobe.exe")
+        pin = self.make_archive(entries)
+        with self.assertRaisesRegex(ValueError, "invalid_media_archive_member"):
+            prepare_media_tools(self.archive, self.output, pin)
+        self.assertFalse(self.output.exists())
