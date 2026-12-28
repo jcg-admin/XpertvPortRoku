@@ -27,12 +27,12 @@ class ModularBacklogTest(unittest.TestCase):
     def test_separate_modular_population_and_archived_scope(self):
         rows = self.rows()
         self.assertEqual(sum(row[16] == "workstream" for row in rows), 8)
-        self.assertEqual(sum(row[16] == "increment" for row in rows), 26)
-        self.assertEqual(len({row[0] for row in rows}), 34)
+        self.assertEqual(sum(row[16] == "increment" for row in rows), 30)
+        self.assertEqual(len({row[0] for row in rows}), 38)
         self.assertEqual({row[1] for row in rows}, {"roku", "desktop"})
         archived = {row[0] for row in rows if row[7] == "archived" and row[16] == "increment"}
         self.assertEqual(archived, {"installer-package-authority", "installer-retirement-state"})
-        self.assertEqual(sum(row[16] == "increment" and row[7] != "archived" for row in rows), 24)
+        self.assertEqual(sum(row[16] == "increment" and row[7] != "archived" for row in rows), 28)
         for item in self.plan["items"]:
             if item["key"] in archived:
                 self.assertTrue(all((ROOT / evidence).is_file() for evidence in item["evidence"]))
@@ -59,8 +59,11 @@ class ModularBacklogTest(unittest.TestCase):
             self.rows()
 
     def test_rejects_cycles(self):
-        first = self.plan["items"][0]
-        first["dependencies"] = ["playback-track-controls"]
+        items = {item["key"]: item for item in self.plan["items"]}
+        source = "playback-source-recovery"
+        tracks = "playback-track-controls"
+        items[source]["dependencies"] = [tracks]
+        items[tracks]["dependencies"] = [source]
         with self.assertRaisesRegex(ValueError, "Cyclic modular dependency"):
             self.rows()
 
