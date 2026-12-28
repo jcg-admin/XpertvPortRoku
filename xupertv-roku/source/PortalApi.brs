@@ -53,6 +53,7 @@ function Api_ParseOp(rawResp as String, status = invalid as Dynamic) as Dynamic
     ' La recuperación sólo acepta los códigos de aplicación del contrato.
     if resultType <> "string" and resultType <> "rostring" and resultType <> "integer" and resultType <> "roint" and resultType <> "longinteger" and resultType <> "rolonginteger" then return invalid
     rc = SafeStr(outer.returnCode)
+    if rc.Trim() = "" then return invalid
     if rc <> "0"
         sc = m.top.getScene()
         ' No consumir el intervalo si no hay escena que reciba la renovación.
