@@ -1,0 +1,49 @@
+{
+  "base": "972fb8bbb6c580911074451ecbd0c01e701a41d4",
+  "revision": "b370cb0f21195fe71398f14ad6f7293d25d61684",
+  "scope": "local synthetic controls before and after admission to Video",
+  "preparation_deadline_seconds": 72,
+  "prepared_portal_retry_budget": {
+    "max_attempts": 6,
+    "max_wait_one_attempt_seconds": 11,
+    "tasks_in_parallel": true
+  },
+  "applicable_checks": {
+    "portal_deadline": {
+      "red_failures": 4,
+      "green": 11,
+      "handoff": 10
+    },
+    "watchdog_regression": 10,
+    "detail_remains_hidden": 6,
+    "contradictory_codec": 13,
+    "unambiguous_audio_id": 22,
+    "safe_console_observations": 3,
+    "optional_bridge_readback": {
+      "csharp5": 10,
+      "net48": "COMPILED_NOT_RUN",
+      "revision": "972fb8bbb6c580911074451ecbd0c01e701a41d4"
+    },
+    "roku_replay": 362,
+    "public_ci": 49,
+    "frozen_lab_plan_inputs": 121
+  },
+  "verification": {
+    "physical": "NOT_RUN",
+    "windows_native": "NOT_RUN",
+    "package": false,
+    "ota": false
+  },
+  "logs": {
+    "portal-red.log": "ce6375d30d6b16cf1bc5d3cbb5d4d7d10b25115a23676f885d131663de8afe04",
+    "portal-final.log": "4918de568a3c65d07cd0655bca68662924f92d43331b5236815b98cd363dfd3d",
+    "portal-handoff.log": "96502527ae207eb4be72bf0b555c378df218d2017cea0fcee04b65b129ae1a96",
+    "video-watchdog.log": "f40ae3e8fd630da1ac030e802f13c66bf32da9288b660f9d8760078a95d6e3ae",
+    "detail.log": "8acceb7648d2bcb032895cbe11a3a70de48bbaea6a1138196c79e950c4ac7d17",
+    "codec.log": "f5edaeb3bd36bc9ed369a183bd466631b28eea24703831f9109bd372d0b45113",
+    "audio.log": "3bb7735f29de470dedc6e6625c641e209aabadce90ceac75db520536970b2c14",
+    "console.log": "27c4a39d34ece4cbc66cc59cb0870c7abe4cc0a5f009205bdd0ea06a93f8b3ac",
+    "replay.log": "de936a8c9e8c536cb17fb129f46300b8488dda9df410277b60b9a1bb8c3e2c03",
+    "public.log": "c362043433e3885c331643f28433ce5f94e88177594a286ccc1d9713fc764429"
+  }
+}

@@ -90,7 +90,8 @@
         ".agents/workspace/product-characterization/runs/coord-native-codec-contract/score-green.log",
         ".agents/workspace/product-characterization/runs/coord-native-codec-contract/mixed-green.log",
         ".agents/workspace/product-characterization/runs/coord-native-codec-contract/profile-green.log",
-        ".agents/workspace/product-characterization/runs/coord-vod-start-and-feedback.json"
+        ".agents/workspace/product-characterization/runs/coord-vod-start-and-feedback.json",
+        ".agents/workspace/product-characterization/runs/coord-vod-portal-deadline.json"
       ],
       "kind": "workstream",
       "group": "media",
@@ -180,7 +181,8 @@
         ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json",
         ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json",
         ".agents/workspace/product-characterization/runs/coord-vod-start-and-feedback.json",
-        ".agents/workspace/product-characterization/runs/coord-vod-source-before-video.json"
+        ".agents/workspace/product-characterization/runs/coord-vod-source-before-video.json",
+        ".agents/workspace/product-characterization/runs/coord-vod-portal-deadline.json"
       ],
       "kind": "workstream",
       "group": "catalog",
@@ -633,7 +635,8 @@
         ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json",
         ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json",
         ".agents/workspace/product-characterization/runs/coord-vod-bounded-start-and-errors.json",
-        ".agents/workspace/product-characterization/runs/coord-vod-source-before-video.json"
+        ".agents/workspace/product-characterization/runs/coord-vod-source-before-video.json",
+        ".agents/workspace/product-characterization/runs/coord-vod-portal-deadline.json"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "preferencia VOD caracterizada; falta acreditar los cambios de pista y dueño en conjunto"
@@ -727,7 +730,8 @@
       "evidence": [
         ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json",
         ".agents/workspace/product-characterization/runs/coord-vod-bounded-start-and-errors.json",
-        ".agents/workspace/product-characterization/runs/coord-vod-source-before-video.json"
+        ".agents/workspace/product-characterization/runs/coord-vod-source-before-video.json",
+        ".agents/workspace/product-characterization/runs/coord-vod-portal-deadline.json"
       ],
       "context": "xupertv-roku/source/PortalApi.brs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
