@@ -189,7 +189,7 @@ namespace XuperTvBridge
                 {
                     encoderName = DetectEncoder(ffmpegPath);
                 }
-                CleanupOldTempDirs();
+                // El arranque no posee los directorios de otras sesiones o instancias.
                 BeginInvoke(new Action(() =>
                 {
                     lblIpPort.Text = string.Format("Dirección para el Roku:  {0}:{1}", localIp, DefaultPort);
