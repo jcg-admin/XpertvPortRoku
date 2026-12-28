@@ -47,5 +47,16 @@ sub Main()
     check_value("Installed replacement can pause normally", "pause", m.video.control)
     OnTransport({GetData:CommandOf,command:"seekback"})
     check_value("Installed replacement still dispatches backward seek", -15, m.lastSeek)
+    if CheckTerminalSeek()
+        for each terminal in ["error", "stopping", "finished"]
+            m.video.state = terminal
+            m.lastSeek = invalid
+            OnTransport({GetData:CommandOf,command:"seekfwd"})
+            check_value("Terminal renderer rejects seek despite retained content: " + terminal, invalid, m.lastSeek)
+        end for
+        m.video.state = "paused"
+        OnTransport({GetData:CommandOf,command:"seekfwd"})
+        check_value("Paused owned renderer still permits seek", 15, m.lastSeek)
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub

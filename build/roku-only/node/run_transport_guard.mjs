@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-preinstall", "green"].includes(phase),
+assert.ok(source && brs && ["red", "red-preinstall", "green", "terminal-red", "terminal-green"].includes(phase),
   "Usage: node run_transport_guard.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -22,6 +22,7 @@ const read = (...names) => {
 };
 const transport = read("components/PlaybackTransportControls.brs");
 const parts = [routine(transport, "OnTransport"),
+  `function CheckTerminalSeek() as Boolean\nreturn ${phase.startsWith("terminal-")}\nend function`,
   readFileSync(new URL("TransportGuardFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-transport-guard-"));
@@ -35,7 +36,8 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = [...Array(2).fill(phase === "red" ? "FAIL" : "PASS"), "PASS", "PASS",
-    ...Array(2).fill(phase === "green" ? "PASS" : "FAIL"), "PASS", "PASS", "PASS"];
+    ...Array(2).fill(phase === "red" || phase === "red-preinstall" ? "FAIL" : "PASS"), "PASS", "PASS", "PASS"];
+  if (phase.startsWith("terminal-")) expected.push(...Array(3).fill(phase.endsWith("-red") ? "FAIL" : "PASS"), "PASS");
   const fails = expected.filter((outcome) => outcome === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
