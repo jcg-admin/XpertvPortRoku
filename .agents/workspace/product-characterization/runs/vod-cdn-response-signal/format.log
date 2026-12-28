@@ -1,0 +1,31 @@
+XPR_VOD_TRACE {"http_status":200,"mime":"non_media","stage":"cdn"}
+XPR_VOD_TRACE {"http_status":206,"mime":"mp4","stage":"cdn"}
+PASS {"actual":true,"expected":true,"label":"Explicit HTML is skipped for typed video"}
+XPR_VOD_TRACE {"http_status":200,"mime":"non_media","stage":"cdn"}
+XPR_VOD_TRACE {"http_status":200,"mime":"non_media","stage":"cdn"}
+PASS {"actual":true,"expected":true,"label":"HTML followed by JSON does not fall back"}
+XPR_VOD_TRACE {"http_status":200,"mime":"non_media","stage":"cdn"}
+PASS {"actual":true,"expected":true,"label":"Explicit nonmedia does not mask an inconclusive fallback"}
+XPR_VOD_TRACE {"http_status":403,"mime":"unknown","stage":"cdn"}
+PASS {"actual":true,"expected":true,"label":"Denied access never probes the next route"}
+XPR_VOD_TRACE {"http_status":200,"mime":"unknown","stage":"cdn"}
+PASS {"actual":true,"expected":true,"label":"Missing content type keeps an otherwise successful response"}
+XPR_VOD_TRACE {"http_status":200,"mime":"unknown","stage":"cdn"}
+PASS {"actual":true,"expected":true,"label":"Generic content type retains compatibility"}
+XPR_VOD_TRACE {"http_status":206,"mime":"mp4","stage":"cdn"}
+PASS {"actual":"mp4","expected":"mp4","label":"Recognized MIME is normalized as mp4"}
+XPR_VOD_TRACE {"http_status":206,"mime":"hls","stage":"cdn"}
+PASS {"actual":"hls","expected":"hls","label":"Recognized MIME is normalized as hls"}
+XPR_VOD_TRACE {"http_status":206,"mime":"dash","stage":"cdn"}
+PASS {"actual":"dash","expected":"dash","label":"Recognized MIME is normalized as dash"}
+XPR_VOD_TRACE {"http_status":206,"mime":"ts","stage":"cdn"}
+PASS {"actual":"ts","expected":"ts","label":"Recognized MIME is normalized as ts"}
+XPR_VOD_TRACE {"http_status":206,"mime":"mkv","stage":"cdn"}
+PASS {"actual":"mkv","expected":"mkv","label":"Recognized MIME is normalized as mkv"}
+XPR_VOD_TRACE {"http_status":200,"mime":"unknown","stage":"cdn"}
+PASS {"actual":"","expected":"","label":"Generic MIME clears the previous observation"}
+XPR_VOD_TRACE {"http_status":200,"mime":"unknown","stage":"cdn"}
+PASS {"actual":"","expected":"","label":"Multiple MIME values do not select a format"}
+XPR_VOD_TRACE {"http_status":503,"mime":"unknown","stage":"cdn"}
+PASS {"actual":"","expected":"","label":"Failed probes and timeout fallbacks never report a format"}
+FAILURES= 0

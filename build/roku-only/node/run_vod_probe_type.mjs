@@ -35,12 +35,13 @@ end function`, ...["VodProbeTypeFixture.brs", "../../../tests/roku/check_value.b
   if (phase.startsWith("cdn-")) {
     const diagnostic = result.stdout.split("CDN_FIXTURE_BEGIN\n")[1];
     assert.ok(diagnostic);
-    const rows = diagnostic.split("\n").filter(line => line.startsWith("[XuperVodCdn]"));
+    const prefix = "XPR_VOD_TRACE ";
+    const rows = diagnostic.split("\n").filter(line => line.startsWith(prefix)).map(line => JSON.parse(line.slice(prefix.length)));
     assert.deepEqual(rows, phase === "cdn-red" ? [] : [
-      "[XuperVodCdn] http=206 mime=mp4",
-      "[XuperVodCdn] http=401 mime=unknown",
-      "[XuperVodCdn] http=200 mime=non_media",
-      "[XuperVodCdn] http=200 mime=non_media",
+      {stage:"cdn", http_status:206, mime:"mp4"},
+      {stage:"cdn", http_status:401, mime:"unknown"},
+      {stage:"cdn", http_status:200, mime:"non_media"},
+      {stage:"cdn", http_status:200, mime:"non_media"},
     ]);
     console.log(phase === "cdn-red" ? "CDN sanitized response signal: MISSING (expected RED)" : "CDN sanitized response signal: PASS");
   }

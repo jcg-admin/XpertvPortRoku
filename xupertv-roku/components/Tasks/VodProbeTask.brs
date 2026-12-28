@@ -73,8 +73,11 @@ function TryHead(url as String, headers as Object, clock as Object) as String
         return "inconclusive"
     end if
     code = msg.GetResponseCode()
-    if code = 401 or code = 403 then return "access_denied"
-    if code < 200 or code >= 300 then return "inconclusive"
+    if code < 200 or code >= 300
+        LogVodCdnResponse(code, "unknown")
+        if code = 401 or code = 403 then return "access_denied"
+        return "inconclusive"
+    end if
     responseHeaders = msg.GetResponseHeaders()
     contentTypeCount = 0
     observed = ""
@@ -86,15 +89,27 @@ function TryHead(url as String, headers as Object, clock as Object) as String
                 if Type(value) = "String" or Type(value) = "roString"
                     mediaType = LCase(value.Split(";")[0].Trim())
                     if Instr(1, value, ",") = 0 then observed = VodFormatForContentType(mediaType)
-                    if mediaType = "text/html" or mediaType = "application/xhtml+xml" then return "non_media"
-                    if mediaType = "application/json" or (Left(mediaType, 12) = "application/" and Right(mediaType, 5) = "+json") then return "non_media"
+                    isHtml = mediaType = "text/html" or mediaType = "application/xhtml+xml"
+                    isJson = mediaType = "application/json" or (Left(mediaType, 12) = "application/" and Right(mediaType, 5) = "+json")
+                    if isHtml or isJson
+                        LogVodCdnResponse(code, "non_media")
+                        return "non_media"
+                    end if
                 end if
             end if
         end for
     end if
     if contentTypeCount = 1 then m.attemptObservedFormat = observed
+    mimeClass = "unknown"
+    if m.attemptObservedFormat <> "" then mimeClass = m.attemptObservedFormat
+    LogVodCdnResponse(code, mimeClass)
     return "accepted"
 end function
+
+sub LogVodCdnResponse(statusCode as Integer, mimeClass as String)
+    if statusCode < 100 or statusCode > 599 then return
+    print "XPR_VOD_TRACE " + FormatJson({stage:"cdn", http_status:statusCode, mime:mimeClass})
+end sub
 
 function VodFormatForContentType(mediaType as String) as String
     if mediaType = "video/mp4" then return "mp4"
