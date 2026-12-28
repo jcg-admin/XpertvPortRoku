@@ -6,7 +6,8 @@ namespace XuperTvBridge
     {
         internal static string DetectEncoder(string exe)
         {
-            foreach (string cand in new[] { "h264_qsv", "h264_nvenc", "h264_amf" })
+            // Sondea sólo codificadores con argumentos productivos propios.
+            foreach (string cand in new[] { "h264_qsv", "h264_nvenc" })
             {
                 try
                 {
