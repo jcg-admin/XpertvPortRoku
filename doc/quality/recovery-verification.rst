@@ -744,3 +744,48 @@ Application Installer, sin OTA. Registra inicio y reapertura, y documenta
 si el estado previo no se recuperó. No borres datos o sesiones para
 forzar la restauración. El retorno restablece una referencia controlada;
 no borra resultados ni convierte esa referencia en un producto aprobado.
+
+Arranque sin Internet del futuro perfil embebido
+------------------------------------------------
+
+Esta matriz complementa, no sustituye, las compuertas de construcción e
+instalación anteriores y el contrato de
+:doc:`/architecture/roku-task-domains`. Sólo se ejecuta tras admitir la
+revisión y el perfil exactos, verificar la huella del anfitrión y de la
+biblioteca incluida, y recibir autorización expresa para instalar en el
+equipo con un respaldo de retorno verificado. Cualquier variante negativa
+instalable requiere también su propia admisión; no alterar el ZIP
+autorizado. Si no existe esa variante, el caso físico queda ``NOT_RUN``.
+
+#. **Control positivo.** Instalar solamente el anfitrión autorizado.
+   Mantener acceso local al equipo si hace falta para la consola, pero
+   desconectar la salida a Internet y mantener Bridge apagado. Arrancar
+   desde el canal cerrado y registrar si la biblioteca embebida llega a
+   ``ready``, si se crea y activa exactamente un ``LibraryRoot`` y si
+   aparece la vista inicial. Registrar esos hechos por separado:
+   ``ready`` por sí solo no acredita creación, activación ni interfaz.
+#. **Controles negativos.** Con variantes admitidas por separado,
+   verificar ausencia del recurso embebido y versión incompatible.
+   En cada caso registrar el aviso local, ausencia de activación y
+   ausencia de retorno a la escena plana o a una descarga alterna.
+   Si el rechazo ocurre antes de que Roku inicie el canal, reportarlo
+   como rechazo de instalación, no como aviso observado en pantalla.
+   El arranque anterior sólo sirve de caracterización independiente.
+#. **Evidencia.** Por caso, conservar revisión, perfil, huellas, modelo,
+   versión y compilación de Roku OS, condiciones de red y Bridge,
+   estados, conteo de creación/activación y tiempo transcurrido.
+   Según la copia de Library ``dev-doc-v2.0``,
+   ``docs/REFERENCES/scenegraph/control-nodes/componentlibrary.md``,
+   desde Roku OS 9.4 los mensajes de compilación de bibliotecas del
+   canal cargado manualmente aparecen en la consola de desarrollo
+   local 8085. Guardar sólo el extracto depurado, sin URLs, tokens,
+   credenciales, contenido ni identificadores privados. Una consola
+   silenciosa no se interpreta como aprobación.
+
+La referencia Playlet 0.48.11 usa un URI ``pkg:/lib/...`` en
+``playlet-app/src/manifest``; no se adoptan sus alternativas remotas
+ni el registro de URLs. Esta matriz verifica únicamente que el arranque
+no necesita Internet ni Bridge. Autenticación Portal, catálogo y
+reproducción en vivo o VOD con un proveedor son casos separados, con
+conectividad y autorización propias. Están fuera de este resultado aun
+si el arranque sin Internet se verifica.
