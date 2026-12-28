@@ -2459,6 +2459,7 @@ end function
 function GetQualityChoices() as Object
     if VodMenuSourcePending() then return [{kind:"pending", label:"Actualizando calidad…", active:false}]
     items = []
+    rejected = false
     if m.osdMode = "vod" and m.probeTask = invalid and m.vodVariants <> invalid and m.vodVariants.Count() > 0
         seenMc = {}
         audSeen = {}
@@ -2478,17 +2479,29 @@ function GetQualityChoices() as Object
                 seenMc[mc] = true
                 h = 0
                 if v.height <> invalid then h = Int(v.height)
-                sc = 0
-                if v.score <> invalid then sc = Int(v.score)
-                items.Push({
-                    kind: "variant",
-                    varIdx: i,
-                    height: h,
-                    score: sc,
-                    shortLabel: VodQualityShort(v),
-                    label: VodQualityOptionLabel(v, includeAudio),
-                    active: (mc = curMc)
-                })
+                codec = SafeStr(v.codec).Trim()
+                supported = Hardware_VariantSupported(m.hardwareInfo, codec, h)
+                if supported = false
+                    rejected = true
+                else
+                    label = VodQualityOptionLabel(v, includeAudio)
+                    if codec = ""
+                        label = label + " · Códec sin confirmar"
+                    else if supported = invalid
+                        label = label + " · Compatibilidad sin confirmar"
+                    end if
+                    sc = 0
+                    if v.score <> invalid then sc = Int(v.score)
+                    items.Push({
+                        kind: "variant",
+                        varIdx: i,
+                        height: h,
+                        score: sc,
+                        shortLabel: VodQualityShort(v),
+                        label: label,
+                        active: (mc = curMc)
+                    })
+                end if
             end if
         end for
         n = items.Count()
@@ -2511,6 +2524,7 @@ function GetQualityChoices() as Object
         end if
     end if
     if items.Count() = 0
+        if rejected then return [{kind:"none", height:0, shortLabel:"Sin opciones compatibles", label:"Sin opciones compatibles", active:false}]
         fmtInfo = SafeStr(m.video.videoFormat)
         audInfo = SafeStr(m.video.audioFormat)
         lbl = "Automática"
