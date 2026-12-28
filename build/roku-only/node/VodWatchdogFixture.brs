@@ -143,6 +143,7 @@ sub Init()
         CheckAlternateStartupRoute("playing", 95)
     end if
     if CheckRebufferRewind() then CheckRebufferRewindDirection()
+    if CheckQueuedResumeOrigin() then CheckRetainedPositionBeforeQueuedResume()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -448,4 +449,19 @@ sub CheckRebufferRewindDirection()
     SendCurrentVodPosition(0)
     SendCurrentVodPosition(1)
     check_value("Actual landing and subsequent advance still clear the watchdog", invalid, m.vodWatchTimer)
+end sub
+
+sub CheckRetainedPositionBeforeQueuedResume()
+    m.video.position = 31
+    StartSyntheticVod()
+    m.pendingVodSeek = 30
+    original = m.vodWatchTimer
+    PublishState("playing")
+    check_value("Queued quality resume issues the intended seek", 30, m.video.seek)
+    SendCurrentVodPosition(31)
+    SendCurrentVodPosition(32)
+    check_value("Retained forward notices do not acknowledge a queued backward resume", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(original))
+    SendCurrentVodPosition(30)
+    SendCurrentVodPosition(31)
+    check_value("Movement after reaching the queued resume clears the owned deadline", invalid, m.vodWatchTimer)
 end sub
