@@ -29,6 +29,7 @@ sub RenewFailed(why as String)
     timer = CreateObject("roSGNode", "Timer")
     if timer = invalid or not timer.ObserveField("fire", "OnRetryTick")
         m.setupScreen.status = detail + " No se pudo programar el reintento."
+        m.setupScreen.busy = false
         return
     end if
     timer.repeat = false
