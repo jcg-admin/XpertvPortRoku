@@ -48,7 +48,7 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
   assert.deepEqual(outcomes, phase === "red" ?
-    ["FAIL", "FAIL", "PASS", "PASS", "PASS", "PASS"] : Array(phase === "error-green" ? 8 : phase === "kind-focus-green" ? 7 : phase === "demand-green" ? 14 : 6).fill("PASS"));
+    ["FAIL", "FAIL", "PASS", "PASS", "PASS", "PASS"] : Array(phase === "error-green" ? 8 : phase === "kind-focus-green" ? 7 : phase === "demand-green" ? 15 : 6).fill("PASS"));
   assert.match(result.stdout, phase === "red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
   console.log(`SUMMARY ${phase} ${outcomes.filter(row => row === "PASS").length} PASS ${phase === "red" ? 2 : 0} FAIL`);
 } finally {

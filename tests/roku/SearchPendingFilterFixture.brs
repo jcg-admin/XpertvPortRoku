@@ -128,9 +128,11 @@ sub CheckDemandSearchPaging()
     m.gridIdx = 1
     m.rowOffset = 1
     check_value("First search page does not automatically request another", "[1]", FormatJson(m.pages))
+    m.lastSearch = invalid
     started = RequestMoreSearchResults()
     duplicateDemand = RequestMoreSearchResults()
     check_value("Explicit demand starts page two only once", true, started and not duplicateDemand and FormatJson(m.pages) = "[1,2]")
+    check_value("Later pages retain the active term after clearing keyboard history", "synthetic query", m.requests.Peek())
     second = m.searchTask
     OnSearchResp(SearchEvent(first, [{contentId:"late"}]))
     check_value("The old page cannot consume or alter the active second request", true, second <> invalid and m.searchTask <> invalid and m.searchTask.IsSameNode(second) and m.rawItems.Count() = 2)
