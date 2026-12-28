@@ -1,6 +1,11 @@
 sub ArmVodWatchdog(kind as String)
     if m.vodWatchdogEnabled <> true or m.osdMode <> "vod" then return
-    if m.video = invalid or m.video.content = invalid or m.vodWatchTimer <> invalid then return
+    if m.video = invalid or m.vodWatchTimer <> invalid then return
+    if kind = "ts_setup"
+        if m.tsProxyTask = invalid then return
+    else if m.video.content = invalid
+        return
+    end if
     if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
     timer = CreateObject("roSGNode", "Timer")
     if timer = invalid then return
@@ -13,6 +18,7 @@ sub ArmVodWatchdog(kind as String)
     ' Perfil inicial local: conservar plazos de inicio y buffering usados en Live.
     timer.duration = 15
     if kind = "buffering" then timer.duration = 20
+    if kind = "ts_setup" then timer.duration = 6
     timer.repeat = false
     if not timer.ObserveField("fire", "OnVodWatchdog") then return
     m.vodWatchTimer = timer
@@ -33,8 +39,15 @@ sub OnVodWatchdog(event as Object)
     if not timer.IsSameNode(m.vodWatchTimer) then return
     if timer.vodGeneration <> m.vodGen or timer.playbackAttempt <> m.audioMenuPlaybackSerial then return
     RetireVodWatchdog()
-    if m.osdMode <> "vod" or m.video = invalid or m.video.content = invalid then return
+    if m.osdMode <> "vod" or m.video = invalid then return
     if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
+    if timer.watchKind = "ts_setup"
+        if m.tsProxyTask <> invalid and m.tsProxyReadyAccepted <> true
+            FallBackFromTsProxy(SafeStr(m.tsProxyTask.srcUrl), m.tsProxyTask.headers)
+        end if
+        return
+    end if
+    if m.video.content = invalid then return
     state = SafeStr(m.video.state)
     if timer.watchKind = "buffering" and state <> "buffering" then return
     if state = "playing" or state = "paused" or state = "error" or state = "finished" or state = "closed" then return

@@ -19,12 +19,23 @@ sub StartTsAudioProxy(url as String, headers as Dynamic, audioInfo as String, ta
     end if
     t.ObserveField("detectedTracksJson", "OnTsProxyTracks")
     m.audioMenuPlaybackSerial = m.audioMenuPlaybackSerial + 1
+    if m.vodWatchdogEnabled = true
+        RetireVodWatchdog()
+        ArmVodWatchdog("ts_setup")
+        if m.vodWatchTimer = invalid
+            FallBackFromTsProxy(url, headers)
+            return
+        end if
+    end if
     t.control = "RUN"
 end sub
 sub StopTsProxy()
     retiringTask = m.tsProxyTask
     m.tsProxyTask = invalid
     m.tsProxyReadyAccepted = false
+    if m.vodWatchTimer <> invalid
+        if m.vodWatchTimer.watchKind = "ts_setup" then RetireVodWatchdog()
+    end if
     if retiringTask = invalid then return
     retiringTask.UnobserveField("ready")
     retiringTask.UnobserveField("error")
@@ -44,6 +55,9 @@ sub OnTsProxyReady(event as Object)
         return
     end if
     m.tsProxyReadyAccepted = true
+    if m.vodWatchTimer <> invalid
+        if m.vodWatchTimer.watchKind = "ts_setup" then RetireVodWatchdog()
+    end if
     PlayUrl(pUrl, invalid, false, "ts")
 end sub
 sub OnTsProxyError(event as Object)
