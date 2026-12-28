@@ -170,6 +170,7 @@
         "tests/desktop/test_windows_python_input.py",
         "build/toolchain/windows_media_release.json",
         "build/toolchain/test_prepare_media_tools.py",
+        ".agents/workspace/product-characterization/runs/coord-terminal-retry-boundaries/synthetic-media.log",
         ".agents/workspace/product-characterization/runs/coord-recovery-ownership-intake/intake-green.log"
       ],
       "done": "Conservar la aceptación exclusiva del integrador; normalizar automatizaciones Git y de preflight sencillas y verificar su portabilidad con las protecciones vigentes.",

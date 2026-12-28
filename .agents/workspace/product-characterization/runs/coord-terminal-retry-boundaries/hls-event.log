@@ -1,0 +1,5 @@
+PASS {"actual":0,"expected":0,"label":"The bounded proxy playlist does not advertise an append-only event"}
+PASS {"actual":0,"expected":0,"label":"Sliding refresh does not restore the upstream EVENT declaration"}
+PASS {"actual":true,"expected":true,"label":"The seventh segment advances the window and removes only the oldest"}
+PASS {"actual":true,"expected":true,"label":"A valid absolute source retains normal proxy playback"}
+FAILURES= 0
