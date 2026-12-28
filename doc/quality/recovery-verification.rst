@@ -306,6 +306,24 @@ marcador de póster existente, sin duplicarlo.
 Las comprobaciones BrightScript con dobles cubren el control del
 indicador, la cancelación de la operación y la restauración de foco.
 Animación, alineación y foco físicos requieren un despacho autorizado.
+En la siguiente ejecución física autorizada, registra estas observaciones
+por separado; un PASS del arnés no sustituye ninguna de ellas:
+
+* Abre una ficha VOD y, después, un recurso sintético que pueda tardar
+  antes de entregar el primer cuadro. Comprueba que el aro se detiene al
+  terminar la carga de la ficha y que el reproductor distingue preparación,
+  buffering y recuperación. Si falta el porcentaje, no lo infieras.
+* Abre Opciones durante el buffering. Comprueba que la banda no tapa las
+  opciones, que Atrás cierra primero el menú y que el estado visible al
+  volver corresponde al intento vigente.
+* Comprueba el timeout con una fuente sintética que no entrega datos.
+  Distingue recuperación o diálogo terminal de un aro indefinido.
+  Repite con Atrás antes del plazo y comprueba que un aviso tardío no
+  reabre el reproductor ni cambia el foco o el catálogo.
+* Abre el diálogo de error desde un caso de prueba sin credenciales reales.
+  Comprueba que Reintentar conserva el contexto y que Atrás recupera el
+  foco de la ficha conservada. Provoca por separado una falla de página
+  posterior y confirma que las filas ya cargadas siguen navegables.
 
 Diagnóstico si el VOD no presenta imagen
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
