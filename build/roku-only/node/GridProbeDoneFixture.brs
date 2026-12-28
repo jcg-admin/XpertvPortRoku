@@ -28,12 +28,14 @@ sub Main()
     m.failures = 0
     m.NAV = [{id:"vod"}]
     m.navIdx = 0
+    m.catIdx = 0
+    m.codecProbeTaskScope = "0|0|"
     m.items = [{contentId:"next-synthetic-title"}]
     m.vodFilter = "all"
     m.codecProbeGen = 11
     m.scheduled = 0
     retired = {tag:"retired",generation:11,IsSameNode:SameProbe}
-    current = {tag:"current",generation:11,IsSameNode:SameProbe}
+    current = {tag:"current",generation:11,items:[],IsSameNode:SameProbe}
     m.codecProbeTask = current
     OnGridCodecProbeDone(DoneNotice(retired,true))
     check_value("Retired same-generation completion cannot schedule a probe", 0, m.scheduled)

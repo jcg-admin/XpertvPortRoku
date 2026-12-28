@@ -28,6 +28,10 @@ const parts = [routine(player, "OnGridCodecProbeDone"),
       "IsVodSection", "IsVodFilterContext"].map(name => routine(player, name))),
   phase === "red" ? fixture.replace("    CheckCatalogStateAfterCodecDone(current)", "") : fixture,
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+if (player.includes("SyncGridCodecProbeScope()")) {
+  parts.push(...["SyncGridCodecProbeScope", "GridCodecProbeEligible", "VodCodecKey", "VodContentVersion"]
+    .map(name => routine(player, name)));
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
   const program = join(dir, "probe.brs");
