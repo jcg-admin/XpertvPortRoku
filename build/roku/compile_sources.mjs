@@ -51,6 +51,7 @@ export function flags(argv) {
       source: { type: "string" },
       "independent-revision": { type: "string" },
       "bootstrap-revision": { type: "string" },
+      "library-revision": { type: "string" },
       toolchain: { type: "string" },
     },
     strict: true,
@@ -68,7 +69,15 @@ export function flags(argv) {
       throw new Error("Bootstrap validation requires its own exact Git input");
     }
   }
-  return { ...values, source: values.source ?? join(root, "xupertv-roku"), revision, bootstrapRevision };
+  const libraryRevision = values["library-revision"];
+  if (libraryRevision !== undefined) {
+    if (!/^[a-f0-9]{40}$/.test(libraryRevision)) throw new Error("Expected an exact Git commit");
+    if ([values.source, revision, bootstrapRevision].some(value => value !== undefined)) {
+      throw new Error("Library validation requires its own exact Git input");
+    }
+  }
+  return { ...values, source: values.source ?? join(root, "xupertv-roku"),
+    revision, bootstrapRevision, libraryRevision };
 }
 
 function invoke(compiler, args, cwd) {
@@ -227,14 +236,15 @@ function pinnedXmlParser(toolchain, lock) {
   return createRequire(import.meta.url)(entry).parser;
 }
 
-function compileIndependent(revision, compiler, common, bootstrapParser) {
+function compileIndependent(revision, compiler, common, { bootstrapParser, libraryOnly = false } = {}) {
   if (!/^[a-f0-9]{40}$/.test(revision) || git("cat-file", "-t", revision).toString().trim() !== "commit") {
     throw new Error("Expected an exact Git commit");
   }
   const bootstrap = bootstrapParser !== undefined;
   const workspace = mkdtempSync(join(tmpdir(), "xpr-independent-roku-"));
   try {
-    const projects = (bootstrap ? ["xupertv-app"] : ["xupertv-app", "xupertv-lib"]).map((project) => {
+    const roles = bootstrap ? ["xupertv-app"] : libraryOnly ? ["xupertv-lib"] : ["xupertv-app", "xupertv-lib"];
+    const projects = roles.map((project) => {
       const entries = git("ls-tree", "-rz", revision, "--", project).toString("utf8").split("\0");
       if (bootstrap) checkBootstrapMembers(entries.filter(Boolean).map(entry => {
         const separator = entry.indexOf("\t");
@@ -289,7 +299,8 @@ function compileIndependent(revision, compiler, common, bootstrapParser) {
       const ownsApp = project === "xupertv-app";
       if (!configDigest || !names.has("src/manifest")
           || names.has("src/source/Main.brs") !== ownsApp
-          || names.has("src/components/MainScene.xml") === ownsApp) {
+          || names.has("src/components/MainScene.xml") === ownsApp
+          || (libraryOnly && !names.has("src/components/LibraryRoot.xml"))) {
         throw new Error("Missing or misplaced independent project inputs");
       }
       invoke(compiler, compilerArgs(join(projectDir, "bsconfig.json")), projectDir);
@@ -297,6 +308,8 @@ function compileIndependent(revision, compiler, common, bootstrapParser) {
         ...(bootstrap ? { entry_scene: "BootstrapScene", tracked_main_sha256: originalMainDigest,
           compiled_main_sha256: members.find(([name]) => name === "src/source/Main.brs")[1],
           runtime: "NOT_RUN", library_archive_present: false } : {}),
+        ...(libraryOnly ? { runtime: "NOT_RUN", library_root_sha256:
+          members.find(([name]) => name === "src/components/LibraryRoot.xml")[1] } : {}),
         manifest_sha256: members.find(([name]) => name === "src/manifest")[1],
         compile_input_files: members.length,
         compile_input_sha256: hash(JSON.stringify([common.compile_profile_sha256,
@@ -305,6 +318,9 @@ function compileIndependent(revision, compiler, common, bootstrapParser) {
     });
     if (bootstrap) {
       return { scope: "roku_bootstrap_host_source_compile", ...projects[0] };
+    }
+    if (libraryOnly) {
+      return { scope: "roku_library_project_source_compile", ...projects[0] };
     }
     return { scope: "independent_roku_project_source_compile", source_revision: revision, projects };
   } finally {
@@ -337,7 +353,11 @@ export function compileSources(options) {
     package_generated: false, staging_written: false, deploy: false, physical: "NOT_RUN",
   };
   if (options.bootstrapRevision !== undefined) {
-    return compileIndependent(options.bootstrapRevision, compiler, result, pinnedXmlParser(toolchain, lock));
+    return compileIndependent(options.bootstrapRevision, compiler, result,
+      { bootstrapParser: pinnedXmlParser(toolchain, lock) });
+  }
+  if (options.libraryRevision !== undefined) {
+    return compileIndependent(options.libraryRevision, compiler, result, { libraryOnly: true });
   }
   if (options.revision !== undefined) {
     return compileIndependent(options.revision, compiler, result);

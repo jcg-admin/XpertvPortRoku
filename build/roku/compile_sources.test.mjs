@@ -89,3 +89,13 @@ test("Bootstrap source rejects extra projects, artifacts and missing files", () 
   assert.throws(() => checkBootstrapMembers(members.slice(1)), /exact bootstrap/);
   assert.throws(() => checkBootstrapMembers([...members.slice(1), members[1]]), /exact bootstrap/);
 });
+
+test("Library-only compile rejects ambiguous source selection", () => {
+  const revision = "1".repeat(40);
+  assert.equal(flags(["--toolchain", ".", "--library-revision", revision]).libraryRevision, revision);
+  for (const extra of ["--bootstrap-revision", "--independent-revision", "--source"]) {
+    assert.throws(() => flags(["--toolchain", ".", "--library-revision", revision, extra, revision]),
+      /its own exact Git input/);
+  }
+  assert.throws(() => flags(["--toolchain", ".", "--library-revision", "HEAD"]), /exact Git commit/);
+});

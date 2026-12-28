@@ -53,6 +53,22 @@ def bind(revision, compiled, composed, manifests):
     }
 
 
+def compile_local_receipt(revision, node, toolchain, selection):
+    """Invoca únicamente los perfiles de compilación local conocidos."""
+    if selection not in ("--independent-revision", "--bootstrap-revision", "--library-revision"):
+        raise ValueError("Unknown source compile selection")
+    if not node.is_absolute() or not node.is_file():
+        raise ValueError("Pass the absolute path to the pinned Node executable")
+    compiler = ROOT / "build/roku/compile_sources.mjs"
+    process = subprocess.run(
+        [str(node), str(compiler), "--toolchain", str(toolchain.resolve()), selection, revision],
+        cwd=ROOT, stdout=subprocess.PIPE, check=True, timeout=240,
+        env={key: value for key, value in os.environ.items()
+             if key.upper() not in {"NODE_OPTIONS", "NODE_PATH"}},
+    )
+    return json.loads(process.stdout)
+
+
 def prove(revision, node, toolchain):
     """Genera todos los recibos localmente con entradas del mismo commit."""
     if not re.fullmatch(r"[a-f0-9]{40}", revision):
@@ -72,15 +88,8 @@ def prove(revision, node, toolchain):
             manifest_dir.mkdir()
             (manifest_dir / "manifest").write_bytes(data)
             manifests[role] = roku_version(manifest_dir), sha(data)
-        compiler = ROOT / "build/roku/compile_sources.mjs"
-        process = subprocess.run(
-            [str(node), str(compiler), "--toolchain", str(toolchain.resolve()),
-             "--independent-revision", revision],
-            cwd=ROOT, stdout=subprocess.PIPE, check=True, timeout=240,
-            env={key: value for key, value in os.environ.items()
-                 if key.upper() not in {"NODE_OPTIONS", "NODE_PATH"}},
-        )
-        return bind(revision, json.loads(process.stdout), composed, manifests)
+        compiled = compile_local_receipt(revision, node, toolchain, "--independent-revision")
+        return bind(revision, compiled, composed, manifests)
 
 
 def main():
