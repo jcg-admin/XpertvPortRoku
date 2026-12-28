@@ -12,7 +12,7 @@ def playback_windows(samples, console_timeline=(), *, media_receipt_offsets=None
     boundaries = iter(sorted(console_receipt_offsets[index] if index < len(console_receipt_offsets)
                              else row["elapsed_ms"]
                              for index, row in enumerate(console_timeline)
-                             if (row.get("kind") == "play_intent"
+                             if (row.get("kind") in ("play_intent", "live_play_intent")
                                  or (row.get("kind") == "live_probe"
                                      and row.get("event") in ("source_start", "hidden")))
                              and type(row.get("elapsed_ms")) is int))

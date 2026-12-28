@@ -79,7 +79,7 @@ def parse_line(line):
             return {"kind": "metadata_hint", "codec": match[1], "format": match[2]}
     if line.startswith("[XuperPlay]"):
         intent = re.match(r"^\[XuperPlay\] isLive=\s*(true|false)\s+"
-                          r"fmt=\s*(hls|mp4|ts|dash|mkv)(?=\s|$)", line, re.I)
+                          r"fmt=\s*(hls|mp4|ts|dash|mkv|smooth|unknown)(?=\s|$)", line, re.I)
         if intent:
             kind = "live_play_intent" if intent[1].lower() == "true" else "play_intent"
             return {"kind": kind, "format": intent[2].lower()}
