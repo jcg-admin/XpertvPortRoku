@@ -71,8 +71,9 @@ sub check_proxy_transfer()
     owner.ready = true
     check_value("Current TS URL", owner.proxyUrl, m.video.content.url)
     check_value("TS content format", "ts", m.video.content.streamformat)
+    readySerial = m.audioMenuPlaybackSerial
     owner.ready = true
-    check_value("Repeated ready invokes play", 4, m.audioMenuPlaybackSerial)
+    check_value("Repeated ready cannot restart the owned attempt", readySerial, m.audioMenuPlaybackSerial)
     m.vodDirectUrl = url
     m.vodDirectHeaders = invalid
     m.vodTargetAudioIdx = 1
@@ -85,9 +86,10 @@ sub check_proxy_transfer()
     check_value("Failure clears tracks", true, m.tsAudioTracks = invalid)
     check_value("Failure clears target", -1, m.vodTargetAudioIdx)
     check_value("Failure clears manual mode", false, m.manualAudioSet)
-    check_value("Direct fallback after failure", url, m.video.content.url)
+    check_value("Direct fallback after failure occurs once", true, m.video.content.url = url and m.audioMenuPlaybackSerial = readySerial + 1)
+    fallbackSerial = m.audioMenuPlaybackSerial
     OnTsProxyReady(field_event(owner, true))
-    check_value("Late ready cannot play", 5, m.audioMenuPlaybackSerial)
+    check_value("Late ready cannot play", fallbackSerial, m.audioMenuPlaybackSerial)
 end sub
 
 sub check_audio_route()
