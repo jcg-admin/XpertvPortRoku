@@ -13,5 +13,5 @@
   <script type="text/brightscript" uri="pkg:/source/PortalSessionState.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalIdentityHelpers.brs" />
   <script type="text/brightscript" uri="pkg:/source/HardwareCapabilities.brs" />
-  <script type="text/brightscript" uri="pkg:/components/Tasks/CodecProbeTask.brs" />
+  <script type="text/brightscript" uri="pkg:/components/playback/compatibility/CodecProbeTask.brs" />
 </component>
