@@ -64,6 +64,7 @@ sub Main()
     if CheckMimeContrast() then CheckConflictingHints()
     if CheckDuplicateMime() then CheckDuplicateMimeDisposition()
     if CheckNoContent() then CheckNoContentDisposition()
+    if CheckZeroLength() then CheckZeroLengthDisposition()
     print "FAILURES=";m.failures
 end sub
 
@@ -149,4 +150,17 @@ sub CheckNoContentDisposition()
     end for
     CheckProbe("Explicitly bodyless routes cannot become fallback", [[204,typed],[205,typed]], -1, "non_media", 2)
     CheckProbe("Bodyless response does not displace an inconclusive alternate", [[204,typed],invalid], 1, "", 2)
+end sub
+
+sub CheckZeroLengthDisposition()
+    empty = [{"Content-Type":"video/mp4"},{"Content-Length":"0"}]
+    normal = [{"Content-Type":"video/mp4"},{"Content-Length":"17"}]
+    encoded = [{"Content-Type":"video/mp4"},{"Content-Length":"0"},{"Transfer-Encoding":"chunked"}]
+    ambiguous = [{"Content-Type":"video/mp4"},{"Content-Length":"0"},{"content-length":"17"}]
+    CheckProbe("Explicit zero length cannot mask a viable alternate", [[200,empty],[206,normal]], 1, "", 2)
+    CheckProbe("Explicitly empty routes cannot become fallback", [[200,empty],[200,empty]], -1, "non_media", 2)
+    CheckProbe("An inconclusive alternate remains available after empty response", [[200,empty],invalid], 1, "", 2)
+    CheckProbe("Transfer encoding is not proof that content length applies", [[200,encoded]], 0, "", 1)
+    CheckProbe("Conflicting lengths do not establish a bodyless response", [[200,ambiguous]], 0, "", 1)
+    CheckProbe("Positive explicit length remains eligible", [[200,normal]], 0, "", 1)
 end sub
