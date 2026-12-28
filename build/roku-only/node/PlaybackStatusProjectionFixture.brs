@@ -44,5 +44,35 @@ sub Main()
     check_value("Returning to preview immediately removes the generic banner", true, not m.playbackStatus.visible and m.spinner.visible)
     SetPlaybackUiState("error")
     check_value("Preview still exposes a terminal error and stops animation", true, m.playbackStatus.visible and m.playbackStatus.message = "No se pudo reproducir" and not m.spinner.visible and m.spinner.control = "stop")
+    if CheckBounds() then CheckFullscreenBufferingLayout()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+function HasSafeSpinnerGap(spinnerPosition as Object, bandPosition as Object) as Boolean
+    clip = SpinnerClip()
+    if clip = invalid then return false
+    bandSize = BandSize()
+    safe = spinnerPosition[0] >= 96 and spinnerPosition[1] >= 54
+    safe = safe and spinnerPosition[0] + clip[2] <= 1824
+    safe = safe and bandPosition[0] >= 96 and bandPosition[0] + bandSize[0] <= 1824
+    safe = safe and bandPosition[1] + bandSize[1] <= 1026
+    return safe and spinnerPosition[1] + clip[3] + 24 <= bandPosition[1]
+end function
+
+sub CheckFullscreenBufferingLayout()
+    m.top.displayMode = "fullscreen"
+    m.top.statusMessage = "Aviso de conexión"
+    m.liveStatusLabel = {}
+    check_value("The initial fullscreen overlay is bounded with a 24-pixel gap", true, HasSafeSpinnerGap(InitialSpinner(), InitialBand()))
+    SetPlaybackUiState("buffering")
+    OnDisplayMode({GetData:ModeNotice, mode:"fullscreen"})
+    check_value("Returning to fullscreen retains safe and separate spinner and band bounds", true, HasSafeSpinnerGap(m.spinner.translation, m.playbackStatus.translation))
+    check_value("Buffering shows only one status after a mode change", true, m.playbackStatus.visible and not m.liveStatus.visible)
+    OnStatusMessage({GetData:ModeNotice, mode:m.top.statusMessage})
+    check_value("A concurrent notice cannot reveal a second status over buffering", true, m.playbackStatus.visible and not m.liveStatus.visible)
+    m.top.statusMessage = ""
+    OnStatusMessage({GetData:ModeNotice, mode:""})
+    CheckProjection("timeout", "Tiempo de espera agotado", false)
+    CheckProjection("error", "No se pudo reproducir", false)
+    CheckProjection("cancelled", "", false)
 end sub

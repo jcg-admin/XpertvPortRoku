@@ -12,11 +12,25 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase), "Usage: node run_playback_status_projection.mjs SOURCE BRS [red|green]");
+assert.ok(source && brs && ["red", "green", "bounds-red", "bounds-green"].includes(phase), "Usage: node run_playback_status_projection.mjs SOURCE BRS [red|green]");
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/PlaybackStatusProjection.brs");
 const layout = read("components/VideoViewportLayout.brs");
+const bounds = phase.startsWith("bounds-");
+const spinnerNode = read("components/VideoPlayer.xml").match(/<LoadingIndicator id="spinner"[^>]*>/)?.[0];
+const clip = spinnerNode?.match(/clippingRect="(\[[^"]+\])"/)?.[1] ?? "invalid";
+const initialSpinner = spinnerNode?.match(/translation="(\[[^"]+\])"/)?.[1] ?? "invalid";
+const overlayNode = read("components/VideoPlayer.xml").match(/<PlaybackStatusOverlay id="playbackStatus"[^>]*>/)?.[0];
+const initialBand = overlayNode?.match(/translation="(\[[^"]+\])"/)?.[1] ?? "invalid";
+const band = read("components/PlaybackStatusOverlay.xml").match(/<Rectangle width="(\d+)" height="(\d+)"/);
+assert.ok(band);
 const parts = [
+  `function CheckBounds() as Boolean\nreturn ${bounds}\nend function`,
+  `function SpinnerClip() as Dynamic\nreturn ${clip}\nend function`,
+  `function InitialSpinner() as Dynamic\nreturn ${initialSpinner}\nend function`,
+  `function InitialBand() as Dynamic\nreturn ${initialBand}\nend function`,
+  `function BandSize() as Object\nreturn [${band[1]},${band[2]}]\nend function`,
+  routine(player, "OnStatusMessage"),
   routine(player, "SetPlaybackUiState"),
   ...["OnDisplayMode", "ApplyScreenFormat", "ScreenFormats"].map((symbol) => routine(layout, symbol)),
   readFileSync(new URL("PlaybackStatusProjectionFixture.brs", import.meta.url), "utf8"),
@@ -33,10 +47,12 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = phase === "red" ? [...Array(8).fill("PASS"), "FAIL", "FAIL", "PASS", "FAIL", "PASS"] : Array(13).fill("PASS");
+  if (bounds) expected.push(...(phase === "bounds-red"
+    ? ["FAIL", "FAIL", "FAIL", "FAIL", "PASS", "PASS", "PASS"] : Array(7).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter((state) => state === "FAIL").length;
   assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), "FAILURES= " + fails);
-  console.log(`SUMMARY ${13 - fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${expected.length - fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
