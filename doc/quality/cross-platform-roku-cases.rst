@@ -465,3 +465,18 @@ Verificación local de respuesta y propiedad
 
 Los conteos son locales y corresponden a sus pruebas dirigidas. No
 acreditan ejecución física, aceptación ni construcción de un paquete.
+
+Retorno desde Ajustes y cambio directo de subtítulos
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* La comprobación de Atrás en Ajustes todavía esperaba cancelar el
+  sondeo de Bridge retirado al adoptar la configuración autónoma. Se
+  verifican ahora la pulsación, la liberación y una segunda salida
+  sin trabajo de Bridge. El arnés de retorno enlaza la implementación
+  vigente de búsqueda paginada; verifica recuperar el foco y no lanzar
+  consultas automáticamente al volver de Ajustes.
+* El atajo VOD para cambiar subtítulos no inicia otra carga mientras
+  se prepara una fuente. Al cambiar de nativos a SRT, usa la misma
+  transición que el menú en vez de dejar ambos modos activos. Se
+  reprodujeron dos fallas ante dobles; las 15 comprobaciones pasaron
+  con la corrección. No se verificó decodificación ni Roku físico.
