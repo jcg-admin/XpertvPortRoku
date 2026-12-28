@@ -2000,7 +2000,9 @@ sub OnVideoState(event as Object)
             if seekTarget > 0
                 if m.vodWatchTimer <> invalid and m.vodWatchTimer.watchKind = "startup"
                     m.vodStartupSeekAnchor = seekTarget
-                    m.vodStartupSeekOrigin = invalid
+                    ' Una posición retenida no acredita haber llegado al destino.
+                    m.vodStartupSeekOrigin = m.video.position
+                    if m.vodStartupSeekOrigin = seekTarget then m.vodStartupSeekOrigin = invalid
                     m.vodStartupSeekSample = invalid
                 end if
                 m.video.seek = seekTarget
