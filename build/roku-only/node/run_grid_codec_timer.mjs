@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "done-red", "done-green"].includes(phase),
   "Usage: node run_grid_codec_timer.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -21,7 +21,11 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/HomeScreen.brs");
+const checkDone = phase.startsWith("done-");
 const parts = [routine(player, "OnGridCodecProbeTimer"),
+  ...(checkDone ? [routine(player, "OnGridCodecProbeDone")] : []),
+  ...["SyncGridCodecProbeScope", "GridCodecProbeEligible"].filter(name => player.includes("function " + name + "(") || player.includes("sub " + name + "(")).map(name => routine(player, name)),
+  `function CheckCompletion() as Boolean\nreturn ${checkDone}\nend function`,
   readFileSync(new URL("grid_codec_timer_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
@@ -34,10 +38,10 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 3 : 0;
-  assert.deepEqual(outcomes, phase === "red" ? ["FAIL","FAIL","PASS","FAIL"] : Array(4).fill("PASS"));
+  const fails = phase === "red" ? 3 : phase === "done-red" ? 2 : 0;
+  assert.deepEqual(outcomes, phase === "red" ? ["FAIL","FAIL","PASS","FAIL"] : [...Array(4).fill("PASS"), ...(checkDone ? [phase === "done-red" ? "FAIL" : "PASS", phase === "done-red" ? "FAIL" : "PASS", "PASS"] : [])]);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${4-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
