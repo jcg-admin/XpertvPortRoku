@@ -5,14 +5,21 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const [brs, player] = process.argv.slice(2);
-assert.ok(brs && player, "Usage: run_vod_startup_observers.mjs BRS VIDEOPLAYER");
+const [brs, player, phase = "normal"] = process.argv.slice(2);
+assert.ok(brs && player && ["normal", "deadline-red", "deadline-green"].includes(phase), "Usage: run_vod_startup_observers.mjs BRS VIDEOPLAYER");
 const source = readFileSync(player, "utf8");
 const routines = ["OnVodContentSet", "DetachVodPortalTask", "FailVodPortalSelection"].map(name => {
     const routine = source.match(new RegExp("^sub " + name + "\\([^\\n]+\\n[\\s\\S]*?^end sub", "m"));
     assert.ok(routine, name);
     return routine[0];
 });
+const watchdog = readFileSync(join(resolve(player), "../VodPlaybackWatchdog.brs"), "utf8");
+for (const name of ["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"]) {
+    const routine = watchdog.match(new RegExp("^sub " + name + "\\([^\\n]+\\n[\\s\\S]*?^end sub", "m"));
+    assert.ok(routine, name);
+    routines.push(routine[0].replace('CreateObject("roSGNode", "Timer")', "MakePortalTimerFixture()"));
+}
+routines.push(`function IncludePortalDeadline() as Boolean\nreturn ${phase !== "normal"}\nend function`);
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-startup-"));
 try {
     const entry = join(dir, "Probe.brs");
@@ -24,8 +31,13 @@ try {
     process.stdout.write(run.stdout);
     assert.equal(run.stderr, "");
     assert.equal(run.status, 0);
-    assert.equal((run.stdout.match(/^PASS /gm) || []).length, 6);
-    assert.match(run.stdout, /^FAILURES=\s*0$/m);
+    const outcomes = [...run.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((item) => item[1]);
+    const expected = Array(6).fill("PASS");
+    if (phase === "deadline-red") expected.push("FAIL", "FAIL", "FAIL", "PASS", "FAIL");
+    if (phase === "deadline-green") expected.push(...Array(5).fill("PASS"));
+    assert.deepEqual(outcomes, expected);
+    assert.equal(run.stdout.trim().split(/\r?\n/).at(-1),
+                 "FAILURES= " + expected.filter((item) => item === "FAIL").length);
 } finally {
     rmSync(dir, { recursive: true, force: true });
 }

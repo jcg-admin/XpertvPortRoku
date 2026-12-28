@@ -14,10 +14,12 @@ end sub
 sub RetireVodSelection()
 end sub
 sub SetVodPlaybackState(state as String)
+    m.vodPlaybackState = state
 end sub
 sub ClearPlaybackError()
 end sub
 sub SetPlaybackUiState(state as String)
+    m.projectedState = state
 end sub
 sub ApplyVodCoverUrls(value as Dynamic)
 end sub
@@ -95,5 +97,62 @@ sub Main()
     m.slbTask = retired
     OnVodContentSet(event)
     check_value("A cached CDN cannot restart a retired request", true, retired.control = "STOP" and retired.removed.Count() = 2 and m.slbTask = invalid and m.licence.control = "RUN")
+    if IncludePortalDeadline() then CheckPortalDeadline(event)
     print "FAILURES="; m.failures
+end sub
+
+
+function AddPortalTimerField(fieldName as String, fieldType as String, alwaysNotify as Boolean) as Boolean
+    return true
+end function
+function SamePortalTimer(other as Object) as Boolean
+    return m.fixtureTimerId = other.fixtureTimerId
+end function
+function MakePortalTimerFixture() as Dynamic
+    if m.failTimerAllocation = true then return invalid
+    m.timerSerial = m.timerSerial + 1
+    timer = PortalTask("")
+    timer.fixtureTimerId = m.timerSerial
+    timer.IsSameNode = SamePortalTimer
+    timer.AddField = AddPortalTimerField
+    return timer
+end function
+function WatchdogSender() as Object
+    return m.node
+end function
+sub DeliverDeadline(timer as Dynamic)
+    if timer <> invalid then OnVodWatchdog({node:timer, GetRoSGNode:WatchdogSender})
+end sub
+sub EnablePortalDeadlineFixture()
+    SetStartupFixture(PortalTask(""), PortalTask(""))
+    m.vodWatchdogEnabled = true
+    m.video = {content:invalid}
+    m.audioMenuPlaybackSerial = 4
+end sub
+sub CheckPortalDeadline(event as Object)
+    m.timerSerial = 0
+    EnablePortalDeadlineFixture()
+    OnVodContentSet(event)
+    firstTimer = m.vodWatchTimer
+    armed = false
+    if firstTimer <> invalid then armed = firstTimer.watchKind = "portal" and firstTimer.duration = 72 and firstTimer.control = "start"
+    check_value("Portal gets a deadline before Video has content", true, armed and m.cdn.control = "RUN" and m.licence.control = "RUN")
+    DeliverDeadline(firstTimer)
+    check_value("Missing Portal responses retire both requests and end loading", true, m.top.state = "error" and m.projectedState = "timeout" and m.top.lastErrorDetail = "vod_timeout_portal" and m.cdn.control = "STOP" and m.licence.control = "STOP")
+
+    EnablePortalDeadlineFixture()
+    OnVodContentSet(event)
+    currentTimer = m.vodWatchTimer
+    DeliverDeadline(firstTimer)
+    stillCurrent = false
+    if currentTimer <> invalid then stillCurrent = currentTimer.IsSameNode(m.vodWatchTimer)
+    check_value("A retired Portal deadline cannot affect a new selection", true, stillCurrent and m.licence.control = "RUN")
+    FailVodPortalSelection()
+    DeliverDeadline(currentTimer)
+    check_value("An explicit Portal failure retires its deadline", true, m.vodWatchTimer = invalid and m.projectedState = "error")
+
+    EnablePortalDeadlineFixture()
+    m.failTimerAllocation = true
+    OnVodContentSet(event)
+    check_value("Unbounded preparation is rejected before tasks run", true, m.top.state = "error" and m.cdn.control = "STOP" and m.licence.control = "STOP")
 end sub
