@@ -54,6 +54,46 @@ Relaciones propuestas siguiendo :doc:`/knowledge-base/traceability/semantic-rela
 La evidencia de las últimas entregas está en :doc:`/quality/qualification-register`. La cobertura de esta matriz es seis requisitos candidatos, no cobertura de todas las rutinas.
 
 
+Revisión documental de linaje por criterio
+-----------------------------------------
+
+Usa el mismo registro para recorrer necesidad y fuente, requisito y
+criterio observable, diseño que lo realiza, caso con su oráculo,
+evidencia por revisión y entorno, y decisión de la autoridad. Ante
+un cambio, comprueba los vínculos afectados en ambos sentidos.
+``DERIVES_FROM`` conserva la procedencia; ``REALIZES`` identifica la
+implementación; ``EVIDENCES`` vincula un resultado; ``VERIFIES`` se reserva
+al criterio que el oráculo cubre en su entorno. Un enlace al expediente
+no demuestra por sí solo que se ejecutó el caso.
+
+Verificar que el requisito esté claro y validar que responda a la
+necesidad son revisiones distintas; ninguna convierte la autorización
+del requisito en aceptación del producto. Conserva el responsable,
+la condición esperada, lo observado, los límites y la siguiente
+comprobación. Si esa comprobación no se ejecutó, registra ``NOT_RUN``.
+
+Primer lote para revisión: REC-01 y REC-02. Ambos siguen siendo
+candidatos recuperados. Para REC-01, F-01 separa respuesta inválida,
+falta de tarea y respuesta tardía; para REC-02, F-02 distingue
+renovación vigente de los casos que no deben repetir la consulta.
+En ``623890ec``, ``research/runs/catalog.log`` conserva la postimagen:
+líneas 12–15 para F-01 y 16–20 para F-02, con SHA-256
+``b6b15c664f130876b3984a737808e82dc886d9784d9b32a833538f94ce331c7d``.
+Confirma los oráculos contra :doc:`/analysis/catalog` antes de
+adjudicar cobertura individual; el modelo no observa Portal ni Roku.
+
+El requisito autorizado ``XPR-REQ-TOBE-ROKU-AUTONOMY`` conserva una
+identidad y criterios distintos en :doc:`functional-requirements`.
+No hereda el resultado del lote REC. Como siguiente revisión, contrasta
+el criterio de operación sin Bridge con el caso negativo de ausencia
+de solicitud Desktop y distingue la observación sintética del resultado
+físico, que no se declara obtenido para ese criterio por este lote.
+
+El método toma como referencia el candidato es-MX de BABOK v3:
+ciclo de vida (§5.1–5.5), verificación y validación (§7.2–7.4),
+evaluación (§8) y criterios y backlog (§10.1–10.2). Se revisaron
+la estructura completa y pasajes dirigidos, no una lectura línea por línea.
+
 Nota de cualificación XPR-TSK-ASIS-Q03-01
 -----------------------------------------
 
