@@ -2649,6 +2649,20 @@ function HasPlayableEpisodeId(contentId as Dynamic) as Boolean
     return identityType = "integer" or identityType = "roint" or identityType = "longinteger" or identityType = "rolonginteger"
 end function
 
+sub LogVodDetailTrace(trace as Object, data as Dynamic)
+    ' Sólo se proyectan enumeraciones y conteos propios; nunca el contenido.
+    trace.description = false
+    trace.synopsis = false
+    trace.chosen = "none"
+    trace.source = "none"
+    if Type(data) = "roAssociativeArray"
+        trace.description = VodSynopsisText(data.description) <> ""
+        trace.synopsis = VodSynopsisText(data.synopsis) <> ""
+    end if
+    ignored = ChooseVodSynopsis(data, m.vodDetailItem, m.vodDetailMode = "episode", trace)
+    print "XPR_VOD_TRACE " + FormatJson(trace)
+end sub
+
 sub OnVodDetailResp(event as Object)
     if not TakeVodDetailTask(event) then return
     if m.vodSeasonRequest <> invalid
@@ -2656,35 +2670,49 @@ sub OnVodDetailResp(event as Object)
         return
     end if
     data = Api_ParseOp(event.GetData())
+    trace = {stage:"detail", result:"invalid_response", directory_received:0, directory_admitted:0, episodes_received:0, episodes_admitted:0}
+    ad = invalid
     if data = invalid and m.vodDetailTypeFlipped <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
         m.vodDetailTypeFlipped = true
         m.vodDetailReqType = Tern(m.vodDetailReqType = "0", "1", "0")
-        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), m.vodDetailReqType) then return
+        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), m.vodDetailReqType)
+            trace.result = "retry"
+            LogVodDetailTrace(trace, invalid)
+            return
+        end if
     end if
     if Type(data) = "roAssociativeArray"
         ad = data.assetData
         if ad = invalid then ad = data
         if Type(ad) = "roAssociativeArray"
+            trace.result = "accepted"
             m.vodDetailData = ad
             if m.vodDetailMode = "series" and (Type(ad.simpleProgramList) = "roArray" or Type(ad.sameSeasonSeriesList) = "roArray")
                 m.vodDetailSeriesData = ad
                 episodes = []
                 list = ad.simpleProgramList
                 if Type(list) <> "roArray" then list = []
+                trace.episodes_received = list.Count()
                 for each ep in list
                     if Type(ep) = "roAssociativeArray" and HasPlayableEpisodeId(ep.contentId)
                         if FirstImageUrl(ep) = "" then ep.posterUrl = FirstImageUrl(m.vodDetailSeries)
                         episodes.Push(ep)
                     end if
                 end for
+                trace.episodes_admitted = episodes.Count()
                 m.vodDetailEpisodes = episodes
                 BuildVodSeasons(episodes)
                 if Type(ad.sameSeasonSeriesList) = "roArray" and m.vodDetailSeries <> invalid
+                    trace.directory_received = ad.sameSeasonSeriesList.Count()
                     MergeVodSeasonDirectory(m.vodDetailSeasons, ad.sameSeasonSeriesList, SafeStr(m.vodDetailSeries.contentId), HasPlayableEpisodeId, IsAvailableVodSeasonRow)
+                    for each season in m.vodDetailSeasons
+                        if season.seasonId <> invalid then trace.directory_admitted += 1
+                    end for
                 end if
             end if
         end if
     end if
+    LogVodDetailTrace(trace, ad)
     m.vodDetailLoading = false
     RenderVodDetail()
 end sub
@@ -2694,10 +2722,16 @@ sub OnVodDetailError(event as Object)
         FinishVodSeasonResponse(event, false)
         return
     end if
+    trace = {stage:"detail", result:"request_error", directory_received:0, directory_admitted:0, episodes_received:0, episodes_admitted:0}
     if m.vodDetailRetried <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
         m.vodDetailRetried = true
-        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), SafeStr(m.vodDetailReqType)) then return
+        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), SafeStr(m.vodDetailReqType))
+            trace.result = "retry"
+            LogVodDetailTrace(trace, invalid)
+            return
+        end if
     end if
+    LogVodDetailTrace(trace, invalid)
     m.vodDetailLoading = false
     RenderVodDetail()
 end sub
@@ -3051,11 +3085,14 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
     season = m.vodDetailSeasons[request.index]
     if season = invalid or season.seasonId <> request.seasonId then return
     season.failed = true
+    trace = {stage:"season", result:"request_error", received:0, admitted:0}
     if hasResponse
+        trace.result = "invalid_response"
         data = Api_ParseOp(event.GetData())
         if Type(data) = "roAssociativeArray"
             ad = data.assetData
             if ad = invalid then ad = data
+            if Type(ad) = "roAssociativeArray" and Type(ad.simpleProgramList) = "roArray" then trace.received = ad.simpleProgramList.Count()
             if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = request.seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
                 episodes = []
                 for each ep in ad.simpleProgramList
@@ -3064,6 +3101,8 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
                         episodes.Push(ep)
                     end if
                 end for
+                trace.result = "accepted"
+                trace.admitted = episodes.Count()
                 season.episodes = episodes
                 season.loaded = true
                 season.failed = false
@@ -3072,6 +3111,7 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
             end if
         end if
     end if
+    print "XPR_VOD_TRACE " + FormatJson(trace)
     RenderVodDetail()
 end sub
 

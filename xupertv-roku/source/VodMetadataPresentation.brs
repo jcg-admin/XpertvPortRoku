@@ -47,26 +47,42 @@ function VodSynopsisText(value as Dynamic) as String
     return result
 end function
 
-function ChooseVodSynopsis(primary as Dynamic, secondary as Dynamic, isEpisode as Boolean) as String
+function ChooseVodSynopsis(primary as Dynamic, secondary as Dynamic, isEpisode as Boolean, selection = invalid as Dynamic) as String
     preferredKeys = ["description"]
     if isEpisode then preferredKeys.Push("desc")
     ' Conserva la descripción del proveedor para el mismo título o episodio.
     ' Los campos son alias de contenido; no prometen un idioma.
     sources = [primary, secondary]
-    for each source in sources
+    for sourceIndex = 0 to sources.Count() - 1
+        source = sources[sourceIndex]
         if Type(source) = "roAssociativeArray"
             for each key in preferredKeys
                 text = VodSynopsisText(source[key])
-                if text <> "" then return text
+                if text <> ""
+                    if selection <> invalid
+                        selection.chosen = key
+                        selection.source = "detail"
+                        if sourceIndex = 1 then selection.source = "catalog"
+                    end if
+                    return text
+                end if
             end for
         end if
     end for
     keys = ["synopsis", "summary", "shortDescription", "introduce", "introduction", "plot", "programDesc", "brief", "story", "remark", "overview", "programUpdateContent"]
-    for each source in sources
+    for sourceIndex = 0 to sources.Count() - 1
+        source = sources[sourceIndex]
         if Type(source) = "roAssociativeArray"
             for each key in keys
                 text = VodSynopsisText(source[key])
-                if text <> "" then return text
+                if text <> ""
+                    if selection <> invalid
+                        selection.chosen = key
+                        selection.source = "detail"
+                        if sourceIndex = 1 then selection.source = "catalog"
+                    end if
+                    return text
+                end if
             end for
         end if
     end for
