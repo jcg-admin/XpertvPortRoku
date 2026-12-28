@@ -36,5 +36,25 @@ sub Main()
     handled = HandleMenuKey("back")
     check_value("Back returns to the menu parent", "", m.menuSubMode)
     check_value("Back keeps the parent menu open", true, m.top.menuOpen)
+    if CheckMenuPauseOwner() then CheckMenuPauseAdmission()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckMenuPauseAdmission()
+    m.menuSubMode = ""
+    m.rows = [{id:"playpause"}]
+    m.osdMode = "vod"
+    m.vodIgnoreTerminal = true
+    m.vodSourceInstalled = false
+    m.video = {state:"playing", control:"stop", content:{kind:"retired"}}
+    handled = HandleMenuKey("play")
+    check_value("Menu Play consumes the key without pausing a retired renderer", true, handled and m.video.control = "stop")
+    m.vodSourceInstalled = true
+    m.video.state = "finished"
+    m.video.control = "stop"
+    handled = HandleMenuKey("OK")
+    check_value("Menu pause row does not command finished content", true, handled and m.video.control = "stop")
+    m.video.state = "paused"
+    handled = HandleMenuKey("OK")
+    check_value("Menu pause row resumes an owned paused renderer", true, handled and m.video.control = "resume")
 end sub

@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "pause-owner-red", "pause-owner-green"].includes(phase),
   "Usage: node run_player_options.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -21,7 +21,8 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
-const parts = [routine(player, "HandleMenuKey"), routine(player, "ClosePlayerMenu"),
+const parts = [
+  `function CheckMenuPauseOwner() as Boolean\nreturn ${phase.startsWith("pause-owner-")}\nend function`,routine(player, "HandleMenuKey"), routine(player, "ClosePlayerMenu"),
   readFileSync(new URL("player_options_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-player-options-"));
@@ -34,10 +35,13 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 2 : 0;
-  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(4-fails).fill("PASS")]);
+  const initialFails = phase === "red" ? 2 : 0;
+  const expected = [...Array(initialFails).fill("FAIL"), ...Array(4-initialFails).fill("PASS")];
+  if (phase.startsWith("pause-owner-")) expected.push(...Array(2).fill(phase.endsWith("-red") ? "FAIL" : "PASS"), "PASS");
+  assert.deepEqual(outcomes, expected);
+  const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${4-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${expected.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
