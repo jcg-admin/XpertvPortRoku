@@ -51,21 +51,21 @@
   <script type="text/brightscript" uri="pkg:/source/VodAudioPreference.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodRouteContext.brs" />
   <script type="text/brightscript" uri="pkg:/source/VideoBridgeFactory.brs" />
-  <script type="text/brightscript" uri="pkg:/components/ApplicationSubtitles.brs" />
-  <script type="text/brightscript" uri="pkg:/components/LiveManifestTransport.brs" />
-  <script type="text/brightscript" uri="pkg:/components/VodPlaybackWatchdog.brs" />
-  <script type="text/brightscript" uri="pkg:/components/CaptionTrackSelection.brs" />
-  <script type="text/brightscript" uri="pkg:/components/NativeAudioPreference.brs" />
-  <script type="text/brightscript" uri="pkg:/components/TsAudioPlayback.brs" />
-  <script type="text/brightscript" uri="pkg:/components/VodDurationProbe.brs" />
-  <script type="text/brightscript" uri="pkg:/components/VodVariantRecovery.brs" />
-  <script type="text/brightscript" uri="pkg:/components/VodSourceProbe.brs" />
-  <script type="text/brightscript" uri="pkg:/components/VideoViewportLayout.brs" />
-  <script type="text/brightscript" uri="pkg:/components/PlaybackStatusProjection.brs" />
-  <script type="text/brightscript" uri="pkg:/components/PlaybackTransportControls.brs" />
-  <script type="text/brightscript" uri="pkg:/components/VodProgressPresentation.brs" />
-  <script type="text/brightscript" uri="pkg:/components/PlaybackMenuRows.brs" />
-  <script type="text/brightscript" uri="pkg:/components/VideoPlayer.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/subtitles/ApplicationSubtitles.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/hls/LiveManifestTransport.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodPlaybackWatchdog.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/subtitles/CaptionTrackSelection.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/audio/NativeAudioPreference.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/audio/TsAudioPlayback.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodDurationProbe.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodVariantRecovery.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodSourceProbe.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/VideoViewportLayout.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/PlaybackStatusProjection.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/PlaybackTransportControls.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodProgressPresentation.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/PlaybackMenuRows.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/VideoPlayer.brs" />
   <children>
     <Rectangle id="playerBg" width="1920" height="1080" color="0x081321FF" />
     <Group id="videoFrame" clippingRect="[0, 0, 1920, 1080]">

@@ -8,5 +8,5 @@
     <field id="duration" type="integer" value="0" alwaysNotify="true" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
-  <script type="text/brightscript" uri="pkg:/components/playback/vod/VodDurTask.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodDurTask.brs" />
 </component>

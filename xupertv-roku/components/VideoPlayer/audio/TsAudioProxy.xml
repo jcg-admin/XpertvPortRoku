@@ -16,5 +16,5 @@
   <script type="text/brightscript" uri="pkg:/source/ChannelUtilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/TsAudioLanguagePolicy.brs" />
   <script type="text/brightscript" uri="pkg:/source/TsProgramTables.brs" />
-  <script type="text/brightscript" uri="pkg:/components/playback/audio/TsAudioProxy.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/audio/TsAudioProxy.brs" />
 </component>
