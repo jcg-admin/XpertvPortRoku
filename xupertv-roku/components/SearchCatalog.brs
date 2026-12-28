@@ -44,7 +44,7 @@ function SearchPageNotice() as String
         return "Cargando más resultados…"
     end if
     if m.searchPageFailed = true then return "Resultados parciales · Reintenta cargar más"
-    if m.searchPage <> invalid and m.searchPage > 0 and m.searchExhausted <> true and m.items.Count() = 0 and m.rawItems.Count() > 0
+    if m.searchPage <> invalid and m.searchPage > 0 and m.searchExhausted <> true and m.items.Count() = 0
         return "Sin coincidencias · OK para cargar más"
     end if
     return ""
@@ -83,8 +83,9 @@ sub OnSearchResp(event as Object)
         return
     end if
     items = []
-    resourceValid = AppendSearchRows(items, data.resourceResult, "resourceList")
-    seriesValid = AppendSearchRows(items, data.seriesResult, "seriesList")
+    pageEvidence = {hasRestrictedRows:false}
+    resourceValid = AppendSearchRows(items, data.resourceResult, "resourceList", pageEvidence)
+    seriesValid = AppendSearchRows(items, data.seriesResult, "seriesList", pageEvidence)
     malformedGroup = (data.DoesExist("resourceResult") and not resourceValid) or (data.DoesExist("seriesResult") and not seriesValid)
     if malformedGroup and items.Count() = 0
         FinishSearchPageFailure(page, "invalid_response")
@@ -94,7 +95,7 @@ sub OnSearchResp(event as Object)
         m.rawItems = items
         m.gridIdx = 0
         m.rowOffset = 0
-        m.searchExhausted = items.Count() = 0
+        m.searchExhausted = items.Count() = 0 and not pageEvidence.hasRestrictedRows
     else
         previousCount = m.rawItems.Count()
         MergeSearchPageRows(m.rawItems, items)
@@ -110,7 +111,7 @@ sub OnSearchResp(event as Object)
     ApplyVodFilter(page > 1)
     RenderHeader() : RenderGrid()
 end sub
-function AppendSearchRows(items as Object, group as Dynamic, listField as String) as Boolean
+function AppendSearchRows(items as Object, group as Dynamic, listField as String, evidence as Object) as Boolean
     if Type(group) <> "roAssociativeArray" then return false
     rows = group[listField]
     if Type(rows) <> "roArray" then return false
@@ -122,7 +123,11 @@ function AppendSearchRows(items as Object, group as Dynamic, listField as String
             lockType = Type(row.isLock)
             if restrictionType <> "roAssociativeArray" and restrictionType <> "roArray" and lockType <> "roAssociativeArray" and lockType <> "roArray"
                 validGroup = true
-                if not IsLocked(row) then allowedRows.Push(row)
+                if IsLocked(row)
+                    evidence.hasRestrictedRows = true
+                else
+                    allowedRows.Push(row)
+                end if
             end if
         end if
     end for
