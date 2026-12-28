@@ -134,6 +134,7 @@ sub Main()
     CheckLockedCategoryRetiresVodPage()
     CheckActualVodCategorySwitch()
     CheckMalformedLaterPage()
+    CheckPageTotalContract()
     CheckInconsistentFirstPage()
     CheckCompletedPageOwner()
     CheckEmptyCatalogRetry()
@@ -508,4 +509,45 @@ sub CheckPageObserverFailures()
         end if
         check_value("Only the newly observed retry can append distinct results: " + field, true, FormatJson(m.requests) = "[2,2,2]" and m.vodPage = 2 and m.rawItems.Count() = 3 and m.rawItems[2].contentId = "fresh" and m.items[m.gridIdx].contentId = "B" and not m.vodLoadingMore)
     end for
+end sub
+
+sub PrepareFirstPageForTotalContract()
+    PreparePage()
+    m.rawItems = []
+    m.items = []
+    m.gridIdx = 0
+    m.vodPage = 0
+    m.pendingVodPage = 1
+    m.vodTotal = 0
+    m.gridState = "loading"
+    m.requests = [1]
+end sub
+sub CheckPageTotalContract()
+    PrepareFirstPageForTotalContract()
+    OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"A"}],totalSize:"2"}))
+    check_value("A decimal string total resumes ordinary pagination", "[1,2]", FormatJson(m.requests))
+
+    PrepareFirstPageForTotalContract()
+    OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"A"}]}))
+    EnsureRowVisible()
+    check_value("Unknown total does not trigger speculative paging", "[1]", FormatJson(m.requests))
+    Move("down")
+    check_value("Demand can continue after a page with no reported total", "[1,2]", FormatJson(m.requests))
+    if m.itemTask <> invalid then OnVodPageResp(EventFor(m.itemTask, {assetList:[]}))
+    Move("down")
+    check_value("An empty next page ends demand paging with rows retained", true, FormatJson(m.requests) = "[1,2]" and m.items.Count() = 1 and m.items[0].contentId = "A" and not m.vodLoadingMore)
+
+    PrepareFirstPageForTotalContract()
+    m.vodFilter = "only_h264"
+    OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"A",fixtureCodec:"H.265/HEVC"}],totalSize:"2pending"}))
+    check_value("A malformed total cannot trigger a speculative fetch", true, m.gridState = "empty" and Instr(1, VodPartialPageNotice(), "OK") > 0 and FormatJson(m.requests) = "[1]")
+    Select_()
+    if m.itemTask <> invalid then OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"A",fixtureCodec:"H.265/HEVC"}]}))
+    Select_()
+    check_value("A duplicate-only result stops unknown-total continuation", true, FormatJson(m.requests) = "[1,2]" and m.vodPage = 2 and VodPartialPageNotice() = "")
+
+    PrepareFirstPageForTotalContract()
+    OnVodPageResp(EventFor(m.itemTask, {assetList:[],totalSize:0}))
+    Move("down")
+    check_value("An explicit zero remains a legitimately empty catalog", true, FormatJson(m.requests) = "[1]" and m.gridState = "empty")
 end sub

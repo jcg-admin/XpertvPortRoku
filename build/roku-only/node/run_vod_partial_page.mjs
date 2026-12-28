@@ -14,8 +14,9 @@ const partialBack = requestedPhase === "partial-back-green";
 const emptyRetry = requestedPhase === "empty-retry-green";
 const completedOwner = requestedPhase === "completed-owner-green";
 const firstEmpty = requestedPhase === "inconsistent-first-page";
+const totalContract = requestedPhase === "total-contract-green";
 const identityRows = ["identity-red", "identity-green"].includes(requestedPhase);
-const phase = observerCase || firstEmpty || completedOwner || emptyRetry || categorySwitch || partialBack || retryFilter || categoryRetirement || identityRows || ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
+const phase = totalContract || observerCase || firstEmpty || completedOwner || emptyRetry || categorySwitch || partialBack || retryFilter || categoryRetirement || identityRows || ["continue-red", "hint-red", "malformed-later-red", "malformed-later-green"].includes(requestedPhase) ? "green" : requestedPhase;
 assert.ok(brs && source && ["red", "retry-chain-red", "settings-red", "filtered-red", "filtered-page-red", "first-page-red", "filter-pending-red", "filter-error-red", "green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const symbols = ["LoadVodPage", "OnVodPageResp", "OnVodPageError", "MaybeLoadMoreVod",
@@ -37,17 +38,23 @@ function extract(name, fallback) {
 if (["filter-pending-red", "filter-error-red", "green"].includes(phase)) symbols.push("CycleVodFilter");
 if (categoryRetirement || categorySwitch) symbols.push("ChooseCat");
 if (categorySwitch) symbols.push("LoadItemsForCurrentCategory");
-if (partialBack) symbols.push("MoveBack", "Move");
+if (partialBack) symbols.push("MoveBack");
+if (partialBack || totalContract) symbols.push("Move");
 const blocks = symbols.map(name => categorySwitch && name === "Select_" ? extract(name).replaceAll("LoadItemsForCurrentCategory(", "FixtureLoadItemsForCurrentCategory(") : extract(name)).concat(Object.entries(optional)
   .map(([name, fallback]) => extract(name, fallback)));
 if (app.includes("MergeVodPageRows(")) {
   blocks.push(readFileSync(join(dirname(source), "../source/VodCatalogPageData.brs"), "utf8"));
 }
-if (partialBack) {
+if (partialBack || totalContract) {
   const viewport = readFileSync(join(dirname(source), "../source/CatalogViewport.brs"), "utf8");
-  const backRegion = viewport.match(/^function CatalogGridBackRegion\([^\n]*\)[\s\S]*?^end function/m);
+  const backRegion = viewport.match(/^function (?:CatalogGridBackRegion)\([^\n]*\)[\s\S]*?^end function/m);
   assert.ok(backRegion);
   blocks.push(backRegion[0]);
+  if (totalContract) {
+    const direction = viewport.match(/^function NextCatalogGridIndex\([^\n]*\)[\s\S]*?^end function/m);
+    assert.ok(direction);
+    blocks.push(direction[0]);
+  }
 }
 const fixture = readFileSync(new URL("../../../tests/roku/VodPartialPageFixture.brs", import.meta.url), "utf8");
 const check = readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8");
@@ -78,6 +85,7 @@ try {
   if (!completedOwner) fixtureCode = fixtureCode.replace("    CheckCompletedPageOwner()\n", "");
   if (!observerCase) fixtureCode = fixtureCode.replace("    CheckPageObserverFailures()\n", "");
   if (!firstEmpty) fixtureCode = fixtureCode.replace("    CheckInconsistentFirstPage()\n", "");
+  if (!totalContract) fixtureCode = fixtureCode.replace("    CheckPageTotalContract()\n", "");
   if (identityRows) {
     const utilities = readFileSync(join(dirname(source), "../source/ChannelUtilities.brs"), "utf8");
     const safeStr = utilities.match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m)?.[0];
@@ -98,7 +106,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(outcomes, observerCase ? [...Array(52).fill("PASS"), ...Array(12).fill(requestedPhase === "observer-red" ? "FAIL" : "PASS")] : firstEmpty ? Array(54).fill("PASS") : completedOwner ? Array(54).fill("PASS") : emptyRetry ? Array(54).fill("PASS") : partialBack ? Array(55).fill("PASS") : retryFilter ? Array(54).fill("PASS") : categorySwitch ? Array(56).fill("PASS") : categoryRetirement ? Array(54).fill("PASS") : identityRows ? Array(3).fill("PASS") : phase === "red" ?
+  assert.deepEqual(outcomes, totalContract ? Array(59).fill("PASS") : observerCase ? [...Array(52).fill("PASS"), ...Array(12).fill(requestedPhase === "observer-red" ? "FAIL" : "PASS")] : firstEmpty ? Array(54).fill("PASS") : completedOwner ? Array(54).fill("PASS") : emptyRetry ? Array(54).fill("PASS") : partialBack ? Array(55).fill("PASS") : retryFilter ? Array(54).fill("PASS") : categorySwitch ? Array(56).fill("PASS") : categoryRetirement ? Array(54).fill("PASS") : identityRows ? Array(3).fill("PASS") : phase === "red" ?
     ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS","FAIL","FAIL"] :
     phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : phase === "settings-red" ? [...Array(12).fill("PASS"), "PASS", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL"] :
     phase === "filtered-red" ? [...Array(21).fill("PASS"), "FAIL", "PASS"] :
