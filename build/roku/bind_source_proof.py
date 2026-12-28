@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -76,6 +77,8 @@ def prove(revision, node, toolchain):
             [str(node), str(compiler), "--toolchain", str(toolchain.resolve()),
              "--independent-revision", revision],
             cwd=ROOT, stdout=subprocess.PIPE, check=True, timeout=240,
+            env={key: value for key, value in os.environ.items()
+                 if key.upper() not in {"NODE_OPTIONS", "NODE_PATH"}},
         )
         return bind(revision, json.loads(process.stdout), composed, manifests)
 
