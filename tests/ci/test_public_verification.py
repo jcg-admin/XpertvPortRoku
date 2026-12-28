@@ -42,7 +42,7 @@ class PublicVerificationTest(unittest.TestCase):
         return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
 
     def run_entry(self, revision, *, model_native_python=False, model_status_failure=False,
-                  review=False, simulated_merge=False):
+                  review=False, simulated_merge=False, local_note=None):
         script = self.root / "build/ci/verify.sh"
         script.parent.mkdir(parents=True)
         script.write_bytes(ENTRY.read_bytes())
@@ -98,6 +98,14 @@ class PublicVerificationTest(unittest.TestCase):
             merge = self.git("commit-tree", tree, "-p", revision, "-p", self.reviewed_head,
                              "-m", "Simulated platform merge")
             self.git("checkout", "-q", "--detach", merge)
+        if local_note is not None:
+            self.git("config", "--local", "status.showUntrackedFiles", "no")
+            note = "local verification note.txt"
+            if local_note == "ignored":
+                with (self.root / ".git/info/exclude").open("a", encoding="utf-8") as rules:
+                    rules.write("/" + note + "\n")
+            (self.root / note).write_bytes(b"Local fixture note.\n")
+            self.assertEqual(self.git("status", "--porcelain"), "")
         args = [revision, self.reviewed_head] if review else [revision]
         return subprocess.run(
             ["sh", "-c", 'PYTHON="$1"; export PYTHON; shift; sh "$@"', "test",
@@ -139,6 +147,18 @@ class PublicVerificationTest(unittest.TestCase):
             self.assertLess(result.stdout.index(control), result.stdout.index("plan check-plan"))
         self.assertNotIn("plan package ", result.stdout)
         self.assertNotIn("provision.sh ", result.stdout)
+
+    def test_untracked_note_is_reported_despite_the_local_status_preference(self):
+        result = self.run_entry(self.base, local_note="untracked")
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("Expected a clean checkout", result.stderr)
+        self.assertNotIn("python ", result.stdout)
+        self.assertNotIn("plan check-plan ", result.stdout)
+
+    def test_ignored_local_note_does_not_block_public_verification(self):
+        result = self.run_entry(self.base, local_note="ignored")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("plan check-plan ", result.stdout)
 
     def test_pull_request_checks_delta_without_admitting_divergent_integration(self):
         tree = self.git("rev-parse", self.base + "^{tree}")
