@@ -2105,6 +2105,7 @@ function OpenPlayerMenu(mode = "" as String) as Boolean
     m.menuSubCursor = 0
     m.top.menuOpen = true
     if m.playbackStatus <> invalid then m.playbackStatus.hint = ""
+    if m.osdMode = "vod" and m.playbackUiState <> invalid then SetPlaybackUiState(m.playbackUiState)
     m.osd.visible = false
     m.liveOsd.visible = false
     RetireOsdTimer()
@@ -2124,9 +2125,7 @@ function ClosePlayerMenu(dummy = "" as Dynamic) as Boolean
     m.menuSubtitleKey = ""
     m.menuSubtitleDirty = false
     m.top.menuOpen = false
-    if m.playbackStatus <> invalid and m.playbackStatusIsBusy = true and m.osdMode = "vod"
-        m.playbackStatus.hint = "Atrás: cancelar"
-    end if
+    if m.osdMode = "vod" and m.playbackUiState <> invalid then SetPlaybackUiState(m.playbackUiState)
     return true
 end function
 

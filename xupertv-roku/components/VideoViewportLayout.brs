@@ -25,7 +25,8 @@ sub OnDisplayMode(event as Object)
         if m.playbackStatus <> invalid then m.playbackStatus.translation = [720, 590]
     end if
     if m.playbackStatus <> invalid
-        showMessage = (mode <> "embedded" or m.playbackStatusIsBusy <> true)
+        menuOwnsForeground = m.osdMode = "vod" and m.menuOpen = true
+        showMessage = (not menuOwnsForeground and (mode <> "embedded" or m.playbackStatusIsBusy <> true))
         m.playbackStatus.visible = (showMessage and SafeStr(m.playbackStatus.message) <> "")
     end if
     if m.liveStatus <> invalid and mode <> "embedded"

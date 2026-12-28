@@ -5,11 +5,13 @@ sub OnStatusMessage(event as Object)
     m.liveStatus.visible = (msg <> "" and m.top.displayMode = "fullscreen" and (m.playbackStatus = invalid or m.playbackStatus.visible <> true))
 end sub
 sub SetPlaybackUiState(state as String)
+    m.playbackUiState = state
+    menuOwnsForeground = m.osdMode = "vod" and m.menuOpen = true
     busy = state = "loading" or state = "buffering" or state = "recovering"
     m.playbackStatusIsBusy = busy
     if m.spinner <> invalid
-        m.spinner.visible = busy
-        if busy
+        m.spinner.visible = busy and not menuOwnsForeground
+        if m.spinner.visible
             m.spinner.control = "start"
         else
             m.spinner.control = "stop"
@@ -35,7 +37,7 @@ sub SetPlaybackUiState(state as String)
         if busy and m.osdMode = "vod" and m.menuOpen <> true then hint = "Atrás: cancelar"
         m.playbackStatus.hint = hint
         ' La vista previa mantiene el aro, sin el letrero de espera.
-        m.playbackStatus.visible = (status <> "" and (not busy or m.top.displayMode <> "embedded"))
+        m.playbackStatus.visible = (not menuOwnsForeground and status <> "" and (not busy or m.top.displayMode <> "embedded"))
     end if
     if m.liveStatus <> invalid
         m.liveStatus.visible = (SafeStr(m.top.statusMessage) <> "" and m.top.displayMode = "fullscreen" and (m.playbackStatus = invalid or m.playbackStatus.visible <> true))
