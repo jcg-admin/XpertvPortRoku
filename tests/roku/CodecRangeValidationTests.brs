@@ -23,7 +23,7 @@ end function
 function FixtureCode() as Integer
     return m.status
 end function
-function FixtureHeaders() as Object
+function FixtureHeaderArray() as Object
     return m.headers
 end function
 function FixtureBytes() as Object
@@ -36,8 +36,8 @@ function FixtureRead(filename as String) as Boolean
     return true
 end function
 sub ResetRange(rangeValue as Dynamic, bytes as Integer, status = 206 as Integer)
-    m.reply = {synthetic:true, status:status, headers:{}, GetResponseCode:FixtureCode, GetResponseHeaders:FixtureHeaders}
-    if rangeValue <> invalid then m.reply.headers["Content-Range"] = rangeValue
+    m.reply = {synthetic:true, status:status, headers:[], GetResponseCode:FixtureCode, GetResponseHeadersArray:FixtureHeaderArray}
+    if rangeValue <> invalid then m.reply.headers.Push({"Content-Range":rangeValue})
     m.bytes = bytes
     m.deletes = 0
     m.cancels = 0
@@ -69,11 +69,22 @@ sub Main()
     result = RackFetch()
     check_value("Expiration cancels and removes the temporary file", true, result = invalid and m.cancels = 1 and m.deletes = 1)
     ResetRange("bytes 10-19/40", 10)
-    m.reply.headers["Content-Type"] = "text/html"
+    m.reply.headers.Push({"Content-Type":"text/html"})
     result = RackFetch()
     check_value("Explicit HTML is not range evidence", true, result = invalid and m.deletes = 1)
     ResetRange("bytes 0-0/40", 0)
     result = ProbeSupportsRange("fixture", {})
     check_value("Range support needs one byte using the same bounded request", true, result = false and m.requests = 1 and m.rangeHeader = "bytes=0-0" and m.waited = 4000)
+    ResetRange("bytes 10-19/40", 10)
+    m.reply.headers.Push({"cOnTeNt-RaNgE":"bytes 10-19/40"})
+    result = RackFetch()
+    check_value("Separate duplicate headers are rejected", true, result = invalid and m.deletes = 1)
+    ResetRange("bytes 10-19/40", 10)
+    m.reply.headers.Push({"Content-Encoding":"gzip"})
+    result = RackFetch()
+    check_value("Nonidentity encoding cannot prove byte range", true, result = invalid and m.deletes = 1)
+    ResetRange("bytes 0-0/40", 1)
+    result = ProbeSupportsRange("fixture", {})
+    check_value("Exact one byte proves original range support", true, result = true and m.requests = 1 and m.rangeHeader = "bytes=0-0" and m.waited = 4000 and m.deletes = 1)
     print "FAILURES="; m.failures
 end sub

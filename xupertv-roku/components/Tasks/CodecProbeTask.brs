@@ -241,47 +241,95 @@ function ClassifyHlsMasterCodec(body as String) as String
 end function
 
 function ProbeSupportsRange(url as String, headers as Object) as Boolean
-    req = NewHttpReq(url, headers)
-    req.AddHeader("Range", "bytes=0-0")
-    port = CreateObject("roMessagePort")
-    req.SetMessagePort(port)
-    if not req.AsyncGetToString() then return false
-    msg = wait(4000, port)
-    if msg = invalid
-        req.AsyncCancel()
-        return false
-    end if
-    if type(msg) <> "roUrlEvent" then return false
-    return msg.GetResponseCode() = 206
+    return FetchByteRange(url, headers, 0, 0, 4000) <> invalid
 end function
 
-function FetchByteRange(url as String, headers as Object, startByte as Integer, endByte as Integer) as Dynamic
+function FetchByteRange(url as String, headers as Object, startByte as Integer, endByte as Integer, timeoutMs = 5000 as Integer) as Dynamic
+    if startByte < 0 or endByte < startByte then return invalid
     tmp = "tmp:/cprobe_" + Str(Rnd(2147483647)).Trim() + ".bin"
     req = NewHttpReq(url, headers)
     req.AddHeader("Range", "bytes=" + startByte.ToStr() + "-" + endByte.ToStr())
     port = CreateObject("roMessagePort")
     req.SetMessagePort(port)
     if not req.AsyncGetToFile(tmp) then return invalid
-    msg = wait(5000, port)
-    if msg = invalid
+    msg = wait(timeoutMs, port)
+    if msg = invalid or type(msg) <> "roUrlEvent"
         req.AsyncCancel()
         DeleteFile(tmp)
         return invalid
     end if
-    if type(msg) <> "roUrlEvent"
+    if msg.GetResponseCode() <> 206
         DeleteFile(tmp)
         return invalid
     end if
-    code = msg.GetResponseCode()
-    if code <> 206
+    expectedBytes = ValidateCodecContentRange(msg.GetResponseHeadersArray(), startByte, endByte)
+    if expectedBytes < 1
         DeleteFile(tmp)
         return invalid
     end if
     ba = CreateObject("roByteArray")
     ok = ba.ReadFile(tmp)
     DeleteFile(tmp)
-    if not ok then return invalid
+    if not ok or ba.Count() <> expectedBytes then return invalid
     return ba
+end function
+
+function ValidateCodecContentRange(headers as Dynamic, startByte as Integer, endByte as Integer) as Integer
+    if Type(headers) <> "roArray" or startByte < 0 or endByte < startByte then return -1
+    rangeValue = invalid
+    encoded = false
+    for each field in headers
+        if Type(field) <> "roAssociativeArray" or field.Count() <> 1 then return -1
+        for each name in field
+            lowerName = LCase(name)
+            value = field[name]
+            if lowerName = "content-range" or lowerName = "content-encoding" or lowerName = "content-type"
+                if Type(value) <> "String" and Type(value) <> "roString" then return -1
+                if lowerName = "content-range"
+                    if rangeValue <> invalid then return -1
+                    rangeValue = value.Trim()
+                else if lowerName = "content-encoding"
+                    if encoded or LCase(value.Trim()) <> "identity" then return -1
+                    encoded = true
+                else
+                    mime = LCase(value.Split(";")[0].Trim())
+                    if mime = "text/html" or mime = "application/xhtml+xml" or mime = "application/json" then return -1
+                    if Left(mime, 10) = "multipart/" or Right(mime, 5) = "+json" then return -1
+                end if
+            end if
+        end for
+    end for
+    if rangeValue = invalid then return -1
+    if LCase(Left(rangeValue, 6)) <> "bytes " then return -1
+    interval = Mid(rangeValue, 7)
+    dash = Instr(1, interval, "-")
+    slash = Instr(1, interval, "/")
+    if dash < 2 or slash <= dash + 1 then return -1
+    receivedStart = ParseCodecRangeInteger(Left(interval, dash - 1))
+    receivedEnd = ParseCodecRangeInteger(Mid(interval, dash + 1, slash - dash - 1))
+    if receivedStart <> startByte or receivedEnd < receivedStart or receivedEnd > endByte then return -1
+    totalText = Mid(interval, slash + 1)
+    if totalText <> "*"
+        total = ParseCodecRangeInteger(totalText)
+        if total <= receivedEnd then return -1
+        if receivedEnd < endByte and total <> receivedEnd + 1& then return -1
+    else if receivedEnd <> endByte
+        return -1
+    end if
+    count = receivedEnd - receivedStart + 1&
+    if count > 2147483647& then return -1
+    return Int(count)
+end function
+
+function ParseCodecRangeInteger(value as String) as LongInteger
+    if Len(value) = 0 or Len(value) > 18 then return -1&
+    number = 0&
+    for i = 1 to Len(value)
+        digit = Asc(Mid(value, i, 1)) - 48
+        if digit < 0 or digit > 9 then return -1&
+        number = number * 10& + digit
+    end for
+    return number
 end function
 
 function DetectCodecFromBytes(ba as Object) as String

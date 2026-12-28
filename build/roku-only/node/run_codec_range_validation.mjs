@@ -31,7 +31,7 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(match => match[1]);
   const expected = ["PASS","PASS","PASS","FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","FAIL","PASS","PASS","FAIL","FAIL"];
-  assert.deepEqual(outcomes, phase === "red" ? expected : Array(expected.length).fill("PASS"));
+  assert.deepEqual(outcomes, phase === "red" ? expected : Array(expected.length + 3).fill("PASS"));
 } finally {
   rmSync(d, {recursive:true, force:true});
 }
