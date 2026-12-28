@@ -1959,6 +1959,25 @@
         "kind": "bright_script",
         "passed": 4
       }
+    },
+    {
+      "key": "live-alternate-detaches-proxy-observers",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Retirar los observadores del proxy previo antes de reproducir una alterna nativa.",
+      "outcome": "Se revoca el propietario, se retiran ready/error y se detiene el proxy antes de abrir la alterna con sus encabezados.",
+      "residual": "La prueba observa orden lógico con dobles, no retención de recursos ni entrega de eventos en Roku físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "61fd78b0cdc0a98043d67a0daf73f2c52d944925",
+        "path": ".agents/workspace/product-characterization/runs/coord-live-detachment-and-media-input/live-green.log",
+        "sha256": "68beca11f0a55174bbe96324ebcc16220a44742cfa27158c655f229c14462c0e",
+        "kind": "bright_script",
+        "passed": 7
+      }
     }
   ]
 }
