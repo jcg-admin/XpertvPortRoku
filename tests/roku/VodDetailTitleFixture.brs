@@ -7,6 +7,7 @@ sub Main()
     CheckTitle("A different detail identity cannot name the selected series", "series", {contentId:"series"}, {contentId:"other",name:"Wrong title"}, "Sin título")
     CheckTitle("Structured metadata never becomes chapter title text", "episode", {name:""}, {title:["wrong"]}, "Sin título")
     CheckEpisodeRowAndDetail()
+    CheckSynopsisProvenance()
 end sub
 sub CheckTitle(label as String, mode as String, item as Object, data as Dynamic, expected as String)
     m.vodDetailItem = item : m.vodDetailSeries = item : m.vodDetailData = data
@@ -31,9 +32,6 @@ function ThemeFont(size as Integer, bold as Boolean) as String
 end function
 sub SetupVodDetailPoster(poster as Object, item as Object, data as Dynamic, width as Integer, height as Integer)
 end sub
-function VodSynopsis(item as Object, data as Dynamic) as String
-    return ""
-end function
 sub AddVodTechnicalTags(g as Object, item as Object, data as Dynamic, x as Integer, y as Integer)
 end sub
 
@@ -61,4 +59,24 @@ sub CheckEpisodeRowAndDetail()
     m.vodDetailOverlay.children = []
     OpenVodEpisodeDetail(episode)
     check_value("Opening the same row preserves its title and season parent", true, m.vodDetailOverlay.children[7].text = "Chapter alias" and m.vodEpisodeParentId = "season")
+end sub
+
+sub CheckSynopsisProvenance()
+    m.vodDetailMode = "episode" : m.vodDetailRegion = "play"
+    m.vodDetailSeries = {title:"Series"}
+    m.vodDetailSeriesData = {description:"Descripción general."}
+    m.vodDetailItem = {title:"Episode"} : m.vodDetailData = invalid
+    m.vodDetailOverlay.children = []
+    RenderVodDetail()
+    check_value("Episode labels inherited narrative as a series synopsis", "Sinopsis de la serie: Descripción general.", m.vodDetailOverlay.children[9].text)
+    m.vodDetailItem.description = "Descripción del episodio."
+    m.vodDetailOverlay.children = []
+    RenderVodDetail()
+    check_value("An episode synopsis takes precedence and stays unlabeled", "Descripción del episodio.", m.vodDetailOverlay.children[9].text)
+    m.vodDetailItem = m.vodDetailSeries
+    m.vodDetailData = m.vodDetailSeriesData
+    m.vodDetailMode = "series" : m.vodDetailSeasons = []
+    m.vodDetailOverlay.children = []
+    RenderVodDetail()
+    check_value("The original synopsis on the series page stays unchanged", "Descripción general.", m.vodDetailOverlay.children[9].text)
 end sub
