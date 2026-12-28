@@ -40,6 +40,7 @@ git fsck --strict --no-dangling
 "$python" -B -m unittest discover -s tests/ci
 "$python" -B -m unittest discover -s tests/toolchain -p test_environment_profiles.py
 "$python" -B -m unittest discover -s build/roku
+"$python" -B -m unittest discover -s build/declarative -p test_package_cli_gate.py
 
 # El contrato público de propuesta es la fuente de verdad para el corte LAB.
 contract=.agents/workspace/build-engineering/runs/coord-roku-lab-preflight/corrected-source/first-construction-for-review.json

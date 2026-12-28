@@ -38,14 +38,11 @@ Actividades al 12 de diciembre de 2026
    versionado en ``92eb592d``: 362/362 y 11 suites, una ejecución.
    No se suma a las pruebas históricas ni acredita Roku físico.
 
-   XPR-ROKU-LAB-0001 prepara un laboratorio privado sobre
-   ``512a5438``, sin aceptación de producto. El perfil ``owned-roku``
-   sigue bloqueado en el preflight de fuentes de esa revisión. En el
-   corte propuesto ``e79c2c91``, el plan corregido coincide en 121 de
-   121 insumos bajo Linux con checkout LF y CRLF. Windows requiere
-   revalidación nativa: la ejecución previa reportó 120 coincidencias.
-   Consulta :ref:`xpr-roku-physical-lab` para la receta y la matriz.
-   Construcción e instalación: NOT_RUN.
+   Dirección adjudicó 121/121 insumos Windows y la identidad del
+   contrato para XPR-ROKU-LAB-0001 en ``e79c2c91``, con herramientas
+   ``3d78fdfe``. La primera construcción privada se verificó por bytes;
+   el expediente está en custodia privada. La instalación y las
+   pruebas físicas siguen NOT_RUN. Consulta :ref:`xpr-roku-physical-lab`.
 
 Base de trabajo
 ---------------

@@ -106,6 +106,13 @@ necesita una nueva comparación Windows con ``check-plan``, según
 autorizaciones separadas y siguen pendientes. No hay ZIP construido,
 instalación, ejecución física ni OTA acreditada por este control.
 
+Dirección confirmó la publicación de los 13 commits hasta
+``3d78fdfe671a35552af65ef81f1ed58e7c1975eb``. En un worktree limpio
+de Windows se conciliaron 121 de 121 insumos y los bytes del contrato.
+Se adjudicó construir sólo LAB-0001 con fuentes ``e79c2c91`` y esas
+herramientas. El resultado privado no acredita instalación, publicación
+oficial ni construcción de Bridge.
+
 Contraste local con referencias Roku
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
