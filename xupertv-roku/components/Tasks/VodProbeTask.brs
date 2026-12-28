@@ -82,32 +82,40 @@ function TryHead(url as String, headers as Object, clock as Object) as String
         if code = 401 or code = 403 then return "access_denied"
         return "inconclusive"
     end if
-    responseHeaders = msg.GetResponseHeaders()
-    contentTypeCount = 0
-    observed = ""
-    if Type(responseHeaders) = "roAssociativeArray"
-        for each key in responseHeaders
-            if LCase(key) = "content-type"
-                contentTypeCount = contentTypeCount + 1
-                value = responseHeaders[key]
-                if Type(value) = "String" or Type(value) = "roString"
-                    mediaType = LCase(value.Split(";")[0].Trim())
-                    if Instr(1, value, ",") = 0 then observed = VodFormatForContentType(mediaType)
-                    isHtml = mediaType = "text/html" or mediaType = "application/xhtml+xml"
-                    isJson = mediaType = "application/json" or (Left(mediaType, 12) = "application/" and Right(mediaType, 5) = "+json")
-                    if isHtml or isJson
-                        LogVodCdnResponse(code, "non_media")
-                        return "non_media"
-                    end if
-                end if
-            end if
-        end for
+    mediaType = VodReadConsistentMime(msg.GetResponseHeadersArray())
+    isHtml = mediaType = "text/html" or mediaType = "application/xhtml+xml"
+    isJson = mediaType = "application/json" or (Left(mediaType, 12) = "application/" and Right(mediaType, 5) = "+json")
+    if isHtml or isJson
+        LogVodCdnResponse(code, "non_media")
+        return "non_media"
     end if
-    if contentTypeCount = 1 then m.attemptObservedFormat = observed
+    m.attemptObservedFormat = VodFormatForContentType(mediaType)
     mimeClass = "unknown"
     if m.attemptObservedFormat <> "" then mimeClass = m.attemptObservedFormat
     LogVodCdnResponse(code, mimeClass)
     return "accepted"
+end function
+
+function VodReadConsistentMime(responseHeaders as Dynamic) as String
+    if Type(responseHeaders) <> "roArray" then return ""
+    agreed = ""
+    for each header in responseHeaders
+        if Type(header) <> "roAssociativeArray" or header.Count() <> 1 then return ""
+        for each key in header
+            if LCase(key) = "content-type"
+                value = header[key]
+                if Type(value) <> "String" and Type(value) <> "roString" then return ""
+                ' No se puede distinguir el tipo cuando el campo junta varios valores.
+                if Instr(1, value, ",") > 0 then return ""
+                semicolon = Instr(1, value, ";")
+                if semicolon > 0 then value = Left(value, semicolon - 1)
+                mediaType = LCase(value.Trim())
+                if mediaType = "" or (agreed <> "" and mediaType <> agreed) then return ""
+                agreed = mediaType
+            end if
+        end for
+    end for
+    return agreed
 end function
 
 sub LogVodCdnResponse(statusCode as Integer, mimeClass as String)
