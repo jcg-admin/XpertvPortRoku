@@ -79,6 +79,17 @@ class TimelineTests(unittest.TestCase):
                 windows = playback_windows(samples, [dict(event, elapsed_ms=500)])
                 self.assertEqual(windows[-1]["context"], expected)
 
+    def test_sources_with_unclassified_format_still_split_attempts(self):
+        for line in ("[XuperPlay] isLive=false fmt=unknown",
+                     "[XuperPlay] isLive=false fmt=smooth",
+                     "[XuperPlay] isLive=true fmt=hls"):
+            with self.subTest(line=line):
+                event = parse_line(line)
+                self.assertIsNotNone(event)
+                samples = [point(0, "playing", 18), point(1000, "buffering")]
+                windows = playback_windows(samples, [dict(event, elapsed_ms=500)])
+                self.assertEqual(windows[-1]["context"], "no_prior_playing_observed")
+
     def test_ambiguous_play_lines_cannot_mark_a_vod_boundary(self):
         for line in ("[XuperPlay] isLive=unknown fmt=hls",
                      "[XuperPlay] detail=https://private.invalid/?fmt=hls",
