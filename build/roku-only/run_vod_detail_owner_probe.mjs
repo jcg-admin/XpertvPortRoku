@@ -5,11 +5,13 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 const [brs, source, phase = "green"] = process.argv.slice(2);
-assert.ok(["green", "red", "series-shape-red", "detail-error-red", "history-episode-green"].includes(phase));
+assert.ok(["green", "red", "series-shape-red", "detail-error-red", "history-episode-green", "episode-admission-green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const historyEpisode = phase === "history-episode-green";
-const checkDetailError = ["green", "detail-error-red"].includes(phase) || historyEpisode;
-const code = [...(historyEpisode ? ["StartVodDetailPlayback"] : []), "OnVodDetailResp", "OnVodDetailError", ...(checkDetailError ? ["OpenVodDetail", "IsSeries"] : []), ...(phase !== "red" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
+const episodeAdmission = phase === "episode-admission-green";
+const checkDetailError = ["green", "detail-error-red"].includes(phase) || historyEpisode || episodeAdmission;
+const idValidator = app.includes("function HasPlayableEpisodeId(") ? ["HasPlayableEpisodeId"] : [];
+const code = [...idValidator,...(historyEpisode ? ["StartVodDetailPlayback"] : []), "OnVodDetailResp", "OnVodDetailError", ...(checkDetailError ? ["OpenVodDetail", "IsSeries"] : []), ...(phase !== "red" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
   const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
   assert.ok(match, name);
   return match[0];
@@ -23,6 +25,7 @@ try {
     (name) => {
       let fixture = readFileSync(new URL(name, base), "utf8");
       if (!historyEpisode) fixture = fixture.replace("    CheckHistoryEpisodeContext()\n", "");
+      if (!episodeAdmission) fixture = fixture.replace("    CheckEpisodeAdmission()\n", "");
       return phase === "red" ? fixture.replace("    CheckSeriesResponseShape()", "") : fixture;
     })].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, script], {encoding:"utf8", timeout:15000});
@@ -37,7 +40,7 @@ try {
     assert.doesNotMatch(result.stdout, /^FAILURES=/m);
     console.log("SUMMARY series-shape-red 8 PASS; callback aborted during shape controls");
   } else {
-    assert.equal(observed.length, phase === "red" ? 8 : historyEpisode ? 16 : 14);
+    assert.equal(observed.length, phase === "red" ? 8 : historyEpisode || episodeAdmission ? 16 : 14);
     const fails = observed.filter((row) => row === "FAIL").length;
     assert.equal(fails, phase === "red" ? 6 : phase === "detail-error-red" ? 1 : 0);
     console.log(`SUMMARY ${phase} ${observed.length-fails} PASS ${fails} FAIL`);

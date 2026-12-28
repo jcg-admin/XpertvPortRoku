@@ -80,6 +80,7 @@ sub Main()
     CheckSeriesResponseShape()
     if IncludeDetailErrorCase() then VerifyNewDetailDoesNotInheritError()
     CheckHistoryEpisodeContext()
+    CheckEpisodeAdmission()
     print "FAILURES="; m.failures
 end sub
 
@@ -135,4 +136,12 @@ sub CheckHistoryEpisodeContext()
     m.navIdx = 1
     StartVodDetailPlayback()
     check_value("Regular movie details do not use history-only metadata", true, not m.played.seriesMode and m.played.seriesId = "")
+end sub
+
+sub CheckEpisodeAdmission()
+    ResetSeries()
+    mixed = {assetData:{title:"Synthetic series",simpleProgramList:[{name:"Missing"}, {contentId:"  "}, {contentId:{value:"nested"}}, {contentId:"first-ok"}, {contentId:false}, {contentId:37}]}}
+    OnVodDetailResp(DetailEvent(m.detailTask, mixed))
+    check_value("Only episodes with playable identity are shown in the season", true, m.capturedEpisodes.Count() = 2 and m.capturedEpisodes[0].contentId = "first-ok" and m.capturedEpisodes[1].contentId = 37)
+    check_value("Dropping unusable rows does not leave the detail loading", true, m.detailTask = invalid and not m.vodDetailLoading and m.renders = 1)
 end sub
