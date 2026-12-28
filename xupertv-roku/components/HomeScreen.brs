@@ -2075,15 +2075,10 @@ sub ApplyVodFilter(keepSelection as Boolean)
         m.gridState = Tern(m.items.Count() > 0, "ready", "empty")
         return
     end if
+    previousRow = invalid
+    if keepSelection and m.gridIdx >= 0 and m.gridIdx < m.items.Count() then previousRow = m.items[m.gridIdx]
+    previousIndex = m.gridIdx
     isHistory = m.NAV[m.navIdx].id = "history"
-    prevId = ""
-    prevHistoryKind = invalid
-    prevSearchKind = invalid
-    if keepSelection and m.gridIdx >= 0 and m.gridIdx < m.items.Count()
-        prevId = ItemCode(m.items[m.gridIdx])
-        prevSearchKind = m.items[m.gridIdx]._searchResultKind
-        if isHistory then prevHistoryKind = m.items[m.gridIdx]._historyKind
-    end if
     filtered = []
     for each it in m.rawItems
         c = VodCodecForItem(it)
@@ -2102,20 +2097,7 @@ sub ApplyVodFilter(keepSelection as Boolean)
         m.gridState = "empty"
     else
         m.gridState = "ready"
-        newIdx = 0
-        if prevId <> ""
-            for j = 0 to m.items.Count() - 1
-                sameHistoryKind = not isHistory or m.items[j]._historyKind = prevHistoryKind
-                if sameHistoryKind and ItemCode(m.items[j]) = prevId and m.items[j]._searchResultKind = prevSearchKind
-                    newIdx = j
-                    exit for
-                end if
-            end for
-        else if keepSelection and m.gridIdx >= 0
-            newIdx = m.gridIdx
-        end if
-        if newIdx >= m.items.Count() then newIdx = m.items.Count() - 1
-        m.gridIdx = newIdx
+        m.gridIdx = ResolveCatalogSelection(filtered, previousRow, previousIndex, keepSelection, isHistory, ItemCode)
         EnsureRowVisible()
     end if
 end sub

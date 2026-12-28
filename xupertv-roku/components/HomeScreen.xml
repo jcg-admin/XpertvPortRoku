@@ -17,6 +17,7 @@
   <script type="text/brightscript" uri="pkg:/source/DebugStatusPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/VisualTheme.brs" />
   <script type="text/brightscript" uri="pkg:/source/CatalogViewport.brs" />
+  <script type="text/brightscript" uri="pkg:/source/CatalogSelection.brs" />
   <script type="text/brightscript" uri="pkg:/source/LiveGuideLayout.brs" />
   <script type="text/brightscript" uri="pkg:/source/CategoryRailLayout.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodBadgeLayout.brs" />
