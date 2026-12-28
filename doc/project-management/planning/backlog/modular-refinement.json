@@ -44,7 +44,8 @@
         "build/roku-only/node/terminal_video_retry_scope.green.log",
         "build/roku-only/node/direct_vod_retry.green.log",
         "build/roku-only/node/video_state_context.green.log",
-        ".agents/workspace/product-characterization/runs/coord-media-specialties/network-green.log"
+        ".agents/workspace/product-characterization/runs/coord-media-specialties/network-green.log",
+        ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json"
       ],
       "kind": "workstream",
       "group": "playback",
@@ -172,7 +173,8 @@
         "tests/roku/LiveCategoryOwnerFixture.brs",
         ".agents/workspace/product-characterization/runs/coord-autonomy-ownership-wave/live-envelope-green.log",
         ".agents/workspace/product-characterization/runs/coord-autonomy-ownership-wave/live-startup-green.log",
-        ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json"
+        ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json",
+        ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json"
       ],
       "kind": "workstream",
       "group": "catalog",
@@ -376,7 +378,9 @@
       "test": "BrightScript productivo: dos recargas superpuestas y cancelación entre la resolución y la publicación.",
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json"
+      ],
       "context": "xupertv-roku/components/Tasks/ManifestProxy.brs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
     },
@@ -620,7 +624,8 @@
         "build/roku-only/node/native_audio_region.red.log",
         "build/roku-only/node/native_audio_region.green.log",
         "build/roku-only/node/audio_menu_owner.green.log",
-        ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json"
+        ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json",
+        ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "preferencia VOD caracterizada; falta acreditar los cambios de pista y dueño en conjunto"
@@ -1089,7 +1094,8 @@
         ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/session-red.log",
         ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/session-portable.log",
         ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/session-net48.log",
-        ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/stage-contract.log"
+        ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/stage-contract.log",
+        ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json"
       ],
       "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"

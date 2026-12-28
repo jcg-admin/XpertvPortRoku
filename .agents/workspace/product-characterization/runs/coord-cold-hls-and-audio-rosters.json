@@ -1,0 +1,78 @@
+{
+  "base": "a49353696a17bdfc24c6fa78e7d3325c1fd9fc62",
+  "verified_revision": "b0f2e9c16f89b88feecb210802df33d7f9e8b616",
+  "confirmed_published": "3d78fdfe671a35552af65ef81f1ed58e7c1975eb",
+  "scope": "local engineering",
+  "checks": {
+    "cold_hls_master_alternate": {
+      "fix": "b0f2e9c16f89b88feecb210802df33d7f9e8b616",
+      "red_failed": 2,
+      "green": 43,
+      "related_regressions": 174
+    },
+    "audio_roster": {
+      "fix": "1b4544c625654728d4352dd68c8dc961f6e4deed",
+      "red": "Invalid track ID triggered ToStr error",
+      "green": 7,
+      "preference_regression": 20,
+      "menu_regression": 3
+    },
+    "favorites_recovery": {
+      "fix": "e6a0809d4f1b588fd7ee2c28df2a6c66d837cc84",
+      "red": "Malformed persisted channel ID interrupted restoration",
+      "green": 3,
+      "history_regression": 7
+    },
+    "bridge_workspace": {
+      "fix": "fdc05db0745557b63e49bd9199e47590f6ae42d3",
+      "pre_post_equivalent": 5,
+      "net48": "COMPILED_NOT_RUN"
+    },
+    "ci_exact_commit": {
+      "fix": "df75403d5b7a301018ad90d205f9c9216914fbe2",
+      "unit_tests": 5,
+      "public_total_tests": 49,
+      "input_plan_members": 121
+    }
+  },
+  "roku_replay": {
+    "assertions": 362,
+    "suites": 11
+  },
+  "roku_compile": {
+    "compile_input_sha256": "eb8e4202435e0d9c9603cffe0c0b160cb6b3c69872c98b10af74a3bc528d0c4a",
+    "compile_input_files": 122,
+    "compile_input_globs": [
+      "source/**/*.*",
+      "components/**/*.*",
+      "images/**/*.*",
+      "locale/**/*",
+      "manifest"
+    ],
+    "compile_profile_sha256": "c0c82e7fc837db3da7b2e01b3ddf2f36edc59a38fa9cf0489cd86af6249ebf3e",
+    "scope": "bright_script_source_compile",
+    "compile": "PASS",
+    "node": "22.16.0",
+    "brighterscript": "0.73.9",
+    "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+    "package_generated": false,
+    "staging_written": false,
+    "deploy": false,
+    "physical": "NOT_RUN"
+  },
+  "native_windows_ci": "NOT_RUN",
+  "physical_roku": "NOT_RUN",
+  "ota": "NOT_RUN",
+  "package_generated": false,
+  "log_sha256": {
+    "audio-red.log": "b08ee1253f35dd8e9b7eeeeaf14a2571a87d08b81289f564c3574d0950d39851",
+    "audio-shape.log": "4ff5bec716a2b2339eccbfe2ea2a5a9fb4fd2ea47091e8f8ee3b5665d578442e",
+    "audio-green.log": "0916db203f07fd7e3dddee13373bc5308551da6037b1e873b15e13be3438a3c2",
+    "audio-menu.log": "04bf274b9858fe7bb18577b218b9d9212b623769aec1afde1afd3378f999ca46",
+    "live.log": "2e67fdba4ba9da28baa59363ec12e37fcb2bcf186f51d5c9ad05123a1202fcbc",
+    "favorites.log": "d8638230988ece4a8eb7347e1552804b238a4120f56dd39fa044e88bf25161e6",
+    "history.log": "9473492c4a2c6ed25e7976b6fe65eb94fa05db4b0fa184f74db7c2c3bd884901",
+    "public.log": "b98fb78d0fa1124f4074c38251fe6d23504cf66e334f99258d0158d0a97ca8aa",
+    "replay.log": "de936a8c9e8c536cb17fb129f46300b8488dda9df410277b60b9a1bb8c3e2c03"
+  }
+}
