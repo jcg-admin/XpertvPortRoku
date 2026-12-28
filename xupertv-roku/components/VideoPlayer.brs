@@ -652,7 +652,7 @@ function VodVariantScore(v as Object, hw as Object, containerPenalty as Integer)
     score = containerPenalty
     codecName = SafeStr(v.codec)
     rawEnc = SafeStr(v.rawEncode)
-    supported = Hardware_CodecSupported(hw, codecName)
+    supported = Hardware_VariantSupported(hw, codecName, v.height)
     if supported = false
         score = score + 20000
     else if codecName = "H.265/HEVC" and supported = true
@@ -709,11 +709,13 @@ sub TryStartVod()
     playable = []
     bridgeHost = ReadVideoBridgeHost()
     rejectedNativeVariant = false
+    rejectedUhdVariant = false
     eligibleVariant = false
     for each variant in license.variants
-        supported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(variant.codec))
+        supported = Hardware_VariantSupported(m.hardwareInfo, SafeStr(variant.codec), variant.height)
         if bridgeHost = "" and supported = false
             rejectedNativeVariant = true
+            if variant.height <> invalid and variant.height >= 2160 then rejectedUhdVariant = true
         else
             eligibleVariant = true
             baseTpl = SafeStr(k.vodUrl)
@@ -772,6 +774,7 @@ sub TryStartVod()
         m.vodVariants = []
         m.bestBridgeVariant = invalid
         m.playingVod = false
+        if rejectedUhdVariant then m.top.lastErrorDetail = "vod_4k_not_supported"
         SetVodPlaybackState("PLAYBACK_FAILED")
         SetPlaybackUiState("nocodec")
         m.top.state = "nocodec"
@@ -786,8 +789,8 @@ sub TryStartVod()
     n = playable.Count()
     for i = 0 to n - 2
         for j = i + 1 to n - 1
-            leftSupport = Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[i].codec))
-            rightSupport = Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[j].codec))
+            leftSupport = Hardware_VariantSupported(m.hardwareInfo, SafeStr(playable[i].codec), playable[i].height)
+            rightSupport = Hardware_VariantSupported(m.hardwareInfo, SafeStr(playable[j].codec), playable[j].height)
             nativePriority = (rightSupport = true and leftSupport <> true)
             unknownPriority = (rightSupport = invalid and leftSupport = false)
             if nativePriority or unknownPriority or (leftSupport = rightSupport and playable[j].score < playable[i].score)
@@ -803,7 +806,7 @@ sub TryStartVod()
     m.vodVariantIdx = 0
     m.vodUrlIdx = 0
     m.bestBridgeVariant = playable[0]
-    bestSupported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(playable[0].codec))
+    bestSupported = Hardware_VariantSupported(m.hardwareInfo, SafeStr(playable[0].codec), playable[0].height)
     if bestSupported = false and bridgeHost <> ""
         print "[XuperBridge] Sin variante nativa compatible; usando integración opcional"
         TryStartVodViaBridge(playable[0])
@@ -2566,9 +2569,13 @@ sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynami
     if targetIdx = m.vodVariantIdx then return
     vSel = m.vodVariants[targetIdx]
     codec = SafeStr(vSel.codec)
-    supported = Hardware_CodecSupported(m.hardwareInfo, codec)
+    supported = Hardware_VariantSupported(m.hardwareInfo, codec, vSel.height)
     if supported = false and ReadVideoBridgeHost() = ""
-        FlashAV("Formato incompatible: " + codec)
+        if vSel.height <> invalid and vSel.height >= 2160
+            FlashAV("La variante 4K no es compatible con este Roku")
+        else
+            FlashAV("Formato incompatible: " + codec)
+        end if
         return
     end if
     if audioLabel <> invalid
