@@ -2885,7 +2885,7 @@ sub RenderVodErrorPanel(g as Object)
     backBg.color = Tern(m.vodErrorChoice = 1, THEME_ACCENT(), "0x152544FF")
     back = g.CreateChild("Label")
     back.translation = [810, 754] : back.width = 470 : back.height = 68
-    back.text = "Volver a detalles" : back.font = ThemeFont(22, true) : back.color = "0xFFFFFFFF"
+    back.text = "Volver al catálogo" : back.font = ThemeFont(22, true) : back.color = "0xFFFFFFFF"
     back.horizAlign = "center" : back.vertAlign = "center"
     hint = g.CreateChild("Label")
     hint.translation = [430, 844] : hint.width = 1060 : hint.height = 30
