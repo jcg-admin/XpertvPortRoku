@@ -14,6 +14,7 @@
     <Compile Include="BridgeAudioProbe.cs" />
     <Compile Include="BridgeEncoderArguments.cs" />
     <Compile Include="BridgeHlsReadiness.cs" />
+    <Compile Include="BridgeHttpRequest.cs" />
     <Compile Include="BridgeHttpResponse.cs" />
     <Compile Include="BridgeSessionPolicy.cs" />
     <Compile Include="BridgeSessionRetirement.cs" />

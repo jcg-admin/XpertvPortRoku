@@ -48,10 +48,16 @@ def main():
             return text[offset:text.index(stop, offset)]
 
         fragment += extract("        private void HandleClient(", "        // Permite controlar")
-        fragment += extract(
-            "        private static bool ReadHttpRequest(",
-            "        private static Dictionary<string, string> ToStrDict("
-        )
+        request = src.with_name("BridgeHttpRequest.cs")
+        if request.is_file():
+            request_source = request.read_text(encoding="utf-8-sig")
+            fragment += request_source[request_source.index("        private static bool ReadHttpRequest("):
+                                       request_source.rindex("\n    }")]
+        else:
+            fragment += extract(
+                "        private static bool ReadHttpRequest(",
+                "        private static Dictionary<string, string> ToStrDict("
+            )
         fixture = "PingReplay.cs"
     declarations = output / "Declarations.cs"
     declarations.write_text(

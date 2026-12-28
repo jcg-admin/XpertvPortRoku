@@ -45,7 +45,8 @@ def main():
     else:
         policy = extract("        private static bool IsCurrentOwner", encoder_boundary)
     hls_end = ("        private static string GetBridgeTempRoot" if "        private static string GetBridgeTempRoot" in text
-               else "        private static bool ReadHttpRequest")
+               else "        private static bool ReadHttpRequest" if "private static bool ReadHttpRequest(" in text
+               else "        private static Dictionary<string, string> ToStrDict")
     fragment = policy + response + extract(
                        "        private static bool IsHlsSessionCurrent", hls_end)
     reader = src.with_name("BridgeHlsFileReads.cs")

@@ -41,7 +41,10 @@ class Input {
 
 def test(code):
     start = code.index("private static bool ReadHttpRequest(")
-    method = code[start:code.index("private static void SendJson(", start)]
+    end = code.find("private static void SendJson(", start)
+    if end < 0:
+        end = code.rindex("\n    }")
+    method = code[start:end]
     sdk = Path(shutil.which("dotnet")).resolve().parent
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp)
@@ -63,6 +66,7 @@ if __name__ == "__main__":
     print(BASE)
     old = test(subprocess.check_output(["git", "show", BASE+":"+str(SOURCE.relative_to(root))], cwd=root, text=True))
     print("Actual")
-    new = test(SOURCE.read_text())
+    parser = SOURCE.with_name("BridgeHttpRequest.cs")
+    new = test((parser if parser.is_file() else SOURCE).read_text())
     if (old,new) != (6,0):
         raise AssertionError((old,new))

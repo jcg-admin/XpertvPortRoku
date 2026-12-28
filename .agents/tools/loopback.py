@@ -100,14 +100,21 @@ def main():
     methods = []
     read_path = SOURCE.with_name("BridgeHlsFileReads.cs")
     split_reads = read_path.is_file()
-    read_start = "static bool ReadHttpRequest(" if split_reads else "static string ReadSharedText("
+    parser_path = SOURCE.with_name("BridgeHttpRequest.cs")
+    separate_parser = split_reads and "private static bool ReadHttpRequest(" not in source and parser_path.is_file()
+    parser_boundary = ("static Dictionary<string, string> ToStrDict(" if separate_parser
+                       else "static bool ReadHttpRequest(")
+    read_start = parser_boundary if split_reads else "static string ReadSharedText("
     hls_end = ("static string GetBridgeTempRoot(" if "private static string GetBridgeTempRoot(" in source
-               else "static bool ReadHttpRequest(")
+               else parser_boundary)
     for start, end in [("void HandleClient(", "void HandleSession("),
                        ("void HandleHlsFile(", "long KillActiveStream(" if "private long KillActiveStream(" in source
                         else hls_end),
                        (read_start, "static Dictionary<string, string> ToStrDict(")]:
         methods.append(source[source.index("private " + start):source.index("private " + end)])
+    if separate_parser:
+        parser = parser_path.read_text(encoding="utf-8-sig")
+        methods.append(parser[parser.index("private static bool ReadHttpRequest("):parser.rindex("\n    }")])
     if split_reads:
         reads = read_path.read_text(encoding="utf-8")
         methods.append(reads[reads.index("private static string ReadSharedText("):reads.rindex("\n    }")])
