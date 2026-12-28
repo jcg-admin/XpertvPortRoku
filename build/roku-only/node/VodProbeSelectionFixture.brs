@@ -1,6 +1,7 @@
-function TryHead(url as String, headers as Object, clock = invalid as Dynamic) as Boolean
+function TryHead(url as String, headers as Object, clock = invalid as Dynamic) as String
     m.tried.Push(headers.fixture)
-    return headers.fixture = m.success
+    if headers.fixture = m.success then return "accepted"
+    return "inconclusive"
 end function
 sub Main()
     m.failures = 0

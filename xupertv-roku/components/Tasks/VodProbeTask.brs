@@ -3,6 +3,7 @@ sub init()
 end sub
 sub Probe()
     m.top.selectedIndex = -1
+    m.top.sourceOutcome = ""
     urls = m.top.urls
     if urls = invalid or urls.Count() = 0
         m.top.okUrl = ""
@@ -11,23 +12,39 @@ sub Probe()
     headers = m.top.headers
     headerList = m.top.headerList
     clock = CreateObject("roTimespan")
+    fallback = -1
     for i = 0 to urls.Count() - 1
-        if clock.TotalMilliseconds() >= 6000 then exit for
+        if clock.TotalMilliseconds() >= 6000
+            if fallback < 0 then fallback = i
+            exit for
+        end if
         url = urls[i]
         h = headers
         if headerList <> invalid and i < headerList.Count() and headerList[i] <> invalid
             h = headerList[i]
         end if
-        if TryHead(url, h, clock)
+        outcome = TryHead(url, h, clock)
+        if outcome = "accepted"
             m.top.selectedIndex = i
             m.top.okUrl = url
             return
         end if
+        if outcome = "access_denied"
+            m.top.sourceOutcome = outcome
+            m.top.okUrl = ""
+            return
+        end if
+        if outcome = "inconclusive" and fallback < 0 then fallback = i
     end for
-    m.top.selectedIndex = 0
-    m.top.okUrl = urls[0]
+    if fallback < 0
+        m.top.sourceOutcome = "non_media"
+        m.top.okUrl = ""
+        return
+    end if
+    m.top.selectedIndex = fallback
+    m.top.okUrl = urls[fallback]
 end sub
-function TryHead(url as String, headers as Object, clock as Object) as Boolean
+function TryHead(url as String, headers as Object, clock as Object) as String
     req = CreateObject("roUrlTransfer")
     req.SetUrl(url)
     if headers <> invalid
@@ -40,18 +57,33 @@ function TryHead(url as String, headers as Object, clock as Object) as Boolean
     req.InitClientCertificates()
     port = CreateObject("roMessagePort")
     req.SetMessagePort(port)
-    if clock.TotalMilliseconds() >= 6000 then return false
-    if not req.AsyncGetToString() then return false
+    if clock.TotalMilliseconds() >= 6000 then return "inconclusive"
+    if not req.AsyncGetToString() then return "inconclusive"
     remaining = 6000 - clock.TotalMilliseconds()
     if remaining <= 0
         req.AsyncCancel()
-        return false
+        return "inconclusive"
     end if
     msg = wait(remaining, port)
     if msg = invalid or type(msg) <> "roUrlEvent"
         req.AsyncCancel()
-        return false
+        return "inconclusive"
     end if
     code = msg.GetResponseCode()
-    return code >= 200 and code < 300
+    if code = 401 or code = 403 then return "access_denied"
+    if code < 200 or code >= 300 then return "inconclusive"
+    responseHeaders = msg.GetResponseHeaders()
+    if Type(responseHeaders) = "roAssociativeArray"
+        for each key in responseHeaders
+            if LCase(key) = "content-type"
+                value = responseHeaders[key]
+                if Type(value) = "String" or Type(value) = "roString"
+                    mediaType = LCase(value.Split(";")[0].Trim())
+                    if mediaType = "text/html" or mediaType = "application/xhtml+xml" then return "non_media"
+                    if mediaType = "application/json" or (Left(mediaType, 12) = "application/" and Right(mediaType, 5) = "+json") then return "non_media"
+                end if
+            end if
+        end for
+    end if
+    return "accepted"
 end function

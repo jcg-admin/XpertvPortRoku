@@ -4,13 +4,14 @@ end function
 function FixtureElapsed() as Integer
     return m.scene.elapsed
 end function
-function TryHead(url as String, headers as Object, clock = invalid as Dynamic) as Boolean
+function TryHead(url as String, headers as Object, clock = invalid as Dynamic) as String
     remaining = 6000
     if clock <> invalid then remaining = 6000 - clock.TotalMilliseconds()
     m.tried.Push(headers.fixture)
     m.elapsed = m.elapsed + remaining
     if m.quick then m.elapsed = m.elapsed - remaining + 100
-    return m.quick and headers.fixture = "second"
+    if m.quick and headers.fixture = "second" then return "accepted"
+    return "inconclusive"
 end function
 sub Main()
     m.failures = 0

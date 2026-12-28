@@ -1,0 +1,5 @@
+PASS {"actual":true,"expected":true,"label":"Slow VOD probes share one wait budget instead of spending it per route"}
+PASS {"actual":true,"expected":true,"label":"After the budget the first URL and original index remain the fallback"}
+PASS {"actual":true,"expected":true,"label":"A quick rejection can still reach the second route with its own headers"}
+FAILURES= 0
+SUMMARY budget-green 3 PASS 0 FAIL
