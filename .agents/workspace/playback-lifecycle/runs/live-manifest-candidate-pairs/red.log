@@ -1,0 +1,6 @@
+FAIL {"actual":false,"expected":true,"label":"A missing route context never inherits the primary map"}
+FAIL {"actual":false,"expected":true,"label":"Malformed context is dropped without misaligning a later route"}
+PASS {"actual":true,"expected":true,"label":"An explicitly empty context remains eligible"}
+PASS {"actual":true,"expected":true,"label":"Primary URL stays unique and retains its own context"}
+PASS {"actual":true,"expected":true,"label":"Aligned route order and contexts are unchanged"}
+FAILURES= 2
