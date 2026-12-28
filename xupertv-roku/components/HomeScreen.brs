@@ -2707,16 +2707,22 @@ sub OpenVodDetail(item as Object)
     m.vodDetailOverlay.visible = true
     RenderVodDetail()
     ProbeDetailItemCodec(item, false, "")
-    m.detailTask = Api_OpTask("itemData", { contentId: SafeStr(item.contentId), itemType: m.vodDetailReqType })
-    if m.detailTask = invalid
-        m.vodDetailLoading = false
-        RenderVodDetail()
-        return
-    end if
-    m.detailTask.ObserveField("rawResp", "OnVodDetailResp")
-    m.detailTask.ObserveField("error", "OnVodDetailError")
-    m.detailTask.control = "RUN"
+    if StartVodDetailRequest(SafeStr(item.contentId), m.vodDetailReqType) then return
+    m.vodDetailLoading = false
+    RenderVodDetail()
 end sub
+function StartVodDetailRequest(contentId as String, itemType as String) as Boolean
+    m.detailTask = Api_OpTask("itemData", { contentId: contentId, itemType: itemType })
+    if m.detailTask = invalid then return false
+    responseObserved = m.detailTask.ObserveField("rawResp", "OnVodDetailResp")
+    errorObserved = m.detailTask.ObserveField("error", "OnVodDetailError")
+    if responseObserved <> true or errorObserved <> true
+        RetireVodDetailTask()
+        return false
+    end if
+    m.detailTask.control = "RUN"
+    return true
+end function
 function HasPlayableEpisodeId(contentId as Dynamic) as Boolean
     identityType = LCase(Type(contentId))
     if identityType = "string" or identityType = "rostring" then return contentId.Trim() <> ""
@@ -2729,13 +2735,7 @@ sub OnVodDetailResp(event as Object)
     if data = invalid and m.vodDetailTypeFlipped <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
         m.vodDetailTypeFlipped = true
         m.vodDetailReqType = Tern(m.vodDetailReqType = "0", "1", "0")
-        m.detailTask = Api_OpTask("itemData", { contentId: SafeStr(m.vodDetailItem.contentId), itemType: m.vodDetailReqType })
-        if m.detailTask <> invalid
-            m.detailTask.ObserveField("rawResp", "OnVodDetailResp")
-            m.detailTask.ObserveField("error", "OnVodDetailError")
-            m.detailTask.control = "RUN"
-            return
-        end if
+        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), m.vodDetailReqType) then return
     end if
     if Type(data) = "roAssociativeArray"
         ad = data.assetData
@@ -2763,13 +2763,7 @@ sub OnVodDetailError(event as Object)
     if not TakeVodDetailTask(event) then return
     if m.vodDetailRetried <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
         m.vodDetailRetried = true
-        m.detailTask = Api_OpTask("itemData", { contentId: SafeStr(m.vodDetailItem.contentId), itemType: SafeStr(m.vodDetailReqType) })
-        if m.detailTask <> invalid
-            m.detailTask.ObserveField("rawResp", "OnVodDetailResp")
-            m.detailTask.ObserveField("error", "OnVodDetailError")
-            m.detailTask.control = "RUN"
-            return
-        end if
+        if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), SafeStr(m.vodDetailReqType)) then return
     end if
     m.vodDetailLoading = false
     RenderVodDetail()
