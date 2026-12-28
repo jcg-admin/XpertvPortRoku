@@ -178,6 +178,32 @@ por un empaquetador directo que no compruebe esa admisión. Esto deja
 pendientes la autorización de construcción y, por separado, la de
 instalación y prueba física.
 
+Transición del punto de entrada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En ``b25988a9``, el ``Main.brs`` canónico de ``xupertv-app`` crea
+``BootstrapScene``; la evidencia de fuentes de ``229c3738`` se
+refiere a ese corte. El flujo anterior se conserva sólo como
+caracterización mediante el perfil explícito ``development-flat-replay``:
+proyecta una entrada de prueba hacia ``MainScene`` sin reescribir
+``Main.brs`` en Git ni representar un instalable nuevo. La receta plana
+histórica no se usa para construir el corte con entrada embebida.
+Una prueba de fuentes o una regresión plana no acredita arranque
+en hardware.
+
+Como propuesta para una futura receta, sin habilitar acciones nuevas,
+reutiliza la compuerta de admisión en dos fases. Primero se autoriza por
+separado la construcción interna de la biblioteca para el commit y
+perfil exactos, con inventario de insumos vinculado. Una vez producida
+bajo esa autorización, se verifica su inventario efectivo y se calcula
+el SHA-256 sobre los bytes reales. Sólo entonces la autorización de
+construcción del anfitrión puede vincular esa huella, su único destino
+embebido y el inventario exterior. La receta exterior debe comprobar
+que esos bytes coincidan con los del artefacto interno autorizado.
+Una huella esperada o simulada no sustituye esa comprobación. Este orden
+no cambia la compuerta ni el estado de C06, BLD07 o Quality Gate, y no
+autoriza instalación.
+
 Primer corte: VideoPlayer
 -------------------------
 
