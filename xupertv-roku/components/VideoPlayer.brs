@@ -682,7 +682,7 @@ sub TryStartVod()
             rejectedNativeVariant = true
         else
             exts = [{ ext: "ts", pen: 150 }]
-            if SafeStr(variant.videoFormat) = "mp4"
+            if LCase(SafeStr(variant.videoFormat).Trim()) = "mp4"
                 exts = [{ ext: "mp4", pen: 0 }, { ext: "ts", pen: 500 }]
             end if
             for each spec in exts
