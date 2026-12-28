@@ -48,6 +48,10 @@ class OperatingAncestorTest(unittest.TestCase):
     def test_ancestry_check_failure_is_not_a_negative_proof(self):
         result = [subprocess.CompletedProcess([], 0, b"commit\n"),
                   subprocess.CompletedProcess([], 128, b"")]
-        with patch.object(audit.subprocess, "run", side_effect=result):
+        with patch.object(audit.subprocess, "run", side_effect=result) as command:
             self.assertEqual(audit.operating_ancestor_status(self.root, self.base, self.head),
                              "check_error")
+        for call in command.call_args_list:
+            self.assertIn("--no-replace-objects", call.args[0])
+            self.assertEqual(call.kwargs["env"]["GIT_ALLOW_PROTOCOL"], "")
+            self.assertEqual(call.kwargs["env"]["GIT_NO_LAZY_FETCH"], "1")

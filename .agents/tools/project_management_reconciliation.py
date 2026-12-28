@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 from collections import Counter, defaultdict
@@ -675,8 +676,10 @@ def compliance_and_findings(root, catalog, sheets, source_revision, live):
 
 def operating_ancestor_status(root, required, revision):
     """Separa objeto no disponible, divergencia y consulta no resuelta."""
+    command = ["git", "--no-replace-objects", "-C", str(root)]
+    env = {**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_ALLOW_PROTOCOL": ""}
     probe = subprocess.run(
-        ["git", "-C", str(root), "cat-file", "-t", required], check=False,
+        [*command, "cat-file", "-t", required], check=False, env=env,
         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
     )
     if probe.returncode != 0:
@@ -684,8 +687,8 @@ def operating_ancestor_status(root, required, revision):
     if probe.stdout.strip() != b"commit":
         return "required_object_not_commit"
     ancestor = subprocess.run(
-        ["git", "-C", str(root), "merge-base", "--is-ancestor", required, revision],
-        check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        [*command, "merge-base", "--is-ancestor", required, revision],
+        check=False, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
     return {0: "verified", 1: "not_ancestor"}.get(ancestor.returncode, "check_error")
 
