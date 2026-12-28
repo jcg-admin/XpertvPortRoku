@@ -2789,6 +2789,10 @@ sub CloseVodDetail()
 end sub
 sub RenderVodDetail()
     g = m.vodDetailOverlay
+    if m.player <> invalid and m.player.visible
+        g.visible = false
+        return
+    end if
     g.RemoveChildren(g.GetChildren(-1, 0))
     if m.vodDetailMode = "" then g.visible = false : return
     g.visible = true
