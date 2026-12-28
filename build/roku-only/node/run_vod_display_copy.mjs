@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [interpreter, phase] = process.argv.slice(2);
-assert.ok(["before", "after"].includes(phase));
+assert.ok(["before", "after", "provider-synopsis"].includes(phase));
 const root = new URL("../../../", import.meta.url);
 const read = (name) => readFileSync(new URL(name, root), "utf8");
 const home = "xupertv-roku/components/HomeScreen";
@@ -21,9 +21,13 @@ const owner = phase === "before" ? home + ".brs" : projection;
 const program = [routine(home + ".brs", "VodSynopsis"), routine(owner, "VodSecondaryLine")];
 program.push(...["VodRawValue", "VodTextValue"].map((name) => routine(projection, name)));
 program.push(routine("xupertv-roku/source/ChannelUtilities.brs", "SafeStr"));
-if (phase === "after") {
+if (phase !== "before") {
   assert.match(read(home + ".xml"), /uri="pkg:\/source\/VodMetadataPresentation\.brs"/);
   program.push(routine(projection, "BuildVodSynopsis"));
+}
+program.push("function CheckProviderSynopsis() as Boolean\nreturn " + (phase === "provider-synopsis") + "\nend function");
+for (const name of ["ChooseVodSynopsis", "VodSynopsisText"]) {
+  if (read(projection).includes("function " + name + "(")) program.push(routine(projection, name));
 }
 const lab = mkdtempSync(join(tmpdir(), "xpr-vod-display-copy-"));
 try {
@@ -36,7 +40,7 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(9).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(phase === "provider-synopsis" ? 17 : 9).fill("PASS"));
 } finally {
   rmSync(lab, {recursive: true, force: true});
 }

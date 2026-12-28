@@ -1,0 +1,17 @@
+PASS {"actual":"Dato de episodio","expected":"Dato de episodio","label":"Episode data synopsis outranks item and series"}
+PASS {"actual":"Serie sintética","expected":"Serie sintética","label":"Only an episode may inherit series synopsis"}
+PASS {"actual":"","expected":"","label":"A movie does not inherit series synopsis"}
+PASS {"actual":"1234567890123","expected":"1234567890123","label":"Long viewpoint is accepted as fallback"}
+PASS {"actual":"","expected":"","label":"Twelve character viewpoint is not a synopsis"}
+PASS {"actual":"Dirección: Equipo  ·  Reparto: Alfa · Beta","expected":"Dirección: Equipo  ·  Reparto: Alfa · Beta","label":"Director and ordered cast remain localized"}
+PASS {"actual":"2025  ·  Drama  ·  60 min","expected":"2025  ·  Drama  ·  60 min","label":"Secondary line trims year and preserves order"}
+PASS {"actual":"Drama","expected":"Drama","label":"Secondary line skips empty sections without separators"}
+PASS {"actual":"","expected":"","label":"An all-empty secondary line stays empty"}
+FAIL {"actual":"Generic text in English","expected":"Texto del proveedor en español","label":"Portal description takes priority over generic synopsis"}
+FAIL {"actual":"English synopsis","expected":"Historia en español","label":"Catalog description is retained over an unpreferred detail synopsis"}
+FAIL {"actual":"   ","expected":"Sinopsis de respaldo","label":"A blank description does not erase an available synopsis"}
+FAIL {"actual":"","expected":"Alternate overview","label":"Overview aliases remain available without a language promise"}
+FAIL {"actual":"","expected":"Texto alterno","label":"Program update text is accepted as an alternate synopsis"}
+FAIL {"actual":"Generic episode synopsis","expected":"Resumen de episodio","label":"Episode desc outranks a generic episode synopsis"}
+FAIL {"actual":"Serie sintética","expected":"Descripción del episodio","label":"Episode short description is used before borrowing from its series"}
+PASS {"actual":"Historia del episodio","expected":"Historia del episodio","label":"The episode synopsis stays ahead of the series description"}
