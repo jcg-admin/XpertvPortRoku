@@ -47,9 +47,9 @@
   <script type="text/brightscript" uri="pkg:/source/PortalSessionState.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalIdentityHelpers.brs" />
   <script type="text/brightscript" uri="pkg:/source/NativeAudioTracks.brs" />
-  <script type="text/brightscript" uri="pkg:/source/VodFallbackSelection.brs" />
-  <script type="text/brightscript" uri="pkg:/source/VodAudioPreference.brs" />
-  <script type="text/brightscript" uri="pkg:/source/VodRouteContext.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodFallbackSelection.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/audio/VodAudioPreference.brs" />
+  <script type="text/brightscript" uri="pkg:/components/VideoPlayer/vod/VodRouteContext.brs" />
   <script type="text/brightscript" uri="pkg:/source/VideoBridgeFactory.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/subtitles/ApplicationSubtitles.brs" />
   <script type="text/brightscript" uri="pkg:/components/VideoPlayer/hls/LiveManifestTransport.brs" />

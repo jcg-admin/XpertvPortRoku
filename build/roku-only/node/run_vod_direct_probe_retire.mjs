@@ -41,7 +41,7 @@ const fixture = producer ? "VodProbeSelectionFixture.brs" : "VodDirectProbeRetir
 parts.push(readFileSync(new URL(fixture, import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
 if (!producer && probe.includes("ResolveVodRouteContext(")) {
-  parts.push(read("source/VodRouteContext.brs"));
+  parts.push(read("components/VideoPlayer/vod/VodRouteContext.brs"));
 }
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {

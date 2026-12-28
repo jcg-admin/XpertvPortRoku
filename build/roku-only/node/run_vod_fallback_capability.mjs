@@ -42,7 +42,7 @@ if (recovery.includes("ClearPlaybackError()")) {
 }
 if (recovery.includes("sub RetireVodFallbackTimer(")) parts.push(routine(recovery, "RetireVodFallbackTimer"));
 if (recovery.includes("FindNextDirectVodVariant(")) {
-  parts.push(routine(read("source/VodFallbackSelection.brs"), "FindNextDirectVodVariant"));
+  parts.push(routine(read("components/VideoPlayer/vod/VodFallbackSelection.brs"), "FindNextDirectVodVariant"));
 }
 if (recovery.includes("ReadVideoBridgeHost(")) {
   parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));

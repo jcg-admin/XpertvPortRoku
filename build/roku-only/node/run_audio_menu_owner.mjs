@@ -21,7 +21,7 @@ const parts = [
   ...(player.includes("function VodMenuSourcePending(") ? [routine(player, "VodMenuSourcePending")] : []),
   `function CheckAudioMenuRoster() as Boolean\nreturn ${roster}\nend function`,
   ...(roster ? [routine(player, "VodVariantAudioTokens"), routine(audio, "NativeAudioOrdinalMetadataMatches"),
-    ...["AudioTokenPenalty", "SplitVodAudioMetadata"].map(name => routine(read("source/VodAudioPreference.brs"), name))] : []),
+    ...["AudioTokenPenalty", "SplitVodAudioMetadata"].map(name => routine(read("components/VideoPlayer/audio/VodAudioPreference.brs"), name))] : []),
   ...["GetAudioChoices", "GetActiveAudioTrackId"].map((name) => routine(player, name)),
   read("source/NativeAudioTracks.brs"),
   routine(read("source/ChannelUtilities.brs"), "SafeStr"),
