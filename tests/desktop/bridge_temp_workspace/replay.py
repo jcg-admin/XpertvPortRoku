@@ -19,7 +19,25 @@ body += "\nprivate static string Allocate(string root, string sid) { return " + 
 retirement = (src / "BridgeSessionRetirement.cs").read_text(encoding="utf-8-sig")
 body += retirement[retirement.index("        private static void ScheduleRetiredDirectoryCleanup("):
                    retirement.index("        private static void DisposeRetiredProducer(")]
+startup = bridge.index("        private void BeginSetup()")
+dispatch = bridge.index("                BeginInvoke(", startup)
+body += bridge[startup:dispatch] + "            });\n        }\n"
 (out/"Probe.cs").write_text("using System; using System.IO; using System.Threading; internal class Probe {\n"+body+"""
+    private string localIp, ffmpegPath;
+    private string encoderName;
+    private static string DetectLanIp() { return "127.0.0.1"; }
+    private static string FindFfmpeg() { return ""; }
+    private static string DetectEncoder(string unused) { throw new InvalidOperationException(); }
+
+    private static class ThreadPool
+    {
+        public static bool QueueUserWorkItem(Action<object> work)
+        {
+            work(null);
+            return true;
+        }
+    }
+
     static int Main(string[] args)
     {
         StringComparison comparison = Path.DirectorySeparatorChar == (char)92
@@ -34,16 +52,24 @@ body += retirement[retirement.index("        private static void ScheduleRetired
         string root = GetBridgeTempRoot();
         if (!Directory.Exists(root) || GetBridgeTempRoot() != root) return 1;
         Console.WriteLine("PASS Startup prepares an idempotent temporary root");
-        string nested = Path.Combine(root, "old", "nested");
-        Directory.CreateDirectory(nested);
-        File.WriteAllText(Path.Combine(nested, "seg.ts"), "retired");
-        string keep = Path.Combine(root, "keep.txt");
-        File.WriteAllText(keep, "keep");
-        CleanupOldTempDirs();
-        CleanupOldTempDirs();
-        if (Directory.GetDirectories(root).Length != 0 || File.ReadAllText(keep) != "keep")
+        string foreign = Path.Combine(root, "session-00000000000000000000000000000001-0000000000000001");
+        Directory.CreateDirectory(foreign);
+        string live = Path.Combine(foreign, "seg.ts");
+        File.WriteAllText(live, "foreign-live-session");
+        string unknown = Path.Combine(root, "unclassified-orphan");
+        Directory.CreateDirectory(unknown);
+        File.WriteAllText(Path.Combine(unknown, "marker"), "unclassified");
+        var starter = new Probe();
+        starter.BeginSetup();
+        starter.BeginSetup();
+        if (!File.Exists(live) || File.ReadAllText(live) != "foreign-live-session" ||
+            !File.Exists(Path.Combine(unknown, "marker")))
+        {
+            Console.WriteLine("FAIL Startup preserves foreign active and unclassified workspaces");
             return 2;
-        Console.WriteLine("PASS Startup cleanup removes nested session directories and preserves the root");
+        }
+        if (starter.localIp != "127.0.0.1" || starter.ffmpegPath != "" || starter.encoderName != null) return 8;
+        Console.WriteLine("PASS Startup preserves foreign active and unclassified workspaces");
         string first = Allocate(root, "same-sid");
         string next = Allocate(root, "same-sid");
         if (first == next || Path.GetDirectoryName(first) != root || Path.GetDirectoryName(next) != root)
@@ -62,9 +88,8 @@ body += retirement[retirement.index("        private static void ScheduleRetired
         cleanup();
         if (Directory.Exists(first) || File.ReadAllText(segment) != "successor") return 6;
         Console.WriteLine("PASS Retirement preserves the successor workspace and its bytes");
-        CleanupOldTempDirs();
-        if (Directory.Exists(next) || !File.Exists(keep)) return 7;
-        Console.WriteLine("PASS Startup scavenger still recognizes private workspaces");
+        if (File.ReadAllText(live) != "foreign-live-session") return 7;
+        Console.WriteLine("PASS Normal retirement preserves the foreign active workspace");
         return 0;
     }
 }
