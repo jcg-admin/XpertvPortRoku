@@ -41,8 +41,7 @@ sub PlayVodUrl()
             return
         end if
     end if
-    SetPlaybackUiState("error")
-    m.top.state = "error"
+    FinishInitialVodProbeDeadline(false)
 end sub
 sub OnVodHostPicked(event as Object)
     src = event.GetRoSGNode()

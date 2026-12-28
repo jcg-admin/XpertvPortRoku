@@ -32,6 +32,7 @@ if (!producer) parts.push(routine(probe, "PlayVodUrl").replace('createObject("ro
 if (!producer && probe.includes("sub FinishInitialVodProbeDeadline(")) {
   parts.push(routine(probe, "ArmVodAlternateProbeDeadline").replace('CreateObject("roSGNode", "Timer")', "MakeVodProbeDeadlineFixture()"),
     routine(probe, "RetireVodAlternateProbeDeadline"), routine(probe, "FinishInitialVodProbeDeadline"),
+    routine(read("components/VideoPlayer.brs"), "SetVodPlaybackState"),
     'function MakeVodProbeDeadlineFixture() as Object\nreturn {ObserveField:ObserveVodProbeDeadline, UnobserveField:DetachVodProbeDeadline}\nend function',
     'function ObserveVodProbeDeadline(field as String, callback as String) as Boolean\nreturn field = "fire" and callback = "OnVodAlternateProbeDeadline"\nend function',
     'sub DetachVodProbeDeadline(field as String)\nend sub');
