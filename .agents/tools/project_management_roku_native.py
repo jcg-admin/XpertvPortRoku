@@ -1022,13 +1022,8 @@ def apply_component_aliases(root, sheets, summary):
 
 def apply_product_identity(root, sheets, summary):
     """Vincula la migración de identidad sin transferir aceptación física."""
-    from project_management_source_paths import current_path
-
     import project_management_runtime_moves as runtime_moves
 
-    prior = [entry for entry in checked_component_aliases(
-        root, audit.read(root, C06_ALIASES)) if entry[-1]]
-    moves, consumers = runtime_moves.routes(root, prior)
     proof = ".agents/workspace/product-characterization/runs/coord-roku-product-identity/profile.json"
     record = audit.read(root, proof)
     checkout = record["checkout"]
@@ -1046,16 +1041,26 @@ def apply_product_identity(root, sheets, summary):
     old = audit.git(root, "ls-tree", "-r", "--name-only", "-z", moved + "^", "--", historical)
     expected = {p.removeprefix(historical + "/") for p in old.decode().split("\0") if p}
     allow = runtime_moves.visual_identity(root)
+    receipt = runtime_moves.IDENTITY_RECEIPT_REVISION
+    identity = audit.git(root, "rev-parse", receipt + "^").decode().strip()
+    parent = audit.git(root, "rev-parse", identity + "^").decode().strip()
+    audit.git(root, "merge-base", "--is-ancestor", receipt, "HEAD")
+    if parent != moved:
+        raise ValueError("Identity change must follow the historical root move")
+    delta = audit.git(root, "diff", "--name-only", "-z", moved, identity, "--", active)
+    expected_delta = {f"{active}/{relative}" for relative in allow.keys() | set(checkout["added"])}
+    if set(filter(None, delta.decode().split("\0"))) != expected_delta:
+        raise ValueError("Identity migration source delta differs from its receipt")
     if {p.removeprefix(active + "/") for p in files} != expected or len(files) != 79:
         raise ValueError("Root move must preserve the historical source inventory")
     for relative, pair in allow.items():
         logical = active + "/" + relative
         if (relative not in expected
                 or audit.digest(audit.git(root, "show", f"{moved}:{logical}")) != pair["before"]
-                or audit.digest(runtime_moves.sources(root, moves, consumers, logical, revision=runtime_moves.naming_baseline(root)))
+                or audit.digest(audit.git(root, "show", f"{identity}:{logical}"))
                 != pair["after"]):
             raise ValueError(f"Identity source hash differs: {relative}")
-    if audit.digest((root / active / "NOTICE.txt").read_bytes()) != record["notice_sha256"]:
+    if audit.digest(audit.git(root, "show", f"{identity}:{active}/NOTICE.txt")) != record["notice_sha256"]:
         raise ValueError("Historical product attribution changed")
     sheets["References"]["rows"].append(["roku_product_identity_source", "XuperTV 2.0.56 / xupertv-roku", proof])
     sheets["Traceability Matrix"]["rows"].append([
