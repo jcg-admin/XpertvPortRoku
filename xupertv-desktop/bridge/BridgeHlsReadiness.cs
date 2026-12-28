@@ -5,6 +5,7 @@ using System.IO;
 internal static class BridgeHlsReadiness
 {
     internal const string FirstSegmentName = "seg_00000.ts";
+    private const int TsPacketBytes = 188;
     private const string DurationTag = "#EXTINF:";
 
     internal static bool IsReadable(string playlist, string segmentPath)
@@ -14,7 +15,20 @@ internal static class BridgeHlsReadiness
             // No basta con que el directorio informe un tamaño positivo.
             using (var segment = new FileStream(segmentPath, FileMode.Open, FileAccess.Read,
                        FileShare.ReadWrite | FileShare.Delete))
-                return IsReady(playlist, segment.Length) && segment.ReadByte() >= 0;
+            {
+                long length = segment.Length;
+                if (length > 2048) return IsReady(playlist, length) && segment.ReadByte() >= 0;
+                // Un HLS breve puede finalizar con un solo cuadro y pocos paquetes.
+                if (length < 3 * TsPacketBytes || length % TsPacketBytes != 0 ||
+                    !IsPlaylistReady(playlist) ||
+                    !playlist.TrimEnd().EndsWith("\n#EXT-X-ENDLIST", StringComparison.Ordinal)) return false;
+                for (int packet = 0; packet < 3; packet++)
+                {
+                    segment.Position = packet * TsPacketBytes;
+                    if (segment.ReadByte() != 0x47) return false;
+                }
+                return segment.Length == length;
+            }
         }
         catch (IOException) { return false; }
         catch (UnauthorizedAccessException) { return false; }
@@ -22,7 +36,12 @@ internal static class BridgeHlsReadiness
 
     internal static bool IsReady(string playlist, long segmentLength)
     {
-        if (segmentLength <= 2048 || string.IsNullOrEmpty(playlist)) return false;
+        return segmentLength > 2048 && IsPlaylistReady(playlist);
+    }
+
+    private static bool IsPlaylistReady(string playlist)
+    {
+        if (string.IsNullOrEmpty(playlist)) return false;
 
         using (StringReader reader = new StringReader(playlist))
         {
