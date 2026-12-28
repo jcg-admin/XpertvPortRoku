@@ -23,4 +23,5 @@ Verificación y evidencia diferenciadas por alcance y revisión.
    /quality/experiments/windows-hls
    /quality/quality-detail
    /quality/recovery-verification
+   cross-platform-roku-cases
    portal-contracts
