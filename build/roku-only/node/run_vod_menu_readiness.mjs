@@ -22,6 +22,7 @@ let oldFixture = here("../../../.agents/workspace/product-characterization/runs/
 const taskFixture = here("VodPortalHandoffFixture.brs").split("sub Main()")[0];
 const captions = read("components/CaptionTrackSelection.brs");
 parts.push(routine(captions, "GetSubChoices"), routine(captions, "ApplySubChoice"));
+if (captions.includes("function CaptionFieldText(")) parts.push(routine(captions, "CaptionFieldText"));
 const recovery = phase === "characterize";
 const sameRetry = phase === "same-retry";
 const manual = ["manual-red", "manual"].includes(phase);

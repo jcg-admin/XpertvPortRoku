@@ -1,46 +1,59 @@
+function CaptionFieldText(value as Dynamic) as String
+    valueType = Type(value)
+    if valueType = "String" or valueType = "roString" then return value
+    return ""
+end function
+
 function GetSubChoices() as Object
     items = []
     offActive = (m.subLangIdx < 0 and SafeStr(m.nativeSubTrack) = "")
     items.Push({ kind: "off", label: "Apagados (Off)", active: offActive })
-    if m.vodSubs <> invalid and m.vodSubs.Count() > 0 and (m.osdMode <> "vod" or (m.probeTask = invalid and m.bridgeTask = invalid))
+    if Type(m.vodSubs) = "roArray" and (m.osdMode <> "vod" or (m.probeTask = invalid and m.bridgeTask = invalid))
         for i = 0 to m.vodSubs.Count() - 1
             s = m.vodSubs[i]
-            items.Push({
-                kind: "srt",
-                idx: i,
-                url: SafeStr(s.url),
-                label: LangName(SafeStr(s.lang)) + " (SRT)",
-                active: (m.subLangIdx = i)
-            })
+            if Type(s) = "roAssociativeArray"
+                url = CaptionFieldText(s.url)
+                if url <> ""
+                    items.Push({
+                        kind: "srt",
+                        idx: i,
+                        url: url,
+                        label: LangName(CaptionFieldText(s.lang)) + " (SRT)",
+                        active: (m.subLangIdx = i)
+                    })
+                end if
+            end if
         end for
     end if
     st = invalid
     if m.video <> invalid then st = m.video.availableSubtitleTracks
-    if st <> invalid and st.Count() > 0
+    if Type(st) = "roArray"
         nIdx = 0
         nativeTrackIds = CreateObject("roAssociativeArray")
         nativeTrackIds.SetModeCaseSensitive()
         for each t in st
-            tid = SafeStr(t.TrackName)
-            if tid = "" then tid = SafeStr(t.Track)
-            if tid <> "" and not nativeTrackIds.DoesExist(tid)
-                nativeTrackIds[tid] = true
-                desc = SafeStr(t.Description)
-                if desc = "" then desc = SafeStr(t.Name)
-                lang = SafeStr(t.Language)
-                lbl = ""
-                if lang <> "" then lbl = LangName(lang)
-                if desc <> "" and LCase(desc) <> LCase(lbl)
-                    if lbl <> "" then lbl = lbl + " (" + desc + ")" else lbl = desc
+            if Type(t) = "roAssociativeArray"
+                tid = CaptionFieldText(t.TrackName)
+                if tid = "" then tid = CaptionFieldText(t.Track)
+                if tid <> "" and not nativeTrackIds.DoesExist(tid)
+                    nativeTrackIds[tid] = true
+                    desc = CaptionFieldText(t.Description)
+                    if desc = "" then desc = CaptionFieldText(t.Name)
+                    lang = CaptionFieldText(t.Language)
+                    lbl = ""
+                    if lang <> "" then lbl = LangName(lang)
+                    if desc <> "" and LCase(desc) <> LCase(lbl)
+                        if lbl <> "" then lbl = lbl + " (" + desc + ")" else lbl = desc
+                    end if
+                    if lbl = "" then lbl = "CC " + (nIdx + 1).ToStr()
+                    items.Push({
+                        kind: "native",
+                        trackId: tid,
+                        label: lbl + " (CC)",
+                        active: (m.nativeSubTrack = tid)
+                    })
+                    nIdx = nIdx + 1
                 end if
-                if lbl = "" then lbl = "CC " + (nIdx + 1).ToStr()
-                items.Push({
-                    kind: "native",
-                    trackId: tid,
-                    label: lbl + " (CC)",
-                    active: (m.nativeSubTrack = tid)
-                })
-                nIdx = nIdx + 1
             end if
         end for
     end if

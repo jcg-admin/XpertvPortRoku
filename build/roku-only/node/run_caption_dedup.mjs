@@ -24,6 +24,7 @@ const player = read("components/VideoPlayer.brs");
 const owner = join(source, "components/CaptionTrackSelection.brs");
 const captions = existsSync(owner) ? readFileSync(owner, "utf8") : read("components/VideoPlayer.brs");
 const parts = [routine(captions, "GetSubChoices"), routine(player, "QuickCycleRow"),
+  ...(captions.includes("function CaptionFieldText(") ? [routine(captions, "CaptionFieldText")] : []),
   readFileSync(new URL("caption_dedup_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
