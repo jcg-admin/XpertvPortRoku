@@ -100,12 +100,19 @@ class PublicVerificationTest(unittest.TestCase):
             self.git("checkout", "-q", "--detach", merge)
         if local_note is not None:
             self.git("config", "--local", "status.showUntrackedFiles", "no")
-            note = "local verification note.txt"
-            if local_note == "ignored":
-                with (self.root / ".git/info/exclude").open("a", encoding="utf-8") as rules:
-                    rules.write("/" + note + "\n")
-            (self.root / note).write_bytes(b"Local fixture note.\n")
-            self.assertEqual(self.git("status", "--porcelain"), "")
+            if local_note == "tracked":
+                tracked = self.root / CONTRACT
+                tracked.write_bytes(tracked.read_bytes() + b" ")
+                self.assertNotEqual(self.git("status", "--porcelain"), "")
+            else:
+                note = "fixture notes/local verification note.txt"
+                if local_note == "ignored":
+                    with (self.root / ".git/info/exclude").open("a", encoding="utf-8") as rules:
+                        rules.write("/" + note + "\n")
+                note_path = self.root / note
+                note_path.parent.mkdir()
+                note_path.write_bytes(b"Local fixture note.\n")
+                self.assertEqual(self.git("status", "--porcelain"), "")
         args = [revision, self.reviewed_head] if review else [revision]
         return subprocess.run(
             ["sh", "-c", 'PYTHON="$1"; export PYTHON; shift; sh "$@"', "test",
@@ -154,6 +161,12 @@ class PublicVerificationTest(unittest.TestCase):
         self.assertIn("Expected a clean checkout", result.stderr)
         self.assertNotIn("python ", result.stdout)
         self.assertNotIn("plan check-plan ", result.stdout)
+
+    def test_tracked_modification_still_blocks_public_verification(self):
+        result = self.run_entry(self.base, local_note="tracked")
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("Expected a clean checkout", result.stderr)
+        self.assertNotIn("python ", result.stdout)
 
     def test_ignored_local_note_does_not_block_public_verification(self):
         result = self.run_entry(self.base, local_note="ignored")
