@@ -483,6 +483,19 @@ errores de formato. Un rechazo HTTP o de licencia no activa la ruta de
 conversión por palabras coincidentes. No se prueba contenido restringido
 ni se altera su autorización.
 
+Observación física acotada de LAB-0004
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En LAB-0004, revisión ``66786217``, Dirección observó imagen y avance
+visibles en una película y confirmó por testimonio que escuchó audio
+en el televisor. También vio la lista de subtítulos, sin confirmar
+que se mostraran o estuvieran sincronizados. No se verificaron pista,
+idioma ni que Bridge estuviera apagado. No se observó un episodio.
+
+La observación se limita a esa película y a esa revisión. Los controles
+con dobles o con un servidor externo de loopback verifican sus propias
+condiciones técnicas, no el sonido audible en el televisor.
+
 Retorno manual
 ~~~~~~~~~~~~~~
 
