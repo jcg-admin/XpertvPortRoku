@@ -39,6 +39,34 @@ Product Backlog y su seguimiento iterativo. La `Guía Scrum <https://scrumguides
 el orden del Product Backlog del plan del Sprint Backlog. Se aplican
 como orientación, no como adopción formal de Scrum.
 
+Desglose por valor y capacidad
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Vincula el valor esperado y el objetivo del Sprint con una capacidad o
+PBI existente. Si ayuda a delimitar el alcance, distingue la épica o
+funcionalidad de la historia que expresa el resultado observable.
+Desglosa la historia y su criterio en una tarea ejecutable del Sprint.
+Conserva los identificadores y enlaces de trazabilidad existentes; no
+hace falta crear niveles o registros para cada cambio pequeño.
+
+La Definition of Done compartida exige evidencia reproducible del
+criterio, revisión independiente, trazabilidad y límites explícitos
+del entorno, incluidas las comprobaciones ``NOT_RUN``. Distingue ese
+resultado técnico de la aceptación de Dirección: un incremento
+verificado localmente no acredita ejecución física ni cierra el PBI.
+
+Limita el trabajo en curso según capacidad real de implementación
+y revisión, dependencias satisfechas y rutas que no se solapan.
+No abras más tareas por disponibilidad nominal de agentes. Registra
+bloqueos y el siguiente control en las fuentes existentes; una tarea
+bloqueada sigue ocupando capacidad mientras no se reasigne o
+suspenda expresamente. No se abre otro tablero.
+
+Dirección señaló como referencia las páginas 44, 81 y 135–137 de su
+copia de PMBOK 8. No se verificó esa edición completa en este alcance;
+las reglas anteriores describen cómo aplicar la práctica en XPR,
+no una transcripción ni una afirmación sobre esas páginas.
+
 .. toctree::
    :maxdepth: 1
 
