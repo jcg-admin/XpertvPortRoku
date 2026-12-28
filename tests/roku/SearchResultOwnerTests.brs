@@ -208,6 +208,23 @@ sub CheckPartialSearchGroups()
     ConfigureFixture("search")
     OnSearchResp(ResultEvent(m.searchTask, "malformed_resources_valid_series"))
     check_value("Malformed sibling preserves valid series", true, m.rawItems.Count() = 1 and m.rawItems[0].contentId = "series-1")
+    ConfigureSearchRetry("search", "Consulta sintética")
+    m.searchQuery = m.lastSearch
+    m.searchPage = 1
+    m.searchExhausted = false
+    m.searchPendingPage = 2
+    m.rawItems = [{contentId:"series-1",_searchResultKind:"seriesList"}]
+    m.items = m.rawItems
+    m.gridIdx = 0
+    OnSearchResp(ResultEvent(m.searchTask, "malformed_resources_valid_series"))
+    check_value("A repeated series cannot prove that a broken movie group is exhausted", true, m.searchPageFailed = true and not m.searchExhausted and m.searchPage = 1 and m.items.Count() = 1 and m.gridIdx = 0)
+    retried = RequestMoreSearchResults()
+    check_value("Continuing retries the same page instead of skipping it", true, retried and m.searchRequests.Count() = 1 and m.searchRequests[0].page = 2)
+    if retried then OnSearchResp(ResultEvent(m.searchTask, "duplicate_hits"))
+    check_value("A repaired page merges both kinds and allows continuation", true, m.searchPage = 2 and not m.searchExhausted and m.items.Count() = 4 and m.gridIdx = 0)
+    retried = RequestMoreSearchResults()
+    if retried then OnSearchResp(ResultEvent(m.searchTask, "duplicate_hits"))
+    check_value("A repeated well-formed page still ends continuation", true, retried and m.searchPage = 3 and m.searchExhausted)
 end sub
 
 sub CheckSearchObserverFailure()
