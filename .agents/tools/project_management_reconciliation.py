@@ -673,6 +673,23 @@ def compliance_and_findings(root, catalog, sheets, source_revision, live):
         ])
 
 
+def operating_ancestor_status(root, required, revision):
+    """Separa objeto no disponible, divergencia y consulta no resuelta."""
+    probe = subprocess.run(
+        ["git", "-C", str(root), "cat-file", "-t", required], check=False,
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+    )
+    if probe.returncode != 0:
+        return "required_object_unavailable"
+    if probe.stdout.strip() != b"commit":
+        return "required_object_not_commit"
+    ancestor = subprocess.run(
+        ["git", "-C", str(root), "merge-base", "--is-ancestor", required, revision],
+        check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    return {0: "verified", 1: "not_ancestor"}.get(ancestor.returncode, "check_error")
+
+
 def validate_reconciliation(root, sheets, table_rows):
     """Extiende el modelo histórico sin sustituir los controles existentes."""
     catalog = read(root, CONTROL)
@@ -690,10 +707,9 @@ def validate_reconciliation(root, sheets, table_rows):
     original_ids = {row[0] for row in cohort}
     for row in knowledge:
         row.append("original_pending_cohort" if row[0] in original_ids else "outside_original_cohort")
-    probe = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor",
-                            catalog["required_live_ancestor"], revision], check=False,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    live = probe.returncode == 0
+    required = catalog["required_live_ancestor"]
+    ancestry = operating_ancestor_status(root, required, revision)
+    live = ancestry == "verified"
     add(sheets, "Document Inventory", [
         "Path", "Area", "Knowledge ID", "Indexed title", "Indexed SHA-256", "Working SHA-256",
         "Index comparison", "Disposition", "Reason", "Census membership", "Census HEAD",
@@ -772,6 +788,7 @@ def validate_reconciliation(root, sheets, table_rows):
         raise ValueError("Unexpected new knowledge unit ID")
     return {
         "source_head": revision, "operating_ancestor_present": live,
+        "required_live_ancestor": required, "operating_ancestor_status": ancestry,
         "audited_paths": len(source_files), "registered_units": len(knowledge),
         "knowledge_dispositions": dict(Counter(r[11] for r in knowledge)),
         "imported_campaign_cases": len(cases) + retained["cases"],

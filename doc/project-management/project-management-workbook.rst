@@ -142,6 +142,33 @@ El recibo vincula la revisión, la huella del recalculado y los
 conteos verificados. No acredita el libro de una revisión posterior
 ni la cualificación del producto.
 
+Ascendencia histórica y disposición del libro
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``operating_ancestor_present`` indica si Git comprobó que el commit
+``required_live_ancestor`` de la conciliación de requisitos es ancestro
+del HEAD exportado. No indica si se pudieron generar, releer o cotejar
+las hojas. El recibo distingue ``required_object_unavailable``,
+``required_object_not_commit``, ``not_ancestor``, ``check_error`` y
+``verified``; sólo este último conserva el indicador en verdadero.
+
+En el corte ``d0adf663``, el repositorio no era superficial pero no
+contenía el objeto ``13aae673e58e478e7b4d98e19ac7b72e5c5384dc``.
+``git merge-base --is-ancestor`` devolvió 128, no 1. Por eso no se puede
+demostrar la relación; no se afirma divergencia ni pérdida universal.
+Véase :doc:`planning/continuity-loss-d05`. Para comprobar una copia
+local, usa el SHA requerido por el control y la revisión del recibo::
+
+   git cat-file -t "$required_live_ancestor"
+   git merge-base --is-ancestor "$required_live_ancestor" "$revision"
+
+La relectura estricta puede pasar para esa revisión y el libro seguir
+marcado como vista previa. No sustituye al libro operativo ni adjudica
+cualificación, C06, BLD07 o Quality Gate. Mantén AUD-DOC-01 y AUD-REV-01
+pendientes de reconciliar el corte. Las unidades en revisión semántica o
+reconciliación de revisión y las brechas de enlace individual de
+AUD-TRACE-01 deben resolverse con sus fuentes, no cambiando el marcador.
+
 Pendientes y portabilidad
 -------------------------
 
