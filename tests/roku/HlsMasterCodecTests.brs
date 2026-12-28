@@ -58,6 +58,16 @@ sub Main()
         CheckCodec("Media init map cannot coexist with master codec evidence", master + avc + "#EXT-X-MAP:URI=" + Chr(34) + "init.mp4" + Chr(34) + lf, "")
         CheckCodec("Shared independent segments tag does not invalidate master", master + "#EXT-X-INDEPENDENT-SEGMENTS" + lf + avc + avc3, "H.264/AVC")
     end if
+    if TestDeclaredResolution()
+        q = Chr(34)
+        prefix = "#EXT-X-STREAM-INF:BANDWIDTH=1000000,CODECS=" + q + "avc1.64001f" + q
+        suffix = lf + "res.m3u8" + lf
+        CheckCodec("Zero height is not usable variant evidence", master + prefix + ",RESOLUTION=1920x0" + suffix, "")
+        CheckCodec("Malformed dimensions cannot establish uniform AVC", master + avc + prefix + ",RESOLUTION=1920x1080p" + suffix, "")
+        CheckCodec("Conflicting resolution attributes cannot establish AVC", master + prefix + ",RESOLUTION=1920x1080,RESOLUTION=3840x2160" + suffix, "")
+        CheckCodec("Declared resolution remains a valid optional attribute", master + prefix + ",RESOLUTION=1920x1080" + suffix + avc, "H.264/AVC")
+        CheckCodec("Resolution-like text inside a group is not an attribute", master + prefix + ",AUDIO=" + q + "main,RESOLUTION=bad" + q + suffix, "H.264/AVC")
+    end if
     if TestManifestTrace()
         initTag = "#EXT-X-MAP:URI=" + Chr(34) + "fixture-private-init.mp4" + Chr(34) + lf
         m.top = {traceEvidence:true}
