@@ -133,3 +133,19 @@ privacidad, acceso autorizado, credenciales, destinos permitidos y
 autonomía Roku siguen vigentes. Las pruebas dirigidas de rutas,
 preferencia, presupuesto, puerto retirado y recuperación de escena
 siguen siendo sintéticas: no adjudican servicio real ni Roku físico.
+
+Propiedad de los auxiliares de formato
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El ciclo de símbolos descrito arriba corresponde al corte de lectura.
+En el siguiente corte, JsonEsc y CoerceInteger pasan sin cambios de
+implementación a PortalValueFormatting.brs. PortalSessionState y
+PortalApi consumen ese mismo módulo neutral; sesión ya no carga API
+para obtener esos auxiliares. El archivo queda en source/ porque
+BrighterScript requiere la definición tanto en el ámbito global como
+en los cinco XML consumidores. Los callbacks de renovación, la
+propiedad de las tareas y la política de acceso siguen intactos.
+
+El paso siguiente evalúa el separador entre el resultado de parseo
+y la entrega de sessionStale, con controles de respuesta válida,
+rechazo, expiración, escena ausente y propietario retirado.
