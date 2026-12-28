@@ -45,6 +45,7 @@ sub Main()
     OnAudioFormat(FmtEvent(m.video,"aac"))
     check_value("Installed replacement may publish matching formats", true, m.top.detectedVideoCodec = "H.264/AVC" and m.top.detectedAudioFormat = "aac")
     if CheckTerminalFormats() then CheckFormatAfterFailure()
+    if CheckFinishedFormats() then CheckFormatAfterFinish()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -67,4 +68,23 @@ sub CheckFormatAfterFailure()
     OnVideoFormat(FmtEvent(m.video,"hevc"))
     OnAudioFormat(FmtEvent(m.video,"eac3"))
     check_value("Replacement can publish fresh codec and audio evidence", true, m.top.detectedVideoCodec = "H.265/HEVC" and m.top.detectedAudioFormat = "eac3")
+end sub
+
+sub CheckFormatAfterFinish()
+    ' Un fin normal conserva el contenido y su mismo renderer.
+    m.vodPlaybackState = "PLAYBACK_FINISHED"
+    m.video.videoFormat = ""
+    m.video.audioFormat = ""
+    OnVideoFormat(FmtEvent(m.video,""))
+    OnAudioFormat(FmtEvent(m.video,""))
+    check_value("Finished VOD keeps its last observed video format", "hevc", m.top.detectedVideoFormat)
+    check_value("Finished VOD keeps its last observed audio format", "eac3", m.top.detectedAudioFormat)
+
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.video.content = {}
+    m.video.videoFormat = "avc"
+    m.video.audioFormat = "aac"
+    OnVideoFormat(FmtEvent(m.video,"avc"))
+    OnAudioFormat(FmtEvent(m.video,"aac"))
+    check_value("A later loading attempt still publishes its own formats", true, m.top.detectedVideoFormat = "avc" and m.top.detectedVideoCodec = "H.264/AVC" and m.top.detectedAudioFormat = "aac")
 end sub
