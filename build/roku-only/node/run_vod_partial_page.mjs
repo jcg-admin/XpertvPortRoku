@@ -110,7 +110,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map(row => row[1]);
-  assert.deepEqual(outcomes, envelope ? Array(56).fill("PASS") : totalContract ? Array(59).fill("PASS") : observerCase ? [...Array(52).fill("PASS"), ...Array(12).fill(requestedPhase === "observer-red" ? "FAIL" : "PASS")] : firstEmpty ? Array(54).fill("PASS") : completedOwner ? Array(54).fill("PASS") : emptyRetry ? Array(54).fill("PASS") : partialBack ? Array(55).fill("PASS") : retryFilter ? Array(54).fill("PASS") : categorySwitch ? Array(56).fill("PASS") : categoryRetirement ? Array(54).fill("PASS") : identityRows ? Array(3).fill("PASS") : phase === "red" ?
+  assert.deepEqual(outcomes, envelope ? Array(56).fill("PASS") : totalContract ? Array(59).fill("PASS") : observerCase ? [...Array(52).fill("PASS"), ...Array(12).fill(requestedPhase === "observer-red" ? "FAIL" : "PASS")] : firstEmpty ? Array(54).fill("PASS") : completedOwner ? Array(54).fill("PASS") : emptyRetry ? Array(54).fill("PASS") : partialBack ? Array(55).fill("PASS") : retryFilter ? Array(54).fill("PASS") : categorySwitch ? Array(59).fill("PASS") : categoryRetirement ? Array(54).fill("PASS") : identityRows ? Array(3).fill("PASS") : phase === "red" ?
     ["PASS","FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","PASS","PASS","FAIL","FAIL"] :
     phase === "retry-chain-red" ? [...Array(10).fill("PASS"), "FAIL", "FAIL"] : phase === "settings-red" ? [...Array(12).fill("PASS"), "PASS", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL"] :
     phase === "filtered-red" ? [...Array(21).fill("PASS"), "FAIL", "PASS"] :

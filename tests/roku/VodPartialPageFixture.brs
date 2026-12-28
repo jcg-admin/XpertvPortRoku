@@ -434,8 +434,18 @@ sub CheckActualVodCategorySwitch()
     check_value("New category starts page one without inheriting rows or retry", true, m.catIdx = 1 and m.items.Count() = 0 and m.vodPage = 0 and m.pendingVodPage = 1 and m.vodFailedPage = invalid and FormatJson(m.requests) = "[2,2,1]")
     OnVodPageResp(EventFor(previousRetry, {assetList:[{contentId:"late-old-category"}],totalSize:3}))
     check_value("Retired retry cannot consume the current category task", true, m.itemTask.IsSameNode(currentCategory) and m.items.Count() = 0 and m.gridState = "loading")
-    OnVodPageResp(EventFor(currentCategory, {assetList:[{contentId:"current-category"}],totalSize:1}))
-    check_value("Only the current category owns published rows", true, m.items.Count() = 1 and m.items[0].contentId = "current-category" and m.gridIdx = 0 and m.rowOffset = 0)
+    OnVodPageResp(EventFor(currentCategory, {assetList:[{contentId:"current-category"}, {contentId:"current-focus"}]}))
+    check_value("Only the current category owns published rows", true, m.items.Count() = 2 and m.items[0].contentId = "current-category" and m.gridIdx = 0 and m.rowOffset = 0)
+    m.gridIdx = 1
+    MaybeLoadMoreVod()
+    newContinuation = m.itemTask
+    OnVodPageError(EventFor(previousRetry, "timeout_20s"))
+    check_value("A retired category failure cannot disturb the new continuation", true, m.itemTask.IsSameNode(newContinuation) and m.vodFailedPage = invalid and m.items[m.gridIdx].contentId = "current-focus")
+    OnVodPageError(EventFor(newContinuation, "timeout_20s"))
+    check_value("Only the active failure keeps the new category retryable with its focused row", true, m.vodFailedPage = 2 and m.items.Count() = 2 and m.items[m.gridIdx].contentId = "current-focus")
+    RetryFailedVodPage()
+    OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"current-more"}]}))
+    check_value("Retry merges into the new category without moving the selected row", true, m.vodPage = 2 and m.items.Count() = 3 and m.items[m.gridIdx].contentId = "current-focus")
 end sub
 
 sub CheckEmptyCatalogRetry()
