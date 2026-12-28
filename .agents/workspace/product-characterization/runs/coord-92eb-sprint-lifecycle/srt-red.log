@@ -1,0 +1,8 @@
+PASS {"actual":2,"expected":2,"label":"Whitespace-only separator keeps two independent cues"}
+PASS {"actual":true,"expected":true,"label":"First cue does not display a second cue index or timestamp"}
+PASS {"actual":2,"expected":2,"label":"Ordinary empty separators remain supported"}
+PASS {"actual":"Dos","expected":"Dos","label":"Final cue still needs no terminating newline"}
+FAIL {"actual":false,"expected":true,"label":"CR-only subtitles retain block and multiline boundaries"}
+PASS {"actual":true,"expected":true,"label":"CRLF remains one line break rather than a block separator"}
+FAILURES= 1
+SUMMARY line-end-red 5 PASS 1 FAIL
