@@ -43,8 +43,23 @@ git fsck --strict --no-dangling
 
 # El contrato público de propuesta es la fuente de verdad para el corte LAB.
 contract=.agents/workspace/build-engineering/runs/coord-roku-lab-preflight/corrected-source/first-construction-for-review.json
-revision=$("$python" -B -c 'import json, sys
+registry=doc/project-management/planning/quality/roku-lab-builds.json
+revision=$("$python" -B -c 'from hashlib import sha256
+import json
 from pathlib import Path
-print(json.loads(Path(sys.argv[1]).read_bytes())["revision"])' "$contract")
+import sys
+contract, registry = map(Path, sys.argv[1:])
+records = json.loads(registry.read_bytes())["builds"]
+proposals = [r["alternative_for_review"] for r in records if r["id"] == "XPR-ROKU-LAB-0001"]
+raw = contract.read_bytes()
+if len(proposals) != 1 or Path(proposals[0]["contract"]) != contract:
+    raise SystemExit("Lab contract is not uniquely registered")
+proposal = proposals[0]
+if sha256(raw).hexdigest() != proposal["contract_sha256"]:
+    raise SystemExit("Lab contract SHA-256 differs from the registered bytes")
+revision = json.loads(raw)["revision"]
+if revision != proposal["revision"]:
+    raise SystemExit("Lab contract revision differs from the registered revision")
+print(revision)' "$contract" "$registry")
 sh build/roku/plan_package.sh check-plan "$revision" "$contract"
 printf '%s\n' 'Public verification complete; no package, admission or deployment'
