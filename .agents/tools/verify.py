@@ -75,12 +75,12 @@ def verify(dest, evolution_sha256=None):
                 codes[name] = None
         print(name, outcomes[name], codes[name])
 
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, development_channel(ROOT, APP) as app:
         py = sys.executable
         run("static", [TOOLS / "node_modules/.bin/bsc", "--createPackage", "false",
-                       "--copyToStaging", "false"], APP, tools=("node",))
+                       "--copyToStaging", "false"], app, tools=("node",))
         for mode in ("xml", "structure", "resources"):
-            run(mode, [py, __file__, "--check", mode], tools=("ffmpeg",) if mode == "resources" else ())
+            run(mode, [py, __file__, "--check", mode])
         run("source_inventory", [py, ".agents/tools/packages.py", "plan"])
         brs = ROOT.parent / ".xpr/node_modules/.bin/brs"
         for script in ("quality", "bridge", "windows_hls", "catalog", "subtitles", "probe", "audio"):
