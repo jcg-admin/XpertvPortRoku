@@ -475,6 +475,26 @@ sólo por segmentos EXT-X-GAP no se admite; puede elegirse una alternativa,
 sin descartar una lista mixta con segmentos reproducibles (8 y 94).
 Los controles fueron locales, sin proveedor ni dispositivo físico.
 
+La ficha de un episodio muestra «Sinopsis de la serie» sólo si
+hereda ese texto. La sinopsis propia tiene prioridad y no recibe la
+etiqueta (11 controles dirigidos y 33 de regresión). En audio,
+un identificador numérico en ``currentTrack`` se normaliza con la
+misma regla que el inventario (10 y 161); esto no identifica el
+tipo que entrega un Roku físico.
+
+Si el origen Vivo principal cambia después de la primera ventana a
+una lista con EXT-X-MAP o a un máster, el proxy conserva la última
+ventana y señala que puede ser necesaria la recuperación nativa,
+sin publicar un error inmediato. Una alternativa reproducible
+retira esa señal (44 y 131). Durante la conexión a Portal, si no
+se pudo programar otro intento, ya no se muestra actividad; se
+conserva el diagnóstico sin cambiar la política de reintentos
+(9 y 35). Son controles locales sin dispositivo ni proveedor real.
+
+Al iniciar VOD, un aviso de retroceso encolado sólo actúa si el
+origen real sigue correspondiendo (13 controles dirigidos y 87
+relacionados).
+
 Matriz sintética para discriminar VOD
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -667,6 +687,11 @@ medidos por reloj monotónico. Tras el plazo devuelve 404 si el archivo
 sigue ausente. Cada espera comprueba el dueño y el productor activo;
 un retroceso del reloj civil no extiende el plazo. Pasaron 32 controles
 C# 5 en Linux; el arnés net48 sólo compiló.
+
+Si falla la apertura del listener o el inicio de su trabajador,
+Bridge libera su propio candidato. STOP desvincula el listener
+antes de cerrar el socket. Se verificaron 13 controles C# 5 y nueve
+en loopback; el arnés net48 compiló, pero no se ejecutó.
 
 La salida por software se probó con video sintético: 1080p60 se redujo
 a 30 fps con AVC High 4.1 y AAC estéreo. Las cadencias 29.97, 25
