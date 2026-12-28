@@ -58,32 +58,32 @@ function ReadVodRange(ut as Object, port as Object, outPath as String, lo as Lon
         if m.top.cancelled then exit for
         if type(msg) = "roUrlEvent"
             if msg.GetResponseCode() <> 206 then return invalid
-            hdrs = msg.GetResponseHeaders()
-            if hdrs = invalid then return invalid
-            ' Rechazar contradicciones visibles; no inferir cabeceras
-            ' que el mapa ya haya colapsado ni fuerza del validador.
+            hdrs = msg.GetResponseHeadersArray()
+            if Type(hdrs) <> "roArray" then return invalid
             etag = ""
             etagSeen = false
-            for each hk in hdrs
-                if LCase(hk) = "etag"
-                    value = SafeStr(hdrs[hk])
+            total = 0&
+            info = invalid
+            for each field in hdrs
+                if Type(field) <> "roAssociativeArray" or field.Count() <> 1 then return invalid
+                key = field.Keys()[0]
+                name = LCase(key)
+                value = field[key]
+                if name = "etag"
+                    if Type(value) <> "String" and Type(value) <> "roString" then return invalid
                     if etagSeen and etag <> value then return invalid
                     etag = value
                     etagSeen = true
-                end if
-            end for
-            total = 0&
-            info = invalid
-            for each hk in hdrs
-                if LCase(hk) = "content-range"
+                else if name = "content-range"
+                    if Type(value) <> "String" and Type(value) <> "roString" then return invalid
                     if info = invalid
                         info = CreateObject("roFileSystem").Stat(outPath)
                         if info = invalid then return invalid
                         if info.size = invalid or info.size > 131072 then return invalid
                     end if
-                    rangeTotal = VodRangeTotal(msg.GetResponseCode(), hdrs[hk], lo, hi, info.size)
+                    rangeTotal = VodRangeTotal(msg.GetResponseCode(), value, lo, hi, info.size)
                     if rangeTotal = 0& then return invalid
-                    ' Comparar todos los rangos visibles antes de leer el cuerpo.
+                    ' La colección preserva también campos con el mismo nombre.
                     if total <> 0& and total <> rangeTotal then return invalid
                     total = rangeTotal
                 end if
