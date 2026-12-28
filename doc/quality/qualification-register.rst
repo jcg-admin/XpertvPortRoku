@@ -10,6 +10,30 @@ Registro de cualificación
 
 La fuente estructurada de los casos W01 es ``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0016/qualification-results.json``; de W03, ``.agents/workspace/build-engineering/runs/provisioning-inc-0013/activities.json``; y de W02, el Result Contract externo preservado en ``research/runs/coord-doc-consolidation/``. Se distinguen las reproducciones de Coordinación de los resultados solo reportados.
 
+Revisión independiente del incremento
+--------------------------------------
+
+Antes de editar, Coordinación asigna al dueño y a Calidad mediante el
+contrato existente. Pueden trabajar en paralelo con revisiones exactas
+y copias aisladas, sin compartir rutas de escritura. Si el incremento
+afecta permisos, secretos o procedencia, asigna una revisión de
+seguridad a una instancia de Calidad distinta del autor.
+
+El autor entrega el diff y la evidencia por criterio; el verificador
+declara la revisión, entorno, comando, código de salida y control
+negativo, y enlaza la evidencia reproducible desde el registro y la RTM
+existentes. Si cambia el árbol integrado, vuelve a comprobar el alcance
+afectado. No abras otro registro o libro. No incluyas secretos ni
+insumos privados al explicar un hallazgo.
+
+Informa qué pasó, qué falló, qué bloquea el alcance y qué no se
+ejecutó (``NOT_RUN``); no conviertas una revisión documental en un
+resultado nativo. Un fallo bloqueante se devuelve con un caso
+reproducible y la condición de revalidación. Un resultado conforme de
+Calidad acredita sólo el alcance probado: Coordinación decide la
+integración y Dirección conserva las autorizaciones de aceptación,
+construcción, instalación, prueba física y distribución.
+
 Roku: 14 contratos
 ------------------
 
