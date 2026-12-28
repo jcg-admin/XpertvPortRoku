@@ -23,6 +23,7 @@ case "$base" in
 esac
 if [ "$valid" = false ] || [ "${#base}" -ne 40 ] ||
     [ "$base" = "$head" ] ||
+    [ "$(git -c protocol.allow=never cat-file -t "$base" 2>/dev/null)" != commit ] ||
     ! git -c protocol.allow=never merge-base --is-ancestor "$base" "$head"; then
     printf '%s\n' 'Expected an exact Git integration base ancestral to HEAD' >&2
     exit 2
