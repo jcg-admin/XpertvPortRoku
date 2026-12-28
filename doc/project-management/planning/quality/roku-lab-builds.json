@@ -57,7 +57,11 @@
         "contract": ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/corrected-source/first-construction-for-review.json",
         "contract_sha256": "5ae38a26f83ddfcc0c4ffe7fa3b21d2b7e8908f4a89774ad242a5bedb18703d8",
         "gate_proposal": ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/corrected-source/evidence-for-review.json",
-        "gate_result": ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/corrected-source/gate-decision.json"
+        "gate_result": ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/corrected-source/gate-decision.json",
+        "source_reproducibility": {
+          "state": "local_verified_native_recheck_pending",
+          "receipt": ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/plan-reconciliation.json"
+        }
       }
     }
   ]

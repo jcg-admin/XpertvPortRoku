@@ -25,7 +25,7 @@
         ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/unpublished-message-repair.json"
       ],
       "done": "Consolidar cadena hasta be8bb8b y sucesores autorizados.",
-      "residual": "Dirección confirmó 512a5438 en la rama operativa. Los dos bundles desde 92eb592d suman 30 commits; los nuevos incrementos no repiten entregas.",
+      "residual": "Dirección confirmó c6342256 en la rama operativa, 11 commits desde 512a5438. Conservar el corte de laboratorio e79c2c91 separado de la punta publicada.",
       "priority": "P0"
     },
     {
@@ -275,7 +275,8 @@
         ".agents/workspace/build-engineering/runs/coord-own-2057-without-ota/evidence-for-review.json",
         ".agents/workspace/build-engineering/runs/coord-own-2057-without-ota/contract-comparison.json",
         ".agents/workspace/build-engineering/runs/coord-own-2057-without-ota/quality-gate.json",
-        "doc/project-management/planning/quality/roku-lab-builds.json"
+        "doc/project-management/planning/quality/roku-lab-builds.json",
+        ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/plan-reconciliation.json"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
       "residual": "El corte 90d68237 es histórico. Dirección habilitó preparar LAB-0001 sólo en 512a5438. El plan owned-roku se detiene ante el localizador de loopback duplicado; no hay admisión, contrato ejecutable ni autorización de construcción.",
@@ -285,6 +286,11 @@
           "id": "ROKU-LAB-PREFLIGHT",
           "state": "blocked",
           "done": "Reproducir dos inventarios owned-roku idénticos y someter los tres criterios del Gate y la identidad del contrato a Dirección; mantener la revisión exacta."
+        },
+        {
+          "id": "ROKU-LAB-CROSS-PLATFORM-INPUTS",
+          "state": "in_progress",
+          "done": "Comparar los 121 tamaños y SHA-256 del corte propuesto e79c2c91 con check-plan, sin construir. Linux con checkout LF y CRLF coincide; falta revalidar Windows nativo y adjudicar el corte y las huellas."
         }
       ]
     },
