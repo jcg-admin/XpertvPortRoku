@@ -1,0 +1,38 @@
+/** Ejecuta presentación, selección y favoritos reales con nodos sintéticos. */
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join, resolve} from "node:path";
+const [source, brs] = process.argv.slice(2);
+assert.ok(source && brs);
+const read = name => readFileSync(join(source, name), "utf8");
+const home = read("components/HomeScreen.brs");
+function routine(name, optional = false) {
+  const match = home.match(new RegExp("^(sub|function) " + name +
+    "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "m"));
+  if (!optional) assert.ok(match, name);
+  return match?.[0] ?? "";
+}
+const code = ["PlayLiveItem", "MakeLiveBrowser", "Select_", "ToggleFav", "ToggleFavItem",
+  "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId"].map(name => routine(name));
+const theme = read("source/VisualTheme.brs");
+for (const name of ["HasActiveLivePreview", "LivePreviewRow"]) code.push(routine(name, true));
+code.push(...theme.split("\n").filter(line => /^function THEME_/.test(line)));
+code.push(theme.match(/^function Tern\([^\n]*\)[\s\S]*?^end function/m)[0]);
+code.push(...["LivePreviewOwnerFixture.brs", "check_value.brs"].map(name =>
+  readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8")));
+const work = mkdtempSync(join(tmpdir(), "xpr-live-preview-owner-"));
+try {
+  const program = join(work, "Probe.brs");
+  writeFileSync(program, code.join("\n"));
+  const result = spawnSync(resolve(brs), ["-r", work, program], {encoding:"utf8", timeout:15000});
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  process.stdout.write(result.stdout);
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(10).fill("PASS"));
+  assert.match(result.stdout, /^FAILURES= 0\s*$/m);
+} finally {
+  rmSync(work, {recursive:true, force:true});
+}

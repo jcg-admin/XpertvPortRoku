@@ -1,0 +1,131 @@
+sub Main()
+    m.failures = 0
+    PreparePreview(false)
+    list = m.items
+    m.gridIdx = 1
+    MakeLiveBrowser()
+    CheckActiveCard("Browsing a different row keeps the active card", "Active", "FIRST CATEGORY", "active-logo", "Pantalla completa")
+    check_value("Browsing keeps the highlighted row separate from the playing channel", true, m.gridIdx = 1 and m.player.channelCode = "active")
+    m.gridArea.children = []
+    m.items = [list[1]]
+    m.catIdx = 1 : m.gridIdx = 0
+    MakeLiveBrowser()
+    CheckActiveCard("The active card survives when its row is absent", "Active", "FIRST CATEGORY", "active-logo", "Vista previa activa")
+    m.previewBtnIdx = 1
+    Select_()
+    check_value("Preview Favorite stores the active channel and its original category", true, m.favList.Count() = 1 and m.favList[0].channelCode = "active" and m.favList[0]._favColumnId = 10 and m.player.isFavorite)
+    m.previewBtnIdx = 0
+    Select_()
+    check_value("Preview primary cannot retune or maximize against an absent playing row", true, not m.liveFullscreen and m.opened.Count() = 0 and m.player.channelCode = "active")
+    m.items = list
+    m.catIdx = 0 : m.gridIdx = 1
+    Select_()
+    check_value("Fullscreen retains the owner and aligns the index used by fullscreen actions", true, m.liveFullscreen and m.player.displayMode = "fullscreen" and m.gridIdx = 0 and m.opened.Count() = 0)
+    m.gridIdx = 1
+    m.region = "grid_fav"
+    Select_()
+    check_value("The list favorite action still targets the highlighted channel", true, m.favs.candidate <> invalid)
+    m.gridIdx = 1
+    m.region = "grid"
+    m.opened = []
+    Select_()
+    check_value("Explicit list OK still targets the highlighted channel", true, m.opened.Count() = 1 and m.opened[0] = "candidate")
+    PreparePreview(true)
+    m.items = [{channelCode:"candidate",name:"Candidate",logo:"candidate-logo"}]
+    m.catIdx = 1 : m.gridIdx = 0 : m.previewBtnIdx = 1
+    Select_()
+    check_value("Browsing a public category cannot favorite an active protected channel", 0, m.favList.Count())
+    m.player.visible = false
+    MakeLiveBrowser()
+    card = m.gridArea.children[0]
+    check_value("Without an active player the preview describes the selected candidate", true, HasCardText(card, "Candidate") and HasCardText(card, "Sintonizar canal") and card.children[3].uri = "candidate-logo")
+    print "FAILURES="; m.failures
+end sub
+sub PreparePreview(protected as Boolean)
+    m.NAV = [{id:"vivo"}] : m.navIdx = 0
+    m.categories = [{id:10,name:"First category",adult:protected},{id:20,name:"Second category"}]
+    m.catIdx = 0 : m.gridIdx = 0 : m.rowOffset = 0 : m.gridState = "ready"
+    m.region = "preview" : m.previewBtnIdx = 2
+    m.items = [{channelCode:"active",name:"Active",logo:"active-logo"},{channelCode:"candidate",name:"Candidate",logo:"candidate-logo"}]
+    m.player = {} : m.content = {} : m.rail = {} : m.liveCatOverlay = {}
+    m.gridArea = {children:[],CreateChild:MakeNode}
+    m.favs = {} : m.favList = [] : m.opened = []
+    m.recoveryGeneration = 0 : m.recoveryInternal = false
+    PlayLiveItem(0, false)
+end sub
+sub CheckActiveCard(label as String, name as String, category as String, logo as String, action as String)
+    card = m.gridArea.children[0]
+    check_value(label, true, HasCardText(card, name) and HasCardText(card, category) and HasCardText(card, action) and not HasCardText(card, "Sintonizar canal") and card.children[3].uri = logo)
+end sub
+function HasCardText(card as Object, value as String) as Boolean
+    for each child in card.children
+        if child.text = value then return true
+    end for
+    return false
+end function
+function MakeNode(kind as String) as Object
+    node = {kind:kind,children:[],CreateChild:MakeNode}
+    m.children.Push(node)
+    return node
+end function
+sub SetupPoster(node as Object, item as Dynamic, x as Integer, y as Integer, mode as String)
+    if Type(item) = "roAssociativeArray" then node.uri = item.logo else node.uri = item
+end sub
+function FirstImageUrl(item as Object) as String
+    return item.logo
+end function
+function ThemeFont(size as Integer, bold as Boolean) as String
+    return ""
+end function
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value.ToStr()
+end function
+function IsValidStr(value as String) as Boolean
+    return value <> ""
+end function
+function CategoryDisplayName(cat as Object) as String
+    return cat.name
+end function
+function IsFavCat(cat as Object) as Boolean
+    return false
+end function
+function IsCatAdult(cat as Object) as Boolean
+    return cat.adult = true
+end function
+function CoerceInteger(value as Dynamic) as Integer
+    return Int(value)
+end function
+function IsChannelFav(item as Object) as Boolean
+    return m.favs[ItemCode(item)] <> invalid
+end function
+function IsViewingFavorites(section as String) as Boolean
+    return false
+end function
+function LiveStableId(item as Object) as String
+    return item.channelCode
+end function
+function LiveProviderId() as String
+    return "synthetic"
+end function
+sub OpenItem(index as Integer)
+    m.opened.Push(m.items[index].channelCode)
+end sub
+sub RecoveryCancel()
+end sub
+sub RecoveryWatch(kind as String, seconds as Integer)
+end sub
+sub HistoryAdd(item as Object, kind as String)
+end sub
+sub FavSave()
+end sub
+sub RefreshFavCategoryLabel()
+end sub
+sub ShowUiNotice(message as String)
+end sub
+sub RenderRail()
+end sub
+sub RenderCategories()
+end sub
+sub RenderGrid()
+end sub
