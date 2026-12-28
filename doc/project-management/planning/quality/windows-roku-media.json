@@ -1,0 +1,135 @@
+{
+  "record": "XPR-WIN-7B58CA63-ROKU-MEDIA",
+  "revision": "7b58ca63303d3269d218d1db26f7876a247f827b",
+  "platform": "windows-x64",
+  "disposition": "VERIFIED_WINDOWS_SYNTHETIC_MEDIA_SCOPED",
+  "archive": {
+    "name": "xpr-windows-7b58ca63-roku-media-verification.zip",
+    "sha256": "2610ee5f50cadd6e9fb56f69b6193dd1921606e3f471435892de3e8be8794061",
+    "entries_verified": 24,
+    "library_file_id": "libfile_84b6daf28c208191968f45f5b1648a98"
+  },
+  "authority": {
+    "role": "Direccion",
+    "scope": "operator_supplied_run"
+  },
+  "checks": {
+    "node-version": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "4d651b2d785d671b69d98ad5f273f3c109c8cf9e4e605d8070f9e2ccc91c5f02"
+    },
+    "brs-version": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "fd0ffde4149bd15f8b246e0625bad7ae9dee486ce63e9b87632f1457bae2c781"
+    },
+    "media-integrity": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "c3ce9880004aa6cce25ec02d75713028b00bd4513d1342afd0dd57c00a247171"
+    },
+    "ffmpeg-version": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "de65c12c4199b31939e91c2f79a90df5da67d7a4febb90671053b4c42b6f1dcd"
+    },
+    "ffprobe-version": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "5eeff95be9a517a65f1f8d347189d5447fdc1d6090bb1f42378a537191cd11b1"
+    },
+    "roku-source": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e4f5618f8d036b5656f02c65a62896be8ca84b68a45a9f4d62752722c71a5ae7"
+    },
+    "media-loopback": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "3da73f95762cbfefc07c38e2f42204067faa82ecd33cab3693a59e4b1179599c"
+    }
+  },
+  "supplemental_console": {
+    "npm": "10.9.2",
+    "brs_restored_packages": 187,
+    "bsc_restored_packages": 103,
+    "source": "OPERATOR_OBSERVED_NOT_ARCHIVED"
+  },
+  "toolchain": {
+    "node": "22.16.0",
+    "brs": "0.45.0",
+    "bsc": "0.73.9",
+    "media_version": "n8.1.4-45-gf8dfad3613",
+    "media_archive_sha256_pinned": "9bf7d2ae22d288781bbd7482513df23b7b1dd95b4e0cece97d7bfd0185239945",
+    "media_manifest_sha256_reconstructed": "6158024fb01c6a6888fe15ac327c2430c89fe2326de472097864212292dd7a51",
+    "reported_sha256": {
+      "node.exe": "c5ff4c736112dd483c750fd4149d30c8a116db1a49b8b3ec88be4b65e6c86c19",
+      "cli.js": "fb7709e25fcca7184051c377f0b381d0ecda1783ca364e96f7279c6f6e82569d",
+      "ffmpeg.exe": "ae6440227f1f0c5f3b49d298e55833761605c74145d3ba23fc0b8a34815e0459",
+      "ffprobe.exe": "9027dcf01ea02e366859bd4fcfa143b6b4b87993f8d51c12f169485101916cf1",
+      "brs/package-lock.json": "e7dbcfcbdb224340e3d21c17ec611fda181273cf675b0415366265279da3c7b9",
+      "bsc/package-lock.json": "2b1e1e9e72cf850ed0589d2d9e955f65f08bb8ab0312a34438130b62015199e8"
+    },
+    "binaries_reexecuted": false
+  },
+  "compile": {
+    "entries": 122,
+    "checkout_projection": "git_core_autocrlf_true",
+    "input_sha256": "00388736c5abf530eb732f1c56f23ec6ecfe7b3e1e51233df3ef8231627408b9",
+    "profile_sha256": "0a36705ec790bd1ff8e8eb59f937c15cec237b61f6b670ce8a59cbd9e1821c8c",
+    "bsc_lock_sha256": "2b1e1e9e72cf850ed0589d2d9e955f65f08bb8ab0312a34438130b62015199e8",
+    "brs_lock_sha256": "e7dbcfcbdb224340e3d21c17ec611fda181273cf675b0415366265279da3c7b9"
+  },
+  "synthetic": {
+    "formats": [
+      {
+        "path": "/direct.MP4",
+        "format": "mp4",
+        "transport": "progressive_mp4",
+        "observedContainer": "mp4",
+        "decode": "PASS"
+      },
+      {
+        "path": "/ts/index.m3u8",
+        "format": "hls",
+        "transport": "hls_mpegts",
+        "observedContainer": "hls",
+        "decode": "PASS"
+      },
+      {
+        "path": "/fmp4/index.m3u8",
+        "format": "hls",
+        "transport": "hls_fmp4",
+        "observedContainer": "hls",
+        "decode": "PASS"
+      },
+      {
+        "path": "/progressive.ts",
+        "format": "ts",
+        "transport": "progressive_mpegts",
+        "observedContainer": "mpegts",
+        "decode": "PASS"
+      }
+    ],
+    "requests": 55,
+    "http_status_counts": {
+      "200": 48,
+      "404": 7
+    },
+    "controls": [
+      "finalSegmentLoss",
+      "fmp4InitLoss",
+      "fmp4FragmentTruncation",
+      "directMp4Metadata"
+    ],
+    "clean_checkout": true
+  },
+  "native_reexecuted": false,
+  "product_acceptance": false,
+  "physical": "NOT_RUN",
+  "native_video_node": "NOT_RUN",
+  "product_build": "NOT_RUN",
+  "deployment": "NOT_RUN",
+  "successor": "REVALIDATION_REQUIRED"
+}
