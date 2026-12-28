@@ -1,16 +1,15 @@
 Monolito modular Roku por componente
 ====================================
 
-:Inventario actual: ``c9db16d0``.
+:Inventario actual: ``70f48918``.
 :Alcance: estructura interna del canal; no acredita ejecución física.
 
 XuperTV Roku sigue siendo un solo canal SceneGraph. Agrupa el XML,
 BrightScript y colaboradores privados con el componente que los compone,
 no por el tipo de archivo ni por el mecanismo de ejecución. Conserva
 fuera del propietario los productores compartidos y las integraciones
-con contrato independiente. La migración anterior retiró ``Tasks/``,
-pero los grupos raíz ``playback/*`` todavía separan a los trabajadores
-privados de su propietario real.
+con contrato independiente. La primera migración ya ubicó los productores privados y sus
+coordinadores bajo ``VideoPlayer/`` y separó el sondeo compartido.
 
 Primer corte: VideoPlayer
 -------------------------
@@ -137,6 +136,75 @@ Bridge y el sondeo de códec. No muevas vistas ni módulos de
 ``source/`` sólo por su nombre: inventaría sus consumidores primero.
 Agrupa los seis colaboradores junto a su propietario sin introducir
 carpetas genéricas ni anticipar más extracciones.
+
+Fronteras de source y pruebas
+----------------------------
+
+El inventario de ``source/`` comprende 39 scripts en esta revisión.
+La evidencia inicial son los URI declarados por los XML productivos:
+24 scripts de carga única, 13 de carga múltiple y dos sin carga
+explícita desde un XML. Importar un archivo no prueba que cada función
+se use; antes de moverlo, verifica las llamadas, el alcance de
+arranque y los consumidores externos a la composición.
+
+* **Arranque y atribución.** ``Main.brs`` es el punto de entrada
+  del canal: crea ``roSGScreen``, abre ``MainScene`` y espera
+  al cierre. No pertenece a la carpeta de esa escena. En
+  ``BrandAttribution.brs`` no se encontraron URI XML ni llamadas
+  productivas directas a sus dos funciones públicas. No reasignes
+  ni elimines ese archivo por el resultado de la búsqueda: verifica
+  antes la atribución y sus consumidores de admisión.
+* **Candidatos propios de HomeScreen.** Sólo su XML carga ``CatalogSelection``, ``CatalogViewport``,
+  ``CategoryRailLayout``, ``LiveGuideLayout``,
+  ``VodBadgeLayout``, ``VodCatalogPageData``,
+  ``VodMetadataPresentation`` y ``VodSeasonPresentation``.
+  Las llamadas a ``ResolveCatalogSelection`` y
+  ``CatalogViewportOffset`` también residen en ``HomeScreen.brs``.
+  Son candidatos de un corte separado del traslado de los seis
+  colaboradores de ``components/``.
+* **Otros candidatos de carga única.** ``MainScene`` carga
+  ``DeviceFeatureFlags`` y ``SceneOverlayNavigation``;
+  ``SettingsScreen``, los tres scripts propios
+  ``SettingsCodecPresentation``, ``SettingsConnectionPresentation``
+  y ``SettingsOptionNavigation``. ``VideoPlayer`` carga
+  ``NativeAudioTracks``, ``VideoBridgeFactory``,
+  ``VodAudioPreference``, ``VodFallbackSelection`` y
+  ``VodRouteContext``; ``ManifestProxy`` carga
+  ``ManifestWindowLayout``, y ``TsAudioProxy`` carga
+  ``TsAudioLanguagePolicy`` y ``TsProgramTables``.
+  Los tres scripts de ``PortalRequestTask`` son
+  ``PortalAttemptBudget``, ``PortalRequestCandidates`` y
+  ``PortalResponsePolicy``: podrían quedar en su frontera Portal,
+  no junto a la vista que solicita una operación.
+* **Contratos compartidos.** ``PortalApi``, ``PortalIdentityHelpers``,
+  ``PortalRouting`` y ``PortalSessionState`` se cargan desde
+  ``MainScene``, ``HomeScreen``, ``VideoPlayer``,
+  ``DebugScreen`` y ``CodecProbeTask``. La API entrega el
+  transporte/resultado de operaciones a distintos dueños; el estado
+  y la persistencia de sesión no son privados del consumidor que los
+  consulta. ``ManifestProxyEndpoint`` enlaza a
+  ``VideoPlayer`` con ``ManifestProxy``; si se mueve,
+  ambos URI cambian juntos dentro de esa frontera. Otros contratos
+  compartidos son ``ChannelUtilities``, ``HardwareCapabilities``,
+  ``ProtocolAndParentalControls``, ``VisualTheme``,
+  ``ClockDisplay``, ``DebugStatusPresentation``,
+  ``AppTitleVersionLabel`` y ``HelpContent``. No los dupliques
+  ni construyas una carpeta comodín sólo para sacarlos de ``source/``.
+
+En Playlet la decisión también depende del propietario y del alcance:
+``playlet-app/src/source/Main.bs`` conserva el arranque,
+``AppManager.spec.bs`` vive junto a ``AppManager.bs``, y
+``playlet-lib/src/components/VideoPlayerDev/tests/`` reúne
+``VideoPlayerDevSeam.spec.bs`` y su doble XML/BrightScript. No hay
+una regla universal de que todas las pruebas deban vivir junto al
+producto. XuperTV mantiene ``tests/roku/`` fuera del paquete y separa
+allí las pruebas que usan componentes productivos, el loopback y la
+ejecución nativa. Si conviene agrupar una suite de dueño único, hazlo
+dentro de ese árbol no productivo y actualiza sus ejecutores y rutas
+en el mismo corte. Una prueba que cruza catálogo y reproducción se
+identifica por el flujo comprobado, no por la carpeta de cada archivo
+ejecutado. No copies la convención de Playlet si altera admisión,
+descubrimiento o empaquetado de las pruebas de XuperTV.
 
 Contraste comprobado con Playlet 0.48.11
 ----------------------------------------
