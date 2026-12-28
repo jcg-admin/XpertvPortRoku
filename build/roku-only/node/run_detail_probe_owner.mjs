@@ -25,6 +25,7 @@ const parts = [routine(player, "OnDetailCodecProbeResult"), routine(player, "Ret
   `function IncludeSeriesReturn() as Boolean\nreturn ${phase !== "red"}\nend function`,
   readFileSync(new URL("detail_probe_owner_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+if (player.includes("sub RetireVodDetailProbe(")) parts.push(routine(player, "RetireVodDetailProbe"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
   const program = join(dir, "probe.brs");

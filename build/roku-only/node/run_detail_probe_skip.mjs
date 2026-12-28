@@ -8,7 +8,9 @@ import { join, resolve } from "node:path";
 const [brs, path] = process.argv.slice(2);
 assert.ok(brs && path, "Usage: run_detail_probe_skip.mjs <brs> <HomeScreen.brs>");
 const source = readFileSync(path, "utf8");
-const routines = ["ProbeDetailItemCodec", "OnDetailCodecProbeResult"].map(name => {
+const names = ["ProbeDetailItemCodec", "OnDetailCodecProbeResult"];
+if (source.includes("sub RetireVodDetailProbe(")) names.push("RetireVodDetailProbe");
+const routines = names.map(name => {
   const match = source.match(new RegExp(
     "^sub " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end sub", "m"));
   assert.ok(match, name);

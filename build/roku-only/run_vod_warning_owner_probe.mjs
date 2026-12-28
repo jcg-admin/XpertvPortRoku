@@ -7,7 +7,8 @@ import { join, resolve } from "node:path";
 const [brs, source, phase = "green"] = process.argv.slice(2);
 assert.ok(["green", "red", "probe-close"].includes(phase));
 const app = readFileSync(source, "utf8");
-const code = ["OnVodDetailWarning", "CloseVodDetail", ...(phase !== "red" ? ["RetireVodDetailWarning"] : []), ...(app.includes("sub RetireVodDetailTask(") ? ["RetireVodDetailTask"] : [])].map((name) => {
+const probeCleanup = app.includes("sub RetireVodDetailProbe(") ? ["RetireVodDetailProbe"] : [];
+const code = [...probeCleanup,"OnVodDetailWarning", "CloseVodDetail", ...(phase !== "red" ? ["RetireVodDetailWarning"] : []), ...(app.includes("sub RetireVodDetailTask(") ? ["RetireVodDetailTask"] : [])].map((name) => {
   const match = app.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "im"));
   assert.ok(match, name);
   return match[0];

@@ -2529,13 +2529,17 @@ sub OnGridCodecProbeDone(event as Object)
     end if
 end sub
 
-sub ProbeDetailItemCodec(item as Object, seriesMode = false as Boolean, seriesId = "" as String)
+sub RetireVodDetailProbe()
     previousProbe = m.detailProbeTask
     m.detailProbeTask = invalid
     if previousProbe <> invalid
         previousProbe.UnobserveField("probeResult")
         previousProbe.control = "STOP"
     end if
+end sub
+
+sub ProbeDetailItemCodec(item as Object, seriesMode = false as Boolean, seriesId = "" as String)
+    RetireVodDetailProbe()
     if item = invalid then return
     if VodCodecForItem(item) <> "" then return
     cid = SafeStr(item.contentId)
@@ -2757,11 +2761,7 @@ end sub
 sub CloseVodDetail()
     RetireVodDetailWarning()
     RetireVodDetailTask()
-    if m.detailProbeTask <> invalid
-        m.detailProbeTask.UnobserveField("probeResult")
-        m.detailProbeTask.control = "STOP"
-        m.detailProbeTask = invalid
-    end if
+    RetireVodDetailProbe()
     m.vodDetailMode = ""
     m.vodDetailOverlay.visible = false
     m.vodDetailOverlay.RemoveChildren(m.vodDetailOverlay.GetChildren(-1, 0))
@@ -3054,12 +3054,7 @@ sub OpenVodEpisodeDetail(ep as Object)
     ProbeDetailItemCodec(ep, true, seriesId)
 end sub
 sub ReturnToVodSeriesDetail()
-    previousProbe = m.detailProbeTask
-    m.detailProbeTask = invalid
-    if previousProbe <> invalid
-        previousProbe.UnobserveField("probeResult")
-        previousProbe.control = "STOP"
-    end if
+    RetireVodDetailProbe()
     m.vodDetailMode = "series"
     m.vodDetailItem = m.vodDetailSeries
     m.vodDetailData = m.vodDetailSeriesData
