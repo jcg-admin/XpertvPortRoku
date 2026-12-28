@@ -6,12 +6,14 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "player-red", "player-green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "player-red", "player-green", "catalog-transfer-green"].includes(phase));
 const player = phase.startsWith("player-");
+const catalogTransfer = phase === "catalog-transfer-green";
 const component = player ? "VideoPlayer" : "HomeScreen";
 const names = player ? ["FlashAV", "HideAV"] : ["ShowUiNotice", "OnUiNoticeHide"];
 const app = readFileSync(join(source, "components", component + ".brs"), "utf8");
 if (player && app.includes("sub ClearAvFeedback(")) names.push("ClearAvFeedback");
+if (catalogTransfer) names.push("SetSection");
 const code = names.map(name => {
   const found = [...app.matchAll(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "gm"))];
   assert.equal(found.length, 1, name);
@@ -24,7 +26,7 @@ const fixtures = [player ? "PlayerAvNoticeOwnerFixture.brs" : "UiNoticeOwnerFixt
 const dir = mkdtempSync(join(tmpdir(), "xpr-ui-notice-"));
 try {
   const script = join(dir, "Probe.brs");
-  writeFileSync(script, [code.replace(constructor, "NewNoticeTimer()"), ...fixtures].join("\n"));
+  writeFileSync(script, [code.replace(constructor, "NewNoticeTimer()"), `function IncludeCatalogTransfer() as Boolean\nreturn ${catalogTransfer}\nend function`, ...fixtures].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", dir, script], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
@@ -34,6 +36,7 @@ try {
   const expected = {
     red: ["PASS", "FAIL", "FAIL", "FAIL"],
     green: Array(4).fill("PASS"),
+    "catalog-transfer-green": Array(6).fill("PASS"),
     "player-red": ["PASS", "FAIL", "FAIL", "FAIL", "FAIL", "FAIL"],
     "player-green": Array(6).fill("PASS"),
   }[phase];

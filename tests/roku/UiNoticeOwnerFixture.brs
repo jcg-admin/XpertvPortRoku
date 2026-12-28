@@ -34,5 +34,42 @@ sub Main()
     check_value("Current expiry clears its notice and retires its timer", true, m.uiNotice = "" and m.uiNoticeTimer = invalid and m.headerRenders = 3)
     OnUiNoticeHide(TimerFire(current))
     check_value("Duplicate expiry does not render again", 3, m.headerRenders)
+    if IncludeCatalogTransfer() then CheckCatalogTransfer()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub RetireCatalogItemTask()
+end sub
+sub RetireSearchTask()
+end sub
+function IsLiveSection(sectionId as String) as Boolean
+    return sectionId = "vivo"
+end function
+function IsCatAdult(category as Object) as Boolean
+    return false
+end function
+sub ClosePlayer()
+end sub
+function Tern(condition as Boolean, yes as Dynamic, no as Dynamic) as Dynamic
+    if condition then return yes
+    return no
+end function
+sub RenderRail()
+end sub
+sub LoadCategoriesForSection()
+    RenderHeader()
+end sub
+sub CheckCatalogTransfer()
+    m.NAV = [{id:"vod"}, {id:"history"}]
+    m.navIdx = 0
+    m.player = {visible:false}
+    m.savedLiveCatIdx = 0
+    ShowUiNotice("Filtro: Solo AVC")
+    outgoing = m.uiNoticeTimer
+    SetSection(1)
+    check_value("A new section does not show the previous catalog notice", true, m.navIdx = 1 and m.uiNotice = "" and m.uiNoticeTimer = invalid and outgoing.control = "stop")
+    ShowUiNotice("Current history notice")
+    current = m.uiNoticeTimer
+    OnUiNoticeHide(TimerFire(outgoing))
+    check_value("An outgoing notice timer cannot erase the new section notice", true, m.uiNotice = "Current history notice" and m.uiNoticeTimer.IsSameNode(current))
 end sub
