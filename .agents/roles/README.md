@@ -51,6 +51,12 @@ conceden reservas, permisos ni capacidad adicionales.
 - [Quality](quality-engineer.md) · Quality Engineering
 - [Documentación](documentation-engineer.md) · Documentation Engineering
 
+Perfiles de Coordinación (sin crear autoridades adicionales):
+
+- [Project Manager Agile](project-manager.md) · Priorización, backlog y RTM
+- [Business Analyst](business-analyst.md) · Requisitos y criterios observables
+- [Architecture Review](architecture-review.md) · Fronteras y decisiones técnicas
+
 ## Activar un perfil desde Git
 
 Lo permanente es la definición del perfil, no su instancia ni su contexto.

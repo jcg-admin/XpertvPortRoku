@@ -41,6 +41,10 @@ XPR-COORD-01 coordina los frentes y autoriza la integración local según sus
 criterios; los agentes existentes pueden asumir trabajo concurrente con rutas
 delimitadas. No se reactivan los despachos históricos. No dupliques roles ni
 instrucciones en configuraciones de proveedor.
+Para ambigüedad de requisitos o cambios de frontera usa los perfiles de
+Análisis de negocio y Revisión de arquitectura bajo Coordinación.
+Project Manager conserva backlog y RTM; Dirección decide el alcance
+y la aceptación. Calidad verifica de forma independiente.
 
 Continúa en el checkout íntegro de la revisión adjudicada. No sobrescribas
 cambios ajenos ni reconstruyas un entorno que ya esté disponible. Si falta,

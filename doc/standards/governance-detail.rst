@@ -93,3 +93,25 @@ La publicación requiere autorización separada y sólo se dirige al
 ``origin`` canónico. La protección de un hook no autoriza la operación,
 no garantiza la ejecución en plataformas no probadas y no sustituye el
 Quality Gate. Sigue :doc:`/project-management/repository-management-detail`.
+
+Ramas y contraste de responsabilidades
+--------------------------------------
+
+La rama de destino debe ser la autorizada para la operación concreta.
+Los encargos aislados preparan incrementos con base y rutas explícitas;
+Coordinación verifica su combinación e integra por avance rápido. Un
+lote local no abre una rama remota ni autoriza un PR. G02 sigue
+aplicando a la escritura remota. Una transición de ramas, revisores
+obligatorios o política de publicación requiere decisión expresa de
+Dirección; no se activa por adoptar una plantilla o por una referencia.
+
+Como contraste autorizado, se revisaron las definiciones de planificador
+y revisor de ``prei.agents.7z``, la separación entre gestión y aceptación
+del cliente de ``schafe-vorm-fenster-www.agents.7z``, y la revisión de
+fronteras y decisiones de ``minecraft-network.agents.7z``. En
+``minecraft-network-main.zip`` se revisaron ``.github/CODEOWNERS`` y la
+plantilla de PR: distinguen dueño de ruta y comprobaciones del cambio.
+Se adoptan esas distinciones en los perfiles existentes, no archivos
+ajenos, reglas de commits, ramas, protección o automatizaciones. Las
+fuentes de gestión y verificación siguen en el repositorio; no se crea
+otro tablero.
