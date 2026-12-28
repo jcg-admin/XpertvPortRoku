@@ -587,7 +587,7 @@ sub LoadItemsForCurrentCategory()
         return
     end if
     cacheKey = nav.id + ":" + GetCatId(cat).ToStr()
-    if m.itemCache[cacheKey] <> invalid
+    if m.itemCache[cacheKey] <> invalid and m.itemCache[cacheKey].Count() > 0
         m.items = m.itemCache[cacheKey]
         m.gridIdx = 0
         m.rowOffset = 0
