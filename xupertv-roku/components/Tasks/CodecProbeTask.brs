@@ -397,6 +397,7 @@ function BmffHasFragment(ba as Object, start as Integer, limit as Integer) as Bo
     mediaStart = start + moofSize
     mediaSize = BmffSize(ba, mediaStart)
     if BmffKind(ba, mediaStart + 4) <> "mdat" or mediaSize <= 8 or mediaSize > limit - mediaStart then return false
+    sawCompleteTrack = false
     cursor = start + 8
     while cursor + 8 <= mediaStart
         size = BmffSize(ba, cursor)
@@ -416,11 +417,12 @@ function BmffHasFragment(ba as Object, start as Integer, limit as Integer) as Bo
                 end if
                 child = child + childSize
             end while
-            if child = ending and hasTrack and hasSamples then return true
+            if child <> ending then return false
+            if hasTrack and hasSamples then sawCompleteTrack = true
         end if
         cursor = cursor + size
     end while
-    return false
+    return cursor = mediaStart and sawCompleteTrack
 end function
 
 function BmffSize(ba as Object, offset as Integer) as LongInteger
