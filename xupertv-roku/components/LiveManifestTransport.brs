@@ -27,6 +27,8 @@ sub OnProxyReady(event as Object)
     if not src.isSameNode(m.proxyTask) then return
     if src.generation <> m.liveGen then return
     if event.GetData() <> true then return
+    ' Una notificación en cola no revoca una falla ya visible del proxy.
+    if src.error <> invalid and src.error <> "" then return
     if m.liveProxyOpened = true then return
     m.liveProxyOpened = true
     PlayUrl(LiveProxyPlaybackUrl(), m.streamHeaders)
