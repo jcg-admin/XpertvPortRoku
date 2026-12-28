@@ -265,11 +265,63 @@ def apply_windows_desktop_automated(root, sheets, summary):
     ])
 
 
+ROKU_MEDIA_RECEIPT = "doc/project-management/planning/quality/windows-roku-media.json"
+ROKU_MEDIA_AUTHORITY = "0cd2e8d9ec1753eceaadd9eb50be3c298a1231f3"
+ROKU_MEDIA_REVISION = "7b58ca63303d3269d218d1db26f7876a247f827b"
+ROKU_MEDIA_ARCHIVE = "2610ee5f50cadd6e9fb56f69b6193dd1921606e3f471435892de3e8be8794061"
+
+
+def apply_windows_roku_media(root, sheets, summary):
+    """Proyecta sólo la cohorte sintética del corte verificado."""
+    raw = (root / ROKU_MEDIA_RECEIPT).read_bytes()
+    require(raw == audit.git(root, "show", f"{ROKU_MEDIA_AUTHORITY}:{ROKU_MEDIA_RECEIPT}"),
+            "Windows Roku media receipt differs from its committed bytes")
+    receipt = json.loads(raw)
+    audit.git(root, "merge-base", "--is-ancestor", ROKU_MEDIA_REVISION, "HEAD")
+    require(receipt["revision"] == ROKU_MEDIA_REVISION
+            and receipt["platform"] == "windows-x64"
+            and receipt["disposition"] == "VERIFIED_WINDOWS_SYNTHETIC_MEDIA_SCOPED"
+            and receipt["archive"]["sha256"] == ROKU_MEDIA_ARCHIVE
+            and receipt["archive"]["entries_verified"] == 24
+            and receipt["compile"]["entries"] == 122
+            and receipt["successor"] == "REVALIDATION_REQUIRED"
+            and receipt["product_acceptance"] is receipt["native_reexecuted"] is False
+            and all(receipt[k] == "NOT_RUN" for k in
+                    ("physical", "native_video_node", "product_build", "deployment")),
+            "Windows Roku media receipt scope")
+    checks = receipt["checks"]
+    require(set(checks) == {"node-version", "brs-version", "media-integrity", "ffmpeg-version",
+                           "ffprobe-version", "roku-source", "media-loopback"}
+            and all((v["exit_code"], v["stderr_bytes"]) == (0, 0) for v in checks.values()),
+            "Windows Roku media command evidence")
+    media = receipt["synthetic"]
+    require({row["transport"] for row in media["formats"]} ==
+            {"progressive_mp4", "hls_mpegts", "hls_fmp4", "progressive_mpegts"}
+            and len(media["formats"]) == 4
+            and all(row["decode"] == "PASS" for row in media["formats"])
+            and media["requests"] == 55 and media["http_status_counts"] == {"200": 48, "404": 7}
+            and media["clean_checkout"] is True and len(media["controls"]) == 4,
+            "Windows Roku media loopback evidence")
+    summary["windows_roku_synthetic_media"] = {
+        "record": receipt["record"], "revision": ROKU_MEDIA_REVISION,
+        "scope": "windows_x64_source_and_synthetic_media_only", "formats_pass": 4,
+        "compile_entries": 122, "http_requests": 55, "negative_controls": len(media["controls"]),
+        "roku_physical": "NOT_RUN", "product_acceptance": False, "native_reexecuted": False,
+        "successor": "REVALIDATION_REQUIRED",
+    }
+    sheets["Traceability Matrix"]["rows"].append([
+        ROKU_MEDIA_RECEIPT, "EVIDENCES", "XPR-COORD-OBL-NATIVE",
+        "Compilación de fuentes y medios sintéticos Windows; sin aceptación física ni del sucesor.",
+        ROKU_MEDIA_RECEIPT,
+    ])
+
+
 def apply(root, sheets, summary):
     """Registra la campaña única y sus límites, sin cambiar las 113 filas históricas."""
     apply_windows_desktop_partial(root, sheets, summary)
     apply_windows_desktop_resume(root, sheets, summary)
     apply_windows_desktop_automated(root, sheets, summary)
+    apply_windows_roku_media(root, sheets, summary)
     report, results = verify_campaign(root)
     evidence = RUN + "native-stdout.log"
     receipt = RUN + "xpr-native-0007-final-verification.json"
