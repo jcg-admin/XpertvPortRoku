@@ -85,30 +85,39 @@ class PrivateLabTests(unittest.TestCase):
                 self.trace.unlink()
 
     def test_refuses_non_private_lanes_and_checkout_custody_before_gate(self):
-        for output, env in ((self.out, {"XPR_EXECUTION_LANE": "public"}),
-                            (self.out, {"XPR_EXECUTION_LANE": ""}),
-                            (self.repo / "inside.zip", {}),
-                            ("relative.zip", {})):
+        for output, env, reason in (
+            (self.out, {"XPR_EXECUTION_LANE": "public"}, b"private execution lane"),
+            (self.out, {"XPR_EXECUTION_LANE": ""}, b"private execution lane"),
+            (self.repo / "inside.zip", {}, b"outside the checkout"),
+            ("relative.zip", {}, b"Usage:"),
+        ):
             with self.subTest(output=output, env=env):
                 result = self.invoke(output, **env)
                 self.assertEqual(result.returncode, 2)
+                self.assertIn(reason, result.stderr)
                 self.assertFalse(self.trace.exists())
 
-    def test_refuses_existing_output_and_indirect_checkout_parent(self):
+    def test_refuses_existing_output_and_resolves_indirect_checkout_parent(self):
         self.out.write_bytes(b"previous custody")
-        self.assertEqual(self.invoke().returncode, 2)
+        result = self.invoke()
+        self.assertEqual(result.returncode, 2)
+        self.assertIn(b"new private LAB output path", result.stderr)
         self.assertEqual(self.out.read_bytes(), b"previous custody")
         indirect = self.custody / ".." / self.repo.name / "inside.zip"
         result = self.invoke(indirect)
         self.assertEqual(result.returncode, 2)
         self.assertIn(b"outside the checkout", result.stderr)
         self.assertFalse(self.trace.exists())
+
+    def test_refuses_symbolic_alias_to_checkout(self):
         alias = self.root / "indirect checkout"
         try:
             alias.symlink_to(self.repo, target_is_directory=True)
         except OSError:
-            self.skipTest("Symbolic links unavailable")
-        self.assertEqual(self.invoke(alias / "inside.zip").returncode, 2)
+            self.skipTest("Symbolic link creation not permitted; the indirect parent test still runs")
+        result = self.invoke(alias / "inside.zip")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn(b"outside the checkout", result.stderr)
         self.assertFalse(self.trace.exists())
 
     def windows_model(self):
