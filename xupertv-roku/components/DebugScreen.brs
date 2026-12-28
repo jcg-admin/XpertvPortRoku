@@ -38,7 +38,7 @@ sub Highlight()
     for i = 0 to m.items.Count() - 1
         sel = (i = m.idx)
         m.bgs[i].color = Tern(sel, THEME_ACCENT(), ThemeSecondarySurfaceColor())
-        m.items[i].color = Tern(sel, "0x0D0E12FF", THEME_TEXT())
+        m.items[i].color = THEME_TEXT()
     end for
 end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean

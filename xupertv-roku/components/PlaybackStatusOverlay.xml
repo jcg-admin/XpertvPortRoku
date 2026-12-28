@@ -5,12 +5,12 @@
     <field id="hint" type="string" alias="hintLabel.text" />
   </interface>
   <children>
-    <Rectangle width="480" height="78" color="0x101827F0" />
-    <Rectangle width="480" height="3" color="0x1D4ED8FF" />
+    <Rectangle width="480" height="78" color="0x101F38F0" />
+    <Rectangle width="480" height="3" color="0x39BBFFFF" />
     <Label id="statusLabel" width="480" height="50" horizAlign="center" vertAlign="center" color="0xFFFFFFFF">
       <Font role="font" uri="font:MediumSystemFontFile" size="24" />
     </Label>
-    <Label id="hintLabel" translation="[0, 45]" width="480" height="27" horizAlign="center" vertAlign="center" color="0x93C5FDFF">
+    <Label id="hintLabel" translation="[0, 45]" width="480" height="27" horizAlign="center" vertAlign="center" color="0xA4DEFFFF">
       <Font role="font" uri="font:MediumSystemFontFile" size="18" />
     </Label>
   </children>
