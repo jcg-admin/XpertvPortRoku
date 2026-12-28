@@ -1601,6 +1601,21 @@ sub ClearGridArea()
     m.renderedTiles = []
     m.tileGridSignature = ""
 end sub
+function HasActiveLivePreview() as Boolean
+    return m.player <> invalid and m.player.visible and SafeStr(m.player.channelCode) <> ""
+end function
+function LivePreviewRow() as Integer
+    if not HasActiveLivePreview() then return -1
+    playingCode = SafeStr(m.player.channelCode)
+    playingIdx = -1
+    for idx = 0 to m.items.Count() - 1
+        if SafeStr(m.items[idx].channelCode) = playingCode
+            if playingIdx >= 0 then return -1
+            playingIdx = idx
+        end if
+    end for
+    return playingIdx
+end function
 sub MakeLiveBrowser()
     if m.items.Count() = 0 then return
     if m.gridIdx < 0 then m.gridIdx = 0
@@ -1608,7 +1623,18 @@ sub MakeLiveBrowser()
     it = m.items[m.gridIdx]
     isFav = IsChannelFav(it)
     playingCode = SafeStr(m.player.channelCode)
-    isSelectedPlaying = (m.player.visible and playingCode <> "" and SafeStr(it.channelCode) = playingCode)
+    activePreview = HasActiveLivePreview()
+    canExpandPreview = false
+    previewTitle = SafeStr(it.name)
+    previewArtwork = it
+    primaryAction = "Sintonizar canal"
+    if activePreview
+        isFav = m.player.isFavorite = true
+        previewTitle = SafeStr(m.player.channelName)
+        previewArtwork = SafeStr(m.player.channelLogo)
+        canExpandPreview = LivePreviewRow() >= 0
+        primaryAction = Tern(canExpandPreview, "Pantalla completa", "Vista previa activa")
+    end if
 
     preview = m.gridArea.CreateChild("Group")
     preview.translation = [40, 146]
@@ -1630,7 +1656,7 @@ sub MakeLiveBrowser()
 
     art = preview.CreateChild("Poster")
     art.translation = [307, 149]
-    SetupPoster(art, it, 430, 290, "scaleToFit")
+    SetupPoster(art, previewArtwork, 430, 290, "scaleToFit")
 
     shade = preview.CreateChild("Rectangle")
     shade.width = 1044
@@ -1648,9 +1674,9 @@ sub MakeLiveBrowser()
     livePill.width = 112
     livePill.height = 28
     livePill.translation = [28, 608]
-    livePill.color = Tern(isSelectedPlaying, THEME_LIVE(), "0x101F38FF")
+    livePill.color = Tern(activePreview, THEME_LIVE(), "0x101F38FF")
     livePillLbl = preview.CreateChild("Label")
-    livePillLbl.text = Tern(isSelectedPlaying, "EN VIVO", "CANAL " + (m.gridIdx + 1).ToStr())
+    livePillLbl.text = Tern(activePreview, "EN VIVO", "CANAL " + (m.gridIdx + 1).ToStr())
     livePillLbl.font = ThemeFont(12, true)
     livePillLbl.color = "0xFFFFFFFF"
     livePillLbl.translation = [28, 608]
@@ -1660,7 +1686,9 @@ sub MakeLiveBrowser()
     livePillLbl.vertAlign = "center"
 
     catTagTxt = "XUPERTV"
-    if IsValidStr(SafeStr(it._favCategoryName)) and (m.NAV[m.navIdx].id = "favs" or (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsFavCat(m.categories[m.catIdx])))
+    if activePreview
+        if SafeStr(m.player.channelCategory) <> "" then catTagTxt = UCase(SafeStr(m.player.channelCategory))
+    else if IsValidStr(SafeStr(it._favCategoryName)) and (m.NAV[m.navIdx].id = "favs" or (m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsFavCat(m.categories[m.catIdx])))
         catTagTxt = UCase(SafeStr(it._favCategoryName))
     else if m.catIdx >= 0 and m.catIdx < m.categories.Count()
         catTagTxt = UCase(CategoryDisplayName(m.categories[m.catIdx]))
@@ -1696,7 +1724,7 @@ sub MakeLiveBrowser()
     end if
 
     name = preview.CreateChild("Label")
-    name.text = SafeStr(it.name)
+    name.text = previewTitle
     name.font = ThemeFont(29, true)
     name.color = THEME_TEXT()
     name.translation = [28, 646]
@@ -1709,11 +1737,11 @@ sub MakeLiveBrowser()
     if m.previewBtnIdx < 0 then m.previewBtnIdx = 0
 
     btnTexts = [
-        Tern(isSelectedPlaying, "Pantalla completa", "Sintonizar canal"),
+        primaryAction,
         Tern(isFav, "Quitar favorito", "Agregar favorito")
     ]
     btnIcons = [
-        Tern(isSelectedPlaying, "pkg:/images/ui/fullscreen.png", "pkg:/images/ui/play.png"),
+        Tern(activePreview, Tern(canExpandPreview, "pkg:/images/ui/fullscreen.png", ""), "pkg:/images/ui/play.png"),
         Tern(isFav, "pkg:/images/ui/star_gold.png", "pkg:/images/ui/star_outline.png")
     ]
     btnWidths = [332, 320]
@@ -3506,6 +3534,7 @@ sub PlayLiveItem(idx as Integer, fullscreen as Boolean)
     m.recoveryWasPlaying = false
     m.switchingLive = true
     RecoveryWatch("startup", 15)
+    m.livePreviewOwner = {item:it, protected:protected, columnId:columnId, categoryName:catName}
     m.player.channelCode = it.channelCode
     it["_historyColumnId"] = columnId
     HistoryAdd(it, "live")
@@ -3601,6 +3630,7 @@ sub ClosePlayer()
     m.closingPlayer = true
     RecoveryCancel()
     m.player.visible = false
+    m.livePreviewOwner = invalid
     m.switchingLive = false
     m.pendingLiveSave = invalid
     m.startupPlayback = false
@@ -3926,11 +3956,24 @@ sub ToggleFav()
     if m.gridState <> "ready" then return
     navId = m.NAV[m.navIdx].id
     if (m.region <> "grid" and m.region <> "grid_fav" and m.region <> "preview") or IsVodSection(navId) or navId = "search" then return
-    if m.gridIdx < 0 or m.gridIdx >= m.items.Count() then return
-    it = m.items[m.gridIdx]
+    previewFavorite = m.region = "preview" and IsLiveSection(navId) and HasActiveLivePreview()
+    if previewFavorite
+        owner = m.livePreviewOwner
+        if owner = invalid or owner.protected then return
+        if SafeStr(owner.item.channelCode) <> SafeStr(m.player.channelCode) then return
+        it = {}
+        it.Append(owner.item)
+        if it._favColumnId = invalid or CoerceInteger(it._favColumnId) <= 0
+            it["_favColumnId"] = owner.columnId
+            it["_favCategoryName"] = owner.categoryName
+        end if
+    else
+        if m.gridIdx < 0 or m.gridIdx >= m.items.Count() then return
+        it = m.items[m.gridIdx]
+        if m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]) then return
+    end if
     if navId = "history" and SafeStr(it._historyKind) = "vod" then return
     if IsLocked(it) then return
-    if m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx]) then return
     if ItemCode(it) = "" then return
     added = ToggleFavItem(it)
     if m.player.visible and SafeStr(m.player.channelCode) <> "" and SafeStr(m.player.channelCode) = SafeStr(it.channelCode)
@@ -4340,7 +4383,10 @@ sub Select_()
                 m.liveCatCursor = m.catIdx
                 m.region = "cats"
                 RenderRail() : RenderCategories() : RenderGrid()
-            else if m.player.visible and m.gridIdx >= 0 and m.gridIdx < m.items.Count() and SafeStr(m.player.channelCode) <> "" and SafeStr(m.player.channelCode) = SafeStr(m.items[m.gridIdx].channelCode)
+            else if HasActiveLivePreview()
+                playingIdx = LivePreviewRow()
+                if playingIdx < 0 then return
+                m.gridIdx = playingIdx
                 m.liveFullscreen = true
                 m.fullPanelMode = ""
                 m.fullPanelFavFocus = false
