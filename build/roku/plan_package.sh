@@ -34,7 +34,7 @@ if [ "$kind" != commit ] || [ "$resolved" != "$revision" ]; then
     exit 2
 fi
 
-python=${PYTHON:-python3}
+python=$(sh "$root/build/ci/python_path.sh" "${PYTHON:-python3}")
 if [ "$mode" = check-authority ]; then
     exec "$python" -B "$root/build/roku/verify_qualification_gate.py" "$3" \
         --revision "$revision" --action packaging

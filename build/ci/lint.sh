@@ -14,4 +14,4 @@ if ! printf '%s\n' "$version" | grep -Fx 'version: 0.11.0' >/dev/null; then
 fi
 root=$(CDPATH='' cd "$(dirname "$0")/../.." && pwd -P)
 exec "$tool" --norc -s sh "$root/build/ci/verify.sh" "$root/build/ci/lab.sh" \
-    "$root/build/ci/lint.sh" "$root/build/roku/plan_package.sh"
+    "$root/build/ci/lint.sh" "$root/build/ci/python_path.sh" "$root/build/roku/plan_package.sh"

@@ -32,7 +32,7 @@ if [ -n "$(git status --porcelain)" ]; then
     exit 2
 fi
 
-python=${PYTHON:-python3}
+python=$(sh "$root/build/ci/python_path.sh" "${PYTHON:-python3}")
 git diff --check "$base..$head"
 git fsck --strict --no-dangling
 "$python" -B .agents/tools/git_gate.py "$base..$head"
