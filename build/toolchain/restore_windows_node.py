@@ -71,6 +71,15 @@ def locked_lot_inputs(lot):
     return captured
 
 
+def validate_restored_inputs(output, captured):
+    """Confirma que las entradas restauradas son archivos con bytes exactos."""
+    for name, raw in captured.items():
+        candidate = output / name
+        require_archive(candidate)
+        if candidate.read_bytes() != raw:
+            raise ValueError("locked_inputs_changed")
+
+
 def restore_lot(lot, node_home, cache, output, *, audit_scenegraph=False):
     """Usa sólo los manifiestos versionados y nunca altera el checkout."""
     if audit_scenegraph and lot != "brs":
@@ -106,8 +115,7 @@ def restore_lot(lot, node_home, cache, output, *, audit_scenegraph=False):
              "--globalconfig", str(output / "global.npmrc")],
             cwd=output, env=env, check=True, timeout=180,
         )
-        if any((output / name).read_bytes() != raw for name, raw in captured.items()):
-            raise ValueError("locked_inputs_changed")
+        validate_restored_inputs(output, captured)
         _, version, entry = LOTS[lot]
         check_output([node, output / entry, "--version"], version,
                      "unexpected_tool_version", env, output)
@@ -124,8 +132,9 @@ def restore_lot(lot, node_home, cache, output, *, audit_scenegraph=False):
         }
         if audit_scenegraph:
             receipt["scenegraph_adapter_inputs"] = inspect_scenegraph_inputs(node, output / entry, env, output)
-        (output / "restore-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n",
-                                                    encoding="utf-8")
+        validate_restored_inputs(output, captured)
+        with (output / "restore-receipt.json").open("x", encoding="utf-8") as target:
+            target.write(json.dumps(receipt, indent=2) + "\n")
     except (OSError, ValueError, subprocess.SubprocessError):
         shutil.rmtree(output)
         raise
