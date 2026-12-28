@@ -42,6 +42,7 @@ sub Main()
     if CheckInitialProbeDeadline() then CheckSilentInitialProbe()
     if CheckInitialProbeStart() then CheckInitialProbeStartupFailure()
     if CheckExhaustedFormat() then CheckFormatAfterLastRoute()
+    if CheckProbeFormatReason() then CheckFormatAfterUnconfirmedRoute()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -375,4 +376,22 @@ sub CheckFormatAfterLastRoute()
     m.bridgeUsed = false
     OnVideoState(CaptureRendererState(m.video, "error"))
     check_value("Format error on the last route stays an incompatibility without Bridge", "nocodec", m.top.state)
+end sub
+
+sub CheckFormatAfterUnconfirmedRoute()
+    for each outcome in ["non_media", "access_denied"]
+        SetupOpaqueFallback()
+        m.vodUrls = ["https://fixture.invalid/movie.mp4", "https://fixture.invalid/opaque"]
+        m.vodAltProbeClock = FixtureAlternateClock()
+        m.vodAltProbeGeneration = m.vodGen
+        m.video.errorMsg = "unsupported video"
+        m.bridgeUsed = false
+        OnVideoState(CaptureRendererState(m.video, "error"))
+        probe = m.probeTask
+        probe.sourceOutcome = outcome
+        OnVodHostPicked(ProbeNotice(probe, ""))
+        expectedState = "nocodec"
+        if outcome = "access_denied" then expectedState = "error"
+        check_value("Unconfirmed route must not replace the prior reason or ignore denial: " + outcome, true, m.top.state = expectedState and m.playWrites = 0 and m.probeTask = invalid)
+    end for
 end sub
