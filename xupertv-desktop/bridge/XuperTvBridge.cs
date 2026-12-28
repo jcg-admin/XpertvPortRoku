@@ -183,7 +183,7 @@ namespace XuperTvBridge
             ThreadPool.QueueUserWorkItem(_ =>
             {
                 localIp = BridgeLanAddress.DetectLanIp();
-                ffmpegPath = FindFfmpeg();
+                ffmpegPath = BridgeFfmpegDiscovery.FindFfmpeg();
                 if (!string.IsNullOrEmpty(ffmpegPath))
                 {
                     encoderName = BridgeEncoderProbe.DetectEncoder(ffmpegPath);

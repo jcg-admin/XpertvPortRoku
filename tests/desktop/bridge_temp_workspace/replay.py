@@ -29,7 +29,10 @@ body += bridge[startup:dispatch] + "            });\n        }\n"
     {
         internal static string DetectLanIp() { return "127.0.0.1"; }
     }
-    private static string FindFfmpeg() { return ""; }
+    private static class BridgeFfmpegDiscovery
+    {
+        internal static string FindFfmpeg() { return ""; }
+    }
     private static class BridgeEncoderProbe
     {
         internal static string DetectEncoder(string unused) { throw new InvalidOperationException(); }

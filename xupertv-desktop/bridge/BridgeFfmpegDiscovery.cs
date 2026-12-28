@@ -3,9 +3,9 @@ using System.IO;
 
 namespace XuperTvBridge
 {
-    public partial class BridgeForm
+    internal static class BridgeFfmpegDiscovery
     {
-        private static string FindFfmpeg()
+        internal static string FindFfmpeg()
         {
             string localExe = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ffmpeg.exe");
             if (File.Exists(localExe)) return localExe;
