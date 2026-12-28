@@ -126,6 +126,7 @@ sub Init()
     if CheckPausedStartup() then CheckPausedStartupDeadline()
     if CheckStartupResume() then CheckOwnedStartupResume()
     if CheckRebuffer() then CheckRebufferDeadline()
+    if CheckAlternateCycle() then CheckAlternateProgressBudget()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -231,4 +232,41 @@ sub CheckRebufferDeadline()
     PublishState("paused")
     Fire(original)
     check_value("Deliberate pause prevents the pending rebuffer timeout", true, m.vodWatchTimer = invalid and m.top.state = "paused")
+end sub
+
+sub SendCurrentVodPosition(position as Integer, node = invalid as Dynamic)
+    if node = invalid then node = m.video
+    m.video.position = position
+    OnPosition({GetRoSGNode:source_node, node:node, GetData:state_data, data:position})
+end sub
+sub CheckAlternateProgressBudget()
+    m.pendingVodSeek = 0
+    StartSyntheticVod()
+    m.video.position = 5
+    m.vodAltProbeClock = {elapsed:7000}
+    m.vodAltProbeGeneration = m.vodGen
+    PublishState("playing")
+    SendCurrentVodPosition(5)
+    SendCurrentVodPosition(5)
+    check_value("Playing and a duplicate position keep the existing alternate budget", true, m.vodAltProbeClock <> invalid)
+    SeekBy(20)
+    SendCurrentVodPosition(25)
+    check_value("A deliberate seek landing cannot reopen the alternate budget", true, m.vodAltProbeClock <> invalid)
+    retired = {id:"retired", IsSameNode:match_proxy}
+    SendCurrentVodPosition(26, retired)
+    check_value("Retired renderer cannot reopen the alternate budget", true, m.vodAltProbeClock <> invalid)
+    SendCurrentVodPosition(26)
+    check_value("Owned forward movement closes the completed alternate cycle", true, m.vodAltProbeClock = invalid and m.vodAltProbeGeneration = invalid)
+
+    StartSyntheticVod()
+    m.video.position = 40
+    m.vodAltProbeClock = {elapsed:7000}
+    m.vodAltProbeGeneration = m.vodGen
+    PublishState("playing")
+    SendCurrentVodPosition(40)
+    m.audioMenuPlaybackSerial = m.audioMenuPlaybackSerial + 1
+    SendCurrentVodPosition(41)
+    check_value("A position sample from a previous attempt cannot close a new attempt", true, m.vodAltProbeClock <> invalid)
+    SendCurrentVodPosition(42)
+    check_value("Subsequent valid movement closes the alternate cycle", true, m.vodAltProbeClock = invalid)
 end sub
