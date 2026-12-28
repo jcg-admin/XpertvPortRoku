@@ -35,14 +35,22 @@ def follow(ecp, console, version, seconds, *, observe_slot=False,
             except NativeError as exc:
                 foreground = "unavailable"
                 sample["foreground_issue"] = str(exc)
+            if clock() >= deadline:
+                break
             sample["foreground"] = foreground
             sample["expected_app_foreground"] = (None if foreground in {"unavailable", "not_queried"}
                                                  else foreground == "expected")
             if foreground == "expected" and not media_forbidden:
                 try:
-                    sample["player"] = ecp.media()
-                    sample["media_elapsed_ms"] = int((clock() - start) * 1000)
+                    player = ecp.media()
+                    observed = clock()
+                    if observed > deadline:
+                        break
+                    sample["player"] = player
+                    sample["media_elapsed_ms"] = int((observed - start) * 1000)
                 except NativeError as exc:
+                    if clock() > deadline:
+                        break
                     sample["player_issue"] = str(exc)
                     media_forbidden = str(exc) == "ecp_http_403"
             if observe_slot and ecp is not None and not slot_forbidden and clock() >= next_slot and clock() < deadline:
