@@ -279,3 +279,35 @@ moov fuera de los bytes recibidos queda desconocido. La detección
 MPEG-TS por PAT/PMT no se sustituye. Se verificó también un MP4
 silencioso sintético con fast-start y el sondeo productivo; no se
 ejecutó el nodo Video en el dispositivo.
+
+Playlet y los límites de la detección
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En Playlet 0.48.11, VideoPlayer.xml extiende el nodo Video de
+SceneGraph. VideoContentJob.bs selecciona una fuente multiplexada o
+la representación adaptativa; HlsRouter.bs y DashRouter.bs pueden
+servir manifiestos, y Video obtiene los recursos indicados. Esta
+ruta revisada no implementa un decodificador ni cambia el códec del
+video. La integración local de manifiestos no equivale a FFmpeg.
+
+XuperTV distingue el protocolo del origen y el contenedor observado
+en un recurso. Un manifiesto HLS se entrega como HLS incluso si
+sus segmentos son MPEG-TS; EXT-X-MAP indica inicialización y no
+basta para llamar fMP4 a los segmentos. Un rango con PAT/PMT
+coherentes puede aportar evidencia de MPEG-TS; cajas de archivo e
+inicialización o fragmento aportan evidencia ISO-BMFF. Un prefijo
+incompleto queda sin clasificar. La evidencia de la sonda se emite
+sólo para la ficha en primer plano si su sonda existente se ejecuta;
+no se abre una transferencia adicional y un título con dato en
+caché puede no emitirla.
+
+Si se reintenta una URL sin extensión reconocida, la pista de tipo
+que dejó el sondeo permanece asociada al mismo índice e intento.
+No se copia a otra ruta ni se toma el sufijo de un segmento como
+formato del manifiesto.
+
+El arnés de lazo local copió pistas AVC/AAC desde MPEG-TS a MP4
+fragmentado. El contenedor cambió; se conservaron los códecs y los
+48 cuadros decodificados por FFmpeg fueron idénticos. Esto caracteriza
+la diferencia entre remultiplexar y transcodificar. No agrega FFmpeg
+al canal ni demuestra HEVC compatible o reproducción física.
