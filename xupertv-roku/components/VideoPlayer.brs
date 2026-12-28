@@ -2552,6 +2552,11 @@ end sub
 
 sub ApplyAudioChoice(it as Object)
     if it = invalid then return
+    if m.osdMode = "vod" and (it.kind = "native" or it.kind = "tsidx")
+        ' Las pistas están ligadas al Video que ya recibió contenido.
+        if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
+        if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
+    end if
     if it.kind = "native" and SafeStr(it.trackId) <> ""
         m.manualAudioSet = true
         m.video.audioTrack = SafeStr(it.trackId)
