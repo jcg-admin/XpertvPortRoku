@@ -26,7 +26,7 @@ def parse_line(line):
         if not line.startswith(prefix):
             continue
         try:
-            obj = json.loads(line.removeprefix(prefix))
+            obj = json.loads(line.removeprefix(prefix), object_pairs_hook=unique_json_object)
         except ValueError:
             return None
         if not isinstance(obj, dict):
@@ -96,14 +96,14 @@ def parse_line(line):
         return {"kind": "compile_failure"}
     if re.search(r"^runtime error|^BRIGHTSCRIPT: ERROR|^\*\*\* ERROR", line, re.I):
         return {"kind": "runtime_error"}
-    if re.search(r"Xuper(?:VOD|Video).*\bVOD-005\b", line):
+    if line in ("[XuperVOD] VOD-005", "[XuperVideo] VOD-005"):
         return {"kind": "incompatible_notice"}
     return None
 
 
 
 def unique_json_object(pairs):
-    """Rechaza claves repetidas en metadatos de ciclo de vida."""
+    """Rechaza claves repetidas en marcas estructuradas de consola."""
     fields = {}
     for key, value in pairs:
         if key in fields:
