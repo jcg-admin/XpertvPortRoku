@@ -707,11 +707,13 @@ sub TryStartVod()
     playable = []
     bridgeHost = ReadVideoBridgeHost()
     rejectedNativeVariant = false
+    eligibleVariant = false
     for each variant in license.variants
         supported = Hardware_CodecSupported(m.hardwareInfo, SafeStr(variant.codec))
         if bridgeHost = "" and supported = false
             rejectedNativeVariant = true
         else
+            eligibleVariant = true
             exts = [{ ext: "ts", pen: 150 }]
             if LCase(SafeStr(variant.videoFormat).Trim()) = "mp4"
                 exts = [{ ext: "mp4", pen: 0 }, { ext: "ts", pen: 500 }]
@@ -755,7 +757,7 @@ sub TryStartVod()
             end for
         end if
     end for
-    if playable.Count() = 0 and rejectedNativeVariant
+    if playable.Count() = 0 and rejectedNativeVariant and not eligibleVariant
         m.vodVariants = []
         m.bestBridgeVariant = invalid
         m.playingVod = false
