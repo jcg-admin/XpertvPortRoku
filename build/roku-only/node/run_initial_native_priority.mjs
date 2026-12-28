@@ -11,7 +11,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-capability", "red-format", "green-format", "green", "route-red", "route-green", "templates-red", "templates-green"].includes(phase));
+assert.ok(source && brs && ["red", "red-capability", "red-format", "green-format", "green", "route-red", "route-green", "templates-red", "templates-green", "uhd-red", "uhd-green"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -20,7 +20,7 @@ let support = here("../../../.agents/workspace/product-characterization/runs/coo
   .replace("m.vodLicense = {}", "m.vodLicense = { variants:variants, subs:[], duration:0 }");
 support = support.replace(routine(support, "Hardware_CodecSupported"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"))
-  .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1}");
+  .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1,model:m.fixtureModel,hevcMain4k:m.fixtureMain4k,hevcMain10:m.fixtureMain10}");
 support = support.replace(routine(support, "StreamFormatForUrl"), routine(player, "StreamFormatForUrl"));
 support = support.replace("    return template", '    if m.rejectRoute = true then return ""\n    return template');
 support = support.replace('    return {vodUrl: "http://source.invalid/video_media.ts"}',
@@ -38,6 +38,28 @@ const cases = [
  ["unknown AV1 without Bridge", 'm.av1 = invalid\nRouteCase("unknown AV1 without Bridge", false, "", [Variant("AV1")],"AV1",1,0)', 3],
  ["AV1-only Bridge with HEVC-capable hardware", 'm.av1 = false\nRouteCase("AV1-only Bridge with HEVC-capable hardware", true, "bridge.invalid", [Variant("AV1")],"AV1",0,1)', 3],
 ];
+if (phase.startsWith("uhd-")) {
+  cases.push(["Express prefers the available 1080p variant", `m.fixtureModel = "3930X"
+m.fixtureMain4k = false
+m.fixtureMain10 = false
+v = Variant("H.265/HEVC")
+v.height = 2160
+RouteCase("The Express uses the available AVC source", true, "", [v, Variant("H.264/AVC")], "H.264/AVC", 1, 0)
+check_value("The known incompatible UHD source is not retried", 2, m.vodVariants.Count())`, 4]);
+  cases.push(["Express reports only incompatible UHD", `m.fixtureModel = "3930X"
+m.fixtureMain4k = false
+m.fixtureMain10 = false
+v = Variant("H.265/HEVC")
+v.height = 2160
+RouteCase("UHD-only title cannot start on the Express", true, "", [v], "", 0, 0)
+check_value("Incompatible UHD has a specific diagnosis", "vod_4k_not_supported", m.top.lastErrorDetail)`, 6]);
+  cases.push(["Confirmed UHD support keeps the route", `m.fixtureModel = "fixture-other"
+m.fixtureMain4k = true
+m.fixtureMain10 = true
+v = Variant("H.265/HEVC")
+v.height = 2160
+RouteCase("Capable device retains the UHD source", true, "", [v], "H.265/HEVC", 1, 0)`, 3]);
+}
 if (phase.endsWith("-format")) {
   cases.push(["padded native format", `v = Variant("H.264/AVC")
 v.videoFormat = " mp4 "
@@ -96,7 +118,11 @@ try {
     process.stdout.write(r.stdout);
     const checks = [...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
     const oldCapability = phase === "red-capability" || phase === "red";
-    if (phase === "templates-red" && ["unmodified template must not repeat", "only mutate primary path and scheme"].includes(name)) {
+    if (phase === "uhd-red" && name === "Express prefers the available 1080p variant") {
+      assert.deepEqual(checks, ["PASS", "PASS", "PASS", "FAIL"]);
+    } else if (phase === "uhd-red" && name === "Express reports only incompatible UHD") {
+      assert.deepEqual(checks, ["FAIL", "FAIL", "FAIL", "FAIL", "PASS", "FAIL"]);
+    } else if (phase === "templates-red" && ["unmodified template must not repeat", "only mutate primary path and scheme"].includes(name)) {
       assert.deepEqual(checks, ["PASS", "PASS", "PASS", "FAIL", "FAIL"]);
     } else if (phase === "route-red" && name === "eligible codec with unavailable direct route") {
       assert.deepEqual(checks, ["FAIL", "PASS"]);
