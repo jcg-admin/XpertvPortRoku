@@ -3114,12 +3114,13 @@ sub StartVodDetailPlayback()
     StartVodPlayback(it, seriesPlayback, seriesId)
 end sub
 sub PlayVodDetail()
-    codec = VodCodecForPreflight(m.vodDetailItem)
+    ' El historial no identifica cuál fuente se resolverá en esta reproducción.
+    codec = Hardware_CodecFromMetadata(m.vodDetailItem)
     supported = Hardware_CodecSupported(m.top.hardwareInfo, codec)
     if codec <> "" and supported = false and PcBridge_LoadHost() = ""
         dlg = CreateObject("roSGNode", "StandardMessageDialog")
         dlg.title = "Compatibilidad de video"
-        dlg.message = ["El catálogo o historial indica " + codec + ", que este Roku no admite. Podemos buscar otra variante; no se garantiza que exista."]
+        dlg.message = ["El catálogo indica " + codec + ". Este Roku reporta que no lo admite. Podemos buscar otra fuente compatible."]
         dlg.buttons = ["Buscar variante compatible", "Cancelar"]
         RetireVodDetailWarning()
         m.vodDetailWarning = dlg
