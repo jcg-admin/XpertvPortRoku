@@ -21,6 +21,27 @@ class WindowsVerificationExecutorTests(unittest.TestCase):
         self.assertIn("XprDesktopBuildAuthorized = 'false'", source)
         self.assertNotRegex(source, r"(?i)Invoke-WebRequest|Invoke-RestMethod|Start-BitsTransfer")
 
+    def test_empty_scope_cannot_emit_setup_only_success(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        match = re.search(
+            r"if \(\$Scope\.Count -eq 0\) \{ throw 'Select at least one verification scope' \}",
+            source,
+        )
+        self.assertIsNotNone(match)
+        self.assertLess(match.start(), source.index("New-Item -ItemType Directory -Path $lab"))
+
+    def test_receipt_distinguishes_compile_launch_and_transcript_failures(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        compile_phase = source.index("$phase = 'harness_compile'")
+        launch_phase = source.index("$phase = 'harness_execution'")
+        transcript_phase = source.index("$phase = 'harness_transcript'")
+        self.assertLess(compile_phase, source.index('Invoke-VerificationProcess $pythonExe $arguments'))
+        self.assertLess(launch_phase, source.index('& $pythonExe -B $capture'))
+        self.assertLess(transcript_phase, source.index('throw "Unexpected native case transcript: $name"'))
+        self.assertLess(compile_phase, launch_phase)
+        self.assertLess(launch_phase, transcript_phase)
+        self.assertIn("$receipt.failure_phase = $phase", source)
+
     def test_active_session_count_matches_runbook(self):
         source = SCRIPT.read_text(encoding="utf-8")
         session = re.search(r"(?m)^\s*\$test = 'tests/desktop/d02_late_segment'\n"
