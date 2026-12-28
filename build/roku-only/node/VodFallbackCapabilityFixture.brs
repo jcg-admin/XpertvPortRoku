@@ -31,6 +31,9 @@ sub ResetFixture(variants as Object)
 end sub
 sub Init()
     m.failures = 0
+    m.top.AddField("lastErrorCode", "integer", false)
+    m.top.AddField("lastErrorMessage", "string", false)
+    m.top.AddField("lastErrorDetail", "string", false)
     m.hardwareInfo = {av1:false, avc:true, mpeg2:false}
     m.bridgeUsed = false
     ResetFixture([{codec:"H.264/AVC"}, {codec:"AV1"}, {codec:"H.264/AVC"}])
@@ -74,6 +77,7 @@ sub Init()
     result = TryNextVodVariant("format")
     check_value("Format failure without helper ends without session", true, result = false and m.helperCalls = 0)
     if CheckFallbackObserver() then CheckRejectedFallbackObservation()
+    if CheckFallbackEvidence() then CheckOwnedFallbackEvidence()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -96,4 +100,26 @@ sub CheckRejectedFallbackObservation()
     m.refuseTimerObservation = false
     scheduled = TryNextVodVariant("format")
     check_value("A usable timer still owns the alternative", true, scheduled and m.vodVariantIdx = 1 and m.vodFallbackTimer <> invalid)
+end sub
+
+sub CheckOwnedFallbackEvidence()
+    m.syntheticHost = ""
+    ResetFixture([{codec:"H.264/AVC"}])
+    m.top.lastErrorCode = -200
+    m.top.lastErrorMessage = "synthetic decoder failure"
+    m.top.lastErrorDetail = "synthetic rejected source"
+    scheduled = TryNextVodVariant("format")
+    check_value("Exhausted options keep terminal error evidence", true, not scheduled and m.top.lastErrorCode = -200 and m.top.lastErrorDetail <> "")
+
+    ResetFixture([{codec:"H.264/AVC"}, {codec:"H.264/AVC"}])
+    m.refuseTimerObservation = true
+    scheduled = TryNextVodVariant("format")
+    check_value("An unarmed fallback does not erase the error", true, not scheduled and m.top.lastErrorCode = -200 and m.top.lastErrorMessage <> "")
+
+    m.refuseTimerObservation = false
+    scheduled = TryNextVodVariant("format")
+    check_value("An admitted alternative starts with no inherited error", true, scheduled and m.top.lastErrorCode = 0 and m.top.lastErrorMessage = "" and m.top.lastErrorDetail = "")
+    owner = m.vodFallbackTimer
+    OnVodFallbackTimer({node:owner, GetRoSGNode:TimerOwner})
+    check_value("The new owner still launches the alternative once", true, m.launches = 1 and m.launched = 1)
 end sub
