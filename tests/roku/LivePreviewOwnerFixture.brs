@@ -42,6 +42,7 @@ sub Main()
     CheckPreviewPinOwnership()
     CheckPreviewCategoryLoading()
     CheckLiveEmptyAndError()
+    CheckBackFromRetainedLiveStatus()
     print "FAILURES="; m.failures
 end sub
 sub PreparePreview(protected as Boolean)
@@ -222,4 +223,20 @@ sub CheckLiveEmptyAndError()
     m.region = "grid" : m.catIdx = 1 : m.gridState = "error" : m.gridErrorScope = "channelList"
     RenderGrid()
     check_value("A revoked protected preview remains on the normal catalog error path", true, m.gridArea.children.Count() = 1 and m.gridArea.children[0].state = "error")
+end sub
+
+sub CheckBackFromRetainedLiveStatus()
+    PreparePreview(false)
+    m.vodDetailMode = "" : m.player.menuOpen = false
+    m.region = "grid" : m.catIdx = 1 : m.liveCatCursor = 0 : m.navCursor = 0
+    m.gridState = "empty" : m.items = []
+    HandleRemoteKey("back")
+    check_value("Back from an empty Live category focuses the current category picker row", true, m.region = "cats" and m.liveCatCursor = 1 and m.player.channelCode = "active")
+    HandleRemoteKey("up")
+    check_value("The category picker can browse another category without tuning", true, m.region = "cats" and m.liveCatCursor = 0 and m.opened.Count() = 0)
+    m.region = "grid" : m.gridState = "error" : m.gridErrorScope = "channelList"
+    HandleRemoteKey("back")
+    firstBack = m.region = "cats" and m.liveCatCursor = 1
+    HandleRemoteKey("back")
+    check_value("Two Back presses from a Live category error reach the sidebar without a loop", true, firstBack and m.region = "nav" and m.player.channelCode = "active")
 end sub

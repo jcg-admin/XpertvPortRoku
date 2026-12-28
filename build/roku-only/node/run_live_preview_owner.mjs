@@ -14,10 +14,12 @@ function routine(name, optional = false) {
   if (!optional) assert.ok(match, name);
   return match?.[0] ?? "";
 }
-const code = ["PlayLiveItem", "RenderGrid", "MakeLiveBrowser", "Select_", "HandleRemoteKey", "ToggleFav", "ToggleFavItem",
+const code = ["PlayLiveItem", "RenderGrid", "MakeLiveBrowser", "Select_", "HandleRemoteKey", "MoveBack", "Move", "ToggleFav", "ToggleFavItem",
   "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId"].map(name => routine(name));
+const viewport = read("source/CatalogViewport.brs");
+code.push(viewport.match(/^function CatalogGridBackRegion\([^\n]*\)[\s\S]*?^end function/m)[0]);
 const theme = read("source/VisualTheme.brs");
-for (const name of ["HasActiveLivePreview", "LivePreviewRow", "CanExpandLivePreview", "CanFavoriteLivePreview", "IsLivePreviewCategoryProtected", "KeepLivePreviewDuringLoad", "CanRetainLivePreview"]) code.push(routine(name, true));
+for (const name of ["HasActiveLivePreview", "LivePreviewRow", "CanExpandLivePreview", "CanFavoriteLivePreview", "IsLivePreviewCategoryProtected", "KeepLivePreviewDuringLoad", "CanRetainLivePreview", "HasRetainedLiveCategoryStatus"]) code.push(routine(name, true));
 code.push(...theme.split("\n").filter(line => /^function (THEME_|POSTER_TILE_H|CH_TILE_H)/.test(line)));
 code.push(theme.match(/^function Tern\([^\n]*\)[\s\S]*?^end function/m)[0]);
 code.push(...["LivePreviewOwnerFixture.brs", "check_value.brs"].map(name =>
@@ -31,7 +33,7 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(22).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(25).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive:true, force:true});
