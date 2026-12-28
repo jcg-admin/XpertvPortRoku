@@ -104,7 +104,7 @@ function NativeAudioOrdinalMetadataMatches(tracks as Object, tokens as Object) a
         ' Un idioma explícito fuera del catálogo de preferencias sigue siendo evidencia.
         if explicitRank = 1000 and metadataRank <= 200 and explicitLanguage <> "" and explicitLanguage <> "und" then return false
         ' La misma penalización no vuelve equivalentes dos etiquetas de idioma.
-        if explicitRank = 1000 and metadataRank = 1000 and explicitLanguage <> "und" and metadataLanguage <> "und"
+        if (explicitRank = 1000 or metadataRank = 1000) and explicitLanguage <> "und" and metadataLanguage <> "und"
             if languageTag.IsMatch(explicitLanguage) and languageTag.IsMatch(metadataLanguage)
                 explicitPrimary = explicitLanguage.Split("-")[0]
                 metadataPrimary = metadataLanguage.Split("-")[0]
