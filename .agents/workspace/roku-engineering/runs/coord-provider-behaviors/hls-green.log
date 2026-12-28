@@ -1,0 +1,5 @@
+PASS {"actual":true,"expected":true,"label":"Initial window remains open"}
+PASS {"actual":true,"expected":true,"label":"Incomplete terminal repeat cannot close the retained window"}
+PASS {"actual":true,"expected":true,"label":"An incomplete refresh can add intact media without signaling end"}
+PASS {"actual":true,"expected":true,"label":"A complete terminal refresh can still close the same window"}
+FAILURES= 0

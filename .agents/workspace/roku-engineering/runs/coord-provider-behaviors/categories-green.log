@@ -1,0 +1,5 @@
+PASS {"actual":true,"expected":true,"label":"Valid empty remote columns still show local Favorites"}
+PASS {"actual":true,"expected":true,"label":"Reentering Live does not use Favorites as a complete columns cache"}
+PASS {"actual":true,"expected":true,"label":"The refreshed route can reveal newly available Live categories"}
+PASS {"actual":true,"expected":true,"label":"A populated columns cache still avoids a redundant request"}
+FAILURES= 0

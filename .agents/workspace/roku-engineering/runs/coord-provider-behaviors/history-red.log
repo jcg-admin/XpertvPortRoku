@@ -1,0 +1,7 @@
+FAIL {"actual":0,"expected":8,"label":"Retain no more than eight terminal entries"}
+FAIL {"actual":false,"expected":true,"label":"Oldest format entry is retired, newer source entries remain"}
+FAIL {"actual":false,"expected":true,"label":"Start and buffering are distinguishable"}
+FAIL {"actual":"","expected":"VOD-002:unspecified","label":"A freeform error becomes an unspecified stage"}
+PASS {"actual":true,"expected":true,"label":"Private endpoint and token are never stored"}
+FAILURES= 4
+SUMMARY history-red 1 PASS 4 FAIL

@@ -1,0 +1,62 @@
+PASS {"actual":3,"expected":3,"label":"Interleaved episodes yield three groups"}
+PASS {"actual":"Temporada 2","expected":"Temporada 2","label":"First observed season retains priority"}
+PASS {"actual":2,"expected":2,"label":"Aliases share the same season"}
+PASS {"actual":"first:third","expected":"first:third","label":"Episodes preserve first-to-last input order"}
+PASS {"actual":"Episodios","expected":"Episodios","label":"Missing season keeps Spanish fallback label"}
+PASS {"actual":"second:fifth","expected":"second:fifth","label":"Missing and empty season values share the fallback"}
+PASS {"actual":"1","expected":"1","label":"Seasons are not sorted"}
+PASS {"actual":1,"expected":1,"label":"Valid season selection is preserved"}
+PASS {"actual":0,"expected":0,"label":"Episode selection resets"}
+PASS {"actual":true,"expected":true,"label":"Empty seasons reset selection"}
+FAIL {"actual":"","expected":"12","label":"The chapter exposes the number supplied by the catalog"}
+FAIL {"actual":"","expected":"003","label":"The provider chapter label can retain leading zeroes"}
+PASS {"actual":"7","expected":"7","label":"A previously supported explicit episode number keeps priority"}
+PASS {"actual":"","expected":"","label":"No number is invented from the playback identity"}
+FAILURES= 2
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  [
+    'PASS',
+    'PASS',
+    'PASS',
+    'PASS',
+...
+    'PASS',
++   'FAIL',
++   'FAIL',
+    'PASS',
+    'PASS',
+-   'PASS',
+-   'PASS'
+  ]
+
+    at file:///tmp/xpr-provider-episode-number.Ra0we1/build/roku-only/node/run_vod_seasons.mjs:48:10
+    at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'PASS', 'PASS', 'PASS',
+    'PASS', 'PASS', 'PASS',
+    'PASS', 'PASS', 'PASS',
+    'PASS', 'FAIL', 'FAIL',
+    'PASS', 'PASS'
+  ],
+  expected: [
+    'PASS', 'PASS', 'PASS',
+    'PASS', 'PASS', 'PASS',
+    'PASS', 'PASS', 'PASS',
+    'PASS', 'PASS', 'PASS',
+    'PASS', 'PASS'
+  ],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v22.16.0

@@ -1,0 +1,15 @@
+PASS {"actual":3,"expected":3,"label":"Interleaved episodes yield three groups"}
+PASS {"actual":"Temporada 2","expected":"Temporada 2","label":"First observed season retains priority"}
+PASS {"actual":2,"expected":2,"label":"Aliases share the same season"}
+PASS {"actual":"first:third","expected":"first:third","label":"Episodes preserve first-to-last input order"}
+PASS {"actual":"Episodios","expected":"Episodios","label":"Missing season keeps Spanish fallback label"}
+PASS {"actual":"second:fifth","expected":"second:fifth","label":"Missing and empty season values share the fallback"}
+PASS {"actual":"1","expected":"1","label":"Seasons are not sorted"}
+PASS {"actual":1,"expected":1,"label":"Valid season selection is preserved"}
+PASS {"actual":0,"expected":0,"label":"Episode selection resets"}
+PASS {"actual":true,"expected":true,"label":"Empty seasons reset selection"}
+PASS {"actual":"12","expected":"12","label":"The chapter exposes the number supplied by the catalog"}
+PASS {"actual":"003","expected":"003","label":"The provider chapter label can retain leading zeroes"}
+PASS {"actual":"7","expected":"7","label":"A previously supported explicit episode number keeps priority"}
+PASS {"actual":"","expected":"","label":"No number is invented from the playback identity"}
+FAILURES= 0

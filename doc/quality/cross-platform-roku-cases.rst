@@ -62,9 +62,11 @@ ejecutar el nodo Video en Roku físico.
        retiros, selección y movimientos del intento vigente.
      - Imagen/audio después de reabrir y saltar en el dispositivo.
    * - vod-failure-log
-     - Reutilizar la cronología depurada y los códigos VOD; verificar
-       etapas sin guardar URL, títulos, cuentas ni encabezados.
-     - No se incorporó un nuevo registro circular en este incremento.
+     - node/run_vod_error_codec.mjs (history-green) verifica el campo
+       en memoria de ocho fallas VOD terminales. Conserva código y
+       etapa, sin motivos libres, URL, títulos, cuentas ni encabezados.
+     - No es un informe integral de Live, Portal o CDN; no persiste
+       datos ni se atribuye cobertura física.
    * - real-duration
      - node/run_vod_duration_owner.mjs y node/run_vod_duration_revoke.mjs
        verifican el dueño del dato de duración.
@@ -93,3 +95,37 @@ El siguiente paso es verificar comportamiento físico en una revisión
 y ZIP admitidos: inicio y cambio de canal, pérdida y retorno de un
 segmento, reanudación VOD y navegación. La matriz complementa
 :doc:`recovery-verification` y no autoriza construcción o instalación.
+
+Capítulos, catálogo y resolución autorizada
+------------------------------------------
+
+Jixen (service/provider.js) y Hydra webOS (magis.js y fidelity/js/app.js)
+distinguen la lista de capítulos recibida en simpleProgramList de
+las referencias de temporadas en sameSeasonSeriesList. La primera
+aporta identidad de contenido, título y seriesNumber; la segunda,
+contentId y seasonNumber de cada temporada. No son listas de episodios
+equivalentes. Roku muestra el número de capítulo recibido sin usarlo
+para agrupar temporadas. Falta abrir una referencia de temporada por
+su ID, descartar respuestas de selecciones retiradas y restaurar el
+foco por ID. No se consultó al proveedor.
+
+La ficha puede recibir sinopsis, arte, duración y calidad declaradas.
+El póster heredado de la serie no es arte propio del capítulo; una
+duración declarada no equivale a una medición del reproductor. Las
+pistas y variantes pertenecen a la resolución del episodio, no al
+catálogo; el progreso de visualización pertenece al historial local.
+
+Los avances locales separan Favoritos de una caché válida de
+categorías remotas, una respuesta Portal incompleta de un rechazo
+explícito y un refresco HLS truncado de un final válido. La reanudación
+de VOD en cero conserva un plazo acotado sin extenderlo por avisos
+duplicados. Estos controles no acreditan disponibilidad del proveedor
+ni continuidad de audio e imagen en Roku físico.
+
+La próxima frontera de resolución Vivo/VOD debe preservar hasta
+PlayUrl el par URL y encabezados, el formato y la propiedad del
+intento. La URL sola no identifica una ruta. Caracteriza una URL
+repetida con encabezados distintos, una alterna de Vivo con avisos
+retirados y un cambio a una fuente sin encabezados. Mantén en cada
+flujo sus políticas de acceso, orden de variantes, renovación y
+recuperación; no compartas estado ni fuerces dependencia de Bridge.
