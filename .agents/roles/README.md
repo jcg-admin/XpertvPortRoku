@@ -33,8 +33,6 @@ Referencias: [AGENTS.md](https://agents.md/),
 
 ## Perfiles de encargos
 
-- [Project Manager Agile](project-manager.md) · Coordinación
-
 Selecciona un perfil según el criterio del encargo, no según disponibilidad
 de un proveedor. Estos perfiles concretan los cinco roles siguientes y no
 conceden reservas, permisos ni capacidad adicionales.
@@ -56,6 +54,27 @@ Perfiles de Coordinación (sin crear autoridades adicionales):
 - [Project Manager Agile](project-manager.md) · Priorización, backlog y RTM
 - [Business Analyst](business-analyst.md) · Requisitos y criterios observables
 - [Architecture Review](architecture-review.md) · Fronteras y decisiones técnicas
+
+## Cobertura del equipo de consultoría
+
+| Función | Perfil ejecutor y frontera |
+|---|---|
+| Project Manager | [Project Manager Agile](project-manager.md): prioridad, dependencias, riesgos y seguimiento. |
+| Business Analyst | [Business Analyst](business-analyst.md): necesidades, requisitos y criterios; no acepta por Dirección. |
+| Software Architect | [Architecture Review](architecture-review.md): contratos, fronteras y alternativas; Ingeniería implementa. |
+| Frontend Engineering | [SceneGraph](roku/scenegraph-engineer.md) y [Catálogo](roku/catalog-engineer.md): estado visible, foco y navegación. |
+| Backend Engineering | [Portal](roku/portal-engineer.md) y [Red](roku/network-engineer.md): sesión, transporte y respuestas; Bridge conserva sus propios contratos. |
+| Media Engineering | [Media](roku/media-engineer.md), [Video](roku/video-engineer.md) y [Audio](roku/audio-engineer.md): capacidades, intento y pistas. |
+| Desktop Engineering | [Bridge](desktop/bridge-engineer.md): proceso, TCP/HTTP, sesiones y recursos en Windows. |
+| Quality Engineering | [Quality](quality-engineer.md): prueba independiente, evidencia exacta y límites de cualificación. |
+| DevOps | [Build](build-engineer.md): CI portable y ambientes; cambios de política requieren revisión independiente y autorización. |
+| Security | [Quality](quality-engineer.md) en un encargo independiente del autor: revisar límites, permisos de CI, secretos y procedencia; escalar hallazgos sin exponer material privado. |
+| Documentation | [Documentación](documentation-engineer.md): integrar los cambios aprobados de función, arquitectura y procedimiento en sus documentos canónicos. |
+
+Estas funciones no implican once instancias simultáneas ni nuevas
+autoridades. DevOps y Seguridad se asignan con alcance verificable en el
+contrato existente; no se aprueban entre sí. Dirección decide promoción,
+permisos y operadores autorizados.
 
 ## Activar un perfil desde Git
 
