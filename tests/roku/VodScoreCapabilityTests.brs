@@ -13,7 +13,7 @@ end function
 sub Main()
     m.failures = 0
     noUhd = {avc:true, hevc:true, hevcMain4k:false}
-    withUhd = {avc:true, hevc:true, hevcMain4k:true}
+    withUhd = {avc:true, hevc:true, hevcMain4k:true, hevcMain10:true}
     m.bridgeHost = ""
     check_value("HEVC support cannot promote 4K AVC", true, ScoreVariant("H.264/AVC", 1080, withUhd) < ScoreVariant("H.264/AVC", 2160, withUhd))
     check_value("Codec support without a 4K profile favors 1080p HEVC", true, ScoreVariant("H.265/HEVC", 1080, noUhd) < ScoreVariant("H.265/HEVC", 2160, noUhd))

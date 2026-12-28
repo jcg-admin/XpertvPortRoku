@@ -14,6 +14,12 @@ for (const name of [...symbols, "DetachVodPortalTask", "FailVodPortalSelection"]
   if (symbols.includes(name)) assert.ok(code, name);
   if (code) routines.push(code);
 }
+if (player.includes("Hardware_VariantSupported(")) {
+  const hardware = readFileSync(join(source, "source/HardwareCapabilities.brs"), "utf8");
+  const variantRule = hardware.match(/^function Hardware_VariantSupported\([^\r\n]*\)[\s\S]*?^end function\b/m);
+  assert.ok(variantRule, "Hardware_VariantSupported");
+  routines.push(variantRule[0]);
+}
 const watchdog = readFileSync(join(source, "components/VodPlaybackWatchdog.brs"), "utf8");
 const retire = watchdog.match(/^sub RetireVodWatchdog\([^\n]*\n[\s\S]*?^end sub/m)?.[0];
 assert.ok(retire);

@@ -44,6 +44,12 @@ if (dataCase) {
   const switcher = player.match(/^sub SwitchVodVariantByIndex\([^\n]*\n[\s\S]*?^end sub\r?$/m)?.[0];
   assert.ok(switcher);
   parts.push(switcher);
+  if (switcher.includes("Hardware_VariantSupported(")) {
+    const hardware = readFileSync(join(source, "source/HardwareCapabilities.brs"), "utf8");
+    const decision = hardware.match(/^function Hardware_VariantSupported\([^\r\n]*\)[\s\S]*?^end function\b/m);
+    assert.ok(decision, "Hardware_VariantSupported");
+    parts.push(decision[0]);
+  }
 } else parts.push("sub SwitchVodVariantByIndex(index as Integer)\nend sub");
 parts.push(`function CheckDataStop() as Boolean\nreturn ${dataCase}\nend function`);
 parts.push(`function CheckFallbackStop() as Boolean\nreturn ${fallbackCase}\nend function`);

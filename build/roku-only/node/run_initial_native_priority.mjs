@@ -100,6 +100,9 @@ RouteCase("Declared MP4 can use a path variant", false, "", [v], "H.264/AVC", 1,
 check_value("Container alternative leaves the query unchanged", true, m.vodVariants[0].urls[0] = "http://source.invalid/resource_media.mp4?ref=http://fixture.invalid/sample_media.ts")
 check_value("Secure alternative leaves the query unchanged", true, m.vodVariants[0].urls[1] = "https://source.invalid/resource_media.mp4?ref=http://fixture.invalid/sample_media.ts")`, 5]);
 }
+if (player.includes("Hardware_VariantSupported(")) {
+  parts.push(routine(read("source/HardwareCapabilities.brs"), "Hardware_VariantSupported"));
+}
 if (player.includes("ReadVideoBridgeHost(")) {
   parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
 }

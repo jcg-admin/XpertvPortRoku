@@ -38,6 +38,9 @@ const cases = [
   ["rejected manual audio", 'CheckRejectedAudioChoice()', 3, false],
   ["unsupported without helper", 'RejectUnsupportedWithoutHelper()', 3, false],
 ];
+if (player.includes("Hardware_VariantSupported(")) {
+  parts.push(routine(read("source/HardwareCapabilities.brs"), "Hardware_VariantSupported"));
+}
 if (player.includes("ReadVideoBridgeHost(")) {
   parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
 }
