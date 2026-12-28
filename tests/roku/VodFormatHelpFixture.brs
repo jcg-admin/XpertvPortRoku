@@ -37,5 +37,18 @@ sub Main()
     check_value("Error help only suggests available actions", true, IsDisplayed(panel, help.action) and Instr(1, help.action, "Reintentar") > 0 and Instr(1, help.action, "Volver al catálogo") > 0 and Instr(1, copy, "variante") = 0)
     check_value("Panel buttons describe their destination", true, IsDisplayed(panel, "VOD-005") and IsDisplayed(panel, "Reintentar") and IsDisplayed(panel, "Volver al catálogo"))
     check_value("Other VOD load failures retain their existing help", "Error al cargar contenido", Help_Get("VOD-002").title)
+    panel.children = []
+    m.vodErrorCode = "VOD-002"
+    m.vodErrorDetail = "vod_timeout_startup"
+    RenderVodErrorPanel(panel)
+    check_value("A known startup timeout describes the attempted stage", true, IsDisplayed(panel, "El video no inició a tiempo") and IsDisplayed(panel, "VOD-002"))
+    panel.children = []
+    m.vodErrorDetail = "vod_timeout_portal"
+    RenderVodErrorPanel(panel)
+    check_value("A source-resolution timeout does not blame the video decoder", true, IsDisplayed(panel, "La fuente tardó en responder"))
+    panel.children = []
+    m.vodErrorDetail = "untrusted fixture detail"
+    RenderVodErrorPanel(panel)
+    check_value("Unknown detail is neither echoed nor treated as measured timeout", true, IsDisplayed(panel, "Error al cargar contenido") and not IsDisplayed(panel, "untrusted fixture detail"))
     print "FAILURES="; m.failures
 end sub
