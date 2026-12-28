@@ -16,11 +16,11 @@ namespace XuperTvBridge
         private static readonly string workspaceNamespace = Guid.NewGuid().ToString("N");
         private static long workspaceSequence;
 
-        internal static string NextSessionWorkspaceName()
+        internal static string NextSessionWorkspacePath(string root)
         {
             long sequence = Interlocked.Increment(ref workspaceSequence);
             if (sequence <= 0) throw new InvalidOperationException("Workspace sequence exhausted");
-            return "session-" + workspaceNamespace + "-" + sequence.ToString("x16");
+            return Path.Combine(root, "session-" + workspaceNamespace + "-" + sequence.ToString("x16"));
         }
     }
 }

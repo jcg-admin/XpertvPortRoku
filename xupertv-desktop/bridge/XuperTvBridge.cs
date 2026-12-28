@@ -413,7 +413,7 @@ namespace XuperTvBridge
                 {
                     if (!CanStart(owner, budget)) break;
                     string sid = Guid.NewGuid().ToString("N").Substring(0, 12);
-                    string dir = Path.Combine(operations.TempRoot(), BridgeTempWorkspace.NextSessionWorkspaceName());
+                    string dir = BridgeTempWorkspace.NextSessionWorkspacePath(operations.TempRoot());
                     if (!CanStart(owner, budget)) break;
 
                     if (StartSessionProducer(() => operations.Launch(sid, dir, title, srcUrl, hdrs, enc, startSec, owner, budget, audioMap), owner, sid) && CanStart(owner, budget))
