@@ -3367,6 +3367,7 @@ sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
     m.vodErrorDetail = detail
     m.vodErrorFormat = formatError
     m.vodErrorCode = Tern(formatError, "VOD-005", "VOD-002")
+    m.top.recentVodErrors = AppendVodDiagnostic(m.top.recentVodErrors, formatError, detail)
     m.vodErrorChoice = 0
     if m.vodDetailMode <> ""
         m.vodDetailOverlay.visible = true

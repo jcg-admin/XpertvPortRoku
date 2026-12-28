@@ -4,6 +4,7 @@
     <field id="sessionRenewed" type="boolean" value="false" />
     <field id="start" type="boolean" alwaysNotify="true" />
     <field id="halt" type="boolean" alwaysNotify="true" />
+    <field id="recentVodErrors" type="array" />
     <field id="hardwareInfo" type="assocarray" />
     <field id="showSettings" type="boolean" alwaysNotify="true" />
     <function name="ClearHistoryMemory" />
@@ -13,6 +14,7 @@
   <script type="text/brightscript" uri="pkg:/source/ClockDisplay.brs" />
   <script type="text/brightscript" uri="pkg:/source/HardwareCapabilities.brs" />
   <script type="text/brightscript" uri="pkg:/source/HelpContent.brs" />
+  <script type="text/brightscript" uri="pkg:/source/DebugStatusPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/source/VisualTheme.brs" />
   <script type="text/brightscript" uri="pkg:/source/CatalogViewport.brs" />
   <script type="text/brightscript" uri="pkg:/source/LiveGuideLayout.brs" />

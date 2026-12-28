@@ -31,6 +31,9 @@ const parts = [
   ...["OnPlayerState", "ShowVodPlaybackError", "HandleVodErrorKey", "IsLiveSection"]
     .map((name) => routine(home, name)),
   routine(theme, "Tern"),
+  ...(home.includes("AppendVodDiagnostic(")
+    ? [routine(readFileSync(join(source, "source/DebugStatusPresentation.brs"), "utf8"), "AppendVodDiagnostic")]
+    : []),
   ...(retry ? [startVod,
     fixture.replace(routine(fixture, "Main"), "").replace(routine(fixture, "StartVodPlayback"), ""),
     readFileSync(new URL("VodHomeRetryFixture.brs", import.meta.url), "utf8")] : [fixture

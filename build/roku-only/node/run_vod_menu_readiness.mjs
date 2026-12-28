@@ -51,6 +51,9 @@ if (progress) {
   } else parts.push("sub OnVodHostPicked(event as Object)\nend sub");
   parts.push(...["OnPosition", "OnVideoState"].map((name) => routine(player, name)));
   parts.push(routine(read("source/VisualTheme.brs"), "Tern"));
+  if (home.includes("AppendVodDiagnostic(")) {
+    parts.push(routine(read("source/DebugStatusPresentation.brs"), "AppendVodDiagnostic"));
+  }
   if (phase !== "progress-red") {
     assert.match(read("components/VideoPlayer.xml"), /<field id="vodRetryRequest"[^>]*type="assocarray"/);
     assert.match(read("components/VideoPlayer.xml"), /<function name="GetVodRetrySnapshot"/);
