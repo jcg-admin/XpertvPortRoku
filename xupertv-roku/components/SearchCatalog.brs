@@ -19,6 +19,7 @@ sub RunSearch(term as String)
     m.searchPage = 0
     m.searchPendingPage = invalid
     m.searchPageFailed = false
+    m.searchPartialPageAdvanced = false
     m.searchExhausted = false
     m.region = "grid"
     m.gridIdx = 0
@@ -96,15 +97,23 @@ sub OnSearchResp(event as Object)
         m.gridIdx = 0
         m.rowOffset = 0
         m.searchExhausted = items.Count() = 0 and not pageEvidence.hasRestrictedRows
+        m.searchPartialPageAdvanced = false
     else
         previousCount = m.rawItems.Count()
         MergeSearchPageRows(m.rawItems, items)
-        m.searchExhausted = m.rawItems.Count() = previousCount
-        if m.searchExhausted and malformedGroup
+        advanced = m.rawItems.Count() <> previousCount
+        if malformedGroup
             m.searchExhausted = false
+            if advanced
+                m.searchPartialPageAdvanced = true
+                ApplyVodFilter(true)
+            end if
             FinishSearchPageFailure(page, "invalid_response")
+            if advanced then RenderGrid()
             return
         end if
+        m.searchExhausted = not advanced and m.searchPartialPageAdvanced <> true
+        m.searchPartialPageAdvanced = false
     end if
     m.searchPage = page
     m.searchPageFailed = false
