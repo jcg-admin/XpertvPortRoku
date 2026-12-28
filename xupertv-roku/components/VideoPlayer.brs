@@ -365,6 +365,13 @@ sub OnVodContentSet(event as Object)
         FailVodPortalSelection()
         return
     end if
+    if m.vodWatchdogEnabled = true
+        ArmVodWatchdog("portal")
+        if m.vodWatchTimer = invalid
+            FailVodPortalSelection()
+            return
+        end if
+    end if
     ' No iniciar productores sin un receptor para el resultado y el error.
     if m.slbTask <> invalid then m.slbTask.control = "RUN"
     m.licTask.control = "RUN"
@@ -422,7 +429,10 @@ sub DetachVodPortalTask(task as Object)
     task.UnobserveField("error")
     task.control = "STOP"
 end sub
-sub FailVodPortalSelection()
+sub FailVodPortalSelection(timedOut = false as Boolean)
+    if m.vodWatchTimer <> invalid
+        if m.vodWatchTimer.watchKind = "portal" then RetireVodWatchdog()
+    end if
     slbTask = m.slbTask
     licTask = m.licTask
     m.slbTask = invalid
@@ -430,9 +440,16 @@ sub FailVodPortalSelection()
     DetachVodPortalTask(slbTask)
     DetachVodPortalTask(licTask)
     m.vodLicense = invalid
-    SetPlaybackUiState("none")
     m.playingVod = false
-    SetPlaybackUiState("error")
+    SetVodPlaybackState("PLAYBACK_FAILED")
+    if timedOut
+        m.top.lastErrorCode = -1006
+        m.top.lastErrorMessage = "Tiempo de espera agotado"
+        m.top.lastErrorDetail = "vod_timeout_portal"
+        SetPlaybackUiState("timeout")
+    else
+        SetPlaybackUiState("error")
+    end if
     m.top.state = "error"
 end sub
 function ExtractVodLicense(data as Object) as Dynamic
@@ -667,6 +684,9 @@ function VodVariantScore(v as Object, hw as Object, containerPenalty as Integer)
 end function
 sub TryStartVod()
     if m.slbDataVod = invalid or m.vodLicense = invalid then return
+    if m.vodWatchTimer <> invalid
+        if m.vodWatchTimer.watchKind = "portal" then RetireVodWatchdog()
+    end if
     license = m.vodLicense
     m.vodLicense = invalid
     k = v4a21()

@@ -3,6 +3,8 @@ sub ArmVodWatchdog(kind as String)
     if m.video = invalid or m.vodWatchTimer <> invalid then return
     if kind = "ts_setup"
         if m.tsProxyTask = invalid then return
+    else if kind = "portal"
+        if m.slbTask = invalid and m.licTask = invalid then return
     else if m.video.content = invalid
         return
     end if
@@ -19,6 +21,8 @@ sub ArmVodWatchdog(kind as String)
     timer.duration = 15
     if kind = "buffering" then timer.duration = 20
     if kind = "ts_setup" then timer.duration = 6
+    ' SLB y licencia se consultan en paralelo; cada uno admite hasta 6 intentos de 11 s.
+    if kind = "portal" then timer.duration = 72
     timer.repeat = false
     if not timer.ObserveField("fire", "OnVodWatchdog") then return
     m.vodWatchTimer = timer
@@ -41,6 +45,10 @@ sub OnVodWatchdog(event as Object)
     RetireVodWatchdog()
     if m.osdMode <> "vod" or m.video = invalid then return
     if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
+    if timer.watchKind = "portal"
+        if m.slbTask <> invalid or m.licTask <> invalid then FailVodPortalSelection(true)
+        return
+    end if
     if timer.watchKind = "ts_setup"
         if m.tsProxyTask <> invalid and m.tsProxyReadyAccepted <> true
             FallBackFromTsProxy(SafeStr(m.tsProxyTask.srcUrl), m.tsProxyTask.headers)
