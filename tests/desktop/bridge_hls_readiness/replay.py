@@ -31,8 +31,8 @@ def main():
         loop_stop = source.index("                    if (IsHlsReady", loop_start)
         admission = source[loop_start:loop_stop] + "return IsHlsReady(playlist, segLen);"
     else:
-        assert "if (IsHlsReady(txt, firstSegPath))" in source
-        admission = "return IsHlsReady(playlist, firstSegPath);"
+        assert "if (BridgeHlsReadiness.IsReadable(txt, firstSegPath))" in source
+        admission = "return BridgeHlsReadiness.IsReadable(playlist, firstSegPath);"
     with declarations.open("a", encoding="utf-8") as handle:
         handle.write("internal static partial class Replay { private static bool CheckSegment(string playlist, string firstSegPath) {"
                      + admission + "}}")
