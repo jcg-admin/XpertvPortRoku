@@ -174,6 +174,33 @@ class OwnedSourceStageTest(unittest.TestCase):
                 with self.subTest(label=label), self.assertRaisesRegex(ValueError, expected):
                     self.prepare(Path(tmp) / label)
 
+    def test_both_profiles_require_matching_library_manifest(self):
+        app, lib = self.use_composition()
+        original = self.composed
+        descriptor = lib + "manifest"
+        candidates = (
+            ("missing", {name: raw for name, raw in original.items() if name != descriptor},
+             "Missing composed library manifest"),
+            ("skewed", {**original, descriptor: original[descriptor].replace(b"build_version=56", b"build_version=55")},
+             "version differs"),
+            ("matching", original, None),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            for development in (False, True):
+                for label, self.composed, expected_error in candidates:
+                    with self.subTest(development=development, descriptor=label):
+                        output = Path(tmp) / f"{development}-{label}"
+                        if expected_error:
+                            with self.assertRaisesRegex(ValueError, expected_error):
+                                self.prepare(output, development=development)
+                            self.assertFalse(output.exists())
+                        else:
+                            proof = self.prepare(output, development=development)
+                            self.assertEqual(proof["version"], "2.0.56")
+                            self.assertEqual((output / "manifest").read_bytes(),
+                                             original[app + "manifest"])
+                            self.assertEqual(list(output.rglob("manifest")), [output / "manifest"])
+
     def test_portable_identity_rejects_casefold_path_and_nonregular_source(self):
         app, lib = self.use_composition()
         original = self.composed
