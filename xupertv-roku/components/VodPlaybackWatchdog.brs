@@ -32,6 +32,8 @@ end sub
 sub RetireVodWatchdog()
     timer = m.vodWatchTimer
     m.vodWatchTimer = invalid
+    m.vodStartupSeekAnchor = invalid
+    m.vodStartupSeekSample = invalid
     if timer = invalid then return
     timer.UnobserveField("fire")
     timer.control = "stop"
@@ -42,6 +44,7 @@ sub OnVodWatchdog(event as Object)
     if timer = invalid or m.vodWatchTimer = invalid then return
     if not timer.IsSameNode(m.vodWatchTimer) then return
     if timer.vodGeneration <> m.vodGen or timer.playbackAttempt <> m.audioMenuPlaybackSerial then return
+    startupSeekUnconfirmed = timer.watchKind = "startup" and m.vodStartupSeekAnchor <> invalid
     RetireVodWatchdog()
     if m.osdMode <> "vod" or m.video = invalid then return
     if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
@@ -58,14 +61,14 @@ sub OnVodWatchdog(event as Object)
     if m.video.content = invalid then return
     state = SafeStr(m.video.state)
     if timer.watchKind = "buffering" and state <> "buffering" then return
-    if state = "playing" and (timer.watchKind <> "startup" or m.video.position <> 0) then return
+    if state = "playing" and (timer.watchKind <> "startup" or (m.video.position <> 0 and not startupSeekUnconfirmed)) then return
     if state = "paused" or state = "error" or state = "finished" or state = "closed" then return
     ' Sólo una ruta directa sin avance confirmado puede ceder al siguiente intento.
-    beforeAdvance = m.video.position = 0
+    beforeAdvance = m.video.position = 0 or startupSeekUnconfirmed
     progress = m.vodRetryProgress
     if progress <> invalid and progress.position > 0 then beforeAdvance = false
     if beforeAdvance and (timer.watchKind = "startup" or timer.watchKind = "buffering")
-        if m.vodSourceInstalled = true and m.playingVod = true and m.playingBridge <> true and m.bridgeUsed <> true
+        if m.vodSourceInstalled = true and (m.playingVod = true or startupSeekUnconfirmed) and m.playingBridge <> true and m.bridgeUsed <> true
             if TryNextVodVariant("startup_timeout")
                 ' El relevo ya revocó los avisos de la fuente anterior.
                 m.video.control = "stop"

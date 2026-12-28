@@ -1619,7 +1619,13 @@ sub ApplyVodRetrySeek()
     target = retry.position
     lastSafePosition = Int(duration) - 2
     if target > lastSafePosition then target = lastSafePosition
-    if target > 0 then m.video.seek = target
+    if target > 0
+        if m.vodWatchTimer <> invalid and m.vodWatchTimer.watchKind = "startup"
+            m.vodStartupSeekAnchor = target
+            m.vodStartupSeekSample = invalid
+        end if
+        m.video.seek = target
+    end if
 end sub
 
 function CurPos() as Integer
@@ -1765,7 +1771,8 @@ sub OnVideoState(event as Object)
             ArmVodWatchdog("buffering")
         else if state = "playing"
             ' Un aviso de reproducción sin avance no confirma el arranque.
-            if m.vodWatchTimer = invalid or m.vodWatchTimer.watchKind <> "startup" or m.video.position <> 0
+            resumePending = m.vodStartupSeekAnchor <> invalid or m.vodRetrySeek <> invalid or (m.pendingVodSeek <> invalid and m.pendingVodSeek > 0)
+            if m.vodWatchTimer = invalid or m.vodWatchTimer.watchKind <> "startup" or (m.video.position <> 0 and not resumePending)
                 RetireVodWatchdog()
             end if
         else if state = "paused" or state = "error" or state = "finished" or state = "stopped" or state = "closed"
@@ -1890,7 +1897,13 @@ sub OnVideoState(event as Object)
                 lastSafePosition = Int(duration) - 2
                 if seekTarget > lastSafePosition then seekTarget = lastSafePosition
             end if
-            if seekTarget > 0 then m.video.seek = seekTarget
+            if seekTarget > 0
+                if m.vodWatchTimer <> invalid and m.vodWatchTimer.watchKind = "startup"
+                    m.vodStartupSeekAnchor = seekTarget
+                    m.vodStartupSeekSample = invalid
+                end if
+                m.video.seek = seekTarget
+            end if
         end if
         if m.vodRetrySeek <> invalid then ApplyVodRetrySeek()
         if m.osdMode = "vod" and m.osd.visible
@@ -1928,8 +1941,17 @@ sub OnPosition(event as Object)
     end if
     posn = event.GetData()
     if posn = invalid or posn <> m.video.position then return
+    startupSeekBeforeNotice = m.vodStartupSeekAnchor
     if m.vodRetrySeek <> invalid then ApplyVodRetrySeek()
-    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING"
+    if startupSeekBeforeNotice <> invalid and m.vodStartupSeekAnchor = startupSeekBeforeNotice and m.video.state = "playing"
+        ' El primer aviso que alcanza el destino sólo acredita el salto.
+        if m.vodStartupSeekSample = invalid
+            if posn >= m.vodStartupSeekAnchor then m.vodStartupSeekSample = posn
+        else if posn > m.vodStartupSeekSample
+            RetireVodWatchdog()
+        end if
+    end if
+    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid
         ' La posición de Bridge puede ser relativa al inicio de su sesión.
         if m.playingBridge <> true and m.bridgeUsed <> true
             m.vodRetryProgress = { contentId:SafeStr(m.top.vodContentId), seriesId:SafeStr(m.top.vodSeriesContentId),
