@@ -32,6 +32,10 @@ function Help_Get(code as String, detail = "" as String) as Object
             title = "La fuente alternativa no respondió a tiempo"
             description = "Se agotó el plazo para comprobar otra fuente de reproducción."
             cause = "La comprobación de la fuente alternativa no terminó dentro del plazo."
+        else if detail = "vod_timeout_initial_probe"
+            title = "No se pudo comprobar la fuente a tiempo"
+            description = "Se agotó el plazo para revisar la primera fuente, antes de instalar el video."
+            cause = "El sondeo no confirmó una fuente dentro del tiempo permitido."
         end if
     else if code = "VOD-003"
         title = "Fuente de video no disponible"

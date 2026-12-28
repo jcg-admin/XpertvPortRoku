@@ -64,6 +64,10 @@ sub Main()
     m.vodErrorDetail = "vod_timeout_alt_probe"
     RenderVodErrorPanel(panel)
     check_value("An alternate probe deadline names the missing confirmation", true, IsDisplayed(panel, "La fuente alternativa no respondió a tiempo") and IsDisplayed(panel, "VOD-002"))
+    panel.children = []
+    m.vodErrorDetail = "vod_timeout_initial_probe"
+    RenderVodErrorPanel(panel)
+    check_value("Initial probe expiry does not blame an alternate source", true, IsDisplayed(panel, "No se pudo comprobar la fuente a tiempo") and IsDisplayed(panel, "VOD-002"))
     print "FAILURES="; m.failures
 end sub
 
