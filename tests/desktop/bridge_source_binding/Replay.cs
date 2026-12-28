@@ -31,6 +31,7 @@ namespace XuperTvBridge
         {
             internal static string GetBridgeTempRoot() { return "."; }
             internal static string NextSessionWorkspaceName() { return "synthetic"; }
+            internal static string NextSessionWorkspacePath(string root) { return Path.Combine(root, NextSessionWorkspaceName()); }
         }
 
         private long KillActiveStream(long? owner = null, string sid = null, long? admission = null)

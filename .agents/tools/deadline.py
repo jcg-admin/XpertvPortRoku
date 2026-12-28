@@ -193,6 +193,8 @@ else:
                .replace("pToKill = activeFfmpeg;", 'if(activeSid=="new") lostNew=true; pToKill = activeFfmpeg;')
                .replace("ser.Serialize", "Serialize").replace("budget.ElapsedMilliseconds", "ms")
                .replace("BridgeTempWorkspace.NextSessionWorkspaceName()", "Guid.NewGuid().ToString()")
+               .replace("BridgeTempWorkspace.NextSessionWorkspacePath(operations.TempRoot())",
+                        "Path.Combine(operations.TempRoot(), Guid.NewGuid().ToString())")
                .replace("BridgeEncoderArguments.BuildTranscodeArguments(", "BuildTranscodeArguments(")
                .replace("BridgeHlsFileReads.ReadSharedText(", "ReadSharedText(")
                .replace("BridgeHlsReadiness.IsReadable(txt, firstSegPath)",
