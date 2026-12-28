@@ -211,11 +211,13 @@ function ClassifyHlsMasterCodec(body as String) as String
     avcPattern = CreateObject("roRegex", "^avc[13](\.[0-9a-f]{6})?$", "")
     hevcPattern = CreateObject("roRegex", "^(hvc1|hev1)(\.|$)", "")
     audioPattern = CreateObject("roRegex", "^(mp4a|ac-3|ec-3|opus|flac|alac)(\.|$)", "i")
+    mediaTag = CreateObject("roRegex", "^#(EXTINF|EXT-X-TARGETDURATION|EXT-X-MAP):", "")
     uniform = ""
     pending = false
     descriptor = ""
     for each raw in lines
         line = raw.Trim()
+        if mediaTag.IsMatch(line) then return ""
         if pending and line <> ""
             pending = false
             if Left(line, 1) <> "#" and uriPattern.IsMatch(line)
