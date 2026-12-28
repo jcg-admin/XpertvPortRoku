@@ -1,20 +1,20 @@
 Monolito modular Roku por componente
 ====================================
 
-:Inventario actual: ``70f48918``.
+:Corte local documentado: ``7f0ce7b0``.
 :Alcance: estructura interna del canal; no acredita ejecución física.
 
 XuperTV Roku sigue siendo un solo canal SceneGraph. Agrupa el XML,
 BrightScript y colaboradores privados con el componente que los compone,
 no por el tipo de archivo ni por el mecanismo de ejecución. Conserva
 fuera del propietario los productores compartidos y las integraciones
-con contrato independiente. La primera migración ya ubicó los productores privados y sus
-coordinadores bajo ``VideoPlayer/`` y separó el sondeo compartido.
+con contrato independiente. La primera migración ubicó productores
+privados y sus coordinadores bajo ``VideoPlayer/``.
 
 Primer corte: VideoPlayer
 -------------------------
 
-Bajo ``xupertv-roku/components/VideoPlayer/`` van
+Bajo ``xupertv-roku/components/VideoPlayer/`` están
 ``VideoPlayer.xml``, ``VideoPlayer.brs`` y los 14 colaboradores
 BrightScript que sólo carga su XML. Sin subdivisiones por tipo:
 
@@ -89,9 +89,10 @@ del XML.
        Salida: ``selectedIndex``, ``sourceOutcome``,
        ``observedFormat`` y ``okUrl``; se observa ``okUrl``.
    * - ``CodecProbeTask``
-     - ``CodecProbeTask/``
-     - ``HomeScreen`` usa el mismo productor para cuadrícula y ficha;
-       sus dueños son distintos. El Task indaga evidencia de formato,
+     - ``HomeScreen/CodecProbeTask/``
+     - ``HomeScreen`` es el único componente que crea el nodo,
+       en dos sitios: cuadrícula y ficha, con propietarios de
+       solicitud distintos dentro de la misma pantalla. El Task indaga evidencia de formato,
        no ocupa el rol de productor de catálogo o reproductor.
      - Entrada: generación, ``items`` y ``traceEvidence``.
        Salida: ``probeResult`` y ``done``.
@@ -107,11 +108,41 @@ particular, ``CodecProbeTask`` importa políticas de Portal y capacidades
 del dispositivo; moverlo no elimina esa dependencia. El cliente Portal
 es compartido: no se duplica para autenticación, catálogo y reproducción.
 
-El catálogo usa ``CodecProbeTask`` desde cuadrícula y ficha: mantenlo
-independiente de ``VideoPlayer``, en su propia carpeta cuando se retire
-el grupo raíz ``playback/``. Portal y Bridge conservan por separado sus
+El sondeo de códec vive bajo ``HomeScreen/``, no bajo
+``VideoPlayer/``. Portal y Bridge conservan por separado sus
 fronteras ``portal/`` y ``bridge/``; ninguno queda subordinado al
 reproductor.
+
+Auditoría de dependencias SceneGraph
+------------------------------------
+
+La revisión manual de la referencia publicada ``46e136d8`` registró
+30 scripts XML en ``VideoPlayer`` (15 de ``source/`` y 15 de
+``components/``), 26 en ``HomeScreen`` (19 y siete) y diez en
+``MainScene`` (ocho y dos). Estas cifras describen la referencia,
+no son métricas de diseño. El corte local ``7f0ce7b0`` retiró
+dos cargas verificadas como innecesarias:
+
+* ``HomeScreen.xml`` no llama a ``Help_Get``. Su único
+  consumidor productivo directo es ``PlaybackErrorDialog``;
+  ``HelpContent.brs`` se trasladó junto a ese diálogo y se
+  conserva su carga XML en el diálogo.
+* ``MainScene.xml`` ya no carga ``DeviceFeatureFlags.brs``.
+  Sus funciones no tienen llamadas productivas externas al propio
+  archivo ni están enlazadas como callbacks de la escena. El archivo
+  sigue en ``source/``; no se eliminó.
+
+No es seguro retirar una carga de Portal por verla repetida en varios
+XML: ``VideoPlayer`` llama a ``Api_OpTask`` y ``Api_ParseOp``
+y consulta la sesión; ``PortalApi`` usa ``Api_BuildPortalUrls``
+de ``PortalRouting``, el estado de sesión y los auxiliares de identidad
+y protocolo. A su vez, ``PortalSessionState`` usa ``JsonEsc`` y
+``CoerceInteger`` de la API. Es un conjunto de dependencias real.
+Distínguelo de un callback SceneGraph: ``MainScene`` llama a
+``ClearHistoryMemory`` y ``ClearFavoritesMemory`` mediante
+``CallFunc`` sobre la interfaz declarada de ``HomeScreen``.
+Mover proveedores exclusivos de VOD o separar un contrato puro
+requiere su propia validación; reducir la cuenta no es el objetivo.
 
 El movimiento debe actualizar en el mismo incremento los URI activos
 ``pkg:/components/...`` de los XML y los localizadores activos de arneses, herramientas y admisión de fuentes
@@ -123,24 +154,24 @@ manifiestos históricos, recibos ni localizadores que reproducen un
 SHA anterior. Si un arnés admite ambos cortes, debe resolver la ruta
 inequívoca de la revisión que se prueba.
 
-Siguiente corte: HomeScreen
----------------------------
+HomeScreen y sus colaboradores
+------------------------------
 
 Su XML carga de forma exclusiva ``LivePlaybackRecovery``,
 ``LiveRemoteNavigation``, ``SearchCatalog``,
 ``CatalogPosterArtwork``, ``LiveStartupRecovery`` y
-``LiveBrowserPresentation``. Son el primer alcance verificable para
+``LiveBrowserPresentation``. Están agrupados en
 ``components/HomeScreen/``, junto con ``HomeScreen.xml`` y
 ``HomeScreen.brs``. Mantén fuera a ``VideoPlayer``, Portal,
 Bridge y el sondeo de códec. No muevas vistas ni módulos de
 ``source/`` sólo por su nombre: inventaría sus consumidores primero.
-Agrupa los seis colaboradores junto a su propietario sin introducir
-carpetas genéricas ni anticipar más extracciones.
+El sondeo, ``CatalogStateView`` y ``PlaybackErrorDialog`` se
+agrupan como componentes propios dentro de la pantalla.
 
 Fronteras de source y pruebas
 ----------------------------
 
-El inventario de ``source/`` comprende 39 scripts en esta revisión.
+El inventario de ``source/`` comprendía 39 scripts en ``70f48918`` (antes del corte local).
 La evidencia inicial son los URI declarados por los XML productivos:
 24 scripts de carga única, 13 de carga múltiple y dos sin carga
 explícita desde un XML. Importar un archivo no prueba que cada función
@@ -163,7 +194,7 @@ arranque y los consumidores externos a la composición.
   Son candidatos de un corte separado del traslado de los seis
   colaboradores de ``components/``.
 * **Otros candidatos de carga única.** ``MainScene`` carga
-  ``DeviceFeatureFlags`` y ``SceneOverlayNavigation``;
+  ``SceneOverlayNavigation``;
   ``SettingsScreen``, los tres scripts propios
   ``SettingsCodecPresentation``, ``SettingsConnectionPresentation``
   y ``SettingsOptionNavigation``. ``VideoPlayer`` carga
@@ -188,7 +219,7 @@ arranque y los consumidores externos a la composición.
   compartidos son ``ChannelUtilities``, ``HardwareCapabilities``,
   ``ProtocolAndParentalControls``, ``VisualTheme``,
   ``ClockDisplay``, ``DebugStatusPresentation``,
-  ``AppTitleVersionLabel`` y ``HelpContent``. No los dupliques
+  y ``AppTitleVersionLabel``. No los dupliques
   ni construyas una carpeta comodín sólo para sacarlos de ``source/``.
 
 En Playlet la decisión también depende del propietario y del alcance:
