@@ -99,9 +99,10 @@ class OwnedSourceStageTest(unittest.TestCase):
         self.assertTrue(name.startswith("xupertv-roku/"))
         return self.files[name.removeprefix("xupertv-roku/")]
 
-    def prepare(self, output, *, development=False):
+    def prepare(self, output, *, development=False, flat_replay=False):
         with patch.object(candidate, "git", self.git_tree), patch.object(candidate, "blob", self.read_blob):
-            return candidate.prepare_owned_stage(self.revision, output, development=development)
+            options = {"flat_replay": True} if flat_replay else {}
+            return candidate.prepare_owned_stage(self.revision, output, development=development, **options)
 
     def use_composition(self):
         app, lib = "xupertv-app/src/", "xupertv-lib/src/"
@@ -227,6 +228,47 @@ class OwnedSourceStageTest(unittest.TestCase):
             self.assertEqual(list(stage.iterdir()), [])
             proof = self.prepare(stage / "development", development=True)
             self.assertIn("components/BootstrapScene/BootstrapScene.xml", proof["files"])
+
+    def test_development_flat_replay_projects_only_the_canonical_entry(self):
+        app, lib = self.use_composition()
+        original = b'sub Main()\r\n    scene = screen.CreateScene("BootstrapScene")\r\nend sub\r\n'
+        projected = original.replace(b'"BootstrapScene"', b'"MainScene"')
+        self.composed[app + "source/Main.brs"] = original
+        prefix = app + "components/BootstrapScene/BootstrapScene"
+        self.composed[prefix + ".xml"] = b'<component name="BootstrapScene" extends="Scene"/>'
+        self.composed[prefix + ".brs"] = b"sub Init()\nend sub\n"
+        self.composed[lib + "components/MainScene.xml"] = b'<component name="MainScene" extends="Scene"/>'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            direct = self.prepare(root / "direct", development=True)
+            replay = self.prepare(root / "replay", flat_replay=True)
+            self.assertEqual((root / "direct/source/Main.brs").read_bytes(), original)
+            self.assertEqual((root / "replay/source/Main.brs").read_bytes(), projected)
+            self.assertEqual(self.composed[app + "source/Main.brs"], original)
+            self.assertEqual(direct["source_profile"], "development")
+            self.assertNotIn("entry_projection", direct)
+            self.assertEqual(replay["source_profile"], "development-flat-replay")
+            self.assertEqual(replay["entry_projection"], {
+                "tracked_scene": "BootstrapScene", "staged_scene": "MainScene",
+                "tracked_sha256": candidate.sha(original), "staged_sha256": candidate.sha(projected),
+            })
+            self.assertEqual({name for name in direct["files"] if direct["files"][name] != replay["files"][name]},
+                             {"source/Main.brs"})
+            for bad_input in (
+                original + original, original.replace(b"BootstrapScene", b"MainScene"),
+                original.replace(b"scene =", b"other ="),
+                original.replace(b"CreateScene", b"createScene"),
+                original + b"\xff",
+            ):
+                self.composed[app + "source/Main.brs"] = bad_input
+                with self.subTest(bad_input=bad_input), self.assertRaisesRegex(ValueError, "canonical BootstrapScene"):
+                    self.prepare(root / "invalid", flat_replay=True)
+                self.assertFalse((root / "invalid").exists())
+            self.composed[app + "source/Main.brs"] = original
+            self.composed[lib + "components/MainScene.xml"] = b'<component name="MainScene" extends="Group"/>'
+            with self.assertRaisesRegex(ValueError, "legacy MainScene Scene"):
+                self.prepare(root / "wrong-scene", flat_replay=True)
+            self.assertFalse((root / "wrong-scene").exists())
 
     def test_both_profiles_require_matching_library_manifest(self):
         app, lib = self.use_composition()
@@ -554,7 +596,7 @@ class OwnedSourceStageTest(unittest.TestCase):
                 candidate.main()
         self.assertEqual(stopped.exception.code, 0)
         help_text = stdout.getvalue()
-        self.assertIn("--profile {owned-roku,development}", help_text)
+        self.assertIn("--profile {owned-roku,development", help_text)
         self.assertNotIn("--authorization", help_text)
         self.assertNotIn("--bsc", help_text)
         self.assertNotIn("0006", help_text)
