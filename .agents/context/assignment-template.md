@@ -5,20 +5,25 @@ Completar en la actividad o en el encargo. Citar doc/project-management/dashboar
 | Campo | Valor a completar |
 |---|---|
 | Actividad y asignación | Identidad semántica, objetivo y procedencia del encargo |
-| Responsable | Rol, coordinación y dependencias entre responsables |
+| Responsable | Dueño del resultado, responsable de implementación, verificador independiente y dependencias |
 | Perfil y Skills | Rutas leídas en el SHA canónico y procedimiento realmente utilizado |
 | Base | Repositorio, SHA de partida, dependencias satisfechas y hallazgos previos |
 | Alcance | Responsabilidad, rutas exclusivas, propuestas externas y exclusiones justificadas |
 | Entradas | Identidades, versiones, acceso, restricciones y dependencias |
-| Destino | Autoridades de doc/, entregables y disposición prevista |
+| Destino | Autoridad documental, entregables, canal permitido y disposición prevista; staging no concede promoción |
 | Aceptación | Condiciones observables, controles, comandos y entorno |
-| Relevo | Estado esperado, comprobación pendiente y quién libera las rutas al integrar o interrumpir |
+| Relevo | Base y punta completas, artefacto recuperable con huella, comprobación pendiente y responsable de liberar rutas |
 
 ## Contrato de resultado
 
 - Identificar asignación, ejecución, revisión probada y evidencia por criterio.
 - Informar archivos, tamaños, SHA-256, padres, localizadores y recuperación mediante referencias al manifiesto.
 - Separar resultados observados, fallos, límites, hipótesis y propuestas de integración.
+- Registrar también el control negativo: qué se rechazó, por qué se
+  esperaba el rechazo y qué estado debía permanecer intacto. Si no se
+  ejecutó, declarar NOT_RUN; no inferir un PASS.
+- Si hay staging, registrar revisión, entorno, entradas, salida y destino,
+  distinguiendo una prueba desechable de una promoción autorizada.
 - Registrar dictamen de coordinación, autoridad de destino y revisión integrada cuando exista. Actualizar Frontera con la siguiente comprobación independiente.
 
 

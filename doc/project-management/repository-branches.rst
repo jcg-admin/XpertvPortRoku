@@ -94,6 +94,39 @@ Antes de habilitar la transición, Dirección debe poder cotejar:
    referencias, reescribir historia publicada ni perder evidencia.
    Si una comprobación falla, se conserva el flujo vigente.
 
+Ensayo local de transición
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El ensayo sintético Linux se hizo en un repositorio descartable bajo
+``/tmp``, sin remotos y separado del checkout XPR. Reproduce sólo la
+mecánica Git: fija la base con ``git rev-parse HEAD``, crea referencias
+locales sintéticas y un worktree para el encargo. Los pasos clave,
+desde esa copia descartable, son::
+
+   git branch develop "$base"
+   git branch test "$base"
+   git worktree add -b feature/rehearsal "$feature_worktree" "$base"
+   # Después de un commit sintético en ese worktree:
+   candidate=$(git -C "$feature_worktree" rev-parse HEAD)
+   git switch develop
+   git merge --ff-only "$candidate"
+   test "$(git rev-parse HEAD)" = "$candidate"
+   git switch test
+   git merge --ff-only "$candidate"
+   test "$(git rev-parse HEAD)" = "$candidate"
+
+El control negativo partió de ``main`` con un commit sintético divergente:
+``git merge --ff-only "$candidate"`` fue rechazado y el SHA completo de
+``main`` quedó intacto. El ensayo también verificó ``git fsck --strict
+--no-dangling`` y ausencia de remotos. Conserva en el relevo los SHA
+exactos, comandos, salidas y entorno para reproducción independiente de
+Calidad; consulta el contrato de asignación ``.agents/context/assignment-template.md``.
+
+Esto no acredita ejecución Windows/Git Bash, revisión independiente ni
+protecciones de GitHub. Esas comprobaciones siguen pendientes antes de
+cualquier transición. No se crean ni se modifican ramas reales mediante
+este procedimiento, ni se prueban credenciales o protecciones remotas.
+
 Antecedente de organización
 ---------------------------
 
