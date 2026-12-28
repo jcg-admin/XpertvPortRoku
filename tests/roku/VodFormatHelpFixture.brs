@@ -1,23 +1,21 @@
+function FindErrorNode(id as String) as Object
+    if m.fields[id] = invalid
+        m.fields[id] = {text:"", color:""}
+        m.panel.children.Push(m.fields[id])
+    end if
+    return m.fields[id]
+end function
+sub ConfigureFixtureError(name as String, code as String, detail as String, choice as Integer)
+    root = {fields:{}, panel:m.panel, FindNode:FindErrorNode}
+    ApplyPlaybackErrorView(root, code, detail, choice)
+    m.panel.selectedFill = root.fields.retryFill.color
+    if choice = 1 then m.panel.selectedFill = root.fields.backFill.color
+end sub
 function CreateVisual(kind as String) as Object
-    child = {kind:kind}
-    m.children.Push(child)
-    return child
-end function
-function ThemeFont(size as Integer, bold as Boolean) as String
-    return "fixture-font"
-end function
-function THEME_TEXT() as String
-    return "0xFFFFFFFF"
-end function
-function THEME_MUTED() as String
-    return "0xFFFFFFFF"
-end function
-function THEME_ACCENT() as String
-    return "0xFFFFFFFF"
-end function
-function Tern(condition as Boolean, yes as Dynamic, no as Dynamic) as Dynamic
-    if condition then return yes
-    return no
+    if kind <> "PlaybackErrorDialog" then return invalid
+    m.children.Push({text:"Reintentar"})
+    m.children.Push({text:"Volver al catálogo"})
+    return {panel:m, CallFunc:ConfigureFixtureError}
 end function
 function IsDisplayed(panel as Object, message as String) as Boolean
     for each child in panel.children
@@ -55,6 +53,9 @@ sub Main()
     m.vodErrorDetail = "http_503://fixture.invalid/?token=SENTINEL"
     RenderVodErrorPanel(panel)
     check_value("Unknown input never echoes an endpoint or token", true, not ContainsText(panel, "fixture.invalid") and not ContainsText(panel, "SENTINEL"))
+    m.vodErrorChoice = 1
+    RenderVodErrorPanel(panel)
+    check_value("The catalog action receives the blue focus fill", "0x1D4ED8FF", panel.selectedFill)
     print "FAILURES="; m.failures
 end sub
 

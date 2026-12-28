@@ -12,20 +12,27 @@ const utils = readFileSync(join(source, "source/ChannelUtilities.brs"), "utf8");
 const render = home.match(/^sub RenderVodErrorPanel\([^\n]*\)[\s\S]*?^end sub/m);
 const safeStr = utils.match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m);
 assert.ok(render && safeStr);
+const component = readFileSync(join(source, "components/ui/PlaybackErrorDialog.brs"), "utf8");
+const xml = readFileSync(join(source, "components/ui/PlaybackErrorDialog.xml"), "utf8");
+assert.match(xml, /<component name="PlaybackErrorDialog"/);
+assert.match(xml, /<function name="SetPlaybackError"/);
+for (const [, id] of component.matchAll(/FindNode\("([^"]+)"\)/g)) {
+  assert.ok(xml.includes('id="' + id + '"'), id);
+}
 const help = readFileSync(join(source, "source/HelpContent.brs"), "utf8");
 const work = mkdtempSync(join(tmpdir(), "xpr-vod-format-help-"));
 try {
   const program = join(work, "Probe.brs");
   const fixtures = ["VodFormatHelpFixture.brs", "check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));
-  writeFileSync(program, [render[0], safeStr[0], help, ...fixtures].join("\n"));
+  writeFileSync(program, [render[0], safeStr[0], help, component, ...fixtures].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]),
-    Array(8).fill("PASS"));
+    Array(9).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive:true, force:true});
