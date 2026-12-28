@@ -29,11 +29,54 @@ function VodTextValue(primary as Dynamic, secondary as Dynamic, keys as Object) 
     return SafeStr(value)
 end function
 
+function VodSynopsisText(value as Dynamic) as String
+    kind = LCase(Type(value))
+    if kind = "string" or kind = "rostring" then return value.Trim()
+    if kind <> "roarray" then return ""
+    result = ""
+    for each part in value
+        kind = LCase(Type(part))
+        if kind = "string" or kind = "rostring"
+            text = part.Trim()
+            if text <> ""
+                if result <> "" then result = result + " · "
+                result = result + text
+            end if
+        end if
+    end for
+    return result
+end function
+
+function ChooseVodSynopsis(primary as Dynamic, secondary as Dynamic, isEpisode as Boolean) as String
+    preferredKeys = ["description"]
+    if isEpisode then preferredKeys.Push("desc")
+    ' Conserva la descripción del proveedor para el mismo título o episodio.
+    ' Los campos son alias de contenido; no prometen un idioma.
+    sources = [primary, secondary]
+    for each source in sources
+        if Type(source) = "roAssociativeArray"
+            for each key in preferredKeys
+                text = VodSynopsisText(source[key])
+                if text <> "" then return text
+            end for
+        end if
+    end for
+    keys = ["synopsis", "summary", "shortDescription", "introduce", "introduction", "plot", "programDesc", "brief", "story", "remark", "overview", "programUpdateContent"]
+    for each source in sources
+        if Type(source) = "roAssociativeArray"
+            for each key in keys
+                text = VodSynopsisText(source[key])
+                if text <> "" then return text
+            end for
+        end if
+    end for
+    return ""
+end function
+
 function BuildVodSynopsis(item as Object, data as Dynamic, isEpisode as Boolean, series as Dynamic, seriesData as Dynamic) as String
-    synKeys = ["synopsis", "summary", "description", "introduce", "introduction", "plot", "programDesc", "brief", "story", "remark"]
-    txt = VodTextValue(data, item, synKeys)
+    txt = ChooseVodSynopsis(data, item, isEpisode)
     if txt = "" and isEpisode
-        txt = VodTextValue(seriesData, series, synKeys)
+        txt = ChooseVodSynopsis(seriesData, series, false)
     end if
     if txt = ""
         vp = VodTextValue(data, item, ["viewPoint"])
