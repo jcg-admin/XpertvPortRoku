@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-preinstall", "green"].includes(phase),
+assert.ok(source && brs && ["red", "red-preinstall", "green", "terminal-red", "terminal-green"].includes(phase),
   "Usage: node run_video_format_owner.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -22,6 +22,7 @@ const read = (...names) => {
 };
 const player = read("components/VideoPlayer.brs");
 const parts = ["OnVideoFormat", "OnAudioFormat"].map((name) => routine(player, name));
+parts.push(`function CheckTerminalFormats() as Boolean\nreturn ${phase.startsWith("terminal-")}\nend function`);
 if (player.includes("function OwnsVideoFormatEvent(")) {
   parts.push(routine(player, "OwnsVideoFormatEvent"));
 }
@@ -40,7 +41,8 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = [...Array(4).fill(phase === "red" ? "FAIL" : "PASS"), "PASS", "PASS",
-    ...Array(2).fill(phase === "green" ? "PASS" : "FAIL"), "PASS"];
+    ...Array(2).fill(phase === "green" || phase.startsWith("terminal-") ? "PASS" : "FAIL"), "PASS"];
+  if (phase.startsWith("terminal-")) expected.push(...Array(3).fill(phase === "terminal-red" ? "FAIL" : "PASS"), "PASS");
   const fails = expected.filter((outcome) => outcome === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

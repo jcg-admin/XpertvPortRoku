@@ -44,5 +44,27 @@ sub Main()
     OnVideoFormat(FmtEvent(m.video,"avc"))
     OnAudioFormat(FmtEvent(m.video,"aac"))
     check_value("Installed replacement may publish matching formats", true, m.top.detectedVideoCodec = "H.264/AVC" and m.top.detectedAudioFormat = "aac")
+    if CheckTerminalFormats() then CheckFormatAfterFailure()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+
+sub CheckFormatAfterFailure()
+    m.vodPlaybackState = "PLAYBACK_FAILED"
+    m.video.videoFormat = "hevc"
+    m.video.audioFormat = "eac3"
+    OnVideoFormat(FmtEvent(m.video,"hevc"))
+    OnAudioFormat(FmtEvent(m.video,"eac3"))
+    check_value("Failed VOD preserves its previous codec and video evidence", true, m.top.detectedVideoCodec = "H.264/AVC" and m.top.detectedVideoFormat = "avc")
+    check_value("Failed VOD preserves its previous audio evidence", "aac", m.top.detectedAudioFormat)
+    m.vodPlaybackState = "PLAYBACK_CANCELLED"
+    m.video.videoFormat = "h264"
+    OnVideoFormat(FmtEvent(m.video,"h264"))
+    check_value("Cancelled VOD rejects retained renderer format", "avc", m.top.detectedVideoFormat)
+
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.video.videoFormat = "hevc"
+    OnVideoFormat(FmtEvent(m.video,"hevc"))
+    OnAudioFormat(FmtEvent(m.video,"eac3"))
+    check_value("Replacement can publish fresh codec and audio evidence", true, m.top.detectedVideoCodec = "H.265/HEVC" and m.top.detectedAudioFormat = "eac3")
 end sub
