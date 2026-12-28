@@ -34,6 +34,27 @@ class ActiveHomeScreenLayoutTest(unittest.TestCase):
                     self.assertTrue((source / uri.removeprefix("pkg:/")).is_file(), uri)
 
 
+    def test_scene_loads_help_only_in_its_dialog_owner(self):
+        components = candidate.ROOT / candidate.OWNED_CHANNEL / "components"
+        home = components / "HomeScreen"
+        owners = {}
+        for path in components.rglob("*.xml"):
+            node = ET.parse(path).getroot()
+            for script in node.findall("script"):
+                uri = script.get("uri", "")
+                if uri.endswith("/HelpContent.brs"):
+                    owners.setdefault(node.get("name"), []).append(uri)
+        dialog_path = home / "PlaybackErrorDialog" / "PlaybackErrorDialog.brs"
+        self.assertIn("Help_Get(", dialog_path.read_text(encoding="utf-8"))
+        help_uri = "pkg:/components/HomeScreen/PlaybackErrorDialog/HelpContent.brs"
+        self.assertEqual(owners, {"PlaybackErrorDialog": [help_uri]})
+
+    def test_root_scene_does_not_load_unused_device_flags(self):
+        scene = candidate.ROOT / candidate.OWNED_CHANNEL / "components/MainScene.xml"
+        uris = [script.get("uri") for script in ET.parse(scene).getroot().findall("script")]
+        self.assertNotIn("pkg:/source/DeviceFeatureFlags.brs", uris)
+
+
 class OwnedSourceStageTest(unittest.TestCase):
     def setUp(self):
         self.revision = "0" * 40
