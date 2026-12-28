@@ -527,3 +527,29 @@ Zona de subtítulos SRT y presentación del catálogo
   errónea. Películas y Series piden columnas distintas, y el resultado
   sólo cambia cuando responde la solicitud vigente. No se ocultan
   títulos por su imagen o nombre ni se presume un género.
+
+Variantes HEVC en Roku Express y límite de Bridge
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dirección informó que las fuentes marcadas HEVC 4K no arrancaron en
+LAB-0004. Roku documenta 1080p como límite de reproducción para
+Express 3930X/3930EU en sus
+`especificaciones de hardware <https://developer.roku.com/dev/docs/hardware>`_.
+No se deduce la capacidad de decodificación de la resolución de
+salida HDMI. El control local distingue codec, altura declarada y
+evidencia de los perfiles consultados; una respuesta ambigua no
+equivale a rechazo.
+
+* La selección de Roku da prioridad a una variante compatible
+  conocida. Si la opción 4K no es compatible y no hay otra elegible,
+  muestra el aviso específico sin iniciar un intento nativo.
+* El menú no ofrece la variante descartada como seleccionable y
+  conserva las variantes de compatibilidad aún no confirmada.
+* Bridge aplica una caja máxima 1920×1080 en los dos ejes, con
+  dimensiones pares, sin ampliar material más pequeño. La ruta
+  software de FFmpeg convirtió fixtures HEVC 3840×2160 a 1920×1080
+  y 4096×2160 a 1920×1012, con H.264 y AAC cuando hay audio.
+
+Los fixtures no acreditan disponibilidad del proveedor, encoders de
+hardware, Bridge en Windows ni reproducción física de estas variantes.
+LAB-0004 conserva sus bytes y su alcance histórico.
