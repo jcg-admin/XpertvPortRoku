@@ -1,0 +1,63 @@
+FAIL {"actual":false,"expected":true,"label":"The directory adds a remote season but excludes locked seasons"}
+PASS {"actual":true,"expected":true,"label":"The initial chapter stays available with no speculative load"}
+FAIL {"actual":false,"expected":true,"label":"Selecting a season requests its ID, not a chapter ID"}
+FAIL {"actual":false,"expected":true,"label":"Cancel releases the transfer and its late response cannot publish"}
+FAIL {"actual":false,"expected":true,"label":"A mismatched response leaves the selected season retryable"}
+FAIL {"actual":false,"expected":true,"label":"The owned season publishes only eligible chapters"}
+FAIL {"actual":false,"expected":true,"label":"Playback keeps chapter and selected season parent IDs separate"}
+PASS {"actual":"series-root","expected":"series-root","label":"Loading a season does not change the series title owner"}
+FAIL {"actual":false,"expected":true,"label":"Reopening the loaded season reuses its cached chapters"}
+FAIL {"actual":false,"expected":true,"label":"Closing a series retires its pending season without reopening detail"}
+FAILURES= 8
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   'FAIL',
+    'PASS',
++   'FAIL',
++   'FAIL',
++   'FAIL',
++   'FAIL',
++   'FAIL',
+    'PASS',
++   'FAIL',
++   'FAIL'
+-   'PASS',
+-   'PASS',
+-   'PASS',
+-   'PASS',
+-   'PASS',
+-   'PASS',
+-   'PASS',
+-   'PASS'
+  ]
+
+    at file:///tmp/xpr-vod-season-ids.UMlBxf/build/roku-only/node/run_vod_season_ids.mjs:39:10
+    at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'FAIL', 'PASS',
+    'FAIL', 'FAIL',
+    'FAIL', 'FAIL',
+    'FAIL', 'PASS',
+    'FAIL', 'FAIL'
+  ],
+  expected: [
+    'PASS', 'PASS',
+    'PASS', 'PASS',
+    'PASS', 'PASS',
+    'PASS', 'PASS',
+    'PASS', 'PASS'
+  ],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v22.16.0

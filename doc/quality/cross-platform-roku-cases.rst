@@ -105,9 +105,12 @@ las referencias de temporadas en sameSeasonSeriesList. La primera
 aporta identidad de contenido, título y seriesNumber; la segunda,
 contentId y seasonNumber de cada temporada. No son listas de episodios
 equivalentes. Roku muestra el número de capítulo recibido sin usarlo
-para agrupar temporadas. Falta abrir una referencia de temporada por
-su ID, descartar respuestas de selecciones retiradas y restaurar el
-foco por ID. No se consultó al proveedor.
+para agrupar temporadas. Al seleccionar una referencia, solicita
+el detalle por ID de temporada y conserva los capítulos ya cargados
+en la ficha. Retira una solicitud al cambiar o volver; una respuesta
+retirada no cambia los capítulos ni su selección. El capítulo y su ID
+de temporada se entregan por separado a reproducción. La restauración
+de foco nativo y la respuesta del proveedor no se cualificaron.
 
 La ficha puede recibir sinopsis, arte, duración y calidad declaradas.
 El póster heredado de la serie no es arte propio del capítulo; una
@@ -122,13 +125,13 @@ de VOD en cero conserva un plazo acotado sin extenderlo por avisos
 duplicados. Estos controles no acreditan disponibilidad del proveedor
 ni continuidad de audio e imagen en Roku físico.
 
-La próxima frontera de resolución Vivo/VOD debe preservar hasta
-PlayUrl el par URL y encabezados, el formato y la propiedad del
-intento. La URL sola no identifica una ruta. Caracteriza una URL
-repetida con encabezados distintos, una alterna de Vivo con avisos
-retirados y un cambio a una fuente sin encabezados. Mantén en cada
-flujo sus políticas de acceso, orden de variantes, renovación y
-recuperación; no compartas estado ni fuerces dependencia de Bridge.
+La frontera de resolución Vivo/VOD debe preservar hasta PlayUrl el
+par URL y encabezados, el formato y la propiedad del intento. La URL
+sola no identifica una ruta. VOD ya actualiza el índice al reintentar
+y toma la extensión reconocida de la ruta exacta antes que el formato
+planeado. Queda una prueba compuesta capítulo a PlayUrl y la
+equivalencia de una alterna de Vivo con avisos retirados. Mantén
+separadas las políticas de acceso y recuperación y no fuerces Bridge.
 
 Formato declarado y formato efectivo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -156,3 +159,10 @@ Para diagnóstico en Roku conviene distinguir cuatro datos:
 
 Mantén las pruebas con medios sintéticos y no traslades al canal
 las reglas de rutas alternativas de los clientes de referencia.
+
+El sondeo de códec de un máster HLS conserva una etiqueta sólo si
+las variantes con URI declaran un códec de video uniforme. No copia
+tokens encontrados en URL, HTML o listas de cuadros I. Ante un
+máster mixto, no inventa una etiqueta ni altera la selección de
+reproducción. La cuadrícula no repite indefinidamente el sondeo de
+un título sin evidencia dentro del mismo contexto.

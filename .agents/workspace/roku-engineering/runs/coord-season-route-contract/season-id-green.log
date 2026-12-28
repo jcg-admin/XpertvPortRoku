@@ -1,0 +1,11 @@
+PASS {"actual":true,"expected":true,"label":"The directory adds a remote season but excludes locked seasons"}
+PASS {"actual":true,"expected":true,"label":"The initial chapter stays available with no speculative load"}
+PASS {"actual":true,"expected":true,"label":"Selecting a season requests its ID, not a chapter ID"}
+PASS {"actual":true,"expected":true,"label":"Cancel releases the transfer and its late response cannot publish"}
+PASS {"actual":true,"expected":true,"label":"A mismatched response leaves the selected season retryable"}
+PASS {"actual":true,"expected":true,"label":"The owned season publishes only eligible chapters"}
+PASS {"actual":true,"expected":true,"label":"Playback keeps chapter and selected season parent IDs separate"}
+PASS {"actual":"series-root","expected":"series-root","label":"Loading a season does not change the series title owner"}
+PASS {"actual":true,"expected":true,"label":"Reopening the loaded season reuses its cached chapters"}
+PASS {"actual":true,"expected":true,"label":"Closing a series retires its pending season without reopening detail"}
+FAILURES= 0
