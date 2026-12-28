@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-retire", "green"].includes(phase),
+assert.ok(source && brs && ["red", "red-retire", "red-detach", "green"].includes(phase),
   "Usage: node run_live_current_error.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -26,7 +26,8 @@ const projection = existsSync(projectionPath) ? readFileSync(projectionPath, "ut
 const watchdogPath = join(source, "components/VodPlaybackWatchdog.brs");
 const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
 const trans = read("components/LiveManifestTransport.brs");
-const parts = [routine(player, "OnVideoState"), routine(trans, "OnProxyError"), routine(trans, "RetireProxyForVod"), routine(projection, "SetPlaybackUiState"),
+const assertDetachment = ["red-detach", "green"].includes(phase);
+const parts = [`function CheckBackupObserverRetirement() as Boolean\nreturn ${assertDetachment}\nend function`, routine(player, "OnVideoState"), routine(trans, "OnProxyError"), routine(trans, "RetireProxyForVod"), routine(projection, "SetPlaybackUiState"),
   readFileSync(new URL("LiveCurrentErrorFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (watchdog.includes("sub OnVodWatchdog(")) {
@@ -43,7 +44,8 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = [...Array(2).fill(phase === "red" ? "FAIL" : "PASS"), "PASS", "PASS",
-    ...Array(2).fill(phase === "green" ? "PASS" : "FAIL")];
+    ...Array(2).fill(assertDetachment ? "PASS" : "FAIL")];
+  if (assertDetachment) expected.push(phase === "red-detach" ? "FAIL" : "PASS");
   const fails = expected.filter((outcome) => outcome === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

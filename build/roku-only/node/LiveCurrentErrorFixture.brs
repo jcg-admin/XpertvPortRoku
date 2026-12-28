@@ -1,4 +1,6 @@
-sub IgnoreProxyRemoval(field as String)
+sub RecordProxyRemoval(field as String)
+    m.detached.Push(field)
+    if m.scene.proxyTask = invalid then m.detachedAfterRevocation += 1
 end sub
 function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
@@ -15,6 +17,10 @@ function state_data() as String
 end function
 sub PlayUrl(url as String, headers as Object)
     m.routes.Push({url:url, selected:headers.fixture})
+    if m.expectedRetiredOwner <> invalid
+        owner = m.expectedRetiredOwner
+        m.retiredBeforePlay = owner.detached.Join(",") = "ready,error" and owner.detachedAfterRevocation = 2 and owner.control = "STOP"
+    end if
 end sub
 function IsFormatError() as Boolean
     return false
@@ -62,8 +68,9 @@ sub Main()
     m.liveBackupUrls = ["synthetic-alternate"]
     m.liveBackupHeaders = [{fixture:"alternate-context"}]
     m.routes = []
-    owner = {id:"first-live-proxy", IsSameNode:match_proxy, generation:11, control:"RUN",UnobserveField:IgnoreProxyRemoval}
+    owner = {id:"first-live-proxy", IsSameNode:match_proxy, generation:11, control:"RUN",UnobserveField:RecordProxyRemoval, detached:[], detachedAfterRevocation:0, scene:m}
     m.proxyTask = owner
+    m.expectedRetiredOwner = owner
     m.lastDirectUrl = "synthetic-original"
     m.video.state = "error"
     OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"error"})
@@ -73,5 +80,8 @@ sub Main()
     m.video.state = "playing"
     OnProxyError({GetRoSGNode:source_node,node:owner})
     check_value("Late proxy failure cannot displace the direct alternate", 1, m.routes.Count())
+    if CheckBackupObserverRetirement()
+        check_value("Both observers detach after revocation and before alternate playback", true, m.retiredBeforePlay)
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
