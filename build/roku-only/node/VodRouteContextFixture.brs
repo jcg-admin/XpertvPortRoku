@@ -12,9 +12,11 @@ function SameProbe(other as Object) as Boolean
     return m.tag = other.tag
 end function
 sub SetPlaybackUiState(state as String)
+    m.projectedState = state
 end sub
 sub LaunchVodStream(url as String, headers as Dynamic, fmt as String)
     m.launches.Push(url + ":" + headers.fixture + ":" + fmt)
+    m.launchUiStates.Push(m.projectedState)
 end sub
 sub Main()
     m.failures = 0
@@ -28,6 +30,8 @@ sub Main()
     m.vodVariants = [{format:"mp4"}]
     m.vodVariantIdx = 0
     m.launches = []
+    m.launchUiStates = []
+    m.projectedState = "loading"
     owner = m.probeTask
     retired = {generation:14, attempt:4, tag:"retired", IsSameNode:SameProbe}
     OnVodHostPicked({node:retired,url:"fixture-selected",GetRoSGNode:EventOwner,GetData:EventUrl})
@@ -67,6 +71,10 @@ sub Main()
     m.vodPlaybackState = "PLAYBACK_LOADING"
     OnVodHostPicked({node:owner,url:"",GetRoSGNode:EventOwner,GetData:EventUrl})
     check_value("Exhausted VOD probe records terminal VOD failure", "PLAYBACK_FAILED", m.vodPlaybackState)
+    check_value("Async native or TS handoff retains busy status until playback", "loading", m.launchUiStates[0])
+    m.projectedState = "buffering"
+    PlayVodUrlAt(0)
+    check_value("A retry switches busy feedback back to startup", "loading", m.launchUiStates.Peek())
     print "FAILURES="; m.failures.ToStr()
 end sub
 sub SetVodPlaybackState(value as String)
