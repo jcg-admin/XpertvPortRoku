@@ -19,7 +19,7 @@ sub MakeCatalogLoadingState(model as Object)
             sk.width  = TILE_W()
             sk.height = tileH + TILE_LABEL_H()
             sk.translation = [col * stepX, row * stepY]
-            sk.color = "0x0B1426FF"
+            sk.color = "0x101F38FF"
         end for
     end for
     lbl = m.top.CreateChild("Label")
@@ -123,7 +123,7 @@ sub MakeCatalogErrorState(model as Object)
     detailBg.width = 1000
     detailBg.height = 96
     detailBg.translation = [341, 210]
-    detailBg.color = "0x0A1224FF"
+    detailBg.color = "0x101F38FF"
     detail = g.CreateChild("Label")
     detail.text = model.errorDetail
     detail.font = ThemeFont(16, false)
