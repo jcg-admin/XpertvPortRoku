@@ -3,72 +3,84 @@
     "host": "edastu.udigkkrc.com",
     "source": "roku_existing",
     "role": "portal_core",
-    "disposition": "deployed_default"
+    "disposition": "deployed_default",
+    "qualification": "not_verified"
   },
   {
     "host": "brkhzs.udigkkrc.com",
     "source": "roku_existing",
     "role": "portal_core",
-    "disposition": "deployed_default"
+    "disposition": "deployed_default",
+    "qualification": "not_verified"
   },
   {
     "host": "mptec.dhkrxuzcy.com",
     "source": "roku_existing",
     "role": "portal_core",
-    "disposition": "deployed_default"
+    "disposition": "deployed_default",
+    "qualification": "not_verified"
   },
   {
     "host": "ftmrmy.jdfey0cd.com",
     "source": "roku_existing",
     "role": "portal_core",
-    "disposition": "deployed_default"
+    "disposition": "deployed_default",
+    "qualification": "not_verified"
   },
   {
     "host": "fuxok.nguvmqhpk.com",
     "source": "roku_existing",
     "role": "portal_core",
-    "disposition": "deployed_default"
+    "disposition": "deployed_default",
+    "qualification": "not_verified"
   },
   {
     "host": "eajmnp.hcgv1dt8.com",
     "source": "roku_existing",
     "role": "portal_core",
-    "disposition": "deployed_default"
+    "disposition": "deployed_default",
+    "qualification": "not_verified"
   },
   {
     "host": "hinumz.a878kkoyc.com",
     "source": "roku_existing",
     "role": "portal_core",
-    "disposition": "deployed_default"
+    "disposition": "deployed_default",
+    "qualification": "not_verified"
   },
   {
     "host": "krdwvd.swcaw7qx.com",
     "source": "roku_existing",
     "role": "portal_core",
-    "disposition": "deployed_default"
+    "disposition": "deployed_default",
+    "qualification": "not_verified"
   },
   {
     "host": "osuhk.m3x8o50te.com",
     "source": "roku_existing",
     "role": "portal_core",
-    "disposition": "deployed_default"
+    "disposition": "deployed_default",
+    "qualification": "not_verified"
   },
   {
     "host": "oogoy.f30c96w8.com",
     "source": "roku_existing",
     "role": "portal_core",
-    "disposition": "deployed_default"
+    "disposition": "deployed_default",
+    "qualification": "not_verified"
   },
   {
     "host": "vgwbm.uwfyobivh.com",
     "source": "windows_reference",
     "role": "portal_core",
-    "disposition": "candidate_only"
+    "disposition": "candidate_only",
+    "qualification": "not_verified"
   },
   {
     "host": "rokbd.ysrkwctjg.com",
     "source": "windows_reference",
     "role": "portal_core",
-    "disposition": "candidate_only"
+    "disposition": "candidate_only",
+    "qualification": "not_verified"
   }
 ]
