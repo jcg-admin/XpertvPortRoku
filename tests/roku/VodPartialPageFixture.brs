@@ -128,6 +128,7 @@ sub Main()
     CheckLockedCategoryRetiresVodPage()
     CheckActualVodCategorySwitch()
     CheckMalformedLaterPage()
+    CheckInconsistentFirstPage()
     CheckCompletedPageOwner()
     CheckEmptyCatalogRetry()
     CheckPartialBackFocus()
@@ -450,4 +451,20 @@ sub CheckCompletedPageOwner()
     replacement = m.itemTask
     OnVodPageError(EventFor(finished, "timeout_20s"))
     check_value("A late error cannot consume the new task or stop the old completed task", true, m.itemTask.IsSameNode(replacement) and finished.control = "RUN" and m.gridState = "ready" and m.items.Count() = 3)
+end sub
+
+sub CheckInconsistentFirstPage()
+    PreparePage()
+    m.rawItems = []
+    m.items = []
+    m.vodPage = 0
+    m.pendingVodPage = 1
+    m.vodTotal = 0
+    m.gridState = "loading"
+    task = m.itemTask
+    OnVodPageResp(EventFor(task, {assetList:[],totalSize:4}))
+    check_value("An empty first page with advertised titles stays retryable", true, m.gridState = "error" and m.vodPage = 0 and m.items.Count() = 0 and not m.vodLoadingMore)
+    LoadVodPage(1)
+    OnVodPageResp(EventFor(m.itemTask, {assetList:[],totalSize:0}))
+    check_value("An explicitly empty first page still settles normally", true, m.gridState = "empty" and m.vodPage = 1 and m.items.Count() = 0 and not m.vodLoadingMore)
 end sub
