@@ -313,6 +313,47 @@ numérico de Video. Omite consola sin filtrar, URL, encabezados,
 cuentas e identificadores de títulos. No reinstales sólo para recoger
 este diagnóstico.
 
+Matriz sintética para discriminar VOD
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sólo para un despacho físico autorizado y un corte identificado.
+Registra tiempos desde la selección hasta fin de preparación, entrega
+a Video, primer cuadro y primer audio, cuando se observen.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Caso
+     - Condición sintética
+     - Qué distingue
+   * - S01: control compatible
+     - H.264/AAC conocido, con respuesta y medios completos.
+     - La fuente llega a Video; imagen y audio confirman por separado.
+   * - S02: se agota la preparación
+     - Respuestas de preparación lentas o incompletas, sin entregar
+       una fuente reproducible a Video.
+     - El plazo termina antes de la entrega. No es espera del
+       decodificador ni incompatibilidad del códec.
+   * - S03: espera después de la entrega
+     - Formato compatible entregado a Video, pero el medio necesario
+       para iniciar imagen no llega a tiempo.
+     - Hay entrega sin primer cuadro. Distingue buffering, espera y
+       error numérico, sin atribuir ausencia de bytes al decodificador.
+   * - S04: incompatibilidad explícita
+     - Variante que el perfil probado rechaza; alternativa compatible
+       si el despacho incluye probar recuperación.
+     - Registra rechazo explícito o elección de la alternativa.
+       Una pantalla negra o un timeout no prueban incompatibilidad.
+
+La propuesta de preparación Portal es 72 segundos, superior a seis
+solicitudes de hasta 11 segundos. Los 6 segundos de preparación TS
+son otro límite, no el plazo Portal ni el tiempo a imagen. Coteja
+ambos en la revisión autorizada; no los declares medidos en Roku.
+
+Conserva sólo revisión, ID sintético, etapa, tiempos, estado y código
+numérico si existe. Sin fotografías, títulos, URL, encabezados ni
+credenciales. Hasta autorizar y ejecutar, el resultado es NOT_RUN.
+
 Retorno manual
 ~~~~~~~~~~~~~~
 
