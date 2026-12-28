@@ -271,25 +271,81 @@ end function
 
 function DetectCodecFromBytes(ba as Object) as String
     n = ba.Count()
-    if n < 376 then return ""
-    ' 1. Try MPEG-TS sync alignment (0x47 = 71)
-    syncOff = -1
+    ' No interpretar texto o marcas de contenedor como entradas de muestra.
     for i = 0 to 187
         if i + 376 < n and ba[i] = 71 and ba[i + 188] = 71 and ba[i + 376] = 71
-            syncOff = i
-            exit for
+            return ParseMpegTsCodec(ba, i)
         end if
     end for
-    if syncOff >= 0
-        c = ParseMpegTsCodec(ba, syncOff)
-        if c <> "" then return c
+    if n < 16 or BmffKind(ba, 4) <> "ftyp" then return ""
+    if BmffSize(ba, 0) < 16 then return ""
+    evidence = {codec:"", conflict:false}
+    BmffWalk(ba, 0, n, "root", evidence)
+    if evidence.conflict then return ""
+    return evidence.codec
+
+end function
+
+function BmffSize(ba as Object, offset as Integer) as LongInteger
+    return ((ba[offset] * 256& + ba[offset + 1]) * 256& + ba[offset + 2]) * 256& + ba[offset + 3]
+end function
+
+function BmffKind(ba as Object, offset as Integer) as String
+    return Chr(ba[offset]) + Chr(ba[offset + 1]) + Chr(ba[offset + 2]) + Chr(ba[offset + 3])
+end function
+
+function BmffWalk(ba as Object, start as Integer, limit as Integer, parent as String, evidence as Object) as Void
+    cursor = start
+    entries = -1
+    if parent = "stsd"
+        if cursor + 8 > limit then return
+        entries = BmffSize(ba, cursor + 4)
+        cursor = cursor + 8
     end if
-    ' 2. Fallback: MP4/ISO-BMFF FourCC scan in first bytes
-    ascii = LCase(ba.ToAsciiString())
-    if Instr(1, ascii, "avc1") > 0 or Instr(1, ascii, "avc3") > 0 then return "H.264/AVC"
-    if Instr(1, ascii, "hvc1") > 0 or Instr(1, ascii, "hev1") > 0 then return "H.265/HEVC"
+    while cursor + 8 <= limit and entries <> 0
+        size = BmffSize(ba, cursor)
+        ' Se omiten tamaños extendidos y cajas incompletas en el prefijo.
+        if size < 8 or size > limit - cursor then exit while
+        finish = cursor + size
+        kind = BmffKind(ba, cursor + 4)
+        if (parent = "root" and kind = "moov") or (parent = "moov" and kind = "trak") or (parent = "trak" and kind = "mdia") or (parent = "mdia" and kind = "minf") or (parent = "minf" and kind = "stbl") or (parent = "stbl" and kind = "stsd")
+            BmffWalk(ba, cursor + 8, finish, kind, evidence)
+        else if parent = "stsd"
+            codec = BmffVideoEntry(ba, cursor, finish, kind)
+            if codec <> ""
+                if evidence.codec <> "" and evidence.codec <> codec then evidence.conflict = true
+                evidence.codec = codec
+            end if
+            entries = entries - 1
+        end if
+        cursor = finish
+    end while
+end function
+
+function BmffVideoEntry(ba as Object, start as Integer, limit as Integer, kind as String) as String
+    config = ""
+    codec = ""
+    if kind = "avc1" or kind = "avc3"
+        config = "avcC"
+        codec = "H.264/AVC"
+        minimumSize = 15
+    else if kind = "hvc1" or kind = "hev1"
+        config = "hvcC"
+        codec = "H.265/HEVC"
+        minimumSize = 31
+    else
+        return ""
+    end if
+    cursor = start + 86
+    while cursor + 8 <= limit
+        size = BmffSize(ba, cursor)
+        if size < 8 or size > limit - cursor then return ""
+        if BmffKind(ba, cursor + 4) = config and size >= minimumSize and ba[cursor + 8] = 1 then return codec
+        cursor = cursor + size
+    end while
     return ""
 end function
+
 
 function ParseMpegTsCodec(ba as Object, startOff as Integer) as String
     n = ba.Count()

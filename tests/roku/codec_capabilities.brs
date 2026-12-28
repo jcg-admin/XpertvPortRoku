@@ -30,26 +30,17 @@ sub check_transport_codec()
     check_value("Unknown capability is indeterminate", true, unknown = invalid)
 end sub
 
-' Un bloque de 376 bytes no alcanza el tercer sincronismo del camino TS.
-function sample_size() as Integer
-    return Len(m.text)
-end function
-
-function sample_text() as String
-    return m.text
-end function
-
 sub check_container_labels()
-    sample = {Count: sample_size, ToAsciiString: sample_text}
     padding = String(372, ".")
-    sample.text = padding + "HeV1"
-    check_value("HEVC entry", "H.265/HEVC", DetectCodecFromBytes(sample))
-    sample.text = padding + "avc3"
-    check_value("AVC sample entry", "H.264/AVC", DetectCodecFromBytes(sample))
-    sample.text = padding + "none"
-    check_value("Unknown sample entry", "", DetectCodecFromBytes(sample))
-    sample.text = "avc1" + String(371, ".")
-    check_value("Short entry not scanned", "", DetectCodecFromBytes(sample))
+    for each token in ["HeV1", "avc3", "none"]
+        sample = []
+        text = padding + token
+        for i = 1 to Len(text)
+            sample.Push(Asc(Mid(text, i, 1)))
+        end for
+        check_value("Unstructured sample has no codec: " + token, "", DetectCodecFromBytes(sample))
+    end for
+    check_value("Short entry not scanned", "", DetectCodecFromBytes([97,118,99,49]))
 end sub
 
 sub Main()
