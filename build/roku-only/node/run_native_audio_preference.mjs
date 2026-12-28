@@ -23,9 +23,11 @@ const shape = phase === "shape";
 const duplicates = phase.startsWith("duplicates-");
 const regionalConflict = phase.startsWith("regional-conflict-");
 const foreign = phase.startsWith("foreign-");
+const mixedRank = phase.startsWith("mixed-rank-");
 const anchor = phase.startsWith("anchor-");
 const language = phase.startsWith("language-");
 const parts = [
+  `function CheckMixedRankTags() as Boolean\nreturn ${mixedRank}\nend function`,
   `function CheckExplicitRosterLanguages() as Boolean\nreturn ${language}\nend function`,
   `function CheckAudioRosterAnchor() as Boolean\nreturn ${anchor}\nend function`,
   `function CheckForeignAudioConflict() as Boolean\nreturn ${foreign}\nend function`,
@@ -59,8 +61,8 @@ try {
     assert.deepEqual(outcomes, Array(7).fill("PASS"));
     assert.match(result.stdout, /FAILURES= 0\s*$/);
   } else {
-    assert.ok(["red", "red-preinstall", "red-language", "red-roster", "red-region", "red-tie", "red-ordinal-conflict", "green", "duplicates-red", "duplicates-green", "regional-conflict-red", "regional-conflict-green", "foreign-red", "foreign-green", "anchor-red", "anchor-green", "language-red", "language-green"].includes(phase));
-    const profile = phase === "red-ordinal-conflict" || duplicates || regionalConflict || foreign || anchor || language ? "green" : phase;
+    assert.ok(["red", "red-preinstall", "red-language", "red-roster", "red-region", "red-tie", "red-ordinal-conflict", "green", "duplicates-red", "duplicates-green", "regional-conflict-red", "regional-conflict-green", "foreign-red", "foreign-green", "anchor-red", "anchor-green", "language-red", "language-green", "mixed-rank-red", "mixed-rank-green"].includes(phase));
+    const profile = phase === "red-ordinal-conflict" || duplicates || regionalConflict || foreign || mixedRank || anchor || language ? "green" : phase;
     const expected = [...Array(8).fill("PASS"),
       profile === "red-preinstall" ? "FAIL" : "PASS",
       (profile === "green" || profile === "red-region" || profile === "red-tie") || profile === "red-language" || profile === "red-roster" ? "PASS" : "FAIL",
@@ -69,7 +71,8 @@ try {
       (profile === "green" || profile === "red-region" || profile === "red-tie") ? "PASS" : "FAIL", (profile === "green" || profile === "red-region" || profile === "red-tie") ? "PASS" : "FAIL",
       ...Array(2).fill(profile === "green" || profile === "red-tie" ? "PASS" : "FAIL"),
       profile === "green" ? "PASS" : "FAIL", "PASS"];
-    if (language) expected.push("PASS", phase === "language-red" ? "FAIL" : "PASS", "PASS", "PASS");
+    if (mixedRank) expected.push("PASS", ...Array(2).fill(phase === "mixed-rank-red" ? "FAIL" : "PASS"), "PASS");
+    else if (language) expected.push("PASS", phase === "language-red" ? "FAIL" : "PASS", "PASS", "PASS");
     else if (anchor) expected.push("PASS", ...Array(2).fill(phase === "anchor-red" ? "FAIL" : "PASS"));
     else if (foreign) expected.push("PASS", phase === "foreign-red" ? "FAIL" : "PASS", "PASS");
     else if (regionalConflict) expected.push("PASS", phase === "regional-conflict-red" ? "FAIL" : "PASS", "PASS");

@@ -112,6 +112,7 @@ sub Main()
     if CheckDuplicateAudioCandidates() then CheckDuplicateTrackIdentities(signal)
     if CheckRegionalAudioConflict() then CheckNativeAudioRegionAlignment(signal)
     if CheckForeignAudioConflict() then CheckForeignTrackEvidence(signal)
+    if CheckMixedRankTags() then CheckMixedRankTrackEvidence(signal)
     if CheckAudioRosterAnchor() then CheckUnanchoredTrackRoster(signal)
     if CheckExplicitRosterLanguages() then CheckRosterLanguageTags(signal)
     print "FAILURES="; m.failures.ToStr()
@@ -186,4 +187,27 @@ sub CheckRosterLanguageTags(signal as Object)
     m.vodVariants = [{audioInfo:"eng,Director commentary,es-MX"}]
     OnAvailableAudioTracks(signal)
     check_value("A free-form label is not mistaken for a contradictory language tag", true, m.video.audioTrack = "third" and m.autoAudioPicked)
+end sub
+
+sub CheckMixedRankTrackEvidence(signal as Object)
+    m.vodVariantIdx = 0
+    m.vodVariants = [{audioInfo:"en,pt,es-mx"}]
+    m.video.availableAudioTracks = [{Track:"en",Language:"en"},{Track:"other",Language:"fr"},{Track:"unknown",Language:"und"}]
+    m.video.audioTrack = "en"
+    m.autoAudioPicked = false
+    OnAvailableAudioTracks(signal)
+    check_value("An anchored roster with French versus Portuguese cannot assign Spanish by ordinal", true, not m.autoAudioPicked and m.video.audioTrack = "en")
+
+    m.vodVariants = [{audioInfo:"en,fr,es-mx"}]
+    m.video.availableAudioTracks[1].Language = "pt"
+    m.video.audioTrack = "en"
+    m.autoAudioPicked = false
+    OnAvailableAudioTracks(signal)
+    check_value("A recognized renderer language versus a foreign catalog language also rejects ordinal mapping", true, not m.autoAudioPicked and m.video.audioTrack = "en")
+
+    m.video.availableAudioTracks[1].Language = "fra"
+    m.video.audioTrack = "en"
+    m.autoAudioPicked = false
+    OnAvailableAudioTracks(signal)
+    check_value("Matching foreign aliases and an English anchor still allow ordinal evidence", true, m.autoAudioPicked and m.video.audioTrack = "unknown")
 end sub
