@@ -5,10 +5,33 @@ import contextlib
 import io
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest.mock import patch
 
 import prepare_sources as candidate
+
+
+class ActiveHomeScreenLayoutTest(unittest.TestCase):
+    def test_component_tree_owns_home_screen_and_its_private_xml_components(self):
+        source = candidate.ROOT / candidate.OWNED_CHANNEL
+        components = source / "components"
+        home = components / "HomeScreen"
+        for name in ("HomeScreen", "CodecProbeTask", "CatalogStateView", "PlaybackErrorDialog"):
+            with self.subTest(component=name):
+                folder = home if name == "HomeScreen" else home / name
+                xml = folder / (name + ".xml")
+                script = folder / (name + ".brs")
+                self.assertEqual(list(components.rglob(name + ".xml")), [xml])
+                self.assertEqual(list(components.rglob(name + ".brs")), [script])
+                node = ET.parse(xml).getroot()
+                self.assertEqual(node.get("name"), name)
+                owned_script = "pkg:/" + script.relative_to(source).as_posix()
+                self.assertIn(owned_script, [child.get("uri") for child in node.findall("script")])
+                for child in node.findall("script"):
+                    uri = child.get("uri")
+                    self.assertTrue(uri.startswith("pkg:/"), uri)
+                    self.assertTrue((source / uri.removeprefix("pkg:/")).is_file(), uri)
 
 
 class OwnedSourceStageTest(unittest.TestCase):
