@@ -72,3 +72,15 @@ contorno. En Roku se recupera el acento azul y se conserva el contorno
 de las acciones del detalle y del reproductor. Los colores semánticos de
 error, reproducción en vivo y favoritos se mantienen. La paleta propia
 no cambia la apariencia de los diálogos que dibuja Roku OS.
+
+Prioridad de sinopsis
+---------------------
+
+En Jixen el cliente Portal toma la descripción recibida antes del campo
+genérico de sinopsis. La normalización de episodios reconoce además
+alias cortos y no depende de una traducción en el dispositivo. El selector
+de Roku conserva esa prioridad para el mismo título o episodio y omite
+valores vacíos o malformados. No determina el idioma por el nombre del
+campo ni modifica el idioma de la solicitud. Si el proveedor sólo entrega
+una sinopsis en otro idioma, se conserva tal cual. No se agrega un servicio
+externo.

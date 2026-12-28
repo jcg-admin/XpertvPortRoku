@@ -110,7 +110,7 @@
       "entry": "La ficha combina título en español y sinopsis en inglés, y muestra Compatible antes de abrir la fuente.",
       "done": "Priorizar sinopsis es-MX cuando exista; si sólo hay otro idioma no inventar traducción. Distinguir códec declarado, capacidad del equipo y reproducción verificada.",
       "test": "Probar combinaciones de idioma y un título declarado AVC que no llega a reproducirse.",
-      "residual": "La etiqueta ya no promete reproducción; una capacidad desconocida no equivale a rechazo. Queda confirmar el campo de sinopsis localizado en datos autorizados y revisar el detalle en Roku.",
+      "residual": "La etiqueta ya no promete reproducción; una capacidad desconocida no equivale a rechazo. Dirección indicó que el proveedor entrega sinopsis en español. Se prioriza la descripción recibida y se conservan los alias restantes. La prueba usa datos sintéticos; falta cotejar la respuesta autorizada y revisar el detalle en Roku.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/roku-engineering/runs/coord-vod-detail-veracity/badge-green.log"
