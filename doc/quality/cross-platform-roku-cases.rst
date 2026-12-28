@@ -290,6 +290,25 @@ servir manifiestos, y Video obtiene los recursos indicados. Esta
 ruta revisada no implementa un decodificador ni cambia el códec del
 video. La integración local de manifiestos no equivale a FFmpeg.
 
+Como contraste arquitectónico, ``VideoPlayerDev/README.md`` documenta
+otro componente de Playlet, distinto del ``VideoPlayer.xml`` anterior.
+Su coordinador posee las interacciones con el nodo; las decisiones
+puras viven por separado y los elementos visuales proyectan campos
+escalares sin decidir el transporte. ``VideoPlayerDev/tests/VideoPlayerDevSeam.spec.bs``
+ejecuta el coordinador real con un dispositivo simulado. Eso demuestra
+qué frontera prueba la suite, no que el proyecto se desarrollara con TDD.
+En ``VideoFeed``, ``FeedLoadState.bs`` enumera los estados de carga y
+``VideoRowList.bs`` los consume junto con los eventos de foco y selección.
+
+Se revisó la copia autorizada ``playlet-0.48.11.tar.gz``, SHA-256
+``02a5a487d788aeecdbf9611cd994ff2bc290468f824faca2f4c8df6219a184ca``,
+bajo ``playlet-lib/src/components``. En XuperTV, estas referencias orientan
+pruebas sobre los límites existentes de ``VideoPlayer``,
+``VodVariantRecovery``, ``VodSourceProbe`` y el dueño de catálogo en
+``HomeScreen``. El criterio es comprobar decisiones y propiedad mediante
+dobles sin atribuir decodificación física. No se incorpora código,
+dependencias ni componentes de Playlet.
+
 XuperTV distingue el protocolo del origen y el contenedor observado
 en un recurso. Un manifiesto HLS se entrega como HLS incluso si
 sus segmentos son MPEG-TS; EXT-X-MAP indica inicialización y no
