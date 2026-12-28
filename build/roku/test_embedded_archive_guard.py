@@ -140,3 +140,16 @@ class EmbeddedArchiveGuardTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "library provider|LibraryRoot Group"):
                     self.inspect(self.outer_entries[:-1] + [(SLOT, nested)], library=nested,
                                  provider_files=matched)
+
+    def test_manipulated_host_script_with_valid_zip_crc_is_rejected(self):
+        script = "components/BootstrapScene/BootstrapScene.brs"
+        modified = [(name, b"changed" if name == script else data)
+                    for name, data in self.outer_entries]
+        with self.assertRaisesRegex(ValueError, "inventory digest"):
+            self.inspect(modified)
+
+    def test_manipulated_nested_script_cannot_reuse_original_member_inventory(self):
+        modified = [(name, data.replace(b"shared", b"edited")) for name, data in self.inner_entries]
+        nested = fixture_zip(modified)
+        with self.assertRaisesRegex(ValueError, "inventory digest"):
+            self.inspect(self.outer_entries[:-1] + [(SLOT, nested)], library=nested)
