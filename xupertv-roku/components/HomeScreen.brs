@@ -2657,17 +2657,13 @@ sub AddVodTechnicalTags(root as Object, item as Object, data as Dynamic, x as In
     resolution = VodTextValue(data, item, ["resolution", "videoResolution", "definition", "quality"])
     audio = VodAudioForItem(item, data)
     duration = VodTextValue(data, item, ["duration", "timeLen", "totalTime", "playTime", "length"])
-    hevcSupported = (m.top.hardwareInfo <> invalid and m.top.hardwareInfo.hevc = true)
-    if codec = "H.264/AVC"
-        x = AddVodTag(root, "H.264/AVC · Compatible ✓", x, y, "0x102B56EA", "0x93C5FDFF")
-    else if codec = "H.265/HEVC"
-        if hevcSupported
-            x = AddVodTag(root, "H.265/HEVC · Compatible ✓", x, y, "0x102B56EA", "0x93C5FDFF")
+    if codec <> ""
+        supported = Hardware_CodecSupported(m.top.hardwareInfo, codec)
+        if supported = false
+            x = AddVodTag(root, codec + " · No admitido en este Roku", x, y, "0x45121CFF", "0xFF6B7DFF")
         else
-            x = AddVodTag(root, "H.265/HEVC · Solo Roku 4K ✕", x, y, "0x45121CFF", "0xFF6B7DFF")
+            x = AddVodTag(root, codec + " · Códec indicado", x, y, "0x102B56EA", "0x93C5FDFF")
         end if
-    else if codec <> ""
-        x = AddVodTag(root, codec, x, y)
     else if m.vodDetailMode = "movie" or m.vodDetailMode = "episode"
         x = AddVodTag(root, "Verificando códec...", x, y, "0x1A2033E8", "0x9CA3B8FF")
     end if
