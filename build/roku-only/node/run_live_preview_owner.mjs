@@ -21,9 +21,11 @@ const xml = read("components/HomeScreen.xml");
 const registered = xml.includes(`uri="pkg:/${viewModule}"`);
 if (mode === "module-boundary") {
   assert.ok(registered, "HomeScreen must register the Live presentation module");
-  assert.equal(routine("MakeLiveBrowser", true), "", "HomeScreen must not own the renderer");
+  assert.equal(routine("RenderLiveBrowser", true), "", "HomeScreen must not own the renderer");
+  assert.doesNotMatch(read(viewModule), /\bm\.|\b(CanExpandLivePreview|CanFavoriteLivePreview|PlayLiveItem|PinDispatch)\(/);
 }
-code.push(routine("MakeLiveBrowser", false, registered ? read(viewModule) : home));
+code.push(routine("MakeLiveBrowser"));
+if (registered) code.push(routine("RenderLiveBrowser", false, read(viewModule)));
 const viewport = read("source/CatalogViewport.brs");
 code.push(viewport.match(/^function CatalogGridBackRegion\([^\n]*\)[\s\S]*?^end function/m)[0]);
 const theme = read("source/VisualTheme.brs");

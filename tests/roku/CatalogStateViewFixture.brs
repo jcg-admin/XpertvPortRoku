@@ -30,7 +30,13 @@ end sub
 sub MakeTileGrid(isPoster as Boolean)
     m.readyProjection = isPoster
 end sub
-sub MakeLiveBrowser()
+function CanRetainLivePreview() as Boolean
+    return false
+end function
+function HasRetainedLiveCategoryStatus() as Boolean
+    return false
+end function
+sub MakeLiveBrowser(categoryStatus = "" as String)
 end sub
 sub MakeLockedState()
 end sub

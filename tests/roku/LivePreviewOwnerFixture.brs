@@ -2,10 +2,14 @@ sub Main()
     m.failures = 0
     PreparePreview(false)
     list = m.items
-    m.gridIdx = 1
+    m.gridIdx = 1 : m.region = "grid"
     MakeLiveBrowser()
     CheckActiveCard("Browsing a different row keeps the active card", "Active", "FIRST CATEGORY", "active-logo", "Pantalla completa")
-    check_value("Browsing keeps the highlighted row separate from the playing channel", true, m.gridIdx = 1 and m.player.channelCode = "active")
+    listView = m.gridArea.children[1]
+    activeBar = listView.children[3].children[1]
+    focusedBar = listView.children[4].children[1]
+    check_value("Browsing keeps the highlighted row separate from the playing channel", true, m.gridIdx = 1 and m.player.channelCode = "active" and activeBar.color = THEME_ACCENT_LT() and focusedBar.color = "0xFFFFFFFF")
+    m.region = "preview"
     m.gridArea.children = []
     m.items = [list[1]]
     m.catIdx = 1 : m.gridIdx = 0
