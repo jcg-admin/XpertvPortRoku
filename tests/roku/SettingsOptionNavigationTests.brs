@@ -27,8 +27,13 @@ sub Main()
     check_value("Visible option is selectable again",true,handled and m.idx = 3 and m.highlights = 3)
     handled = onKeyEvent("OK",true)
     check_value("OK activates selected index unchanged",true,handled and m.activated = 3)
+    released = onKeyEvent("back",false)
+    check_value("Releasing Back does not close Settings",true,not released and m.top.action = "")
     handled = onKeyEvent("back",true)
-    check_value("Back retains ping retirement and close action",true,handled and m.retired = 1 and m.top.action = "close")
+    check_value("Back closes autonomous Settings without Bridge work",true,handled and m.retired = 0 and m.top.action = "close")
+    m.top.action = ""
+    handled = onKeyEvent("back",true)
+    check_value("A reopened Settings can emit its close action again",true,handled and m.retired = 0 and m.top.action = "close")
     m.labels[1].visible = false
     m.labels[2].visible = false
     handled = onKeyEvent("up",true)
