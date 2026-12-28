@@ -132,3 +132,15 @@ sub RenderSubAt(posn as Dynamic)
         m.subShadow.text = txt
     end if
 end sub
+
+sub OnVodOsdVisibilityChanged(event as Object)
+    if m.osd = invalid or m.subGroup = invalid then return
+    sender = event.GetRoSGNode()
+    if sender = invalid or not sender.IsSameNode(m.osd) then return
+    ' En FHD el borde inferior del SRT sube a 648, antes de la portada en y=676.
+    if m.osd.visible
+        m.subGroup.translation = [0, -320]
+    else
+        m.subGroup.translation = [0, 0]
+    end if
+end sub

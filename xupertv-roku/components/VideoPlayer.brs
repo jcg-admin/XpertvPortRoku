@@ -37,6 +37,7 @@ sub init()
     m.subGroup    = m.top.FindNode("subGroup")
     m.subLabel    = m.top.FindNode("subLabel")
     m.subShadow   = m.top.FindNode("subShadow")
+    m.osd.ObserveField("visible", "OnVodOsdVisibilityChanged")
     m.vodSubs     = []
     m.subTracks   = []
     m.subCues     = []
