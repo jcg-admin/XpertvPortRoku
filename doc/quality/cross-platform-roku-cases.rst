@@ -250,3 +250,24 @@ la compatibilidad consultada y la imagen o el sonido observados. La
 consulta de audio queda pendiente cuando no existen insumos fiables
 por pista. No se debe reutilizar una respuesta de otra reproducción ni
 de otra salida de audio.
+
+Metadatos que no coinciden
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Un MIME observado de HLS frente a una ruta con extensión MP4 queda
+registrado por separado. El sondeo no afirma haber leído los bytes.
+Un MIME genérico no descarta una ruta y un rechazo 401 o 403 no
+explora CDNs alternos. En la construcción de intentos, una ruta que
+ya usa HTTPS no se duplica. Una variante de contenedor sólo cambia
+el sufijo del camino previsto, no parámetros, fragmentos ni sus
+encabezados. Dos entradas autorizadas pueden tener una URL idéntica
+sin compartir el contexto HTTP: se conservan sus índices separados.
+
+En audio, una lista con el tamaño esperado no demuestra que conserve
+el orden de las pistas declaradas. No se aplica la preferencia por
+posición hasta corroborar la correspondencia con un idioma explícito;
+si aparece una pista identificada más tarde, puede aplicarse entonces
+la preferencia. Esto no consulta ni supone el códec de una pista
+candidata. En Series, la ficha recuerda el capítulo seleccionado por
+ID dentro de cada temporada cargada. El foco nativo y la respuesta
+real del proveedor siguen pendientes.

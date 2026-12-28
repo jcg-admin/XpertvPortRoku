@@ -1,0 +1,18 @@
+XPR_VOD_TRACE {"chosen":"description","description":true,"directory_admitted":3,"directory_received":4,"episodes_admitted":1,"episodes_received":1,"result":"accepted","source":"detail","stage":"detail","synopsis":true}
+PASS {"actual":true,"expected":true,"label":"The directory adds a remote season but excludes locked seasons"}
+PASS {"actual":true,"expected":true,"label":"The initial chapter stays available with no speculative load"}
+PASS {"actual":true,"expected":true,"label":"Selecting a season requests its ID, not a chapter ID"}
+PASS {"actual":true,"expected":true,"label":"Cancel releases the transfer and its late response cannot publish"}
+XPR_VOD_TRACE {"admitted":0,"received":1,"result":"invalid_response","stage":"season"}
+PASS {"actual":true,"expected":true,"label":"A mismatched response leaves the selected season retryable"}
+XPR_VOD_TRACE {"admitted":1,"received":2,"result":"accepted","stage":"season"}
+PASS {"actual":true,"expected":true,"label":"The owned season publishes only eligible chapters"}
+PASS {"actual":true,"expected":true,"label":"Playback keeps chapter and selected season parent IDs separate"}
+PASS {"actual":"series-root","expected":"series-root","label":"Loading a season does not change the series title owner"}
+PASS {"actual":true,"expected":true,"label":"Reopening the loaded season reuses its cached chapters"}
+PASS {"actual":true,"expected":true,"label":"Closing a series retires its pending season without reopening detail"}
+XPR_VOD_TRACE {"chosen":"synopsis","description":false,"directory_admitted":0,"directory_received":0,"episodes_admitted":0,"episodes_received":0,"result":"accepted","source":"catalog","stage":"detail","synopsis":false}
+PASS {"actual":true,"expected":true,"label":"A second season uses its own focus, even with an overlapping episode ID"}
+PASS {"actual":true,"expected":true,"label":"Returning to a cached season remembers the selected episode"}
+PASS {"actual":true,"expected":true,"label":"Focus resolves the episode by ID rather than old index or title"}
+FAILURES= 0
