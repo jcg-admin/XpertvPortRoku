@@ -26,10 +26,20 @@ sub AutoSelectSpanishAudio()
     curTid = GetActiveAudioTrackId()
     varTokens = invalid
     canUseOrdinalMetadata = false
+    ' Una ID repetida no identifica qué pista activaría el reproductor.
+    identityCounts = CreateObject("roAssociativeArray")
+    identityCounts.SetModeCaseSensitive()
+    for each track in at
+        trackId = NativeAudioTrackId(track)
+        if trackId <> ""
+            if not identityCounts.DoesExist(trackId) then identityCounts[trackId] = 0
+            identityCounts[trackId] += 1
+        end if
+    end for
     for i = 0 to at.Count() - 1
         t = at[i]
         tid = NativeAudioTrackId(t)
-        if tid <> ""
+        if tid <> "" and identityCounts[tid] = 1
             lang = NativeAudioFieldText(t.Language)
             tName = NativeAudioFieldText(t.Name)
             desc = NativeAudioFieldText(t.Description)
