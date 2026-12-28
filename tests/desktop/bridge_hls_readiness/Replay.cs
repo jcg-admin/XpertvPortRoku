@@ -32,13 +32,23 @@ internal static partial class Replay
             using (File.Open(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
                 VerifySegment("Locked nonempty segment is not ready", playlist, path, false);
             VerifySegment("Transient lock release allows admission", playlist, path, true);
+            byte[] shortSegment = new byte[188 * 8];
+            File.WriteAllBytes(path, shortSegment);
+            VerifySegment("Short unframed data does not indicate readiness", playlist, path, false);
+            shortSegment[0] = shortSegment[188] = shortSegment[376] = 0x47;
+            File.WriteAllBytes(path, shortSegment);
+            VerifySegment("Short open HLS retains its existing size floor", playlist, path, false);
+            VerifySegment("A short packet-aligned finite TS can be ready",
+                playlist + "#EXT-X-ENDLIST\n", path, true);
+            using (var partial = File.OpenWrite(path)) partial.SetLength(shortSegment.Length - 1);
+            VerifySegment("Reject a short TS with a partial packet", playlist, path, false);
             File.Delete(path);
             VerifySegment("Missing segment is not ready", playlist, path, false);
         }
         finally { File.Delete(path); }
     }
 
-    private static int Main()
+    private static int Main(string[] args)
     {
         const string ready = "#EXTM3U\n#EXTINF:2.0,\nseg_00000.TS\n";
         Check("null playlist", null, 2049, false);
@@ -64,6 +74,8 @@ internal static partial class Replay
         Check("Accept a finite playlist with its available first segment", ready + "#EXT-X-ENDLIST\n", 2049, true);
         Check("End of an empty playlist does not indicate readiness", "#EXTM3U\n#EXT-X-ENDLIST\n", 2049, false);
         CheckPublication(ready);
+        if (args.Length == 2)
+            VerifySegment("FFmpeg emitted a ready short finite TS", File.ReadAllText(args[0]), args[1], true);
         bool legacy = false;
         try
         {

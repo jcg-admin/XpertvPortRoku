@@ -11,6 +11,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sdk", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--fixture", type=Path, nargs=2, metavar=("PLAYLIST", "SEGMENT"))
     args = parser.parse_args()
     sdk, output = args.sdk.resolve(strict=True), args.output.resolve()
     output.mkdir()
@@ -54,7 +55,7 @@ def main():
          *([str(companion)] if companion.is_file() else [])],
         check=True, timeout=30, env=env,
     )
-    return subprocess.run([str(dotnet), str(dll)], timeout=15, env=env).returncode
+    return subprocess.run([str(dotnet), str(dll), *(str(path.resolve(strict=True)) for path in (args.fixture or []))], timeout=15, env=env).returncode
 
 
 if __name__ == "__main__":
