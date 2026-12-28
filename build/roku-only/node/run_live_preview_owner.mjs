@@ -17,7 +17,7 @@ function routine(name, optional = false) {
 const code = ["PlayLiveItem", "RenderGrid", "MakeLiveBrowser", "Select_", "HandleRemoteKey", "ToggleFav", "ToggleFavItem",
   "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId"].map(name => routine(name));
 const theme = read("source/VisualTheme.brs");
-for (const name of ["HasActiveLivePreview", "LivePreviewRow", "CanExpandLivePreview", "CanFavoriteLivePreview", "IsLivePreviewCategoryProtected", "KeepLivePreviewDuringLoad"]) code.push(routine(name, true));
+for (const name of ["HasActiveLivePreview", "LivePreviewRow", "CanExpandLivePreview", "CanFavoriteLivePreview", "IsLivePreviewCategoryProtected", "KeepLivePreviewDuringLoad", "CanRetainLivePreview"]) code.push(routine(name, true));
 code.push(...theme.split("\n").filter(line => /^function (THEME_|POSTER_TILE_H|CH_TILE_H)/.test(line)));
 code.push(theme.match(/^function Tern\([^\n]*\)[\s\S]*?^end function/m)[0]);
 code.push(...["LivePreviewOwnerFixture.brs", "check_value.brs"].map(name =>

@@ -1562,9 +1562,11 @@ end sub
 sub RenderGrid()
     RenderHeader()
     nav = m.NAV[m.navIdx]
-    if m.gridState = "loading" and IsLiveSection(nav.id) and KeepLivePreviewDuringLoad()
+    livePreviewLoading = m.gridState = "loading" and IsLiveSection(nav.id)
+    liveCategoryResult = nav.id = "vivo" and (m.gridState = "empty" or (m.gridState = "error" and m.gridErrorScope = "channelList"))
+    if (livePreviewLoading or liveCategoryResult) and CanRetainLivePreview()
         ClearGridArea()
-        MakeLiveBrowser(true)
+        MakeLiveBrowser(m.gridState)
         return
     end if
     if m.gridState = "loading" or m.gridState = "empty" or m.gridState = "error"
@@ -1645,19 +1647,19 @@ function CanFavoriteLivePreview() as Boolean
     end if
     return true
 end function
-function KeepLivePreviewDuringLoad() as Boolean
+function CanRetainLivePreview() as Boolean
     if m.liveFullscreen or not HasActiveLivePreview() then return false
     owner = m.livePreviewOwner
     if owner = invalid or owner.protected then return false
     if IsLocked(owner.item) or IsLivePreviewCategoryProtected() then return false
     return SafeStr(owner.item.channelCode) = SafeStr(m.player.channelCode)
 end function
-sub MakeLiveBrowser(categoryLoading = false as Boolean)
+sub MakeLiveBrowser(categoryStatus = "" as String)
     isFav = false
     previewTitle = ""
     previewArtwork = ""
     it = invalid
-    if not categoryLoading
+    if categoryStatus = ""
         if m.items.Count() = 0 then return
         if m.gridIdx < 0 then m.gridIdx = 0
         if m.gridIdx > m.items.Count() - 1 then m.gridIdx = m.items.Count() - 1
@@ -1675,7 +1677,7 @@ sub MakeLiveBrowser(categoryLoading = false as Boolean)
         isFav = m.player.isFavorite = true
         previewTitle = SafeStr(m.player.channelName)
         previewArtwork = SafeStr(m.player.channelLogo)
-        if not categoryLoading
+        if categoryStatus = ""
             canExpandPreview = CanExpandLivePreview(LivePreviewRow())
             canFavoritePreview = CanFavoriteLivePreview()
         end if
@@ -1778,12 +1780,15 @@ sub MakeLiveBrowser(categoryLoading = false as Boolean)
     name.height = 44
     name.ellipsisText = "..."
 
-    if categoryLoading
+    if categoryStatus <> ""
         pending = m.gridArea.CreateChild("Label")
         pending.text = "Cargando canales…"
+        if categoryStatus = "empty" then pending.text = "No hay canales en esta categoría. Prueba con otra."
+        if categoryStatus = "error" then pending.text = "No pudimos cargar los canales. Presiona OK para reintentar."
         pending.translation = [1108, 122]
         pending.width = 480
-        pending.height = 48
+        pending.height = 96
+        pending.wrap = true
         pending.color = THEME_MUTED()
         pending.font = ThemeFont(16, true)
         return
@@ -4432,7 +4437,7 @@ sub Select_()
         ToggleFav()
     else if m.region = "preview"
         if IsLiveSection(m.NAV[m.navIdx].id)
-            if m.gridState = "loading" then return
+            if m.gridState <> "ready" then return
             if m.previewBtnIdx = 1
                 ToggleFav()
             else if m.previewBtnIdx = 2 and m.NAV[m.navIdx].id = "vivo" and m.categories.Count() > 0
