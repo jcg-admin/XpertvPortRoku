@@ -4,18 +4,26 @@ import {spawnSync} from "node:child_process";
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
-const [source, brs] = process.argv.slice(2);
+const [source, brs, mode] = process.argv.slice(2);
 assert.ok(source && brs);
 const read = name => readFileSync(join(source, name), "utf8");
 const home = read("components/HomeScreen.brs");
-function routine(name, optional = false) {
-  const match = home.match(new RegExp("^(sub|function) " + name +
+function routine(name, optional = false, text = home) {
+  const match = text.match(new RegExp("^(sub|function) " + name +
     "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "m"));
   if (!optional) assert.ok(match, name);
   return match?.[0] ?? "";
 }
-const code = ["PlayLiveItem", "RenderGrid", "MakeLiveBrowser", "Select_", "HandleRemoteKey", "MoveBack", "Move", "ToggleFav", "ToggleFavItem",
+const code = ["PlayLiveItem", "RenderGrid", "Select_", "HandleRemoteKey", "MoveBack", "Move", "ToggleFav", "ToggleFavItem",
   "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId"].map(name => routine(name));
+const viewModule = "components/LiveBrowserPresentation.brs";
+const xml = read("components/HomeScreen.xml");
+const registered = xml.includes(`uri="pkg:/${viewModule}"`);
+if (mode === "module-boundary") {
+  assert.ok(registered, "HomeScreen must register the Live presentation module");
+  assert.equal(routine("MakeLiveBrowser", true), "", "HomeScreen must not own the renderer");
+}
+code.push(routine("MakeLiveBrowser", false, registered ? read(viewModule) : home));
 const viewport = read("source/CatalogViewport.brs");
 code.push(viewport.match(/^function CatalogGridBackRegion\([^\n]*\)[\s\S]*?^end function/m)[0]);
 const theme = read("source/VisualTheme.brs");
