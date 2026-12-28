@@ -11,7 +11,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-capability", "red-format", "green-format", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-capability", "red-format", "green-format", "green", "route-red", "route-green"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -22,6 +22,7 @@ support = support.replace(routine(support, "Hardware_CodecSupported"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"))
   .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1}");
 support = support.replace(routine(support, "StreamFormatForUrl"), routine(player, "StreamFormatForUrl"));
+support = support.replace("    return template", '    if m.rejectRoute = true then return ""\n    return template');
 const parts = ["TryStartVod", "VodVariantScore"].map((name) => routine(player, name));
 const cases = [
  ["unknown native before unsupported Bridge", 'v = Variant("AV1")\nv.height = 2160\nv.frameRate = 60\nv.bitrateKbps = 10000\nRouteCase("unknown native before unsupported Bridge", false, "bridge.invalid", [Variant("H.265/HEVC"),v],"AV1",1,0)', 3],
@@ -38,6 +39,19 @@ RouteCase("padded native format", false, "", [v],"H.264/AVC",1,0)
 check_value("Padded MP4 metadata preserves the direct MP4 route", "mp4", m.vodVariants[0].format)
 check_value("TS remains an alternate and not the only candidate", true, m.vodVariants.Count() = 2 and m.vodVariants[1].format = "ts")`, 5]);
 }
+if (phase.startsWith("route-")) {
+  cases.push(["eligible codec with unavailable direct route", `m.rejectRoute = true
+m.vodLicense = {variants:[Variant("H.265/HEVC"), Variant("H.264/AVC")], subs:[], duration:90}
+m.slbDataVod = {}
+m.top = {}
+m.hardwareInfo = {hevc:false, avc:true}
+m.host = ""
+m.directCalls = 0
+m.bridgeCalls = 0
+TryStartVod()
+check_value("A candidate with no resolved URL is an access failure, not incompatible", "error", m.top.state)
+check_value("Missing routes never issue native or Bridge playback", true, m.directCalls = 0 and m.bridgeCalls = 0)`, 2]);
+}
 if (player.includes("ReadVideoBridgeHost(")) {
   parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
 }
@@ -46,6 +60,7 @@ try {
   for (const [name, body, count] of cases) {
     const file = join(dir, "probe.brs");
     writeFileSync(file, [...parts, support, "sub SetPlaybackUiState(value as String)\nend sub",
+      "sub FailVodPortalSelection()\nm.top.state = \"error\"\nend sub",
       here("../../../tests/roku/check_value.brs"),
       `sub Main()\nm.failures = 0\n${body}\nprint "FAILURES=";m.failures.ToStr()\nend sub`].join("\n"));
     const r = spawnSync(resolve(brs), ["-r", dir, file], {encoding:"utf8",timeout:15000});
@@ -55,7 +70,9 @@ try {
     process.stdout.write(r.stdout);
     const checks = [...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
     const oldCapability = phase === "red-capability" || phase === "red";
-    if (phase === "red-format" && name === "padded native format") {
+    if (phase === "route-red" && name === "eligible codec with unavailable direct route") {
+      assert.deepEqual(checks, ["FAIL", "PASS"]);
+    } else if (phase === "red-format" && name === "padded native format") {
       assert.deepEqual(checks, ["PASS", "PASS", "PASS", "FAIL", "FAIL"]);
     } else if (oldCapability && name === "unsupported AV1 without Bridge") {
       assert.deepEqual(checks, ["FAIL", "FAIL", "FAIL", "FAIL", "PASS"]);
