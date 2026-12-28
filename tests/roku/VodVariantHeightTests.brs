@@ -1,0 +1,22 @@
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value.ToStr()
+end function
+
+sub Main()
+    m.failures = 0
+    hevc = "H.265/HEVC"
+    candidates = [{codec:hevc, height:2160}, {codec:hevc, height:1080}, {codec:"H.264/AVC", height:1080}]
+    hardware = {hevc:true, hevcMain1080:true, hevcMain10At1080:true, hevcMain4k:false, hevcMain10:false, avc:true}
+    check_value("Explicit HEVC 4K rejection preserves HEVC 1080p", 1, FindNextDirectVodVariant(candidates, -1, hardware))
+    check_value("Express hardware limit applies without decoder answer", 1, FindNextDirectVodVariant(candidates, -1, {model:"3930X"}))
+    check_value("Express hardware limit overrides contradictory 4K answers", 1, FindNextDirectVodVariant(candidates, -1, {modelNumber:"3930RW", hevc:true, hevcMain4k:true, hevcMain10:true}))
+    check_value("Express EU hardware limit is exact", 1, FindNextDirectVodVariant(candidates, -1, {model:"3930EU"}))
+    hardware.hevcMain10 = true
+    check_value("Disagreeing profiles keep unknown candidates eligible", 0, FindNextDirectVodVariant(candidates, -1, hardware))
+    check_value("HDMI output alone is not decoder evidence", 0, FindNextDirectVodVariant(candidates, -1, {videoMode:"1080p"}))
+    check_value("A different Express model does not inherit the limit", 0, FindNextDirectVodVariant(candidates, -1, {model:"3940X"}))
+    check_value("Family rejection applies without a dimension answer", 2, FindNextDirectVodVariant(candidates, -1, {hevc:false, avc:true}))
+    check_value("Missing height keeps family fallback", 0, FindNextDirectVodVariant([{codec:hevc}], -1, {hevc:true}))
+    check_value("Unknown hardware keeps the first candidate", 0, FindNextDirectVodVariant(candidates, -1, invalid))
+end sub
