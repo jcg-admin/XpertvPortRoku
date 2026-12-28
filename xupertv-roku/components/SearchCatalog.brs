@@ -68,6 +68,7 @@ function AppendSearchRows(items as Object, group as Dynamic, listField as String
     uniqueRows = []
     MergeVodPageRows(uniqueRows, allowedRows)
     for each row in uniqueRows
+        row["_searchResultKind"] = listField
         items.Push(row)
     end for
     return validGroup

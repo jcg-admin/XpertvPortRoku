@@ -2383,8 +2383,10 @@ sub ApplyVodFilter(keepSelection as Boolean)
         return
     end if
     prevId = ""
+    prevSearchKind = invalid
     if keepSelection and m.gridIdx >= 0 and m.gridIdx < m.items.Count()
         prevId = ItemCode(m.items[m.gridIdx])
+        prevSearchKind = m.items[m.gridIdx]._searchResultKind
     end if
     filtered = []
     for each it in m.rawItems
@@ -2407,7 +2409,7 @@ sub ApplyVodFilter(keepSelection as Boolean)
         newIdx = 0
         if prevId <> ""
             for j = 0 to m.items.Count() - 1
-                if ItemCode(m.items[j]) = prevId
+                if ItemCode(m.items[j]) = prevId and m.items[j]._searchResultKind = prevSearchKind
                     newIdx = j
                     exit for
                 end if
