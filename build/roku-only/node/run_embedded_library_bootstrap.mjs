@@ -5,8 +5,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const [interpreter] = process.argv.slice(2);
-assert.ok(interpreter, "Pass the pinned brs interpreter");
+const [interpreter, phase = "green"] = process.argv.slice(2);
+assert.ok(interpreter && ["red", "green"].includes(phase), "Pass the pinned brs interpreter");
 const root = new URL("../../../", import.meta.url);
 const source = "xupertv-app/src/components/BootstrapScene/BootstrapScene";
 const work = mkdtempSync(join(tmpdir(), "xpr-library-callbacks-"));
@@ -25,9 +25,9 @@ try {
   assert.equal(result.stderr, "");
   const marks = result.stdout.trim().split(/\r?\n/);
   const expected = ["ready", "invalid-child", "refused", "wrong-type", "missing-ack", "timeout", "failure"].flatMap(caseName =>
-    [caseName + "-local", caseName, caseName + "-activation", caseName + "-retired"]);
-  expected.push("observer", "timer", "no-loader");
-  assert.deepEqual(marks, expected.map(label => "PASS " + label));
+    [caseName + "-local", caseName, caseName + "-activation", caseName + "-retired", caseName + "-detach"]);
+  expected.push("observer", "observer-detach", "timer", "timer-detach", "no-loader", "no-loader-detach");
+  assert.deepEqual(marks, expected.map(label => (phase === "red" && label.endsWith("-detach") && !["ready-detach", "timer-detach", "no-loader-detach"].includes(label) ? "FAIL " : "PASS ") + label));
   console.log(marks.join("\n"));
 } finally {
   rmSync(work, { recursive: true, force: true });

@@ -16,8 +16,10 @@ sub TestBootstrap(scenario as String)
     m.creates = 0
     m.calls = 0
     m.removes = 0
+    m.loaderRemoves = 0
+    m.loaderRetiredBeforeDetach = false
     m.ownerFirst = false
-    m.loader = { loadStatus: "", uri: "", observed: false, ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
+    m.loader = { role: "loader", loadStatus: "", uri: "", observed: false, ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
     m.deadline = { control: "", ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
     m.sentinel = { role: "exact-root", CallFunc: FixtureCall, scene: m }
     m.top = { librarySignalOwner: invalid, libraryStatus: "", FindNode: FixtureFindNode, CreateChild: FixtureCreate, RemoveChild: FixtureRemove }
@@ -28,6 +30,8 @@ sub TestBootstrap(scenario as String)
     Init()
     if scenario = "observer" or scenario = "timer" or scenario = "no-loader"
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.loader.uri = "" and m.creates = 0, scenario)
+        if scenario = "observer" then VerifyBootstrap(m.loaderRemoves = 1 and m.loaderRetiredBeforeDetach and m.libraryLoader = invalid, scenario + "-detach")
+        if scenario <> "observer" then VerifyBootstrap(m.loaderRemoves = 0, scenario + "-detach")
         return
     end if
     VerifyBootstrap(m.loader.observed and m.loader.uri = "pkg:/lib/xupertv-lib.zip" and m.deadline.control = "start", scenario + "-local")
@@ -54,6 +58,11 @@ sub TestBootstrap(scenario as String)
     shouldCall = scenario = "ready" or scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack"
     VerifyBootstrap((shouldCall and m.calls = 1 and m.ownerFirst) or (not shouldCall and m.calls = 0), scenario + "-activation")
     VerifyBootstrap(m.deadline.control = "stop" and not m.loader.observed, scenario + "-retired")
+    if scenario = "ready"
+        VerifyBootstrap(m.loaderRemoves = 0 and m.libraryLoader <> invalid, scenario + "-detach")
+    else
+        VerifyBootstrap(m.loaderRemoves = 1 and m.loaderRetiredBeforeDetach and m.libraryLoader = invalid, scenario + "-detach")
+    end if
 end sub
 
 function FixtureObserve(field as String, callback as String) as Boolean
@@ -98,6 +107,10 @@ end function
 
 sub FixtureRemove(child as Object)
     if child.role = "exact-root" then m.scene.removes++
+    if child.role = "loader"
+        m.scene.loaderRemoves++
+        m.scene.loaderRetiredBeforeDetach = not child.observed and m.scene.deadline.control = "stop" and not m.scene.libraryPending
+    end if
 end sub
 
 sub VerifyBootstrap(condition as Boolean, label as String)
