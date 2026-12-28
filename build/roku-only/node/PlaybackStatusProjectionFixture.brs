@@ -45,6 +45,7 @@ sub Main()
     SetPlaybackUiState("error")
     check_value("Preview still exposes a terminal error and stops animation", true, m.playbackStatus.visible and m.playbackStatus.message = "No se pudo reproducir" and not m.spinner.visible and m.spinner.control = "stop")
     if CheckBounds() then CheckFullscreenBufferingLayout()
+    if CheckExpandedPhases() then CheckPlaybackPhases()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -75,4 +76,26 @@ sub CheckFullscreenBufferingLayout()
     CheckProjection("timeout", "Tiempo de espera agotado", false)
     CheckProjection("error", "No se pudo reproducir", false)
     CheckProjection("cancelled", "", false)
+end sub
+
+sub CheckPlaybackPhases()
+    m.osdMode = "vod"
+    m.top.displayMode = "fullscreen"
+    m.menuOpen = false
+    SetPlaybackUiState("loading")
+    check_value("VOD preparation is labeled before buffering", "Preparando reproducción…", m.playbackStatus.message)
+    check_value("Fullscreen VOD preparation exposes its existing cancel action", "Atrás: cancelar", m.playbackStatus.hint)
+    SetPlaybackUiState("recovering")
+    check_value("Admitted recovery keeps a busy indicator with its own status", true, m.spinner.visible and m.playbackStatus.message = "Probando otra fuente…")
+    SetPlaybackUiState("buffering")
+    check_value("Buffering does not present a fabricated percentage", true, m.playbackStatus.message = "Cargando contenido…" and m.playbackStatus.hint = "Atrás: cancelar")
+    OpenPlayerMenu("vod")
+    check_value("The cancel hint disappears while menus consume Atrás", "", m.playbackStatus.hint)
+    ClosePlayerMenu()
+    check_value("Closing the menu restores its active VOD cancel hint", "Atrás: cancelar", m.playbackStatus.hint)
+    SetPlaybackUiState("timeout")
+    check_value("Timeout retains its message without a busy action", true, not m.spinner.visible and m.playbackStatus.visible and m.playbackStatus.hint = "")
+    SetPlaybackUiState("none")
+    check_value("Cancellation leaves no status band or hint", true, not m.playbackStatus.visible and m.playbackStatus.message = "" and m.playbackStatus.hint = "")
+    check_value("The overlay binds its separate hint label", true, HasOverlayHintField())
 end sub
