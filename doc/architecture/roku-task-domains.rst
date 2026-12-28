@@ -139,6 +139,45 @@ y creación de la vista funcional inicial; también deben comprobarse
 los estados de error y que no se necesita otra instalación. Este
 documento no autoriza generar paquetes, instalar ni publicar.
 
+Evidencia sintética y futura receta embebida
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En ``6fe90f53``, ``build/roku/embedded_source_assembly.py`` y el arnés
+``build/roku-only/node/run_app_bootstrap.mjs`` ejercitan el traspaso
+sintético al único destino ``pkg:/lib/xupertv-lib.zip`` y la entrada
+automática sin volver al árbol plano. Por separado,
+``build/roku/test_embedded_archive_guard.py`` verifica ZIP sintéticos:
+inventarios, miembros seguros, integridad, versión y los bytes del
+proveedor. Una identidad declarada no demuestra que el nombre calificado
+del componente funcione en SceneGraph. Estos controles no producen el
+instalable de XPR ni ejecutan el arranque en un Roku.
+
+Para una admisión futura, registra el commit completo y las herramientas
+fijadas por el lock para ambos proyectos. En biblioteca, fija
+``xupertv-lib/bsconfig.json``, el manifiesto propio, los componentes,
+scripts y recursos admitidos, el espacio de nombres y el componente de
+entrada. Registra inventario y huella del artefacto resultante. En el
+anfitrión, fija ``xupertv-app/bsconfig.json``, su manifiesto, punto de
+entrada, escena de arranque y recursos propios. La receta deberá
+verificar la huella de la biblioteca al incorporarla y al releerla del
+anfitrión, sin sustituir el manifiesto de la app ni agregar otra ruta de
+carga. El patrón se contrastó en Library con
+``dev-doc-v2.0/docs/REFERENCES/scenegraph/control-nodes/componentlibrary.md``
+(manifiesto y nombres calificados) y con
+``Playlet 0.48.11/playlet-app/src/components/BootstrapScene/BootstrapScene.bs``
+(observador antes del URI); el URI embebido está en el manifiesto de
+esa app. Estas referencias no sustituyen la prueba en el equipo.
+
+``build/roku/plan_package.sh`` admite hoy ``owned-roku`` por su
+contrato vigente; el éxito del plan o de un guard sintético no admite
+otro perfil. Una futura receta embebida debe quedar registrada y pasar
+``verify_qualification_gate.py`` para la revisión, alcance y huella de
+autorización aplicables antes de emitir un paquete. Un perfil
+desconocido debe rechazarse, no tratarse como ``owned-roku`` ni entrar
+por un empaquetador directo que no compruebe esa admisión. Esto deja
+pendientes la autorización de construcción y, por separado, la de
+instalación y prueba física.
+
 Primer corte: VideoPlayer
 -------------------------
 
