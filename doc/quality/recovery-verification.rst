@@ -325,6 +325,11 @@ por separado; un PASS del arnés no sustituye ninguna de ellas:
   foco de la ficha conservada. Provoca por separado una falla de página
   posterior y confirma que las filas ya cargadas siguen navegables.
 
+La restauración de selección recibe filas, fila previa y tipo de
+medio explícitos; un código compartido no confunde Vivo con VOD.
+La extracción conservó los tres controles dirigidos antes y después,
+y pasaron 56 controles de categoría VOD.
+
 Foco y sintonización en la guía Vivo incrustada
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -367,6 +372,11 @@ la acción, el cambio de tarjeta y la reproducción observada, sin
 identificar el canal ni incluir imágenes. Una discrepancia en el
 nombre mostrado no prueba que haya cambiado la señal. No se acredita
 un nuevo resultado físico.
+
+Al delegar Vivo al reproductor nativo sólo se descarta una ruta
+alternativa si coinciden su URL y los valores de sus encabezados.
+Se verificaron 12 controles dirigidos y 14 relacionados, con datos
+sintéticos.
 
 Diagnóstico si el VOD no presenta imagen
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -433,6 +443,11 @@ dos títulos ni reproducción física. En el producto, una alternativa
 VOD borra el error anterior sólo cuando consigue un temporizador con
 observador válido; si no hay alternativa o no se pudo programar,
 conserva el error del intento terminal para el diagnóstico.
+
+El control de posición no envía un salto a un nodo Video en estado
+de error, detención o fin, aunque conserve su contenido. El salto
+durante pausa sigue disponible. Se verificaron 13 controles dirigidos
+y 28 de regresión con el reproductor simulado.
 
 En la entrada VOD por URL explícita, un aviso con un valor distinto de
 la URL vigente o posterior al borrado de ese campo no puede reemplazar
@@ -584,6 +599,12 @@ a la sesión activa. Rechaza una salida no cero observada y admite al
 productor que sigue en ejecución o al que terminó correctamente al
 completar una salida finita. Se verificaron diez controles locales;
 no se acredita ejecución Windows ni reproducción Roku.
+
+Bridge asocia cada ruta con sus encabezados por el índice de entrada
+antes de omitir las URL vacías. Las rutas duplicadas conservan sus
+encabezados propios; si falta un mapa útil, se usan los encabezados
+comunes sin mezclar mapas. Pasaron seis controles C# 5 en Linux
+con sondeo y lanzamiento simulados, sin red, FFmpeg ni Windows.
 
 La salida por software se probó con video sintético: 1080p60 se redujo
 a 30 fps con AVC High 4.1 y AAC estéreo. Las cadencias 29.97, 25
