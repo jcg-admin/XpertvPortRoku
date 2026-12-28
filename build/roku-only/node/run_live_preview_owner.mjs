@@ -14,7 +14,7 @@ function routine(name, optional = false) {
   if (!optional) assert.ok(match, name);
   return match?.[0] ?? "";
 }
-const code = ["PlayLiveItem", "RenderGrid", "MakeLiveBrowser", "Select_", "ToggleFav", "ToggleFavItem",
+const code = ["PlayLiveItem", "RenderGrid", "MakeLiveBrowser", "Select_", "HandleRemoteKey", "ToggleFav", "ToggleFavItem",
   "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId"].map(name => routine(name));
 const theme = read("source/VisualTheme.brs");
 for (const name of ["HasActiveLivePreview", "LivePreviewRow", "CanExpandLivePreview", "CanFavoriteLivePreview", "IsLivePreviewCategoryProtected", "KeepLivePreviewDuringLoad"]) code.push(routine(name, true));
@@ -31,7 +31,7 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(17).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(22).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive:true, force:true});

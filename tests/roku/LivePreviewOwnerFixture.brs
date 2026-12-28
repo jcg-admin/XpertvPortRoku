@@ -41,6 +41,7 @@ sub Main()
     check_value("Without an active player the preview describes the selected candidate", true, HasCardText(card, "Candidate") and HasCardText(card, "Sintonizar canal") and card.children[3].uri = "candidate-logo")
     CheckPreviewPinOwnership()
     CheckPreviewCategoryLoading()
+    CheckLiveEmptyAndError()
     print "FAILURES="; m.failures
 end sub
 sub PreparePreview(protected as Boolean)
@@ -188,4 +189,37 @@ sub CheckPreviewCategoryLoading()
     m.catIdx = 1 : m.gridState = "loading"
     RenderGrid()
     check_value("A revoked protected preview does not project its metadata during loading", true, m.gridArea.children.Count() = 1 and m.gridArea.children[0].state = "loading")
+end sub
+
+sub LoadItemsForCurrentCategory()
+    m.retries.Push(m.catIdx)
+end sub
+
+sub CheckLiveEmptyAndError()
+    PreparePreview(false)
+    m.vodDetailMode = ""
+    m.player.menuOpen = false
+    m.region = "grid" : m.catIdx = 1 : m.gridIdx = 0 : m.gridState = "empty"
+    m.items = []
+    RenderGrid()
+    card = m.gridArea.children[0]
+    status = m.gridArea.children.Peek()
+    check_value("Empty live category retains the public active card and suggests another category", true, HasCardText(card, "Active") and status.text = "No hay canales en esta categoría. Prueba con otra.")
+    m.gridState = "error" : m.gridErrorScope = "channelList"
+    RenderGrid()
+    card = m.gridArea.children[0]
+    status = m.gridArea.children.Peek()
+    check_value("Category error retains active identity and advertises the actual retry key", true, HasCardText(card, "Active") and status.text = "No pudimos cargar los canales. Presiona OK para reintentar." and not HasCardText(card, "Pantalla completa"))
+    m.retries = []
+    handled = HandleRemoteKey("OK")
+    check_value("Remote OK retries only the current category and never tunes stale rows", true, handled and FormatJson(m.retries) = "[1]" and m.opened.Count() = 0 and m.player.channelCode = "active")
+    m.region = "preview" : m.previewBtnIdx = 0
+    m.items = [{channelCode:"active",name:"Active"}]
+    HandleRemoteKey("OK")
+    check_value("Non-ready preview does not act on cached matching rows", true, not m.liveFullscreen and m.opened.Count() = 0)
+    PreparePreview(true)
+    m.adultUnlocked = false
+    m.region = "grid" : m.catIdx = 1 : m.gridState = "error" : m.gridErrorScope = "channelList"
+    RenderGrid()
+    check_value("A revoked protected preview remains on the normal catalog error path", true, m.gridArea.children.Count() = 1 and m.gridArea.children[0].state = "error")
 end sub
