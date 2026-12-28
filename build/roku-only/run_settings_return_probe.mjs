@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 const [brs, source, sceneSource, phase = "green"] = process.argv.slice(2);
-assert.ok(["green", "red", "search-settings-red", "live-settings-red"].includes(phase));
+assert.ok(["green", "red", "search-settings-red", "live-settings-red", "hosted-settings"].includes(phase));
 let app = readFileSync(source, "utf8");
 if (!/^sub RetireSearchTask\(/mi.test(app)) {
   app += "\n" + readFileSync(join(dirname(source), "SearchCatalog.brs"), "utf8");
@@ -29,6 +29,9 @@ if (phase !== "red") {
     code.push(match[0]);
   }
 }
+const settingsSignal = app.match(/^sub RequestHomeSettings\([^\n]*\)[\s\S]*?^end sub/m);
+if (settingsSignal) code.push(settingsSignal[0]);
+code.push(`function IncludeHostedSettings() as Boolean\nreturn ${phase === "hosted-settings"}\nend function`);
 const scene = readFileSync(sceneSource, "utf8");
 const close = scene.match(/^sub OnSettingsAction\([^\n]*\)[\s\S]*?^end sub/im);
 assert.ok(close);
@@ -52,7 +55,7 @@ try {
   assert.equal(result.stderr, "");
   const observed = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map((row) => row[1]);
   console.log(result.stdout.trim());
-  assert.equal(observed.length, phase === "red" ? 10 : phase === "search-settings-red" ? 16 : 22);
+  assert.equal(observed.length, phase === "red" ? 10 : phase === "search-settings-red" ? 16 : phase === "hosted-settings" ? 27 : 22);
   const count = observed.filter((row) => row === "FAIL").length;
   assert.equal(count, phase === "red" ? 4 : phase === "search-settings-red" || phase === "live-settings-red" ? 2 : 0);
   console.log(`SUMMARY ${phase} ${observed.length - count} PASS ${count} FAIL`);

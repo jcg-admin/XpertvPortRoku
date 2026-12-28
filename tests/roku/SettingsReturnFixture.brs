@@ -25,7 +25,7 @@ sub RunReturnCheck(owner as Integer, section as String)
     m.section = section
     m.navCursor = 2
     m.items = ["synthetic-row"]
-    m.top = {scene:{showSettings:false}, GetScene:FixtureScene}
+    m.top = {scene:{showSettings:false, supportsSettings:true, HasField:SettingsSignalHasField}, GetScene:FixtureScene}
     m.itemTask = {control:"RUN"}
     m.searchTask = {control:"RUN"}
     priorCatalog = m.itemTask
@@ -46,6 +46,7 @@ sub Main()
     RunReturnCheck(1, "search")
     CheckInterruptedSearch()
     CheckInterruptedLiveList()
+    if IncludeHostedSettings() then CheckHostedSettings()
     print "FAILURES="; m.failures
 end sub
 
@@ -88,7 +89,7 @@ sub CheckInterruptedSearch()
     m.categoryStarts = 0
     m.keyboardOpens = 0
     m.parsedSearchResponses = 0
-    m.top = {scene:{showSettings:false}, GetScene:FixtureScene}
+    m.top = {scene:{showSettings:false, supportsSettings:true, HasField:SettingsSignalHasField}, GetScene:FixtureScene}
     m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
     m.settingsScreen = {visible:true}
     term = "Consulta sintética"
@@ -124,7 +125,7 @@ sub CheckInterruptedLiveList()
     m.categoryStarts = 0
     m.retriedCategory = invalid
     m.parsedSearchResponses = 0
-    m.top = {scene:{showSettings:false}, GetScene:FixtureScene}
+    m.top = {scene:{showSettings:false, supportsSettings:true, HasField:SettingsSignalHasField}, GetScene:FixtureScene}
     m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
     m.settingsScreen = {visible:true}
     prior = m.itemTask
@@ -138,4 +139,36 @@ sub CheckInterruptedLiveList()
     check_value("OK retries the same Live category once", true, m.categoryStarts = 1 and m.retriedCategory = 23 and m.gridState = "loading")
     OnItemsResp({owner:prior, GetRoSGNode:SearchEventNode, value:"retired", GetData:EventData})
     check_value("Retired Live callback cannot parse or replace rows", true, m.parsedSearchResponses = 0 and m.items[0].channelCode = "retained")
+end sub
+
+function SettingsSignalHasField(field as String) as Boolean
+    if field = "showSettings" then return m.supportsSettings = true
+    if field = "librarySignalOwner" then return m.hosted = true
+    return false
+end function
+function SameSettingsSignalNode(other as Object) as Boolean
+    return m.serial = other.serial
+end function
+sub CheckHostedSettings()
+    m.NAV = [{id:"history"}, {id:"settings"}] : m.region = "nav" : m.navIdx = 0 : m.navCursor = 1
+    receiver = {serial:2,showSettings:false,supportsSettings:true,HasField:SettingsSignalHasField}
+    host = {serial:1,showSettings:false,hosted:true,librarySignalOwner:receiver,HasField:SettingsSignalHasField,IsSameNode:SameSettingsSignalNode}
+    m.top = {scene:host,GetScene:FixtureScene}
+    m.items = ["retained"]
+    EnterContent()
+    check_value("Hosted Settings signals only its library owner and keeps the rail on content", true, receiver.showSettings and not host.showSettings and m.navCursor = 0 and m.items[0] = "retained")
+    m.navIdx = 1 : m.navCursor = 1
+    receiver.showSettings = false : host.showSettings = false
+    EnterContent()
+    check_value("Already selected Settings uses the same mounted owner", true, receiver.showSettings and not host.showSettings)
+    host.librarySignalOwner = invalid : host.showSettings = false
+    EnterContent()
+    check_value("A declared but pending host never receives a fallback Settings signal", false, host.showSettings)
+    unqualified = {serial:3,showSettings:false,HasField:SettingsSignalHasField}
+    host.librarySignalOwner = unqualified : host.showSettings = false
+    EnterContent()
+    check_value("An owner without the Settings field and its host both stay untouched", true, not unqualified.showSettings and not host.showSettings)
+    host.librarySignalOwner = host : host.showSettings = false : host.supportsSettings = true
+    EnterContent()
+    check_value("A self-bound hosted owner does not fall back to the outer scene", false, host.showSettings)
 end sub
