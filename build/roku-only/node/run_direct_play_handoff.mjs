@@ -5,11 +5,20 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "handoff-red", "handoff-green"].includes(phase));
 const script = readFileSync(join(source, "components", "VideoPlayer.brs"), "utf8");
 const routines = [...script.matchAll(/^sub PlayUrl\([^\n]*\n[\s\S]*?^end sub\r?$/gmi)];
 assert.equal(routines.length, 1);
-const routine = routines[0][0].replace(/\bCreateObject\(/gi, "CreateFixtureObject(");
+const markerCase = phase.startsWith("handoff-");
+let routine = routines[0][0].replace(/\bCreateObject\(/gi, "CreateFixtureObject(");
+if (markerCase) {
+    const boundary = '    m.video.control = "play"';
+    assert.equal(routine.split(boundary).length, 2);
+    routine = routine.replace(boundary, [
+        boundary,
+        '    if m.video.control = "play" and m.video.content.url = url then print "FIXTURE_VIDEO_ASSIGNED"',
+    ].join("\n"));
+}
 const fixture = readFileSync(new URL("DirectPlayHandoffFixture.brs", import.meta.url), "utf8");
 const assertions = readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8");
 const dir = mkdtempSync(join(tmpdir(), "xpr-play-handoff-"));
@@ -26,6 +35,13 @@ try {
     assert.equal(outcomes.length, 8);
     const failed = outcomes.filter(([outcome]) => outcome === "FAIL").map(([, label]) => label);
     assert.deepEqual(failed, phase === "red" ? ["mp4 does not inherit source headers", "mp4 uses a new agent"] : []);
+    if (markerCase) {
+        const sequence = run.stdout.split(/\r?\n/).filter(line =>
+            line === "FIXTURE_VIDEO_ASSIGNED" || line === "XPR_NATIVE_VOD_HANDOFF");
+        assert.deepEqual(sequence, phase === "handoff-red"
+            ? ["FIXTURE_VIDEO_ASSIGNED", "FIXTURE_VIDEO_ASSIGNED"]
+            : ["FIXTURE_VIDEO_ASSIGNED", "FIXTURE_VIDEO_ASSIGNED", "XPR_NATIVE_VOD_HANDOFF"]);
+    }
     assert.match(run.stdout, new RegExp("FAILURES= " + failed.length + "\\s*$"));
     console.log("SUMMARY " + (outcomes.length - failed.length) + " PASS " + failed.length + " FAIL");
 } finally {
