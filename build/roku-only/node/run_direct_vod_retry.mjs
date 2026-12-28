@@ -11,7 +11,7 @@ function routine(data, symbol) {
   return matches[0][0];
 }
 
-const [source, brs] = process.argv.slice(2);
+const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_direct_vod_retry.mjs SOURCE BRS");
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -23,7 +23,15 @@ const factory = 'CreateObject("roSGNode", "Video")';
 assert.equal(renewal.split(factory).length, 2);
 const setup = readFileSync(new URL("TerminalVideoRenewalFixture.brs", import.meta.url), "utf8").split("sub Main()");
 assert.equal(setup.length, 2);
+const probeSource = read("components/VodSourceProbe.brs");
+const opaqueCase = phase.startsWith("opaque-");
+const withAlternateProbe = probeSource.includes("sub ProbeVodAlternateRoute(");
 const parts = [
+  `function HasOpaqueAlternateProbe() as Boolean\nreturn ${withAlternateProbe}\nend function`,
+  `function CheckOpaqueAlternateProbe() as Boolean\nreturn ${opaqueCase}\nend function`,
+  ...(withAlternateProbe ? [routine(probeSource, "ProbeVodAlternateRoute").replace('CreateObject("roTimespan")', "FixtureAlternateClock()")
+    .replace('CreateObject("roSGNode", "VodProbeTask")', "FixtureAlternateProbe()"),
+    routine(probeSource, "OnVodHostPicked")] : []),
   launch.replace(playWrite, "RecordPlayWrite()\n    " + playWrite),
   renewal.replace(factory, "CreateFixtureRenderer()"),
   ...["OnVideoState", "IsFormatError", "ObserveVideoRenderer", "LaunchVodStream", "StreamFormatForUrl"].map((name) => routine(player, name)),
@@ -49,9 +57,13 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, Array(10).fill("PASS"));
-  assert.match(result.stdout, /FAILURES= 0\s*$/);
-  console.log("SUMMARY 10 PASS 0 FAIL");
+  const expected = Array(10).fill("PASS");
+  if (opaqueCase) expected.push(phase === "opaque-red" ? "FAIL" : "PASS");
+  if (opaqueCase && withAlternateProbe) expected.push(...Array(8).fill("PASS"));
+  assert.deepEqual(outcomes, expected);
+  const fails = expected.filter(mark => mark === "FAIL").length;
+  assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));
+  console.log(`SUMMARY ${expected.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }

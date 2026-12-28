@@ -34,8 +34,9 @@ sub Main()
     check_value("A manifest with a TS token in its query is delivered as HLS", true, m.video.content.streamformat = "hls" and m.video.content.url = m.vodUrls[0] and m.vodDirectHeaders.testContext = "manifest" and not m.tsSelectable)
     PlayVodUrlAt(1)
     check_value("An explicit HTTPS TS route goes to Video directly without an inherited map", true, m.video.content.streamformat = "ts" and m.video.content.url = m.vodUrls[1] and m.vodDirectHeaders = invalid and m.tsProxyTask = invalid and m.playingBridge <> true and m.video.control = "play")
-    CheckAlternateNativeRoute("https://fixture.invalid/untyped", "ts")
+    CheckAlternateNativeRoute("https://fixture.invalid/movie.ts", "ts")
     CheckAlternateNativeRoute("https://fixture.invalid/list.m3u8", "hls")
+    if CheckOpaqueAlternateProbe() then CheckOpaqueFallback()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -58,4 +59,87 @@ sub CheckAlternateNativeRoute(alternateUrl as String, expectedFormat as String)
     m.vodObservedRouteFormat = {generation:8, attempt:4, variant:0, index:0, url:firstRoute, format:"hls"}
     OnVideoState(CaptureRendererState(m.video, "error"))
     check_value("Alternate uses its own format or plan, not prior MIME: " + expectedFormat, true, m.vodUrlIdx = 1 and m.video.content.url = alternateUrl and m.video.content.streamformat = expectedFormat and m.vodDirectHeaders = invalid and m.playWrites = 1 and m.tsProxyTask = invalid and m.playingBridge <> true)
+end sub
+
+
+function FixtureElapsed() as Integer
+    return GetGlobalAA().elapsed
+end function
+function FixtureAlternateClock() as Object
+    return {TotalMilliseconds:FixtureElapsed}
+end function
+function FixtureTrackProbe(field as String, callback as String) as Boolean
+    return field = "okUrl" and callback = "OnVodHostPicked"
+end function
+function FixtureSameProbe(other as Object) as Boolean
+    return m.serial = other.serial
+end function
+function FixtureAlternateProbe() as Object
+    g = GetGlobalAA()
+    g.probeCreates++
+    return {serial:g.probeCreates, ObserveField:FixtureTrackProbe, IsSameNode:FixtureSameProbe}
+end function
+function ProbeNotice(probe as Object, value as String) as Object
+    return {sender:probe,value:value,GetRoSGNode:RendererNoticeNode,GetData:RendererNoticeData}
+end function
+sub SetupOpaqueFallback()
+    SetupRenderer("error")
+    m.vodGen = 15
+    m.vodProbeAttempt = 2
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.vodSourceInstalled = true
+    m.vodIgnoreTerminal = false
+    m.playingVod = true
+    m.vodUrlIdx = 0
+    m.vodVariantIdx = 0
+    m.vodVariants = [{format:"ts"}]
+    m.vodUrls = ["https://fixture.invalid/failed", "https://fixture.invalid/opaque", "https://fixture.invalid/other"]
+    m.vodHeaders = invalid
+    m.vodUrlHeaders = [{testContext:"retired"}, {testContext:"alternate"}]
+    m.vodDuration = 100
+    m.vodAltProbeClock = invalid
+    m.probeTask = invalid
+    m.vodProbeAlternateIndex = invalid
+    g = GetGlobalAA()
+    g.probeCreates = 0
+    g.elapsed = 0
+end sub
+sub CheckOpaqueFallback()
+    SetupOpaqueFallback()
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    check_value("An owned terminal error probes an opaque alternate before opening Video", true, m.playWrites = 0 and m.probeTask <> invalid)
+    if not HasOpaqueAlternateProbe() then return
+    probe = m.probeTask
+    check_value("The first alternate uses only its admitted URL and headers", true, probe.urls.Count() = 1 and probe.urls[0] = m.vodUrls[1] and probe.headers.testContext = "alternate" and probe.budgetMs = 6000)
+    probe.selectedIndex = 0
+    probe.observedFormat = "hls"
+    OnVodHostPicked(ProbeNotice(probe, m.vodUrls[1]))
+    check_value("Observed alternate HLS reaches Video without inheriting the plan", true, m.playWrites = 1 and m.vodUrlIdx = 1 and m.video.content.streamformat = "hls")
+    OnVodHostPicked(ProbeNotice(probe, m.vodUrls[1]))
+    check_value("The retired alternate probe cannot replay its response", 1, m.playWrites)
+    m.video.state = "error"
+    GetGlobalAA().elapsed = 4500
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    probe = m.probeTask
+    check_value("A later opaque alternate gets only the remaining budget and no old headers", true, probe.budgetMs = 1500 and probe.urls[0] = m.vodUrls[2] and probe.headers = invalid)
+    GetGlobalAA().elapsed = 6000
+    probe.selectedIndex = 0
+    probe.observedFormat = "mp4"
+    OnVodHostPicked(ProbeNotice(probe, m.vodUrls[2]))
+    check_value("A response at the shared deadline cannot open another Video source", true, m.playWrites = 1 and m.probeTask = invalid and m.vodPlaybackState = "PLAYBACK_FAILED")
+    SetupOpaqueFallback()
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    denied = m.probeTask
+    denied.sourceOutcome = "access_denied"
+    OnVodHostPicked(ProbeNotice(denied, ""))
+    check_value("Access denied cannot start Video or probe a later alternate", true, m.playWrites = 0 and GetGlobalAA().probeCreates = 1 and m.probeTask = invalid and m.vodPlaybackState = "PLAYBACK_FAILED")
+    SetupOpaqueFallback()
+    m.vodUrls[2] = "https://fixture.invalid/fallback.m3u8"
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    missing = m.probeTask
+    missing.selectedIndex = 0
+    missing.observedFormat = ""
+    OnVodHostPicked(ProbeNotice(missing, m.vodUrls[1]))
+    check_value("Without MIME the opaque route is skipped for a known path", true, m.playWrites = 1 and m.vodUrlIdx = 2 and m.video.content.streamformat = "hls")
+    check_value("A known extension does not allocate another alternate probe", 1, GetGlobalAA().probeCreates)
 end sub
