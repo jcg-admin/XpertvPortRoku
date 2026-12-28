@@ -57,6 +57,35 @@ class TimelineTests(unittest.TestCase):
         reset = playback_windows([point(0, "playing", 7), point(1000, "playing", 3)])
         self.assertEqual(reset[0]["position_resets"], 1)
 
+    def test_vod_play_orders_separate_stationary_playback_samples(self):
+        intent = parse_line("[XuperPlay] isLive=false fmt=mp4 codec=H.264/AVC")
+        windows = playback_windows(
+            [point(i, "playing", 9) for i in (0, 1000, 2000, 3000)],
+            [dict(intent, elapsed_ms=1500)],
+        )
+        self.assertEqual([window["samples"] for window in windows], [2, 2])
+        self.assertFalse(any(window["same_position_observed"] for window in windows))
+
+    def test_vod_play_order_resets_buffering_context_but_hint_does_not(self):
+        samples = [point(0, "playing", 22), point(1000, "buffering")]
+        for line, expected in (
+            ("[XuperPlay] isLive=false fmt=hls", "no_prior_playing_observed"),
+            ("[XuperVOD] variant code=1 codec=H.264/AVC fmt=hls",
+             "after_playing_observed"),
+        ):
+            with self.subTest(line=line):
+                event = parse_line(line)
+                self.assertIsNotNone(event)
+                windows = playback_windows(samples, [dict(event, elapsed_ms=500)])
+                self.assertEqual(windows[-1]["context"], expected)
+
+    def test_ambiguous_play_lines_cannot_mark_a_vod_boundary(self):
+        for line in ("[XuperPlay] isLive=unknown fmt=hls",
+                     "[XuperPlay] detail=https://private.invalid/?fmt=hls",
+                     "[XuperPlay] isLive=false fmt=hls-extra"):
+            with self.subTest(line=line):
+                self.assertIsNone(parse_line(line))
+
     def test_console_aligns_sanitized_event_not_exception_body(self):
         console = Console("192.168.1.2")
         console.events.append((19.0, {"kind": "old"}))
