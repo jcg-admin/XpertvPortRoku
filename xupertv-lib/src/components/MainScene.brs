@@ -6,14 +6,17 @@ sub init()
     if m.debugScreen <> invalid then m.debugScreen.ObserveField("action", "OnDebugAction")
     m.top.ObserveField("showDebug", "OnShowDebug")
     m.settingsScreen = m.top.FindNode("settingsScreen")
-    m.settingsScreen.ObserveField("action", "OnSettingsAction")
+    if m.settingsScreen <> invalid then m.settingsScreen.ObserveField("action", "OnSettingsAction")
     m.top.ObserveField("showSettings", "OnShowSettings")
     m.top.ObserveField("sessionStale", "OnSessionStale")
 
-    ActivateMainUi()
+    if m.top.deferLibraryActivation <> true then ActivateMainUi()
 end sub
 sub ActivateMainUi()
     if m.mainUiActivated = true then return
+    if m.top.deferLibraryActivation = true
+        if m.setupScreen = invalid or m.homeScreen = invalid or m.settingsScreen = invalid then return
+    end if
     m.mainUiActivated = true
     m.introDone    = false
     m.enteredHome  = false
@@ -73,6 +76,7 @@ sub TryEnterHome()
     end if
 end sub
 function onKeyEvent(key as String, press as Boolean) as Boolean
+    if m.top.deferLibraryActivation = true and m.mainUiActivated <> true then return false
     if not press then return false
     if not m.introDone and (key = "OK" or key = "play" or key = "select")
         FinishIntro()
@@ -81,6 +85,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     return false
 end function
 sub OnShowSettings(event as Object)
+    if m.top.deferLibraryActivation = true and m.mainUiActivated <> true then return
     if event.GetData() <> true then return
     m.top.showSettings = false
     ShowOverlayFromHome(m.homeScreen, m.settingsScreen)
@@ -142,6 +147,7 @@ sub ShowHome()
     m.homeScreen.start = true
 end sub
 sub OnShowDebug(event as Object)
+    if m.top.deferLibraryActivation = true and m.mainUiActivated <> true then return
     if event.GetData() <> true then return
     m.top.showDebug = false
     if m.debugScreen <> invalid then ShowOverlayFromHome(m.homeScreen, m.debugScreen)
@@ -164,6 +170,7 @@ sub CloseDebug()
     if m.debugScreen <> invalid then m.debugScreen.visible = false
 end sub
 sub OnSessionStale(event as Object)
+    if m.top.deferLibraryActivation = true and m.mainUiActivated <> true then return
     if event.GetData() <> true then return
     m.top.sessionStale = false
     if m.renewing = true then return

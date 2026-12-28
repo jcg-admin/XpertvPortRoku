@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="MainScene" extends="Scene">
   <interface>
+    <field id="deferLibraryActivation" type="boolean" value="false" />
     <field id="sessionStale" type="boolean" alwaysNotify="true" />
     <field id="showDebug" type="boolean" alwaysNotify="true" />
     <field id="showSettings" type="boolean" alwaysNotify="true" />

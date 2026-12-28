@@ -163,11 +163,19 @@ def stage_owned_sources(revision, stage, *, development=False):
     return set(selected), roots
 
 
+def scene_ui_paths(stage, inventory):
+    """Ubica sólo los dos dueños de los hijos de interfaz, si están admitidos."""
+    yield stage / "components/MainScene.xml"
+    if "components/LibraryRoot.xml" in inventory:
+        yield stage / "components/LibraryRoot.xml"
+
+
 def require_owned_scene_components(stage, inventory):
     """No retire el componente de desarrollo dejando un nodo activo sin tipo."""
-    scene = ET.parse(stage / "components/MainScene.xml").getroot()
-    if scene.find("./children/DebugScreen") is not None and "components/DebugScreen.xml" not in inventory:
-        raise ValueError("Missing staged DebugScreen component required by MainScene")
+    for path in scene_ui_paths(stage, inventory):
+        scene = ET.parse(path).getroot()
+        if scene.find("./children/DebugScreen") is not None and "components/DebugScreen.xml" not in inventory:
+            raise ValueError(f"Missing staged DebugScreen component required by {path.stem}")
 
 
 def compose_owned_profile(revision, stage, inventory):
@@ -176,18 +184,18 @@ def compose_owned_profile(revision, stage, inventory):
     if factory in inventory:
         variant = blob(revision, "build/roku-only/profiles/VideoBridgeFactory.brs")
         (stage / factory).write_bytes(variant)
-    scene_path = stage / "components/MainScene.xml"
-    scene = ET.parse(scene_path)
-    children = scene.getroot().find("./children")
-    if children is not None:
-        developers = children.findall("DebugScreen")
-        if developers:
-            if len(developers) != 1 or developers[0].get("id") != "debugScreen":
-                raise ValueError("Unexpected diagnostic scene composition")
-            children.remove(developers[0])
-            # Un flujo binario conserva LF incluso cuando el anfitrión usa CRLF.
-            with scene_path.open("wb") as target:
-                scene.write(target, encoding="utf-8", xml_declaration=True)
+    for scene_path in scene_ui_paths(stage, inventory):
+        scene = ET.parse(scene_path)
+        children = scene.getroot().find("./children")
+        if children is not None:
+            developers = children.findall("DebugScreen")
+            if developers:
+                if len(developers) != 1 or developers[0].get("id") != "debugScreen":
+                    raise ValueError("Unexpected diagnostic scene composition")
+                children.remove(developers[0])
+                # Un flujo binario conserva LF incluso cuando el anfitrión usa CRLF.
+                with scene_path.open("wb") as target:
+                    scene.write(target, encoding="utf-8", xml_declaration=True)
 
 
 def prepare_owned_stage(revision, output, *, development=False):
