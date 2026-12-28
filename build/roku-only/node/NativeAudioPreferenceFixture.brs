@@ -110,6 +110,7 @@ sub Main()
     OnAvailableAudioTracks(signal)
     check_value("Equal length cannot authorize ordinal preference when an explicit language contradicts metadata", true, not m.autoAudioPicked and m.video.audioTrack = "primary")
     if CheckDuplicateAudioCandidates() then CheckDuplicateTrackIdentities(signal)
+    if CheckRegionalAudioConflict() then CheckNativeAudioRegionAlignment(signal)
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -124,4 +125,18 @@ sub CheckDuplicateTrackIdentities(signal as Object)
     m.video.availableAudioTracks.Push({Track:"distinct", Language:"spa"})
     OnAvailableAudioTracks(signal)
     check_value("An unaffected unique Spanish ID remains selectable", "distinct", m.video.audioTrack)
+end sub
+
+sub CheckNativeAudioRegionAlignment(signal as Object)
+    m.autoAudioPicked = false
+    m.video.audioTrack = "known"
+    m.vodVariants = [{audioInfo:"es-MX,es-419"}]
+    m.video.availableAudioTracks = [{Track:"known", Language:"es-ES"}, {Track:"unknown", Language:"und"}]
+    OnAvailableAudioTracks(signal)
+    check_value("Opposite Spanish regions invalidate ordinal audio evidence", "known", m.video.audioTrack)
+    m.autoAudioPicked = false
+    m.video.audioTrack = "known"
+    m.vodVariants = [{audioInfo:"es,es-419"}]
+    OnAvailableAudioTracks(signal)
+    check_value("Generic Spanish does not contradict an explicit region", "unknown", m.video.audioTrack)
 end sub

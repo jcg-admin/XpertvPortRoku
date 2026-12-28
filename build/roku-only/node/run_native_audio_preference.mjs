@@ -21,7 +21,9 @@ const standardFixture = readFileSync(new URL("NativeAudioPreferenceFixture.brs",
 const shapeFixture = new URL("../../../tests/roku/NativeAudioRosterShapeTests.brs", import.meta.url);
 const shape = phase === "shape";
 const duplicates = phase.startsWith("duplicates-");
+const regionalConflict = phase.startsWith("regional-conflict-");
 const parts = [
+  `function CheckRegionalAudioConflict() as Boolean\nreturn ${regionalConflict}\nend function`,
   `function CheckDuplicateAudioCandidates() as Boolean\nreturn ${duplicates}\nend function`,
   ...["OnAvailableAudioTracks", "AutoSelectSpanishAudio", "NativeAudioOrdinalMetadataMatches"]
     .filter((name) => name !== "NativeAudioOrdinalMetadataMatches" || audio.includes("function NativeAudioOrdinalMetadataMatches("))
@@ -49,8 +51,8 @@ try {
     assert.deepEqual(outcomes, Array(7).fill("PASS"));
     assert.match(result.stdout, /FAILURES= 0\s*$/);
   } else {
-    assert.ok(["red", "red-preinstall", "red-language", "red-roster", "red-region", "red-tie", "red-ordinal-conflict", "green", "duplicates-red", "duplicates-green"].includes(phase));
-    const profile = phase === "red-ordinal-conflict" || duplicates ? "green" : phase;
+    assert.ok(["red", "red-preinstall", "red-language", "red-roster", "red-region", "red-tie", "red-ordinal-conflict", "green", "duplicates-red", "duplicates-green", "regional-conflict-red", "regional-conflict-green"].includes(phase));
+    const profile = phase === "red-ordinal-conflict" || duplicates || regionalConflict ? "green" : phase;
     const expected = [...Array(8).fill("PASS"),
       profile === "red-preinstall" ? "FAIL" : "PASS",
       (profile === "green" || profile === "red-region" || profile === "red-tie") || profile === "red-language" || profile === "red-roster" ? "PASS" : "FAIL",
@@ -59,7 +61,8 @@ try {
       (profile === "green" || profile === "red-region" || profile === "red-tie") ? "PASS" : "FAIL", (profile === "green" || profile === "red-region" || profile === "red-tie") ? "PASS" : "FAIL",
       ...Array(2).fill(profile === "green" || profile === "red-tie" ? "PASS" : "FAIL"),
       profile === "green" ? "PASS" : "FAIL", "PASS"];
-    if (duplicates) expected.push("PASS", ...Array(2).fill(phase === "duplicates-red" ? "FAIL" : "PASS"));
+    if (regionalConflict) expected.push("PASS", phase === "regional-conflict-red" ? "FAIL" : "PASS", "PASS");
+    else if (duplicates) expected.push("PASS", ...Array(2).fill(phase === "duplicates-red" ? "FAIL" : "PASS"));
     else if (phase === "green" || phase === "red-ordinal-conflict") expected.push(phase === "green" ? "PASS" : "FAIL");
     else expected.push("FAIL");
     assert.deepEqual(outcomes, expected);
