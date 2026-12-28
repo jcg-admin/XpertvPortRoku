@@ -10,7 +10,7 @@ function routine(data, name) {
   return code;
 }
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual", "probe-stop", "caption-red", "caption", "track-owner-red", "track-owner-green", "caption-owner-red", "caption-owner-green", "pending-menu-red", "pending-menu-green", "quality-compat-red", "quality-compat-green", "quality-summary-red", "quality-summary-green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual", "probe-stop", "caption-red", "caption", "track-owner-red", "track-owner-green", "caption-owner-red", "caption-owner-green", "pending-menu-red", "pending-menu-green", "quality-compat-red", "quality-compat-green", "quality-summary-red", "quality-summary-green", "quality-owner-red", "quality-owner-green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -20,6 +20,8 @@ const parts = ["OnVodSlbResp", "OnVodLicResp", "DetachVodPortalTask", "FailVodPo
 let oldFixture = here("../../../.agents/workspace/product-characterization/runs/coord-hevc-route-gate/doubles.brs")
   .split("sub Main()")[0];
 const taskFixture = here("VodPortalHandoffFixture.brs").split("sub Main()")[0];
+const qualityOwner = phase.startsWith("quality-owner-");
+parts.push(`function CheckVariantSwitchOwnership() as Boolean\nreturn ${qualityOwner}\nend function`);
 const qualitySummary = phase.startsWith("quality-summary-");
 const variantCompatibility = phase.startsWith("quality-compat-") || qualitySummary;
 parts.push(`function CheckVariantCompatibility() as Boolean\nreturn ${variantCompatibility}\nend function`);
@@ -32,6 +34,7 @@ if (hardware.includes("function Hardware_VariantSupported(")) {
 const pendingMenu = phase.startsWith("pending-menu-");
 if (player.includes("function VodMenuSourcePending(")) parts.push(routine(player, "VodMenuSourcePending"));
 parts.push(`function CheckPendingVodMenu() as Boolean\nreturn ${pendingMenu}\nend function`);
+if (qualityOwner) parts.push(routine(player, "ApplySubItemChoice"));
 if (pendingMenu || qualitySummary) {
   const rows = read("components/PlaybackMenuRows.brs");
   parts.push(...["ActiveLabelOf", "BuildPlayerMenuRows"].map(name => routine(rows, name)),
@@ -127,13 +130,14 @@ try {
       ...Array(2).fill(phase === "bounded-red" ? "FAIL" : "PASS")] : []),
     ...(manual ? ["PASS", phase === "manual-red" ? "FAIL" : "PASS", "PASS"] : []),
     ...(trackOwner ? (phase === "track-owner-red" ? ["FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(5).fill("PASS")) : []),
+    ...(qualityOwner ? (phase === "quality-owner-red" ? ["PASS","FAIL","FAIL","PASS"] : Array(4).fill("PASS")) : []),
     ...(variantCompatibility ? (phase === "quality-compat-red" ? ["FAIL","PASS","FAIL","FAIL","FAIL"] : Array(5).fill("PASS")) : []),
     ...(pendingMenu ? (phase === "pending-menu-red" ? ["FAIL","FAIL","FAIL","FAIL","PASS","PASS"] : Array(6).fill("PASS")) : []),
     ...(qualitySummary ? [phase === "quality-summary-red" ? "FAIL" : "PASS"] : []),
     ...(captionOwner ? (phase === "caption-owner-red" ? ["FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(5).fill("PASS")) : []),
     ...(caption ? [...Array(2).fill(phase === "caption-red" ? "FAIL" : "PASS"), "PASS"] : []),
   ]);
-  assert.match(run.stdout, phase === "red" ? /FAILURES= 6\s*$/ : phase === "progress-red" ? /FAILURES= 3\s*$/ : phase === "bounded-red" ? /FAILURES= 4\s*$/ : phase === "manual-red" ? /FAILURES= 1\s*$/ : phase === "track-owner-red" ? /FAILURES= 3\s*$/ : phase === "quality-compat-red" ? /FAILURES= 4\s*$/ : phase === "pending-menu-red" ? /FAILURES= 4\s*$/ : phase === "quality-summary-red" ? /FAILURES= 1\s*$/ : phase === "caption-owner-red" ? /FAILURES= 3\s*$/ : phase === "caption-red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
+  assert.match(run.stdout, phase === "red" ? /FAILURES= 6\s*$/ : phase === "progress-red" ? /FAILURES= 3\s*$/ : phase === "bounded-red" ? /FAILURES= 4\s*$/ : phase === "manual-red" ? /FAILURES= 1\s*$/ : phase === "track-owner-red" ? /FAILURES= 3\s*$/ : phase === "quality-compat-red" ? /FAILURES= 4\s*$/ : phase === "pending-menu-red" ? /FAILURES= 4\s*$/ : phase === "quality-owner-red" ? /FAILURES= 2\s*$/ : phase === "quality-summary-red" ? /FAILURES= 1\s*$/ : phase === "caption-owner-red" ? /FAILURES= 3\s*$/ : phase === "caption-red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

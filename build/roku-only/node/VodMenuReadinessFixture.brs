@@ -84,6 +84,7 @@ sub Main()
     if CheckCaptionSourceOwner() then CheckPendingCaptionSourceOwnership()
     if CheckPendingVodMenu() then CheckTransitionQualityAndAudio()
     if CheckVariantCompatibility() then CheckQualityCompatibility()
+    if CheckVariantSwitchOwnership() then CheckQualitySwitchOwnership()
     print "FAILURES="; m.failures
 end sub
 
@@ -225,4 +226,45 @@ sub CheckQualityCompatibility()
         q = GetQualityChoices()
         check_value("The main quality row does not imply automatic compatibility", "Sin opciones compatibles", ActiveLabelOf(q, "Automática"))
     end if
+end sub
+
+sub CheckQualitySwitchOwnership()
+    StartMenuFixture()
+    m.slbTask = invalid
+    m.licTask = invalid
+    m.hardwareInfo = { model:"3930RW", avc:true, hevc:true }
+    m.vodVariants = [
+        {mediaCode:"avc-sd", codec:"H.264/AVC", height:720},
+        {mediaCode:"hevc-uhd", codec:"H.265/HEVC", height:2160},
+        {mediaCode:"avc-hd", codec:"H.264/AVC", height:1080}
+    ]
+    m.vodSourceInstalled = true
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.playbackUiState = "playing"
+    m.video = {position:91, control:"play"}
+    m.pendingVodSeek = 38
+    q = GetQualityChoices()
+    row = q[0]
+    check_value("Capture an eligible AVC quality before the source retires", true, row.kind = "variant" and row.varIdx = 2)
+    m.fixtureNotice = ""
+    m.vodFallbackTimer = {control:"start"}
+    m.vodSourceInstalled = false
+    m.vodIgnoreTerminal = true
+    m.playbackUiState = "recovering"
+    ApplySubItemChoice("quality", row)
+    check_value("A stale quality row cannot replace pending fallback or its seek", true, m.vodVariantIdx = 0 and m.video.control = "play" and m.pendingVodSeek = 38 and m.directCalls = 0 and m.fixtureNotice = "")
+    m.vodVariantIdx = 0
+    m.video.control = "play"
+    m.directCalls = 0
+    m.pendingVodSeek = 38
+    ApplyAudioChoice({kind:"variant", varIdx:row.varIdx, label:"Audio de variante"})
+    check_value("The audio variant entry respects the same pending owner", true, m.vodVariantIdx = 0 and m.video.control = "play" and m.pendingVodSeek = 38 and m.directCalls = 0 and not m.manualAudioSet)
+    m.vodVariantIdx = 0
+    m.directCalls = 0
+    m.vodFallbackTimer = invalid
+    m.vodSourceInstalled = true
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.playbackUiState = "playing"
+    ApplySubItemChoice("quality", GetQualityChoices()[0])
+    check_value("An installed source can still change to the selected AVC and preserve its position", true, m.vodVariantIdx = 2 and m.directCalls = 1 and m.video.control = "stop" and m.pendingVodSeek = 91)
 end sub
