@@ -58,6 +58,7 @@ class ActiveHomeScreenLayoutTest(unittest.TestCase):
 class OwnedSourceStageTest(unittest.TestCase):
     def setUp(self):
         self.revision = "0" * 40
+        self.composed = None
         self.object_type = b"commit\n"
         self.resolved_revision = self.revision
         self.files = {
@@ -76,21 +77,84 @@ class OwnedSourceStageTest(unittest.TestCase):
             return self.object_type
         if args == ("rev-parse", "--verify", "--end-of-options", self.revision + "^{commit}"):
             return self.resolved_revision.encode("ascii") + b"\n"
-        self.assertEqual(args, ("ls-tree", "-r", "-z", self.revision, "--", "xupertv-roku"))
+        self.assertEqual(args, ("ls-tree", "-r", "-z", self.revision, "--", "xupertv-roku",
+                                 "xupertv-app", "xupertv-lib"))
         modes = {"source/symlink.brs": b"120000"}
-        return b"".join(modes.get(name, b"100644") + b" blob 0\txupertv-roku/"
-                        + name.encode() + b"\0" for name in self.files)
+        paths = self.composed if self.composed is not None else {
+            "xupertv-roku/" + name: data for name, data in self.files.items()
+        }
+        return b"".join(modes.get(path.split("/src/", 1)[-1].removeprefix("xupertv-roku/"), b"100644")
+                        + b" blob 0\t" + path.encode() + b"\0" for path in paths)
 
     def read_blob(self, commit, name):
         self.assertEqual(commit, self.revision)
         if name == "build/roku-only/profiles/VideoBridgeFactory.brs":
             return b'function ReadVideoBridgeHost() as String\n    return ""\nend function\nfunction CreateVideoBridgeTask() as Dynamic\n    return invalid\nend function\n'
+        if self.composed is not None:
+            return self.composed[name]
         self.assertTrue(name.startswith("xupertv-roku/"))
         return self.files[name.removeprefix("xupertv-roku/")]
 
     def prepare(self, output):
         with patch.object(candidate, "git", self.git_tree), patch.object(candidate, "blob", self.read_blob):
             return candidate.prepare_owned_stage(self.revision, output)
+
+    def use_composition(self):
+        app, lib = "xupertv-app/src/", "xupertv-lib/src/"
+        assets = ("images/icon_focus_hd.png", "images/icon_side_hd.png",
+                  "images/splash_hd.jpg", "images/splash_fhd.jpg")
+        self.composed = {}
+        for path, raw in self.files.items():
+            self.composed[(app if path in ("manifest", "NOTICE.txt", "source/Main.brs") else lib) + path] = raw
+        self.composed.update({app + member: b"app artwork" for member in assets})
+        self.composed[lib + "manifest"] = b"title=Library descriptor\n" + self.files["manifest"]
+        return app, lib
+
+    def test_composes_one_channel_without_staging_lib_descriptor_or_custody(self):
+        app, lib = self.use_composition()
+        self.composed[lib + "installer/publisher.py"] = b"custody only"
+        self.composed[lib + "components/bridge/BridgeTask.brs"] = b"profile excluded"
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "stage"
+            proof = self.prepare(output)
+            self.assertEqual((output / "manifest").read_bytes(), self.composed[app + "manifest"])
+            self.assertEqual((output / "source/Main.brs").read_bytes(), self.composed[app + "source/Main.brs"])
+            self.assertIn("components/Tasks/PortalRequestTask.xml", proof["files"])
+            self.assertNotIn("installer/publisher.py", proof["files"])
+            self.assertNotIn("components/bridge/BridgeTask.brs", proof["files"])
+            self.assertEqual(proof["source_roots"], [app.rstrip("/"), lib.rstrip("/")])
+            self.assertEqual(proof["version"], "2.0.56")
+            self.assertFalse(proof["package_generated"])
+
+    def test_single_root_mixed_roots_wrong_owner_and_skew_are_rejected(self):
+        app, lib = self.use_composition()
+        original = self.composed
+        variants = (
+            ("one-root", {name: raw for name, raw in original.items() if not name.startswith(lib)},
+             "both composed source roots"),
+            ("mixed", {**original, "xupertv-roku/manifest": self.files["manifest"]}, "Mixed"),
+            ("main", {**{name: raw for name, raw in original.items() if name != app + "source/Main.brs"},
+                      lib + "source/Main.brs": self.files["source/Main.brs"]}, "Incorrect composed source owner"),
+            ("version", {**original, lib + "manifest": self.files["manifest"].replace(b"build_version=56", b"build_version=55")},
+             "version differs"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            for label, self.composed, expected in variants:
+                with self.subTest(label=label), self.assertRaisesRegex(ValueError, expected):
+                    self.prepare(Path(tmp) / label)
+
+    def test_portable_identity_rejects_casefold_path_and_nonregular_source(self):
+        app, lib = self.use_composition()
+        original = self.composed
+        with tempfile.TemporaryDirectory() as tmp:
+            for label, rel in (
+                ("directory-case", "components/tasks/Extra.brs"),
+                ("file-case", "source/main.brs"),
+                ("different-kind", "source/symlink.brs"),
+            ):
+                self.composed = {**original, lib + rel: b"not a new portable member"}
+                with self.subTest(label=label), self.assertRaisesRegex(ValueError, "Unsafe|overlap|owner"):
+                    self.prepare(Path(tmp) / label)
 
     def test_composed_scene_ignores_host_text_newline_translation(self):
         scene_name = "components/MainScene.xml"
