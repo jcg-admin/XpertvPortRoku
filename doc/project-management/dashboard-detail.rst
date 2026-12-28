@@ -40,9 +40,11 @@ Actividades al 12 de diciembre de 2026
 
    XPR-ROKU-LAB-0001 prepara un laboratorio privado sobre
    ``512a5438``, sin aceptación de producto. El perfil ``owned-roku``
-   sigue bloqueado en el preflight de fuentes de esa revisión. Consulta
-   :ref:`xpr-roku-physical-lab` para la receta y la matriz; el registro
-   de laboratorio alimenta el Sprint Backlog y la RTM.
+   sigue bloqueado en el preflight de fuentes de esa revisión. En el
+   corte propuesto ``e79c2c91``, el plan corregido coincide en 121 de
+   121 insumos bajo Linux con checkout LF y CRLF. Windows requiere
+   revalidación nativa: la ejecución previa reportó 120 coincidencias.
+   Consulta :ref:`xpr-roku-physical-lab` para la receta y la matriz.
    Construcción e instalación: NOT_RUN.
 
 Base de trabajo
