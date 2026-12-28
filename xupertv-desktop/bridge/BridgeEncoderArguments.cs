@@ -8,24 +8,30 @@ namespace XuperTvBridge
     {
         private static string BuildVideoEncoderArguments(string enc)
         {
+            string filter = BuildVideoFilterArguments(enc == "h264_qsv" ? "nv12" : "yuv420p");
+            if (enc == "h264_qsv")
+            {
+                return filter + " -c:v h264_qsv -profile:v high -level 4.1 -preset veryfast -b:v 4500k -maxrate 6000k -bufsize 9000k -g 48";
+            }
+            else if (enc == "h264_nvenc")
+            {
+                return filter + " -c:v h264_nvenc -profile:v high -level 4.1 -preset p3 -b:v 4500k -maxrate 6000k -bufsize 9000k -g 48";
+            }
+            else
+            {
+                return filter + " -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48";
+            }
+        }
+
+        private static string BuildVideoFilterArguments(string pixelFormat)
+        {
             // Ajusta al tamaño de origen y al límite, sin ampliar ningún eje.
             string scale = "scale=min(1920\\,iw):min(1080\\,ih)" +
                 ":force_original_aspect_ratio=decrease:force_divisible_by=2";
             // A 1080p, treinta cuadros respetan la tasa de macrobloques del nivel.
             // El fin de una fuente corta no debe perder su único cuadro.
             string cadence = "fps='if(gt(source_fps,0),min(source_fps,30),30)':eof_action=pass";
-            if (enc == "h264_qsv")
-            {
-                return "-vf \"" + scale + "," + cadence + ",format=nv12\" -c:v h264_qsv -profile:v high -level 4.1 -preset veryfast -b:v 4500k -maxrate 6000k -bufsize 9000k -g 48";
-            }
-            else if (enc == "h264_nvenc")
-            {
-                return "-vf \"" + scale + "," + cadence + ",format=yuv420p\" -c:v h264_nvenc -profile:v high -level 4.1 -preset p3 -b:v 4500k -maxrate 6000k -bufsize 9000k -g 48";
-            }
-            else
-            {
-                return "-vf \"" + scale + "," + cadence + ",format=yuv420p\" -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48";
-            }
+            return "-vf \"" + scale + "," + cadence + ",format=" + pixelFormat + "\"";
         }
 
         // Construye los argumentos reales sin crear procesos ni acceder al disco.
