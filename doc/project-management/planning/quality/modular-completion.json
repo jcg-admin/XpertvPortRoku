@@ -1264,14 +1264,14 @@
       "owner": "XPR-COORD-01",
       "criterion": "No emitir la primera ventana primaria por loopback cuando sus segmentos necesitan una base de origen.",
       "outcome": "Las URI relativas a ruta, raíz o esquema se delegan después de cerrar loopback; las HTTPS absolutas conservan la proyección.",
-      "residual": "No cambia alternas ni ventanas calientes. No acredita resolución luego de redirect real o reproducción Roku.",
+      "residual": "No cambia alternas ni ventanas calientes. No acredita resolución luego de redirect real o reproducción Roku. Evidencia reejecutada sólo en la fuente histórica; no cualifica sucesores.",
       "qualification_obligation": "XPR-COORD-OBL-NATIVE",
       "physical": "NOT_RUN",
       "parent_closed": false,
       "evidence": {
-        "revision": "42197e54b9cb5b03b54336f1566e4710754722c5",
-        "path": ".agents/workspace/product-characterization/runs/coord-live-relative-handoff/green.log",
-        "sha256": "b6487bc3d5cc818cc4518cd6b85a6c97870467109c38348de138260f67812bff",
+        "revision": "0d71a2ec7c808e7173085b4b6954410fd95d9c41",
+        "path": ".agents/workspace/product-characterization/runs/coord-historical-unique-labels/relative.log",
+        "sha256": "40507d42a51da6a566e5dc06331f7bc2027e826a15b452ea76f03bc8834f5f17",
         "kind": "bright_script",
         "passed": 14
       }
@@ -1473,14 +1473,14 @@
       "owner": "XPR-COORD-01",
       "criterion": "Usar la fuente directa si el proxy no admite sus observadores de inicio y error.",
       "outcome": "No se arranca un proxy sin callbacks; la vía nativa usa la URL y encabezados originales una vez.",
-      "residual": "No acredita la disponibilidad real del nodo ni reproducción en hardware.",
+      "residual": "No acredita la disponibilidad real del nodo ni reproducción en hardware. Evidencia reejecutada sólo en la fuente histórica; no cualifica sucesores.",
       "qualification_obligation": "XPR-COORD-OBL-NATIVE",
       "physical": "NOT_RUN",
       "parent_closed": false,
       "evidence": {
-        "revision": "f1d861bcaf1f208d82d7b1cfe2e12c58c2d9a9c3",
-        "path": ".agents/workspace/product-characterization/runs/coord-live-proxy-observer/green.log",
-        "sha256": "1529ad65585307e650bb62f60e7ab21ee0adacf78bfa3c090e3ff8a518e290ef",
+        "revision": "0d71a2ec7c808e7173085b4b6954410fd95d9c41",
+        "path": ".agents/workspace/product-characterization/runs/coord-historical-unique-labels/observer.log",
+        "sha256": "4a4e3821738f6e8bdcf7c67d092b6ee3777488046b5969cced96a66017461774",
         "kind": "bright_script",
         "passed": 17
       }
@@ -1492,14 +1492,14 @@
       "owner": "XPR-COORD-01",
       "criterion": "Ignorar favoritos en Vivo incrustado si sólo hay filas retenidas de la categoría previa.",
       "outcome": "Carga y error no mutan favoritos. Filas listas conservan la acción.",
-      "residual": "Almacenamiento y entradas de control remoto se simularon.",
+      "residual": "Almacenamiento y entradas de control remoto se simularon. Evidencia reejecutada sólo en la fuente histórica; no cualifica sucesores.",
       "qualification_obligation": "XPR-COORD-OBL-NATIVE",
       "physical": "NOT_RUN",
       "parent_closed": false,
       "evidence": {
-        "revision": "c12e09703cac4fd70d14c5e8bd89ddf44c1535e4",
-        "path": ".agents/workspace/product-characterization/runs/coord-live-proxy-observer/inline-favorites.log",
-        "sha256": "a72240462e25ce98bfac9dd8a7f0eff75aa65c3e3f774013d8c4ca125b3daeaf",
+        "revision": "0d71a2ec7c808e7173085b4b6954410fd95d9c41",
+        "path": ".agents/workspace/product-characterization/runs/coord-historical-unique-labels/favorites.log",
+        "sha256": "2bfc9991d0c3de900360617eea8b8257723cdce0919307c76a1a6025a7238a23",
         "kind": "bright_script",
         "passed": 20
       }
