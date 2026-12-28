@@ -552,3 +552,30 @@ Consulta :doc:`../project-management/planning/execution-populations`.
 Para una revisión posterior conserva nuevas huellas y recibos, y
 repite sólo las verificaciones aplicables que hayan cambiado. La
 validación BSC en ese expediente es del canal fuente, no de un ZIP.
+
+
+Verificación de la ventana y del puerto de Bridge
+-------------------------------------------------
+
+Esta comprobación requiere autorizar por separado la ejecución de la
+revisión Windows que contiene el control. No ejecutes esta prueba con
+el EXE privado anterior: no incluye el cambio de interfaz.
+
+1. Confirma que la ventana muestra la versión del ensamblado y que el
+   crédito histórico permanece en ``NOTICE.txt``, no en el encabezado.
+2. Con FFmpeg verificado, abre el puerto local 8787. Comprueba que el
+   estado indica que Bridge lo abrió y que su ``/ping`` responde desde
+   el mismo Windows. Este estado local no acredita acceso desde Roku.
+3. Selecciona **Cerrar puerto local**. Comprueba que desaparece el
+   listener de Bridge y se detiene su transmisión. No se cambia ninguna
+   regla del firewall. **Cortar video actual** no cierra el puerto.
+4. En una máquina de prueba, con un listener sintético ajeno ya abierto
+   en 8787, comprueba que Bridge no se declara dueño y no cierra ese
+   listener. Tras liberar el puerto, vuelve a abrirlo desde Bridge.
+5. Sin FFmpeg al iniciar, comprueba que el intento de apertura no inicia
+   el listener. Si no se puede consultar el inventario local, el estado
+   debe permanecer no disponible y no confundirse con cerrado.
+
+No cambies políticas de firewall ni abras puertos al exterior durante
+esta prueba. La verificación portable emplea dobles y un puerto efímero
+en loopback; no sustituye esta comprobación en WinForms.
