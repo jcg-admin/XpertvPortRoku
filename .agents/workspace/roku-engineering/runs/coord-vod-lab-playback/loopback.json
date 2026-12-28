@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "path": "/direct.MP4",
+      "format": "mp4",
+      "transport": "progressive_mp4",
+      "observedContainer": "mp4",
+      "decode": "PASS"
+    },
+    {
+      "path": "/ts/index.m3u8",
+      "format": "hls",
+      "transport": "hls_mpegts",
+      "observedContainer": "hls",
+      "decode": "PASS"
+    },
+    {
+      "path": "/fmp4/index.m3u8",
+      "format": "hls",
+      "transport": "hls_fmp4",
+      "observedContainer": "hls",
+      "decode": "PASS"
+    },
+    {
+      "path": "/progressive.ts",
+      "format": "ts",
+      "transport": "progressive_mpegts",
+      "observedContainer": "mpegts",
+      "decode": "PASS"
+    }
+  ],
+  "scope": "format_selection_and_real_loopback_decode",
+  "physical": "NOT_RUN",
+  "native_video_node": "NOT_RUN",
+  "http_request_count": 55
+}

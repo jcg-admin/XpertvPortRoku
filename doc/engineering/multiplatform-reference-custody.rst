@@ -63,3 +63,12 @@ Para el diagnóstico del reproductor, la separación entre inicio y fin
 de buffering y el retiro del intento anterior son patrones aplicables.
 Los registros futuros deben contener códigos y conteos, no direcciones
 de medios, credenciales ni texto libre extraído de respuestas.
+
+Foco y acciones en TV
+---------------------
+
+Jixen distingue reposo, selección y foco mediante relleno, contraste y
+contorno. En Roku se recupera el acento azul y se conserva el contorno
+de las acciones del detalle y del reproductor. Los colores semánticos de
+error, reproducción en vivo y favoritos se mantienen. La paleta propia
+no cambia la apariencia de los diálogos que dibuja Roku OS.
