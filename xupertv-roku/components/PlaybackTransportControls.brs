@@ -55,6 +55,7 @@ sub SeekBy(secs as Integer)
             m.vodRebufferSeekSample = invalid
         end if
     end if
+    if target <> posn then m.vodAltProbeProgress = invalid
     m.video.seek = target
     UpdateVodProgress(target)
     FlashAV(Tern(secs > 0, "Avance +", "Retroceso -") + Abs(secs).ToStr() + "s")

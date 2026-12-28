@@ -2043,6 +2043,23 @@ sub OnPosition(event as Object)
             end if
         end if
     end if
+    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.video.state = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING"
+        if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen and m.playingBridge <> true and m.bridgeUsed <> true
+            if posn > 0 and startupSeekBeforeNotice = invalid and m.vodStartupSeekAnchor = invalid and m.vodRetrySeek = invalid
+                if m.pendingVodSeek = invalid or m.pendingVodSeek <= 0
+                    sample = m.vodAltProbeProgress
+                    if sample = invalid or sample.generation <> m.vodGen or sample.attempt <> m.audioMenuPlaybackSerial
+                        m.vodAltProbeProgress = {generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:posn}
+                    else if posn > sample.position
+                        ' Sólo el avance del intento actual cierra el ciclo de rescate.
+                        m.vodAltProbeClock = invalid
+                        m.vodAltProbeGeneration = invalid
+                        m.vodAltProbeProgress = invalid
+                    end if
+                end if
+            end if
+        end if
+    end if
     if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid
         ' La posición de Bridge puede ser relativa al inicio de su sesión.
         if m.playingBridge <> true and m.bridgeUsed <> true
