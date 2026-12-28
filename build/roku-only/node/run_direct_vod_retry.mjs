@@ -39,6 +39,7 @@ const crossReady = cross && withVariantRecovery;
 const recovery = cross || withVariantRecovery ? read("components/VodVariantRecovery.brs") : "";
 const withAlternateProbe = probeSource.includes("sub ProbeVodAlternateRoute(");
 const parts = [
+  `function CheckExhaustedFormat() as Boolean\nreturn ${phase.startsWith("exhausted-format-")}\nend function`,
   `function CheckInitialProbeStart() as Boolean\nreturn ${initialStart}\nend function`,
   `function CheckInitialProbeDeadline() as Boolean\nreturn ${initial}\nend function`,
   `function HasInitialProbeDeadline() as Boolean\nreturn ${initialReady}\nend function`,
@@ -98,6 +99,7 @@ try {
   if (initial) expected.push(phase === "initial-deadline-red" ? "FAIL" : "PASS");
   if (initial && initialReady) expected.push(...Array(6).fill("PASS"));
   if (initialStart) expected.push(...(phase === "initial-start-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")));
+  if (phase.startsWith("exhausted-format-")) expected.push(phase.endsWith("-red") ? "FAIL" : "PASS");
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));

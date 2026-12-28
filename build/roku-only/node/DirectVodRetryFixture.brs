@@ -41,6 +41,7 @@ sub Main()
     if CheckAlternateProbeDeadline() then CheckSilentAlternateDeadline()
     if CheckInitialProbeDeadline() then CheckSilentInitialProbe()
     if CheckInitialProbeStart() then CheckInitialProbeStartupFailure()
+    if CheckExhaustedFormat() then CheckFormatAfterLastRoute()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -360,4 +361,17 @@ sub CheckInitialProbeStartupFailure()
     rejected = GetGlobalAA().lastFixtureAlternateProbe
     check_value("Rejected initial probe observer never leaves a running or owned Task", true, rejected.control <> "RUN" and m.probeTask = invalid and m.vodAltProbeDeadline = invalid)
     GetGlobalAA().rejectProbeObservation = false
+end sub
+
+sub CapturePlaybackError()
+end sub
+
+sub CheckFormatAfterLastRoute()
+    SetupOpaqueFallback()
+    m.vodUrls = ["https://fixture.invalid/movie.mp4"]
+    m.vodAltProbeClock = FixtureAlternateClock()
+    m.vodAltProbeGeneration = m.vodGen
+    m.video.errorMsg = "unsupported video"
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    check_value("Format error on the last route stays an incompatibility without Bridge", "nocodec", m.top.state)
 end sub
