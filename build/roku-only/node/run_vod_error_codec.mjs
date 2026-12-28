@@ -13,17 +13,21 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "diagnosis-red", "diagnosis-green"].includes(phase),
   "Usage: node run_vod_error_codec.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/HomeScreen.brs");
-const parts = [routine(player, "ShowVodPlaybackError"),
-  readFileSync(new URL("vod_error_codec_fixture.brs", import.meta.url), "utf8"),
-  readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+const diagnose = phase.startsWith("diagnosis-");
+const parts = diagnose
+  ? [routine(read("components/VideoPlayer.brs"), "IsFormatError"),
+    routine(read("source/ChannelUtilities.brs"), "SafeStr"),
+    readFileSync(new URL("VodFormatDiagnosisFixture.brs", import.meta.url), "utf8")]
+  : [routine(read("components/HomeScreen.brs"), "ShowVodPlaybackError"),
+    readFileSync(new URL("vod_error_codec_fixture.brs", import.meta.url), "utf8")];
+parts.push(readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
   const program = join(dir, "probe.brs");
@@ -34,10 +38,13 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 1 : 0;
-  assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(5-fails).fill("PASS")]);
+  const expected = diagnose
+    ? [...Array(4).fill(phase === "diagnosis-red" ? "FAIL" : "PASS"), ...Array(6).fill("PASS")]
+    : [phase === "red" ? "FAIL" : "PASS", ...Array(4).fill("PASS")];
+  assert.deepEqual(outcomes, expected);
+  const fails = expected.filter(outcome => outcome === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${5-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${expected.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
