@@ -2600,6 +2600,8 @@ sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynami
         FlashAV("Cambiando audio: " + SafeStr(audioLabel))
     end if
     cur = CurPos()
+    ' El cambio aceptado reemplaza el seek pendiente de la fuente retirada.
+    m.pendingVodSeek = 0
     if cur > 3 then m.pendingVodSeek = cur
     m.preserveSubsOnPlay = (m.subLangIdx >= 0)
     m.vodAltProbeClock = invalid
