@@ -213,6 +213,21 @@ class OwnedSourceStageTest(unittest.TestCase):
                         else:
                             self.assertTrue({xml, script}.isdisjoint(report["files"]))
 
+    def test_flat_owned_rejects_embedded_entry_before_writing_any_member(self):
+        app, _ = self.use_composition()
+        self.composed[app + "source/Main.brs"] = b'    scene = screen.CreateScene("BootstrapScene")\n'
+        prefix = app + "components/BootstrapScene/BootstrapScene"
+        self.composed[prefix + ".xml"] = b'<component name="BootstrapScene" extends="Scene"/>'
+        self.composed[prefix + ".brs"] = b"sub Init()\nend sub\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp)
+            with patch.object(candidate, "git", self.git_tree), patch.object(candidate, "blob", self.read_blob):
+                with self.assertRaisesRegex(ValueError, "Embedded BootstrapScene entry"):
+                    candidate.stage_owned_sources(self.revision, stage)
+            self.assertEqual(list(stage.iterdir()), [])
+            proof = self.prepare(stage / "development", development=True)
+            self.assertIn("components/BootstrapScene/BootstrapScene.xml", proof["files"])
+
     def test_both_profiles_require_matching_library_manifest(self):
         app, lib = self.use_composition()
         original = self.composed
