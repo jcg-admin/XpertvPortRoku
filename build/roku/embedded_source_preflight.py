@@ -11,7 +11,20 @@ from embedded_library import LIBRARY_ROLE, LIBRARY_URI
 from library_provider import MANIFEST_PATH, PROVIDER, ROOT_NAME, ROOT_PATH, RSG_VERSION, prove_provider
 
 
-def bind_preflight(revision, provider, host, library):
+def require_host_entry_mode(host, bootstrap_identity):
+    """Rechaza recibos cruzados entre la entrada histórica y la canónica."""
+    if not bootstrap_identity:
+        if "entry_transform" in host:
+            raise ValueError("Unexpected bootstrap identity marker in legacy mode")
+        return
+    digest = host.get("tracked_main_sha256")
+    if (host.get("entry_transform") != "identity" or not isinstance(digest, str)
+            or not re.fullmatch(r"[a-f0-9]{64}", digest)
+            or host.get("compiled_main_sha256") != digest):
+        raise ValueError("Bootstrap identity requires matching entry digests")
+
+
+def bind_preflight(revision, provider, host, library, *, bootstrap_identity=False):
     """Vincula comprobantes internos; no admite ni autentica pruebas externas."""
     if (not re.fullmatch(r"[a-f0-9]{40}", revision)
             or any(report.get("source_revision") != revision for report in (provider, host, library))):
@@ -26,6 +39,7 @@ def bind_preflight(revision, provider, host, library):
             or library.get("scope") != "roku_library_project_source_compile"
             or library.get("project") != LIBRARY_ROLE):
         raise ValueError("Unexpected embedded host or library role and source selection")
+    require_host_entry_mode(host, bootstrap_identity)
     for report in (host, library):
         if (report.get("compile") != "PASS" or report.get("physical") != "NOT_RUN"
                 or report.get("runtime") != "NOT_RUN"
@@ -47,12 +61,13 @@ def bind_preflight(revision, provider, host, library):
     )
 
 
-def prove_embedded_sources(revision, node, toolchain):
+def prove_embedded_sources(revision, node, toolchain, *, bootstrap_identity=False):
     """Ejecuta las dos validaciones y verifica las pruebas de fuentes internas."""
     provider = prove_provider(revision)
-    host = compile_local_receipt(revision, node, toolchain, "--bootstrap-revision")
+    host = compile_local_receipt(revision, node, toolchain, "--bootstrap-revision",
+                                 bootstrap_identity=bootstrap_identity)
     library = compile_local_receipt(revision, node, toolchain, "--library-revision")
-    return bind_preflight(revision, provider, host, library)
+    return bind_preflight(revision, provider, host, library, bootstrap_identity=bootstrap_identity)
 
 
 def main():
@@ -60,9 +75,11 @@ def main():
     parser.add_argument("--revision", required=True)
     parser.add_argument("--node", required=True, type=Path)
     parser.add_argument("--toolchain", required=True, type=Path)
+    parser.add_argument("--bootstrap-entry-identity", action="store_true")
     args = parser.parse_args()
     try:
-        report = prove_embedded_sources(args.revision, args.node, args.toolchain)
+        report = prove_embedded_sources(args.revision, args.node, args.toolchain,
+                                        bootstrap_identity=args.bootstrap_entry_identity)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         parser.error(str(error))
     print(json.dumps(report, indent=2))

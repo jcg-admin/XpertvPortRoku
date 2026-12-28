@@ -10,7 +10,7 @@ from bind_source_proof import source_node_environment
 from embedded_archive_guard import HOST_MEMBERS, NESTED_BLOCKED, NESTED_REQUIRED, NESTED_ROOT
 from embedded_library import LIBRARY_ROLE, LIBRARY_URI, plan_embedded_library
 from library_provider import MANIFEST_PATH, ROOT_PATH
-from embedded_source_preflight import prove_embedded_sources
+from embedded_source_preflight import prove_embedded_sources, require_host_entry_mode
 from prepare_sources import (
     APP_MEMBERS, APP_ROOT, LIB_ROOT, ROOT, admitted, blob, compose_owned_profile,
     remember_portable_member, runtime_entries, sha,
@@ -23,13 +23,14 @@ FIXTURE_PAYLOAD = b"XPR opaque embedded library simulation; not a ZIP."
 ENTRY_TRANSFORM = (
     'import { readFileSync } from "node:fs";'
     'import { bootstrapEntry } from "./build/roku/compile_sources.mjs";'
-    'process.stdout.write(bootstrapEntry(readFileSync(0)));'
+    'process.stdout.write(bootstrapEntry(readFileSync(0), process.argv[1] === "identity"));'
 )
 
 
 def assemble_source_members(members, compiled_entry, payload, receipt, host,
-                            *, revision, version, expected_sha256):
+                            *, revision, version, expected_sha256, bootstrap_identity=False):
     """Aplica el traspaso a un mapa en memoria, sin escribir ni autenticar ZIP."""
+    require_host_entry_mode(host, bootstrap_identity)
     tracked_main = members.get(MAIN)
     if (not isinstance(tracked_main, bytes) or "manifest" not in members
             or host.get("source_revision") != revision or host.get("project") != "xupertv-app"
@@ -39,7 +40,7 @@ def assemble_source_members(members, compiled_entry, payload, receipt, host,
             or host.get("tracked_main_sha256") != sha(tracked_main)
             or not isinstance(compiled_entry, bytes)
             or host.get("compiled_main_sha256") != sha(compiled_entry)
-            or compiled_entry == tracked_main):
+            or (compiled_entry == tracked_main) != bootstrap_identity):
         raise ValueError("Embedded assembly does not match the verified bootstrap entry")
     library = plan_embedded_library(
         payload, receipt, expected_revision=revision, expected_version=version,
@@ -99,9 +100,9 @@ def project_library_sources(revision, entries):
     return dict(sorted(members.items()))
 
 
-def simulate_assembly(revision, node, toolchain):
+def simulate_assembly(revision, node, toolchain, *, bootstrap_identity=False):
     """Usa el flujo local y sólo un marcador sintético interno, no un artefacto externo."""
-    preflight = prove_embedded_sources(revision, node, toolchain)
+    preflight = prove_embedded_sources(revision, node, toolchain, bootstrap_identity=bootstrap_identity)
     _, entries = runtime_entries(revision)
     members = {}
     for path, mode, kind in entries:
@@ -116,7 +117,8 @@ def simulate_assembly(revision, node, toolchain):
     if roku_version_text(library_sources["manifest"].decode("utf-8")) != version:
         raise ValueError("Application and library manifest versions differ")
     entry = subprocess.run(
-        [str(node), "--input-type=module", "-e", ENTRY_TRANSFORM], cwd=ROOT,
+        [str(node), "--input-type=module", "-e", ENTRY_TRANSFORM,
+         "identity" if bootstrap_identity else "legacy"], cwd=ROOT,
         input=members[MAIN], stdout=subprocess.PIPE, env=source_node_environment(),
         check=True, timeout=20,
     ).stdout
@@ -125,6 +127,7 @@ def simulate_assembly(revision, node, toolchain):
     assembly = assemble_source_members(
         members, entry, FIXTURE_PAYLOAD, receipt, preflight["host_compile"],
         revision=revision, version=version, expected_sha256=digest,
+        bootstrap_identity=bootstrap_identity,
     )
     return dict(
         scope="roku_embedded_source_assembly_simulation", source_revision=revision,
@@ -148,9 +151,11 @@ def main():
     parser.add_argument("--revision", required=True)
     parser.add_argument("--node", required=True, type=Path)
     parser.add_argument("--toolchain", required=True, type=Path)
+    parser.add_argument("--bootstrap-entry-identity", action="store_true")
     args = parser.parse_args()
     try:
-        report = simulate_assembly(args.revision, args.node, args.toolchain)
+        report = simulate_assembly(args.revision, args.node, args.toolchain,
+                                   bootstrap_identity=args.bootstrap_entry_identity)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         parser.error(str(error))
     print(json.dumps(report, indent=2))

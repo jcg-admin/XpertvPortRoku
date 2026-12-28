@@ -59,15 +59,18 @@ def source_node_environment():
             if key.upper() not in {"NODE_OPTIONS", "NODE_PATH"}}
 
 
-def compile_local_receipt(revision, node, toolchain, selection):
+def compile_local_receipt(revision, node, toolchain, selection, *, bootstrap_identity=False):
     """Invoca únicamente los perfiles de compilación local conocidos."""
     if selection not in ("--independent-revision", "--bootstrap-revision", "--library-revision"):
         raise ValueError("Unknown source compile selection")
     if not node.is_absolute() or not node.is_file():
         raise ValueError("Pass the absolute path to the pinned Node executable")
+    if bootstrap_identity and selection != "--bootstrap-revision":
+        raise ValueError("Bootstrap identity requires bootstrap source selection")
     compiler = ROOT / "build/roku/compile_sources.mjs"
     process = subprocess.run(
-        [str(node), str(compiler), "--toolchain", str(toolchain.resolve()), selection, revision],
+        [str(node), str(compiler), "--toolchain", str(toolchain.resolve()), selection, revision,
+         *(["--bootstrap-entry-identity"] if bootstrap_identity else [])],
         cwd=ROOT, stdout=subprocess.PIPE, check=True, timeout=240,
         env=source_node_environment(),
     )
