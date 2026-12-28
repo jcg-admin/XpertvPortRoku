@@ -21,6 +21,8 @@ end sub
 sub RetireProxyForVod()
     m.proxyTask = invalid
 end sub
+sub FixtureUnobserveProxy(field as String)
+end sub
 function PROXY_PORT() as Integer
     return 18803
 end function
@@ -59,7 +61,7 @@ sub SetUpWarmRoute()
     m.streamHeaders = {tag:"first"}
     m.liveBackupUrls = ["https://fixture.invalid/second"]
     m.liveBackupHeaders = [{tag:"second"}]
-    m.proxyTask = {generation:11,control:"RUN"}
+    m.proxyTask = {generation:11,control:"RUN",UnobserveField:FixtureUnobserveProxy}
     PlayUrl("https://fixture.invalid/first", m.streamHeaders)
 end sub
 sub DeliverLiveState(state as String)

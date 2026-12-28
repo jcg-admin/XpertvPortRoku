@@ -23,9 +23,17 @@ const parts = [
     .map((name) => routine(player, name)),
   routine(read("source/ChannelUtilities.brs"), "SafeStr"),
   here("TerminalVideoRenewalFixture.brs").split("sub Main()")[0],
-  here("LiveWarmOriginRetryFixture.brs"),
+  (() => {
+    const fixture = here("LiveWarmOriginRetryFixture.brs");
+    if (!player.includes("LiveProxyPlaybackUrl(")) return fixture;
+    return fixture.replace(routine(fixture, "RetireProxyForVod"), "");
+  })(),
   here("../../../tests/roku/check_value.brs"),
 ];
+if (player.includes("LiveProxyPlaybackUrl(")) {
+  const transport = read("components/LiveManifestTransport.brs");
+  parts.push(routine(transport, "LiveProxyPlaybackUrl"), routine(transport, "RetireProxyForVod"));
+}
 if (phase === "watchdog") {
   for (const name of ["OnPlayerState", "IsLiveSection"])
     parts.push(routine(read("components/HomeScreen.brs"), name));
