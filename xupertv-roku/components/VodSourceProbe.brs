@@ -36,6 +36,17 @@ sub OnVodHostPicked(event as Object)
     if not src.isSameNode(m.probeTask) then return
     if src.generation <> m.vodGen or src.attempt <> m.vodProbeAttempt then return
     m.probeTask = invalid
+    outcome = SafeStr(src.sourceOutcome)
+    if outcome = "non_media" or outcome = "access_denied"
+        if outcome = "non_media"
+            if TryNextVodVariant("hosts_agotados") then return
+        end if
+        m.playingVod = false
+        SetVodPlaybackState("PLAYBACK_FAILED")
+        SetPlaybackUiState("error")
+        m.top.state = "error"
+        return
+    end if
     url = SafeStr(event.GetData())
     if url = ""
         ' Un sondeo vacío no descarta una ruta directa ya admitida.
