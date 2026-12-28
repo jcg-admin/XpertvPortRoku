@@ -98,6 +98,11 @@ function TryHead(url as String, headers as Object, clock as Object) as String
         LogVodCdnResponse(code, "non_media")
         return "non_media"
     end if
+    ' Una respuesta afirmativa fuera de plazo no aporta evidencia de formato.
+    if clock.TotalMilliseconds() >= budget
+        LogVodCdnResponse(code, "unknown")
+        return "inconclusive"
+    end if
     m.attemptObservedFormat = VodFormatForContentType(mediaType)
     mimeClass = "unknown"
     if m.attemptObservedFormat <> "" then mimeClass = m.attemptObservedFormat
