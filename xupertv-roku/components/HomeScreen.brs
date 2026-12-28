@@ -2791,6 +2791,7 @@ sub CloseVodDetail()
     RetireVodDetailTask()
     RetireVodDetailProbe()
     m.vodDetailMode = ""
+    m.vodDetailPoster = invalid
     m.vodDetailOverlay.visible = false
     m.vodDetailOverlay.RemoveChildren(m.vodDetailOverlay.GetChildren(-1, 0))
     m.seriesMode = false
@@ -2805,6 +2806,7 @@ sub RenderVodDetail()
         g.visible = false
         return
     end if
+    m.vodDetailPoster = invalid
     g.RemoveChildren(g.GetChildren(-1, 0))
     if m.vodDetailMode = "" then g.visible = false : return
     g.visible = true
@@ -2926,7 +2928,7 @@ sub RenderVodPlayableDetail(g as Object)
     pBg.translation = [103, 91] : pBg.width = 402 : pBg.height = 602 : pBg.color = "0x080B14FF"
     poster = g.CreateChild("Poster")
     poster.translation = [104, 92]
-    SetupPoster(poster, item, 400, 600, "scaleToFill")
+    SetupVodDetailPoster(poster, item, data, 400, 600)
     title = g.CreateChild("Label")
     title.translation = [560, 104] : title.width = 1190 : title.height = 76
     title.text = SafeStr(item.name) : title.font = ThemeFont(42, true) : title.color = THEME_TEXT()
@@ -2989,7 +2991,7 @@ sub RenderVodSeriesDetail(g as Object)
     pBg.translation = [103, 91] : pBg.width = 262 : pBg.height = 392 : pBg.color = "0x080B14FF"
     poster = g.CreateChild("Poster")
     poster.translation = [104, 92]
-    SetupPoster(poster, item, 260, 390, "scaleToFill")
+    SetupVodDetailPoster(poster, item, data, 260, 390)
     title = g.CreateChild("Label")
     title.translation = [410, 96] : title.width = 1340 : title.height = 68
     title.text = SafeStr(item.name) : title.font = ThemeFont(38, true) : title.color = THEME_TEXT()

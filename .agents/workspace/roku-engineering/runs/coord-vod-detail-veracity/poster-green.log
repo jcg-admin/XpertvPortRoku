@@ -1,0 +1,6 @@
+PASS {"actual":true,"expected":true,"label":"Missing detail art shows the packaged placeholder without a watcher"}
+PASS {"actual":true,"expected":true,"label":"Known art loads first with a placeholder for loading and failure"}
+PASS {"actual":"https://metadata.invalid/images/second.png","expected":"https://metadata.invalid/images/second.png","label":"Failed catalog art can use artwork from current detail metadata"}
+PASS {"actual":true,"expected":true,"label":"Metadata artwork does not mark the catalog host dead"}
+PASS {"actual":true,"expected":true,"label":"Exhausted detail fallbacks remain bounded with a visible placeholder"}
+PASS {"actual":0,"expected":0,"label":"Late status from a replaced poster cannot mark its host active"}

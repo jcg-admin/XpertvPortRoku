@@ -69,7 +69,18 @@ function ExpandPosterFallbacks(rawUrls as Object) as Object
     return out
 end function
 
-sub SetupPoster(p as Object, itemOrUri as Dynamic, w as Integer, h as Integer, displayMode as String)
+sub SetupVodDetailPoster(p as Object, item as Object, detail as Dynamic, w as Integer, h as Integer)
+    placeholder = "pkg:/images/ui/poster_placeholder.png"
+    p.loadingBitmapUri = placeholder
+    p.failedBitmapUri = placeholder
+    p.AddField("ownedVodDetail", "boolean", false)
+    p.ownedVodDetail = true
+    m.vodDetailPoster = p
+    SetupPoster(p, item, w, h, "scaleToFill", detail)
+    if p.uri = "" then p.uri = placeholder
+end sub
+
+sub SetupPoster(p as Object, itemOrUri as Dynamic, w as Integer, h as Integer, displayMode as String, detail = invalid as Dynamic)
     if p = invalid then return
     p.width = w
     p.height = h
@@ -82,6 +93,11 @@ sub SetupPoster(p as Object, itemOrUri as Dynamic, w as Integer, h as Integer, d
         if u <> "" then rawUrls.Push(u)
     else if itemOrUri <> invalid
         rawUrls = ImageUrlsForItem(itemOrUri)
+    end if
+    if Type(detail) = "roAssociativeArray"
+        for each candidate in ImageUrlsForItem(detail)
+            rawUrls.Push(candidate)
+        end for
     end if
     urls = ExpandPosterFallbacks(rawUrls)
     if urls.Count() = 0
@@ -103,6 +119,10 @@ end sub
 sub OnPosterLoadStatus(event as Object)
     p = event.GetRoSGNode()
     if p = invalid then return
+    if p.ownedVodDetail = true
+        if m.vodDetailPoster = invalid or not m.vodDetailPoster.IsSameNode(p) then return
+        if m.vodDetailOverlay = invalid or not m.vodDetailOverlay.visible then return
+    end if
     st = SafeStr(event.GetData())
     if st = "ready"
         curHost = UrlHost(p.uri)
@@ -110,7 +130,7 @@ sub OnPosterLoadStatus(event as Object)
             m.workingImageHostSet[curHost] = true
             m.workingImageHosts.Push(curHost)
         end if
-        if p.origHost <> "" and curHost <> "" and curHost <> p.origHost
+        if p.ownedVodDetail <> true and p.origHost <> "" and curHost <> "" and curHost <> p.origHost
             m.deadImageHosts[p.origHost] = true
         end if
         return
