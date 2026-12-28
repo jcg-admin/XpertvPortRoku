@@ -13,13 +13,30 @@ function Code() as Integer
     return m.status
 end function
 function Headers() as Object
-    return m.headers
+    if Type(m.headers) <> "roArray" then return m.headers
+    collapsed = {}
+    for each entry in m.headers
+        for each name in entry
+            collapsed[LCase(name)] = entry[name]
+        end for
+    end for
+    return collapsed
+end function
+function HeadersArray() as Object
+    if Type(m.headers) = "roArray" then return m.headers
+    rows = []
+    for each name in m.headers
+        entry = {}
+        entry[name] = m.headers[name]
+        rows.Push(entry)
+    end for
+    return rows
 end function
 function FixtureWait() as Dynamic
     response = m.responses[m.tried]
     m.tried = m.tried + 1
     if response = invalid then return invalid
-    return {synthetic:true, status:response[0], headers:response[1], GetResponseCode:Code, GetResponseHeaders:Headers}
+    return {synthetic:true, status:response[0], headers:response[1], GetResponseCode:Code, GetResponseHeaders:Headers, GetResponseHeadersArray:HeadersArray}
 end function
 sub CheckProbe(label as String, responses as Object, index as Integer, expectedOutcome as String, tries as Integer)
     m.responses = responses
@@ -45,6 +62,7 @@ sub Main()
         CheckProbe("Nonmedia classifications stay terminal", [[200,{"content-type":"text/html"}],[200,{"content-type":"application/json"}]], -1, "non_media", 2)
     end if
     if CheckMimeContrast() then CheckConflictingHints()
+    if CheckDuplicateMime() then CheckDuplicateMimeDisposition()
     print "FAILURES=";m.failures
 end sub
 
@@ -87,4 +105,38 @@ sub RunContrastRoute(route as String, code as Integer, mime as String)
     m.tried = 0
     m.top = {urls:[route,"https://contrast-fixture.invalid/alternate.mp4"]}
     Probe()
+end sub
+
+sub CheckDuplicateMimeDisposition()
+    mp4 = {"Content-Type":"video/mp4"}
+    html = {"content-type":"text/html"}
+    json = {"content-type":"application/json"}
+    for each pair in [[mp4, html],[html, mp4],[mp4, json],[html, json]]
+        m.responses = [[206,pair],[206,mp4]]
+        m.tried = 0
+        m.top = {urls:["fixture-one","fixture-two"]}
+        Probe()
+        check_value("Contradictory MIME fields stay unknown and do not reject a route", true, m.top.selectedIndex = 0 and m.top.observedFormat = "" and m.tried = 1)
+    end for
+    m.responses = [[200,{"Content-Type":"text/html; charset=utf-8, video/mp4"}],[200,mp4]]
+    m.tried = 0
+    Probe()
+    check_value("Merged contradictory MIME cannot support an explicit HTML finding", true, m.top.selectedIndex = 0 and m.top.observedFormat = "" and m.tried = 1)
+
+    m.responses = [[206,[mp4,{"content-type":" Video/MP4; charset=binary"}]]]
+    m.tried = 0
+    Probe()
+    check_value("Equivalent normalized MIME fields retain the format", "mp4", m.top.observedFormat)
+
+    m.responses = [[200,[html,{"Content-Type":"text/html; charset=utf-8"}]],[206,mp4]]
+    m.tried = 0
+    Probe()
+    check_value("Equivalent HTML fields remain an explicit rejection of that route", true, m.top.selectedIndex = 1 and m.tried = 2)
+
+    for each denied in [401,403]
+        m.responses = [[denied,[html,mp4]],[206,mp4]]
+        m.tried = 0
+        Probe()
+        check_value("Ambiguous MIME never weakens access denial", true, m.top.selectedIndex = -1 and m.top.sourceOutcome = "access_denied" and m.tried = 1)
+    end for
 end sub
