@@ -2284,11 +2284,14 @@ sub ApplyVodFilter(keepSelection as Boolean)
         m.gridState = Tern(m.items.Count() > 0, "ready", "empty")
         return
     end if
+    isHistory = m.NAV[m.navIdx].id = "history"
     prevId = ""
+    prevHistoryKind = invalid
     prevSearchKind = invalid
     if keepSelection and m.gridIdx >= 0 and m.gridIdx < m.items.Count()
         prevId = ItemCode(m.items[m.gridIdx])
         prevSearchKind = m.items[m.gridIdx]._searchResultKind
+        if isHistory then prevHistoryKind = m.items[m.gridIdx]._historyKind
     end if
     filtered = []
     for each it in m.rawItems
@@ -2311,7 +2314,8 @@ sub ApplyVodFilter(keepSelection as Boolean)
         newIdx = 0
         if prevId <> ""
             for j = 0 to m.items.Count() - 1
-                if ItemCode(m.items[j]) = prevId and m.items[j]._searchResultKind = prevSearchKind
+                sameHistoryKind = not isHistory or m.items[j]._historyKind = prevHistoryKind
+                if sameHistoryKind and ItemCode(m.items[j]) = prevId and m.items[j]._searchResultKind = prevSearchKind
                     newIdx = j
                     exit for
                 end if
