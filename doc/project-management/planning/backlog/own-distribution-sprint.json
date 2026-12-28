@@ -166,10 +166,13 @@
         ".agents/workspace/product-characterization/runs/coord-offline-cache-and-recovery/toolchain.log",
         "build/provision.sh",
         ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/provision.log",
-        "doc/project-management/planning/quality/windows-desktop-automated.json"
+        "doc/project-management/planning/quality/windows-desktop-automated.json",
+        "tests/desktop/test_windows_python_input.py",
+        "build/toolchain/windows_media_release.json",
+        "build/toolchain/test_prepare_media_tools.py"
       ],
       "done": "Conservar la aceptación exclusiva del integrador; normalizar automatizaciones Git y de preflight sencillas y verificar su portabilidad con las protecciones vigentes.",
-      "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. El ejecutor offline y los arneses de 8f524480 tienen recibo Windows con 40 controles; no sustituye la prueba de adquisición y caché. Sigue pendiente el aprovisionamiento completo por plataforma. La incorporación offline del perfil windows-x64 reutiliza una caché verificada; faltan adquisición idempotente por red y la prueba de la caché en NTFS.",
+      "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. El ejecutor offline y los arneses de 8f524480 tienen recibo Windows con 40 controles; no sustituye la prueba de adquisición y caché. Sigue pendiente el aprovisionamiento completo por plataforma. La incorporación offline del perfil windows-x64 reutiliza una caché verificada; faltan adquisición idempotente por red y la prueba de la caché en NTFS. Pendiente ejecutar la nueva validación de Python en PowerShell nativo. Propuesta FFmpeg/FFprobe con SHA-256 del ZIP y preparación offline probada con archivos sintéticos; falta adjudicar y ejecutar el par real.",
       "priority": "P1",
       "criteria": [
         {
@@ -201,6 +204,11 @@
           "id": "ARCHIVE-CHECKSUM-PORTABILITY",
           "state": "in_progress",
           "done": "Quality Engineering: comprobar bytes LF/CRLF, rutas con espacios, ausencia y corrupción; diferenciar Linux, reproducción determinista y Git Bash nativo."
+        },
+        {
+          "id": "WINDOWS-PYTHON-INPUT",
+          "state": "in_progress",
+          "done": "Rechazar alias de WindowsApps, archivos ausentes o ilegibles y huellas no disponibles antes de crear evidencia. Confirmar el ejecutable real sin modificar PATH o políticas permanentes."
         }
       ]
     },
