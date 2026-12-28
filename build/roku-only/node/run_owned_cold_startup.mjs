@@ -5,7 +5,7 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
-const [source, brs] = process.argv.slice(2);
+const [source, brs, phase] = process.argv.slice(2);
 const read = (name) => readFileSync(join(source, name), "utf8");
 const scene = read("components/MainScene.brs");
 const matchSub = (name) => {
@@ -20,7 +20,11 @@ const manifest = Object.fromEntries(read("manifest").split(/\r?\n/).filter((line
 const {title, major_version, minor_version, build_version} = manifest;
 assert.ok([title, major_version, minor_version, build_version].every(Boolean));
 const quote = (value) => '"' + value.replaceAll('"','""') + '"';
-const files = [matchSub("init").replace("sub init()", "sub InitScene()"),
+const hasActivation = /^sub ActivateMainUi\(/mi.test(scene);
+const activation = hasActivation ? matchSub("ActivateMainUi") :
+  "sub ActivateMainUi()\n    InitScene()\nend sub";
+const files = [activation,
+  "function CheckExplicitActivation() as Boolean\nreturn " + (phase === "activation") + "\nend function",matchSub("init").replace("sub init()", "sub InitScene()"),
   ...["FinishIntro", "TryEnterHome", "ShowHome"].map(matchSub),
   read("source/AppTitleVersionLabel.brs"),
   "function FixtureManifest() as Object\nreturn {title:" + quote(title) +
@@ -38,7 +42,7 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,5);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "activation" ? 9 : 5);
   assert.match(result.stdout,/FAILURES= 0\s*$/);
 } finally {
   rmSync(temp,{recursive:true,force:true});
