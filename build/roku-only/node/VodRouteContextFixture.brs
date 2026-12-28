@@ -94,8 +94,31 @@ sub Main()
         OnVodHostPicked({node:owner,url:"https://unlisted.invalid/video.mp4",GetRoSGNode:EventOwner,GetData:EventUrl})
         check_value("A mismatched nonempty result cannot invent a route", true, m.launches.Count() = count and m.top.state = "error")
     end if
+    if CheckExplicitRejection()
+        m.top = {}
+        m.vodPlaybackState = "PLAYBACK_LOADING"
+        m.vodUrls = ["https://test.invalid/a"]
+        m.vodUrlHeaders = [{fixture:"not-media"}]
+        m.probeTask = owner
+        owner.sourceOutcome = "non_media"
+        m.nextProbeVariant = true
+        m.variantRecoveries = 0
+        launchCount = m.launches.Count()
+        OnVodHostPicked({node:owner,url:"",GetRoSGNode:EventOwner,GetData:EventUrl})
+        check_value("Explicit non-media never launches the rejected route and can try another admitted variant", true, m.launches.Count() = launchCount and m.variantRecoveries = 1)
+        m.probeTask = owner
+        owner.sourceOutcome = "access_denied"
+        launchCount = m.launches.Count()
+        OnVodHostPicked({node:owner,url:"",GetRoSGNode:EventOwner,GetData:EventUrl})
+        check_value("Explicit access denial stops without opening a route or trying a variant", true, m.launches.Count() = launchCount and m.variantRecoveries = 1 and m.vodPlaybackState = "PLAYBACK_FAILED")
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
 sub SetVodPlaybackState(value as String)
     m.vodPlaybackState = value
 end sub
+
+function TryNextVodVariant(reason as String) as Boolean
+    if m.variantRecoveries <> invalid then m.variantRecoveries++
+    return m.nextProbeVariant = true
+end function

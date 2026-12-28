@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["green", "index-red", "producer", "failed-red", "handoff-red", "budget-red", "budget-green", "empty-red", "empty-green"].includes(phase),
+assert.ok(source && brs && ["green", "index-red", "producer", "failed-red", "handoff-red", "budget-red", "budget-green", "empty-red", "empty-green", "explicit-rejection-green"].includes(phase),
   "Usage: node run_vod_route_context.mjs SOURCE BRS green|index-red|producer");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -27,8 +27,10 @@ const producer = phase === "producer" || budget;
 const parts = producer
   ? [routine(read("components/Tasks/VodProbeTask.brs"), "Probe").replace('CreateObject("roTimespan")', budget ? "FixtureTimeSpan()" : 'CreateObject("roTimespan")')]
   : [routine(probe, "OnVodHostPicked"), routine(probe, "PlayVodUrlAt")];
-const empty = phase.startsWith("empty-");
+const rejected = phase === "explicit-rejection-green";
+const empty = phase.startsWith("empty-") || rejected;
 if (!producer) parts.push(`function CheckEmptyOwnedRoute() as Boolean\nreturn ${empty}\nend function`);
+if (!producer) parts.push(`function CheckExplicitRejection() as Boolean\nreturn ${rejected}\nend function`);
 const fixture = budget ? "VodProbeBudgetFixture.brs" : producer ? "VodProbeSelectionFixture.brs" : "VodRouteContextFixture.brs";
 parts.push(readFileSync(new URL(fixture, import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
@@ -52,6 +54,7 @@ try {
     expected.push(...Array(2).fill(phase === "handoff-red" ? "FAIL" : "PASS"));
   }
   if (empty) expected.push(phase === "empty-red" ? "FAIL" : "PASS", "PASS", "PASS");
+  if (rejected) expected.push("PASS", "PASS");
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter((status) => status === "FAIL").length;
   assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), "FAILURES= " + fails);
