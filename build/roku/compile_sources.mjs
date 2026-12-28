@@ -2,6 +2,7 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -179,10 +180,52 @@ export function bootstrapEntry(bytes) {
   return Buffer.from(text.replace(site, '$1"BootstrapScene"$2'));
 }
 
-function compileIndependent(revision, compiler, common, bootstrap = false) {
+export function validateBootstrapXml(bytes, createParser) {
+  const issue = "Expected the exact BootstrapScene declaration and script";
+  const xml = bytes.toString("utf8");
+  if (!Buffer.from(xml).equals(bytes)) throw new Error(issue);
+  const parser = createParser(true, { strictEntities: true });
+  let depth = 0;
+  let roots = 0;
+  let scripts = 0;
+  const reject = () => { throw new Error(issue); };
+  parser.onerror = reject;
+  parser.ondoctype = reject;
+  parser.onopentag = ({ name, attributes }) => {
+    if (depth === 0) {
+      roots++;
+      if (name !== "component" || attributes.name !== "BootstrapScene"
+          || attributes.extends !== "Scene") reject();
+    }
+    if (name.toLowerCase() === "script") {
+      scripts++;
+      if (depth !== 1 || name !== "script" || attributes.type !== "text/brightscript"
+          || attributes.uri !== "pkg:/components/BootstrapScene/BootstrapScene.brs") reject();
+    }
+    depth++;
+  };
+  parser.onclosetag = () => { depth--; };
+  parser.write(xml).close();
+  if (roots !== 1 || scripts !== 1 || depth !== 0) reject();
+}
+
+function pinnedXmlParser(toolchain, lock) {
+  const expected = JSON.parse(lock).packages["node_modules/sax"];
+  const pkg = join(toolchain, "node_modules/sax");
+  const entry = realpathSync(join(pkg, "lib/sax.js"));
+  const meta = JSON.parse(readFileSync(join(pkg, "package.json"), "utf8"));
+  if (meta.name !== "sax" || !expected?.integrity || meta.version !== expected.version
+      || relative(pkg, entry) !== join("lib", "sax.js")) {
+    throw new Error("Installed XML parser does not match the pinned profile");
+  }
+  return createRequire(import.meta.url)(entry).parser;
+}
+
+function compileIndependent(revision, compiler, common, bootstrapParser) {
   if (!/^[a-f0-9]{40}$/.test(revision) || git("cat-file", "-t", revision).toString().trim() !== "commit") {
     throw new Error("Expected an exact Git commit");
   }
+  const bootstrap = bootstrapParser !== undefined;
   const workspace = mkdtempSync(join(tmpdir(), "xpr-independent-roku-"));
   try {
     const projects = (bootstrap ? ["xupertv-app"] : ["xupertv-app", "xupertv-lib"]).map((project) => {
@@ -224,12 +267,7 @@ function compileIndependent(revision, compiler, common, bootstrap = false) {
           bytes = bootstrapEntry(bytes);
         }
         if (bootstrap && name === bootstrapPrefix + ".xml") {
-          const xml = bytes.toString("utf8");
-          if (!xml.includes('<component name="BootstrapScene" extends="Scene">')
-              || !xml.includes('uri="pkg:/components/BootstrapScene/BootstrapScene.brs"')
-              || /<!DOCTYPE|<!ENTITY/i.test(xml)) {
-            throw new Error("Expected the exact BootstrapScene declaration and script");
-          }
+          validateBootstrapXml(bytes, bootstrapParser);
         }
         const digest = hash(bytes);
         if (name === "bsconfig.json") {
@@ -293,7 +331,7 @@ export function compileSources(options) {
     package_generated: false, staging_written: false, deploy: false, physical: "NOT_RUN",
   };
   if (options.bootstrapRevision !== undefined) {
-    return compileIndependent(options.bootstrapRevision, compiler, result, true);
+    return compileIndependent(options.bootstrapRevision, compiler, result, pinnedXmlParser(toolchain, lock));
   }
   if (options.revision !== undefined) {
     return compileIndependent(options.revision, compiler, result);
