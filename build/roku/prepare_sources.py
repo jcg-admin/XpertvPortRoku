@@ -146,6 +146,9 @@ def stage_owned_sources(revision, stage, *, development=False):
     if composed and bootstrap_members and bootstrap_members != APP_BOOTSTRAP_PAIR:
         raise ValueError("Incomplete app bootstrap pair")
     if composed and not development:
+        entry = blob(revision, selected["source/Main.brs"])
+        if re.search(rb'\bCreateScene[ \t]*\([ \t]*"BootstrapScene"[ \t]*\)', entry, re.I):
+            raise ValueError("Embedded BootstrapScene entry cannot be staged by the flat owned profile")
         for member in bootstrap_members:
             del selected[member]
     if composed and descriptor is None:
