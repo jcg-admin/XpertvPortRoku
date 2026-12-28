@@ -34,3 +34,10 @@ class MediaExecutorTest(unittest.TestCase):
     def test_rejects_relative_tool_path(self):
         with self.assertRaisesRegex(ValueError, "absolute"):
             executor.local_input(Path("node.exe"))
+
+    def test_host_gate_starts_nothing(self):
+        with patch.object(executor.sys, "platform", "linux"):
+            with patch.object(executor, "capture") as capture:
+                with self.assertRaisesRegex(ValueError, "Windows x64"):
+                    executor.execute(None, {}, None)
+                capture.assert_not_called()
