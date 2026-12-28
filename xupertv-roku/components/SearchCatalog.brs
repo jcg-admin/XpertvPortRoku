@@ -15,6 +15,7 @@ sub RunSearch(term as String)
     if m.NAV[m.navIdx].id <> "search" then return
     RetireSearchTask()
     m.lastSearch = term
+    m.searchQuery = term
     m.searchPage = 0
     m.searchPendingPage = invalid
     m.searchPageFailed = false
@@ -52,7 +53,7 @@ end function
 sub LoadSearchPage(page as Integer)
     m.searchPendingPage = page
     m.searchPageFailed = false
-    m.searchTask = Api_OpTask("search", { value: m.lastSearch, page: page })
+    m.searchTask = Api_OpTask("search", { value: m.searchQuery, page: page })
     if m.searchTask = invalid
         FinishSearchPageFailure(page, "operation_unavailable") : return
     end if

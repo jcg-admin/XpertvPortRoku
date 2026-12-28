@@ -24,7 +24,7 @@ const blocks = [
   ...routines("SearchCatalog", ["RunSearch", "RetireSearchTask", "OnSearchResp",
     "TakeOwnedSearchTask", "AppendSearchRows", "OnSearchErr", ...optional]),
   ...routines("HomeScreen", ["CycleVodFilter", "ApplyVodFilter", "EnsureRowVisible",
-    "MaybeLoadMoreVod", "IsVodSection", "SetGridError"]),
+    "MaybeLoadMoreVod", "IsVodSection", "SetGridError", "Move", "IsLiveSection"]),
 ];
 const temp = mkdtempSync(join(tmpdir(), "xpr-search-filter-"));
 try {
@@ -38,6 +38,8 @@ try {
   if (!optional.includes("RequestMoreSearchResults")) {
     blocks.push("function RequestMoreSearchResults() as Boolean\nreturn false\nend function");
   }
+  blocks.push(readFileSync(join(source, "source/CatalogViewport.brs"), "utf8")
+    .match(/^function NextCatalogGridIndex\([^\n]*\)[\s\S]*?^end function/m)[0]);
   if (phase !== "demand-green") fixtures[0] = fixtures[0].replace("    CheckDemandSearchPaging()\n", "");
   const program = join(temp, "Probe.brs");
   writeFileSync(program, [...blocks, ...fixtures].join("\n"));
