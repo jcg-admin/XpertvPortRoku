@@ -132,6 +132,7 @@ class PublicVerificationTest(unittest.TestCase):
         controls = (
             "unittest discover -s .agents/tools/tests -p test_git*.py",
             "unittest discover -s .agents/tools/tests -p test_integrate_bundles.py",
+            "unittest discover -s tests/toolchain -p test_windows_node_restore.py",
         )
         for control in controls:
             self.assertIn(control, result.stdout)
