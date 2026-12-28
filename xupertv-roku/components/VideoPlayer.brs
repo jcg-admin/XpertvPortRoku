@@ -2029,6 +2029,7 @@ sub OnPosition(event as Object)
     posn = event.GetData()
     if posn = invalid or posn <> m.video.position then return
     startupSeekBeforeNotice = m.vodStartupSeekAnchor
+    resumeQueued = m.pendingVodSeek <> invalid and m.pendingVodSeek > 0
     if m.vodRetrySeek <> invalid then ApplyVodRetrySeek()
     if startupSeekBeforeNotice <> invalid and m.vodStartupSeekAnchor = startupSeekBeforeNotice and m.video.state = "playing"
         ' El primer aviso que alcanza el destino sólo acredita el salto.
@@ -2040,7 +2041,7 @@ sub OnPosition(event as Object)
     end if
     if m.osdMode = "vod" and m.vodWatchTimer <> invalid and m.video.state = "playing"
         if m.vodWatchTimer.watchKind = "startup" and m.vodStartupRetainedPosition <> invalid
-            if startupSeekBeforeNotice = invalid and m.vodStartupSeekAnchor = invalid and m.vodRetrySeek = invalid
+            if not resumeQueued and startupSeekBeforeNotice = invalid and m.vodStartupSeekAnchor = invalid and m.vodRetrySeek = invalid
                 if posn < m.vodStartupRetainedPosition
                     m.vodStartupRetainedPosition = posn
                 else if posn > m.vodStartupRetainedPosition
@@ -2077,7 +2078,7 @@ sub OnPosition(event as Object)
             end if
         end if
     end if
-    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid and m.vodStartupRetainedPosition = invalid
+    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid and m.vodStartupRetainedPosition = invalid and not resumeQueued
         ' La posición de Bridge puede ser relativa al inicio de su sesión.
         if m.playingBridge <> true and m.bridgeUsed <> true
             m.vodRetryProgress = { contentId:SafeStr(m.top.vodContentId), seriesId:SafeStr(m.top.vodSeriesContentId),

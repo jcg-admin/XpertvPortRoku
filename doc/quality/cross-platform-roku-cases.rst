@@ -444,3 +444,6 @@ pendientes de cualificación física.
   pasó de once controles aprobados y tres fallidos a catorce
   aprobados; incluye el reinicio de posición seguido de avance.
   El doble no establece el orden de los eventos en el equipo.
+  También se verificó que, si el aviso de posición llega antes de
+  procesar playing con una reanudación pendiente, se conserva el
+  plazo hasta que la posición avanza después del salto.
