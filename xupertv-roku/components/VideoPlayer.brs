@@ -2578,7 +2578,7 @@ function GetSubListForMode(subMode as String) as Object
 end function
 
 sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynamic)
-    if m.probeTask <> invalid then return
+    if m.probeTask <> invalid or VodMenuSourcePending() then return
     if m.vodVariants = invalid or targetIdx < 0 or targetIdx >= m.vodVariants.Count() then return
     if targetIdx = m.vodVariantIdx then return
     vSel = m.vodVariants[targetIdx]
@@ -2652,6 +2652,7 @@ sub ApplySubItemChoice(subMode as String, it as Object)
     else if subMode = "subs"
         ApplySubChoice(it)
     else if subMode = "quality"
+        if VodMenuSourcePending() then return
         if it.kind = "variant" and it.varIdx <> invalid
             FlashAV("Calidad: " + SafeStr(it.shortLabel))
             SwitchVodVariantByIndex(it.varIdx)
