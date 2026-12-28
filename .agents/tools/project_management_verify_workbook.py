@@ -69,6 +69,46 @@ def resolved(formula, sheets, dash):
                for items in zip(*ranges, strict=True))
 
 
+def expected_dashboard_formulas(data):
+    """Cuenta obligaciones del modelo sin mirar el libro generado."""
+    policy = data["summary"]["operational"]["dependencies"]
+    summary = data["summary"]
+    sheets = data["sheets"]
+    review = summary.get("product_value_review")
+    return (97 + 2 * int("Modular Backlog" in sheets)
+            + 3 * int("Remaining Work" in sheets)
+            + 3 * int(isinstance(review, (dict, list)) or bool(review))
+            + 3 * int("Modular Completion" in sheets)
+            + 3 * int("Sprint Backlog" in sheets) + int("mandatory_historical_excluded" in policy)
+            + 2 * int("hybrid_readiness" in summary)
+            + int("portal_continuation" in summary)
+            + 2 * int("network_autonomy" in summary)
+            + 2 * int("d05_successor_adjudication" in summary)
+            + 2 * int("roku_physical_diagnostic" in summary)
+            + 4 * int("roku_only_candidate" in summary)
+            + 2 * int("roku_only_hls" in summary)
+            + 2 * int("roku_native_campaign" in summary)
+            + 2 * int("roku_catalog_recovery" in summary)
+            + 3 * int("roku_catalog_physical" in summary)
+            + 5 * int("parallel_qualification" in summary)
+            + 5 * int("roku_consolidated_0005" in summary)
+            + 3 * int("roku_consolidated_0006" in summary)
+            + 4 * int("c06_evidence_classification" in summary)
+            + int("roku_diagnostics_source_gates" in summary)
+            + 2 * int("c06_component_aliases" in summary)
+            + int("roku_identity_source_records" in summary)
+            + int("roku_legacy_python_paths" in summary)
+            + 2 * int("roku_naming_contract" in summary)
+            + int("roku_scenegraph_ui_local" in summary)
+            + int("roku_strict_tdd_local" in summary)
+            + int("roku_portal_routing_local" in summary)
+            + int("roku_catalog_playback_local" in summary)
+            + int("roku_search_native_local" in summary)
+            + int("roku_direct_play_tdd" in summary)
+            + int("roku_direct_play_loopback" in summary)
+            + int("roku_local_continuity_tdd" in summary))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("model", type=Path)
@@ -100,35 +140,7 @@ def main():
                 assert type(got) is int and got == want, (cell.coordinate, got, want)
                 checked_formulas += 1
     errors = sum(c.data_type == "e" for ws in cached for row in ws.iter_rows() for c in row)
-    policy = data["summary"]["operational"]["dependencies"]
-    expected_formulas = (97 + int("mandatory_historical_excluded" in policy)
-                         + 2 * int("hybrid_readiness" in data["summary"])
-                         + int("portal_continuation" in data["summary"])
-                         + 2 * int("network_autonomy" in data["summary"])
-                         + 2 * int("d05_successor_adjudication" in data["summary"])
-                         + 2 * int("roku_physical_diagnostic" in data["summary"])
-                         + 4 * int("roku_only_candidate" in data["summary"])
-                         + 2 * int("roku_only_hls" in data["summary"])
-                         + 2 * int("roku_native_campaign" in data["summary"])
-                         + 2 * int("roku_catalog_recovery" in data["summary"])
-                         + 3 * int("roku_catalog_physical" in data["summary"])
-                         + 5 * int("parallel_qualification" in data["summary"])
-                         + 5 * int("roku_consolidated_0005" in data["summary"])
-                         + 3 * int("roku_consolidated_0006" in data["summary"])
-                         + 4 * int("c06_evidence_classification" in data["summary"])
-                         + int("roku_diagnostics_source_gates" in data["summary"])
-                         + 2 * int("c06_component_aliases" in data["summary"])
-                         + int("roku_identity_source_records" in data["summary"])
-                         + int("roku_legacy_python_paths" in data["summary"])
-                         + 2 * int("roku_naming_contract" in data["summary"])
-                         + int("roku_scenegraph_ui_local" in data["summary"])
-                         + int("roku_strict_tdd_local" in data["summary"])
-                         + int("roku_portal_routing_local" in data["summary"])
-                         + int("roku_catalog_playback_local" in data["summary"])
-                         + int("roku_search_native_local" in data["summary"])
-                         + int("roku_direct_play_tdd" in data["summary"])
-                         + int("roku_direct_play_loopback" in data["summary"])
-                         + int("roku_local_continuity_tdd" in data["summary"]))
+    expected_formulas = expected_dashboard_formulas(data)
     assert not errors and checked_formulas == expected_formulas
     print(json.dumps({
         "head": data["summary"]["requirements_audit"]["source_head"],
