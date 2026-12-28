@@ -23,7 +23,10 @@ class WindowsNodeRestoreTests(unittest.TestCase):
                          "21c2d9735c80b8f86dab19305aa6a9f6f59bbc808f68de3eef09d5832e3bfbbd")
 
     def test_restores_both_lots_using_same_private_node_and_locked_versions(self):
-        for lot, version in (("brs", "0.45.0"), ("bsc", "0.73.9")):
+        for lot, version, system, host_status in (
+            ("brs", "0.45.0", "Linux", "NOT_RUN"),
+            ("bsc", "0.73.9", "Windows", "COMPLETED"),
+        ):
             with self.subTest(lot=lot), TemporaryDirectory(prefix="xpr Node ") as folder:
                 root = Path(folder)
                 home = root / "Node with spaces"
@@ -38,12 +41,18 @@ class WindowsNodeRestoreTests(unittest.TestCase):
                 output = ["v22.16.0\n", "10.9.2\n", None, version + "\n"]
                 with patch.dict("os.environ", {"NODE_OPTIONS": "--synthetic",
                                                "npm_config_registry": "https://not-used.invalid"}):
-                    with patch.object(restore.subprocess, "run", side_effect=[
+                    with patch("platform.system", return_value=system), patch(
+                        "platform.machine", return_value="AMD64"
+                    ), patch.object(restore.subprocess, "run", side_effect=[
                         subprocess.CompletedProcess([], 0, stdout) for stdout in output
                     ]) as command:
                         receipt = restore.restore_lot(lot, home, cache, dest)
                 self.assertEqual(receipt["tool_version"], version)
-                self.assertEqual(receipt["native_windows"], "NOT_RUN")
+                self.assertEqual(receipt["host_platform"], system)
+                self.assertEqual(receipt["host_architecture"], "AMD64")
+                self.assertEqual(receipt["windows_x64_restore"], host_status)
+                self.assertEqual(receipt["product_qualification"], "NOT_RUN")
+                self.assertEqual(receipt["activation"], "NOT_GRANTED")
                 self.assertEqual((dest / "package-lock.json").read_bytes(),
                                  (TOOLS / lot / "package-lock.json").read_bytes())
                 calls = command.call_args_list
