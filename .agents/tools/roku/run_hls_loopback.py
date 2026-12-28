@@ -12,9 +12,11 @@ from threading import Thread
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, build_opener
 
+from source_locator import current_product
+
 ROOT = Path(__file__).resolve().parents[3]
 HERE = ROOT / "tests/roku"
-APP = ROOT / "xupertv-roku"
+SOURCE = current_product(ROOT, "components/VideoPlayer/hls/ManifestProxy.brs")
 FIXTURES = HERE / "fixtures/hls-loopback"
 NAMES = [f"seg{i:02d}.ts" for i in range(4)]
 CASES = {
@@ -88,7 +90,7 @@ def run(brs, decoder, *, missing_third_segment=False):
             for tag in ("one", "two"):
                 (package / f"response-{tag}.m3u8").write_bytes(get(f"/{tag}.m3u8"))
             program = subprocess.run([str(brs), "-r", tmp, str(HERE / "check_value.brs"),
-                                      str(APP / "components/VideoPlayer/hls/ManifestProxy.brs"), str(FIXTURES / "scenarios.brs")],
+                                      str(SOURCE), str(FIXTURES / "scenarios.brs")],
                                      text=True, capture_output=True, check=False, timeout=25)
         labels = [json.loads(line[5:])["label"] for line in program.stdout.splitlines()
                   if line.startswith("PASS ")]
@@ -127,7 +129,7 @@ def run(brs, decoder, *, missing_third_segment=False):
         if requests != expected:
             raise ValueError(f"Incomplete loopback transcript: {requests}")
         report = {
-            "source_sha256": sha256((APP / "components/VideoPlayer/hls/ManifestProxy.brs").read_bytes()).hexdigest(),
+            "source_sha256": sha256(SOURCE.read_bytes()).hexdigest(),
             "requests": requests, "segment_sha256": original,
             "playlist_sha256": sha256(emitted.encode()).hexdigest(),
             "decoder": re.match(r"ffmpeg version ([^\s]+)", subprocess.check_output(

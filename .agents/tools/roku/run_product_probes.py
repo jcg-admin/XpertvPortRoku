@@ -5,11 +5,10 @@ import re
 import subprocess
 import tempfile
 
-from source_locator import current, revision_bytes
+from source_locator import current_product, revision_bytes
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = ROOT / "tests/roku"
-APP = "xupertv-roku/"
 SUITES = {
     "catalog-error-copy": (4, {
         "components/17c82.brs": ["SetGridError"],
@@ -76,19 +75,19 @@ def assemble(suite, revision=None):
     if suite != "vod-cta":
         output.append((HERE / "check_value.brs").read_bytes())
     for path, routine_names in SUITES[suite][1].items():
-        raw = (current(ROOT / APP, path).read_bytes() if revision is None
+        raw = (current_product(ROOT, path).read_bytes() if revision is None
                else revision_bytes(ROOT, revision, path))
         if suite == "poster-provenance" and path.startswith("components/") and b"function UrlHost(" not in raw:
             artwork = "components/HomeScreen/CatalogPosterArtwork.brs"
-            raw = (current(ROOT / APP, artwork).read_bytes() if revision is None
+            raw = (current_product(ROOT, artwork).read_bytes() if revision is None
                    else revision_bytes(ROOT, revision, artwork))
         if suite == "catalog-page-retry" and b"MergeVodPageRows(" in raw:
             page_data = "source/VodCatalogPageData.brs"
-            output.append(current(ROOT / APP, page_data).read_bytes() if revision is None
+            output.append(current_product(ROOT, page_data).read_bytes() if revision is None
                           else revision_bytes(ROOT, revision, page_data))
         if suite == "startup-provider" and path.startswith("components/") and b"function FindStartupChannel(" not in raw:
             startup = "components/HomeScreen/LiveStartupRecovery.brs"
-            raw = (current(ROOT / APP, startup).read_bytes() if revision is None
+            raw = (current_product(ROOT, startup).read_bytes() if revision is None
                    else revision_bytes(ROOT, revision, startup))
         if suite == "vod-cta" and b"sub RetireVodDetailWarning(" in raw:
             routine_names = [*routine_names, "RetireVodDetailWarning"]

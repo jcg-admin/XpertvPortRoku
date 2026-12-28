@@ -14,9 +14,11 @@ from threading import Thread
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
-HERE = Path(__file__).resolve().parents[3] / "tests/roku"
-SOURCE = (HERE.parents[1] / "xupertv-roku"
-          / "components/HomeScreen/CodecProbeTask/CodecProbeTask.brs")
+from source_locator import current_product
+
+ROOT = Path(__file__).resolve().parents[3]
+HERE = ROOT / "tests/roku"
+SOURCE = current_product(ROOT, "components/HomeScreen/CodecProbeTask/CodecProbeTask.brs")
 PREFIX_BYTES = 65536
 SOURCES = {"avc.ts": ("h264", "libx264"), "hevc.ts": ("hevc", "libx265"),
            "audio.ts": (None, None)}
