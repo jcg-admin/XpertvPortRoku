@@ -273,10 +273,60 @@ try {
     absentBody: {httpStatus: 404, ffprobe: "NONZERO_EXIT"},
     restored: ptsSummary(directPts),
   };
+  // El arnés cambia el contenedor de la misma entrada, sin recodificar.
+  const tsInput = join(work, "progressive.ts");
+  const fragmentedOutput = join(work, "copy-remux.mp4");
+  await run(ffmpeg, ["-nostdin", "-v", "error", "-i", tsInput, "-map", "0:v:0",
+    "-map", "0:a:0", "-c", "copy", "-bsf:a", "aac_adtstoasc",
+    "-movflags", "+empty_moov+frag_keyframe+default_base_moof", fragmentedOutput],
+    {timeout: 20000});
+  const originalStreams = async (pathname) => {
+    const {stdout} = await run(ffprobe, ["-v", "error", "-show_entries",
+      "format=format_name:stream=codec_name,codec_type", "-of", "json", pathname],
+      {timeout: 20000});
+    const parsed = JSON.parse(stdout);
+    return {
+      formats: parsed.format.format_name.split(","),
+      codecs: parsed.streams.map(item => [item.codec_type, item.codec_name]),
+    };
+  };
+  const inputInfo = await originalStreams(tsInput);
+  const outputInfo = await originalStreams(fragmentedOutput);
+  assert.ok(inputInfo.formats.includes("mpegts"));
+  assert.ok(outputInfo.formats.includes("mp4"));
+  assert.deepEqual(inputInfo.codecs, [["video", "h264"], ["audio", "aac"]]);
+  assert.deepEqual(outputInfo.codecs, inputInfo.codecs);
+  const boxKinds = [];
+  const remuxedBytes = readFileSync(fragmentedOutput);
+  for (let offset = 0; offset < remuxedBytes.length;) {
+    assert.ok(offset + 8 <= remuxedBytes.length);
+    const size = remuxedBytes.readUInt32BE(offset);
+    assert.ok(size >= 8 && size <= remuxedBytes.length - offset);
+    boxKinds.push(remuxedBytes.toString("ascii", offset + 4, offset + 8));
+    offset += size;
+  }
+  assert.deepEqual(boxKinds.slice(0, 2), ["ftyp", "moov"]);
+  assert.ok(boxKinds.some((kind, index) => kind === "moof" && boxKinds[index + 1] === "mdat"));
+  const videoHashes = async (pathname) => {
+    const {stdout} = await run(ffmpeg, ["-nostdin", "-v", "error", "-i", pathname,
+      "-map", "0:v:0", "-pix_fmt", "yuv420p", "-f", "framehash", "-hash", "sha256", "-"],
+      {timeout: 20000});
+    return stdout.split(/\r?\n/).filter(line => !line.startsWith("#") && line.trim())
+      .map(line => line.split(",").at(-1).trim());
+  };
+  const originalHashes = await videoHashes(tsInput);
+  assert.ok(originalHashes.every(hash => /^[a-f0-9]{64}$/i.test(hash)));
+  assert.equal(originalHashes.length, 48);
+  assert.deepEqual(await videoHashes(fragmentedOutput), originalHashes);
+  const copyRemux = {
+    from: "mpegts", to: "fragmented_mp4", video: "h264", audio: "aac",
+    identical_decoded_video_frames: originalHashes.length,
+    originals: "synthetic", scope: "ffmpeg_lab_stream_copy_only",
+  };
   const absent = await fetch(base+"/absent.ts");
   assert.equal(absent.status,404);
   await absent.arrayBuffer();
-  console.log(JSON.stringify({cases,requests,finalSegmentLoss,fmp4InitLoss,fmp4FragmentTruncation,directMp4Metadata,scope:"format_selection_and_real_loopback_decode",
+  console.log(JSON.stringify({cases,requests,finalSegmentLoss,fmp4InitLoss,fmp4FragmentTruncation,directMp4Metadata,copyRemux,scope:"format_selection_and_real_loopback_decode",
     physical:"NOT_RUN", native_video_node:"NOT_RUN"},null,2));
 } finally {
   if (server.listening) await new Promise(done=>server.close(done));
