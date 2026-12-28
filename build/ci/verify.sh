@@ -51,14 +51,23 @@ git fsck --strict --no-dangling
 # El contrato público de propuesta es la fuente de verdad para el corte LAB.
 contract=.agents/workspace/build-engineering/runs/coord-roku-lab-preflight/corrected-source/first-construction-for-review.json
 registry=doc/project-management/planning/quality/roku-lab-builds.json
+temp_root=${TMPDIR:-/tmp}
+case $(uname -s) in
+    MINGW*|MSYS*|CYGWIN*) temp_root=$(cygpath -au -- "$temp_root") ;;
+esac
+work=$(mktemp -d "$temp_root/xpr-public-verification.XXXXXX")
+trap 'rm -rf "$work"' 0
+trap 'exit 1' HUP INT TERM
+materialized="$work/contract.json"
+git -c protocol.allow=never cat-file blob "$head:$contract" > "$materialized"
 revision=$("$python" -B -c 'from hashlib import sha256
 import json
 from pathlib import Path
 import sys
-contract, registry = map(Path, sys.argv[1:])
+contract, registry, materialized = map(Path, sys.argv[1:])
 records = json.loads(registry.read_bytes())["builds"]
 proposals = [r["alternative_for_review"] for r in records if r["id"] == "XPR-ROKU-LAB-0001"]
-raw = contract.read_bytes()
+raw = materialized.read_bytes()
 if len(proposals) != 1 or Path(proposals[0]["contract"]) != contract:
     raise SystemExit("Lab contract is not uniquely registered")
 proposal = proposals[0]
@@ -67,6 +76,6 @@ if sha256(raw).hexdigest() != proposal["contract_sha256"]:
 revision = json.loads(raw)["revision"]
 if revision != proposal["revision"]:
     raise SystemExit("Lab contract revision differs from the registered revision")
-print(revision)' "$contract" "$registry")
-sh build/roku/plan_package.sh check-plan "$revision" "$contract"
+print(revision)' "$contract" "$registry" "$materialized")
+sh build/roku/plan_package.sh check-plan "$revision" "$materialized"
 printf '%s\n' 'Public verification complete; no package, admission or deployment'
