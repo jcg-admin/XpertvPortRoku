@@ -26,6 +26,7 @@ internal sealed partial class Replay
         Verify("h264_qsv", 17, "-map 0:a:1", "h264_qsv", "nv12");
         Verify("h264_nvenc", 0, "-map 0:a?", "h264_nvenc", "yuv420p");
         Verify("unknown", 0, "-map 0:a?", "libx264", "yuv420p");
+        Verify("libx264", -4, "-map 0:a:0", "libx264", "yuv420p");
         return 0;
     }
 }
