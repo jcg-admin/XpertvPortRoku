@@ -26,14 +26,6 @@ const hardware = read("source/HardwareCapabilities.brs");
 if (hardware.includes("function Hardware_VariantSupported(")) {
   parts.push(routine(hardware, "Hardware_VariantSupported"));
   oldFixture = oldFixture.replace(routine(oldFixture, "Hardware_CodecSupported"), routine(hardware, "Hardware_CodecSupported"));
-} else {
-  // La política de hardware se integra en un incremento separado.
-  parts.push(`function Hardware_VariantSupported(info as Object, codecLabel as String, height as Integer) as Dynamic
-  if info = invalid then return invalid
-  if codecLabel = "H.265/HEVC" and height = 2160 then return info.hevcMain4k
-  if codecLabel = "H.264/AVC" and height = 1080 then return info.avc1080
-  return invalid
-end function`);
 }
 const pendingMenu = phase.startsWith("pending-menu-");
 if (player.includes("function VodMenuSourcePending(")) parts.push(routine(player, "VodMenuSourcePending"));

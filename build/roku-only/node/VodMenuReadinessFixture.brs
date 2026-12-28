@@ -194,7 +194,7 @@ sub CheckQualityCompatibility()
     m.vodSourceInstalled = true
     m.vodPlaybackState = "PLAYBACK_PLAYING"
     m.playbackUiState = "playing"
-    m.hardwareInfo = {avc:true, avc1080:true, hevc:true, hevcMain4k:false}
+    m.hardwareInfo = {model:"3930RW", avc:true, avc1080:true, hevc:true, hevcMain4k:false}
     m.vodVariants = [
         {mediaCode:"hevc-4k", codec:"H.265/HEVC", height:2160},
         {mediaCode:"avc-hd", codec:"H.264/AVC", height:1080},
