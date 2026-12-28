@@ -504,6 +504,13 @@ conserva elección de software o hardware, resultado de la prueba del
 encoder, fallback si ocurre y códec/contenedor de la salida sintética.
 No mezcles este resultado con la aceptación del ZIP Roku.
 
+La salida por software se probó con video sintético: 1080p60 se redujo
+a 30 fps con AVC High 4.1 y AAC estéreo. Las cadencias 29.97, 25
+y 23.976 se conservaron en los casos probados. Se cotejaron las
+duraciones y el desfase inicial de audio y video. Esto no acredita
+el comportamiento de todos los flujos de cadencia variable, de QSV
+o NVENC ni la ejecución del producto en Windows.
+
 El campo ``errorInfo.category`` del `nodo Video
 <https://developer.roku.com/dev/docs/video>`_ separa HTTP o DRM de los
 errores de formato. Un rechazo HTTP o de licencia no activa la ruta de
