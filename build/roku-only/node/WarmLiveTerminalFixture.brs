@@ -332,6 +332,33 @@ sub Main()
             end if
         end for
     end if
+    if CheckColdMaster()
+        for each kind in ["master-only", "with-media"]
+            ResetWindow()
+            m.coldNativeHandoffPending = false
+            owner = {id:"cold-master", generation:11, control:"RUN", IsSameNode:match_proxy, UnobserveField:IgnoreProxyRemoval}
+            m.top = owner
+            m.proxyTask = owner
+            m.lastDirectUrl = m.primary
+            m.streamHeaders = {fixture:"primary"}
+            m.candHeaders = [m.streamHeaders,{fixture:"master"}]
+            m.second = "#EXTM3U" + lf + "#EXT-X-STREAM-INF:BANDWIDTH=1200000" + lf + "video/low.m3u8" + lf
+            m.routes = []
+            if kind = "with-media"
+                m.candUrls.Push("https://third.invalid/video")
+                m.candHeaders.Push({fixture:"third"})
+                m.third = MediaPlaylist("9")
+            end if
+            ServeOne(client)
+            if kind = "master-only"
+                check_value("Only cold master alternate publishes a native delegation and no loopback media", true, m.servedBody = "" and owner.error = "master_playlist_requires_native")
+                OnProxyError({GetRoSGNode:source_node,node:owner})
+                check_value("The owned handoff opens the master alternate and its own headers", true, m.routes.Count() = 1 and m.routes[0].url = m.secondary and m.routes[0].selected = "master")
+            else
+                check_value("A later full alternate still wins without a native notice", true, owner.error = invalid and Instr(1,m.servedBody,"live_9.ts") > 0 and m.candIdx = 2)
+            end if
+        end for
+    end if
     print "FAILURES="; m.failures
 end sub
 function DurationPlaylist(sequence as String, target as String, duration as String) as String
