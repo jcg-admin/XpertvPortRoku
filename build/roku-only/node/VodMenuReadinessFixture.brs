@@ -78,5 +78,43 @@ sub Main()
         ApplySubChoice({kind:"srt",idx:0,url:"fixture.srt",label:"fixture"})
         check_value("Installed session can still select the title caption", true, m.loadedSubtitles = 1 and m.subLangIdx = 0)
     end if
+    if CheckManualTrackOwnership() then CheckStaleManualTracks()
     print "FAILURES="; m.failures
+end sub
+
+sub PlayVodUrlAt(index as Integer)
+    ' El límite de lanzamiento productivo retiraría el sondeo pendiente.
+    m.fixtureLaunches++
+    m.probeTask = invalid
+end sub
+
+sub CheckStaleManualTracks()
+    m.video.audioTrack = "current"
+    m.vodIgnoreTerminal = true
+    m.vodSourceInstalled = false
+    m.probeTask = VodPortalTask("alternate-probe")
+    m.manualAudioSet = false
+    m.fixtureLaunches = 0
+    m.tsSelectable = true
+    m.vodTargetAudioIdx = -1
+    ApplyAudioChoice({kind:"native",trackId:"retired", label:"Español"})
+    check_value("A stale native choice cannot change audio before the source is installed", true, m.video.audioTrack = "current" and not m.manualAudioSet)
+    m.manualAudioSet = false
+    ApplyAudioChoice({kind:"tsidx",idx:1,label:"Español"})
+    check_value("A stale TS choice cannot revoke an alternate probe or start playback", true, m.probeTask <> invalid and m.fixtureLaunches = 0 and m.vodTargetAudioIdx = -1 and not m.manualAudioSet)
+    m.probeTask = invalid
+    m.manualAudioSet = false
+    m.vodFallbackTimer = {control:"start"}
+    m.video.audioTrack = "current"
+    ApplyAudioChoice({kind:"native",trackId:"retired",label:"Español"})
+    check_value("A stale native choice cannot change the renderer while fallback is scheduled", true, m.video.audioTrack = "current" and not m.manualAudioSet)
+    m.vodFallbackTimer = invalid
+    m.vodSourceInstalled = true
+    m.manualAudioSet = false
+    ApplyAudioChoice({kind:"native",trackId:"owned",label:"Español"})
+    check_value("The installed renderer still accepts a native choice", true, m.video.audioTrack = "owned" and m.manualAudioSet)
+    m.fixtureLaunches = 0
+    m.manualAudioSet = false
+    ApplyAudioChoice({kind:"tsidx",idx:2,label:"Español"})
+    check_value("A current TS choice still requests its route with the chosen index", true, m.fixtureLaunches = 1 and m.vodTargetAudioIdx = 2 and m.manualAudioSet)
 end sub
