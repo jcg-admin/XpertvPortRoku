@@ -123,6 +123,7 @@ sub Init()
     Fire(current)
     check_value("Retiring VOD cancels timeout without publishing an error", true, m.vodWatchTimer = invalid and m.top.state = "loading")
     check_value("Timeout never launches a silent alternative request", 0, m.hostStarts.Count())
+    if CheckPausedStartup() then CheckPausedStartupDeadline()
     if CheckStartupResume() then CheckOwnedStartupResume()
     print "FAILURES="; m.failures.ToStr()
 end sub
@@ -151,4 +152,30 @@ sub CheckOwnedStartupResume()
     check_value("A retired renderer cannot acknowledge post-seek movement", true, m.vodWatchTimer <> invalid and m.vodRetryProgress = invalid)
     OnPosition({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:31})
     check_value("Owned forward movement acknowledges startup and records progress", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 31)
+end sub
+
+sub CheckPausedStartupDeadline()
+    m.pendingVodSeek = 0
+    StartSyntheticVod()
+    m.video.position = 0
+    original = m.vodWatchTimer
+    PublishState("paused")
+    Fire(original)
+    check_value("A paused installation ignores its retired startup timer", true, m.vodWatchTimer = invalid and m.top.state = "paused")
+    PublishState("playing")
+    resumed = m.vodWatchTimer
+    rearmed = false
+    if resumed <> invalid then rearmed = resumed.watchKind = "startup" and not resumed.IsSameNode(original)
+    check_value("An owned zero-position resume restores the startup deadline", true, rearmed)
+    PublishState("playing")
+    sameTimer = false
+    if resumed <> invalid and m.vodWatchTimer <> invalid then sameTimer = resumed.IsSameNode(m.vodWatchTimer)
+    check_value("Repeated playing cannot reset the resumed deadline", true, sameTimer)
+    Fire(resumed)
+    check_value("The resumed VOD can still time out before any movement", "PLAYBACK_FAILED:error", m.vodPlaybackState + ":" + m.top.state)
+    StartSyntheticVod()
+    m.video.position = 35
+    PublishState("paused")
+    PublishState("playing")
+    check_value("Resuming an already-positioned VOD does not start a zero deadline", true, m.vodWatchTimer = invalid and m.top.state = "playing")
 end sub
