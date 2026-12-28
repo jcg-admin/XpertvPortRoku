@@ -65,6 +65,7 @@ git fsck --strict --no-dangling
 "$python" -B .agents/tools/verify.py --check structure
 "$python" -B -m unittest discover -s tests/ci
 "$python" -B -m unittest discover -s tests/toolchain -p test_environment_profiles.py
+"$python" -B -m unittest discover -s tests/toolchain -p test_windows_node_restore.py
 "$python" -B -m unittest discover -s build/roku
 "$python" -B -m unittest discover -s build/declarative -p test_package_cli_gate.py
 
