@@ -68,7 +68,7 @@ def main():
     host = args.output / "bridge"
     host.mkdir()
     (host / "bridge_wire_fixture.json").write_text(json.dumps(frames), encoding="utf-8")
-    source = CHANNEL / "components/Tasks/BridgeTask.xml"
+    source = CHANNEL / "components/bridge/BridgeTask.xml"
     scripts = re.findall(r'uri="pkg:/([^"]+\.brs)"', source.read_text(encoding="utf-8"))
     if not scripts:
         raise ValueError("No BridgeTask declarations")

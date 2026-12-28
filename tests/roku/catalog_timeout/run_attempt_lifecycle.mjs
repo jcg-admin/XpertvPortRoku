@@ -9,7 +9,7 @@ assert.ok(source && brs && ["characterize", "retired-port", "allocation"].includ
 const allocation = phase === "allocation";
 const retired = phase === "retired-port";
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
-const task = readFileSync(join(source, "components/Tasks/PortalRequestTask.brs"), "utf8");
+const task = readFileSync(join(source, "components/portal/PortalRequestTask.brs"), "utf8");
 let body = task.match(/^sub PortalRequestTask\(\)[\s\S]*?^end sub\r?$/m)[0];
 if (body.includes("RunPortalTransferAttempt(")) {
   const attempt = task.match(/^function RunPortalTransferAttempt\([^\n]*\n[\s\S]*?^end function\r?$/m);

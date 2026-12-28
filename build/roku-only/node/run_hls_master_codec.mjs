@@ -7,7 +7,7 @@ import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "trace-green", "attributes-red", "attributes-green", "identifier-red", "identifier-green", "mixed-red", "mixed-green", "resolution-red", "resolution-green"].includes(phase));
-const original = readFileSync(join(source, "components/Tasks/CodecProbeTask.brs"), "utf8");
+const original = readFileSync(join(source, "components/playback/compatibility/CodecProbeTask.brs"), "utf8");
 const probe = original.match(/^function ProbeHlsManifest\([^\n]*\)[\s\S]*?^end function/m)?.[0];
 assert.ok(probe);
 const filtered = probe.replace(/    req = NewHttpReq\(url, headers\)[\s\S]*?(?=    body =|    return ClassifyHlsMasterCodec)/, "    msg = {GetString:FixtureBody, body:m.body}\n");

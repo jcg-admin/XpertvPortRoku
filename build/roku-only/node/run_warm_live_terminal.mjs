@@ -41,7 +41,7 @@ if (trans.includes("function LiveProxyPlaybackUrl(")) parts.push(routine(trans, 
 if (watchdog.includes("sub OnVodWatchdog(")) {
   parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map((name) => routine(watchdog, name)));
 }
-const proxy = read("components/Tasks/ManifestProxy.brs");
+const proxy = read("components/playback/hls/ManifestProxy.brs");
 parts.push(...["ServeOne", "AccumulateAndBuild", "IngestManifest", "IsSegmentLine", "AddSeg", "SegKey", "IsHlsMasterPlaylist", "HlsSafeRangeInteger"].map(name => routine(proxy, name)));
 parts.push(read("source/ManifestWindowLayout.brs"), read("source/ManifestProxyEndpoint.brs"));
 const dir = mkdtempSync(join(tmpdir(), "xpr-playing-notice-"));

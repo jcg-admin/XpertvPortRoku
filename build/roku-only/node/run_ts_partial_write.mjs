@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 
 const [source, brs] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_ts_partial_write.mjs SOURCE BRS");
-const code = readFileSync(join(source, "components/Tasks/TsAudioProxy.brs"), "utf8");
+const code = readFileSync(join(source, "components/playback/audio/TsAudioProxy.brs"), "utf8");
 const routines = ["SendBytesNonBlocking", "PendingProxyClient"].map((name) => {
   const matches = [...code.matchAll(
     new RegExp(`^function ${name}\\([^\\n]*\\n[\\s\\S]*?^end function\\r?$`, "gm"),

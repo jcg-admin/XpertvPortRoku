@@ -13,7 +13,7 @@ const theme = "source/VisualTheme.brs";
 const owner = phase === "before" ? theme : "source/ManifestProxyEndpoint.brs";
 const port = read(app + owner).match(/^function PROXY_PORT\(\).*?end function$/im)?.[0];
 assert.ok(port);
-const manifest = "components/Tasks/ManifestProxy";
+const manifest = "components/playback/hls/ManifestProxy";
 const player = "components/VideoPlayer";
 for (const consumer of [manifest, player]) {
   assert.ok(read(app + consumer + ".xml").includes('uri="pkg:/' + owner + '"'), consumer);

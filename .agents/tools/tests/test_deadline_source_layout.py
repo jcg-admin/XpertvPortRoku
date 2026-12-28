@@ -40,7 +40,7 @@ fi
         self.sdk.write_text(runner)
         self.sdk.chmod(0o755)
         for path in (".agents/tools/deadline.py", ".agents/tools/project_management_source_paths.py",
-                     ".agents/tools/desktop_source_layout.py", "xupertv-roku/components/Tasks/BridgeTask.brs"):
+                     ".agents/tools/desktop_source_layout.py", "xupertv-roku/components/bridge/BridgeTask.brs"):
             self.copy(path, path)
 
     def copy(self, path, target):

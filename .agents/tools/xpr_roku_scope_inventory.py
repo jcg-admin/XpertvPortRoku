@@ -10,6 +10,7 @@ SOURCES = (
     "xupertv-roku/components/HomeScreen.brs",
     "xupertv-roku/components/VideoPlayer.brs",
     "xupertv-roku/components/Tasks/TsAudioProxy.brs",
+    "xupertv-roku/components/playback/audio/TsAudioProxy.brs",
 )
 DECLARATION = re.compile(rb"^\s*(?:sub|function)\s+(v4a\d{2}|q9?)\s*\(", re.I)
 

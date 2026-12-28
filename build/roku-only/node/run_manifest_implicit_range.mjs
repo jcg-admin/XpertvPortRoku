@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(["red", "precision-red", "green"].includes(phase));
-const original = readFileSync(join(source, "components/Tasks/ManifestProxy.brs"), "utf8");
+const original = readFileSync(join(source, "components/playback/hls/ManifestProxy.brs"), "utf8");
 const sourceParts = ["AccumulateAndBuild", "IngestManifest", "IsSegmentLine", "AddSeg", "SegKey", ...(original.includes("function IsHlsMasterPlaylist(") ? ["IsHlsMasterPlaylist"] : []), ...(original.includes("function HlsSafeRangeInteger(") ? ["HlsSafeRangeInteger"] : [])].map((name) => {
     const matches = [...original.matchAll(new RegExp(
         `^(sub|function) ${name}\\([^\\n]*\\n[\\s\\S]*?^end \\1\\r?$`, "gmi"))];

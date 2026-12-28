@@ -20,7 +20,7 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/Tasks/SubtitleTask.brs");
+const player = read("components/playback/subtitles/SubtitleTask.brs");
 const ordering = phase.startsWith("order-");
 const fraction = phase.startsWith("fraction-");
 const parts = [routine(player, "ParseSrt"), routine(player, "ParseBlock"), routine(player, "HmsToSec"),

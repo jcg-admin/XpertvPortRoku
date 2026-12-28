@@ -7,7 +7,7 @@ import json
 ROOT = Path(__file__).resolve().parents[2]
 COMPONENTS = ROOT / "xupertv-roku/components"
 BRS = ROOT.parent / ".xpr/node_modules/.bin/brs"
-task = (COMPONENTS / "Tasks/VodDurTask.brs").read_text()
+task = (COMPONENTS / "playback/vod/VodDurTask.brs").read_text()
 player = (COMPONENTS / "video_player.brs").read_text()
 callback = player.split("sub OnVodDurDone")[1].split("end sub")[0]
 program = task[task.index("function VodRangeTotal"):] + "sub OnVodDurDone" + callback + """end sub

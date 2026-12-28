@@ -20,7 +20,7 @@ if historical:
     CS = subprocess.check_output(["git", "show", f"{BASE}:{locator}"], cwd=ROOT, text=True)
 else:
     CS = desktop_source_path(ROOT, "bridge").read_text()
-ROKU = (APP / "components/Tasks/BridgeTask.brs").read_text()
+ROKU = (APP / "components/bridge/BridgeTask.brs").read_text()
 CLIENT = int(re.search(r"msg = wait\((\d+), port\)", ROKU.split('if act = "session"')[1])[1])
 
 

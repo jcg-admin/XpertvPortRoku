@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green"].includes(phase));
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
-const task = readFileSync(join(source, "components/Tasks/PortalRequestTask.brs"), "utf8");
+const task = readFileSync(join(source, "components/portal/PortalRequestTask.brs"), "utf8");
 let body = task.match(/^sub PortalRequestTask\(\)[\s\S]*?^end sub\r?$/m)[0];
 if (body.includes("RunPortalTransferAttempt(")) {
   const attempt = task.match(/^function RunPortalTransferAttempt\([^\n]*\n[\s\S]*?^end function\r?$/m);

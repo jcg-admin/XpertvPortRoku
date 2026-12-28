@@ -17,7 +17,7 @@ try {
     const entry = join(dir, "Test.brs");
     writeFileSync(join(dir, "manifest"), "title=Proxy delivery model\nmajor_version=1\n");
     writeFileSync(entry, [
-        extract("components/Tasks/ManifestProxy.brs", "ServeOne"),
+        extract("components/playback/hls/ManifestProxy.brs", "ServeOne"),
         extract("components/LiveManifestTransport.brs", "StartLive")
             .replace('createObject("roSGNode", "ManifestProxy")', "MakeFixtureProxy()"),
         `function CheckProxyStartup() as Boolean\nreturn ${phase.startsWith("startup-")}\nend function`,

@@ -16,7 +16,7 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 HERE = Path(__file__).resolve().parents[3] / "tests/roku"
 SOURCE = (HERE.parents[1] / "xupertv-roku"
-          / "components/Tasks/CodecProbeTask.brs")
+          / "components/playback/compatibility/CodecProbeTask.brs")
 PREFIX_BYTES = 65536
 SOURCES = {"avc.ts": ("h264", "libx264"), "hevc.ts": ("hevc", "libx265"),
            "audio.ts": (None, None)}

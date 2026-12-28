@@ -25,7 +25,7 @@ const probe = existsSync(path) ? readFileSync(path, "utf8") : read("components/V
 const budget = phase.startsWith("budget-");
 const producer = phase === "producer" || budget;
 const parts = producer
-  ? [routine(read("components/Tasks/VodProbeTask.brs"), "Probe").replace('CreateObject("roTimespan")', budget ? "FixtureTimeSpan()" : 'CreateObject("roTimespan")')]
+  ? [routine(read("components/playback/vod/VodProbeTask.brs"), "Probe").replace('CreateObject("roTimespan")', budget ? "FixtureTimeSpan()" : 'CreateObject("roTimespan")')]
   : [routine(probe, "OnVodHostPicked"), routine(probe, "PlayVodUrlAt")];
 const route = phase.startsWith("route-");
 if (!producer) parts.push(`function CheckPerRouteHandoff() as Boolean\nreturn ${route}\nend function`);

@@ -20,7 +20,7 @@ try {
   writeFileSync(join(lab, "manifest"), "title=Variant codec evidence\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
   writeFileSync(entry, [
-    extract("xupertv-roku/components/Tasks/CodecProbeTask.brs", "ProbeSingleItem"),
+    extract("xupertv-roku/components/playback/compatibility/CodecProbeTask.brs", "ProbeSingleItem"),
     extract("xupertv-roku/source/ChannelUtilities.brs", "SafeStr"),
     extract("xupertv-roku/source/PortalApi.brs", "CoerceInteger"),
     extract(capabilities, "Hardware_CodecLabel"),
