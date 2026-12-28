@@ -4059,6 +4059,7 @@ sub OnSearchButton(event as Object)
     if dlg = invalid or m.searchDlg = invalid then return
     if not dlg.isSameNode(m.searchDlg) then return
     idx = event.GetData()
+    if idx <> 0 and idx <> 1 then return
     if idx = 1 then m.searchCancel = true   ' "Cancelar"
     dlg.close = true
 end sub
