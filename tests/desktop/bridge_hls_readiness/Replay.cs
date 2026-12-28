@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Reflection;
 
 internal static partial class Replay
 {
@@ -63,6 +64,16 @@ internal static partial class Replay
         Check("Accept a finite playlist with its available first segment", ready + "#EXT-X-ENDLIST\n", 2049, true);
         Check("End of an empty playlist does not indicate readiness", "#EXTM3U\n#EXT-X-ENDLIST\n", 2049, false);
         CheckPublication(ready);
+        bool legacy = false;
+        try
+        {
+            MethodInfo method = typeof(Replay).GetMethod("IsHlsReady",
+                BindingFlags.NonPublic | BindingFlags.Static);
+            legacy = method != null && (bool)method.Invoke(null, new object[] { ready, 2049L });
+        }
+        catch (AmbiguousMatchException) { }
+        if (!legacy) failures++;
+        Console.WriteLine((legacy ? "PASS " : "FAIL ") + "Legacy name-only readiness lookup");
         return failures == 0 ? 0 : 1;
     }
 }
