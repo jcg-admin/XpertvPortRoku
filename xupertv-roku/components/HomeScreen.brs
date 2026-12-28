@@ -423,9 +423,18 @@ sub LoadVodPage(page as Integer)
         FinishVodPageFailure("operation_unavailable")
         return
     end if
-    m.itemTask.ObserveField("rawResp", "OnVodPageResp")
-    m.itemTask.ObserveField("error",   "OnVodPageError")
-    m.itemTask.control = "RUN"
+    pageTask = m.itemTask
+    responseObserved = pageTask.ObserveField("rawResp", "OnVodPageResp")
+    errorObserved = pageTask.ObserveField("error", "OnVodPageError")
+    if responseObserved <> true or errorObserved <> true
+        m.itemTask = invalid
+        pageTask.UnobserveField("rawResp")
+        pageTask.UnobserveField("error")
+        pageTask.control = "STOP"
+        FinishVodPageFailure("operation_unavailable")
+        return
+    end if
+    pageTask.control = "RUN"
 end sub
 sub OnVodPageResp(event as Object)
     if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
