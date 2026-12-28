@@ -65,3 +65,14 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
         end if
     end for
 end sub
+
+function AdmitVodEpisodes(rows as Object, series as Object, validId as Dynamic, admitRow as Dynamic, imageFor as Dynamic) as Object
+    episodes = []
+    for each episode in rows
+        if Type(episode) = "roAssociativeArray" and validId(episode.contentId) and admitRow(episode)
+            if imageFor(episode) = "" then episode.posterUrl = imageFor(series)
+            episodes.Push(episode)
+        end if
+    end for
+    return episodes
+end function

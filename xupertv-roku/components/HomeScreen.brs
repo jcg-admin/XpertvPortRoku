@@ -2449,16 +2449,10 @@ sub OnVodDetailResp(event as Object)
             m.vodDetailData = ad
             if m.vodDetailMode = "series" and (Type(ad.simpleProgramList) = "roArray" or Type(ad.sameSeasonSeriesList) = "roArray")
                 m.vodDetailSeriesData = ad
-                episodes = []
                 list = ad.simpleProgramList
                 if Type(list) <> "roArray" then list = []
                 trace.episodes_received = list.Count()
-                for each ep in list
-                    if Type(ep) = "roAssociativeArray" and HasPlayableEpisodeId(ep.contentId) and IsAvailableVodSeasonRow(ep)
-                        if FirstImageUrl(ep) = "" then ep.posterUrl = FirstImageUrl(m.vodDetailSeries)
-                        episodes.Push(ep)
-                    end if
-                end for
+                episodes = AdmitVodEpisodes(list, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl)
                 trace.episodes_admitted = episodes.Count()
                 m.vodDetailEpisodes = episodes
                 BuildVodSeasons(episodes)
@@ -2876,13 +2870,7 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
             if ad = invalid then ad = data
             if Type(ad) = "roAssociativeArray" and Type(ad.simpleProgramList) = "roArray" then trace.received = ad.simpleProgramList.Count()
             if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = request.seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
-                episodes = []
-                for each ep in ad.simpleProgramList
-                    if Type(ep) = "roAssociativeArray" and HasPlayableEpisodeId(ep.contentId) and IsAvailableVodSeasonRow(ep)
-                        if FirstImageUrl(ep) = "" then ep.posterUrl = FirstImageUrl(m.vodDetailSeries)
-                        episodes.Push(ep)
-                    end if
-                end for
+                episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl)
                 trace.result = "accepted"
                 trace.admitted = episodes.Count()
                 season.episodes = episodes

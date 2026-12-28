@@ -19,6 +19,14 @@ const code = [...trace, ...idValidator, ...observerSetup,...(historyEpisode ? ["
   assert.ok(match, name);
   return match[0];
 });
+if (app.includes("AdmitVodEpisodes(")) {
+  code.push(readFileSync(join(dirname(source), "../source/VodSeasonPresentation.brs"), "utf8"));
+  for (const name of ["IsAvailableVodSeasonRow", "IsLocked"]) {
+    const match = app.match(new RegExp("^function " + name + "\\([^\\n]*\\)[\\s\\S]*?^end function", "m"));
+    assert.ok(match, name);
+    code.push(match[0]);
+  }
+}
 if (trace.length > 0) {
   const metadata = readFileSync(join(dirname(source), "../source/VodMetadataPresentation.brs"), "utf8");
   for (const name of ["ChooseVodSynopsis", "VodSynopsisText"]) {
