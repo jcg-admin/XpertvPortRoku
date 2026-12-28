@@ -12,7 +12,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "build/toolchain"))
-from verify_media_tools import verify_media_tools
+from verify_media_tools import unique_fields, verify_media_tools
+sys.path.insert(0, str(ROOT / ".agents/tools"))
+from integrate_bundles import CHECKOUT_OPTIONS
 
 
 def local_input(path):
@@ -38,7 +40,7 @@ def capture(name, command, output, checkout, env, seconds):
         process = subprocess.run(command, cwd=checkout, env=env, timeout=seconds,
                                  stdin=subprocess.DEVNULL, capture_output=True)
         stdout, stderr = process.stdout, process.stderr
-        result.update(exit_code=process.returncode, status="PASS" if process.returncode == 0 else "FAIL")
+        result.update(exit_code=process.returncode, status="PASS" if process.returncode == 0 and not stderr else "FAIL")
     except subprocess.TimeoutExpired as error:
         stdout, stderr = error.stdout or b"", error.stderr or b""
         result["status"] = "TIMEOUT"
@@ -52,6 +54,64 @@ def capture(name, command, output, checkout, env, seconds):
     return result
 
 
+def checkout_options(git, output, env, stages):
+    """Lee sólo preferencias de saltos y las reaplica sin modificar Git."""
+    read_env = {key: val for key, val in env.items()
+                if key not in {"GIT_CONFIG_NOSYSTEM", "GIT_CONFIG_GLOBAL"}}
+    options = []
+    for key, conversion, allowed in CHECKOUT_OPTIONS:
+        command = [git, "config", "--get", *([conversion] if conversion else []), key]
+        name = key.replace(".", "_")
+        stage = capture(name, command, output, ROOT, read_env, 30)
+        stages[name] = stage
+        raw = (output / f"{name}.stdout").read_bytes()
+        if stage["exit_code"] == 1 and not raw and stage["stderr"]["bytes"] == 0:
+            stage["status"] = "UNSET"
+            continue
+        value = raw.decode("ascii").rstrip("\r\n")
+        if stage["status"] != "PASS" or value not in allowed:
+            stage["status"] = "INVALID_CHECKOUT_OPTION"
+            raise ValueError(f"Invalid checkout option: {key}")
+        options.extend(["-c", f"{key}={value}"])
+    return options
+
+
+def report_valid(name, report):
+    """Admite sólo los resultados estructurados del alcance previsto."""
+    if not isinstance(report, dict) or report.get("physical") != "NOT_RUN":
+        return False
+    if name == "compiler":
+        return (report.get("scope") == "bright_script_source_compile"
+                and report.get("compile") == "PASS" and report.get("node") == "22.16.0"
+                and report.get("brighterscript") == "0.73.9"
+                and all(report.get(key) is False for key in
+                        ("package_generated", "staging_written", "deploy")))
+    try:
+        actual = [(case["transport"], case["format"], case["observedContainer"], case["decode"])
+                  for case in report["cases"]]
+        expected = [("progressive_mp4", "mp4", "mp4", "PASS"),
+                    ("hls_mpegts", "hls", "hls", "PASS"),
+                    ("hls_fmp4", "hls", "hls", "PASS"),
+                    ("progressive_mpegts", "ts", "mpegts", "PASS")]
+        final = report["finalSegmentLoss"]
+        init = report["fmp4InitLoss"]
+        fragment = report["fmp4FragmentTruncation"]
+        metadata = report["directMp4Metadata"]
+        return (report["scope"] == "format_selection_and_real_loopback_decode"
+                and report["native_video_node"] == "NOT_RUN" and actual == expected
+                and final["failure"] == "http_404" and final["prefixPtsIdentical"] is True
+                and final["complete"]["frames"] == 48 and final["missing"]["frames"] == 24
+                and init["missing"]["httpStatus"] == 404 and init["missing"]["ffprobe"] == "NONZERO_EXIT"
+                and init["restoredPtsIdentical"] is True and init["restored"]["frames"] == 48
+                and fragment["httpStatus"] == 200 and fragment["prefixPtsIdentical"] is True
+                and fragment["truncated"]["frames"] == 24 and fragment["restored"]["frames"] == 48
+                and metadata["framesWithBody"] == 48 and metadata["ptsIdentical"] is True
+                and metadata["absentBody"] == {"httpStatus": 404, "ffprobe": "NONZERO_EXIT"}
+                and metadata["restored"]["frames"] == 48)
+    except (KeyError, TypeError):
+        return False
+
+
 def execute(args, record, output):
     if sys.platform != "win32" or platform.machine().lower() not in {"amd64", "x86_64"}:
         raise ValueError("Windows x64 required")
@@ -63,13 +123,18 @@ def execute(args, record, output):
     env["GIT_CONFIG_NOSYSTEM"] = "1"
     env["GIT_CONFIG_GLOBAL"] = os.devnull
     env["GIT_OPTIONAL_LOCKS"] = "0"
+    env.update(GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+    git_args = [git, "-c", "protocol.allow=never", "-c", "core.fsmonitor=false",
+                *checkout_options(git, output, env, record["stages"])]
     for name, arguments, expected in (
         ("identity", ["rev-parse", "HEAD"], args.expected_revision.encode("ascii")),
         ("cleanliness", ["status", "--porcelain=v1", "--untracked-files=all"], b""),
     ):
-        stage = capture(name, [git, *arguments], output, ROOT, env, 30)
+        stage = capture(name, [*git_args, *arguments], output, ROOT, env, 30)
         record["stages"][name] = stage
         if stage["status"] != "PASS" or (output / f"{name}.stdout").read_bytes().rstrip(b"\r\n") != expected:
+            if stage["status"] == "PASS":
+                stage["status"] = "UNEXPECTED_CHECKOUT"
             raise ValueError(f"Checkout preflight failed: {name}")
 
     node, brs, bsc, media = map(local_input, (args.node, args.brs_entry, args.bsc_root, args.media_root))
@@ -90,9 +155,18 @@ def execute(args, record, output):
         record["stages"][name] = stage
         if stage["status"] != "PASS":
             return 1
-        if expected is not None and (output / f"{name}.stdout").read_bytes().rstrip(b"\r\n") != expected:
+        raw = (output / f"{name}.stdout").read_bytes()
+        if expected is not None and raw.rstrip(b"\r\n") != expected:
             stage["status"] = "UNEXPECTED_VERSION"
             return 1
+        if expected is None:
+            try:
+                valid = report_valid(name, json.loads(raw, object_pairs_hook=unique_fields))
+            except ValueError:
+                valid = False
+            if not valid:
+                stage["status"] = "INVALID_REPORT"
+                return 1
     return 0
 
 
