@@ -48,3 +48,18 @@ Contraste verificado
   servidor de referencia con MP4 fragmentado. No es un motivo para exigir FFmpeg a Roku.
 * El código de otros clientes es evidencia de sus rutas, no una medición
   de disponibilidad Portal/CDN, capacidades de Roku ni conformidad de C06.
+
+Catálogo y diagnóstico
+---------------------
+
+Jixen separa la clave de columna y página, la respuesta visible y la
+renovación en segundo plano. También distingue al dueño vigente de la
+solicitud. Esto orienta el diseño; no acredita que una página retenida
+sea completa. En Roku el total ausente se trata como desconocido, no
+como cero: el usuario puede pedir otra página sin barrer el catálogo.
+No se copian plazos, rutas ni mecanismos externos de la referencia.
+
+Para el diagnóstico del reproductor, la separación entre inicio y fin
+de buffering y el retiro del intento anterior son patrones aplicables.
+Los registros futuros deben contener códigos y conteos, no direcciones
+de medios, credenciales ni texto libre extraído de respuestas.

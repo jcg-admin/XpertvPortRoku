@@ -44,6 +44,14 @@ Actividades al 12 de diciembre de 2026
    el expediente está en custodia privada. La instalación y las
    pruebas físicas siguen NOT_RUN. Consulta :ref:`xpr-roku-physical-lab`.
 
+   En LAB-0002 Dirección reportó resultados incompletos en Películas,
+   Series y Buscar. Las pruebas locales reprodujeron dos límites: VOD
+   podía detenerse con un total ausente o enviado como texto, y Buscar
+   sólo solicitaba la primera página. El incremento permite continuar
+   bajo demanda, conserva filas y no modifica el ZIP entregado. Aún
+   falta verificar cuántas páginas entrega el proveedor y comprobar
+   catálogo y reproducción en Roku físico.
+
 Base de trabajo
 ---------------
 
