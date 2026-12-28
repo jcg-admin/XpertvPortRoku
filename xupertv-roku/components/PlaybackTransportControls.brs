@@ -63,13 +63,15 @@ sub SeekBy(secs as Integer)
         if secs > 0 and posn >= lastSafePosition then return
         if target > lastSafePosition then target = lastSafePosition
     end if
+    ' Un destino idéntico no reemplaza la reanudación ni el intento actual.
+    if target = posn then return
     m.vodRetrySeek = invalid
     if m.osdMode = "vod" and m.vodWatchTimer <> invalid
         if m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial
             if m.vodWatchTimer.watchKind = "buffering"
                 m.vodRebufferSeekTarget = target
                 m.vodRebufferSeekSample = invalid
-            else if m.vodWatchTimer.watchKind = "startup" and target <> posn
+            else if m.vodWatchTimer.watchKind = "startup"
                 ' La decisión manual reemplaza una reanudación aún no ejecutada.
                 m.pendingVodSeek = 0
                 m.vodStartupSeekAnchor = target
@@ -78,7 +80,7 @@ sub SeekBy(secs as Integer)
             end if
         end if
     end if
-    if target <> posn then m.vodAltProbeProgress = invalid
+    m.vodAltProbeProgress = invalid
     m.video.seek = target
     UpdateVodProgress(target)
     FlashAV(Tern(secs > 0, "Avance +", "Retroceso -") + Abs(secs).ToStr() + "s")
