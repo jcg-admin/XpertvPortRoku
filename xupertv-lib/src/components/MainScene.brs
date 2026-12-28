@@ -37,6 +37,13 @@ sub ActivateMainUi()
     end if
     PlayStartupIntro()
 end sub
+function ActivateLibraryUi() as Boolean
+    ' Confirma entrada a la activación, no autenticación ni renderizado.
+    if m.top.deferLibraryActivation <> true or m.mainUiActivated = true then return false
+    ActivateMainUi()
+    return m.mainUiActivated = true
+end function
+
 sub PlayStartupIntro()
     if m.introTimer <> invalid then m.introTimer.control = "stop"
     m.introTimer = CreateObject("roSGNode", "Timer")

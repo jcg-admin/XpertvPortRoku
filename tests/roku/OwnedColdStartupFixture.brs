@@ -69,6 +69,21 @@ sub Main()
         ActivateMainUi()
         check_value("Library without a required child stays dormant", true, m.authReads = 0 and m.activationEntries = 0 and m.introStarts = 0 and not m.mainUiActivated)
     end if
+    if CheckLibraryAck()
+        ResetStartup(false)
+        InitScene()
+        check_value("Legacy automatic scene does not admit host activation", false, ActivateLibraryUi())
+        ResetStartup(false)
+        m.top.deferLibraryActivation = true
+        InitScene()
+        check_value("Inert compatible library acknowledges startup entry", true, ActivateLibraryUi())
+        check_value("Library does not acknowledge subsequent activation", false, ActivateLibraryUi())
+        ResetStartup(false)
+        m.top.deferLibraryActivation = true
+        m.top.nodes.Delete("settingsScreen")
+        InitScene()
+        check_value("Incomplete library refuses host activation", false, ActivateLibraryUi())
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
 

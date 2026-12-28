@@ -1,4 +1,5 @@
 sub Init()
+    m.top.librarySignalOwner = invalid
     m.libraryPending = true
     m.top.libraryStatus = "loading"
     m.libraryDeadline = m.top.FindNode("libraryDeadline")
@@ -45,9 +46,15 @@ sub FinishLibraryLoad(isReady as Boolean)
         child = m.top.CreateChild("XuperTVLib:LibraryRoot")
         if child <> invalid
             m.top.librarySignalOwner = child
-            m.top.libraryStatus = "ready"
-            return
+            admitted = child.CallFunc("ActivateLibraryUi")
+            if Type(admitted) = "Boolean" and admitted = true
+                m.top.libraryStatus = "ready"
+                return
+            end if
+            m.top.librarySignalOwner = invalid
+            m.top.RemoveChild(child)
         end if
     end if
+    m.top.librarySignalOwner = invalid
     m.top.libraryStatus = "failed"
 end sub

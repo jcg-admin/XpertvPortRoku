@@ -22,4 +22,4 @@ class LibraryRootLayoutTest(unittest.TestCase):
         })
         self.assertEqual([node.attrib for node in signals[1:]], [node.attrib for node in fields[1:]])
         self.assertEqual([node.attrib for node in library.findall("./interface/function")],
-                         [{"name": "ActivateMainUi"}])
+                         [{"name": "ActivateLibraryUi"}])

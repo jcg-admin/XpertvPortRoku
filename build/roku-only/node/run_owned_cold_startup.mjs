@@ -24,7 +24,10 @@ const hasActivation = /^sub ActivateMainUi\(/mi.test(scene);
 const activation = hasActivation ? matchSub("ActivateMainUi") :
   "sub ActivateMainUi()\n    InitScene()\nend sub";
 const keyHandler = scene.match(/^function onKeyEvent\([^\n]*\n[\s\S]*?^end function/m);
+const ack = scene.match(/^function ActivateLibraryUi\([^\n]*\n[\s\S]*?^end function/m);
 const files = [activation, keyHandler[0],
+  ack?.[0] ?? "function ActivateLibraryUi() as Boolean\nreturn false\nend function",
+  "function CheckLibraryAck() as Boolean\nreturn " + (phase === "ack") + "\nend function",
   "function CheckLibraryActivation() as Boolean\nreturn " + (phase === "library") + "\nend function",
   "function CheckExplicitActivation() as Boolean\nreturn " + (phase === "activation") + "\nend function",matchSub("init").replace("sub init()", "sub InitScene()"),
   ...["FinishIntro", "TryEnterHome", "ShowHome"].map(matchSub),
@@ -44,7 +47,7 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "library" ? 12 : phase === "activation" ? 9 : 5);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "ack" ? 9 : phase === "library" ? 12 : phase === "activation" ? 9 : 5);
   assert.match(result.stdout,/FAILURES= 0\s*$/);
 } finally {
   rmSync(temp,{recursive:true,force:true});

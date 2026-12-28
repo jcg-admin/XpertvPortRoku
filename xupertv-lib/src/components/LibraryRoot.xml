@@ -2,7 +2,7 @@
 <component name="LibraryRoot" extends="Group">
   <interface>
     <field id="deferLibraryActivation" type="boolean" value="true" />
-    <function name="ActivateMainUi" />
+    <function name="ActivateLibraryUi" />
     <field id="sessionStale" type="boolean" alwaysNotify="true" />
     <field id="showDebug" type="boolean" alwaysNotify="true" />
     <field id="showSettings" type="boolean" alwaysNotify="true" />
