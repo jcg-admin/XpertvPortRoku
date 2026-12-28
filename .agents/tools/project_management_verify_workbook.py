@@ -12,6 +12,12 @@ FIRST = 6
 RANGE = re.compile(r"(?:'([^']+)'|([^!]+))!\$([A-Z]+)\$(\d+):\$([A-Z]+)\$(\d+)")
 
 
+# Una lista de argumentos no contiene paréntesis salvo dentro de comillas.
+CALL_BODY = r"""(?:[^()"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')*"""
+COUNTIF_TERM = rf"COUNTIF\({CALL_BODY}\)"
+COUNTIF_SUM = re.compile(rf"={COUNTIF_TERM}(?:\+{COUNTIF_TERM})+")
+
+
 def clean(value):
     return None if value == "" else value
 
@@ -20,7 +26,10 @@ def resolved(formula, sheets, dash):
     link = re.fullmatch(r"=(B\d+)", formula)
     if link:
         return resolved(dash[link.group(1)].value, sheets, dash)
-    call = re.fullmatch(r"=(COUNTA|COUNTBLANK|COUNTIF|COUNTIFS|SUMIF)\((.*)\)", formula)
+    if COUNTIF_SUM.fullmatch(formula):
+        return sum(resolved("=" + term.group(), sheets, dash)
+                   for term in re.finditer(COUNTIF_TERM, formula))
+    call = re.fullmatch(rf"=(COUNTA|COUNTBLANK|COUNTIF|COUNTIFS|SUMIF)\(({CALL_BODY})\)", formula)
     if not call:
         raise ValueError(f"Unexpected dashboard formula: {formula}")
     name, raw = call.groups()
