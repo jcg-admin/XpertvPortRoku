@@ -39,6 +39,7 @@ sub RetireVodWatchdog()
     m.vodWatchTimer = invalid
     m.vodStartupRetainedPosition = invalid
     m.vodStartupSeekAnchor = invalid
+    m.vodStartupSeekOrigin = invalid
     m.vodStartupSeekSample = invalid
     m.vodRebufferPosition = invalid
     m.vodRebufferSeekTarget = invalid

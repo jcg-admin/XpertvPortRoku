@@ -1987,6 +1987,7 @@ sub OnVideoState(event as Object)
             if seekTarget > 0
                 if m.vodWatchTimer <> invalid and m.vodWatchTimer.watchKind = "startup"
                     m.vodStartupSeekAnchor = seekTarget
+                    m.vodStartupSeekOrigin = invalid
                     m.vodStartupSeekSample = invalid
                 end if
                 m.video.seek = seekTarget
@@ -2034,7 +2035,17 @@ sub OnPosition(event as Object)
     if startupSeekBeforeNotice <> invalid and m.vodStartupSeekAnchor = startupSeekBeforeNotice and m.video.state = "playing"
         ' El primer aviso que alcanza el destino sólo acredita el salto.
         if m.vodStartupSeekSample = invalid
-            if Abs(posn - m.vodStartupSeekAnchor) <= 2 then m.vodStartupSeekSample = posn
+            nearTarget = Abs(posn - m.vodStartupSeekAnchor) <= 2
+            origin = m.vodStartupSeekOrigin
+            if origin <> invalid
+                ' La tolerancia no puede aceptar un aviso que aún no cruzó el origen.
+                if m.vodStartupSeekAnchor < origin
+                    nearTarget = nearTarget and posn < origin
+                else
+                    nearTarget = nearTarget and posn > origin
+                end if
+            end if
+            if nearTarget then m.vodStartupSeekSample = posn
         else if posn > m.vodStartupSeekSample
             RetireVodWatchdog()
         end if

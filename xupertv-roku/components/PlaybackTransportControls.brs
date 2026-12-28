@@ -58,6 +58,7 @@ sub SeekBy(secs as Integer)
                 ' La decisión manual reemplaza una reanudación aún no ejecutada.
                 m.pendingVodSeek = 0
                 m.vodStartupSeekAnchor = target
+                m.vodStartupSeekOrigin = posn
                 m.vodStartupSeekSample = invalid
             end if
         end if
