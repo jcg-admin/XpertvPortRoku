@@ -25,6 +25,7 @@ sub AutoSelectSpanishAudio()
     bestRank = 999
     curTid = GetActiveAudioTrackId()
     varTokens = invalid
+    canUseOrdinalMetadata = false
     for i = 0 to at.Count() - 1
         t = at[i]
         tid = NativeAudioTrackId(t)
@@ -48,8 +49,11 @@ sub AutoSelectSpanishAudio()
             end if
         end if
         if rank = 1000 and unknownLanguage and m.vodVariants <> invalid and m.vodVariants.Count() > 0
-            if varTokens = invalid then varTokens = VodVariantAudioTokens()
-            if at.Count() = varTokens.Count() then rank = AudioTokenPenalty(varTokens[i])
+            if varTokens = invalid
+                varTokens = VodVariantAudioTokens()
+                canUseOrdinalMetadata = NativeAudioOrdinalMetadataMatches(at, varTokens)
+            end if
+            if canUseOrdinalMetadata then rank = AudioTokenPenalty(varTokens[i])
         end if
         ' Solo auto-seleccionar si la pista es español/latino/castellano (<= 200)
         if tid <> "" and rank <= 200 and (rank < bestRank or (rank = bestRank and tid = curTid))
@@ -64,3 +68,19 @@ sub AutoSelectSpanishAudio()
         print "[XuperAudio] Auto-seleccionado Español track="; bestTid
     end if
 end sub
+
+function NativeAudioOrdinalMetadataMatches(tracks as Object, tokens as Object) as Boolean
+    if tracks.Count() <> tokens.Count() then return false
+    ' La misma cantidad no demuestra que ambos inventarios tengan el mismo orden.
+    for i = 0 to tracks.Count() - 1
+        track = tracks[i]
+        explicitRank = AudioTokenPenalty(SafeStr(track.Language))
+        metadataRank = AudioTokenPenalty(tokens[i])
+        if explicitRank <> 1000 and metadataRank <> 1000
+            if explicitRank > 200 or metadataRank > 200
+                if explicitRank <> metadataRank then return false
+            end if
+        end if
+    end for
+    return true
+end function

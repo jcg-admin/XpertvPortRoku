@@ -18,7 +18,9 @@ const audio = read("components/NativeAudioPreference.brs");
 const player = read("components/VideoPlayer.brs");
 const metadata = read("source/VodAudioPreference.brs");
 const parts = [
-  ...["OnAvailableAudioTracks", "AutoSelectSpanishAudio"].map((name) => routine(audio, name)),
+  ...["OnAvailableAudioTracks", "AutoSelectSpanishAudio", "NativeAudioOrdinalMetadataMatches"]
+    .filter((name) => name !== "NativeAudioOrdinalMetadataMatches" || audio.includes("function NativeAudioOrdinalMetadataMatches("))
+    .map((name) => routine(audio, name)),
   ...["GetActiveAudioTrackId",
     "VodVariantAudioTokens"].map((name) => routine(player, name)),
   ...["AudioTokenPenalty", "SplitVodAudioMetadata"].map((name) => routine(metadata, name)),
