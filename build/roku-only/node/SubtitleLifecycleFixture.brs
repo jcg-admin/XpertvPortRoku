@@ -88,6 +88,7 @@ sub Main()
     end if
     if CheckSubtitleTaskOwnership() then CheckReusedSubtitleUrlOwnership()
     if CheckSubtitleCycle() then CheckMalformedCycleRows()
+    if CheckNativeCaptionReset() then CheckReusedVideoCaptionTrack()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -148,4 +149,22 @@ sub CheckMalformedCycleRows()
     m.subLangIdx = 1
     CycleSub()
     check_value("Cycling past the last real track still turns captions off", true, m.subLangIdx = -1 and m.srtTask = invalid and not m.subGroup.visible)
+end sub
+
+function FixtureHasCaptionField(field as String) as Boolean
+    return m.DoesExist(field)
+end function
+
+sub CheckReusedVideoCaptionTrack()
+    ResetSubContent()
+    m.video = {position:0.75, HasField:FixtureHasCaptionField, subtitleTrack:"", globalCaptionMode:"Off"}
+    ApplySubChoice({kind:"native",trackId:"old-title-caption",label:"Español"})
+    check_value("A current manual caption installs its native track ID", true, m.nativeSubTrack = "old-title-caption" and m.video.subtitleTrack = "old-title-caption")
+    ResetSubContent()
+    check_value("Title reset releases the caption owned on the reused Video", true, m.nativeSubTrack = "" and m.video.subtitleTrack = "")
+    check_value("Title reset does not change the global caption setting", "On", m.video.globalCaptionMode)
+    m.nativeSubTrack = "old-title-caption"
+    m.video.subtitleTrack = "independent-caption"
+    ResetSubContent()
+    check_value("Title reset does not erase a different renderer track", "independent-caption", m.video.subtitleTrack)
 end sub

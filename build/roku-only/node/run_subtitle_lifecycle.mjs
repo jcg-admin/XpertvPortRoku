@@ -12,10 +12,14 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "startup-red", "startup-green", "url-red", "url-green", "ownership-green", "cycle-red", "cycle-green"].includes(phase), "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
+assert.ok(source && brs && ["red", "green", "startup-red", "startup-green", "url-red", "url-green", "ownership-green", "cycle-red", "cycle-green", "native-reset-red", "native-reset-green"].includes(phase), "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
 const subtitles = readFileSync(join(source, "components/ApplicationSubtitles.brs"), "utf8");
 const cycle = phase.startsWith("cycle-");
+const nativeReset = phase.startsWith("native-reset-");
 const parts = [
+  `function CheckNativeCaptionReset() as Boolean\nreturn ${nativeReset}\nend function`,
+  ...(nativeReset ? [routine(readFileSync(join(source, "components/CaptionTrackSelection.brs"), "utf8"), "ApplySubChoice"),
+    'function SafeStr(value as Dynamic) as String\nif value = invalid then return ""\nreturn value.ToStr()\nend function'] : []),
   ...(cycle ? [routine(subtitles, "CycleSub"),
     routine(readFileSync(join(source, "components/CaptionTrackSelection.brs"), "utf8"), "CaptionFieldText"),
     'function LangName(lang as String) as String\nreturn lang\nend function',
@@ -46,6 +50,7 @@ try {
   if (phase.startsWith("url-")) tail.push("PASS", ...Array(3).fill(phase === "url-red" ? "FAIL" : "PASS"));
   if (phase === "ownership-green") tail.push("PASS", "PASS");
   if (cycle) tail.push(phase === "cycle-red" ? "FAIL" : "PASS", "PASS");
+  if (nativeReset) tail.push(...(phase === "native-reset-red" ? ["PASS", "FAIL", "PASS", "PASS"] : Array(4).fill("PASS")));
   assert.deepEqual(outcomes, [...Array(8).fill("PASS"), ...tail]);
   const fails = tail.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
