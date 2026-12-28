@@ -5,13 +5,15 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 const [brs, source, phase = "green"] = process.argv.slice(2);
-assert.ok(["green", "red", "series-shape-red", "detail-error-red", "history-episode-green", "episode-admission-green"].includes(phase));
+assert.ok(["green", "red", "series-shape-red", "detail-error-red", "history-episode-green", "episode-admission-green", "observer-red", "observer-green"].includes(phase));
 const app = readFileSync(source, "utf8");
 const historyEpisode = phase === "history-episode-green";
 const episodeAdmission = phase === "episode-admission-green";
-const checkDetailError = ["green", "detail-error-red"].includes(phase) || historyEpisode || episodeAdmission;
+const observerCase = ["observer-red", "observer-green"].includes(phase);
+const checkDetailError = ["green", "detail-error-red"].includes(phase) || historyEpisode || episodeAdmission || observerCase;
 const idValidator = app.includes("function HasPlayableEpisodeId(") ? ["HasPlayableEpisodeId"] : [];
-const code = [...idValidator,...(historyEpisode ? ["StartVodDetailPlayback"] : []), "OnVodDetailResp", "OnVodDetailError", ...(checkDetailError ? ["OpenVodDetail", "IsSeries"] : []), ...(phase !== "red" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
+const observerSetup = app.includes("function StartVodDetailRequest(") ? ["StartVodDetailRequest"] : [];
+const code = [...idValidator, ...observerSetup,...(historyEpisode ? ["StartVodDetailPlayback"] : []), "OnVodDetailResp", "OnVodDetailError", ...(checkDetailError ? ["OpenVodDetail", "IsSeries"] : []), ...(phase !== "red" ? ["TakeVodDetailTask", "RetireVodDetailTask"] : [])].map((name) => {
   const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
   assert.ok(match, name);
   return match[0];
@@ -21,7 +23,7 @@ const work = mkdtempSync(join(tmpdir(), "xpr-vod-detail-owner-"));
 try {
   writeFileSync(join(work, "manifest"), "title=VOD detail owner probe\nmajor_version=1\n");
   const script = join(work, "probe.brs");
-  writeFileSync(script, [...code, `function IncludeDetailErrorCase() as Boolean\nreturn ${checkDetailError}\nend function`, ...["VodDetailOwnerFixture.brs", "check_value.brs"].map(
+  writeFileSync(script, [...code, `function IncludeDetailErrorCase() as Boolean\nreturn ${checkDetailError}\nend function\nfunction IncludeObserverCase() as Boolean\nreturn ${observerCase}\nend function`, ...["VodDetailOwnerFixture.brs", "check_value.brs"].map(
     (name) => {
       let fixture = readFileSync(new URL(name, base), "utf8");
       if (!historyEpisode) fixture = fixture.replace("    CheckHistoryEpisodeContext()\n", "");
@@ -40,9 +42,9 @@ try {
     assert.doesNotMatch(result.stdout, /^FAILURES=/m);
     console.log("SUMMARY series-shape-red 8 PASS; callback aborted during shape controls");
   } else {
-    assert.equal(observed.length, phase === "red" ? 8 : historyEpisode || episodeAdmission ? 16 : 14);
+    assert.equal(observed.length, phase === "red" ? 8 : observerCase ? 32 : historyEpisode || episodeAdmission ? 16 : 14);
     const fails = observed.filter((row) => row === "FAIL").length;
-    assert.equal(fails, phase === "red" ? 6 : phase === "detail-error-red" ? 1 : 0);
+    assert.equal(fails, phase === "red" ? 6 : phase === "observer-red" ? 18 : phase === "detail-error-red" ? 1 : 0);
     console.log(`SUMMARY ${phase} ${observed.length-fails} PASS ${fails} FAIL`);
   }
 } finally {

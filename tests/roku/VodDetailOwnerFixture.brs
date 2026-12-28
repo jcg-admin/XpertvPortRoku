@@ -4,9 +4,12 @@ end function
 function SameTask(other as Object) as Boolean
     return m.id = other.id
 end function
-sub ObserveTask(field as String, observer as String)
-end sub
+function ObserveTask(field as String, observer as String) as Boolean
+    return m.deniedField <> field
+end function
 sub UnobserveTask(field as String)
+    if m.removed = invalid then m.removed = []
+    m.removed.Push(field)
 end sub
 function EventNode() as Object
     return m.source
@@ -23,7 +26,10 @@ function Api_ParseOp(data as Dynamic) as Dynamic
 end function
 function Api_OpTask(op as String, args as Object) as Object
     m.retries += 1
-    return FixtureTask("retry")
+    m.startedTask = FixtureTask("retry")
+    m.startedTask.control = "INIT"
+    m.startedTask.deniedField = m.deniedField
+    return m.startedTask
 end function
 sub RenderVodDetail()
     m.errorDuringRender = m.vodErrorActive
@@ -55,6 +61,8 @@ sub ResetDetail()
     m.parses = 0
     m.retries = 0
     m.renders = 0
+    m.deniedField = ""
+    m.startedTask = invalid
 end sub
 sub Main()
     m.failures = 0
@@ -81,6 +89,7 @@ sub Main()
     if IncludeDetailErrorCase() then VerifyNewDetailDoesNotInheritError()
     CheckHistoryEpisodeContext()
     CheckEpisodeAdmission()
+    if IncludeObserverCase() then CheckObserverFailureSettlesDetail()
     print "FAILURES="; m.failures
 end sub
 
@@ -144,4 +153,30 @@ sub CheckEpisodeAdmission()
     OnVodDetailResp(DetailEvent(m.detailTask, mixed))
     check_value("Only episodes with playable identity are shown in the season", true, m.capturedEpisodes.Count() = 2 and m.capturedEpisodes[0].contentId = "first-ok" and m.capturedEpisodes[1].contentId = 37)
     check_value("Dropping unusable rows does not leave the detail loading", true, m.detailTask = invalid and not m.vodDetailLoading and m.renders = 1)
+end sub
+
+sub CheckObserverFailureSettlesDetail()
+    for each entry in ["open", "error_retry", "type_retry"]
+        for each deniedField in ["rawResp", "error"]
+            ResetDetail()
+            m.deniedField = deniedField
+            if entry = "open"
+                m.content = {visible:true}
+                m.rail = {visible:true}
+                m.vodDetailOverlay = {visible:false}
+                OpenVodDetail({contentId:"synthetic", programType:"movie"})
+                expectedRenders = 2
+            else if entry = "error_retry"
+                OnVodDetailError(DetailEvent(m.detailTask, invalid))
+                expectedRenders = 1
+            else
+                OnVodDetailResp(DetailEvent(m.detailTask, invalid))
+                expectedRenders = 1
+            end if
+            check_value(entry + " settles after " + deniedField + " registration fails", true, not m.vodDetailLoading and m.renders = expectedRenders)
+            check_value(entry + " retires task after " + deniedField + " registration fails", true, m.detailTask = invalid and m.startedTask.control = "STOP")
+            removed = m.startedTask.removed
+            check_value(entry + " detaches callbacks after " + deniedField + " registration fails", true, removed <> invalid and removed.Count() = 2)
+        end for
+    end for
 end sub
