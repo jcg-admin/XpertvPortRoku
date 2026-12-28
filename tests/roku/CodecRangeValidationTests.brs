@@ -27,13 +27,20 @@ function FixtureHeaderArray() as Object
     return m.headers
 end function
 function FixtureBytes() as Object
-    return {Count:FixtureCount, ReadFile:FixtureRead, length:m.bytes}
+    return {Count:FixtureCount, ReadFile:FixtureRead, length:m.bytes, owner:m}
 end function
 function FixtureCount() as Integer
     return m.length
 end function
 function FixtureRead(filename as String) as Boolean
+    m.owner.reads = m.owner.reads + 1
     return true
+end function
+function FixtureFilesystem() as Object
+    return {Stat:FixtureStat, owner:m}
+end function
+function FixtureStat(filename as String) as Object
+    return {type:"file", size:m.owner.bytes}
 end function
 sub ResetRange(rangeValue as Dynamic, bytes as Integer, status = 206 as Integer)
     m.reply = {synthetic:true, status:status, headers:[], GetResponseCode:FixtureCode, GetResponseHeadersArray:FixtureHeaderArray}
@@ -42,6 +49,7 @@ sub ResetRange(rangeValue as Dynamic, bytes as Integer, status = 206 as Integer)
     m.deletes = 0
     m.cancels = 0
     m.requests = 0
+    m.reads = 0
 end sub
 sub CheckRange(label as String, rangeValue as Dynamic, count as Integer, expected as Boolean, status = 206 as Integer)
     ResetRange(rangeValue, count, status)
@@ -86,5 +94,10 @@ sub Main()
     ResetRange("bytes 0-0/40", 1)
     result = ProbeSupportsRange("fixture", {})
     check_value("Exact one byte proves original range support", true, result = true and m.requests = 1 and m.rangeHeader = "bytes=0-0" and m.waited = 4000 and m.deletes = 1)
+    if TestFileSize()
+        ResetRange("bytes 10-19/40", 1000000)
+        result = RackFetch()
+        check_value("An oversized temporary response is rejected before reading into memory", true, result = invalid and m.reads = 0 and m.deletes = 1)
+    end if
     print "FAILURES="; m.failures
 end sub
