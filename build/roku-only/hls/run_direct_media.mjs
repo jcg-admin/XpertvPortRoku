@@ -11,8 +11,11 @@ import { fileURLToPath } from "node:url";
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL("../../../", import.meta.url));
-const [brs, ffmpeg = "ffmpeg", ffprobe = "ffprobe"] = process.argv.slice(2);
-if (!brs) throw Error("Usage: run_direct_media.mjs BRS [FFMPEG FFPROBE]");
+const toolArgs = process.argv.slice(2);
+if (![1, 3].includes(toolArgs.length) || toolArgs.some(arg => !arg.trim())) {
+  throw Error("Usage: run_direct_media.mjs BRS [FFMPEG FFPROBE]");
+}
+const [brs, ffmpeg = "ffmpeg", ffprobe = "ffprobe"] = toolArgs;
 const work = mkdtempSync(join(tmpdir(), "xpr-avc-direct-"));
 const requests = [];
 const files = new Map();
