@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [interpreter, sourceRoot, phase] = process.argv.slice(2);
-assert.ok(["red", "green", "shape-red", "shape-green"].includes(phase));
+assert.ok(["red", "green", "shape-red", "shape-green", "blank-red", "blank-green"].includes(phase));
 const source = (path) => readFileSync(join(sourceRoot, "source", path), "utf8");
 const extract = (text, name) => text.match(new RegExp("^function " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end function", "m"))?.[0];
 const parser = extract(source("PortalApi.brs"), "Api_ParseOp");
@@ -24,7 +24,7 @@ try {
     parser, support,
     ...["PortalSceneRecoveryTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
-        .replace("m.failures = 0", "m.failures = 0\n    m.checkShape = " + phase.startsWith("shape-"))),
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkShape = " + (phase.startsWith("shape-") || phase.startsWith("blank-")) + "\n    m.checkBlankCodes = " + phase.startsWith("blank-"))),
   ].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", root, script], { encoding: "utf8", timeout: 15000 });
   assert.ifError(result.error);
@@ -34,6 +34,8 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((outcome) => outcome[1]);
   const expected = phase === "red" ? ["PASS", "FAIL", "FAIL", "PASS", "PASS", "PASS", "PASS"] : Array(7).fill("PASS");
   if (phase.startsWith("shape-")) expected.push(...Array(3).fill(phase === "shape-red" ? "FAIL" : "PASS"));
+  if (phase.startsWith("blank-")) expected.push("PASS", "PASS", "PASS",
+    ...Array(2).fill(phase === "blank-red" ? "FAIL" : "PASS"));
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + expected.filter(row => row === "FAIL").length + "\\s*$", "m"));
 } finally {

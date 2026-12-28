@@ -75,7 +75,12 @@ sub Main()
     result = Api_ParseOp("{""returnCode"":0,""data"":{""items"":[1]}}", {})
     check_value("Successful response still returns data", "[1]", FormatJson(result.items))
     if m.checkShape
-        for each raw in ["{""data"":{}}", "{""returnCode"":true}", "{""returnCode"":{}}"]
+        samples = ["{""data"":{}}", "{""returnCode"":true}", "{""returnCode"":{}}"]
+        if m.checkBlankCodes
+            samples.Push("{""returnCode"":""""}")
+            samples.Push("{""returnCode"":""   ""}")
+        end if
+        for each raw in samples
             m.registry.timestamp = invalid
             m.registry.writes = 0
             scene.sessionStale = false
