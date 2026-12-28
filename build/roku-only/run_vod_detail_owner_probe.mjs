@@ -1,12 +1,17 @@
 /** Ejecuta callbacks productivos con eventos y foco simulados, sin Roku. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 const [brs, source, phase = "green"] = process.argv.slice(2);
 assert.ok(["green", "red", "series-shape-red", "detail-error-red", "history-episode-green", "episode-admission-green", "observer-red", "observer-green", "search-series-kind"].includes(phase));
 const app = readFileSync(source, "utf8");
+function metadataSource(name) {
+  const matches = ["../source", "../../source"].map(path => join(dirname(source), path, name)).filter(existsSync);
+  assert.equal(matches.length, 1, name);
+  return readFileSync(matches[0], "utf8");
+}
 const historyEpisode = phase === "history-episode-green";
 const episodeAdmission = phase === "episode-admission-green";
 const observerCase = ["observer-red", "observer-green"].includes(phase);
@@ -21,15 +26,15 @@ const code = [...trace, ...idValidator, ...observerSetup,...(historyEpisode ? ["
   return match[0];
 });
 if (app.includes("AdmitVodEpisodes(")) {
-  code.push(readFileSync(join(dirname(source), "../source/VodSeasonPresentation.brs"), "utf8"));
-  for (const name of ["IsAvailableVodSeasonRow", "IsLocked"]) {
+  code.push(metadataSource("VodSeasonPresentation.brs"));
+  for (const name of ["IsAvailableVodSeasonRow", "IsLocked", ...(app.includes("function HasVodSeasonRestrictionShape(") ? ["HasVodSeasonRestrictionShape"] : [])]) {
     const match = app.match(new RegExp("^function " + name + "\\([^\\n]*\\)[\\s\\S]*?^end function", "m"));
     assert.ok(match, name);
     code.push(match[0]);
   }
 }
 if (trace.length > 0) {
-  const metadata = readFileSync(join(dirname(source), "../source/VodMetadataPresentation.brs"), "utf8");
+  const metadata = metadataSource("VodMetadataPresentation.brs");
   for (const name of ["ChooseVodSynopsis", "VodSynopsisText"]) {
     const match = metadata.match(new RegExp("^function " + name + "\\([^\\n]*\\)[\\s\\S]*?^end function", "m"));
     assert.ok(match, name);

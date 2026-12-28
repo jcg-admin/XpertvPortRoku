@@ -2855,12 +2855,15 @@ sub EnterVodSeasonEpisodes()
     m.vodSeasonRequest = {task:m.detailTask, titleId:titleId, seasonId:season.seasonId, index:m.vodDetailSeasonIdx}
 end sub
 
-function IsAvailableVodSeasonRow(row as Object) as Boolean
+function HasVodSeasonRestrictionShape(row as Object) as Boolean
     restrictionType = Type(row.restricted)
     lockType = Type(row.isLock)
     if restrictionType = "roAssociativeArray" or restrictionType = "roArray" then return false
     if lockType = "roAssociativeArray" or lockType = "roArray" then return false
-    return not IsLocked(row)
+    return true
+end function
+function IsAvailableVodSeasonRow(row as Object) as Boolean
+    return HasVodSeasonRestrictionShape(row) and not IsLocked(row)
 end function
 
 sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
@@ -2882,14 +2885,16 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
             if Type(ad) = "roAssociativeArray" and Type(ad.simpleProgramList) = "roArray" then trace.received = ad.simpleProgramList.Count()
             if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = request.seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
                 episodes = AdmitVodEpisodes(ad.simpleProgramList, m.vodDetailSeries, HasPlayableEpisodeId, IsAvailableVodSeasonRow, FirstImageUrl)
-                trace.result = "accepted"
-                trace.admitted = episodes.Count()
-                season.episodes = episodes
-                season.loaded = true
-                season.failed = false
-                if episodes.Count() > 0
-                    RestoreVodEpisodeFocus(season)
-                    m.vodDetailRegion = "episodes"
+                if episodes.Count() > 0 or IsRecognizableVodEpisodeList(ad.simpleProgramList, HasPlayableEpisodeId, HasVodSeasonRestrictionShape)
+                    trace.result = "accepted"
+                    trace.admitted = episodes.Count()
+                    season.episodes = episodes
+                    season.loaded = true
+                    season.failed = false
+                    if episodes.Count() > 0
+                        RestoreVodEpisodeFocus(season)
+                        m.vodDetailRegion = "episodes"
+                    end if
                 end if
             end if
         end if

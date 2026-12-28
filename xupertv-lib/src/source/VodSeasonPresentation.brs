@@ -76,3 +76,11 @@ function AdmitVodEpisodes(rows as Object, series as Object, validId as Dynamic, 
     end for
     return episodes
 end function
+
+function IsRecognizableVodEpisodeList(rows as Object, validId as Dynamic, validRestrictions as Dynamic) as Boolean
+    if rows.Count() = 0 then return true
+    for each episode in rows
+        if Type(episode) = "roAssociativeArray" and validId(episode.contentId) and validRestrictions(episode) then return true
+    end for
+    return false
+end function
