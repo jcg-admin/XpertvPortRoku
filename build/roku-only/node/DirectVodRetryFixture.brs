@@ -79,8 +79,13 @@ end function
 function FixtureAlternateProbe() as Object
     g = GetGlobalAA()
     g.probeCreates++
-    return {serial:g.probeCreates, ObserveField:FixtureTrackProbe, IsSameNode:FixtureSameProbe}
+    probe = {serial:g.probeCreates, ObserveField:FixtureTrackProbe, UnobserveField:FixtureUntrackProbe, IsSameNode:FixtureSameProbe}
+    g.lastFixtureAlternateProbe = probe
+    return probe
 end function
+sub FixtureUntrackProbe(field as String)
+    if field = "okUrl" then m.unobserved = true
+end sub
 function ProbeNotice(probe as Object, value as String) as Object
     return {sender:probe,value:value,GetRoSGNode:RendererNoticeNode,GetData:RendererNoticeData}
 end function
@@ -231,10 +236,10 @@ sub CheckSilentAlternateDeadline()
     GetGlobalAA().probeCreates = 1
     GetGlobalAA().elapsed = 4500
     OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
-    check_value("An early fire reuses only the actual remaining time", true, deadline.timer.duration = 1.5 and owner.IsSameNode(m.probeTask))
+    check_value("An early fire reuses only the actual remaining time", true, deadline.timer.duration = 1.5 and deadline.timer.control = "start" and owner.IsSameNode(m.probeTask))
     GetGlobalAA().elapsed = 6000
     OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
-    check_value("A silent Task is stopped; a later explicit path stays eligible", true, owner.control = "STOP" and m.probeTask = invalid and m.vodAltProbeDeadline = invalid and m.playWrites = 1 and m.vodUrlIdx = 2 and m.video.content.streamformat = "hls" and GetGlobalAA().probeCreates = 1)
+    check_value("A silent Task is stopped; a later explicit path stays eligible", true, owner.control = "STOP" and owner.unobserved = true and m.probeTask = invalid and m.vodAltProbeDeadline = invalid and m.playWrites = 1 and m.vodUrlIdx = 2 and m.video.content.streamformat = "hls" and GetGlobalAA().probeCreates = 1)
     OnVodHostPicked(ProbeNotice(owner, "https://fixture.invalid/opaque"))
     OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
     check_value("Late Task and duplicate deadline cannot install again", 1, m.playWrites)
@@ -267,6 +272,8 @@ sub CheckSilentAlternateDeadline()
     m.vodUrls[2] = "https://fixture.invalid/later.m3u8"
     OnVideoState(CaptureRendererState(m.video, "error"))
     check_value("Without timer observation only an explicit alternate may start", true, m.vodAltProbeDeadline = invalid and m.probeTask = invalid and GetGlobalAA().probeCreates = 1 and m.playWrites = 1 and m.video.content.streamformat = "hls")
+    rejected = GetGlobalAA().lastFixtureAlternateProbe
+    check_value("Timer registration failure detaches okUrl without starting the Task", true, rejected.unobserved = true and rejected.control <> "RUN")
     SetupOpaqueFallback()
     OnVideoState(CaptureRendererState(m.video, "error"))
     check_value("Without timer observation and without explicit routes fail terminally", true, m.vodPlaybackState = "PLAYBACK_FAILED" and m.top.state = "error" and m.playWrites = 0 and GetGlobalAA().probeCreates = 1)

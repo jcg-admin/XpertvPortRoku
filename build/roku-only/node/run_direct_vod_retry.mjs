@@ -27,6 +27,9 @@ const probeSource = read("components/VodSourceProbe.brs");
 const cross = phase.startsWith("cross-");
 const deadline = phase.startsWith("deadline-");
 const watchdogReady = probeSource.includes("sub OnVodAlternateProbeDeadline(");
+if (phase === "deadline-green" && watchdogReady) {
+  assert.match(routine(probeSource, "OnVodAlternateProbeDeadline"), /if remaining > 0\s+deadline\.timer\.control = "stop"\s+deadline\.timer\.duration = remaining \/ 1000\.0\s+deadline\.timer\.control = "start"/);
+}
 const opaqueCase = phase.startsWith("opaque-") || cross || deadline;
 const withVariantRecovery = probeSource.includes('\n    if TryNextVodVariant("hosts_agotados") then return');
 const crossReady = cross && withVariantRecovery;
@@ -83,7 +86,7 @@ try {
   if (cross) expected.push(phase === "cross-red" ? "FAIL" : "PASS");
   if (crossReady) expected.push(...Array(3).fill("PASS"));
   if (deadline) expected.push(phase === "deadline-red" ? "FAIL" : "PASS");
-  if (deadline && watchdogReady) expected.push(...Array(13).fill("PASS"));
+  if (deadline && watchdogReady) expected.push(...Array(14).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));

@@ -193,6 +193,7 @@ sub ProbeVodAlternateRoute(firstIndex as Integer)
                         m.probeTask = invalid
                         m.vodProbeAlternateIndex = invalid
                         m.vodAltProbeBlocked = true
+                        probe.UnobserveField("okUrl")
                     end if
                 end if
             end if
@@ -240,6 +241,7 @@ sub OnVodAlternateProbeDeadline(event as Object)
     if m.vodPlaybackState = "PLAYBACK_CANCELLED" or m.vodPlaybackState = "PLAYBACK_FAILED" then return
     remaining = 6000 - m.vodAltProbeClock.TotalMilliseconds()
     if remaining > 0
+        deadline.timer.control = "stop"
         deadline.timer.duration = remaining / 1000.0
         deadline.timer.control = "start"
         return
@@ -248,6 +250,7 @@ sub OnVodAlternateProbeDeadline(event as Object)
     m.vodProbeAlternateIndex = invalid
     outcome = SafeStr(deadline.task.sourceOutcome)
     RetireVodAlternateProbeDeadline()
+    deadline.task.UnobserveField("okUrl")
     deadline.task.control = "STOP"
     if outcome = "access_denied"
         m.playingVod = false
