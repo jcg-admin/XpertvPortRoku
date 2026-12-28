@@ -752,7 +752,6 @@ sub TryStartVod()
                         score: score
                     }
                     playable.Push(entry)
-                    print "[XuperVOD] variant code="; variant.mediaCode; " codec="; variant.codec; " fmt="; format; " audio="; variant.audioInfo; " q="; variant.quality; " score="; score
                 end if
             end for
         end if
@@ -1540,7 +1539,6 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     content.url          = url
     content.streamformat = fmt
     content.live = isLive
-    print "[XuperPlay] isLive="; isLive; " fmt="; fmt; " codec="; m.top.detectedVideoCodec
     if isLive
         content.playStart = 0
         m.video.enableTrickPlay = false
@@ -1586,6 +1584,23 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     if not isLive
         ' Registra el traspaso a Video, no la descarga ni el primer cuadro.
         print "XPR_NATIVE_VOD_HANDOFF"
+        if m.osdMode = "vod" and m.playingBridge <> true and m.bridgeUsed <> true
+            ' Formato solicitado y códec declarado; no acreditan decodificación.
+            handoffFormat = LCase(fmt.Trim())
+            if handoffFormat <> "mp4" and handoffFormat <> "hls" and handoffFormat <> "ts" and handoffFormat <> "dash" and handoffFormat <> "mkv" and handoffFormat <> "smooth" then handoffFormat = "unknown"
+            declaredCodec = "unknown"
+            if Type(m.vodVariants) = "roArray" and m.vodVariantIdx <> invalid
+                if m.vodVariantIdx >= 0 and m.vodVariantIdx < m.vodVariants.Count()
+                    declaration = m.vodVariants[m.vodVariantIdx].codec
+                    if Type(declaration) = "String" or Type(declaration) = "roString"
+                        declaredTokens = {"h.264/avc":"avc", "h.265/hevc":"hevc", "av1":"av1", "vp9":"vp9", "mpeg-2":"mpeg2"}
+                        token = declaredTokens[LCase(declaration.Trim())]
+                        if token <> invalid then declaredCodec = token
+                    end if
+                end if
+            end if
+            print "XPR_VOD_TRACE " + FormatJson({stage:"handoff", codec:declaredCodec, format:handoffFormat})
+        end if
         ArmVodWatchdog("startup")
     end if
     if not m.menuOpen then ShowOSD()
@@ -1745,11 +1760,6 @@ sub OnVideoState(event as Object)
         if currentState <> invalid and currentState <> state then return
     end if
     if state = "error" and currentState <> invalid and currentState <> state then return
-    if state = "error"
-        print "[XuperVideo] state=error mode="; m.osdMode; " errCode="; m.video.errorCode
-    else if state = "playing"
-        print "[XuperVideo] state=playing mode="; m.osdMode; " videoFormat="; m.video.videoFormat; " audioFormat="; m.video.audioFormat
-    end if
     if m.osdMode = "live" and not m.acceptLiveVideoEvents then return
     elapsed = 0
     if m.playStartedAt > 0 then elapsed = CreateObject("roDateTime").AsSeconds() - m.playStartedAt
@@ -1764,6 +1774,26 @@ sub OnVideoState(event as Object)
     if m.osdMode = "vod" and m.vodIgnoreTerminal
         if state = "error" and (m.vodSourceInstalled <> true or currentState <> "error") then return
         if state = "finished" or state = "stopped" or state = "closed" then return
+    end if
+    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.video.content <> invalid and m.playingBridge <> true and m.bridgeUsed <> true
+        ' Los avisos repetidos no agregan una nueva observación.
+        if state = currentState and state <> previousState and (state = "buffering" or state = "playing" or state = "paused" or state = "error" or state = "finished" or state = "stopped" or state = "closed")
+            observedCodec = "unknown"
+            observedAudio = "unknown"
+            observedVideoFormat = m.video.videoFormat
+            observedAudioFormat = m.video.audioFormat
+            if Type(observedVideoFormat) = "String" or Type(observedVideoFormat) = "roString"
+                videoTokens = {"avc":"avc", "h264":"avc", "h.264":"avc", "h.264/avc":"avc", "hevc":"hevc", "h265":"hevc", "h.265":"hevc", "h.265/hevc":"hevc", "av1":"av1", "vp9":"vp9", "mpeg2":"mpeg2", "mpeg-2":"mpeg2"}
+                videoToken = videoTokens[LCase(observedVideoFormat.Trim())]
+                if videoToken <> invalid then observedCodec = videoToken
+            end if
+            if Type(observedAudioFormat) = "String" or Type(observedAudioFormat) = "roString"
+                audioTokens = {"aac":"aac", "ac-3":"ac3", "ac3":"ac3", "ec-3":"eac3", "e-ac-3":"eac3", "eac3":"eac3", "mp3":"mp3", "opus":"opus", "vorbis":"vorbis", "flac":"flac", "pcm":"pcm"}
+                audioToken = audioTokens[LCase(observedAudioFormat.Trim())]
+                if audioToken <> invalid then observedAudio = audioToken
+            end if
+            print "XPR_VOD_TRACE " + FormatJson({stage:"video", state:state, codec:observedCodec, audio_codec:observedAudio})
+        end if
     end if
     if m.osdMode = "vod" and (state = "buffering" or state = "playing") then m.vodIgnoreTerminal = false
     if m.osdMode = "vod"
