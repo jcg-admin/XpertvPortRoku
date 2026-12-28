@@ -1,0 +1,59 @@
+[XuperVideo] state=error mode=vod
+XPR_VOD_TRACE {"audio_codec":"unknown","codec":"unknown","stage":"video","state":"error"}
+[XuperPlay] isLive=false fmt=mp4
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"mp4","stage":"handoff"}
+PASS {"actual":1,"expected":1,"label":"Owned error advances to the direct alternate index"}
+PASS {"actual":true,"expected":true,"label":"Fallback preserves the alternate route and matching context"}
+PASS {"actual":true,"expected":true,"label":"Alternate launch installs a distinct renderer for the same title"}
+PASS {"actual":true,"expected":true,"label":"Replacement owns playback and the old renderer is stopped"}
+PASS {"actual":true,"expected":true,"label":"Actual launch writes play once and arms one watchdog"}
+PASS {"actual":true,"expected":true,"label":"Delayed old error does not relaunch or exhaust replacement"}
+[XuperPlay] isLive=false fmt=hls
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"hls","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"A manifest with a TS token in its query is delivered as HLS"}
+[XuperPlay] isLive=false fmt=ts
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"ts","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"An explicit HTTPS TS route goes to Video directly without an inherited map"}
+[XuperVideo] state=error mode=vod
+[XuperPlay] isLive=false fmt=ts
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"ts","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"Alternate uses its own format or plan, not prior MIME: ts"}
+[XuperVideo] state=error mode=vod
+[XuperPlay] isLive=false fmt=hls
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"hls","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"Alternate uses its own format or plan, not prior MIME: hls"}
+[XuperVideo] state=error mode=vod
+PASS {"actual":true,"expected":true,"label":"An owned terminal error probes an opaque alternate before opening Video"}
+PASS {"actual":true,"expected":true,"label":"The first alternate uses only its admitted URL and headers"}
+PASS {"actual":true,"expected":true,"label":"A duplicate old renderer error cannot replace the pending probe or restart its clock"}
+[XuperPlay] isLive=false fmt=hls
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"hls","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"Observed alternate HLS reaches Video without inheriting the plan"}
+PASS {"actual":1,"expected":1,"label":"The retired alternate probe cannot replay its response"}
+[XuperVideo] state=error mode=vod
+PASS {"actual":true,"expected":true,"label":"A later opaque alternate gets only the remaining budget and no old headers"}
+PASS {"actual":true,"expected":true,"label":"A response at the shared deadline cannot open another Video source"}
+[XuperVideo] state=error mode=vod
+PASS {"actual":true,"expected":true,"label":"Access denied cannot start Video or probe a later alternate"}
+[XuperVideo] state=error mode=vod
+[XuperPlay] isLive=false fmt=hls
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"hls","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"Without MIME the opaque route is skipped for a known path"}
+PASS {"actual":1,"expected":1,"label":"A known extension does not allocate another alternate probe"}
+[XuperVideo] state=error mode=vod
+PASS {"actual":true,"expected":true,"label":"Exhausting opaque slots admits the next native variant without leaving the cycle"}
+PASS {"actual":true,"expected":true,"label":"The variant timer consumes wall budget and the new probe only gets its own map"}
+PASS {"actual":true,"expected":true,"label":"Expired fallback skips an opaque-only variant and admits an explicit manifest variant"}
+[XuperPlay] isLive=false fmt=hls
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"avc","format":"hls","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"An eligible explicit manifest still reaches native Video after expiry"}
+FAILURES= 0
+SUMMARY 24 PASS 0 FAIL

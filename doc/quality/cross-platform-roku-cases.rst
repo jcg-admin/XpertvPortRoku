@@ -359,3 +359,12 @@ posición de aterrizaje no cuenta como avance. Pausar conserva su
 regla de retiro. Estas comprobaciones usan temporizadores y eventos
 controlados y no califican el orden nativo ni las señales de imagen
 y audio del dispositivo.
+
+El saldo de seis segundos se comparte al cambiar de índice o de
+variante nativa. Agotado ese saldo, no se abre otra sonda opaca,
+pero se conserva una ruta directa con formato explícito. El ciclo
+se cierra sólo con dos posiciones crecientes del intento vigente,
+sin contar una primera notificación o el aterrizaje de un salto;
+una interrupción posterior puede iniciar otro ciclo. Se mantiene
+pendiente el caso de una Task que no publica ningún callback, que no
+equivale a un timeout de su solicitud HTTP.
