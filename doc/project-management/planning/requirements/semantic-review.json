@@ -1556,6 +1556,20 @@
       "indexed_sha256": "3d7cd47c3401166a65475302cbea93758ff6d6ff982fa6d03a53be7f7ead5734",
       "disposition": "known_test_boundary",
       "basis": "R01-04 conserva cinco de seis proyecciones iguales y 24 pares: testigo hipotético discrimina; SEM-01/02 no lo acredita en respuesta nativa ni impone 25 s."
+    },
+    {
+      "unit": "XPR-KU-00413",
+      "path": "doc/engineering/package-admission.rst",
+      "indexed_sha256": "3057a1f129268aad11d69eebe6b23d09fdbe29f0a05e30768ed209c02b0f68ae",
+      "disposition": "retained_historical",
+      "basis": "El registro candidato de Q01-03 distingue CLI, API directa y check-only. Los controles sintéticos de staging, limpieza y rechazo no prueban procedencia independiente del dict de la API directa ni confieren autorización; no se adjudica admisión BLD07."
+    },
+    {
+      "unit": "XPR-KU-00433",
+      "path": "doc/engineering/package-admission.rst",
+      "indexed_sha256": "b39a5a75e0f8c62d2fb36353718604bdaab180dd12fe6f2d6d55ffe7e99e4d9c",
+      "disposition": "retained_historical",
+      "basis": "El registro candidato de Q01-04 conserva tres fallas RED y cinco pruebas GREEN del modelo puro. La verificación del digest esperado en CLI no confiere autoridad y no acredita la procedencia independiente del dict que recibe la API directa; BLD07 y CST01–CST07 siguen fuera de esta revisión."
     }
   ],
   "bounded_replay": {
