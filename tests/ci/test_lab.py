@@ -2,7 +2,7 @@
 
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import shutil
 import subprocess
 import sys
@@ -29,6 +29,8 @@ class PrivateLabTests(unittest.TestCase):
         self.script = self.repo / "build/ci/lab.sh"
         if SCRIPT.is_file():
             shutil.copyfile(SCRIPT, self.script)
+            helper = SCRIPT.with_name("python_path.sh")
+            shutil.copyfile(helper, self.script.with_name(helper.name))
         self.out = self.custody / "XuperTV-Roku-2.0.57.zip"
         self.evidence = self.custody / "gate evidence.json"
         self.contract = self.custody / "construction contract.json"
@@ -57,7 +59,7 @@ class PrivateLabTests(unittest.TestCase):
                    ARGV_TRACE=str(self.argv_trace), XPR_EXECUTION_LANE="private")
         env.update(changes)
         return subprocess.run(
-            ["sh", self.script, REVISION, evidence or self.evidence, contract or self.contract, DIGEST,
+            ["sh", self.script.as_posix(), REVISION, evidence or self.evidence, contract or self.contract, DIGEST,
              self.out if output is None else output],
             cwd=self.root, env=env, capture_output=True, timeout=10,
         )
@@ -96,6 +98,11 @@ class PrivateLabTests(unittest.TestCase):
         self.out.write_bytes(b"previous custody")
         self.assertEqual(self.invoke().returncode, 2)
         self.assertEqual(self.out.read_bytes(), b"previous custody")
+        indirect = self.custody / ".." / self.repo.name / "inside.zip"
+        result = self.invoke(indirect)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn(b"outside the checkout", result.stderr)
+        self.assertFalse(self.trace.exists())
         alias = self.root / "indirect checkout"
         try:
             alias.symlink_to(self.repo, target_is_directory=True)
@@ -126,42 +133,58 @@ class PrivateLabTests(unittest.TestCase):
             tool.chmod(0o755)
         return dict(PATH=str(tools) + os.pathsep + os.environ["PATH"], MODEL_ROOT=str(self.root))
 
+    def windows_fixture_path(self, path):
+        if os.name == "nt":
+            return PureWindowsPath(path)
+        return PureWindowsPath("D:/") / path.relative_to(self.root).as_posix()
+
+    def windows_test_environment(self):
+        if os.name == "nt":
+            return {}
+        return self.windows_model()
+
     def test_git_bash_native_paths_preserve_arguments_and_gate_codes(self):
-        env = self.windows_model()
-        env["PYTHON"] = r"D:\python fixture"
-        evidence = r"D:\private custody\gate evidence.json"
-        contract = r"D:\private custody\construction contract.json"
-        for output in (r"D:\private custody\XuperTV-Roku-2.0.57.zip",
-                       "D:/private custody/XuperTV-Roku-2.0.57.zip", self.out):
+        env = self.windows_test_environment()
+        env["PYTHON"] = str(self.windows_fixture_path(self.python))
+        evidence = self.windows_fixture_path(self.evidence)
+        contract = self.windows_fixture_path(self.contract)
+        destination = self.windows_fixture_path(self.out)
+        posix_output = self.out
+        if os.name == "nt":
+            posix_output = subprocess.check_output(
+                ["cygpath", "-au", "--", str(destination)], text=True
+            ).strip()
+        for output in (str(destination), destination.as_posix(), posix_output):
             with self.subTest(output=output):
-                result = self.invoke(output, evidence=evidence, contract=contract, **env)
+                result = self.invoke(output, evidence=str(evidence), contract=str(contract), **env)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(self.trace.read_text().splitlines(),
                                  ["check-authority", "supervised_lab", "package"])
-                self.assertEqual(self.argv_trace.read_text().splitlines(), [
-                    "D:/checkout with spaces/build/roku/verify_qualification_gate.py",
-                    "D:/private custody/gate evidence.json",
-                    "D:/private custody/gate evidence.json",
-                    "D:/private custody/construction contract.json",
-                    "D:/private custody/XuperTV-Roku-2.0.57.zip",
-                ])
+                expected = [
+                    self.windows_fixture_path(self.repo / "build/roku/verify_qualification_gate.py"),
+                    evidence, evidence, contract, destination,
+                ]
+                received = self.argv_trace.read_text().splitlines()
+                self.assertTrue(all("/" in item and "\\" not in item for item in received))
+                self.assertEqual([PureWindowsPath(item) for item in received], expected)
                 self.trace.unlink()
                 self.argv_trace.unlink()
         for key, code, stages in (("FAIL_PACKAGING", 7, ["check-authority"]),
                                   ("FAIL_LAB", 8, ["check-authority", "supervised_lab"])):
-            result = self.invoke(output, evidence=evidence, contract=contract,
+            result = self.invoke(str(destination), evidence=str(evidence), contract=str(contract),
                                  **env, **{key: "yes"})
             self.assertEqual(result.returncode, code, result.stderr)
             self.assertEqual(self.trace.read_text().splitlines(), stages)
             self.trace.unlink()
 
     def test_git_bash_refuses_unsafe_paths_before_gate(self):
-        env = self.windows_model()
+        env = self.windows_test_environment()
+        drive = self.windows_fixture_path(self.out).drive
         for output, reason in (
-            (r"D:relative.zip", "Usage:"),
+            (drive + "relative.zip", "Usage:"),
             (r"\\server\share\lab.zip", "Usage:"),
-            (r"D:\checkout with spaces\inside.zip", "outside the checkout"),
-            ("D:\\private custody\\", "Usage:"),
+            (str(self.windows_fixture_path(self.repo / "inside.zip")), "outside the checkout"),
+            (str(self.windows_fixture_path(self.custody)) + "\\", "Usage:"),
         ):
             with self.subTest(output=output):
                 result = self.invoke(output, **env)

@@ -60,14 +60,9 @@ if [ -e "$output" ] || [ -L "$output" ]; then
 fi
 
 recipe=$root/build/roku/plan_package.sh
-python=${PYTHON:-python3}
+python=$(sh "$root/build/ci/python_path.sh" "${PYTHON:-python3}")
 gate=$root/build/roku/verify_qualification_gate.py
 if [ "$windows_shell" = true ]; then
-    case "$python" in
-        [A-Za-z]:/*|[A-Za-z]:\\*)
-            python=$(cygpath -au -- "$python") || deny 'Cannot convert Windows Python executable'
-            ;;
-    esac
     # Las rutas para intérpretes nativos no dependen de heurísticas de MSYS.
     evidence=$(cygpath -am -- "$evidence") || deny 'Cannot convert Windows evidence path'
     contract=$(cygpath -am -- "$contract") || deny 'Cannot convert Windows authorization path'
