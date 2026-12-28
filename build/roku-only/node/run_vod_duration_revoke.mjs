@@ -12,12 +12,16 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs, "Usage: node run_vod_duration_owner.mjs SOURCE BRS");
+assert.ok(source && brs && ["red", "green", "registration-red", "registration-green", undefined].includes(phase),
+  "Usage: node run_vod_duration_revoke.mjs SOURCE BRS [phase]");
+const registration = phase?.startsWith("registration-") ?? false;
 const read = (path) => readFileSync(join(source, path), "utf8");
 const durationProbe = read("components/VodDurationProbe.brs");
 const player = read("components/VideoPlayer.brs");
 const parts = [
   ...["StopVodDurTask", "OnVodDurDone"].map((name) => routine(durationProbe, name)),
+  ...(registration ? [routine(durationProbe, "StartVodDurTask").replace('CreateObject("roSGNode", "VodDurTask")', "CreateDurationFixtureTask()")] : []),
+  `function CheckVodDurationRegistration() as Boolean\nreturn ${registration}\nend function`,
   routine(player, "CurPos"),
   readFileSync(new URL("VodDurationRevokeFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
@@ -32,8 +36,10 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, phase === "red" ? ["FAIL","PASS"] : ["PASS","PASS"]);
-  assert.match(result.stdout, phase === "red" ? /FAILURES= 1\s*$/ : /FAILURES= 0\s*$/);
+  const expected = phase === "red" ? ["FAIL", "PASS"] : ["PASS", "PASS"];
+  if (registration) expected.push("PASS", phase === "registration-red" ? "FAIL" : "PASS", "PASS");
+  assert.deepEqual(outcomes, expected);
+  assert.match(result.stdout, new RegExp(`FAILURES= ${expected.filter(x => x === "FAIL").length}\\s*$`));
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
