@@ -24,3 +24,23 @@ prueba diario, selección y recuperación con un doble de identidad y
 archivos reales. Los casos del adaptador Windows no se ejecutaron;
 cualificación nativa pendiente. No se afirma recuperar cambios D02/R02
 de los que no se dispone de objeto Git o entrega material.
+
+Efecto sobre la RTM
+-------------------
+
+La referencia aparece como objeto ausente en el expediente de nueva
+reproducción y quedó fijada como ``required_live_ancestor`` en
+``requirements/reconciliation.json`` desde ``d64f05f9``. La declaración es
+rastreable en Git; no aporta por sí sola el objeto ni su cadena de padres.
+Dirección también constató que el objeto falta en su repositorio
+integrado no superficial. En el repositorio de desarrollo,
+``git merge-base --is-ancestor`` devolvió 128 (objeto no disponible),
+no 1 (ascendencia descartada con objetos presentes).
+
+Se conserva la vista previa aun cuando el libro pase sus verificaciones
+de estructura, celdas y fórmulas. Para resolver la ascendencia, primero
+se necesita un original de procedencia autorizada con el mismo SHA y su
+cadena; verificarlo en un repositorio aislado y comprobar la relación
+contra el corte exacto. Si se propone operar sobre otra genealogía, se
+requiere una decisión explícita de Dirección. No sustituir el SHA ni
+promover el libro con base en la nueva reproducción.
