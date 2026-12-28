@@ -11,12 +11,14 @@ function routine(data, symbol) {
   return matches[0][0];
 }
 
-const [source, brs] = process.argv.slice(2);
-assert.ok(source && brs, "Usage: node run_playback_status_projection.mjs SOURCE BRS");
+const [source, brs, phase = "green"] = process.argv.slice(2);
+assert.ok(source && brs && ["red", "green"].includes(phase), "Usage: node run_playback_status_projection.mjs SOURCE BRS [red|green]");
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/PlaybackStatusProjection.brs");
+const layout = read("components/VideoViewportLayout.brs");
 const parts = [
   routine(player, "SetPlaybackUiState"),
+  ...["OnDisplayMode", "ApplyScreenFormat", "ScreenFormats"].map((symbol) => routine(layout, symbol)),
   readFileSync(new URL("PlaybackStatusProjectionFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
@@ -30,9 +32,11 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, Array(8).fill("PASS"));
-  assert.match(result.stdout, /FAILURES= 0\s*$/);
-  console.log("SUMMARY 8 PASS 0 FAIL");
+  const expected = phase === "red" ? [...Array(8).fill("PASS"), "FAIL", "FAIL", "PASS", "FAIL", "PASS"] : Array(13).fill("PASS");
+  assert.deepEqual(outcomes, expected);
+  const fails = expected.filter((state) => state === "FAIL").length;
+  assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), "FAILURES= " + fails);
+  console.log(`SUMMARY ${13 - fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
