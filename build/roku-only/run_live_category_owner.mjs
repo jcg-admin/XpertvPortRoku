@@ -8,7 +8,11 @@ import {join,resolve} from "node:path";
 const [brs, source, phase="green"] = process.argv.slice(2);
 assert.ok(["red","local-red","green","recovery-red","start-red", "startup-malformed-red", "empty-envelope-red", "startup-task-red"].includes(phase));
 const app = readFileSync(source, "utf8");
-const bodies = ["OnItemsResp", "LoadItemsForCurrentCategory"].map(name => {
+const routines = ["OnItemsResp", "LoadItemsForCurrentCategory"];
+if (/^    RetireCatalogItemTask\(\)/m.test(app.match(/^sub LoadItemsForCurrentCategory\([^\n]*\)[\s\S]*?^end sub/m)?.[0] ?? "")) {
+  routines.push("RetireCatalogItemTask");
+}
+const bodies = routines.map(name => {
   const match = app.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "im"));
   assert.ok(match, name);
   return match[0];

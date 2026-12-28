@@ -540,12 +540,7 @@ sub MaybeLoadMoreVod()
     end if
 end sub
 sub LoadItemsForCurrentCategory()
-    m.vodFailedPage = invalid
-    m.vodRetryInFlight = false
-    previousTask = m.itemTask
-    m.itemTask = invalid
-    m.activeItemCacheKey = invalid
-    if previousTask <> invalid then previousTask.control = "STOP"
+    RetireCatalogItemTask()
     nav = m.NAV[m.navIdx]
     if m.categories.Count() = 0
         m.rawItems  = []
