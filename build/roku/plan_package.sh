@@ -35,6 +35,7 @@ if [ "$kind" != commit ] || [ "$resolved" != "$revision" ]; then
 fi
 
 python=$(sh "$root/build/ci/python_path.sh" "${PYTHON:-python3}")
+unset MSYS2_ARG_CONV_EXCL MSYS_NO_PATHCONV
 if [ "$mode" = check-authority ]; then
     exec "$python" -B "$root/build/roku/verify_qualification_gate.py" "$3" \
         --revision "$revision" --action packaging
@@ -50,7 +51,11 @@ if [ "$mode" = package ]; then
     fi
 fi
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/xpr-roku-package-plan.XXXXXX")
+temp_root=${TMPDIR:-/tmp}
+case $(uname -s) in
+    MINGW*|MSYS*|CYGWIN*) temp_root=$(cygpath -au -- "$temp_root") ;;
+esac
+work=$(mktemp -d "$temp_root/xpr-roku-package-plan.XXXXXX")
 trap 'rm -rf "$work"' 0
 trap 'exit 1' HUP INT TERM
 "$python" -B "$root/build/roku/prepare_sources.py" --revision "$revision" \

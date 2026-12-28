@@ -33,6 +33,7 @@ if [ -n "$(git status --porcelain)" ]; then
 fi
 
 python=$(sh "$root/build/ci/python_path.sh" "${PYTHON:-python3}")
+unset MSYS2_ARG_CONV_EXCL MSYS_NO_PATHCONV
 git diff --check "$base..$head"
 git fsck --strict --no-dangling
 "$python" -B .agents/tools/git_gate.py "$base..$head"
