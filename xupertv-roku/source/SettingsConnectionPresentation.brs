@@ -1,14 +1,12 @@
-function BuildSettingsConnectionPresentation(hasSample as Boolean, online as Dynamic) as Object
+function BuildSettingsConnectionPresentation(linked as Dynamic, online as Dynamic) as Object
     status = "no disponible"
-    if hasSample
-        if online
-            status = "con conexión"
-        else
-            status = "sin conexión"
-        end if
-    end if
+    if online = true then status = "con conexión"
+    if online = false then status = "sin conexión"
+    localPrefix = ""
+    if linked = true then localPrefix = "Red local: con enlace. "
+    if linked = false then localPrefix = "Red local: sin enlace. "
     return {
-        networkText: "Internet (estado guardado por Roku): " + status + "."
+        networkText: localPrefix + "Internet (estado guardado por Roku): " + status + "."
         limitsText: "Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor."
     }
 end function

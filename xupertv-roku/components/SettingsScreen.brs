@@ -47,10 +47,13 @@ sub OnSettingsShown(event as Object)
     HighlightSettings()
 end sub
 sub ShowConnectionSnapshot(deviceInfo as Object)
-    hasSample = deviceInfo <> invalid
+    linked = invalid
     online = invalid
-    if hasSample then online = deviceInfo.GetInternetStatus()
-    presentation = BuildSettingsConnectionPresentation(hasSample, online)
+    if deviceInfo <> invalid
+        linked = deviceInfo.GetLinkStatus()
+        online = deviceInfo.GetInternetStatus()
+    end if
+    presentation = BuildSettingsConnectionPresentation(linked, online)
     m.top.FindNode("networkDiagnostic").text = presentation.networkText
     m.top.FindNode("observabilityDiagnostic").text = presentation.limitsText
 end sub
