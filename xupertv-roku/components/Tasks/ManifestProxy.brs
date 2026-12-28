@@ -266,6 +266,18 @@ sub IngestManifest(body as String, origin as String)
     m.lastIngestHasMedia = false
     declaredDisc = false
     declaredEnd = false
+    declaredVersion = false
+    previousVersion = invalid
+    previousVersionLine = ""
+    if m.hasServedMedia = true and m.headerTpl <> invalid
+        for each oldLine in m.headerTpl.Split(Chr(10))
+            if Left(oldLine, 15) = "#EXT-X-VERSION:"
+                previousVersion = HlsSafeRangeInteger(Mid(oldLine, 16))
+                previousVersionLine = oldLine
+                exit for
+            end if
+        end for
+    end if
     lines = body.Split(Chr(10))
     header  = ""
     pending = ""      ' tags del segmento en curso (#EXT-SEGMENT, #EXTINF)
@@ -313,6 +325,9 @@ sub IngestManifest(body as String, origin as String)
                 end if
                 header = header + ln + Chr(10)
             else if Left(ln, 15) = "#EXT-X-VERSION:"
+                declaredVersion = true
+                incomingVersion = HlsSafeRangeInteger(Mid(ln, 16))
+                if previousVersion <> invalid and incomingVersion <> invalid and incomingVersion < previousVersion then ln = previousVersionLine
                 header = header + ln + Chr(10)
             else if Left(ln, 7) = "#EXTM3U" or Left(ln, 7) = "#EXT-X-"
                 if not sawSeg
@@ -374,6 +389,8 @@ sub IngestManifest(body as String, origin as String)
     end for
     ' Una lista atrasada no debe cambiar los metadatos de la ventana vigente.
     if m.nextIdx > nextBefore
+        ' La ventana aún puede contener bloques admitidos bajo la versión previa.
+        if previousVersion <> invalid and not declaredVersion then header = header + previousVersionLine + Chr(10)
         if header <> "" then m.headerTpl = header
         if declaredDisc then m.emitDiscSeq = true
         m.windowEnded = declaredEnd
