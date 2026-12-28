@@ -2,7 +2,15 @@ function IsFormatError() as Boolean
     return false
 end function
 function TryNextVodVariant(reason as String) as Boolean
-    return false
+    if m.watchRecoveryMode <> true then return false
+    m.recoveryCalls = m.recoveryCalls + 1
+    m.recoveryReason = reason
+    if m.recoveryAvailable <> true then return false
+    m.vodIgnoreTerminal = true
+    m.vodSourceInstalled = false
+    m.playingVod = false
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    return true
 end function
 sub CapturePlaybackError()
     m.captures = m.captures + 1
@@ -40,6 +48,11 @@ sub Main()
     duration = TimeoutNode("duration")
     m.tsProxyTask = proxy
     m.vodDurTask = duration
+    if TestWatchRecovery()
+        CheckWatchRecovery()
+        print "FAILURES=";m.failures
+        return
+    end if
     if TestZeroStartup()
         CheckZeroStartup()
         print "FAILURES=";m.failures
@@ -114,3 +127,49 @@ sub CheckZeroStartup()
         end if
     end for
 end sub
+
+sub CheckWatchRecovery()
+    m.watchRecoveryMode = true
+    m.audioMenuPlaybackSerial = 4
+    m.recoveryCalls = 0
+    m.recoveryAvailable = true
+    timer = PrepareWatchRecovery("startup", 0)
+    OnVodWatchdog(TimeoutEvent(timer))
+    check_value("Owned startup expiry schedules one admitted direct variant", true, m.recoveryCalls = 1 and m.recoveryReason = "startup_timeout" and m.vodPlaybackState = "PLAYBACK_LOADING")
+    check_value("Outgoing renderer stops without reporting terminal failure", true, m.video.control = "stop" and m.video.content = invalid and m.vodSourceInstalled = false and m.top.lastErrorDetail = invalid)
+    OnVodWatchdog(TimeoutEvent(timer))
+    check_value("Duplicate startup expiry cannot schedule another route", true, m.recoveryCalls <= 1)
+    m.recoveryCalls = 0
+    timer = PrepareWatchRecovery("buffering", 0)
+    m.vodRetryProgress = {position:3}
+    OnVodWatchdog(TimeoutEvent(timer))
+    check_value("Rebuffer at zero after prior advance stays terminal", true, m.recoveryCalls = 0 and m.top.lastErrorDetail = "vod_timeout_buffering")
+    m.recoveryCalls = 0
+    m.recoveryAvailable = false
+    timer = PrepareWatchRecovery("buffering", 0)
+    OnVodWatchdog(TimeoutEvent(timer))
+    check_value("Initial buffering checks alternatives before reporting exhaustion", true, m.recoveryCalls = 1 and m.top.lastErrorDetail = "vod_timeout_buffering")
+    m.recoveryCalls = 0
+    timer = PrepareWatchRecovery("startup", 0)
+    m.vodPlaybackState = "PLAYBACK_FAILED"
+    m.top.lastErrorDetail = "access_denied"
+    OnVodWatchdog(TimeoutEvent(timer))
+    check_value("Terminal access denial never schedules a replacement", true, m.recoveryCalls = 0 and m.top.lastErrorDetail = "access_denied")
+end sub
+
+function PrepareWatchRecovery(kind as String, position as Integer) as Object
+    m.top = {}
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.video.content = {}
+    m.video.position = position
+    m.video.state = "buffering"
+    m.vodSourceInstalled = true
+    m.playingVod = true
+    m.vodRetryProgress = invalid
+    timer = TimeoutNode("startup")
+    timer.vodGeneration = m.vodGen
+    timer.playbackAttempt = m.audioMenuPlaybackSerial
+    timer.watchKind = kind
+    m.vodWatchTimer = timer
+    return timer
+end function
