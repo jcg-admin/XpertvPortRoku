@@ -304,8 +304,16 @@ sub IngestManifest(body as String, origin as String)
             else if Left(ln, 22) = "#EXT-X-MEDIA-SEQUENCE:"
                 sequenceText = Mid(ln, 23)
                 sourceSeq = -1&
-                ' Dieciocho dígitos dejan margen para avanzar sin desbordar Int64.
-                if Len(sequenceText) > 0 and Len(sequenceText) <= 18
+                firstDigit = 1
+                while firstDigit < Len(sequenceText) and Mid(sequenceText, firstDigit, 1) = "0"
+                    firstDigit = firstDigit + 1
+                end while
+                sequenceText = Mid(sequenceText, firstDigit)
+                ' Reservar un incremento por línea evita desbordar el Int64.
+                sequenceLimit = 9223372036854775807& - lines.Count()
+                limitText = sequenceLimit.ToStr()
+                sequenceLength = Len(sequenceText)
+                if sequenceLength > 0 and (sequenceLength < Len(limitText) or (sequenceLength = Len(limitText) and sequenceText <= limitText))
                     parsedSequence = 0&
                     for digitIndex = 1 to Len(sequenceText)
                         digit = Asc(Mid(sequenceText, digitIndex, 1)) - 48
