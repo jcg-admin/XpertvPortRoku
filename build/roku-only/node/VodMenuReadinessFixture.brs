@@ -75,6 +75,7 @@ sub Main()
         check_value("An old menu choice cannot fetch captions before Bridge installs", true, m.loadedSubtitles = 0 and m.subLangIdx = -1)
         m.loadedSubtitles = 0
         m.bridgeTask = invalid
+        m.vodSourceInstalled = true
         ApplySubChoice({kind:"srt",idx:0,url:"fixture.srt",label:"fixture"})
         check_value("Installed session can still select the title caption", true, m.loadedSubtitles = 1 and m.subLangIdx = 0)
     end if

@@ -8,7 +8,11 @@ function GetSubChoices() as Object
     items = []
     offActive = (m.subLangIdx < 0 and SafeStr(m.nativeSubTrack) = "")
     items.Push({ kind: "off", label: "Apagados (Off)", active: offActive })
-    if Type(m.vodSubs) = "roArray" and (m.osdMode <> "vod" or (m.probeTask = invalid and m.bridgeTask = invalid))
+    if m.osdMode = "vod"
+        if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return items
+        if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return items
+    end if
+    if Type(m.vodSubs) = "roArray"
         for i = 0 to m.vodSubs.Count() - 1
             s = m.vodSubs[i]
             if Type(s) = "roAssociativeArray"
@@ -62,6 +66,10 @@ end function
 
 sub ApplySubChoice(it as Object)
     if it = invalid then return
+    if m.osdMode = "vod" and (it.kind = "native" or it.kind = "srt")
+        if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
+        if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
+    end if
     if it.kind = "off"
         m.subLangIdx = -1
         m.nativeSubTrack = ""
@@ -70,7 +78,6 @@ sub ApplySubChoice(it as Object)
         if m.video.HasField("subtitleTrack") then m.video.subtitleTrack = ""
         FlashAV("Subtítulos: Apagados")
     else if it.kind = "srt"
-        if m.osdMode = "vod" and (m.probeTask <> invalid or m.bridgeTask <> invalid) then return
         m.nativeSubTrack = ""
         if m.video.HasField("globalCaptionMode") then m.video.globalCaptionMode = "Off"
         if m.video.HasField("subtitleTrack") then m.video.subtitleTrack = ""
