@@ -1,21 +1,27 @@
 sub CycleSub()
-    n = 0
-    if m.vodSubs <> invalid then n = m.vodSubs.Count()
-    if n = 0
+    if Type(m.vodSubs) <> "roArray" then
         FlashAV("Sin subtítulos")
         return
     end if
-    m.subLangIdx = m.subLangIdx + 1
-    if m.subLangIdx >= n
-        m.subLangIdx = -1
-        SubOff()
-        FlashAV("Subtítulos: Off")
-    else
-        sub_ = m.vodSubs[m.subLangIdx]
-        lang = SafeStr(sub_.lang)
-        FlashAV("Subtítulos: " + LangName(lang))
-        LoadSub(SafeStr(sub_.url))
+    if m.vodSubs.Count() = 0
+        FlashAV("Sin subtítulos")
+        return
     end if
+    for index = m.subLangIdx + 1 to m.vodSubs.Count() - 1
+        track = m.vodSubs[index]
+        if Type(track) = "roAssociativeArray"
+            url = CaptionFieldText(track.url)
+            if url <> ""
+                m.subLangIdx = index
+                FlashAV("Subtítulos: " + LangName(CaptionFieldText(track.lang)))
+                LoadSub(url)
+                return
+            end if
+        end if
+    end for
+    m.subLangIdx = -1
+    SubOff()
+    FlashAV("Subtítulos: Off")
 end sub
 function CreateSubtitleCache() as Object
     cache = {}
