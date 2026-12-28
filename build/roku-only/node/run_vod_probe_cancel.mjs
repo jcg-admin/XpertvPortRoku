@@ -23,7 +23,7 @@ try {
   const probe = usesBudget
     ? 'function FixtureTryHead(url as String, headers as Dynamic) as Boolean\nreturn TryHead(url, headers, {TotalMilliseconds:FixtureElapsed}) = "accepted"\nend function'
     : 'function FixtureTryHead(url as String, headers as Dynamic) as Boolean\nreturn TryHead(url, headers)\nend function';
-  const related = [...task.matchAll(/^(function|sub) (?:VodFormatForContentType|VodReadConsistentMime|LogVodCdnResponse)\([^\n]*\)[\s\S]*?^end \1/gm)]
+  const related = [...task.matchAll(/^(function|sub) (?:VodFormatForContentType|VodReadConsistentMime|VodHasExplicitZeroLength|LogVodCdnResponse)\([^\n]*\)[\s\S]*?^end \1/gm)]
     .map(match => match[0]);
   writeFileSync(program, [entry, ...related, probe, check, fixture("check_value.brs")].join("\n"));
   const run = spawnSync(resolve(brs), ["-r", dir, program], {encoding:"utf8", timeout:15000});
@@ -32,7 +32,7 @@ try {
   assert.equal(run.stderr, "");
   process.stdout.write(run.stdout);
   const marks = [...run.stdout.matchAll(/^(PASS|FAIL) /gm)].map((row) => row[1]);
-  assert.deepEqual(marks, [phase === "red" ? "FAIL" : "PASS", "PASS", "PASS", "PASS"]);
+  assert.deepEqual(marks, [phase === "red" ? "FAIL" : "PASS", "PASS", "PASS", "PASS", "PASS"]);
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }

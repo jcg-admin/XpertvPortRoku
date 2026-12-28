@@ -17,7 +17,7 @@ function FakeWait() as Dynamic
     return m.event
 end function
 function CompleteResponse() as Integer
-    return 206
+    return m.responseCode
 end function
 sub Main()
     m.failures = 0
@@ -30,9 +30,12 @@ sub Main()
     outcome = TryHead("http://fixture.invalid/test", invalid)
     check_value("Timeout still cancels the unfinished probe", true, not outcome and m.transfer.cancels = 1)
     m.transfer.cancels = 0
-    m.event = {GetResponseCode:CompleteResponse, GetResponseHeaders:FixtureHeaders, GetResponseHeadersArray:FixtureHeadersArray}
+    m.event = {responseCode:206, GetResponseCode:CompleteResponse, GetResponseHeaders:FixtureHeaders, GetResponseHeadersArray:FixtureHeadersArray}
     outcome = TryHead("http://fixture.invalid/test", invalid)
     check_value("Completed range probe succeeds without cancellation", true, outcome and m.transfer.cancels = 0)
+    m.event.responseCode = 200
+    outcome = TryHead("http://fixture.invalid/test", invalid)
+    check_value("Completed full probe succeeds without cancellation", true, outcome and m.transfer.cancels = 0)
     m.transfer.starts = false
     outcome = TryHead("http://fixture.invalid/test", invalid)
     check_value("Failed start does not cancel a nonexistent request", true, not outcome and m.transfer.cancels = 0)
