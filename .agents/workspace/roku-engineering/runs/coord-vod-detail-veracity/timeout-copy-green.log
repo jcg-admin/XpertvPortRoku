@@ -1,0 +1,7 @@
+PASS {"actual":true,"expected":true,"label":"Generic VOD format error does not identify an unmeasured codec"}
+PASS {"actual":true,"expected":true,"label":"Error help only suggests available actions"}
+PASS {"actual":true,"expected":true,"label":"Panel buttons describe their destination"}
+PASS {"actual":"Error al cargar contenido","expected":"Error al cargar contenido","label":"Other VOD load failures retain their existing help"}
+PASS {"actual":true,"expected":true,"label":"A known startup timeout describes the attempted stage"}
+PASS {"actual":true,"expected":true,"label":"A source-resolution timeout does not blame the video decoder"}
+PASS {"actual":true,"expected":true,"label":"Unknown detail is neither echoed nor treated as measured timeout"}

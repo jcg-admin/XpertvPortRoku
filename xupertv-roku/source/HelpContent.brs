@@ -1,4 +1,4 @@
-function Help_Get(code as String) as Object
+function Help_Get(code as String, detail = "" as String) as Object
     title = "Error desconocido"
     description = "La operación no pudo completarse."
     cause = "La aplicación recibió una respuesta o un estado inesperado."
@@ -18,6 +18,13 @@ function Help_Get(code as String) as Object
         description = "La película o episodio no pudo iniciar correctamente."
         cause = "El servidor tardó demasiado, la conexión falló o el archivo llegó incompleto."
         action = "Usa Reintentar una vez. Si vuelve a fallar, prueba otro título y revisa tu conexión."
+        if detail = "vod_timeout_startup"
+            title = "El video no inició a tiempo"
+            description = "No se confirmó avance de reproducción dentro del tiempo de espera."
+        else if detail = "vod_timeout_portal"
+            title = "La fuente tardó en responder"
+            description = "Venció el tiempo para preparar el enlace, antes de iniciar el video."
+        end if
     else if code = "VOD-003"
         title = "Fuente de video no disponible"
         description = "Ninguna de las fuentes autorizadas respondió correctamente."

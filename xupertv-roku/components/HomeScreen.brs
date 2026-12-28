@@ -2835,7 +2835,7 @@ sub RenderVodDetail()
     end if
 end sub
 sub RenderVodErrorPanel(g as Object)
-    help = Help_Get(m.vodErrorCode)
+    help = Help_Get(m.vodErrorCode, SafeStr(m.vodErrorDetail))
     shade = g.CreateChild("Rectangle")
     shade.width = 1920 : shade.height = 1080 : shade.color = "0x00000099"
     panel = g.CreateChild("Rectangle")
@@ -3562,8 +3562,9 @@ sub OnPlayerState(event as Object)
         if m.vodErrorActive then return
         m.vodErrorActive = true
         m.vodRetrySnapshot = m.player.CallFunc("GetVodRetrySnapshot")
+        detail = m.player.lastErrorDetail
         ClosePlayer()
-        ShowVodPlaybackError(false)
+        ShowVodPlaybackError(false, detail)
     else if (state = "stopped" or state = "closed" or state = "finished") and m.player.visible
         if state <> m.player.state and not IsLiveSection(m.NAV[m.navIdx].id) then return
         if liveFull and not m.switchingLive and m.recoveryState <> "FAILED"
@@ -3573,7 +3574,8 @@ sub OnPlayerState(event as Object)
         if not m.switchingLive then ClosePlayer()
     end if
 end sub
-sub ShowVodPlaybackError(formatError as Boolean)
+sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
+    m.vodErrorDetail = detail
     m.vodErrorFormat = formatError
     m.vodErrorCode = Tern(formatError, "VOD-005", "VOD-002")
     m.vodErrorChoice = 0
