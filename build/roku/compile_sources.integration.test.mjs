@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
@@ -112,4 +112,29 @@ test("Real BSC validates independent projects from one exact Git revision",
       assert.match(project.config_sha256, /^[a-f0-9]{64}$/);
     }
     assert.notEqual(report.projects[0].compile_input_sha256, report.projects[1].compile_input_sha256);
+  });
+
+test("Real BSC selects BootstrapScene without changing the tracked application entry",
+  { skip: !toolchain && "Set XPR_BSC_TOOLCHAIN to the locked installation" }, () => {
+    const cwd = new URL("../../", import.meta.url);
+    const git = spawnSync("git", ["rev-parse", "--verify", "HEAD^{commit}"], {
+      cwd, encoding: "utf8", timeout: 5_000,
+    });
+    assert.equal(git.status, 0, git.stderr);
+    const revision = git.stdout.trim();
+    const main = new URL("xupertv-app/src/source/Main.brs", cwd);
+    const original = readFileSync(main);
+    const result = spawnSync(process.execPath, [runner, "--toolchain", resolve(toolchain),
+      "--bootstrap-revision", revision], { encoding: "utf8", timeout: 45_000 });
+    assert.equal(result.status, 0, result.stderr);
+    const receipt = JSON.parse(result.stdout);
+    assert.equal(receipt.scope, "roku_bootstrap_host_source_compile");
+    assert.equal(receipt.source_revision, revision);
+    assert.equal(receipt.project, "xupertv-app");
+    assert.equal(receipt.entry_scene, "BootstrapScene");
+    assert.equal(receipt.runtime, "NOT_RUN");
+    assert.equal(receipt.package_generated || receipt.staging_written || receipt.deploy
+      || receipt.library_archive_present, false);
+    assert.notEqual(receipt.tracked_main_sha256, receipt.compiled_main_sha256);
+    assert.deepEqual(readFileSync(main), original);
   });

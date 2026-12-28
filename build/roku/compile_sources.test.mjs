@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { compilerArgs, flags, validatePolicy, validateProjectConfig, verifyLock } from "./compile_sources.mjs";
+import { bootstrapEntry, checkBootstrapMembers, compilerArgs, flags, validatePolicy, validateProjectConfig, verifyLock } from "./compile_sources.mjs";
 
 const policy = JSON.parse(readFileSync(new URL("compile-profile.json", import.meta.url), "utf8"));
 const locked = readFileSync(new URL("../toolchain/bsc/package-lock.json", import.meta.url));
@@ -66,4 +66,26 @@ test("Bootstrap validation selects exactly one commit and no other input mode", 
     ["--bootstrap-revision", revision, "--scene", "Other"]]) {
     assert.throws(() => flags(["--toolchain", ".", ...args]));
   }
+});
+
+test("Bootstrap entry changes only one canonical scene creation site", () => {
+  const legacy = 'sub Main()\r\n    scene = screen.CreateScene("MainScene")\r\nend sub\r\n';
+  assert.equal(bootstrapEntry(Buffer.from(legacy)).toString(), legacy.replace('"MainScene"', '"BootstrapScene"'));
+  for (const source of [legacy + legacy, legacy.replace('"MainScene"', '"Other"'),
+    legacy.replace("scene =", "other ="), legacy + "' CreateScene\n"]) {
+    assert.throws(() => bootstrapEntry(Buffer.from(source)), /exact legacy/);
+  }
+});
+
+test("Bootstrap source rejects extra projects, artifacts and missing files", () => {
+  const root = "src/components/BootstrapScene/BootstrapScene";
+  const members = ["bsconfig.json", "src/manifest", "src/source/Main.brs", root + ".brs", root + ".xml",
+    "src/images/icon_focus_hd.png", "src/images/icon_side_hd.png", "src/images/splash_fhd.jpg",
+    "src/images/splash_hd.jpg"];
+  checkBootstrapMembers([...members, "src/NOTICE.txt"]);
+  for (const other of ["src/lib/xupertv-lib.zip", "src/components/MainScene.xml", "src/source/Other.brs"]) {
+    assert.throws(() => checkBootstrapMembers([...members, other]), /exact bootstrap/);
+  }
+  assert.throws(() => checkBootstrapMembers(members.slice(1)), /exact bootstrap/);
+  assert.throws(() => checkBootstrapMembers([...members.slice(1), members[1]]), /exact bootstrap/);
 });

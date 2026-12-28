@@ -49,6 +49,7 @@ export function flags(argv) {
     options: {
       source: { type: "string" },
       "independent-revision": { type: "string" },
+      "bootstrap-revision": { type: "string" },
       toolchain: { type: "string" },
     },
     strict: true,
@@ -59,7 +60,14 @@ export function flags(argv) {
     if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error("Expected an exact Git commit");
     if (values.source !== undefined) throw new Error("Independent and composed inputs are separate");
   }
-  return { ...values, source: values.source ?? join(root, "xupertv-roku"), revision };
+  const bootstrapRevision = values["bootstrap-revision"];
+  if (bootstrapRevision !== undefined) {
+    if (!/^[a-f0-9]{40}$/.test(bootstrapRevision)) throw new Error("Expected an exact Git commit");
+    if (values.source !== undefined || revision !== undefined) {
+      throw new Error("Bootstrap validation requires its own exact Git input");
+    }
+  }
+  return { ...values, source: values.source ?? join(root, "xupertv-roku"), revision, bootstrapRevision };
 }
 
 function invoke(compiler, args, cwd) {
@@ -145,18 +153,49 @@ export function validateProjectConfig(bytes) {
   }
 }
 
-function compileIndependent(revision, compiler, common) {
+const bootstrapPrefix = "src/components/BootstrapScene/BootstrapScene";
+const bootstrapMembers = new Set([
+  "bsconfig.json", "src/manifest", "src/source/Main.brs", bootstrapPrefix + ".brs", bootstrapPrefix + ".xml",
+  "src/images/icon_focus_hd.png", "src/images/icon_side_hd.png",
+  "src/images/splash_fhd.jpg", "src/images/splash_hd.jpg",
+]);
+
+export function checkBootstrapMembers(paths) {
+  const members = paths.filter(path => path !== "src/NOTICE.txt");
+  if (members.length !== bootstrapMembers.size || new Set(members).size !== bootstrapMembers.size
+      || members.some(path => !bootstrapMembers.has(path))) {
+    throw new Error("Expected only the exact bootstrap host source members");
+  }
+}
+
+export function bootstrapEntry(bytes) {
+  const text = bytes.toString("utf8");
+  const site = /^([ \t]*scene = screen\.CreateScene\()"MainScene"(\)[ \t]*)(?=\r?$)/gm;
+  if (!Buffer.from(text).equals(bytes)
+      || [...text.matchAll(site)].length !== 1
+      || [...text.matchAll(/\bCreateScene\b/gi)].length !== 1) {
+    throw new Error("Expected one exact legacy MainScene creation site");
+  }
+  return Buffer.from(text.replace(site, '$1"BootstrapScene"$2'));
+}
+
+function compileIndependent(revision, compiler, common, bootstrap = false) {
   if (!/^[a-f0-9]{40}$/.test(revision) || git("cat-file", "-t", revision).toString().trim() !== "commit") {
     throw new Error("Expected an exact Git commit");
   }
   const workspace = mkdtempSync(join(tmpdir(), "xpr-independent-roku-"));
   try {
-    const projects = ["xupertv-app", "xupertv-lib"].map((project) => {
+    const projects = (bootstrap ? ["xupertv-app"] : ["xupertv-app", "xupertv-lib"]).map((project) => {
       const entries = git("ls-tree", "-rz", revision, "--", project).toString("utf8").split("\0");
+      if (bootstrap) checkBootstrapMembers(entries.filter(Boolean).map(entry => {
+        const separator = entry.indexOf("\t");
+        return separator < 0 ? "" : entry.slice(separator + 1 + project.length + 1);
+      }));
       const projectDir = join(workspace, project);
       const identities = new Map();
       const members = [];
       let configDigest;
+      let originalMainDigest;
       for (const entry of entries.filter(Boolean)) {
         const match = /^(\d+) (\w+) ([a-f0-9]{40})\t([^\n]+)$/.exec(entry);
         if (!match) throw new Error("Invalid Git project entry");
@@ -179,7 +218,19 @@ function compileIndependent(revision, compiler, common) {
           }
           identities.set(key, identity);
         }
-        const bytes = git("cat-file", "blob", oid);
+        let bytes = git("cat-file", "blob", oid);
+        if (bootstrap && name === "src/source/Main.brs") {
+          originalMainDigest = hash(bytes);
+          bytes = bootstrapEntry(bytes);
+        }
+        if (bootstrap && name === bootstrapPrefix + ".xml") {
+          const xml = bytes.toString("utf8");
+          if (!xml.includes('<component name="BootstrapScene" extends="Scene">')
+              || !xml.includes('uri="pkg:/components/BootstrapScene/BootstrapScene.brs"')
+              || /<!DOCTYPE|<!ENTITY/i.test(xml)) {
+            throw new Error("Expected the exact BootstrapScene declaration and script");
+          }
+        }
         const digest = hash(bytes);
         if (name === "bsconfig.json") {
           validateProjectConfig(bytes);
@@ -199,12 +250,18 @@ function compileIndependent(revision, compiler, common) {
       }
       invoke(compiler, compilerArgs(join(projectDir, "bsconfig.json")), projectDir);
       return { ...common, project, source_revision: revision, config_sha256: configDigest,
+        ...(bootstrap ? { entry_scene: "BootstrapScene", tracked_main_sha256: originalMainDigest,
+          compiled_main_sha256: members.find(([name]) => name === "src/source/Main.brs")[1],
+          runtime: "NOT_RUN", library_archive_present: false } : {}),
         manifest_sha256: members.find(([name]) => name === "src/manifest")[1],
         compile_input_files: members.length,
         compile_input_sha256: hash(JSON.stringify([common.compile_profile_sha256,
           compilerArgs("<tracked-config>"), members])),
       };
     });
+    if (bootstrap) {
+      return { scope: "roku_bootstrap_host_source_compile", ...projects[0] };
+    }
     return { scope: "independent_roku_project_source_compile", source_revision: revision, projects };
   } finally {
     rmSync(workspace, { recursive: true, force: true });
@@ -235,6 +292,9 @@ export function compileSources(options) {
     brighterscript: compilerVersion, lock_sha256: hash(lock),
     package_generated: false, staging_written: false, deploy: false, physical: "NOT_RUN",
   };
+  if (options.bootstrapRevision !== undefined) {
+    return compileIndependent(options.bootstrapRevision, compiler, result, true);
+  }
   if (options.revision !== undefined) {
     return compileIndependent(options.revision, compiler, result);
   }
