@@ -16,6 +16,40 @@ function Get-Sha256([string]$Path) {
     (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 
+function Get-VerifiedPythonInput([string]$Path) {
+    if ($Path -notmatch '^[A-Za-z]:[\\/]' -or [IO.Path]::GetExtension($Path) -ine '.exe') {
+        throw 'Python must be an absolute local .exe path from a trusted installation'
+    }
+    $canonical = [IO.Path]::GetFullPath($Path).Replace('/', '\')
+    if ($canonical -match '\\Microsoft\\WindowsApps\\') {
+        throw 'Python WindowsApps alias is not accepted; use the trusted interpreter executable'
+    }
+    try {
+        $resolved = (Resolve-Path -LiteralPath $canonical -ErrorAction Stop).ProviderPath
+        $entry = Get-Item -LiteralPath $resolved -ErrorAction Stop
+        $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($resolved))
+    } catch {
+        throw 'Python executable is missing or unreadable; use the trusted interpreter executable'
+    }
+    if ($resolved -match '\\Microsoft\\WindowsApps\\') {
+        throw 'Python WindowsApps alias is not accepted; use the trusted interpreter executable'
+    }
+    if ($resolved -notmatch '^[A-Za-z]:\\' -or $drive.DriveType -ne 'Fixed' -or
+        $entry.PSIsContainer -or ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw 'Python must be a real executable on a fixed local volume'
+    }
+    try {
+        $fileHash = Get-FileHash -LiteralPath $resolved -Algorithm SHA256 -ErrorAction Stop
+        $digest = $fileHash.Hash
+    } catch {
+        throw 'Python executable SHA-256 unavailable; verify that the interpreter is readable'
+    }
+    if ($digest -isnot [string] -or $digest -notmatch '^[a-fA-F0-9]{64}$') {
+        throw 'Python executable SHA-256 unavailable; verify that the interpreter is readable'
+    }
+    [pscustomobject]@{ path = $resolved; sha256 = $digest.ToLowerInvariant() }
+}
+
 function Invoke-VerificationProcess([string]$Executable, [string[]]$Arguments, [string]$Name, [int]$Seconds) {
     $start = New-Object Diagnostics.ProcessStartInfo
     $start.FileName = $Executable
@@ -127,15 +161,15 @@ while ($parent) {
 $release = (Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full' -Name Release).Release
 if ($release -isnot [int] -or $release -lt 528040) { throw '.NET Framework 4.8 or later is required' }
 $archive = (Resolve-Path -LiteralPath $SdkArchive).ProviderPath
-$pythonExe = (Resolve-Path -LiteralPath $Python).ProviderPath
+$pythonInput = Get-VerifiedPythonInput $Python
+$pythonExe = $pythonInput.path
 $package = (Resolve-Path -LiteralPath $Net48Package).ProviderPath
-foreach ($file in @($archive, $pythonExe, $package)) {
+foreach ($file in @($archive, $package)) {
     if ($file -notmatch '^[A-Za-z]:\\' -or -not (Test-Path -LiteralPath $file -PathType Leaf) -or
         [IO.DriveInfo]::new([IO.Path]::GetPathRoot($file)).DriveType -ne 'Fixed') {
         throw 'Provide local Windows tools and archives'
     }
 }
-if ([IO.Path]::GetExtension($pythonExe) -ine '.exe') { throw 'Python must be an explicit executable' }
 $sdkPinFile = Join-Path $repo 'build/toolchain/downloads.sha512'
 $sdkPin = @(Select-String -LiteralPath $sdkPinFile -Pattern '^([a-f0-9]{128})  dotnet-sdk-8\.0\.428-win-x64\.zip$')
 if ($sdkPin.Count -ne 1) { throw 'Missing or ambiguous Windows SDK pin' }
@@ -159,7 +193,7 @@ $receipt = [ordered]@{
     net48_release = $release
     sdk_version = '8.0.428'
     sdk_archive_sha512 = $expectedSdk
-    python_sha256 = (Get-Sha256 $pythonExe)
+    python_sha256 = $pythonInput.sha256
     net48_package_sha256 = $expectedPackage
     offline = 'OPERATOR_CONFIRMED'
     scope = $Scope
