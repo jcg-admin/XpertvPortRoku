@@ -342,6 +342,13 @@ falta o es ambigua, se muestra «Vista previa activa» y no se sintoniza
 la fila resaltada. Esto no verifica la navegación en pantalla completa
 ni acredita de forma independiente la protección por PIN.
 
+Durante la carga de otra categoría se conserva la tarjeta de la vista
+previa pública que sigue activa. La lista indica «Cargando canales»
+sin mostrar filas ni acciones de la categoría anterior; OK en la
+vista previa no actúa mientras la carga está pendiente. Esta prueba
+local cubrió 17 controles, sin cambiar los casos de vista protegida,
+sin dueño, pantalla completa o respuesta vacía o fallida.
+
 La prueba local distingue foco, selección y solicitud con datos
 sintéticos. En una prueba física autorizada, registra por separado
 la acción, el cambio de tarjeta y la reproducción observada, sin
@@ -527,6 +534,14 @@ codificador ni reproducción Roku. Para un pase Windows posterior,
 conserva elección de software o hardware, resultado de la prueba del
 encoder, fallback si ocurre y códec/contenedor de la salida sintética.
 No mezcles este resultado con la aceptación del ZIP Roku.
+
+
+Para la disponibilidad inicial de Bridge comprueba la lista y el
+primer segmento. Un tamaño distinto de cero no es suficiente: Bridge
+debe poder abrir el archivo en modo compartido y leer al menos un byte.
+Si el archivo no se puede leer temporalmente, el inicio sigue pendiente
+según el sondeo y plazo existentes. Esta comprobación no valida el
+contenido del segmento ni acredita decodificación o comportamiento NTFS.
 
 La salida por software se probó con video sintético: 1080p60 se redujo
 a 30 fps con AVC High 4.1 y AAC estéreo. Las cadencias 29.97, 25
