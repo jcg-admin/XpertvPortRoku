@@ -45,6 +45,17 @@ class PlanPackageTest(unittest.TestCase):
         self.assertEqual(receipt["native"], "NOT_RUN")
         self.assertEqual(list(self.work.iterdir()), [])
 
+    def test_open_and_recovery_share_transport_locator(self):
+        player = (ROOT / "xupertv-roku/components/VideoPlayer.brs").read_text(encoding="utf-8")
+        transport = (ROOT / "xupertv-roku/components/LiveManifestTransport.brs").read_text(
+            encoding="utf-8")
+        wiring = (ROOT / "xupertv-roku/components/VideoPlayer.xml").read_text(encoding="utf-8")
+        self.assertIn('uri="pkg:/components/LiveManifestTransport.brs"', wiring)
+        self.assertEqual(player.count("= LiveProxyPlaybackUrl()"), 2)
+        self.assertIn("PlayUrl(LiveProxyPlaybackUrl(), m.streamHeaders)", transport)
+        self.assertEqual(transport.count("function LiveProxyPlaybackUrl()"), 1)
+        self.assertNotIn("/live.m3u8", player)
+
     def test_authority_denial_produces_no_stage(self):
         evidence = self.work / "test_evidence.json"
         evidence.write_text(json.dumps({"revision": self.revision}))
