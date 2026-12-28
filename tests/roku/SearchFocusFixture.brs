@@ -82,5 +82,28 @@ sub Main()
         OnSearchClosed(MakeEvent(active, true))
         check_value("Intentionally cleared query is not submitted", 2, m.submitted.Count())
     end if
+    if IncludeCatalogCancelCase() then CheckCatalogCancel(active)
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckCatalogCancel(dialog as Object)
+    m.NAV = [{id:"vod"}, {id:"search"}]
+    m.navIdx = 0 : m.navCursor = 1
+    m.searchTargetIdx = 1
+    m.searchDlg = dialog
+    m.searchCancel = false
+    dialog.text = "do not submit"
+    m.itemTask = {control:"RUN"}
+    m.catTask = {control:"RUN"}
+    m.rawItems = [{contentId:"retained"}]
+    m.gridIdx = 0 : m.rowOffset = 2
+    m.vodFailedPage = 2
+    m.top.focusCount = 0
+    m.submitted = []
+    OnSearchButton(MakeEvent(dialog, 1))
+    OnSearchClosed(MakeEvent(dialog, true))
+    check_value("Cancel releases the dialog without entering the search route", true, m.searchDlg = invalid and m.searchTargetIdx = invalid and m.navIdx = 0 and m.submitted.Count() = 0)
+    check_value("Cancel leaves the current catalog requests and retry untouched", true, m.itemTask.control = "RUN" and m.catTask.control = "RUN" and m.vodFailedPage = 2)
+    OnSearchClosed(MakeEvent(dialog, true))
+    check_value("Duplicate close does not steal focus or change retained rows", true, m.top.focusCount = 1 and m.rawItems[0].contentId = "retained" and m.gridIdx = 0 and m.rowOffset = 2)
 end sub
