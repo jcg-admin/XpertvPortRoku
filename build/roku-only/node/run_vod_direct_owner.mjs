@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-duration", "green"].includes(phase),
+assert.ok(source && brs && ["red", "red-duration", "green", "owner-red", "owner-green"].includes(phase),
   "Usage: node run_vod_direct_owner.mjs SOURCE BRS red|red-duration|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -21,8 +21,11 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
+const ownerCase = phase.startsWith("owner-");
 const parts = [routine(player, "OnVodUrlSet"), routine(player, "StreamFormatForUrl"),
-  readFileSync(new URL("vod_direct_owner_fixture.brs", import.meta.url), "utf8"),
+  `function CheckDirectSourceOwnership() as Boolean\nreturn ${ownerCase}\nend function`,
+  `function ExpectedDirectSuccessorGeneration() as Integer\nreturn ${phase === "owner-red" ? 4 : 2}\nend function`,
+  readFileSync(new URL("VodDirectOwnerFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-direct-format-"));
 try {
@@ -34,11 +37,13 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 3 : phase === "red-duration" ? 1 : 0;
-  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS", "FAIL"]
-    : phase === "red-duration" ? ["PASS", "PASS", "PASS", "PASS", "FAIL"] : Array(5).fill("PASS"));
+  const expected = phase === "red" ? ["FAIL", "FAIL", "PASS", "PASS", "FAIL"]
+    : phase === "red-duration" ? ["PASS", "PASS", "PASS", "PASS", "FAIL"] : Array(5).fill("PASS");
+  if (ownerCase) expected.push(...Array(3).fill(phase === "owner-red" ? "FAIL" : "PASS"), "PASS");
+  assert.deepEqual(outcomes, expected);
+  const fails = expected.filter(outcome => outcome === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${5-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }

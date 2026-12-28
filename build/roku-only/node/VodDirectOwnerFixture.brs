@@ -36,11 +36,26 @@ sub Main()
     m.playingVod = true
     m.vodIgnoreTerminal = true
     current = "https://synthetic.invalid/current.mp4"
-    OnVodUrlSet({GetData:DirectUrl,url:current})
+    m.top.vodUrl = current
+    OnVodUrlSet({GetData:DirectUrl,url:m.top.vodUrl})
     check_value("New explicit VOD cannot inherit a deferred seek or subtitles", true, m.pendingVodSeek = 0 and m.preserveSubsOnPlay = false)
     check_value("New explicit VOD cannot recover with retired alternates", true, m.vodUrls = invalid and m.playingVod = false and m.vodIgnoreTerminal = false)
     check_value("New explicit VOD starts the intended native source", true, m.opened.url = current and m.opened.fmt = "mp4" and not m.opened.live)
     check_value("New explicit VOD increments its owner generation", 1, m.vodGen)
     check_value("Explicit VOD cannot carry retired duration into ContentNode", 0, m.opened.duration)
+    if CheckDirectSourceOwnership()
+        oldSource = "https://retired.invalid/old.mp4"
+        OnVodUrlSet({GetData:DirectUrl,url:oldSource})
+        check_value("Queued URL cannot reopen a retired source", current, m.opened.url)
+        check_value("An obsolete URL cannot revoke the current generation", 1, m.vodGen)
+
+        m.top.vodUrl = ""
+        OnVodUrlSet({GetData:DirectUrl,url:current})
+        check_value("A cleared direct source cannot be reopened by its queued notification", 1, m.vodGen)
+        m.top.vodUrl = "https://synthetic.invalid/next.ts"
+        OnVodUrlSet({GetData:DirectUrl,url:m.top.vodUrl})
+        check_value("The assigned successor still opens exactly once", true,
+            m.opened.url = m.top.vodUrl and m.opened.fmt = "ts" and m.vodGen = ExpectedDirectSuccessorGeneration())
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub

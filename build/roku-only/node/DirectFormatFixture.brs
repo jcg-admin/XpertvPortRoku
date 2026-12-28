@@ -29,12 +29,15 @@ sub Main()
     m.liveBadge = {}
     m.liveBadgeLbl = {}
     m.top = {vodTitle:"synthetic"}
-    OnVodUrlSet({GetData:DirectUrl,url:"https://synthetic.invalid/movie.MP4?media=.ts"})
+    m.top.vodUrl = "https://synthetic.invalid/movie.MP4?media=.ts"
+    OnVodUrlSet({GetData:DirectUrl,url:m.top.vodUrl})
     check_value("Explicit progressive MP4 is not routed as HLS", "mp4", m.opened.fmt)
-    OnVodUrlSet({GetData:DirectUrl,url:"https://synthetic.invalid/movie.ts#part"})
+    m.top.vodUrl = "https://synthetic.invalid/movie.ts#part"
+    OnVodUrlSet({GetData:DirectUrl,url:m.top.vodUrl})
     check_value("Progressive TS fragment does not hide the format", "ts", m.opened.fmt)
     master = "https://synthetic.invalid/fmp4/index.m3u8?segment=.mp4#part"
-    OnVodUrlSet({GetData:DirectUrl,url:master})
+    m.top.vodUrl = master
+    OnVodUrlSet({GetData:DirectUrl,url:m.top.vodUrl})
     check_value("HLS remains HLS irrespective of fMP4 query", "hls", m.opened.fmt)
     check_value("Actual request URI and non-live flag are unchanged", true, m.opened.url = master and not m.opened.live)
     print "FAILURES="; m.failures.ToStr()

@@ -30,18 +30,23 @@ sub Main()
     m.liveBadgeLbl = {}
     m.top = {vodTitle:"synthetic"}
     root = "https://synthetic.ts?token=.mp4"
-    OnVodUrlSet({GetData:DirectUrl,url:root})
+    m.top.vodUrl = root
+    OnVodUrlSet({GetData:DirectUrl,url:m.top.vodUrl})
     check_value("Authority suffix cannot turn an opaque root stream into TS", "hls", m.opened.fmt)
-    OnVodUrlSet({GetData:DirectUrl,url:"https://synthetic.mp4#part"})
+    m.top.vodUrl = "https://synthetic.mp4#part"
+    OnVodUrlSet({GetData:DirectUrl,url:m.top.vodUrl})
     check_value("Authority suffix cannot classify an opaque root as MP4", "hls", m.opened.fmt)
-    OnVodUrlSet({GetData:DirectUrl,url:"https://synthetic.ts/live.MP4?query=.ts"})
+    m.top.vodUrl = "https://synthetic.ts/live.MP4?query=.ts"
+    OnVodUrlSet({GetData:DirectUrl,url:m.top.vodUrl})
     check_value("Recognized absolute media path still determines container", "mp4", m.opened.fmt)
     master = "https://synthetic.mp4:8443/live/index.m3u8?part=.ts#clip"
-    OnVodUrlSet({GetData:DirectUrl,url:master})
+    m.top.vodUrl = master
+    OnVodUrlSet({GetData:DirectUrl,url:m.top.vodUrl})
     check_value("Master playlist remains HLS and its URI is unchanged", true, m.opened.fmt = "hls" and m.opened.url = master and not m.opened.live)
     check_value("Relative TS media path still determines container", "ts", StreamFormatForUrl("nested/media.ts"))
     mov = "https://synthetic.example/catalog/clip.MOV?marker=.m3u8#part"
-    OnVodUrlSet({GetData:DirectUrl,url:mov})
+    m.top.vodUrl = mov
+    OnVodUrlSet({GetData:DirectUrl,url:m.top.vodUrl})
     check_value("Direct MOV uses the Roku MP4 format", "mp4", m.opened.fmt)
     check_value("Direct MOV preserves its exact URI and VOD mode", true, m.opened.url = mov and not m.opened.live)
     check_value("Relative MOV uses the same container format", "mp4", StreamFormatForUrl("nested/clip.mov"))
