@@ -237,6 +237,31 @@ identifica por el flujo comprobado, no por la carpeta de cada archivo
 ejecutado. No copies la convención de Playlet si altera admisión,
 descubrimiento o empaquetado de las pruebas de XuperTV.
 
+Resultado del corte HomeScreen y VOD
+-------------------------------------
+
+Se confirmó que VodFallbackSelection sólo se llama desde
+VodVariantRecovery y que VodRouteContext sólo lo usa
+VodSourceProbe; ambos viven en VideoPlayer/vod/. La preferencia
+de audio tiene dos consumidores dentro del mismo propietario,
+VideoPlayer y NativeAudioPreference, por lo que VodAudioPreference
+reside en VideoPlayer/audio/. Los arneses llaman a esas mismas
+fuentes, no a copias.
+
+La decisión de conservar un formato observado recibe la evidencia,
+la identidad de ruta (generación, intento, variante, índice y URL) y
+el formato alternativo. Esta función no lee ni cambia el estado
+del componente. El controlador retiene la propiedad del temporizador
+y de la entrega al reproductor; una extensión de formato explícita
+conserva precedencia. La comparación del callback antes y después
+caracteriza la frontera sin cambiar su contrato.
+
+Permanecen compartidos los contratos de Portal. El análisis del
+ciclo de símbolos entre sesión y API, distinto del ciclo de
+renovación en ejecución, se conserva en la guía Portal API. Ni la
+nueva estructura ni el retiro de dos cargas obsoletas constituyen
+por sí solos evidencia de ejecución nativa.
+
 Contraste comprobado con Playlet 0.48.11
 ----------------------------------------
 
