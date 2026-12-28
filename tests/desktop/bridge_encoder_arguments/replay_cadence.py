@@ -15,6 +15,60 @@ def inspect(ffprobe: str, media: Path) -> dict:
     return {track["codec_type"]: track for track in data["streams"]}
 
 
+def verify_short_sources(ffmpeg: str, ffprobe: str, work: Path,
+                         arguments: list[str]) -> None:
+    """Un éxito del proceso no garantiza que haya publicado un cuadro."""
+    for rate in (24, 30, 60, 120):
+        folder = work / f"single_{rate}"
+        folder.mkdir()
+        source = folder / "source.mkv"
+        run(ffmpeg, "-nostdin", "-v", "error", "-f", "lavfi", "-i",
+            f"color=c=blue:s=160x90:r={rate}", "-frames:v", "1", "-c:v", "ffv1", source)
+        run(ffmpeg, "-nostdin", "-v", "error", "-xerror", "-i", source,
+            *arguments, "-hls_segment_filename", folder / "seg_%05d.ts", folder / "index.m3u8")
+        segment = folder / "seg_00000.ts"
+        assert "#EXTINF:" in (folder / "index.m3u8").read_text(encoding="utf-8")
+        assert segment.stat().st_size > 0, f"One frame at {rate} fps produced an empty segment"
+        data = json.loads(run(ffprobe, "-v", "error", "-f", "mpegts", "-count_frames",
+                              "-select_streams", "v:0", "-show_entries",
+                              "stream=codec_name,nb_read_frames", "-of", "json", segment))
+        assert data["streams"] == [{"codec_name": "h264", "nb_read_frames": "1"}]
+        pixels = run(ffmpeg, "-nostdin", "-v", "error", "-f", "mpegts", "-i", segment,
+                     "-vf", "signalstats,metadata=print:key=lavfi.signalstats.UAVG:file=-",
+                     "-an", "-f", "null", "-")
+        chroma = [line.split("=", 1)[1] for line in pixels.splitlines()
+                  if line.startswith("lavfi.signalstats.UAVG=")]
+        assert len(chroma) == 1 and float(chroma[0]) > 200
+        print(f"PASS One blue frame at {rate} fps remains one AVC frame")
+
+
+def verify_offset(ffmpeg: str, ffprobe: str, work: Path, arguments: list[str]) -> None:
+    """Conserva el inicio que el mux ya produce ante un desfase de entrada."""
+    folder = work / "offset"
+    folder.mkdir()
+    source = folder / "source.mkv"
+    run(ffmpeg, "-nostdin", "-v", "error", "-itsoffset", "0.2", "-f", "lavfi", "-i",
+        "color=c=blue:s=160x90:r=60", "-f", "lavfi", "-i",
+        "sine=frequency=660:sample_rate=48000", "-t", "1.2",
+        "-fps_mode:v", "passthrough", "-c:v", "ffv1", "-c:a", "pcm_s16le", source)
+    input_tracks = inspect(ffprobe, source)
+    input_gap = Fraction(input_tracks["video"]["start_time"]) - Fraction(input_tracks["audio"]["start_time"])
+    assert input_gap == Fraction("0.2")
+    observed = {}
+    before = [option.replace(":eof_action=pass", "") for option in arguments]
+    for name, options in (("baseline", before), ("current", arguments)):
+        destination = folder / name
+        destination.mkdir()
+        run(ffmpeg, "-nostdin", "-v", "error", "-xerror", "-i", source,
+            *options, "-hls_segment_filename", destination / "seg_%05d.ts", destination / "index.m3u8")
+        output = inspect(ffprobe, destination / "seg_00000.ts")
+        assert Fraction(output["video"]["r_frame_rate"]) == 30
+        observed[name] = tuple(Fraction(output[kind]["start_time"]) for kind in ("video", "audio"))
+    assert observed["current"] == observed["baseline"]
+    gap = observed["current"][0] - observed["current"][1]
+    print(f"PASS EOF policy preserves mux starts with delayed video input; output gap={gap}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sdk", type=Path)
@@ -54,6 +108,9 @@ def main() -> None:
             assert abs(audio_duration - Fraction("1.2")) <= Fraction(1, 15)
             assert abs(start_gap) <= Fraction(1, 15)
             print(f"PASS AVC/AAC timing; video={video_duration}; audio={audio_duration}; gap={start_gap}")
+        if options.phase == "green":
+            verify_short_sources(ffmpeg, ffprobe, work, arguments)
+            verify_offset(ffmpeg, ffprobe, work, arguments)
 
 
 if __name__ == "__main__":
