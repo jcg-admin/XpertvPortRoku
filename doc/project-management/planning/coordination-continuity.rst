@@ -74,6 +74,16 @@ Coordinación cotejó ese intervalo y su ascendencia en Git local.
 No se transfieren a la punta los resultados nativos de cortes anteriores.
 
 
+Dirección confirmó la publicación de
+``92eb592d09440cc8a266228fa9e6197ac5ebc1f8`` en
+``xpr-coord-operational-milestone``, desde ``a125877b``. Los tres
+bundles comprenden 52 commits, cifra y ascendencia comprobadas en Git
+local; no se repite la publicación. La nueva campaña Windows con Node
+privado y el adaptador versionado deberá adjudicarse sobre ese corte a
+partir de su propio expediente. Los dos resultados acumulados de
+``7b58ca63`` permanecen históricos.
+
+
 Contraste local con referencias Roku
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

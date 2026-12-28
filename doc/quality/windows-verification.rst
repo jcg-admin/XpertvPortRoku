@@ -532,3 +532,16 @@ con el adaptador no sustituye la reejecución nativa en Windows. La
 excepción histórica es el complemento de 180 casos en ``7b58ca63``
 con la normalización experimental, no con este adaptador versionado.
 Consulta :doc:`../project-management/planning/execution-populations`.
+
+Selección y diagnóstico de los arneses Bridge
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cada objetivo Windows se verifica por revisión exacta y herramientas
+privadas. Si los insumos y referencias del corte ya se adjudicaron,
+selecciona ``-Scope NativeHarnesses`` con ``-Harness Listener`` o
+``-Harness Session`` según la evidencia que falta; no repitas
+``References`` por rutina. El ejecutor rechaza un alcance vacío.
+Ante un fallo, revisa ``failure_phase`` y la salida de la etapa:
+compilación, ejecución y validación de la transcripción no tienen el
+mismo significado. Un arnés net48 no acredita WinForms, procesos
+FFmpeg ni entrega de un distribuible.

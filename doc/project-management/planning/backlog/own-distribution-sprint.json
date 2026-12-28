@@ -25,7 +25,7 @@
         ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/unpublished-message-repair.json"
       ],
       "done": "Consolidar cadena hasta be8bb8b y sucesores autorizados.",
-      "residual": "La rama publicada conserva 608e7050. Se corrigió sólo la genealogía no publicada; el reemplazo exige Git Gate completo y verificación de la base antes de integrarse.",
+      "residual": "Dirección confirmó la publicación de 92eb592d. Se verificaron la ascendencia y los 52 commits posteriores a a125877b; los nuevos bundles parten de la base publicada sin repetir entregas.",
       "priority": "P0"
     },
     {
@@ -56,7 +56,7 @@
         ".agents/workspace/connection-lifecycle/runs/coord-vod-timeout-partial-catalog/receipt.json"
       ],
       "done": "Verificar autonomía del canal y carga manual del ZIP por Development Application Installer; sin Bridge obligatorio ni OTA.",
-      "residual": "Recuperación VOD y catálogo parcial verificados sólo en un corte posterior, fuera de la primera construcción propuesta. Faltan carga y reemplazo autorizados del ZIP exacto, reproducción Live/VOD, audio, subtítulos y recuperación en Roku físico.",
+      "residual": "Recuperación VOD, catálogo parcial y propiedad de tareas verificados localmente. P0: conservar las fronteras de recuperación y comprobar 362 aserciones del arnés en Windows sobre 92eb592d, sin herencia. La carga y el reemplazo manual de un ZIP autorizado, Live/VOD, audio, subtítulos y recuperación en Roku físico siguen pendientes.",
       "priority": "P0"
     },
     {
@@ -177,7 +177,7 @@
         ".agents/workspace/product-characterization/runs/coord-recovery-ownership-intake/intake-green.log"
       ],
       "done": "Conservar la aceptación exclusiva del integrador; normalizar automatizaciones Git y de preflight sencillas y verificar su portabilidad con las protecciones vigentes.",
-      "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. El ejecutor offline y los arneses de 8f524480 tienen recibo Windows con 40 controles; no sustituye la prueba de adquisición y caché. Sigue pendiente el aprovisionamiento completo por plataforma. La incorporación offline del perfil windows-x64 reutiliza una caché verificada; faltan adquisición idempotente por red y la prueba de la caché en NTFS. Pendiente ejecutar la nueva validación de Python en PowerShell nativo. Propuesta FFmpeg/FFprobe con SHA-256 del ZIP y preparación offline probada con archivos sintéticos; falta adjudicar y ejecutar el par real. Se registró la cohorte multimedia Windows x64 de 7b58ca63. La nueva automatización offline aún requiere ejecución nativa en un corte vigente.",
+      "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. El ejecutor offline y los arneses de 8f524480 tienen recibo Windows con 40 controles; no sustituye la prueba de adquisición y caché. Sigue pendiente el aprovisionamiento completo por plataforma. La incorporación offline del perfil windows-x64 reutiliza una caché verificada; faltan adquisición idempotente por red y la prueba de la caché en NTFS. Pendiente ejecutar la nueva validación de Python en PowerShell nativo. Propuesta FFmpeg/FFprobe con SHA-256 del ZIP y preparación offline probada con archivos sintéticos; falta adjudicar y ejecutar el par real. En 7b58ca63 se registraron la cohorte multimedia y dos ejecuciones de BrightScript. P0: campaña de 92eb592d con Node privado, auditoría de brs y adaptador versionado. Después, ejecutar sólo los controles Windows multimedia y Bridge aún aplicables al corte que se adjudique, sin repetir referencias cuando no sean necesarias.",
       "priority": "P1",
       "criteria": [
         {
