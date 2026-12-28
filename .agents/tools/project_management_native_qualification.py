@@ -316,12 +316,47 @@ def apply_windows_roku_media(root, sheets, summary):
     ])
 
 
+ROKU_REPLAY_REPORT = "doc/project-management/planning/quality/windows-roku-replay-reported.json"
+ROKU_REPLAY_REPORT_AUTHORITY = "2fb20ed0b5980e07e6cc37863d77f55b217fefb9"
+
+
+def apply_windows_roku_replay_report(root, sheets, summary):
+    """Proyecta lo reportado por Dirección sin adjudicar casos."""
+    raw = (root / ROKU_REPLAY_REPORT).read_bytes()
+    require(raw == audit.git(root, "show", f"{ROKU_REPLAY_REPORT_AUTHORITY}:{ROKU_REPLAY_REPORT}"),
+            "Windows Roku replay report differs from its committed bytes")
+    report = json.loads(raw)
+    counts = report["suites_no_assertions_reported"]
+    missing = sum(counts.values())
+    require(report["revision"] == ROKU_MEDIA_REVISION
+            and report["source"] == "DIRECTION_REPORT"
+            and report["state"] == "INCOMPLETE_PENDING_ORIGINAL_LOGS"
+            and report["root_cause"] == "NOT_CONFIRMED"
+            and report["physical"] == "NOT_RUN"
+            and report["adjudicated_assertions_added"] == report["confirmed_functional_failures"] == 0
+            and report["suites_completed_reported"] + len(counts) == report["suites_expected"] == 11
+            and report["pass_assertions_reported"] + missing == report["total_assertions_expected"] == 362,
+            "Windows Roku replay report scope")
+    summary["windows_roku_replay_reported"] = {
+        "record": report["record"], "revision": report["revision"], "state": report["state"],
+        "pass_reported": report["pass_assertions_reported"], "assertions_not_emitted": missing,
+        "functional_failures_confirmed": 0, "assertions_added": 0,
+        "root_cause": "NOT_CONFIRMED", "physical": "NOT_RUN",
+    }
+    sheets["Traceability Matrix"]["rows"].append([
+        ROKU_REPLAY_REPORT, "EVIDENCES", "XPR-COORD-OBL-NATIVE",
+        "Informe parcial de Dirección, sin adjudicación ni modificación de los casos.",
+        ROKU_REPLAY_REPORT,
+    ])
+
+
 def apply(root, sheets, summary):
     """Registra la campaña única y sus límites, sin cambiar las 113 filas históricas."""
     apply_windows_desktop_partial(root, sheets, summary)
     apply_windows_desktop_resume(root, sheets, summary)
     apply_windows_desktop_automated(root, sheets, summary)
     apply_windows_roku_media(root, sheets, summary)
+    apply_windows_roku_replay_report(root, sheets, summary)
     report, results = verify_campaign(root)
     evidence = RUN + "native-stdout.log"
     receipt = RUN + "xpr-native-0007-final-verification.json"
