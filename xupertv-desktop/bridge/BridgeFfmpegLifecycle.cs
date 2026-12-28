@@ -44,11 +44,9 @@ namespace XuperTvBridge
             {
                 if (!running || sessionEpoch != owner ||
                     !ReferenceEquals(activeFfmpeg, producer)) return false;
-                if (activeExited) return activeExitCode == 0;
-                // El callback puede estar en cola aunque el proceso ya haya salido.
-                try { return !producer.HasExited || producer.ExitCode == 0; }
-                catch (InvalidOperationException) { return false; }
-                catch (System.ComponentModel.Win32Exception) { return false; }
+                int? exitCode;
+                return TryInspectProducerExit(producer, out exitCode) &&
+                    (!exitCode.HasValue || exitCode.Value == 0);
             }
         }
 
@@ -58,10 +56,32 @@ namespace XuperTvBridge
             {
                 exitCode = 0;
                 if (!running || sessionEpoch != owner ||
-                    !ReferenceEquals(activeFfmpeg, producer) || !activeExited) return false;
+                    !ReferenceEquals(activeFfmpeg, producer)) return false;
+                int? observed;
+                if (!TryInspectProducerExit(producer, out observed) || !observed.HasValue)
+                    return false;
+                exitCode = observed.Value;
+                return true;
+            }
+        }
+
+        // Invocar bajo procLock después de verificar al propietario. Un código
+        // nulo significa que el proceso sigue vivo, no un resultado desconocido.
+        private bool TryInspectProducerExit(Process producer, out int? exitCode)
+        {
+            exitCode = null;
+            if (activeExited)
+            {
                 exitCode = activeExitCode;
                 return true;
             }
+            try
+            {
+                if (producer.HasExited) exitCode = producer.ExitCode;
+                return true;
+            }
+            catch (InvalidOperationException) { return false; }
+            catch (System.ComponentModel.Win32Exception) { return false; }
         }
 
     }
