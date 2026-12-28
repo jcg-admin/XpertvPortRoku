@@ -326,8 +326,14 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
         LoadItemsForCurrentCategory()
         return
     end if
-    if m.catCache[nav.id] <> invalid
-        m.categories = m.catCache[nav.id]
+    cachedCategories = m.catCache[nav.id]
+    canReuseCategories = cachedCategories <> invalid
+    if canReuseCategories and nav.id = "vivo"
+        ' Favoritos es local; no sustituye un catálogo remoto vacío al regresar.
+        canReuseCategories = cachedCategories.Count() > 0 and (cachedCategories.Count() > 1 or not IsFavCat(cachedCategories[0]))
+    end if
+    if canReuseCategories
+        m.categories = cachedCategories
         RefreshFavCategoryLabel()
         if nav.id = "vivo" and m.startupActive
             BeginLiveStartup()
