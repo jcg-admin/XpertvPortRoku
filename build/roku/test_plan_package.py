@@ -9,9 +9,13 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().with_name("plan_package.sh")
 ROOT = SCRIPT.parents[2]
+
+CONTRACT_PATH = (".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/"
+                 "corrected-source/first-construction-for-review.json")
 
 
 @unittest.skipUnless(shutil.which("sh") and shutil.which("mktemp"),
@@ -83,13 +87,45 @@ class PlanPackageTest(unittest.TestCase):
         self.assertNotIn("/live.m3u8", player)
 
     def contract(self):
-        proposal = (ROOT / ".agents/workspace/build-engineering/runs"
-                    / "coord-roku-lab-preflight/corrected-source"
-                    / "first-construction-for-review.json")
-        raw = proposal.read_bytes()
+        raw = (ROOT / CONTRACT_PATH).read_bytes()
         self.assertEqual(hashlib.sha256(raw).hexdigest(),
                          "5ae38a26f83ddfcc0c4ffe7fa3b21d2b7e8908f4a89774ad242a5bedb18703d8")
         return json.loads(raw)
+
+    def test_contract_fixture_uses_raw_git_bytes_not_worktree(self):
+        raw = subprocess.check_output(
+            ["git", "-C", str(ROOT), "cat-file", "blob", f"{self.revision}:{CONTRACT_PATH}"],
+            timeout=15,
+        )
+        fixture = self.work / CONTRACT_PATH
+        fixture.parent.mkdir(parents=True)
+        fixture.write_bytes(raw)
+
+        def git(*args):
+            return subprocess.check_output(
+                ["git", "-C", str(self.work), "-c", "core.autocrlf=false",
+                 "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false",
+                 "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", *args],
+                stderr=subprocess.PIPE, timeout=15,
+            )
+
+        git("init", "-q")
+        git("add", "--", CONTRACT_PATH)
+        git("commit", "-qm", "Install fixture")
+        with patch(__name__ + ".ROOT", self.work):
+            self.revision = git("rev-parse", "HEAD").decode("ascii").strip()
+            crlf = raw.replace(b"\n", b"\r\n")
+            self.assertNotEqual(crlf, raw)
+            fixture.write_bytes(crlf)
+            self.assertEqual(self.contract(), json.loads(raw))
+
+            # El JSON sigue siendo válido, pero la identidad del blob cambió.
+            fixture.write_bytes(raw + b" ")
+            git("add", "--", CONTRACT_PATH)
+            git("commit", "-qm", "Alter fixture bytes")
+            self.revision = git("rev-parse", "HEAD").decode("ascii").strip()
+            with self.assertRaises(AssertionError):
+                self.contract()
 
     def save_contract(self, contract):
         contract_path = self.work / "input contract.json"
