@@ -150,6 +150,7 @@ function AccumulateAndBuild() as String
     durationTag = CreateObject("roRegex", "^#EXTINF:([0-9]+)(\.([0-9]+))?,", "")
     playlistHeader = CreateObject("roRegex", "^#EXTM3U(\r?\n|$)", "")
     initMapTag = CreateObject("roRegex", "(^|\n)[ \t]*#EXT-X-MAP:", "")
+    deltaTag = CreateObject("roRegex", "(^|\n)[ \t]*#EXT-X-SKIP:", "")
     m.requiresDirectMaster = false
     candCount = m.candUrls.Count()
     for ci = 0 to candCount - 1
@@ -159,6 +160,8 @@ function AccumulateAndBuild() as String
         for attempt = 1 to MAX_TRIES
             body = FetchManifest(curUrl, curHeaders)
             if not playlistHeader.IsMatch(body) then body = ""
+            ' Una delta no es una lista autónoma: faltan los segmentos omitidos.
+            if deltaTag.IsMatch(body) then body = ""
             if IsHlsMasterPlaylist(body)
                 if idx = m.candIdx then m.directHandoffReason = "master_playlist_requires_native"
                 exit for
