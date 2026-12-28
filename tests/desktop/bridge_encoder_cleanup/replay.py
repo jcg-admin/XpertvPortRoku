@@ -19,8 +19,10 @@ def main():
     output = options.output.resolve()
     output.mkdir()
     bridge = ROOT / "xupertv-desktop/bridge"
-    source = (bridge / "XuperTvBridge.cs").read_text(encoding="utf-8-sig")
-    start = source.index("        private static string DetectEncoder(")
+    module = bridge / "BridgeEncoderProbe.cs"
+    source = (module if module.is_file() else bridge / "XuperTvBridge.cs").read_text(encoding="utf-8-sig")
+    access = "internal" if module.is_file() else "private"
+    start = source.index("        " + access + " static string DetectEncoder(")
     stop = source.rindex("\n    }")
     program = output / "Detection.cs"
     program.write_text("using System; internal sealed partial class Replay {\n"

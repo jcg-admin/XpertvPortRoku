@@ -27,7 +27,10 @@ body += bridge[startup:dispatch] + "            });\n        }\n"
     private string encoderName;
     private static string DetectLanIp() { return "127.0.0.1"; }
     private static string FindFfmpeg() { return ""; }
-    private static string DetectEncoder(string unused) { throw new InvalidOperationException(); }
+    private static class BridgeEncoderProbe
+    {
+        internal static string DetectEncoder(string unused) { throw new InvalidOperationException(); }
+    }
 
     private static class ThreadPool
     {

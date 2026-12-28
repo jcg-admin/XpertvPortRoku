@@ -29,11 +29,13 @@ sys.exit(0 if "h264_nvenc" in sys.argv else 1)
 def test(baseline):
     historical = subprocess.check_output(["git", "show", BASE + ":" + SOURCE.relative_to(ROOT).as_posix()],
                                          cwd=ROOT, text=True)
-    source = historical if baseline else SOURCE.read_text()
+    module = SOURCE.with_name("BridgeEncoderProbe.cs")
+    source = historical if baseline else (module if module.is_file() else SOURCE).read_text()
     end = source.find("private void SetStreamLabel(")
     if end < 0:
         end = source.rindex("\n    }")
-    method = source[source.index("private static string DetectEncoder("):end]
+    access = "internal" if not baseline and module.is_file() else "private"
+    method = source[source.index(access + " static string DetectEncoder("):end]
     code = ("using System; using System.Diagnostics; class Test { " + method +
             "static void Main(string[] args){Console.WriteLine(DetectEncoder(args[0]));} }")
     sdk = Path(shutil.which("dotnet")).resolve()
