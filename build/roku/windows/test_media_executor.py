@@ -41,3 +41,43 @@ class MediaExecutorTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Windows x64"):
                     executor.execute(None, {}, None)
                 capture.assert_not_called()
+
+    def test_zero_exit_with_stderr_fails(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            with patch.object(executor.subprocess, "run", return_value=
+                              subprocess.CompletedProcess(["node"], 0, b"valid", b"warning")):
+                record = executor.capture("compiler", ["node"], directory, directory, {}, 1)
+            self.assertEqual(record["exit_code"], 0)
+            self.assertNotEqual(record["status"], "PASS")
+
+    def test_structured_compiler_receipt_rejects_staging(self):
+        report = dict(scope="bright_script_source_compile", compile="PASS", node="22.16.0",
+                      brighterscript="0.73.9", package_generated=False, staging_written=False,
+                      deploy=False, physical="NOT_RUN")
+        self.assertTrue(executor.report_valid("compiler", report))
+        report["staging_written"] = True
+        self.assertFalse(executor.report_valid("compiler", report))
+
+    def test_media_pass_without_negative_controls_is_invalid(self):
+        report = dict(scope="format_selection_and_real_loopback_decode", physical="NOT_RUN",
+                      native_video_node="NOT_RUN", cases=[])
+        self.assertFalse(executor.report_valid("direct_media", report))
+
+    def test_checkout_config_replays_crlf_without_environment_injection(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+
+            def run(command, **kwargs):
+                env = kwargs["env"]
+                self.assertNotIn("GIT_CONFIG_COUNT", env)
+                self.assertNotIn("GIT_CONFIG_NOSYSTEM", env)
+                self.assertNotIn("GIT_CONFIG_GLOBAL", env)
+                active = {"core.autocrlf": b"true\n", "core.eol": b"crlf\n"}
+                value = active.get(command[-1])
+                return subprocess.CompletedProcess(command, 0 if value else 1, value or b"", b"")
+
+            with patch.object(executor.subprocess, "run", side_effect=run):
+                options = executor.checkout_options("git", directory, dict(
+                    GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL="NUL"), {})
+            self.assertEqual(options, ["-c", "core.autocrlf=true", "-c", "core.eol=crlf"])
