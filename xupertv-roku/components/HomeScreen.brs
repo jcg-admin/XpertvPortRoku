@@ -509,7 +509,12 @@ function RetryFailedVodPage() as Boolean
     if m.vodLoadingMore then return true
     m.vodRetryInFlight = true
     LoadVodPage(m.vodFailedPage)
-    RenderHeader()
+    if m.gridState = "empty" and m.vodLoadingMore = true and m.itemTask <> invalid
+        m.gridState = "loading"
+        RenderGrid()
+    else
+        RenderHeader()
+    end if
     return true
 end function
 function VodPartialPageNotice() as String
