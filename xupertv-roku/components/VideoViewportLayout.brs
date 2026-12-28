@@ -25,6 +25,10 @@ sub OnDisplayMode(event as Object)
         m.spinner.translation = [920, 490]
         if m.playbackStatus <> invalid then m.playbackStatus.translation = [720, 590]
     end if
+    if m.playbackStatus <> invalid
+        showMessage = (mode <> "embedded" or m.playbackStatusIsBusy <> true)
+        m.playbackStatus.visible = (showMessage and SafeStr(m.playbackStatus.message) <> "")
+    end if
 end sub
 function ScreenFormats() as Object
     return [

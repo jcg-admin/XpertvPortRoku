@@ -6,6 +6,7 @@ sub OnStatusMessage(event as Object)
 end sub
 sub SetPlaybackUiState(state as String)
     busy = state = "loading" or state = "buffering"
+    m.playbackStatusIsBusy = busy
     if m.spinner <> invalid
         m.spinner.visible = busy
         if busy
@@ -28,6 +29,7 @@ sub SetPlaybackUiState(state as String)
     end if
     if m.playbackStatus <> invalid
         m.playbackStatus.message = status
-        m.playbackStatus.visible = status <> ""
+        ' La vista previa mantiene el aro, sin el letrero de espera.
+        m.playbackStatus.visible = (status <> "" and (not busy or m.top.displayMode <> "embedded"))
     end if
 end sub
