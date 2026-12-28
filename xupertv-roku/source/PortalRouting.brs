@@ -62,8 +62,13 @@ end function
 function Api_BasePathOf(baseUrl as String) as String
     s = Api_RemovePortalUrlScheme(baseUrl)
     sp = Instr(1, s, "/")
-    if sp > 0 then return Mid(s, sp)
-    return "/api/portalCore"
+    if sp = 0 then return "/api/portalCore"
+    basePath = Mid(s, sp)
+    while basePath.Len() > 1 and Right(basePath, 1) = "/"
+        basePath = Left(basePath, basePath.Len() - 1)
+    end while
+    if basePath = "/" then return ""
+    return basePath
 end function
 function Api_PreferredPortalHost() as String
     reg = CreateObject("roRegistrySection", "xuper_prefs")
