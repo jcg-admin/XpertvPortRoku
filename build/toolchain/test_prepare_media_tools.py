@@ -4,9 +4,10 @@ import hashlib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from zipfile import ZipFile
+from unittest.mock import Mock
+from zipfile import ZipFile, ZipInfo
 
-from prepare_media_tools import prepare_media_tools
+from prepare_media_tools import prepare_media_tools, select_members
 from verify_media_tools import verify_media_tools
 
 
@@ -65,3 +66,14 @@ class PrepareMediaToolsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid_media_archive_member"):
             prepare_media_tools(self.archive, self.output, pin)
         self.assertFalse(self.output.exists())
+
+    def test_requires_literal_member_names(self):
+        first = ZipInfo(f"{self.name}/bin/ffmpeg.exe")
+        second = ZipInfo(f"{self.name}/bin/ffprobe.exe")
+        first.file_size = second.file_size = 5
+        # Modelo del catálogo: el nombre presentado y el original no coinciden.
+        second.orig_filename += ".unexpected"
+        directory = Mock()
+        directory.infolist.return_value = [first, second]
+        with self.assertRaisesRegex(ValueError, "invalid_media_archive_member"):
+            select_members(directory, self.name)
