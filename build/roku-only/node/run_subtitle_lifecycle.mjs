@@ -12,13 +12,17 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "startup-red", "startup-green", "url-red", "url-green", "ownership-green", "cycle-red", "cycle-green", "native-reset-red", "native-reset-green"].includes(phase), "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
+assert.ok(source && brs && ["red", "green", "startup-red", "startup-green", "url-red", "url-green", "ownership-green", "cycle-red", "cycle-green", "native-reset-red", "native-reset-green", "cycle-owner-red", "cycle-owner-green"].includes(phase), "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
 const subtitles = readFileSync(join(source, "components/ApplicationSubtitles.brs"), "utf8");
 const cycle = phase.startsWith("cycle-");
 const nativeReset = phase.startsWith("native-reset-");
+const cycleOwner = phase.startsWith("cycle-owner-");
 const parts = [
+  `function CheckCycleOwner() as Boolean\nreturn ${cycleOwner}\nend function`,
+  ...(cycleOwner ? [routine(readFileSync(join(source, "components/PlaybackTransportControls.brs"), "utf8"), "OnTransport")] : []),
   `function CheckNativeCaptionReset() as Boolean\nreturn ${nativeReset}\nend function`,
-  ...(nativeReset ? [routine(readFileSync(join(source, "components/CaptionTrackSelection.brs"), "utf8"), "ApplySubChoice"),
+  ...(nativeReset || cycle ? [routine(readFileSync(join(source, "components/CaptionTrackSelection.brs"), "utf8"), "ApplySubChoice")] : []),
+  ...(nativeReset ? [
     'function SafeStr(value as Dynamic) as String\nif value = invalid then return ""\nreturn value.ToStr()\nend function'] : []),
   ...(cycle ? [routine(subtitles, "CycleSub"),
     routine(readFileSync(join(source, "components/CaptionTrackSelection.brs"), "utf8"), "CaptionFieldText"),
@@ -51,6 +55,7 @@ try {
   if (phase === "ownership-green") tail.push("PASS", "PASS");
   if (cycle) tail.push(phase === "cycle-red" ? "FAIL" : "PASS", "PASS");
   if (nativeReset) tail.push(...(phase === "native-reset-red" ? ["PASS", "FAIL", "PASS", "PASS"] : Array(4).fill("PASS")));
+  if (cycleOwner) tail.push(...(phase === "cycle-owner-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")));
   assert.deepEqual(outcomes, [...Array(8).fill("PASS"), ...tail]);
   const fails = tail.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

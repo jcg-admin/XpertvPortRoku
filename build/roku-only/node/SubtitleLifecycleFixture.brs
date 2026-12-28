@@ -35,7 +35,7 @@ sub Main()
     m.subLangIdx = 0
     m.subCueIdx = 0
     m.subOffset = 0.0
-    m.video = {position: 0.75}
+    m.video = {position: 0.75, HasField:FixtureHasCaptionField}
     stale = {url: "retired", isSameNode: SameTask, UnobserveField: StopObserving}
     owned = {url: "selected", isSameNode: SameTask, UnobserveField: StopObserving}
     m.srtTask = owned
@@ -89,6 +89,7 @@ sub Main()
     if CheckSubtitleTaskOwnership() then CheckReusedSubtitleUrlOwnership()
     if CheckSubtitleCycle() then CheckMalformedCycleRows()
     if CheckNativeCaptionReset() then CheckReusedVideoCaptionTrack()
+    if CheckCycleOwner() then CheckCaptionModeOwnership()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -167,4 +168,29 @@ sub CheckReusedVideoCaptionTrack()
     m.video.subtitleTrack = "independent-caption"
     ResetSubContent()
     check_value("Title reset does not erase a different renderer track", "independent-caption", m.video.subtitleTrack)
+end sub
+
+function ReadCycleTransport() as String
+    return "cyclesub"
+end function
+sub ShowOSD()
+end sub
+sub CheckCaptionModeOwnership()
+    ResetSubContent()
+    m.osdMode = "vod"
+    m.menuOpen = false
+    m.vodSourceInstalled = true
+    m.video = {position:0.75, HasField:FixtureHasCaptionField, subtitleTrack:"", globalCaptionMode:"Off"}
+    m.vodSubs = [{lang:"es",url:"cycle.srt"}]
+    m.nextSubtitleTask = {ObserveField:ObserveFixtureCues, UnobserveField:StopObserving, observeAccepted:true}
+    ApplySubChoice({kind:"native",trackId:"native-owner",label:"Español"})
+    m.probeTask = {control:"RUN"}
+    OnTransport({GetData:ReadCycleTransport})
+    check_value("Cycling cannot load a title caption while a VOD probe owns the attempt", true, m.srtTask = invalid and m.subLangIdx = -1 and m.nativeSubTrack = "native-owner")
+    m.probeTask = invalid
+    m.subLangIdx = -1
+    OnTransport({GetData:ReadCycleTransport})
+    check_value("Switching to SRT through transport closes the native caption mode", true, m.srtTask <> invalid and m.subLangIdx = 0 and m.nativeSubTrack = "" and m.video.subtitleTrack = "" and m.video.globalCaptionMode = "Off")
+    OnTransport({GetData:ReadCycleTransport})
+    check_value("Cycling past the SRT still retires its Task", true, m.srtTask = invalid and m.subLangIdx = -1 and not m.subGroup.visible)
 end sub
