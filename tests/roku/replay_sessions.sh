@@ -13,6 +13,26 @@ export tools results
 runs="$PWD/.agents/workspace/product-characterization/runs"
 receipts="$runs/w01-characterization-execution/receipts"
 channel="$PWD/xupertv-roku"
+archive_channel_expression='s|^$|&|'
+if [[ -n ${XPR_ROKU_SOURCE_ROOT:-} ]]; then
+    channel="$XPR_ROKU_SOURCE_ROOT"
+    if ! is_absolute_path "$channel" || [[ ! -f "$channel/manifest" || ! -d "$channel/source" ]] ||
+        [[ ! -f "$channel/components/VideoPlayer/VideoPlayer.xml" &&
+           ! -f "$channel/components/playback/VideoPlayer.xml" &&
+           ! -f "$channel/components/VideoPlayer.xml" ]]; then
+        echo "NOT_RUN Set XPR_ROKU_SOURCE_ROOT to an absolute composed source directory" >&2
+        exit 1
+    fi
+    # No interpolar la ruta dentro de sed: la receta lee la variable exportada.
+    archive_channel_expression='s|^channel="\$PWD/XuperTV Roku vmanguangua fixed"$|channel="$xpr_replay_channel"|'
+elif [[ -d "$PWD/xupertv-app/src" || -d "$PWD/xupertv-lib/src" ]]; then
+    echo "NOT_RUN Set XPR_ROKU_SOURCE_ROOT to an absolute composed source directory" >&2
+    exit 1
+elif [[ ! -d $channel && -d "$PWD/XuperTV Roku vmanguangua fixed" ]]; then
+    channel="$PWD/XuperTV Roku vmanguangua fixed"
+fi
+xpr_replay_channel=$channel
+export xpr_replay_channel
 tests="$PWD/tests/roku"
 xpr_node_exe=${XPR_NODE_EXE:-node}
 xpr_brs_cli="$tools/brs/node_modules/brs/bin/cli.js"
@@ -114,7 +134,7 @@ run_archived_recipe() {
     export xpr_playback_component_root
     if [[ -f "$channel/$xpr_playback_component_root/hls/ManifestProxy.brs" ]]; then
         [[ ! -d "$channel/components/Tasks" ]] || return 1
-        bash <(sed -e 's|/XuperTV Roku vmanguangua fixed|/xupertv-roku|g' \
+        bash <(sed -e "$archive_channel_expression" -e 's|/XuperTV Roku vmanguangua fixed|/xupertv-roku|g' \
             -e 's|/source/d29a3[.]brs|/source/ChannelUtilities.brs|g' -e "$policy_expression" \
             -e 's|"$tasks/TsAudioProxy[.]brs"|"$channel/$xpr_playback_component_root/audio/TsAudioProxy.brs"|g' \
             -e 's|"$tasks/68d2f[.]brs"|"$channel/$xpr_playback_component_root/hls/ManifestProxy.brs"|g' \
@@ -122,9 +142,9 @@ run_archived_recipe() {
             -e "$brs_expression" -e "$bsc_expression" -e "$collector_expression" "$recipe")
     elif [[ -f "$channel/components/Tasks/ManifestProxy.brs" ]]; then
         [[ ! -e "$channel/components/Tasks/68d2f.brs" ]] || return 1
-        bash <(sed -e 's|/68d2f[.]brs|/ManifestProxy.brs|g' -e 's|/XuperTV Roku vmanguangua fixed|/xupertv-roku|g' -e 's|/source/d29a3[.]brs|/source/ChannelUtilities.brs|g' -e "$policy_expression" -e "$brs_expression" -e "$bsc_expression" -e "$collector_expression" "$recipe")
-    elif [[ $adapter_mode = on || $node_mode = private ]]; then
-        bash <(sed -e "$brs_expression" -e "$bsc_expression" -e "$collector_expression" "$recipe")
+        bash <(sed -e "$archive_channel_expression" -e 's|/68d2f[.]brs|/ManifestProxy.brs|g' -e 's|/XuperTV Roku vmanguangua fixed|/xupertv-roku|g' -e 's|/source/d29a3[.]brs|/source/ChannelUtilities.brs|g' -e "$policy_expression" -e "$brs_expression" -e "$bsc_expression" -e "$collector_expression" "$recipe")
+    elif [[ $adapter_mode = on || $node_mode = private || -n ${XPR_ROKU_SOURCE_ROOT:-} ]]; then
+        bash <(sed -e "$archive_channel_expression" -e "$brs_expression" -e "$bsc_expression" -e "$collector_expression" "$recipe")
     else
         bash "$recipe"
     fi
