@@ -19,4 +19,11 @@ sub Main()
     check_value("Family rejection applies without a dimension answer", 2, FindNextDirectVodVariant(candidates, -1, {hevc:false, avc:true}))
     check_value("Missing height keeps family fallback", 0, FindNextDirectVodVariant([{codec:hevc}], -1, {hevc:true}))
     check_value("Unknown hardware keeps the first candidate", 0, FindNextDirectVodVariant(candidates, -1, invalid))
+    if CheckAvcHeight()
+        mixed = [{codec:hevc, height:2160}, {codec:"H.264/AVC", height:2160}, {codec:"H.264/AVC", height:1080}]
+        express = {model:"3930X", hevc:true, avc:true}
+        check_value("Known AVC and HEVC above the Express limit are skipped", 2, FindNextDirectVodVariant(mixed, -1, express))
+        check_value("Unknown rendition metadata remains eligible", 0, FindNextDirectVodVariant([{codec:"", height:2160}], -1, express))
+        check_value("An unrelated model retains its reported AVC capability", 1, FindNextDirectVodVariant(mixed, 0, {model:"3940X", avc:true}))
+    end if
 end sub
