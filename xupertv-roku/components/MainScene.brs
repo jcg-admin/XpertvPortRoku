@@ -220,7 +220,7 @@ sub OnRenewActive(event as Object)
     if not m.actTask.IsSameNode(source) then return
     m.actTask = invalid
     data = Api_ParseOp(event.GetData())
-    if data = invalid or not IsValidStr(data.userId)
+    if Type(data) <> "roAssociativeArray" or not IsValidStr(data.userId) or data.userId.Trim() = ""
         RenewFailed("active sin userId")
         return
     end if

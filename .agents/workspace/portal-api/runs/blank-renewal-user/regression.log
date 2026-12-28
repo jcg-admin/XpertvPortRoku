@@ -1,0 +1,12 @@
+PASS {"actual":true,"expected":true,"label":"Existing context alone does not start a retry"}
+PASS {"actual":1,"expected":1,"label":"Stale signal starts one renewal"}
+PASS {"actual":true,"expected":true,"label":"Failed renewal retains a retry owner despite cached context"}
+PASS {"actual":1,"expected":1,"label":"Foreign timer leaves registration count unchanged"}
+PASS {"actual":true,"expected":true,"label":"Another stale signal waits for the existing backoff owner"}
+PASS {"actual":2,"expected":2,"label":"Owned timeout retries exactly once despite cached context"}
+PASS {"actual":true,"expected":true,"label":"Successful activation stores new user and ends renewal"}
+PASS {"actual":true,"expected":true,"label":"Successful activation clears forced retry mode"}
+PASS {"actual":true,"expected":true,"label":"Owned HTTP 204 keeps cached user and schedules renewal"}
+PASS {"actual":true,"expected":true,"label":"Retired activation callbacks cannot supersede registration"}
+PASS {"actual":true,"expected":true,"label":"Partial activation cannot replace user and rearms renewal"}
+FAILURES= 0
