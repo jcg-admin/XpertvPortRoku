@@ -15,14 +15,21 @@ function start_post(value as String) as Boolean
 end function
 sub stop_transfer()
     m.cancelled = true
+    m.cancelCount = m.cancelCount + 1
 end sub
 function SyntheticTransfer() as Object
     req = {SetUrl:pass_url, AddHeader:noop_header, EnableEncodings:noop_object,
            SetCertificatesFile:noop_string, InitClientCertificates:noop_noargs,
            SetMessagePort:noop_object, AsyncPostFromString:start_post, AsyncCancel:stop_transfer,
-           started:false, cancelled:false}
+           started:false, cancelled:false, cancelCount:0, identity:m.sent.Count()+1, GetIdentity:IdentityOf}
     m.sent.Push(req)
     return req
+end function
+function IdentityOf() as Integer
+    return m.identity
+end function
+function KindOf() as Integer
+    return m.eventKind
 end function
 function status_of() as Integer
     return m.statusCode
@@ -35,7 +42,9 @@ function WaitControlled(milliseconds as Integer, p as Dynamic) as Dynamic
     ix = m.waits.Count() - 1
     n = m.schedule[ix]
     if n = 0 then return invalid
-    return {syntheticUrlEvent:true, statusCode:n, response:"{}",GetResponseCode:status_of,GetString:string_of}
+    identity = m.sent.Peek().identity
+    if m.foreignEvent then identity += 100
+    return {GetSourceIdentity:IdentityOf, GetInt:KindOf, identity:identity, eventKind:m.eventKind, syntheticUrlEvent:true, statusCode:n, response:"{}",GetResponseCode:status_of,GetString:string_of}
 end function
 sub XuperSaveHost(url as String)
     m.localSelection = m.localSelection + 1
@@ -46,6 +55,8 @@ sub reset_net(urls as Object, results as Object)
     m.sent = []
     m.waits = []
     m.localSelection = 0
+    m.foreignEvent = false
+    m.eventKind = 1
 end sub
 sub Main()
     m.failures = 0

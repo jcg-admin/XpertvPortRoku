@@ -41,7 +41,7 @@ let support = here("TransportFixture.brs").split("sub Main()")[0]
   .replace("if n = 0 then return invalid", "if n = 0 then return invalid\n    if n = -999 then return {}");
 if (retired) {
   support = support.replace("SetMessagePort:noop_object", "SetMessagePort:AttachPort")
-    .replace("m.cancelled = true", 'm.cancelled = true\n    m.port.pending.Push(PortalEvent(200, "retired", []))')
+    .replace("m.cancelled = true", 'm.cancelled = true\n    m.port.pending.Push(PortalEvent(200, "retired", [], m.identity))')
     .replace(/^function WaitControlled\([^\n]+\n[\s\S]*?^end function/m, "");
 }
 if (allocation) {
@@ -57,7 +57,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((entry) => entry[1]);
-  const expected = Array(retired ? 6 : allocation ? 4 : 9).fill("PASS");
+  const expected = Array(retired ? 6 : allocation ? 4 : 11).fill("PASS");
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, /^FAILURES=\s*0\s*$/m);
   console.log("SUMMARY " + phase + " " + outcomes.filter((status) => status === "PASS").length + "/" + expected.length);

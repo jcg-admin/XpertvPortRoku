@@ -13,15 +13,15 @@ function TrackRead() as String
     return m.response
 end function
 
-function PortalEvent(code as Integer, tag as String, reads as Object) as Object
-    return {syntheticUrlEvent: true, statusCode: code, tag: tag, reads: reads, response: "{""returnCode"":0,""data"":""" + tag + """}", GetResponseCode: status_of, GetString: TrackRead}
+function PortalEvent(code as Integer, tag as String, reads as Object, identity as Integer) as Object
+    return {GetSourceIdentity:IdentityOf, GetInt:KindOf, identity:identity, eventKind:1, syntheticUrlEvent: true, statusCode: code, tag: tag, reads: reads, response: "{""returnCode"":0,""data"":""" + tag + """}", GetResponseCode: status_of, GetString: TrackRead}
 end function
 
 function WaitControlled(milliseconds as Integer, port as Object) as Dynamic
     m.waits.Push(milliseconds)
     if port.id = 0 and m.waits.Count() = 1 then return invalid
     if port.pending.Count() > 0 then return port.pending.Shift()
-    return PortalEvent(m.schedule[port.id], "current", m.reads)
+    return PortalEvent(m.schedule[port.id], "current", m.reads, m.sent.Peek().identity)
 end function
 
 sub Main()
