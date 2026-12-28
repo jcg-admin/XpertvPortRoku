@@ -1669,14 +1669,10 @@ sub OnVideoState(event as Object)
         if noticeInfo.playbacknoticeepoch <> src.playbackNoticeEpoch then return
     end if
     if m.osdMode = "vod"
-        if m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
+        ' Sólo un nuevo intento explícito puede volver a abrir un VOD terminal.
+        if m.vodPlaybackState = "PLAYBACK_CANCELLED" or m.vodPlaybackState = "PLAYBACK_FAILED" then return
         ' El video sigue siendo de la sesión previa hasta la respuesta.
         if m.bridgeTask <> invalid then return
-        if m.vodPlaybackState = "PLAYBACK_FAILED"
-            ' El rechazo no inicia video. STOP retira el contenido.
-            if m.bridgeUsed and not m.playingBridge then return
-            if m.video.content = invalid then return
-        end if
     end if
     state = event.GetData()
     if m.osdMode = "vod" and m.vodIgnoreTerminal and m.vodSourceInstalled = false
@@ -1714,11 +1710,6 @@ sub OnVideoState(event as Object)
         if state = "finished" or state = "stopped" or state = "closed" then return
     end if
     if m.osdMode = "vod" and (state = "buffering" or state = "playing") then m.vodIgnoreTerminal = false
-    if m.osdMode = "vod" and m.vodPlaybackState = "PLAYBACK_FAILED"
-        if state = "finished" or state = "stopped" or state = "closed"
-            return
-        end if
-    end if
     if m.osdMode = "vod"
         if state = "buffering"
             ArmVodWatchdog("buffering")

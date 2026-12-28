@@ -1,0 +1,6 @@
+PASS {"actual":true,"expected":true,"label":"A queued finish cannot retire the currently paused source"}
+PASS {"actual":true,"expected":true,"label":"Natural finish retires the current TS and duration tasks"}
+PASS {"actual":0,"expected":0,"label":"Late TS notice cannot reopen the finished title"}
+PASS {"actual":0,"expected":0,"label":"Late duration cannot update the finished title"}
+PASS {"actual":true,"expected":true,"label":"Natural finish is not converted into a playback error"}
+FAILURES= 0

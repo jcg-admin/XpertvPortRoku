@@ -1,0 +1,9 @@
+PASS {"actual":true,"expected":true,"label":"Retired VOD timer cannot stop successor resources"}
+PASS {"actual":true,"expected":true,"label":"A VOD callback in Live has no terminal playback effect"}
+PASS {"actual":true,"expected":true,"label":"Owned timeout still publishes failure and clears Video"}
+PASS {"actual":true,"expected":true,"label":"Timeout stops and detaches TS producer"}
+PASS {"actual":true,"expected":true,"label":"Timeout stops and detaches duration producer"}
+PASS {"actual":0,"expected":0,"label":"Late TS notice cannot restart playback after timeout"}
+PASS {"actual":0,"expected":0,"label":"Late duration cannot update the failed attempt"}
+PASS {"actual":true,"expected":true,"label":"New attempt still accepts its TS and duration producers"}
+FAILURES= 0
