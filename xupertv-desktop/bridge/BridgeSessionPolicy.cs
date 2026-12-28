@@ -12,11 +12,18 @@ namespace XuperTvBridge
             return elapsedMilliseconds < 15500;
         }
 
+        internal static bool CanAdvanceSession(bool isRunning, long epoch,
+            long owner, long elapsedMilliseconds)
+        {
+            return IsCurrentOwner(isRunning, epoch, owner) &&
+                IsSessionBudgetAvailable(elapsedMilliseconds);
+        }
+
         internal static bool CanSendSessionResponse(bool isRunning, long epoch,
             long owner, string activeSid, string requestedSid, long elapsedMilliseconds)
         {
-            return IsCurrentOwner(isRunning, epoch, owner) &&
-                activeSid == requestedSid && IsSessionBudgetAvailable(elapsedMilliseconds);
+            return CanAdvanceSession(isRunning, epoch, owner, elapsedMilliseconds) &&
+                activeSid == requestedSid;
         }
 
         internal static bool CanReplaceSession(bool isRunning, long epoch,

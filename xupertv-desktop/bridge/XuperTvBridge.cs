@@ -483,8 +483,8 @@ namespace XuperTvBridge
         {
             lock (procLock)
             {
-                return BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner) &&
-                    BridgeSessionPolicy.IsSessionBudgetAvailable(budget.ElapsedMilliseconds);
+                return BridgeSessionPolicy.CanAdvanceSession(running, sessionEpoch, owner,
+                    budget.ElapsedMilliseconds);
             }
         }
 
