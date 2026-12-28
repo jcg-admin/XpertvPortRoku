@@ -28,6 +28,52 @@ renombres con bytes idénticos. Cambiar sólo un recurso fuera de las rutas
 incluidas no cambia el recibo.
 La huella no identifica un paquete ni acredita ejecución nativa.
 
+
+Verificación continua sin dependencia de proveedor
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La lógica de verificación pertenece al repositorio. El proveedor de CI
+sólo selecciona la revisión, prepara el entorno y llama los mismos
+puntos de entrada usados en local. En la raíz del checkout::
+
+   sh build/ci/verify.sh [BASE_REVISION]
+
+Sustituye ``[BASE_REVISION]`` por el OID base cuando corresponda; los
+corchetes indican un argumento opcional, no se escriben en el comando.
+Conserva revisión, base de comparación, códigos de salida y entorno.
+Un pase de verificación no acredita ejecución física ni construcción
+del producto. La verificación usa las guardas Git y de estructura y compara
+el contrato público de propuesta de LAB sin instalar herramientas del
+producto. Para revisar los scripts con una copia verificada de ShellCheck
+0.11.0, ejecuta ``sh build/ci/lint.sh SHELLCHECK_EXECUTABLE``. La huella
+del archivo Linux x64 está fijada en ``build/ci/shellcheck-linux.sha256``;
+GitHub la valida antes de extraer el ejecutable.
+
+El flujo de verificación pública por push usa privilegios de sólo lectura.
+No tiene credenciales de publicación, acceso a ejecutores privados ni a
+insumos privados del laboratorio. La adaptación GitLab se limita a invocar los
+puntos de entrada del repositorio y conservar sus resultados; no replica
+reglas de admisión en la configuración del proveedor. El flujo público
+no construye un ZIP, publica artefactos del producto ni despliega.
+
+El flujo privado de laboratorio se ejecuta bajo supervisión de
+Dirección, fuera de la automatización pública. Usa el OID completo,
+el expediente de evidencia, el contrato de autorización y su SHA-256,
+más un destino absoluto privado, nuevo y fuera del checkout::
+
+   XPR_EXECUTION_LANE=private sh build/ci/lab.sh FULL_COMMIT EVIDENCE_JSON AUTH_JSON AUTH_SHA256 OUTPUT
+
+Usa sólo una copia local de confianza que contenga las herramientas
+revisadas y la política de admisión custodiada por Dirección. No
+registres esa admisión privada ni los archivos de salida en el repositorio
+público. La variable de carril selecciona el entorno, no concede autoridad.
+El directorio padre de salida debe existir. La receta ejecuta primero
+las guardas vigentes de admisión; ante un rechazo conserva el diagnóstico
+y no empaqueta. Sólo una autorización de construcción ya registrada y
+vinculada a esos insumos permite crear el ZIP; la receta no concede esa
+autorización. Tampoco instala, publica ni despliega. Dirección autoriza
+la instalación por separado; consulta :ref:`xpr-roku-physical-lab`.
+
 Alcance y controles antes de la entrega
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
