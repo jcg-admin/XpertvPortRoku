@@ -32,6 +32,8 @@ namespace XuperTvBridge
         private Label lblIpPort;
         private Label lblEncoder;
         private Label lblStream;
+        private Label lblPortStatus;
+        private readonly System.Windows.Forms.Timer portStatusTimer = new System.Windows.Forms.Timer();
         private Button btnToggle;
         private Button btnFirewall;
         private Button btnStopStream;
@@ -64,7 +66,16 @@ namespace XuperTvBridge
         {
             InitializeUi();
             this.Load += (s, e) => BeginSetup();
-            this.FormClosing += (s, e) => ShutdownAll();
+            this.FormClosing += (s, e) =>
+            {
+                portStatusTimer.Stop();
+                portStatusTimer.Dispose();
+                ShutdownAll();
+            };
+            portStatusTimer.Interval = 2000;
+            portStatusTimer.Tick += (s, e) => RefreshPortStatus();
+            RefreshPortStatus();
+            portStatusTimer.Start();
         }
 
         private void InitializeUi()
@@ -133,10 +144,17 @@ namespace XuperTvBridge
             card.Controls.Add(lblIpPort);
             card.Controls.Add(lblEncoder);
             card.Controls.Add(lblStream);
+            lblPortStatus = new Label
+            {
+                ForeColor = TextMuted,
+                Location = new Point(16, 123),
+                Size = new Size(550, 22)
+            };
+            card.Controls.Add(lblPortStatus);
             this.Controls.Add(card);
 
-            btnToggle = MakeBtn("Detener Puente", 20, 252, 165, 36, AccentBlue);
-            btnToggle.Click += (s, e) => { if (running) StopServer(); else StartServer(); };
+            btnToggle = MakeBtn("Abrir puerto local", 20, 252, 165, 36, AccentBlue);
+            btnToggle.Click += (s, e) => ToggleLocalPort();
             this.Controls.Add(btnToggle);
 
             btnStopStream = MakeBtn("Cortar video actual", 196, 252, 165, 36, InputBg);
@@ -211,12 +229,19 @@ namespace XuperTvBridge
         private void StartServer()
         {
             if (running) return;
+            if (string.IsNullOrEmpty(ffmpegPath))
+            {
+                lblStatus.Text = "No se puede abrir el puerto sin FFmpeg";
+                lblStatus.ForeColor = ErrorRed;
+                RefreshPortStatus();
+                return;
+            }
             try
             {
                 StartTcpListener();
                 lblStatus.Text = string.Format("✓ Puente activo en {0}:{1} — Deja esta ventana abierta", localIp, DefaultPort);
                 lblStatus.ForeColor = SuccessGreen;
-                btnToggle.Text = "Detener Puente";
+                btnToggle.Text = "Cerrar puerto local";
                 btnToggle.BackColor = Color.FromArgb(185, 28, 48);
                 Log(string.Format("Servidor listo en http://{0}:{1}/ping (codec: {2})", localIp, DefaultPort, encoderName));
             }
@@ -228,10 +253,11 @@ namespace XuperTvBridge
                     ? "No se pudo completar el inicio del Puente"
                     : "No se pudo abrir el puerto " + DefaultPort;
                 lblStatus.ForeColor = ErrorRed;
-                btnToggle.Text = "Iniciar Puente";
+                btnToggle.Text = "Abrir puerto local";
                 btnToggle.BackColor = AccentBlue;
                 Log("Error iniciando puerto " + DefaultPort + ": " + ex.Message);
             }
+            RefreshPortStatus();
         }
 
         private void StopServer()
@@ -239,6 +265,7 @@ namespace XuperTvBridge
             StopTcpListener();
             KillActiveStream();
             PresentStoppedServer();
+            RefreshPortStatus();
         }
 
         private void ShutdownAll()

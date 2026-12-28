@@ -25,7 +25,7 @@ class DesktopReleasePlanTest(unittest.TestCase):
                      "BridgeHttpRequest.cs", "BridgeHttpResponse.cs",
                      "BridgeSessionPolicy.cs", "BridgeSessionRetirement.cs", "BridgeFfmpegLifecycle.cs",
                      "BridgeHlsFileReads.cs", "BridgeUiUpdates.cs",
-                     "BridgeTcpListenerLifecycle.cs", "BridgeClientConnection.cs", "BridgeLanAddress.cs",
+                     "BridgeTcpListenerLifecycle.cs", "BridgeClientConnection.cs", "BridgeLanAddress.cs", "BridgePortStatus.cs",
                      "BridgeTempWorkspace.cs", "BridgeFfmpegDiscovery.cs", "BridgeEncoderProbe.cs"):
             relative = bridge / name
             source = ROOT / relative
@@ -116,6 +116,7 @@ class DesktopReleasePlanTest(unittest.TestCase):
             "xupertv-desktop/bridge/BridgeTcpListenerLifecycle.cs",
             "xupertv-desktop/bridge/BridgeClientConnection.cs",
             "xupertv-desktop/bridge/BridgeLanAddress.cs",
+            "xupertv-desktop/bridge/BridgePortStatus.cs",
             "xupertv-desktop/bridge/BridgeTempWorkspace.cs",
             "xupertv-desktop/bridge/BridgeFfmpegDiscovery.cs",
             "xupertv-desktop/bridge/BridgeEncoderProbe.cs",
@@ -178,6 +179,7 @@ class DesktopReleasePlanTest(unittest.TestCase):
                                  project.with_name("BridgeTcpListenerLifecycle.cs"),
                                  project.with_name("BridgeClientConnection.cs"),
                                  project.with_name("BridgeLanAddress.cs"),
+                                 project.with_name("BridgePortStatus.cs"),
                                  project.with_name("BridgeTempWorkspace.cs"),
                                  project.with_name("BridgeFfmpegDiscovery.cs"),
                                  project.with_name("BridgeEncoderProbe.cs")])

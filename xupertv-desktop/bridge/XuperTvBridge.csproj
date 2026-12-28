@@ -24,6 +24,7 @@
     <Compile Include="BridgeTcpListenerLifecycle.cs" />
     <Compile Include="BridgeClientConnection.cs" />
     <Compile Include="BridgeLanAddress.cs" />
+    <Compile Include="BridgePortStatus.cs" />
     <Compile Include="BridgeTempWorkspace.cs" />
     <Compile Include="BridgeFfmpegDiscovery.cs" />
     <Compile Include="BridgeEncoderProbe.cs" />

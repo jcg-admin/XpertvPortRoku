@@ -29,6 +29,7 @@ BRIDGE_COMPANION_SOURCES = (
     "BridgeTcpListenerLifecycle.cs",
     "BridgeClientConnection.cs",
     "BridgeLanAddress.cs",
+    "BridgePortStatus.cs",
     "BridgeTempWorkspace.cs",
     "BridgeFfmpegDiscovery.cs",
     "BridgeEncoderProbe.cs",

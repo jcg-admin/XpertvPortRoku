@@ -38,8 +38,13 @@ def main():
     route_end = main_source.index("\n" + route_indent + "}\n", route_start)
     methods += ("\nprivate void DispatchStop(object ns, System.Collections.Generic.Dictionary<string, string> hdrs) {\n"
                 + main_source[route_start:route_end] + "\n}\n")
+    state = bridge / "BridgePortStatus.cs"
+    if state.is_file():
+        port_source = state.read_text(encoding="utf-8-sig")
+        port_source = port_source.replace("IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners()", "FixtureListeners()")
+        methods += port_source[port_source.index("    internal enum BridgePortState"):port_source.rindex("\n}")]
     program = output / "UiUpdates.cs"
-    program.write_text("using System;\ninternal sealed partial class Replay {\n" + methods + "\n}\n",
+    program.write_text("using System; using System.Net; using System.Net.NetworkInformation;\ninternal sealed partial class Replay {\n" + methods + "\n}\n",
                        encoding="utf-8")
     runtime = {"runtimeOptions": {"tfm": "net8.0", "framework":
                {"name": "Microsoft.NETCore.App", "version": "8.0.34"}}}

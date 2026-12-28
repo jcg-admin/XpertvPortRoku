@@ -8,10 +8,30 @@ namespace XuperTvBridge
         {
             lblStatus.Text = "Puente detenido";
             lblStatus.ForeColor = WarnGold;
-            btnToggle.Text = "Iniciar Puente";
+            btnToggle.Text = "Abrir puerto local";
             btnToggle.BackColor = AccentBlue;
             SetStreamLabel("Transmisión activa: detenida");
             Log("Puente detenido.");
+        }
+
+        private void ToggleLocalPort()
+        {
+            if (running) StopServer();
+            else StartServer();
+        }
+
+        private void RefreshPortStatus()
+        {
+            BridgePortState state = BridgePortStatus.Read(running, DefaultPort);
+            string description;
+            switch (state)
+            {
+                case BridgePortState.Owned: description = "abierto por Bridge"; break;
+                case BridgePortState.Occupied: description = "otro listener local detectado"; break;
+                case BridgePortState.Closed: description = "cerrado"; break;
+                default: description = "estado no disponible"; break;
+            }
+            lblPortStatus.Text = "Puerto TCP local " + DefaultPort + ": " + description;
         }
 
         private void SetStreamLabel(string text)
