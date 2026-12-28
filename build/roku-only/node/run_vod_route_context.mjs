@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["green", "index-red", "producer", "failed-red", "handoff-red", "budget-red", "budget-green", "empty-red", "empty-green", "explicit-rejection-green", "observed-format-green", "route-red", "route-green", "manifest-retry-red", "manifest-retry-green"].includes(phase),
+assert.ok(source && brs && ["green", "index-red", "producer", "failed-red", "handoff-red", "budget-red", "budget-green", "budget-remainder", "empty-red", "empty-green", "explicit-rejection-green", "observed-format-green", "route-red", "route-green", "manifest-retry-red", "manifest-retry-green"].includes(phase),
   "Usage: node run_vod_route_context.mjs SOURCE BRS green|index-red|producer");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -40,6 +40,7 @@ if (!producer) parts.push(`function CheckObservedRouteFormat() as Boolean\nretur
 if (!producer && probe.includes("StreamFormatForUrl(")) {
   parts.push(routine(read("components/VideoPlayer.brs"), "StreamFormatForUrl"));
 }
+if (budget) parts.push(`function CheckReducedProbeBudget() as Boolean\nreturn ${phase === "budget-remainder"}\nend function`);
 const fixture = budget ? "VodProbeBudgetFixture.brs" : producer ? "VodProbeSelectionFixture.brs" : "VodRouteContextFixture.brs";
 parts.push(readFileSync(new URL(fixture, import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
@@ -58,6 +59,7 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = phase === "index-red" ? [...Array(8).fill("PASS"),"FAIL","PASS","FAIL"] : Array(producer ? 3 : 11).fill("PASS");
   if (budget) expected.splice(0, 3, ...(phase === "budget-red" ? ["FAIL", "PASS", "PASS"] : Array(3).fill("PASS")));
+  if (phase === "budget-remainder") expected.push("PASS", "PASS");
   if (!producer) {
     expected.push(phase === "failed-red" ? "FAIL" : "PASS");
     expected.push(...Array(2).fill(phase === "handoff-red" ? "FAIL" : "PASS"));

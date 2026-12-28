@@ -1845,6 +1845,10 @@ sub OnVideoState(event as Object)
     if state = "error" and m.osdMode = "vod" and m.playingVod = true and IsFormatError()
         CapturePlaybackError()
         m.playingVod = false
+        if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen
+            ProbeVodAlternateRoute(m.vodUrlIdx + 1)
+            return
+        end if
         if TryNextVodVariant("format") then return
         if m.tsProxyTask <> invalid then StopTsProxy()
         if m.vodDurTask <> invalid then StopVodDurTask()
@@ -1857,7 +1861,18 @@ sub OnVideoState(event as Object)
         m.vodUrlIdx = m.vodUrlIdx + 1
         if m.vodUrlIdx < m.vodUrls.Count()
             SetPlaybackUiState("loading")
+            alternateUrl = LCase(SafeStr(m.vodUrls[m.vodUrlIdx]))
+            if Left(alternateUrl, 7) = "http://" or Left(alternateUrl, 8) = "https://"
+                if StreamFormatForUrl(alternateUrl, "") = ""
+                    ProbeVodAlternateRoute(m.vodUrlIdx)
+                    return
+                end if
+            end if
             PlayVodUrlAt(m.vodUrlIdx)
+            return
+        end if
+        if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen
+            ProbeVodAlternateRoute(m.vodUrlIdx)
             return
         end if
         if TryNextVodVariant("hosts_agotados") then return
@@ -2493,6 +2508,7 @@ sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynami
     cur = CurPos()
     if cur > 3 then m.pendingVodSeek = cur
     m.preserveSubsOnPlay = (m.subLangIdx >= 0)
+    m.vodAltProbeClock = invalid
     m.vodVariantIdx = targetIdx
     m.vodUrlIdx = 0
     m.vodIgnoreTerminal = true

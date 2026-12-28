@@ -106,11 +106,15 @@ sub SetupOpaqueFallback()
 end sub
 sub CheckOpaqueFallback()
     SetupOpaqueFallback()
-    OnVideoState(CaptureRendererState(m.video, "error"))
+    retiredError = CaptureRendererState(m.video, "error")
+    OnVideoState(retiredError)
     check_value("An owned terminal error probes an opaque alternate before opening Video", true, m.playWrites = 0 and m.probeTask <> invalid)
     if not HasOpaqueAlternateProbe() then return
     probe = m.probeTask
     check_value("The first alternate uses only its admitted URL and headers", true, probe.urls.Count() = 1 and probe.urls[0] = m.vodUrls[1] and probe.headers.testContext = "alternate" and probe.budgetMs = 6000)
+    GetGlobalAA().elapsed = 500
+    OnVideoState(retiredError)
+    check_value("A duplicate old renderer error cannot replace the pending probe or restart its clock", true, probe.IsSameNode(m.probeTask) and GetGlobalAA().probeCreates = 1 and m.vodAltProbeClock.TotalMilliseconds() = 500 and m.vodUrlIdx = 1)
     probe.selectedIndex = 0
     probe.observedFormat = "hls"
     OnVodHostPicked(ProbeNotice(probe, m.vodUrls[1]))

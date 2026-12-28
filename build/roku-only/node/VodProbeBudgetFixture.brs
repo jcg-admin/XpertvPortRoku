@@ -5,8 +5,9 @@ function FixtureElapsed() as Integer
     return m.scene.elapsed
 end function
 function TryHead(url as String, headers as Object, clock = invalid as Dynamic) as String
-    remaining = 6000
-    if clock <> invalid then remaining = 6000 - clock.TotalMilliseconds()
+    remaining = m.probeBudgetMs
+    if remaining = invalid then remaining = 6000
+    if clock <> invalid then remaining = remaining - clock.TotalMilliseconds()
     m.tried.Push(headers.fixture)
     m.elapsed = m.elapsed + remaining
     if m.quick then m.elapsed = m.elapsed - remaining + 100
@@ -27,5 +28,18 @@ sub Main()
     m.quick = true
     Probe()
     check_value("A quick rejection can still reach the second route with its own headers", true, m.top.selectedIndex = 1 and m.top.okUrl = "https://two.invalid/video" and m.tried.Join(",") = "first,second")
+    if CheckReducedProbeBudget()
+        m.top.budgetMs = 1500
+        m.tried = []
+        m.elapsed = 0
+        m.quick = false
+        Probe()
+        check_value("A Task obeys the remaining 1500 ms instead of resetting to six seconds", true, m.elapsed = 1500 and m.tried.Join(",") = "first")
+        m.top.budgetMs = 0
+        m.tried = []
+        m.elapsed = 0
+        Probe()
+        check_value("No transport starts with an exhausted inherited budget", 0, m.tried.Count())
+    end if
     print "FAILURES="; m.failures
 end sub

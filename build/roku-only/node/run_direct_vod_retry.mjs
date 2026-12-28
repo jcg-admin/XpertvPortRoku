@@ -59,7 +59,7 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = Array(10).fill("PASS");
   if (opaqueCase) expected.push(phase === "opaque-red" ? "FAIL" : "PASS");
-  if (opaqueCase && withAlternateProbe) expected.push(...Array(8).fill("PASS"));
+  if (opaqueCase && withAlternateProbe) expected.push(...Array(9).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));

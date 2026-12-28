@@ -12,10 +12,12 @@ sub Probe()
     end if
     headers = m.top.headers
     headerList = m.top.headerList
+    m.probeBudgetMs = m.top.budgetMs
+    if m.probeBudgetMs = invalid or m.probeBudgetMs > 6000 then m.probeBudgetMs = 6000
     clock = CreateObject("roTimespan")
     fallback = -1
     for i = 0 to urls.Count() - 1
-        if clock.TotalMilliseconds() >= 6000
+        if clock.TotalMilliseconds() >= m.probeBudgetMs
             if fallback < 0 then fallback = i
             exit for
         end if
@@ -48,6 +50,8 @@ sub Probe()
     m.top.okUrl = urls[fallback]
 end sub
 function TryHead(url as String, headers as Object, clock as Object) as String
+    budget = m.probeBudgetMs
+    if budget = invalid then budget = 6000
     req = CreateObject("roUrlTransfer")
     req.SetUrl(url)
     if headers <> invalid
@@ -60,9 +64,9 @@ function TryHead(url as String, headers as Object, clock as Object) as String
     req.InitClientCertificates()
     port = CreateObject("roMessagePort")
     req.SetMessagePort(port)
-    if clock.TotalMilliseconds() >= 6000 then return "inconclusive"
+    if clock.TotalMilliseconds() >= budget then return "inconclusive"
     if not req.AsyncGetToString() then return "inconclusive"
-    remaining = 6000 - clock.TotalMilliseconds()
+    remaining = budget - clock.TotalMilliseconds()
     if remaining <= 0
         req.AsyncCancel()
         return "inconclusive"

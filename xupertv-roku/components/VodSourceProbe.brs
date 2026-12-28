@@ -12,6 +12,7 @@ sub PlayVodUrl()
     if SafeStr(variant.codec) <> "" then m.top.detectedVideoCodec = SafeStr(variant.codec)
     retiredProbe = m.probeTask
     m.probeTask = invalid
+    m.vodProbeAlternateIndex = invalid
     if retiredProbe <> invalid then retiredProbe.control = "STOP"
     m.vodProbeAttempt = m.vodProbeAttempt + 1
     m.vodObservedRouteFormat = invalid
@@ -38,6 +39,25 @@ sub OnVodHostPicked(event as Object)
     if src.generation <> m.vodGen or src.attempt <> m.vodProbeAttempt then return
     m.probeTask = invalid
     outcome = SafeStr(src.sourceOutcome)
+    indexOverride = m.vodProbeAlternateIndex
+    m.vodProbeAlternateIndex = invalid
+    if indexOverride <> invalid
+        if outcome = "access_denied"
+            m.playingVod = false
+            SetVodPlaybackState("PLAYBACK_FAILED")
+            SetPlaybackUiState("error")
+            m.top.state = "error"
+            return
+        end if
+        if Type(m.vodUrls) <> "roArray" then return
+        if indexOverride < 0 or indexOverride >= m.vodUrls.Count() then return
+        alternateFormat = SafeStr(src.observedFormat)
+        formatKnown = alternateFormat = "mp4" or alternateFormat = "ts" or alternateFormat = "hls" or alternateFormat = "dash" or alternateFormat = "mkv"
+        if m.vodAltProbeClock = invalid or m.vodAltProbeClock.TotalMilliseconds() >= 6000 or outcome = "non_media" or not formatKnown or src.selectedIndex <> 0 or event.GetData() <> m.vodUrls[indexOverride]
+            ProbeVodAlternateRoute(indexOverride + 1)
+            return
+        end if
+    end if
     if outcome = "non_media" or outcome = "access_denied"
         if outcome = "non_media"
             if TryNextVodVariant("hosts_agotados") then return
@@ -70,6 +90,7 @@ sub OnVodHostPicked(event as Object)
         return
     end if
     index = src.selectedIndex
+    if indexOverride <> invalid then index = indexOverride
     if index = invalid or m.vodUrls = invalid
         SetPlaybackUiState("error")
         m.top.state = "error"
@@ -104,6 +125,7 @@ sub PlayVodUrlAt(idx as Integer)
     end if
     retiredProbe = m.probeTask
     m.probeTask = invalid
+    m.vodProbeAlternateIndex = invalid
     if retiredProbe <> invalid then retiredProbe.control = "STOP"
     m.vodUrlIdx = idx
     h = ResolveVodRouteContext(idx, m.vodUrlHeaders, m.vodHeaders)
@@ -122,4 +144,47 @@ sub PlayVodUrlAt(idx as Integer)
         end if
     end if
     LaunchVodStream(url, h, format)
+end sub
+
+sub ProbeVodAlternateRoute(firstIndex as Integer)
+    ' Un reloj local cubre todo el rescate de esta selección. Un nuevo
+    ' título o cambio explícito puede iniciar otro ciclo independiente.
+    if m.vodAltProbeClock = invalid or m.vodAltProbeGeneration <> m.vodGen
+        m.vodAltProbeClock = CreateObject("roTimespan")
+        m.vodAltProbeGeneration = m.vodGen
+    end if
+    m.playingVod = false
+    m.vodIgnoreTerminal = true
+    m.vodSourceInstalled = false
+    for idx = firstIndex to m.vodUrls.Count() - 1
+        url = SafeStr(m.vodUrls[idx])
+        lowerUrl = LCase(url)
+        if Left(lowerUrl, 7) = "http://" or Left(lowerUrl, 8) = "https://"
+            if StreamFormatForUrl(url, "") <> ""
+                PlayVodUrlAt(idx)
+                return
+            end if
+            budget = 6000 - m.vodAltProbeClock.TotalMilliseconds()
+            if budget > 0
+                probe = CreateObject("roSGNode", "VodProbeTask")
+                if probe <> invalid
+                    m.vodProbeAttempt = m.vodProbeAttempt + 1
+                    probe.generation = m.vodGen
+                    probe.attempt = m.vodProbeAttempt
+                    if probe.ObserveField("okUrl", "OnVodHostPicked")
+                        probe.urls = [url]
+                        probe.headers = ResolveVodRouteContext(idx, m.vodUrlHeaders, m.vodHeaders)
+                        probe.budgetMs = budget
+                        m.vodProbeAlternateIndex = idx
+                        m.probeTask = probe
+                        probe.control = "RUN"
+                        return
+                    end if
+                end if
+            end if
+        end if
+    end for
+    SetVodPlaybackState("PLAYBACK_FAILED")
+    SetPlaybackUiState("error")
+    m.top.state = "error"
 end sub
