@@ -1,0 +1,47 @@
+[XuperVideo] state=error mode=vod
+XPR_VOD_TRACE {"audio_codec":"unknown","codec":"unknown","stage":"video","state":"error"}
+[XuperPlay] isLive=false fmt=mp4
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"mp4","stage":"handoff"}
+PASS {"actual":1,"expected":1,"label":"Owned error advances to the direct alternate index"}
+PASS {"actual":true,"expected":true,"label":"Fallback preserves the alternate route and matching context"}
+PASS {"actual":true,"expected":true,"label":"Alternate launch installs a distinct renderer for the same title"}
+PASS {"actual":true,"expected":true,"label":"Replacement owns playback and the old renderer is stopped"}
+PASS {"actual":true,"expected":true,"label":"Actual launch writes play once and arms one watchdog"}
+PASS {"actual":true,"expected":true,"label":"Delayed old error does not relaunch or exhaust replacement"}
+[XuperPlay] isLive=false fmt=hls
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"hls","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"A manifest with a TS token in its query is delivered as HLS"}
+[XuperPlay] isLive=false fmt=ts
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"ts","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"An explicit HTTPS TS route goes to Video directly without an inherited map"}
+[XuperVideo] state=error mode=vod
+[XuperPlay] isLive=false fmt=ts
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"ts","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"Alternate uses its own format or plan, not prior MIME: ts"}
+[XuperVideo] state=error mode=vod
+[XuperPlay] isLive=false fmt=hls
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"hls","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"Alternate uses its own format or plan, not prior MIME: hls"}
+PASS {"actual":true,"expected":true,"label":"The first host probe also owns an independent UI deadline"}
+PASS {"actual":true,"expected":true,"label":"Initial probe clock begins at admission, outside opaque rescue"}
+[XuperPlay] isLive=false fmt=hls
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"hls","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"Silent startup stops the probe and opens only the explicit path"}
+PASS {"actual":true,"expected":true,"label":"An initial timeout without explicit routes never opens an opaque URL"}
+PASS {"actual":true,"expected":true,"label":"An owned initial denial precludes even an explicit alternative"}
+[XuperPlay] isLive=false fmt=hls
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"hls","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"A late initial result cannot install its opaque route ahead of the explicit path"}
+[XuperPlay] isLive=false fmt=hls
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"hls","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"Without a deadline observer the initial task is detached without RUN"}
+FAILURES= 0
+SUMMARY 17 PASS 0 FAIL

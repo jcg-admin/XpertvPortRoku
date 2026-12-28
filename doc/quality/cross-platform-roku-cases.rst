@@ -367,9 +367,13 @@ se cierra sólo con dos posiciones crecientes del intento vigente,
 sin contar una primera notificación o el aterrizaje de un salto;
 una interrupción posterior puede iniciar otro ciclo.
 
-La Task de una alternativa sin extensión tiene un Timer exterior
-de una sola ejecución. Si no publica, el Timer retira dueño y
-observadores; una respuesta encolada no reabre la tarea. Un rechazo
+La primera Task de sondeo y la Task de una alternativa sin extensión
+tienen un Timer exterior de una sola ejecución. El sondeo inicial
+usa su propio plazo; las alternativas comparten el de recuperación.
+Si la Task no publica, el Timer retira dueño y observadores; una
+respuesta encolada no reabre la tarea. El diálogo distingue el
+tiempo agotado antes de instalar Video del tiempo de una alternativa
+y de un buffering prolongado. Un rechazo
 401/403 ya publicado conserva autoridad. Cuando no puede registrarse
 el Timer, no arranca la Task: sólo se conserva una ruta directa
 explícita o se termina la espera. El reloj no se amplía al rearmar
