@@ -447,30 +447,12 @@ sub OnVodPageResp(event as Object)
     if not IsVodSection(m.NAV[m.navIdx].id) then return
     raw = event.GetData()
     data = Api_ParseOp(raw)
-    if data = invalid
-        FinishVodPageFailure("invalid_response")
-        return
-    end if
-    if type(data.assetList) <> "roArray"
-        FinishVodPageFailure("invalid_list")
+    validationError = VodPageValidationError(data, m.pendingVodPage)
+    if validationError <> ""
+        FinishVodPageFailure(validationError)
         return
     end if
     newItems = data.assetList
-    if m.pendingVodPage = 1 and newItems.Count() = 0 and ResolveVodPageTotal(data.totalSize, 0) > 0
-        FinishVodPageFailure("invalid_list")
-        return
-    end if
-    hasValidRow = newItems.Count() = 0
-    for each candidateRow in newItems
-        if IsMergeableVodRow(candidateRow)
-            hasValidRow = true
-            exit for
-        end if
-    end for
-    if not hasValidRow
-        FinishVodPageFailure("invalid_list")
-        return
-    end if
     m.itemTask = invalid
     previousCount = m.rawItems.Count()
     MergeVodPageRows(m.rawItems, newItems)

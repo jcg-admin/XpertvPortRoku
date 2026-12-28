@@ -1,3 +1,18 @@
+function VodPageValidationError(data as Dynamic, page as Integer) as String
+    if data = invalid then return "invalid_response"
+    if Type(data) <> "roAssociativeArray" then return "invalid_list"
+    rows = data.assetList
+    if Type(rows) <> "roArray" then return "invalid_list"
+    if rows.Count() = 0
+        if page = 1 and ResolveVodPageTotal(data.totalSize, 0) > 0 then return "invalid_list"
+        return ""
+    end if
+    for each row in rows
+        if IsMergeableVodRow(row) then return ""
+    end for
+    return "invalid_list"
+end function
+
 function ResolveVodPageTotal(total as Dynamic, previousTotal as Dynamic) as Dynamic
     totalType = LCase(Type(total))
     if totalType = "integer" or totalType = "roint" or totalType = "longinteger" or totalType = "rolonginteger" or totalType = "float" or totalType = "rofloat" or totalType = "double" or totalType = "rodouble"
