@@ -24,6 +24,63 @@ end function
 function NewTsProxyFixture(tag as String, refused as String, endpoint as String) as Object
     return {identity:tag, generation:m.vodGen, isSameNode:SameNode, ObserveField:FixtureObserve, UnobserveField:Unobserve, removed:[], refused:refused, proxyUrl:endpoint, control:"INIT"}
 end function
+function AddTimerField(field as String, kind as String, alwaysNotify as Boolean) as Boolean
+    return true
+end function
+function MakeTsWatchTimer() as Object
+    m.nextTimerIdentity += 1
+    return {identity: m.nextTimerIdentity, IsSameNode: SameNode, AddField: AddTimerField, ObserveField: FixtureObserve, UnobserveField: Unobserve, removed: []}
+end function
+sub StopVodDurTask()
+end sub
+sub StopPcBridge()
+end sub
+sub SetPlaybackUiState(state as String)
+end sub
+sub SetVodPlaybackState(state as String)
+    m.vodPlaybackState = state
+end sub
+sub FireTsWatchTimer(timer as Dynamic)
+    if timer <> invalid then OnVodWatchdog({GetRoSGNode:ReadNode, node:timer})
+end sub
+sub CheckTsSetupDeadline()
+    m.opens = []
+    m.nextTimerIdentity = 0
+    m.vodWatchdogEnabled = true
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.osdMode = "vod"
+    m.video = {content:invalid}
+    m.nextProxy = NewTsProxyFixture("silent", "", "synthetic-local-proxy")
+    StartTsAudioProxy(m.vodDirectUrl, m.vodDirectHeaders, "en,es", 1)
+    timer = m.vodWatchTimer
+    bounded = false
+    if timer <> invalid then bounded = timer.duration = 6 and timer.control = "start"
+    check_value("Silent TS setup has a deadline before Video receives content", true, bounded)
+    FireTsWatchTimer(timer)
+    check_value("Silent TS setup opens the native source with owned headers once", true, m.opens.Count()=1 and m.opens[0].headers.marker="synthetic-context" and m.tsProxyTask=invalid)
+    m.opens = []
+    m.nextProxy = NewTsProxyFixture("old", "", "synthetic-local-proxy")
+    StartTsAudioProxy(m.vodDirectUrl, m.vodDirectHeaders, "en,es", 1)
+    oldTimer = m.vodWatchTimer
+    m.nextProxy = NewTsProxyFixture("next", "", "synthetic-local-proxy")
+    StartTsAudioProxy(m.vodDirectUrl, m.vodDirectHeaders, "en,es", 1)
+    nextTimer = m.vodWatchTimer
+    FireTsWatchTimer(oldTimer)
+    retained = false
+    if nextTimer <> invalid then retained = nextTimer.IsSameNode(m.vodWatchTimer)
+    check_value("A queued deadline cannot fail the next TS owner", true, retained and m.opens.Count()=0)
+    FireTsWatchTimer(nextTimer)
+    FireTsWatchTimer(nextTimer)
+    check_value("Only the active TS setup can open native playback", 1, m.opens.Count())
+    m.opens = []
+    m.nextProxy = NewTsProxyFixture("cancel", "", "synthetic-local-proxy")
+    StartTsAudioProxy(m.vodDirectUrl, m.vodDirectHeaders, "en,es", 1)
+    cancelledTimer = m.vodWatchTimer
+    StopTsProxy()
+    FireTsWatchTimer(cancelledTimer)
+    check_value("Cancelling a TS setup revokes its deadline", true, m.vodWatchTimer=invalid and m.opens.Count()=0)
+end sub
+
 sub Main()
     m.failures = 0
     m.opens = []
@@ -79,5 +136,6 @@ sub Main()
     StartTsAudioProxy(m.vodDirectUrl, m.vodDirectHeaders, "en,es", 1)
     OnTsProxyReady({GetRoSGNode:ReadNode,GetData:ReadData,node:m.nextProxy,data:true})
     check_value("Ready without a local URL falls back instead of leaving the spinner waiting", true, m.opens.Count()=1 and m.tsProxyTask=invalid)
+    if IncludeTsSetupDeadline() then CheckTsSetupDeadline()
     print "FAILURES="; m.failures.ToStr()
 end sub

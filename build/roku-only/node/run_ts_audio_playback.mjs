@@ -12,10 +12,14 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase), "Usage: node run_ts_audio_playback.mjs SOURCE BRS");
+assert.ok(source && brs && ["red", "green", "deadline-red", "deadline-green"].includes(phase), "Usage: node run_ts_audio_playback.mjs SOURCE BRS");
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/TsAudioPlayback.brs");
+const watchdog = read("components/VodPlaybackWatchdog.brs");
 const parts = [
+  ...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map((name) =>
+    routine(watchdog, name).replace('CreateObject("roSGNode", "Timer")', "MakeTsWatchTimer()")),
+  `function IncludeTsSetupDeadline() as Boolean\nreturn ${phase.startsWith("deadline")}\nend function`,
   routine(player, "StartTsAudioProxy").replace('CreateObject("roSGNode", "TsAudioProxy")', "MakeTsProxyFixture()"),
   ...(player.includes("sub FallBackFromTsProxy(") ? [routine(player, "FallBackFromTsProxy")] : []),
   ...["StopTsProxy", "OnTsProxyReady", "OnTsProxyError", "OnTsProxyTracks"]
@@ -35,6 +39,8 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = phase === "red" ? [...Array(8).fill("PASS"),"FAIL","FAIL","FAIL","PASS","FAIL","FAIL"] : Array(14).fill("PASS");
+  if (phase === "deadline-red") expected.push("FAIL","FAIL","FAIL","FAIL","PASS");
+  if (phase === "deadline-green") expected.push(...Array(5).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   const failures = outcomes.filter((state) => state === "FAIL").length;
   assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), "FAILURES= " + failures);
