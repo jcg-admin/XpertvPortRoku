@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { execFile, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { createServer } from "node:http";
+import { createServer, get } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
@@ -20,8 +20,15 @@ const work = mkdtempSync(join(tmpdir(), "xpr-avc-direct-"));
 const requests = [];
 const files = new Map();
 const contentTypes = new Map();
+const rangeReplies = new Map();
 const server = createServer((req, res) => {
   const path = new URL(req.url, "http://127.0.0.1").pathname;
+  const range = rangeReplies.get(path);
+  if (req.method === "GET" && range) {
+    assert.equal(req.headers.range, "bytes=0-31");
+    requests.push({path, status: range.status, bytes: range.payload.length});
+    return res.writeHead(range.status, range.headers).end(range.payload);
+  }
   const data = files.get(path);
   const status = req.method === "GET" && data ? 200 : 404;
   requests.push({path, status, bytes: status === 200 ? data.length : 0});
@@ -323,10 +330,68 @@ try {
     identical_decoded_video_frames: originalHashes.length,
     originals: "synthetic", scope: "ffmpeg_lab_stream_copy_only",
   };
+  // Conserva los encabezados repetidos tal como HTTP los entrega.
+  const rangeScopes = [
+    ["exact", 206, ["Content-Range", "bytes 0-31/256"], 32, true],
+    ["exact_unknown_total", 206, ["Content-Range", "bytes 0-31/*"], 32, true],
+    ["short_eof", 206, ["Content-Range", "bytes 0-15/16"], 16, true],
+    ["short_unknown_total", 206, ["Content-Range", "bytes 0-15/*"], 16, false],
+    ["shifted", 206, ["Content-Range", "bytes 1-31/256"], 31, false],
+    ["duplicate", 206, ["Content-Range", "bytes 0-31/256", "content-range", "bytes 0-31/256"], 32, false],
+    ["body_size", 206, ["Content-Range", "bytes 0-31/256"], 31, false],
+    ["encoding", 206, ["Content-Range", "bytes 0-31/256", "Content-Encoding", "gzip"], 32, false],
+    ["whole_response", 200, ["Content-Range", "bytes 0-31/256"], 32, false],
+    ["missing_range", 206, [], 32, false],
+  ];
+  const rangeRecords = [];
+  for (const [key, status, headers, size, accepted] of rangeScopes) {
+    const rangePath = "/codec-range/" + key;
+    rangeReplies.set(rangePath, {
+      status, payload: directBytes.subarray(0, size),
+      headers: [...headers, "Content-Length", String(size), "Content-Type", "video/mp4"],
+    });
+    const response = await new Promise((ready, reject) => {
+      const request = get(base + rangePath, {headers: {Range: "bytes=0-31"}}, (reply) => {
+        let length = 0;
+        reply.on("data", chunk => { length += chunk.length; });
+        reply.on("aborted", () => reject(Error("Range fixture connection lost")));
+        reply.on("error", reject);
+        reply.on("end", () => {
+          const fields = [];
+          for (let i = 0; i < reply.rawHeaders.length; i += 2) {
+            fields.push({[reply.rawHeaders[i]]: reply.rawHeaders[i + 1]});
+          }
+          ready({status: reply.statusCode, headers: fields, length});
+        });
+      });
+      request.on("error", reject);
+      request.setTimeout(5000, () => request.destroy(Error("Range fixture timed out")));
+    });
+    rangeRecords.push({key, ...response, accepted});
+  }
+  const rangeProduct = readFileSync(join(root, "xupertv-roku/components/Tasks/CodecProbeTask.brs"), "utf8");
+  const rangeRoutines = [...rangeProduct.matchAll(/^function (?:ValidateCodecContentRange|ParseCodecRangeInteger)\([^\n]*\)[\s\S]*?^end function/gmi)];
+  assert.equal(rangeRoutines.length, 2);
+  const rangeProgram = join(probe, "ranges.brs");
+  writeFileSync(rangeProgram, rangeRoutines.map(row => row[0]).join("\n") +
+    "\nsub Main()\n    values = " + JSON.stringify(rangeRecords) + "\n" +
+    "    for each item in values\n" +
+    "        count = ValidateCodecContentRange(item.headers, 0, 31)\n" +
+    "        valid = item.status = 206 and count > 0 and count = item.length\n" +
+    '        if valid then print item.key + ":true" else print item.key + ":false"\n' +
+    "    end for\nend sub\n");
+  const rangeArgs = ["-r", probe, rangeProgram];
+  const rangeResult = await run(scriptEntry ? process.execPath : brsEntry,
+    scriptEntry ? [brsEntry, ...rangeArgs] : rangeArgs, {timeout: 15000});
+  assert.equal(rangeResult.stderr, "");
+  assert.deepEqual(rangeResult.stdout.trim().split(/\r?\n/),
+    rangeRecords.map(item => item.key + ":" + item.accepted));
+  const rangeValidation = rangeRecords.map(({key, status, length, accepted}) =>
+    ({case: key, status, length, accepted}));
   const absent = await fetch(base+"/absent.ts");
   assert.equal(absent.status,404);
   await absent.arrayBuffer();
-  console.log(JSON.stringify({cases,requests,finalSegmentLoss,fmp4InitLoss,fmp4FragmentTruncation,directMp4Metadata,copyRemux,scope:"format_selection_and_real_loopback_decode",
+  console.log(JSON.stringify({cases,requests,finalSegmentLoss,fmp4InitLoss,fmp4FragmentTruncation,directMp4Metadata,copyRemux,rangeValidation,scope:"format_selection_and_real_loopback_decode",
     physical:"NOT_RUN", native_video_node:"NOT_RUN"},null,2));
 } finally {
   if (server.listening) await new Promise(done=>server.close(done));
