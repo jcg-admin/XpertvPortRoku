@@ -3,7 +3,7 @@
   <interface>
     <function name="SetPlaybackError" />
   </interface>
-  <script type="text/brightscript" uri="pkg:/source/HelpContent.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/PlaybackErrorDialog/HelpContent.brs" />
   <script type="text/brightscript" uri="pkg:/components/HomeScreen/PlaybackErrorDialog/PlaybackErrorDialog.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x00000099" />

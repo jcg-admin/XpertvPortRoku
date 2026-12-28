@@ -20,7 +20,7 @@ assert.match(xml, /<function name="SetPlaybackError"/);
 for (const [, id] of component.matchAll(/FindNode\("([^"]+)"\)/g)) {
   assert.ok(xml.includes('id="' + id + '"'), id);
 }
-const help = readFileSync(join(source, "source/HelpContent.brs"), "utf8");
+const help = readFileSync(join(source, "components/HomeScreen/PlaybackErrorDialog/HelpContent.brs"), "utf8");
 const work = mkdtempSync(join(tmpdir(), "xpr-vod-format-help-"));
 try {
   const program = join(work, "Probe.brs");
