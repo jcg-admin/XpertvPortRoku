@@ -40,6 +40,11 @@ sub Main()
     duration = TimeoutNode("duration")
     m.tsProxyTask = proxy
     m.vodDurTask = duration
+    if TestZeroStartup()
+        CheckZeroStartup()
+        print "FAILURES=";m.failures
+        return
+    end if
     if TestNaturalFinish()
         m.video.state = "paused"
         OnVideoState(TimeoutEvent(m.video, "finished"))
@@ -83,4 +88,29 @@ sub CheckTerminalLock()
     m.video.state = "playing"
     OnVideoState(TimeoutEvent(m.video, "playing"))
     check_value("A replacement attempt still accepts its playing notice", true, m.vodPlaybackState = "PLAYBACK_PLAYING" and m.top.state = "playing")
+end sub
+
+sub CheckZeroStartup()
+    for each position in [0, 3]
+        m.video.content = {}
+        m.video.position = position
+        m.video.state = "playing"
+        m.vodPlaybackState = "PLAYBACK_LOADING"
+        m.top = {}
+        m.audioMenuPlaybackSerial = 4
+        timer = TimeoutNode("startup")
+        timer.vodGeneration = m.vodGen
+        timer.playbackAttempt = 4
+        timer.watchKind = "startup"
+        m.vodWatchTimer = timer
+        OnVideoState(TimeoutEvent(m.video, "playing"))
+        if position = 0
+            check_value("Playing at zero keeps its startup deadline", true, m.vodWatchTimer <> invalid)
+            OnVodWatchdog(TimeoutEvent(timer))
+            check_value("Startup expiry at zero publishes a timeout", "vod_timeout_startup", m.top.lastErrorDetail)
+        else
+            OnVodWatchdog(TimeoutEvent(timer))
+            check_value("Position advancement preserves valid playback", true, m.vodPlaybackState = "PLAYBACK_PLAYING" and m.video.content <> invalid and m.top.lastErrorDetail = invalid)
+        end if
+    end for
 end sub
