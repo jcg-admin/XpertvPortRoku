@@ -79,5 +79,14 @@ sub Main()
             check_value("Missing timer leaves no owner or announced retry", true, m.retryTimer = invalid and Instr(1, m.setupScreen.status, "Reintentando en") = 0)
         end if
     end if
+    if m.checkBusy
+        for each allocationFailure in [false, true]
+            m.rejectTimer = allocationFailure
+            m.rejectObserver = not allocationFailure
+            m.setupScreen.busy = true
+            RenewFailed("fixture")
+            check_value("Setup clears activity when no retry can be scheduled", true, m.retryTimer = invalid and m.setupScreen.busy = false)
+        end for
+    end if
     print "FAILURES=";m.failures
 end sub
