@@ -28,7 +28,7 @@ class PublicVerificationTest(unittest.TestCase):
     def git(self, *args):
         return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
 
-    def run_entry(self, revision, *, model_native_python=False):
+    def run_entry(self, revision, *, model_native_python=False, model_status_failure=False):
         script = self.root / "build/ci/verify.sh"
         script.parent.mkdir(parents=True)
         script.write_bytes(ENTRY.read_bytes())
@@ -61,6 +61,18 @@ class PublicVerificationTest(unittest.TestCase):
             environment["PATH"] = str(shell_tools) + os.pathsep + environment["PATH"]
             environment["FIXTURE_SHELL_PYTHON"] = str(probe)
             python = r"C:\Native Python\python.exe"
+        if model_status_failure:
+            git_dir = self.root / "modeled Git commands"
+            git_dir.mkdir()
+            git = git_dir / "git"
+            git.write_bytes(
+                b'#!/bin/sh\n'
+                b'if [ "$1" = status ]; then echo "Modeled status error" >&2; exit 17; fi\n'
+                b'exec "$FIXTURE_GIT" "$@"\n'
+            )
+            git.chmod(0o755)
+            environment["FIXTURE_GIT"] = shutil.which("git")
+            environment["PATH"] = str(git_dir) + os.pathsep + environment["PATH"]
         self.git("add", ".")
         self.git("commit", "-q", "-m", "Add verification fixture")
         return subprocess.run(
@@ -90,3 +102,12 @@ class PublicVerificationTest(unittest.TestCase):
         result = self.run_entry(self.base, model_native_python=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("Public verification complete", result.stdout)
+
+
+    @unittest.skipIf(os.name == "nt", "POSIX fixture for a Git status failure")
+    def test_cannot_verify_when_git_status_fails(self):
+        result = self.run_entry(self.base, model_status_failure=True)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("Cannot verify checkout cleanliness", result.stderr)
+        self.assertNotIn("python ", result.stdout)
+        self.assertNotIn("Public verification complete", result.stdout)
