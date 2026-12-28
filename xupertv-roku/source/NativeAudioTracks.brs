@@ -1,8 +1,28 @@
-function NativeAudioTrackId(track as Object) as String
-    tid = SafeStr(track.Track)
-    if tid = "" then tid = SafeStr(track.TrackName)
-    if tid = "" then tid = SafeStr(track.Id)
+function NativeAudioFieldText(value as Dynamic) as String
+    fieldType = Type(value)
+    if fieldType = "String" or fieldType = "roString" then return value
+    if fieldType = "Integer" or fieldType = "roInt" or fieldType = "roInteger" then return value.ToStr()
+    if fieldType = "LongInteger" or fieldType = "roLongInteger" then return value.ToStr()
+    return ""
+end function
+
+function NativeAudioTrackId(track as Dynamic) as String
+    if Type(track) <> "roAssociativeArray" then return ""
+    tid = NativeAudioFieldText(track.Track)
+    if tid = "" then tid = NativeAudioFieldText(track.TrackName)
+    if tid = "" then tid = NativeAudioFieldText(track.Id)
     return tid
+end function
+
+function NativeAudioRosterHasIdentities(tracks as Object) as Boolean
+    seen = CreateObject("roAssociativeArray")
+    seen.SetModeCaseSensitive()
+    for each track in tracks
+        tid = NativeAudioTrackId(track)
+        if tid = "" or seen.DoesExist(tid) then return false
+        seen[tid] = true
+    end for
+    return true
 end function
 
 function ResolveEffectiveNativeAudioTrack(video as Dynamic) as String
@@ -18,7 +38,7 @@ function ResolveEffectiveNativeAudioTrack(video as Dynamic) as String
     end if
     ' Si Roku aún no informó la pista reproducida, conservar la selección.
     if video.HasField("audioTrack")
-        atId = SafeStr(video.audioTrack)
+        atId = NativeAudioFieldText(video.audioTrack)
         if atId <> "" then return atId
     end if
     return ""

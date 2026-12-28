@@ -31,6 +31,6 @@ sub Main()
     check_value("Valid audio label and identity survive malformed optional metadata", "es-MX:latin", rows[1].label + ":" + rows[1].trackId)
     m.video.availableAudioTracks = {}
     AutoSelectSpanishAudio()
-    check_value("A non-list roster leaves the menu empty", 0, GetAudioChoices().Count())
+    check_value("A non-list roster keeps the default row", "none", GetAudioChoices()[0].kind)
     print "FAILURES="; m.failures.ToStr()
 end sub
