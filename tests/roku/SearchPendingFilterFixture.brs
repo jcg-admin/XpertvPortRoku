@@ -7,8 +7,9 @@ end function
 function SameRequest(other as Object) as Boolean
     return m.requestId = other.requestId
 end function
-sub ObserveRequest(field as String, callback as String)
-end sub
+function ObserveRequest(field as String, callback as String) as Boolean
+    return true
+end function
 function Api_OpTask(operation as String, parameters as Object) as Object
     if operation <> "search" then stop
     m.requests.Push(parameters.value)

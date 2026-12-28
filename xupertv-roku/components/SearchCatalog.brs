@@ -27,9 +27,18 @@ sub RunSearch(term as String)
     if m.searchTask = invalid
         SetGridError("search", "operation_unavailable") : return
     end if
-    m.searchTask.ObserveField("rawResp", "OnSearchResp")
-    m.searchTask.ObserveField("error",   "OnSearchErr")
-    m.searchTask.control = "RUN"
+    searchTask = m.searchTask
+    responseObserved = searchTask.ObserveField("rawResp", "OnSearchResp")
+    errorObserved = searchTask.ObserveField("error", "OnSearchErr")
+    if responseObserved <> true or errorObserved <> true
+        m.searchTask = invalid
+        searchTask.UnobserveField("rawResp")
+        searchTask.UnobserveField("error")
+        searchTask.control = "STOP"
+        SetGridError("search", "operation_unavailable")
+        return
+    end if
+    searchTask.control = "RUN"
 end sub
 sub OnSearchResp(event as Object)
     if not TakeOwnedSearchTask(event) then return

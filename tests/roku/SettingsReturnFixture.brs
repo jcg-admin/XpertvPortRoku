@@ -49,8 +49,9 @@ sub Main()
     print "FAILURES="; m.failures
 end sub
 
-sub ObserveSearchField(field as String, callback as String)
-end sub
+function ObserveSearchField(field as String, callback as String) as Boolean
+    return true
+end function
 function SameSearchTask(other as Object) as Boolean
     return m.serial = other.serial
 end function
