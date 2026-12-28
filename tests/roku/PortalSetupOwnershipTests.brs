@@ -66,6 +66,7 @@ end function
 
 function Api_OpTask(operation as String, args as Object) as Dynamic
     m.lastOperation = operation
+    if operation = "active" and m.trackedRegistration <> invalid then m.observersAtHandoff = m.trackedRegistration.observers.Count()
     m.allocationWithOldOwner = m.regTask <> invalid or m.actTask <> invalid or m.retryTimer <> invalid
     return m.nextTask
 end function
@@ -75,6 +76,7 @@ sub ResetSetup()
     m.actTask = invalid
     m.retryTimer = invalid
     m.nextTask = invalid
+    m.trackedRegistration = invalid
     m.setupScreen = {SetFocus:FixtureSetFocus}
     m.homeScreen = {}
 end sub
@@ -115,6 +117,7 @@ sub Main()
         CheckSetupFailureDiagnosis()
     end if
     if m.checkFailedObservers = true then CheckFailedObservers()
+    if m.checkHandoffObservers = true then CheckHandoffObservers()
     print "FAILURES=";m.failures
 end sub
 
@@ -177,4 +180,17 @@ sub CheckFailedObservers()
         OnRenewError({owner:failed, GetRoSGNode:FixtureEventNode, GetData:FixtureEventData})
         check_value("Failed " + stage + " detaches before retry", true, failed.observers.Count() = 0 and m.retryTimer <> invalid and m.regTask = invalid and m.actTask = invalid)
     end for
+end sub
+
+sub CheckHandoffObservers()
+    ResetSetup()
+    m.retryDelay = 0
+    m.nextTask = FixtureNode("", {})
+    ShowSetup()
+    registration = m.regTask
+    m.trackedRegistration = registration
+    m.nextTask = invalid
+    OnRenewSnToken({owner:registration, GetRoSGNode:FixtureEventNode, payload:"synthetic-token", GetData:FixtureEventData})
+    check_value("Registration detaches before allocating activation", 0, m.observersAtHandoff)
+    check_value("Unavailable activation does not retain registration observers", true, registration.observers.Count() = 0 and m.retryTimer <> invalid and m.regTask = invalid)
 end sub

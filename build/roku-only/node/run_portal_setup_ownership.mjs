@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
 const [interpreter, sceneFile, phase] = process.argv.slice(2);
-assert.ok(["red", "green", "diagnostic-red", "observer-red", "observer-green"].includes(phase));
+assert.ok(["red", "green", "diagnostic-red", "observer-red", "observer-green", "handoff-red", "handoff-green"].includes(phase));
 const scene = readFileSync(sceneFile, "utf8");
 const retry = readFileSync(join(dirname(sceneFile), "PortalRetrySchedule.brs"), "utf8");
 const extract = (name) => scene.match(new RegExp("^sub " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end sub", "m"))?.[0];
@@ -22,7 +22,7 @@ try {
     ...bodies.map((body) => body.replaceAll('CreateObject("roSGNode", "Timer")', "FixtureNewTimer()")),
     ...["PortalSetupOwnershipTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
-        .replace("m.failures = 0", "m.failures = 0\n    m.checkLateSuccess = " + (phase !== "red") + "\n    m.checkFailedObservers = " + phase.startsWith("observer-"))),
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkLateSuccess = " + (phase !== "red") + "\n    m.checkFailedObservers = " + phase.startsWith("observer-") + "\n    m.checkHandoffObservers = " + phase.startsWith("handoff-"))),
   ].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", root, script], { encoding: "utf8", timeout: 15000 });
   assert.ifError(result.error);
@@ -33,6 +33,7 @@ try {
   const expected = phase === "red" ? ["FAIL", "FAIL", "FAIL", "PASS", "FAIL", "PASS", "FAIL", "PASS"] : Array(17).fill("PASS");
   if (phase === "diagnostic-red") expected.fill("FAIL", 13, 16);
   if (phase.startsWith("observer-")) expected.push(...Array(2).fill(phase === "observer-red" ? "FAIL" : "PASS"));
+  if (phase.startsWith("handoff-")) expected.push(...Array(2).fill(phase === "handoff-red" ? "FAIL" : "PASS"));
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp("^FAILURES=\\s*" + (expected.filter((result) => result === "FAIL").length) + "\\s*$", "m"));
 } finally {
