@@ -26,6 +26,8 @@ assert.equal(setup.length, 2);
 const probeSource = read("components/VodSourceProbe.brs");
 const cross = phase.startsWith("cross-");
 const deadline = phase.startsWith("deadline-");
+const initial = phase.startsWith("initial-deadline-");
+const initialReady = probeSource.includes("sub FinishInitialVodProbeDeadline(");
 const watchdogReady = probeSource.includes("sub OnVodAlternateProbeDeadline(");
 if (phase === "deadline-green" && watchdogReady) {
   assert.match(routine(probeSource, "OnVodAlternateProbeDeadline"), /if remaining > 0\s+deadline\.timer\.control = "stop"\s+deadline\.timer\.duration = remaining \/ 1000\.0\s+deadline\.timer\.control = "start"/);
@@ -36,6 +38,9 @@ const crossReady = cross && withVariantRecovery;
 const recovery = cross || withVariantRecovery ? read("components/VodVariantRecovery.brs") : "";
 const withAlternateProbe = probeSource.includes("sub ProbeVodAlternateRoute(");
 const parts = [
+  `function CheckInitialProbeDeadline() as Boolean\nreturn ${initial}\nend function`,
+  `function HasInitialProbeDeadline() as Boolean\nreturn ${initialReady}\nend function`,
+  ...(initialReady ? [routine(probeSource, "FinishInitialVodProbeDeadline")] : []),
   `function CheckAlternateProbeDeadline() as Boolean\nreturn ${deadline}\nend function`,
   `function HasAlternateProbeDeadline() as Boolean\nreturn ${watchdogReady}\nend function`,
   ...(watchdogReady ? [routine(probeSource, "OnVodAlternateProbeDeadline"),
@@ -49,7 +54,7 @@ const parts = [
     routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"),
     routine(read("source/VodFallbackSelection.brs"), "FindNextDirectVodVariant"),
     routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"),
-    routine(probeSource, "PlayVodUrl").replace('createObject("roSGNode", "VodProbeTask")', "FixtureAlternateProbe()")] : []),
+    routine(probeSource, "PlayVodUrl").replace('createObject("roSGNode", "VodProbeTask")', "FixtureAlternateProbe()").replace('CreateObject("roTimespan")', "FixtureInitialClock()")] : []),
   `function HasOpaqueAlternateProbe() as Boolean\nreturn ${withAlternateProbe}\nend function`,
   `function CheckOpaqueAlternateProbe() as Boolean\nreturn ${opaqueCase}\nend function`,
   ...(withAlternateProbe ? [routine(probeSource, "ProbeVodAlternateRoute").replace('CreateObject("roTimespan")', "FixtureAlternateClock()")
@@ -87,6 +92,8 @@ try {
   if (crossReady) expected.push(...Array(3).fill("PASS"));
   if (deadline) expected.push(phase === "deadline-red" ? "FAIL" : "PASS");
   if (deadline && watchdogReady) expected.push(...Array(14).fill("PASS"));
+  if (initial) expected.push(phase === "initial-deadline-red" ? "FAIL" : "PASS");
+  if (initial && initialReady) expected.push(...Array(6).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));

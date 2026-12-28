@@ -39,6 +39,7 @@ sub Main()
     if CheckOpaqueAlternateProbe() then CheckOpaqueFallback()
     if CheckCrossVariantProbe() then CheckCrossVariantDeadline()
     if CheckAlternateProbeDeadline() then CheckSilentAlternateDeadline()
+    if CheckInitialProbeDeadline() then CheckSilentInitialProbe()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -287,4 +288,59 @@ sub CheckSilentAlternateDeadline()
     check_value("An old generation cannot use its timer to advance a new selection", true, m.playWrites = 0 and m.vodUrlIdx = 1 and m.vodPlaybackState = "PLAYBACK_LOADING")
     RetireVodSelection()
     check_value("Explicit retirement still cleans up the old generation timer", true, deadline.timer.control = "stop" and m.vodAltProbeDeadline = invalid)
+end sub
+
+function FixtureInitialElapsed() as Integer
+    return GetGlobalAA().elapsed - m.started
+end function
+function FixtureInitialClock() as Object
+    return {TotalMilliseconds:FixtureInitialElapsed, started:GetGlobalAA().elapsed}
+end function
+sub SetupInitialProbe(withExplicit as Boolean)
+    SetupOpaqueFallback()
+    m.top.state = "loading"
+    m.vodSourceInstalled = false
+    routes = ["https://fixture.invalid/opaque"]
+    if withExplicit then routes.Push("https://fixture.invalid/manifest.m3u8")
+    m.vodVariants = [{format:"ts", urls:routes, duration:100, urlHeaders:[{testContext:"opaque"}, {testContext:"explicit"}]}]
+end sub
+sub CheckSilentInitialProbe()
+    SetupInitialProbe(true)
+    GetGlobalAA().elapsed = 3000
+    PlayVodUrl()
+    deadline = m.vodAltProbeDeadline
+    check_value("The first host probe also owns an independent UI deadline", true, deadline <> invalid)
+    if not HasInitialProbeDeadline() then return
+    owner = m.probeTask
+    check_value("Initial probe clock begins at admission, outside opaque rescue", true, m.vodAltProbeClock = invalid and deadline.clock.TotalMilliseconds() = 0 and deadline.timer.duration = 6)
+    GetGlobalAA().elapsed = 9000
+    OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
+    check_value("Silent startup stops the probe and opens only the explicit path", true, owner.control = "STOP" and owner.unobserved = true and m.playWrites = 1 and m.vodUrlIdx = 1 and m.video.content.streamformat = "hls")
+    SetupInitialProbe(false)
+    PlayVodUrl()
+    deadline = m.vodAltProbeDeadline
+    GetGlobalAA().elapsed = 6000
+    OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
+    check_value("An initial timeout without explicit routes never opens an opaque URL", true, m.playWrites = 0 and m.vodPlaybackState = "PLAYBACK_FAILED" and m.top.lastErrorDetail = "vod_timeout_initial_probe")
+    SetupInitialProbe(true)
+    PlayVodUrl()
+    deadline = m.vodAltProbeDeadline
+    m.probeTask.sourceOutcome = "access_denied"
+    GetGlobalAA().elapsed = 6000
+    OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
+    check_value("An owned initial denial precludes even an explicit alternative", true, m.playWrites = 0 and m.vodPlaybackState = "PLAYBACK_FAILED" and m.top.lastErrorDetail = invalid)
+    SetupInitialProbe(true)
+    PlayVodUrl()
+    owner = m.probeTask
+    GetGlobalAA().elapsed = 6100
+    owner.selectedIndex = 0
+    owner.observedFormat = "hls"
+    OnVodHostPicked(ProbeNotice(owner, m.vodUrls[0]))
+    check_value("A late initial result cannot install its opaque route ahead of the explicit path", true, m.playWrites = 1 and m.vodUrlIdx = 1 and m.video.content.url = m.vodUrls[1])
+    SetupInitialProbe(true)
+    GetGlobalAA().rejectDeadlineRegistration = true
+    PlayVodUrl()
+    failedProbe = GetGlobalAA().lastFixtureAlternateProbe
+    check_value("Without a deadline observer the initial task is detached without RUN", true, failedProbe.unobserved = true and failedProbe.control <> "RUN" and m.playWrites = 1 and m.vodUrlIdx = 1)
+    GetGlobalAA().rejectDeadlineRegistration = false
 end sub
