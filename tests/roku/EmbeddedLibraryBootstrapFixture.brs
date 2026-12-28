@@ -36,7 +36,8 @@ sub TestBootstrap(scenario as String)
     OnLibraryLoadStatus()
     OnLibraryTimeout()
     if scenario = "ready"
-        VerifyBootstrap(m.top.libraryStatus = "ready" and m.top.librarySignalOwner = m.sentinel and m.creates = 1, scenario)
+        m.sentinel.role = "updated-exact-root"
+        VerifyBootstrap(m.top.libraryStatus = "ready" and m.top.librarySignalOwner.role = "updated-exact-root" and m.creates = 1, scenario)
     else if scenario = "invalid-child"
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.creates = 1, scenario)
     else
