@@ -1833,8 +1833,10 @@ sub OnVideoState(event as Object)
             resumePending = m.vodStartupSeekAnchor <> invalid or m.vodRetrySeek <> invalid or (m.pendingVodSeek <> invalid and m.pendingVodSeek > 0)
             if previousState = "paused" and m.vodWatchTimer = invalid and m.vodSourceInstalled = true and m.video.position = 0
                 ArmVodWatchdog("startup")
-            else if m.vodWatchTimer = invalid or m.vodWatchTimer.watchKind <> "startup" or (m.video.position <> 0 and not resumePending)
-                RetireVodWatchdog()
+            else if m.vodWatchTimer <> invalid and m.vodWatchTimer.watchKind <> "buffering"
+                if m.vodWatchTimer.watchKind <> "startup" or (m.video.position <> 0 and not resumePending)
+                    RetireVodWatchdog()
+                end if
             end if
         else if state = "paused" or state = "error" or state = "finished" or state = "stopped" or state = "closed"
             RetireVodWatchdog()
@@ -2010,6 +2012,20 @@ sub OnPosition(event as Object)
             if posn >= m.vodStartupSeekAnchor then m.vodStartupSeekSample = posn
         else if posn > m.vodStartupSeekSample
             RetireVodWatchdog()
+        end if
+    end if
+    if m.osdMode = "vod" and m.vodWatchTimer <> invalid and m.video.state = "playing"
+        if m.vodWatchTimer.watchKind = "buffering" and m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial
+            if m.vodRebufferSeekTarget <> invalid
+                if m.vodRebufferSeekSample = invalid
+                    ' Llegar al destino no acredita un avance en reproducción.
+                    if Abs(posn - m.vodRebufferSeekTarget) <= 2 then m.vodRebufferSeekSample = posn
+                else if posn > m.vodRebufferSeekSample
+                    RetireVodWatchdog()
+                end if
+            else if m.vodRebufferPosition <> invalid and posn > m.vodRebufferPosition
+                RetireVodWatchdog()
+            end if
         end if
     end if
     if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid

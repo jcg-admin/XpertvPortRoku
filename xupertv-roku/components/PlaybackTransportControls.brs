@@ -49,6 +49,12 @@ sub SeekBy(secs as Integer)
         if target > lastSafePosition then target = lastSafePosition
     end if
     m.vodRetrySeek = invalid
+    if m.osdMode = "vod" and m.vodWatchTimer <> invalid
+        if m.vodWatchTimer.watchKind = "buffering" and m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial
+            m.vodRebufferSeekTarget = target
+            m.vodRebufferSeekSample = invalid
+        end if
+    end if
     m.video.seek = target
     UpdateVodProgress(target)
     FlashAV(Tern(secs > 0, "Avance +", "Retroceso -") + Abs(secs).ToStr() + "s")

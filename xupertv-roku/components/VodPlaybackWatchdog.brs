@@ -25,6 +25,7 @@ sub ArmVodWatchdog(kind as String)
     if kind = "portal" then timer.duration = 72
     timer.repeat = false
     if not timer.ObserveField("fire", "OnVodWatchdog") then return
+    if kind = "buffering" then m.vodRebufferPosition = m.video.position
     m.vodWatchTimer = timer
     timer.control = "start"
 end sub
@@ -34,6 +35,9 @@ sub RetireVodWatchdog()
     m.vodWatchTimer = invalid
     m.vodStartupSeekAnchor = invalid
     m.vodStartupSeekSample = invalid
+    m.vodRebufferPosition = invalid
+    m.vodRebufferSeekTarget = invalid
+    m.vodRebufferSeekSample = invalid
     if timer = invalid then return
     timer.UnobserveField("fire")
     timer.control = "stop"
@@ -60,8 +64,8 @@ sub OnVodWatchdog(event as Object)
     end if
     if m.video.content = invalid then return
     state = SafeStr(m.video.state)
-    if timer.watchKind = "buffering" and state <> "buffering" then return
-    if state = "playing" and (timer.watchKind <> "startup" or (m.video.position <> 0 and not startupSeekUnconfirmed)) then return
+    if timer.watchKind = "buffering" and state <> "buffering" and state <> "playing" then return
+    if state = "playing" and timer.watchKind = "startup" and m.video.position <> 0 and not startupSeekUnconfirmed then return
     if state = "paused" or state = "error" or state = "finished" or state = "closed" then return
     ' Sólo una ruta directa sin avance confirmado puede ceder al siguiente intento.
     beforeAdvance = m.video.position = 0 or startupSeekUnconfirmed

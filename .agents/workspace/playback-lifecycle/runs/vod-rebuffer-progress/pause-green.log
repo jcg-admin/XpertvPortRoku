@@ -1,0 +1,46 @@
+[XuperPlay] isLive=false fmt=mp4
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"mp4","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"Installed VOD starts a bounded startup timer"}
+XPR_VOD_TRACE {"audio_codec":"unknown","codec":"unknown","stage":"video","state":"buffering"}
+PASS {"actual":true,"expected":true,"label":"Repeated buffering cannot reset the startup deadline"}
+PASS {"actual":"PLAYBACK_FAILED:error","expected":"PLAYBACK_FAILED:error","label":"Owned expiration produces one actionable VOD failure"}
+PASS {"actual":true,"expected":true,"label":"Timeout closes busy indicator and explains the wait"}
+PASS {"actual":true,"expected":true,"label":"Elapsed same timer remains retired"}
+[XuperPlay] isLive=false fmt=mp4
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"mp4","stage":"handoff"}
+[XuperVideo] state=playing mode=vod
+XPR_VOD_TRACE {"audio_codec":"unknown","codec":"unknown","stage":"video","state":"playing"}
+PASS {"actual":true,"expected":true,"label":"Playing cancels startup timeout"}
+XPR_VOD_TRACE {"audio_codec":"unknown","codec":"unknown","stage":"video","state":"buffering"}
+XPR_VOD_TRACE {"audio_codec":"unknown","codec":"unknown","stage":"video","state":"paused"}
+PASS {"actual":true,"expected":true,"label":"Manual pause cancels buffering timeout"}
+[XuperPlay] isLive=false fmt=mp4
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"mp4","stage":"handoff"}
+[XuperPlay] isLive=false fmt=mp4
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"mp4","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"Superseded source timer cannot fail the new attempt"}
+PASS {"actual":true,"expected":true,"label":"Retiring VOD cancels timeout without publishing an error"}
+PASS {"actual":0,"expected":0,"label":"Timeout never launches a silent alternative request"}
+[XuperPlay] isLive=false fmt=mp4
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"mp4","stage":"handoff"}
+PASS {"actual":true,"expected":true,"label":"A paused installation ignores its retired startup timer"}
+[XuperVideo] state=playing mode=vod
+XPR_VOD_TRACE {"audio_codec":"unknown","codec":"unknown","stage":"video","state":"playing"}
+PASS {"actual":true,"expected":true,"label":"An owned zero-position resume restores the startup deadline"}
+[XuperVideo] state=playing mode=vod
+PASS {"actual":true,"expected":true,"label":"Repeated playing cannot reset the resumed deadline"}
+PASS {"actual":"PLAYBACK_FAILED:error","expected":"PLAYBACK_FAILED:error","label":"The resumed VOD can still time out before any movement"}
+[XuperPlay] isLive=false fmt=mp4
+XPR_NATIVE_VOD_HANDOFF
+XPR_VOD_TRACE {"codec":"unknown","format":"mp4","stage":"handoff"}
+XPR_VOD_TRACE {"audio_codec":"unknown","codec":"unknown","stage":"video","state":"paused"}
+[XuperVideo] state=playing mode=vod
+XPR_VOD_TRACE {"audio_codec":"unknown","codec":"unknown","stage":"video","state":"playing"}
+PASS {"actual":true,"expected":true,"label":"Resuming an already-positioned VOD does not start a zero deadline"}
+FAILURES= 0
+SUMMARY pause-green 15 PASS 0 FAIL
