@@ -17,6 +17,10 @@ sub PortalRequestTask()
     for i = 0 to budget.attemptLimit - 1
         targetUrl = cand[i]
         req = CreateObject("roUrlTransfer")
+        if req = invalid
+            m.top.error = "transport_error"
+            return
+        end if
         req.SetUrl(targetUrl)
         if headers <> invalid
             for each k in headers
@@ -27,6 +31,10 @@ sub PortalRequestTask()
         req.SetCertificatesFile("common:/certs/ca-bundle.crt")
         req.InitClientCertificates()
         port = CreateObject("roMessagePort")
+        if port = invalid
+            m.top.error = "transport_error"
+            return
+        end if
         req.SetMessagePort(port)
         attempt = RunPortalTransferAttempt(req, port, body, timeoutMs)
         if attempt.errorCode <> ""
