@@ -431,13 +431,15 @@ sub FailVodPortalSelection()
     m.top.state = "error"
 end sub
 function ExtractVodLicense(data as Object) as Dynamic
-    if data = invalid or data.episodeList = invalid or data.episodeList.Count() = 0 then return invalid
+    if Type(data) <> "roAssociativeArray" then return invalid
+    if Type(data.episodeList) <> "roArray" or data.episodeList.Count() = 0 then return invalid
     ep = data.episodeList[0]
-    if ep.totalMovieList = invalid or ep.totalMovieList.Count() = 0 then return invalid
+    if Type(ep) <> "roAssociativeArray" then return invalid
+    if Type(ep.totalMovieList) <> "roArray" or ep.totalMovieList.Count() = 0 then return invalid
     subs = []
-    if ep.subtitleList <> invalid
+    if Type(ep.subtitleList) = "roArray"
         for each s in ep.subtitleList
-            if s <> invalid and s.file <> invalid and s.file.Count() > 0
+            if Type(s) = "roAssociativeArray" and Type(s.file) = "roArray" and s.file.Count() > 0 and Type(s.file[0]) = "roAssociativeArray"
                 subUrl = SafeStr(s.file[0].url).Trim()
                 if subUrl <> ""
                     subs.Push({ lang: SafeStr(s.language), url: subUrl })
@@ -449,36 +451,38 @@ function ExtractVodLicense(data as Object) as Dynamic
     seen = {}
     duration = 0
     for each tm in ep.totalMovieList
-        if tm.movieList <> invalid
+        if Type(tm) = "roAssociativeArray" and Type(tm.movieList) = "roArray"
             for each mv in tm.movieList
-                mediaCode = SafeStr(mv.contentId)
-                license = ""
-                if mv.licenseList <> invalid and mv.licenseList.Count() > 0
-                    license = SafeStr(mv.licenseList[0].license)
-                end if
-                if mediaCode <> "" and license <> "" and seen[mediaCode] = invalid
-                    seen[mediaCode] = true
-                    codec = Hardware_CodecFromMetadata(mv)
-                    ' La capacidad se decide con evidencia de esta variante.
-                    itemDuration = VodDurationOf(mv, ep)
-                    if duration = 0 and itemDuration > 0 then duration = itemDuration
-                    rawEnc = LCase(SafeStr(mv.encodeFormat))
-                    vfmt = LCase(SafeStr(mv.videoFormat))
-                    audioInfo = VodFirstStr(mv, tm, ep, ["audioInfo", "audio", "language", "lang"])
-                    qText = VodFirstStr(mv, tm, ep, ["quality", "resolution", "videoResolution", "definition", "clarity", "clarityName", "videoDefinition"])
-                    variants.Push({
-                        mediaCode: mediaCode,
-                        license: license,
-                        codec: codec,
-                        rawEncode: rawEnc,
-                        videoFormat: vfmt,
-                        audioInfo: audioInfo,
-                        quality: qText,
-                        height: VodTrackHeight(mv, tm, qText),
-                        bitrateKbps: VodTrackBitrate(mv),
-                        frameRate: VodTrackNumber(mv, ["frameRate", "fps", "videoFps"]),
-                        duration: itemDuration
-                    })
+                if Type(mv) = "roAssociativeArray"
+                    mediaCode = SafeStr(mv.contentId)
+                    license = ""
+                    if Type(mv.licenseList) = "roArray" and mv.licenseList.Count() > 0 and Type(mv.licenseList[0]) = "roAssociativeArray"
+                        license = SafeStr(mv.licenseList[0].license)
+                    end if
+                    if mediaCode <> "" and license <> "" and seen[mediaCode] = invalid
+                        seen[mediaCode] = true
+                        codec = Hardware_CodecFromMetadata(mv)
+                        ' La capacidad se decide con evidencia de esta variante.
+                        itemDuration = VodDurationOf(mv, ep)
+                        if duration = 0 and itemDuration > 0 then duration = itemDuration
+                        rawEnc = LCase(SafeStr(mv.encodeFormat))
+                        vfmt = LCase(SafeStr(mv.videoFormat))
+                        audioInfo = VodFirstStr(mv, tm, ep, ["audioInfo", "audio", "language", "lang"])
+                        qText = VodFirstStr(mv, tm, ep, ["quality", "resolution", "videoResolution", "definition", "clarity", "clarityName", "videoDefinition"])
+                        variants.Push({
+                            mediaCode: mediaCode,
+                            license: license,
+                            codec: codec,
+                            rawEncode: rawEnc,
+                            videoFormat: vfmt,
+                            audioInfo: audioInfo,
+                            quality: qText,
+                            height: VodTrackHeight(mv, tm, qText),
+                            bitrateKbps: VodTrackBitrate(mv),
+                            frameRate: VodTrackNumber(mv, ["frameRate", "fps", "videoFps"]),
+                            duration: itemDuration
+                        })
+                    end if
                 end if
             end for
         end if

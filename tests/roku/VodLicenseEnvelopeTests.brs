@@ -32,5 +32,8 @@ sub Main()
     selected = ExtractVodLicense({episodeList: [episode]})
     check_value("Valid first licence survives malformed sibling entries", "synthetic", selected.variants[0].mediaCode)
     check_value("Malformed optional subtitles are ignored", 0, selected.subs.Count())
+    unordered = {contentId: "other", licenseList: [invalid, {license: "synthetic"}]}
+    noFirst = ExtractVodLicense({episodeList: [{totalMovieList: [{movieList: [unordered]}]}]})
+    check_value("Invalid first licence does not promote a later record", true, noFirst = invalid)
     print "FAILURES="; m.failures
 end sub
