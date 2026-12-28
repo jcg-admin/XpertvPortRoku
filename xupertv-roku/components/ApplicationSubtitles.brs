@@ -1,4 +1,9 @@
 sub CycleSub()
+    if m.osdMode = "vod"
+        if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
+        if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
+    end if
+    if m.video = invalid then return
     if Type(m.vodSubs) <> "roArray" then
         FlashAV("Sin subtítulos")
         return
@@ -12,9 +17,7 @@ sub CycleSub()
         if Type(track) = "roAssociativeArray"
             url = CaptionFieldText(track.url)
             if url <> ""
-                m.subLangIdx = index
-                FlashAV("Subtítulos: " + LangName(CaptionFieldText(track.lang)))
-                LoadSub(url)
+                ApplySubChoice({kind:"srt", idx:index, url:url, label:LangName(CaptionFieldText(track.lang))})
                 return
             end if
         end if
