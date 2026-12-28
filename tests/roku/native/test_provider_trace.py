@@ -83,3 +83,21 @@ class ProviderTraceTest(unittest.TestCase):
         }), ("console_connection_lost", 3))
         for secret in ("fixture-private", "fixture.invalid", "fixture-secret"):
             self.assertNotIn(secret, json.dumps(report))
+
+    def test_separates_hls_initialization_from_observed_fragment_bytes(self):
+        cases = (
+            {"sample": "hls", "protocol": "hls", "map": "present"},
+            {"sample": "hls", "protocol": "hls", "map": "absent"},
+            {"sample": "range", "container": "mpegts", "structure": "transport_tables"},
+            {"sample": "range", "container": "fmp4", "structure": "fragment_init"},
+            {"sample": "range", "container": "fmp4", "structure": "fragment_media"},
+            {"sample": "range", "container": "iso_bmff", "structure": "file_type"},
+            {"sample": "range", "container": "unknown", "structure": "none"},
+        )
+        for fields in cases:
+            with self.subTest(fields=fields):
+                self.assertEqual(event("probe", **fields, url="https://fixture.invalid"),
+                                 {"kind": "vod_provider_trace", "stage": "probe", **fields})
+        self.assertIsNone(event("probe", sample="hls", protocol="fmp4", map="present"))
+        self.assertIsNone(event("probe", sample="range", container="fmp4", structure="file_type"))
+        self.assertIsNone(event("probe", sample="range", container=[], structure="file_type"))
