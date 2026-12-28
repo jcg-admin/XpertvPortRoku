@@ -182,6 +182,37 @@ sin adjudicación.
    sh build/roku/plan_package.sh plan "$revision"
    sh build/roku/plan_package.sh check-authority "$revision" "$proof/evidence-for-review.json"
 
+La revisión de corrección propuesta para el laboratorio es
+``e79c2c9131831bb86ba0aeb19a9bca3dca6f738d``, distinta de la punta
+publicada. Los 121 archivos estaban presentes en Windows; sólo 120 coincidieron.
+Al quitar el nodo DebugScreen, ElementTree abría MainScene.xml por nombre
+en modo texto y traducía los 24 saltos del XML compuesto a CRLF. La
+simulación de esa escritura reproduce exactamente la huella Windows
+reportada. El escritor binario conserva UTF-8 y LF y mantiene intactos
+el contenido del contrato y el corte propuesto. Falta revalidar en
+Windows nativo tras integrar las herramientas corregidas.
+
+Para diagnosticar sin producir un ZIP, conserva los dos inventarios y
+valida el contrato de propuesta desde Git Bash o Linux. Usa la ruta del
+contrato conservado, incluso si está fuera del worktree de la revisión
+probada. Ejecuta los comandos con las herramientas actualizadas, sin
+hacer checkout de la revisión de producto para volver a las herramientas
+anteriores::
+
+   revision=e79c2c9131831bb86ba0aeb19a9bca3dca6f738d
+   proof=.agents/workspace/build-engineering/runs/coord-roku-lab-preflight/corrected-source
+   sh build/roku/plan_package.sh check-plan "$revision" "$proof/first-construction-for-review.json"
+
+Se espera código 0, 121 de 121 y las listas ``missing``,
+``unexpected`` y ``changed`` vacías. El código 1 indica diferencias
+(tamaño, SHA-256 o conjunto de rutas); el código 2 indica que no se
+pudo validar el plan o el contrato. No se requiere modificar
+``core.autocrlf``.
+
+Conserva la salida y el código del comando. Una coincidencia del plan
+no sustituye la autorización expresa de construcción o de instalación
+ni acepta la revisión propuesta por sí sola.
+
 Únicamente tras una adjudicación que vincule revisión, evidencias y
 huella de contrato se habilita la receta siguiente. El destino debe
 ser nuevo, privado, en un directorio existente y con nombre canónico.

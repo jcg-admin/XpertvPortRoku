@@ -92,6 +92,20 @@ de XPR-ROKU-LAB-0001; la autorización no abarca empaquetado,
 instalación, promoción, distribución ni OTA. Código posterior y
 resultados históricos no cambian la base del laboratorio.
 
+Dirección confirmó como punta publicada
+``c6342256bc385d63b148a6d5da8364eee1842d67`` en la misma rama.
+La publicación no selecciona por sí sola la revisión del laboratorio.
+La propuesta de corrección de XPR-ROKU-LAB-0001 permanece en
+``e79c2c9131831bb86ba0aeb19a9bca3dca6f738d``; no se sustituye por
+la punta publicada ni se transfieren pruebas entre ambas revisiones.
+
+El plan Windows reportó 121 archivos, 120 coincidentes. El XML
+compuesto se escribía con saltos de línea del anfitrión; la corrección
+necesita una nueva comparación Windows con ``check-plan``, según
+:ref:`xpr-roku-physical-lab`. La construcción y la instalación requieren
+autorizaciones separadas y siguen pendientes. No hay ZIP construido,
+instalación, ejecución física ni OTA acreditada por este control.
+
 Contraste local con referencias Roku
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
