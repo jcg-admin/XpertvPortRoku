@@ -39,7 +39,7 @@ def main():
     stop_wait = source.index("                Thread.Sleep(120);", branch)
     readiness_exit = source[branch:stop_wait]
     program = output / "Subscription.cs"
-    program.write_text("internal sealed partial class Replay {\nprivate void Bind(Process proc) {\n"
+    program.write_text("using System; internal sealed partial class Replay {\nprivate void Bind(Process proc) {\n"
                        + source[start:stop] + "\n}\n" + observer
                        + "\nprivate bool ReadStartupExit(Process proc, long owner, string enc) {\n"
                        + readiness_exit + "\nreturn true;\n}\n"

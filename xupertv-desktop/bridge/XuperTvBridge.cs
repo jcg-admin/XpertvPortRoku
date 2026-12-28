@@ -542,7 +542,7 @@ namespace XuperTvBridge
                     string txt = BridgeHlsFileReads.ReadSharedText(m3u8Path);
                     if (BridgeHlsReadiness.IsReadable(txt, firstSegPath))
                     {
-                        return true;
+                        return CanPublishReadyProducer(proc, owner);
                     }
                 }
                 int exitCode;

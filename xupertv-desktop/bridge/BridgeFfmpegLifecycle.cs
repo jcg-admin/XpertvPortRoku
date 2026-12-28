@@ -38,6 +38,20 @@ namespace XuperTvBridge
                 activeExited = true;
             }
         }
+        private bool CanPublishReadyProducer(Process producer, long owner)
+        {
+            lock (procLock)
+            {
+                if (!running || sessionEpoch != owner ||
+                    !ReferenceEquals(activeFfmpeg, producer)) return false;
+                if (activeExited) return activeExitCode == 0;
+                // El callback puede estar en cola aunque el proceso ya haya salido.
+                try { return !producer.HasExited || producer.ExitCode == 0; }
+                catch (InvalidOperationException) { return false; }
+                catch (System.ComponentModel.Win32Exception) { return false; }
+            }
+        }
+
         private bool TryReadOwnedProducerExit(Process producer, long owner, out int exitCode)
         {
             lock (procLock)
