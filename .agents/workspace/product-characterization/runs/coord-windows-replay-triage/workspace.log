@@ -1,0 +1,5 @@
+PASS Startup prepares an idempotent temporary root
+PASS Startup preserves foreign active and unclassified workspaces
+PASS Reused external SID gets a distinct private workspace
+PASS Retirement preserves the successor workspace and its bytes
+PASS Normal retirement preserves the foreign active workspace

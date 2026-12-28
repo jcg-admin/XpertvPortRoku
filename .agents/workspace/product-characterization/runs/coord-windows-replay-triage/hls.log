@@ -1,0 +1,5 @@
+PASS {"actual":true,"expected":true,"label":"Cold loopback does not advertise origin-only partial media"}
+PASS {"actual":true,"expected":true,"label":"Cold projection still starts with the newest six absolute segments"}
+PASS {"actual":true,"expected":true,"label":"Warm loopback does not reintroduce partial media from the clipped origin"}
+PASS {"actual":true,"expected":true,"label":"Sequence and media advance without changing the target duration"}
+FAILURES= 0

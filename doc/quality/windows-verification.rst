@@ -452,3 +452,26 @@ conteos, salidas y códigos; no adjuntes ``Replay.exe``, DLL o medios.
 Guarda evidencia autorizada de la etapa en ``Library/Roku/evidence/``
 en su propia carpeta por revisión. No reemplaza los dos originales
 de Stage 1 y Stage 2.
+
+Diagnóstico de replays BrightScript sin aserciones
+--------------------------------------------------
+
+Cuando sólo fallan las suites alojadas por ``player_host.brs``,
+conserva los ``.log`` y ``.exit`` de playback_transitions,
+session_ownership, session_delivery y audio_ownership. Conserva también
+``bridge_transport.log``, stdout y stderr globales, la revisión,
+las versiones y las huellas de los guiones. Un código global 1 no
+identifica por sí solo el contrato funcional que se habría probado.
+
+Con el Node privado y la raíz del paquete brs ya restaurada (la carpeta
+``node_modules/brs``, no su shim ni ``bin/cli.js``), ejecuta el
+diagnóstico separado. No cambia la dependencia:
+
+.. code-block:: powershell
+
+   & $Node tests/roku/probe_scenegraph_glob.mjs $BrsPackageRoot
+
+El probe compara patrones; no invoca SceneGraph nativo ni reproduce
+automáticamente las cuatro suites. Si el arnés heredado aborta antes
+de toda aserción con ``pipefail``, revisa los finales de línea de
+los guiones en una copia de diagnóstico, sin cambiar los originales.
