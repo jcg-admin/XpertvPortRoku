@@ -46,7 +46,10 @@ sub Main()
     RunReturnCheck(1, "search")
     CheckInterruptedSearch()
     CheckInterruptedLiveList()
-    if IncludeHostedSettings() then CheckHostedSettings()
+    if IncludeHostedSettings()
+        CheckHostedSettings()
+        CheckVodPageSettingsHandoff()
+    end if
     print "FAILURES="; m.failures
 end sub
 
@@ -171,4 +174,39 @@ sub CheckHostedSettings()
     host.librarySignalOwner = host : host.showSettings = false : host.supportsSettings = true
     EnterContent()
     check_value("A self-bound hosted owner does not fall back to the outer scene", false, host.showSettings)
+end sub
+
+sub CheckVodPageSettingsHandoff()
+    receiver = {serial:2,showSettings:false,supportsSettings:true,HasField:SettingsSignalHasField}
+    host = {serial:1,showSettings:false,hosted:true,librarySignalOwner:invalid,HasField:SettingsSignalHasField,IsSameNode:SameSettingsSignalNode}
+    for each mode in ["pending", "unsupported", "self", "hosted", "legacy"]
+        host.librarySignalOwner = invalid
+        if mode = "unsupported" then host.librarySignalOwner = {serial:3,HasField:SettingsSignalHasField}
+        if mode = "self" then host.librarySignalOwner = host
+        if mode = "hosted" then host.librarySignalOwner = receiver
+        host.hosted = mode <> "legacy"
+        host.supportsSettings = true : host.showSettings = false : receiver.showSettings = false
+        m.NAV = [{id:"vod"}, {id:"settings"}]
+        m.region = "nav" : m.navIdx = 0 : m.navCursor = 1
+        m.gridState = "ready" : m.gridIdx = 1 : m.rowOffset = 1
+        m.items = ["first", "retained"] : m.rawItems = m.items
+        m.vodPage = 1 : m.pendingVodPage = 2 : m.vodLoadingMore = true
+        m.vodFailedPage = invalid : m.vodRetryInFlight = false
+        prior = {serial:4,control:"RUN",IsSameNode:SameSettingsSignalNode}
+        m.itemTask = prior : m.searchTask = invalid
+        m.top = {scene:host,GetScene:FixtureScene}
+        m.homeScreen = {visible:true, focusCount:0, SetFocus:CountFocus}
+        m.settingsScreen = {visible:true}
+        EnterContent()
+        retained = m.gridIdx = 1 and m.rowOffset = 1 and m.items[1] = "retained" and m.vodPage = 1
+        if mode = "hosted" or mode = "legacy"
+            OnSettingsAction({value:"close",GetData:EventData})
+            expectedSignal = (mode = "hosted" and receiver.showSettings and not host.showSettings) or (mode = "legacy" and host.showSettings and not receiver.showSettings)
+            check_value(mode + " accepts Settings and retires page for exact retry", true, retained and expectedSignal and m.itemTask = invalid and prior.control = "STOP" and not m.vodLoadingMore and m.vodFailedPage = 2 and m.homeScreen.focusCount = 1)
+        else
+            stillOwned = false
+            if m.itemTask <> invalid then stillOwned = m.itemTask.IsSameNode(prior)
+            check_value(mode + " rejected Settings preserves current VOD page", true, retained and stillOwned and prior.control = "RUN" and m.vodLoadingMore and m.vodFailedPage = invalid and m.pendingVodPage = 2 and not host.showSettings and not receiver.showSettings)
+        end if
+    end for
 end sub

@@ -55,7 +55,7 @@ try {
   assert.equal(result.stderr, "");
   const observed = [...result.stdout.matchAll(/^(PASS|FAIL) /gm)].map((row) => row[1]);
   console.log(result.stdout.trim());
-  assert.equal(observed.length, phase === "red" ? 10 : phase === "search-settings-red" ? 16 : phase === "hosted-settings" ? 27 : 22);
+  assert.equal(observed.length, phase === "red" ? 10 : phase === "search-settings-red" ? 16 : phase === "hosted-settings" ? 32 : 22);
   const count = observed.filter((row) => row === "FAIL").length;
   assert.equal(count, phase === "red" ? 4 : phase === "search-settings-red" || phase === "live-settings-red" ? 2 : 0);
   console.log(`SUMMARY ${phase} ${observed.length - count} PASS ${count} FAIL`);
