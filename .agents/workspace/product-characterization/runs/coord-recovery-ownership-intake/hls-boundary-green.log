@@ -1,0 +1,16 @@
+PASS {"actual":true,"expected":true,"label":"The final signed-32-bit sequence starts the local window"}
+PASS {"actual":true,"expected":true,"label":"A new opaque URI is accepted beyond signed-32-bit range"}
+PASS {"actual":"9007199254740994","expected":"9007199254740994","label":"Large overlapping sequences retain unit precision"}
+PASS {"actual":true,"expected":true,"label":"Only the new segment is appended from a large overlapping refresh"}
+PASS {"actual":true,"expected":true,"label":"Representable nineteen-digit overlap appends only the new media"}
+PASS {"actual":true,"expected":true,"label":"Leading zeroes do not reduce the accepted sequence domain"}
+PASS {"actual":true,"expected":true,"label":"The exact signed bound reserves one increment per input line"}
+PASS {"actual":0,"expected":0,"label":"9223372036854775802: rejected sequence does not admit opaque media"}
+PASS {"actual":true,"expected":true,"label":"9223372036854775802: legacy numbered segment remains available"}
+PASS {"actual":0,"expected":0,"label":"9223372036854775808: rejected sequence does not admit opaque media"}
+PASS {"actual":true,"expected":true,"label":"9223372036854775808: legacy numbered segment remains available"}
+PASS {"actual":0,"expected":0,"label":"-10: rejected sequence does not admit opaque media"}
+PASS {"actual":true,"expected":true,"label":"-10: legacy numbered segment remains available"}
+PASS {"actual":0,"expected":0,"label":"0000000000001x: rejected sequence does not admit opaque media"}
+PASS {"actual":true,"expected":true,"label":"0000000000001x: legacy numbered segment remains available"}
+FAILURES= 0

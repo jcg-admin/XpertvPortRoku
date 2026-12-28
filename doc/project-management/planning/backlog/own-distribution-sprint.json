@@ -169,7 +169,8 @@
         "doc/project-management/planning/quality/windows-desktop-automated.json",
         "tests/desktop/test_windows_python_input.py",
         "build/toolchain/windows_media_release.json",
-        "build/toolchain/test_prepare_media_tools.py"
+        "build/toolchain/test_prepare_media_tools.py",
+        ".agents/workspace/product-characterization/runs/coord-recovery-ownership-intake/intake-green.log"
       ],
       "done": "Conservar la aceptación exclusiva del integrador; normalizar automatizaciones Git y de preflight sencillas y verificar su portabilidad con las protecciones vigentes.",
       "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. El ejecutor offline y los arneses de 8f524480 tienen recibo Windows con 40 controles; no sustituye la prueba de adquisición y caché. Sigue pendiente el aprovisionamiento completo por plataforma. La incorporación offline del perfil windows-x64 reutiliza una caché verificada; faltan adquisición idempotente por red y la prueba de la caché en NTFS. Pendiente ejecutar la nueva validación de Python en PowerShell nativo. Propuesta FFmpeg/FFprobe con SHA-256 del ZIP y preparación offline probada con archivos sintéticos; falta adjudicar y ejecutar el par real.",
