@@ -10,6 +10,7 @@ sub PlayVodUrl()
     m.vodHeaders = variant.headers
     m.vodDuration = variant.duration
     if SafeStr(variant.codec) <> "" then m.top.detectedVideoCodec = SafeStr(variant.codec)
+    if m.vodAltProbeDeadline <> invalid then RetireVodAlternateProbeDeadline()
     retiredProbe = m.probeTask
     m.probeTask = invalid
     m.vodProbeAlternateIndex = invalid
@@ -41,6 +42,7 @@ sub OnVodHostPicked(event as Object)
     if src = invalid or m.probeTask = invalid then return
     if not src.isSameNode(m.probeTask) then return
     if src.generation <> m.vodGen or src.attempt <> m.vodProbeAttempt then return
+    if m.vodAltProbeDeadline <> invalid then RetireVodAlternateProbeDeadline()
     m.probeTask = invalid
     outcome = SafeStr(src.sourceOutcome)
     indexOverride = m.vodProbeAlternateIndex
@@ -127,6 +129,7 @@ sub PlayVodUrlAt(idx as Integer)
         m.top.state = "error"
         return
     end if
+    if m.vodAltProbeDeadline <> invalid then RetireVodAlternateProbeDeadline()
     retiredProbe = m.probeTask
     m.probeTask = invalid
     m.vodProbeAlternateIndex = invalid
@@ -156,6 +159,7 @@ sub ProbeVodAlternateRoute(firstIndex as Integer)
     if m.vodAltProbeClock = invalid or m.vodAltProbeGeneration <> m.vodGen
         m.vodAltProbeClock = CreateObject("roTimespan")
         m.vodAltProbeGeneration = m.vodGen
+        m.vodAltProbeBlocked = false
     end if
     m.playingVod = false
     m.vodIgnoreTerminal = true
@@ -169,7 +173,7 @@ sub ProbeVodAlternateRoute(firstIndex as Integer)
                 return
             end if
             budget = 6000 - m.vodAltProbeClock.TotalMilliseconds()
-            if budget > 0
+            if budget > 0 and m.vodAltProbeBlocked <> true
                 probe = CreateObject("roSGNode", "VodProbeTask")
                 if probe <> invalid
                     m.vodProbeAttempt = m.vodProbeAttempt + 1
@@ -181,8 +185,14 @@ sub ProbeVodAlternateRoute(firstIndex as Integer)
                         probe.budgetMs = budget
                         m.vodProbeAlternateIndex = idx
                         m.probeTask = probe
-                        probe.control = "RUN"
-                        return
+                        if ArmVodAlternateProbeDeadline(probe, idx, budget)
+                            probe.control = "RUN"
+                            return
+                        end if
+                        ' Sin observador no sacrificar el límite ni dejar una Task pendiente.
+                        m.probeTask = invalid
+                        m.vodProbeAlternateIndex = invalid
+                        m.vodAltProbeBlocked = true
                     end if
                 end if
             end if
@@ -190,6 +200,61 @@ sub ProbeVodAlternateRoute(firstIndex as Integer)
     end for
     if TryNextVodVariant("hosts_agotados") then return
     SetVodPlaybackState("PLAYBACK_FAILED")
-    SetPlaybackUiState("error")
+    if m.vodAltProbeClock.TotalMilliseconds() >= 6000
+        m.top.lastErrorCode = -1006
+        m.top.lastErrorMessage = "Tiempo de espera agotado"
+        m.top.lastErrorDetail = "vod_timeout_alt_probe"
+        SetPlaybackUiState("timeout")
+    else
+        SetPlaybackUiState("error")
+    end if
     m.top.state = "error"
+end sub
+
+function ArmVodAlternateProbeDeadline(probe as Object, index as Integer, budget as Integer) as Boolean
+    timer = CreateObject("roSGNode", "Timer")
+    if timer = invalid then return false
+    timer.repeat = false
+    timer.duration = budget / 1000.0
+    if not timer.ObserveField("fire", "OnVodAlternateProbeDeadline") then return false
+    m.vodAltProbeDeadline = {timer:timer, task:probe, generation:m.vodGen, attempt:m.vodProbeAttempt, index:index}
+    timer.control = "start"
+    return true
+end function
+
+sub RetireVodAlternateProbeDeadline()
+    deadline = m.vodAltProbeDeadline
+    m.vodAltProbeDeadline = invalid
+    if deadline = invalid then return
+    deadline.timer.UnobserveField("fire")
+    deadline.timer.control = "stop"
+end sub
+
+sub OnVodAlternateProbeDeadline(event as Object)
+    deadline = m.vodAltProbeDeadline
+    sender = event.GetRoSGNode()
+    if deadline = invalid or sender = invalid or m.probeTask = invalid then return
+    if not deadline.timer.IsSameNode(sender) or not deadline.task.IsSameNode(m.probeTask) then return
+    if deadline.generation <> m.vodGen or deadline.attempt <> m.vodProbeAttempt then return
+    if deadline.index <> m.vodProbeAlternateIndex or m.vodAltProbeClock = invalid or m.osdMode <> "vod" then return
+    if m.vodPlaybackState = "PLAYBACK_CANCELLED" or m.vodPlaybackState = "PLAYBACK_FAILED" then return
+    remaining = 6000 - m.vodAltProbeClock.TotalMilliseconds()
+    if remaining > 0
+        deadline.timer.duration = remaining / 1000.0
+        deadline.timer.control = "start"
+        return
+    end if
+    m.probeTask = invalid
+    m.vodProbeAlternateIndex = invalid
+    outcome = SafeStr(deadline.task.sourceOutcome)
+    RetireVodAlternateProbeDeadline()
+    deadline.task.control = "STOP"
+    if outcome = "access_denied"
+        m.playingVod = false
+        SetVodPlaybackState("PLAYBACK_FAILED")
+        SetPlaybackUiState("error")
+        m.top.state = "error"
+        return
+    end if
+    ProbeVodAlternateRoute(deadline.index + 1)
 end sub

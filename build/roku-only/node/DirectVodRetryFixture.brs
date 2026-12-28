@@ -223,6 +223,12 @@ sub CheckSilentAlternateDeadline()
     retiredTimer = FixtureAlternateDeadline()
     OnVodAlternateProbeDeadline(ProbeNotice(retiredTimer, ""))
     check_value("A foreign timer cannot steal a pending probe", true, owner.IsSameNode(m.probeTask) and deadline.timer.IsSameNode(m.vodAltProbeDeadline.timer))
+    replacement = FixtureAlternateProbe()
+    m.probeTask = replacement
+    OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
+    check_value("A current timer cannot affect an unrelated replacement Task", true, replacement.IsSameNode(m.probeTask) and deadline.timer.IsSameNode(m.vodAltProbeDeadline.timer))
+    m.probeTask = owner
+    GetGlobalAA().probeCreates = 1
     GetGlobalAA().elapsed = 4500
     OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
     check_value("An early fire reuses only the actual remaining time", true, deadline.timer.duration = 1.5 and owner.IsSameNode(m.probeTask))
@@ -249,7 +255,13 @@ sub CheckSilentAlternateDeadline()
     m.vodUrls[2] = "https://fixture.invalid/later.m3u8"
     GetGlobalAA().elapsed = 6000
     OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
-    check_value("A denial already published by the owned Task remains terminal", true, m.vodPlaybackState = "PLAYBACK_FAILED" and m.playWrites = 0 and GetGlobalAA().probeCreates = 1)
+    check_value("A denial already published by the owned Task remains terminal", true, m.vodPlaybackState = "PLAYBACK_FAILED" and m.playWrites = 0 and GetGlobalAA().probeCreates = 1 and m.top.lastErrorDetail = invalid)
+    SetupOpaqueFallback()
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    deadline = m.vodAltProbeDeadline
+    GetGlobalAA().elapsed = 6000
+    OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
+    check_value("A measured silent deadline without an explicit route reports the fixed timeout", true, m.vodPlaybackState = "PLAYBACK_FAILED" and m.top.lastErrorCode = -1006 and m.top.lastErrorDetail = "vod_timeout_alt_probe" and m.playWrites = 0)
     SetupOpaqueFallback()
     GetGlobalAA().rejectDeadlineRegistration = true
     m.vodUrls[2] = "https://fixture.invalid/later.m3u8"

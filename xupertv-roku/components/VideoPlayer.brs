@@ -810,6 +810,10 @@ sub TryStartVod()
     PlayVodUrl()
 end sub
 sub RetireVodSelection()
+    retiringProbe = m.probeTask
+    m.probeTask = invalid
+    m.vodProbeAlternateIndex = invalid
+    if m.vodAltProbeDeadline <> invalid then RetireVodAlternateProbeDeadline()
     m.vodRetrySeek = invalid
     m.vodRetryProgress = invalid
     RetireVodWatchdog()
@@ -821,8 +825,7 @@ sub RetireVodSelection()
     m.vodDirectUrl = ""
     m.vodDirectHeaders = invalid
     RetireVodFallbackTimer()
-    if m.probeTask <> invalid then m.probeTask.control = "STOP"
-    m.probeTask = invalid
+    if retiringProbe <> invalid then retiringProbe.control = "STOP"
     if m.bridgeTask <> invalid then m.bridgeTask.control = "STOP"
     m.bridgeTask = invalid
     if SafeStr(m.bridgeSid) <> "" then StopPcBridge()
@@ -2095,6 +2098,10 @@ function GetVodRetrySnapshot() as Dynamic
 end function
 sub OnControlChanged(event as Object)
     if event.GetData() = "stop"
+        retiringProbe = m.probeTask
+        m.probeTask = invalid
+        m.vodProbeAlternateIndex = invalid
+        if m.vodAltProbeDeadline <> invalid then RetireVodAlternateProbeDeadline()
         m.acceptLiveVideoEvents = false
         m.liveSourceObservedLoad = false
         RetireOsdTimer()
@@ -2118,14 +2125,13 @@ sub OnControlChanged(event as Object)
         if m.vodPlaybackState <> "PLAYBACK_FAILED" then SetVodPlaybackState("PLAYBACK_CANCELLED")
         if m.slbTask <> invalid then m.slbTask.control = "STOP"
         if m.licTask <> invalid then m.licTask.control = "STOP"
-        if m.probeTask <> invalid then m.probeTask.control = "STOP"
+        if retiringProbe <> invalid then retiringProbe.control = "STOP"
         if m.bridgeTask <> invalid then m.bridgeTask.control = "STOP"
         StopTsProxy()
         StopVodDurTask()
         RetireVodFallbackTimer()
         m.slbTask = invalid
         m.licTask = invalid
-        m.probeTask = invalid
         m.bridgeTask = invalid
         m.vodIgnoreTerminal = false
         m.video.control = "stop"

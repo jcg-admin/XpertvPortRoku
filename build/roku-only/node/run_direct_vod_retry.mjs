@@ -83,7 +83,7 @@ try {
   if (cross) expected.push(phase === "cross-red" ? "FAIL" : "PASS");
   if (crossReady) expected.push(...Array(3).fill("PASS"));
   if (deadline) expected.push(phase === "deadline-red" ? "FAIL" : "PASS");
-  if (deadline && watchdogReady) expected.push(...Array(11).fill("PASS"));
+  if (deadline && watchdogReady) expected.push(...Array(13).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));

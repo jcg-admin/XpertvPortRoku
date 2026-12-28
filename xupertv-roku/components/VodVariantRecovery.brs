@@ -2,7 +2,7 @@ function TryNextVodVariant(reason as String) as Boolean
     if m.vodVariants = invalid then return false
     nextIdx = FindNextDirectVodVariant(m.vodVariants, m.vodVariantIdx, m.hardwareInfo)
     if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen
-        if m.vodAltProbeClock.TotalMilliseconds() >= 6000
+        if m.vodAltProbeBlocked = true or m.vodAltProbeClock.TotalMilliseconds() >= 6000
             ' Sin tiempo para sondeos, sólo admitir otra variante con ruta explícita.
             while nextIdx >= 0
                 hasExplicitRoute = false
