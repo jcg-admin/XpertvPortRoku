@@ -503,8 +503,9 @@ sub CheckPageObserverFailures()
         RetryFailedVodPage()
         OnVodPageResp(EventFor(unavailable, {assetList:[{contentId:"stale"}],totalSize:3}))
         if m.itemTask <> invalid
-            OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"fresh"}],totalSize:3}))
+                recoveredRows = [{contentId:"B"}, {contentId:"fresh"}, {contentId:"fresh"}]
+            OnVodPageResp(EventFor(m.itemTask, {assetList:recoveredRows,totalSize:3}))
         end if
-        check_value("Only the newly observed retry can append: " + field, true, FormatJson(m.requests) = "[2,2,2]" and m.vodPage = 2 and m.rawItems.Count() = 3 and m.rawItems[2].contentId = "fresh" and m.items[m.gridIdx].contentId = "B" and not m.vodLoadingMore)
+        check_value("Only the newly observed retry can append distinct results: " + field, true, FormatJson(m.requests) = "[2,2,2]" and m.vodPage = 2 and m.rawItems.Count() = 3 and m.rawItems[2].contentId = "fresh" and m.items[m.gridIdx].contentId = "B" and not m.vodLoadingMore)
     end for
 end sub

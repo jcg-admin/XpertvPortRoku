@@ -23,7 +23,7 @@ const temp = mkdtempSync(join(tmpdir(), "xpr-live-category-"));
 try {
   writeFileSync(join(temp,"manifest"),"title=Category probe\nmajor_version=1\n");
   const script = join(temp,"probe.brs");
-  writeFileSync(script,[...bodies, `function IncludeFirstPageCases() as Boolean\nreturn ${phase !== "red"}\nend function`, readFileSync(new URL("VodPageDedupFixture.brs", tests), "utf8").split("sub Main()")[0],
+  writeFileSync(script,[...bodies, `function IncludeFirstPageCases() as Boolean\nreturn ${phase !== "red"}\nend function\nfunction IncludePageRetryCase() as Boolean\nreturn ${phase === "green"}\nend function`, readFileSync(new URL("VodPageDedupFixture.brs", tests), "utf8").split("sub Main()")[0],
     ...["VodPageRowShapeFixture.brs", "check_value.brs"]
       .map(name => readFileSync(new URL(name,tests), "utf8"))].join("\n"));
   const outcome = spawnSync(resolve(brs),["-r",temp,script],{encoding:"utf8",timeout:15000});

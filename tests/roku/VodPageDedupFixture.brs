@@ -59,6 +59,7 @@ sub Main()
     m.vodAutoFetchCount = 0
     m.vodLoadingMore = true
     m.pendingVodPage = 3
+    m.itemTask = {id:3, IsSameNode:SameNode}
     duplicate = {assetList:[{contentId:"A"}, {contentId:"B"}], totalSize:100}
     OnVodPageResp({task:m.itemTask, payload:duplicate, GetRoSGNode:Owner, GetData:GetData})
     check_value("Duplicate-only page does not auto-request again", 0, m.autoCalls)
