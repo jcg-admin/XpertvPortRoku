@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [root, proof, revision, interpreter, phase = "green"] = process.argv.slice(2);
-assert.ok(root && proof && /^[0-9a-f]{40}$/.test(revision) && interpreter && ["red", "green"].includes(phase));
+assert.ok(root && proof && /^[0-9a-f]{40}$/.test(revision) && interpreter && ["red", "green", "allocation-red"].includes(phase));
 const receipt = JSON.parse(readFileSync(proof, "utf8"));
 assert.equal(receipt.source_revision, revision);
 assert.deepEqual(receipt.source_roots, ["xupertv-app/src", "xupertv-lib/src"]);
@@ -44,19 +44,30 @@ try {
   const program = join(temp, "probe.brs");
   writeFileSync(join(temp, "manifest"), manifest);
   const abort = phase === "red" ? "FAIL" : "PASS";
-  for (const [label, name, failCreation, expected] of [
+  for (const [label, name, failCreation, expected, allocation = ""] of [
     ["embedded", embedded, false, ["PASS", "PASS", "PASS", "PASS"]],
     ["mismatched_scene", "SyntheticMismatchedScene", false, ["FAIL", abort, abort]],
     ["invalid_scene", embedded, true, ["PASS", abort, abort]],
+    ["invalid_screen", embedded, false, ["PASS"], "screen"],
+    ["invalid_port", embedded, false, [phase === "allocation-red" ? "FAIL" : "PASS"], "port"],
   ]) {
+    if (phase === "red" && allocation) continue;
     const declarations = [
       `function EmbeddedSceneName() as String\nreturn "${name}"\nend function`,
       `function FixtureRejectScene() as Boolean\nreturn ${failCreation}\nend function`,
+      `function FixtureFailedAllocation() as String\nreturn "${allocation}"\nend function`,
     ];
     writeFileSync(program, [main, ...fixtures, ...declarations].join("\n"));
     const result = spawnSync(resolve(interpreter), ["-r", temp, program], { encoding: "utf8", timeout: 10000 });
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
+    if (phase === "allocation-red" && allocation === "screen") {
+      assert.match(result.stderr, /setMessagePort.*is not a function and cannot be called/);
+      assert.doesNotMatch(result.stdout, /^PASS /m);
+      process.stderr.write(result.stderr);
+      console.log("SUMMARY invalid_screen expected interpreter error before guard");
+      continue;
+    }
     assert.equal(result.stderr, "");
     const marks = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m => m[1]);
     assert.deepEqual(marks, expected, result.stdout);
