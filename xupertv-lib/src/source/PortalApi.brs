@@ -34,12 +34,8 @@ function Api_OpTask(op as String, args as Object) as Dynamic
 end function
 function Api_ParseOp(rawResp as String, status = invalid as Dynamic) as Dynamic
     outer = ParseJSON(rawResp)
-    if Type(outer) <> "roAssociativeArray" then return invalid
-    resultType = LCase(Type(outer.returnCode))
-    ' La recuperación sólo acepta los códigos de aplicación del contrato.
-    if resultType <> "string" and resultType <> "rostring" and resultType <> "integer" and resultType <> "roint" and resultType <> "longinteger" and resultType <> "rolonginteger" then return invalid
-    rc = SafeStr(outer.returnCode)
-    if rc.Trim() = "" then return invalid
+    rc = Api_ReadReturnCode(outer)
+    if rc = invalid then return invalid
     if rc <> "0"
         sc = m.top.getScene()
         ' No consumir el intervalo si no hay escena que reciba la renovación.
@@ -58,6 +54,15 @@ function Api_ParseOp(rawResp as String, status = invalid as Dynamic) as Dynamic
         return ParseJSON(plain)
     end if
     return outer.data
+end function
+function Api_ReadReturnCode(outer as Dynamic) as Dynamic
+    if Type(outer) <> "roAssociativeArray" then return invalid
+    resultType = LCase(Type(outer.returnCode))
+    ' La recuperación sólo acepta los códigos de aplicación del contrato.
+    if resultType <> "string" and resultType <> "rostring" and resultType <> "integer" and resultType <> "roint" and resultType <> "longinteger" and resultType <> "rolonginteger" then return invalid
+    rc = SafeStr(outer.returnCode)
+    if rc.Trim() = "" then return invalid
+    return rc
 end function
 function Api_LicenseGone(err as Dynamic) as Boolean
     return false
