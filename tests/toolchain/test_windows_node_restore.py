@@ -1,5 +1,7 @@
 """Prueba la restauración Windows sin solicitar PowerShell, npm ni red."""
 
+import hashlib
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -55,6 +57,9 @@ class WindowsNodeRestoreTests(unittest.TestCase):
                 self.assertEqual(receipt["activation"], "NOT_GRANTED")
                 self.assertEqual((dest / "package-lock.json").read_bytes(),
                                  (TOOLS / lot / "package-lock.json").read_bytes())
+                manifest = (TOOLS / lot / "package.json").read_bytes()
+                self.assertEqual(receipt["package_manifest_sha256"], hashlib.sha256(manifest).hexdigest())
+                self.assertEqual((dest / "package.json").read_bytes(), manifest)
                 calls = command.call_args_list
                 self.assertEqual(len(calls), 4)
                 for call in calls:
@@ -66,6 +71,64 @@ class WindowsNodeRestoreTests(unittest.TestCase):
                 self.assertIn("--offline", args)
                 self.assertIn("--ignore-scripts", args)
                 self.assertIn(str(cache), args)
+
+    def test_inconsistent_manifests_fail_before_running_any_node_command(self):
+        for case in ("root_dependencies", "direct_version"):
+            with self.subTest(case=case), TemporaryDirectory() as folder:
+                root = Path(folder)
+                toolchain = root / "source inputs"
+                lot = toolchain / "brs"
+                lot.mkdir(parents=True)
+                for name in ("package.json", "package-lock.json"):
+                    (lot / name).write_bytes((TOOLS / "brs" / name).read_bytes())
+                lock_path = lot / "package-lock.json"
+                lock = json.loads(lock_path.read_bytes())
+                if case == "root_dependencies":
+                    lock["packages"][""]["dependencies"]["brs"] = "0.44.0"
+                else:
+                    lock["packages"]["node_modules/brs"]["version"] = "0.44.0"
+                lock_path.write_text(json.dumps(lock), encoding="utf-8")
+                home, cache, dest = self.synthetic_restore_paths(root)
+                with patch.object(restore, "TOOLCHAIN", toolchain), patch.object(
+                    restore.subprocess, "run", return_value=subprocess.CompletedProcess(
+                        [], 0, "unexpected command\n")
+                ) as command:
+                    with self.assertRaisesRegex(ValueError, "inconsistent_node_lock"):
+                        restore.restore_lot("brs", home, cache, dest)
+                command.assert_not_called()
+                self.assertFalse(dest.exists())
+
+    @staticmethod
+    def synthetic_restore_paths(root):
+        home, cache, dest = root / "node", root / "cache", root / "output"
+        npm = home / "node_modules/npm/bin/npm-cli.js"
+        npm.parent.mkdir(parents=True)
+        npm.touch()
+        (home / "node.exe").touch()
+        cache.mkdir()
+        return home, cache, dest
+
+    def test_changed_package_manifest_does_not_emit_receipt(self):
+        with TemporaryDirectory() as folder:
+            home, cache, dest = self.synthetic_restore_paths(Path(folder))
+            def run_command(args, **options):
+                if "ci" in args:
+                    manifest = dest / "package.json"
+                    manifest.write_bytes(manifest.read_bytes() + b" ")
+                    stdout = None
+                elif "npm-cli.js" in args[1]:
+                    stdout = "10.9.2\n"
+                elif args[1] == "--version":
+                    stdout = "v22.16.0\n"
+                else:
+                    stdout = "0.45.0\n"
+                return subprocess.CompletedProcess(args, 0, stdout)
+
+            with patch.object(restore.subprocess, "run", side_effect=run_command) as command:
+                with self.assertRaisesRegex(ValueError, "locked_inputs_changed"):
+                    restore.restore_lot("brs", home, cache, dest)
+            self.assertEqual(command.call_count, 3)
+            self.assertFalse(dest.exists())
 
     def test_version_mismatch_does_not_create_destination(self):
         with TemporaryDirectory() as folder:
