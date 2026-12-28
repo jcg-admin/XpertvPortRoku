@@ -60,7 +60,7 @@ class ProviderTraceTest(unittest.TestCase):
     def test_monitor_keeps_only_safe_stage_chronology(self):
         data = (
             b'XPR_VOD_TRACE {"stage":"season","result":"accepted","received":2,"admitted":1}\r\n'
-            b'XPR_VOD_TRACE {"stage":"cdn","http_status":403,"mime":"unknown","title":"fixture-private"}\r\n'
+            b'XPR_VOD_TRACE {"stage":"cdn","http_status":206,"mime":"mp4","title":"fixture-private"}\r\n'
             b'XPR_VOD_TRACE {"stage":"handoff","codec":"avc","format":"mp4","url":"https://fixture.invalid"}\r\n'
             b'XPR_VOD_TRACE {"stage":"video","state":"playing","codec":"avc","audio_codec":"aac","token":"fixture-secret"}\r\n'
         )

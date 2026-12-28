@@ -228,3 +228,25 @@ no consulta ECP y no mide avance por esa vía. Si se pierde la consola,
 el resultado queda en revisión. Comparte sólo el informe depurado y
 la observación manual A/B; no adjuntes consola íntegra, capturas,
 encabezados, IP, enlaces, credenciales o nombres de títulos.
+
+
+DirectPlay: capacidad y resultado
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Un Roku Express de la familia 3930 se caracteriza hasta 1080p según
+las especificaciones de hardware de Roku. Eso es un máximo, no una
+garantía por archivo; aplica además la capacidad de la combinación
+de perfil, nivel, contenedor y audio. La clasificación de fuentes
+sintéticas AVC/AAC estéreo en MP4, HLS/TS, HLS/fMP4 y TS progresivo se
+ejerció en BrightScript. FFmpeg/FFprobe se usan sólo en el arnés de lazo
+local; no forman parte del canal ni autorizan una instalación.
+
+CanDecodeVideo permite consultar el formato declarado en el equipo.
+CanDecodeAudio requiere evidencia específica de códec y canales de
+la pista. availableAudioTracks no garantiza esos datos por candidata;
+audioFormat describe la pista activa. No se trasladan esos atributos a
+otra pista ni se rechaza una pista desconocida. Registra por separado
+la compatibilidad consultada y la imagen o el sonido observados. La
+consulta de audio queda pendiente cuando no existen insumos fiables
+por pista. No se debe reutilizar una respuesta de otra reproducción ni
+de otra salida de audio.
