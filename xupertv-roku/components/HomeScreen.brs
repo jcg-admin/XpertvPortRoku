@@ -357,9 +357,18 @@ sub LoadCategoriesForSection(retrying = false as Boolean)
     if m.catTask = invalid
         SetGridError("columns", "operation_unavailable") : return
     end if
-    m.catTask.ObserveField("rawResp", "OnCategoriesResp")
-    m.catTask.ObserveField("error",   "OnCategoriesError")
-    m.catTask.control = "RUN"
+    columnsTask = m.catTask
+    responseObserved = columnsTask.ObserveField("rawResp", "OnCategoriesResp")
+    errorObserved = columnsTask.ObserveField("error", "OnCategoriesError")
+    if nav.id = "vivo" and (responseObserved <> true or errorObserved <> true)
+        m.catTask = invalid
+        columnsTask.UnobserveField("rawResp")
+        columnsTask.UnobserveField("error")
+        columnsTask.control = "STOP"
+        SetGridError("columns", "operation_unavailable")
+        return
+    end if
+    columnsTask.control = "RUN"
 end sub
 function LiveCategoryArray(value as Dynamic) as Boolean
     if Type(value) <> "roArray" then return false
