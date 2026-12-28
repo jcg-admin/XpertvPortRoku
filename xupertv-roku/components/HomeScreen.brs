@@ -440,6 +440,10 @@ sub OnVodPageResp(event as Object)
         return
     end if
     newItems = data.assetList
+    if m.pendingVodPage = 1 and newItems.Count() = 0 and ResolveVodPageTotal(data.totalSize, 0) > 0
+        FinishVodPageFailure("invalid_list")
+        return
+    end if
     hasValidRow = newItems.Count() = 0
     for each candidateRow in newItems
         if IsMergeableVodRow(candidateRow)
