@@ -3,6 +3,16 @@ function ResolveVodPageTotal(total as Dynamic, previousTotal as Dynamic) as Dyna
     if totalType = "integer" or totalType = "roint" or totalType = "longinteger" or totalType = "rolonginteger" or totalType = "float" or totalType = "rofloat" or totalType = "double" or totalType = "rodouble"
         if total >= 0 then return total
     end if
+    if totalType = "string" or totalType = "rostring"
+        digits = total.Trim()
+        if digits <> ""
+            for digit = 1 to Len(digits)
+                if Instr(1, "0123456789", Mid(digits, digit, 1)) = 0 then return previousTotal
+            end for
+            count = Val(digits)
+            if count >= 0 then return count
+        end if
+    end if
     return previousTotal
 end function
 

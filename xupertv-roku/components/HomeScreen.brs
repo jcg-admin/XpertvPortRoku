@@ -469,7 +469,12 @@ sub OnVodPageResp(event as Object)
     previousCount = m.rawItems.Count()
     MergeVodPageRows(m.rawItems, newItems)
     m.vodPage = m.pendingVodPage
+    if m.pendingVodPage = 1 then m.vodTotal = invalid
     m.vodTotal = ResolveVodPageTotal(data.totalSize, m.vodTotal)
+    if m.vodTotal = invalid and m.rawItems.Count() = previousCount
+        ' Una página vacía o repetida no autoriza recorrer páginas indefinidamente.
+        m.vodTotal = m.rawItems.Count()
+    end if
     retryingPartial = m.vodRetryInFlight = true
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false
@@ -478,7 +483,7 @@ sub OnVodPageResp(event as Object)
     m.vodLoadingMore = false
     RenderHeader() : RenderGrid()
     MaybeEnterPending()
-    if retryingPartial then return
+    if retryingPartial or m.vodTotal = invalid then return
     ' Sin avance no encadenamos otra petición automática; el cursor queda vigente.
     if m.rawItems.Count() = previousCount then return
     if m.vodFilter <> "all" and m.items.Count() < (GRID_COLS() * 2) and m.rawItems.Count() < m.vodTotal
@@ -535,7 +540,7 @@ end function
 function VodPartialPageNotice() as String
     if m.vodFailedPage = invalid
         if m.gridState = "empty" and m.vodFilter <> "all" and m.vodLoadingMore <> true
-            if m.rawItems.Count() > 0 and m.rawItems.Count() < m.vodTotal
+            if m.rawItems.Count() > 0 and (m.vodTotal = invalid or m.rawItems.Count() < m.vodTotal)
                 return "Sin coincidencias · OK para cargar más"
             end if
         end if
@@ -548,7 +553,7 @@ sub MaybeLoadMoreVod()
     if not IsVodSection(m.NAV[m.navIdx].id) then return
     if m.seriesMode then return   ' los episodios vienen todos de una (getItemData)
     if m.vodLoadingMore = true or m.vodFailedPage <> invalid then return
-    if m.rawItems.Count() >= m.vodTotal then return
+    if m.vodTotal <> invalid and m.rawItems.Count() >= m.vodTotal then return
     if m.gridIdx >= m.items.Count() - (GRID_COLS() * 2) or (m.vodFilter <> "all" and m.items.Count() < (GRID_COLS() * 2))
         LoadVodPage(m.vodPage + 1)
     end if
@@ -734,7 +739,7 @@ end function
 sub EnsureRowVisible()
     row = Int(m.gridIdx / GRID_COLS())
     m.rowOffset = CatalogViewportOffset(row, m.rowOffset, VisRows())
-    MaybeLoadMoreVod()   ' paginación infinita del catálogo VOD
+    if m.vodTotal <> invalid then MaybeLoadMoreVod()   ' paginación automática con total conocido
 end sub
 function GetCatId(cat as Object) as Integer
     if cat.id <> invalid then return cat.id
@@ -2390,7 +2395,7 @@ sub CycleVodFilter()
     if firstPageError or searchError then m.gridState = "error"
     ShowUiNotice("Filtro: " + VodFilterLabel() + " (" + m.items.Count().ToStr() + " títulos)")
     RenderHeader() : RenderGrid()
-    MaybeLoadMoreVod()
+    if m.vodTotal <> invalid then MaybeLoadMoreVod()
 end sub
 
 sub ApplyVodFilter(keepSelection as Boolean)
