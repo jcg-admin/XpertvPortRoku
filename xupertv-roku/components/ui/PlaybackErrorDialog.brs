@@ -15,10 +15,10 @@ sub ApplyPlaybackErrorView(root as Object, code as String, detail as String, cho
     root.FindNode("errorAction").text = help.action
     retryFill = root.FindNode("retryFill")
     backFill = root.FindNode("backFill")
-    retryFill.color = "0x1D4ED8FF"
-    backFill.color = "0x152544FF"
+    retryFill.color = "0x174D76FF"
+    backFill.color = "0x101F38FF"
     if choice = 1
-        retryFill.color = "0x152544FF"
-        backFill.color = "0x1D4ED8FF"
+        retryFill.color = "0x101F38FF"
+        backFill.color = "0x174D76FF"
     end if
 end sub

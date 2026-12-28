@@ -36,7 +36,7 @@ sub OnSettingsShown(event as Object)
     m.codec.text = guidance.text
     m.codec2.text = ""
     if guidance.alternativeNote <> ""
-        m.codec2.color = "0x56CCF2FF"
+        m.codec2.color = "0xA4DEFFFF"
         m.codec2.text = guidance.alternativeNote
     end if
     m.labels[2].text = Tern(v4a10(), "   PIN +18 configurado", "   Configurar PIN +18")
@@ -65,7 +65,7 @@ end function
 sub HighlightSettings()
     for i = 0 to m.labels.Count() - 1
         active = (i = m.idx and m.labels[i].visible)
-        m.bgs[i].color = Tern(active, THEME_ACCENT(), "0x0D162BFF")
+        m.bgs[i].color = Tern(active, THEME_ACCENT(), "0x101F38FF")
         m.labels[i].color = Tern(active, "0xFFFFFFFF", "0xE2E8F0FF")
     end for
 end sub

@@ -12,12 +12,12 @@
   <script type="text/brightscript" uri="pkg:/source/SettingsConnectionPresentation.brs" />
   <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
   <children>
-    <Rectangle width="1920" height="1080" color="0x050914FF" />
-    <Rectangle width="6" height="44" translation="[170,68]" color="0x0EA5E9FF" />
+    <Rectangle width="1920" height="1080" color="0x081321FF" />
+    <Rectangle width="6" height="44" translation="[170,68]" color="0x39BBFFFF" />
     <Label text="Ajustes  &#x00B7;  XuperTV" translation="[190,60]" color="0xF8FAFCFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="42" />
     </Label>
-    <Label text="INFORMACI&#x00D3;N DEL DISPOSITIVO" translation="[190,136]" color="0x56CCF2FF">
+    <Label text="INFORMACI&#x00D3;N DEL DISPOSITIVO" translation="[190,136]" color="0xA4DEFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="21" />
     </Label>
     <Label id="deviceInfo" translation="[190,174]" width="1540" height="60" color="0xF8FAFCFF" wrap="true">
@@ -36,27 +36,27 @@
       <Font role="font" uri="font:BoldSystemFontFile" size="23" />
     </Label>
 
-    <Label text="PRIVACIDAD, HISTORIAL Y FAVORITOS" translation="[190,402]" color="0x56CCF2FF">
+    <Label text="PRIVACIDAD, HISTORIAL Y FAVORITOS" translation="[190,402]" color="0xA4DEFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="21" />
     </Label>
-    <Rectangle id="optBg0" translation="[190,444]" width="1540" height="64" color="0x0D162BFF" />
+    <Rectangle id="optBg0" translation="[190,444]" width="1540" height="64" color="0x101F38FF" />
     <Label id="opt0" text="   Borrar todo el historial" translation="[190,444]" width="1540" height="64" vertAlign="center" color="0xFFFFFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="26" />
     </Label>
-    <Rectangle id="optBg1" translation="[190,518]" width="1540" height="64" color="0x0D162BFF" />
+    <Rectangle id="optBg1" translation="[190,518]" width="1540" height="64" color="0x101F38FF" />
     <Poster uri="pkg:/images/ui/star_gold.png" width="26" height="26" translation="[212,537]" loadDisplayMode="scaleToFit" />
     <Label id="opt1" text="Vaciar lista de canales favoritos" translation="[250,518]" width="1460" height="64" vertAlign="center" color="0xFFFFFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="26" />
     </Label>
 
-    <Label text="CONTROL PARENTAL" translation="[190,610]" color="0x56CCF2FF">
+    <Label text="CONTROL PARENTAL" translation="[190,610]" color="0xA4DEFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="21" />
     </Label>
-    <Rectangle id="optBg2" translation="[190,652]" width="1540" height="64" color="0x0D162BFF" />
+    <Rectangle id="optBg2" translation="[190,652]" width="1540" height="64" color="0x101F38FF" />
     <Label id="opt2" text="   Configurar PIN +18" translation="[190,652]" width="1540" height="64" vertAlign="center" color="0xFFFFFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="26" />
     </Label>
-    <Rectangle id="optBg3" translation="[190,726]" width="1540" height="64" color="0x0D162BFF" />
+    <Rectangle id="optBg3" translation="[190,726]" width="1540" height="64" color="0x101F38FF" />
     <Label id="opt3" text="   Cambiar PIN +18" translation="[190,726]" width="1540" height="64" vertAlign="center" color="0xFFFFFFFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="26" />
     </Label>
@@ -67,7 +67,7 @@
     <Label text="Arriba/Abajo elegir   &#x00B7;   OK confirmar   &#x00B7;   Atr&#x00E1;s regresar" translation="[190,965]" color="0x64748BFF">
       <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </Label>
-    <AppIdentityLabel id="appVersion" translation="[830,965]" width="900" horizAlign="right" color="0x56CCF2B3">
+    <AppIdentityLabel id="appVersion" translation="[830,965]" width="900" horizAlign="right" color="0xA4DEFFB3">
       <Font role="font" uri="font:BoldSystemFontFile" size="20" />
     </AppIdentityLabel>
     <Label id="networkDiagnostic" translation="[190,1003]" width="1540" height="28" color="0xCBD5E1FF">
