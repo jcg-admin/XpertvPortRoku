@@ -17,9 +17,10 @@ APP = ROOT / "xupertv-roku"
 TOOLS = ROOT.parent / ".roku-tools"
 
 
-def inspect(mode):
+def inspect(*modes):
     with development_channel(ROOT, APP) as app:
-        return inspect_channel(mode, app)
+        for mode in modes:
+            inspect_channel(mode, app)
 
 
 def inspect_channel(mode, app):
@@ -132,11 +133,11 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dest", nargs="?", type=Path)
-    parser.add_argument("--check", choices=("xml", "structure", "resources"))
+    parser.add_argument("--check", action="append", choices=("xml", "structure", "resources"))
     parser.add_argument("--evolution-sha256")
     args = parser.parse_args()
     if args.check:
-        inspect(args.check)
+        inspect(*args.check)
     elif args.dest is not None:
         sys.exit(verify(args.dest, args.evolution_sha256))
     else:
