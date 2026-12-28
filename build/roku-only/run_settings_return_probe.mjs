@@ -23,7 +23,7 @@ if (app.includes("sub SuspendCatalogForSettings(")) {
   }
 }
 if (phase !== "red") {
-  for (const name of ["Select_", "RunSearch", "OnSearchResp", "TakeOwnedSearchTask", "OnItemsResp"]) {
+  for (const name of ["Select_", "RunSearch", "OnSearchResp", "TakeOwnedSearchTask", "OnItemsResp", ...(app.includes("sub LoadSearchPage(") ? ["LoadSearchPage", "FinishSearchPageFailure"] : [])]) {
     const match = app.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "im"));
     assert.ok(match, name);
     code.push(match[0]);
