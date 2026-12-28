@@ -199,6 +199,7 @@ function compileIndependent(revision, compiler, common) {
       }
       invoke(compiler, compilerArgs(join(projectDir, "bsconfig.json")), projectDir);
       return { ...common, project, source_revision: revision, config_sha256: configDigest,
+        manifest_sha256: members.find(([name]) => name === "src/manifest")[1],
         compile_input_files: members.length,
         compile_input_sha256: hash(JSON.stringify([common.compile_profile_sha256,
           compilerArgs("<tracked-config>"), members])),
