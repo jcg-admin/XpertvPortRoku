@@ -1,8 +1,10 @@
 """Ejerce la proyección del monitor sin reproducir contenido privado."""
 import json
 import unittest
+from unittest.mock import MagicMock, patch
 
-from telemetry import parse_line
+from monitor import capture_disposition, follow
+from telemetry import Console, parse_line
 
 
 def event(stage, **fields):
@@ -15,8 +17,8 @@ class ProviderTraceTest(unittest.TestCase):
         for stage, accepted in (
             ("detail", {"result": "accepted", "description": True, "synopsis": True,
                         "chosen": "description", "source": "detail",
-                        "directoryReceived": 4, "directoryAdmitted": 3,
-                        "episodesReceived": 12, "episodesAdmitted": 11}),
+                        "directory_received": 4, "directory_admitted": 3,
+                        "episodes_received": 12, "episodes_admitted": 11}),
             ("season", {"result": "accepted", "received": 12, "admitted": 11}),
             ("cdn", {"http_status": 206, "mime": "mp4"}),
             ("handoff", {"codec": "hevc", "format": "mp4"}),
@@ -54,3 +56,30 @@ class ProviderTraceTest(unittest.TestCase):
                        image=True, sound=True)
         self.assertEqual(record, {"kind": "vod_provider_trace", "stage": "video",
                                   "state": "playing", "codec": "unknown", "audio_codec": "unknown"})
+
+    def test_monitor_keeps_only_safe_stage_chronology(self):
+        data = (
+            b'XPR_VOD_TRACE {"stage":"season","result":"accepted","received":2,"admitted":1}\r\n'
+            b'XPR_VOD_TRACE {"stage":"cdn","http_status":403,"mime":"unknown","title":"fixture-private"}\r\n'
+            b'XPR_VOD_TRACE {"stage":"handoff","codec":"avc","format":"mp4","url":"https://fixture.invalid"}\r\n'
+            b'XPR_VOD_TRACE {"stage":"video","state":"playing","codec":"avc","audio_codec":"aac","token":"fixture-secret"}\r\n'
+        )
+        connection = MagicMock()
+        connection.__enter__.return_value.recv.side_effect = [data[:79], data[79:], b""]
+        console = Console("fixture-no-socket")
+        with patch("telemetry.socket.create_connection", return_value=connection), patch(
+            "telemetry.time.monotonic", side_effect=[10.1, 10.2, 10.3, 10.4]
+        ):
+            console._listen()
+        now = [10.0]
+        report = follow(None, console, "2.0.57", 1, clock=lambda: now[0],
+                        sleep=lambda sec: now.__setitem__(0, now[0] + sec),
+                        output=lambda *args, **kwargs: None)
+        self.assertEqual([row["stage"] for row in report["console_timeline"]],
+                         ["season", "cdn", "handoff", "video"])
+        self.assertEqual(report["status"], "observed_not_adjudicated")
+        self.assertEqual(capture_disposition(report, {
+            "console_connected": True, "console_disconnected": True,
+        }), ("console_connection_lost", 3))
+        for secret in ("fixture-private", "fixture.invalid", "fixture-secret"):
+            self.assertNotIn(secret, json.dumps(report))

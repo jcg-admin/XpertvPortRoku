@@ -138,12 +138,12 @@ def vod_provider_trace(payload):
             "chosen": ("none", "description", "desc", "synopsis", "summary",
                        "shortDescription", "introduce", "introduction", "plot",
                        "programDesc", "brief", "story", "remark", "overview",
-                       "programUpdateContent", "viewPoint", "credits"),
-            "source": ("none", "detail", "catalog", "series_detail", "series_catalog"),
-            "directoryReceived": range(0, 100001),
-            "directoryAdmitted": range(0, 100001),
-            "episodesReceived": range(0, 100001),
-            "episodesAdmitted": range(0, 100001),
+                       "programUpdateContent"),
+            "source": ("none", "detail", "catalog"),
+            "directory_received": range(0, 100001),
+            "directory_admitted": range(0, 100001),
+            "episodes_received": range(0, 100001),
+            "episodes_admitted": range(0, 100001),
         },
         "season": {
             "result": results,
@@ -173,8 +173,8 @@ def vod_provider_trace(payload):
         elif not isinstance(value, str) or value not in rule:
             return None
         event[name] = value
-    for received, admitted in (("directoryReceived", "directoryAdmitted"),
-                               ("episodesReceived", "episodesAdmitted"), ("received", "admitted")):
+    for received, admitted in (("directory_received", "directory_admitted"),
+                               ("episodes_received", "episodes_admitted"), ("received", "admitted")):
         if received in event and event[admitted] > event[received]:
             return None
     return event
