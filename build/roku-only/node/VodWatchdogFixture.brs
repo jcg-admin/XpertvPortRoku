@@ -128,6 +128,7 @@ sub Init()
     if CheckRebuffer() then CheckRebufferDeadline()
     if CheckAlternateCycle() then CheckAlternateProgressBudget()
     if CheckRetainedPosition() then CheckRetainedStartupPosition()
+    if CheckPendingSeekBeforePlaying() then CheckRetainedPendingSeek()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -294,4 +295,19 @@ sub CheckRetainedStartupPosition()
     m.video.position = 1
     OnPosition({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:1})
     check_value("A reset followed by current advance confirms startup", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 1)
+end sub
+
+sub CheckRetainedPendingSeek()
+    m.pendingVodSeek = 120
+    m.video.position = 95
+    StartSyntheticVod()
+    original = m.vodWatchTimer
+    m.video.state = "playing"
+    SendCurrentVodPosition(96)
+    check_value("A position notice before playing preserves queued resume", true, m.vodWatchTimer <> invalid and m.pendingVodSeek = 120 and m.vodRetryProgress = invalid)
+    PublishState("playing")
+    SendCurrentVodPosition(120)
+    check_value("Landing at resume target keeps the original timer", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(original))
+    SendCurrentVodPosition(121)
+    check_value("Advancing beyond the landed resume clears the timer", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 121)
 end sub

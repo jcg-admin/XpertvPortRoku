@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "cycle-red", "cycle-green", "retained-red", "retained-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green"].includes(phase),
   "Usage: node run_vod_watchdog.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -41,7 +41,9 @@ parts.push(`function CheckAlternateCycle() as Boolean\nreturn ${cycle}\nend func
 if (rebuffer || cycle) parts.push(routine(read("components/PlaybackTransportControls.brs"), "SeekBy"));
 const retained = phase.startsWith("retained-");
 parts.push(`function CheckRetainedPosition() as Boolean\nreturn ${retained}\nend function`);
-if (resume || rebuffer || cycle || retained) parts.push(routine(player, "OnPosition"), "sub RenderSubAt(position as Dynamic)\nend sub");
+const pending = phase.startsWith("pending-");
+parts.push(`function CheckPendingSeekBeforePlaying() as Boolean\nreturn ${pending}\nend function`);
+if (resume || rebuffer || cycle || retained || pending) parts.push(routine(player, "OnPosition"), "sub RenderSubAt(position as Dynamic)\nend sub");
 const pause = phase.startsWith("pause-");
 parts.push(`function CheckPausedStartup() as Boolean\nreturn ${pause}\nend function`);
 const enabled = watchdog.includes("sub OnVodWatchdog(");
@@ -70,6 +72,7 @@ try {
   if (rebuffer) expected.push(...(phase === "rebuffer-red" ? ["FAIL", "FAIL", "PASS", "FAIL", "PASS", "PASS"] : Array(6).fill("PASS")));
   if (cycle) expected.push(...(phase === "cycle-red" ? ["PASS", "PASS", "PASS", "FAIL", "PASS", "FAIL"] : Array(6).fill("PASS")));
   if (retained) expected.push(...(phase === "retained-red" ? ["FAIL", "FAIL", "FAIL", "PASS"] : Array(4).fill("PASS")));
+  if (pending) expected.push(...(phase === "pending-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
