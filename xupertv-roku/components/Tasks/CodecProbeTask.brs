@@ -136,19 +136,29 @@ function ProbeSingleItem(k as Object, cdns as Object, item as Object) as String
 end function
 
 function ProbeVariantBytes(k as Object, cdns as Object, mediaCode as String, license as String, videoFmt = "" as String) as String
-    exts = ["ts"]
-    if videoFmt = "mp4" then exts = ["mp4", "ts"]
-    for each ext in exts
+    baseTemplate = SafeStr(k.vodUrl)
+    templates = [baseTemplate]
+    if videoFmt = "mp4"
+        pathEnd = Len(baseTemplate) + 1
+        queryAt = Instr(1, baseTemplate, "?")
+        fragmentAt = Instr(1, baseTemplate, "#")
+        if queryAt > 0 and queryAt < pathEnd then pathEnd = queryAt
+        if fragmentAt > 0 and fragmentAt < pathEnd then pathEnd = fragmentAt
+        path = Left(baseTemplate, pathEnd - 1)
+        if Right(path, 9) = "_media.ts"
+            templates = [Left(path, Len(path) - 2) + "mp4" + Mid(baseTemplate, pathEnd), baseTemplate]
+        end if
+    end if
+    for each template in templates
         for each cdn in cdns
-            url = v4a28(k.vodUrl, { host: cdn.host, code: mediaCode })
-            if ext = "mp4"
-                url = url.Replace("_media.ts", "_media.mp4")
-            end if
+            url = v4a28(template, { host: cdn.host, code: mediaCode })
             headers = ProbeStreamHeaders(k, cdn.auth, license)
-            lower = LCase(url)
-            qPos = Instr(1, lower, "?")
-            path = lower
-            if qPos > 0 then path = Left(lower, qPos - 1)
+            pathEnd = Len(url) + 1
+            queryAt = Instr(1, url, "?")
+            fragmentAt = Instr(1, url, "#")
+            if queryAt > 0 and queryAt < pathEnd then pathEnd = queryAt
+            if fragmentAt > 0 and fragmentAt < pathEnd then pathEnd = fragmentAt
+            path = LCase(Left(url, pathEnd - 1))
             if Right(path, 5) = ".m3u8"
                 c = ProbeHlsManifest(url, headers)
                 if c <> "" then return c
