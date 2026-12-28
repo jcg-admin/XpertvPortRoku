@@ -146,6 +146,7 @@ sub Init()
     if CheckQueuedResumeOrigin() then CheckRetainedPositionBeforeQueuedResume()
     if CheckPositionTitleOwner() then CheckPositionAcrossPendingTitle()
     if CheckPendingRetryPosition() then CheckUnappliedRetryPosition()
+    if CheckOwnedRetryDeadline() then CheckExpirationWhileRetryWaits()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -499,4 +500,31 @@ sub CheckUnappliedRetryPosition()
     SendCurrentVodPosition(42)
     SendCurrentVodPosition(43)
     check_value("Post-landing advancement alone supplies current retry progress", true, m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 43)
+end sub
+
+sub CheckExpirationWhileRetryWaits()
+    for each scenario in ["recover", "exhausted", "stale"]
+        m.video.position = 0
+        m.video.duration = 90
+        m.pendingVodSeek = 0
+        m.vodUrls = ["https://synthetic.invalid/current.mp4"]
+        if scenario = "recover" then m.vodUrls.Push("https://synthetic.invalid/next.mp4")
+        m.vodUrlIdx = 0
+        m.routeOrders = []
+        m.playingVod = true
+        m.vodRetrySeek = {generation:m.vodGen, position:42}
+        StartSyntheticVod()
+        timer = m.vodWatchTimer
+        if scenario = "stale" then m.vodRetrySeek.attempt = m.audioMenuPlaybackSerial - 1
+        m.video.position = 12
+        PublishState("playing")
+        Fire(timer)
+        if scenario = "recover"
+            check_value("Pending owned retry at expiration still advances to the alternate route", true, m.routeOrders.Count() = 1 and m.routeOrders[0] = 1)
+        else if scenario = "exhausted"
+            check_value("Pending owned retry with no alternate reports startup timeout", true, m.vodPlaybackState = "PLAYBACK_FAILED" and m.top.lastErrorDetail = "vod_timeout_startup")
+        else
+            check_value("A stale retry ticket cannot expire the current playing renderer", true, m.vodPlaybackState = "PLAYBACK_PLAYING" and m.routeOrders.Count() = 0 and m.video.content <> invalid)
+        end if
+    end for
 end sub
