@@ -25,8 +25,19 @@ output=$5
 case "$revision" in *[!0123456789abcdef]*|'') usage ;; esac
 case "$digest" in *[!0123456789abcdef]*|'') usage ;; esac
 [ "${#revision}" -eq 40 ] && [ "${#digest}" -eq 64 ] || usage
-case "$output" in /*|[A-Za-z]:/*) ;; *) usage ;; esac
-case "$output" in */|*/.|*/..) usage ;; esac
+windows_shell=false
+case $(uname -s) in MINGW*|MSYS*|CYGWIN*) windows_shell=true ;; esac
+case "$output" in */|*\\|*/.|*/..|*\\.|*\\..) usage ;; esac
+if [ "$windows_shell" = true ]; then
+    case "$output" in
+        //*|\\\\*) usage ;;
+        /*|[A-Za-z]:/*|[A-Za-z]:\\*) ;;
+        *) usage ;;
+    esac
+    command -v cygpath >/dev/null 2>&1 || deny 'Git Bash path conversion requires cygpath'
+    output=$(cygpath -au -- "$output") || deny 'Cannot convert Windows LAB output path'
+fi
+case "$output" in /*) ;; *) usage ;; esac
 
 root=$(CDPATH='' cd "$(dirname "$0")/../.." && pwd -P)
 name=$(basename "$output")
@@ -36,15 +47,13 @@ case "$parent/" in
     "$root/"*) deny 'Keep private LAB custody outside the checkout' ;;
 esac
 # En Windows un alias que sólo cambia mayúsculas comparte el mismo directorio.
-case $(uname -s) in
-    MINGW*|MSYS*|CYGWIN*)
-        parent_fold=$(printf '%s' "$parent/" | LC_ALL=C tr '[:upper:]' '[:lower:]')
-        root_fold=$(printf '%s' "$root/" | LC_ALL=C tr '[:upper:]' '[:lower:]')
-        case "$parent_fold" in
-            "$root_fold"*) deny 'Keep private LAB custody outside the checkout' ;;
-        esac
-        ;;
-esac
+if [ "$windows_shell" = true ]; then
+    parent_fold=$(printf '%s' "$parent/" | LC_ALL=C tr '[:upper:]' '[:lower:]')
+    root_fold=$(printf '%s' "$root/" | LC_ALL=C tr '[:upper:]' '[:lower:]')
+    case "$parent_fold" in
+        "$root_fold"*) deny 'Keep private LAB custody outside the checkout' ;;
+    esac
+fi
 output=$parent/$name
 if [ -e "$output" ] || [ -L "$output" ]; then
     deny 'Use a new private LAB output path'
@@ -52,6 +61,22 @@ fi
 
 recipe=$root/build/roku/plan_package.sh
 python=${PYTHON:-python3}
+gate=$root/build/roku/verify_qualification_gate.py
+if [ "$windows_shell" = true ]; then
+    case "$python" in
+        [A-Za-z]:/*|[A-Za-z]:\\*)
+            python=$(cygpath -au -- "$python") || deny 'Cannot convert Windows Python executable'
+            ;;
+    esac
+    # Las rutas para intérpretes nativos no dependen de heurísticas de MSYS.
+    evidence=$(cygpath -am -- "$evidence") || deny 'Cannot convert Windows evidence path'
+    contract=$(cygpath -am -- "$contract") || deny 'Cannot convert Windows authorization path'
+    output=$(cygpath -am -- "$output") || deny 'Cannot convert Windows custody path'
+    gate=$(cygpath -am -- "$gate") || deny 'Cannot convert Windows Gate script path'
+    PYTHON=$python
+    export PYTHON
+    unset MSYS2_ARG_CONV_EXCL MSYS_NO_PATHCONV
+fi
 if report=$(sh "$recipe" check-authority "$revision" "$evidence"); then
     :
 else
@@ -59,7 +84,7 @@ else
     printf '%s\n' "$report"
     exit "$status"
 fi
-if report=$("$python" -B "$root/build/roku/verify_qualification_gate.py" "$evidence" \
+if report=$("$python" -B "$gate" "$evidence" \
         --revision "$revision" --action supervised_lab); then
     :
 else
