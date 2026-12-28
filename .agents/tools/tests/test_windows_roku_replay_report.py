@@ -52,3 +52,19 @@ class WindowsRokuReplayReportTests(unittest.TestCase):
         self.assertEqual(fixed["historical_not_run"], 180)
         self.assertEqual(summary["windows_roku_replay_reported"]["assertions_added"], 0)
         self.assertEqual(len(sheets["Traceability Matrix"]["rows"]), 3)
+
+    def test_complementary_passes_add_coverage_without_rewriting_original(self):
+        sheets = {"Traceability Matrix": {"rows": []}}
+        summary = {"windows_roku_synthetic_media": {"formats_pass": 4}}
+        native.apply_windows_roku_replay_report(ROOT, sheets, summary)
+        native.apply_windows_scenegraph_discovery_report(ROOT, sheets, summary)
+        native.apply_windows_scenegraph_pattern_report(ROOT, sheets, summary)
+        native.apply_windows_roku_replay_complement(ROOT, sheets, summary)
+        coverage = summary["windows_roku_replay_complementary"]
+        initial = summary["windows_roku_replay_reported"]
+        self.assertEqual((initial["pass_reported"], initial["assertions_not_emitted"]), (182, 180))
+        self.assertEqual((coverage["complementary_pass"], coverage["accumulated_distinct"]), (180, 362))
+        self.assertFalse(coverage["single_complete_run"])
+        self.assertEqual(coverage["adapter_windows_revalidation"], "NOT_RUN")
+        self.assertEqual(coverage["successor"], "REVALIDATION_REQUIRED")
+        self.assertEqual(summary["windows_roku_synthetic_media"], {"formats_pass": 4})
