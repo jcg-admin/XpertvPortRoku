@@ -70,6 +70,7 @@ sub init()
     m.fullPanelFavFocus = false
     m.favList     = []
     m.favs        = {}
+    m.favs.SetModeCaseSensitive()
     m.favToastTimer = invalid
     m.uiNotice      = ""
     m.uiNoticeTimer = invalid
@@ -771,6 +772,7 @@ end sub
 sub FavLoad()
     m.favList = []
     m.favs = {}
+    m.favs.SetModeCaseSensitive()
     reg = CreateObject("roRegistrySection", "jglcustoms")
     if not reg.Exists("favorites") then return
     arr = ParseJSON(reg.Read("favorites"))
@@ -3869,6 +3871,7 @@ end sub
 sub ClearFavoritesMemory()
     m.favList = []
     m.favs = {}
+    m.favs.SetModeCaseSensitive()
     RefreshFavCategoryLabel()
     if m.player.visible then m.player.isFavorite = false
     inFavList = IsViewingFavorites(m.NAV[m.navIdx].id)
