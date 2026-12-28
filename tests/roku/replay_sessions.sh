@@ -14,6 +14,14 @@ brs="$tools/brs/node_modules/.bin/brs"
 bsc="$tools/bsc/node_modules/.bin/bsc"
 [[ $("$brs" --version) = 0.45.0 && $("$bsc" --version) = 0.73.9 ]]
 
+# No iniciar las suites si brs no puede registrar un componente XML propio.
+preflight_log="${results}.scenegraph.log"
+if ! (set -C; node "$tests/check_scenegraph_prerequisite.mjs" \
+    "$tools/brs/node_modules/brs/bin/cli.js" > "$preflight_log" 2>&1); then
+    printf 'NOT_RUN session replay; inspect %s or select a fresh results path\n' "$preflight_log" >&2
+    exit 1
+fi
+
 # Proyecta la ruta actual al ejecutar la receta archivada sin editarla.
 run_archived_recipe() {
     local recipe=$1
