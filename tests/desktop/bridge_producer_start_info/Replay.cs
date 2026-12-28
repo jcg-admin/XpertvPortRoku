@@ -21,10 +21,12 @@ internal sealed partial class Replay
     private FakeProducer activeFfmpeg;
     private int diagnosticCount;
     private string diagnostic;
+    private bool disposedUi;
 
     private void Log(string message)
     {
         if (System.Threading.Monitor.IsEntered(procLock)) throw new InvalidOperationException("Log holds producer lock");
+        if (disposedUi) throw new ObjectDisposedException("synthetic log sink");
         diagnosticCount++;
         diagnostic = message;
     }
@@ -61,6 +63,15 @@ internal sealed partial class Replay
         successor.Emit("Error from current fixture");
         bool current = replay.diagnosticCount == before + 1;
         Console.WriteLine((current ? "PASS " : "FAIL ") + "Current producer reports without holding the lock");
-        return passes && quiet && error && oldQuiet && current ? 0 : 1;
+        replay.disposedUi = true;
+        bool disposed = false;
+        try
+        {
+            successor.Emit("Error while closing");
+            disposed = replay.diagnosticCount == before + 1 && replay.activeFfmpeg == successor;
+        }
+        catch (ObjectDisposedException) { }
+        Console.WriteLine((disposed ? "PASS " : "FAIL ") + "Disposed diagnostic sink does not escape the producer callback");
+        return passes && quiet && error && oldQuiet && current && disposed ? 0 : 1;
     }
 }
