@@ -2695,7 +2695,7 @@ sub OnVodDetailResp(event as Object)
                 if Type(list) <> "roArray" then list = []
                 trace.episodes_received = list.Count()
                 for each ep in list
-                    if Type(ep) = "roAssociativeArray" and HasPlayableEpisodeId(ep.contentId)
+                    if Type(ep) = "roAssociativeArray" and HasPlayableEpisodeId(ep.contentId) and IsAvailableVodSeasonRow(ep)
                         if FirstImageUrl(ep) = "" then ep.posterUrl = FirstImageUrl(m.vodDetailSeries)
                         episodes.Push(ep)
                     end if
