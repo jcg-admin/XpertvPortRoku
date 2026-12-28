@@ -169,9 +169,20 @@ function AccumulateAndBuild() as String
             end if
             if body <> "" and m.hasServedMedia = true
                 needsNative = false
+                gapPending = false
+                sawGapUri = false
+                sawAvailableUri = false
                 for each raw in body.Split(Chr(10))
                     uri = LCase(raw.Trim())
-                    if uri <> "" and Left(uri, 1) <> "#"
+                    if uri = "#ext-x-gap"
+                        gapPending = true
+                    else if uri <> "" and Left(uri, 1) <> "#"
+                        if gapPending
+                            sawGapUri = true
+                        else
+                            sawAvailableUri = true
+                        end if
+                        gapPending = false
                         if Left(uri, 7) <> "http://" and Left(uri, 8) <> "https://"
                             needsNative = true
                             exit for
@@ -183,6 +194,8 @@ function AccumulateAndBuild() as String
                     if idx = m.candIdx then m.directHandoffReason = "warm_relative_segments_require_native"
                     exit for
                 end if
+                ' Una lista sin segmentos disponibles no desplaza la ventana servida.
+                if sawGapUri and not sawAvailableUri then body = ""
             end if
             if body <> "" and publishedTarget <> invalid and idx <> m.candIdx
                 candidateTarget = invalid
