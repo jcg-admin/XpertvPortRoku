@@ -115,7 +115,7 @@ function ParseSrt(text as String) as Object
     cues = []
     blockRx = CreateObject("roRegex", "\r?\n(?:[ \t]*\r?\n)+", "")
     lineRx  = CreateObject("roRegex", "\r?\n", "")
-    tsRx    = CreateObject("roRegex", "(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)", "")
+    tsRx    = CreateObject("roRegex", "^[ \t]*(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)(?:[ \t]|$)", "")
     tagRx   = CreateObject("roRegex", "<[^>]+>|\{[^}]*\}", "")
     blocks = blockRx.Split(text)
     needsSort = false
