@@ -119,6 +119,7 @@ function Get-VerifiedHead {
     $head
 }
 
+if ($Scope.Count -eq 0) { throw 'Select at least one verification scope' }
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) { throw 'Windows is required' }
 if (-not [Environment]::Is64BitProcess -or -not [Environment]::Is64BitOperatingSystem) {
     throw '64-bit Windows PowerShell process is required'
@@ -206,6 +207,7 @@ $receipt = [ordered]@{
     result = 'INCOMPLETE'
 }
 $stage = 'setup'
+$phase = 'setup'
 $sdk = Join-Path $lab 'sdk'
 $dotnet = Join-Path $sdk 'dotnet.exe'
 $msbuild = Join-Path $sdk 'sdk\8.0.428\MSBuild.dll'
@@ -257,6 +259,7 @@ try {
 
     if ($Scope -contains 'References') {
         $stage = 'references'
+        $phase = 'references'
         foreach ($directory in 'feed','packages','obj','products') {
             New-Item -ItemType Directory -Force -Path (Join-Path $lab $directory) | Out-Null
         }
@@ -296,6 +299,7 @@ try {
     if ($Scope -contains 'NativeHarnesses') {
         foreach ($name in $selectedHarnesses) {
             $stage = $name
+            $phase = 'harness_compile'
             $output = Join-Path $lab $name
             if ($name -eq 'listener') {
                 $test = 'tests/desktop/bridge_tcp_lifecycle'
@@ -322,6 +326,7 @@ try {
             $exe = Join-Path $output 'Replay.exe'
             Get-Sha256 $exe | Set-Content -LiteralPath (Join-Path $lab "$name.sha256")
             $receipt[$name] = 'RUN_INCOMPLETE'
+            $phase = 'harness_execution'
             # Capturar desde Python solo la ejecucion nativa del arnes.
             $capture = Join-Path $PSScriptRoot 'harness_process.py'
             & $pythonExe -B $capture $repo $lab $name 30 $exe
@@ -330,6 +335,7 @@ try {
             if ($captureExit -isnot [int] -or $captureExit -ne 0 -or $childExit.Trim() -cne '0') {
                 throw "Native harness did not return confirmed success: $name"
             }
+            $phase = 'harness_transcript'
             $run = @(Get-Content -LiteralPath (Join-Path $lab "$name.stdout.log"))
             $passed = @($run -cmatch '^PASS ')
             if ($passed.Count -ne $cases -or @($passed | Sort-Object -CaseSensitive -Unique).Count -ne $cases -or
@@ -341,12 +347,14 @@ try {
         }
     }
     $stage = 'final_git_check'
+    $phase = 'final_git_check'
     $null = Get-VerifiedHead
     $receipt.result = 'PASS'
 } catch {
     $receipt.result = 'FAIL'
     if ($stage -in @('references','listener','session')) { $receipt[$stage] = 'FAIL' }
     $receipt.failure_step = $stage
+    $receipt.failure_phase = $phase
     $receipt.failure = $_.Exception.Message
     throw
 } finally {
