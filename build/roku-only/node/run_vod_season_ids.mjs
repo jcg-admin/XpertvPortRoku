@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-const [source, brs] = process.argv.slice(2);
+const [source, brs, mode] = process.argv.slice(2);
 assert.ok(source && brs);
 const read = path => readFileSync(join(source, path), "utf8");
 const home = read("components/HomeScreen.brs");
@@ -17,12 +17,12 @@ const helper = (code, name) => {
 const names = ["BuildVodSeasons", "EpisodeSeasonKey", "OnVodDetailResp", "OnVodDetailError",
   "TakeVodDetailTask", "RetireVodDetailTask", "StartVodDetailRequest", "HasPlayableEpisodeId",
   "HandleVodDetailKey", "OpenVodEpisodeDetail", "ReturnToVodSeriesDetail", "StartVodDetailPlayback", "CloseVodDetail", "IsLocked"];
-const helpers = ["EnterVodSeasonEpisodes", "CancelVodSeasonRequest", "FinishVodSeasonResponse", "IsAvailableVodSeasonRow"];
+const helpers = ["EnterVodSeasonEpisodes", "CancelVodSeasonRequest", "FinishVodSeasonResponse", "IsAvailableVodSeasonRow", "LogVodDetailTrace"];
 const code = [
   ...names.map(name => helper(home, name)),
   ...helpers.filter(name => home.includes(name + "(")).map(name => helper(home, name)),
   read("source/VodSeasonPresentation.brs"),
-  ...["VodRawValue","VodTextValue"].map(name => helper(read("source/VodMetadataPresentation.brs"),name)),
+  ...["VodRawValue","VodTextValue", "ChooseVodSynopsis", "VodSynopsisText"].map(name => helper(read("source/VodMetadataPresentation.brs"),name)),
   helper(read("source/ChannelUtilities.brs"),"SafeStr"),
   ...["VodSeasonIdsFixture.brs","check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8")),
@@ -38,4 +38,18 @@ try {
   process.stdout.write(result.stdout);
   assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(10).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
+  if (mode === "trace") {
+    const lines = result.stdout.split(/\r?\n/).filter(line => line.startsWith("XPR_VOD_TRACE "));
+    assert.ok(lines.every(line => !/synthetic-private|https?:|series-root|season-two|chapter-two/.test(line)),
+      "A VOD trace contains payload text, a URL or an identifier");
+    const events = lines.map(line => JSON.parse(line.slice("XPR_VOD_TRACE ".length)));
+    assert.deepEqual(events, [
+      {stage:"detail", result:"accepted", description:true, synopsis:true, chosen:"description",
+        source:"detail", directory_received:4, directory_admitted:3, episodes_received:1, episodes_admitted:1},
+      {stage:"season", result:"invalid_response", received:1, admitted:0},
+      {stage:"season", result:"accepted", received:2, admitted:1},
+      {stage:"detail", result:"accepted", description:false, synopsis:false, chosen:"synopsis",
+        source:"catalog", directory_received:0, directory_admitted:0, episodes_received:0, episodes_admitted:0},
+    ], "Only owned responses produce redacted diagnostics");
+  }
 } finally { rmSync(work, {recursive:true, force:true}); }

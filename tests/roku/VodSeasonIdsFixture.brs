@@ -61,7 +61,7 @@ sub Main()
     m.content = {} : m.rail = {} : m.top = {SetFocus:SetFocus}
     m.vodDetailOverlay = {GetChildren:Children, RemoveChildren:RemoveChildren}
     StartVodDetailRequest("series-root","0")
-    listing = {assetData:{seasonNumber:1, simpleProgramList:[{contentId:"chapter-one",seasonNumber:1}],sameSeasonSeriesList:[{contentId:"series-root",seasonNumber:1},{contentId:"season-two",seasonNumber:2},{contentId:"season-three",seasonNumber:3},{contentId:"blocked",seasonNumber:3,isLock:true}]}}
+    listing = {assetData:{description:"synthetic-private description", synopsis:"synthetic-private synopsis", posterUrl:"https://fixture.invalid/image", seasonNumber:1, simpleProgramList:[{contentId:"chapter-one",seasonNumber:1}],sameSeasonSeriesList:[{contentId:"series-root",seasonNumber:1},{contentId:"season-two",seasonNumber:2},{contentId:"season-three",seasonNumber:3},{contentId:"blocked",seasonNumber:3,isLock:true}]}}
     OnVodDetailResp(Reply(m.detailTask, listing))
     check_value("The directory adds a remote season but excludes locked seasons", true, m.vodDetailSeasons.Count() = 3)
     check_value("The initial chapter stays available with no speculative load", true, m.vodDetailSeasons[0].episodes[0].contentId = "chapter-one" and FormatJson(m.requests) = "[""series-root""]")
@@ -103,5 +103,9 @@ sub Main()
         check_value("Reopening the loaded season reuses its cached chapters", true, false)
         check_value("Closing a series retires its pending season without reopening detail", true, false)
     end if
+    m.vodDetailMode = "movie"
+    m.vodDetailItem = {contentId:"synthetic-private", synopsis:"synthetic-private fallback"}
+    StartVodDetailRequest("synthetic-private", "1")
+    OnVodDetailResp(Reply(m.detailTask, {assetData:{description:"  "}}))
     print "FAILURES=";m.failures
 end sub
