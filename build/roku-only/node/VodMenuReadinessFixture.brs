@@ -220,4 +220,9 @@ sub CheckQualityCompatibility()
     m.hardwareInfo = invalid
     q = GetQualityChoices()
     check_value("A known codec without device evidence remains selectable and marked", true, q.Count() = 1 and q[0].kind = "variant" and Instr(1, q[0].label, "Compatibilidad sin confirmar") > 0)
+    if CheckQualitySummary()
+        m.hardwareInfo = {model:"3930RW"}
+        q = GetQualityChoices()
+        check_value("The main quality row does not imply automatic compatibility", "Sin opciones compatibles", ActiveLabelOf(q, "Automática"))
+    end if
 end sub
