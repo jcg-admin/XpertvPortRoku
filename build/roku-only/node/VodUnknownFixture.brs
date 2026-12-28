@@ -79,3 +79,20 @@ sub CheckSwitchFormatOwnership()
     check_value("Unknown quality still switches natively with its resume point", true, m.directCalls = 1 and m.vodVariantIdx = 1 and m.pendingVodSeek = 5)
     check_value("New quality does not inherit unobserved formats from the retired source", true, m.top.detectedVideoCodec = "" and m.top.detectedVideoFormat = "" and m.top.detectedAudioFormat = "")
 end sub
+
+sub CheckQualitySeekOwnership()
+    m.osdMode = "vod"
+    m.vodPlaybackState = "PLAYBACK_FAILED"
+    m.vodVariants = [{codec:"H.264/AVC"}, {codec:""}]
+    m.vodVariantIdx = 0
+    m.hardwareInfo = {avc:true}
+    m.host = ""
+    m.top = {}
+    m.video = {control:"stop", position:1}
+    m.pendingVodSeek = 42
+    m.subLangIdx = -1
+    m.directCalls = 0
+    SwitchVodVariantByIndex(1)
+    check_value("Manual quality is accepted after the old attempt fails", true, m.directCalls = 1 and m.vodVariantIdx = 1)
+    check_value("The new attempt does not inherit an unexecuted seek from the failed source", 0, m.pendingVodSeek)
+end sub

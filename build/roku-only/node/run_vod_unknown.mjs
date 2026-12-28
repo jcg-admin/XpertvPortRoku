@@ -11,7 +11,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-resume", "red-manual", "red-nohelper", "audio-red", "switch-format-red", "switch-format-green", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-resume", "red-manual", "red-nohelper", "audio-red", "switch-format-red", "switch-format-green", "seek-owner-red", "seek-owner-green", "green"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -38,6 +38,7 @@ const cases = [
   ["rejected manual audio", 'CheckRejectedAudioChoice()', 3, false],
   ["unsupported without helper", 'RejectUnsupportedWithoutHelper()', 3, false],
 ];
+if (phase.startsWith("seek-owner-")) cases.push(["quality seek ownership", "CheckQualitySeekOwnership()", 2, false]);
 if (phase.startsWith("switch-format-")) cases.push(["quality format ownership", "CheckSwitchFormatOwnership()", 2, false]);
 if (player.includes("function VodMenuSourcePending(")) parts.push(routine(player, "VodMenuSourcePending"));
 if (player.includes("Hardware_VariantSupported(")) {
@@ -79,7 +80,7 @@ try {
       assert.match(r.stdout, /FAILURES= 2\s*$/);
       assert.equal([...r.stdout.matchAll(/^FAIL \{/gm)].length, 2);
       process.stdout.write(r.stdout);
-    } else if (phase === "switch-format-red" && name === "quality format ownership") {
+    } else if ((phase === "switch-format-red" && name === "quality format ownership") || (phase === "seek-owner-red" && name === "quality seek ownership")) {
       assert.equal(r.stderr, "");
       assert.match(r.stdout, /FAILURES= 1\s*$/);
       process.stdout.write(r.stdout);
