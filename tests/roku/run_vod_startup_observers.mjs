@@ -16,6 +16,12 @@ const routines = playerRoutines.map(name => {
     assert.ok(routine, name);
     return routine[0];
 });
+if (selection && source.includes("Hardware_VariantSupported(")) {
+    const hardware = readFileSync(join(resolve(player), "../../source/HardwareCapabilities.brs"), "utf8");
+    const variantRule = hardware.match(/^function Hardware_VariantSupported\([^\r\n]*\)[\s\S]*?^end function\b/m);
+    assert.ok(variantRule);
+    routines.push(variantRule[0]);
+}
 const watchdog = readFileSync(join(resolve(player), "../VodPlaybackWatchdog.brs"), "utf8");
 for (const name of ["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"]) {
     const routine = watchdog.match(new RegExp("^sub " + name + "\\([^\\n]+\\n[\\s\\S]*?^end sub", "m"));
