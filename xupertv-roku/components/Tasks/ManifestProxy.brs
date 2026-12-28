@@ -352,7 +352,8 @@ sub IngestManifest(body as String, origin as String)
                 if previousVersion <> invalid and incomingVersion <> invalid and incomingVersion < previousVersion then ln = previousVersionLine
                 header = header + ln + Chr(10)
             else if Left(ln, 7) = "#EXTM3U" or Left(ln, 7) = "#EXT-X-"
-                if not sawSeg
+                ' La ventana local elimina segmentos; no es una lista EVENT.
+                if not sawSeg and ln <> "#EXT-X-PLAYLIST-TYPE:EVENT"
                     header = header + ln + Chr(10)
                 end if
             else if IsSegmentLine(ln) or (expectSegment and sourceSeq >= 0 and Left(ln, 1) <> "#")
