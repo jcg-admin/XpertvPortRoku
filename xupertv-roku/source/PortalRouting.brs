@@ -99,6 +99,10 @@ sub Api_ClearPreferredPortalHost()
     end if
 end sub
 function Api_BuildPortalUrls(op as String, k as Object) as Object
+    if k = invalid or k.ops = invalid or k.ops[op] = invalid then return []
+    return Api_PlanPortalUrls(op, k, Api_PreferredPortalHost())
+end function
+function Api_PlanPortalUrls(op as String, k as Object, preferredHost as Dynamic) as Object
     urls = []
     if k = invalid or k.ops = invalid then return urls
     entry = k.ops[op]
@@ -117,7 +121,7 @@ function Api_BuildPortalUrls(op as String, k as Object) as Object
     end for
     orderedHosts = []
     seenHost = {}
-    pref = Api_NormalizePortalHost(Api_PreferredPortalHost())
+    pref = Api_NormalizePortalHost(preferredHost)
     if pref <> "" and validSet[pref] = true
         orderedHosts.Push(pref)
         seenHost[pref] = true

@@ -16,6 +16,7 @@ const source = /^function Api_BuildPortalUrls\(/m.test(supplied)
 const names = ["Api_DefaultPortalHosts", "Api_PortalHosts", "Api_NormalizePortalHost",
   "Api_BuildPortalUrls", "Api_HostFromUrl", "Api_BasePathOf"];
 if (source.includes("function Api_RemovePortalUrlScheme(")) names.push("Api_RemovePortalUrlScheme");
+if (source.includes("function Api_PlanPortalUrls(")) names.push("Api_PlanPortalUrls");
 const bodies = names.map((name) => {
   const found = [...source.matchAll(new RegExp("^function " + name + "\\([^\\n]*\\n[\\s\\S]*?^end function\\r?$", "gm"))];
   assert.equal(found.length, 1, name);

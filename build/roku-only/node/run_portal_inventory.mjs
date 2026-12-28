@@ -19,6 +19,7 @@ if (hasInventory) {
   symbols.push("Api_PortalInventory", "Api_NormalizePortalHost");
 }
 if (source.includes("function Api_RemovePortalUrlScheme(")) symbols.push("Api_RemovePortalUrlScheme");
+if (source.includes("function Api_PlanPortalUrls(")) symbols.push("Api_PlanPortalUrls");
 const bodies = symbols.map((symbol) => {
   const matches = [...source.matchAll(new RegExp("^function " + symbol + "\\([^\\n]*\\n[\\s\\S]*?^end function\\r?$", "gm"))];
   assert.equal(matches.length, 1, symbol);
