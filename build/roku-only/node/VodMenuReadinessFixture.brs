@@ -164,6 +164,8 @@ sub CheckTransitionQualityAndAudio()
     m.vodVariantIdx = 0
     m.vodPlaybackState = "PLAYBACK_LOADING"
     m.probeTask = VodPortalTask("replacement")
+    m.slbTask = invalid
+    m.licTask = invalid
     q = GetQualityChoices()
     a = GetAudioChoices()
     check_value("A pending replacement cannot assert that one quality is available", true, q.Count() = 1 and q[0].kind = "pending" and q[0].label = "Actualizando calidad…")

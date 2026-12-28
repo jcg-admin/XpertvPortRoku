@@ -2340,7 +2340,16 @@ function VodVariantLabel(v as Object) as String
     return out
 end function
 
+function VodMenuSourcePending() as Boolean
+    if m.osdMode <> "vod" then return false
+    if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" or m.vodPlaybackState = "PLAYBACK_FINISHED" then return false
+    if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid or m.slbTask <> invalid or m.licTask <> invalid then return true
+    if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return true
+    return m.vodPlaybackState = "PLAYBACK_LOADING" or m.playbackUiState = "loading" or m.playbackUiState = "recovering"
+end function
+
 function GetAudioChoices() as Object
+    if VodMenuSourcePending() then return [{kind:"pending", label:"Actualizando pistas…", active:false}]
     items = []
     at = invalid
     if m.video <> invalid then at = m.video.availableAudioTracks
@@ -2445,6 +2454,7 @@ function GetAudioChoices() as Object
 end function
 
 function GetQualityChoices() as Object
+    if VodMenuSourcePending() then return [{kind:"pending", label:"Actualizando calidad…", active:false}]
     items = []
     if m.osdMode = "vod" and m.probeTask = invalid and m.vodVariants <> invalid and m.vodVariants.Count() > 0
         seenMc = {}
@@ -2588,7 +2598,7 @@ sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynami
 end sub
 
 sub ApplyAudioChoice(it as Object)
-    if it = invalid then return
+    if it = invalid or it.kind = "pending" then return
     if m.osdMode = "vod" and (it.kind = "native" or it.kind = "tsidx")
         ' Las pistas están ligadas al Video que ya recibió contenido.
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
@@ -2615,7 +2625,7 @@ sub ApplyAudioChoice(it as Object)
 end sub
 
 sub ApplySubItemChoice(subMode as String, it as Object)
-    if it = invalid then return
+    if it = invalid or it.kind = "pending" then return
     if subMode = "audio"
         ApplyAudioChoice(it)
     else if subMode = "subs"
@@ -2660,6 +2670,7 @@ sub QuickCycleRow(rowId as String, stepDir as Integer)
         NudgeSub(stepDir * 0.5)
     else if rowId = "audio" or rowId = "subs" or rowId = "quality"
         items = GetSubListForMode(rowId)
+        if items.Count() = 1 and items[0].kind = "pending" then return
         if items.Count() <= 1
             if rowId = "quality" then FlashAV("Solo " + ActiveLabelOf(items, "esta calidad") + " en este título")
             return

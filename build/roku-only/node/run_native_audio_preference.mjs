@@ -40,6 +40,7 @@ const parts = [
   routine(read("source/ChannelUtilities.brs"), "SafeStr"),
   read("source/NativeAudioTracks.brs"),
   ...(shape ? [routine(player, "GetAudioChoices"),
+    ...(player.includes("function VodMenuSourcePending(") ? [routine(player, "VodMenuSourcePending")] : []),
     standardFixture.split("sub Main()")[0], readFileSync(shapeFixture, "utf8")] : [standardFixture]),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
