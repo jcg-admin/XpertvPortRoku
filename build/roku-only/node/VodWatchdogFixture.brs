@@ -4,7 +4,7 @@ end function
 function source_node() as Object
     return m.node
 end function
-function state_data() as String
+function state_data() as Dynamic
     return m.data
 end function
 function IsFormatError() as Boolean
@@ -123,5 +123,32 @@ sub Init()
     Fire(current)
     check_value("Retiring VOD cancels timeout without publishing an error", true, m.vodWatchTimer = invalid and m.top.state = "loading")
     check_value("Timeout never launches a silent alternative request", 0, m.hostStarts.Count())
+    if CheckStartupResume() then CheckOwnedStartupResume()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckOwnedStartupResume()
+    StartSyntheticVod()
+    m.video.position = 0
+    m.pendingVodSeek = 30
+    seekTimer = m.vodWatchTimer
+    PublishState("playing")
+    m.video.position = 30
+    PublishState("playing")
+    check_value("A duplicate playing event at the resume target keeps the startup deadline", true, m.vodWatchTimer <> invalid)
+    Fire(seekTimer)
+    check_value("A seek-only startup can still expire", "PLAYBACK_FAILED", m.vodPlaybackState)
+    StartSyntheticVod()
+    m.video.position = 0
+    m.pendingVodSeek = 30
+    PublishState("playing")
+    m.video.position = 30
+    OnPosition({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:30})
+    m.video.position = 31
+    stale = {id:"retired",IsSameNode:match_proxy}
+    OnPosition({GetRoSGNode:source_node,node:stale,GetData:state_data,data:31})
+    check_value("Landing at the resume target does not publish retry progress", true, m.vodRetryProgress = invalid)
+    check_value("A retired renderer cannot acknowledge post-seek movement", true, m.vodWatchTimer <> invalid and m.vodRetryProgress = invalid)
+    OnPosition({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:31})
+    check_value("Owned forward movement acknowledges startup and records progress", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 31)
 end sub

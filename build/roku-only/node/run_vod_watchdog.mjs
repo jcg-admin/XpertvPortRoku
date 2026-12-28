@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "resume-red", "resume-green"].includes(phase),
   "Usage: node run_vod_watchdog.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -32,6 +32,9 @@ const parts = [routine(player, "PlayUrl"), routine(player, "OnVideoState"), rout
 if (player.includes("RetireVodFallbackTimer()")) {
   parts.push(routine(read("components/VodVariantRecovery.brs"), "RetireVodFallbackTimer"));
 }
+const resume = phase.startsWith("resume-");
+parts.push(`function CheckStartupResume() as Boolean\nreturn ${resume}\nend function`);
+if (resume) parts.push(routine(player, "OnPosition"), "sub RenderSubAt(position as Dynamic)\nend sub");
 const enabled = watchdog.includes("sub OnVodWatchdog(");
 if (enabled) {
   parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map(name => routine(watchdog, name)));
@@ -52,10 +55,12 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 4 : 0;
-  assert.deepEqual(outcomes, phase === "red" ? ["FAIL","FAIL","FAIL","FAIL","PASS","PASS","PASS","PASS","PASS","PASS"] : Array(10).fill("PASS"));
+  const expected = phase === "red" ? ["FAIL","FAIL","FAIL","FAIL","PASS","PASS","PASS","PASS","PASS","PASS"] : Array(10).fill("PASS");
+  if (resume) expected.push(...(phase === "resume-red" ? Array(5).fill("FAIL") : Array(5).fill("PASS")));
+  assert.deepEqual(outcomes, expected);
+  const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${10-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${expected.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
