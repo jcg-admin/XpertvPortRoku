@@ -1,4 +1,4 @@
-function TryHead(url as String, headers as Object) as Boolean
+function TryHead(url as String, headers as Object, clock = invalid as Dynamic) as Boolean
     m.tried.Push(headers.fixture)
     return headers.fixture = m.success
 end function

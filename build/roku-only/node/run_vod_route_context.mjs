@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["green", "index-red", "producer", "failed-red", "handoff-red"].includes(phase),
+assert.ok(source && brs && ["green", "index-red", "producer", "failed-red", "handoff-red", "budget-red", "budget-green"].includes(phase),
   "Usage: node run_vod_route_context.mjs SOURCE BRS green|index-red|producer");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -22,11 +22,12 @@ const read = (...names) => {
 };
 const path = join(source, "components/VodSourceProbe.brs");
 const probe = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
-const producer = phase === "producer";
+const budget = phase.startsWith("budget-");
+const producer = phase === "producer" || budget;
 const parts = producer
-  ? [routine(read("components/Tasks/VodProbeTask.brs"), "Probe")]
+  ? [routine(read("components/Tasks/VodProbeTask.brs"), "Probe").replace('CreateObject("roTimespan")', budget ? "FixtureTimeSpan()" : 'CreateObject("roTimespan")')]
   : [routine(probe, "OnVodHostPicked"), routine(probe, "PlayVodUrlAt")];
-const fixture = producer ? "VodProbeSelectionFixture.brs" : "VodRouteContextFixture.brs";
+const fixture = budget ? "VodProbeBudgetFixture.brs" : producer ? "VodProbeSelectionFixture.brs" : "VodRouteContextFixture.brs";
 parts.push(readFileSync(new URL(fixture, import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
 if (!producer && probe.includes("ResolveVodRouteContext(")) {
@@ -43,6 +44,7 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = phase === "index-red" ? [...Array(8).fill("PASS"),"FAIL","PASS","FAIL"] : Array(producer ? 3 : 11).fill("PASS");
+  if (budget) expected.splice(0, 3, ...(phase === "budget-red" ? ["FAIL", "PASS", "PASS"] : Array(3).fill("PASS")));
   if (!producer) {
     expected.push(phase === "failed-red" ? "FAIL" : "PASS");
     expected.push(...Array(2).fill(phase === "handoff-red" ? "FAIL" : "PASS"));
