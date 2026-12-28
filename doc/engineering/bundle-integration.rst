@@ -88,6 +88,15 @@ Entradas, autoridad y casos
   SHA o alcance verificable, recupera los archivos y su recibo; no cambies
   el destino ni reinicies la rama para hacer pasar la revisión.
 
+Antes de transferir, comprueba que el área temporal y el destino
+autorizado estén accesibles y tengan espacio e inodos suficientes.
+Si falta capacidad o acceso, detén el relevo, conserva el original
+bajo custodia y coteja HEAD y estado del árbol antes de reintentar.
+Registra el impedimento y las identidades necesarias para retomar;
+una copia parcial no se marca como verificada ni entregada. No
+liberes el relevo hasta verificar el destino autorizado y los bytes
+completos, sin sustituir el repositorio ni el original de custodia.
+
 ``plan`` verifica en un laboratorio temporal y no cambia referencias ni
 archivos de la copia destino. ``apply`` repite la verificación, comprueba que
 no cambió la copia y sólo avanza por fast-forward; importar objetos no es
