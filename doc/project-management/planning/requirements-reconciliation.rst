@@ -101,3 +101,27 @@ La cohorte original de 436 unidades se preserva por ID en
 ``requirements/pending-unit-cohort.json``. Knowledge Unit Audit
 expone su pertenencia y disposición efectiva sin duplicar la vista ni
 confundir pendientes con cierres.
+
+Cola de revisión del corte
+--------------------------
+
+Generar la cola fuera del árbol Git con la misma entrada de la RTM::
+
+    python3 -B .agents/tools/project_management.py /tmp/xpr-model.json \
+        --review-queue /tmp/xpr-review-queue.json
+
+Cada entrada conserva ID, ruta, revisión, huella y líneas de la
+preimagen, estado, prioridad, responsable, revisor y criterio de
+salida. La cola es una proyección regenerable, no un registro de
+adjudicaciones. No se suma a la cohorte original de 436 unidades.
+
+La primera regla aplicable asigna la prioridad. P0: controles de
+ingeniería, dependencias técnicas y restricciones observadas (Business
+Analyst y Coordinación). P1: requisitos, negocio, análisis y arquitectura
+restantes (Business Analyst y Documentación). P2: las demás fuentes
+(Documentación y Calidad). En cada prioridad, conciliar antes las
+preimágenes cuya revisión cambió. Cerrar un lote sólo cuando cada
+decisión indique la unidad exacta, la evidencia consultada y el límite
+de la afirmación. Si no se puede cotejar la preimagen, mantener pendiente.
+La decisión se registra en la autoridad documental existente, no en
+el archivo derivado ni en un tablero independiente.
