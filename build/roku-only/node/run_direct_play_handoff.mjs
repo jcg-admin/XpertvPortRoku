@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "handoff-red", "handoff-green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "handoff-red", "handoff-green", "trace-red", "trace-green"].includes(phase));
 const script = readFileSync(join(source, "components", "VideoPlayer.brs"), "utf8");
 const routines = [...script.matchAll(/^sub PlayUrl\([^\n]*\n[\s\S]*?^end sub\r?$/gmi)];
 assert.equal(routines.length, 1);
@@ -19,7 +19,9 @@ if (markerCase) {
         '    if m.video.control = "play" and m.video.content.url = url then print "FIXTURE_VIDEO_ASSIGNED"',
     ].join("\n"));
 }
-const fixture = readFileSync(new URL("DirectPlayHandoffFixture.brs", import.meta.url), "utf8");
+const trace = phase.startsWith("trace-");
+const fixture = readFileSync(new URL("DirectPlayHandoffFixture.brs", import.meta.url), "utf8") +
+    `\nfunction CheckHandoffTrace() as Boolean\nreturn ${trace}\nend function`;
 const assertions = readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8");
 const dir = mkdtempSync(join(tmpdir(), "xpr-play-handoff-"));
 try {
@@ -41,6 +43,18 @@ try {
         assert.deepEqual(sequence, phase === "handoff-red"
             ? ["FIXTURE_VIDEO_ASSIGNED", "FIXTURE_VIDEO_ASSIGNED"]
             : ["FIXTURE_VIDEO_ASSIGNED", "FIXTURE_VIDEO_ASSIGNED", "XPR_NATIVE_VOD_HANDOFF"]);
+    }
+    if (trace) {
+        const rows = run.stdout.split(/\r?\n/).filter(line => line.startsWith("XPR_VOD_TRACE "))
+            .map(line => JSON.parse(line.slice("XPR_VOD_TRACE ".length)));
+        if (phase === "trace-red") {
+            assert.deepEqual(rows, []);
+            assert.match(run.stdout, /TRACE_PRIVATE_DECLARED/);
+        } else {
+            assert.deepEqual(rows, [{stage:"handoff", codec:"avc", format:"mp4"},
+                {stage:"handoff", codec:"unknown", format:"unknown"}]);
+            assert.doesNotMatch(run.stdout, /TRACE_PRIVATE|synthetic\.invalid/);
+        }
     }
     assert.match(run.stdout, new RegExp("FAILURES= " + failed.length + "\\s*$"));
     console.log("SUMMARY " + (outcomes.length - failed.length) + " PASS " + failed.length + " FAIL");

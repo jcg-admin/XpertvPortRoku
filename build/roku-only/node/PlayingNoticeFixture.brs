@@ -103,5 +103,31 @@ sub Main()
     m.video.state = "error"
     OnVideoState({GetRoSGNode:source_node,node:retired,GetData:state_data,data:"error"})
     check_value("Foreign error with equal data cannot fail current playback", true, m.top.state = "loading" and m.vodPlaybackState = "PLAYBACK_LOADING")
+    if CheckObservedTrace() then CheckOwnedTrace()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckOwnedTrace()
+    print "FIXTURE_OBSERVATION_START"
+    m.vodSourceInstalled = true
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.pendingVodSeek = 0
+    m.previousVideoState = "loading"
+    m.video.state = "playing"
+    m.video.videoFormat = "H.265/HEVC"
+    m.video.audioFormat = "AC-3"
+    retired = {id:"retired-video", IsSameNode:match_proxy}
+    OnVideoState({GetRoSGNode:source_node,node:retired,GetData:state_data,data:"playing"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
+    m.video.state = "buffering"
+    m.video.videoFormat = "TRACE_PRIVATE_OBSERVED"
+    m.video.audioFormat = "TRACE_PRIVATE_AUDIO"
+    OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"buffering"})
+    m.video.state = "playing"
+    OnVideoState({GetRoSGNode:source_node,node:retired,GetData:state_data,data:"playing"})
+    if m.video.videoFormat = "TRACE_PRIVATE_OBSERVED" then
+        ' La revisión anterior imprime formatos sólo en playing.
+        OnVideoState({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:"playing"})
+    end if
 end sub

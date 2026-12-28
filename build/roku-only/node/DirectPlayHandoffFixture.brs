@@ -16,11 +16,21 @@ sub Main()
     check_value("starts native playback", "play", m.video.control)
     previousAgent = m.video.agent.serial
 
+    if CheckHandoffTrace()
+        m.osdMode = "vod"
+        m.vodVariants = [{codec:"H.264/AVC",mediaCode:"TRACE_PRIVATE_MEDIA"}]
+        m.vodVariantIdx = 0
+    end if
     PlayUrl("https://second.invalid/movie.mp4", invalid, false, "mp4")
     check_value("mp4 goes to Video", "mp4", m.video.content.streamformat)
     check_value("mp4 keeps vod duration", 80, m.video.content.length)
     check_value("mp4 does not inherit source headers", 0, m.video.agent.headers.Count())
     check_value("mp4 uses a new agent", true, m.video.agent.serial <> previousAgent)
+    if CheckHandoffTrace()
+        m.vodVariants[0].codec = "TRACE_PRIVATE_DECLARED"
+        m.top.detectedVideoCodec = "TRACE_PRIVATE_DECLARED"
+        PlayUrl("https://synthetic.invalid/watch", {X:"TRACE_PRIVATE_HEADERS"}, false, "TRACE_PRIVATE_FORMAT")
+    end if
     print "FAILURES="; m.failures
 end sub
 
