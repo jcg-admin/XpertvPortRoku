@@ -22,42 +22,45 @@ sub MergeVodSeasonDirectory(groups as Object, directory as Object, currentId as 
     seen = {}
     seen.SetModeCaseSensitive()
     keyCounts = {}
+    accepted = []
     initialCount = groups.Count()
-    for each descriptor in directory
-        if Type(descriptor) = "roAssociativeArray" and validId(descriptor.contentId) and validId(descriptor.seasonNumber) and admitRow(descriptor)
-            key = SafeStr(descriptor.seasonNumber)
-            if keyCounts[key] = invalid then keyCounts[key] = 0
-            keyCounts[key] += 1
-        end if
-    end for
     for each descriptor in directory
         if Type(descriptor) = "roAssociativeArray" and validId(descriptor.contentId) and admitRow(descriptor)
             seasonId = SafeStr(descriptor.contentId)
             if not seen.DoesExist(seasonId)
                 seen[seasonId] = true
                 key = ""
-                if validId(descriptor.seasonNumber) then key = SafeStr(descriptor.seasonNumber)
-                matched = invalid
-                for each group in groups
-                    if group.seasonId = invalid
-                        if (key <> "" and keyCounts[key] = 1 and group.key = key) or (seasonId = currentId and group.key = "" and initialCount = 1)
-                            matched = group
-                            exit for
-                        end if
-                    end if
-                end for
-                if matched = invalid
-                    label = "Temporada sin número"
-                    if key <> "" then label = "Temporada " + key
-                    groups.Push({key:key, name:label, seasonId:seasonId, episodes:[], loaded:false})
-                else
-                    matched.seasonId = seasonId
-                    matched.loaded = true
-                    if matched.key = "" and key <> ""
-                        matched.key = key
-                        matched.name = "Temporada " + key
-                    end if
+                if validId(descriptor.seasonNumber)
+                    key = SafeStr(descriptor.seasonNumber)
+                    if keyCounts[key] = invalid then keyCounts[key] = 0
+                    keyCounts[key] += 1
                 end if
+                accepted.Push({seasonId:seasonId, key:key})
+            end if
+        end if
+    end for
+    for each descriptor in accepted
+        seasonId = descriptor.seasonId
+        key = descriptor.key
+        matched = invalid
+        for each group in groups
+            if group.seasonId = invalid
+                if (key <> "" and keyCounts[key] = 1 and group.key = key) or (seasonId = currentId and group.key = "" and initialCount = 1)
+                    matched = group
+                    exit for
+                end if
+            end if
+        end for
+        if matched = invalid
+            label = "Temporada sin número"
+            if key <> "" then label = "Temporada " + key
+            groups.Push({key:key, name:label, seasonId:seasonId, episodes:[], loaded:false})
+        else
+            matched.seasonId = seasonId
+            matched.loaded = true
+            if matched.key = "" and key <> ""
+                matched.key = key
+                matched.name = "Temporada " + key
             end if
         end if
     end for
