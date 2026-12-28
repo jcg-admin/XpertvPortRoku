@@ -25,6 +25,16 @@ output=$5
 case "$revision" in *[!0123456789abcdef]*|'') usage ;; esac
 case "$digest" in *[!0123456789abcdef]*|'') usage ;; esac
 [ "${#revision}" -eq 40 ] && [ "${#digest}" -eq 64 ] || usage
+native_document() {
+    # Las rutas relativas ordinarias conservan el directorio de invocación.
+    case "$1" in
+        ''|//*|\\\\*|[A-Za-z]:) return 1 ;;
+        [A-Za-z]:/*|[A-Za-z]:\\*) ;;
+        [A-Za-z]:*) return 1 ;;
+    esac
+    cygpath -am -- "$1"
+}
+
 windows_shell=false
 case $(uname -s) in MINGW*|MSYS*|CYGWIN*) windows_shell=true ;; esac
 case "$output" in */|*\\|*/.|*/..|*\\.|*\\..) usage ;; esac
@@ -64,8 +74,8 @@ python=$(sh "$root/build/ci/python_path.sh" "${PYTHON:-python3}")
 gate=$root/build/roku/verify_qualification_gate.py
 if [ "$windows_shell" = true ]; then
     # Las rutas para intérpretes nativos no dependen de heurísticas de MSYS.
-    evidence=$(cygpath -am -- "$evidence") || deny 'Cannot convert Windows evidence path'
-    contract=$(cygpath -am -- "$contract") || deny 'Cannot convert Windows authorization path'
+    evidence=$(native_document "$evidence") || deny 'Cannot convert Windows evidence path'
+    contract=$(native_document "$contract") || deny 'Cannot convert Windows authorization path'
     output=$(cygpath -am -- "$output") || deny 'Cannot convert Windows custody path'
     gate=$(cygpath -am -- "$gate") || deny 'Cannot convert Windows Gate script path'
     PYTHON=$python
