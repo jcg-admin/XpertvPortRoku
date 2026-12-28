@@ -34,11 +34,20 @@ try {
     const portableMatches = glob.sync(portablePattern, options);
     assert.deepEqual(windowsMatches, []);
     assert.deepEqual(portableMatches, ["components/VideoPlayer.xml"]);
+    const discovery = await probeComponentProcessor({
+        packageRoot, load, glob, root, options,
+    });
+    assert.deepEqual(discovery.map(({ mode, components }) => [mode, components]), [
+        ["native_windows_join_pattern", []],
+        ["mixed_pattern", []],
+        ["slash_pattern", ["videoplayer"]],
+    ]);
     console.log(JSON.stringify({
         brs_version: brsVersion, fast_glob_version: globVersion,
         scenario: "synthetic_win32_pattern_on_local_host",
         windows_pattern: windowsPattern, windows_matches: windowsMatches,
         portable_pattern: portablePattern, portable_matches: portableMatches,
+        discovery,
         native_windows: "NOT_RUN", historical_root_cause: "NOT_CONFIRMED",
     }, null, 2));
 } finally {
