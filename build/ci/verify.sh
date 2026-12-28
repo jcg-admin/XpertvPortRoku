@@ -27,7 +27,11 @@ if [ "$valid" = false ] || [ "${#base}" -ne 40 ] ||
     printf '%s\n' 'Expected an exact Git integration base ancestral to HEAD' >&2
     exit 2
 fi
-if [ -n "$(git status --porcelain)" ]; then
+if ! checkout_status=$(git status --porcelain); then
+    printf '%s\n' 'Cannot verify checkout cleanliness' >&2
+    exit 2
+fi
+if [ -n "$checkout_status" ]; then
     printf '%s\n' 'Expected a clean checkout for public verification' >&2
     exit 2
 fi
