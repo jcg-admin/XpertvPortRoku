@@ -1570,7 +1570,11 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     if not isLive then m.vodSourceInstalled = true
     SetPlaybackUiState("loading")
     m.video.control = "play"
-    if not isLive then ArmVodWatchdog("startup")
+    if not isLive
+        ' Registra el traspaso a Video, no la descarga ni el primer cuadro.
+        print "XPR_NATIVE_VOD_HANDOFF"
+        ArmVodWatchdog("startup")
+    end if
     if not m.menuOpen then ShowOSD()
 end sub
 sub BindVodRetrySeek(isLive as Boolean)
