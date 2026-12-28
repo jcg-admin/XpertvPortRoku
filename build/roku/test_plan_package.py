@@ -32,6 +32,13 @@ class PlanPackageTest(unittest.TestCase):
             capture_output=True, text=True, timeout=45,
         )
 
+    def test_plan_shell_wrapper_keeps_lf_on_crlf_checkouts(self):
+        attrs = subprocess.check_output(
+            ["git", "-C", str(ROOT), "check-attr", "eol", "--", "build/roku/plan_package.sh"],
+            text=True, timeout=15,
+        )
+        self.assertEqual(attrs.strip(), "build/roku/plan_package.sh: eol: lf")
+
     def test_plan_stages_and_cleans_only_temporary_sources(self):
         first = self.invoke("plan", self.revision)
         second = self.invoke("plan", self.revision)
