@@ -495,6 +495,15 @@ Al iniciar VOD, un aviso de retroceso encolado sólo actúa si el
 origen real sigue correspondiendo (13 controles dirigidos y 87
 relacionados).
 
+La decisión de progreso de la página se extrajo como cálculo puro.
+Se conservaron 59 resultados idénticos antes y después y pasaron
+169 controles relacionados. No acredita navegación física.
+
+Un aviso de posición de un reproductor retirado no registra
+progreso de reanudación para otro título o serie. Se verificaron
+17 controles dirigidos y 77 relacionados. La prueba integral de
+menú quedó fuera de ese resultado: ya fallaba en la base sin cambios.
+
 Matriz sintética para discriminar VOD
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -692,6 +701,10 @@ Si falla la apertura del listener o el inicio de su trabajador,
 Bridge libera su propio candidato. STOP desvincula el listener
 antes de cerrar el socket. Se verificaron 13 controles C# 5 y nueve
 en loopback; el arnés net48 compiló, pero no se ejecutó.
+
+La extracción de la política de dueño y plazo de Bridge conservó
+diez resultados byte por byte y ocho controles D02 en el arnés local.
+No acredita ejecución nativa.
 
 La salida por software se probó con video sintético: 1080p60 se redujo
 a 30 fps con AVC High 4.1 y AAC estéreo. Las cadencias 29.97, 25

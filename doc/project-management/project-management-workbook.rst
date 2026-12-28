@@ -92,6 +92,33 @@ La revisión de salida compara todas las fórmulas del Dashboard contra
 las fuentes, y relee los datos exportados. Se verifica equivalencia
 semántica, no igualdad binaria entre exportaciones XLSX.
 
+Diagnóstico por etapa
+~~~~~~~~~~~~~~~~~~~~~
+
+Mide por separado la generación del JSON, la escritura del XLSX por
+Node y la relectura del libro. Conserva revisión, comando, tiempo
+transcurrido, código de salida y huellas. El generador escribe el JSON
+al terminar: a los 45 segundos sin archivo, el muestreo aún encontró
+la auditoría de tareas en las consultas Git por ruta. Ese límite de
+observación no demuestra un fallo de validación ni del escritor Node.
+
+Como aceleración opcional, en una copia Git descartable de la
+revisión probada se preparó y
+verificó el índice de historial nativo, sin cambiar las validaciones::
+
+   git config --local core.commitGraph true
+   git commit-graph write --reachable --changed-paths
+   git commit-graph verify
+   python3 -B .agents/tools/project_management.py "$build_dir/model.json" --summary "$build_dir/summary.json"
+
+El índice tardó 1.617 s en prepararse y el modelo de ``b2dfc96c``
+terminó con código 0 en 15.399 s: 63 hojas y 11 846 filas proyectadas, con 306 rutas auditadas y 118
+documentos de gestión.
+Estos datos acreditan el JSON observado, no la escritura del XLSX
+ni la equivalencia completa frente a una corrida sin índice. Aplica
+los controles del libro sólo cuando Node y la relectura hayan
+terminado con evidencia propia.
+
 Pendientes y portabilidad
 -------------------------
 
