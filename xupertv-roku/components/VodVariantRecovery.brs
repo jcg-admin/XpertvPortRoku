@@ -13,6 +13,7 @@ function TryNextVodVariant(reason as String) as Boolean
         m.vodIgnoreTerminal = true
         m.vodSourceInstalled = false
         m.playingVod = false
+        ClearPlaybackError()
         SetVodPlaybackState("PLAYBACK_LOADING")
         SetPlaybackUiState("loading")
         m.vodFallbackTimer = fallbackTimer
