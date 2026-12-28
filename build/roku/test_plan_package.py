@@ -76,10 +76,12 @@ class PlanPackageTest(unittest.TestCase):
         self.assertEqual(list(self.work.iterdir()), [])
 
     def test_open_and_recovery_share_transport_locator(self):
-        player = (ROOT / "xupertv-roku/components/VideoPlayer/VideoPlayer.brs").read_text(encoding="utf-8")
-        transport = (ROOT / "xupertv-roku/components/VideoPlayer/hls/LiveManifestTransport.brs").read_text(
+        owned_lib = ROOT / "xupertv-lib/src"
+        root = owned_lib if owned_lib.is_dir() else ROOT / "xupertv-roku"
+        player = (root / "components/VideoPlayer/VideoPlayer.brs").read_text(encoding="utf-8")
+        transport = (root / "components/VideoPlayer/hls/LiveManifestTransport.brs").read_text(
             encoding="utf-8")
-        wiring = (ROOT / "xupertv-roku/components/VideoPlayer/VideoPlayer.xml").read_text(encoding="utf-8")
+        wiring = (root / "components/VideoPlayer/VideoPlayer.xml").read_text(encoding="utf-8")
         self.assertIn('uri="pkg:/components/VideoPlayer/hls/LiveManifestTransport.brs"', wiring)
         self.assertEqual(player.count("= LiveProxyPlaybackUrl()"), 2)
         self.assertIn("PlayUrl(LiveProxyPlaybackUrl(), m.streamHeaders)", transport)

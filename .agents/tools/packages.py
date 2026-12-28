@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import zipfile
 
+from roku_channel_root import development_channel
+
 ROOT = Path(__file__).resolve().parents[2]
 CHANNEL = ROOT / "xupertv-roku"
 
@@ -88,7 +90,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("plan",))
     parser.parse_args()
-    print(json.dumps(source_inventory(CHANNEL), sort_keys=True))
+    with development_channel(ROOT, CHANNEL) as channel:
+        print(json.dumps(source_inventory(channel), sort_keys=True))
     return 0
 
 

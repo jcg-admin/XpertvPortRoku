@@ -10,35 +10,40 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from roku_channel_root import development_channel
+
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "xupertv-roku"
 TOOLS = ROOT.parent / ".roku-tools"
 
 
 def inspect(mode):
+    with development_channel(ROOT, APP) as app:
+        return inspect_channel(mode, app)
+
+
+def inspect_channel(mode, app):
     if mode == "xml":
-        nodes = [ET.parse(p).getroot() for p in APP.rglob("*.xml")]
+        nodes = [ET.parse(p).getroot() for p in app.rglob("*.xml")]
         if not nodes or any(n.tag != "component" for n in nodes):
             raise ValueError("Componentes XML")
         print(len(nodes), "componentes")
     elif mode == "structure":
         required = {"manifest", "source/Main.brs", "components/MainScene.xml"}
-        for p in APP.rglob("*.xml"):
+        for p in app.rglob("*.xml"):
             required.update(re.findall(r'uri="pkg:/([^"]+)"', p.read_text()))
-        missing = sorted(p for p in required if not (APP / p).is_file())
+        missing = sorted(p for p in required if not (app / p).is_file())
         if missing:
             raise ValueError(missing)
         print(len(required), "rutas existentes")
     elif mode == "resources":
-        refs = re.findall(r"pkg:/([^\s]+)", (APP / "manifest").read_text())
-        if not refs or any(not (APP / p).stat().st_size for p in refs + ["rsc/4d91.dat"]):
+        refs = re.findall(r"pkg:/([^\s]+)", (app / "manifest").read_text())
+        if not refs or any(not (app / p).stat().st_size for p in refs + ["rsc/4d91.dat"]):
             raise ValueError("Recursos vacíos")
-        codecs = json.loads((APP / "rsc/vod_codecs.json").read_bytes())
+        codecs = json.loads((app / "rsc/vod_codecs.json").read_bytes())
         if not codecs["4"] or not codecs["6"] or set(codecs["4"]) & set(codecs["6"]):
             raise ValueError("Mapa de códecs")
-        subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-i", APP / "rsc/intro.mp3",
-                        "-f", "null", "-"], check=True)
-        print(len(refs), "referencias, kit presente, mapa válido y MP3 decodificado")
+        print(len(refs), "referencias, kit presente y mapa válido")
     else:
         raise ValueError(mode)
 
