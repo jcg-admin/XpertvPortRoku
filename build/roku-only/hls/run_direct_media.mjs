@@ -131,11 +131,27 @@ try {
   assert.ok(fullPts.every((point, i) => Number.isFinite(point) && (i === 0 || point > fullPts[i - 1])));
   assert.deepEqual(missingPts, fullPts.slice(0, 24));
   files.set(finalPath, finalBytes);
+  // Una sesión de análisis nueva debe recuperar todos los cuadros originales.
+  const segmentSha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+  const restoredStart = requests.length;
+  const restoredResponse = await fetch(base + finalPath);
+  assert.equal(restoredResponse.status, 200);
+  const restoredBytes = Buffer.from(await restoredResponse.arrayBuffer());
+  assert.equal(segmentSha256(restoredBytes), segmentSha256(finalBytes));
+  const restoredTsPts = await frameTimes(playlistPath);
+  assert.deepEqual(restoredTsPts, fullPts);
+  const restoredRequests = requests.slice(restoredStart);
+  assert.ok(restoredRequests.some(row => row.path === finalPath && row.status === 200 && row.bytes === finalBytes.length));
+  assert.ok(restoredRequests.every(row => row.status === 200));
   const finalSegmentLoss = {
     failure: "http_404", verifiedVideoCodec: "h264", playlistUnchanged: true,
     complete: {frames: fullPts.length, firstPts: fullPts[0], lastPts: fullPts.at(-1)},
     missing: {frames: missingPts.length, firstPts: missingPts[0], lastPts: missingPts.at(-1)},
     prefixPtsIdentical: true,
+    restored: {frames: restoredTsPts.length, firstPts: restoredTsPts[0], lastPts: restoredTsPts.at(-1)},
+    restoredPtsIdentical: true,
+    restoredMemberSha256: segmentSha256(restoredBytes),
+    analysisSession: "fresh_ffprobe",
   };
   // Mantener lista y segmentos; retirar sólo el init declarado por EXT-X-MAP.
   const fmp4Playlist = "/fmp4/index.m3u8";

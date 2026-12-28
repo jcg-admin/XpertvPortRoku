@@ -1,0 +1,28 @@
+{
+  "final_segment_loss": {
+    "failure": "http_404",
+    "verifiedVideoCodec": "h264",
+    "playlistUnchanged": true,
+    "complete": {
+      "frames": 48,
+      "firstPts": 1.483333,
+      "lastPts": 3.441667
+    },
+    "missing": {
+      "frames": 24,
+      "firstPts": 1.483333,
+      "lastPts": 2.441667
+    },
+    "prefixPtsIdentical": true,
+    "restored": {
+      "frames": 48,
+      "firstPts": 1.483333,
+      "lastPts": 3.441667
+    },
+    "restoredPtsIdentical": true,
+    "restoredMemberSha256": "7be40ce01948f38ea01b3a153849fc78e5fc184ae44e741bfd0dc1260f274ae9",
+    "analysisSession": "fresh_ffprobe"
+  },
+  "physical": "NOT_RUN",
+  "native_video_node": "NOT_RUN"
+}
