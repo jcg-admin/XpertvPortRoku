@@ -1,5 +1,6 @@
 """Pruebas del árbol propio; no requieren originales ajenos ni ZIP."""
 
+import builtins
 import contextlib
 import io
 import tempfile
@@ -46,6 +47,34 @@ class OwnedSourceStageTest(unittest.TestCase):
     def prepare(self, output):
         with patch.object(candidate, "git", self.git_tree), patch.object(candidate, "blob", self.read_blob):
             return candidate.prepare_owned_stage(self.revision, output)
+
+    def test_composed_scene_ignores_host_text_newline_translation(self):
+        scene_name = "components/MainScene.xml"
+        self.files[scene_name] = (
+            '<component name="Inicio">\r\n<children>\r\n'
+            '<Label text="Películas" />\r\n'
+            '<DebugScreen id="debugScreen" />\r\n'
+            '</children>\r\n</component>'
+        ).encode("utf-8")
+
+        def windows_text_open(file, mode, **kwargs):
+            if mode == "w":
+                kwargs.setdefault("newline", "\r\n")
+            return builtins.open(file, mode, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp)
+            portable = self.prepare(stage / "portable")
+            with patch.object(candidate.ET, "open", windows_text_open, create=True):
+                translated = self.prepare(stage / "translated")
+            standard = (stage / "portable" / scene_name).read_bytes()
+            actual = (stage / "translated" / scene_name).read_bytes()
+            self.assertIn(b"<?xml version='1.0' encoding='utf-8'?>\n", standard)
+            self.assertIn("Películas".encode("utf-8"), actual)
+            self.assertNotIn(b"DebugScreen", actual)
+            self.assertNotIn(b"\r", actual)
+            self.assertEqual(actual, standard)
+            self.assertEqual(translated["files"][scene_name], portable["files"][scene_name])
 
     def test_stage_only_reads_product_runtime_from_git(self):
         expected = set(self.files)
