@@ -30,7 +30,14 @@ sub PlayVodUrl()
             probe.headers = m.vodHeaders
             probe.headerList = m.vodUrlHeaders
             m.probeTask = probe
-            probe.control = "RUN"
+            initialClock = CreateObject("roTimespan")
+            if ArmVodAlternateProbeDeadline(probe, invalid, 6000, initialClock)
+                probe.control = "RUN"
+                return
+            end if
+            m.probeTask = invalid
+            probe.UnobserveField("okUrl")
+            FinishInitialVodProbeDeadline(false)
             return
         end if
     end if
@@ -42,9 +49,16 @@ sub OnVodHostPicked(event as Object)
     if src = invalid or m.probeTask = invalid then return
     if not src.isSameNode(m.probeTask) then return
     if src.generation <> m.vodGen or src.attempt <> m.vodProbeAttempt then return
-    if m.vodAltProbeDeadline <> invalid then RetireVodAlternateProbeDeadline()
+    deadline = m.vodAltProbeDeadline
     m.probeTask = invalid
+    if deadline <> invalid then RetireVodAlternateProbeDeadline()
     outcome = SafeStr(src.sourceOutcome)
+    if deadline <> invalid
+        if deadline.index = invalid and deadline.clock.TotalMilliseconds() >= 6000
+            FinishInitialVodProbeDeadline(true, outcome)
+            return
+        end if
+    end if
     indexOverride = m.vodProbeAlternateIndex
     m.vodProbeAlternateIndex = invalid
     if indexOverride <> invalid
@@ -212,13 +226,14 @@ sub ProbeVodAlternateRoute(firstIndex as Integer)
     m.top.state = "error"
 end sub
 
-function ArmVodAlternateProbeDeadline(probe as Object, index as Integer, budget as Integer) as Boolean
+function ArmVodAlternateProbeDeadline(probe as Object, index as Dynamic, budget as Integer, clock = invalid as Dynamic) as Boolean
     timer = CreateObject("roSGNode", "Timer")
     if timer = invalid then return false
     timer.repeat = false
     timer.duration = budget / 1000.0
     if not timer.ObserveField("fire", "OnVodAlternateProbeDeadline") then return false
-    m.vodAltProbeDeadline = {timer:timer, task:probe, generation:m.vodGen, attempt:m.vodProbeAttempt, index:index}
+    if clock = invalid then clock = m.vodAltProbeClock
+    m.vodAltProbeDeadline = {timer:timer, task:probe, generation:m.vodGen, attempt:m.vodProbeAttempt, index:index, clock:clock}
     timer.control = "start"
     return true
 end function
@@ -237,9 +252,9 @@ sub OnVodAlternateProbeDeadline(event as Object)
     if deadline = invalid or sender = invalid or m.probeTask = invalid then return
     if not deadline.timer.IsSameNode(sender) or not deadline.task.IsSameNode(m.probeTask) then return
     if deadline.generation <> m.vodGen or deadline.attempt <> m.vodProbeAttempt then return
-    if deadline.index <> m.vodProbeAlternateIndex or m.vodAltProbeClock = invalid or m.osdMode <> "vod" then return
+    if deadline.index <> m.vodProbeAlternateIndex or deadline.clock = invalid or m.osdMode <> "vod" then return
     if m.vodPlaybackState = "PLAYBACK_CANCELLED" or m.vodPlaybackState = "PLAYBACK_FAILED" then return
-    remaining = 6000 - m.vodAltProbeClock.TotalMilliseconds()
+    remaining = 6000 - deadline.clock.TotalMilliseconds()
     if remaining > 0
         deadline.timer.control = "stop"
         deadline.timer.duration = remaining / 1000.0
@@ -252,6 +267,10 @@ sub OnVodAlternateProbeDeadline(event as Object)
     RetireVodAlternateProbeDeadline()
     deadline.task.UnobserveField("okUrl")
     deadline.task.control = "STOP"
+    if deadline.index = invalid
+        FinishInitialVodProbeDeadline(true, outcome)
+        return
+    end if
     if outcome = "access_denied"
         m.playingVod = false
         SetVodPlaybackState("PLAYBACK_FAILED")
@@ -260,4 +279,31 @@ sub OnVodAlternateProbeDeadline(event as Object)
         return
     end if
     ProbeVodAlternateRoute(deadline.index + 1)
+end sub
+
+sub FinishInitialVodProbeDeadline(expired as Boolean, outcome = "" as String)
+    ' Una respuesta tardía no aporta formato al arranque.
+    denied = outcome = "access_denied" or outcome = "non_media"
+    if not denied and Type(m.vodUrls) = "roArray"
+        for idx = 0 to m.vodUrls.Count() - 1
+            url = LCase(SafeStr(m.vodUrls[idx]))
+            if Left(url, 7) = "http://" or Left(url, 8) = "https://"
+                if StreamFormatForUrl(url, "") <> ""
+                    PlayVodUrlAt(idx)
+                    return
+                end if
+            end if
+        end for
+    end if
+    m.playingVod = false
+    SetVodPlaybackState("PLAYBACK_FAILED")
+    if expired and not denied
+        m.top.lastErrorCode = -1006
+        m.top.lastErrorMessage = "Tiempo de espera agotado"
+        m.top.lastErrorDetail = "vod_timeout_initial_probe"
+        SetPlaybackUiState("timeout")
+    else
+        SetPlaybackUiState("error")
+    end if
+    m.top.state = "error"
 end sub
