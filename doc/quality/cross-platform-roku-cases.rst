@@ -437,3 +437,10 @@ Controles locales de entradas ambiguas
 
 Estos controles no se suman a campañas nativas ni cierran criterios
 pendientes de cualificación física.
+
+* Al reutilizar Video, la posición anterior puede quedar en un valor
+  distinto de cero. Ese valor no termina el plazo de inicio ni se
+  guarda como punto de reanudación del intento nuevo. El caso dirigido
+  pasó de once controles aprobados y tres fallidos a catorce
+  aprobados; incluye el reinicio de posición seguido de avance.
+  El doble no establece el orden de los eventos en el equipo.
