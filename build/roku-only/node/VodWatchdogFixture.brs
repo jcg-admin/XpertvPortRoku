@@ -145,6 +145,7 @@ sub Init()
     if CheckRebufferRewind() then CheckRebufferRewindDirection()
     if CheckQueuedResumeOrigin() then CheckRetainedPositionBeforeQueuedResume()
     if CheckPositionTitleOwner() then CheckPositionAcrossPendingTitle()
+    if CheckPendingRetryPosition() then CheckUnappliedRetryPosition()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -481,4 +482,21 @@ sub CheckPositionAcrossPendingTitle()
     m.top.vodContentId = "episode-a"
     SendCurrentVodPosition(43)
     check_value("Position progress still belongs to the matching episode", true, m.vodRetryProgress <> invalid and m.vodRetryProgress.contentId = "episode-a" and m.vodRetryProgress.position = 43)
+end sub
+
+sub CheckUnappliedRetryPosition()
+    m.video.position = 0
+    m.video.duration = 90
+    m.pendingVodSeek = 0
+    m.vodRetrySeek = {generation:m.vodGen, position:42}
+    StartSyntheticVod()
+    PublishState("playing")
+    SendCurrentVodPosition(12)
+    check_value("Retained duration cannot turn an unapplied retry position into progress", true, m.vodRetrySeek <> invalid and m.vodRetryProgress = invalid)
+    m.video.duration = 100
+    SendCurrentVodPosition(13)
+    check_value("New duration releases exactly the original requested retry seek", true, m.vodRetrySeek = invalid and m.video.seek = 42 and m.vodStartupSeekAnchor = 42)
+    SendCurrentVodPosition(42)
+    SendCurrentVodPosition(43)
+    check_value("Post-landing advancement alone supplies current retry progress", true, m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 43)
 end sub

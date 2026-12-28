@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "resume-title-red", "resume-title-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "rebuffer-rewind-red", "rebuffer-rewind-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "queued-origin-red", "queued-origin-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "noop-rewind-red", "noop-rewind-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green", "established-resume-red", "established-resume-green", "menu-projection-red", "menu-projection-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "retry-pos-red", "retry-pos-green", "resume-title-red", "resume-title-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "rebuffer-rewind-red", "rebuffer-rewind-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "queued-origin-red", "queued-origin-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "noop-rewind-red", "noop-rewind-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green", "established-resume-red", "established-resume-green", "menu-projection-red", "menu-projection-green"].includes(phase),
   "Usage: node run_vod_watchdog.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -32,6 +32,9 @@ const parts = [routine(player, "PlayUrl"), routine(player, "OnVideoState"), rout
 if (player.includes("RetireVodFallbackTimer()")) {
   parts.push(routine(read("components/VodVariantRecovery.brs"), "RetireVodFallbackTimer"));
 }
+const retryPos = phase.startsWith("retry-pos-");
+parts.push(`function CheckPendingRetryPosition() as Boolean\nreturn ${retryPos}\nend function`);
+if (retryPos) parts.push(routine(player, "ApplyVodRetrySeek"), routine(player, "BindVodRetrySeek"));
 const resume = phase.startsWith("resume-");
 const title = phase.startsWith("resume-title-");
 parts.push(`function CheckPositionTitleOwner() as Boolean\nreturn ${title}\nend function`);
@@ -65,7 +68,7 @@ const queuedOrigin = phase.startsWith("queued-origin-");
 parts.push(`function CheckQueuedResumeOrigin() as Boolean\nreturn ${queuedOrigin}\nend function`);
 const pending = phase.startsWith("pending-");
 parts.push(`function CheckPendingSeekBeforePlaying() as Boolean\nreturn ${pending}\nend function`);
-if (resume || rebuffer || cycle || retained || pending || queuedOrigin || manual || rewind || established) parts.push(routine(player, "OnPosition"), "sub RenderSubAt(position as Dynamic)\nend sub");
+if (retryPos || resume || rebuffer || cycle || retained || pending || queuedOrigin || manual || rewind || established) parts.push(routine(player, "OnPosition"), "sub RenderSubAt(position as Dynamic)\nend sub");
 const pause = phase.startsWith("pause-");
 parts.push(`function CheckPausedStartup() as Boolean\nreturn ${pause}\nend function`);
 const enabled = watchdog.includes("sub OnVodWatchdog(");
@@ -91,6 +94,7 @@ try {
   const expected = phase === "red" ? ["FAIL","FAIL","FAIL","FAIL","PASS","PASS","PASS","PASS","PASS","PASS"] : Array(10).fill("PASS");
   if (resume) expected.push(...(phase === "resume-red" ? Array(5).fill("FAIL") : Array(5).fill("PASS")));
   if (title) expected.push(phase.endsWith("-red") ? "FAIL" : "PASS", "PASS");
+  if (retryPos) expected.push(phase.endsWith("-red") ? "FAIL" : "PASS", "PASS", "PASS");
   if (pause) expected.push(...(phase === "pause-red" ? ["PASS", "FAIL", "FAIL", "FAIL", "PASS"] : Array(5).fill("PASS")));
   if (rebuffer) expected.push(...(phase === "rebuffer-red" ? ["FAIL", "FAIL", "PASS", "FAIL", "PASS", "PASS"] : Array(6).fill("PASS")));
   if (rebufferRewind) expected.push(phase.endsWith("-red") ? "FAIL" : "PASS", "PASS");
