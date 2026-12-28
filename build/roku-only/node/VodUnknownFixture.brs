@@ -64,3 +64,18 @@ sub CheckRejectedAudioChoice()
     ApplyAudioChoice({kind:"variant",varIdx:1,label:"supported"})
     check_value("Accepted variant still selects manual audio", true, m.manualAudioSet and m.directCalls = 1 and m.vodVariantIdx = 1)
 end sub
+
+sub CheckSwitchFormatOwnership()
+    m.vodVariants = [{codec:"H.264/AVC"}, {codec:""}]
+    m.vodVariantIdx = 0
+    m.hardwareInfo = {avc:true}
+    m.host = ""
+    m.top = {detectedVideoCodec:"H.264/AVC", detectedVideoFormat:"avc", detectedAudioFormat:"aac"}
+    m.video = {control:"play", position:5}
+    m.osdMode = "vod"
+    m.subLangIdx = -1
+    m.directCalls = 0
+    SwitchVodVariantByIndex(1)
+    check_value("Unknown quality still switches natively with its resume point", true, m.directCalls = 1 and m.vodVariantIdx = 1 and m.pendingVodSeek = 5)
+    check_value("New quality does not inherit unobserved formats from the retired source", true, m.top.detectedVideoCodec = "" and m.top.detectedVideoFormat = "" and m.top.detectedAudioFormat = "")
+end sub
