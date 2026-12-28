@@ -288,6 +288,25 @@ evidencia es insuficiente. Un incumplimiento observado es FAIL.
        sin dependencia de una IP fija ni pérdida no prevista del canal.
        Distingue reconexión automática de intervención del operador.
 
+Presentación reutilizable de catálogo y VOD
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El indicador LoadingIndicator conserva su contrato SceneGraph.
+PlaybackStatusOverlay distingue preparación, buffering y búsqueda
+de otra fuente. Sólo muestra Atrás: cancelar mientras se espera en
+VOD y Atrás cierra esa espera, no cuando cierra el menú. No presenta
+un porcentaje estimado sin un dato vigente de reproducción.
+
+CatalogStateView presenta carga, vacío y error sin tomar propiedad de
+filas, selección ni solicitudes. PlaybackErrorDialog muestra códigos
+identificados; no presenta URL, credenciales o motivos sin validar.
+Atrás y Reintentar quedan en HomeScreen. El detalle conserva el
+marcador de póster existente, sin duplicarlo.
+
+Las comprobaciones BrightScript con dobles cubren el control del
+indicador, la cancelación de la operación y la restauración de foco.
+Animación, alineación y foco físicos requieren un despacho autorizado.
+
 Diagnóstico si el VOD no presenta imagen
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

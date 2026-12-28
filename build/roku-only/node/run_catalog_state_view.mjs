@@ -11,13 +11,13 @@ const read = path => readFileSync(join(source, path), "utf8");
 const home = read("components/HomeScreen.brs");
 const theme = read("source/VisualTheme.brs")
   .replace(/^function ThemeFont\([^\n]*\)[\s\S]*?^end function\s*/m, "");
-const xmlPath = "components/CatalogStateView.xml";
+const xmlPath = "components/ui/CatalogStateView.xml";
 const available = existsSync(join(source, xmlPath));
 if (available) {
   const xml = read(xmlPath);
   assert.match(xml, /<component name="CatalogStateView" extends="Group">/);
   assert.match(xml, /<function name="PresentCatalogState"\s*\/>/);
-  assert.match(xml, /pkg:\/components\/CatalogStateView\.brs/);
+  assert.match(xml, /pkg:\/components\/ui\/CatalogStateView\.brs/);
   assert.match(xml, /pkg:\/source\/VisualTheme\.brs/);
 }
 const names = ["RenderGrid", "ClearGridArea", "IsLiveSection", "IsVodSection", "IsViewingFavorites"];
@@ -28,7 +28,7 @@ const routines = names.map(name => {
   assert.ok(match, name);
   return match[0];
 });
-const presentation = available ? read("components/CatalogStateView.brs") :
+const presentation = available ? read("components/ui/CatalogStateView.brs") :
   "sub PresentCatalogState(model as Object)\nend sub";
 const fixtures = ["CatalogStateViewFixture.brs", "check_value.brs"].map(name =>
   readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));
