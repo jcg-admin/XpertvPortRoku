@@ -206,6 +206,24 @@ class OwnedSourceStageTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid owned product transport"):
                 self.prepare(Path(tmp) / "stage")
 
+    def test_video_component_preserves_only_the_existing_loopback_sites(self):
+        transport = "components/VideoPlayer/hls/LiveManifestTransport.brs"
+        proxy = "components/VideoPlayer/audio/TsAudioProxy.brs"
+        self.files[transport] = b'    url = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"'
+        self.files[proxy] = b'address = "127.0.0.1"'
+        with tempfile.TemporaryDirectory() as tmp:
+            proof = self.prepare(Path(tmp) / "current")
+            self.assertIn(transport, proof["files"])
+            self.assertIn(proxy, proof["files"])
+            historical = "components/LiveManifestTransport.brs"
+            self.files[historical] = self.files[transport]
+            with self.assertRaisesRegex(ValueError, "Private literal"):
+                self.prepare(Path(tmp) / "duplicate")
+            del self.files[historical]
+            self.files[transport] += b'\nbackup = "http://127.0.0.1:9000/live.m3u8"'
+            with self.assertRaisesRegex(ValueError, "Private literal"):
+                self.prepare(Path(tmp) / "unexpected")
+
     def move_fixture_transport(self):
         old = "components/Tasks/PortalRequestTask"
         new = "components/portal/PortalRequestTask"
