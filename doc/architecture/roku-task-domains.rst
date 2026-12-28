@@ -11,8 +11,8 @@ fuera del propietario los productores compartidos y las integraciones
 con contrato independiente. La primera migración ubicó productores
 privados y sus coordinadores bajo ``VideoPlayer/``.
 
-Separación física de aplicación y biblioteca
--------------------------------------------
+Composición plana verificada para regresiones
+---------------------------------------------
 
 La aplicación, en ``xupertv-app/src/``, posee el punto de entrada
 ``source/Main.brs``, la marca de arranque, el ``manifest`` ejecutable
@@ -62,8 +62,8 @@ autorizado por separado. No se integra ``ComponentLibrary``, ni
 se instala o descarga un segundo paquete de código. Bridge permanece
 un complemento independiente y no se vuelve requisito del canal.
 
-Construcción independiente y aceptación de la composición
---------------------------------------------------------
+Construcción independiente y composición plana
+----------------------------------------------
 
 La arquitectura distingue dos proyectos construibles, aplicación y
 biblioteca, y un solo runtime Roku. En el corte local ``3948e2d4`` se
@@ -98,6 +98,46 @@ la biblioteca. La composición no descarga código, no instala
 resultados al mismo origen en el registro de verificación; esta
 prueba no autoriza construir un ZIP de distribución ni instalar,
 publicar o admitir una versión.
+
+Arquitectura objetivo: biblioteca embebida
+-----------------------------------------
+
+La composición plana anterior se conserva como vía de regresión;
+no satisface la arquitectura objetivo ni acredita el cargador nuevo.
+El objetivo de Dirección mantiene dos construcciones independientes:
+la biblioteca produce un artefacto SceneGraph con su propio manifiesto
+e identidad, y la aplicación anfitriona incorpora esa salida exacta
+como recurso local. Los recibos deben vincular revisión, herramientas,
+versiones y SHA-256 tanto del artefacto de biblioteca como del recurso
+embebido en la salida anfitriona. El canal a instalar es sólo el
+anfitrión; no se instala ni se descarga otra aplicación o biblioteca.
+
+El anfitrión conserva la escena raíz y observa el estado de
+``ComponentLibrary`` antes de asignar el URI ``pkg:/...`` del recurso.
+El estado ``ready`` no basta: primero hay que crear y validar el
+componente de entrada con su espacio de nombres. La antigua
+``MainScene`` es una ``Scene``; la raíz de biblioteca debe poder
+montarse bajo el anfitrión. Las señales que hoy usan ``GetScene()``
+deben conservar un destino explícito al cruzar esa frontera. Una
+biblioteca ausente, dañada o incompatible debe producir una salida
+acotada, sin marcar la app lista ni intentar una descarga alterna.
+
+La referencia autorizada Playlet 0.48.11 muestra el patrón en
+``playlet-app/src/components/BootstrapScene/BootstrapScene.bs`` y
+``playlet-lib/src/components/MainScene.xml``. Es una referencia de
+implementación, no una garantía para XPR ni una razón para adoptar los
+fallbacks remotos de Playlet. La
+`documentación de Roku sobre ComponentLibrary <https://developer.roku.com/dev/docs/componentlibrary>`_
+describe el ciclo de carga, los componentes con espacio de nombres y
+el manifiesto separado (incluido ``rsg_version=1.3``); su documentación
+de URL no sustituye una prueba del URI embebido en el equipo objetivo.
+
+Una demostración local sólo acredita el contrato que ejecute. La
+verificación del canal instalado requiere, con autorización separada,
+arranque en frío sin conectividad externa, carga del recurso embebido
+y creación de la vista funcional inicial; también deben comprobarse
+los estados de error y que no se necesita otra instalación. Este
+documento no autoriza generar paquetes, instalar ni publicar.
 
 Primer corte: VideoPlayer
 -------------------------
