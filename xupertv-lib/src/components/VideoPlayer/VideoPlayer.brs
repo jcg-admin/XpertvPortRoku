@@ -1458,27 +1458,31 @@ sub OnVodUrlSet(event as Object)
     m.liveBadgeLbl.visible = false
     PlayUrl(url, invalid, false, StreamFormatForUrl(url))
 end sub
-sub ObserveVideoRenderer(renderer as Object)
+function ObserveVideoRenderer(renderer as Object, requireState = false as Boolean) as Boolean
     hasEpoch = renderer.HasField("playbackNoticeEpoch")
     if not hasEpoch then hasEpoch = renderer.AddField("playbackNoticeEpoch", "integer", false)
-    m.videoStateHasNoticeEpoch = false
+    stateWithEpoch = false
+    if hasEpoch then stateWithEpoch = renderer.ObserveField("state", "OnVideoState", ["playbackNoticeEpoch"])
+    observesState = stateWithEpoch
+    if observesState <> true then observesState = renderer.ObserveField("state", "OnVideoState")
+    if requireState and observesState <> true then return false
+    m.videoStateHasNoticeEpoch = stateWithEpoch
     m.audioTracksHaveNoticeEpoch = false
     m.audioFormatHasNoticeEpoch = false
     m.videoFormatHasNoticeEpoch = false
     m.positionHasNoticeEpoch = false
     if hasEpoch
-        m.videoStateHasNoticeEpoch = renderer.ObserveField("state", "OnVideoState", ["playbackNoticeEpoch"])
         m.audioTracksHaveNoticeEpoch = renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks", ["playbackNoticeEpoch"])
         m.videoFormatHasNoticeEpoch = renderer.ObserveField("videoFormat", "OnVideoFormat", ["playbackNoticeEpoch"])
         m.audioFormatHasNoticeEpoch = renderer.ObserveField("audioFormat", "OnAudioFormat", ["playbackNoticeEpoch"])
         m.positionHasNoticeEpoch = renderer.ObserveField("position", "OnPosition", ["playbackNoticeEpoch"])
     end if
-    if m.videoStateHasNoticeEpoch <> true then renderer.ObserveField("state", "OnVideoState")
     if m.positionHasNoticeEpoch <> true then renderer.ObserveField("position", "OnPosition")
     if m.videoFormatHasNoticeEpoch <> true then renderer.ObserveField("videoFormat", "OnVideoFormat")
     if m.audioFormatHasNoticeEpoch <> true then renderer.ObserveField("audioFormat", "OnAudioFormat")
     if m.audioTracksHaveNoticeEpoch <> true then renderer.ObserveField("availableAudioTracks", "OnAvailableAudioTracks")
-end sub
+    return observesState = true
+end function
 
 function RenewTerminalVodRenderer() as Boolean
     previous = m.video
@@ -1498,11 +1502,16 @@ function RenewTerminalVodRenderer() as Boolean
         end if
     end for
     if index < 0 then return false
+    ' La sustitución sólo toma posesión si puede informar su estado.
+    if not ObserveVideoRenderer(replacement, true) then return false
     m.video = invalid
     for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks"]
         previous.UnobserveField(field)
     end for
     if not m.videoFrame.ReplaceChild(replacement, index)
+        for each field in ["state", "position", "videoFormat", "audioFormat", "availableAudioTracks"]
+            replacement.UnobserveField(field)
+        end for
         m.video = previous
         ObserveVideoRenderer(previous)
         return false
@@ -1514,7 +1523,6 @@ function RenewTerminalVodRenderer() as Boolean
     previous.content = invalid
     previous.visible = false
     replacement.id = "video"
-    ObserveVideoRenderer(replacement)
     return true
 end function
 
