@@ -35,11 +35,26 @@ internal static partial class Replay
             byte[] shortSegment = new byte[188 * 8];
             File.WriteAllBytes(path, shortSegment);
             VerifySegment("Short unframed data does not indicate readiness", playlist, path, false);
-            shortSegment[0] = shortSegment[188] = shortSegment[376] = 0x47;
+            for (int i = 0; i < shortSegment.Length; i += 188) shortSegment[i] = 0x47;
             File.WriteAllBytes(path, shortSegment);
             VerifySegment("Short open HLS retains its existing size floor", playlist, path, false);
             VerifySegment("A short packet-aligned finite TS can be ready",
                 playlist + "#EXT-X-ENDLIST\n", path, true);
+            VerifySegment("Reject duplicate ENDLIST after first entry",
+                playlist + "#EXT-X-ENDLIST\n#EXT-X-ENDLIST\n", path, false);
+            VerifySegment("Reject a tag after ENDLIST",
+                playlist + "#EXT-X-ENDLIST\n#EXT-X-VERSION:3\n", path, false);
+            VerifySegment("Allow blank lines after the single ENDLIST",
+                playlist + "#EXT-X-ENDLIST\n \n", path, true);
+            foreach (int offset in new[] { 188 * 3, shortSegment.Length - 188 })
+            {
+                shortSegment[offset] = 0;
+                File.WriteAllBytes(path, shortSegment);
+                VerifySegment("Reject corrupt sync at offset " + offset,
+                    playlist + "#EXT-X-ENDLIST\n", path, false);
+                shortSegment[offset] = 0x47;
+            }
+            File.WriteAllBytes(path, shortSegment);
             using (var partial = File.OpenWrite(path)) partial.SetLength(shortSegment.Length - 1);
             VerifySegment("Reject a short TS with a partial packet", playlist, path, false);
             File.Delete(path);
