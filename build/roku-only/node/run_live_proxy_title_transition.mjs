@@ -22,7 +22,10 @@ const read = (...names) => {
 };
 const player = read("components/VideoPlayer.brs");
 const transport = read("components/LiveManifestTransport.brs");
-const parts = [routine(player, "OnVodContentSet"), routine(transport, "RetireProxyForVod"), routine(transport, "OnProxyReady"),
+const portalCleanup = ["DetachVodPortalTask", "FailVodPortalSelection"]
+  .filter((name) => player.includes(`sub ${name}(`))
+  .map((name) => routine(player, name));
+const parts = [routine(player, "OnVodContentSet"), ...portalCleanup, routine(transport, "RetireProxyForVod"), routine(transport, "OnProxyReady"),
   ...(transport.includes("function LiveProxyPlaybackUrl(") ? [routine(transport, "LiveProxyPlaybackUrl")] : []), routine(transport, "OnProxyError"),
   readFileSync(new URL("LiveProxyTitleTransitionFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
