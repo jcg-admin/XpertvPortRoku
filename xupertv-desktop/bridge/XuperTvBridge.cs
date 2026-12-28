@@ -511,7 +511,7 @@ namespace XuperTvBridge
             {
                 if (File.Exists(m3u8Path) && File.Exists(firstSegPath))
                 {
-                    string txt = ReadSharedText(m3u8Path);
+                    string txt = BridgeHlsFileReads.ReadSharedText(m3u8Path);
                     long segLen = 0;
                     try { segLen = new FileInfo(firstSegPath).Length; } catch { }
                     if (IsHlsReady(txt, segLen))
@@ -611,7 +611,7 @@ namespace XuperTvBridge
                     if (!IsCurrentHlsOwner(owner, sid, dirNow)) break;
                     if (readText == null)
                     {
-                        body = ReadSharedText(full);
+                        body = BridgeHlsFileReads.ReadSharedText(full);
                     }
                     else
                     {
@@ -624,7 +624,7 @@ namespace XuperTvBridge
             else
             {
                 data = readBytes == null
-                    ? ReadSharedBytes(full, () => IsCurrentHlsOwner(owner, sid, dirNow))
+                    ? BridgeHlsFileReads.ReadSharedBytes(full, () => IsCurrentHlsOwner(owner, sid, dirNow))
                     : readBytes(full);
             }
 

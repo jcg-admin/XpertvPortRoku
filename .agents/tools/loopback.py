@@ -121,7 +121,11 @@ def main():
         methods.append(parser[parser.index("private static bool ReadHttpRequest("):parser.rindex("\n    }")])
     if split_reads:
         reads = read_path.read_text(encoding="utf-8")
-        methods.append(reads[reads.index("private static string ReadSharedText("):reads.rindex("\n    }")])
+        standalone = "    internal static class BridgeHlsFileReads"
+        if standalone in reads:
+            methods.append(reads[reads.index(standalone):reads.rindex("\n}")])
+        else:
+            methods.append(reads[reads.index("private static string ReadSharedText("):reads.rindex("\n    }")])
     response_path = SOURCE.with_name("BridgeHttpResponse.cs")
     if response_path.is_file():
         response = response_path.read_text(encoding="utf-8")

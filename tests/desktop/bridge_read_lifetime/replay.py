@@ -29,8 +29,9 @@ def main():
     companion = src.with_name("BridgeHlsFileReads.cs")
     if companion.is_file():
         text = companion.read_text(encoding="utf-8-sig")
-    playlist_start = text.index("        private static string ReadSharedText")
-    start = text.index("        private static byte[] ReadSharedBytes", playlist_start)
+    visibility = "internal" if "internal static class BridgeHlsFileReads" in text else "private"
+    playlist_start = text.index("        " + visibility + " static string ReadSharedText")
+    start = text.index("        " + visibility + " static byte[] ReadSharedBytes", playlist_start)
     playlist = text[playlist_start:start]
     stop = (text.rindex("\n    }") if companion.is_file() else
             text.index("        private static bool ReadHttpRequest", start))

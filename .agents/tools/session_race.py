@@ -140,7 +140,11 @@ def run(source, original, harness=RACE):
         methods.append(parser[parser.index("private static bool ReadHttpRequest("):parser.rindex("\n    }")])
     if split_reads:
         reads = read_path.read_text(encoding="utf-8")
-        methods.append(reads[reads.index("private static string ReadSharedText("):reads.rindex("\n    }")])
+        standalone = "    internal static class BridgeHlsFileReads"
+        if standalone in reads:
+            methods.append(reads[reads.index(standalone):reads.rindex("\n}")])
+        else:
+            methods.append(reads[reads.index("private static string ReadSharedText("):reads.rindex("\n    }")])
     retirement = SOURCE.with_name("BridgeSessionRetirement.cs")
     if not original and retirement.is_file():
         retirement_source = retirement.read_text(encoding="utf-8")

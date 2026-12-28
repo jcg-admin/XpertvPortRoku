@@ -5,9 +5,9 @@ using System.Threading;
 
 namespace XuperTvBridge
 {
-    public partial class BridgeForm
+    internal static class BridgeHlsFileReads
     {
-        private static string ReadSharedText(string path)
+        internal static string ReadSharedText(string path)
         {
             try
             {
@@ -20,7 +20,7 @@ namespace XuperTvBridge
             catch { return ""; }
         }
 
-        private static byte[] ReadSharedBytes(string path, Func<bool> current = null)
+        internal static byte[] ReadSharedBytes(string path, Func<bool> current = null)
         {
             for (int i = 0; i < 6; i++)
             {
