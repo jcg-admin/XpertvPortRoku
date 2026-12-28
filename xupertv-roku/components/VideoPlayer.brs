@@ -695,15 +695,13 @@ sub TryStartVod()
     m.vodLicense = invalid
     k = v4a21()
     if k = invalid
-        SetPlaybackUiState("error")
-        m.top.state = "error"
+        FailVodPortalSelection()
         return
     end if
     cdns = VodCollectCdns(m.slbDataVod)
     if cdns.Count() = 0
         m.slbCacheData = invalid
-        SetPlaybackUiState("error")
-        m.top.state = "error"
+        FailVodPortalSelection()
         return
     end if
     playable = []
@@ -768,8 +766,7 @@ sub TryStartVod()
     end if
     if playable.Count() = 0
         print "[XuperVOD] No playable variants found"
-        SetPlaybackUiState("error")
-        m.top.state = "error"
+        FailVodPortalSelection()
         return
     end if
     ' Ordenar ascendente por score (menor = mas compatible y mejor pista)
