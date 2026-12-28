@@ -1,0 +1,8 @@
+not ok 1 - The shared theme has blue accents with readable text
+not ok 2 - components/HomeScreen.brs has no purple or pink literals
+not ok 3 - components/HomeScreen.xml has no purple or pink literals
+not ok 4 - components/VideoPlayer.brs has no purple or pink literals
+not ok 5 - components/VideoPlayer.xml has no purple or pink literals
+# tests 5
+# pass 0
+# fail 5
