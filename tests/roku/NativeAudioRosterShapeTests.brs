@@ -32,5 +32,16 @@ sub Main()
     m.video.availableAudioTracks = {}
     AutoSelectSpanishAudio()
     check_value("A non-list roster keeps the default row", "none", GetAudioChoices()[0].kind)
+    if CheckNumericAudioIdentity()
+        m.video.availableAudioTracks = [{Track:7,Language:"es"},eng]
+        m.video.audioTrack = "english"
+        m.video.currentAudioTrack = 7
+        rows = GetAudioChoices()
+        check_value("A numeric effective track highlights its actual row instead of the requested one", true, rows[0].trackId = "7" and rows[0].active and not rows[1].active)
+        m.video.currentAudioTrack = {Track:7}
+        check_value("The equivalent track object still resolves to the same native ID", "7", ResolveEffectiveNativeAudioTrack(m.video))
+        m.video.currentAudioTrack = true
+        check_value("A malformed effective scalar retains the last requested identity", "english", ResolveEffectiveNativeAudioTrack(m.video))
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
