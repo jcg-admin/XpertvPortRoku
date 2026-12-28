@@ -157,4 +157,4 @@ def apply(root, sheets, summary):
     if (root / LAB_SOURCE).is_file():
         apply_roku_lab(root, edges, summary)
     counts = Counter(item["state"] for item in items.values())
-    summary["own_sprint"] = {"total": len(items), **{state: counts[state] for state in STATES}}
+    summary["own_sprint"] = {"total": len(items), **{state: counts[state] for state in sorted(STATES)}}
