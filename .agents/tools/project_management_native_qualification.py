@@ -482,6 +482,59 @@ def apply_windows_roku_replay_complement(root, sheets, summary):
     ])
 
 
+ROKU_REPLAY_VERSIONED = "doc/project-management/planning/quality/windows-roku-replay-versioned.json"
+ROKU_REPLAY_VERSIONED_AUTHORITY = "f268f330849cdbecd887d39f4256996abfb6017e"
+ROKU_REPLAY_VERSIONED_REVISION = "92eb592d09440cc8a266228fa9e6197ac5ebc1f8"
+ROKU_REPLAY_VERSIONED_SHA = "94551727ab8d27ab1cbc685f46c4836ba9408dab56e06700e663ce8454f15113"
+
+
+def apply_windows_roku_replay_versioned(root, sheets, summary):
+    """Registra una única ejecución Windows y su límite de aceptación."""
+    raw = (root / ROKU_REPLAY_VERSIONED).read_bytes()
+    require(raw == audit.git(root, "show", f"{ROKU_REPLAY_VERSIONED_AUTHORITY}:{ROKU_REPLAY_VERSIONED}"),
+            "Versioned Windows replay differs from its committed bytes")
+    receipt = json.loads(raw)
+    archive = receipt["archive"]
+    expected = {"audio": 19, "manifest": 12, "manifest_window": 48, "playback_transitions": 31,
+                "bridge_transport": 35, "session_ownership": 46, "session_delivery": 64,
+                "audio_ownership": 39, "track_selection": 35, "codec_capabilities": 23,
+                "audio_language_priority": 10}
+    require(receipt["revision"] == ROKU_REPLAY_VERSIONED_REVISION
+            and receipt["scope"] == "windows_x64_versioned_brightscript_harness_only"
+            and receipt["authority"] == "DIRECTION_ACCEPTED_EXACT_REVISION"
+            and (archive["sha256"], archive["bytes"], archive["entries_crc_verified"]) ==
+                (ROKU_REPLAY_VERSIONED_SHA, 15304, 33)
+            and receipt["single_run"] is receipt["interpreter_original_hash_preserved"] is True
+            and receipt["archive_clean_checkout"] is True
+            and receipt["environment"] == {"node": "22.16.0", "node_driver": "private",
+                "brs": "0.45.0", "fast_glob": "3.3.3", "bsc": "0.73.9",
+                "scenegraph_adapter": "on", "coverage": "off"}
+            and receipt["adapter_preflight"] == "PASS_SCENEGRAPH_XML_DISCOVERY"
+            and receipt["assertions_passed"] == receipt["ordered_assertions_match_independent_linux_same_cut"] == 362
+            and receipt["suites_passed"] == len(expected)
+            and receipt["aggregate_exit"] == receipt["bsc_exit"] == receipt["historical_cases_counted_again"] == 0
+            and receipt["production_build"] == receipt["physical_roku"] == receipt["native_bridge"] == "NOT_RUN"
+            and receipt["coverage_credit"] is False and receipt["successor"] == "REVALIDATION_REQUIRED",
+            "Versioned Windows replay evidence scope")
+    suites = receipt["suites"]
+    require(set(suites) == set(expected)
+            and all((suites[k]["state"], suites[k]["exit"], suites[k]["pass"]) == ("PASS", 0, n)
+                    for k, n in expected.items()), "Versioned Windows replay suite ledger")
+    for name, expected_sha in receipt["expected_git_tool_source_hashes"].items():
+        require(audit.digest(audit.git(root, "show", f"{ROKU_REPLAY_VERSIONED_REVISION}:{name}")) == expected_sha,
+                "Versioned Windows replay tool source mismatch")
+    summary["windows_roku_replay_versioned"] = {
+        "record": receipt["record"], "revision": receipt["revision"], "assertions_passed": 362,
+        "suites_passed": 11, "single_run": True, "scope": receipt["scope"],
+        "physical_roku": "NOT_RUN", "native_bridge": "NOT_RUN", "successor": "REVALIDATION_REQUIRED",
+    }
+    sheets["Traceability Matrix"]["rows"].append([
+        ROKU_REPLAY_VERSIONED, "EVIDENCES", "XPR-COORD-OBL-NATIVE",
+        "362 aserciones en una campaña Windows del arnés; sin cobertura ni producto.",
+        ROKU_REPLAY_VERSIONED,
+    ])
+
+
 def apply(root, sheets, summary):
     """Registra la campaña única y sus límites, sin cambiar las 113 filas históricas."""
     apply_windows_desktop_partial(root, sheets, summary)
@@ -492,6 +545,7 @@ def apply(root, sheets, summary):
     apply_windows_scenegraph_discovery_report(root, sheets, summary)
     apply_windows_scenegraph_pattern_report(root, sheets, summary)
     apply_windows_roku_replay_complement(root, sheets, summary)
+    apply_windows_roku_replay_versioned(root, sheets, summary)
     report, results = verify_campaign(root)
     evidence = RUN + "native-stdout.log"
     receipt = RUN + "xpr-native-0007-final-verification.json"
