@@ -84,6 +84,14 @@ partir de su propio expediente. Los dos resultados acumulados de
 ``7b58ca63`` permanecen históricos.
 
 
+Dirección confirmó la integración y publicación de
+``512a54386f49deda6cdb9924210522527b704d20`` en la misma rama. Los
+dos bundles desde ``92eb592d`` suman 30 commits; se cotejaron su
+genealogía y huellas en Git local. Ésta es la base exacta de preparación
+de XPR-ROKU-LAB-0001; la autorización no abarca empaquetado,
+instalación, promoción, distribución ni OTA. Código posterior y
+resultados históricos no cambian la base del laboratorio.
+
 Contraste local con referencias Roku
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

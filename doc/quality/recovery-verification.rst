@@ -166,6 +166,36 @@ Puertas y preparación
    personales en el expediente. Usa cuenta y medios autorizados o
    recursos sintéticos; mantén sus identidades técnicas por separado.
 
+Receta de preparación y construcción
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En Git Bash o Linux, con árbol de trabajo limpio y herramientas privadas
+verificadas, el primer comando sólo valida fuentes temporalmente y el
+segundo sólo evalúa la admisión. Sobre ``512a5438`` se espera el rechazo
+documentado: no se debe cambiar la política ni sustituir esa revisión
+sin adjudicación.
+
+.. code-block:: sh
+
+   revision=512a54386f49deda6cdb9924210522527b704d20
+   proof=.agents/workspace/build-engineering/runs/coord-roku-lab-preflight
+   sh build/roku/plan_package.sh plan "$revision"
+   sh build/roku/plan_package.sh check-authority "$revision" "$proof/evidence-for-review.json"
+
+Únicamente tras una adjudicación que vincule revisión, evidencias y
+huella de contrato se habilita la receta siguiente. El destino debe
+ser nuevo, privado, en un directorio existente y con nombre canónico.
+
+.. code-block:: sh
+
+   sh build/roku/plan_package.sh package "$adjudicated_revision" "$adjudicated_evidence" "$adjudicated_contract" "$adjudicated_contract_sha256" "$private_dir/XuperTV-Roku-2.0.57.zip"
+
+La receta coteja inventario, CRC y SHA-256. En la primera construcción
+registra los bytes y SHA-256 de salida sin exigir un ZIP previo. Un
+rebuild requiere la identidad de salida adjudicada. Utiliza el ID de
+laboratorio en el registro y el directorio privado, no en el manifest.
+Una salida válida no autoriza instalarla ni acredita algún caso físico.
+
 Matriz de observación
 ~~~~~~~~~~~~~~~~~~~~~
 

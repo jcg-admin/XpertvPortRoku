@@ -38,6 +38,13 @@ Actividades al 12 de diciembre de 2026
    versionado en ``92eb592d``: 362/362 y 11 suites, una ejecución.
    No se suma a las pruebas históricas ni acredita Roku físico.
 
+   XPR-ROKU-LAB-0001 prepara un laboratorio privado sobre
+   ``512a5438``, sin aceptación de producto. El perfil ``owned-roku``
+   sigue bloqueado en el preflight de fuentes de esa revisión. Consulta
+   :ref:`xpr-roku-physical-lab` para la receta y la matriz; el registro
+   de laboratorio alimenta el Sprint Backlog y la RTM.
+   Construcción e instalación: NOT_RUN.
+
 Base de trabajo
 ---------------
 
