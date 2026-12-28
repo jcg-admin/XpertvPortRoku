@@ -355,10 +355,15 @@ end function
 function BmffRangeEvidence(ba as Object) as Object
     n = ba.Count()
     result = {codec:"", container:"unknown", structure:"none", conflict:false, fragmentInit:false}
+    legacyTsCodec = invalid
     for i = 0 to 187
         if i + 376 < n and ba[i] = 71 and ba[i + 188] = 71 and ba[i + 376] = 71
-            result.codec = ParseMpegTsCodec(ba, i, result)
-            return result
+            tsCodec = ParseMpegTsCodec(ba, i, result)
+            if result.container = "mpegts"
+                result.codec = tsCodec
+                return result
+            end if
+            if legacyTsCodec = invalid then legacyTsCodec = tsCodec
         end if
     end for
     if n < 8 then return result
@@ -385,6 +390,8 @@ function BmffRangeEvidence(ba as Object) as Object
             result.structure = "fragment_media"
         end if
     end if
+    ' Sin contenedor corroborado, conserva el resultado histórico del códec.
+    if result.container = "unknown" and legacyTsCodec <> invalid then result.codec = legacyTsCodec
     return result
 end function
 
