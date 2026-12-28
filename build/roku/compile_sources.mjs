@@ -51,6 +51,7 @@ export function flags(argv) {
       source: { type: "string" },
       "independent-revision": { type: "string" },
       "bootstrap-revision": { type: "string" },
+      "bootstrap-entry-identity": { type: "boolean" },
       "library-revision": { type: "string" },
       toolchain: { type: "string" },
     },
@@ -63,6 +64,10 @@ export function flags(argv) {
     if (values.source !== undefined) throw new Error("Independent and composed inputs are separate");
   }
   const bootstrapRevision = values["bootstrap-revision"];
+  const bootstrapIdentity = values["bootstrap-entry-identity"] === true;
+  if (bootstrapIdentity && bootstrapRevision === undefined) {
+    throw new Error("Bootstrap identity requires --bootstrap-revision");
+  }
   if (bootstrapRevision !== undefined) {
     if (!/^[a-f0-9]{40}$/.test(bootstrapRevision)) throw new Error("Expected an exact Git commit");
     if (values.source !== undefined || revision !== undefined) {
@@ -77,7 +82,7 @@ export function flags(argv) {
     }
   }
   return { ...values, source: values.source ?? join(root, "xupertv-roku"),
-    revision, bootstrapRevision, libraryRevision };
+    revision, bootstrapRevision, libraryRevision, bootstrapIdentity };
 }
 
 function invoke(compiler, args, cwd) {
@@ -178,14 +183,18 @@ export function checkBootstrapMembers(paths) {
   }
 }
 
-export function bootstrapEntry(bytes) {
+export function bootstrapEntry(bytes, identity = false) {
   const text = bytes.toString("utf8");
-  const site = /^([ \t]*scene = screen\.CreateScene\()"MainScene"(\)[ \t]*)(?=\r?$)/gm;
+  const site = identity
+    ? /^([ \t]*scene = screen\.CreateScene\()"BootstrapScene"(\)[ \t]*)(?=\r?$)/gm
+    : /^([ \t]*scene = screen\.CreateScene\()"MainScene"(\)[ \t]*)(?=\r?$)/gm;
   if (!Buffer.from(text).equals(bytes)
       || [...text.matchAll(site)].length !== 1
       || [...text.matchAll(/\bCreateScene\b/gi)].length !== 1) {
-    throw new Error("Expected one exact legacy MainScene creation site");
+    throw new Error(identity ? "Expected one exact canonical BootstrapScene creation site"
+      : "Expected one exact legacy MainScene creation site");
   }
+  if (identity) return bytes;
   return Buffer.from(text.replace(site, '$1"BootstrapScene"$2'));
 }
 
@@ -236,7 +245,7 @@ function pinnedXmlParser(toolchain, lock) {
   return createRequire(import.meta.url)(entry).parser;
 }
 
-function compileIndependent(revision, compiler, common, { bootstrapParser, libraryOnly = false } = {}) {
+function compileIndependent(revision, compiler, common, { bootstrapParser, libraryOnly = false, bootstrapIdentity = false } = {}) {
   if (!/^[a-f0-9]{40}$/.test(revision) || git("cat-file", "-t", revision).toString().trim() !== "commit") {
     throw new Error("Expected an exact Git commit");
   }
@@ -280,7 +289,7 @@ function compileIndependent(revision, compiler, common, { bootstrapParser, libra
         let bytes = git("cat-file", "blob", oid);
         if (bootstrap && name === "src/source/Main.brs") {
           originalMainDigest = hash(bytes);
-          bytes = bootstrapEntry(bytes);
+          bytes = bootstrapEntry(bytes, bootstrapIdentity);
         }
         if (bootstrap && name === bootstrapPrefix + ".xml") {
           validateBootstrapXml(bytes, bootstrapParser);
@@ -307,7 +316,8 @@ function compileIndependent(revision, compiler, common, { bootstrapParser, libra
       return { ...common, project, source_revision: revision, config_sha256: configDigest,
         ...(bootstrap ? { entry_scene: "BootstrapScene", tracked_main_sha256: originalMainDigest,
           compiled_main_sha256: members.find(([name]) => name === "src/source/Main.brs")[1],
-          runtime: "NOT_RUN", library_archive_present: false } : {}),
+          runtime: "NOT_RUN", library_archive_present: false,
+          ...(bootstrapIdentity ? { entry_transform: "identity" } : {}) } : {}),
         ...(libraryOnly ? { runtime: "NOT_RUN", library_root_sha256:
           members.find(([name]) => name === "src/components/LibraryRoot.xml")[1] } : {}),
         manifest_sha256: members.find(([name]) => name === "src/manifest")[1],
@@ -354,7 +364,7 @@ export function compileSources(options) {
   };
   if (options.bootstrapRevision !== undefined) {
     return compileIndependent(options.bootstrapRevision, compiler, result,
-      { bootstrapParser: pinnedXmlParser(toolchain, lock) });
+      { bootstrapParser: pinnedXmlParser(toolchain, lock), bootstrapIdentity: options.bootstrapIdentity });
   }
   if (options.libraryRevision !== undefined) {
     return compileIndependent(options.libraryRevision, compiler, result, { libraryOnly: true });
