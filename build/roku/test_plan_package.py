@@ -56,6 +56,54 @@ class PlanPackageTest(unittest.TestCase):
         self.assertEqual(transport.count("function LiveProxyPlaybackUrl()"), 1)
         self.assertNotIn("/live.m3u8", player)
 
+    def contract(self):
+        proposal = (ROOT / ".agents/workspace/build-engineering/runs"
+                    / "coord-roku-lab-preflight/corrected-source"
+                    / "first-construction-for-review.json")
+        return json.loads(proposal.read_bytes())
+
+    def save_contract(self, contract):
+        contract_path = self.work / "input contract.json"
+        contract_path.write_text(json.dumps(contract), encoding="utf-8")
+        return contract_path.name
+
+    def test_check_plan_matches_all_lab_inputs_without_authority(self):
+        contract = self.contract()
+        result = self.invoke("check-plan", contract["revision"], self.save_contract(contract))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["matched_files"], 121)
+        self.assertEqual(report["expected_files"], report["prepared_files"])
+        self.assertFalse(report["package_generated"])
+        self.assertEqual(report["authorization"], "NOT_EVALUATED")
+        self.assertEqual(len(list(self.work.iterdir())), 1)
+
+    def test_check_plan_reports_content_and_member_discrepancies(self):
+        contract = self.contract()
+        path = "components/MainScene.xml"
+        contract["inputs"][path] = {
+            "size": 1436,
+            "sha256": "218558321ee7b836c9e9be92903e993cf755aa79772ed416709e1d08f6cbfcdb",
+        }
+        contract["inputs"]["absent.xml"] = contract["inputs"].pop("NOTICE.txt")
+        result = self.invoke("check-plan", contract["revision"], self.save_contract(contract))
+        self.assertEqual(result.returncode, 1, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["matched_files"], 119)
+        self.assertEqual(report["missing"], ["absent.xml"])
+        self.assertEqual(report["unexpected"], ["NOTICE.txt"])
+        self.assertEqual(report["changed"], {path: ["size", "sha256"]})
+        self.assertEqual(len(list(self.work.iterdir())), 1)
+
+    def test_check_plan_rejects_wrong_revision(self):
+        contract = self.contract()
+        pin = contract["revision"]
+        contract["revision"] = "0" * 40
+        result = self.invoke("check-plan", pin, self.save_contract(contract))
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("revision", result.stderr.lower())
+        self.assertEqual(len(list(self.work.iterdir())), 1)
+
     def test_authority_denial_produces_no_stage(self):
         evidence = self.work / "test_evidence.json"
         evidence.write_text(json.dumps({"revision": self.revision}))
