@@ -1570,6 +1570,20 @@
       "indexed_sha256": "b39a5a75e0f8c62d2fb36353718604bdaab180dd12fe6f2d6d55ffe7e99e4d9c",
       "disposition": "retained_historical",
       "basis": "El registro candidato de Q01-04 conserva tres fallas RED y cinco pruebas GREEN del modelo puro. La verificación del digest esperado en CLI no confiere autoridad y no acredita la procedencia independiente del dict que recibe la API directa; BLD07 y CST01–CST07 siguen fuera de esta revisión."
+    },
+    {
+      "unit": "XPR-KU-00368",
+      "path": "doc/engineering/dependency-register.rst",
+      "indexed_sha256": "5a4a3df0fea97e141cf3f44cf2a44a0fd9998053ba48bcc9c9baf9422ad5cd16",
+      "disposition": "retained_historical",
+      "basis": "La recepción D03-F01 conserva una discrepancia estática del corte privado de Desktop: detectar AMF no acreditaba usar h264_amf; la rama efectiva observada por inspección caía en libx264. No se atribuye al baseline común ni acredita ejecución nativa o corrección TO-BE."
+    },
+    {
+      "unit": "XPR-KU-00387",
+      "path": "doc/engineering/dependency-register.rst",
+      "indexed_sha256": "52987f59e0e66695f64eb239c4fab8f3c5bac522d269f1de5ba9ddf5c89501f3",
+      "disposition": "retained_historical",
+      "basis": "El inventario candidato Q01-01 identifica 287 originales únicos en ocho lotes y vincula las 35 ruedas al lock. Los 250 recibidos describen el estado histórico y no se cuentan de nuevo ni prueban licencias, disponibilidad actual, admisión o cualificación nativa."
     }
   ],
   "bounded_replay": {
