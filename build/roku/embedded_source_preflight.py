@@ -47,6 +47,14 @@ def bind_preflight(revision, provider, host, library):
     )
 
 
+def prove_embedded_sources(revision, node, toolchain):
+    """Ejecuta las dos validaciones y verifica las pruebas de fuentes internas."""
+    provider = prove_provider(revision)
+    host = compile_local_receipt(revision, node, toolchain, "--bootstrap-revision")
+    library = compile_local_receipt(revision, node, toolchain, "--library-revision")
+    return bind_preflight(revision, provider, host, library)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True)
@@ -54,10 +62,7 @@ def main():
     parser.add_argument("--toolchain", required=True, type=Path)
     args = parser.parse_args()
     try:
-        provider = prove_provider(args.revision)
-        host = compile_local_receipt(args.revision, args.node, args.toolchain, "--bootstrap-revision")
-        library = compile_local_receipt(args.revision, args.node, args.toolchain, "--library-revision")
-        report = bind_preflight(args.revision, provider, host, library)
+        report = prove_embedded_sources(args.revision, args.node, args.toolchain)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         parser.error(str(error))
     print(json.dumps(report, indent=2))

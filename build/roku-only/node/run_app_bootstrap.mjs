@@ -5,9 +5,10 @@ import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { bootstrapEntry } from "../../roku/compile_sources.mjs";
 
 const [root, proof, revision, interpreter, phase = "green"] = process.argv.slice(2);
-assert.ok(root && proof && /^[0-9a-f]{40}$/.test(revision) && interpreter && ["red", "green", "allocation-red"].includes(phase));
+assert.ok(root && proof && /^[0-9a-f]{40}$/.test(revision) && interpreter && ["red", "green", "allocation-red", "bootstrap"].includes(phase));
 const receipt = JSON.parse(readFileSync(proof, "utf8"));
 assert.equal(receipt.source_revision, revision);
 assert.deepEqual(receipt.source_roots, ["xupertv-app/src", "xupertv-lib/src"]);
@@ -21,12 +22,17 @@ const verified = name => {
   return bytes.toString("utf8");
 };
 const manifest = verified("manifest");
-const scene = verified("components/MainScene.xml");
+const isBootstrap = phase === "bootstrap";
+const scene = verified(isBootstrap ? "components/BootstrapScene/BootstrapScene.xml" : "components/MainScene.xml");
 const declarations = [...scene.matchAll(/<component\s+[^>]*\bname=["']([A-Za-z][A-Za-z0-9_]*)["'][^>]*>/g)];
 assert.equal(declarations.length, 1, "Expected exactly one embedded Scene declaration");
 assert.match(declarations[0][0], /\bextends=["']Scene["']/);
 const embedded = declarations[0][1];
 let main = verified("source/Main.brs");
+if (isBootstrap) {
+  assert.equal(embedded, "BootstrapScene");
+  main = bootstrapEntry(Buffer.from(main)).toString("utf8");
+}
 for (const [original, replacement] of [
   ["sub Main()", "sub RunAppEntry()"],
   ['CreateObject("roSGScreen")', "FixtureScreen()"],
@@ -46,8 +52,8 @@ try {
   const abort = phase === "red" ? "FAIL" : "PASS";
   for (const [label, name, failCreation, expected, allocation = ""] of [
     ["embedded", embedded, false, ["PASS", "PASS", "PASS", "PASS"]],
-    ["mismatched_scene", "SyntheticMismatchedScene", false, ["FAIL", abort, abort]],
-    ["invalid_scene", embedded, true, ["PASS", abort, abort]],
+    ["mismatched_scene", "SyntheticMismatchedScene", false, ["FAIL", abort, abort, ...(isBootstrap ? ["PASS"] : [])]],
+    ["invalid_scene", embedded, true, ["PASS", abort, abort, ...(isBootstrap ? ["PASS"] : [])]],
     ["invalid_screen", embedded, false, ["PASS"], "screen"],
     ["invalid_port", embedded, false, [phase === "allocation-red" ? "FAIL" : "PASS"], "port"],
   ]) {
@@ -55,6 +61,7 @@ try {
     const declarations = [
       `function EmbeddedSceneName() as String\nreturn "${name}"\nend function`,
       `function FixtureRejectScene() as Boolean\nreturn ${failCreation}\nend function`,
+      `function ExpectNoBootstrapFallback() as Boolean\nreturn ${isBootstrap}\nend function`,
       `function FixtureFailedAllocation() as String\nreturn "${allocation}"\nend function`,
     ];
     writeFileSync(program, [main, ...fixtures, ...declarations].join("\n"));

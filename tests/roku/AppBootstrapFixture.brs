@@ -6,6 +6,9 @@ sub Main()
     else if fixture.bootstrapInvalidScene
         check_value("Invalid scene prevents showing the screen", false, fixture.bootstrapShown)
         check_value("Invalid scene prevents entering the wait loop", 0, fixture.bootstrapWaits)
+        if ExpectNoBootstrapFallback()
+            check_value("Failed BootstrapScene does not fall back to MainScene", "port:bootstrap:scene:BootstrapScene", fixture.bootstrapCalls.Join(":"))
+        end if
     end if
 end sub
 
@@ -61,7 +64,7 @@ function FixtureWait(timeout as Integer, port as Dynamic) as Object
     count = fixture.bootstrapWaits
     if count = 1
         if fixture.bootstrapInvalidScene or FixtureFailedAllocation() <> "" then return {kind:"roSGScreenEvent", closed:true, isScreenClosed:FixtureScreenClosed}
-        check_value("Bootstrap supplies the port before showing the Scene", "port:bootstrap:scene:MainScene:show", fixture.bootstrapCalls.Join(":"))
+        check_value("Bootstrap supplies the port before showing the Scene", "port:bootstrap:scene:" + EmbeddedSceneName() + ":show", fixture.bootstrapCalls.Join(":"))
         check_value("The event loop waits on its installed port", "0:bootstrap", timeout.ToStr() + ":" + port.name)
         return {kind:"roInputEvent", closed:true, isScreenClosed:FixtureScreenClosed}
     end if

@@ -53,6 +53,12 @@ def bind(revision, compiled, composed, manifests):
     }
 
 
+def source_node_environment():
+    """Usa el entorno sin inyecciones de arranque de Node."""
+    return {key: value for key, value in os.environ.items()
+            if key.upper() not in {"NODE_OPTIONS", "NODE_PATH"}}
+
+
 def compile_local_receipt(revision, node, toolchain, selection):
     """Invoca únicamente los perfiles de compilación local conocidos."""
     if selection not in ("--independent-revision", "--bootstrap-revision", "--library-revision"):
@@ -63,8 +69,7 @@ def compile_local_receipt(revision, node, toolchain, selection):
     process = subprocess.run(
         [str(node), str(compiler), "--toolchain", str(toolchain.resolve()), selection, revision],
         cwd=ROOT, stdout=subprocess.PIPE, check=True, timeout=240,
-        env={key: value for key, value in os.environ.items()
-             if key.upper() not in {"NODE_OPTIONS", "NODE_PATH"}},
+        env=source_node_environment(),
     )
     return json.loads(process.stdout)
 
