@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "scalar-red", "scalar-green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "scalar-red", "scalar-green", "blank-red", "blank-green"].includes(phase));
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const task = readFileSync(join(source, "components/Tasks/PortalRequestTask.brs"), "utf8");
 let body = task.match(/^sub PortalRequestTask\(\)[\s\S]*?^end sub\r?$/m)[0];
@@ -38,9 +38,10 @@ const support = here("TransportFixture.brs").split("sub Main()")[0]
 const temp = mkdtempSync(join(tmpdir(), "xpr-portal-terminal-"));
 try {
   const file = join(temp, "probe.brs");
-  const scalarCases = phase.startsWith("scalar-");
+  const blankCases = phase.startsWith("blank-");
+  const scalarCases = phase.startsWith("scalar-") || blankCases;
   const fixture = here("ResponseEnvelopeFixture.brs")
-    .replace("m.failures = 0", "m.failures = 0\n    m.checkScalarTypes = " + scalarCases);
+    .replace("m.failures = 0", "m.failures = 0\n    m.checkScalarTypes = " + scalarCases + "\n    m.checkBlankCodes = " + blankCases);
   writeFileSync(file, [body, responsePolicy, attemptBudget, requestCandidates, support, fixture, here("../check_value.brs")].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", temp, file], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
@@ -51,6 +52,7 @@ try {
   const expected = Array(scalarCases ? 10 : 7).fill("PASS");
   if (phase === "red") expected[0] = expected[1] = expected[2] = "FAIL";
   if (phase === "scalar-red") expected[3] = expected[4] = "FAIL";
+  if (blankCases) expected.push(...Array(2).fill(phase === "blank-red" ? "FAIL" : "PASS"));
   assert.deepEqual(outcomes, expected);
   console.log("SUMMARY " + phase + " " + outcomes.filter((status) => status === "PASS").length + "/" + expected.length);
 } finally {

@@ -33,5 +33,13 @@ sub Main()
     PortalRequestTask()
     check_value("Valid envelope after transient transport still delivers", true, accepted = m.top.rawResp)
     check_value("Existing preference change remains bounded", 1, m.localSelection)
+    if m.checkBlankCodes = true
+        for each text in ["", "   "]
+            reset_net(endpoints,[200,503])
+            m.responses = ["{""returnCode"":""" + text + """}",""]
+            PortalRequestTask()
+            check_value("Blank application code is not a provider rejection", true, m.sent.Count() = 1 and m.top.error = "invalid_response" and m.top.rawResp = "" and m.localSelection = 0)
+        end for
+    end if
     print "FAILURES=";m.failures
 end sub
