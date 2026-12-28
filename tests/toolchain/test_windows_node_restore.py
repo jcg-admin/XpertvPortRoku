@@ -55,8 +55,9 @@ class WindowsNodeRestoreTests(unittest.TestCase):
                 self.assertEqual(receipt["windows_x64_restore"], host_status)
                 self.assertEqual(receipt["product_qualification"], "NOT_RUN")
                 self.assertEqual(receipt["activation"], "NOT_GRANTED")
-                self.assertEqual((dest / "package-lock.json").read_bytes(),
-                                 (TOOLS / lot / "package-lock.json").read_bytes())
+                lock = (TOOLS / lot / "package-lock.json").read_bytes()
+                self.assertEqual((dest / "package-lock.json").read_bytes(), lock)
+                self.assertEqual(receipt["lock_sha256"], hashlib.sha256(lock).hexdigest())
                 manifest = (TOOLS / lot / "package.json").read_bytes()
                 self.assertEqual(receipt["package_manifest_sha256"], hashlib.sha256(manifest).hexdigest())
                 self.assertEqual((dest / "package.json").read_bytes(), manifest)
@@ -111,6 +112,7 @@ class WindowsNodeRestoreTests(unittest.TestCase):
     def test_changed_package_manifest_does_not_emit_receipt(self):
         with TemporaryDirectory() as folder:
             home, cache, dest = self.synthetic_restore_paths(Path(folder))
+
             def run_command(args, **options):
                 if "ci" in args:
                     manifest = dest / "package.json"

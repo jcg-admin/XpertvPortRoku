@@ -17,8 +17,8 @@ from verify_archive import require_archive
 TOOLCHAIN = Path(__file__).resolve().parent
 REPO = TOOLCHAIN.parents[1]
 LOTS = {
-    "brs": ("0.45.0", "node_modules/brs/bin/cli.js"),
-    "bsc": ("0.73.9", "node_modules/brighterscript/dist/cli.js"),
+    "brs": ("brs", "0.45.0", "node_modules/brs/bin/cli.js"),
+    "bsc": ("brighterscript", "0.73.9", "node_modules/brighterscript/dist/cli.js"),
 }
 
 
@@ -48,6 +48,29 @@ def inspect_scenegraph_inputs(node, entry, env, cwd):
     return report
 
 
+def locked_lot_inputs(lot):
+    """Contrasta los manifiestos del lote antes de ejecutar la herramienta."""
+    package, version, _ = LOTS[lot]
+    captured = {}
+    for name in ("package.json", "package-lock.json"):
+        original = TOOLCHAIN / lot / name
+        require_archive(original)
+        captured[name] = original.read_bytes()
+    try:
+        manifest = json.loads(captured["package.json"])
+        lock = json.loads(captured["package-lock.json"])
+        dependencies = manifest["dependencies"]
+        if (type(lock["lockfileVersion"]) is not int or lock["lockfileVersion"] != 3
+                or not isinstance(dependencies, dict) or set(dependencies) != {package}
+                or not isinstance(dependencies[package], str) or not dependencies[package]
+                or lock["packages"][""]["dependencies"] != dependencies
+                or lock["packages"]["node_modules/" + package]["version"] != version):
+            raise ValueError("inconsistent_node_lock")
+    except (KeyError, TypeError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise ValueError("inconsistent_node_lock") from exc
+    return captured
+
+
 def restore_lot(lot, node_home, cache, output, *, audit_scenegraph=False):
     """Usa sólo los manifiestos versionados y nunca altera el checkout."""
     if audit_scenegraph and lot != "brs":
@@ -59,6 +82,7 @@ def restore_lot(lot, node_home, cache, output, *, audit_scenegraph=False):
         raise ValueError("use_separate_offline_cache")
     if output.is_relative_to(REPO) or output.is_relative_to(node_home):
         raise ValueError("use_private_output_outside_checkout_and_sdk")
+    captured = locked_lot_inputs(lot)
     node = node_home / "node.exe"
     npm = node_home / "node_modules/npm/bin/npm-cli.js"
     for path in (node, npm):
@@ -70,9 +94,9 @@ def restore_lot(lot, node_home, cache, output, *, audit_scenegraph=False):
     check_output([node, npm, "--version"], "10.9.2", "unexpected_npm_version", env, node_home)
     output.mkdir()
     try:
-        for name in ("package.json", "package-lock.json"):
-            shutil.copyfile(TOOLCHAIN / lot / name, output / name)
-        lock = (output / "package-lock.json").read_bytes()
+        for name, raw in captured.items():
+            with (output / name).open("xb") as file:
+                file.write(raw)
         for config in ("user.npmrc", "global.npmrc"):
             (output / config).touch(exist_ok=False)
         subprocess.run(
@@ -82,9 +106,9 @@ def restore_lot(lot, node_home, cache, output, *, audit_scenegraph=False):
              "--globalconfig", str(output / "global.npmrc")],
             cwd=output, env=env, check=True, timeout=180,
         )
-        if (output / "package-lock.json").read_bytes() != lock:
+        if any((output / name).read_bytes() != raw for name, raw in captured.items()):
             raise ValueError("locked_inputs_changed")
-        version, entry = LOTS[lot]
+        _, version, entry = LOTS[lot]
         check_output([node, output / entry, "--version"], version,
                      "unexpected_tool_version", env, output)
         host_platform, host_architecture = platform.system(), platform.machine()
@@ -92,7 +116,8 @@ def restore_lot(lot, node_home, cache, output, *, audit_scenegraph=False):
         receipt = {
             "lot": lot, "node_version": "22.16.0", "npm_version": "10.9.2",
             "tool_version": version, "entry": entry, "offline": True,
-            "lock_sha256": hashlib.sha256(lock).hexdigest(),
+            "lock_sha256": hashlib.sha256(captured["package-lock.json"]).hexdigest(),
+            "package_manifest_sha256": hashlib.sha256(captured["package.json"]).hexdigest(),
             "host_platform": host_platform, "host_architecture": host_architecture,
             "windows_x64_restore": "COMPLETED" if windows_x64 else "NOT_RUN",
             "product_qualification": "NOT_RUN", "activation": "NOT_GRANTED",
