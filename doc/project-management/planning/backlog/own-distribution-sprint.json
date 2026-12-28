@@ -175,7 +175,8 @@
         "build/toolchain/windows_media_release.json",
         "build/toolchain/test_prepare_media_tools.py",
         ".agents/workspace/product-characterization/runs/coord-terminal-retry-boundaries/synthetic-media.log",
-        ".agents/workspace/product-characterization/runs/coord-recovery-ownership-intake/intake-green.log"
+        ".agents/workspace/product-characterization/runs/coord-recovery-ownership-intake/intake-green.log",
+        ".agents/workspace/build-engineering/runs/coord-portable-ci-lab.json"
       ],
       "done": "Conservar la aceptación exclusiva del integrador; normalizar automatizaciones Git y de preflight sencillas y verificar su portabilidad con las protecciones vigentes.",
       "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. El ejecutor offline y los arneses de 8f524480 tienen recibo Windows con 40 controles; no sustituye la prueba de adquisición y caché. Sigue pendiente el aprovisionamiento completo por plataforma. La incorporación offline del perfil windows-x64 reutiliza una caché verificada; faltan adquisición idempotente por red y la prueba de la caché en NTFS. Pendiente ejecutar la nueva validación de Python en PowerShell nativo. Propuesta FFmpeg/FFprobe con SHA-256 del ZIP y preparación offline probada con archivos sintéticos; falta adjudicar y ejecutar el par real. En 7b58ca63 se registraron la cohorte multimedia y dos ejecuciones de BrightScript. Se adjudicaron en 92eb592d las 362 aserciones del arnés en una campaña Windows con Node privado y adaptador versionado. P0: ejecutar sólo los controles Windows multimedia y Bridge aún aplicables al próximo corte, sin transferir la aceptación del arnés ni repetir referencias innecesarias.",
