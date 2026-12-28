@@ -297,6 +297,12 @@ decodificada. Registra si la etiqueta aparece en la ficha o al abrir
 el reproductor. Anota por separado el indicador del detalle y el
 indicador del reproductor; son etapas distintas.
 
+``VOD-005`` indica que la aplicación no abrió un formato compatible,
+no que haya medido HEVC ni que el proveedor ofrezca una versión H.264.
+Una selección vacía, una intención de reproducir y un error numérico
+del nodo Video son tres observaciones distintas. No atribuyas el
+problema a decodificación sin la evidencia correspondiente.
+
 Para una ejecución física que Dirección autorice, identifica la
 versión instalada y usa un caso anónimo de película y otro de
 episodio. Anota el primer mensaje, el tiempo aproximado, si hubo
