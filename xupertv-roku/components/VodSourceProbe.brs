@@ -83,11 +83,12 @@ sub OnVodHostPicked(event as Object)
     h = ResolveVodRouteContext(m.vodUrlIdx, m.vodUrlHeaders, m.vodHeaders)
     SetPlaybackUiState("loading")
     m.playingVod = true
-    format = m.vodVariants[m.vodVariantIdx].format
+    format = StreamFormatForUrl(url, "")
     ' El tipo HTTP sólo orienta las rutas sin extensión reconocida.
-    observed = SafeStr(src.observedFormat)
-    if observed = "mp4" or observed = "ts" or observed = "hls" or observed = "dash" or observed = "mkv"
-        if StreamFormatForUrl(url, "") = "" then format = observed
+    if format = ""
+        format = m.vodVariants[m.vodVariantIdx].format
+        observed = SafeStr(src.observedFormat)
+        if observed = "mp4" or observed = "ts" or observed = "hls" or observed = "dash" or observed = "mkv" then format = observed
     end if
     LaunchVodStream(url, h, format)
 end sub
@@ -100,8 +101,10 @@ sub PlayVodUrlAt(idx as Integer)
     retiredProbe = m.probeTask
     m.probeTask = invalid
     if retiredProbe <> invalid then retiredProbe.control = "STOP"
+    m.vodUrlIdx = idx
     h = ResolveVodRouteContext(idx, m.vodUrlHeaders, m.vodHeaders)
     SetPlaybackUiState("loading")
     m.playingVod = true
-    LaunchVodStream(m.vodUrls[idx], h, m.vodVariants[m.vodVariantIdx].format)
+    url = m.vodUrls[idx]
+    LaunchVodStream(url, h, StreamFormatForUrl(url, m.vodVariants[m.vodVariantIdx].format))
 end sub

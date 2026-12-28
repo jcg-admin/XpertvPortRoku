@@ -47,6 +47,7 @@ if (progress) {
     .map((name) => routine(home, name)));
   if (probeStop) {
     oldFixture = oldFixture.replace(routine(oldFixture, "SetVodPlaybackState"), routine(player, "SetVodPlaybackState"));
+    oldFixture = oldFixture.replace(routine(oldFixture, "StreamFormatForUrl"), routine(player, "StreamFormatForUrl"));
     parts.push(routine(read("components/VodSourceProbe.brs"), "OnVodHostPicked"));
   } else parts.push("sub OnVodHostPicked(event as Object)\nend sub");
   parts.push(...["OnPosition", "OnVideoState"].map((name) => routine(player, name)));

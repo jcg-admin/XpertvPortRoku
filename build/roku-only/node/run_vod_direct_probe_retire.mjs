@@ -26,6 +26,7 @@ const producer = phase === "producer";
 const parts = producer
   ? [routine(read("components/Tasks/VodProbeTask.brs"), "Probe")]
   : [routine(probe, "OnVodHostPicked"), routine(probe, "PlayVodUrlAt")];
+if (!producer && probe.includes("StreamFormatForUrl(")) parts.push(routine(read("components/VideoPlayer.brs"), "StreamFormatForUrl"));
 if (!producer) parts.push(`function CheckVodProbeStartup() as Boolean\nreturn ${phase.startsWith("observer-")}\nend function`);
 if (!producer) parts.push(routine(probe, "PlayVodUrl").replace('createObject("roSGNode", "VodProbeTask")', "MakeVodProbeFixture()"));
 const fixture = producer ? "VodProbeSelectionFixture.brs" : "VodDirectProbeRetireFixture.brs";

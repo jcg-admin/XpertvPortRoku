@@ -26,7 +26,7 @@ assert.equal(setup.length, 2);
 const parts = [
   launch.replace(playWrite, "RecordPlayWrite()\n    " + playWrite),
   renewal.replace(factory, "CreateFixtureRenderer()"),
-  ...["OnVideoState", "IsFormatError", "ObserveVideoRenderer", "LaunchVodStream"].map((name) => routine(player, name)),
+  ...["OnVideoState", "IsFormatError", "ObserveVideoRenderer", "LaunchVodStream", "StreamFormatForUrl"].map((name) => routine(player, name)),
   routine(read("components/VodSourceProbe.brs"), "PlayVodUrlAt"),
   routine(read("components/TsAudioPlayback.brs"), "StopTsProxy"),
   routine(read("source/VodRouteContext.brs"), "ResolveVodRouteContext"),
