@@ -714,20 +714,30 @@ sub TryStartVod()
             rejectedNativeVariant = true
         else
             eligibleVariant = true
-            exts = [{ ext: "ts", pen: 150 }]
+            baseTpl = SafeStr(k.vodUrl)
+            routeSpecs = [{ template: baseTpl, pen: 150 }]
             if LCase(SafeStr(variant.videoFormat).Trim()) = "mp4"
-                exts = [{ ext: "mp4", pen: 0 }, { ext: "ts", pen: 500 }]
+                pathEnd = Len(baseTpl) + 1
+                queryAt = Instr(1, baseTpl, "?")
+                fragmentAt = Instr(1, baseTpl, "#")
+                if queryAt > 0 and queryAt < pathEnd then pathEnd = queryAt
+                if fragmentAt > 0 and fragmentAt < pathEnd then pathEnd = fragmentAt
+                path = Left(baseTpl, pathEnd - 1)
+                if Right(path, 9) = "_media.ts"
+                    mp4Tpl = Left(path, Len(path) - 2) + "mp4" + Mid(baseTpl, pathEnd)
+                    routeSpecs = [{ template: mp4Tpl, pen: 0 }, { template: baseTpl, pen: 500 }]
+                end if
             end if
-            for each spec in exts
+            for each spec in routeSpecs
                 urls = []
                 urlHeaders = []
                 format = ""
-                for each proto in ["http://", "https://"]
+                templates = [spec.template]
+                ' El sufijo de autorización no forma parte del esquema.
+                if Left(LCase(spec.template), 7) = "http://" then templates.Push("https://" + Mid(spec.template, 8))
+                for each template in templates
                     for each cdn in cdns
-                        baseTpl = SafeStr(k.vodUrl)
-                        if proto = "https://" then baseTpl = baseTpl.Replace("http://", "https://")
-                        if spec.ext = "mp4" then baseTpl = baseTpl.Replace("_media.ts", "_media.mp4")
-                        url = v4a28(baseTpl, { host: cdn.host, code: variant.mediaCode })
+                        url = v4a28(template, { host: cdn.host, code: variant.mediaCode })
                         if url <> ""
                             if format = "" then format = StreamFormatForUrl(url)
                             urls.Push(url)
