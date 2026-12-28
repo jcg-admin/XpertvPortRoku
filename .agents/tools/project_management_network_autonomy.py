@@ -43,6 +43,16 @@ def checked(root, entry, revision=None):
     return raw.decode()
 
 
+def check_probe_sources(root, scope):
+    """Comprueba los archivos del arnés citado en la observación."""
+    runner_revision = "8f440de92ddc04540d2ea39280980178bc1acc2f"
+    audit.git(root, "merge-base", "--is-ancestor", runner_revision, "HEAD")
+    for key in ("startup_runner", "renewal_runner"):
+        checked(root, scope[key], runner_revision)
+    for key in ("startup_fixture", "renewal_fixture"):
+        checked(root, scope[key])
+
+
 def observed_rows(text, count):
     """Confirma etiquetas únicas y observables; las líneas restantes son diagnóstico."""
     rows = [(i, json.loads(line[5:])) for i, line in enumerate(text.splitlines(), 1)
@@ -71,12 +81,7 @@ def apply(root: Path, sheets, summary):
     audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
     if scope["network_used"] or scope["new_campaign_cases"] or scope["native_status"] != "NOT_RUN":
         raise ValueError("Autonomy was not exercised on native networking")
-    runner_revision = "8f440de92ddc04540d2ea39280980178bc1acc2f"
-    audit.git(root, "merge-base", "--is-ancestor", runner_revision, "HEAD")
-    for key in ("startup_runner", "renewal_runner"):
-        checked(root, scope[key], runner_revision)
-    for key in ("startup_fixture", "renewal_fixture"):
-        checked(root, scope[key])
+    check_probe_sources(root, scope)
     startup = checked(root, scope["startup"])
     startup_rows = [(i, re.fullmatch(r"PASS\s+([\w-]+)", line))
                     for i, line in enumerate(startup.splitlines(), 1) if line.startswith("PASS ")]
