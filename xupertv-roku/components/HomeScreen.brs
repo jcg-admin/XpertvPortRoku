@@ -3075,6 +3075,7 @@ sub EnterVodSeasonEpisodes()
     if m.vodSeasonRequest <> invalid or m.vodDetailLoading = true then return
     season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
     if season.seasonId = invalid or season.loaded = true
+        if season.episodes.Count() = 0 then return
         if m.vodDetailRegion <> "episodes" then RestoreVodEpisodeFocus(season)
         m.vodDetailRegion = "episodes"
         return
@@ -3128,8 +3129,10 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
                 season.episodes = episodes
                 season.loaded = true
                 season.failed = false
-                RestoreVodEpisodeFocus(season)
-                m.vodDetailRegion = "episodes"
+                if episodes.Count() > 0
+                    RestoreVodEpisodeFocus(season)
+                    m.vodDetailRegion = "episodes"
+                end if
             end if
         end if
     end if
