@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "trace-green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "trace-green", "attributes-red", "attributes-green"].includes(phase));
 const original = readFileSync(join(source, "components/Tasks/CodecProbeTask.brs"), "utf8");
 const probe = original.match(/^function ProbeHlsManifest\([^\n]*\)[\s\S]*?^end function/m)?.[0];
 assert.ok(probe);
@@ -17,7 +17,10 @@ const tests = readFileSync(new URL("../../../tests/roku/HlsMasterCodecTests.brs"
 const work = mkdtempSync(join(tmpdir(), "xpr-hls-master-codec-"));
 try {
   const program = join(work, "probe.brs");
-  const flag = `function TestManifestTrace() as Boolean\nreturn ${phase === "trace-green"}\nend function`;
+  const flag = `function TestManifestTrace() as Boolean\nreturn ${phase === "trace-green"}\nend function
+function TestManifestAttributes() as Boolean
+return ${phase.startsWith("attributes-")}
+end function`;
   writeFileSync(program, [filtered, format, tests, flag].join("\n"));
   const run = spawnSync(resolve(brs), ["-r", work, program], {encoding:"utf8", timeout:15000});
   assert.ifError(run.error);
@@ -25,7 +28,7 @@ try {
   assert.equal(run.stderr, "");
   process.stdout.write(run.stdout);
   const outcomes = [...run.stdout.matchAll(/^(PASS|FAIL) /gm)].map(m => m[1]);
-  assert.deepEqual(outcomes, phase === "red" ? ["PASS","PASS",...Array(7).fill("FAIL")] : Array(phase === "trace-green" ? 13 : 9).fill("PASS"));
+  assert.deepEqual(outcomes, phase === "red" ? ["PASS","PASS",...Array(7).fill("FAIL")] : [...Array(phase === "trace-green" ? 13 : 9).fill("PASS"), ...(phase.startsWith("attributes-") ? [phase === "attributes-red" ? "FAIL" : "PASS", phase === "attributes-red" ? "FAIL" : "PASS", "PASS"] : [])]);
   if (phase === "trace-green") {
     const observed = run.stdout.split(/\r?\n/).filter(line => line.startsWith("XPR_VOD_TRACE "))
       .map(line => JSON.parse(line.slice("XPR_VOD_TRACE ".length)));

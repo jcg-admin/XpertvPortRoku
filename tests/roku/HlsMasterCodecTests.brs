@@ -37,6 +37,14 @@ sub Main()
     CheckCodec("I-frame codec is not a normal variant", master + "#EXT-X-I-FRAME-STREAM-INF:CODECS=" + Chr(34) + "avc1" + Chr(34) + lf, "")
     CheckCodec("Descriptor without a URI is not evidence", master + StreamInfo("avc1", ""), "")
     CheckCodec("Other attributes are not CODECS", master + "#EXT-X-STREAM-INF:BANDWIDTH=1,NAME=" + Chr(34) + "avc1" + Chr(34) + lf + "variant.m3u8" + lf, "")
+    if TestManifestAttributes()
+        q = Chr(34)
+        tag = master + "#EXT-X-STREAM-INF:BANDWIDTH=1200000,"
+        tail = lf + "variant.m3u8" + lf
+        CheckCodec("Conflicting duplicate CODECS is not evidence", tag + "CODECS=" + q + "avc1.64001f" + q + ",CODECS=" + q + "hvc1.1.6.L93.B0" + q + tail, "")
+        CheckCodec("An unquoted duplicate CODECS invalidates the declaration", tag + "CODECS=" + q + "avc1.64001f" + q + ",CODECS=hev1" + tail, "")
+        CheckCodec("A comma in a quoted rendition group is not an attribute", tag + "AUDIO=" + q + "main,CODECS=preview" + q + ",CODECS=" + q + "avc1.64001f,mp4a.40.2" + q + tail, "H.264/AVC")
+    end if
     if TestManifestTrace()
         initTag = "#EXT-X-MAP:URI=" + Chr(34) + "fixture-private-init.mp4" + Chr(34) + lf
         m.top = {traceEvidence:true}
