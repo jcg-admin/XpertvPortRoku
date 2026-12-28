@@ -1,21 +1,49 @@
 """Separa localizadores históricos del árbol físico de trabajo."""
 
+from pathlib import PurePosixPath
+import subprocess
+
 HISTORICAL_APP = "XuperTV Roku vmanguangua fixed"
 CURRENT_APP = "xupertv-roku"
 APP_ROOTS = (HISTORICAL_APP, CURRENT_APP)
+SPLIT_ROOTS = ("xupertv-app/src", "xupertv-lib/src")
+SOURCE_ROOTS = APP_ROOTS + SPLIT_ROOTS
 
 
-def app_relative(path):
-    """Devuelve un localizador de paquete sin alterar la referencia recibida."""
-    root, separator, relative = path.partition("/")
-    if not separator or root not in APP_ROOTS or not relative:
-        raise ValueError(f"Not an application source locator: {path}")
+def layout(present):
+    """Distingue un árbol histórico del par de raíces, sin admitir mezclas."""
+    roots = tuple(name for name in SOURCE_ROOTS if name in present)
+    if roots == SPLIT_ROOTS or (len(roots) == 1 and roots[0] in APP_ROOTS):
+        return roots
+    raise ValueError(f"Expected exactly one application layout: {roots}")
+
+
+def worktree_roots(root):
+    for prefix in SOURCE_ROOTS:
+        path = root / prefix
+        if path.is_symlink() or ((root / prefix.split("/")[0]).is_symlink()):
+            raise ValueError(f"Indirect application root: {prefix}")
+    return layout({name for name in SOURCE_ROOTS if (root / name).is_dir()})
+
+
+def scoped_relative(relative):
+    if (not relative or any(part in ("", ".", "..") for part in relative.split("/"))
+            or "\\" in relative or PurePosixPath(relative).is_absolute()):
+        raise ValueError(f"Invalid package-relative source: {relative}")
     return relative
 
 
+def app_relative(locator):
+    """Devuelve un localizador de paquete sin alterar la referencia recibida."""
+    for name in SOURCE_ROOTS:
+        if locator.startswith(name + "/"):
+            return scoped_relative(locator[len(name) + 1:])
+    raise ValueError(f"Not an application source locator: {locator}")
+
+
 def current_path(root, locator):
-    """Proyecta sólo la raíz conocida; rechaza dos árboles coexistentes."""
-    if locator.partition("/")[0] not in APP_ROOTS:
+    """Localiza un único archivo en la proyección física vigente."""
+    if not any(locator.startswith(name + "/") for name in SOURCE_ROOTS):
         return root / locator
     relative = app_relative(locator)
     if relative in ("installer/XuperTvBridge.cs", "installer/XuperTvInstaller.cs"):
@@ -23,23 +51,62 @@ def current_path(root, locator):
 
         component = "bridge" if relative.endswith("Bridge.cs") else "installer"
         return desktop_source_path(root, component)
-    candidates = [name for name in APP_ROOTS if (root / name).is_dir()]
-    if len(candidates) != 1:
-        raise ValueError(f"Expected exactly one current application root: {candidates}")
-    return root / candidates[0] / app_relative(locator)
+    roots = worktree_roots(root)
+    candidates = [root / name / relative for name in roots]
+    located = [path for path in candidates if path.exists() or path.is_symlink()]
+    if len(located) > 1:
+        raise ValueError(f"Ambiguous application source: {relative}")
+    return located[0] if located else candidates[0]
+
+
+def git(root, *args):
+    return subprocess.check_output(["git", "-C", str(root), *args])
 
 
 def revision_app(root, revision):
-    """Localiza la raíz exacta de un objeto Git sin tocar el checkout."""
-    import subprocess
-
-    listing = subprocess.check_output(
-        ["git", "-C", str(root), "ls-tree", "--name-only", "-z", revision, "--", *APP_ROOTS]
-    ).decode().split("\0")
-    matches = [name for name in listing if name]
+    """Localiza la raíz exacta de un objeto histórico sin tocar el checkout."""
+    listing = git(root, "ls-tree", "--name-only", "-z", revision, "--", *APP_ROOTS)
+    matches = list(filter(None, listing.decode().split("\0")))
     if len(matches) != 1:
         raise ValueError(f"Expected one application root in {revision}: {matches}")
     return matches[0]
+
+
+def source_inventory(paths):
+    """Relaciona la identidad pkg-relative con un solo archivo físico."""
+    by_relative = {}
+    for physical in paths:
+        relative = app_relative(physical)
+        if relative in by_relative:
+            raise ValueError(f"Ambiguous application source: {relative}")
+        by_relative[relative] = physical
+    return by_relative
+
+
+def revision_source_inventory(root, revision):
+    """Lee el mapa de un objeto Git, sin redirigirlo al checkout vigente."""
+    entries = git(root, "ls-tree", "-r", "-z", revision, "--", *SOURCE_ROOTS)
+    paths, prefixes = [], set()
+    for entry in filter(None, entries.decode().split("\0")):
+        identity, path = entry.split("\t", 1)
+        if identity.split()[0] not in ("100644", "100755"):
+            raise ValueError(f"Indirect application source: {path}")
+        prefixes.update(name for name in SOURCE_ROOTS if path.startswith(name + "/"))
+        paths.append(path)
+    layout(prefixes)
+    return source_inventory(paths)
+
+
+def worktree_source_inventory(root):
+    """Examina archivos efectivos, incluidos los cambios todavía en staging."""
+    paths = []
+    for name in worktree_roots(root):
+        for path in (root / name).rglob("*"):
+            if path.is_symlink():
+                raise ValueError(f"Indirect application source: {path}")
+            if path.is_file():
+                paths.append(path.relative_to(root).as_posix())
+    return source_inventory(paths)
 
 
 DESKTOP_TRANSITION_RECEIPT = (

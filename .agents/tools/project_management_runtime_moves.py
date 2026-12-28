@@ -5,7 +5,10 @@ import json
 import re
 
 import project_management_reconciliation as audit
-from project_management_source_paths import HISTORICAL_APP, app_relative, current_path, revision_app
+from project_management_source_paths import (
+    HISTORICAL_APP, app_relative, current_path, revision_app,
+    revision_source_inventory, worktree_source_inventory,
+)
 
 NAMING_BASELINE = "69a48df9a95c779652c1e588a9632bfeff833018"
 NAMING_RECEIPT = ".agents/workspace/product-characterization/runs/coord-roku-naming-contract/receipt.json"
@@ -266,12 +269,12 @@ def verified_source_revision(root):
         if locator in (VALUE_SPRINT_RECEIPT, GRID_CODEC_TIMER_RECEIPT, DETAIL_CODEC_OWNER_RECEIPT, GRID_PROBE_DONE_RECEIPT, GRID_PROBE_RESULT_RECEIPT, ACTIVE_PROXY_HANDOFF_RECEIPT, DISPLAY_MODE_OWNER_RECEIPT, LIVE_STATUS_NOTICE_RECEIPT, SUBTITLE_DELAY_START_RECEIPT):
             check_mixed_characterization(root, receipt, {})
         revision = current
-    tree = revision_app(root, revision)
-    inventory = audit.git(root, "ls-tree", "-r", "--name-only", "-z", revision, "--", tree)
-    expected = {item for item in inventory.decode().split("\0") if item}
-    actual = {p.relative_to(root).as_posix() for p in (root / tree).rglob("*") if p.is_file()}
-    if expected != actual or any((root / name).read_bytes() != audit.git(root, "show", f"{revision}:{name}")
-                                 for name in expected):
+    expected = revision_source_inventory(root, revision)
+    actual = worktree_source_inventory(root)
+    if expected.keys() != actual.keys() or any(
+        (root / actual[key]).read_bytes() != audit.git(root, "show", f"{revision}:{path}")
+        for key, path in expected.items()
+    ):
         raise ValueError("Current product source differs from the verified source receipts")
     return revision
 
