@@ -48,6 +48,16 @@ class EmbeddedPhaseContractTest(unittest.TestCase):
                 self.verify(self.outer, "outer")
             self.assertEqual(gate.call_count, 2)
 
+    def test_outer_delegation_uses_the_outer_digest_and_rejects_valid_shape_duplicates(self):
+        raw = json.dumps(self.outer).encode()
+        duplicated = b'{"phase":"inner",' + raw[1:]
+        with patch("embedded_phase_contract.require_roku_gate") as gate:
+            with self.assertRaisesRegex(ValueError, "Duplicate"):
+                self.verify(self.outer, "outer", raw=duplicated)
+            gate.assert_not_called()
+            self.assertIsNone(self.verify(self.outer, "outer", raw=raw))
+            gate.assert_called_once_with(self.evidence, self.revision, sha256(raw).hexdigest())
+
     def test_gate_denial_is_not_converted_to_success(self):
         with patch("embedded_phase_contract.require_roku_gate", side_effect=ValueError("Denied")):
             with self.assertRaisesRegex(ValueError, "Denied"):
