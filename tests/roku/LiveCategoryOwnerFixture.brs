@@ -130,6 +130,7 @@ sub Main()
     if IncludeStartupMalformedCase() then VerifyStartupMalformedReply()
     if IncludeEmptyEnvelopeCase() then VerifyEmptyEnvelope()
     if IncludeStartupTaskCase() then VerifyStartupTaskFailure()
+    if IncludeEmptyCacheCase() then VerifyRevisitAfterEmpty()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -207,4 +208,22 @@ sub VerifyStartupTaskFailure()
     m.noNextStartupCategory = true
     LoadItemsForCurrentCategory()
     check_value("Exhausted startup reports failure and releases startup state", true, not m.startupActive and m.startupAttempts = 2 and m.errorCount = 1)
+end sub
+
+sub VerifyRevisitAfterEmpty()
+    m.NAV = [{id:"vivo"}]
+    m.navIdx = 0
+    m.catIdx = 0
+    m.categories = [{id:23, favorite:false}]
+    m.itemCache = {}
+    m.networkCalls = 0
+    m.startupActive = false
+    m.futureTask = {id:"initial", IsSameNode:SameNode, ObserveField:ObserveFixtureTask}
+    LoadItemsForCurrentCategory()
+    OnItemsResp({owner:m.futureTask, value:{channelList:[]}, GetRoSGNode:EventNode, GetData:EventData})
+    m.futureTask = {id:"revisit", IsSameNode:SameNode, ObserveField:ObserveFixtureTask}
+    LoadItemsForCurrentCategory()
+    check_value("Revisiting an empty Live category asks for current channels", true, m.networkCalls = 2 and m.itemTask <> invalid and m.gridState = "loading")
+    OnItemsResp({owner:m.futureTask, value:{channelList:[{id:"now-available"}]}, GetRoSGNode:EventNode, GetData:EventData})
+    check_value("Channels that appear later can replace the cached empty category", true, m.gridState = "ready" and m.items.Count() = 1 and m.items[0].id = "now-available")
 end sub
