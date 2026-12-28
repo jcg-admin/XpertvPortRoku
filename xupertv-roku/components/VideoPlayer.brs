@@ -2612,7 +2612,10 @@ sub SwitchVodVariantByIndex(targetIdx as Integer, audioLabel = invalid as Dynami
     if m.video <> invalid then m.video.control = "stop"
     SetVodPlaybackState("PLAYBACK_LOADING")
     SetPlaybackUiState("loading")
-    if codec <> "" then m.top.detectedVideoCodec = codec
+    ' Los formatos observados pertenecían al Video de la variante anterior.
+    m.top.detectedVideoCodec = codec
+    m.top.detectedVideoFormat = ""
+    m.top.detectedAudioFormat = ""
     UpdateVodOsdMeta()
     if supported = false
         TryStartVodViaBridge(vSel)
