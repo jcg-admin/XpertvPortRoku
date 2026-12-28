@@ -55,7 +55,8 @@ def main():
                        "        private static bool IsHlsSessionCurrent", hls_end)
     fragment = (fragment.replace("DateTime.UtcNow", "FixtureUtcNow")
                 .replace("Thread.Sleep(40)", "WaitForFixtureFile(40)")
-                .replace("Stopwatch.StartNew(); // HLS elapsed", "StartFixtureFileClock();"))
+                .replace("hlsWait.ElapsedMilliseconds",
+                         "(onFixtureWait == null ? hlsWait.ElapsedMilliseconds : fixtureElapsed)"))
     reader = src.with_name("BridgeHlsFileReads.cs")
     if reader.is_file():
         shared_reads = reader.read_text(encoding="utf-8-sig")

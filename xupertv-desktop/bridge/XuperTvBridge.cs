@@ -598,14 +598,10 @@ namespace XuperTvBridge
             }
 
             string full = Path.Combine(dirNow, file);
-            DateTime waitUntil = DateTime.UtcNow.AddSeconds(4);
-            while (!File.Exists(full) && DateTime.UtcNow < waitUntil && running && !activeExited)
+            var hlsWait = Stopwatch.StartNew();
+            while (!File.Exists(full) && hlsWait.ElapsedMilliseconds < 4000 &&
+                CanWaitForHlsFile(owner, sid, dirNow))
             {
-                lock (procLock)
-                {
-                    if (!BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner) ||
-                        !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow)) break;
-                }
                 Thread.Sleep(40);
             }
             bool expired;
@@ -670,6 +666,15 @@ namespace XuperTvBridge
             else
             {
                 SendText(ns, 503, "text/plain", playlist ? "Playlist busy" : "Segment busy");
+            }
+        }
+
+        private bool CanWaitForHlsFile(long owner, string sid, string directory)
+        {
+            lock (procLock)
+            {
+                return !activeExited && BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner) &&
+                    IsHlsSessionCurrent(activeSid, activeDir, sid, directory);
             }
         }
 
