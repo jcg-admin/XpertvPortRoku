@@ -38,6 +38,7 @@ sub Main()
     CheckAlternateNativeRoute("https://fixture.invalid/list.m3u8", "hls")
     if CheckOpaqueAlternateProbe() then CheckOpaqueFallback()
     if CheckCrossVariantProbe() then CheckCrossVariantDeadline()
+    if CheckAlternateProbeDeadline() then CheckSilentAlternateDeadline()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -200,4 +201,71 @@ sub CheckCrossVariantDeadline()
     fallback = m.vodFallbackTimer
     OnVodFallbackTimer(ProbeNotice(fallback, ""))
     check_value("An eligible explicit manifest still reaches native Video after expiry", true, m.playWrites = 1 and m.video.content.streamformat = "hls" and m.vodDirectHeaders.testContext = "variant-four" and GetGlobalAA().probeCreates = 2 and m.fixtureBridgeCalled <> true)
+end sub
+
+function FixtureAlternateDeadline() as Object
+    timer = FixtureFallbackTimer()
+    timer.ObserveField = TrackAlternateDeadline
+    return timer
+end function
+function TrackAlternateDeadline(field as String, callback as String) as Boolean
+    return field = "fire" and callback = "OnVodAlternateProbeDeadline" and GetGlobalAA().rejectDeadlineRegistration <> true
+end function
+sub CheckSilentAlternateDeadline()
+    SetupOpaqueFallback()
+    m.vodUrls[2] = "https://fixture.invalid/later.m3u8"
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    owner = m.probeTask
+    deadline = m.vodAltProbeDeadline
+    check_value("An installed opaque probe owns a UI substitute for a missing Task response", true, deadline <> invalid)
+    if not HasAlternateProbeDeadline() then return
+    check_value("The owned deadline records the same attempted Task and index", true, deadline.timer.control = "start" and deadline.timer.duration = 6 and deadline.task.IsSameNode(owner) and deadline.index = 1 and deadline.generation = m.vodGen and deadline.attempt = m.vodProbeAttempt)
+    retiredTimer = FixtureAlternateDeadline()
+    OnVodAlternateProbeDeadline(ProbeNotice(retiredTimer, ""))
+    check_value("A foreign timer cannot steal a pending probe", true, owner.IsSameNode(m.probeTask) and deadline.timer.IsSameNode(m.vodAltProbeDeadline.timer))
+    GetGlobalAA().elapsed = 4500
+    OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
+    check_value("An early fire reuses only the actual remaining time", true, deadline.timer.duration = 1.5 and owner.IsSameNode(m.probeTask))
+    GetGlobalAA().elapsed = 6000
+    OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
+    check_value("A silent Task is stopped; a later explicit path stays eligible", true, owner.control = "STOP" and m.probeTask = invalid and m.vodAltProbeDeadline = invalid and m.playWrites = 1 and m.vodUrlIdx = 2 and m.video.content.streamformat = "hls" and GetGlobalAA().probeCreates = 1)
+    OnVodHostPicked(ProbeNotice(owner, "https://fixture.invalid/opaque"))
+    OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
+    check_value("Late Task and duplicate deadline cannot install again", 1, m.playWrites)
+    SetupOpaqueFallback()
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    deadline = m.vodAltProbeDeadline
+    owner = m.probeTask
+    RetireVodSelection()
+    GetGlobalAA().elapsed = 6000
+    OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
+    OnVodHostPicked(ProbeNotice(owner, "https://fixture.invalid/opaque"))
+    check_value("Cancellation retires both owners without resurrecting the spinner or route", true, deadline.timer.control = "stop" and owner.control = "STOP" and m.vodAltProbeDeadline = invalid and m.probeTask = invalid and m.playWrites = 0)
+    SetupOpaqueFallback()
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    owner = m.probeTask
+    deadline = m.vodAltProbeDeadline
+    owner.sourceOutcome = "access_denied"
+    m.vodUrls[2] = "https://fixture.invalid/later.m3u8"
+    GetGlobalAA().elapsed = 6000
+    OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
+    check_value("A denial already published by the owned Task remains terminal", true, m.vodPlaybackState = "PLAYBACK_FAILED" and m.playWrites = 0 and GetGlobalAA().probeCreates = 1)
+    SetupOpaqueFallback()
+    GetGlobalAA().rejectDeadlineRegistration = true
+    m.vodUrls[2] = "https://fixture.invalid/later.m3u8"
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    check_value("Without timer observation only an explicit alternate may start", true, m.vodAltProbeDeadline = invalid and m.probeTask = invalid and GetGlobalAA().probeCreates = 1 and m.playWrites = 1 and m.video.content.streamformat = "hls")
+    SetupOpaqueFallback()
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    check_value("Without timer observation and without explicit routes fail terminally", true, m.vodPlaybackState = "PLAYBACK_FAILED" and m.top.state = "error" and m.playWrites = 0 and GetGlobalAA().probeCreates = 1)
+    GetGlobalAA().rejectDeadlineRegistration = false
+    SetupOpaqueFallback()
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    deadline = m.vodAltProbeDeadline
+    m.vodGen = m.vodGen + 1
+    GetGlobalAA().elapsed = 6000
+    OnVodAlternateProbeDeadline(ProbeNotice(deadline.timer, ""))
+    check_value("An old generation cannot use its timer to advance a new selection", true, m.playWrites = 0 and m.vodUrlIdx = 1 and m.vodPlaybackState = "PLAYBACK_LOADING")
+    RetireVodSelection()
+    check_value("Explicit retirement still cleans up the old generation timer", true, deadline.timer.control = "stop" and m.vodAltProbeDeadline = invalid)
 end sub

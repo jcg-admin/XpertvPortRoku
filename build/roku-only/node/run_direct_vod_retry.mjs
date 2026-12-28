@@ -25,12 +25,19 @@ const setup = readFileSync(new URL("TerminalVideoRenewalFixture.brs", import.met
 assert.equal(setup.length, 2);
 const probeSource = read("components/VodSourceProbe.brs");
 const cross = phase.startsWith("cross-");
-const opaqueCase = phase.startsWith("opaque-") || cross;
+const deadline = phase.startsWith("deadline-");
+const watchdogReady = probeSource.includes("sub OnVodAlternateProbeDeadline(");
+const opaqueCase = phase.startsWith("opaque-") || cross || deadline;
 const withVariantRecovery = probeSource.includes('\n    if TryNextVodVariant("hosts_agotados") then return');
 const crossReady = cross && withVariantRecovery;
 const recovery = cross || withVariantRecovery ? read("components/VodVariantRecovery.brs") : "";
 const withAlternateProbe = probeSource.includes("sub ProbeVodAlternateRoute(");
 const parts = [
+  `function CheckAlternateProbeDeadline() as Boolean\nreturn ${deadline}\nend function`,
+  `function HasAlternateProbeDeadline() as Boolean\nreturn ${watchdogReady}\nend function`,
+  ...(watchdogReady ? [routine(probeSource, "OnVodAlternateProbeDeadline"),
+    routine(probeSource, "RetireVodAlternateProbeDeadline"),
+    routine(probeSource, "ArmVodAlternateProbeDeadline").replace('CreateObject("roSGNode", "Timer")', "FixtureAlternateDeadline()")] : []),
   `function CheckCrossVariantProbe() as Boolean\nreturn ${cross}\nend function`,
   `function HasCrossVariantProbe() as Boolean\nreturn ${crossReady}\nend function`,
   ...(cross || withVariantRecovery ? [routine(recovery, "TryNextVodVariant").replace('CreateObject("roSGNode", "Timer")', "FixtureFallbackTimer()"),
@@ -75,6 +82,8 @@ try {
   if (opaqueCase && withAlternateProbe) expected.push(...Array(9).fill("PASS"));
   if (cross) expected.push(phase === "cross-red" ? "FAIL" : "PASS");
   if (crossReady) expected.push(...Array(3).fill("PASS"));
+  if (deadline) expected.push(phase === "deadline-red" ? "FAIL" : "PASS");
+  if (deadline && watchdogReady) expected.push(...Array(11).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));
