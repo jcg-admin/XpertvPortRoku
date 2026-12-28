@@ -1,0 +1,24 @@
+name: Public verification
+
+on:
+  push:
+    branches: [xpr-coord-operational-milestone]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check POSIX shell
+        run: shellcheck -s sh build/ci/verify.sh build/ci/lab.sh build/roku/plan_package.sh
+      - name: Verify integrated sources and the lab input plan
+        env:
+          INTEGRATION_BASE: ${{ github.event.before }}
+        run: sh build/ci/verify.sh "$INTEGRATION_BASE"

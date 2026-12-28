@@ -32,7 +32,13 @@ class PublicVerificationTest(unittest.TestCase):
         script.parent.mkdir(parents=True)
         script.write_bytes(ENTRY.read_bytes())
         probe = self.root / "python probe"
-        probe.write_bytes(b"#!/bin/sh\nprintf 'python %s\\n' \"$*\"\n")
+        probe.write_bytes(
+            b"#!/bin/sh\n"
+            b"if [ \"$2\" = -c ]; then\n"
+            b"    echo e79c2c9131831bb86ba0aeb19a9bca3dca6f738d\n"
+            b"else\n    printf 'python %s\\n' \"$*\"\nfi\n"
+        )
+        probe.chmod(0o755)
         wrapper = self.root / "build/roku/plan_package.sh"
         wrapper.parent.mkdir()
         wrapper.write_bytes(b"#!/bin/sh\nprintf 'plan %s\\n' \"$*\"\n")
