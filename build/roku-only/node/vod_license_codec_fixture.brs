@@ -28,5 +28,23 @@ sub Main()
     m.bridgeCalls = 0
     TryStartVod()
     check_value("Unclassified playable candidate is not suppressed", 1, m.directCalls)
+    if CheckConflictingVariantMetadata()
+        conflicted = Movie("conflicted", "avc1", "mp4")
+        conflicted.encodeFormat = "HEVC"
+        consistent = Movie("consistent", "avc1", "mp4")
+        consistent.encodeFormat = "H.264"
+        mixed = ExtractVodLicense({episodeList:[{totalMovieList:[{movieList:[conflicted,consistent]}]}]})
+        check_value("Conflicting direct variant codec hints do not label the source as HEVC", "", mixed.variants[0].codec)
+        check_value("Matching codec hints retain their H.264 label", "H.264/AVC", mixed.variants[1].codec)
+        m.vodLicense = {variants:[mixed.variants[0]], subs:[], duration:12}
+        m.slbDataVod = {}
+        m.hardwareInfo = {avc:true,hevc:false}
+        m.host = ""
+        m.top = {}
+        m.directCalls = 0
+        m.bridgeCalls = 0
+        TryStartVod()
+        check_value("An AVC-only model preserves a direct attempt for uncertain variant metadata", true, m.directCalls = 1 and m.bridgeCalls = 0 and m.vodVariants[0].format = "mp4")
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub

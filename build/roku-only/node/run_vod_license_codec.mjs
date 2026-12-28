@@ -11,7 +11,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "red-conflict", "green-conflict"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -31,7 +31,9 @@ if (player.includes("ReadVideoBridgeHost(")) {
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-unknown-"));
 try {
   const file = join(dir, "probe.brs");
-  writeFileSync(file, [...parts, support, here("vod_license_codec_fixture.brs"),
+  const conflict = phase.endsWith("-conflict");
+  const fixtureSwitch = `function CheckConflictingVariantMetadata() as Boolean\nreturn ${conflict}\nend function`;
+  writeFileSync(file, [fixtureSwitch, ...parts, support, here("vod_license_codec_fixture.brs"),
     here("../../../tests/roku/check_value.brs")].join("\n"));
   const r = spawnSync(resolve(brs), ["-r", dir, file], {encoding:"utf8",timeout:15000});
   assert.ifError(r.error);
@@ -41,8 +43,9 @@ try {
   const checks = [...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((entry) => entry[1]);
   const expected = Array(10).fill("PASS");
   if (phase === "red") expected[0] = expected[1] = expected[9] = "FAIL";
+  if (conflict) expected.push(...(phase === "red-conflict" ? ["FAIL", "PASS", "FAIL"] : Array(3).fill("PASS")));
   assert.deepEqual(checks, expected);
-  console.log(`SUMMARY ${phase} ${checks.filter((status) => status === "PASS").length}/10`);
+  console.log(`SUMMARY ${phase} ${checks.filter((status) => status === "PASS").length}/${expected.length}`);
 } finally {
   rmSync(dir, {recursive:true,force:true});
 }
