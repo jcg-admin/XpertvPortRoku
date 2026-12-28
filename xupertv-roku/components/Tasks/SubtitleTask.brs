@@ -119,7 +119,9 @@ function ParseSrt(text as String) as Object
     tagRx   = CreateObject("roRegex", "<[^>]+>|\{[^}]*\}", "")
     ' Normaliza CRLF primero para conservar un solo salto por línea.
     normalizedText = text.Replace(Chr(13) + Chr(10), Chr(10)).Replace(Chr(13), Chr(10))
-    blocks = blockRx.Split(normalizedText)
+    ' La lectura directa como texto también puede entregar la marca inicial.
+    leadingBomRx = CreateObject("roRegex", "^" + Chr(65279), "")
+    blocks = blockRx.Split(leadingBomRx.Replace(normalizedText, ""))
     needsSort = false
     for each block in blocks
         cue = ParseBlock(block, lineRx, tsRx, tagRx)
