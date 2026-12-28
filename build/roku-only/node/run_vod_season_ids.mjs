@@ -46,7 +46,7 @@ try {
     const events = lines.map(line => JSON.parse(line.slice("XPR_VOD_TRACE ".length)));
     assert.deepEqual(events, [
       {stage:"detail", result:"accepted", description:true, synopsis:true, chosen:"description",
-        source:"detail", directory_received:4, directory_admitted:3, episodes_received:1, episodes_admitted:1},
+        source:"detail", directory_received:4, directory_admitted:3, episodes_received:4, episodes_admitted:1},
       {stage:"season", result:"invalid_response", received:1, admitted:0},
       {stage:"season", result:"accepted", received:2, admitted:1},
       {stage:"detail", result:"accepted", description:false, synopsis:false, chosen:"synopsis",

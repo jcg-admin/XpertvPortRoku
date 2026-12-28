@@ -61,10 +61,10 @@ sub Main()
     m.content = {} : m.rail = {} : m.top = {SetFocus:SetFocus}
     m.vodDetailOverlay = {GetChildren:Children, RemoveChildren:RemoveChildren}
     StartVodDetailRequest("series-root","0")
-    listing = {assetData:{description:"synthetic-private description", synopsis:"synthetic-private synopsis", posterUrl:"https://fixture.invalid/image", seasonNumber:1, simpleProgramList:[{contentId:"chapter-one",seasonNumber:1}],sameSeasonSeriesList:[{contentId:"series-root",seasonNumber:1},{contentId:"season-two",seasonNumber:2},{contentId:"season-three",seasonNumber:3},{contentId:"blocked",seasonNumber:3,isLock:true}]}}
+    listing = {assetData:{description:"synthetic-private description", synopsis:"synthetic-private synopsis", posterUrl:"https://fixture.invalid/image", seasonNumber:1, simpleProgramList:[{contentId:"embedded-locked",seasonNumber:1,isLock:true},{contentId:"embedded-restricted",seasonNumber:1,restricted:"1"},{contentId:"chapter-one",seasonNumber:1},{contentId:"embedded-malformed",seasonNumber:1,restricted:{bad:true}}],sameSeasonSeriesList:[{contentId:"series-root",seasonNumber:1},{contentId:"season-two",seasonNumber:2},{contentId:"season-three",seasonNumber:3},{contentId:"blocked",seasonNumber:3,isLock:true}]}}
     OnVodDetailResp(Reply(m.detailTask, listing))
     check_value("The directory adds a remote season but excludes locked seasons", true, m.vodDetailSeasons.Count() = 3)
-    check_value("The initial chapter stays available with no speculative load", true, m.vodDetailSeasons[0].episodes[0].contentId = "chapter-one" and FormatJson(m.requests) = "[""series-root""]")
+    check_value("Only the eligible embedded chapter stays available without a request", true, m.vodDetailSeasons[0].episodes.Count() = 1 and m.vodDetailSeasons[0].episodes[0].contentId = "chapter-one" and FormatJson(m.requests) = "[""series-root""]")
     HandleVodDetailKey("down")
     HandleVodDetailKey("OK")
     retired = m.detailTask
