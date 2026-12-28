@@ -25,6 +25,7 @@ internal sealed partial class Replay
     private const int WarnGold = 1;
     private const int AccentBlue = 2;
     private readonly TextControl lblStatus = new TextControl();
+    private readonly TextControl lblPortStatus = new TextControl();
     private readonly TextControl btnToggle = new TextControl();
     private readonly List<string> stopOrder = new List<string>();
 
@@ -151,6 +152,11 @@ internal sealed partial class Replay
         currentStop.RequestStop("retiring");
         Check(currentStop.responseCode == 409 && currentStop.posted.Count == 0,
             "Rejected STOP does not post a presentation");
+        var other = new Replay { failBeforeBinding = true };
+        other.StartServer();
+        Check(other.lblPortStatus.Text == "Puerto TCP local 8787: ocupado por otro servicio" &&
+            !other.running && other.stopOrder.Count == 0,
+            "Port occupied by another listener is distinct and never closes it");
         return 0;
     }
 }
