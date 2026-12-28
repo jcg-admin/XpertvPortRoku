@@ -14,6 +14,10 @@ CAUSES = {"declared", "hardware", "quality", "external_group", "origin",
 
 def parse_line(line):
     """No devuelve texto crudo, URLs, mediaCode, serial, headers ni rutas."""
+    if line == "XPR_NATIVE_VOD_HANDOFF":
+        return {"kind": "vod_handoff"}
+    # Las marcas anteriores conservan el recorte de espacios de consola.
+    line = line.strip()
     if line.startswith("XPR_LAB_LIFECYCLE "):
         return lab_lifecycle_line(line.removeprefix("XPR_LAB_LIFECYCLE "))
     if line.startswith("XPR_NATIVE_CAUSE "):
@@ -254,7 +258,7 @@ class Console:
                             dropping = True
                         if i < len(parts) - 1:
                             if not dropping:
-                                row = parse_line(buf.decode("utf-8", "replace").strip())
+                                row = parse_line(buf.decode("utf-8", "replace").removesuffix("\r"))
                                 if row:
                                     with self.lock:
                                         self.events.append((time.monotonic(), row))
