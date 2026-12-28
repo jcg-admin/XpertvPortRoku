@@ -72,7 +72,8 @@ function Hardware_CodecSupported(info as Object, codecLabel as String) as Dynami
 end function
 function Hardware_VariantSupported(info as Object, codecLabel as String, height as Dynamic) as Dynamic
     family = Hardware_CodecSupported(info, codecLabel)
-    if info = invalid or codecLabel <> "H.265/HEVC" then return family
+    if info = invalid then return family
+    if codecLabel <> "H.265/HEVC" and codecLabel <> "H.264/AVC" then return family
     heightType = Type(height)
     if heightType <> "Integer" and heightType <> "LongInteger" and heightType <> "roInt" and heightType <> "roLongInteger" then return family
     if height > 1080
@@ -83,6 +84,7 @@ function Hardware_VariantSupported(info as Object, codecLabel as String, height 
             if model = "3930X" or model = "3930EU" or model = "3930RW" then return false
         end for
     end if
+    if codecLabel <> "H.265/HEVC" then return family
     if height = 1080
         mainProfile = info.hevcMain1080
         mainTenProfile = info.hevcMain10At1080
