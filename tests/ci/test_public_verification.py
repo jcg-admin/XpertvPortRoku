@@ -121,6 +121,13 @@ class PublicVerificationTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn(".agents/tools/git_gate.py " + self.base + "..", result.stdout)
         self.assertIn("plan check-plan e79c2c9131831bb86ba0aeb19a9bca3dca6f738d", result.stdout)
+        controls = (
+            "unittest discover -s .agents/tools/tests -p test_git*.py",
+            "unittest discover -s .agents/tools/tests -p test_integrate_bundles.py",
+        )
+        for control in controls:
+            self.assertIn(control, result.stdout)
+            self.assertLess(result.stdout.index(control), result.stdout.index("plan check-plan"))
         self.assertNotIn("plan package ", result.stdout)
         self.assertNotIn("provision.sh ", result.stdout)
 
