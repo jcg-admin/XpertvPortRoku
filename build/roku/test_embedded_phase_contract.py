@@ -26,7 +26,7 @@ class EmbeddedPhaseContractTest(unittest.TestCase):
                       compile_profile_sha256="b" * 64)
         host = dict(common, scope="roku_bootstrap_host_source_compile", project="xupertv-app",
                     entry_scene="BootstrapScene", library_archive_present=False, entry_transform="identity",
-                    tracked_main_sha256="d" * 64, compiled_main_sha256="d" * 64)
+                    tracked_main_sha256="d" * 64, compiled_main_sha256="d" * 64, manifest_sha256="d" * 64)
         library = dict(common, scope="roku_library_project_source_compile", project="xupertv-lib",
                        manifest_sha256="e" * 64, library_root_sha256="f" * 64)
         provider = dict(scope="roku_library_provider_source_proof", source_revision=revision,
@@ -56,6 +56,8 @@ class EmbeddedPhaseContractTest(unittest.TestCase):
     def verify(self, record, phase, *, raw=None, revision=None, **observed):
         if raw is None:
             raw = json.dumps(record).encode()
+        observed.setdefault("observed_source_plan", self.plan_bytes)
+        observed.setdefault("observed_recipe", self.recipe_bytes)
         return verify_embedded_phase(raw, expected_phase=phase, **observed,
                                      revision=self.revision if revision is None else revision,
                                      gate_evidence=self.evidence)
@@ -122,9 +124,9 @@ class EmbeddedPhaseContractTest(unittest.TestCase):
 
     def test_wrong_observed_bytes_stop_before_delegate(self):
         with patch("embedded_phase_contract.require_roku_gate") as gate:
-            for plan, recipe in ((self.plan_bytes + b"\n", self.recipe_bytes),
-                                 (self.plan_bytes, self.recipe_bytes + b"!")):
-                with self.subTest(plan=plan, recipe=recipe), self.assertRaisesRegex(ValueError, "pin differs"):
+            for label, plan, recipe in (("source", self.plan_bytes + b"\n", self.recipe_bytes),
+                                 ("recipe", self.plan_bytes, self.recipe_bytes + b"!")):
+                with self.subTest(label=label), self.assertRaisesRegex(ValueError, "pin differs"):
                     self.verify(self.inner, "inner", observed_source_plan=plan, observed_recipe=recipe)
             gate.assert_not_called()
 

@@ -7,6 +7,7 @@ import re
 import sys
 
 from embedded_library import LIBRARY_URI, VERSION
+from embedded_phase_inputs import valid_pin, verify_observed_inputs
 from embedded_source_assembly import FIXTURE_PAYLOAD
 
 
@@ -22,12 +23,8 @@ MARKER_SHA256 = sha256(FIXTURE_PAYLOAD).hexdigest()
 MAX_CONTRACT_BYTES = 64 * 1024
 
 
-def valid_pin(value):
-    """Exige un digest canónico, no un valor marcador vacío."""
-    return isinstance(value, str) and value != "0" * 64 and re.fullmatch(r"[0-9a-f]{64}", value) is not None
-
-
-def verify_embedded_phase(raw: bytes, *, expected_phase: str, revision: str, gate_evidence: Path) -> None:
+def verify_embedded_phase(raw: bytes, *, expected_phase: str, revision: str, gate_evidence: Path,
+                          observed_source_plan: bytes, observed_recipe: bytes) -> None:
     """Comprueba contrato y fase sin abrir destino, retornar un token ni construir."""
     if expected_phase not in PHASES or not re.fullmatch(r"[0-9a-f]{40}", revision) or revision == "0" * 40:
         raise ValueError("Invalid embedded build phase or exact revision")
@@ -46,4 +43,5 @@ def verify_embedded_phase(raw: bytes, *, expected_phase: str, revision: str, gat
         if (record["library_slot"] != LIBRARY_URI or not valid_pin(record["library_sha256"])
                 or record["library_sha256"] == MARKER_SHA256):
             raise ValueError("Embedded outer phase requires a pinned non-marker library SHA")
+    verify_observed_inputs(observed_source_plan, observed_recipe, record, pairs_hook=unique_members)
     require_roku_gate(gate_evidence, revision, sha256(raw).hexdigest())
