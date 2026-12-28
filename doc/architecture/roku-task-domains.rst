@@ -11,10 +11,61 @@ fuera del propietario los productores compartidos y las integraciones
 con contrato independiente. La primera migración ubicó productores
 privados y sus coordinadores bajo ``VideoPlayer/``.
 
+Separación física de aplicación y biblioteca
+-------------------------------------------
+
+La aplicación, en ``xupertv-app/src/``, posee el punto de entrada
+``source/Main.brs``, la marca de arranque, el ``manifest`` ejecutable
+y el único ``NOTICE.txt`` del canal. ``Main.brs`` sigue creando
+``MainScene``, cuyo XML vive en la biblioteca. El corte preserva
+ese comportamiento y no agrega una pantalla de arranque nueva.
+La biblioteca, en ``xupertv-lib/src/``, aloja los componentes y
+módulos BrightScript propios del canal; no representa una aplicación
+publicable. Su archivo ``xupertv-lib/src/manifest`` es un descriptor
+de composición: su versión debe coincidir con la de la aplicación y no
+se copia al árbol preparado. Cada destino lógico tiene un solo propietario
+físico; una separación de repositorio no crea dos espacios
+``pkg:/`` ni modifica los contratos SceneGraph.
+
+El preparador materializa desde un único commit Git local un árbol
+temporal con ``manifest``, ``NOTICE.txt``, ``source/``,
+``components/`` y los recursos admitidos. Conserva los URI
+``pkg:/...`` y valida los orígenes físicos y sus destinos sin
+aceptar colisiones ni sustituir miembros implícitamente. Compila y
+ejecuta los arneses locales contra ese árbol, no contra una mitad ni
+contra entradas descargadas. Para trazabilidad, distingue la ruta
+Git original de la ruta lógica del árbol preparado; no reproduzcas
+un SHA histórico usando el árbol nuevo ni reescribas sus recibos.
+
+Con un commit local exacto y dos destinos absolutos nuevos fuera del
+checkout, prepara las fuentes de desarrollo desde la raíz del repo:
+
+.. code-block:: sh
+
+   revision="$(git rev-parse --verify HEAD)"
+   work="$(mktemp -d)"
+   python3 -B build/roku/prepare_sources.py --profile development \
+       --revision "$revision" --proof "$work/source-receipt.json" "$work/source"
+
+Usa ``$work/source`` como raíz del runtime en las herramientas que
+reciben una ruta explícita, por ejemplo en la compilación local con
+``--source "$work/source"``. El recibo de desarrollo registra
+``source_profile=development``, ``package_generated=false``,
+``native=NOT_RUN`` y ``network=false``. La preparación y las
+regresiones son de fuentes: no generan ZIP, no instalan y no requieren
+red. Los perfiles
+aprobados conservan sus propias reglas. En particular, los recortes
+del perfil de distribución ``owned-roku`` no sustituyen el árbol
+íntegro que requieren las regresiones de desarrollo. Cualquier
+generación de ZIP, instalación o publicación sigue el procedimiento
+autorizado por separado. No se integra ``ComponentLibrary``, ni
+se instala o descarga un segundo paquete de código. Bridge permanece
+un complemento independiente y no se vuelve requisito del canal.
+
 Primer corte: VideoPlayer
 -------------------------
 
-Bajo ``xupertv-roku/components/VideoPlayer/`` están
+Bajo ``xupertv-lib/src/components/VideoPlayer/`` están
 ``VideoPlayer.xml``, ``VideoPlayer.brs`` y los 14 colaboradores
 BrightScript que sólo carga su XML. Sin subdivisiones por tipo:
 
@@ -269,6 +320,12 @@ Se verificó la copia autorizada ``playlet-0.48.11.tar.gz``, SHA-256
 ``02a5a487d788aeecdbf9611cd994ff2bc290468f824faca2f4c8df6219a184ca``,
 leyendo miembros sin extraer ni incorporar fuentes o dependencias.
 Playlet separa ``playlet-app``, ``playlet-lib`` y ``playlet-web``.
+Sus dos configuraciones Roku usan ``src/`` como raíz y generan
+``playlet-app.zip`` y ``playlet-lib.zip`` por separado. El
+manifiesto de biblioteca declara ``sg_component_libs_provided``;
+el de la aplicación admite orígenes remotos, de depuración e
+incrustados para cargarla. XuperTV toma la separación física de
+responsabilidades, no ese mecanismo de ejecución o entrega.
 Dentro de ``playlet-lib/src/components/`` se observa:
 
 * ``AppController/`` contiene los pares de ``AppController``,
