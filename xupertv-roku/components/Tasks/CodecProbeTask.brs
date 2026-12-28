@@ -207,7 +207,6 @@ function ClassifyHlsMasterCodec(body as String) as String
     lines = body.Split(Chr(10))
     if lines.Count() = 0 or lines[0].Trim() <> "#EXTM3U" then return ""
     quote = Chr(34)
-    codecAttr = CreateObject("roRegex", "(^|,)[ \t]*CODECS=" + quote + "([^" + quote + "]+)" + quote + "([ \t]*,|[ \t]*$)", "")
     uriPattern = CreateObject("roRegex", "^[^\s<>" + quote + "]+$", "")
     avcPattern = CreateObject("roRegex", "^avc[13](\.|$)", "")
     hevcPattern = CreateObject("roRegex", "^(hvc1|hev1)(\.|$)", "")
@@ -220,10 +219,10 @@ function ClassifyHlsMasterCodec(body as String) as String
         if pending and line <> ""
             pending = false
             if Left(line, 1) <> "#" and uriPattern.IsMatch(line)
-                attributes = codecAttr.Match(descriptor)
-                if attributes.Count() = 0 then return ""
+                declaredCodecs = ReadHlsDeclaredCodecs(descriptor)
+                if declaredCodecs = "" then return ""
                 variantCodec = ""
-                for each rawToken in attributes[2].Split(",")
+                for each rawToken in declaredCodecs.Split(",")
                     token = LCase(rawToken.Trim())
                     codec = ""
                     if avcPattern.IsMatch(token)
@@ -248,6 +247,31 @@ function ClassifyHlsMasterCodec(body as String) as String
         end if
     end for
     return uniform
+end function
+
+function ReadHlsDeclaredCodecs(descriptor as String) as String
+    quote = Chr(34)
+    quoted = false
+    start = 1
+    declared = ""
+    for cursor = 1 to Len(descriptor) + 1
+        character = Mid(descriptor, cursor, 1)
+        if character = quote then quoted = not quoted
+        if not quoted and (character = "," or character = "")
+            field = Mid(descriptor, start, cursor - start).Trim()
+            equals = Instr(1, field, "=")
+            if equals > 0 and Left(field, equals - 1).Trim() = "CODECS"
+                if declared <> "" then return ""
+                value = Mid(field, equals + 1)
+                if Len(value) < 3 or Left(value, 1) <> quote or Right(value, 1) <> quote then return ""
+                declared = Mid(value, 2, Len(value) - 2)
+                if Instr(1, declared, quote) > 0 then return ""
+            end if
+            start = cursor + 1
+        end if
+    end for
+    if quoted then return ""
+    return declared
 end function
 
 function ProbeSupportsRange(url as String, headers as Object) as Boolean

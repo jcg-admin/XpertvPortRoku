@@ -13,6 +13,7 @@ assert.ok(probe);
 const filtered = probe.replace(/    req = NewHttpReq\(url, headers\)[\s\S]*?(?=    body =|    return ClassifyHlsMasterCodec)/, "    msg = {GetString:FixtureBody, body:m.body}\n");
 assert.notEqual(filtered, probe);
 const format = original.match(/^function ClassifyHlsMasterCodec\([^\n]*\)[\s\S]*?^end function/m)?.[0] ?? "";
+const declaration = original.match(/^function ReadHlsDeclaredCodecs\([^\n]*\)[\s\S]*?^end function/m)?.[0] ?? "";
 const tests = readFileSync(new URL("../../../tests/roku/HlsMasterCodecTests.brs", import.meta.url), "utf8");
 const work = mkdtempSync(join(tmpdir(), "xpr-hls-master-codec-"));
 try {
@@ -21,7 +22,7 @@ try {
 function TestManifestAttributes() as Boolean
 return ${phase.startsWith("attributes-")}
 end function`;
-  writeFileSync(program, [filtered, format, tests, flag].join("\n"));
+  writeFileSync(program, [filtered, format, declaration, tests, flag].join("\n"));
   const run = spawnSync(resolve(brs), ["-r", work, program], {encoding:"utf8", timeout:15000});
   assert.ifError(run.error);
   assert.equal(run.status, 0, run.stderr);
