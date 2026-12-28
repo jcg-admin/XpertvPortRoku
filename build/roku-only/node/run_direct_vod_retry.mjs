@@ -71,7 +71,7 @@ const parts = [
   ...["OnVideoState", "IsFormatError", "ObserveVideoRenderer", "LaunchVodStream", "StreamFormatForUrl"].map((name) => routine(player, name)),
   routine(read("components/VideoPlayer/vod/VodSourceProbe.brs"), "PlayVodUrlAt"),
   routine(read("components/VideoPlayer/audio/TsAudioPlayback.brs"), "StopTsProxy"),
-  routine(read("components/VideoPlayer/vod/VodRouteContext.brs"), "ResolveVodRouteContext"),
+  read("components/VideoPlayer/vod/VodRouteContext.brs"),
   routine(read("source/ChannelUtilities.brs"), "SafeStr"),
   setup[0],
   readFileSync(new URL("DirectVodRetryFixture.brs", import.meta.url), "utf8"),

@@ -162,14 +162,8 @@ sub PlayVodUrlAt(idx as Integer)
     url = m.vodUrls[idx]
     format = StreamFormatForUrl(url, "")
     if format = ""
-        format = m.vodVariants[m.vodVariantIdx].format
-        observed = m.vodObservedRouteFormat
-        ' Sólo la misma ruta del mismo intento conserva su evidencia HTTP.
-        if observed <> invalid
-            if observed.generation = m.vodGen and observed.attempt = m.vodProbeAttempt and observed.variant = m.vodVariantIdx and observed.index = idx and observed.url = url
-                format = observed.format
-            end if
-        end if
+        route = {generation:m.vodGen, attempt:m.vodProbeAttempt, variant:m.vodVariantIdx, index:idx, url:url}
+        format = ResolveVodObservedFormat(m.vodObservedRouteFormat, route, m.vodVariants[m.vodVariantIdx].format)
     end if
     LaunchVodStream(url, h, format)
 end sub
