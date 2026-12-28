@@ -132,6 +132,47 @@ class WindowsNodeRestoreTests(unittest.TestCase):
             self.assertEqual(command.call_count, 3)
             self.assertFalse(dest.exists())
 
+    def test_post_npm_commands_cannot_change_inputs_before_receipt(self):
+        audit = {
+            "status": "VERIFIED_BYTES_ONLY", "brs_version": "0.45.0",
+            "fast_glob_version": "3.3.3", "component_processor_sha256": "a" * 64,
+            "adapter_execution": "NOT_RUN",
+        }
+        for stage, name in (("version", "package.json"), ("audit", "package-lock.json")):
+            with self.subTest(stage=stage), TemporaryDirectory() as folder:
+                home, cache, dest = self.synthetic_restore_paths(Path(folder))
+                responses = iter(("v22.16.0\n", "10.9.2\n", None, "0.45.0\n", json.dumps(audit)))
+
+                def run_command(args, **options):
+                    stdout = next(responses)
+                    if (stage == "version" and stdout == "0.45.0\n"
+                            or stage == "audit" and "--audit" in args):
+                        target = dest / name
+                        target.write_bytes(target.read_bytes() + b" ")
+                    return subprocess.CompletedProcess(args, 0, stdout, "")
+
+                with patch.object(restore.subprocess, "run", side_effect=run_command) as command:
+                    with self.assertRaisesRegex(ValueError, "locked_inputs_changed"):
+                        restore.restore_lot("brs", home, cache, dest, audit_scenegraph=stage == "audit")
+                self.assertEqual(command.call_count, 4 if stage == "version" else 5)
+                self.assertFalse(dest.exists())
+
+    def test_restore_does_not_replace_receipt_created_by_external_command(self):
+        with TemporaryDirectory() as folder:
+            home, cache, dest = self.synthetic_restore_paths(Path(folder))
+            responses = iter(("v22.16.0\n", "10.9.2\n", None, "0.45.0\n"))
+
+            def run_command(args, **options):
+                stdout = next(responses)
+                if stdout == "0.45.0\n":
+                    (dest / "restore-receipt.json").write_bytes(b"unadjudicated")
+                return subprocess.CompletedProcess(args, 0, stdout, "")
+
+            with patch.object(restore.subprocess, "run", side_effect=run_command):
+                with self.assertRaises(FileExistsError):
+                    restore.restore_lot("brs", home, cache, dest)
+            self.assertFalse(dest.exists())
+
     def test_version_mismatch_does_not_create_destination(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
