@@ -24,7 +24,7 @@ try {
     process.stdout.write(run.stdout);
     assert.equal(run.stderr, "");
     assert.equal(run.status, 0);
-    assert.equal((run.stdout.match(/^PASS /gm) || []).length, 5);
+    assert.equal((run.stdout.match(/^PASS /gm) || []).length, 6);
     assert.match(run.stdout, /^FAILURES=\s*0$/m);
 } finally {
     rmSync(dir, { recursive: true, force: true });

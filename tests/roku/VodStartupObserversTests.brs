@@ -88,5 +88,12 @@ sub Main()
     m.cached = {cdn_list:[]}
     OnVodContentSet(event)
     check_value("Cached CDN keeps the movie operation and skips CDN task", true, m.operation = "playVod" and m.cdn.watched.Count() = 0 and m.licence.control = "RUN")
+    SetStartupFixture(PortalTask(""), PortalTask(""))
+    m.cached = {cdn_list:[]}
+    retired = PortalTask("")
+    retired.generation = 7
+    m.slbTask = retired
+    OnVodContentSet(event)
+    check_value("A cached CDN cannot restart a retired request", true, retired.control = "STOP" and retired.removed.Count() = 2 and m.slbTask = invalid and m.licence.control = "RUN")
     print "FAILURES="; m.failures
 end sub
