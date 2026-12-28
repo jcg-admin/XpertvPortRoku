@@ -80,7 +80,13 @@ internal sealed partial class Replay
 
     private readonly Queue<Action> posted = new Queue<Action>();
     private bool InvokeRequired;
-    private void BeginInvoke(Action callback) { posted.Enqueue(callback); }
+    private bool IsDisposed, Disposing;
+    private Action BeforePost;
+    private void BeginInvoke(Action callback)
+    {
+        if (BeforePost != null) BeforePost();
+        posted.Enqueue(callback);
+    }
 
     private static void Check(bool valid, string label)
     {
@@ -108,6 +114,39 @@ internal sealed partial class Replay
                 "Bound loopback port is detected after a competing bind fails");
         }
         finally { readLocalInventory = false; owner.Stop(); }
+    }
+
+    private static int CheckDisposedStreamLabel()
+    {
+        int failures = 0;
+        var queued = new Replay { InvokeRequired = true };
+        queued.SetStreamLabel("queued");
+        queued.IsDisposed = true;
+        queued.posted.Dequeue()();
+        bool ignored = queued.lblStream.Text == "";
+        Console.WriteLine((ignored ? "PASS " : "FAIL ") + "Queued presentation cannot write after disposal");
+        if (!ignored) failures++;
+
+        var closing = new Replay { InvokeRequired = true };
+        closing.BeforePost = () =>
+        {
+            closing.Disposing = true;
+            throw new InvalidOperationException("Fixture invocation handle closed");
+        };
+        bool escaped = false;
+        try { closing.SetStreamLabel("closing"); }
+        catch (InvalidOperationException) { escaped = true; }
+        bool suppressed = !escaped && closing.posted.Count == 0 && closing.lblStream.Text == "";
+        Console.WriteLine((suppressed ? "PASS " : "FAIL ") + "Presentation closing race does not interrupt worker");
+        if (!suppressed) failures++;
+
+        var active = new Replay { InvokeRequired = true };
+        active.BeforePost = () => { throw new InvalidOperationException("Fixture unrelated dispatcher error"); };
+        escaped = false;
+        try { active.SetStreamLabel("active"); }
+        catch (InvalidOperationException) { escaped = true; }
+        Check(escaped && active.posted.Count == 0, "An unrelated active dispatcher error still propagates");
+        return failures;
     }
 
     private static int Main()
@@ -217,6 +256,6 @@ internal sealed partial class Replay
         Check(other.lblPortStatus.Text.EndsWith("estado no disponible"),
             "Unavailable inventory is not reported as closed");
         CheckLoopbackPort();
-        return 0;
+        return CheckDisposedStreamLabel() == 0 ? 0 : 1;
     }
 }
