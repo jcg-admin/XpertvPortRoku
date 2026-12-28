@@ -56,5 +56,8 @@ sub FinishLibraryLoad(isReady as Boolean)
         end if
     end if
     m.top.librarySignalOwner = invalid
+    loader = m.libraryLoader
+    m.libraryLoader = invalid
+    if loader <> invalid then m.top.RemoveChild(loader)
     m.top.libraryStatus = "failed"
 end sub
