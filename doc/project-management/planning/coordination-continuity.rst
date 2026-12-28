@@ -57,6 +57,15 @@ La última entrega anterior a esta tanda termina en
 posteriores se conservan sin reenviar esos commits. La publicación de
 fuentes no admite construcción, cualificación ni distribución.
 
+Dirección confirmó la integración y publicación de
+``8f524480ee02f902e3261b9278ccd577d75cbdc7`` en
+``xpr-coord-operational-milestone`` mediante 13 bundles. Coordinación
+verificó localmente la ascendencia y los 163 commits desde
+``1039035609379e6d3d2190bf8908d1c38f12098d``, sin reescribir la
+rama ni volver a entregar los bundles ya integrados. La verificación
+Windows de ese corte se conserva por separado y no autoriza
+construcción, promoción ni distribución.
+
 Contraste local con referencias Roku
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
