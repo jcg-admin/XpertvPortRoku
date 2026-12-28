@@ -19,7 +19,8 @@ else:
     end = text.rindex("\n    }") if part.is_file() else text.index("        private static bool ReadHttpRequest", start)
     body = text[start:end]
 bridge = (src / "XuperTvBridge.cs").read_text(encoding="utf-8-sig")
-line = next(line.strip() for line in bridge.splitlines() if "string dir = Path.Combine(operations.TempRoot()" in line)
+line = next(line.strip() for line in bridge.splitlines() if ("string dir = Path.Combine(operations.TempRoot()" in line
+                 or "string dir = BridgeTempWorkspace.NextSessionWorkspacePath(operations.TempRoot()" in line))
 body += "\nprivate static string Allocate(string root, string sid) { return " + line.split(" = ", 1)[1].replace("operations.TempRoot()", "root") + " }\n"
 retirement = (src / "BridgeSessionRetirement.cs").read_text(encoding="utf-8-sig")
 body += retirement[retirement.index("        private static void ScheduleRetiredDirectoryCleanup("):
@@ -92,6 +93,12 @@ body += bridge[startup:dispatch] + "            });\n        }\n"
             return 4;
         }
         Console.WriteLine("PASS Reused external SID gets a distinct private workspace");
+        if (Directory.Exists(first) || Directory.Exists(next))
+        {
+            Console.WriteLine("FAIL Allocating a path created a directory");
+            return 9;
+        }
+        Console.WriteLine("PASS Allocating private paths does not create either directory");
         Directory.CreateDirectory(first);
         Directory.CreateDirectory(next);
         string segment = Path.Combine(next, "seg.ts");
