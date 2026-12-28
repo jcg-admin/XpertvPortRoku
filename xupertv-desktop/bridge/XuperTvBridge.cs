@@ -540,9 +540,7 @@ namespace XuperTvBridge
                 if (File.Exists(m3u8Path) && File.Exists(firstSegPath))
                 {
                     string txt = BridgeHlsFileReads.ReadSharedText(m3u8Path);
-                    long segLen = 0;
-                    try { segLen = new FileInfo(firstSegPath).Length; } catch { }
-                    if (IsHlsReady(txt, segLen))
+                    if (IsHlsReady(txt, firstSegPath))
                     {
                         return true;
                     }
@@ -567,6 +565,11 @@ namespace XuperTvBridge
         private static bool IsHlsReady(string playlist, long segmentLength)
         {
             return BridgeHlsReadiness.IsReady(playlist, segmentLength);
+        }
+
+        private static bool IsHlsReady(string playlist, string segmentPath)
+        {
+            return BridgeHlsReadiness.IsReadable(playlist, segmentPath);
         }
 
         private static bool IsHlsSessionCurrent(string currentSid, string currentDir,

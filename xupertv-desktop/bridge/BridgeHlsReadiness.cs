@@ -7,6 +7,19 @@ internal static class BridgeHlsReadiness
     internal const string FirstSegmentName = "seg_00000.ts";
     private const string DurationTag = "#EXTINF:";
 
+    internal static bool IsReadable(string playlist, string segmentPath)
+    {
+        try
+        {
+            // No basta con que el directorio informe un tamaño positivo.
+            using (var segment = new FileStream(segmentPath, FileMode.Open, FileAccess.Read,
+                       FileShare.ReadWrite | FileShare.Delete))
+                return IsReady(playlist, segment.Length) && segment.ReadByte() >= 0;
+        }
+        catch (IOException) { return false; }
+        catch (UnauthorizedAccessException) { return false; }
+    }
+
     internal static bool IsReady(string playlist, long segmentLength)
     {
         if (segmentLength <= 2048 || string.IsNullOrEmpty(playlist)) return false;
