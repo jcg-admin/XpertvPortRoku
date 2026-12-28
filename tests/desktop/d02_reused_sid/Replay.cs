@@ -37,6 +37,32 @@ internal static partial class Replay
             Check(sent && Encoding.UTF8.GetString(bytes.ToArray()).EndsWith("{\"state\":\"current\"}"),
                 "Current owner delivers its own response");
         }
+        const string header = "HTTP/1.1 404 Not Found\r\nContent-Type: text/plain\r\n" +
+            "Content-Length: 2\r\nX-Fixture: synthetic\r\nConnection: close\r\n\r\n";
+        const string extra = "X-Fixture: synthetic\r\n";
+        var body = Encoding.UTF8.GetBytes("\u00e1");
+        using (var bytes = new MemoryStream())
+        {
+            bool sent = SendBytes(bytes, 404, "text/plain", body, extra);
+            Check(sent && Convert.ToBase64String(bytes.ToArray()) ==
+                Convert.ToBase64String(Encoding.UTF8.GetBytes(header + "\u00e1")),
+                "UTF-8 response preserves exact framing and byte length");
+        }
+        using (var bytes = new MemoryStream())
+        {
+            bool sent = SendBytes(bytes, 404, "text/plain", body, extra, omitBody: true);
+            Check(sent && Convert.ToBase64String(bytes.ToArray()) ==
+                Convert.ToBase64String(Encoding.ASCII.GetBytes(header)),
+                "HEAD preserves full response headers without writing a body");
+        }
+        using (var bytes = new MemoryStream())
+        {
+            int checks = 0;
+            bool sent = SendBytes(bytes, 404, "text/plain", body, extra, () => ++checks == 1);
+            Check(!sent && checks == 2 && Convert.ToBase64String(bytes.ToArray()) ==
+                Convert.ToBase64String(Encoding.ASCII.GetBytes(header)),
+                "Revocation between header and body sends only the exact header");
+        }
         return 0;
     }
 }
