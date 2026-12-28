@@ -427,6 +427,22 @@ intervalo de espera; se verificaron diez controles dirigidos y
 siete relacionados. Estas pruebas usan datos sintéticos y no
 acreditan ejecución física ni una renovación real.
 
+Si el proxy Vivo vigente ya muestra un error, un aviso de preparación
+encolado no inicia otra entrega: el callback de error conserva esa
+responsabilidad y actúa una sola vez (13 controles dirigidos y 26
+relacionados). Play, OK en el menú y el callback de transporte comparten
+la política de pausa del dueño vigente: no envían comandos a intentos
+retirados o terminados y permiten reanudar desde pausa (7 y 40).
+Catálogo conserva los 56 resultados antes y después de mover
+``VodPageValidationError`` al módulo de datos de página; el reintento
+sigue dirigido a la página válida exacta. No se usó un proveedor real.
+
+En Bridge, los avisos de sesión encolados comprueban al ejecutarse
+que la época siga vigente, y «Transmitiendo» también coteja el SID:
+el reemplazo o STOP no muestran avisos obsoletos (8 controles de
+enlace y cola; 4 de dueño ante fallas, 21 de interfaz y 8 de plazo,
+todos en Linux, sin ejecución nativa Windows).
+
 Matriz sintética para discriminar VOD
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
