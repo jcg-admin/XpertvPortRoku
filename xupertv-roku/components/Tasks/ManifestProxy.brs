@@ -353,7 +353,8 @@ sub IngestManifest(body as String, origin as String)
                 header = header + ln + Chr(10)
             else if Left(ln, 7) = "#EXTM3U" or Left(ln, 7) = "#EXT-X-"
                 ' La ventana local elimina segmentos; no es una lista EVENT.
-                if not sawSeg and ln <> "#EXT-X-PLAYLIST-TYPE:EVENT"
+                ' La posición inicial del origen no se puede trasladar a esta línea de tiempo.
+                if not sawSeg and ln <> "#EXT-X-PLAYLIST-TYPE:EVENT" and Left(ln, 13) <> "#EXT-X-START:"
                     header = header + ln + Chr(10)
                 end if
             else if IsSegmentLine(ln) or (expectSegment and sourceSeq >= 0 and Left(ln, 1) <> "#")
