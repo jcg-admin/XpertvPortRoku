@@ -47,10 +47,8 @@ def check_probe_sources(root, scope):
     """Comprueba los archivos del arnés citado en la observación."""
     runner_revision = "8f440de92ddc04540d2ea39280980178bc1acc2f"
     audit.git(root, "merge-base", "--is-ancestor", runner_revision, "HEAD")
-    for key in ("startup_runner", "renewal_runner"):
+    for key in ("startup_runner", "renewal_runner", "startup_fixture", "renewal_fixture"):
         checked(root, scope[key], runner_revision)
-    for key in ("startup_fixture", "renewal_fixture"):
-        checked(root, scope[key])
 
 
 def observed_rows(text, count):
