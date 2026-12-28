@@ -1,0 +1,3 @@
+PASS First eligible IPv4 address wins after filtering
+PASS Empty interface inventory retains loopback fallback
+PASS Unavailable interface inventory retains loopback fallback

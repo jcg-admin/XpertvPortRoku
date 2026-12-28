@@ -1,0 +1,6 @@
+PASS {"actual":true,"expected":true,"label":"A repeated media list keeps ownership and the existing window"}
+FAIL {"actual":false,"expected":true,"label":"Unmerged delta media cannot block a full alternate"}
+FAIL {"actual":false,"expected":true,"label":"A promoted alternate keeps its URL and own headers"}
+FAIL {"actual":false,"expected":true,"label":"With no usable alternate the proxy keeps the same absolute window"}
+FAIL {"actual":false,"expected":true,"label":"A delta without a prior window cannot seed local media"}
+FAILURES= 4
