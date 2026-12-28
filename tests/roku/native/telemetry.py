@@ -63,6 +63,10 @@ def parse_line(line):
             return None
         return {"kind": "hls_decision", "phase": phase, "codec": codec,
                 "cause": cause, "ordinal": n, "attempt": attempt, "source_index": source}
+    if line == "[XuperVOD] No playable variants found":
+        return {"kind": "vod_selection_empty"}
+    if re.match(r"^\[XuperVideo\] state=playing mode=\s*vod(?=\s|$)", line):
+        return {"kind": "vod_player_event", "state": "playing"}
     if line.startswith("[XuperVOD] variant code="):
         match = re.search(r"\bcodec=\s*(H\.264/AVC|H\.265/HEVC|AV1|VP9)\s+fmt=\s*(hls|mp4|ts|dash|mkv)\b", line)
         if match:
