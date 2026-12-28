@@ -1756,7 +1756,7 @@ sub OnVideoState(event as Object)
         if m.liveBackupUrls = invalid or m.liveBackupUrls.Count() = 0
             proxyOwner = m.proxyTask
             if proxyOwner <> invalid and m.video.content <> invalid
-                loopbackUrl = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"
+                loopbackUrl = LiveProxyPlaybackUrl()
                 if proxyOwner.generation = m.liveGen and proxyOwner.warmPrimaryNeedsNative = true and m.video.content.url = loopbackUrl
                     primaryUrl = proxyOwner.srcUrl
                     primaryHeaders = proxyOwner.headers
@@ -1775,7 +1775,7 @@ sub OnVideoState(event as Object)
         if m.videoStateHasNoticeEpoch = true and m.proxyTask <> invalid and m.video.content <> invalid
             contentUrl = m.video.content.url
             if contentUrl <> invalid and contentUrl <> ""
-                localProxyUrl = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"
+                localProxyUrl = LiveProxyPlaybackUrl()
                 if contentUrl = localProxyUrl
                     if m.proxyTask.generation = m.liveGen and m.liveBackupHeaders <> invalid
                         preferredUrl = m.proxyTask.nativeRecoveryUrl

@@ -35,6 +35,7 @@ const longAlternate = phase.endsWith("long-alternate");
 const parts = [`function CheckLongAlternate() as Boolean\nreturn ${longAlternate}\nend function`, `function CheckPrimaryExhaustion() as Boolean\nreturn ${primaryExhaustion}\nend function`, `function CheckWarmPrimaryNative() as Boolean\nreturn ${primaryNative}\nend function`, `function CheckWarmPrimary() as Boolean\nreturn ${warmPrimary}\nend function`, `function CheckWarmRelativeRefresh() as Boolean\nreturn ${relativeRefresh}\nend function`, `function CheckColdQueueConsumption() as Boolean\nreturn ${consume}\nend function`, `function CheckPendingNativeHandoff() as Boolean\nreturn ${phase.endsWith("pending")}\nend function`, routine(player, "OnVideoState"), routine(trans, "OnProxyError"), routine(trans, "RetireProxyForVod"), routine(projection, "SetPlaybackUiState"),
   readFileSync(new URL("WarmLiveTerminalFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+if (trans.includes("function LiveProxyPlaybackUrl(")) parts.push(routine(trans, "LiveProxyPlaybackUrl"));
 if (watchdog.includes("sub OnVodWatchdog(")) {
   parts.push(...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map((name) => routine(watchdog, name)));
 }

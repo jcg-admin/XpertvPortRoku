@@ -29,9 +29,12 @@ sub OnProxyReady(event as Object)
     if event.GetData() <> true then return
     if m.liveProxyOpened = true then return
     m.liveProxyOpened = true
-    url = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"
-    PlayUrl(url, m.streamHeaders)
+    PlayUrl(LiveProxyPlaybackUrl(), m.streamHeaders)
 end sub
+function LiveProxyPlaybackUrl() as String
+    url = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"
+    return url
+end function
 sub OnProxyError(event as Object)
     src = event.GetRoSGNode()
     if src = invalid then return

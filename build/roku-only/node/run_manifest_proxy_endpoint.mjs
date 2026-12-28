@@ -24,7 +24,7 @@ if (phase === "after") {
 }
 function routine(component, name) {
   const found = read(app + component + ".brs").match(
-    new RegExp("^sub " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end sub", "m"));
+    new RegExp("^(sub|function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
   assert.ok(found, name);
   return found[0];
 }
@@ -44,6 +44,7 @@ try {
   writeFileSync(join(lab, "manifest"), "title=Manifest proxy address\nmajor_version=1\n");
   const entry = join(lab, "Test.brs");
   writeFileSync(entry, [port, server, routine(transport, "OnProxyReady"),
+  ...(read(app + transport + ".brs").includes("function LiveProxyPlaybackUrl(") ? [routine(transport, "LiveProxyPlaybackUrl")] : []),
     read("tests/roku/ManifestProxyEndpointTests.brs"), read("tests/roku/check_value.brs")].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", lab, entry], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
