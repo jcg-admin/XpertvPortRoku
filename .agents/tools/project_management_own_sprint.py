@@ -5,6 +5,7 @@ from pathlib import PurePosixPath
 import re
 
 import project_management_reconciliation as audit
+from project_management_source_paths import current_path
 
 
 SOURCE = "doc/project-management/planning/backlog/own-distribution-sprint.json"
@@ -111,7 +112,7 @@ def apply(root, sheets, summary):
                 audit.git(root, "merge-base", "--is-ancestor", proof, "HEAD")
             else:
                 path = PurePosixPath(proof)
-                candidate = root / path
+                candidate = current_path(root, proof)
                 if (path.is_absolute() or ".." in path.parts
                         or not candidate.is_file() or not candidate.resolve().is_relative_to(root.resolve())):
                     raise ValueError(f"Evidencia de sprint inválida: {key}")
