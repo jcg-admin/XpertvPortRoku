@@ -24,11 +24,15 @@ def main():
     stop = source.index("        private bool CanStart(", start)
     convert_start = source.index("        private static Dictionary<string, string> ToStrDict(")
     convert_stop = source.index("        private void BtnFirewall_Click(", convert_start)
+    presentation = (bridge / "BridgeUiUpdates.cs").read_text(encoding="utf-8-sig")
+    label_start = presentation.index("        private void SetStreamLabel(")
+    label_stop = presentation.index("        private void PresentIdleAfterStop(", label_start)
     program = output / "SessionHandler.cs"
     program.write_text(
         "using System; using System.Collections.Generic; using System.Diagnostics; "
         "using System.IO; namespace XuperTvBridge { public partial class BridgeForm {\n"
-        + source[start:stop] + source[convert_start:convert_stop] + "} }\n", encoding="utf-8")
+        + source[start:stop] + source[convert_start:convert_stop]
+        + presentation[label_start:label_stop] + "} }\n", encoding="utf-8")
     runtime = {"runtimeOptions": {"tfm": "net8.0", "framework":
                {"name": "Microsoft.NETCore.App", "version": "8.0.34"}}}
     (output / "Replay.runtimeconfig.json").write_text(json.dumps(runtime), encoding="utf-8")

@@ -62,11 +62,16 @@ namespace XuperTvBridge
             string marker;
             headers.TryGetValue("X-Source", out marker);
             seen.Add("launch:" + url + ":" + marker);
-            return false;
+            return launchReady;
         }
 
         private void Log(string text) { }
-        private void SetStreamLabel(string text) { }
+        private sealed class FixtureLabel { internal string Text; }
+        private readonly FixtureLabel lblStream = new FixtureLabel();
+        private readonly Queue<Action> posted = new Queue<Action>();
+        private bool InvokeRequired;
+        private bool launchReady;
+        private void BeginInvoke(Action action) { posted.Enqueue(action); }
 
         private bool SendJson(Stream stream, int code, string body, Func<bool> current = null)
         {
@@ -96,9 +101,33 @@ namespace XuperTvBridge
             return pass;
         }
 
+        private static bool CheckDeferredStatus(string name, bool ready, Action<BridgeForm> change,
+            string expectedStatus, int response)
+        {
+            var state = new BridgeForm { InvokeRequired = true, launchReady = ready };
+            JavaScriptSerializer.Data = new Dictionary<string, object> { { "url", "synthetic" } };
+            using (var output = new MemoryStream()) state.HandleSession(output, "", "");
+            var finalStatus = new List<string>();
+            while (state.posted.Count > 0)
+            {
+                change(state);
+                state.posted.Dequeue()();
+                finalStatus.Add(state.lblStream.Text ?? "");
+            }
+            bool pass = state.status == response && finalStatus.Count == 2 &&
+                finalStatus.All(text => text == expectedStatus);
+            Console.WriteLine((pass ? "PASS " : "FAIL ") + name);
+            return pass;
+        }
+
         private static int Main()
         {
             var checks = new[] {
+                CheckDeferredStatus("Replacement suppresses queued preparing and playing", true,
+                    state => { state.sessionEpoch++; state.activeSid = "new"; state.lblStream.Text = "new"; },
+                    "new", 200),
+                CheckDeferredStatus("STOP suppresses queued preparing and error", false,
+                    state => { state.running = false; state.lblStream.Text = "stopped"; }, "stopped", 502),
                 Check("Skipped entries keep original header positions",
                     new ArrayList { null, " B ", " ", "C" },
                     new ArrayList { Header("A"), Header("B"), Header("unused"), Header("C") },
