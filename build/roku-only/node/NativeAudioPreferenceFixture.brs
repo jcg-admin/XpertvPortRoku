@@ -109,5 +109,19 @@ sub Main()
     m.video.availableAudioTracks = [{Track:"primary", Language:"por"}, {Track:"unverified", Language:"und"}]
     OnAvailableAudioTracks(signal)
     check_value("Equal length cannot authorize ordinal preference when an explicit language contradicts metadata", true, not m.autoAudioPicked and m.video.audioTrack = "primary")
+    if CheckDuplicateAudioCandidates() then CheckDuplicateTrackIdentities(signal)
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckDuplicateTrackIdentities(signal as Object)
+    m.autoAudioPicked = false
+    m.video.audioTrack = "current"
+    m.video.availableAudioTracks = [{Track:"current", Language:"eng"}, {Track:"shared", Language:"en"}, {TrackName:"shared", Language:"es-MX"}]
+    OnAvailableAudioTracks(signal)
+    check_value("An ambiguous track ID cannot claim the startup preference", true, not m.autoAudioPicked and m.video.audioTrack = "current")
+    m.autoAudioPicked = false
+    m.video.audioTrack = "current"
+    m.video.availableAudioTracks.Push({Track:"distinct", Language:"spa"})
+    OnAvailableAudioTracks(signal)
+    check_value("An unaffected unique Spanish ID remains selectable", "distinct", m.video.audioTrack)
 end sub
