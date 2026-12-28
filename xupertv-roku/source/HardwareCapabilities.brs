@@ -35,7 +35,8 @@ function Hardware_CodecLabel(raw as Dynamic) as String
     if Instr(1, value, "hevc") > 0 or Instr(1, value, "h265") > 0 or Instr(1, value, "h.265") > 0 or Instr(1, value, "hvc1") > 0 or Instr(1, value, "hev1") > 0 then return "H.265/HEVC"
     if Instr(1, value, "avc") > 0 or Instr(1, value, "h264") > 0 or Instr(1, value, "h.264") > 0 or Instr(1, value, "mpeg4 10") > 0 or Instr(1, value, "mpeg4 15") > 0 then return "H.264/AVC"
     if Instr(1, value, "mpeg2") > 0 or Instr(1, value, "mpeg 2") > 0 then return "MPEG-2"
-    if Instr(1, value, "av1") > 0 then return "AV1"
+    av1Entry = value.Trim()
+    if Instr(1, value, "av1") > 0 or av1Entry = "av01" or Left(av1Entry, 5) = "av01." then return "AV1"
     if Instr(1, value, "vp9") > 0 then return "VP9"
     if Instr(1, value, "mpeg4 2") > 0 or Instr(1, value, "mpeg 4 part 2") > 0 then return "MPEG-4 Part 2"
     return ""
