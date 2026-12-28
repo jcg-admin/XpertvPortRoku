@@ -443,6 +443,26 @@ el reemplazo o STOP no muestran avisos obsoletos (8 controles de
 enlace y cola; 4 de dueño ante fallas, 21 de interfaz y 8 de plazo,
 todos en Linux, sin ejecución nativa Windows).
 
+La extracción de ``NativeAudioLanguageRank`` conservó 138 controles
+con resultados idénticos byte por byte; las escrituras siguen en el
+dueño existente. Catálogo reutiliza la admisión de capítulos y la
+imagen de respaldo de la serie para la ficha inicial y por temporada:
+44 resultados idénticos antes y después y 16 controles de propiedad.
+
+Un código de respuesta Portal vacío o con sólo espacios no activa
+renovación ni consume el intervalo de espera: 12 controles dirigidos
+y 29 de regresión. Bridge deja de esperar al productor si observa que
+salió antes de tener HLS listo, sin depender del aviso encolado. Una
+salida limpia con HLS ya listo conserva su comportamiento: 14 controles
+C# 5 en Linux; el arnés net48 compiló y no se ejecutó.
+
+ManifestProxy conserva los encabezados explícitos de la ruta
+alterna; un mapa vacío es válido y no hereda los de la primaria
+(cinco controles). Durante el arranque VOD, retroceder desde la
+posición cero no escribe en Video.seek ni cancela la reanudación
+programada (12 controles dirigidos y 72 relacionados). Estas
+comprobaciones no acreditan ejecución física.
+
 Matriz sintética para discriminar VOD
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
