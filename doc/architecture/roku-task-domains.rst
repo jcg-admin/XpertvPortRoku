@@ -1,29 +1,44 @@
-Tareas Roku por dominio funcional
-=================================
+Monolito modular Roku por componente
+====================================
 
-:Inventario AS-IS: ``63d0611f``.
-:Alcance: organización interna del canal; no acredita ejecución física.
+:Inventario actual: ``c9db16d0``.
+:Alcance: estructura interna del canal; no acredita ejecución física.
 
-SceneGraph usa ``extends="Task"`` como mecanismo de ejecución, no como
-responsabilidad funcional. En la revisión inventariada, los ocho pares
-XML/BrightScript están bajo ``xupertv-roku/components/Tasks/``; ninguno
-renderiza la interfaz. La ubicación propuesta se decide por quién
-posee el resultado y qué contrato ofrece. Un XML de Task no convierte a
-su propietario en una vista ni justifica un paquete genérico
-``Tasks``, ``Workers`` o ``Utils``.
+XuperTV Roku sigue siendo un solo canal SceneGraph. Agrupa el XML,
+BrightScript y colaboradores privados con el componente que los compone,
+no por el tipo de archivo ni por el mecanismo de ejecución. Conserva
+fuera del propietario los productores compartidos y las integraciones
+con contrato independiente. La migración anterior retiró ``Tasks/``,
+pero los grupos raíz ``playback/*`` todavía separan a los trabajadores
+privados de su propietario real.
 
-Inventario y ubicación por responsabilidad
-------------------------------------------
+Primer corte: VideoPlayer
+-------------------------
 
-Los destinos de la tabla son relativos a ``xupertv-roku/components/``.
-Cada destino mantiene juntos el XML y el BrightScript del componente.
+Bajo ``xupertv-roku/components/VideoPlayer/`` van
+``VideoPlayer.xml``, ``VideoPlayer.brs`` y los 14 colaboradores
+BrightScript que sólo carga su XML. Sin subdivisiones por tipo:
+
+* ``ApplicationSubtitles``, ``CaptionTrackSelection``,
+  ``NativeAudioPreference`` y ``TsAudioPlayback``.
+* ``LiveManifestTransport``, ``VodPlaybackWatchdog``,
+  ``VodDurationProbe``, ``VodVariantRecovery`` y ``VodSourceProbe``.
+* ``VideoViewportLayout``, ``PlaybackStatusProjection``,
+  ``PlaybackTransportControls``, ``VodProgressPresentation`` y
+  ``PlaybackMenuRows``.
+
+En esa misma raíz, ``hls/``, ``audio/``, ``subtitles/``
+y ``vod/`` agrupan sólo los pares XML/BrightScript de los productores
+de reproducción indicados abajo. No arrastres por proximidad los scripts
+compartidos de ``source/``: sus consumidores no cambian por el traslado
+del XML.
 
 .. list-table::
    :header-rows: 1
    :widths: 20 21 31 28
 
    * - Componente
-     - Dominio
+     - Destino en ``components/``
      - Consumidor y frontera
      - Campos del contrato
    * - ``PortalRequestTask``
@@ -42,7 +57,7 @@ Cada destino mantiene juntos el XML y el BrightScript del componente.
      - Entrada: ``generation``, ``action``, ``bridgeHost``,
        ``payload``; salida: ``result``.
    * - ``ManifestProxy``
-     - ``playback/hls/``
+     - ``VideoPlayer/hls/``
      - ``LiveManifestTransport`` crea y retira el proxy. Conserva
        la ventana que puede servir y anuncia cuándo debe intervenir
        el reproductor nativo; no decodifica.
@@ -50,40 +65,40 @@ Cada destino mantiene juntos el XML y el BrightScript del componente.
        ``error``, ``coldNativeRequest``, ``warmPrimaryNeedsNative``
        y ``nativeRecoveryUrl``.
    * - ``TsAudioProxy``
-     - ``playback/audio/``
+     - ``VideoPlayer/audio/``
      - ``TsAudioPlayback`` controla el proxy local y aplica la pista
        elegida; el Task procesa MPEG-TS, no presenta menús.
      - Entrada: origen, encabezados, preferencia de pista y ``stopReq``.
        Salida: ``ready``, ``proxyUrl``, ``detectedTracksJson``,
        ``selectedAudioIdx`` y ``error``.
    * - ``SubtitleTask``
-     - ``playback/subtitles/``
+     - ``VideoPlayer/subtitles/``
      - ``ApplicationSubtitles`` solicita y observa la lectura. La
        vista conserva el control de la pista y su proyección.
      - Entrada: ``url``. Salida: ``cues``.
    * - ``VodDurTask``
-     - ``playback/vod/``
+     - ``VideoPlayer/vod/``
      - ``VodDurationProbe`` coordina el sondeo opcional de duración.
        El Task lee rangos; duración no equivale a avance.
      - Entrada: ``generation``, ``cancelled``, ``url`` y
        ``headers``. Salida: ``duration``.
    * - ``VodProbeTask``
-     - ``playback/vod/``
+     - ``VideoPlayer/vod/``
      - ``VodSourceProbe`` coordina el sondeo inicial y las alternativas
        de la selección vigente. MIME es evidencia declarada, no códec.
      - Entrada: generación, intento, pares de rutas y ``budgetMs``.
        Salida: ``selectedIndex``, ``sourceOutcome``,
        ``observedFormat`` y ``okUrl``; se observa ``okUrl``.
    * - ``CodecProbeTask``
-     - ``playback/compatibility/``
+     - ``CodecProbeTask/``
      - ``HomeScreen`` usa el mismo productor para cuadrícula y ficha;
        sus dueños son distintos. El Task indaga evidencia de formato,
        no ocupa el rol de productor de catálogo o reproductor.
      - Entrada: generación, ``items`` y ``traceEvidence``.
        Salida: ``probeResult`` y ``done``.
 
-Dependencias y migración verificable
------------------------------------
+Fronteras y migración verificable
+---------------------------------
 
 La composición actual parte de escena y coordinadores hacia el Task;
 el Task recibe entradas y publica resultados que el consumidor valida
@@ -93,9 +108,14 @@ particular, ``CodecProbeTask`` importa políticas de Portal y capacidades
 del dispositivo; moverlo no elimina esa dependencia. El cliente Portal
 es compartido: no se duplica para autenticación, catálogo y reproducción.
 
-Un cambio de ubicación de estos pares debe actualizar en el mismo
-incremento los URI ``pkg:/components/Tasks/NOMBRE.brs`` de sus XML y los
-localizadores activos de arneses, herramientas y admisión de fuentes
+El catálogo usa ``CodecProbeTask`` desde cuadrícula y ficha: mantenlo
+independiente de ``VideoPlayer``, en su propia carpeta cuando se retire
+el grupo raíz ``playback/``. Portal y Bridge conservan por separado sus
+fronteras ``portal/`` y ``bridge/``; ninguno queda subordinado al
+reproductor.
+
+El movimiento debe actualizar en el mismo incremento los URI activos
+``pkg:/components/...`` de los XML y los localizadores activos de arneses, herramientas y admisión de fuentes
 que consumen rutas, aun cuando ``CreateObject("roSGNode", "...")`` no
 cambie. Se conservan nombres de componentes, tipo, campos,
 ``alwaysNotify`` y callbacks; comprueba cada consumidor individual y
@@ -104,33 +124,46 @@ manifiestos históricos, recibos ni localizadores que reproducen un
 SHA anterior. Si un arnés admite ambos cortes, debe resolver la ruta
 inequívoca de la revisión que se prueba.
 
-El movimiento no reorganiza por sí solo ``VideoPlayer``, ``HomeScreen``,
-sus módulos vecinos, las vistas de catálogo ni la ubicación de funciones
-compartidas de ``source/``. Su migración posterior depende de fronteras de
-responsabilidad comprobadas y pruebas funcionales; no agregues capas
-ni adoptes otra herramienta sólo para imitar un árbol de referencia.
+Siguiente corte: HomeScreen
+---------------------------
+
+Su XML carga de forma exclusiva ``LivePlaybackRecovery``,
+``LiveRemoteNavigation``, ``SearchCatalog``,
+``CatalogPosterArtwork``, ``LiveStartupRecovery`` y
+``LiveBrowserPresentation``. Son el primer alcance verificable para
+``components/HomeScreen/``, junto con ``HomeScreen.xml`` y
+``HomeScreen.brs``. Mantén fuera a ``VideoPlayer``, Portal,
+Bridge y el sondeo de códec. No muevas vistas ni módulos de
+``source/`` sólo por su nombre: inventaría sus consumidores primero.
+Agrupa los seis colaboradores junto a su propietario sin introducir
+carpetas genéricas ni anticipar más extracciones.
 
 Contraste comprobado con Playlet 0.48.11
---------------------------------------
+----------------------------------------
 
-Se leyó la copia autorizada ``playlet-0.48.11.tar.gz`` con SHA-256
+Se verificó la copia autorizada ``playlet-0.48.11.tar.gz``, SHA-256
 ``02a5a487d788aeecdbf9611cd994ff2bc290468f824faca2f4c8df6219a184ca``,
-directamente por miembros, sin incorporar fuentes o dependencias.
-El original separa ``playlet-app``, ``playlet-lib`` y ``playlet-web``;
-la biblioteca agrupa componentes por responsabilidad, entre ellos
-``VideoPlayer``, ``VideoFeed``, navegación, servicios y servidor Web.
-Su configuración BrighterScript incluye ``source/**`` y
-``components/**``; varios complementos aplican composición y bindings.
-No se presupone que XuperTV use esos complementos.
+leyendo miembros sin extraer ni incorporar fuentes o dependencias.
+Playlet separa ``playlet-app``, ``playlet-lib`` y ``playlet-web``.
+Dentro de ``playlet-lib/src/components/`` se observa:
 
-En Playlet, ``VideoPlayer.xml`` extiende ``Video`` y
-``VideoContentJob.bs`` usa servicios de contenido y utilidades de
-cancelación. Los enrutadores HLS y DASH están en middleware Web y
-usan el espacio de nombres ``Http``; ``DashManifest.bs`` usa
-``CodecCapabilities``, una utilidad con su propio espacio de nombres.
-``VideoPlayerDev`` es un componente distinto: su XML combina entradas
-por campos, temporizadores y elementos visuales; su prueba de costura
-importa el coordinador, el control de transporte y el adaptador del
-nodo. El patrón aplicable es separar composición SceneGraph, políticas
-y recursos, y probar quién puede publicar un resultado. No se copia
-su organización completa, proveedor, middleware ni contrato.
+* ``AppController/`` contiene los pares de ``AppController``,
+  ``AppRoot`` y ``AppScreens``. El grupo reúne la composición
+  y sus colaboradores, no todos los XML de la biblioteca.
+* ``Screens/SearchScreen/`` contiene el par de ``SearchScreen``,
+  ``SearchSuggestionsJob.bs`` y las subcarpetas
+  ``SearchFilters/`` y ``SearchKeyboard/``. La propia pantalla
+  cancela el callback anterior y encola ``Jobs.SearchSuggestionsJob``.
+  ``Jobs`` en esta llamada es un espacio de nombres, no una carpeta
+  raíz para reunir todos los trabajos.
+* ``ButtonEx/`` aloja el par de un control reutilizable. Los trabajos
+  con propietario concreto también se quedan junto a él:
+  ``VideoPlayer/VideoContentJob.bs`` y
+  ``VideoPlayer/MarkVideoWatchedJob.bs``.
+  ``JobSystem/`` contiene infraestructura de ejecución de Playlet
+  (por ejemplo ``JobQueueTask`` y ``JobTask``); no es equivalente
+  a sus trabajos de producto ni se incorpora a XuperTV.
+
+La adaptación es la propiedad del código y la cercanía de los
+colaboradores, no copiar el árbol completo, sus complementos de
+BrighterScript, su sistema de trabajos ni sus servicios.
