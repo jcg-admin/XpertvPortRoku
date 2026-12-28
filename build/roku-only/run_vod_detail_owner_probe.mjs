@@ -5,12 +5,13 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 const [brs, source, phase = "green"] = process.argv.slice(2);
-assert.ok(["green", "red", "series-shape-red", "detail-error-red", "history-episode-green", "episode-admission-green", "observer-red", "observer-green"].includes(phase));
+assert.ok(["green", "red", "series-shape-red", "detail-error-red", "history-episode-green", "episode-admission-green", "observer-red", "observer-green", "search-series-kind"].includes(phase));
 const app = readFileSync(source, "utf8");
 const historyEpisode = phase === "history-episode-green";
 const episodeAdmission = phase === "episode-admission-green";
 const observerCase = ["observer-red", "observer-green"].includes(phase);
-const checkDetailError = ["green", "detail-error-red"].includes(phase) || historyEpisode || episodeAdmission || observerCase;
+const searchSeries = phase === "search-series-kind";
+const checkDetailError = ["green", "detail-error-red"].includes(phase) || historyEpisode || episodeAdmission || observerCase || searchSeries;
 const idValidator = app.includes("function HasPlayableEpisodeId(") ? ["HasPlayableEpisodeId"] : [];
 const observerSetup = app.includes("function StartVodDetailRequest(") ? ["StartVodDetailRequest"] : [];
 const trace = app.includes("sub LogVodDetailTrace(") ? ["LogVodDetailTrace"] : [];
@@ -43,6 +44,7 @@ try {
   writeFileSync(script, [...code, `function IncludeDetailErrorCase() as Boolean\nreturn ${checkDetailError}\nend function\nfunction IncludeObserverCase() as Boolean\nreturn ${observerCase}\nend function`, ...["VodDetailOwnerFixture.brs", "check_value.brs"].map(
     (name) => {
       let fixture = readFileSync(new URL(name, base), "utf8");
+      if (!searchSeries) fixture = fixture.replace("    CheckSearchSeriesDetailKind()\n", "");
       if (!historyEpisode) fixture = fixture.replace("    CheckHistoryEpisodeContext()\n", "");
       if (!episodeAdmission) fixture = fixture.replace("    CheckEpisodeAdmission()\n", "");
       return phase === "red" ? fixture.replace("    CheckSeriesResponseShape()", "") : fixture;
@@ -59,7 +61,7 @@ try {
     assert.doesNotMatch(result.stdout, /^FAILURES=/m);
     console.log("SUMMARY series-shape-red 8 PASS; callback aborted during shape controls");
   } else {
-    assert.equal(observed.length, phase === "red" ? 8 : observerCase ? 32 : historyEpisode || episodeAdmission ? 16 : 14);
+    assert.equal(observed.length, phase === "red" ? 8 : observerCase ? 32 : searchSeries ? 18 : historyEpisode || episodeAdmission ? 16 : 14);
     const fails = observed.filter((row) => row === "FAIL").length;
     assert.equal(fails, phase === "red" ? 6 : phase === "observer-red" ? 18 : phase === "detail-error-red" ? 1 : 0);
     console.log(`SUMMARY ${phase} ${observed.length-fails} PASS ${fails} FAIL`);
