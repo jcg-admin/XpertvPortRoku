@@ -16,8 +16,10 @@ VERSION = re.compile(r"(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2}")
 OWNED_BRIDGE_SOURCE = "xupertv-desktop/bridge/XuperTvBridge.cs"
 BRIDGE_COMPANION_SOURCES = (
     "BridgeAudioMapping.cs",
+    "BridgeAudioProbe.cs",
     "BridgeEncoderArguments.cs",
     "BridgeHlsReadiness.cs",
+    "BridgeHttpRequest.cs",
     "BridgeHttpResponse.cs",
     "BridgeSessionPolicy.cs",
     "BridgeSessionRetirement.cs",
@@ -25,8 +27,11 @@ BRIDGE_COMPANION_SOURCES = (
     "BridgeHlsFileReads.cs",
     "BridgeUiUpdates.cs",
     "BridgeTcpListenerLifecycle.cs",
+    "BridgeClientConnection.cs",
+    "BridgeLanAddress.cs",
     "BridgeTempWorkspace.cs",
     "BridgeFfmpegDiscovery.cs",
+    "BridgeEncoderProbe.cs",
 )
 EXPECTED = "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
 
