@@ -31,6 +31,7 @@ const parts = [
   `function CheckForeignAudioConflict() as Boolean\nreturn ${foreign}\nend function`,
   `function CheckRegionalAudioConflict() as Boolean\nreturn ${regionalConflict}\nend function`,
   `function CheckDuplicateAudioCandidates() as Boolean\nreturn ${duplicates}\nend function`,
+  ...(audio.includes("function NativeAudioLanguageRank(") ? [routine(audio, "NativeAudioLanguageRank")] : []),
   ...["OnAvailableAudioTracks", "AutoSelectSpanishAudio", "NativeAudioOrdinalMetadataMatches"]
     .filter((name) => name !== "NativeAudioOrdinalMetadataMatches" || audio.includes("function NativeAudioOrdinalMetadataMatches("))
     .map((name) => routine(audio, name)),

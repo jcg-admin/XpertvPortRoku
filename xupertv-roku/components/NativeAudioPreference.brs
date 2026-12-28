@@ -40,26 +40,9 @@ sub AutoSelectSpanishAudio()
         t = at[i]
         tid = NativeAudioTrackId(t)
         if tid <> "" and identityCounts[tid] = 1
-            lang = NativeAudioFieldText(t.Language)
-            tName = NativeAudioFieldText(t.Name)
-            desc = NativeAudioFieldText(t.Description)
-            r1 = AudioTokenPenalty(lang)
-            r2 = AudioTokenPenalty(tName)
-            r3 = AudioTokenPenalty(desc)
-            rank = r1
-            unknownLanguage = lang.Trim() = "" or LCase(lang.Trim()) = "und"
-            ' La etiqueta describe la pista; no anula su idioma explícito.
-            if unknownLanguage
-                if r2 < rank then rank = r2
-                if r3 < rank then rank = r3
-            else if r1 = 50
-                if r2 = 0 or r3 = 0
-                    rank = 0
-                else if r2 = 200 or r3 = 200
-                    rank = 200
-                end if
-            end if
-            if rank = 1000 and unknownLanguage and m.vodVariants <> invalid and m.vodVariants.Count() > 0
+            evidence = NativeAudioLanguageRank(t)
+            rank = evidence.rank
+            if rank = 1000 and evidence.unknownLanguage and m.vodVariants <> invalid and m.vodVariants.Count() > 0
                 if varTokens = invalid
                     varTokens = VodVariantAudioTokens()
                     canUseOrdinalMetadata = NativeAudioOrdinalMetadataMatches(at, varTokens)
@@ -80,6 +63,29 @@ sub AutoSelectSpanishAudio()
         print "[XuperAudio] Auto-seleccionado Español track="; bestTid
     end if
 end sub
+
+function NativeAudioLanguageRank(t as Object) as Object
+    lang = NativeAudioFieldText(t.Language)
+    tName = NativeAudioFieldText(t.Name)
+    desc = NativeAudioFieldText(t.Description)
+    r1 = AudioTokenPenalty(lang)
+    r2 = AudioTokenPenalty(tName)
+    r3 = AudioTokenPenalty(desc)
+    rank = r1
+    unknownLanguage = lang.Trim() = "" or LCase(lang.Trim()) = "und"
+    ' La etiqueta describe la pista; no anula su idioma explícito.
+    if unknownLanguage
+        if r2 < rank then rank = r2
+        if r3 < rank then rank = r3
+    else if r1 = 50
+        if r2 = 0 or r3 = 0
+            rank = 0
+        else if r2 = 200 or r3 = 200
+            rank = 200
+        end if
+    end if
+    return {rank: rank, unknownLanguage: unknownLanguage}
+end function
 
 function NativeAudioOrdinalMetadataMatches(tracks as Object, tokens as Object) as Boolean
     if tracks.Count() <> tokens.Count() or not NativeAudioRosterHasIdentities(tracks) then return false
