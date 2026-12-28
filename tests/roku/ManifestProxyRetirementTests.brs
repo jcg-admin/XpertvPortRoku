@@ -81,6 +81,7 @@ sub Main()
         check_value("A restored source can open its own observed proxy", true, m.proxyTask.control = "RUN" and m.plays.Count() = callsBeforeSwitch + 2 and m.plays[callsBeforeSwitch + 1].label = "restored")
     end if
     if CheckColdHeaderPair() then VerifyColdHeaderPair()
+    if CheckReadyAfterError() then VerifyQueuedReadyAfterError()
     print "FAILURES=";m.failures
 end sub
 
@@ -100,4 +101,18 @@ sub VerifyColdHeaderPair()
         if equal then expected = 0
         check_value("Only the exact cold handoff pair leaves the recovery queue", true, m.liveBackupUrls.Count() = expected and m.liveBackupHeaders.Count() = expected and m.plays.Count() = calls + 1 and m.plays[calls].label = "handoff" and owner.control = "STOP")
     end for
+end sub
+
+sub VerifyQueuedReadyAfterError()
+    StartLive("fixture-source", {label:"current"})
+    current = m.proxyTask
+    before = m.plays.Count()
+    current.error = "master_playlist_requires_native"
+    queued = {node:current, GetRoSGNode:ProxyOrigin, GetData:ProxyReadyValue}
+    OnProxyReady(queued)
+    check_value("Queued readiness cannot open an already failed owned proxy", true, m.plays.Count() = before and m.liveProxyOpened <> true)
+    OnProxyError(queued)
+    check_value("The owned failure still offers the current direct route once", true, m.plays.Count() = before + 1 and m.plays[m.plays.Count() - 1].url = "fixture-source" and m.proxyTask = invalid)
+    OnProxyReady(queued)
+    check_value("Readiness remains retired after the native handoff", true, m.plays[m.plays.Count() - 1].url = "fixture-source" and current.control = "STOP")
 end sub
