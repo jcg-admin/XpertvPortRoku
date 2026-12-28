@@ -3947,7 +3947,13 @@ sub SuspendCatalogForSettings()
     end if
 end sub
 sub SetSection(i as Integer)
-    if i <> m.navIdx then RetireCatalogItemTask()
+    if i <> m.navIdx
+        RetireCatalogItemTask()
+        previousNoticeTimer = m.uiNoticeTimer
+        m.uiNoticeTimer = invalid
+        m.uiNotice = ""
+        if previousNoticeTimer <> invalid then previousNoticeTimer.control = "stop"
+    end if
     if m.NAV[i].id <> "search" then RetireSearchTask()
     leavingLive = (IsLiveSection(m.NAV[m.navIdx].id) and not IsLiveSection(m.NAV[i].id))
     if m.NAV[m.navIdx].id = "vivo" and m.catIdx >= 0 and m.catIdx < m.categories.Count()
