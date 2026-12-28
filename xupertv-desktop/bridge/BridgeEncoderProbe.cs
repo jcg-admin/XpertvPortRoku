@@ -29,10 +29,16 @@ namespace XuperTvBridge
                         }
                         finally
                         {
-                            if (!p.HasExited)
+                            bool waitForCleanup = true;
+                            try
                             {
-                                try { p.Kill(); }
-                                finally { p.WaitForExit(500); }
+                                // No terminar un proceso cuyo estado no se pudo consultar.
+                                if (p.HasExited) waitForCleanup = false;
+                                else p.Kill();
+                            }
+                            finally
+                            {
+                                if (waitForCleanup) p.WaitForExit(500);
                             }
                         }
                     }
