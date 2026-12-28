@@ -1,5 +1,6 @@
 """Prueba el límite público sin construir ni descargar herramientas."""
 
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -27,7 +28,7 @@ class PublicVerificationTest(unittest.TestCase):
     def git(self, *args):
         return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
 
-    def run_entry(self, revision):
+    def run_entry(self, revision, *, model_native_python=False):
         script = self.root / "build/ci/verify.sh"
         script.parent.mkdir(parents=True)
         script.write_bytes(ENTRY.read_bytes())
@@ -42,11 +43,29 @@ class PublicVerificationTest(unittest.TestCase):
         wrapper = self.root / "build/roku/plan_package.sh"
         wrapper.parent.mkdir()
         wrapper.write_bytes(b"#!/bin/sh\nprintf 'plan %s\\n' \"$*\"\n")
+        helper = ROOT / "build/ci/python_path.sh"
+        if helper.is_file():
+            shutil.copyfile(helper, script.with_name(helper.name))
+        environment = os.environ.copy()
+        python = str(probe)
+        if model_native_python:
+            shell_tools = self.root / "simulated host commands"
+            shell_tools.mkdir()
+            uname = shell_tools / "uname"
+            uname.write_bytes(b"#!/bin/sh\necho MINGW64_NT\n")
+            uname.chmod(0o755)
+            cygpath = shell_tools / "cygpath"
+            cygpath.write_bytes(b'#!/bin/sh\n[ "$1" = -au ] && [ "$2" = -- ] || exit 3\n'
+                                b'printf "%s\\n" "$FIXTURE_SHELL_PYTHON"\n')
+            cygpath.chmod(0o755)
+            environment["PATH"] = str(shell_tools) + os.pathsep + environment["PATH"]
+            environment["FIXTURE_SHELL_PYTHON"] = str(probe)
+            python = r"C:\Native Python\python.exe"
         self.git("add", ".")
         self.git("commit", "-q", "-m", "Add verification fixture")
         return subprocess.run(
             ["sh", "-c", 'PYTHON="$1" sh "$2" "$3"', "test",
-             str(probe), str(script), revision], cwd=self.root.parent,
+             python, str(script), revision], cwd=self.root.parent, env=environment,
             capture_output=True, text=True, timeout=20,
         )
 
@@ -65,3 +84,9 @@ class PublicVerificationTest(unittest.TestCase):
         self.assertIn("plan check-plan e79c2c9131831bb86ba0aeb19a9bca3dca6f738d", result.stdout)
         self.assertNotIn("plan package ", result.stdout)
         self.assertNotIn("provision.sh ", result.stdout)
+
+    @unittest.skipIf(os.name == "nt", "Linux model of Git Bash conversion")
+    def test_uses_a_native_windows_python_path_via_the_shell_converter(self):
+        result = self.run_entry(self.base, model_native_python=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Public verification complete", result.stdout)
