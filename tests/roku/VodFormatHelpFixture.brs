@@ -56,6 +56,14 @@ sub Main()
     m.vodErrorChoice = 1
     RenderVodErrorPanel(panel)
     check_value("The catalog action receives the blue focus fill", "0x1D4ED8FF", panel.selectedFill)
+    panel.children = []
+    m.vodErrorDetail = "vod_timeout_buffering"
+    RenderVodErrorPanel(panel)
+    check_value("Buffering expiry explains sustained waiting rather than unsupported format", true, IsDisplayed(panel, "Se agotó el tiempo de carga del video") and not IsDisplayed(panel, "No se pudo reproducir este formato"))
+    panel.children = []
+    m.vodErrorDetail = "vod_timeout_alt_probe"
+    RenderVodErrorPanel(panel)
+    check_value("An alternate probe deadline names the missing confirmation", true, IsDisplayed(panel, "La fuente alternativa no respondió a tiempo") and IsDisplayed(panel, "VOD-002"))
     print "FAILURES="; m.failures
 end sub
 

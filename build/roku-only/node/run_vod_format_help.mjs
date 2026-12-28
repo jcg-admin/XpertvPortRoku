@@ -5,7 +5,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const [source, brs] = process.argv.slice(2);
+const [source, brs, phase = "green"] = process.argv.slice(2);
+assert.ok(["green", "timeout-red"].includes(phase));
 assert.ok(source && brs, "Usage: run_vod_format_help.mjs <source> <brs>");
 const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
 const utils = readFileSync(join(source, "source/ChannelUtilities.brs"), "utf8");
@@ -32,8 +33,8 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]),
-    Array(9).fill("PASS"));
-  assert.match(result.stdout, /^FAILURES= 0\s*$/m);
+    [...Array(9).fill("PASS"), ...Array(2).fill(phase === "timeout-red" ? "FAIL" : "PASS")]);
+  assert.match(result.stdout, new RegExp("^FAILURES= " + (phase === "timeout-red" ? 2 : 0) + "\\s*$", "m"));
 } finally {
   rmSync(work, {recursive:true, force:true});
 }
