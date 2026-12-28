@@ -1,0 +1,5 @@
+PASS {"actual":0,"expected":0,"label":"A 38-second source start does not escape the 36-second projection"}
+PASS {"actual":true,"expected":true,"label":"Cold projection still starts with the newest six absolute segments"}
+PASS {"actual":0,"expected":0,"label":"A warm refresh cannot reintroduce the source start offset"}
+PASS {"actual":true,"expected":true,"label":"Sequence and media advance without changing the target duration"}
+FAILURES= 0

@@ -1,0 +1,2 @@
+PASS Startup prepares an idempotent temporary root
+FAIL Startup preserves foreign active and unclassified workspaces

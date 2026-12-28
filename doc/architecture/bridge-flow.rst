@@ -12,11 +12,22 @@ la correspondencia en fuente. No se ejecutó el puente histórico.
 
 Fuente PlantUML ``doc/architecture/diagrams/bridge-flow.puml``, versión 1.1.0 candidata; SVG pendiente de render.
 
+Arranque de la evolución vigente
+--------------------------------
+
+Bridge no barre los directorios de su raíz temporal compartida al arrancar.
+Una instancia nueva no puede acreditar la propiedad de las carpetas que ya
+existen. El directorio de cada sesión se asigna al iniciar la sesión y el
+retiro ordinario conserva la limpieza de la ruta de esa sesión. No se
+habilita un reintento de borrado ni se adjudica una política de huérfanos.
+La verificación local usa archivos y un escenario controlado de dos
+instancias; la ejecución nativa de Windows y NTFS sigue pendiente.
+
 Propiedad y decisiones
 -----------------------
 
-El hilo de UI abre el formulario. Load dispara detección y limpieza en
-segundo plano. El trabajador devuelve el resultado mediante BeginInvoke.
+En el puente histórico, el hilo de UI abre el formulario y Load dispara
+detección y limpieza en segundo plano. El trabajador devuelve el resultado mediante BeginInvoke.
 El arranque automático depende de hallar FFmpeg. El botón de alternancia
 permite iniciar manualmente la escucha. Si falta el ejecutable, el
 servidor puede atender ping pero rechazar la sesión con 500. Escucha
