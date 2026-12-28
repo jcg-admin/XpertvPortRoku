@@ -4,6 +4,7 @@ sub Main()
     m.port = CreateObject("roMessagePort")
     screen.setMessagePort(m.port)
     scene = screen.CreateScene("MainScene")
+    if scene = invalid then return
     screen.show()
     while true
         msg = wait(0, m.port)
