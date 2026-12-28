@@ -38,7 +38,7 @@ try {
   const fails = phase === "red" ? 4 : 0;
   assert.deepEqual(outcomes, [...Array(fails).fill("FAIL"), ...Array(6-fails).fill("PASS")]);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${3-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${6-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
