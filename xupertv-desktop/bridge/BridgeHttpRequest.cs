@@ -7,6 +7,48 @@ namespace XuperTvBridge
 {
     public partial class BridgeForm
     {
+        private sealed class SessionSource
+        {
+            internal readonly string Url;
+            internal readonly Dictionary<string, string> Headers;
+
+            internal SessionSource(string url, Dictionary<string, string> headers)
+            {
+                Url = url;
+                Headers = headers;
+            }
+        }
+
+        private static List<SessionSource> BindSessionSources(Dictionary<string, object> request)
+        {
+            object value;
+            var defaults = ToStrDict(request.TryGetValue("headers", out value) ? value : null);
+            var urls = request.TryGetValue("urls", out value) ? value as System.Collections.ArrayList : null;
+            var perSource = request.TryGetValue("headerList", out value) ? value as System.Collections.ArrayList : null;
+            var sources = new List<SessionSource>();
+            if (urls != null)
+            {
+                for (int index = 0; index < urls.Count; index++)
+                {
+                    var rawUrl = urls[index];
+                    var url = rawUrl == null ? null : rawUrl.ToString().Trim();
+                    if (string.IsNullOrEmpty(url)) continue;
+
+                    // El índice del encabezado pertenece a la posición original.
+                    var specific = perSource != null && index < perSource.Count
+                        ? ToStrDict(perSource[index]) : null;
+                    sources.Add(new SessionSource(url,
+                        specific != null && specific.Count > 0 ? specific : defaults));
+                }
+            }
+            if (sources.Count == 0 && request.TryGetValue("url", out value) && value != null)
+            {
+                var url = value.ToString().Trim();
+                if (url.Length > 0) sources.Add(new SessionSource(url, defaults));
+            }
+            return sources;
+        }
+
         private static bool ReadHttpRequest(NetworkStream ns, out string method, out string path, out Dictionary<string, string> headers, out byte[] body)
         {
             method = "";

@@ -381,33 +381,12 @@ namespace XuperTvBridge
                 int.TryParse(reqObj["startSec"].ToString(), out startSec);
             }
 
-            List<string> urls = new List<string>();
-            if (reqObj.ContainsKey("urls") && reqObj["urls"] is System.Collections.ArrayList)
-            {
-                foreach (object u in (System.Collections.ArrayList)reqObj["urls"])
-                {
-                    if (u != null && !string.IsNullOrWhiteSpace(u.ToString())) urls.Add(u.ToString().Trim());
-                }
-            }
-            if (urls.Count == 0 && reqObj.ContainsKey("url") && reqObj["url"] != null)
-            {
-                urls.Add(reqObj["url"].ToString().Trim());
-            }
-            if (urls.Count == 0)
+            List<SessionSource> sources = BindSessionSources(reqObj);
+            if (sources.Count == 0)
             {
                 SendJson(ns, 400, "{\"ok\":false,\"error\":\"sin_url\"}");
                 return;
             }
-
-            List<Dictionary<string, string>> headerList = new List<Dictionary<string, string>>();
-            if (reqObj.ContainsKey("headerList") && reqObj["headerList"] is System.Collections.ArrayList)
-            {
-                foreach (object hObj in (System.Collections.ArrayList)reqObj["headerList"])
-                {
-                    headerList.Add(ToStrDict(hObj));
-                }
-            }
-            Dictionary<string, string> defaultHeaders = reqObj.ContainsKey("headers") ? ToStrDict(reqObj["headers"]) : new Dictionary<string, string>();
 
             string audioHints = reqObj.ContainsKey("audioInfo") ? reqObj["audioInfo"] as string : null;
             Stopwatch budget = Stopwatch.StartNew();
@@ -417,16 +396,16 @@ namespace XuperTvBridge
                 SendJson(ns, 409, "{\"ok\":false,\"error\":\"session_expired\"}");
                 return;
             }
-            operations.Log(string.Format("Solicitud Roku ({0} fuentes)", urls.Count));
+            operations.Log(string.Format("Solicitud Roku ({0} fuentes)", sources.Count));
             operations.Label(string.Format("Transmisión activa: preparando {0}...", title));
             string[] encodersToTry = encoderName == "libx264" ? new[] { "libx264" } : new[] { encoderName, "libx264" };
-            int maxUrls = Math.Min(urls.Count, 3);
+            int maxUrls = Math.Min(sources.Count, 3);
 
             for (int ui = 0; ui < maxUrls; ui++)
             {
                 if (!CanStart(owner, budget)) break;
-                string srcUrl = urls[ui];
-                Dictionary<string, string> hdrs = (ui < headerList.Count && headerList[ui].Count > 0) ? headerList[ui] : defaultHeaders;
+                string srcUrl = sources[ui].Url;
+                Dictionary<string, string> hdrs = sources[ui].Headers;
 
                 string audioMap = operations.Probe(srcUrl, hdrs, audioHints, owner, budget);
                 foreach (string enc in encodersToTry)
