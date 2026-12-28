@@ -389,3 +389,23 @@ se pueden interpretar, conserva el formato observado como desconocido.
 Valores equivalentes después de normalizar siguen siendo útiles.
 HTML o JSON inequívocos se descartan y el rechazo 401/403 se decide
 antes de interpretar MIME. Esto no amplía el número de solicitudes.
+
+Clasificación HLS, catálogo y cronología VOD
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* El máster HLS con el atributo CODECS repetido no declara AVC por
+  inferencia. La clasificación conserva la incertidumbre en lugar de
+  adjudicar compatibilidad por una etiqueta ambigua. La prueba dirigida
+  reprodujo dos fallas en RED y verificó doce controles en GREEN.
+* La carga de temporadas descarta identificadores repetidos antes de
+  pedir datos y conserva el grupo cargado. La prueba dirigida reprodujo
+  dos fallas en RED y verificó quince controles en GREEN; no mide
+  renderizado ni transporte de catálogo en Roku.
+* La cronología del monitor reconoce un intento VOD con formato
+  desconocido o Smooth y distingue la frontera con Vivo. Tres
+  aserciones fallaron en RED; la suite del monitor verificó cien
+  controles. Reconocer el intento no acredita imagen ni audio, y no
+  equivale a medir el decodificador.
+
+Estos resultados son locales y no se suman a las campañas nativas.
+La observación física de la reproducción permanece pendiente.
