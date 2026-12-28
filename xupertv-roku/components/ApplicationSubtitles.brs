@@ -30,6 +30,12 @@ function CreateSubtitleCache() as Object
     return cache
 end function
 sub ResetSubContent()
+    retiringNativeTrack = m.nativeSubTrack
+    m.nativeSubTrack = ""
+    ' Revoca sólo la pista que este título seleccionó en Video.
+    if retiringNativeTrack <> invalid and retiringNativeTrack <> "" and m.video <> invalid
+        if m.video.HasField("subtitleTrack") and m.video.subtitleTrack = retiringNativeTrack then m.video.subtitleTrack = ""
+    end if
     SubOff()
     m.subLangIdx = -1
     m.subCache = CreateSubtitleCache()
