@@ -368,3 +368,13 @@ sin contar una primera notificación o el aterrizaje de un salto;
 una interrupción posterior puede iniciar otro ciclo. Se mantiene
 pendiente el caso de una Task que no publica ningún callback, que no
 equivale a un timeout de su solicitud HTTP.
+
+Encabezados MIME repetidos
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El sondeo VOD lee el arreglo de encabezados, que conserva las
+repeticiones. Si dos valores discrepan, si vienen combinados o no
+se pueden interpretar, conserva el formato observado como desconocido.
+Valores equivalentes después de normalizar siguen siendo útiles.
+HTML o JSON inequívocos se descartan y el rechazo 401/403 se decide
+antes de interpretar MIME. Esto no amplía el número de solicitudes.
