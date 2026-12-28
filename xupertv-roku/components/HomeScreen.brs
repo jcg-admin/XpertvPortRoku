@@ -1563,8 +1563,7 @@ sub RenderGrid()
     RenderHeader()
     nav = m.NAV[m.navIdx]
     livePreviewLoading = m.gridState = "loading" and IsLiveSection(nav.id)
-    liveCategoryResult = nav.id = "vivo" and (m.gridState = "empty" or (m.gridState = "error" and m.gridErrorScope = "channelList"))
-    if (livePreviewLoading or liveCategoryResult) and CanRetainLivePreview()
+    if (livePreviewLoading and CanRetainLivePreview()) or HasRetainedLiveCategoryStatus()
         ClearGridArea()
         MakeLiveBrowser(m.gridState)
         return
@@ -1646,6 +1645,11 @@ function CanFavoriteLivePreview() as Boolean
         if IsLocked(m.items[playingIdx]) or IsLivePreviewCategoryProtected() then return false
     end if
     return true
+end function
+function HasRetainedLiveCategoryStatus() as Boolean
+    if m.NAV[m.navIdx].id <> "vivo" then return false
+    if m.gridState <> "empty" and not (m.gridState = "error" and m.gridErrorScope = "channelList") then return false
+    return CanRetainLivePreview()
 end function
 function CanRetainLivePreview() as Boolean
     if m.liveFullscreen or not HasActiveLivePreview() then return false
@@ -4512,9 +4516,16 @@ function MoveBack() as Boolean
             return true
         end if
         sectionId = m.NAV[m.navIdx].id
-        m.region = CatalogGridBackRegion(sectionId, IsLiveSection(sectionId))
+        if HasRetainedLiveCategoryStatus() and m.catIdx >= 0 and m.catIdx < m.categories.Count()
+            m.liveCatCursor = m.catIdx
+            m.region = "cats"
+        else
+            m.region = CatalogGridBackRegion(sectionId, IsLiveSection(sectionId))
+        end if
     else if m.region = "cats"
-        if m.NAV[m.navIdx].id = "vivo"
+        if HasRetainedLiveCategoryStatus()
+            m.region = "nav"
+        else if m.NAV[m.navIdx].id = "vivo"
             m.liveCatCursor = m.catIdx
             m.region = "grid"
         else
