@@ -4,6 +4,7 @@ import re
 from pathlib import PurePosixPath
 
 import project_management_reconciliation as audit
+from project_management_source_paths import current_path
 
 SOURCE = "doc/project-management/planning/backlog/modular-refinement.json"
 OWNER = "XPR-COORD-01"
@@ -88,7 +89,8 @@ def apply(root, sheets, summary, known_pbis):
     rows = validated_rows(plan, known_pbis, known_tasks)
     for item in plan["items"]:
         for path in item["evidence"] + ([item["context"]] if item.get("context") else []):
-            if not (root / path).is_file() or not (root / path).resolve().is_relative_to(root.resolve()):
+            candidate = current_path(root, path)
+            if not candidate.is_file() or not candidate.resolve().is_relative_to(root.resolve()):
                 raise ValueError(f"Missing modular evidence: {path}")
     sheets["Modular Backlog"] = {
         "headers": ["Work key", "Product", "Task", "PBI", "Historical parent task", "Owner",
