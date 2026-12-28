@@ -124,6 +124,24 @@ la receta de regeneración, terminó con código 0 en 33.442 s. La
 relectura estricta del XLSX y el cotejo de fórmulas siguen siendo
 validaciones separadas; la salida del escritor no las acredita.
 
+Tras corregir el evaluador de sumas de COUNTIF y la comprobación
+independiente de métricas opcionales, la relectura estricta del libro
+recalculado de ``b2dfc96c`` verificó 63 hojas, 122 393 celdas de datos
+y 166 valores de fórmulas, sin errores. La huella SHA-256 del libro
+recalculado fue
+``21ab4f378024887f4291555d52074cf97bb51e545592dee684a42ed6f703a0ef``;
+la del recibo JSON fue
+``8eb8b3b1cd6b97c550d15b9f899c264ff4dfd6089979e12f2eb086381648a634``.
+
+Para repetir la comprobación, conserva por separado el modelo, el
+libro escrito y su copia recalculada. Usa rutas privadas::
+
+   python3 -B .agents/tools/project_management_verify_workbook.py MODEL_JSON WORKBOOK_XLSX RECALCULATED_XLSX
+
+El recibo vincula la revisión, la huella del recalculado y los
+conteos verificados. No acredita el libro de una revisión posterior
+ni la cualificación del producto.
+
 Pendientes y portabilidad
 -------------------------
 
