@@ -5,7 +5,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && phase === "characterize");
+assert.ok(source && brs && ["characterize", "retired-port"].includes(phase));
+const retired = phase === "retired-port";
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const task = readFileSync(join(source, "components/Tasks/PortalRequestTask.brs"), "utf8");
 let body = task.match(/^sub PortalRequestTask\(\)[\s\S]*?^end sub\r?$/m)[0];
@@ -16,7 +17,7 @@ if (body.includes("RunPortalTransferAttempt(")) {
 }
 for (const [before, after] of [
   ['CreateObject("roUrlTransfer")', "SyntheticTransfer()"],
-  ['CreateObject("roMessagePort")', "{}"],
+  ['CreateObject("roMessagePort")', retired ? "SyntheticPort()" : "{}"],
   ["wait(timeoutMs, port)", "WaitControlled(timeoutMs, port)"],
   ['type(msg) <> "roUrlEvent"', "msg.syntheticUrlEvent <> true"],
 ]) {
@@ -32,22 +33,27 @@ const attemptBudget = body.includes("PlanPortalAttemptBudget(")
 const requestCandidates = body.includes("ReadPortalRequestCandidates(")
   ? readFileSync(join(source, "source/PortalRequestCandidates.brs"), "utf8")
   : "";
-const support = here("TransportFixture.brs").split("sub Main()")[0]
+let support = here("TransportFixture.brs").split("sub Main()")[0]
   .replace("m.started = true\n    return true", "m.started = m.shouldStart\n    return m.shouldStart")
   .replace("started:false, cancelled:false", "started:false, cancelled:false, shouldStart:m.sent.Count() >= m.rejectCount")
   .replace('response:"{}"', "response:m.responses[ix]")
   .replace("if n = 0 then return invalid", "if n = 0 then return invalid\n    if n = -999 then return {}");
+if (retired) {
+  support = support.replace("SetMessagePort:noop_object", "SetMessagePort:AttachPort")
+    .replace("m.cancelled = true", 'm.cancelled = true\n    m.port.pending.Push(PortalEvent(200, "retired", []))')
+    .replace(/^function WaitControlled\([^\n]+\n[\s\S]*?^end function/m, "");
+}
 const temp = mkdtempSync(join(tmpdir(), "xpr-portal-terminal-"));
 try {
   const file = join(temp, "probe.brs");
-  writeFileSync(file, [body, responsePolicy, attemptBudget, requestCandidates, support, here("AttemptLifecycleFixture.brs"), here("../check_value.brs")].join("\n"));
+  writeFileSync(file, [body, responsePolicy, attemptBudget, requestCandidates, support, here(retired ? "RetiredPortalPortFixture.brs" : "AttemptLifecycleFixture.brs"), here("../check_value.brs")].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", temp, file], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((entry) => entry[1]);
-  const expected = Array(9).fill("PASS");
+  const expected = Array(retired ? 6 : 9).fill("PASS");
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, /^FAILURES=\s*0\s*$/m);
   console.log("SUMMARY " + phase + " " + outcomes.filter((status) => status === "PASS").length + "/" + expected.length);
