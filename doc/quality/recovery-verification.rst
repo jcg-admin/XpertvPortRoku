@@ -371,6 +371,23 @@ Esto no vincula por sí solo una muestra ECP con un título.
      - Registra rechazo explícito o elección de la alternativa.
        Una pantalla negra o un timeout no prueban incompatibilidad.
 
+Antes de considerar exitoso el arranque VOD, verifica un cuadro, audio
+cuando corresponda y avance sostenido. Anota el código VOD-002 y el
+texto que distingue resolución de fuente e inicio de video; un aviso
+playing a 0:00 no acredita reproducción. Si el caso usa reanudación,
+registra el salto esperado y dos posiciones posteriores del mismo
+intento: llegar a la posición del salto no cuenta como avance por sí solo.
+
+Para aislar la recuperación antes de la primera imagen, prueba con dos
+variantes nativas previamente autorizadas: la primera abre la sesión
+pero queda sin avance; la segunda entrega medios completos. Distingue
+un cambio automático de una pulsación de Reintentar. Con una sola
+variante, confirma un error recuperable y salida del indicador. Ante
+rechazo explícito de acceso no corresponde intentar otra variante.
+Al cotejar dos capturas no atribuyas a la segunda fuente los avisos de
+la primera; conserva el orden y, cuando se disponga, el contador de
+intento, nunca las URL o las credenciales.
+
 La propuesta de preparación Portal es 72 segundos, superior a seis
 solicitudes de hasta 11 segundos. Los 6 segundos de preparación TS
 son otro límite, no el plazo Portal ni el tiempo a imagen. Coteja
