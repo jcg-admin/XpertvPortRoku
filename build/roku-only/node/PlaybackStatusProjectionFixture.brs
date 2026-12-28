@@ -46,6 +46,7 @@ sub Main()
     check_value("Preview still exposes a terminal error and stops animation", true, m.playbackStatus.visible and m.playbackStatus.message = "No se pudo reproducir" and not m.spinner.visible and m.spinner.control = "stop")
     if CheckBounds() then CheckFullscreenBufferingLayout()
     if CheckExpandedPhases() then CheckPlaybackPhases()
+    if CheckMenuOverlay() then CheckMenuOwnsForeground()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -98,4 +99,25 @@ sub CheckPlaybackPhases()
     SetPlaybackUiState("none")
     check_value("Cancellation leaves no status band or hint", true, not m.playbackStatus.visible and m.playbackStatus.message = "" and m.playbackStatus.hint = "")
     check_value("The overlay binds its separate hint label", true, HasOverlayHintField())
+end sub
+
+sub CheckMenuOwnsForeground()
+    m.osdMode = "vod"
+    m.top.displayMode = "fullscreen"
+    m.top.statusMessage = ""
+    m.menuOpen = false
+    SetPlaybackUiState("buffering")
+    OpenPlayerMenu("vod")
+    check_value("Opening options clears the overlay from the menu foreground", true, not m.spinner.visible and not m.playbackStatus.visible)
+    SetPlaybackUiState("recovering")
+    check_value("A delayed recovery state cannot cover the open options", true, not m.spinner.visible and not m.playbackStatus.visible)
+    OnDisplayMode({GetData:ModeNotice, mode:"fullscreen"})
+    check_value("A repeated fullscreen notice cannot cover open options", true, not m.spinner.visible and not m.playbackStatus.visible)
+    ClosePlayerMenu()
+    check_value("Closing options reveals the newest busy status", true, m.spinner.visible and m.playbackStatus.visible and m.playbackStatus.message = "Probando otra fuente…")
+    OpenPlayerMenu("vod")
+    SetPlaybackUiState("timeout")
+    check_value("A terminal status does not cover options before they close", true, not m.spinner.visible and not m.playbackStatus.visible)
+    ClosePlayerMenu()
+    check_value("Closing after timeout restores only the terminal message", true, not m.spinner.visible and m.spinner.control = "stop" and m.playbackStatus.visible and m.playbackStatus.message = "Tiempo de espera agotado")
 end sub
