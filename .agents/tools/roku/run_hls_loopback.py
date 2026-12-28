@@ -17,6 +17,7 @@ from source_locator import current_product
 ROOT = Path(__file__).resolve().parents[3]
 HERE = ROOT / "tests/roku"
 SOURCE = current_product(ROOT, "components/VideoPlayer/hls/ManifestProxy.brs")
+WINDOW_SOURCE = current_product(ROOT, "source/ManifestWindowLayout.brs")
 FIXTURES = HERE / "fixtures/hls-loopback"
 NAMES = [f"seg{i:02d}.ts" for i in range(4)]
 CASES = {
@@ -90,7 +91,7 @@ def run(brs, decoder, *, missing_third_segment=False):
             for tag in ("one", "two"):
                 (package / f"response-{tag}.m3u8").write_bytes(get(f"/{tag}.m3u8"))
             program = subprocess.run([str(brs), "-r", tmp, str(HERE / "check_value.brs"),
-                                      str(SOURCE), str(FIXTURES / "scenarios.brs")],
+                                      str(WINDOW_SOURCE), str(SOURCE), str(FIXTURES / "scenarios.brs")],
                                      text=True, capture_output=True, check=False, timeout=25)
         labels = [json.loads(line[5:])["label"] for line in program.stdout.splitlines()
                   if line.startswith("PASS ")]
@@ -130,6 +131,7 @@ def run(brs, decoder, *, missing_third_segment=False):
             raise ValueError(f"Incomplete loopback transcript: {requests}")
         report = {
             "source_sha256": sha256(SOURCE.read_bytes()).hexdigest(),
+            "window_source_sha256": sha256(WINDOW_SOURCE.read_bytes()).hexdigest(),
             "requests": requests, "segment_sha256": original,
             "playlist_sha256": sha256(emitted.encode()).hexdigest(),
             "decoder": re.match(r"ffmpeg version ([^\s]+)", subprocess.check_output(
