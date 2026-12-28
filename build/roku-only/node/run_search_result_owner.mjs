@@ -22,6 +22,11 @@ if (phase !== "red") {
     nodes.push(matches[0]);
   }
 }
+for (const name of ["LoadSearchPage", "FinishSearchPageFailure", "MergeSearchPageRows", "SearchRowKey"]) {
+  const implementation = source.match(new RegExp(
+    "^(sub|function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1\\b", "m"));
+  if (implementation) nodes.push(implementation);
+}
 const utilities = readFileSync(join(dirname(path), "../source/ChannelUtilities.brs"), "utf8");
 const stringify = utilities.match(/^function SafeStr\([^\r\n]*\)[\s\S]*?^end function/gm);
 assert.equal(stringify?.length, 1);

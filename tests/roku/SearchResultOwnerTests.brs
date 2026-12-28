@@ -50,6 +50,7 @@ end sub
 sub ConfigureFixture(section as String)
     m.NAV = [{id:section}]
     m.navIdx = 0
+    m.searchPendingPage = invalid
     m.searchTask = {key:"new", IsSameNode:SearchFixtureMatch}
     m.rawItems = [{title:"Fila actual"}]
     m.items = m.rawItems

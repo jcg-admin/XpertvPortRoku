@@ -13,6 +13,7 @@ end function
 function Api_OpTask(operation as String, parameters as Object) as Object
     if operation <> "search" then stop
     m.requests.Push(parameters.value)
+    if m.pages <> invalid then m.pages.Push(parameters.page)
     return {requestId:m.requests.Count(), ObserveField:ObserveRequest, IsSameNode:SameRequest}
 end function
 function Api_ParseOp(data as Dynamic) as Dynamic
@@ -88,6 +89,7 @@ sub Main()
     check_value("A completed empty query still shows an empty catalog", true, m.items.Count() = 0 and m.gridState = "empty")
     CheckFilterKeepsSearchError()
     CheckFilterKeepsResultKind()
+    CheckDemandSearchPaging()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -111,4 +113,45 @@ sub CheckFilterKeepsResultKind()
     m.gridIdx = 1
     CycleVodFilter()
     check_value("Filtering keeps the selected series when a movie has the same ID", true, m.items.Count() = 2 and m.items[m.gridIdx].title = "Series")
+end sub
+
+function Api_LicenseGone(value as Dynamic) as Boolean
+    return false
+end function
+sub CheckDemandSearchPaging()
+    m.pages = []
+    m.vodFilter = "all"
+    RunSearch("synthetic query")
+    first = m.searchTask
+    mixed = {resourceResult:{resourceList:[{contentId:"shared",title:"Movie"}]}, seriesResult:{seriesList:[{contentId:"shared",title:"Series"}]}}
+    OnSearchResp({owner:first,payload:mixed,GetRoSGNode:SourceNode,GetData:ResponseData})
+    m.gridIdx = 1
+    m.rowOffset = 1
+    check_value("First search page does not automatically request another", "[1]", FormatJson(m.pages))
+    started = RequestMoreSearchResults()
+    duplicateDemand = RequestMoreSearchResults()
+    check_value("Explicit demand starts page two only once", true, started and not duplicateDemand and FormatJson(m.pages) = "[1,2]")
+    second = m.searchTask
+    OnSearchResp(SearchEvent(first, [{contentId:"late"}]))
+    check_value("The old page cannot consume or alter the active second request", true, second <> invalid and m.searchTask <> invalid and m.searchTask.IsSameNode(second) and m.rawItems.Count() = 2)
+    if second <> invalid then OnSearchResp(SearchEvent(second, [{contentId:"shared",title:"Duplicate"}, {contentId:"new",title:"New movie"}]))
+    check_value("Page two appends new rows by group without stealing focus", true, m.rawItems.Count() = 3 and m.items[m.gridIdx].title = "Series" and m.rowOffset = 1)
+
+    RequestMoreSearchResults()
+    failed = m.searchTask
+    if failed <> invalid then OnSearchErr(SearchEvent(failed, []))
+    check_value("A failed continuation keeps all visible rows", true, m.gridState = "ready" and m.items.Count() = 3)
+    RequestMoreSearchResults()
+    retried = m.searchTask
+    check_value("Continuation requests the same failed page on next demand", "[1,2,3,3]", FormatJson(m.pages))
+    if retried <> invalid then OnSearchResp(SearchEvent(retried, [{contentId:"new",title:"Repeated movie"}]))
+    ended = RequestMoreSearchResults()
+    check_value("A duplicate-only page terminates continuation", true, not ended and m.items.Count() = 3)
+
+    RunSearch("next query")
+    active = m.searchTask
+    if retried <> invalid then OnSearchResp(SearchEvent(retried, [{contentId:"obsolete"}]))
+    OnSearchResp(SearchEvent(active, []))
+    ended = RequestMoreSearchResults()
+    check_value("A new empty query cannot inherit old rows or pagination", true, not ended and m.items.Count() = 0 and m.gridState = "empty" and FormatJson(m.pages) = "[1,2,3,3,1]")
 end sub
