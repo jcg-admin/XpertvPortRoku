@@ -38,13 +38,15 @@ class PrivateLabTests(unittest.TestCase):
         self.python.write_text(
             '#!/bin/sh\nprintf "%s\\n" "${7-}" >> "$TRACE"\n'
             '[ "${FAIL_LAB-}" != yes ] || { printf \'{"admitted":false}\\n\'; exit 8; }\n'
-            'printf \'{"admitted":true}\\n\'\n', encoding="utf-8")
+            'printf \'{"admitted":true}\\n\'\n', encoding="utf-8", newline="
+")
         self.python.chmod(0o755)
         (self.repo / "build/roku/plan_package.sh").write_text(
             '#!/bin/sh\nprintf "%s\\n" "$1" >> "$TRACE"\n'
             '[ "${FAIL_PACKAGING-}" != yes ] || { printf \'{"admitted":false}\\n\'; exit 7; }\n'
             'if [ "$1" = package ]; then printf \'{"fake_recipe":true}\\n\';\n'
-            'else printf \'{"admitted":true}\\n\'; fi\n', encoding="utf-8")
+            'else printf \'{"admitted":true}\\n\'; fi\n', encoding="utf-8", newline="
+")
 
     def invoke(self, output=None, **changes):
         env = {key: value for key, value in os.environ.items()
