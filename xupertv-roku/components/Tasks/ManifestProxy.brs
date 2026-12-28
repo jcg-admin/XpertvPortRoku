@@ -355,7 +355,9 @@ sub IngestManifest(body as String, origin as String)
                 ' La ventana local elimina segmentos; no es una lista EVENT.
                 ' La posición inicial del origen no se puede trasladar a esta línea de tiempo.
                 ' El servidor local no ofrece recarga bloqueante ni actualizaciones delta.
-                if not sawSeg and ln <> "#EXT-X-PLAYLIST-TYPE:EVENT" and Left(ln, 13) <> "#EXT-X-START:" and Left(ln, 22) <> "#EXT-X-SERVER-CONTROL:"
+                ' Las partes del origen no pertenecen a los segmentos completos publicados.
+                isPartial = Left(ln, 12) = "#EXT-X-PART:" or Left(ln, 16) = "#EXT-X-PART-INF:"
+                if not sawSeg and not isPartial and ln <> "#EXT-X-PLAYLIST-TYPE:EVENT" and Left(ln, 13) <> "#EXT-X-START:" and Left(ln, 22) <> "#EXT-X-SERVER-CONTROL:"
                     header = header + ln + Chr(10)
                 end if
             else if IsSegmentLine(ln) or (expectSegment and sourceSeq >= 0 and Left(ln, 1) <> "#")
