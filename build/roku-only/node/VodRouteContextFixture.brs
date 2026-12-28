@@ -75,6 +75,25 @@ sub Main()
     m.projectedState = "buffering"
     PlayVodUrlAt(0)
     check_value("A retry switches busy feedback back to startup", "loading", m.launchUiStates.Peek())
+    if CheckEmptyOwnedRoute()
+        m.vodUrls = ["", "https://valid.invalid/video.mp4"]
+        m.vodUrlHeaders = [{fixture:"empty-slot"}, {fixture:"second-context"}]
+        m.vodPlaybackState = "PLAYBACK_LOADING"
+        m.top = {}
+        m.launches = []
+        owner.selectedIndex = 0
+        m.probeTask = owner
+        emptyNotice = {node:owner,url:"",GetRoSGNode:EventOwner,GetData:EventUrl}
+        OnVodHostPicked(emptyNotice)
+        check_value("An owned empty probe can use the first viable admitted URL and its index context", true, m.launches.Count() = 1 and m.launches[0] = "https://valid.invalid/video.mp4:second-context:mp4" and m.vodUrlIdx = 1)
+        count = m.launches.Count()
+        OnVodHostPicked(emptyNotice)
+        check_value("A duplicate empty notice cannot start the route twice", count, m.launches.Count())
+        m.probeTask = owner
+        owner.selectedIndex = 1
+        OnVodHostPicked({node:owner,url:"https://unlisted.invalid/video.mp4",GetRoSGNode:EventOwner,GetData:EventUrl})
+        check_value("A mismatched nonempty result cannot invent a route", true, m.launches.Count() = count and m.top.state = "error")
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
 sub SetVodPlaybackState(value as String)
