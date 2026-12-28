@@ -129,3 +129,30 @@ repetida con encabezados distintos, una alterna de Vivo con avisos
 retirados y un cambio a una fuente sin encabezados. Mantén en cada
 flujo sus políticas de acceso, orden de variantes, renovación y
 recuperación; no compartas estado ni fuerces dependencia de Bridge.
+
+Formato declarado y formato efectivo
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Jixen separa encodeFormat de videoFormat en service/provider.js
+(trackSummary, mediaScore y resolve). Hydra webOS hace lo mismo en
+magis.js. Ambos usan TS cuando el proveedor declara ts y, en la otra
+rama, construyen una ruta MP4. El MIME se deduce de esa elección.
+No es un análisis de contenedor ni una medición del códec efectivo.
+Las sondas canPlayType en js/app.js y fidelity/js/app.js incluyen
+AVC con AAC-LC en MP4, HEVC en MP4 y HLS como casos distintos.
+
+Para diagnóstico en Roku conviene distinguir cuatro datos:
+
+* Declaración del proveedor: códec y contenedor son campos distintos.
+* Transporte: HLS entrega una lista y segmentos, que pueden usar
+  MPEG-TS o fMP4. MP4 progresivo usa un archivo, con rangos HTTP
+  cuando el servidor los admite.
+* Evidencia de la fuente: MIME, estructura de manifiesto o bytes
+  aportan señales distintas. Si discrepan, registra cuál se vio;
+  un nombre de ruta o MIME por sí solo no confirma decodificación.
+* Resultado: registra la variante elegida y confirma avance, imagen
+  y audio en el dispositivo. No atribuyas AAC a toda variante AVC
+  ni uses un códec fijo por modelo de Roku.
+
+Mantén las pruebas con medios sintéticos y no traslades al canal
+las reglas de rutas alternativas de los clientes de referencia.
