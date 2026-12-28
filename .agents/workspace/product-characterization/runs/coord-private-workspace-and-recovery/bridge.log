@@ -1,0 +1,5 @@
+PASS Startup prepares an idempotent temporary root
+PASS Startup cleanup removes nested session directories and preserves the root
+PASS Reused external SID gets a distinct private workspace
+PASS Retirement preserves the successor workspace and its bytes
+PASS Startup scavenger still recognizes private workspaces

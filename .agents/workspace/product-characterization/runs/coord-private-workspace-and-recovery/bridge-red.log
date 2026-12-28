@@ -1,0 +1,3 @@
+PASS Startup prepares an idempotent temporary root
+PASS Startup cleanup removes nested session directories and preserves the root
+FAIL Reused external SID gets a distinct private workspace

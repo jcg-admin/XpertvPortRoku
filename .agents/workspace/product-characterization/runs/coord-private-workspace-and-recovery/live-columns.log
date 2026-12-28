@@ -1,0 +1,14 @@
+PASS {"actual":true,"expected":true,"label":"Current category success renders and retires"}
+PASS {"actual":"ready","expected":"ready","label":"Queued error cannot replace already available categories"}
+PASS {"actual":1,"expected":1,"label":"Duplicate success cannot parse again"}
+PASS {"actual":true,"expected":true,"label":"Current failure reports once and retires"}
+PASS {"actual":"error","expected":"error","label":"Missing category lists are not a successful empty catalogue"}
+PASS {"actual":true,"expected":true,"label":"Invalid envelope keeps last valid categories and cache"}
+PASS {"actual":true,"expected":true,"label":"Category callback releases its completed task"}
+PASS {"actual":true,"expected":true,"label":"OK restarts columns once and never loads unrelated items"}
+PASS {"actual":1,"expected":1,"label":"An inactive rail item is not intercepted by category retry"}
+PASS {"actual":true,"expected":true,"label":"Explicit empty category list is still accepted"}
+PASS {"actual":2,"expected":2,"label":"A channel-list error still retries items"}
+PASS {"actual":true,"expected":true,"label":"OK cannot enter foreign categories while Live columns are pending"}
+PASS {"actual":true,"expected":true,"label":"OK opens the categories after the current Live result publishes"}
+FAILURES= 0
