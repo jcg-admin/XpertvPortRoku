@@ -83,6 +83,7 @@ internal sealed partial class Replay
     {
         if (client == null) throw new InvalidOperationException();
         handled++;
+        client.Dispose();
         StopTcpListener();
     }
 
@@ -104,6 +105,8 @@ internal sealed partial class Replay
         fixture.acceptThread.Run();
         Check(acceptedListener.Accepted == 1 && fixture.handled == 1 && ThreadPool.Dispatches.Count == 1 &&
             !fixture.running && acceptedListener.Stops == 1, "Dispatch and stop");
+        Check(acceptedListener.Client.Disposals == 1,
+            "Successful dispatch transfers disposal to the client handler");
 
         fixture = new Replay();
         fixture.StartTcpListener();
