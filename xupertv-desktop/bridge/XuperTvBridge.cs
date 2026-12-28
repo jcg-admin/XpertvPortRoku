@@ -471,7 +471,7 @@ namespace XuperTvBridge
         // Predicados sin transporte: se invocan bajo el bloqueo existente.
         private bool LaunchTranscode(string sid, string dir, string title, string srcUrl, Dictionary<string, string> hdrs, string enc, int startSec, long owner, Stopwatch budget, string audioMap)
         {
-            string args = BuildTranscodeArguments(dir, srcUrl, hdrs, enc, startSec, audioMap);
+            string args = BridgeEncoderArguments.BuildTranscodeArguments(dir, srcUrl, hdrs, enc, startSec, audioMap);
             string m3u8Path = Path.Combine(dir, "index.m3u8");
             ProcessStartInfo psi = BuildTranscodeStartInfo(ffmpegPath, args);
 

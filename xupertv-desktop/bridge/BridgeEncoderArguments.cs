@@ -4,7 +4,7 @@ using System.Text;
 
 namespace XuperTvBridge
 {
-    public partial class BridgeForm
+    internal static class BridgeEncoderArguments
     {
         private static string BuildVideoEncoderArguments(string enc)
         {
@@ -23,7 +23,7 @@ namespace XuperTvBridge
         }
 
         // Construye los argumentos reales sin crear procesos ni acceder al disco.
-        private static string BuildTranscodeArguments(string dir, string srcUrl,
+        internal static string BuildTranscodeArguments(string dir, string srcUrl,
             Dictionary<string, string> hdrs, string enc, int startSec, string audioMap)
         {
             StringBuilder hdrArg = new StringBuilder();
