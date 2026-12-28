@@ -118,6 +118,7 @@ sub Main()
     end if
     if m.checkFailedObservers = true then CheckFailedObservers()
     if m.checkHandoffObservers = true then CheckHandoffObservers()
+    if m.checkEnvelopeDiagnosis = true then CheckEnvelopeDiagnosis()
     print "FAILURES=";m.failures
 end sub
 
@@ -193,4 +194,15 @@ sub CheckHandoffObservers()
     OnRenewSnToken({owner:registration, GetRoSGNode:FixtureEventNode, payload:"synthetic-token", GetData:FixtureEventData})
     check_value("Registration detaches before allocating activation", 0, m.observersAtHandoff)
     check_value("Unavailable activation does not retain registration observers", true, registration.observers.Count() = 0 and m.retryTimer <> invalid and m.regTask = invalid)
+end sub
+
+sub CheckEnvelopeDiagnosis()
+    for each code in ["non_json_response", "invalid_response"]
+        ResetSetup()
+        m.nextTask = FixtureNode("", {})
+        ShowSetup()
+        OnRenewError({owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:code, GetData:FixtureEventData})
+        prefix = "La respuesta del servicio no es válida."
+        check_value("Invalid Portal response stays distinct from transport: " + code, true, Left(m.setupScreen.status, Len(prefix)) = prefix and m.retryTimer <> invalid and m.retryTimer.duration = 5)
+    end for
 end sub

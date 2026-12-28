@@ -1,0 +1,20 @@
+PASS {"actual":"STOP","expected":"STOP","label":"Setup stops superseded activation"}
+PASS {"actual":false,"expected":false,"label":"Setup detaches activation before allocating its successor"}
+PASS {"actual":0,"expected":0,"label":"Superseded activation has no observers"}
+PASS {"actual":true,"expected":true,"label":"Delayed old error cannot affect the new registration"}
+PASS {"actual":true,"expected":true,"label":"Unavailable replacement still stops and detaches old registration"}
+PASS {"actual":true,"expected":true,"label":"Failed new setup schedules a fresh five-second retry"}
+PASS {"actual":true,"expected":true,"label":"Setup retires retry timer before allocating registration"}
+PASS {"actual":true,"expected":true,"label":"Queued old timer does not prevent running registration"}
+PASS {"actual":true,"expected":true,"label":"Late successful registration is ignored before parsing"}
+PASS {"actual":true,"expected":true,"label":"Only replacement registration starts activation"}
+PASS {"actual":true,"expected":true,"label":"Setup restart abandons old backoff and starts at five seconds"}
+PASS {"actual":true,"expected":true,"label":"Retired schedule cannot consume a replacement after setup failure"}
+PASS {"actual":true,"expected":true,"label":"New schedule starts registration when transport returns"}
+PASS {"actual":true,"expected":true,"label":"Owned setup failure preserves diagnosis and retry: http_401"}
+PASS {"actual":true,"expected":true,"label":"Owned setup failure preserves diagnosis and retry: http_403"}
+PASS {"actual":true,"expected":true,"label":"Owned setup failure preserves diagnosis and retry: http_503"}
+PASS {"actual":true,"expected":true,"label":"Owned setup failure preserves diagnosis and retry: transport_error"}
+FAIL {"actual":false,"expected":true,"label":"Invalid Portal response stays distinct from transport: non_json_response"}
+FAIL {"actual":false,"expected":true,"label":"Invalid Portal response stays distinct from transport: invalid_response"}
+FAILURES= 2
