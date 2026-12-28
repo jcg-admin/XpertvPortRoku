@@ -40,6 +40,7 @@ sub Main()
     card = m.gridArea.children[0]
     check_value("Without an active player the preview describes the selected candidate", true, HasCardText(card, "Candidate") and HasCardText(card, "Sintonizar canal") and card.children[3].uri = "candidate-logo")
     CheckPreviewPinOwnership()
+    CheckPreviewCategoryLoading()
     print "FAILURES="; m.failures
 end sub
 sub PreparePreview(protected as Boolean)
@@ -49,7 +50,7 @@ sub PreparePreview(protected as Boolean)
     m.region = "preview" : m.previewBtnIdx = 2
     m.items = [{channelCode:"active",name:"Active",logo:"active-logo"},{channelCode:"candidate",name:"Candidate",logo:"candidate-logo"}]
     m.player = {} : m.content = {} : m.rail = {} : m.liveCatOverlay = {}
-    m.gridArea = {children:[],CreateChild:MakeNode}
+    m.gridArea = {children:[],CreateChild:MakeNode,CallFunc:CaptureCatalogState}
     m.favs = {} : m.favList = [] : m.opened = []
     m.recoveryGeneration = 0 : m.recoveryInternal = false
     PlayLiveItem(0, false)
@@ -65,7 +66,7 @@ function HasCardText(card as Object, value as String) as Boolean
     return false
 end function
 function MakeNode(kind as String) as Object
-    node = {kind:kind,children:[],CreateChild:MakeNode}
+    node = {kind:kind,children:[],CreateChild:MakeNode,CallFunc:CaptureCatalogState}
     m.children.Push(node)
     return node
 end function
@@ -128,8 +129,23 @@ sub RenderRail()
 end sub
 sub RenderCategories()
 end sub
-sub RenderGrid()
+sub RenderHeader()
 end sub
+sub ClearGridArea()
+    m.gridArea.children = []
+end sub
+sub MakeLockedState()
+end sub
+sub MakeNoHevcState()
+end sub
+sub MakeTileGrid(poster as Boolean)
+end sub
+function IsVodFilterContext() as Boolean
+    return false
+end function
+function VisRows() as Integer
+    return 2
+end function
 
 sub CheckPreviewPinOwnership()
     PreparePreview(true)
@@ -153,4 +169,23 @@ sub CheckPreviewPinOwnership()
     m.livePreviewOwner = invalid
     MakeLiveBrowser()
     check_value("Missing favorite owner does not promise an action", true, HasCardText(m.gridArea.children[0], "Favorito no disponible"))
+end sub
+
+sub CaptureCatalogState(name as String, model as Object)
+    m.state = model.state
+end sub
+
+sub CheckPreviewCategoryLoading()
+    PreparePreview(false)
+    m.gridIdx = 1 : m.catIdx = 1 : m.gridState = "loading"
+    RenderGrid()
+    preview = m.gridArea.children[0]
+    check_value("Pending category preserves active identity and never projects the stale candidate", true, HasCardText(preview, "Active") and HasCardText(preview, "FIRST CATEGORY") and not HasCardText(preview, "Candidate") and m.gridIdx = 1)
+    pending = m.gridArea.children.Peek()
+    check_value("Pending state exposes no stale preview controls or channel rows", true, m.gridArea.children.Count() = 2 and pending.text = "Cargando canales…" and not HasCardText(preview, "Pantalla completa") and not HasCardText(preview, "Agregar favorito"))
+    PreparePreview(true)
+    m.adultUnlocked = false
+    m.catIdx = 1 : m.gridState = "loading"
+    RenderGrid()
+    check_value("A revoked protected preview does not project its metadata during loading", true, m.gridArea.children.Count() = 1 and m.gridArea.children[0].state = "loading")
 end sub
