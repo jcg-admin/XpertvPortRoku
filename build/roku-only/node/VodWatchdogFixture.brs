@@ -50,7 +50,7 @@ sub InitFixture()
     m.video = {id:"active-video",IsSameNode:match_proxy,state:"error",content:{}}
     m.top = {state:"buffering"}
     m.vodUrlIdx = 0
-    m.vodUrls = ["fixture-current", "fixture-alternate"]
+    m.vodUrls = ["https://synthetic.invalid/current.mp4"]
     m.hostStarts = []
     m.preserveSubsOnPlay = false
     m.vodDuration = 0
@@ -131,6 +131,7 @@ sub Init()
     if CheckPendingSeekBeforePlaying() then CheckRetainedPendingSeek()
     if CheckManualStartupSeek() then CheckManualSeekDuringStartup()
     if CheckRewindNearStart() then CheckRewindToZero()
+    if CheckStartRouteRecovery() then CheckAlternateStartupRoute()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -353,4 +354,32 @@ sub CheckRewindToZero()
     check_value("Rewind to zero still needs subsequent advance", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(original))
     SendCurrentVodPosition(1)
     check_value("Forward position after observed zero confirms startup", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 1)
+end sub
+
+sub ProbeVodAlternateRoute(index as Integer)
+    m.routeOrders.Push(index)
+    m.retiredBeforeRoute = m.video.content = invalid and m.video.control = "stop" and m.vodSourceInstalled = false and m.vodIgnoreTerminal = true
+    ' Usa el relevo síncrono de una URL de formato explícito.
+    m.video.content = {url:m.vodUrls[index]}
+    m.video.control = "play"
+end sub
+
+sub CheckAlternateStartupRoute()
+    m.pendingVodSeek = 0
+    m.video.position = 0
+    m.vodUrls = ["https://synthetic.invalid/current.mp4", "https://synthetic.invalid/next.mp4"]
+    m.vodUrlIdx = 0
+    m.routeOrders = []
+    m.retiredBeforeRoute = false
+    StartSyntheticVod()
+    timeout = m.vodWatchTimer
+    PublishState("buffering")
+    Fire(timeout)
+    check_value("Startup timeout advances to the next route of the same variant", true, m.routeOrders.Count() = 1 and m.routeOrders[0] = 1)
+    check_value("The old renderer is stopped before alternative handoff", true, m.retiredBeforeRoute)
+    kept = false
+    if m.video.content <> invalid then kept = m.video.content.url = m.vodUrls[1] and m.video.control = "play"
+    check_value("The synchronous successor is not stopped by the old timer", true, kept)
+    Fire(timeout)
+    check_value("Retired startup timer cannot request a second route", true, m.routeOrders.Count() = 1)
 end sub
