@@ -2262,6 +2262,9 @@ sub OnCodecProbeResult(event as Object)
     src = event.GetRoSGNode()
     if src = invalid or m.codecResultOwner = invalid then return
     if not src.IsSameNode(m.codecResultOwner) then return
+    if not IsVodFilterContext() then return
+    SyncGridCodecProbeScope()
+    if m.codecProbeTaskScope <> m.codecGridScope then return
     res = event.GetData()
     if res = invalid or res.generation <> m.codecProbeGen then return
     codec = SafeStr(res.codec)
