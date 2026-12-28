@@ -11,7 +11,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-capability", "red-format", "green-format", "green", "route-red", "route-green"].includes(phase));
+assert.ok(source && brs && ["red", "red-capability", "red-format", "green-format", "green", "route-red", "route-green", "templates-red", "templates-green"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -23,6 +23,8 @@ support = support.replace(routine(support, "Hardware_CodecSupported"),
   .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1}");
 support = support.replace(routine(support, "StreamFormatForUrl"), routine(player, "StreamFormatForUrl"));
 support = support.replace("    return template", '    if m.rejectRoute = true then return ""\n    return template');
+support = support.replace('    return {vodUrl: "http://source.invalid/video_media.ts"}',
+  '    if m.routeTemplate <> invalid then return {vodUrl:m.routeTemplate}\n    return {vodUrl: "http://source.invalid/video_media.ts"}');
 const parts = ["TryStartVod", "VodVariantScore"].map((name) => routine(player, name));
 const cases = [
  ["unknown native before unsupported Bridge", 'v = Variant("AV1")\nv.height = 2160\nv.frameRate = 60\nv.bitrateKbps = 10000\nRouteCase("unknown native before unsupported Bridge", false, "bridge.invalid", [Variant("H.265/HEVC"),v],"AV1",1,0)', 3],
@@ -52,6 +54,18 @@ TryStartVod()
 check_value("A candidate with no resolved URL is an access failure, not incompatible", "error", m.top.state)
 check_value("Missing routes never issue native or Bridge playback", true, m.directCalls = 0 and m.bridgeCalls = 0)`, 2]);
 }
+if (phase.startsWith("templates-")) {
+  cases.push(["unmodified template must not repeat", `m.routeTemplate = "https://source.invalid/master.m3u8"
+v = Variant("H.264/AVC")
+RouteCase("existing secure HLS stays direct", false, "", [v], "H.264/AVC", 1, 0)
+check_value("Untouched HLS path is not repeated as a second container", 1, m.vodVariants.Count())
+check_value("Already secure route is probed once per authorized entry", 1, m.vodVariants[0].urls.Count())`, 5]);
+  cases.push(["only mutate primary path and scheme", `m.routeTemplate = "http://source.invalid/resource_media.ts?ref=http://fixture.invalid/sample_media.ts"
+v = Variant("H.264/AVC")
+RouteCase("Declared MP4 can use a path variant", false, "", [v], "H.264/AVC", 1, 0)
+check_value("Container alternative leaves the query unchanged", true, m.vodVariants[0].urls[0] = "http://source.invalid/resource_media.mp4?ref=http://fixture.invalid/sample_media.ts")
+check_value("Secure alternative leaves the query unchanged", true, m.vodVariants[0].urls[1] = "https://source.invalid/resource_media.mp4?ref=http://fixture.invalid/sample_media.ts")`, 5]);
+}
 if (player.includes("ReadVideoBridgeHost(")) {
   parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
 }
@@ -70,7 +84,9 @@ try {
     process.stdout.write(r.stdout);
     const checks = [...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
     const oldCapability = phase === "red-capability" || phase === "red";
-    if (phase === "route-red" && name === "eligible codec with unavailable direct route") {
+    if (phase === "templates-red" && ["unmodified template must not repeat", "only mutate primary path and scheme"].includes(name)) {
+      assert.deepEqual(checks, ["PASS", "PASS", "PASS", "FAIL", "FAIL"]);
+    } else if (phase === "route-red" && name === "eligible codec with unavailable direct route") {
       assert.deepEqual(checks, ["FAIL", "PASS"]);
     } else if (phase === "red-format" && name === "padded native format") {
       assert.deepEqual(checks, ["PASS", "PASS", "PASS", "FAIL", "FAIL"]);
