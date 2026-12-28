@@ -1,5 +1,6 @@
 """Prueba preparación y denegación sin empaquetar ni desplegar."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -67,7 +68,10 @@ class PlanPackageTest(unittest.TestCase):
         proposal = (ROOT / ".agents/workspace/build-engineering/runs"
                     / "coord-roku-lab-preflight/corrected-source"
                     / "first-construction-for-review.json")
-        return json.loads(proposal.read_bytes())
+        raw = proposal.read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "5ae38a26f83ddfcc0c4ffe7fa3b21d2b7e8908f4a89774ad242a5bedb18703d8")
+        return json.loads(raw)
 
     def save_contract(self, contract):
         contract_path = self.work / "input contract.json"
