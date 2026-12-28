@@ -91,3 +91,23 @@ class EmbeddedSourceAssemblyTest(unittest.TestCase):
         ):
             with self.subTest(entries=entries), self.assertRaises(ValueError):
                 project_library_sources(self.revision, entries)
+
+    def test_identity_preserves_exact_entry_and_rejects_mode_mixing(self):
+        digest = sha256(self.entry).hexdigest()
+        host = dict(self.host, entry_transform="identity",
+                    tracked_main_sha256=digest, compiled_main_sha256=digest)
+        members = {**self.members, "source/Main.brs": self.entry}
+        def plan(data, report, identity):
+            return assemble_source_members(
+                members, data, self.payload, self.artifact, report,
+                revision=self.revision, version=self.version, expected_sha256=self.digest,
+                bootstrap_identity=identity,
+            )
+        self.assertEqual(plan(self.entry, host, True)["source/Main.brs"], self.entry)
+        for data, report, identity in (
+            (self.entry, host, False),
+            (self.original, {**host, "compiled_main_sha256": sha256(self.original).hexdigest()}, True),
+            (self.entry, {**host, "entry_transform": None}, True),
+        ):
+            with self.subTest(data=data, identity=identity), self.assertRaises(ValueError):
+                plan(data, report, identity)

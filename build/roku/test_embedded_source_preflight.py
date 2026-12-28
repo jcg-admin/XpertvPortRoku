@@ -56,3 +56,15 @@ class EmbeddedSourcePreflightTest(unittest.TestCase):
             records[part][key] = value
             with self.subTest(part=part, key=key), self.assertRaises(ValueError):
                 bind_preflight(self.revision, **records)
+
+    def test_identity_requires_opt_in_marker_and_equal_valid_hashes(self):
+        host = dict(self.host, entry_transform="identity",
+                    tracked_main_sha256="a" * 64, compiled_main_sha256="a" * 64)
+        bind_preflight(self.revision, self.provider, host, self.library, bootstrap_identity=True)
+        with self.assertRaises(ValueError):
+            bind_preflight(self.revision, self.provider, host, self.library)
+        for patch in ({"entry_transform": None}, {"compiled_main_sha256": "b" * 64},
+                      {"tracked_main_sha256": "bad", "compiled_main_sha256": "bad"}):
+            with self.subTest(patch=patch), self.assertRaises(ValueError):
+                bind_preflight(self.revision, self.provider, {**host, **patch}, self.library,
+                               bootstrap_identity=True)
