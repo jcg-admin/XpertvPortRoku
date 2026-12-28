@@ -51,13 +51,34 @@ class MediaExecutorTest(unittest.TestCase):
             self.assertEqual(record["exit_code"], 0)
             self.assertNotEqual(record["status"], "PASS")
 
+    def compiler_report(self):
+        return dict(scope="bright_script_source_compile", compile="PASS", node="22.16.0",
+                    brighterscript="0.73.9", package_generated=False, staging_written=False,
+                    deploy=False, physical="NOT_RUN", compile_input_files=122,
+                    compile_input_sha256="1" * 64,
+                    compile_input_globs=["source/**/*.*", "components/**/*.*", "images/**/*.*",
+                                         "locale/**/*", "manifest"],
+                    compile_profile_sha256=executor.digest(
+                        (executor.ROOT / "build/roku/compile-profile.json").read_bytes()),
+                    lock_sha256=executor.digest(
+                        (executor.ROOT / "build/toolchain/bsc/package-lock.json").read_bytes()))
+
     def test_structured_compiler_receipt_rejects_staging(self):
-        report = dict(scope="bright_script_source_compile", compile="PASS", node="22.16.0",
-                      brighterscript="0.73.9", package_generated=False, staging_written=False,
-                      deploy=False, physical="NOT_RUN")
+        report = self.compiler_report()
         self.assertTrue(executor.report_valid("compiler", report))
         report["staging_written"] = True
         self.assertFalse(executor.report_valid("compiler", report))
+
+    def test_compiler_receipt_requires_bound_input_metadata(self):
+        for key, bad in (("compile_input_files", True), ("compile_input_files", 0),
+                         ("compile_input_sha256", "not-a-digest"), ("compile_input_globs", []),
+                         ("compile_profile_sha256", "2" * 64), ("lock_sha256", "3" * 64)):
+            with self.subTest(key=key, bad=bad):
+                report = self.compiler_report()
+                report[key] = bad
+                self.assertFalse(executor.report_valid("compiler", report))
+                del report[key]
+                self.assertFalse(executor.report_valid("compiler", report))
 
     def test_media_pass_without_negative_controls_is_invalid(self):
         report = dict(scope="format_selection_and_real_loopback_decode", physical="NOT_RUN",
