@@ -1940,6 +1940,25 @@
         "kind": "bright_script",
         "passed": 19
       }
+    },
+    {
+      "key": "live-range-window-keeps-hls-version",
+      "parent": "manifest-segment-recovery",
+      "state": "awaiting_qualification",
+      "owner": "XPR-COORD-01",
+      "criterion": "Conservar la versión HLS anunciada si una alterna omite o baja la requerida por segmentos con rangos.",
+      "outcome": "La ventana acumulada no anuncia una versión inferior mientras conserva los segmentos; una instancia nueva usa la de su fuente.",
+      "residual": "Control sintético; no valida todos los requisitos de HLS ni reproducción en Roku físico.",
+      "qualification_obligation": "XPR-COORD-OBL-NATIVE",
+      "physical": "NOT_RUN",
+      "parent_closed": false,
+      "evidence": {
+        "revision": "51533199b58d3992e188692dba93033182a302fd",
+        "path": ".agents/workspace/product-characterization/runs/coord-windows-python-and-hls-version/hls-version.log",
+        "sha256": "3851cb6e605aaf3676f9e8299652e45c02817b97f6f140b382e47e63c62138c3",
+        "kind": "bright_script",
+        "passed": 4
+      }
     }
   ]
 }
