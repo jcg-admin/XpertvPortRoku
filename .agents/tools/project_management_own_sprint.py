@@ -8,9 +8,45 @@ import project_management_reconciliation as audit
 
 
 SOURCE = "doc/project-management/planning/backlog/own-distribution-sprint.json"
+LAB_SOURCE = "doc/project-management/planning/quality/roku-lab-builds.json"
 ORDER = ("integration", "roku", "architecture", "desktop", "automation", "references",
          "quality-gate", "build", "qualification", "replacement")
 STATES = {"queued", "in_progress", "verified_local", "blocked", "not_run"}
+
+
+def apply_roku_lab(root, edges, summary):
+    """Proyecta los preflights sin convertirlos en cualificación."""
+    register = audit.read(root, LAB_SOURCE)
+    if register["schema"] != "xpr_roku_lab_builds_v1":
+        raise ValueError("Unknown Roku laboratory register")
+    rows = []
+    for lab_id, entry in audit.index_unique(register["builds"], "id").items():
+        revision = entry["revision"]
+        draft = entry["contract_draft"]
+        if (not re.fullmatch(r"XPR-ROKU-LAB-[0-9]{4}", lab_id)
+                or not re.fullmatch(r"[0-9a-f]{40}", revision)
+                or entry["state"] != "blocked_preflight"
+                or entry["artifact"] is not None
+                or entry["construction"] != {"status": "NOT_RUN",
+                                             "admission": "NOT_ADJUDICATED",
+                                             "authorization_sha256": None}
+                or entry["installation"] != {"status": "NOT_RUN",
+                                             "admission": "NOT_ADJUDICATED"}
+                or draft != {"revision": revision, "profile": "owned-roku",
+                             "version": entry["version"],
+                             "mode": "first_construction", "inputs": None}):
+            raise ValueError(f"Invalid blocked laboratory record: {lab_id}")
+        audit.git(root, "merge-base", "--is-ancestor", revision, "HEAD")
+        gate = audit.read(root, entry["gate_result"])
+        if gate["admitted"] is not False or not gate["blockers"]:
+            raise ValueError(f"Missing laboratory gate refusal: {lab_id}")
+        for focus in ("SPRINT-OWN-QUALITY-GATE", "SPRINT-OWN-BUILD",
+                      "SPRINT-OWN-QUALIFICATION"):
+            edges.append([lab_id, "PREPARES", focus, entry["state"], LAB_SOURCE])
+        rows.append({"id": lab_id, "revision": revision, "state": entry["state"],
+                     "version": entry["version"], "artifact_sha256": None,
+                     "physical": entry["installation"]["status"]})
+    summary["roku_lab_builds"] = rows
 
 
 def apply(root, sheets, summary):
@@ -100,5 +136,7 @@ def apply(root, sheets, summary):
         for pbi in scope["historical_pbis"]:
             edges.append(["SPRINT-OWN-BUILD", "EXCLUDES_HISTORICAL_SCOPE", pbi,
                           "historical_evidence_preserved_not_requalified", scope["evidence"]])
+    if (root / LAB_SOURCE).is_file():
+        apply_roku_lab(root, edges, summary)
     counts = Counter(item["state"] for item in items.values())
     summary["own_sprint"] = {"total": len(items), **{state: counts[state] for state in STATES}}

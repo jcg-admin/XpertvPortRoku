@@ -1,0 +1,54 @@
+{
+  "schema": "xpr_roku_lab_builds_v1",
+  "builds": [
+    {
+      "id": "XPR-ROKU-LAB-0001",
+      "revision": "512a54386f49deda6cdb9924210522527b704d20",
+      "version": "2.0.57",
+      "profile": "owned-roku",
+      "state": "blocked_preflight",
+      "construction": {
+        "status": "NOT_RUN",
+        "admission": "NOT_ADJUDICATED",
+        "authorization_sha256": null
+      },
+      "installation": {
+        "status": "NOT_RUN",
+        "admission": "NOT_ADJUDICATED"
+      },
+      "artifact": null,
+      "contract_draft": {
+        "revision": "512a54386f49deda6cdb9924210522527b704d20",
+        "profile": "owned-roku",
+        "version": "2.0.57",
+        "mode": "first_construction",
+        "inputs": null
+      },
+      "contract_pending": "Vincular tamaño y SHA-256 de cada miembro a un plan válido y repetible; el borrador no es consumible por el empaquetador.",
+      "toolchain": {
+        "node": "22.16.0",
+        "brs": "0.45.0",
+        "fast_glob": "3.3.3",
+        "brighterscript": "0.73.9",
+        "ffmpeg": "7.1.6",
+        "ffprobe": "7.1.6",
+        "python": "3.12.16",
+        "git": "2.56.1",
+        "qualification_platform": "linux"
+      },
+      "functional_scope": "Autonomía Roku sin Bridge, Live/VOD, cuatro formatos, audio, subtítulos, catálogo, recuperación y estabilidad; protocolo físico aún no ejecutado.",
+      "source_inventory": ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/source-inventory.json",
+      "gate_proposal": ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/evidence-for-review.json",
+      "gate_result": ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/gate-decision.json",
+      "procedure": "doc/quality/recovery-verification.rst#xpr-roku-physical-lab",
+      "defects": [
+        {
+          "id": "owned_live_loopback_duplication",
+          "scope": "owned_roku_source_preflight",
+          "detected_at": "512a54386f49deda6cdb9924210522527b704d20",
+          "corrective_commits": []
+        }
+      ]
+    }
+  ]
+}

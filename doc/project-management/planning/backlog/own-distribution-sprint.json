@@ -25,7 +25,7 @@
         ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/unpublished-message-repair.json"
       ],
       "done": "Consolidar cadena hasta be8bb8b y sucesores autorizados.",
-      "residual": "Dirección confirmó la publicación de 92eb592d. Se verificaron la ascendencia y los 52 commits posteriores a a125877b; los nuevos bundles parten de la base publicada sin repetir entregas.",
+      "residual": "Dirección confirmó 512a5438 en la rama operativa. Los dos bundles desde 92eb592d suman 30 commits; los nuevos incrementos no repiten entregas.",
       "priority": "P0"
     },
     {
@@ -274,11 +274,19 @@
         ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/evidence-for-review.json",
         ".agents/workspace/build-engineering/runs/coord-own-2057-without-ota/evidence-for-review.json",
         ".agents/workspace/build-engineering/runs/coord-own-2057-without-ota/contract-comparison.json",
-        ".agents/workspace/build-engineering/runs/coord-own-2057-without-ota/quality-gate.json"
+        ".agents/workspace/build-engineering/runs/coord-own-2057-without-ota/quality-gate.json",
+        "doc/project-management/planning/quality/roku-lab-builds.json"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
-      "residual": "Insumos net48 localmente verificados e intactos. La evidencia del corte Roku 2.0.57 sin OTA en 90d68237 se conserva como histórica; no hay candidato activo. Por instrucción de Dirección se suspenden la generación y actualización de propuestas y contratos de construcción, sin suspender la verificación local ni alterar el Gate. La cualificación nativa no se ejecutó.",
-      "priority": "P0"
+      "residual": "El corte 90d68237 es histórico. Dirección habilitó preparar LAB-0001 sólo en 512a5438. El plan owned-roku se detiene ante el localizador de loopback duplicado; no hay admisión, contrato ejecutable ni autorización de construcción.",
+      "priority": "P0",
+      "criteria": [
+        {
+          "id": "ROKU-LAB-PREFLIGHT",
+          "state": "blocked",
+          "done": "Reproducir dos inventarios owned-roku idénticos y someter los tres criterios del Gate y la identidad del contrato a Dirección; mantener la revisión exacta."
+        }
+      ]
     },
     {
       "id": "build",
@@ -303,10 +311,11 @@
         ".agents/workspace/build-engineering/runs/coord-owned-recipes/receipt.json",
         "build/roku/plan_package.sh",
         "build/desktop/crossbuild.py",
-        ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/quality-gate.json"
+        ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/quality-gate.json",
+        "doc/project-management/planning/quality/roku-lab-builds.json"
       ],
       "done": "Construir sólo los dos productos autorizados: ZIP Roku y EXE Bridge. Emitir manifiesto y checksums vinculados a la revisión exacta.",
-      "residual": "Roku y Bridge tienen versión fuente propia 2.0.57; receta Roku comprobada con fixtures y Bridge preparado offline. Falta autorización expresa antes de construir los dos artefactos y emitir su manifiesto.",
+      "residual": "Roku y Bridge tienen versión fuente propia 2.0.57; receta Roku comprobada con fixtures y Bridge preparado offline. Falta autorización expresa antes de construir los dos artefactos y emitir su manifiesto. LAB-0001 es un ámbito separado sin autorización para generar su ZIP.",
       "priority": "P0",
       "criteria": [
         {
@@ -344,10 +353,11 @@
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
         "doc/project-management/planning/execution-populations.rst",
         "doc/project-management/planning/quality/windows-desktop-resume.json",
-        "doc/project-management/planning/quality/windows-desktop-automated.json"
+        "doc/project-management/planning/quality/windows-desktop-automated.json",
+        "doc/project-management/planning/quality/roku-lab-builds.json"
       ],
       "done": "Cualificar el ZIP por carga manual con Roku físico y Bridge en Windows por revisión exacta y SHA-256.",
-      "residual": "No repetir 0007 ni heredar sus resultados. Registrar carga, reemplazo o recarga manual verificada de Roku y los casos de Bridge Windows en poblaciones separadas. Stage 1 acredita preparación y Stage 2 documenta 31 controles portables en Windows. El corte histórico d7566996 acredita 9 controles TCP y 19 de sesión con arneses .NET Framework; no acredita el Bridge actual, WinForms ni Roku físico. La ejecución automatizada de 8f524480 acredita 40 resultados de arnés por separado, no una distribución del producto. En 7b58ca63 se verificaron por separado 122 entradas y cuatro casos multimedia sintéticos con 55 solicitudes locales. No acredita carga manual, Roku físico ni revisiones sucesoras.",
+      "residual": "No repetir 0007 ni heredar sus resultados. Registrar carga, reemplazo o recarga manual verificada de Roku y los casos de Bridge Windows en poblaciones separadas. Stage 1 acredita preparación y Stage 2 documenta 31 controles portables en Windows. El corte histórico d7566996 acredita 9 controles TCP y 19 de sesión con arneses .NET Framework; no acredita el Bridge actual, WinForms ni Roku físico. La ejecución automatizada de 8f524480 acredita 40 resultados de arnés por separado, no una distribución del producto. En 7b58ca63 se verificaron por separado 122 entradas y cuatro casos multimedia sintéticos con 55 solicitudes locales. No acredita carga manual, Roku físico ni revisiones sucesoras. La matriz privada de LAB-0001 está preparada; instalación y ejecución física NOT_RUN.",
       "priority": "P0"
     },
     {
