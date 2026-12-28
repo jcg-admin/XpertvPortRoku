@@ -84,6 +84,7 @@ sub Main()
     end if
     if IncludeCatalogCancelCase() then CheckCatalogCancel(active)
     if IncludeSearchButtonIndex() then CheckSearchButtonIndex(active)
+    if IncludeSearchDialogSetup() then CheckSearchDialogSetup()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -124,3 +125,55 @@ sub CheckSearchButtonIndex(dialog as Object)
     OnSearchClosed(MakeEvent(dialog, true))
     check_value("The Search button still submits the current term on close", true, m.submitted.Count() = 1 and m.submitted[0] = "new query")
 end sub
+
+function FixtureSearchScene() as Object
+    return m.scene
+end function
+
+function ObserveSearchDialogField(field as String, callback as String) as Boolean
+    return m.deniedField <> field
+end function
+
+function CreateFixtureSearchDialog() as Object
+    return m.newDialog
+end function
+
+sub ShowUiNotice(message as String)
+    m.notice = message
+end sub
+
+sub CheckSearchDialogSetup()
+    m.top.GetScene = FixtureSearchScene
+    m.NAV = [{id:"vod"}, {id:"search"}]
+    for each deniedField in ["buttonSelected", "wasClosed"]
+        ResetSearchSetup(deniedField)
+        ShowSearchDialog()
+        check_value("A rejected " + deniedField + " observer cannot publish the modal", true, m.top.scene.dialog = invalid and m.searchDlg = invalid)
+        check_value("A rejected " + deniedField + " observer releases setup and keeps the catalog", true, m.top.focusCount = 1 and m.searchTargetIdx = invalid and m.itemTask.control = "RUN" and m.vodFailedPage = 2 and m.navIdx = 0 and m.newDialog.removed.Count() = 3)
+        OnSearchClosed(MakeEvent(m.newDialog, true))
+        check_value("A late close cannot submit or steal focus: " + deniedField, true, m.submitted.Count() = 0 and m.top.focusCount = 1 and m.navIdx = 0 and m.itemTask.control = "RUN")
+    end for
+    ResetSearchSetup("text")
+    ShowSearchDialog()
+    check_value("Missing optional text watch does not prevent a usable modal", true, m.top.scene.dialog.IsSameNode(m.newDialog) and m.searchDlg.IsSameNode(m.newDialog))
+    OnSearchClosed(MakeEvent(m.newDialog, true))
+    check_value("Close still reads the query from the dialog snapshot", true, m.submitted.Count() = 1 and m.submitted[0] = "synthetic query" and m.top.focusCount = 1)
+end sub
+
+sub ResetSearchSetup(deniedField as String)
+    m.navIdx = 0
+    m.searchTargetIdx = 1
+    m.lastSearch = "synthetic query"
+    m.searchDlg = invalid
+    m.top.scene = {}
+    m.top.focusCount = 0
+    m.itemTask = {control:"RUN"}
+    m.catTask = {control:"RUN"}
+    m.vodFailedPage = 2
+    m.submitted = []
+    m.newDialog = {id:"candidate", deniedField:deniedField, IsSameNode:DialogMatches, ObserveField:ObserveSearchDialogField, UnobserveField:ClearWatch, removed:[]}
+end sub
+
+function IsLiveSection(section as String) as Boolean
+    return false
+end function
