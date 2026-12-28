@@ -391,6 +391,7 @@
         ".agents/workspace/product-characterization/runs/coord-scenegraph-retirement/osd-green.log",
         ".agents/workspace/product-characterization/runs/coord-search-live-preview/red.log",
         ".agents/workspace/product-characterization/runs/coord-search-live-preview/green.log",
+        "build/roku-only/node/run_live_preview_owner.mjs",
         ".agents/workspace/product-characterization/runs/coord-blank-search/red.log",
         ".agents/workspace/product-characterization/runs/coord-blank-search/green.log",
         ".agents/workspace/product-characterization/runs/coord-search-response-shape/search-green.log",

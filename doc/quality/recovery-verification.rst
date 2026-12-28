@@ -332,8 +332,15 @@ Con el foco en una acción de la vista previa, como Categorías, Arriba
 y Abajo no deben cambiar el canal seleccionado, la tarjeta ni el código
 del canal que se reproduce, ni iniciar otra solicitud. Ya en la lista
 de canales, las flechas sólo cambian el resaltado; OK solicita
-explícitamente la sintonización y respeta la protección por PIN.
-El alcance no incluye pantalla completa.
+explícitamente la sintonización y debe respetar la protección por PIN.
+
+La vista previa presenta los datos del canal sintonizado y aplica
+Favoritos al dueño activo. Una acción explícita de la lista usa la
+fila resaltada. La transición desde la vista previa a pantalla completa
+sólo se permite si se identifica una única fila activa elegible; si
+falta o es ambigua, se muestra «Vista previa activa» y no se sintoniza
+la fila resaltada. Esto no verifica la navegación en pantalla completa
+ni acredita de forma independiente la protección por PIN.
 
 La prueba local distingue foco, selección y solicitud con datos
 sintéticos. En una prueba física autorizada, registra por separado
