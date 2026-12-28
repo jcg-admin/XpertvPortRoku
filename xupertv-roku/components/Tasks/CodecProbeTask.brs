@@ -314,13 +314,32 @@ function BmffRangeEvidence(ba as Object) as Object
         end if
     else
         offset = 0
-        if kind = "styp" and size >= 16 and size <= n then offset = size
+        if kind = "styp" and size >= 16 and size <= n and size mod 4 = 0 then offset = size
+        offset += BmffIndexSize(ba, offset, n)
         if BmffHasFragment(ba, offset, n)
             result.container = "fmp4"
             result.structure = "fragment_media"
         end if
     end if
     return result
+end function
+
+function BmffIndexSize(ba as Object, start as Integer, limit as Integer) as LongInteger
+    if start + 32 > limit or BmffKind(ba, start + 4) <> "sidx" then return 0&
+    size = BmffSize(ba, start)
+    if size < 32 or size > limit - start or BmffSize(ba, start + 16) = 0 then return 0&
+    fixedSize = 32
+    version = ba[start + 8]
+    if version = 1
+        fixedSize = 40
+    else if version <> 0
+        return 0&
+    end if
+    if size < fixedSize then return 0&
+    countOffset = start + fixedSize - 2
+    references = ba[countOffset] * 256 + ba[countOffset + 1]
+    if references = 0 or size <> fixedSize + references * 12 then return 0&
+    return size
 end function
 
 function BmffHasFragment(ba as Object, start as Integer, limit as Integer) as Boolean
