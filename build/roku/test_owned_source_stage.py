@@ -13,8 +13,12 @@ import prepare_sources as candidate
 
 
 class ActiveHomeScreenLayoutTest(unittest.TestCase):
+    def setUp(self):
+        library = candidate.ROOT / candidate.LIB_ROOT
+        self.source = library if library.is_dir() else candidate.ROOT / candidate.OWNED_CHANNEL
+
     def test_component_tree_owns_home_screen_and_its_private_xml_components(self):
-        source = candidate.ROOT / candidate.OWNED_CHANNEL
+        source = self.source
         components = source / "components"
         home = components / "HomeScreen"
         for name in ("HomeScreen", "CodecProbeTask", "CatalogStateView", "PlaybackErrorDialog"):
@@ -35,7 +39,7 @@ class ActiveHomeScreenLayoutTest(unittest.TestCase):
 
 
     def test_scene_loads_help_only_in_its_dialog_owner(self):
-        components = candidate.ROOT / candidate.OWNED_CHANNEL / "components"
+        components = self.source / "components"
         home = components / "HomeScreen"
         owners = {}
         for path in components.rglob("*.xml"):
@@ -50,7 +54,7 @@ class ActiveHomeScreenLayoutTest(unittest.TestCase):
         self.assertEqual(owners, {"PlaybackErrorDialog": [help_uri]})
 
     def test_root_scene_does_not_load_unused_device_flags(self):
-        scene = candidate.ROOT / candidate.OWNED_CHANNEL / "components/MainScene.xml"
+        scene = self.source / "components/MainScene.xml"
         uris = [script.get("uri") for script in ET.parse(scene).getroot().findall("script")]
         self.assertNotIn("pkg:/source/DeviceFeatureFlags.brs", uris)
 
