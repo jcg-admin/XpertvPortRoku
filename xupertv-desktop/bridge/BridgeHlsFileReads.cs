@@ -22,7 +22,8 @@ namespace XuperTvBridge
 
         internal static byte[] ReadSharedBytes(string path, Func<bool> current = null)
         {
-            for (int i = 0; i < 6; i++)
+            const int maxAttempts = 6;
+            for (int i = 0; i < maxAttempts; i++)
             {
                 if (current != null && !current()) return null;
                 try
@@ -34,7 +35,10 @@ namespace XuperTvBridge
                         return ms.ToArray();
                     }
                 }
-                catch { Thread.Sleep(35); }
+                catch
+                {
+                    if (i + 1 < maxAttempts) Thread.Sleep(35);
+                }
             }
             return null;
         }
