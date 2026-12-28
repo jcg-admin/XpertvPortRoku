@@ -207,7 +207,7 @@
       </Label>
     </Group>
     <Group id="playerMenu" visible="false" />
-    <LoadingIndicator id="spinner" translation="[920, 490]" visible="false" />
+    <LoadingIndicator id="spinner" translation="[920, 398]" clippingRect="[0, 0, 160, 160]" visible="false" />
     <PlaybackStatusOverlay id="playbackStatus" translation="[720, 590]" visible="false" />
   </children>
 </component>

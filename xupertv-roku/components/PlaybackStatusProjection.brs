@@ -2,7 +2,7 @@ sub OnStatusMessage(event as Object)
     msg = SafeStr(event.GetData())
     if msg <> SafeStr(m.top.statusMessage) then return
     m.liveStatusLabel.text = msg
-    m.liveStatus.visible = (msg <> "" and m.top.displayMode = "fullscreen")
+    m.liveStatus.visible = (msg <> "" and m.top.displayMode = "fullscreen" and (m.playbackStatus = invalid or m.playbackStatus.visible <> true))
 end sub
 sub SetPlaybackUiState(state as String)
     busy = state = "loading" or state = "buffering"
@@ -31,5 +31,8 @@ sub SetPlaybackUiState(state as String)
         m.playbackStatus.message = status
         ' La vista previa mantiene el aro, sin el letrero de espera.
         m.playbackStatus.visible = (status <> "" and (not busy or m.top.displayMode <> "embedded"))
+    end if
+    if m.liveStatus <> invalid
+        m.liveStatus.visible = (SafeStr(m.top.statusMessage) <> "" and m.top.displayMode = "fullscreen" and (m.playbackStatus = invalid or m.playbackStatus.visible <> true))
     end if
 end sub

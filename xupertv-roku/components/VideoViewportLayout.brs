@@ -21,13 +21,15 @@ sub OnDisplayMode(event as Object)
         m.playerBg.height = 1080
         if m.videoFrame <> invalid then m.videoFrame.clippingRect = [0, 0, 1920, 1080]
         ApplyScreenFormat()
-        m.liveStatus.visible = (SafeStr(m.top.statusMessage) <> "")
-        m.spinner.translation = [920, 490]
+        m.spinner.translation = [920, 398]
         if m.playbackStatus <> invalid then m.playbackStatus.translation = [720, 590]
     end if
     if m.playbackStatus <> invalid
         showMessage = (mode <> "embedded" or m.playbackStatusIsBusy <> true)
         m.playbackStatus.visible = (showMessage and SafeStr(m.playbackStatus.message) <> "")
+    end if
+    if m.liveStatus <> invalid and mode <> "embedded"
+        m.liveStatus.visible = (SafeStr(m.top.statusMessage) <> "" and (m.playbackStatus = invalid or m.playbackStatus.visible <> true))
     end if
 end sub
 function ScreenFormats() as Object
