@@ -271,5 +271,7 @@ sub OnRenewError(event as Object)
         if not m.actTask.IsSameNode(source) then return
         m.actTask = invalid
     end if
+    source.UnobserveField("rawResp")
+    source.UnobserveField("error")
     RenewFailed(SafeStr(event.GetData()))
 end sub

@@ -1,8 +1,11 @@
+sub FixtureUnobserve(field as String)
+end sub
+
 function SameNode(other)
     return m.id = other.id
 end function
 function NodeFor(id)
-    return {id:id, IsSameNode:SameNode}
+    return {id:id, IsSameNode:SameNode, UnobserveField:FixtureUnobserve}
 end function
 function EventSource()
     return m.source
