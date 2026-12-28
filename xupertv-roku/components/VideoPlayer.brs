@@ -2076,7 +2076,16 @@ sub OnPosition(event as Object)
             if m.vodRebufferSeekTarget <> invalid
                 if m.vodRebufferSeekSample = invalid
                     ' Llegar al destino no acredita un avance en reproducción.
-                    if Abs(posn - m.vodRebufferSeekTarget) <= 2 then m.vodRebufferSeekSample = posn
+                    nearTarget = Abs(posn - m.vodRebufferSeekTarget) <= 2
+                    origin = m.vodRebufferPosition
+                    if origin <> invalid
+                        if m.vodRebufferSeekTarget < origin
+                            nearTarget = nearTarget and posn < origin
+                        else
+                            nearTarget = nearTarget and posn > origin
+                        end if
+                    end if
+                    if nearTarget then m.vodRebufferSeekSample = posn
                 else if posn > m.vodRebufferSeekSample
                     RetireVodWatchdog()
                 end if

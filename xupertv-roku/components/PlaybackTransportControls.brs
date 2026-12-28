@@ -69,6 +69,7 @@ sub SeekBy(secs as Integer)
     if m.osdMode = "vod" and m.vodWatchTimer <> invalid
         if m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial
             if m.vodWatchTimer.watchKind = "buffering"
+                m.vodRebufferPosition = posn
                 m.vodRebufferSeekTarget = target
                 m.vodRebufferSeekSample = invalid
             else if m.vodWatchTimer.watchKind = "startup"
