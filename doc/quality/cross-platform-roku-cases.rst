@@ -447,3 +447,21 @@ pendientes de cualificación física.
   También se verificó que, si el aviso de posición llega antes de
   procesar playing con una reanudación pendiente, se conserva el
   plazo hasta que la posición avanza después del salto.
+
+Verificación local de respuesta y propiedad
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Una respuesta HTTP 200 se identifica como vacía por Content-Length
+  sólo cuando el valor es inequívocamente cero y no hay Transfer-Encoding.
+  La prueba dirigida verificó 12 controles.
+* Al entrar en una temporada vacía se conserva el foco. La prueba
+  dirigida verificó 16 controles de navegación.
+* El retiro de subtítulos nativos se limita al estado que pertenece al
+  intento, sin modificar el ajuste global. Se verificaron 14 controles.
+* Portal no ejecuta una renovación si no logró registrar todos sus
+  observadores. Se verificaron 21 controles.
+* Un salto manual no confirma el arranque. La posición de aterrizaje no
+  basta: debe observarse avance posterior. Se verificaron 15 controles.
+
+Los conteos son locales y corresponden a sus pruebas dirigidas. No
+acreditan ejecución física, aceptación ni construcción de un paquete.
