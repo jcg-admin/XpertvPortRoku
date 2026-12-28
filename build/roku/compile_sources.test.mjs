@@ -99,3 +99,18 @@ test("Library-only compile rejects ambiguous source selection", () => {
   }
   assert.throws(() => flags(["--toolchain", ".", "--library-revision", "HEAD"]), /exact Git commit/);
 });
+
+test("Explicit bootstrap identity accepts one canonical entry without changing bytes", () => {
+  const revision = "1".repeat(40);
+  const mode = "--bootstrap-entry-identity";
+  assert.equal(flags(["--toolchain", ".", "--bootstrap-revision", revision, mode]).bootstrapIdentity, true);
+  assert.throws(() => flags(["--toolchain", ".", mode]), /requires.*bootstrap-revision/);
+  const entry = Buffer.from('sub Main()\r\n    scene = screen.CreateScene("BootstrapScene")\r\nend sub\r\n');
+  assert.deepEqual(bootstrapEntry(entry, true), entry);
+  for (const other of [entry.toString().replace("BootstrapScene", "MainScene"),
+    entry.toString() + entry.toString(), "' CreateScene\n" + entry.toString(),
+    entry.toString().replace("    scene", "'    scene")]) {
+    assert.throws(() => bootstrapEntry(Buffer.from(other), true), /exact canonical/);
+  }
+  assert.throws(() => bootstrapEntry(entry), /exact legacy/);
+});
