@@ -120,6 +120,7 @@ sub Main()
     if m.checkHandoffObservers = true then CheckHandoffObservers()
     if m.checkEnvelopeDiagnosis = true then CheckEnvelopeDiagnosis()
     if m.checkConflictDiagnosis = true then CheckConflictDiagnosis()
+    if m.checkPrivateError = true then CheckPrivateError()
     print "FAILURES=";m.failures
 end sub
 
@@ -215,4 +216,23 @@ sub CheckConflictDiagnosis()
     OnRenewError({owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:"http_409", GetData:FixtureEventData})
     prefix = "El servicio devolvió HTTP 409 (conflicto)."
     check_value("An HTTP conflict is explicit without attributing a session cause", true, Left(m.setupScreen.status, Len(prefix)) = prefix and m.retryTimer.duration = 5)
+end sub
+
+sub CheckPrivateError()
+    marker = "fixture-private-token"
+    address = "https://private.invalid/resource?token=" + marker
+    for each kind in ["transport", "http_prefix"]
+        ResetSetup()
+        m.nextTask = FixtureNode("", {})
+        ShowSetup()
+        errorText = "transport_error " + address
+        expectedPrefix = "Sin conexion."
+        if kind = "http_prefix"
+            errorText = "http_503 " + address
+            expectedPrefix = "El servicio devolvió un error HTTP."
+        end if
+        OnRenewError({owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:errorText, GetData:FixtureEventData})
+        expected = expectedPrefix + " Reintentando en 5 s..."
+        check_value("Portal setup status omits private transport detail: " + kind, true, m.setupScreen.status = expected and Instr(1, m.setupScreen.status, marker) = 0 and Instr(1, m.setupScreen.status, address) = 0 and m.retryTimer <> invalid and m.retryTimer.duration = 5)
+    end for
 end sub
