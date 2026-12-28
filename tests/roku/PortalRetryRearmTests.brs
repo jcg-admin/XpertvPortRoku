@@ -54,5 +54,11 @@ sub Main()
     end for
     check_value("Backoff remains capped at sixty seconds", 60, m.retryTimer.duration)
     check_value("Retry cap retains non-repeating timer", false, m.retryTimer.repeat)
+    if m.checkFireCleanup
+        fired = m.retryTimer
+        m.hasContext = true
+        OnRetryTick({timer:fired, GetRoSGNode:EventSource})
+        check_value("Consumed fire detaches even when cached context suppresses registration", true, m.retryTimer = invalid and fired.observer = "" and m.started = 1)
+    end if
     print "FAILURES=";m.failures
 end sub
