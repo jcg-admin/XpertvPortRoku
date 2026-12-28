@@ -1,0 +1,492 @@
+{
+  "revision": "e79c2c9131831bb86ba0aeb19a9bca3dca6f738d",
+  "profile": "owned-roku",
+  "version": "2.0.57",
+  "mode": "first_construction",
+  "inputs": {
+    "NOTICE.txt": {
+      "size": 308,
+      "sha256": "a5f0b518cabf92bd6eebc379684562b5193efbe76bb1041ef72e9d9bb9c1e5e3"
+    },
+    "components/AppIdentityLabel.brs": {
+      "size": 88,
+      "sha256": "20dad763e79a63b511a27c564ee72b16344c6a32c5d7daafe555aa9abcff492c"
+    },
+    "components/AppIdentityLabel.xml": {
+      "size": 267,
+      "sha256": "e797e169449019673f0cfd32d2c518fe1688d4142945d8789f02a7a09e528efe"
+    },
+    "components/ApplicationSubtitles.brs": {
+      "size": 3328,
+      "sha256": "f7597d710c57c7a47239cfd1a1aae19942c5415ae552db131406e1042157eb96"
+    },
+    "components/CaptionTrackSelection.brs": {
+      "size": 3118,
+      "sha256": "ec5761f08d37c1fdbab970afe5d1281fda9a487d9e7478129f39d83d45f4740b"
+    },
+    "components/CatalogPosterArtwork.brs": {
+      "size": 5748,
+      "sha256": "b8f35798f3297252e3a84ff4cb718d4b53557be8cfed69d9cfa424cedef26042"
+    },
+    "components/HomeScreen.brs": {
+      "size": 174953,
+      "sha256": "d50557f04bbf510faa759db79377664fcd01e82340cc0e33292124cddbafb7bb"
+    },
+    "components/HomeScreen.xml": {
+      "size": 15764,
+      "sha256": "02460acace8a7415f6acc3755f4cb87ec37d96dbd44cbf0e387668597058691e"
+    },
+    "components/LiveManifestTransport.brs": {
+      "size": 3185,
+      "sha256": "6869ce3bc416cf66aaa742159b03518fe20b3a4ba45ab6e22ca15facd0ecf177"
+    },
+    "components/LivePlaybackRecovery.brs": {
+      "size": 4132,
+      "sha256": "926e4d456214ca5cf5820b6ab6cdfc116bc2e68eb03674eed5d4a81f67ca8e0a"
+    },
+    "components/LiveRemoteNavigation.brs": {
+      "size": 7274,
+      "sha256": "993fb9762660df1077b425fad81d12ec602e077eeabbc4db1d0c44d3ffde272e"
+    },
+    "components/LiveStartupRecovery.brs": {
+      "size": 4938,
+      "sha256": "01338454835a6ed54fc8cc756a058ef03a57ab254af5e7360620f4696ea73196"
+    },
+    "components/LoadingIndicator.xml": {
+      "size": 310,
+      "sha256": "5b1b766a4ab0bdc49c31437c5dbcf690cd7d058438a7cff388a3e19d88898a87"
+    },
+    "components/MainScene.brs": {
+      "size": 9010,
+      "sha256": "95fa8ec9133bc3bb8d535bfc04aaa5c04b349c821f1075929161c6bc467a9195"
+    },
+    "components/MainScene.xml": {
+      "size": 1412,
+      "sha256": "45b880c26ba559a58224e4f62b86d796e55b9152f7992aace7e001e44e36919b"
+    },
+    "components/NativeAudioPreference.brs": {
+      "size": 3559,
+      "sha256": "09011c5e74e8b81e968ca6e161b311fe07ab338364fe704bd176d33113064751"
+    },
+    "components/PlaybackMenuRows.brs": {
+      "size": 2963,
+      "sha256": "3e9c3e29cb0ebd2e7ace1d56c4b253e95a87665250046178d2734126526c0e7e"
+    },
+    "components/PlaybackStatusOverlay.xml": {
+      "size": 485,
+      "sha256": "77e01911b4d35e96c2fc373045046ee5da1d4057ac753b5016c3d4a20115507c"
+    },
+    "components/PlaybackStatusProjection.brs": {
+      "size": 1060,
+      "sha256": "2bb091178bf33bd8d661bbbb7f0e5bac7069536876000c9bd36d7b5b8f6ca64c"
+    },
+    "components/PlaybackTransportControls.brs": {
+      "size": 2087,
+      "sha256": "67d3f30bf07c9a81296082ce8892598c318a108d24efb94fac36019c906038c6"
+    },
+    "components/PortalRetrySchedule.brs": {
+      "size": 1530,
+      "sha256": "eaebec5c18b6e221823b2d5b4a48fb1f1414fd524377ce213557f87b59b750d3"
+    },
+    "components/SearchCatalog.brs": {
+      "size": 2832,
+      "sha256": "00d2b0f494e727ee778dab42a123f7b34c7fbc2b92579aa24182bad4e682930c"
+    },
+    "components/SettingsScreen.brs": {
+      "size": 10976,
+      "sha256": "3549372050fccd575ef5222a373f99b533f94a453c1f8724110562e74d2580fb"
+    },
+    "components/SettingsScreen.xml": {
+      "size": 4917,
+      "sha256": "15f7e08c2c00704fc3adf8bb9489bb67fef24583b776449dd3b0aaac604d242b"
+    },
+    "components/SetupScreen.xml": {
+      "size": 1060,
+      "sha256": "2b2f99aded069ada7b2b1fe7b21e72c321dc269a69d521601668277c032732fc"
+    },
+    "components/Tasks/CodecProbeTask.brs": {
+      "size": 14179,
+      "sha256": "f7135e5875fc30ea4ced3a1421db5633d011bd031c14a78fda7e26b8535b3f76"
+    },
+    "components/Tasks/CodecProbeTask.xml": {
+      "size": 978,
+      "sha256": "faaaf53c15592cd290ad7c88ac047d8399625a7dbcc29c2bc435ab305bd423fc"
+    },
+    "components/Tasks/ManifestProxy.brs": {
+      "size": 24670,
+      "sha256": "700f3056878158eb9a1fd4cec45fb4b8800f0d333be16dd216fa8e1933f48fc0"
+    },
+    "components/Tasks/ManifestProxy.xml": {
+      "size": 821,
+      "sha256": "50084c1d076d9fb20154d707d1ac64dd7a311d0a60a61bb5ee7457c318e0d065"
+    },
+    "components/Tasks/PortalRequestTask.brs": {
+      "size": 3019,
+      "sha256": "ac5e44979c4bd5ab1b9394626ae026e2876dfc5cb461219bd8752e985b06c7d3"
+    },
+    "components/Tasks/PortalRequestTask.xml": {
+      "size": 746,
+      "sha256": "9f99dc65b51053046c6ceb710b1841b901672acf46370d30b6d2b6223e34c750"
+    },
+    "components/Tasks/SubtitleTask.brs": {
+      "size": 6769,
+      "sha256": "2684a7775072bebb514488fd057a7a1ba137a4d9f5ca5adc755e2c3141b219cb"
+    },
+    "components/Tasks/SubtitleTask.xml": {
+      "size": 266,
+      "sha256": "5e15548bbd988c0aeb9dd7112f20fac7707f4c108838c3f9515ba0d97e8d0519"
+    },
+    "components/Tasks/TsAudioProxy.brs": {
+      "size": 20895,
+      "sha256": "e9cc86ddfcc8fe75767b29fafe1c527bd435e898996dc9abc0c46f6fdbcd9ab8"
+    },
+    "components/Tasks/TsAudioProxy.xml": {
+      "size": 1031,
+      "sha256": "57c584be061e1b8af26ed26228a12eaf8594da511870b30334cb397cc1856971"
+    },
+    "components/Tasks/VodDurTask.brs": {
+      "size": 7244,
+      "sha256": "d05a45f0ca8a8e59cbf64c8f7eb9c94a05e8ebd44d6293d476b385a857b3f3c7"
+    },
+    "components/Tasks/VodDurTask.xml": {
+      "size": 543,
+      "sha256": "a9e7e97d5ee6b779c8a9161df2a25d76dc5aa1e5a34d3d35db595a8cf999b3e0"
+    },
+    "components/Tasks/VodProbeTask.brs": {
+      "size": 1400,
+      "sha256": "a29a165939537988790018b2007ffce71a8bc71f36df07065187ba5b77df6e9b"
+    },
+    "components/Tasks/VodProbeTask.xml": {
+      "size": 501,
+      "sha256": "3ba6a34594b0409f63f3322869269d90bfc2406001e54bf66143f6d68cbf53fa"
+    },
+    "components/TsAudioPlayback.brs": {
+      "size": 2792,
+      "sha256": "25f88f2dc6bc551959b8c1f78cca6db46fa648a0bd132714c4a22fed159a7d7a"
+    },
+    "components/VideoPlayer.brs": {
+      "size": 109683,
+      "sha256": "cb707bccccd0ad09f292de92dca0a6c48f616b76f78da613b90d971e6d7939d9"
+    },
+    "components/VideoPlayer.xml": {
+      "size": 14760,
+      "sha256": "07589a3f7302b2d1f8d5d22d03478d79fdee20214e94429bd0e30b340be00b3d"
+    },
+    "components/VideoViewportLayout.brs": {
+      "size": 2060,
+      "sha256": "f3ccb2732bd8b0fc743ba024d605c8e13e78b39bfdf83ab0204b7af5d2b12709"
+    },
+    "components/VodDurationProbe.brs": {
+      "size": 1045,
+      "sha256": "cab983bdefb1d4f6e98a2e6179a6802e69e263c7fbf5dbb36c04033ade88c358"
+    },
+    "components/VodPlaybackWatchdog.brs": {
+      "size": 2724,
+      "sha256": "461c703db736996f790c6eb2a87ced760591517440622c5a37bdc940ddd7c6f4"
+    },
+    "components/VodProgressPresentation.brs": {
+      "size": 4284,
+      "sha256": "e1ab54b181785547852a04a2790f648699fe51ae03cecae9881ef31bdb302fde"
+    },
+    "components/VodSourceProbe.brs": {
+      "size": 2695,
+      "sha256": "c07310d365ab74db78fb2a3e533e3aefaaf7c16d14e83af168f863633608e7bc"
+    },
+    "components/VodVariantRecovery.brs": {
+      "size": 1662,
+      "sha256": "776ec6946cd2c79a9a278f661932d698fed71cc0a9b1eed0e83ead36b3657706"
+    },
+    "images/brand_mini.png": {
+      "size": 4894,
+      "sha256": "c2f8c9b0c5afb5895f41ca7de49efc324794ac566e043386c6fee1683c19a81c"
+    },
+    "images/brand_rail.png": {
+      "size": 16472,
+      "sha256": "35f34126579583006700fa1108ebff9418c4045e92ca8037edc01cc17bbaeb51"
+    },
+    "images/icon_focus_hd.png": {
+      "size": 56012,
+      "sha256": "d0e0a409280d5f4a7924f0a3c7b38a8a57c0a346732e82ff6cfe84efd840f2df"
+    },
+    "images/icon_side_hd.png": {
+      "size": 7885,
+      "sha256": "fd1a9e2494c7ae26a008a577de18ef02fd1aec2da195cbd3ffb84f76c258204b"
+    },
+    "images/jglcustoms_logo.png": {
+      "size": 52697,
+      "sha256": "43fdbe46dca051665d87494cca6a80005a97a9bfe7442a9c7c56903bd46d43ec"
+    },
+    "images/nav/anime.png": {
+      "size": 2567,
+      "sha256": "af84d94971eee6d03e408cc8af766885b39d83c7e1a4d988e495662f413ca0c5"
+    },
+    "images/nav/favs.png": {
+      "size": 2629,
+      "sha256": "f2054aa3c086fa1029ccf1ab943bd86112d6d8e5dfb12405b94ddef6efbdbde4"
+    },
+    "images/nav/history.png": {
+      "size": 2665,
+      "sha256": "fc9aa56c20553ef983907d89ba785083373c84c77d299798106aaca94f7b8206"
+    },
+    "images/nav/home.png": {
+      "size": 1690,
+      "sha256": "8fa32b6d3482c020cbd879c7e200960107645f20d1e9e732916faa52e1a4aba6"
+    },
+    "images/nav/kids.png": {
+      "size": 2983,
+      "sha256": "271d676d48d9becd1b291a47a17e624992bdefc25b0a10ce18d9a6328e91277b"
+    },
+    "images/nav/live.png": {
+      "size": 2400,
+      "sha256": "3dd8c642bf5e72c92289b4f3a80d41fd0f20020d8e553fc5582d53e355abf9d4"
+    },
+    "images/nav/movies.png": {
+      "size": 1664,
+      "sha256": "d2716a190877049cf3be116f80f569bf3ed07730914f53d41d8e3be744babd5f"
+    },
+    "images/nav/search.png": {
+      "size": 2013,
+      "sha256": "3bfdcaf874875776cd31e96e730955ced3741d4015fa54336debb61ddc8c3f4a"
+    },
+    "images/nav/series.png": {
+      "size": 1825,
+      "sha256": "ee5c2afb00089458d74a07866a1bdfc69208a3acbca9d3d0a4ae67965f4fa2ec"
+    },
+    "images/nav/settings.png": {
+      "size": 3195,
+      "sha256": "73ac329c62a62dec60987353ef2c1ebef20af125eee071e606dff3caa79aa8ce"
+    },
+    "images/ruco_logo.png": {
+      "size": 90096,
+      "sha256": "35ffcceeaecfbb883b25f86c48ff9346657772477dbb461dd76e1015fd37c145"
+    },
+    "images/splash_fhd.jpg": {
+      "size": 343875,
+      "sha256": "4b479685ad095a8379ba4251afa26d2bb4c8f75caf409fc0d6345f1abf1006a4"
+    },
+    "images/splash_hd.jpg": {
+      "size": 198713,
+      "sha256": "4c0ad768c0e6aea04ace73e584e29a374a28b3ad5195864690c7b277832ab124"
+    },
+    "images/ui/badge_pill.9.png": {
+      "size": 438,
+      "sha256": "445093eb591588fcbb1a096978ced621fcec69c55fafcbcf7c0024242970ba13"
+    },
+    "images/ui/card_white.9.png": {
+      "size": 722,
+      "sha256": "fc763f37eae9edfa0e0b7d42cacb0c4f396b47e66a2e2d72974ceda688d1dfac"
+    },
+    "images/ui/categories.png": {
+      "size": 690,
+      "sha256": "7f2a2e083406ecec9609ce5d0109b5656a3f918b7ceb4e381317a6cf53574202"
+    },
+    "images/ui/focus_ring.9.png": {
+      "size": 885,
+      "sha256": "5c8b8275e9797f113a27ae40e5d9f768ef7ad2cce849c47d4ec8f6ef4c92bdc3"
+    },
+    "images/ui/fullscreen.png": {
+      "size": 904,
+      "sha256": "54838f7c85e416a97e3995ac9c43827260c5a25f0ecc44c0aba6825804c3d47d"
+    },
+    "images/ui/lock.png": {
+      "size": 2056,
+      "sha256": "dd32dac86e106e9a7dc7ac570cbf2264864f4b9eeddb94ccbf67fc88a39487a0"
+    },
+    "images/ui/pill_white.9.png": {
+      "size": 656,
+      "sha256": "e634c46af141712b6b627f66c33ba7b96174399d116153e032615eb6c7d4de8d"
+    },
+    "images/ui/play.png": {
+      "size": 616,
+      "sha256": "a53084cd1a59b89ed042fa421ee32ebd0523a10c272d5cf33a7df6d5f57aee9a"
+    },
+    "images/ui/poster_placeholder.png": {
+      "size": 1781,
+      "sha256": "dd5ea4157150c2f437b768db2e78c8b767944f58d7be8285cb335a0ca55ba246"
+    },
+    "images/ui/star_dark.png": {
+      "size": 1447,
+      "sha256": "10510601183447365da3c7104edbc72db2a16838917b749ed2a7a79263f4b598"
+    },
+    "images/ui/star_gold.png": {
+      "size": 2005,
+      "sha256": "3ca344e94e41ac6c4c6bcf9456d8e24b049eac6bc43307d7ffa69f2b14c18121"
+    },
+    "images/ui/star_outline.png": {
+      "size": 2539,
+      "sha256": "9b1dae814b91b51af90aaf4c12b55f7727e14c5ad5b397c8c2ae78cba34a0263"
+    },
+    "images/ui/star_white.png": {
+      "size": 1298,
+      "sha256": "e5c054e7aadce2d1257d9f3656675f32ccd0036ba831d134aa26aefdf29fd531"
+    },
+    "images/ui_rail_identity_fhd.png": {
+      "size": 22754,
+      "sha256": "087af1650bc109bb1d40de92e1d10bb3b1fa649ed49a04734422be68d56aba56"
+    },
+    "manifest": {
+      "size": 372,
+      "sha256": "701b75c6a8cef5a77aa2e21c2569e141f1ae5c1bc8289181c610c428b74935fb"
+    },
+    "rsc/4d91.dat": {
+      "size": 23872,
+      "sha256": "b8f6f0a7ad0019a934e4021a9540dfe0b8d6a3c4896530ed0f9895f1b6a7629c"
+    },
+    "rsc/vod_codecs.json": {
+      "size": 776453,
+      "sha256": "3e0bc868dbec399591af0eda92c0d1ae39354ef950eabcb4a8c05b53ff7fd31a"
+    },
+    "source/AppTitleVersionLabel.brs": {
+      "size": 349,
+      "sha256": "bb43bbcc3d3b3e3c602dc58599a94bbb4f5cf9873acd74d0c26603c0303497c1"
+    },
+    "source/BrandAttribution.brs": {
+      "size": 154,
+      "sha256": "990b53682990e0b7bdb1c7c5e21f9ceb089f3ebe7c44ddcefd285db2609968fa"
+    },
+    "source/CatalogViewport.brs": {
+      "size": 1006,
+      "sha256": "ac2aec7fabdca094e6eb19b4f65b4fe427d05efab5fb2e172ca24c482e9da6e0"
+    },
+    "source/CategoryRailLayout.brs": {
+      "size": 889,
+      "sha256": "4a098996f01a09173d853d7dfa33b30e680f8297932ad637f1caf9164c9b750e"
+    },
+    "source/ChannelUtilities.brs": {
+      "size": 1456,
+      "sha256": "9f9c5f47dd50b57be6c22e5ce03e56668b8a832b192ec70f9db41f89753ad24e"
+    },
+    "source/ClockDisplay.brs": {
+      "size": 504,
+      "sha256": "a5c1c7323fc387ac96348aedb50e628ceecd5c4513c8cef2f1b39b10aadf7472"
+    },
+    "source/DebugStatusPresentation.brs": {
+      "size": 364,
+      "sha256": "66b0c64ffe9245b37fd43476fc5591a0e17adb42e764cad45e054f4ea5d01b80"
+    },
+    "source/DeviceFeatureFlags.brs": {
+      "size": 497,
+      "sha256": "4c9928a85174d592e2499a1a1382e751357ccfc664d2e62404fa31a820d22c56"
+    },
+    "source/HardwareCapabilities.brs": {
+      "size": 13756,
+      "sha256": "712aef3a149de005416f8f688a77cd728d79d60533a8e8596735bb1b527bd42a"
+    },
+    "source/HelpContent.brs": {
+      "size": 7412,
+      "sha256": "6cf9ab07102ab772454976d5617a055925090df8d6cb0762bc1f4ce9abc0f811"
+    },
+    "source/LiveGuideLayout.brs": {
+      "size": 644,
+      "sha256": "b78301155f220d2d7b525d26a679cacee4b9dea72e692c3d1b08e566e6293f34"
+    },
+    "source/Main.brs": {
+      "size": 398,
+      "sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871"
+    },
+    "source/ManifestProxyEndpoint.brs": {
+      "size": 62,
+      "sha256": "7e14d08e89e95acd93747b68f141f1b525b971efaaf277aa06ee35cd2183f6fd"
+    },
+    "source/ManifestWindowLayout.brs": {
+      "size": 826,
+      "sha256": "4e707f2996bba5dbc41c9505a61551a540931e78695312fb8e0235547a2ca6cb"
+    },
+    "source/NativeAudioTracks.brs": {
+      "size": 890,
+      "sha256": "f337b30774e979df748d4af708e479ac6c4e4a3deb3cd98a24e570185c7cfcde"
+    },
+    "source/PortalApi.brs": {
+      "size": 2447,
+      "sha256": "3fb00963743a9d18efbb9062c0ae3172e1f7cf7b3ae00796137a57dae88e710a"
+    },
+    "source/PortalAttemptBudget.brs": {
+      "size": 435,
+      "sha256": "0c3ee45150ade0ebcd92d19e700671707b225d61de49927b30d67a78b21b46a3"
+    },
+    "source/PortalIdentityHelpers.brs": {
+      "size": 398,
+      "sha256": "a7bb40117ca105f1c4a06180f15458d9f06c734419ca7329143d9d8615957f4c"
+    },
+    "source/PortalRequestCandidates.brs": {
+      "size": 463,
+      "sha256": "d7b4e30b6506b43b1588e46b0c632cae452056d5df60325c8d775bcc1bb1e342"
+    },
+    "source/PortalResponsePolicy.brs": {
+      "size": 1151,
+      "sha256": "3b8e1ae3e8f30f8eeeb56d7cac8c183f17f8c667344a3a788dbb848d39e22dd3"
+    },
+    "source/PortalRouting.brs": {
+      "size": 4742,
+      "sha256": "c0a9ddf1eed03d8719e8fa9f23c699db5fa448d5c7e76e74271e9604100ea033"
+    },
+    "source/PortalSessionState.brs": {
+      "size": 7630,
+      "sha256": "130b80ee828fd6063f493eabd7ef38f11b6e2f0e2a62cb3b468efaf2192cd7f9"
+    },
+    "source/ProtocolAndParentalControls.brs": {
+      "size": 5187,
+      "sha256": "0c6418edc62730b0d595f5da6fe135b85762ef3886351ccd8d63307e6e75723d"
+    },
+    "source/SceneOverlayNavigation.brs": {
+      "size": 393,
+      "sha256": "de6795d65749a38aa65995dbf4c67623fcf10f11cd0fff90ebce04966ebe336a"
+    },
+    "source/SettingsCodecPresentation.brs": {
+      "size": 1130,
+      "sha256": "ac334a7dcb88e0d12d91388ad2aa2b0dda25f942f5e7271f0b73444e692b40a3"
+    },
+    "source/SettingsConnectionPresentation.brs": {
+      "size": 478,
+      "sha256": "017aaef77cb4ef72b018cb20dceb40cd62bdd5ced242fde934e0b7146240a242"
+    },
+    "source/SettingsOptionNavigation.brs": {
+      "size": 306,
+      "sha256": "71d6b6127cbd5526917b957a2012c0ae8e9525e511eec254ce437eb3daeeee5b"
+    },
+    "source/TsAudioLanguagePolicy.brs": {
+      "size": 1394,
+      "sha256": "c216e289875b709dc4cf547cbbaed7607c2c533bd6531871cd64f7154924af3e"
+    },
+    "source/TsProgramTables.brs": {
+      "size": 8905,
+      "sha256": "da830ca9047cfecbf6514aa2d37dd23d1c76035d4b58f738cef2ae61953148e1"
+    },
+    "source/VideoBridgeFactory.brs": {
+      "size": 212,
+      "sha256": "ae276544c0e724489ba7b08a9c099c37a24c30188e0d4e06aa84b703a4c9eca5"
+    },
+    "source/VisualTheme.brs": {
+      "size": 2785,
+      "sha256": "8e489fad62ce0abf945c8724ee42fd3486b1d142db1a27c94f30292bba1f2d46"
+    },
+    "source/VodAudioPreference.brs": {
+      "size": 1505,
+      "sha256": "0a2d3a6f51a9bad71a2ca9f11fc5cf2f77f46daf7758d093bb879224259cbb56"
+    },
+    "source/VodBadgeLayout.brs": {
+      "size": 937,
+      "sha256": "7b504e8c4bd1c654c294f13f6004117e39969141a83195678db9ffb94f849ca2"
+    },
+    "source/VodCatalogPageData.brs": {
+      "size": 1394,
+      "sha256": "4d745b2a5f9a2ad239e2a600afe8ed97dd80ea066f59ebe8927e3e21511b2fde"
+    },
+    "source/VodFallbackSelection.brs": {
+      "size": 412,
+      "sha256": "6d35dd7bf47978e3b5522bb74fb49e1de8f8ea1d193057e68d5b534899cf081d"
+    },
+    "source/VodMetadataPresentation.brs": {
+      "size": 2722,
+      "sha256": "438f2e13b1ce995ddd64573cde6a610ad5807ae83824170391a25aa525f42189"
+    },
+    "source/VodRouteContext.brs": {
+      "size": 349,
+      "sha256": "cc2187c57be1c64f02e5804f4857fdb180d309a95cdaf4767f60a47a9bae2a83"
+    },
+    "source/VodSeasonPresentation.brs": {
+      "size": 655,
+      "sha256": "34e8748850b7ac633364e7500300ad7438b75789c9a6dead68172189d3542549"
+    }
+  }
+}

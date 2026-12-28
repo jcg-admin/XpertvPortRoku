@@ -1,0 +1,43 @@
+{
+  "revision": "e79c2c9131831bb86ba0aeb19a9bca3dca6f738d",
+  "test_commit": "ac036ca3bbfe9be5bad67ed126dd7ded74bb9e6d",
+  "module": "LiveManifestTransport",
+  "red_failing_controls": 2,
+  "green_plan_controls": 6,
+  "red_log_sha256": "75b8545e7b68f75cb4f709ee5b4ae11baf4d4c631e526726dc274aaf0c75052c",
+  "green_log_sha256": "aea6dca79afa55ccd4f82d190723e052a66ea439c170f259d9d60b557fd6c98e",
+  "directional_playback_checks": {
+    "recovery_models": 88,
+    "active_handoff": 4,
+    "title_transition": 8,
+    "manifest_endpoint": 6
+  },
+  "runtime_replay": {
+    "assertions": 362,
+    "suites": 11,
+    "exit_code": 0,
+    "sha256": "de936a8c9e8c536cb17fb129f46300b8488dda9df410277b60b9a1bb8c3e2c03"
+  },
+  "source_compile": {
+    "compile_input_sha256": "2f6b9de0828d973384845df24e5ca5fa31fd7d278e0d7bbf0c5e113488b3c094",
+    "compile_input_files": 122,
+    "compile_input_globs": [
+      "source/**/*.*",
+      "components/**/*.*",
+      "images/**/*.*",
+      "locale/**/*",
+      "manifest"
+    ],
+    "compile_profile_sha256": "c0c82e7fc837db3da7b2e01b3ddf2f36edc59a38fa9cf0489cd86af6249ebf3e",
+    "scope": "bright_script_source_compile",
+    "compile": "PASS",
+    "node": "22.16.0",
+    "brighterscript": "0.73.9",
+    "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+    "package_generated": false,
+    "staging_written": false,
+    "deploy": false,
+    "physical": "NOT_RUN"
+  },
+  "physical": "NOT_RUN"
+}

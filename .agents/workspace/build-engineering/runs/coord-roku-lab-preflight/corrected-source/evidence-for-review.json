@@ -1,0 +1,32 @@
+{
+  "revision": "e79c2c9131831bb86ba0aeb19a9bca3dca6f738d",
+  "baseline": {
+    "version": "2.0.56",
+    "revision": "4461f37f3e20b7ef3779315a1ab74ec24ca538c5",
+    "sha256": "7d69b86a8c9c05b3f614fc5fede616d5ba8973588c89743668ebca637a988a95"
+  },
+  "scope": "Alternativa técnica para adjudicación; no sustituye la base 512a5438.",
+  "evidence": {
+    "functional_red_green": {
+      "revision": "e79c2c9131831bb86ba0aeb19a9bca3dca6f738d",
+      "kind": "productive_behavior_regression",
+      "status": "PASS",
+      "path": "functional-red-green.json",
+      "sha256": "11ae58a70fecd0262d510ba07b856e296eb16af212f117bca2149664a5c50dd4"
+    },
+    "functional_loopback": {
+      "revision": "e79c2c9131831bb86ba0aeb19a9bca3dca6f738d",
+      "kind": "real_media_integration",
+      "status": "PASS",
+      "path": "functional-loopback.json",
+      "sha256": "2e731b749d7176ef4ad73ecacc6032cabf1402b8e52e141198bd3844dfc4e77e"
+    },
+    "source_delta": {
+      "revision": "e79c2c9131831bb86ba0aeb19a9bca3dca6f738d",
+      "kind": "reproducible_offline_integration",
+      "status": "PASS",
+      "path": "source-delta.json",
+      "sha256": "11b377530cc5e8fec61d3d806cd98c0c5f415e1e7d4e1d0ac9c7acafc2da78eb"
+    }
+  }
+}

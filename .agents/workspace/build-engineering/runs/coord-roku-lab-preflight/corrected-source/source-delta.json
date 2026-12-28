@@ -1,0 +1,12 @@
+{
+  "revision": "e79c2c9131831bb86ba0aeb19a9bca3dca6f738d",
+  "from": "512a54386f49deda6cdb9924210522527b704d20",
+  "local_source_tree": "cfe7c49def0f2e23dfd89b43520a635913e32196",
+  "plan_sha256": "dd13872eff6f8e672c8cd86aff69da2a0eacbcd44b5fd92ab11ecdc690c91e67",
+  "plans_byte_identical": true,
+  "member_count": 121,
+  "input_bytes": 2199071,
+  "source_validation": "PASS",
+  "package_generated": false,
+  "physical": "NOT_RUN"
+}

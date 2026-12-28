@@ -1,0 +1,12 @@
+{
+  "revision": "e79c2c9131831bb86ba0aeb19a9bca3dca6f738d",
+  "formats": 4,
+  "transport": "localhost",
+  "http_requests": 55,
+  "expected_http_404": 7,
+  "status": "PASS",
+  "detail_shared_by_exact_byte_equality": ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/functional-loopback.json",
+  "detail_sha256": "ff24b68bef261650af3fd342c05f8cc3f9a4a01ef053231608027ffaa4b86244",
+  "windows_native": "NOT_RUN",
+  "physical": "NOT_RUN"
+}
