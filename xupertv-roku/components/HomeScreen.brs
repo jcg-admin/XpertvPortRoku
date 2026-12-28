@@ -2717,6 +2717,12 @@ sub OpenVodDetail(item as Object)
     m.detailTask.ObserveField("error", "OnVodDetailError")
     m.detailTask.control = "RUN"
 end sub
+function HasPlayableEpisodeId(contentId as Dynamic) as Boolean
+    identityType = LCase(Type(contentId))
+    if identityType = "string" or identityType = "rostring" then return contentId.Trim() <> ""
+    return identityType = "integer" or identityType = "roint" or identityType = "longinteger" or identityType = "rolonginteger"
+end function
+
 sub OnVodDetailResp(event as Object)
     if not TakeVodDetailTask(event) then return
     data = Api_ParseOp(event.GetData())
@@ -2740,7 +2746,7 @@ sub OnVodDetailResp(event as Object)
                 m.vodDetailSeriesData = ad
                 episodes = []
                 for each ep in ad.simpleProgramList
-                    if Type(ep) = "roAssociativeArray"
+                    if Type(ep) = "roAssociativeArray" and HasPlayableEpisodeId(ep.contentId)
                         if FirstImageUrl(ep) = "" then ep.posterUrl = FirstImageUrl(m.vodDetailSeries)
                         episodes.Push(ep)
                     end if
