@@ -12,6 +12,7 @@ const extract = (text, name) => text.match(new RegExp("^function " + name + "\\(
 const signalOwner = phase === "signal-owner";
 const boundary = phase.startsWith("boundary-");
 const portalApi = source("PortalApi.brs");
+const owner = extract(portalApi, "Api_PortalSignalOwner");
 const classifier = extract(portalApi, "Api_ReadReturnCode");
 if (phase === "boundary-green") {
   assert.ok(classifier, "Missing pure Portal envelope classifier");
@@ -29,7 +30,7 @@ const root = mkdtempSync(join(tmpdir(), "xpr-portal-scene-recovery-"));
 try {
   const script = join(root, "Test.brs");
   writeFileSync(script, [
-    classifier ?? "", parser, support,
+    owner ?? "", classifier ?? "", parser, support,
     ...["PortalSceneRecoveryTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
         .replace("m.failures = 0", "m.failures = 0\n    m.checkShape = " + (boundary || phase.startsWith("shape-") || phase.startsWith("blank-")) + "\n    m.checkBlankCodes = " + (boundary || phase.startsWith("blank-")) + "\n    m.checkBoundary = " + boundary + "\n    m.checkSignalOwner = " + signalOwner)),

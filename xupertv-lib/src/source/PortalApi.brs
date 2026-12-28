@@ -37,12 +37,12 @@ function Api_ParseOp(rawResp as String, status = invalid as Dynamic) as Dynamic
     rc = Api_ReadReturnCode(outer)
     if rc = invalid then return invalid
     if rc <> "0"
-        sc = m.top.getScene()
-        ' No consumir el intervalo si no hay escena que reciba la renovación.
-        if sc = invalid then return invalid
+        owner = Api_PortalSignalOwner(m.top.getScene())
+        ' No consumir el intervalo si no hay dueño que reciba la renovación.
+        if owner = invalid then return invalid
         if v4a37(rc)
             if status <> invalid then status.renewing = true
-            sc.sessionStale = true
+            owner.sessionStale = true
         end if
         return invalid
     end if
@@ -54,6 +54,18 @@ function Api_ParseOp(rawResp as String, status = invalid as Dynamic) as Dynamic
         return ParseJSON(plain)
     end if
     return outer.data
+end function
+function Api_PortalSignalOwner(scene as Dynamic) as Dynamic
+    if scene = invalid then return invalid
+    owner = scene
+    if scene.HasField("librarySignalOwner")
+        ' Un anfitrión declarado no sustituye a su biblioteca durante la carga.
+        owner = scene.librarySignalOwner
+        if owner = invalid then return invalid
+        if scene.IsSameNode(owner) then return invalid
+    end if
+    if not owner.HasField("sessionStale") then return invalid
+    return owner
 end function
 function Api_ReadReturnCode(outer as Dynamic) as Dynamic
     if Type(outer) <> "roAssociativeArray" then return invalid
