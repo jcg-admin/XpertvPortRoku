@@ -337,3 +337,25 @@ MIME de la anterior. Para una URL sin extensión que no fue sondeada,
 se usa el formato planeado; aún falta un sondeo compartiendo el
 plazo vigente, sin volver a las rutas agotadas ni evadir 401/403.
 Las pruebas no declaran compatibilidad de Roku físico.
+
+Plazo de recuperación de VOD
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Un candidato alterno sin extensión no debe adoptar el MIME de la
+ruta fallida. La recuperación comparte un reloj monotónico para
+sondear alternativas de la selección vigente: al crear una Task,
+se le pasa sólo el saldo y se comprueba el vencimiento de nuevo
+al recibir su respuesta. La URL, el nodo, la generación, el intento
+y el índice deben seguir correspondiendo. Una ruta de extensión
+reconocida conserva la entrega directa. Un 401/403 observado en
+el transporte termina la recuperación; no se deduce un rechazo
+HTTP de un código aislado del nodo Video.
+
+Después de buffering, un aviso playing sin avance no confirma
+recuperación. El plazo se conserva durante estados repetidos y
+se retira al confirmar movimiento del reproductor vigente. Si
+hay un salto deliberado mientras ese plazo está activo, la primera
+posición de aterrizaje no cuenta como avance. Pausar conserva su
+regla de retiro. Estas comprobaciones usan temporizadores y eventos
+controlados y no califican el orden nativo ni las señales de imagen
+y audio del dispositivo.
