@@ -14,6 +14,7 @@ def main():
     cli.add_argument("sdk", type=Path)
     cli.add_argument("output", type=Path)
     cli.add_argument("--net48-references", type=Path)
+    cli.add_argument("--mutant", choices=("audio-map", "audio-channels"))
     options = cli.parse_args()
     sdk = options.sdk.resolve(strict=True)
     output = options.output.resolve()
@@ -21,6 +22,15 @@ def main():
     bridge = ROOT / "xupertv-desktop/bridge"
     module = bridge / "BridgeEncoderProbe.cs"
     source = (bridge / "BridgeEncoderArguments.cs").read_text(encoding="utf-8-sig")
+    mutations = {
+        "audio-map": ("m3u8Path, audioMap);", 'm3u8Path, audioMap.Contains("-disposition") ? "-map 0:a?" : audioMap);'),
+        "audio-channels": ("-c:a aac -ac 2 -b:a 192k", "-c:a aac -ac 6 -b:a 192k"),
+    }
+    if options.mutant:
+        before, after = mutations[options.mutant]
+        if source.count(before) != 1:
+            raise ValueError("Expected one encoder-argument mutation target")
+        source = source.replace(before, after)
     start = source.index("        private static string BuildVideoEncoderArguments(")
     stop = source.rindex("\n    }")
     program = output / "Arguments.cs"
@@ -37,7 +47,7 @@ def main():
         dll = output / "Replay.exe"
     command = [sdk / "dotnet", sdk / "sdk/8.0.428/Roslyn/bincore/csc.dll", "-nologo", "-nostdlib+",
                "-target:exe", "-deterministic+", "-langversion:5", f"-out:{dll}",
-               *("-r:" + str(ref) for ref in references), program, HERE / "Replay.cs"]
+               *("-r:" + str(ref) for ref in references), program, HERE / "Replay.cs", bridge / "BridgeAudioMapping.cs"]
     env = dict(os.environ, DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(output / "home"),
                DOTNET_CLI_TELEMETRY_OPTOUT="1")
     subprocess.run(command, env=env, check=True, timeout=30)
