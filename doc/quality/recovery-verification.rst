@@ -448,6 +448,8 @@ con resultados idénticos byte por byte; las escrituras siguen en el
 dueño existente. Catálogo reutiliza la admisión de capítulos y la
 imagen de respaldo de la serie para la ficha inicial y por temporada:
 44 resultados idénticos antes y después y 16 controles de propiedad.
+La fila de un episodio y la ficha resuelven sus alias de título con
+la misma regla; pasaron ocho controles dirigidos y 27 relacionados.
 
 Un código de respuesta Portal vacío o con sólo espacios no activa
 renovación ni consume el intervalo de espera: 12 controles dirigidos
@@ -462,6 +464,16 @@ alterna; un mapa vacío es válido y no hereda los de la primaria
 posición cero no escribe en Video.seek ni cancela la reanudación
 programada (12 controles dirigidos y 72 relacionados). Estas
 comprobaciones no acreditan ejecución física.
+
+Una discrepancia entre dos idiomas conocidos impide asignar por
+posición una pista de idioma desconocido, sin perder el reconocimiento
+de alias equivalentes (23 controles dirigidos y 138 de regresión).
+Al retroceder durante la recuperación VOD, el avance desde el punto
+anterior no cancela el temporizador: se verifica primero el aterrizaje
+y después el avance (18 y 87). En Vivo, una lista inicial compuesta
+sólo por segmentos EXT-X-GAP no se admite; puede elegirse una alternativa,
+sin descartar una lista mixta con segmentos reproducibles (8 y 94).
+Los controles fueron locales, sin proveedor ni dispositivo físico.
 
 Matriz sintética para discriminar VOD
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -649,6 +661,12 @@ antes de omitir las URL vacías. Las rutas duplicadas conservan sus
 encabezados propios; si falta un mapa útil, se usan los encabezados
 comunes sin mezclar mapas. Pasaron seis controles C# 5 en Linux
 con sondeo y lanzamiento simulados, sin red, FFmpeg ni Windows.
+
+Si falta un archivo HLS, Bridge espera como máximo cuatro segundos
+medidos por reloj monotónico. Tras el plazo devuelve 404 si el archivo
+sigue ausente. Cada espera comprueba el dueño y el productor activo;
+un retroceso del reloj civil no extiende el plazo. Pasaron 32 controles
+C# 5 en Linux; el arnés net48 sólo compiló.
 
 La salida por software se probó con video sintético: 1080p60 se redujo
 a 30 fps con AVC High 4.1 y AAC estéreo. Las cadencias 29.97, 25
