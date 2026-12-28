@@ -34,6 +34,7 @@ sub Main()
     if CheckTimingBoundary() then CheckTimingLineBoundary()
     if CheckBlankCue() then CheckBlankSanitizedCue()
     if CheckLegacyLineEndings() then CheckSubtitleLineEndingForms()
+    if CheckSubtitleBom() then CheckLeadingSubtitleBom()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -108,4 +109,17 @@ sub CheckSubtitleLineEndingForms()
         windowsValid = cues[0].t = "Línea uno" + lf + "Línea dos" and cues[1].t = "Otro bloque"
     end if
     check_value("CRLF remains one line break rather than a block separator", true, windowsValid)
+end sub
+
+sub CheckLeadingSubtitleBom()
+    bom = Chr(65279)
+    lf = Chr(10)
+    first = "00:00:01,000 --> 00:00:02,000" + lf + "Primero"
+    second = "00:00:03,000 --> 00:00:04,000" + lf + "Segundo"
+    cues = ParseSrt(bom + first + lf + lf + second)
+    restored = false
+    if cues.Count() = 2 then restored = cues[0].t = "Primero" and cues[1].t = "Segundo"
+    check_value("Leading BOM cannot hide the first unnumbered subtitle", true, restored)
+    cues = ParseSrt(first + lf + lf + bom + second)
+    check_value("An embedded BOM is not treated as a file signature", 1, cues.Count())
 end sub
