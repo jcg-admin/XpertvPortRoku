@@ -111,13 +111,18 @@ verificó el índice de historial nativo, sin cambiar las validaciones::
    git commit-graph verify
    python3 -B .agents/tools/project_management.py "$build_dir/model.json" --summary "$build_dir/summary.json"
 
-El índice tardó 1.617 s en prepararse y el modelo de ``b2dfc96c``
-terminó con código 0 en 15.399 s: 63 hojas y 11 846 filas proyectadas, con 306 rutas auditadas y 118
-documentos de gestión.
-Estos datos acreditan el JSON observado, no la escritura del XLSX
-ni la equivalencia completa frente a una corrida sin índice. Aplica
-los controles del libro sólo cuando Node y la relectura hayan
-terminado con evidencia propia.
+En ``b2dfc96c``, el modelo terminó con código 0 sin índice en 127.439 s
+y con índice en 15.399 s, más 1.617 s de preparación del índice.
+Ambas corridas produjeron el mismo modelo al interpretar el JSON,
+incluido el orden de filas: 63 hojas, 11 846 filas, 306 rutas auditadas
+y 118 documentos de gestión. La diferencia de bytes quedó localizada
+en el orden de claves de ``own_sprint``. El cotejo semántico no equivale
+a igualdad binaria.
+
+El escritor Node, invocado con el modelo de esa misma revisión según
+la receta de regeneración, terminó con código 0 en 33.442 s. La
+relectura estricta del XLSX y el cotejo de fórmulas siguen siendo
+validaciones separadas; la salida del escritor no las acredita.
 
 Pendientes y portabilidad
 -------------------------
