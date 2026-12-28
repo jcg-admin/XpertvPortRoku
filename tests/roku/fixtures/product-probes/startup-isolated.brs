@@ -1,5 +1,6 @@
-sub ObserveUnused(field as String, handler as String)
-end sub
+function ObserveUnused(field as String, handler as String) as Boolean
+    return true
+end function
 
 sub FocusStub(value as Boolean)
     m.focused = value

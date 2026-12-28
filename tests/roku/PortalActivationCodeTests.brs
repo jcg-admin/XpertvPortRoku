@@ -13,8 +13,9 @@ function FixtureSameNode(other as Object) as Boolean
     return m.fixtureId = other.fixtureId
 end function
 
-sub FixtureObserve(field as String, callback as String)
-end sub
+function FixtureObserve(field as String, callback as String) as Boolean
+    return true
+end function
 
 function FixtureEvent(node as Object, data as Object) as Object
     return {owner:node, payload:data, GetRoSGNode:FixtureEventOwner, GetData:FixtureReadPayload}

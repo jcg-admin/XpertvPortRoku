@@ -179,8 +179,14 @@ sub RegisterAccount()
     end if
     if m.regTask <> invalid then m.regTask.control = "STOP"
     m.regTask = t
-    m.regTask.ObserveField("rawResp", "OnRenewSnToken")
-    m.regTask.ObserveField("error",   "OnRenewError")
+    if not t.ObserveField("rawResp", "OnRenewSnToken") or not t.ObserveField("error", "OnRenewError")
+        m.regTask = invalid
+        t.UnobserveField("rawResp")
+        t.UnobserveField("error")
+        t.control = "STOP"
+        RenewFailed("portal_observer_unavailable")
+        return
+    end if
     m.regTask.control = "RUN"
 end sub
 sub OnRenewSnToken(event as Object)
@@ -210,8 +216,14 @@ sub OnRenewSnToken(event as Object)
     end if
     if m.actTask <> invalid then m.actTask.control = "STOP"
     m.actTask = t
-    m.actTask.ObserveField("rawResp", "OnRenewActive")
-    m.actTask.ObserveField("error",   "OnRenewError")
+    if not t.ObserveField("rawResp", "OnRenewActive") or not t.ObserveField("error", "OnRenewError")
+        m.actTask = invalid
+        t.UnobserveField("rawResp")
+        t.UnobserveField("error")
+        t.control = "STOP"
+        RenewFailed("portal_observer_unavailable")
+        return
+    end if
     m.actTask.control = "RUN"
 end sub
 sub OnRenewActive(event as Object)

@@ -12,6 +12,8 @@ sub RenewFailed(why as String)
         detail = "El servicio no permitió el acceso."
     else if why = "non_json_response" or why = "invalid_response"
         detail = "La respuesta del servicio no es válida."
+    else if why = "portal_observer_unavailable"
+        detail = "No se pudo observar la tarea del servicio."
     else if why = "http_409"
         detail = "El servicio devolvió HTTP 409 (conflicto)."
     else if Left(why, 5) = "http_"
