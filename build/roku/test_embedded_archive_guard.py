@@ -124,3 +124,19 @@ class EmbeddedArchiveGuardTest(unittest.TestCase):
         self.assertNotEqual(nested, self.library)
         with self.assertRaisesRegex(ValueError, "Invalid embedded ZIP structure"):
             self.inspect(self.outer_entries[:-1] + [(SLOT, nested)], library=nested)
+
+    def test_hash_match_cannot_substitute_for_namespace_or_group_structure(self):
+        for manifest, group in (
+            (LIBRARY_MANIFEST.replace(b"XuperTVLib", b"OtherLib"), ROOT_XML),
+            (LIBRARY_MANIFEST, ROOT_XML.replace(b'extends="Group"', b'extends="Scene"')),
+        ):
+            with self.subTest(manifest=manifest, group=group):
+                nested = fixture_zip([("manifest", manifest), ("components/LibraryRoot.xml", group),
+                                      self.inner_entries[2]])
+                matched = {
+                    "xupertv-lib/src/manifest": sha256(manifest).hexdigest(),
+                    "xupertv-lib/src/components/LibraryRoot.xml": sha256(group).hexdigest(),
+                }
+                with self.assertRaisesRegex(ValueError, "library provider|LibraryRoot Group"):
+                    self.inspect(self.outer_entries[:-1] + [(SLOT, nested)], library=nested,
+                                 provider_files=matched)
