@@ -4410,9 +4410,12 @@ sub Move(d as String)
             if m.gridState = "locked"
                 PinDispatch()
             else if m.gridState = "ready"
-                m.region  = "grid"
-                m.gridIdx = 0
-                m.rowOffset = 0
+                m.region = "grid"
+                retainedPartial = IsVodSection(m.NAV[m.navIdx].id) and m.vodFailedPage <> invalid
+                if not retainedPartial or m.gridIdx < 0 or m.gridIdx >= m.items.Count()
+                    m.gridIdx = 0
+                    m.rowOffset = 0
+                end if
                 RenderRail()
                 RenderCategories()
                 RenderGrid()
