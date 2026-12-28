@@ -42,6 +42,7 @@ try {
     .match(/^function NextCatalogGridIndex\([^\n]*\)[\s\S]*?^end function/m)[0]);
   if (phase !== "demand-green") fixtures[0] = fixtures[0].replace("    CheckDemandSearchPaging()\n", "");
   const program = join(temp, "Probe.brs");
+  if (blocks.join("\n").includes("ResolveCatalogSelection(")) blocks.push(readFileSync(join(source, "source/CatalogSelection.brs"), "utf8"));
   writeFileSync(program, [...blocks, ...fixtures].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", temp, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);

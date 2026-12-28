@@ -93,6 +93,7 @@ try {
     fixtureCode = fixtureCode.replace(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m, safeStr)
       .replace("m.failures = 0", "m.failures = 0\n    m.identityRowsCase = true");
   }
+  if (app.includes("ResolveCatalogSelection(")) blocks.push(readFileSync(join(dirname(source), "../source/CatalogSelection.brs"), "utf8"));
   writeFileSync(program, [...blocks, fixtureCode, check].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);

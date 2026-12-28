@@ -31,6 +31,7 @@ const parts = [routine(player, "OnGridCodecProbeDone"),
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
   const program = join(dir, "probe.brs");
+  if (phase !== "red" && player.includes("ResolveCatalogSelection(")) parts.push(readFileSync(join(source, "source/CatalogSelection.brs"), "utf8"));
   writeFileSync(program, parts.join("\n"));
   const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);

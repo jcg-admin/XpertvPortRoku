@@ -36,6 +36,7 @@ const fixtures = ["CatalogStateViewFixture.brs", "check_value.brs"].map(name =>
 const work = mkdtempSync(join(tmpdir(), "xpr-catalog-state-view-"));
 try {
   const program = join(work, "Probe.brs");
+  if (home.includes("ResolveCatalogSelection(")) routines.push(readFileSync(join(source, "source/CatalogSelection.brs"), "utf8"));
   writeFileSync(program, [...routines, theme, presentation, `function IncludeFilterEntry() as Boolean\nreturn ${available}\nend function`, ...fixtures].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
