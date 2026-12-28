@@ -4064,10 +4064,19 @@ sub ShowSearchDialog()
         m.searchText = m.lastSearch
     end if
     m.searchCancel = false
+    dlg.ObserveField("text", "OnSearchText")
+    buttonObserved = dlg.ObserveField("buttonSelected", "OnSearchButton")
+    closeObserved = dlg.ObserveField("wasClosed", "OnSearchClosed")
+    if buttonObserved <> true or closeObserved <> true
+        dlg.UnobserveField("text")
+        dlg.UnobserveField("buttonSelected")
+        dlg.UnobserveField("wasClosed")
+        m.searchTargetIdx = invalid
+        m.top.SetFocus(true)
+        ShowUiNotice("No se pudo abrir la búsqueda. Vuelve a intentarlo.")
+        return
+    end if
     m.searchDlg = dlg
-    dlg.ObserveField("text",           "OnSearchText")
-    dlg.ObserveField("buttonSelected", "OnSearchButton")
-    dlg.ObserveField("wasClosed",      "OnSearchClosed")
     m.top.GetScene().dialog = dlg
 end sub
 sub OnSearchText(event as Object)
