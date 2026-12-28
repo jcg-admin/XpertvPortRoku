@@ -1584,6 +1584,20 @@
       "indexed_sha256": "52987f59e0e66695f64eb239c4fab8f3c5bac522d269f1de5ba9ddf5c89501f3",
       "disposition": "retained_historical",
       "basis": "El inventario candidato Q01-01 identifica 287 originales únicos en ocho lotes y vincula las 35 ruedas al lock. Los 250 recibidos describen el estado histórico y no se cuentan de nuevo ni prueban licencias, disponibilidad actual, admisión o cualificación nativa."
+    },
+    {
+      "unit": "XPR-KU-00378",
+      "path": "doc/engineering/managed-build-admission.rst",
+      "indexed_sha256": "5ce95e10926914aa2ec2b4585cc84de4dfe493924ad5b45a220d14c93be86d92",
+      "disposition": "retained_historical",
+      "basis": "La nota candidata Q02-02 conserva la separación entre disponer de insumos con identidad y autorizar una ejecución. El expediente histórico registra la construcción no ejecutada y no emitió ZIP ni PE; no se acredita admisión, disponibilidad vigente ni cualificación nativa."
+    },
+    {
+      "unit": "XPR-KU-00380",
+      "path": "doc/engineering/package-admission.rst",
+      "indexed_sha256": "3174e60bab6a1b962f2d823b409dd9f04ee962cb1b30bb0b4611b11c1380e88d",
+      "disposition": "retained_historical",
+      "basis": "La nota candidata Q01-02 distingue verificar una copia y seleccionar un lote de conferir autoridad. La verificación posterior a sonda es parcial; el expediente no acredita atomicidad general, rollback ni procedencia independiente para la API directa. No se adjudica aceptación técnica ni cualificación nativa."
     }
   ],
   "bounded_replay": {
