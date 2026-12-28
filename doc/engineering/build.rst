@@ -869,6 +869,12 @@ y dimensiones; no cambian las referencias activas de SceneGraph.
 HD y FHD representan el mismo diseño. Se reserva la parte inferior
 del arranque para el indicador y su texto.
 
+La paleta aprobada usa ``#081321`` para el fondo, ``#101F38`` para
+las superficies y ``#174D76`` con texto blanco para los controles
+seleccionados. Los acentos usan ``#39BBFF`` y el texto ``#A4DEFF``.
+Se conservan los colores semánticos de estado. Las comprobaciones locales
+no acreditan la interfaz en Roku físico; LAB-0004 permanece intacto.
+
 Para regenerar sólo los recursos en un directorio nuevo de revisión,
 usa Python, Inkscape y el ejecutable ``convert`` de ImageMagick::
 
