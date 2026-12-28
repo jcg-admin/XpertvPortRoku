@@ -193,9 +193,9 @@ function CountStarPress() as Boolean
     m.lastStar = now
     if m.starCount < 5 then return false
     m.starCount = 0
-    sc = m.top.getScene()
-    if sc = invalid then return false
-    sc.showDebug = true
+    owner = ResolveHomeSignalOwner("showDebug")
+    if owner = invalid then return false
+    owner.showDebug = true
     return true
 end function
 sub OnClockTick(event as Object)
@@ -3788,7 +3788,7 @@ sub SetSection(i as Integer)
     RenderRail()
     LoadCategoriesForSection()
 end sub
-function ResolveHomeSettingsOwner() as Dynamic
+function ResolveHomeSignalOwner(field as String) as Dynamic
     scene = m.top.GetScene()
     if scene = invalid then return invalid
     owner = scene
@@ -3796,7 +3796,7 @@ function ResolveHomeSettingsOwner() as Dynamic
         owner = scene.librarySignalOwner
         if owner = invalid or scene.IsSameNode(owner) then return invalid
     end if
-    if not owner.HasField("showSettings") then return invalid
+    if not owner.HasField(field) then return invalid
     return owner
 end function
 sub EnterContent()
@@ -3807,7 +3807,7 @@ sub EnterContent()
             ShowSearchDialog()
             return
         else if target.id = "settings"
-            settingsOwner = ResolveHomeSettingsOwner()
+            settingsOwner = ResolveHomeSignalOwner("showSettings")
             if settingsOwner = invalid then return
             SuspendCatalogForSettings()
             searchInterrupted = m.NAV[m.navIdx].id = "search" and m.gridState = "loading" and m.searchTask <> invalid
@@ -3831,7 +3831,7 @@ sub EnterContent()
         ShowSearchDialog()
         return
     else if id = "settings"
-        settingsOwner = ResolveHomeSettingsOwner()
+        settingsOwner = ResolveHomeSignalOwner("showSettings")
         if settingsOwner <> invalid then settingsOwner.showSettings = true
         return
     else if id = "home" or id = "history"

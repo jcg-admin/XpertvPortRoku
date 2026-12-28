@@ -29,7 +29,7 @@ if (phase !== "red") {
     code.push(match[0]);
   }
 }
-const settingsSignal = app.match(/^(sub RequestHomeSettings|function ResolveHomeSettingsOwner)\([^\n]*\)[\s\S]*?^end (sub|function)/m);
+const settingsSignal = app.match(/^(sub RequestHomeSettings|function ResolveHomeSettingsOwner|function ResolveHomeSignalOwner)\([^\n]*\)[\s\S]*?^end (sub|function)/m);
 if (settingsSignal) code.push(settingsSignal[0]);
 code.push(`function IncludeHostedSettings() as Boolean\nreturn ${phase === "hosted-settings"}\nend function`);
 const scene = readFileSync(sceneSource, "utf8");
