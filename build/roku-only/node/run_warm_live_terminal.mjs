@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-promotion", "red-content", "red-cold-alternate", "red-pending", "pending", "red-consume", "green-consume", "red-relative-refresh", "green-relative-refresh", "green-warm-primary", "red-primary-native", "green-primary-native", "green-primary-exhaustion", "red-long-alternate", "green-long-alternate", "red-cold-master", "green-cold-master", "green"].includes(phase),
+assert.ok(source && brs && ["red", "red-promotion", "red-content", "red-cold-alternate", "red-pending", "pending", "red-consume", "green-consume", "red-relative-refresh", "green-relative-refresh", "green-warm-primary", "red-primary-native", "green-primary-native", "green-primary-exhaustion", "red-long-alternate", "green-long-alternate", "red-cold-master", "green-cold-master", "green", "red-warm-container", "green-warm-container"].includes(phase),
   "Usage: node run_live_current_error.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -33,7 +33,8 @@ const primaryNative = phase.endsWith("primary-native");
 const primaryExhaustion = phase === "green-primary-exhaustion";
 const longAlternate = phase.endsWith("long-alternate");
 const coldMaster = phase.endsWith("cold-master");
-const parts = [`function CheckColdMaster() as Boolean\nreturn ${coldMaster}\nend function`, `function CheckLongAlternate() as Boolean\nreturn ${longAlternate}\nend function`, `function CheckPrimaryExhaustion() as Boolean\nreturn ${primaryExhaustion}\nend function`, `function CheckWarmPrimaryNative() as Boolean\nreturn ${primaryNative}\nend function`, `function CheckWarmPrimary() as Boolean\nreturn ${warmPrimary}\nend function`, `function CheckWarmRelativeRefresh() as Boolean\nreturn ${relativeRefresh}\nend function`, `function CheckColdQueueConsumption() as Boolean\nreturn ${consume}\nend function`, `function CheckPendingNativeHandoff() as Boolean\nreturn ${phase.endsWith("pending")}\nend function`, routine(player, "OnVideoState"), routine(trans, "OnProxyError"), routine(trans, "RetireProxyForVod"), routine(projection, "SetPlaybackUiState"),
+const containerChange = phase.endsWith("warm-container");
+const parts = [`function CheckWarmContainerChange() as Boolean\nreturn ${containerChange}\nend function`,`function CheckColdMaster() as Boolean\nreturn ${coldMaster}\nend function`, `function CheckLongAlternate() as Boolean\nreturn ${longAlternate}\nend function`, `function CheckPrimaryExhaustion() as Boolean\nreturn ${primaryExhaustion}\nend function`, `function CheckWarmPrimaryNative() as Boolean\nreturn ${primaryNative}\nend function`, `function CheckWarmPrimary() as Boolean\nreturn ${warmPrimary}\nend function`, `function CheckWarmRelativeRefresh() as Boolean\nreturn ${relativeRefresh}\nend function`, `function CheckColdQueueConsumption() as Boolean\nreturn ${consume}\nend function`, `function CheckPendingNativeHandoff() as Boolean\nreturn ${phase.endsWith("pending")}\nend function`, routine(player, "OnVideoState"), routine(trans, "OnProxyError"), routine(trans, "RetireProxyForVod"), routine(projection, "SetPlaybackUiState"),
   readFileSync(new URL("WarmLiveTerminalFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (trans.includes("function LiveProxyPlaybackUrl(")) parts.push(routine(trans, "LiveProxyPlaybackUrl"));
@@ -67,6 +68,7 @@ try {
   if (primaryExhaustion) expected.push(...Array(7).fill("PASS"));
   if (longAlternate) expected.push(...Array(4).fill(phase === "red-long-alternate" ? "FAIL" : "PASS"));
   if (coldMaster) expected.push(...Array(2).fill(phase === "red-cold-master" ? "FAIL" : "PASS"), "PASS");
+  if (containerChange) expected.push(...(phase === "red-warm-container" ? ["FAIL","PASS","FAIL","PASS"] : Array(4).fill("PASS")));
   const fails = expected.filter((outcome) => outcome === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

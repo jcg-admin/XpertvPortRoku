@@ -360,6 +360,7 @@ sub Main()
             end if
         end for
     end if
+    if CheckWarmContainerChange() then VerifyWarmContainerChange(client)
     print "FAILURES="; m.failures
 end sub
 function DurationPlaylist(sequence as String, target as String, duration as String) as String
@@ -404,3 +405,24 @@ function FetchManifest(url as String, headers as Object) as String
     if url = m.secondary then return m.second
     return m.third
 end function
+
+sub VerifyWarmContainerChange(client as Object)
+    lf = Chr(10)
+    mapped = MediaPlaylist("8").Replace("#EXTINF:", "#EXT-X-MAP:URI=""init.mp4""" + lf + "#EXTINF:")
+    master = "#EXTM3U" + lf + "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=""a"",NAME=""audio""" + lf + "#EXT-X-STREAM-INF:BANDWIDTH=1000,AUDIO=""a""" + lf + "video.m3u8" + lf
+    for each candidate in [mapped, master]
+        ResetWindow()
+        m.coldNativeHandoffPending = false
+        m.top = {}
+        m.first = MediaPlaylist("7")
+        m.second = ""
+        ServeOne(client)
+        warmed = m.servedBody
+        m.first = candidate
+        ServeOne(client)
+        check_value("Warm primary with native-only structure identifies deferred native recovery", true, m.top.warmPrimaryNeedsNative = true and m.top.error = invalid and m.servedBody = warmed and m.candIdx = 0)
+        m.second = MediaPlaylist("9")
+        ServeOne(client)
+        check_value("Playable alternate clears deferred primary recovery", true, m.top.warmPrimaryNeedsNative = false and m.srcUrl = m.secondary and Instr(1, m.servedBody, "live_9.ts") > 0 and m.top.error = invalid)
+    end for
+end sub
