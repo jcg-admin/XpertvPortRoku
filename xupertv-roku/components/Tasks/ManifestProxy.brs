@@ -184,7 +184,7 @@ function AccumulateAndBuild() as String
                 if idx = m.candIdx then m.directHandoffReason = "init_map_requires_native"
                 exit for
             end if
-            if body <> "" and m.hasServedMedia = true
+            if body <> ""
                 needsNative = false
                 gapPending = false
                 sawGapUri = false
@@ -200,7 +200,7 @@ function AccumulateAndBuild() as String
                             sawAvailableUri = true
                         end if
                         gapPending = false
-                        if Left(uri, 7) <> "http://" and Left(uri, 8) <> "https://"
+                        if m.hasServedMedia = true and Left(uri, 7) <> "http://" and Left(uri, 8) <> "https://"
                             needsNative = true
                             exit for
                         end if
