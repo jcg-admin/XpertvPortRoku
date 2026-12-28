@@ -28,5 +28,9 @@ sub Main()
     CheckEvidence("Audio-only PAT PMT still establishes MPEG TS container", data, "mpegts:transport_tables:")
     data[190] = 1
     CheckEvidence("Sync bytes without matching PMT do not establish container", data, "unknown:none:")
+    if inputs.Count() > 7
+        CheckEvidence("FFmpeg HLS fragment stays identifiable after styp and sidx", inputs[7], "fmp4:fragment_media:")
+        CheckEvidence("An indexed fragment with a truncated payload stays unknown", inputs[8], "unknown:none:")
+    end if
     print "FAILURES="; m.failures
 end sub

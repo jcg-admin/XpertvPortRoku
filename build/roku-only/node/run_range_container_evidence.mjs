@@ -5,7 +5,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, interpreter, phase, ffmpeg] = process.argv.slice(2);
-assert.ok(source && interpreter && ["red", "green"].includes(phase));
+assert.ok(source && interpreter && ["red", "green", "media-red", "media-green"].includes(phase));
+assert.equal(Boolean(ffmpeg), phase.startsWith("media-"));
 
 const original = readFileSync(join(source, "components/Tasks/CodecProbeTask.brs"), "utf8");
 const routines = [...original.matchAll(/^function (DetectCodecFromBytes|ParseMpegTsCodec|Bmff\w+)\([^\n]*\)[\s\S]*?^end function/gm)];
@@ -45,6 +46,20 @@ const core = original.includes("function BmffRangeEvidence(")
   ? "" : "function BmffRangeEvidence(ba as Object) as Object\nreturn {codec:DetectCodecFromBytes(ba), container:\"unknown\", structure:\"none\"}\nend function";
 const dir = mkdtempSync(join(tmpdir(), "xpr-container-evidence-"));
 try {
+  if (ffmpeg) {
+    const render = spawnSync(resolve(ffmpeg), [
+      "-nostdin", "-v", "error", "-f", "lavfi", "-i", "color=c=blue:s=96x64:r=5:d=1",
+      "-an", "-c:v", "libx264", "-threads", "1", "-f", "hls",
+      "-hls_segment_type", "fmp4", "-hls_time", "1", "fixture.m3u8",
+    ], {cwd: dir, encoding: "utf8", timeout: 15000});
+    assert.ifError(render.error);
+    assert.equal(render.status, 0, render.stderr);
+    const media = readFileSync(join(dir, "fixture0.m4s"));
+    assert.equal(media.toString("ascii", 4, 8), "styp");
+    const typeSize = media.readUInt32BE(0);
+    assert.equal(media.toString("ascii", typeSize + 4, typeSize + 8), "sidx");
+    binary.push(media, media.subarray(0, media.length - 1));
+  }
   const binaryFixtures = `function BinaryFixtures() as Object\nreturn ${JSON.stringify(binary.map(row => [...row]))}\nend function`;
   const program = join(dir, "Probe.brs");
   writeFileSync(program, [...routines.map(row => row[0].replace("ba.ToAsciiString()", "FixtureAscii(ba)")), binaryFixtures, core, ...fixtures].join("\n"));
@@ -54,7 +69,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const rows = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m => m[1]);
-  assert.deepEqual(rows, phase === "red" ? ["FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","FAIL","PASS"] : Array(9).fill("PASS"));
+  assert.deepEqual(rows, phase === "red" ? ["FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","FAIL","PASS"] : [...Array(9).fill("PASS"), ...(ffmpeg ? [phase === "media-red" ? "FAIL" : "PASS", "PASS"] : [])]);
 } finally {
   rmSync(dir,{recursive:true,force:true});
 }
