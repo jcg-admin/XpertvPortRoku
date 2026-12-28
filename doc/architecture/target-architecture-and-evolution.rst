@@ -58,3 +58,86 @@ Fuentes PlantUML pendientes de render: ``diagrams/etag-candidate.puml``, ``diagr
 
 La situación de cada corrección debe verificarse contra la revisión
 que se documenta; no se extrapola su cualificación al AS-IS actual.
+
+Fronteras de la refactorización Roku
+-----------------------------------
+
+Esta sección toma como punto de inspección local
+``d3b2a314a1a1c7da3c710245981a27cb159142fb``. Los nombres de la
+primera columna describen responsabilidades. No prescriben archivos nuevos
+ni sustituyen las interfaces que ya funcionan.
+
+El contraste se apoya en el :doc:`/engineering/multiplatform-reference-custody`
+y su inventario de cinco originales. webOS es la primera referencia para
+comparar qué hace el cliente y qué delega durante la resolución de VOD.
+Hisense sirve para estudiar la separación entre catálogo y procesamiento
+multimedia. Windows sirve para contrastar contratos de transporte; una ruta
+TS no identifica el códec efectivo. Jixen orienta el estudio de interacción
+en TV, pero el contraste versionado de Jixen sólo acredita su lógica de
+proveedor y selección TS/MP4, no su foco ni navegación. macOS es un contraste
+complementario de selección. No se importan configuraciones, identificadores,
+código, dependencias, direcciones ni recursos de los clientes de referencia.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Responsabilidad
+     - Dueño actual en Roku
+     - Frontera que se debe preservar o verificar
+   * - ``ProviderConfig``
+     - ``PortalSessionState.brs`` carga la configuración;
+       ``PortalRouting.brs`` selecciona sólo destinos admitidos.
+     - La planificación recibe configuración y preferencia; una lista vacía
+       explícita no reactiva las rutas por omisión.
+   * - ``PortalClient``
+     - ``PortalApi.brs`` crea y decodifica operaciones;
+       ``PortalRequestTask.brs`` ejecuta los intentos.
+     - El transporte devuelve un resultado o error, no cambia catálogo ni
+       reproductor. Cada intento conserva puerto, plazo y dueño.
+   * - ``CatalogService``
+     - ``HomeScreen.brs`` posee solicitudes y foco;
+       ``VodCatalogPageData.brs`` transforma páginas y
+       ``CatalogViewport.brs`` calcula la ventana visible.
+     - Admisión y paginación no deciden foco. Un resultado inválido no
+       borra filas existentes; sólo el dueño vigente actualiza el catálogo.
+   * - ``StreamResolver``
+     - ``VideoPlayer.TryStartVod`` prepara candidatos;
+       ``VodSourceProbe.brs`` y ``VodProbeTask`` eligen y transfieren la fuente.
+     - Entregar al reproductor sólo una fuente del intento vigente, con su
+       formato y contexto. No marcar reproducción por el resultado de la sonda.
+   * - ``CodecProbeTask``
+     - ``components/Tasks/CodecProbeTask.brs`` recoge señales de formato y
+       compatibilidad.
+     - Distinguir una contradicción o evidencia insuficiente de una
+       incompatibilidad confirmada. El metadato no acredita decodificación.
+   * - ``ManifestProxy``
+     - ``components/Tasks/ManifestProxy.brs`` interviene en las listas HLS
+       que requieren adaptación.
+     - Mantener la ruta nativa cuando no se necesita adaptación; una lista
+       servida no significa que ``Video`` la haya reproducido.
+   * - ``VideoPlayer``
+     - ``PlayUrl`` entrega el contenido al nodo nativo y ``OnVideoState``
+       acepta eventos del dueño vigente.
+     - Separar instalación de fuente, buffering, estado ``playing`` y
+       confirmación física de imagen o audio.
+   * - ``NetworkDiagnostics``
+     - ``SettingsScreen.brs`` y ``SettingsConnectionPresentation.brs``
+       proyectan el estado guardado de conectividad.
+     - Sólo mostrar señales observadas. Una conexión general no acredita
+       DNS, Portal, CDN o reproducción y no debe iniciar una renovación.
+
+Comprobación local de la frontera VOD
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se repitieron cuatro controles dirigidos en el corte de inspección: entrega
+desde Portal (10), error antes de instalar fuente (4), entrega directa a
+``Video`` (8) y plazos del intento instalado (10). Son aserciones del
+intérprete con dobles, separadas de las regresiones generales y de C06.
+
+Para una prueba posterior, la cadena debe distinguir tres resultados:
+sin fuente y sin orden ``play``; fuente entregada y orden emitida pero sin
+``playing`` vigente; y ``playing`` del dueño vigente. Los plazos de Portal y
+del reproductor no se intercambian. La última etapa tampoco acredita por
+sí sola primer cuadro ni audio físico. Véase
+:doc:`/quality/recovery-verification` para el procedimiento y su límite.
