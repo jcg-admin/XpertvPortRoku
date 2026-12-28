@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [interpreter, file, phase] = process.argv.slice(2);
-assert.ok(["red", "columns-red", "green", "columns-pending-green"].includes(phase));
+assert.ok(["red", "columns-red", "green", "columns-pending-green", "columns-cache-green"].includes(phase));
 const code = readFileSync(file, "utf8");
 const bodies = [
   code.match(/^sub OnCategoriesResp\(event as Object\)[\s\S]*?^end sub/m)?.[0],
@@ -18,6 +18,14 @@ if (phase !== "red") {
     bodies.push(code.match(new RegExp("^sub " + name + "\\([^\\n]*\\)[\\s\\S]*?^end sub", "m"))?.[0]);
   }
 }
+const cacheCase = phase === "columns-cache-green";
+const reused = ["LoadCategoriesForSection", "SetSection", "InjectFavCategory", "IsFavCat"];
+if (cacheCase) {
+  for (const name of reused) {
+    bodies.push(code.match(new RegExp("^(sub|function) " + name
+      + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "m"))?.[0]);
+  }
+}
 assert.ok(bodies.every(Boolean));
 const root = mkdtempSync(join(tmpdir(), "xpr-live-categories-owner-"));
 try {
@@ -25,9 +33,11 @@ try {
   const script = join(root, "Test.brs");
   writeFileSync(script, [
     ...bodies,
+    `function IncludeColumnCacheCase() as Boolean\nreturn ${cacheCase}\nend function`,
     `function IncludePendingColumnsCase() as Boolean\nreturn ${phase === "columns-pending-green"}\nend function`,
     ...["LiveCategoriesOwnerTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
+        .replace(cacheCase ? /^(sub|function) (?:LoadCategoriesForSection|InjectFavCategory|IsFavCat)\([^\n]*\)[\s\S]*?^end \1\n/gm : /$a/, "")
         .replace(phase === "red" ? "    CheckColumnFailureAndRetry()" : "sub SetGridError(op as String, payload as Dynamic)\n    m.gridState = \"error\"\nend sub", "")),
   ].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", root, script], {encoding: "utf8", timeout: 15000});
@@ -38,7 +48,7 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
   assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "FAIL", "FAIL"] :
     phase === "columns-red" ? [...Array(4).fill("PASS"), "FAIL", "FAIL", "PASS", "FAIL", "PASS", "PASS", "PASS"] :
-    Array(phase === "columns-pending-green" ? 13 : 11).fill("PASS"));
+    Array(cacheCase ? 4 : phase === "columns-pending-green" ? 13 : 11).fill("PASS"));
 } finally {
   rmSync(root, {recursive: true, force: true});
 }

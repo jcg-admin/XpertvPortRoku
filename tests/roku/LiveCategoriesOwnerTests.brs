@@ -43,6 +43,11 @@ sub LoadItemsForCurrentCategory()
 end sub
 sub Main()
     m.failures = 0
+    if IncludeColumnCacheCase()
+        CheckColumnsCacheRevisit()
+        print "FAILURES=";m.failures
+        return
+    end if
     m.parsed = 0
     m.licenseChecks = 0
     m.navIdx = 0
@@ -152,4 +157,50 @@ sub CheckPendingColumnsKeepRail()
     OnCategoriesResp({sender:task,GetRoSGNode:FixtureNode,GetData:FixtureData})
     Select_()
     check_value("OK opens the categories after the current Live result publishes", true, m.region = "cats" and m.catTask = invalid and m.categories[m.liveCatCursor].id = 800)
+end sub
+
+sub RetireCatalogItemTask()
+end sub
+sub RetireSearchTask()
+end sub
+sub ClosePlayer()
+end sub
+function IsCatAdult(category as Object) as Boolean
+    return false
+end function
+function GetCatId(category as Object) as Integer
+    return category.id
+end function
+sub ObserveColumn(field as String, callback as String)
+end sub
+function Api_OpTask(operation as String, args as Object) as Object
+    m.columnRequests.Push(args.columnId)
+    return {fixtureId:m.columnRequests.Count(), IsSameNode:IsSameTask, ObserveField:ObserveColumn}
+end function
+sub CheckColumnsCacheRevisit()
+    m.NAV = [{id:"vivo", rootCol:13}, {id:"vod"}]
+    m.navIdx = 1
+    m.categories = []
+    m.VOD_GENRES = []
+    m.player = {visible:false}
+    m.liveSessionChannelId = ""
+    m.startupActive = false
+    m.savedLiveCatIdx = 0
+    m.catCache = {}
+    m.favList = []
+    m.columnRequests = []
+    m.parsed = 0
+    SetSection(0)
+    m.response = {childColumnList:[]}
+    OnCategoriesResp({sender:m.catTask,GetRoSGNode:FixtureNode,GetData:FixtureData})
+    check_value("Valid empty remote columns still show local Favorites", true, m.catCache.vivo.Count() = 1 and IsFavCat(m.catCache.vivo[0]))
+    SetSection(1)
+    SetSection(0)
+    check_value("Reentering Live does not use Favorites as a complete columns cache", true, FormatJson(m.columnRequests) = "[13,13]" and m.catTask <> invalid and m.gridState = "loading")
+    m.response = {childColumnList:[{id:25}]}
+    if m.catTask <> invalid then OnCategoriesResp({sender:m.catTask,GetRoSGNode:FixtureNode,GetData:FixtureData})
+    check_value("The refreshed route can reveal newly available Live categories", true, m.categories.Count() = 2 and m.categories[1].id = 25)
+    SetSection(1)
+    SetSection(0)
+    check_value("A populated columns cache still avoids a redundant request", true, FormatJson(m.columnRequests) = "[13,13]" and m.catTask = invalid)
 end sub
