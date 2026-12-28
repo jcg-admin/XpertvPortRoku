@@ -48,7 +48,10 @@ function Api_OpTask(op as String, args as Object) as Dynamic
 end function
 function Api_ParseOp(rawResp as String, status = invalid as Dynamic) as Dynamic
     outer = ParseJSON(rawResp)
-    if outer = invalid then return invalid
+    if Type(outer) <> "roAssociativeArray" then return invalid
+    resultType = LCase(Type(outer.returnCode))
+    ' La recuperación sólo acepta los códigos de aplicación del contrato.
+    if resultType <> "string" and resultType <> "rostring" and resultType <> "integer" and resultType <> "roint" and resultType <> "longinteger" and resultType <> "rolonginteger" then return invalid
     rc = SafeStr(outer.returnCode)
     if rc <> "0"
         sc = m.top.getScene()
