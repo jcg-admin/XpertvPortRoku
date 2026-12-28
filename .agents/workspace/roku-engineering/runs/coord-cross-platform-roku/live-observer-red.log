@@ -1,0 +1,10 @@
+PASS {"actual":0,"expected":0,"label":"Unowned timer cannot reopen playback"}
+PASS {"actual":0,"expected":0,"label":"Owned timer from an older generation cannot reopen playback"}
+PASS {"actual":true,"expected":true,"label":"Current timer retries original exactly once"}
+PASS {"actual":true,"expected":true,"label":"Retry is fullscreen and internal only during opening"}
+PASS {"actual":true,"expected":true,"label":"Next transition skips tried and locked entries"}
+PASS {"actual":2,"expected":2,"label":"Exhaustion performs no more opens"}
+PASS {"actual":true,"expected":true,"label":"Exhaustion stops player and exposes LIVE-003"}
+PASS {"actual":2,"expected":2,"label":"Timer cannot reopen after failure"}
+FAIL {"actual":false,"expected":true,"label":"A rejected recovery observer cannot leave a transition pending"}
+FAIL {"actual":false,"expected":true,"label":"An unobservable transition stops instead of promising another channel"}

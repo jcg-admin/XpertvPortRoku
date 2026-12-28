@@ -11,7 +11,8 @@ function routine(data, symbol) {
   return matches[0][0];
 }
 
-const [source, brs] = process.argv.slice(2);
+const [source, brs, mode = "green"] = process.argv.slice(2);
+assert.ok(["green", "observer"].includes(mode));
 assert.ok(source && brs, "Usage: node run_live_recovery_transition.mjs SOURCE BRS");
 const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
 const recovery = readFileSync(join(source, "components/LivePlaybackRecovery.brs"), "utf8");
@@ -24,6 +25,13 @@ const parts = [
   readFileSync(new URL("LiveRecoveryTransitionFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
+parts.push("function CheckRecoveryObserver() as Boolean\nreturn " + (mode === "observer") + "\nend function");
+if (mode === "observer") {
+  parts.push(routine(recovery, "RecoveryQueue").replace('CreateObject("roSGNode", "Timer")', "MakeRejectedRecoveryTimer()"));
+}
+if (recovery.includes("sub CompleteLiveRecoveryFailure(")) {
+  for (const name of ["StopRecoveryTimers", "CompleteLiveRecoveryFailure"]) parts.push(routine(recovery, name));
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-live-recovery-transition-"));
 try {
   const program = join(dir, "probe.brs");
@@ -34,9 +42,9 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, Array(8).fill("PASS"));
+  assert.deepEqual(outcomes, Array(mode === "observer" ? 10 : 8).fill("PASS"));
   assert.match(result.stdout, /FAILURES= 0\s*$/);
-  console.log("SUMMARY 8 PASS 0 FAIL");
+  console.log("SUMMARY " + outcomes.length + " PASS 0 FAIL");
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }

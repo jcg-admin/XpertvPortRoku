@@ -48,5 +48,26 @@ sub Main()
     check_value("Exhaustion stops player and exposes LIVE-003", true, m.recoveryState = "FAILED" and m.player.control = "stop" and Left(m.player.statusMessage, 8) = "LIVE-003")
     OnRecoveryTransition(event)
     check_value("Timer cannot reopen after failure", 2, m.opened.Count())
+    if CheckRecoveryObserver() then VerifyRecoveryObserverFailure()
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+function FixtureAddRecoveryField(name as String, kind as String, alwaysNotify as Boolean) as Boolean
+    return true
+end function
+function FixtureRejectRecoveryObservation(name as String, callback as String) as Boolean
+    return false
+end function
+function MakeRejectedRecoveryTimer() as Object
+    return {control:"init", AddField:FixtureAddRecoveryField, ObserveField:FixtureRejectRecoveryObservation}
+end function
+sub VerifyRecoveryObserverFailure()
+    m.liveFullscreen = true
+    m.player = {visible:true,control:"play",statusMessage:""}
+    m.recoveryState = "LOADING"
+    m.watchTimer = invalid
+    m.recoveryTimer = invalid
+    RecoveryQueue("timeout_startup")
+    check_value("A rejected recovery observer cannot leave a transition pending", true, m.recoveryState = "FAILED" and m.recoveryTimer = invalid)
+    check_value("An unobservable transition stops instead of promising another channel", true, m.player.control = "stop" and Instr(1, m.player.statusMessage, "No se pudo reintentar") > 0)
 end sub
