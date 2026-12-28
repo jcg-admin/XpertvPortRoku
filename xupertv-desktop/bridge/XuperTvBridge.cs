@@ -526,6 +526,12 @@ namespace XuperTvBridge
             }
 
             string firstSegPath = Path.Combine(dir, BridgeHlsReadiness.FirstSegmentName);
+            return WaitForInitialHlsSegment(proc, owner, budget, m3u8Path, firstSegPath, enc);
+        }
+
+        private bool WaitForInitialHlsSegment(Process proc, long owner, Stopwatch budget,
+            string m3u8Path, string firstSegPath, string enc)
+        {
             long deadline = budget.ElapsedMilliseconds + 14000;
             while (budget.ElapsedMilliseconds < deadline && CanStart(owner, budget))
             {
