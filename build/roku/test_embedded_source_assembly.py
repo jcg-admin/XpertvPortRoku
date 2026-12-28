@@ -49,3 +49,44 @@ class EmbeddedSourceAssemblyTest(unittest.TestCase):
         ):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 self.assemble(**kwargs)
+
+    def test_independent_library_inventory_excludes_wrapper_and_debug(self):
+        from unittest.mock import patch
+        from embedded_source_assembly import inventory_bytes, project_library_sources
+        prefix = "xupertv-lib/src/"
+        tree = {
+            "manifest": b"manifest bytes",
+            "components/LibraryRoot.xml": (
+                b'<component name="LibraryRoot" extends="Group"><children>'
+                b'<DebugScreen id="debugScreen" /><Label id="kept" />'
+                b'</children></component>'
+            ),
+            "components/MainScene.xml": b'<component name="MainScene" extends="Scene"/>',
+            "components/MainScene.brs": b"shared script",
+            "components/DebugScreen.xml": b"developer XML",
+            "components/DebugScreen.brs": b"developer script",
+            "components/bridge/BridgeTask.xml": b"Bridge",
+            "installer/publisher.py": b"custody only",
+            "rsc/vod_codecs.json": b"{}",
+        }
+        entries = [(prefix + name, b"100644", b"blob") for name in tree]
+        entries.append(("xupertv-app/src/source/Main.brs", b"100644", b"blob"))
+        with patch("embedded_source_assembly.blob", side_effect=lambda _, path: tree[path.removeprefix(prefix)]):
+            result = project_library_sources(self.revision, reversed(entries))
+        self.assertEqual(list(result), ["components/LibraryRoot.xml", "components/MainScene.brs",
+                                       "manifest", "rsc/vod_codecs.json"])
+        self.assertEqual(result["components/MainScene.brs"], tree["components/MainScene.brs"])
+        self.assertNotIn(b"DebugScreen", result["components/LibraryRoot.xml"])
+        self.assertIn(b'<Label id="kept"', result["components/LibraryRoot.xml"])
+        self.assertEqual(inventory_bytes(result)["components/MainScene.brs"],
+                         {"bytes": 13, "sha256": sha256(b"shared script").hexdigest()})
+
+    def test_rejects_unsafe_library_input_before_projection(self):
+        from embedded_source_assembly import project_library_sources
+        for entries in (
+            [("xupertv-lib/src/manifest", b"120000", b"blob")],
+            [("xupertv-lib/src/source/Main.brs", b"100644", b"blob")],
+            [("xupertv-lib/src/components/libraryroot.xml", b"100644", b"blob")],
+        ):
+            with self.subTest(entries=entries), self.assertRaises(ValueError):
+                project_library_sources(self.revision, entries)
