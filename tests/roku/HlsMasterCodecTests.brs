@@ -45,6 +45,13 @@ sub Main()
         CheckCodec("An unquoted duplicate CODECS invalidates the declaration", tag + "CODECS=" + q + "avc1.64001f" + q + ",CODECS=hev1" + tail, "")
         CheckCodec("A comma in a quoted rendition group is not an attribute", tag + "AUDIO=" + q + "main,CODECS=preview" + q + ",CODECS=" + q + "avc1.64001f,mp4a.40.2" + q + tail, "H.264/AVC")
     end if
+    if TestAvcIdentifiers()
+        CheckCodec("An AVC profile with a missing level is not evidence", master + StreamInfo("avc1.6400,mp4a.40.2", "short.m3u8"), "")
+        CheckCodec("A nonhex AVC profile does not establish compatible evidence", master + avc + StreamInfo("avc3.64001Z", "invalid.m3u8"), "")
+        CheckCodec("Extra components invalidate the AVC profile", master + StreamInfo("avc1.64001f.extra", "extra.m3u8"), "")
+        CheckCodec("Uppercase AVC profile hex remains evidence", master + StreamInfo("avc3.64001F", "uppercase.m3u8"), "H.264/AVC")
+        CheckCodec("A bare AVC sample entry still identifies the family", master + StreamInfo("avc1", "family.m3u8"), "H.264/AVC")
+    end if
     if TestManifestTrace()
         initTag = "#EXT-X-MAP:URI=" + Chr(34) + "fixture-private-init.mp4" + Chr(34) + lf
         m.top = {traceEvidence:true}
