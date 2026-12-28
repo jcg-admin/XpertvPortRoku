@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
@@ -8,6 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const toolchain = process.env.XPR_BSC_TOOLCHAIN;
 const runner = fileURLToPath(new URL("compile_sources.mjs", import.meta.url));
+const compileSource = await import("./compile_sources.mjs");
 
 function sourceFixture(program, fn, {
   image = "image-fixture", imageName = "logo.png", excludedData = "fixture data",
@@ -137,4 +139,24 @@ test("Real BSC selects BootstrapScene without changing the tracked application e
       || receipt.library_archive_present, false);
     assert.notEqual(receipt.tracked_main_sha256, receipt.compiled_main_sha256);
     assert.deepEqual(readFileSync(main), original);
+  });
+
+test("Bootstrap XML rejects comments impersonating the declared Scene and script",
+  { skip: !toolchain && "Set XPR_BSC_TOOLCHAIN to the locked installation" }, () => {
+    const require = createRequire(import.meta.url);
+    const parser = require(join(resolve(toolchain), "node_modules/sax/lib/sax.js")).parser;
+    const script = '<script type="text/brightscript" uri="pkg:/components/BootstrapScene/BootstrapScene.brs" />';
+    const opening = '<component name="BootstrapScene" extends="Scene">';
+    const valid = opening + script + "</component>";
+    compileSource.validateBootstrapXml(Buffer.from(valid), parser);
+    for (const xml of [
+      '<!-- ' + opening + ' --><component name="Decoy" extends="Scene">' + script + '</component>',
+      opening + '<!-- ' + script + ' --></component>',
+      opening + script + script + '</component>',
+      opening + '<children>' + script + '</children></component>',
+      '<!DOCTYPE component>' + valid,
+    ]) {
+      assert.throws(() => compileSource.validateBootstrapXml(Buffer.from(xml), parser),
+        /exact BootstrapScene declaration and script/);
+    }
   });
