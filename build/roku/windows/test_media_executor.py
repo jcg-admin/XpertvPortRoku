@@ -81,3 +81,29 @@ class MediaExecutorTest(unittest.TestCase):
                 options = executor.checkout_options("git", directory, dict(
                     GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL="NUL"), {})
             self.assertEqual(options, ["-c", "core.autocrlf=true", "-c", "core.eol=crlf"])
+
+    def test_invalid_receipt_has_actionable_reason(self):
+        for payload, reason in (
+            (b"\xff", "INVALID_ENCODING"),
+            (b'{"compile":', "INVALID_JSON"),
+            (b'{"compile":"PASS","compile":"PASS"}', "DUPLICATE_FIELD"),
+            (b'{"compile":"PASS"}', "UNEXPECTED_REPORT"),
+        ):
+            with self.subTest(reason=reason):
+                self.assertEqual(executor.report_problem("compiler", payload), reason)
+
+    def test_existing_output_fails_without_traceback_or_overwrite(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            receipt = directory / "execution.json"
+            receipt.write_bytes(b"previous evidence")
+            result = subprocess.run(
+                [executor.sys.executable, "-B", str(Path(executor.__file__)),
+                 "--git", "git", "--node", "node", "--brs-entry", "brs.js",
+                 "--bsc-root", "bsc", "--media-root", "media", "--media-manifest", "manifest",
+                 "--output", temporary, "--approved-media-sha256", "0" * 64,
+                 "--expected-revision", "0" * 40], capture_output=True, check=False, timeout=10)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn(b"Output directory already exists", result.stderr)
+            self.assertNotIn(b"Traceback", result.stderr)
+            self.assertEqual(receipt.read_bytes(), b"previous evidence")
