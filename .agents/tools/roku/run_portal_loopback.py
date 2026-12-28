@@ -87,8 +87,8 @@ def run(brs):
         lines = run_result.stdout.splitlines()
         cases = [json.loads(line[5:]) for line in lines if line.startswith("PASS ")]
         expected_diagnostic = "BRIGHTSCRIPT: ERROR: ParseJSON: Unexpected end of JSON input"
-        if (run_result.returncode or run_result.stderr.strip() != expected_diagnostic or len(cases) != 10
-                or len({case["label"] for case in cases}) != 10
+        if (run_result.returncode or run_result.stderr.strip() != expected_diagnostic or len(cases) != 11
+                or len({case["label"] for case in cases}) != 11
                 or any(case["actual"] != case["expected"] for case in cases)
                 or lines.count("FAILURES= 0") != 1 or any(line.startswith("FAIL ") for line in lines)):
             raise ValueError(f"Incomplete Portal fixture results: {run_result.stdout}\n{run_result.stderr}")
