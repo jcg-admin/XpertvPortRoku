@@ -49,9 +49,9 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, Array(6).fill("PASS"));
+  assert.deepEqual(outcomes, Array(8).fill("PASS"));
   assert.match(result.stdout, /FAILURES= 0\s*$/);
-  console.log("SUMMARY 6 PASS 0 FAIL");
+  console.log("SUMMARY 8 PASS 0 FAIL");
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
