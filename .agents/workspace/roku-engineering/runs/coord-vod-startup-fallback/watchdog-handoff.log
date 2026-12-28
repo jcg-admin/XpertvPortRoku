@@ -1,0 +1,18 @@
+PASS {"actual":2,"expected":2,"label":"Known unsupported AV1 is skipped for compatible AVC"}
+PASS {"actual":2,"expected":2,"label":"Current fallback timer launches the selected AVC"}
+PASS {"actual":false,"expected":false,"label":"Unsupported-only remainder does not schedule direct playback"}
+PASS {"actual":1,"expected":1,"label":"Unclassified variant remains eligible"}
+PASS {"actual":true,"expected":true,"label":"Missing hardware probe evidence does not reject explicit codec"}
+PASS {"actual":1,"expected":1,"label":"Unknown capability retains original candidate order"}
+PASS {"actual":true,"expected":true,"label":"Replacement timer keeps the same fallback index and interval"}
+PASS {"actual":true,"expected":true,"label":"Retired timer cannot consume an identical replacement"}
+PASS {"actual":true,"expected":true,"label":"Current timer consumes its owner and schedules one launch"}
+PASS {"actual":1,"expected":1,"label":"Duplicate completed timer cannot launch again"}
+PASS {"actual":true,"expected":true,"label":"Origin exhaustion is not evidence for transcoding"}
+PASS {"actual":true,"expected":true,"label":"Format failure retains explicitly configured helper fallback"}
+PASS {"actual":true,"expected":true,"label":"Format failure without helper ends without session"}
+PASS {"actual":true,"expected":true,"label":"Watchdog uses real selection and skips a rejected variant"}
+PASS {"actual":true,"expected":true,"label":"The timed out video is stopped after source ownership is retired"}
+PASS {"actual":true,"expected":true,"label":"Exactly one admitted direct route launches after repeated expiry"}
+PASS {"actual":true,"expected":true,"label":"A completed handoff cannot launch again or involve Bridge"}
+SUMMARY watchdog-green 17 PASS 0 FAIL

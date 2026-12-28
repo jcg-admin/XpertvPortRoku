@@ -5,6 +5,7 @@ end function
 sub RetireVodSelection()
 end sub
 sub SetVodPlaybackState(value as String)
+    m.vodPlaybackState = value
 end sub
 sub SetPlaybackUiState(value as String)
 end sub
@@ -78,6 +79,7 @@ sub Init()
     check_value("Format failure without helper ends without session", true, result = false and m.helperCalls = 0)
     if CheckFallbackObserver() then CheckRejectedFallbackObservation()
     if CheckFallbackEvidence() then CheckOwnedFallbackEvidence()
+    if CheckWatchdogFallback() then CheckRealWatchdogFallback()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -122,4 +124,49 @@ sub CheckOwnedFallbackEvidence()
     owner = m.vodFallbackTimer
     OnVodFallbackTimer({node:owner, GetRoSGNode:TimerOwner})
     check_value("The new owner still launches the alternative once", true, m.launches = 1 and m.launched = 1)
+end sub
+
+
+sub StopTsProxy()
+end sub
+sub StopVodDurTask()
+end sub
+sub StopPcBridge()
+end sub
+sub FailVodPortalSelection(timedOut as Boolean)
+end sub
+sub FallBackFromTsProxy(url as String, headers as Dynamic)
+end sub
+sub CheckRealWatchdogFallback()
+    ResetFixture([{codec:"H.264/AVC"}, {codec:"AV1"}, {codec:"H.264/AVC"}])
+    m.hardwareInfo = {av1:false, avc:true}
+    m.osdMode = "vod"
+    m.vodGen = 3
+    m.audioMenuPlaybackSerial = 5
+    m.video = {position:0, state:"playing", content:{}, control:"play"}
+    m.vodSourceInstalled = true
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.playingVod = true
+    m.bridgeUsed = false
+    m.playingBridge = false
+    m.syntheticHost = "fixture-helper-is-available"
+    m.helperCalls = 0
+    timer = CreateObject("roSGNode", "Timer")
+    timer.AddField("vodGeneration", "integer", false)
+    timer.AddField("playbackAttempt", "integer", false)
+    timer.AddField("watchKind", "string", false)
+    timer.vodGeneration = 3
+    timer.playbackAttempt = 5
+    timer.watchKind = "startup"
+    m.vodWatchTimer = timer
+    event = {node:timer, GetRoSGNode:TimerOwner}
+    OnVodWatchdog(event)
+    nextOwner = m.vodFallbackTimer
+    check_value("Watchdog uses real selection and skips a rejected variant", true, nextOwner <> invalid and m.vodVariantIdx = 2 and m.helperCalls = 0)
+    check_value("The timed out video is stopped after source ownership is retired", true, m.video.content = invalid and m.video.control = "stop" and m.vodSourceInstalled = false and m.vodPlaybackState = "PLAYBACK_LOADING")
+    OnVodWatchdog(event)
+    OnVodFallbackTimer({node:nextOwner, GetRoSGNode:TimerOwner})
+    check_value("Exactly one admitted direct route launches after repeated expiry", true, m.launches = 1 and m.launched = 2)
+    OnVodFallbackTimer({node:nextOwner, GetRoSGNode:TimerOwner})
+    check_value("A completed handoff cannot launch again or involve Bridge", true, m.launches = 1 and m.helperCalls = 0)
 end sub

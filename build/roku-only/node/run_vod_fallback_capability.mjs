@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-exhaustion", "green", "observer-red", "observer-green", "evidence-red", "evidence-green"].includes(phase),
+assert.ok(source && brs && ["red", "red-exhaustion", "green", "observer-red", "observer-green", "evidence-red", "evidence-green", "watchdog-green"].includes(phase),
   "Usage: node run_vod_fallback_capability.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -22,12 +22,20 @@ const read = (...names) => {
 };
 const path = join(source, "components/VodVariantRecovery.brs");
 const recovery = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
+const watchdog = phase === "watchdog-green";
 const parts = [routine(recovery, "TryNextVodVariant").replace('CreateObject("roSGNode", "Timer")', "MakeFallbackFixtureTimer()"), routine(recovery, "OnVodFallbackTimer"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"),
   `function CheckFallbackObserver() as Boolean\nreturn ${phase.startsWith("observer-")}\nend function`,
   `function CheckFallbackEvidence() as Boolean\nreturn ${phase.startsWith("evidence-")}\nend function`,
   readFileSync(new URL("VodFallbackCapabilityFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
+parts.push('function CheckWatchdogFallback() as Boolean\nreturn ' + watchdog + '\nend function');
+if (watchdog) {
+  const watchdogSource = read("components/VodPlaybackWatchdog.brs");
+  for (const name of ["OnVodWatchdog", "RetireVodWatchdog"]) {
+    parts.push(routine(watchdogSource, name));
+  }
+}
 if (recovery.includes("ClearPlaybackError()")) {
   parts.push(routine(read("components/VideoPlayer.brs"), "ClearPlaybackError"));
 }
@@ -54,9 +62,10 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const expected = [...Array(3).fill(phase === "red" ? "FAIL" : "PASS"),
-    ...Array(7).fill("PASS"), (phase === "green" || phase.startsWith("observer-") || phase.startsWith("evidence-")) ? "PASS" : "FAIL", "PASS", "PASS"];
+    ...Array(7).fill("PASS"), (phase === "green" || watchdog || phase.startsWith("observer-") || phase.startsWith("evidence-")) ? "PASS" : "FAIL", "PASS", "PASS"];
   if (phase.startsWith("observer-")) expected.push(...Array(2).fill(phase === "observer-red" ? "FAIL" : "PASS"), "PASS");
   if (phase.startsWith("evidence-")) expected.push("PASS", "PASS", phase === "evidence-red" ? "FAIL" : "PASS", "PASS");
+  if (watchdog) expected.push(...Array(4).fill("PASS"));
   const fails = expected.filter((outcome) => outcome === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));

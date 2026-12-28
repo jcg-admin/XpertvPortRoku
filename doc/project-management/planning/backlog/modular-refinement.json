@@ -25,9 +25,11 @@
       "entry": "La interfaz muestra AVC 1080p y 0:00 durante la carga; se observa VOD-002. Una etiqueta no prueba reproducción.",
       "done": "Distinguir resolución, transporte, entrega al nodo Video y primer avance. Confirmar imagen, audio y avance con una fuente compatible y autorizada; ante fallo, explicar la etapa comprobada y permitir reintento acotado.",
       "test": "Muestras sintéticas AVC/AAC: arranque, timeout, interrupción y reintento. Posteriormente, Roku físico con un caso autorizado y sólo eventos, códigos y tiempos.",
-      "residual": "El reloj de arranque conserva el plazo si Video informa playing sin avance; el mensaje diferencia inicio del video de resolución de fuente. Sigue pendiente reproducir el VOD-002 reportado en el equipo.",
+      "residual": "El reloj de arranque conserva el plazo si Video informa playing sin avance; el mensaje diferencia inicio del video de resolución de fuente. Al vencer el inicio sin avance, se probó el relevo al siguiente candidato directo admitido, sin Bridge. El salto de reanudación no equivale a avance observado: queda distinguirlo del progreso real y reproducir VOD-002 en el equipo.",
       "acceptance": "not_granted",
       "evidence": [
+        ".agents/workspace/roku-engineering/runs/coord-vod-startup-fallback/seek-characterization.log",
+        ".agents/workspace/roku-engineering/runs/coord-vod-startup-fallback/watchdog-handoff.log",
         ".agents/workspace/roku-engineering/runs/coord-vod-detail-veracity/timeout-copy-green.log",
         ".agents/workspace/playback-lifecycle/runs/vod-startup-at-zero/zero-green.log"
       ],
