@@ -5,6 +5,10 @@ function TryNextVodVariant(reason as String) as Boolean
     return false
 end function
 sub CapturePlaybackError()
+    m.captures = m.captures + 1
+end sub
+sub AutoSelectSpanishAudio()
+    m.audioSelections = m.audioSelections + 1
 end sub
 sub PlayVodUrlAt(index as Integer)
     m.alternate = index
@@ -25,6 +29,11 @@ sub Main()
     m.vodDirectUrl = "fixture-direct"
     m.playRequests = []
     m.durationUpdates = 0
+    m.captures = 0
+    m.audioSelections = 0
+    m.osd = {visible:false}
+    m.bridgeUsed = false
+    m.playingBridge = false
     m.vodUrls = ["first", "last"]
     m.vodUrlIdx = 0
     proxy = TimeoutNode("proxy")
@@ -55,5 +64,23 @@ sub Main()
     check_value("Late TS failure cannot launch direct playback", 0, m.playRequests.Count())
     check_value("Late duration cannot update failed playback", 0, m.durationUpdates)
     check_value("Exhaustion keeps the terminal playback error", true, m.vodPlaybackState = "PLAYBACK_FAILED" and m.top.state = "error")
+    if TestTerminalLock() then CheckTerminalLock()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckTerminalLock()
+    m.video.state = "buffering"
+    OnVideoState(TimeoutEvent(m.video, "buffering"))
+    check_value("Retained Video cannot restart buffering after terminal VOD failure", true, m.top.state = "error" and m.ui = "error" and m.vodWatchTimer = invalid)
+    m.video.state = "playing"
+    OnVideoState(TimeoutEvent(m.video, "playing"))
+    check_value("Retained Video cannot resume a terminal VOD attempt", true, m.vodPlaybackState = "PLAYBACK_FAILED" and m.top.state = "error" and m.audioSelections = 0)
+    m.video.state = "error"
+    OnVideoState(TimeoutEvent(m.video, "error"))
+    check_value("A second Video error cannot replace a terminal diagnostic", 1, m.captures)
+
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.video.state = "playing"
+    OnVideoState(TimeoutEvent(m.video, "playing"))
+    check_value("A replacement attempt still accepts its playing notice", true, m.vodPlaybackState = "PLAYBACK_PLAYING" and m.top.state = "playing")
 end sub
