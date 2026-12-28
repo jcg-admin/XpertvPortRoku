@@ -4,8 +4,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const [source, interpreter, phase] = process.argv.slice(2);
-assert.ok(source && interpreter && ["red", "green"].includes(phase));
+const [source, interpreter, phase, ffmpeg] = process.argv.slice(2);
+assert.ok(source && interpreter && ["red", "green", "media-green"].includes(phase));
+assert.equal(Boolean(ffmpeg), phase === "media-green");
 const original = readFileSync(join(source, "components/Tasks/CodecProbeTask.brs"), "utf8");
 const routines = [...original.matchAll(/^function (DetectCodecFromBytes|ParseMpegTsCodec|Bmff\w+)\([^\n]*\)[\s\S]*?^end function/gm)];
 assert.ok(routines.length >= 2);
@@ -37,9 +38,20 @@ const binary = [complete(avc), complete(hevc),
   Buffer.concat([box("ftyp", Buffer.from("avc1"), Buffer.alloc(4)), padding]),
   complete(box("hev1", Buffer.from("fake"))),
   Buffer.concat([ftyp, padding, movie(avc).subarray(0, 85)])];
-const binaryFixtures = `function BinaryFixtures() as Object\nreturn ${JSON.stringify(binary.map(row => [...row]))}\nend function`;
 const dir = mkdtempSync(join(tmpdir(), "xpr-binary-codec-"));
 try {
+  if (ffmpeg) {
+    const movie = join(dir, "silent-fixture.mp4");
+    const render = spawnSync(resolve(ffmpeg), [
+      "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=blue:s=96x64:r=5:d=1",
+      "-an", "-c:v", "libx264", "-threads", "1", "-pix_fmt", "yuv420p", "-movflags", "+faststart", movie,
+    ], {encoding: "utf8", timeout: 15000});
+    assert.ifError(render.error);
+    assert.equal(render.status, 0, render.stderr);
+    const prefix = readFileSync(movie).subarray(0, 65536);
+    binary.push(prefix);
+  }
+  const binaryFixtures = `function BinaryFixtures() as Object\nreturn ${JSON.stringify(binary.map(row => [...row]))}\nend function`;
   const program = join(dir, "Probe.brs");
   writeFileSync(program, [...routines.map(row => row[0].replace("ba.ToAsciiString()", "FixtureAscii(ba)")), binaryFixtures, ...fixtures].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", dir, program], {encoding:"utf8", timeout:15000});
@@ -48,7 +60,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const rows = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m => m[1]);
-  assert.deepEqual(rows, phase === "red" ? ["PASS","PASS","FAIL","FAIL","FAIL","FAIL","PASS","PASS","PASS"] : Array(9).fill("PASS"));
+  assert.deepEqual(rows, phase === "red" ? ["PASS","PASS","FAIL","FAIL","FAIL","FAIL","PASS","PASS","PASS"] : Array(ffmpeg ? 10 : 9).fill("PASS"));
 } finally {
   rmSync(dir,{recursive:true,force:true});
 }

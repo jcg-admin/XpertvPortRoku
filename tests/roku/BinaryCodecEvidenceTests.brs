@@ -23,5 +23,8 @@ sub Main()
     check_value("Aligned TS with HEVC PMT stays recognized", "H.265/HEVC", DetectCodecFromBytes(p))
     p[205] = 15
     check_value("Aligned TS audio-only PMT stays unknown", "", DetectCodecFromBytes(p))
+    if inputs.Count() > 6
+        check_value("FFmpeg fast-start MP4 declares AVC structurally", "H.264/AVC", DetectCodecFromBytes(inputs[6]))
+    end if
     print "FAILURES="; m.failures
 end sub

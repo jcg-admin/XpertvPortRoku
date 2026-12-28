@@ -1,0 +1,11 @@
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"AVC sample description in the ISO-BMFF track"}
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"HEVC sample description in the ISO-BMFF track"}
+PASS {"actual":"","expected":"","label":"HTML and JSON tokens do not prove AVC"}
+PASS {"actual":"","expected":"","label":"A brand and unstructured FourCC are not a track"}
+PASS {"actual":"","expected":"","label":"A short sample entry does not prove HEVC"}
+PASS {"actual":"","expected":"","label":"A truncated movie box does not prove AVC"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"Aligned TS with AVC PMT stays recognized"}
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"Aligned TS with HEVC PMT stays recognized"}
+PASS {"actual":"","expected":"","label":"Aligned TS audio-only PMT stays unknown"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"FFmpeg fast-start MP4 declares AVC structurally"}
+FAILURES= 0
