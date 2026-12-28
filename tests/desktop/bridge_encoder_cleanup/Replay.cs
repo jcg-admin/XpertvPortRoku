@@ -12,22 +12,33 @@ internal sealed partial class Replay
     private sealed class Process : IDisposable
     {
         private readonly int candidate;
+        private readonly string codec;
+        internal static readonly List<string> Encoders = new List<string>();
+        internal static string AvailableCodec;
         internal static readonly List<string> Steps = new List<string>();
         internal static bool RejectKill;
         internal static int Started;
-        private Process(int candidate) { this.candidate = candidate; }
+        private Process(int candidate, string codec)
+        {
+            this.candidate = candidate;
+            this.codec = codec;
+        }
         internal static Process Start(ProcessStartInfo info)
         {
             Steps.Add("start:" + ++Started);
-            return new Process(Started);
+            const string option = " -c:v ";
+            int start = info.Arguments.IndexOf(option, StringComparison.Ordinal) + option.Length;
+            string codec = info.Arguments.Substring(start).Split(' ')[0];
+            Encoders.Add(codec);
+            return new Process(Started, codec);
         }
         internal void BeginErrorReadLine() { }
-        internal bool HasExited { get { return candidate == 2; } }
-        internal int ExitCode { get { return 0; } }
+        internal bool HasExited { get { return AvailableCodec != null || candidate == 2; } }
+        internal int ExitCode { get { return AvailableCodec == null || codec == AvailableCodec ? 0 : 1; } }
         internal bool WaitForExit(int timeout)
         {
             Steps.Add("wait:" + candidate + ":" + timeout);
-            return candidate == 2;
+            return HasExited;
         }
         internal void Kill()
         {
@@ -49,10 +60,29 @@ internal sealed partial class Replay
         return passed;
     }
 
+    private static bool VerifyAdvertisedEncoder(string available, string wanted, string probes)
+    {
+        Process.Started = 0;
+        Process.AvailableCodec = available;
+        Process.Encoders.Clear();
+        string selected = DetectEncoder("fixture");
+        string args = BuildVideoEncoderArguments(selected);
+        bool passed = selected == wanted && args.Contains("-c:v " + selected + " ") &&
+            string.Join(",", Process.Encoders) == probes;
+        Console.WriteLine((passed ? "PASS " : "FAIL ") + available +
+            " selects " + selected + " after " + string.Join(",", Process.Encoders) +
+            " and requests " + args.Split(new[] { "-c:v " }, StringSplitOptions.None)[1].Split(' ')[0]);
+        return passed;
+    }
+
     private static int Main()
     {
         bool normal = Verify(false, "A timed-out encoder waits before the next candidate");
         bool failedKill = Verify(true, "A termination race retains the bounded wait before the next candidate");
-        return normal && failedKill ? 0 : 1;
+        bool qsv = VerifyAdvertisedEncoder("h264_qsv", "h264_qsv", "h264_qsv");
+        bool nvenc = VerifyAdvertisedEncoder("h264_nvenc", "h264_nvenc", "h264_qsv,h264_nvenc");
+        bool amf = VerifyAdvertisedEncoder("h264_amf", "libx264", "h264_qsv,h264_nvenc");
+        bool none = VerifyAdvertisedEncoder("", "libx264", "h264_qsv,h264_nvenc");
+        return normal && failedKill && qsv && nvenc && amf && none ? 0 : 1;
     }
 }

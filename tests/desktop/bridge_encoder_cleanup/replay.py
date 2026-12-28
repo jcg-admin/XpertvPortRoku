@@ -24,9 +24,12 @@ def main():
     access = "internal" if module.is_file() else "private"
     start = source.index("        " + access + " static string DetectEncoder(")
     stop = source.rindex("\n    }")
+    arguments = (bridge / "BridgeEncoderArguments.cs").read_text(encoding="utf-8-sig")
+    encoder_start = arguments.index("        private static string BuildVideoEncoderArguments(")
+    encoder_end = arguments.index("\n        // Construye", encoder_start)
     program = output / "Detection.cs"
     program.write_text("using System; internal sealed partial class Replay {\n"
-                       + source[start:stop] + "\n}\n", encoding="utf-8")
+                       + source[start:stop] + "\n" + arguments[encoder_start:encoder_end] + "\n}\n", encoding="utf-8")
     runtime = {"runtimeOptions": {"tfm": "net8.0", "framework":
                {"name": "Microsoft.NETCore.App", "version": "8.0.34"}}}
     (output / "Replay.runtimeconfig.json").write_text(json.dumps(runtime), encoding="utf-8")
