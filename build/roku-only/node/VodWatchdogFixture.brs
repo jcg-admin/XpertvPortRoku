@@ -125,6 +125,7 @@ sub Init()
     check_value("Timeout never launches a silent alternative request", 0, m.hostStarts.Count())
     if CheckPausedStartup() then CheckPausedStartupDeadline()
     if CheckStartupResume() then CheckOwnedStartupResume()
+    if CheckRebuffer() then CheckRebufferDeadline()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -178,4 +179,56 @@ sub CheckPausedStartupDeadline()
     PublishState("paused")
     PublishState("playing")
     check_value("Resuming an already-positioned VOD does not start a zero deadline", true, m.vodWatchTimer = invalid and m.top.state = "playing")
+end sub
+
+sub SyncVodDurationFromVideo()
+end sub
+sub FlashAV(message as String)
+end sub
+function Tern(condition as Boolean, yes as Dynamic, no as Dynamic) as Dynamic
+    if condition then return yes
+    return no
+end function
+
+function BeginSyntheticRebuffer() as Dynamic
+    StartSyntheticVod()
+    m.pendingVodSeek = 0
+    m.video.position = 30
+    PublishState("playing")
+    PublishState("buffering")
+    return m.vodWatchTimer
+end function
+
+sub CheckRebufferDeadline()
+    original = BeginSyntheticRebuffer()
+    PublishState("playing")
+    PublishState("buffering")
+    PublishState("playing")
+    same = m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(original)
+    check_value("Playing and buffering flaps keep the original rebuffer deadline", true, same)
+    Fire(original)
+    check_value("An unadvanced playing state times out after rebuffer", "vod_timeout_buffering", m.top.lastErrorDetail)
+
+    original = BeginSyntheticRebuffer()
+    PublishState("playing")
+    m.video.position = 31
+    OnPosition({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:31})
+    Fire(original)
+    check_value("Owned position advance cancels the rebuffer deadline", true, m.vodWatchTimer = invalid and m.vodPlaybackState = "PLAYBACK_PLAYING")
+
+    original = BeginSyntheticRebuffer()
+    SeekBy(20)
+    m.video.position = 50
+    PublishState("playing")
+    OnPosition({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:50})
+    check_value("Landing at a deliberate seek target is not rebuffer progress", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(original))
+    m.video.position = 51
+    OnPosition({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:51})
+    Fire(original)
+    check_value("Subsequent advance after seek is genuine progress", true, m.vodWatchTimer = invalid and m.vodPlaybackState = "PLAYBACK_PLAYING")
+
+    original = BeginSyntheticRebuffer()
+    PublishState("paused")
+    Fire(original)
+    check_value("Deliberate pause prevents the pending rebuffer timeout", true, m.vodWatchTimer = invalid and m.top.state = "paused")
 end sub
