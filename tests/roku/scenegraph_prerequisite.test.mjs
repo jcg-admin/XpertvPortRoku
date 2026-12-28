@@ -38,3 +38,32 @@ test("require XML discovery even when the simulator exits zero", () => {
         rmSync(root, { recursive: true, force: true });
     }
 });
+
+test("use an adapter only when passed explicitly and preserve failures", () => {
+    const root = mkdtempSync(join(tmpdir(), "xpr adapter path "));
+    try {
+        const cli = join(root, "brs stub.cjs");
+        const adapter = join(root, "adapted runner.mjs");
+        writeFileSync(cli, 'console.log("unknown XML");\n');
+        writeFileSync(adapter, `
+            import assert from "node:assert/strict";
+            const [cli, flag, channel, script] = process.argv.slice(2);
+            assert.equal(cli, ${JSON.stringify(cli)});
+            assert.equal(flag, "-r");
+            assert.ok(channel.includes("xpr scenegraph "));
+            assert.ok(script.endsWith("probe.brs"));
+            console.log("PASS SCENEGRAPH_XML_DISCOVERY");
+        `);
+        const run = (...args) => spawnSync(process.execPath, [smoke, cli, ...args],
+            { encoding: "utf8", timeout: 5000 });
+        assert.equal(run().status, 1);
+        const adapted = run("--adapter", adapter);
+        assert.equal(adapted.status, 0, adapted.stderr);
+        writeFileSync(adapter, 'console.log("PASS SCENEGRAPH_XML_DISCOVERY"); process.exitCode = 7;\n');
+        const failed = run("--adapter", adapter);
+        assert.equal(failed.status, 1, failed.stderr);
+        assert.match(failed.stderr, /Simulator exit: 7/);
+    } finally {
+        rmSync(root, { recursive: true, force: true });
+    }
+});
