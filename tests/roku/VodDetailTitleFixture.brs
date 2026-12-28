@@ -6,6 +6,7 @@ sub Main()
     CheckTitle("Chapter title alias survives missing name", "episode", {title:"Chapter title"}, {}, "Chapter title")
     CheckTitle("A different detail identity cannot name the selected series", "series", {contentId:"series"}, {contentId:"other",name:"Wrong title"}, "Sin título")
     CheckTitle("Structured metadata never becomes chapter title text", "episode", {name:""}, {title:["wrong"]}, "Sin título")
+    CheckEpisodeRowAndDetail()
 end sub
 sub CheckTitle(label as String, mode as String, item as Object, data as Dynamic, expected as String)
     m.vodDetailItem = item : m.vodDetailSeries = item : m.vodDetailData = data
@@ -35,9 +36,29 @@ function VodSynopsis(item as Object, data as Dynamic) as String
 end function
 sub AddVodTechnicalTags(g as Object, item as Object, data as Dynamic, x as Integer, y as Integer)
 end sub
-function EpisodeNumberText(item as Object) as String
+
+sub SetupPoster(poster as Object, item as Object, width as Integer, height as Integer, displayMode as String)
+end sub
+function VodCodecForItem(item as Object) as String
     return ""
 end function
-function EpisodeSeasonKey(item as Object) as String
-    return ""
-end function
+sub ProbeDetailItemCodec(item as Object, isSeries as Boolean, seriesId as String)
+end sub
+sub CheckEpisodeRowAndDetail()
+    episode = {title:"Chapter alias",contentId:"chapter",seriesNumber:7}
+    series = {name:"Series",contentId:"series"}
+    m.vodDetailSeries = series : m.vodDetailItem = series : m.vodDetailData = invalid
+    m.vodDetailMode = "series" : m.vodDetailRegion = "episodes"
+    m.vodDetailSeasonIdx = 0 : m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = [{name:"Temporada",episodes:[episode],seasonId:"season"}]
+    m.vodDetailOverlay = {children:[],CreateChild:NewNode,GetChildren:EmptyChildren,RemoveChildren:DropChildren}
+    RenderVodDetail()
+    rowFound = false
+    for each child in m.vodDetailOverlay.children
+        if child.text = "E7  ·  Chapter alias" then rowFound = true
+    end for
+    check_value("Series row shows the chapter title alias with its episode number", true, rowFound)
+    m.vodDetailOverlay.children = []
+    OpenVodEpisodeDetail(episode)
+    check_value("Opening the same row preserves its title and season parent", true, m.vodDetailOverlay.children[7].text = "Chapter alias" and m.vodEpisodeParentId = "season")
+end sub
