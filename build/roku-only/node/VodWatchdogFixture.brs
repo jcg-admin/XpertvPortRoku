@@ -132,6 +132,7 @@ sub Init()
     if CheckRetainedPosition() then CheckRetainedStartupPosition()
     if CheckPendingSeekBeforePlaying() then CheckRetainedPendingSeek()
     if CheckManualStartupSeek() then CheckManualSeekDuringStartup()
+    if CheckNoopRewind() then CheckClampedRewindPreservesResume()
     if CheckRewindNearStart() then CheckRewindToZero()
     if CheckStartRouteRecovery() then CheckAlternateStartupRoute("buffering", 0)
     if CheckMissingPosition() then CheckAlternateStartupRoute("playing", invalid)
@@ -418,4 +419,15 @@ sub CheckMenuAfterPlaying()
     m.video.position = 1
     PublishState("playing")
     check_value("Open menu receives the playing projection on its first redraw", "playing", m.lastMenuUiState)
+end sub
+
+sub CheckClampedRewindPreservesResume()
+    m.video.position = 0
+    StartSyntheticVod()
+    resume = {generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:42}
+    m.vodRetrySeek = resume
+    m.video.seek = -1
+    SeekBy(-15)
+    check_value("Rewind on the zero boundary preserves the pending resume", true, m.vodRetrySeek <> invalid and m.vodRetrySeek.position = 42 and m.vodRetrySeek.attempt = resume.attempt)
+    check_value("Rewind on the zero boundary does not write Video.seek", -1, m.video.seek)
 end sub

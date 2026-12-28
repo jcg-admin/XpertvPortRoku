@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green", "established-resume-red", "established-resume-green", "menu-projection-red", "menu-projection-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "noop-rewind-red", "noop-rewind-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green", "established-resume-red", "established-resume-green", "menu-projection-red", "menu-projection-green"].includes(phase),
   "Usage: node run_vod_watchdog.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -52,7 +52,9 @@ const route = phase.startsWith("startup-route-");
 parts.push(`function CheckStartRouteRecovery() as Boolean\nreturn ${route}\nend function`);
 const rewind = phase.startsWith("rewind-zero-");
 parts.push(`function CheckRewindNearStart() as Boolean\nreturn ${rewind}\nend function`);
-if (rebuffer || cycle || manual || rewind) parts.push(routine(read("components/PlaybackTransportControls.brs"), "SeekBy"));
+const noopRewind = phase.startsWith("noop-rewind-");
+parts.push(`function CheckNoopRewind() as Boolean\nreturn ${noopRewind}\nend function`);
+if (rebuffer || cycle || manual || rewind || noopRewind) parts.push(routine(read("components/PlaybackTransportControls.brs"), "SeekBy"));
 const retained = phase.startsWith("retained-");
 parts.push(`function CheckRetainedPosition() as Boolean\nreturn ${retained}\nend function`);
 const pending = phase.startsWith("pending-");
@@ -88,6 +90,7 @@ try {
   if (retained) expected.push(...(phase === "retained-red" ? ["FAIL", "FAIL", "FAIL", "PASS"] : Array(4).fill("PASS")));
   if (pending) expected.push(...(phase === "pending-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")));
   if (manual) expected.push(...(phase === "manual-start-red" ? ["FAIL", "PASS", "FAIL", "FAIL", "PASS"] : Array(5).fill("PASS")));
+  if (noopRewind) expected.push(...Array(2).fill(phase.endsWith("-red") ? "FAIL" : "PASS"));
   if (rewind) expected.push(...(phase === "rewind-zero-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")));
   if (route) expected.push(...Array(4).fill(phase === "startup-route-red" ? "FAIL" : "PASS"));
   if (playingRoute) expected.push(...Array(8).fill(phase === "playing-route-red" ? "FAIL" : "PASS"));
