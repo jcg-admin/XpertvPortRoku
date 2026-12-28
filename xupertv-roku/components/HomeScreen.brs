@@ -1564,6 +1564,7 @@ sub RenderGrid()
             isLive: IsLiveSection(nav.id)
             isFavorites: IsViewingFavorites(nav.id)
             isHistory: nav.id = "history"
+            isFilteredEmpty: m.gridState = "empty" and IsVodFilterContext() and m.vodFilter <> "all" and m.rawItems <> invalid and m.rawItems.Count() > 0
             errorDetail: m.errorDetail
             tileHeight: Tern(IsVodSection(nav.id) or nav.id = "search" or nav.id = "history", POSTER_TILE_H(), CH_TILE_H())
             visibleRows: VisRows()
