@@ -21,10 +21,12 @@ class DesktopReleasePlanTest(unittest.TestCase):
         self.env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
         bridge = Path("xupertv-desktop/bridge")
         for name in ("XuperTvBridge.cs", "XuperTvBridge.csproj", "BridgeAudioMapping.cs",
-                     "BridgeEncoderArguments.cs", "BridgeHlsReadiness.cs", "BridgeHttpResponse.cs",
+                     "BridgeAudioProbe.cs", "BridgeEncoderArguments.cs", "BridgeHlsReadiness.cs",
+                     "BridgeHttpRequest.cs", "BridgeHttpResponse.cs",
                      "BridgeSessionPolicy.cs", "BridgeSessionRetirement.cs", "BridgeFfmpegLifecycle.cs",
                      "BridgeHlsFileReads.cs", "BridgeUiUpdates.cs",
-                     "BridgeTcpListenerLifecycle.cs", "BridgeTempWorkspace.cs", "BridgeFfmpegDiscovery.cs"):
+                     "BridgeTcpListenerLifecycle.cs", "BridgeClientConnection.cs", "BridgeLanAddress.cs",
+                     "BridgeTempWorkspace.cs", "BridgeFfmpegDiscovery.cs", "BridgeEncoderProbe.cs"):
             relative = bridge / name
             source = ROOT / relative
             target = self.root / relative
@@ -101,8 +103,10 @@ class DesktopReleasePlanTest(unittest.TestCase):
         self.assertEqual([entry["path"] for entry in plan["bridge"]["compile_inputs"]], [
             "xupertv-desktop/bridge/XuperTvBridge.cs",
             "xupertv-desktop/bridge/BridgeAudioMapping.cs",
+            "xupertv-desktop/bridge/BridgeAudioProbe.cs",
             "xupertv-desktop/bridge/BridgeEncoderArguments.cs",
             "xupertv-desktop/bridge/BridgeHlsReadiness.cs",
+            "xupertv-desktop/bridge/BridgeHttpRequest.cs",
             "xupertv-desktop/bridge/BridgeHttpResponse.cs",
             "xupertv-desktop/bridge/BridgeSessionPolicy.cs",
             "xupertv-desktop/bridge/BridgeSessionRetirement.cs",
@@ -110,8 +114,11 @@ class DesktopReleasePlanTest(unittest.TestCase):
             "xupertv-desktop/bridge/BridgeHlsFileReads.cs",
             "xupertv-desktop/bridge/BridgeUiUpdates.cs",
             "xupertv-desktop/bridge/BridgeTcpListenerLifecycle.cs",
+            "xupertv-desktop/bridge/BridgeClientConnection.cs",
+            "xupertv-desktop/bridge/BridgeLanAddress.cs",
             "xupertv-desktop/bridge/BridgeTempWorkspace.cs",
             "xupertv-desktop/bridge/BridgeFfmpegDiscovery.cs",
+            "xupertv-desktop/bridge/BridgeEncoderProbe.cs",
         ])
         self.assertFalse(any("XprChannelPackage" in flag for flag in plan["bridge"]["msbuild_arguments"]))
         self.assertNotIn("installer", plan)
@@ -158,8 +165,10 @@ class DesktopReleasePlanTest(unittest.TestCase):
         self.assertEqual(evaluated.returncode, 0, evaluated.stdout + evaluated.stderr)
         paths = [Path(item["FullPath"]) for item in json.loads(evaluated.stdout)["Items"]["Compile"]]
         self.assertEqual(paths, [project.with_suffix(".cs"), project.with_name("BridgeAudioMapping.cs"),
+                                 project.with_name("BridgeAudioProbe.cs"),
                                  project.with_name("BridgeEncoderArguments.cs"),
                                  project.with_name("BridgeHlsReadiness.cs"),
+                                 project.with_name("BridgeHttpRequest.cs"),
                                  project.with_name("BridgeHttpResponse.cs"),
                                  project.with_name("BridgeSessionPolicy.cs"),
                                  project.with_name("BridgeSessionRetirement.cs"),
@@ -167,8 +176,11 @@ class DesktopReleasePlanTest(unittest.TestCase):
                                  project.with_name("BridgeHlsFileReads.cs"),
                                  project.with_name("BridgeUiUpdates.cs"),
                                  project.with_name("BridgeTcpListenerLifecycle.cs"),
+                                 project.with_name("BridgeClientConnection.cs"),
+                                 project.with_name("BridgeLanAddress.cs"),
                                  project.with_name("BridgeTempWorkspace.cs"),
-                                 project.with_name("BridgeFfmpegDiscovery.cs")])
+                                 project.with_name("BridgeFfmpegDiscovery.cs"),
+                                 project.with_name("BridgeEncoderProbe.cs")])
 
         restored = msbuild("-t:Restore")
         self.assertEqual(restored.returncode, 0, restored.stdout + restored.stderr)
