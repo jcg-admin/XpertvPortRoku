@@ -119,7 +119,9 @@ sub ServeOne(c as Object)
                 end if
             end for
         end if
-        m.top.warmPrimaryNeedsNative = m.candIdx <> invalid and m.candIdx = 0 and (m.directHandoffReason = "warm_relative_segments_require_native" or m.directHandoffReason = "warm_target_requires_native")
+        nativeOnlyStructure = m.directHandoffReason = "init_map_requires_native" or m.directHandoffReason = "master_playlist_requires_native"
+        warmLayoutChange = m.directHandoffReason = "warm_relative_segments_require_native" or m.directHandoffReason = "warm_target_requires_native"
+        m.top.warmPrimaryNeedsNative = m.hasServedMedia = true and m.candIdx <> invalid and m.candIdx = 0 and (nativeOnlyStructure or warmLayoutChange)
         m.hits = m.hits + 1
         complete = SendManifest(c, body)
         ' Una escritura corta no prueba que se envió toda la ventana.
