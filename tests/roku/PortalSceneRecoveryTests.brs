@@ -4,6 +4,7 @@ end function
 
 function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
+    if Type(value) = "roAssociativeArray" then return ""
     return value.ToStr()
 end function
 
@@ -73,5 +74,15 @@ sub Main()
     check_value("Explicit expiry still signals during generic cooldown", true, scene.sessionStale and status.renewing and m.registry.writes = 1)
     result = Api_ParseOp("{""returnCode"":0,""data"":{""items"":[1]}}", {})
     check_value("Successful response still returns data", "[1]", FormatJson(result.items))
+    if m.checkShape
+        for each raw in ["{""data"":{}}", "{""returnCode"":true}", "{""returnCode"":{}}"]
+            m.registry.timestamp = invalid
+            m.registry.writes = 0
+            scene.sessionStale = false
+            status.renewing = false
+            result = Api_ParseOp(raw, status)
+            check_value("Malformed application envelope does not trigger renewal or persist cooldown", true, result = invalid and not scene.sessionStale and not status.renewing and m.registry.writes = 0)
+        end for
+    end if
     print "FAILURES=";m.failures
 end sub
