@@ -25,6 +25,9 @@ class DeadlineSourceLayoutTests(unittest.TestCase):
 set -eu
 if test "$1" = Fixture.dll; then
 cat <<'END'
+Ready read just before the local deadline can publish
+Ready read crossing the local deadline cannot publish
+cancel-probe 0 0 0 0 False
 fail 0 6 502 0 False
 fast 0 1 200 0 False
 late 15600 2 502 1 False
