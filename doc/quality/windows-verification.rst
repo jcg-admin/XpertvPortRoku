@@ -413,30 +413,25 @@ continuación histórica separada, con sus conteos propios.
 BrightScript, FFmpeg, entrega HLS y huellas
 ------------------------------------------
 
-Selecciona binarios FFmpeg y FFprobe comprobados, con ``libx264`` y AAC.
-El ejecutor lanza ambos procesos con plazos, genera video de patrones y
-silencio, sirve los recursos terminados sólo en ``127.0.0.1`` y limpia
-sus temporales. No observa el cambio de nombre mientras FFmpeg escribe;
-el observador Linux de ``bridge_hls_publication`` no acredita ese orden
-en NTFS. El criterio de sesión real con FFmpeg y WinForms queda abierto.
+Para nuevos cortes, usa el ejecutor de
+``build/roku/windows/media_executor.py``. Selecciona Node y npm privados,
+restaura brs y BrighterScript con la caché offline descrita en
+:doc:`../engineering/toolchain`, y usa el manifiesto multimedia cuyo
+SHA-256 haya sido adjudicado por Dirección. Consulta las variables y
+la invocación completa en ``build/roku/windows/README.md``. No se usa
+``node`` de PATH ni ``npm.ps1``, ni se modifican políticas del equipo.
+
+El comando deja los bytes de stdout y stderr, los códigos de salida y
+un recibo estructurado en un directorio nuevo fuera del checkout. La
+declaración offline no administra el firewall: mantén sólo loopback
+disponible para la prueba. El resultado es compilación de fuentes más
+controles de formatos y fallas sintéticas; no observa la publicación de
+segmentos de Bridge en NTFS, WinForms ni un nodo Video físico.
+
+Para caracterizar las huellas de Bridge por separado:
 
 .. code-block:: powershell
 
-   $brs = (Resolve-Path 'C:\XPR-tools\brs\node_modules\brs\bin\cli.js').Path
-   $bsc = (Resolve-Path 'C:\XPR-tools\bsc').Path
-   $ffmpeg = (Resolve-Path 'C:\XPR-tools\ffmpeg\bin\ffmpeg.exe').Path
-   $ffprobe = (Resolve-Path 'C:\XPR-tools\ffmpeg\bin\ffprobe.exe').Path
-   Get-FileHash -Algorithm SHA256 -LiteralPath $ffmpeg,$ffprobe |
-       Format-List | Out-File (Join-Path $lab 'media-tools.txt')
-   if ((node --version) -ne 'v22.16.0') { throw 'Node incorrecto' }
-   if ((node $brs --version) -ne '0.45.0') { throw 'brs incorrecto' }
-   node build/roku/compile_sources.mjs --toolchain $bsc > (Join-Path $lab 'roku-source.log')
-   $LASTEXITCODE | Set-Content (Join-Path $lab 'roku-source.exit')
-   if ($LASTEXITCODE -ne 0) { throw 'Falló la compilación de fuentes Roku' }
-   node build/roku-only/hls/run_direct_media.mjs $brs $ffmpeg $ffprobe > `
-       (Join-Path $lab 'media-loopback.json')
-   $LASTEXITCODE | Set-Content (Join-Path $lab 'media-loopback.exit')
-   if ($LASTEXITCODE -ne 0) { throw 'Falló el control HTTP/media' }
    & $pythonExe -B build/source_identity.py $root $head xupertv-desktop/bridge/XuperTvBridge.cs > `
        (Join-Path $lab 'bridge-source-identity.json')
    if ($LASTEXITCODE -ne 0) { throw 'No se pudieron leer ambas huellas' }

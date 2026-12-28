@@ -1,0 +1,5 @@
+PASS {"actual":0,"expected":0,"label":"Cold loopback does not advertise blocking or delta reload"}
+PASS {"actual":true,"expected":true,"label":"Cold projection still starts with the newest six absolute segments"}
+PASS {"actual":0,"expected":0,"label":"Warm loopback does not re-advertise unavailable reload controls"}
+PASS {"actual":true,"expected":true,"label":"Sequence and media advance without changing the target duration"}
+FAILURES= 0

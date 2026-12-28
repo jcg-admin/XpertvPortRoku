@@ -1,0 +1,8 @@
+PASS {"actual":true,"expected":true,"label":"Replacement arms its own timer and stops the old one"}
+PASS {"actual":true,"expected":true,"label":"Retired or missing timer cannot clear the current notice"}
+PASS {"actual":true,"expected":true,"label":"Current expiry clears its notice and retires its timer"}
+PASS {"actual":3,"expected":3,"label":"Duplicate expiry does not render again"}
+PASS {"actual":true,"expected":true,"label":"A new section does not show the previous catalog notice"}
+PASS {"actual":true,"expected":true,"label":"An outgoing notice timer cannot erase the new section notice"}
+FAILURES= 0
+SUMMARY catalog-transfer-green 6 PASS 0 FAIL
