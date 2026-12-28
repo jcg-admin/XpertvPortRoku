@@ -58,7 +58,8 @@ sub OnVodWatchdog(event as Object)
     if m.video.content = invalid then return
     state = SafeStr(m.video.state)
     if timer.watchKind = "buffering" and state <> "buffering" then return
-    if state = "playing" or state = "paused" or state = "error" or state = "finished" or state = "closed" then return
+    if state = "playing" and (timer.watchKind <> "startup" or m.video.position <> 0) then return
+    if state = "paused" or state = "error" or state = "finished" or state = "closed" then return
     m.playingVod = false
     m.vodSourceInstalled = false
     SetVodPlaybackState("PLAYBACK_FAILED")

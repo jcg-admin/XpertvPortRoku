@@ -1763,7 +1763,12 @@ sub OnVideoState(event as Object)
     if m.osdMode = "vod"
         if state = "buffering"
             ArmVodWatchdog("buffering")
-        else if state = "playing" or state = "paused" or state = "error" or state = "finished" or state = "stopped" or state = "closed"
+        else if state = "playing"
+            ' Un aviso de reproducción sin avance no confirma el arranque.
+            if m.vodWatchTimer = invalid or m.vodWatchTimer.watchKind <> "startup" or m.video.position <> 0
+                RetireVodWatchdog()
+            end if
+        else if state = "paused" or state = "error" or state = "finished" or state = "stopped" or state = "closed"
             RetireVodWatchdog()
         end if
     end if
