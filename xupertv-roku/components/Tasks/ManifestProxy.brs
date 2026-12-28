@@ -25,23 +25,9 @@ sub RunProxy()
     m.buf[4096] = 0
     m.srcUrl   = srcUrl
     m.headers  = headers
-    m.candUrls = [srcUrl]
-    m.candHeaders = [headers]
-    fbUrls = m.top.fallbackUrls
-    fbHeaders = m.top.fallbackHeaders
-    if fbUrls <> invalid
-        for i = 0 to fbUrls.Count() - 1
-            u = fbUrls[i]
-            if u <> invalid and Type(u) = "String" and u <> "" and u <> srcUrl
-                m.candUrls.Push(u)
-                if fbHeaders <> invalid and i < fbHeaders.Count() and fbHeaders[i] <> invalid
-                    m.candHeaders.Push(fbHeaders[i])
-                else
-                    m.candHeaders.Push(headers)
-                end if
-            end if
-        end for
-    end if
+    candidates = BuildManifestProxyCandidates(srcUrl, headers, m.top.fallbackUrls, m.top.fallbackHeaders)
+    m.candUrls = candidates.urls
+    m.candHeaders = candidates.headers
     m.candIdx  = 0
     m.hits     = 0
     m.hasServedMedia = false
@@ -69,6 +55,22 @@ sub RunProxy()
         end if
     end while
 end sub
+function BuildManifestProxyCandidates(srcUrl as String, headers as Dynamic, fbUrls as Dynamic, fbHeaders as Dynamic) as Object
+    candidates = {urls:[srcUrl], headers:[headers]}
+    if Type(fbUrls) <> "roArray" or Type(fbHeaders) <> "roArray" then return candidates
+    for i = 0 to fbUrls.Count() - 1
+        if i >= fbHeaders.Count() then exit for
+        url = fbUrls[i]
+        context = fbHeaders[i]
+        ' Cada destino conserva su propio mapa, incluido un mapa vacío explícito.
+        if Type(url) = "String" and url <> "" and url <> srcUrl and Type(context) = "roAssociativeArray"
+            candidates.urls.Push(url)
+            candidates.headers.Push(context)
+        end if
+    end for
+    return candidates
+end function
+
 sub ServeOne(c as Object)
     got = false
     for i = 1 to 100
