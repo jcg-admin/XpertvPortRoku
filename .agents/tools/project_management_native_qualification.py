@@ -350,6 +350,46 @@ def apply_windows_roku_replay_report(root, sheets, summary):
     ])
 
 
+SCENEGRAPH_DISCOVERY_REPORT = "doc/project-management/planning/quality/windows-scenegraph-discovery-reported.json"
+SCENEGRAPH_DISCOVERY_AUTHORITY = "c4fd8999b72ff0c91f8579a2541dbd2415fc74da"
+
+
+def apply_windows_scenegraph_discovery_report(root, sheets, summary):
+    """Registra el diagnóstico sin agregar casos ejecutados."""
+    raw = (root / SCENEGRAPH_DISCOVERY_REPORT).read_bytes()
+    require(raw == audit.git(root, "show", f"{SCENEGRAPH_DISCOVERY_AUTHORITY}:{SCENEGRAPH_DISCOVERY_REPORT}"),
+            "Windows SceneGraph report differs from its committed bytes")
+    report = json.loads(raw)
+    previous = summary["windows_roku_replay_reported"]
+    require(report["previous_record"] == previous["record"]
+            and report["revision"] == previous["revision"] == ROKU_MEDIA_REVISION
+            and report["source"] == "DIRECTION_INDEPENDENT_WINDOWS_REPRODUCTION"
+            and report["isolated_builtin_group"] == "PASS"
+            and report["isolated_custom_discovery"] == "FAIL"
+            and report["isolated_process_exit"] == 0
+            and report["historical_pass"] == previous["pass_reported"] == 182
+            and report["historical_not_run"] == previous["assertions_not_emitted"] == 180
+            and report["diagnostic_assertions_added_to_campaign"] == report["historical_functional_failures_confirmed"] == 0
+            and report["failure_boundary"] == "CUSTOM_COMPONENT_DISCOVERY"
+            and report["exact_internal_cause"] == "NOT_CONFIRMED"
+            and report["xpr_product_executed_in_probe"] is False
+            and report["roku_physical"] == "NOT_RUN",
+            "Windows SceneGraph diagnostic scope")
+    summary["windows_scenegraph_discovery"] = {
+        "record": report["record"], "revision": report["revision"],
+        "historical_pass": report["historical_pass"], "historical_not_run": report["historical_not_run"],
+        "builtin_group": report["isolated_builtin_group"],
+        "custom_discovery": report["isolated_custom_discovery"],
+        "child_exit": report["isolated_process_exit"],
+        "exact_internal_cause": "NOT_CONFIRMED", "physical": "NOT_RUN",
+    }
+    sheets["Traceability Matrix"]["rows"].append([
+        SCENEGRAPH_DISCOVERY_REPORT, "EVIDENCES", "XPR-COORD-OBL-NATIVE",
+        "Diagnóstico aislado de descubrimiento; 180 NOT_RUN, sin crédito funcional.",
+        SCENEGRAPH_DISCOVERY_REPORT,
+    ])
+
+
 def apply(root, sheets, summary):
     """Registra la campaña única y sus límites, sin cambiar las 113 filas históricas."""
     apply_windows_desktop_partial(root, sheets, summary)
@@ -357,6 +397,7 @@ def apply(root, sheets, summary):
     apply_windows_desktop_automated(root, sheets, summary)
     apply_windows_roku_media(root, sheets, summary)
     apply_windows_roku_replay_report(root, sheets, summary)
+    apply_windows_scenegraph_discovery_report(root, sheets, summary)
     report, results = verify_campaign(root)
     evidence = RUN + "native-stdout.log"
     receipt = RUN + "xpr-native-0007-final-verification.json"
