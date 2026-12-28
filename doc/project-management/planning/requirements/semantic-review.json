@@ -494,6 +494,13 @@
       "basis": "BLD07 requiere identidad externa de política y revisión de almacenamiento comprobada. HEAD no autoautoriza ni equivale a X02."
     },
     {
+      "unit": "XPR-KU-00178",
+      "path": "doc/engineering/dependency-register.rst",
+      "indexed_sha256": "383670232446072f97e51d84ee0551451e64cc818d720be29b2b18eeab1e84d3",
+      "disposition": "retained_historical",
+      "basis": "Las líneas 1–33 conservan la preimagen. El recibo A05-remaining-distributions.json confirma 250 de 287 distribuciones históricas, con 37 pendientes; Node anfitrión no forma parte de ese total. Recepción no equivale a disponibilidad, licencia, instalación, uso, activación o cualificación actuales."
+    },
+    {
       "unit": "XPR-KU-00192",
       "path": "doc/knowledge-base/foundations/evidence-and-identity.rst",
       "indexed_sha256": "ef270681b1a49971302bd36d0c78eb32e11b62e596300868e24c479e5d65a6c1",
