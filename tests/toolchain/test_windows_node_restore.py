@@ -85,3 +85,32 @@ class WindowsNodeRestoreTests(unittest.TestCase):
                     restore.restore_lot("bsc", home, cache, dest)
             command.assert_called_once()
             self.assertFalse(dest.exists())
+
+    def test_opt_in_audit_is_recorded_or_rejected_before_receipt(self):
+        audit = {"status": "VERIFIED_BYTES_ONLY", "brs_version": "0.45.0",
+                 "fast_glob_version": "3.3.3", "component_processor_sha256": "a" * 64,
+                 "adapter_execution": "NOT_RUN"}
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            home = root / "host"
+            npm = home / "node_modules/npm/bin/npm-cli.js"
+            npm.parent.mkdir(parents=True)
+            npm.touch()
+            (home / "node.exe").touch()
+            cache = root / "cache"
+            cache.mkdir()
+            for name, report in (("valid", audit), ("invalid", {"status": "PASS"})):
+                dest = root / name
+                output = ["v22.16.0\n", "10.9.2\n", None, "0.45.0\n", restore.json.dumps(report)]
+                with patch.object(restore.subprocess, "run", side_effect=[
+                    subprocess.CompletedProcess([], 0, stdout, "") for stdout in output
+                ]) as command:
+                    if name == "valid":
+                        receipt = restore.restore_lot("brs", home, cache, dest, audit_scenegraph=True)
+                        self.assertEqual(receipt["scenegraph_adapter_inputs"], audit)
+                        self.assertEqual(receipt["activation"], "NOT_GRANTED")
+                        self.assertIn("--audit", command.call_args.args[0])
+                    else:
+                        with self.assertRaisesRegex(ValueError, "invalid_scenegraph_audit"):
+                            restore.restore_lot("brs", home, cache, dest, audit_scenegraph=True)
+                        self.assertFalse(dest.exists())

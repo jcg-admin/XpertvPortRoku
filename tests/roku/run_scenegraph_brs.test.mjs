@@ -61,3 +61,14 @@ test("rejects unsupported processor bytes without changing the supplied copy", (
         rmSync(root, {recursive: true, force: true});
     }
 });
+
+test("audits original inputs without starting or changing brs", () => {
+    const result = spawnSync(process.execPath, [adapter, "--audit", entry], { encoding: "utf8", timeout: 30000 });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stderr, "");
+    const record = JSON.parse(result.stdout);
+    assert.equal(record.status, "VERIFIED_BYTES_ONLY");
+    assert.equal(record.adapter_execution, "NOT_RUN");
+    const processor = path.resolve(path.dirname(entry), "../lib/componentprocessor/index.js");
+    assert.match(readFileSync(processor, "utf8"), /componentsPattern = path\.join/);
+});
