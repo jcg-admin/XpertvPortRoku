@@ -4212,6 +4212,7 @@ function HandleRemoteKey(key as String) as Boolean
     return false
 end function
 sub Select_()
+    if m.region = "nav" and m.navCursor = m.navIdx and m.NAV[m.navIdx].id = "vivo" and m.catTask <> invalid then return
     if m.gridState = "error" and m.gridErrorScope = "columns" and m.NAV[m.navIdx].id = "vivo"
         if m.region = "grid" or m.region = "cats" or (m.region = "nav" and m.navCursor = m.navIdx)
             LoadCategoriesForSection()
