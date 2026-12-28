@@ -144,6 +144,7 @@ sub Init()
     end if
     if CheckRebufferRewind() then CheckRebufferRewindDirection()
     if CheckQueuedResumeOrigin() then CheckRetainedPositionBeforeQueuedResume()
+    if CheckPositionTitleOwner() then CheckPositionAcrossPendingTitle()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -464,4 +465,20 @@ sub CheckRetainedPositionBeforeQueuedResume()
     SendCurrentVodPosition(30)
     SendCurrentVodPosition(31)
     check_value("Movement after reaching the queued resume clears the owned deadline", invalid, m.vodWatchTimer)
+end sub
+
+sub CheckPositionAcrossPendingTitle()
+    m.top.vodContentId = "episode-a"
+    m.top.vodSeriesContentId = "series-a"
+    StartSyntheticVod()
+    m.video.position = 0
+    PublishState("playing")
+    m.rendererVodTitle = "episode-a"
+    m.rendererVodSeries = "series-a"
+    m.top.vodContentId = "episode-b"
+    SendCurrentVodPosition(42)
+    check_value("A position notice for the old renderer cannot seed another episode", true, m.vodRetryProgress = invalid)
+    m.top.vodContentId = "episode-a"
+    SendCurrentVodPosition(43)
+    check_value("Position progress still belongs to the matching episode", true, m.vodRetryProgress <> invalid and m.vodRetryProgress.contentId = "episode-a" and m.vodRetryProgress.position = 43)
 end sub
