@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: require XML discovery even when the simulator exits zero
+ok 1 - require XML discovery even when the simulator exits zero
+  ---
+  duration_ms: 200.338592
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 257.945779

@@ -26,7 +26,9 @@ Actividades al 12 de diciembre de 2026
    quedó incompleta según Dirección: 182 PASS reportados y 180 sin
    aserción, clasificadas NOT_RUN. Dirección reprodujo el impedimento
    de descubrimiento SceneGraph fuera del producto; no son 180 fallas
-   funcionales. La rama interna exacta de Windows queda pendiente.
+   funcionales. Dirección confirmó el patrón Win32 como causa y el
+   RED/GREEN experimental del XML personalizado; las cuatro suites
+   todavía requieren revalidación.
 
 Base de trabajo
 ---------------

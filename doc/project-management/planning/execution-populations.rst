@@ -104,5 +104,8 @@ y los cuatro fixtures preparados eran idénticos a los originales. La misma
 excepción de tipo desconocido aparece en las cuatro suites reportadas.
 Se conservan las 182 aserciones PASS y 180 NOT_RUN de este corte, sin
 adjudicar la falla como una regresión funcional. El diagnóstico queda en
-``quality/windows-scenegraph-discovery-reported.json``. La ruta interna
-exacta que causó el fallo de Windows todavía no se confirma.
+``quality/windows-scenegraph-discovery-reported.json``. Después se confirmó la incompatibilidad en el patrón absoluto construido
+por ``path.join()``, y la sonda aislada pasó dos aserciones con la
+normalización sobre dependencias privadas. Consulta
+``quality/windows-scenegraph-pattern-confirmed.json``. Este RED/GREEN
+no ejecutó las cuatro suites ni cambia sus 180 NOT_RUN.
