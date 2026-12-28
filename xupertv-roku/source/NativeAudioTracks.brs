@@ -29,12 +29,12 @@ function ResolveEffectiveNativeAudioTrack(video as Dynamic) as String
     if video = invalid then return ""
     if video.HasField("currentAudioTrack")
         cat = video.currentAudioTrack
-        if type(cat) = "roString" or type(cat) = "String"
-            if cat <> "" then return cat
-        else if type(cat) = "roAssociativeArray"
+        if Type(cat) = "roAssociativeArray"
             tid = NativeAudioTrackId(cat)
-            if tid <> "" then return tid
+        else
+            tid = NativeAudioFieldText(cat)
         end if
+        if tid <> "" then return tid
     end if
     ' Si Roku aún no informó la pista reproducida, conservar la selección.
     if video.HasField("audioTrack")
