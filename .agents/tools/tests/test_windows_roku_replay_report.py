@@ -23,3 +23,19 @@ class WindowsRokuReplayReportTests(unittest.TestCase):
         self.assertEqual(summary["audit_populations"], {"kit_executed": 120})
         self.assertEqual(summary["windows_roku_synthetic_media"], {"formats_pass": 4})
         self.assertEqual(len(sheets["Traceability Matrix"]["rows"]), 1)
+
+    def test_owner_probe_classifies_missing_controls_as_not_run(self):
+        sheets = {"Traceability Matrix": {"rows": []}}
+        summary = {"audit_populations": {"kit_executed": 120},
+                   "windows_roku_synthetic_media": {"formats_pass": 4}}
+        native.apply_windows_roku_replay_report(ROOT, sheets, summary)
+        native.apply_windows_scenegraph_discovery_report(ROOT, sheets, summary)
+        probe = summary["windows_scenegraph_discovery"]
+        self.assertEqual((probe["historical_pass"], probe["historical_not_run"]), (182, 180))
+        self.assertEqual((probe["builtin_group"], probe["custom_discovery"]), ("PASS", "FAIL"))
+        self.assertEqual(probe["child_exit"], 0)
+        self.assertEqual(probe["exact_internal_cause"], "NOT_CONFIRMED")
+        self.assertEqual(summary["windows_roku_replay_reported"]["assertions_added"], 0)
+        self.assertEqual(summary["audit_populations"], {"kit_executed": 120})
+        self.assertEqual(summary["windows_roku_synthetic_media"], {"formats_pass": 4})
+        self.assertEqual(len(sheets["Traceability Matrix"]["rows"]), 2)
