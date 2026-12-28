@@ -25,6 +25,10 @@ support = support.replace(routine(support, "StreamFormatForUrl"), routine(player
 support = support.replace("    return template", '    if m.rejectRoute = true then return ""\n    return template');
 support = support.replace('    return {vodUrl: "http://source.invalid/video_media.ts"}',
   '    if m.routeTemplate <> invalid then return {vodUrl:m.routeTemplate}\n    return {vodUrl: "http://source.invalid/video_media.ts"}');
+support = support.replace('    return [{host:"source.invalid", auth:""}]',
+  '    if m.distinctRouteAuth = true then return [{host:"source.invalid", auth:"first"}, {host:"source.invalid", auth:"second"}]\n    return [{host:"source.invalid", auth:""}]');
+support = support.replace(routine(support, "StreamHeaders"),
+  'function StreamHeaders(k as Object, auth as String, license as String) as Object\nreturn {testAuthorization: auth}\nend function');
 const parts = ["TryStartVod", "VodVariantScore"].map((name) => routine(player, name));
 const cases = [
  ["unknown native before unsupported Bridge", 'v = Variant("AV1")\nv.height = 2160\nv.frameRate = 60\nv.bitrateKbps = 10000\nRouteCase("unknown native before unsupported Bridge", false, "bridge.invalid", [Variant("H.265/HEVC"),v],"AV1",1,0)', 3],
@@ -60,6 +64,14 @@ v = Variant("H.264/AVC")
 RouteCase("existing secure HLS stays direct", false, "", [v], "H.264/AVC", 1, 0)
 check_value("Untouched HLS path is not repeated as a second container", 1, m.vodVariants.Count())
 check_value("Already secure route is probed once per authorized entry", 1, m.vodVariants[0].urls.Count())`, 5]);
+  if (phase === "templates-green") {
+    cases.push(["same URL keeps authorized entries distinct", `m.routeTemplate = "https://source.invalid/stream"
+m.distinctRouteAuth = true
+v = Variant("H.264/AVC")
+RouteCase("two authorized contexts stay direct", false, "", [v], "H.264/AVC", 1, 0)
+check_value("Same URL can have two distinct transport contexts", true, m.vodVariants[0].urls.Count() = 2 and m.vodVariants[0].urls[0] = m.vodVariants[0].urls[1])
+check_value("Each index retains its own authorization context", true, m.vodVariants[0].urlHeaders[0].testAuthorization = "first" and m.vodVariants[0].urlHeaders[1].testAuthorization = "second")`, 5]);
+  }
   cases.push(["only mutate primary path and scheme", `m.routeTemplate = "http://source.invalid/resource_media.ts?ref=http://fixture.invalid/sample_media.ts"
 v = Variant("H.264/AVC")
 RouteCase("Declared MP4 can use a path variant", false, "", [v], "H.264/AVC", 1, 0)
