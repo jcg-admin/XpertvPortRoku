@@ -1,0 +1,30 @@
+name: Deuda técnica
+description: Riesgo de ingeniería que requiere seguimiento
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Este issue es una interfaz de seguimiento. El registro aplicable en
+        doc/ y la aprobación de Dirección conservan su autoridad. No adjuntes
+        credenciales, URLs privadas, instalables ni evidencias restringidas.
+  - type: textarea
+    id: scope
+    attributes:
+      label: ¿Cuál es el costo o riesgo de mantener la situación actual?
+      description: Identifica el impacto, las dependencias y el cambio acotado que reduciría el riesgo.
+    validations:
+      required: true
+  - type: input
+    id: trace
+    attributes:
+      label: Referencia de trazabilidad
+      description: Indica requisito o tarea canónica en doc/, si ya existe.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios verificables y evidencia
+      description: >-
+        Distingue las pruebas portables, Windows/net48 y Roku físico.
+        Incluye sólo resultados o enlaces aptos para el repositorio público.
+    validations:
+      required: true
