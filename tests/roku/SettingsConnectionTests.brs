@@ -1,10 +1,13 @@
 function FixtureNetwork() as Object
     return m.device
 end function
-function FixtureInternetStatus() as Boolean
+function FixtureInternetStatus() as Dynamic
     if m.samples = invalid then m.samples = 0
     m.samples = m.samples + 1
     return m.online
+end function
+function FixtureLinkStatus() as Dynamic
+    return m.linked
 end function
 function FixtureVisibility() as Boolean
     return m.shown
@@ -54,7 +57,7 @@ sub Main()
     m.labels = [{},{},{},{}]
     m.bgs = [{},{},{},{}]
     m.status = {}
-    device = {GetInternetStatus:FixtureInternetStatus, online:true, samples:0}
+    device = {GetInternetStatus:FixtureInternetStatus, GetLinkStatus:FixtureLinkStatus, online:true, samples:0}
     m.device = device
     OnSettingsShown({GetData:FixtureVisibility,shown:true})
     check_value("Online means cached Roku status only", "Internet (estado guardado por Roku): con conexión.", m.diagnostic.text)
@@ -89,6 +92,23 @@ sub Main()
         OnSettingsShown({GetData:FixtureVisibility,shown:true})
         check_value("Reopening reads the recovered Roku cache exactly once", 4, device.samples)
         check_value("Reopening displays cached recovery, not live provider status", "Internet (estado guardado por Roku): con conexión.", m.diagnostic.text)
+    end if
+    if m.checkLayerSeparation = true
+        m.device = device
+        m.top.visible = true
+        device.linked = true
+        device.online = false
+        OnSettingsShown({GetData:FixtureVisibility,shown:true})
+        check_value("A local link does not establish Internet", "Red local: con enlace. Internet (estado guardado por Roku): sin conexión.", m.diagnostic.text)
+        device.linked = false
+        device.online = true
+        OnSettingsShown({GetData:FixtureVisibility,shown:true})
+        check_value("An absent link remains distinct from a recovered Internet cache", "Red local: sin enlace. Internet (estado guardado por Roku): con conexión.", m.diagnostic.text)
+        device.linked = true
+        device.online = invalid
+        OnSettingsShown({GetData:FixtureVisibility,shown:true})
+        check_value("An unavailable Internet sample is not a failed connection", "Red local: con enlace. Internet (estado guardado por Roku): no disponible.", m.diagnostic.text)
+        check_value("Local observations do not imply DNS or content status", "Sin observación directa: DNS · HTTP · PortalCore · CDN · Reproductor.", m.observability.text)
     end if
     print "FAILURES=";m.failures
 end sub
