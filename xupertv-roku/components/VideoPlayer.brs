@@ -2034,7 +2034,7 @@ sub OnPosition(event as Object)
     if startupSeekBeforeNotice <> invalid and m.vodStartupSeekAnchor = startupSeekBeforeNotice and m.video.state = "playing"
         ' El primer aviso que alcanza el destino sólo acredita el salto.
         if m.vodStartupSeekSample = invalid
-            if posn >= m.vodStartupSeekAnchor then m.vodStartupSeekSample = posn
+            if Abs(posn - m.vodStartupSeekAnchor) <= 2 then m.vodStartupSeekSample = posn
         else if posn > m.vodStartupSeekSample
             RetireVodWatchdog()
         end if

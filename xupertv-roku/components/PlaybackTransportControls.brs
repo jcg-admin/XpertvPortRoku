@@ -50,9 +50,16 @@ sub SeekBy(secs as Integer)
     end if
     m.vodRetrySeek = invalid
     if m.osdMode = "vod" and m.vodWatchTimer <> invalid
-        if m.vodWatchTimer.watchKind = "buffering" and m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial
-            m.vodRebufferSeekTarget = target
-            m.vodRebufferSeekSample = invalid
+        if m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial
+            if m.vodWatchTimer.watchKind = "buffering"
+                m.vodRebufferSeekTarget = target
+                m.vodRebufferSeekSample = invalid
+            else if m.vodWatchTimer.watchKind = "startup" and target <> posn
+                ' La decisión manual reemplaza una reanudación aún no ejecutada.
+                m.pendingVodSeek = 0
+                m.vodStartupSeekAnchor = target
+                m.vodStartupSeekSample = invalid
+            end if
         end if
     end if
     if target <> posn then m.vodAltProbeProgress = invalid
