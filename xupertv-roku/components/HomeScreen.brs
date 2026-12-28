@@ -2602,6 +2602,8 @@ end sub
 sub OpenVodDetail(item as Object)
     m.vodErrorActive = false
     RetireVodDetailTask()
+    m.vodSeasonRequest = invalid
+    m.vodEpisodeParentId = ""
     m.vodDetailItem = item
     m.vodDetailData = invalid
     m.vodDetailSeries = invalid
@@ -2649,6 +2651,10 @@ end function
 
 sub OnVodDetailResp(event as Object)
     if not TakeVodDetailTask(event) then return
+    if m.vodSeasonRequest <> invalid
+        FinishVodSeasonResponse(event, true)
+        return
+    end if
     data = Api_ParseOp(event.GetData())
     if data = invalid and m.vodDetailTypeFlipped <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
         m.vodDetailTypeFlipped = true
@@ -2660,10 +2666,12 @@ sub OnVodDetailResp(event as Object)
         if ad = invalid then ad = data
         if Type(ad) = "roAssociativeArray"
             m.vodDetailData = ad
-            if m.vodDetailMode = "series" and Type(ad.simpleProgramList) = "roArray"
+            if m.vodDetailMode = "series" and (Type(ad.simpleProgramList) = "roArray" or Type(ad.sameSeasonSeriesList) = "roArray")
                 m.vodDetailSeriesData = ad
                 episodes = []
-                for each ep in ad.simpleProgramList
+                list = ad.simpleProgramList
+                if Type(list) <> "roArray" then list = []
+                for each ep in list
                     if Type(ep) = "roAssociativeArray" and HasPlayableEpisodeId(ep.contentId)
                         if FirstImageUrl(ep) = "" then ep.posterUrl = FirstImageUrl(m.vodDetailSeries)
                         episodes.Push(ep)
@@ -2671,6 +2679,9 @@ sub OnVodDetailResp(event as Object)
                 end for
                 m.vodDetailEpisodes = episodes
                 BuildVodSeasons(episodes)
+                if Type(ad.sameSeasonSeriesList) = "roArray" and m.vodDetailSeries <> invalid
+                    MergeVodSeasonDirectory(m.vodDetailSeasons, ad.sameSeasonSeriesList, SafeStr(m.vodDetailSeries.contentId))
+                end if
             end if
         end if
     end if
@@ -2679,6 +2690,10 @@ sub OnVodDetailResp(event as Object)
 end sub
 sub OnVodDetailError(event as Object)
     if not TakeVodDetailTask(event) then return
+    if m.vodSeasonRequest <> invalid
+        FinishVodSeasonResponse(event, false)
+        return
+    end if
     if m.vodDetailRetried <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
         m.vodDetailRetried = true
         if StartVodDetailRequest(SafeStr(m.vodDetailItem.contentId), SafeStr(m.vodDetailReqType)) then return
@@ -2689,6 +2704,8 @@ end sub
 sub CloseVodDetail()
     RetireVodDetailWarning()
     RetireVodDetailTask()
+    m.vodSeasonRequest = invalid
+    m.vodEpisodeParentId = ""
     RetireVodDetailProbe()
     m.vodDetailMode = ""
     m.vodDetailPoster = invalid
@@ -2864,7 +2881,23 @@ sub RenderVodSeriesDetail(g as Object)
         label.text = SafeStr(m.vodDetailSeasons[i].name) : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
         label.vertAlign = "center" : label.ellipsisText = "..."
     end for
-    eps = m.vodDetailSeasons[m.vodDetailSeasonIdx].episodes
+    season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
+    eps = season.episodes
+    if eps.Count() = 0 and season.seasonId <> invalid
+        status = g.CreateChild("Label")
+        status.translation = [470, 576] : status.width = 1100 : status.height = 48
+        status.font = ThemeFont(20, false) : status.color = THEME_MUTED()
+        if m.vodSeasonRequest <> invalid
+            status.text = "Cargando episodios…"
+        else if season.failed = true
+            status.text = "No se pudieron cargar los episodios. Presiona OK para reintentar."
+        else if season.loaded = true
+            status.text = "No se recibieron episodios para esta temporada."
+        else
+            status.text = "Presiona OK para cargar los episodios."
+        end if
+        return
+    end if
     if m.vodDetailEpisodeIdx >= eps.Count() then m.vodDetailEpisodeIdx = 0
     firstEp = m.vodDetailEpisodeIdx - 3
     if firstEp < 0 then firstEp = 0
@@ -2912,6 +2945,9 @@ sub OpenVodEpisodeDetail(ep as Object)
     RenderVodDetail()
     seriesId = ""
     if m.vodDetailSeries <> invalid then seriesId = SafeStr(m.vodDetailSeries.contentId)
+    season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
+    if HasPlayableEpisodeId(season.seasonId) then seriesId = SafeStr(season.seasonId)
+    m.vodEpisodeParentId = seriesId
     ProbeDetailItemCodec(ep, true, seriesId)
 end sub
 sub ReturnToVodSeriesDetail()
@@ -2927,6 +2963,7 @@ sub StartVodDetailPlayback()
     seriesPlayback = (m.vodDetailMode = "episode")
     seriesId = ""
     if seriesPlayback and m.vodDetailSeries <> invalid then seriesId = SafeStr(m.vodDetailSeries.contentId)
+    if seriesPlayback and SafeStr(m.vodEpisodeParentId) <> "" then seriesId = m.vodEpisodeParentId
     if not seriesPlayback and m.NAV[m.navIdx].id = "history" and it._historySeriesMode = true
         seriesPlayback = true
         seriesId = SafeStr(it._historySeriesContentId)
@@ -2972,6 +3009,64 @@ sub RetireVodDetailWarning()
     dlg.UnobserveField("wasClosed")
     dlg.close = true
 end sub
+sub CancelVodSeasonRequest()
+    if m.vodSeasonRequest = invalid then return
+    m.vodSeasonRequest = invalid
+    RetireVodDetailTask()
+end sub
+
+sub EnterVodSeasonEpisodes()
+    if m.vodSeasonRequest <> invalid or m.vodDetailLoading = true then return
+    season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
+    if season.seasonId = invalid or season.loaded = true
+        if m.vodDetailRegion <> "episodes" then m.vodDetailEpisodeIdx = 0
+        m.vodDetailRegion = "episodes"
+        return
+    end if
+    if m.detailTask <> invalid or m.vodDetailSeries = invalid then return
+    titleId = SafeStr(m.vodDetailSeries.contentId)
+    if titleId = "" then return
+    season.failed = false
+    if not StartVodDetailRequest(season.seasonId, "0")
+        season.failed = true
+        return
+    end if
+    m.vodSeasonRequest = {task:m.detailTask, titleId:titleId, seasonId:season.seasonId, index:m.vodDetailSeasonIdx}
+end sub
+
+sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
+    request = m.vodSeasonRequest
+    m.vodSeasonRequest = invalid
+    if request = invalid or not request.task.IsSameNode(event.GetRoSGNode()) then return
+    if m.vodDetailMode <> "series" or m.vodDetailSeries = invalid then return
+    if SafeStr(m.vodDetailSeries.contentId) <> request.titleId or m.vodDetailSeasonIdx <> request.index then return
+    season = m.vodDetailSeasons[request.index]
+    if season = invalid or season.seasonId <> request.seasonId then return
+    season.failed = true
+    if hasResponse
+        data = Api_ParseOp(event.GetData())
+        if Type(data) = "roAssociativeArray"
+            ad = data.assetData
+            if ad = invalid then ad = data
+            if Type(ad) = "roAssociativeArray" and (ad.contentId = invalid or (HasPlayableEpisodeId(ad.contentId) and SafeStr(ad.contentId) = request.seasonId)) and IsAvailableVodSeasonRow(ad) and Type(ad.simpleProgramList) = "roArray"
+                episodes = []
+                for each ep in ad.simpleProgramList
+                    if Type(ep) = "roAssociativeArray" and HasPlayableEpisodeId(ep.contentId) and IsAvailableVodSeasonRow(ep)
+                        if FirstImageUrl(ep) = "" then ep.posterUrl = FirstImageUrl(m.vodDetailSeries)
+                        episodes.Push(ep)
+                    end if
+                end for
+                season.episodes = episodes
+                season.loaded = true
+                season.failed = false
+                m.vodDetailEpisodeIdx = 0
+                m.vodDetailRegion = "episodes"
+            end if
+        end if
+    end if
+    RenderVodDetail()
+end sub
+
 function HandleVodDetailKey(key as String) as Boolean
     if m.vodErrorActive then return HandleVodErrorKey(key)
     if m.vodDetailMode = "movie" or m.vodDetailMode = "episode"
@@ -2989,17 +3084,20 @@ function HandleVodDetailKey(key as String) as Boolean
     end if
     if m.vodDetailSeasons.Count() = 0 then return true
     if key = "left"
+        CancelVodSeasonRequest()
         m.vodDetailRegion = "seasons"
     else if key = "right"
-        m.vodDetailRegion = "episodes"
+        EnterVodSeasonEpisodes()
     else if key = "up"
         if m.vodDetailRegion = "seasons" and m.vodDetailSeasonIdx > 0
+            CancelVodSeasonRequest()
             m.vodDetailSeasonIdx = m.vodDetailSeasonIdx - 1 : m.vodDetailEpisodeIdx = 0
         else if m.vodDetailRegion = "episodes" and m.vodDetailEpisodeIdx > 0
             m.vodDetailEpisodeIdx = m.vodDetailEpisodeIdx - 1
         end if
     else if key = "down"
         if m.vodDetailRegion = "seasons" and m.vodDetailSeasonIdx < m.vodDetailSeasons.Count() - 1
+            CancelVodSeasonRequest()
             m.vodDetailSeasonIdx = m.vodDetailSeasonIdx + 1 : m.vodDetailEpisodeIdx = 0
         else if m.vodDetailRegion = "episodes"
             eps = m.vodDetailSeasons[m.vodDetailSeasonIdx].episodes
@@ -3007,8 +3105,7 @@ function HandleVodDetailKey(key as String) as Boolean
         end if
     else if key = "OK"
         if m.vodDetailRegion = "seasons"
-            m.vodDetailRegion = "episodes"
-            m.vodDetailEpisodeIdx = 0
+            EnterVodSeasonEpisodes()
         else
             eps = m.vodDetailSeasons[m.vodDetailSeasonIdx].episodes
             if m.vodDetailEpisodeIdx >= 0 and m.vodDetailEpisodeIdx < eps.Count()
