@@ -12,10 +12,15 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "roster-red", "roster-green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/VideoPlayer.brs");
+const roster = phase.startsWith("roster-");
+const audio = read("components/NativeAudioPreference.brs");
 const parts = [
+  `function CheckAudioMenuRoster() as Boolean\nreturn ${roster}\nend function`,
+  ...(roster ? [routine(player, "VodVariantAudioTokens"), routine(audio, "NativeAudioOrdinalMetadataMatches"),
+    ...["AudioTokenPenalty", "SplitVodAudioMetadata"].map(name => routine(read("source/VodAudioPreference.brs"), name))] : []),
   ...["GetAudioChoices", "GetActiveAudioTrackId"].map((name) => routine(player, name)),
   read("source/NativeAudioTracks.brs"),
   routine(read("source/ChannelUtilities.brs"), "SafeStr"),
@@ -32,10 +37,12 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, [phase === "red" ? "FAIL" : "PASS", "PASS", "PASS"]);
+  const expected = [phase === "red" ? "FAIL" : "PASS", "PASS", "PASS"];
+  if (roster) expected.push(...(phase === "roster-red" ? ["PASS", "FAIL", "FAIL"] : Array(3).fill("PASS")));
+  assert.deepEqual(outcomes, expected);
   const fails = outcomes.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${3-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${expected.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
