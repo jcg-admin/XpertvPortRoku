@@ -48,8 +48,9 @@ class PrivateLabTests(unittest.TestCase):
 
     def invoke(self, output=None, **changes):
         env = {key: value for key, value in os.environ.items()
-               if key not in {"GITHUB_ACTIONS", "GITHUB_RUN_ID"}}
-        env.update(PYTHON=str(self.python), TRACE=str(self.trace), **changes)
+               if key != "XPR_EXECUTION_LANE"}
+        env.update(PYTHON=str(self.python), TRACE=str(self.trace), XPR_EXECUTION_LANE="private")
+        env.update(changes)
         return subprocess.run(
             ["sh", self.script, REVISION, self.evidence, self.contract, DIGEST,
              self.out if output is None else output],
@@ -76,9 +77,9 @@ class PrivateLabTests(unittest.TestCase):
                 self.assertEqual(self.trace.read_text().splitlines(), calls)
                 self.trace.unlink()
 
-    def test_refuses_ci_and_checkout_custody_before_running_gate(self):
-        for output, env in ((self.out, {"GITHUB_ACTIONS": "true"}),
-                            (self.out, {"GITHUB_RUN_ID": "99"}),
+    def test_refuses_non_private_lanes_and_checkout_custody_before_gate(self):
+        for output, env in ((self.out, {"XPR_EXECUTION_LANE": "public"}),
+                            (self.out, {"XPR_EXECUTION_LANE": ""}),
                             (self.repo / "inside.zip", {}),
                             ("relative.zip", {})):
             with self.subTest(output=output, env=env):
