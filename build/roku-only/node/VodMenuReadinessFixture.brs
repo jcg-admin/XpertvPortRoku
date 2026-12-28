@@ -5,6 +5,7 @@ function HasFixtureField(field as String) as Boolean
     return false
 end function
 sub FlashAV(value as String)
+    m.fixtureNotice = value
 end sub
 sub LoadSub(value as String)
     m.loadedSubtitles = m.loadedSubtitles + 1
@@ -41,12 +42,12 @@ sub Main()
     slb = { cdn_list:[{ tag:"vod", main_addr:"source.invalid", url_list:[{ url:"fixture-cdn", tag:"free" }] }] }
     OnVodLicResp(VodPortalNotice(m.licTask, license))
     quality = GetQualityChoices()
-    check_value("Provisional license cannot expose an executable quality", "none", quality[0].kind)
+    check_value("Provisional license cannot expose an executable quality", true, quality[0].kind <> "variant")
     check_value("Provisional license cannot expose an external caption", 1, GetSubChoices().Count())
     OnVodSlbResp(VodPortalNotice(m.slbTask, slb))
     check_value("Current pair prepares a route without changing title", true, m.directCalls = 1 and m.vodVariants[0].urls.Count() > 0 and m.top.vodContentId = "fixture-title")
     m.probeTask = VodPortalTask("active-probe")
-    check_value("Pending probe hides a second quality selection", "none", GetQualityChoices()[0].kind)
+    check_value("Pending probe hides a second quality selection", true, GetQualityChoices()[0].kind <> "variant")
     check_value("Pending probe hides external captions until installed", 1, GetSubChoices().Count())
     target = 0
     if m.vodVariantIdx = 0 then target = 1
@@ -81,6 +82,7 @@ sub Main()
     end if
     if CheckManualTrackOwnership() then CheckStaleManualTracks()
     if CheckCaptionSourceOwner() then CheckPendingCaptionSourceOwnership()
+    if CheckPendingVodMenu() then CheckTransitionQualityAndAudio()
     print "FAILURES="; m.failures
 end sub
 
@@ -150,4 +152,34 @@ sub CheckPendingCaptionSourceOwnership()
     m.vodFallbackTimer = {control:"start"}
     ApplySubChoice({kind:"off"})
     check_value("An explicit Off remains available while the source changes", true, m.video.subtitleTrack = "" and m.video.globalCaptionMode = "Off" and m.nativeSubTrack = "")
+end sub
+
+sub CheckTransitionQualityAndAudio()
+    StartMenuFixture()
+    m.menuMode = "vod"
+    m.screenModeIdx = 0
+    m.subSizeIdx = 0
+    m.subOffset = 0
+    m.vodVariants = [{mediaCode:"high", height:1080}, {mediaCode:"low", height:720}]
+    m.vodVariantIdx = 0
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.probeTask = VodPortalTask("replacement")
+    q = GetQualityChoices()
+    a = GetAudioChoices()
+    check_value("A pending replacement cannot assert that one quality is available", true, q.Count() = 1 and q[0].kind = "pending" and q[0].label = "Actualizando calidad…")
+    check_value("The audio list does not call a pending inventory the default", true, a.Count() = 1 and a[0].kind = "pending" and a[0].label = "Actualizando pistas…")
+    rows = BuildPlayerMenuRows()
+    check_value("The main rows present the same pending quality and audio labels", true, rows[1].val = "Actualizando calidad…" and rows[2].val = "Actualizando pistas…")
+    m.probeTask = invalid
+    m.vodSourceInstalled = true
+    m.playbackUiState = "loading"
+    check_value("Installing content is not completion of the menu inventory", true, GetQualityChoices()[0].kind = "pending" and GetAudioChoices()[0].kind = "pending")
+    m.playbackUiState = "playing"
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    q = GetQualityChoices()
+    check_value("Two current variants reappear with their true cardinality", true, q.Count() = 2 and q[0].kind = "variant" and Instr(1, q[0].label, "Única disponible") = 0)
+    m.vodVariants = [{mediaCode:"high", height:1080}]
+    q = GetQualityChoices()
+    a = GetAudioChoices()
+    check_value("A settled single variant and native default still retain their labels", true, q.Count() = 1 and Instr(1, q[0].label, "Única disponible") > 0 and a[0].label = "Por defecto")
 end sub

@@ -10,7 +10,7 @@ function routine(data, name) {
   return code;
 }
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual", "probe-stop", "caption-red", "caption", "track-owner-red", "track-owner-green", "caption-owner-red", "caption-owner-green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual", "probe-stop", "caption-red", "caption", "track-owner-red", "track-owner-green", "caption-owner-red", "caption-owner-green", "pending-menu-red", "pending-menu-green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -20,6 +20,17 @@ const parts = ["OnVodSlbResp", "OnVodLicResp", "DetachVodPortalTask", "FailVodPo
 let oldFixture = here("../../../.agents/workspace/product-characterization/runs/coord-hevc-route-gate/doubles.brs")
   .split("sub Main()")[0];
 const taskFixture = here("VodPortalHandoffFixture.brs").split("sub Main()")[0];
+const pendingMenu = phase.startsWith("pending-menu-");
+if (player.includes("function VodMenuSourcePending(")) parts.push(routine(player, "VodMenuSourcePending"));
+parts.push(`function CheckPendingVodMenu() as Boolean\nreturn ${pendingMenu}\nend function`);
+if (pendingMenu) {
+  const rows = read("components/PlaybackMenuRows.brs");
+  parts.push(...["ActiveLabelOf", "BuildPlayerMenuRows"].map(name => routine(rows, name)),
+    ...["GetAudioChoices", "GetActiveAudioTrackId", "ApplySubItemChoice", "SubSizeConfigs"].map(name => routine(player, name)),
+    routine(read("components/VideoViewportLayout.brs"), "ScreenFormats"),
+    routine(read("source/VisualTheme.brs"), "Tern"),
+    read("source/NativeAudioTracks.brs"));
+}
 const captions = read("components/CaptionTrackSelection.brs");
 parts.push(routine(captions, "GetSubChoices"), routine(captions, "ApplySubChoice"));
 if (captions.includes("function CaptionFieldText(")) parts.push(routine(captions, "CaptionFieldText"));
@@ -107,10 +118,11 @@ try {
       ...Array(2).fill(phase === "bounded-red" ? "FAIL" : "PASS")] : []),
     ...(manual ? ["PASS", phase === "manual-red" ? "FAIL" : "PASS", "PASS"] : []),
     ...(trackOwner ? (phase === "track-owner-red" ? ["FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(5).fill("PASS")) : []),
+    ...(pendingMenu ? (phase === "pending-menu-red" ? ["FAIL","FAIL","FAIL","FAIL","PASS","PASS"] : Array(6).fill("PASS")) : []),
     ...(captionOwner ? (phase === "caption-owner-red" ? ["FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(5).fill("PASS")) : []),
     ...(caption ? [...Array(2).fill(phase === "caption-red" ? "FAIL" : "PASS"), "PASS"] : []),
   ]);
-  assert.match(run.stdout, phase === "red" ? /FAILURES= 6\s*$/ : phase === "progress-red" ? /FAILURES= 3\s*$/ : phase === "bounded-red" ? /FAILURES= 4\s*$/ : phase === "manual-red" ? /FAILURES= 1\s*$/ : phase === "track-owner-red" ? /FAILURES= 3\s*$/ : phase === "caption-owner-red" ? /FAILURES= 3\s*$/ : phase === "caption-red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
+  assert.match(run.stdout, phase === "red" ? /FAILURES= 6\s*$/ : phase === "progress-red" ? /FAILURES= 3\s*$/ : phase === "bounded-red" ? /FAILURES= 4\s*$/ : phase === "manual-red" ? /FAILURES= 1\s*$/ : phase === "track-owner-red" ? /FAILURES= 3\s*$/ : phase === "pending-menu-red" ? /FAILURES= 4\s*$/ : phase === "caption-owner-red" ? /FAILURES= 3\s*$/ : phase === "caption-red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
