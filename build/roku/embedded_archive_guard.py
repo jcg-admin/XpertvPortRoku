@@ -1,5 +1,6 @@
 """Valida estructura e identidad acotadas de ZIP embebidos, sólo en memoria."""
 
+from collections.abc import Mapping
 from hashlib import sha256
 from io import BytesIO
 from pathlib import PurePosixPath
@@ -49,22 +50,43 @@ def scan_members(archive):
     return members
 
 
-def verify_crc(archive, members):
-    """Lee en fragmentos y comprueba CRC sin extraer ni generar archivos."""
-    for entry in members.values():
-        seen = 0
-        with archive.open(entry) as stream:
-            while block := stream.read(CHUNK_BYTES):
-                seen += len(block)
-                if seen > entry.file_size:
-                    raise ValueError("Embedded archive member exceeds its declared size")
-        if seen != entry.file_size:
-            raise ValueError("Embedded archive member size differs")
+def check_inventory(members, expected):
+    """Comprueba rutas y tamaños autorizados sin leer todavía el contenido."""
+    if not isinstance(expected, Mapping) or members.keys() != expected.keys():
+        raise ValueError("Embedded archive inventory paths differ")
+    for name, entry in members.items():
+        record = expected[name]
+        if (not isinstance(record, dict) or record.keys() != {"bytes", "sha256"}
+                or type(record["bytes"]) is not int or record["bytes"] != entry.file_size):
+            raise ValueError("Embedded archive inventory size or record differs")
+        if not isinstance(record["sha256"], str) or not re.fullmatch(r"[a-f0-9]{64}", record["sha256"]):
+            raise ValueError("Invalid expected embedded archive inventory digest")
+
+
+def verify_member(archive, entry, expected_sha256):
+    """Coteja CRC, longitud y SHA-256 por fragmentos sin extraer archivos."""
+    digest = sha256()
+    seen = 0
+    with archive.open(entry) as stream:
+        while block := stream.read(CHUNK_BYTES):
+            seen += len(block)
+            if seen > entry.file_size:
+                raise ValueError("Embedded archive member exceeds its declared size")
+            digest.update(block)
+    if seen != entry.file_size:
+        raise ValueError("Embedded archive member size differs")
+    if digest.hexdigest() != expected_sha256:
+        raise ValueError("Embedded archive inventory digest differs")
 
 
 def inspect_embedded_archives(outer_bytes, receipt, *, expected_revision, expected_version,
-                              expected_sha256, expected_provider_files):
-    """Inspecciona un ZIP exterior y un único ZIP interior, sin otorgar autoridad."""
+                              expected_sha256, expected_provider_files,
+                              expected_app_inventory, expected_library_inventory):
+    """Coteja los dos ZIP con inventarios esperados, sin otorgar autoridad.
+
+    La receta llamante debe obtener los inventarios de una fuente independiente.
+    Este control no autentica al llamante ni concede permiso de distribución.
+    """
     if not isinstance(outer_bytes, bytes) or not 0 < len(outer_bytes) <= MAX_ARCHIVE_BYTES:
         raise ValueError("Invalid or oversized outer embedded archive")
     try:
@@ -72,6 +94,9 @@ def inspect_embedded_archives(outer_bytes, receipt, *, expected_revision, expect
             app = scan_members(outer)
             if app.keys() != HOST_MEMBERS | {LIBRARY_MEMBER}:
                 raise ValueError("Expected exact app members and one embedded-library slot")
+            check_inventory(app, expected_app_inventory)
+            if expected_app_inventory[LIBRARY_MEMBER]["sha256"] != expected_sha256:
+                raise ValueError("Embedded slot inventory digest differs from pinned library")
             plan = plan_embedded_library(
                 outer.read(app[LIBRARY_MEMBER]), receipt,
                 expected_revision=expected_revision, expected_version=expected_version,
@@ -86,6 +111,7 @@ def inspect_embedded_archives(outer_bytes, receipt, *, expected_revision, expect
                 if (not NESTED_REQUIRED <= library.keys()
                         or any(not admitted(name) or name in NESTED_BLOCKED for name in library)):
                     raise ValueError("Missing or unexpected nested library member")
+                check_inventory(library, expected_library_inventory)
                 manifest = nested.read(library["manifest"])
                 root = nested.read(library[NESTED_ROOT])
                 names = {MANIFEST_PATH: sha256(manifest).hexdigest(), ROOT_PATH: sha256(root).hexdigest()}
@@ -94,8 +120,11 @@ def inspect_embedded_archives(outer_bytes, receipt, *, expected_revision, expect
                 if roku_version_text(manifest.decode("utf-8")) != expected_version:
                     raise ValueError("Nested library version differs from expected release")
                 provider = inspect_provider(manifest, root)
-                verify_crc(nested, library)
-            verify_crc(outer, {name: entry for name, entry in app.items() if name != LIBRARY_MEMBER})
+                for name, entry in library.items():
+                    verify_member(nested, entry, expected_library_inventory[name]["sha256"])
+            for name, entry in app.items():
+                if name != LIBRARY_MEMBER:
+                    verify_member(outer, entry, expected_app_inventory[name]["sha256"])
     except (BadZipFile, RuntimeError, EOFError, NotImplementedError, zlib.error) as error:
         raise ValueError("Invalid embedded ZIP structure or member data") from error
     return dict(

@@ -27,6 +27,10 @@ def fixture_zip(entries):
     return stream.getvalue()
 
 
+def fixture_inventory(entries):
+    return {name: {"bytes": len(data), "sha256": sha256(data).hexdigest()} for name, data in entries}
+
+
 class EmbeddedArchiveGuardTest(unittest.TestCase):
     def setUp(self):
         self.revision = "1" * 40
@@ -53,15 +57,21 @@ class EmbeddedArchiveGuardTest(unittest.TestCase):
             "xupertv-lib/src/components/LibraryRoot.xml": sha256(ROOT_XML).hexdigest(),
         }
 
-    def inspect(self, outer, library=None, provider_files=None):
+    def inspect(self, outer, library=None, provider_files=None, *,
+                app_inventory=None, library_inventory=None):
         expected, receipt = self.expected, self.receipt
         if library is not None:
             expected = sha256(library).hexdigest()
             receipt = {**receipt, "sha256": expected}
+        if app_inventory is None:
+            app_inventory = fixture_inventory(self.outer_entries[:-1] + [(SLOT, library or self.library)])
+        if library_inventory is None:
+            library_inventory = fixture_inventory(self.inner_entries)
         return inspect_embedded_archives(
             fixture_zip(outer), receipt, expected_revision=self.revision,
             expected_version=self.version, expected_sha256=expected,
             expected_provider_files=self.provider_files if provider_files is None else provider_files,
+            expected_app_inventory=app_inventory, expected_library_inventory=library_inventory,
         )
 
     def test_valid_structural_evidence_never_authorizes(self):
@@ -139,7 +149,11 @@ class EmbeddedArchiveGuardTest(unittest.TestCase):
                 }
                 with self.assertRaisesRegex(ValueError, "library provider|LibraryRoot Group"):
                     self.inspect(self.outer_entries[:-1] + [(SLOT, nested)], library=nested,
-                                 provider_files=matched)
+                                 provider_files=matched,
+                                 library_inventory=fixture_inventory([
+                                     ("manifest", manifest), ("components/LibraryRoot.xml", group),
+                                     self.inner_entries[2],
+                                 ]))
 
     def test_manipulated_host_script_with_valid_zip_crc_is_rejected(self):
         script = "components/BootstrapScene/BootstrapScene.brs"
@@ -153,3 +167,19 @@ class EmbeddedArchiveGuardTest(unittest.TestCase):
         nested = fixture_zip(modified)
         with self.assertRaisesRegex(ValueError, "inventory digest"):
             self.inspect(self.outer_entries[:-1] + [(SLOT, nested)], library=nested)
+
+    def test_rejects_missing_extra_wrong_size_and_malformed_inventory(self):
+        expected = fixture_inventory(self.outer_entries)
+        for inventory in (
+            {name: value for name, value in expected.items() if name != "manifest"},
+            {**expected, "images/extra.jpg": expected["manifest"]},
+            {**expected, "manifest": {**expected["manifest"], "bytes": 1}},
+            {**expected, "manifest": {**expected["manifest"], "bytes": True}},
+            {**expected, "manifest": {**expected["manifest"], "sha256": ""}},
+        ):
+            with self.subTest(inventory=inventory), self.assertRaises(ValueError):
+                self.inspect(self.outer_entries, app_inventory=inventory)
+        wrong_nested = fixture_inventory(self.inner_entries)
+        wrong_nested["manifest"]["bytes"] += 1
+        with self.assertRaisesRegex(ValueError, "inventory size"):
+            self.inspect(self.outer_entries, library_inventory=wrong_nested)
