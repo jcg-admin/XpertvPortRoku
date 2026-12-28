@@ -19,9 +19,9 @@ try {
   const file = join(temp, "Probe.brs");
   const fixtures = ["VodScoreCapabilityTests.brs", "check_value.brs"].map(name =>
     readFileSync(new URL(name, tests), "utf8"));
-  writeFileSync(file, [routine("components/VideoPlayer.brs", "VodVariantScore"),
+  writeFileSync(file, [routine("components/VideoPlayer/VideoPlayer.brs", "VodVariantScore"),
     routine("source/HardwareCapabilities.brs", "Hardware_CodecSupported"),
-    ...(readFileSync(join(source, "components/VideoPlayer.brs"), "utf8").includes("Hardware_VariantSupported(")
+    ...(readFileSync(join(source, "components/VideoPlayer/VideoPlayer.brs"), "utf8").includes("Hardware_VariantSupported(")
       ? [routine("source/HardwareCapabilities.brs", "Hardware_VariantSupported")] : []),
     routine("source/ChannelUtilities.brs", "SafeStr"), ...fixtures].join("\n"));
   const run = spawnSync(resolve(interpreter), ["-r", temp, file], {encoding:"utf8", timeout:15000});

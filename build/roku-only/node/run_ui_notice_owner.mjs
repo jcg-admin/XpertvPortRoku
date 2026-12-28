@@ -11,7 +11,7 @@ const player = phase.startsWith("player-");
 const catalogTransfer = phase === "catalog-transfer-green";
 const component = player ? "VideoPlayer" : "HomeScreen";
 const names = player ? ["FlashAV", "HideAV"] : ["ShowUiNotice", "OnUiNoticeHide"];
-const app = readFileSync(join(source, "components", component + ".brs"), "utf8");
+const app = readFileSync(join(source, "components", player ? "VideoPlayer/VideoPlayer.brs" : "HomeScreen.brs"), "utf8");
 if (player && app.includes("sub ClearAvFeedback(")) names.push("ClearAvFeedback");
 if (catalogTransfer) names.push("SetSection");
 const code = names.map(name => {

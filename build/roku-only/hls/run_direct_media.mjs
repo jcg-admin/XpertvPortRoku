@@ -66,7 +66,7 @@ try {
     {path:"/fmp4/index.m3u8", format:"hls", transport:"hls_fmp4"},
     {path:"/progressive.ts", format:"ts", transport:"progressive_mpegts"},
   ];
-  const source = readFileSync(join(root,"xupertv-roku/components/VideoPlayer.brs"),"utf8");
+  const source = readFileSync(join(root,"xupertv-roku/components/VideoPlayer/VideoPlayer.brs"),"utf8");
   const routine = source.match(/^function StreamFormatForUrl\([^\n]*\)[\s\S]*?^end function/im);
   assert.ok(routine);
   const probe = join(work,"probe");

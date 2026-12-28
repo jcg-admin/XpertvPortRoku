@@ -12,7 +12,7 @@ function routine(data, name) {
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green"].includes(phase));
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
-const player = readFileSync(join(source, "components/VideoPlayer.brs"), "utf8");
+const player = readFileSync(join(source, "components/VideoPlayer/VideoPlayer.brs"), "utf8");
 let fixture = here("TerminalVideoRenewalFixture.brs").split("sub Main()")[0];
 fixture = fixture.replace(routine(fixture, "ShowOSD"), "");
 const parts = [

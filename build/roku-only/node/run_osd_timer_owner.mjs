@@ -20,7 +20,7 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const parts = [routine(player, "HideOSD"),
   readFileSync(new URL("osd_timer_owner_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];

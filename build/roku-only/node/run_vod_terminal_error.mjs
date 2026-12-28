@@ -20,7 +20,7 @@ const retry = phase === "home-retry";
 const fixture = readFileSync(new URL("VodTerminalErrorFixture.brs", import.meta.url), "utf8");
 const startVod = retry ? routine(home, "StartVodPlayback") : "";
 if (retry) {
-  const xml = readFileSync(join(source, "components/VideoPlayer.xml"), "utf8");
+  const xml = readFileSync(join(source, "components/VideoPlayer/VideoPlayer.xml"), "utf8");
   assert.match(xml, /<field id="vodContentId"[^>]*alwaysNotify="true"/);
   const trigger = startVod.indexOf("m.player.vodContentId =");
   for (const field of ["columnId", "vodSeriesContentId"]) {

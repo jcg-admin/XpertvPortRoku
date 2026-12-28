@@ -20,13 +20,13 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/playback/subtitles/SubtitleTask.brs");
+const player = read("components/VideoPlayer/subtitles/SubtitleTask.brs");
 const ordering = phase.startsWith("order-");
 const fraction = phase.startsWith("fraction-");
 const parts = [routine(player, "ParseSrt"), routine(player, "ParseBlock"), routine(player, "HmsToSec"),
   `function CheckCueOrdering() as Boolean\nreturn ${ordering}\nend function`,
   `function CheckCueFraction() as Boolean\nreturn ${fraction}\nend function`,
-  ...(ordering || fraction ? [routine(read("components/ApplicationSubtitles.brs"), "RenderSubAt")] : []),
+  ...(ordering || fraction ? [routine(read("components/VideoPlayer/subtitles/ApplicationSubtitles.brs"), "RenderSubAt")] : []),
   `function CheckCueClockRange() as Boolean\nreturn ${phase.startsWith("clock-")}\nend function`,
   `function CheckTimingBoundary() as Boolean\nreturn ${phase.startsWith("boundary-")}\nend function`,
   `function CheckBlankCue() as Boolean\nreturn ${phase.startsWith("blank-")}\nend function`,

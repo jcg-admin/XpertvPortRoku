@@ -14,9 +14,9 @@ function routine(data, symbol) {
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "roster-red", "roster-green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
-const player = read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const roster = phase.startsWith("roster-");
-const audio = read("components/NativeAudioPreference.brs");
+const audio = read("components/VideoPlayer/audio/NativeAudioPreference.brs");
 const parts = [
   ...(player.includes("function VodMenuSourcePending(") ? [routine(player, "VodMenuSourcePending")] : []),
   `function CheckAudioMenuRoster() as Boolean\nreturn ${roster}\nend function`,

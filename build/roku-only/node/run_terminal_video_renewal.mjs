@@ -14,7 +14,7 @@ function routine(data, symbol) {
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red-transaction", "red-retry-scope", "green", "handoff", "red-context", "context"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
-const player = read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const launch = routine(player, "PlayUrl");
 const playWrite = 'm.video.control = "play"';
 assert.equal(launch.split(playWrite).length, 2);

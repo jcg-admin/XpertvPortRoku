@@ -14,8 +14,8 @@ for (const name of ["BridgeTask", "OtaKitTask"]) {
   }
 }
 const factory = read("source/VideoBridgeFactory.brs");
-assert.match(read("components/VideoPlayer.xml"), /pkg:\/source\/VideoBridgeFactory\.brs/);
-const player = read("components/VideoPlayer.brs");
+assert.match(read("components/VideoPlayer/VideoPlayer.xml"), /pkg:\/source\/VideoBridgeFactory\.brs/);
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const callbacks = ["TryStartVodViaBridge", "StopPcBridge"].map((name) => {
   const code = player.match(new RegExp(`^sub ${name}\\([^\\n]*\\n[\\s\\S]*?^end sub`, "m"))?.[0];
   assert.ok(code, name);

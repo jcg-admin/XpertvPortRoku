@@ -20,10 +20,10 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const renderRegistration = player.match(/^ *RememberSubtitleMenu\(\)$/m)?.[0] ?? "";
 const pause = player.includes("TogglePlaybackPause(") ? (() => {
-  const transport = readFileSync(join(source, "components/PlaybackTransportControls.brs"), "utf8");
+  const transport = readFileSync(join(source, "components/VideoPlayer/PlaybackTransportControls.brs"), "utf8");
   return [routine(transport, "TogglePlaybackPause"), routine(transport, "PlaybackTransportAdmitted"), "sub FlashAV(message as String)\nend sub"];
 })() : [];
 const parts = [...pause, routine(player, "HandleMenuKey"), routine(player, "AudioKeyPart"),

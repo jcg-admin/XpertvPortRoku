@@ -8,14 +8,14 @@ import { join, resolve } from "node:path";
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green"].includes(phase));
 const read = name => readFileSync(join(source, "components", name), "utf8");
-const xml = read("VideoPlayer.xml");
+const xml = read("VideoPlayer/VideoPlayer.xml");
 assert.match(xml, /<Label id="subShadow" translation="\[142,812\]" width="1636" height="156"/);
 assert.match(xml, /<Poster id="vodCoverFrame"[^>]*translation="\[64,676\]"/);
 const routine = read("ApplicationSubtitles.brs").match(
   /^sub OnVodOsdVisibilityChanged\([^\r\n]*\)[\s\S]*?^end sub\b/m);
 if (phase === "green") {
   assert.ok(routine);
-  assert.match(read("VideoPlayer.brs"),
+  assert.match(read("VideoPlayer/VideoPlayer.brs"),
     /m\.osd\.ObserveField\("visible", "OnVodOsdVisibilityChanged"\)/);
 }
 const brsCode = [

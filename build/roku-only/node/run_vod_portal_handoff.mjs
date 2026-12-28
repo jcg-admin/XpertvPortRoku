@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green"].includes(phase));
-const player = readFileSync(join(source, "components/VideoPlayer.brs"), "utf8");
+const player = readFileSync(join(source, "components/VideoPlayer/VideoPlayer.brs"), "utf8");
 const symbols = ["OnVodSlbResp", "OnVodLicResp", "OnVodStreamError", "TryStartVod", "VodVariantScore"];
 const routines = [];
 for (const name of [...symbols, "DetachVodPortalTask", "FailVodPortalSelection"]) {
@@ -20,7 +20,7 @@ if (player.includes("Hardware_VariantSupported(")) {
   assert.ok(variantRule, "Hardware_VariantSupported");
   routines.push(variantRule[0]);
 }
-const watchdog = readFileSync(join(source, "components/VodPlaybackWatchdog.brs"), "utf8");
+const watchdog = readFileSync(join(source, "components/VideoPlayer/vod/VodPlaybackWatchdog.brs"), "utf8");
 const retire = watchdog.match(/^sub RetireVodWatchdog\([^\n]*\n[\s\S]*?^end sub/m)?.[0];
 assert.ok(retire);
 routines.push(retire);

@@ -20,7 +20,7 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const pathMode = phase.startsWith("path-");
 const parts = [routine(player, "OnVodUrlSet"), routine(player, "StreamFormatForUrl"),
   readFileSync(new URL(pathMode ? "MediaRelativePathFixture.brs" : "MediaPathFormatFixture.brs",

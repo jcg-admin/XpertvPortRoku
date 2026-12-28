@@ -14,7 +14,7 @@ function routine(data, symbol) {
 const [source, brs, phase] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
-const player = read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const parts = [
   ...["OnSlbResp", "OnLicResp", "OnStreamError", "TryStartPlayback"].map((name) => routine(player, name)),
   ...["SafeStr", "IsValidStr"].map((name) => routine(read("source/ChannelUtilities.brs"), name)),

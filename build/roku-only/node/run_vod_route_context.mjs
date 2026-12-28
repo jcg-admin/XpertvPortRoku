@@ -20,12 +20,12 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const path = join(source, "components/VodSourceProbe.brs");
-const probe = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
+const path = join(source, "components/VideoPlayer/vod/VodSourceProbe.brs");
+const probe = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer/VideoPlayer.brs");
 const budget = phase.startsWith("budget-");
 const producer = phase === "producer" || budget;
 const parts = producer
-  ? [routine(read("components/playback/vod/VodProbeTask.brs"), "Probe").replace('CreateObject("roTimespan")', budget ? "FixtureTimeSpan()" : 'CreateObject("roTimespan")')]
+  ? [routine(read("components/VideoPlayer/vod/VodProbeTask.brs"), "Probe").replace('CreateObject("roTimespan")', budget ? "FixtureTimeSpan()" : 'CreateObject("roTimespan")')]
   : [routine(probe, "OnVodHostPicked"), routine(probe, "PlayVodUrlAt")];
 const route = phase.startsWith("route-");
 if (!producer) parts.push(`function CheckPerRouteHandoff() as Boolean\nreturn ${route}\nend function`);
@@ -38,7 +38,7 @@ if (!producer) parts.push(`function CheckEmptyOwnedRoute() as Boolean\nreturn ${
 if (!producer) parts.push(`function CheckExplicitRejection() as Boolean\nreturn ${rejected}\nend function`);
 if (!producer) parts.push(`function CheckObservedRouteFormat() as Boolean\nreturn ${observed}\nend function`);
 if (!producer && probe.includes("StreamFormatForUrl(")) {
-  parts.push(routine(read("components/VideoPlayer.brs"), "StreamFormatForUrl"));
+  parts.push(routine(read("components/VideoPlayer/VideoPlayer.brs"), "StreamFormatForUrl"));
 }
 if (budget) parts.push(`function CheckReducedProbeBudget() as Boolean\nreturn ${phase === "budget-remainder"}\nend function`);
 const fixture = budget ? "VodProbeBudgetFixture.brs" : producer ? "VodProbeSelectionFixture.brs" : "VodRouteContextFixture.brs";

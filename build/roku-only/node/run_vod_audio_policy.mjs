@@ -20,7 +20,7 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const policy = player.includes("function AudioTokenPenalty(")
   ? [routine(player, "AudioTokenPenalty"), routine(player, "VodAudioPenalty")]
   : [read("source/VodAudioPreference.brs")];

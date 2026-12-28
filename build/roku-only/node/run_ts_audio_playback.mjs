@@ -14,8 +14,8 @@ function routine(data, symbol) {
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "deadline-red", "deadline-green"].includes(phase), "Usage: node run_ts_audio_playback.mjs SOURCE BRS");
 const read = (path) => readFileSync(join(source, path), "utf8");
-const player = read("components/TsAudioPlayback.brs");
-const watchdog = read("components/VodPlaybackWatchdog.brs");
+const player = read("components/VideoPlayer/audio/TsAudioPlayback.brs");
+const watchdog = read("components/VideoPlayer/vod/VodPlaybackWatchdog.brs");
 const parts = [
   ...["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"].map((name) =>
     routine(watchdog, name).replace('CreateObject("roSGNode", "Timer")', "MakeTsWatchTimer()")),

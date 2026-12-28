@@ -20,17 +20,17 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
-const projectionPath = join(source, "components/PlaybackStatusProjection.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
+const projectionPath = join(source, "components/VideoPlayer/PlaybackStatusProjection.brs");
 const projection = existsSync(projectionPath) ? readFileSync(projectionPath, "utf8") : player;
-const watchdogPath = join(source, "components/VodPlaybackWatchdog.brs");
+const watchdogPath = join(source, "components/VideoPlayer/vod/VodPlaybackWatchdog.brs");
 const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
 const parts = [routine(player, "PlayUrl"), routine(player, "OnVideoState"), routine(projection, "SetPlaybackUiState"), routine(player, "RetireVodSelection"),
 
   readFileSync(new URL("VodWatchdogFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (player.includes("RetireVodFallbackTimer()")) {
-  parts.push(routine(read("components/VodVariantRecovery.brs"), "RetireVodFallbackTimer"));
+  parts.push(routine(read("components/VideoPlayer/vod/VodVariantRecovery.brs"), "RetireVodFallbackTimer"));
 }
 const retryDeadline = phase.startsWith("retry-deadline-");
 parts.push(`function CheckOwnedRetryDeadline() as Boolean\nreturn ${retryDeadline}\nend function`);
@@ -63,7 +63,7 @@ const rewind = phase.startsWith("rewind-zero-");
 parts.push(`function CheckRewindNearStart() as Boolean\nreturn ${rewind}\nend function`);
 const noopRewind = phase.startsWith("noop-rewind-");
 parts.push(`function CheckNoopRewind() as Boolean\nreturn ${noopRewind}\nend function`);
-if (rebuffer || cycle || manual || rewind || noopRewind) parts.push(routine(read("components/PlaybackTransportControls.brs"), "SeekBy"));
+if (rebuffer || cycle || manual || rewind || noopRewind) parts.push(routine(read("components/VideoPlayer/PlaybackTransportControls.brs"), "SeekBy"));
 const retained = phase.startsWith("retained-");
 parts.push(`function CheckRetainedPosition() as Boolean\nreturn ${retained}\nend function`);
 const queuedOrigin = phase.startsWith("queued-origin-");

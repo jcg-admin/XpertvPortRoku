@@ -20,7 +20,7 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const parts = ["OnVideoFormat", "OnAudioFormat"].map((name) => routine(player, name));
 parts.push(`function CheckTerminalFormats() as Boolean\nreturn ${phase.startsWith("terminal-")}\nend function`);
 if (player.includes("function OwnsVideoFormatEvent(")) {

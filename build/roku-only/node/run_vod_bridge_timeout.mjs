@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green"].includes(phase));
 const read = (file) => readFileSync(join(source, "components", file), "utf8");
-const player = read("VideoPlayer.brs");
+const player = read("VideoPlayer/VideoPlayer.brs");
 const callbacks = ["OnBridgeSessionResult", "StopPcBridge"].map((name) => {
   const code = player.match(new RegExp(`^sub ${name}\\([^\\n]*\\n[\\s\\S]*?^end sub\\r?$`, "m"))?.[0];
   assert.ok(code, name);

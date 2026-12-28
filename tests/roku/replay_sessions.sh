@@ -81,9 +81,9 @@ fi
 
 xpr_component_xml() {
     case "$2" in
-        ManifestProxy) printf '%s\n' "$1/components/playback/hls/ManifestProxy.xml" ;;
+        ManifestProxy) printf '%s\n' "$1/$xpr_playback_component_root/hls/ManifestProxy.xml" ;;
         BridgeTask) printf '%s\n' "$1/components/bridge/BridgeTask.xml" ;;
-        TsAudioProxy) printf '%s\n' "$1/components/playback/audio/TsAudioProxy.xml" ;;
+        TsAudioProxy) printf '%s\n' "$1/$xpr_playback_component_root/audio/TsAudioProxy.xml" ;;
         CodecProbeTask) printf '%s\n' "$1/components/playback/compatibility/CodecProbeTask.xml" ;;
         *) return 1 ;;
     esac
@@ -97,12 +97,18 @@ run_archived_recipe() {
     if [[ -f "$channel/source/TsAudioLanguagePolicy.brs" ]]; then
         policy_expression='s|"$tasks/TsAudioProxy.brs"|"$channel/source/TsAudioLanguagePolicy.brs" "$tasks/TsAudioProxy.brs"|g'
     fi
-    if [[ -f "$channel/components/playback/hls/ManifestProxy.brs" ]]; then
+    local xpr_playback_component_root=components/playback
+    if [[ -f "$channel/components/VideoPlayer/hls/ManifestProxy.brs" ]]; then
+        [[ ! -e "$channel/components/playback/hls/ManifestProxy.brs" ]] || return 1
+        xpr_playback_component_root=components/VideoPlayer
+    fi
+    export xpr_playback_component_root
+    if [[ -f "$channel/$xpr_playback_component_root/hls/ManifestProxy.brs" ]]; then
         [[ ! -d "$channel/components/Tasks" ]] || return 1
         bash <(sed -e 's|/XuperTV Roku vmanguangua fixed|/xupertv-roku|g' \
             -e 's|/source/d29a3[.]brs|/source/ChannelUtilities.brs|g' -e "$policy_expression" \
-            -e 's|"$tasks/TsAudioProxy[.]brs"|"$channel/components/playback/audio/TsAudioProxy.brs"|g' \
-            -e 's|"$tasks/68d2f[.]brs"|"$channel/components/playback/hls/ManifestProxy.brs"|g' \
+            -e 's|"$tasks/TsAudioProxy[.]brs"|"$channel/$xpr_playback_component_root/audio/TsAudioProxy.brs"|g' \
+            -e 's|"$tasks/68d2f[.]brs"|"$channel/$xpr_playback_component_root/hls/ManifestProxy.brs"|g' \
             -e 's|"$tasks/\$component[.]xml"|"$(xpr_component_xml "$channel" "$component")"|g' \
             -e "$brs_expression" -e "$bsc_expression" -e "$collector_expression" "$recipe")
     elif [[ -f "$channel/components/Tasks/ManifestProxy.brs" ]]; then

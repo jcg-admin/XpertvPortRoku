@@ -20,12 +20,12 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
-const projectionPath = join(source, "components/PlaybackStatusProjection.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
+const projectionPath = join(source, "components/VideoPlayer/PlaybackStatusProjection.brs");
 const projection = existsSync(projectionPath) ? readFileSync(projectionPath, "utf8") : player;
-const watchdogPath = join(source, "components/VodPlaybackWatchdog.brs");
+const watchdogPath = join(source, "components/VideoPlayer/vod/VodPlaybackWatchdog.brs");
 const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
-const trans = read("components/LiveManifestTransport.brs");
+const trans = read("components/VideoPlayer/hls/LiveManifestTransport.brs");
 const assertDetachment = ["red-detach", "green"].includes(phase);
 const parts = [`function CheckBackupObserverRetirement() as Boolean\nreturn ${assertDetachment}\nend function`, routine(player, "OnVideoState"), routine(trans, "OnProxyError"), routine(trans, "RetireProxyForVod"), routine(projection, "SetPlaybackUiState"),
   readFileSync(new URL("LiveCurrentErrorFixture.brs", import.meta.url), "utf8"),

@@ -23,7 +23,7 @@ const read = (...names) => {
 const diagnose = phase.startsWith("diagnosis-");
 const history = phase.startsWith("history-");
 const parts = diagnose
-  ? [routine(read("components/VideoPlayer.brs"), "IsFormatError"),
+  ? [routine(read("components/VideoPlayer/VideoPlayer.brs"), "IsFormatError"),
     routine(read("source/ChannelUtilities.brs"), "SafeStr"),
     readFileSync(new URL("VodFormatDiagnosisFixture.brs", import.meta.url), "utf8")]
   : [routine(read("components/HomeScreen.brs"), "ShowVodPlaybackError"),

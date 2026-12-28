@@ -20,19 +20,19 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const path = join(source, "components/VodSourceProbe.brs");
-const probe = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
+const path = join(source, "components/VideoPlayer/vod/VodSourceProbe.brs");
+const probe = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer/VideoPlayer.brs");
 const producer = phase === "producer";
 const parts = producer
-  ? [routine(read("components/playback/vod/VodProbeTask.brs"), "Probe")]
+  ? [routine(read("components/VideoPlayer/vod/VodProbeTask.brs"), "Probe")]
   : [routine(probe, "OnVodHostPicked"), routine(probe, "PlayVodUrlAt")];
-if (!producer && probe.includes("StreamFormatForUrl(")) parts.push(routine(read("components/VideoPlayer.brs"), "StreamFormatForUrl"));
+if (!producer && probe.includes("StreamFormatForUrl(")) parts.push(routine(read("components/VideoPlayer/VideoPlayer.brs"), "StreamFormatForUrl"));
 if (!producer) parts.push(`function CheckVodProbeStartup() as Boolean\nreturn ${phase.startsWith("observer-")}\nend function`);
 if (!producer) parts.push(routine(probe, "PlayVodUrl").replace('createObject("roSGNode", "VodProbeTask")', "MakeVodProbeFixture()"));
 if (!producer && probe.includes("sub FinishInitialVodProbeDeadline(")) {
   parts.push(routine(probe, "ArmVodAlternateProbeDeadline").replace('CreateObject("roSGNode", "Timer")', "MakeVodProbeDeadlineFixture()"),
     routine(probe, "RetireVodAlternateProbeDeadline"), routine(probe, "FinishInitialVodProbeDeadline"),
-    routine(read("components/VideoPlayer.brs"), "SetVodPlaybackState"),
+    routine(read("components/VideoPlayer/VideoPlayer.brs"), "SetVodPlaybackState"),
     'function MakeVodProbeDeadlineFixture() as Object\nreturn {ObserveField:ObserveVodProbeDeadline, UnobserveField:DetachVodProbeDeadline}\nend function',
     'function ObserveVodProbeDeadline(field as String, callback as String) as Boolean\nreturn field = "fire" and callback = "OnVodAlternateProbeDeadline"\nend function',
     'sub DetachVodProbeDeadline(field as String)\nend sub');

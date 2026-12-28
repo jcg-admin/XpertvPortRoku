@@ -14,8 +14,8 @@ function routine(data, symbol) {
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_native_audio_preference.mjs SOURCE BRS");
 const read = (path) => readFileSync(join(source, path), "utf8");
-const audio = read("components/NativeAudioPreference.brs");
-const player = read("components/VideoPlayer.brs");
+const audio = read("components/VideoPlayer/audio/NativeAudioPreference.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const metadata = read("source/VodAudioPreference.brs");
 const standardFixture = readFileSync(new URL("NativeAudioPreferenceFixture.brs", import.meta.url), "utf8");
 const shapeFixture = new URL("../../../tests/roku/NativeAudioRosterShapeTests.brs", import.meta.url);

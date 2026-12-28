@@ -14,7 +14,7 @@ function routine(data, symbol) {
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_direct_vod_retry.mjs SOURCE BRS");
 const read = (path) => readFileSync(join(source, path), "utf8");
-const player = read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const launch = routine(player, "PlayUrl");
 const playWrite = 'm.video.control = "play"';
 assert.equal(launch.split(playWrite).length, 2);
@@ -23,7 +23,7 @@ const factory = 'CreateObject("roSGNode", "Video")';
 assert.equal(renewal.split(factory).length, 2);
 const setup = readFileSync(new URL("TerminalVideoRenewalFixture.brs", import.meta.url), "utf8").split("sub Main()");
 assert.equal(setup.length, 2);
-const probeSource = read("components/VodSourceProbe.brs");
+const probeSource = read("components/VideoPlayer/vod/VodSourceProbe.brs");
 const cross = phase.startsWith("cross-");
 const deadline = phase.startsWith("deadline-");
 const initial = phase.startsWith("initial-deadline-");
@@ -36,7 +36,7 @@ if (phase === "deadline-green" && watchdogReady) {
 const opaqueCase = phase.startsWith("opaque-") || cross || deadline;
 const withVariantRecovery = probeSource.includes('\n    if TryNextVodVariant("hosts_agotados") then return');
 const crossReady = cross && withVariantRecovery;
-const recovery = cross || withVariantRecovery ? read("components/VodVariantRecovery.brs") : "";
+const recovery = cross || withVariantRecovery ? read("components/VideoPlayer/vod/VodVariantRecovery.brs") : "";
 const withAlternateProbe = probeSource.includes("sub ProbeVodAlternateRoute(");
 const parts = [
   `function CheckFallbackFormatOwner() as Boolean\nreturn ${phase.startsWith("fallback-format-")}\nend function`,
@@ -69,8 +69,8 @@ const parts = [
   launch.replace(playWrite, "RecordPlayWrite()\n    " + playWrite),
   renewal.replace(factory, "CreateFixtureRenderer()"),
   ...["OnVideoState", "IsFormatError", "ObserveVideoRenderer", "LaunchVodStream", "StreamFormatForUrl"].map((name) => routine(player, name)),
-  routine(read("components/VodSourceProbe.brs"), "PlayVodUrlAt"),
-  routine(read("components/TsAudioPlayback.brs"), "StopTsProxy"),
+  routine(read("components/VideoPlayer/vod/VodSourceProbe.brs"), "PlayVodUrlAt"),
+  routine(read("components/VideoPlayer/audio/TsAudioPlayback.brs"), "StopTsProxy"),
   routine(read("source/VodRouteContext.brs"), "ResolveVodRouteContext"),
   routine(read("source/ChannelUtilities.brs"), "SafeStr"),
   setup[0],

@@ -8,7 +8,7 @@ import {join, resolve} from "node:path";
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "registration-red", "registration"].includes(phase));
 const registration = phase.startsWith("registration");
-let watchdog = readFileSync(join(source, "components/VodPlaybackWatchdog.brs"), "utf8");
+let watchdog = readFileSync(join(source, "components/VideoPlayer/vod/VodPlaybackWatchdog.brs"), "utf8");
 if (registration) {
   const timerFactory = 'CreateObject("roSGNode", "Timer")';
   assert.equal(watchdog.split(timerFactory).length, 2);

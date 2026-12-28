@@ -13,7 +13,7 @@ const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual", "probe-stop", "caption-red", "caption", "track-owner-red", "track-owner-green", "caption-owner-red", "caption-owner-green", "pending-menu-red", "pending-menu-green", "quality-compat-red", "quality-compat-green", "quality-summary-red", "quality-summary-green", "quality-owner-red", "quality-owner-green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
-const player = read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const parts = ["OnVodSlbResp", "OnVodLicResp", "DetachVodPortalTask", "FailVodPortalSelection",
   "TryStartVod", "VodVariantScore", "GetQualityChoices", "VodQualityOptionLabel", "VodQualityShort",
   "ApplyAudioChoice", "SwitchVodVariantByIndex", "CurPos"].map((name) => routine(player, name));
@@ -36,14 +36,14 @@ if (player.includes("function VodMenuSourcePending(")) parts.push(routine(player
 parts.push(`function CheckPendingVodMenu() as Boolean\nreturn ${pendingMenu}\nend function`);
 if (qualityOwner) parts.push(routine(player, "ApplySubItemChoice"));
 if (pendingMenu || qualitySummary) {
-  const rows = read("components/PlaybackMenuRows.brs");
+  const rows = read("components/VideoPlayer/PlaybackMenuRows.brs");
   parts.push(...["ActiveLabelOf", "BuildPlayerMenuRows"].map(name => routine(rows, name)),
     ...["GetAudioChoices", "GetActiveAudioTrackId", "ApplySubItemChoice", "SubSizeConfigs"].map(name => routine(player, name)),
-    routine(read("components/VideoViewportLayout.brs"), "ScreenFormats"),
+    routine(read("components/VideoPlayer/VideoViewportLayout.brs"), "ScreenFormats"),
     routine(read("source/VisualTheme.brs"), "Tern"),
     read("source/NativeAudioTracks.brs"));
 }
-const captions = read("components/CaptionTrackSelection.brs");
+const captions = read("components/VideoPlayer/subtitles/CaptionTrackSelection.brs");
 parts.push(routine(captions, "GetSubChoices"), routine(captions, "ApplySubChoice"));
 if (captions.includes("function CaptionFieldText(")) parts.push(routine(captions, "CaptionFieldText"));
 const recovery = phase === "characterize";
@@ -55,8 +55,8 @@ const progress = probeStop || ["progress-red", "progress", "bounded-red", "bound
 if (recovery || sameRetry || progress) {
   oldFixture = oldFixture.replace(routine(oldFixture, "VodCollectCdns"), routine(player, "VodCollectCdns"));
   parts.push(...["OnVodContentSet", "GetCachedSlb", "HostOf"].map((name) => routine(player, name)));
-  parts.push(routine(read("components/ApplicationSubtitles.brs"), "ResetSubContent"));
-  if (read("components/ApplicationSubtitles.brs").includes("function CreateSubtitleCache(")) parts.push(routine(read("components/ApplicationSubtitles.brs"), "CreateSubtitleCache"));
+  parts.push(routine(read("components/VideoPlayer/subtitles/ApplicationSubtitles.brs"), "ResetSubContent"));
+  if (read("components/VideoPlayer/subtitles/ApplicationSubtitles.brs").includes("function CreateSubtitleCache(")) parts.push(routine(read("components/VideoPlayer/subtitles/ApplicationSubtitles.brs"), "CreateSubtitleCache"));
   parts.push(routine(read("source/ChannelUtilities.brs"), "IsValidStr"));
 }
 if (!recovery && !sameRetry && !progress) parts.push("sub CharacterizeNewVodTitle()\nend sub");
@@ -71,7 +71,7 @@ if (progress) {
   if (probeStop) {
     oldFixture = oldFixture.replace(routine(oldFixture, "SetVodPlaybackState"), routine(player, "SetVodPlaybackState"));
     oldFixture = oldFixture.replace(routine(oldFixture, "StreamFormatForUrl"), routine(player, "StreamFormatForUrl"));
-    parts.push(routine(read("components/VodSourceProbe.brs"), "OnVodHostPicked"));
+    parts.push(routine(read("components/VideoPlayer/vod/VodSourceProbe.brs"), "OnVodHostPicked"));
   } else parts.push("sub OnVodHostPicked(event as Object)\nend sub");
   parts.push(...["OnPosition", "OnVideoState"].map((name) => routine(player, name)));
   parts.push(routine(read("source/VisualTheme.brs"), "Tern"));
@@ -79,8 +79,8 @@ if (progress) {
     parts.push(routine(read("source/DebugStatusPresentation.brs"), "AppendVodDiagnostic"));
   }
   if (phase !== "progress-red") {
-    assert.match(read("components/VideoPlayer.xml"), /<field id="vodRetryRequest"[^>]*type="assocarray"/);
-    assert.match(read("components/VideoPlayer.xml"), /<function name="GetVodRetrySnapshot"/);
+    assert.match(read("components/VideoPlayer/VideoPlayer.xml"), /<field id="vodRetryRequest"[^>]*type="assocarray"/);
+    assert.match(read("components/VideoPlayer/VideoPlayer.xml"), /<function name="GetVodRetrySnapshot"/);
     parts.push(routine(player, "GetVodRetrySnapshot"));
   } else {
     parts.push("function GetVodRetrySnapshot() as Dynamic\nreturn invalid\nend function");
@@ -93,7 +93,7 @@ if (progress) {
 parts.push(`function CheckVodProgressRetry() as Boolean\nreturn ${progress}\nend function`);
 parts.push(`function CheckBoundedVodRetry() as Boolean\nreturn ${bounded}\nend function`);
 if (!bounded) parts.push("sub CharacterizeBoundedRetry()\nend sub");
-if (manual) parts.push(routine(read("components/PlaybackTransportControls.brs"), "SeekBy"));
+if (manual) parts.push(routine(read("components/VideoPlayer/PlaybackTransportControls.brs"), "SeekBy"));
 else parts.push("sub CharacterizeManualRetry()\nend sub");
 parts.push(`function CheckManualVodRetry() as Boolean\nreturn ${manual}\nend function`);
 const caption = ["caption-red", "caption"].includes(phase);

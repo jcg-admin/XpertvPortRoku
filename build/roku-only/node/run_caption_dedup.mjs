@@ -20,9 +20,9 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/VideoPlayer.brs");
-const owner = join(source, "components/CaptionTrackSelection.brs");
-const captions = existsSync(owner) ? readFileSync(owner, "utf8") : read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
+const owner = join(source, "components/VideoPlayer/subtitles/CaptionTrackSelection.brs");
+const captions = existsSync(owner) ? readFileSync(owner, "utf8") : read("components/VideoPlayer/VideoPlayer.brs");
 const parts = [routine(captions, "GetSubChoices"), routine(player, "QuickCycleRow"),
   ...(captions.includes("function CaptionFieldText(") ? [routine(captions, "CaptionFieldText")] : []),
   readFileSync(new URL("caption_dedup_fixture.brs", import.meta.url), "utf8"),

@@ -60,7 +60,7 @@ class InterfacePaletteTest(unittest.TestCase):
         self.assertEqual(hint, "0xA4DEFFFF")
 
     def test_foreground_components_do_not_use_the_retired_purple(self):
-        for name in ("HomeScreen.brs", "VideoPlayer.xml"):
+        for name in ("HomeScreen.brs", "VideoPlayer/VideoPlayer.xml"):
             source = (CHANNEL / "components" / name).read_text(encoding="utf-8").upper()
             with self.subTest(component=name):
                 self.assertNotIn("0X1C1433", source)

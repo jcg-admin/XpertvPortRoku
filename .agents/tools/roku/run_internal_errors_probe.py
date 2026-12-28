@@ -21,7 +21,7 @@ def main():
     snippets = [
         routines(load(args.source, "components/bridge/BridgeTask.brs"), ["RunBridgeTask"]),
         routines(portal_body, [entry]),
-        routines(load(args.source, "components/playback/hls/ManifestProxy.brs"), ["RunProxy"]),
+        routines(load(args.source, "components/VideoPlayer/hls/ManifestProxy.brs"), ["RunProxy"]),
     ]
     fixture = (HERE / "internal_errors_fixture.brs").read_bytes()
     if entry == "PortalRequestTask":

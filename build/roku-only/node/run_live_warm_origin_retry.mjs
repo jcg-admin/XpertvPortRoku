@@ -13,7 +13,7 @@ const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "epoch-red", "startup-red", "watchdog", "green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
-const player = read("components/VideoPlayer.brs");
+const player = read("components/VideoPlayer/VideoPlayer.brs");
 const launch = routine(player, "PlayUrl");
 const write = 'm.video.control = "play"';
 assert.equal(launch.split(write).length, 2);
@@ -31,7 +31,7 @@ const parts = [
   here("../../../tests/roku/check_value.brs"),
 ];
 if (player.includes("LiveProxyPlaybackUrl(")) {
-  const transport = read("components/LiveManifestTransport.brs");
+  const transport = read("components/VideoPlayer/hls/LiveManifestTransport.brs");
   parts.push(routine(transport, "LiveProxyPlaybackUrl"), routine(transport, "RetireProxyForVod"));
 }
 if (phase === "watchdog") {
