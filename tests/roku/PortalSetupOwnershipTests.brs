@@ -11,9 +11,11 @@ function FixtureSameNode(other as Object) as Boolean
     return m.fixtureId = other.fixtureId
 end function
 
-sub FixtureObserve(field as String, callback as String)
+function FixtureObserve(field as String, callback as String) as Boolean
+    if field = m.rejectField then return false
     m.observers[field] = callback
-end sub
+    return true
+end function
 
 sub FixtureUnobserve(field as String)
     m.observers.Delete(field)
@@ -121,6 +123,7 @@ sub Main()
     if m.checkEnvelopeDiagnosis = true then CheckEnvelopeDiagnosis()
     if m.checkConflictDiagnosis = true then CheckConflictDiagnosis()
     if m.checkPrivateError = true then CheckPrivateError()
+    if m.checkRegistration then CheckTaskObserverRegistration()
     print "FAILURES=";m.failures
 end sub
 
@@ -234,5 +237,26 @@ sub CheckPrivateError()
         OnRenewError({owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:errorText, GetData:FixtureEventData})
         expected = expectedPrefix + " Reintentando en 5 s..."
         check_value("Portal setup status omits private transport detail: " + kind, true, m.setupScreen.status = expected and Instr(1, m.setupScreen.status, marker) = 0 and Instr(1, m.setupScreen.status, address) = 0 and m.retryTimer <> invalid and m.retryTimer.duration = 5)
+    end for
+end sub
+
+sub CheckTaskObserverRegistration()
+    for each stage in ["registration", "activation"]
+        for each fieldName in ["rawResp", "error"]
+            ResetSetup()
+            m.retryDelay = 0
+            rejected = FixtureNode("", {})
+            rejected.rejectField = fieldName
+            m.nextTask = rejected
+            if stage = "registration"
+                RegisterAccount()
+            else
+                m.renewing = true
+                registration = FixtureNode("RUN", {rawResp: "OnRenewSnToken", error: "OnRenewError"})
+                m.regTask = registration
+                OnRenewSnToken({owner: registration, payload: "synthetic", GetRoSGNode: FixtureEventNode, GetData: FixtureEventData})
+            end if
+            check_value("Rejected " + stage + " observer " + fieldName + " leaves no running owner", true, rejected.control = "STOP" and rejected.observers.Count() = 0 and m.regTask = invalid and m.actTask = invalid and m.renewing = false and m.retryTimer <> invalid and m.retryTimer.duration = 5)
+        end for
     end for
 end sub
