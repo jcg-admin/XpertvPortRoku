@@ -107,7 +107,21 @@ def remember_portable_member(name, identities):
             raise ValueError(f"Composed source overlap: {name}")
 
 
-def stage_owned_sources(revision, stage, *, development=False):
+def project_flat_replay_entry(entry):
+    """Revierte sólo la línea exacta acordada con la validación Bootstrap."""
+    site = rb'^([ \t]*scene = screen\.CreateScene\()"BootstrapScene"(\)[ \t]*)(?=\r?$)'
+    error = "Expected one exact canonical BootstrapScene creation site"
+    try:
+        entry.decode("utf-8")
+    except UnicodeDecodeError as invalid:
+        raise ValueError(error) from invalid
+    if (len(re.findall(site, entry, re.M)) != 1
+            or len(re.findall(rb"\bCreateScene\b", entry, re.I)) != 1):
+        raise ValueError(error)
+    return re.sub(site, rb'\g<1>"MainScene"\g<2>', entry, count=1, flags=re.M)
+
+
+def stage_owned_sources(revision, stage, *, development=False, flat_replay=False):
     """Combina sólo miembros admitidos del commit exacto."""
     roots, entries = runtime_entries(revision)
     composed = roots == COMPOSED_ROOTS
@@ -153,17 +167,33 @@ def stage_owned_sources(revision, stage, *, development=False):
             del selected[member]
     if composed and descriptor is None:
         raise ValueError("Missing composed library manifest")
+    projected_entry = None
+    projection = None
+    if flat_replay:
+        scene_path = selected.get("components/MainScene.xml")
+        if not development or not composed or bootstrap_members != APP_BOOTSTRAP_PAIR or not scene_path:
+            raise ValueError("Flat replay requires the split bootstrap pair and legacy MainScene Scene")
+        scene = ET.fromstring(blob(revision, scene_path))
+        if scene.tag != "component" or scene.get("name") != "MainScene" or scene.get("extends") != "Scene":
+            raise ValueError("Flat replay requires the exact legacy MainScene Scene")
+        tracked_entry = blob(revision, selected["source/Main.brs"])
+        projected_entry = project_flat_replay_entry(tracked_entry)
+        projection = {
+            "tracked_scene": "BootstrapScene", "staged_scene": "MainScene",
+            "tracked_sha256": sha(tracked_entry), "staged_sha256": sha(projected_entry),
+        }
     for name, origin in sorted(selected.items()):
         target = stage / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(blob(revision, origin))
+        data = projected_entry if name == "source/Main.brs" and projected_entry is not None else blob(revision, origin)
+        target.write_bytes(data)
     if descriptor is not None:
         with tempfile.TemporaryDirectory(prefix="xpr-library-version-") as directory:
             library = Path(directory)
             (library / "manifest").write_bytes(blob(revision, descriptor))
             if roku_version(library) != roku_version(stage):
                 raise ValueError("Library descriptor version differs from application")
-    return set(selected), roots
+    return set(selected), roots, projection
 
 
 def scene_ui_paths(stage, inventory):
@@ -201,11 +231,14 @@ def compose_owned_profile(revision, stage, inventory):
                     scene.write(target, encoding="utf-8", xml_declaration=True)
 
 
-def prepare_owned_stage(revision, output, *, development=False):
+def prepare_owned_stage(revision, output, *, development=False, flat_replay=False):
     """Valida el árbol propio; no crea ZIP ni sustituye perfiles registrados."""
+    development = development or flat_replay
     with tempfile.TemporaryDirectory(prefix="xpr-owned-roku-") as tmp:
         staged = Path(tmp)
-        inventory, roots = stage_owned_sources(revision, staged, development=development)
+        inventory, roots, projection = stage_owned_sources(
+            revision, staged, development=development, flat_replay=flat_replay,
+        )
         if development:
             if not {"source/Main.brs", "components/MainScene.xml"} <= inventory:
                 raise ValueError("Missing development entrypoint")
@@ -227,7 +260,9 @@ def prepare_owned_stage(revision, output, *, development=False):
     if roots == COMPOSED_ROOTS:
         report["source_roots"] = list(roots)
     if development:
-        report["source_profile"] = "development"
+        report["source_profile"] = "development-flat-replay" if flat_replay else "development"
+    if projection is not None:
+        report["entry_projection"] = projection
     return report
 
 
@@ -247,7 +282,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True)
     parser.add_argument("--stage-owned-source", action="store_true", help=argparse.SUPPRESS)
-    parser.add_argument("--profile", choices=("owned-roku", "development"), default="owned-roku")
+    parser.add_argument("--profile", choices=("owned-roku", "development", "development-flat-replay"), default="owned-roku")
     parser.add_argument("--proof", required=True, type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
@@ -261,7 +296,10 @@ def main():
         parser.error(str(error))
     try:
         with receipt:
-            report = prepare_owned_stage(args.revision, output, development=args.profile == "development")
+            report = prepare_owned_stage(
+                args.revision, output, development=args.profile == "development",
+                flat_replay=args.profile == "development-flat-replay",
+            )
             receipt.write(json.dumps(report, indent=2) + "\n")
     except BaseException:
         proof.unlink(missing_ok=True)
