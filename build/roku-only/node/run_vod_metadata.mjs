@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [interpreter, phase] = process.argv.slice(2);
-assert.ok(["before", "after"].includes(phase));
+assert.ok(["before", "after", "codec-badge"].includes(phase));
 const root = new URL("../../../", import.meta.url);
 const read = (name) => readFileSync(new URL(name, root), "utf8");
 const home = "xupertv-roku/components/HomeScreen";
@@ -20,8 +20,15 @@ function routine(path, name) {
 const owner = phase === "before" ? home + ".brs" : projection;
 const program = ["VodTextValue", "VodRawValue"].map((name) => routine(owner, name));
 program.push(routine("xupertv-roku/source/ChannelUtilities.brs", "SafeStr"));
-if (phase === "after") {
+if (phase !== "before") {
   assert.match(read(home + ".xml"), /uri="pkg:\/source\/VodMetadataPresentation\.brs"/);
+}
+if (phase === "codec-badge") {
+  program.push(routine(home + ".brs", "AddVodTechnicalTags"));
+  program.push(routine("xupertv-roku/source/HardwareCapabilities.brs", "Hardware_CodecSupported"));
+  program.push("function CheckCodecBadges() as Boolean\nreturn true\nend function");
+} else {
+  program.push("function CheckCodecBadges() as Boolean\nreturn false\nend function");
 }
 const lab = mkdtempSync(join(tmpdir(), "xpr-metadata-presentation-"));
 try {
@@ -34,7 +41,7 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(8).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(phase === "codec-badge" ? 13 : 8).fill("PASS"));
 } finally {
   rmSync(lab, {recursive: true, force: true});
 }
