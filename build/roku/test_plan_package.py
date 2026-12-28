@@ -87,7 +87,10 @@ class PlanPackageTest(unittest.TestCase):
         self.assertNotIn("/live.m3u8", player)
 
     def contract(self):
-        raw = (ROOT / CONTRACT_PATH).read_bytes()
+        raw = subprocess.check_output(
+            ["git", "-C", str(ROOT), "cat-file", "blob", f"{self.revision}:{CONTRACT_PATH}"],
+            timeout=15,
+        )
         self.assertEqual(hashlib.sha256(raw).hexdigest(),
                          "5ae38a26f83ddfcc0c4ffe7fa3b21d2b7e8908f4a89774ad242a5bedb18703d8")
         return json.loads(raw)
