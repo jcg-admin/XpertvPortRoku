@@ -1,8 +1,11 @@
+sub FixtureUnobserve(field as String)
+end sub
+
 function SameNode(other as Object) as Boolean
     return m.id = other.id
 end function
 function TestNode(id as String) as Object
-    return {id:id, IsSameNode:SameNode}
+    return {id:id, IsSameNode:SameNode, UnobserveField:FixtureUnobserve}
 end function
 function EventSource() as Dynamic
     return m.node

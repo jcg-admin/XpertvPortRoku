@@ -1,3 +1,6 @@
+sub FixtureUnobserve(field as String)
+end sub
+
 function FixtureReadPayload() as Object
     return m.payload
 end function
@@ -19,7 +22,7 @@ end function
 
 function Api_OpTask(operation as String, args as Object) as Object
     m.operations.Push(operation)
-    return {fixtureId:m.operations.Count(), control:"", ObserveField:FixtureObserve, IsSameNode:FixtureSameNode}
+    return {fixtureId:m.operations.Count(), control:"", ObserveField:FixtureObserve, UnobserveField:FixtureUnobserve, IsSameNode:FixtureSameNode}
 end function
 
 function Api_ParseOp(payload as Object) as Object

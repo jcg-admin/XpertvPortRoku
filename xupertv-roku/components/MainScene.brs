@@ -189,6 +189,8 @@ sub OnRenewSnToken(event as Object)
     if source = invalid then return
     if not m.regTask.IsSameNode(source) then return
     m.regTask = invalid
+    source.UnobserveField("rawResp")
+    source.UnobserveField("error")
     data = Api_ParseOp(event.GetData())
     if data = invalid or not IsValidStr(data.snToken)
         RenewFailed("snToken sin token")
