@@ -50,3 +50,9 @@ test("Tracked project config permits no side effects or external inputs", () => 
       /source-only Roku project config/);
   }
 });
+
+test("Tracked project config rejects ambiguous duplicate settings", () => {
+  const duplicate = '{"rootDir":"other","rootDir":"src","createPackage":false,'
+    + '"copyToStaging":false,"deploy":false}';
+  assert.throws(() => validateProjectConfig(duplicate), /source-only Roku project config/);
+});

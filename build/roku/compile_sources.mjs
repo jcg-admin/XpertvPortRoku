@@ -133,8 +133,12 @@ function git(...args) {
 }
 
 export function validateProjectConfig(bytes) {
-  const config = JSON.parse(bytes);
-  if (!config || Object.keys(config).sort().join() !== "copyToStaging,createPackage,deploy,rootDir"
+  const text = bytes.toString();
+  const config = JSON.parse(text);
+  // Los cuatro campos son planos y sus valores no contienen comillas ni dos puntos.
+  // Rechaza claves repetidas antes de entregar los bytes originales al compilador.
+  const fields = text.match(/"(?:[^"\\]|\\.)*"\s*:/g);
+  if (fields?.length !== 4 || !config || Object.keys(config).sort().join() !== "copyToStaging,createPackage,deploy,rootDir"
       || config.rootDir !== "src" || config.copyToStaging !== false
       || config.createPackage !== false || config.deploy !== false) {
     throw new Error("Expected a source-only Roku project config with rootDir src");
