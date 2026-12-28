@@ -12,6 +12,11 @@ Actividades al 12 de diciembre de 2026
    cualificación del producto actual. WinForms, FFmpeg real y Roku
    físico no quedan acreditados por estos arneses.
 
+   En ``8f524480`` se verificó la ejecución offline automatizada: Restore,
+   12 referencias, 9 controles TCP y 31 de sesión bajo .NET Framework.
+   Los 40 resultados pertenecen sólo a esa revisión y no se suman a los
+   28 históricos. No se construyó ni ejecutó el producto.
+
 Base de trabajo
 ---------------
 

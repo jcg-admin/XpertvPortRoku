@@ -118,10 +118,11 @@
         ".agents/tools/tests/test_bridge_desktop_output.py",
         ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/bridge-preflight.json",
         "doc/project-management/planning/quality/windows-desktop-partial.json",
-        "doc/project-management/planning/quality/windows-desktop-resume.json"
+        "doc/project-management/planning/quality/windows-desktop-resume.json",
+        "doc/project-management/planning/quality/windows-desktop-automated.json"
       ],
       "done": "Construir y verificar Bridge como producto net48 opcional, sin exigirlo para reproducción Roku.",
-      "residual": "Bridge propio 2.0.57: Restore y ResolveReferences offline aprobados en Linux con 12 referencias fijadas. La recepción complementaria d7566996 verifica 9 controles TCP del listener y 19 de sesión bajo .NET Framework en Windows; no se transfieren al Bridge vigente. Quedan cualificación del producto actual, WinForms, FFmpeg real y ejecución integral de sesión.",
+      "residual": "Bridge propio 2.0.57: Restore y ResolveReferences offline aprobados en Linux con 12 referencias fijadas. La recepción complementaria d7566996 verifica 9 controles TCP del listener y 19 de sesión bajo .NET Framework en Windows; no se transfieren al Bridge vigente. El ejecutor offline de 8f524480 acredita 9 controles TCP y 31 de sesión en Windows, sin volver a contar los 28 históricos. Quedan cualificación del producto, WinForms, FFmpeg real y ejecución integral de sesión.",
       "priority": "P0"
     },
     {
@@ -164,10 +165,11 @@
         "tests/toolchain/test_intake_archives.py",
         ".agents/workspace/product-characterization/runs/coord-offline-cache-and-recovery/toolchain.log",
         "build/provision.sh",
-        ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/provision.log"
+        ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/provision.log",
+        "doc/project-management/planning/quality/windows-desktop-automated.json"
       ],
       "done": "Conservar la aceptación exclusiva del integrador; normalizar automatizaciones Git y de preflight sencillas y verificar su portabilidad con las protecciones vigentes.",
-      "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. Siguen pendientes el aprovisionamiento completo por plataforma y el recibo Windows nativo de la verificación sin red. El pin Windows y el ejecutor offline ya están versionados. Se probaron los insumos sintéticos y el contrato estático, sin ejecutar PowerShell ni los arneses en Windows. La incorporación offline del perfil windows-x64 reutiliza una caché verificada; faltan adquisición idempotente por red y la prueba de la caché en NTFS.",
+      "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. El ejecutor offline y los arneses de 8f524480 tienen recibo Windows con 40 controles; no sustituye la prueba de adquisición y caché. Sigue pendiente el aprovisionamiento completo por plataforma. La incorporación offline del perfil windows-x64 reutiliza una caché verificada; faltan adquisición idempotente por red y la prueba de la caché en NTFS.",
       "priority": "P1",
       "criteria": [
         {
@@ -323,10 +325,11 @@
         "doc/project-management/planning/backlog/direct-obligations.json",
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
         "doc/project-management/planning/execution-populations.rst",
-        "doc/project-management/planning/quality/windows-desktop-resume.json"
+        "doc/project-management/planning/quality/windows-desktop-resume.json",
+        "doc/project-management/planning/quality/windows-desktop-automated.json"
       ],
       "done": "Cualificar el ZIP por carga manual con Roku físico y Bridge en Windows por revisión exacta y SHA-256.",
-      "residual": "No repetir 0007 ni heredar sus resultados. Registrar carga, reemplazo o recarga manual verificada de Roku y los casos de Bridge Windows en poblaciones separadas. Stage 1 acredita preparación y Stage 2 documenta 31 controles portables en Windows. El corte histórico d7566996 acredita 9 controles TCP y 19 de sesión con arneses .NET Framework; no acredita el Bridge actual, WinForms ni Roku físico.",
+      "residual": "No repetir 0007 ni heredar sus resultados. Registrar carga, reemplazo o recarga manual verificada de Roku y los casos de Bridge Windows en poblaciones separadas. Stage 1 acredita preparación y Stage 2 documenta 31 controles portables en Windows. El corte histórico d7566996 acredita 9 controles TCP y 19 de sesión con arneses .NET Framework; no acredita el Bridge actual, WinForms ni Roku físico. La ejecución automatizada de 8f524480 acredita 40 resultados de arnés por separado, no una distribución del producto.",
       "priority": "P0"
     },
     {

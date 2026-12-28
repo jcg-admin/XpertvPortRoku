@@ -213,10 +213,63 @@ def apply_windows_desktop_resume(root, sheets, summary):
     ])
 
 
+AUTOMATED_RECEIPT = "doc/project-management/planning/quality/windows-desktop-automated.json"
+AUTOMATED_AUTHORITY = "3a5be474f4fe57a90f212dcf0a076de3a39c7ce4"
+AUTOMATED_REVISION = "8f524480ee02f902e3261b9278ccd577d75cbdc7"
+AUTOMATED_ARCHIVE_SHA = "9af39c9c79c3a6af488245095d1e5e7df331001cbd18637f2e2dbb111d974a6f"
+
+
+def apply_windows_desktop_automated(root, sheets, summary):
+    """Registra la cohorte de 40 sin promover el producto ni sumar 28 previos."""
+    path = root / AUTOMATED_RECEIPT
+    if not path.is_file():
+        return
+    raw = path.read_bytes()
+    require(raw == audit.git(root, "show", f"{AUTOMATED_AUTHORITY}:{AUTOMATED_RECEIPT}"),
+            "Automated Windows receipt differs from its committed bytes")
+    receipt = json.loads(raw)
+    require(receipt["record"] == "XPR-WIN-8F524480-AUTOMATED"
+            and receipt["revision"] == AUTOMATED_REVISION
+            and receipt["archive"]["sha256"] == AUTOMATED_ARCHIVE_SHA
+            and receipt["disposition"] == "VERIFIED_NATIVE_HARNESSES_SCOPED"
+            and receipt["native_reexecuted"] is False
+            and receipt["product_acceptance"] is False
+            and receipt["physical"] == receipt["product_build"] == "NOT_RUN"
+            and receipt["acceptance"]["native_harness_cases"] == 40
+            and receipt["acceptance"]["prior_historical_cases_counted_again"] == 0,
+            "Automated Windows receipt scope")
+    checks = receipt["checks"]
+    for name in ("sdk-version", "restore", "resolve_references", "listener-compile",
+                 "session-compile", "listener", "session"):
+        require((checks[name]["state"], checks[name]["exit_code"], checks[name]["stderr_bytes"])
+                == ("PASS", 0, 0), f"Automated Windows {name} result")
+    require((checks["executor"]["state"], checks["executor"]["exit_code"]) == ("PASS", None),
+            "Automated Windows executor receipt scope")
+    require(checks["resolve_references"]["distinct_references"] == 12,
+            "Automated Windows reference population")
+    for name, count in (("listener", 9), ("session", 31)):
+        check = checks[name]
+        require((check["state"], check["exit_code"], check["pass_labels"], check["stderr_bytes"])
+                == ("PASS", 0, count, 0), f"Automated Windows {name} results")
+    summary["windows_desktop_automated"] = {
+        "record": receipt["record"], "revision": AUTOMATED_REVISION,
+        "scope": "windows_native_harnesses_only", "native_harness_pass": 40,
+        "listener_pass": 9, "session_pass": 31, "distinct_references": 12,
+        "prior_historical_cases_counted_again": 0, "product_acceptance": False,
+        "native_reexecuted": False, "roku_physical": "NOT_RUN", "product_build": "NOT_RUN",
+    }
+    sheets["Traceability Matrix"]["rows"].append([
+        AUTOMATED_RECEIPT, "EVIDENCES", "XPR-COORD-OBL-NATIVE",
+        "9 TCP y 31 de sesión; sin cualificación del producto ni crédito histórico repetido.",
+        AUTOMATED_RECEIPT,
+    ])
+
+
 def apply(root, sheets, summary):
     """Registra la campaña única y sus límites, sin cambiar las 113 filas históricas."""
     apply_windows_desktop_partial(root, sheets, summary)
     apply_windows_desktop_resume(root, sheets, summary)
+    apply_windows_desktop_automated(root, sheets, summary)
     report, results = verify_campaign(root)
     evidence = RUN + "native-stdout.log"
     receipt = RUN + "xpr-native-0007-final-verification.json"

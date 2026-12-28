@@ -82,7 +82,9 @@ alcance con ``-Scope References`` o ``-Scope NativeHarnesses``.
 ``-OfflineConfirmed`` registra la confirmación del operador; no corta la
 red por sí solo. No incluye Roku, FFmpeg ni empaquetado. Los bloques
 manuales siguientes siguen disponibles para diagnóstico. La ejecución
-completa de este ejecutor en Windows sigue pendiente de cualificación.
+en Windows de ``8f524480`` verifica 9 controles de listener y 31 de
+sesión; no acredita el ejecutable productivo, STA/WinForms, FFmpeg real
+ni Roku físico. No repitas esa campaña para completar otro alcance.
 
 Para los arneses nativos del corte vigente, el ejecutor delega sólo la
 captura del proceso hijo a Python. Exige código cero en el lanzador y
