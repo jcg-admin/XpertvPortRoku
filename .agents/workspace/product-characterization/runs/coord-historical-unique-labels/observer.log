@@ -1,0 +1,18 @@
+PASS {"actual":"send:|close:","expected":"send:|close:","label":"Master notification follows response and close: master_playlist_requires_native"}
+PASS {"actual":"master_playlist_requires_native","expected":"master_playlist_requires_native","label":"Manifest emits its delegation reason: master_playlist_requires_native"}
+PASS {"actual":"send:|close:","expected":"send:|close:","label":"Master notification follows response and close: init_map_requires_native"}
+PASS {"actual":"init_map_requires_native","expected":"init_map_requires_native","label":"Manifest emits its delegation reason: init_map_requires_native"}
+PASS {"actual":"","expected":"","label":"Media response does not delegate"}
+PASS {"actual":"","expected":"","label":"Disconnected client does not delegate"}
+PASS {"actual":0,"expected":0,"label":"Retired owner cannot delegate"}
+PASS {"actual":"https://source.invalid/original.m3u8:original","expected":"https://source.invalid/original.m3u8:original","label":"Owned error delegates to original URL and headers"}
+PASS {"actual":true,"expected":true,"label":"Proxy revoked before direct playback"}
+PASS {"actual":1,"expected":1,"label":"Duplicate error cannot replay"}
+PASS {"actual":true,"expected":true,"label":"Initial relative URI delegates after closing loopback response: fragments/first.ts?part=1"}
+PASS {"actual":true,"expected":true,"label":"Initial relative URI delegates after closing loopback response: /live/first.ts"}
+PASS {"actual":true,"expected":true,"label":"Initial relative URI delegates after closing loopback response: //media.invalid/live/first.ts"}
+PASS {"actual":true,"expected":true,"label":"Absolute primary segments still use the projected window"}
+PASS {"actual":true,"expected":true,"label":"Unobserved proxy starts native once when rejecting ready"}
+PASS {"actual":true,"expected":true,"label":"Unobserved proxy starts native once when rejecting error"}
+PASS {"actual":true,"expected":true,"label":"Observed proxy owns startup without direct play"}
+FAILURES= 0

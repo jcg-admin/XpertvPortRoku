@@ -1,0 +1,80 @@
+{
+  "scope": "historical_fixture_label_only",
+  "node": "22.16.0",
+  "brs": "0.45.0",
+  "product_changes": false,
+  "native": "NOT_RUN",
+  "replays": [
+    {
+      "name": "relative",
+      "product_revision": "42197e54b9cb5b03b54336f1566e4710754722c5",
+      "verified_passes": 14,
+      "original_evidence": "coord-live-relative-handoff/green.log",
+      "original_evidence_sha256": "b6487bc3d5cc818cc4518cd6b85a6c97870467109c38348de138260f67812bff",
+      "labeled_evidence_sha256": "40507d42a51da6a566e5dc06331f7bc2027e826a15b452ea76f03bc8834f5f17",
+      "archived_inputs": {
+        "build/roku-only/node/run_master_error_delivery.mjs": "cff42957b2e080b9c27d4ce96556148ccc0acf70b5799970f12b534fa4b20c92",
+        "tests/roku/check_value.brs": "46f73f10c15b8e8bddfb38202118a71034a343fc985ffc35ffb908153eec4d7d",
+        "xupertv-roku/components/Tasks/ManifestProxy.brs": "3050eed54effc4e7ed8f7db3e84d8690a4cf001cac5650af358ba33546b90d1c",
+        "xupertv-roku/components/LiveManifestTransport.brs": "98ff41306252027b8d2a95d03aaed222eddf347ce3e26a46702720a7319a93e9"
+      },
+      "fixture": "tests/roku/ManifestErrorDeliveryTests.brs",
+      "original_fixture_sha256": "a6ebc091e225d4b9e0125b52c74790503b504343e72021ccc48defb24b23b3b9",
+      "labeled_fixture_sha256": "07bd571ce107f0f83bee8738122b741fc9167b5dc924618529b53af44ba0b382",
+      "command": [
+        "node",
+        "build/roku-only/node/run_master_error_delivery.mjs",
+        "xupertv-roku",
+        "<brs-0.45.0>",
+        "green"
+      ]
+    },
+    {
+      "name": "observer",
+      "product_revision": "f1d861bcaf1f208d82d7b1cfe2e12c58c2d9a9c3",
+      "verified_passes": 17,
+      "original_evidence": "coord-live-proxy-observer/green.log",
+      "original_evidence_sha256": "1529ad65585307e650bb62f60e7ab21ee0adacf78bfa3c090e3ff8a518e290ef",
+      "labeled_evidence_sha256": "4a4e3821738f6e8bdcf7c67d092b6ee3777488046b5969cced96a66017461774",
+      "archived_inputs": {
+        "build/roku-only/node/run_master_error_delivery.mjs": "9ad4f6cabf115951249ffaf6a493634b4baeafb37ca4ae8d4208a3176d1cad34",
+        "tests/roku/check_value.brs": "46f73f10c15b8e8bddfb38202118a71034a343fc985ffc35ffb908153eec4d7d",
+        "xupertv-roku/components/Tasks/ManifestProxy.brs": "bfbb617333eb93ec2bd3cb9ca94a776161be7fd62cc8707a6c7c10f3dfe9d36c",
+        "xupertv-roku/components/LiveManifestTransport.brs": "158060a2494b0d08faf71e5b3cc3e7559dd7911a1650768c2b871013ad9825ee"
+      },
+      "fixture": "tests/roku/ManifestErrorDeliveryTests.brs",
+      "original_fixture_sha256": "958eab2692e06c40996916524597f1fe5021b65bfcce84da4e4c083df4ac14cc",
+      "labeled_fixture_sha256": "88f78324b70f2e1b09348d0ca760db758de434bb1e355955807cf9db9ae3fafd",
+      "command": [
+        "node",
+        "build/roku-only/node/run_master_error_delivery.mjs",
+        "xupertv-roku",
+        "<brs-0.45.0>",
+        "startup-green"
+      ]
+    },
+    {
+      "name": "favorites",
+      "product_revision": "c12e09703cac4fd70d14c5e8bd89ddf44c1535e4",
+      "verified_passes": 20,
+      "original_evidence": "coord-live-proxy-observer/inline-favorites.log",
+      "original_evidence_sha256": "a72240462e25ce98bfac9dd8a7f0eff75aa65c3e3f774013d8c4ca125b3daeaf",
+      "labeled_evidence_sha256": "2bfc9991d0c3de900360617eea8b8257723cdce0919307c76a1a6025a7238a23",
+      "archived_inputs": {
+        "build/roku-only/run_favorites_view_probe.mjs": "d04f360d53b2c8249b9ab82841252d0c9919e5e5116044feb11c868065dcaa24",
+        "tests/roku/check_value.brs": "46f73f10c15b8e8bddfb38202118a71034a343fc985ffc35ffb908153eec4d7d",
+        "xupertv-roku/components/HomeScreen.brs": "7684aa297cca64f1e7c8689f84cf475d90c849b818d94f56cec170af40ba4fd2"
+      },
+      "fixture": "tests/roku/FavoritesViewFixture.brs",
+      "original_fixture_sha256": "17691d93f1ef604ccd22754193651b53c5ec61006a7860c7c246bd08c7dc997d",
+      "labeled_fixture_sha256": "ed3fb2cb063cc61f19be6122f831be84507838750ce1038064aeb6c346a34fe1",
+      "command": [
+        "node",
+        "build/roku-only/run_favorites_view_probe.mjs",
+        "<brs-0.45.0>",
+        "xupertv-roku/components/HomeScreen.brs",
+        "inline-retired"
+      ]
+    }
+  ]
+}
