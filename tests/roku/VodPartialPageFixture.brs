@@ -128,6 +128,7 @@ sub Main()
     CheckLockedCategoryRetiresVodPage()
     CheckActualVodCategorySwitch()
     CheckMalformedLaterPage()
+    CheckEmptyCatalogRetry()
     CheckPartialBackFocus()
     CheckFilterDuringPartialRetry()
     print "FAILURES="; m.failures.ToStr()
@@ -424,4 +425,17 @@ sub CheckActualVodCategorySwitch()
     check_value("Retired retry cannot consume the current category task", true, m.itemTask.IsSameNode(currentCategory) and m.items.Count() = 0 and m.gridState = "loading")
     OnVodPageResp(EventFor(currentCategory, {assetList:[{contentId:"current-category"}],totalSize:1}))
     check_value("Only the current category owns published rows", true, m.items.Count() = 1 and m.items[0].contentId = "current-category" and m.gridIdx = 0 and m.rowOffset = 0)
+end sub
+
+sub CheckEmptyCatalogRetry()
+    PreparePage()
+    m.rawItems = [{contentId:"retained", fixtureCodec:"H.265/HEVC"}]
+    m.items = []
+    m.vodFilter = "only_h264"
+    m.gridState = "loading"
+    OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
+    started = RetryFailedVodPage()
+    check_value("Explicit retry replaces misleading empty grid with loading", true, started and m.gridState = "loading" and m.items.Count() = 0 and m.vodRetryInFlight and FormatJson(m.requests) = "[2,2]")
+    OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
+    check_value("A second failure settles back to empty with explicit retry", true, m.gridState = "empty" and m.vodFailedPage = 2 and not m.vodLoadingMore and m.rawItems.Count() = 1)
 end sub
