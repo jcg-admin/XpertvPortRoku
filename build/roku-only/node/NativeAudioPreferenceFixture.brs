@@ -103,5 +103,11 @@ sub Main()
     m.video.availableAudioTracks = [{Track:"better", Language:"es-MX"}, {Track:"native-selected", Language:"spa"}]
     OnAvailableAudioTracks(signal)
     check_value("A strictly better preference still changes the native track", true, m.autoAudioPicked and m.video.audioTrack = "better")
+    m.autoAudioPicked = false
+    m.video.audioTrack = "primary"
+    m.vodVariants = [{audioInfo:"eng,es-MX"}]
+    m.video.availableAudioTracks = [{Track:"primary", Language:"por"}, {Track:"unverified", Language:"und"}]
+    OnAvailableAudioTracks(signal)
+    check_value("Equal length cannot authorize ordinal preference when an explicit language contradicts metadata", true, not m.autoAudioPicked and m.video.audioTrack = "primary")
     print "FAILURES="; m.failures.ToStr()
 end sub
