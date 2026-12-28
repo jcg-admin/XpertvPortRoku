@@ -2009,7 +2009,6 @@ sub OnVideoState(event as Object)
                 ArmOsdTimer()
             end if
         end if
-        if m.menuOpen then RenderPlayerMenu()
     else if state = "paused" and m.osdMode = "vod"
         m.uiPaused = true
         if not m.menuOpen then ShowOSD()
@@ -2017,6 +2016,7 @@ sub OnVideoState(event as Object)
     m.top.stateGeneration = m.liveGen
     m.top.state = state
     SetPlaybackUiState(state)
+    if state = "playing" and m.menuOpen then RenderPlayerMenu()
 end sub
 
 
