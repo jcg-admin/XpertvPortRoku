@@ -58,6 +58,10 @@ def main():
                 "        private static bool ReadHttpRequest(",
                 "        private static Dictionary<string, string> ToStrDict("
             )
+        connection = src.with_name("BridgeClientConnection.cs")
+        if connection.is_file():
+            module = connection.read_text(encoding="utf-8-sig")
+            fragment += module[module.index("    internal static class BridgeClientConnection"):module.rindex("\n}")]
         fixture = "PingReplay.cs"
     declarations = output / "Declarations.cs"
     declarations.write_text(

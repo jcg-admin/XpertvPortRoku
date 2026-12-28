@@ -131,6 +131,10 @@ def run(source, original, harness=RACE):
                        ("void HandleHlsFile(", hls_end),
                        (read_start, "static Dictionary<string, string> ToStrDict(")]:
         methods.append(source[source.index("private " + start):source.index("private " + end)])
+    connection = SOURCE.with_name("BridgeClientConnection.cs")
+    if "BridgeClientConnection.Run(" in source and connection.is_file():
+        module = connection.read_text(encoding="utf-8-sig")
+        methods.append(module[module.index("    internal static class BridgeClientConnection"):module.rindex("\n}")])
     if separate_parser:
         parser = parser_path.read_text(encoding="utf-8-sig")
         methods.append(parser[parser.index("private static bool ReadHttpRequest("):parser.rindex("\n    }")])

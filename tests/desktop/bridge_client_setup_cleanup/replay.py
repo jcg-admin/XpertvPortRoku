@@ -16,12 +16,18 @@ def main():
     bridge = ROOT / "xupertv-desktop/bridge/XuperTvBridge.cs"
     text = bridge.read_text(encoding="utf-8-sig")
     start = text.index("private void HandleClient(")
+    connection = bridge.with_name("BridgeClientConnection.cs")
     prefix = text[start:text.index("string method;", start)]
-    # Mantén los ámbitos productivos; detén el fixture antes del análisis HTTP.
-    sockets = prefix + "}" * (prefix.count("{") - 2) + "} catch { } }"
+    if connection.is_file():
+        module = connection.read_text(encoding="utf-8-sig")
+        sockets = (prefix + "}); }\n" +
+                   module[module.index("    internal static class BridgeClientConnection"):module.rindex("\n}")])
+    else:
+        # Mantén los ámbitos productivos; detén el fixture antes del análisis HTTP.
+        sockets = prefix + "}" * (prefix.count("{") - 2) + "} catch { } }"
     source = output / "ClientSetup.cs"
     source.write_text(
-        "internal sealed partial class Replay {\n" + sockets + "\n}\n", encoding="utf-8"
+        "using System; internal sealed partial class Replay {\n" + sockets + "\n}\n", encoding="utf-8"
     )
     (output / "Replay.runtimeconfig.json").write_text(
         '{"runtimeOptions":{"tfm":"net8.0","framework":'

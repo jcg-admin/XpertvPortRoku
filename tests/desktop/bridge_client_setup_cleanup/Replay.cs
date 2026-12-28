@@ -3,9 +3,9 @@ using System.IO;
 
 internal sealed partial class Replay
 {
-    private sealed class NetworkStream : MemoryStream { }
+    internal sealed class NetworkStream : MemoryStream { }
 
-    private sealed class TcpClient : IDisposable
+    internal sealed class TcpClient : IDisposable
     {
         private readonly int failure;
         public int Disposals;

@@ -249,68 +249,59 @@ namespace XuperTvBridge
 
         private void HandleClient(TcpClient client)
         {
-            try
+            BridgeClientConnection.Run(client, ns =>
             {
-                using (client)
+                string method;
+                string path;
+                Dictionary<string, string> hdrs;
+                byte[] body;
+                if (!ReadHttpRequest(ns, out method, out path, out hdrs, out body)) return;
+
+                int qIdx = path.IndexOf('?');
+                if (qIdx >= 0) path = path.Substring(0, qIdx);
+
+                if (method == "GET" && path == "/ping")
                 {
-                    client.ReceiveTimeout = 10000;
-                    client.SendTimeout = 15000;
-                    using (NetworkStream ns = client.GetStream())
-                    {
-                        string method;
-                        string path;
-                        Dictionary<string, string> hdrs;
-                        byte[] body;
-                        if (!ReadHttpRequest(ns, out method, out path, out hdrs, out body)) return;
-
-                        int qIdx = path.IndexOf('?');
-                        if (qIdx >= 0) path = path.Substring(0, qIdx);
-
-                        if (method == "GET" && path == "/ping")
-                        {
-                            string json = new JavaScriptSerializer().Serialize(
-                                BuildPingStatus(encoderName, localIp, DefaultPort));
-                            SendJson(ns, 200, json);
-                            return;
-                        }
-
-                        if (method == "POST" && path == "/stop")
-                        {
-                            string expectedSid;
-                            hdrs.TryGetValue("X-XuperTV-Sid", out expectedSid);
-                            long stoppedEpoch = KillActiveStream(null, expectedSid);
-                            if (stoppedEpoch < 0)
-                            {
-                                SendJson(ns, 409, "{\"ok\":false,\"error\":\"session_expired\"}");
-                                return;
-                            }
-                            PresentIdleAfterStop(stoppedEpoch);
-                            SendJson(ns, 200, "{\"ok\":true}");
-                            return;
-                        }
-
-                        if (method == "POST" && path == "/session")
-                        {
-                            string rawJson = Encoding.UTF8.GetString(body ?? new byte[0]);
-                            string reqHost = hdrs.ContainsKey("Host") ? hdrs["Host"] : (localIp + ":" + DefaultPort);
-                            HandleSession(ns, rawJson, reqHost);
-                            return;
-                        }
-
-                        if (method == "GET" && path.StartsWith("/hls/", StringComparison.OrdinalIgnoreCase))
-                        {
-                            HandleHlsFile(ns, path);
-                            return;
-                        }
-
-                        if (method == "HEAD")
-                            SendBytes(ns, 404, "text/plain", Encoding.UTF8.GetBytes("Not Found"), omitBody: true);
-                        else
-                            SendText(ns, 404, "text/plain", "Not Found");
-                    }
+                    string json = new JavaScriptSerializer().Serialize(
+                        BuildPingStatus(encoderName, localIp, DefaultPort));
+                    SendJson(ns, 200, json);
+                    return;
                 }
-            }
-            catch { }
+
+                if (method == "POST" && path == "/stop")
+                {
+                    string expectedSid;
+                    hdrs.TryGetValue("X-XuperTV-Sid", out expectedSid);
+                    long stoppedEpoch = KillActiveStream(null, expectedSid);
+                    if (stoppedEpoch < 0)
+                    {
+                        SendJson(ns, 409, "{\"ok\":false,\"error\":\"session_expired\"}");
+                        return;
+                    }
+                    PresentIdleAfterStop(stoppedEpoch);
+                    SendJson(ns, 200, "{\"ok\":true}");
+                    return;
+                }
+
+                if (method == "POST" && path == "/session")
+                {
+                    string rawJson = Encoding.UTF8.GetString(body ?? new byte[0]);
+                    string reqHost = hdrs.ContainsKey("Host") ? hdrs["Host"] : (localIp + ":" + DefaultPort);
+                    HandleSession(ns, rawJson, reqHost);
+                    return;
+                }
+
+                if (method == "GET" && path.StartsWith("/hls/", StringComparison.OrdinalIgnoreCase))
+                {
+                    HandleHlsFile(ns, path);
+                    return;
+                }
+
+                if (method == "HEAD")
+                    SendBytes(ns, 404, "text/plain", Encoding.UTF8.GetBytes("Not Found"), omitBody: true);
+                else
+                    SendText(ns, 404, "text/plain", "Not Found");
+            });
         }
 
         private static object BuildPingStatus(string encoder, string ip, int port)
