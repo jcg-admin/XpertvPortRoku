@@ -2046,7 +2046,8 @@ sub OnPosition(event as Object)
     if posn = invalid or posn <> m.video.position then return
     startupSeekBeforeNotice = m.vodStartupSeekAnchor
     resumeQueued = m.pendingVodSeek <> invalid and m.pendingVodSeek > 0
-    if m.vodRetrySeek <> invalid then ApplyVodRetrySeek()
+    retryWasPending = m.vodRetrySeek <> invalid
+    if retryWasPending then ApplyVodRetrySeek()
     if startupSeekBeforeNotice <> invalid and m.vodStartupSeekAnchor = startupSeekBeforeNotice and m.video.state = "playing"
         ' El primer aviso que alcanza el destino sólo acredita el salto.
         if m.vodStartupSeekSample = invalid
@@ -2113,7 +2114,7 @@ sub OnPosition(event as Object)
             end if
         end if
     end if
-    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid and m.vodStartupRetainedPosition = invalid and not resumeQueued
+    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid and m.vodStartupRetainedPosition = invalid and not resumeQueued and not retryWasPending
         ' La posición de Bridge puede ser relativa al inicio de su sesión.
         if m.playingBridge <> true and m.bridgeUsed <> true
             title = SafeStr(m.top.vodContentId)
