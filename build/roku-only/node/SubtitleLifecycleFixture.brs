@@ -86,6 +86,7 @@ sub Main()
     if CheckSubtitleUrlIdentity()
         CheckExactSubtitleUrlCache()
     end if
+    if CheckSubtitleTaskOwnership() then CheckReusedSubtitleUrlOwnership()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -110,4 +111,26 @@ sub CheckExactSubtitleUrlCache()
     check_value("A differently cased URL renders its own cues", "Lower", m.subLabel.text)
     LoadSub(upperUrl)
     check_value("Both exact subtitle URLs retain separate cache entries", true, m.subCache.Count() = 2 and m.subLabel.text = "Upper")
+end sub
+
+function SameSubtitleTaskIdentity(task as Object) as Boolean
+    return task.identity = m.identity
+end function
+
+sub CheckReusedSubtitleUrlOwnership()
+    ResetSubContent()
+    sharedUrl = "https://media.example.invalid/Shared.srt"
+    retired = {identity:"retired", ObserveField:ObserveFixtureCues, IsSameNode:SameSubtitleTaskIdentity, UnobserveField:StopObserving, observeAccepted:true}
+    replacement = {identity:"replacement", ObserveField:ObserveFixtureCues, IsSameNode:SameSubtitleTaskIdentity, UnobserveField:StopObserving, observeAccepted:true}
+    m.nextSubtitleTask = retired
+    LoadSub(sharedUrl)
+    ResetSubContent()
+    m.subLangIdx = 0
+    m.video.position = 0.75
+    m.nextSubtitleTask = replacement
+    LoadSub(sharedUrl)
+    OnSrtParsed({GetRoSGNode:ReadNode, GetData:ReadCues, node:retired, cues:[{s:0.5,e:1.0,t:"Retired"}]})
+    check_value("Same URL cannot grant a retired task replacement ownership", true, retired.control = "STOP" and m.srtTask <> invalid and m.srtTask.identity = "replacement" and m.subCache.Count() = 0 and not m.subGroup.visible)
+    OnSrtParsed({GetRoSGNode:ReadNode, GetData:ReadCues, node:replacement, cues:[{s:0.5,e:1.0,t:"Replacement"}]})
+    check_value("Replacement task owns cache and display after reset", true, m.srtTask = invalid and m.subCache.Count() = 1 and m.subGroup.visible and m.subLabel.text = "Replacement")
 end sub

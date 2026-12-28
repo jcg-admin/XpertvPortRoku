@@ -12,7 +12,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "startup-red", "startup-green", "url-red", "url-green"].includes(phase), "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
+assert.ok(source && brs && ["red", "green", "startup-red", "startup-green", "url-red", "url-green", "ownership-green"].includes(phase), "Usage: node run_subtitle_lifecycle.mjs SOURCE BRS");
 const subtitles = readFileSync(join(source, "components/ApplicationSubtitles.brs"), "utf8");
 const parts = [
   ...(subtitles.includes("function CreateSubtitleCache(") ? [routine(subtitles, "CreateSubtitleCache")] : []),
@@ -20,6 +20,7 @@ const parts = [
     .map((name) => routine(subtitles, name).replace('CreateObject("roSGNode", "SubtitleTask")', "CreateFixtureSubtitleTask()")),
   `function CheckSubtitleStartup() as Boolean\nreturn ${phase.startsWith("startup-")}\nend function`,
   `function CheckSubtitleUrlIdentity() as Boolean\nreturn ${phase.startsWith("url-")}\nend function`,
+  `function CheckSubtitleTaskOwnership() as Boolean\nreturn ${phase === "ownership-green"}\nend function`,
   readFileSync(new URL("SubtitleLifecycleFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
@@ -37,6 +38,7 @@ try {
   if (phase.startsWith("startup-")) tail.push(phase === "startup-red" ? "FAIL" : "PASS", "PASS");
   if (phase.startsWith("startup-")) tail.push("PASS");
   if (phase.startsWith("url-")) tail.push("PASS", ...Array(3).fill(phase === "url-red" ? "FAIL" : "PASS"));
+  if (phase === "ownership-green") tail.push("PASS", "PASS");
   assert.deepEqual(outcomes, [...Array(8).fill("PASS"), ...tail]);
   const fails = tail.filter((mark) => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
