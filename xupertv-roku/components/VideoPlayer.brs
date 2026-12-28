@@ -161,7 +161,10 @@ sub OnFavoriteChanged(event as Object)
     if m.menuOpen then RenderPlayerMenu()
 end sub
 function OwnsVideoFormatEvent(event as Object, field as String) as Boolean
-    if m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return false
+    if m.osdMode = "vod"
+        if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return false
+        if m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return false
+    end if
     if m.video = invalid or m.video.content = invalid then return false
     src = event.GetRoSGNode()
     if src = invalid then return false
