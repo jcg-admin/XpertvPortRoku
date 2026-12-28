@@ -11,7 +11,7 @@ function routine(data, name) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-capability", "green"].includes(phase));
+assert.ok(source && brs && ["red", "red-capability", "red-format", "green-format", "green"].includes(phase));
 const read = (name) => readFileSync(join(source, name), "utf8");
 const here = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -21,6 +21,7 @@ let support = here("../../../.agents/workspace/product-characterization/runs/coo
 support = support.replace(routine(support, "Hardware_CodecSupported"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"))
   .replace("m.hardwareInfo = {hevc:hevc}", "m.hardwareInfo = {avc:true,hevc:hevc,av1:m.av1}");
+support = support.replace(routine(support, "StreamFormatForUrl"), routine(player, "StreamFormatForUrl"));
 const parts = ["TryStartVod", "VodVariantScore"].map((name) => routine(player, name));
 const cases = [
  ["unknown native before unsupported Bridge", 'v = Variant("AV1")\nv.height = 2160\nv.frameRate = 60\nv.bitrateKbps = 10000\nRouteCase("unknown native before unsupported Bridge", false, "bridge.invalid", [Variant("H.265/HEVC"),v],"AV1",1,0)', 3],
@@ -30,6 +31,13 @@ const cases = [
  ["unknown AV1 without Bridge", 'm.av1 = invalid\nRouteCase("unknown AV1 without Bridge", false, "", [Variant("AV1")],"AV1",1,0)', 3],
  ["AV1-only Bridge with HEVC-capable hardware", 'm.av1 = false\nRouteCase("AV1-only Bridge with HEVC-capable hardware", true, "bridge.invalid", [Variant("AV1")],"AV1",0,1)', 3],
 ];
+if (phase.endsWith("-format")) {
+  cases.push(["padded native format", `v = Variant("H.264/AVC")
+v.videoFormat = " mp4 "
+RouteCase("padded native format", false, "", [v],"H.264/AVC",1,0)
+check_value("Padded MP4 metadata preserves the direct MP4 route", "mp4", m.vodVariants[0].format)
+check_value("TS remains an alternate and not the only candidate", true, m.vodVariants.Count() = 2 and m.vodVariants[1].format = "ts")`, 5]);
+}
 if (player.includes("ReadVideoBridgeHost(")) {
   parts.push(routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"));
 }
@@ -47,7 +55,9 @@ try {
     process.stdout.write(r.stdout);
     const checks = [...r.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]);
     const oldCapability = phase === "red-capability" || phase === "red";
-    if (oldCapability && name === "unsupported AV1 without Bridge") {
+    if (phase === "red-format" && name === "padded native format") {
+      assert.deepEqual(checks, ["PASS", "PASS", "PASS", "FAIL", "FAIL"]);
+    } else if (oldCapability && name === "unsupported AV1 without Bridge") {
       assert.deepEqual(checks, ["FAIL", "FAIL", "FAIL", "FAIL", "PASS"]);
     } else {
       assert.equal(checks.length, count);
