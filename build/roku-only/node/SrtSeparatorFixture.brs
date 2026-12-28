@@ -32,6 +32,7 @@ sub Main()
     if CheckCueFraction() then CheckFractionalCueTimes()
     if CheckCueClockRange() then CheckClockRange()
     if CheckTimingBoundary() then CheckTimingLineBoundary()
+    if CheckBlankCue() then CheckBlankSanitizedCue()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -76,4 +77,14 @@ sub CheckTimingLineBoundary()
     check_value("A fused suffix cannot be discarded from an end timestamp", 0, ParseSrt(fused).Count())
     cues = ParseSrt(positioned)
     check_value("Indented timing with separated position fields remains readable", "Posición", cues[0].t)
+end sub
+
+sub CheckBlankSanitizedCue()
+    lf = Chr(10)
+    timing = "00:00:01,000 --> 00:00:04,000" + lf
+    blank = timing + "<i>  </i>" + lf + "<b>" + Chr(9) + "</b>"
+    visible = timing + "<i>Frase visible</i>" + lf + "Segunda línea"
+    check_value("Formatting-only cues cannot mask a real overlapping caption", 0, ParseSrt(blank).Count())
+    cues = ParseSrt(visible)
+    check_value("Visible multiline captions preserve their line break", "Frase visible" + lf + "Segunda línea", cues[0].t)
 end sub

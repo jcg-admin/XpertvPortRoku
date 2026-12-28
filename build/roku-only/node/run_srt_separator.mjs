@@ -13,8 +13,8 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "order-red", "order-green", "fraction-red", "fraction-green", "clock-red", "clock-green", "boundary-red", "boundary-green"].includes(phase),
-  "Usage: node run_srt_separator.mjs SOURCE BRS red|green|order-red|order-green|fraction-red|fraction-green|clock-red|clock-green|boundary-red|boundary-green");
+assert.ok(source && brs && ["red", "green", "order-red", "order-green", "fraction-red", "fraction-green", "clock-red", "clock-green", "boundary-red", "boundary-green", "blank-red", "blank-green"].includes(phase),
+  "Usage: node run_srt_separator.mjs SOURCE BRS red|green|order-red|order-green|fraction-red|fraction-green|clock-red|clock-green|boundary-red|boundary-green|blank-red|blank-green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
@@ -29,6 +29,7 @@ const parts = [routine(player, "ParseSrt"), routine(player, "ParseBlock"), routi
   ...(ordering || fraction ? [routine(read("components/ApplicationSubtitles.brs"), "RenderSubAt")] : []),
   `function CheckCueClockRange() as Boolean\nreturn ${phase.startsWith("clock-")}\nend function`,
   `function CheckTimingBoundary() as Boolean\nreturn ${phase.startsWith("boundary-")}\nend function`,
+  `function CheckBlankCue() as Boolean\nreturn ${phase.startsWith("blank-")}\nend function`,
   readFileSync(new URL("SrtSeparatorFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
@@ -52,6 +53,8 @@ try {
     "clock-green": Array(7).fill("PASS"),
     "boundary-red": [...Array(4).fill("PASS"), "FAIL", "FAIL", "PASS"],
     "boundary-green": Array(7).fill("PASS"),
+    "blank-red": [...Array(4).fill("PASS"), "FAIL", "PASS"],
+    "blank-green": Array(6).fill("PASS"),
   };
   assert.deepEqual(outcomes, phaseExpected[phase]);
   const fails = outcomes.filter(mark => mark === "FAIL").length;
