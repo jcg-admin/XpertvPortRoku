@@ -229,8 +229,8 @@ function AccumulateAndBuild() as String
                     end if
                     exit for
                 end if
-                ' Una recarga repetida conserva el origen; una lista vacía no.
-                if idx = m.candIdx and m.segKeys.Count() > 0 and m.lastIngestHasMedia then gotAny = true
+                ' Una recarga repetida conserva el origen; una lista vacía o atrasada no.
+                if idx = m.candIdx and m.segKeys.Count() > 0 and m.lastIngestHasCurrentMedia then gotAny = true
             end if
         end for
         if gotAny then exit for
@@ -263,7 +263,7 @@ function IsHlsMasterPlaylist(body as String) as Boolean
 end function
 sub IngestManifest(body as String, origin as String)
     nextBefore = m.nextIdx
-    m.lastIngestHasMedia = false
+    m.lastIngestHasCurrentMedia = false
     declaredDisc = false
     declaredEnd = false
     declaredVersion = false
@@ -390,7 +390,6 @@ sub IngestManifest(body as String, origin as String)
                 rangeTag = ""
                 key = SegKey(ln)
                 if sourceSeq >= 0 or key <> ""
-                    m.lastIngestHasMedia = true
                     switching = m.segmentOrigin <> origin and m.nextIdx > 0
                     if m.segmentOrigin <> origin
                         m.segmentOrigin = origin
@@ -400,6 +399,7 @@ sub IngestManifest(body as String, origin as String)
                     end if
                     previousIndex = m.nextIdx
                     AddSeg(key, block, transition, sourceSeq, sourceDisc, switching)
+                    if sourceSeq < 0 or sourceSeq = m.lastSourceSeq then m.lastIngestHasCurrentMedia = true
                     if m.nextIdx > previousIndex then m.lastAcceptedSegmentIdentity = lastListedSegmentIdentity
                 end if
                 if sourceSeq >= 0 then sourceSeq = sourceSeq + 1&
