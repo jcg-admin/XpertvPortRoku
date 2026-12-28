@@ -114,6 +114,7 @@ sub Main()
         CheckSetupBackoffReset()
         CheckSetupFailureDiagnosis()
     end if
+    if m.checkFailedObservers = true then CheckFailedObservers()
     print "FAILURES=";m.failures
 end sub
 
@@ -159,5 +160,21 @@ sub CheckSetupFailureDiagnosis()
         if status = "http_401" or status = "http_403" then prefix = "El servicio no permitió el acceso."
         if status = "http_503" then prefix = "El servicio devolvió un error HTTP."
         check_value("Owned setup failure preserves diagnosis and retry: " + status, true, Left(m.setupScreen.status, Len(prefix)) = prefix and m.retryTimer <> invalid and m.retryTimer.duration = 5)
+    end for
+end sub
+
+sub CheckFailedObservers()
+    for each stage in ["registration", "activation"]
+        ResetSetup()
+        m.retryDelay = 0
+        m.renewing = true
+        failed = FixtureNode("RUN", {rawResp:"success", error:"OnRenewError"})
+        if stage = "registration"
+            m.regTask = failed
+        else
+            m.actTask = failed
+        end if
+        OnRenewError({owner:failed, GetRoSGNode:FixtureEventNode, GetData:FixtureEventData})
+        check_value("Failed " + stage + " detaches before retry", true, failed.observers.Count() = 0 and m.retryTimer <> invalid and m.regTask = invalid and m.actTask = invalid)
     end for
 end sub
