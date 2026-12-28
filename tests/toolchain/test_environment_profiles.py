@@ -10,6 +10,8 @@ PROFILES = ROOT / "build" / "environments"
 POLICIES = {
     "development": {"provision": "explicit", "verify": "offline", "package": "blocked", "deploy": "blocked"},
     "test": {"provision": "blocked", "verify": "offline", "package": "blocked", "deploy": "blocked"},
+    "lab": {"provision": "blocked", "verify": "offline",
+            "package": "supervised_lab_and_packaging_adjudication_required", "deploy": "blocked"},
     "staging": {"provision": "blocked", "verify": "offline", "package": "blocked", "deploy": "blocked"},
     "production": {"provision": "blocked", "verify": "blocked", "package": "blocked", "deploy": "blocked"},
 }

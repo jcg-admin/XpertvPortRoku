@@ -1,0 +1,20 @@
+{
+  "profile": "lab",
+  "purpose": "Construir un laboratorio privado adjudicado, sin instalar ni publicar.",
+  "external_authority": "Direccion",
+  "grants_authority": false,
+  "constraints": ["C06", "Quality Gate", "BLD07"],
+  "inputs": [
+    "trusted_private_checkout",
+    "adjudicated_exact_revision",
+    "adjudicated_contract_and_sha256",
+    "adjudicated_quality_gate_evidence"
+  ],
+  "outputs": ["authorized_private_output", "local_provenance_receipt"],
+  "operations": {
+    "provision": "blocked",
+    "verify": "offline",
+    "package": "supervised_lab_and_packaging_adjudication_required",
+    "deploy": "blocked"
+  }
+}
