@@ -1398,7 +1398,7 @@ function HostOf(mainAddr as String) as String
 end function
 sub OnVodUrlSet(event as Object)
     url = event.GetData()
-    if url = "" or url = invalid then return
+    if url = invalid or url = "" or url <> m.top.vodUrl then return
     RetireProxyForVod()
     ClosePlayerMenu()
     m.vodGen = m.vodGen + 1
