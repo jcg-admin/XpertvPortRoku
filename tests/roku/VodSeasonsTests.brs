@@ -22,5 +22,13 @@ sub Main()
     check_value("Episode selection resets", 0, m.vodDetailEpisodeIdx)
     BuildVodSeasons([])
     check_value("Empty seasons reset selection", true, m.vodDetailSeasons.Count() = 0 and m.vodDetailSeasonIdx = 0)
+    if IncludeProviderEpisodeCase() then CheckProviderEpisodeNumber()
     print "FAILURES="; m.failures
+end sub
+
+sub CheckProviderEpisodeNumber()
+    check_value("The chapter exposes the number supplied by the catalog", "12", EpisodeNumberText({contentId:"one",seriesNumber:12}))
+    check_value("The provider chapter label can retain leading zeroes", "003", EpisodeNumberText({contentId:"two",seriesNumber:"003"}))
+    check_value("A previously supported explicit episode number keeps priority", "7", EpisodeNumberText({episodeNumber:7,seriesNumber:12}))
+    check_value("No number is invented from the playback identity", "", EpisodeNumberText({contentId:"unrelated"}))
 end sub

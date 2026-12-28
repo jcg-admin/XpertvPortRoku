@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [interpreter, phase] = process.argv.slice(2);
-assert.ok(["before", "after"].includes(phase));
+assert.ok(["before", "after", "provider-episode"].includes(phase));
 const root = new URL("../../../", import.meta.url);
 const read = (name) => readFileSync(new URL(name, root), "utf8");
 const home = "xupertv-roku/components/HomeScreen";
@@ -22,7 +22,15 @@ const metadataSource = existsSync(new URL(metadata, root)) ? metadata : home + "
 const program = ["BuildVodSeasons", "EpisodeSeasonKey"].map((name) => routine(home + ".brs", name));
 program.push(...["VodTextValue", "VodRawValue"].map((name) => routine(metadataSource, name)));
 program.push(routine("xupertv-roku/source/ChannelUtilities.brs", "SafeStr"));
-if (phase === "after") {
+const providerEpisode = phase === "provider-episode";
+program.push(`function IncludeProviderEpisodeCase() as Boolean\nreturn ${providerEpisode}\nend function`);
+if (providerEpisode) {
+  program.push(routine(home + ".brs", "EpisodeNumberText"));
+  for (const renderer of ["RenderVodSeriesDetail", "RenderVodPlayableDetail"]) {
+    assert.match(routine(home + ".brs", renderer), /EpisodeNumberText\(/);
+  }
+}
+if (phase !== "before") {
   assert.match(read(home + ".xml"), /uri="pkg:\/source\/VodSeasonPresentation\.brs"/);
   program.push(routine(projection, "BuildVodSeasonGroups"));
 }
@@ -37,7 +45,7 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(10).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), Array(providerEpisode ? 14 : 10).fill("PASS"));
 } finally {
   rmSync(lab, {recursive: true, force: true});
 }
