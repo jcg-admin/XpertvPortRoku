@@ -66,6 +66,7 @@ sub Main()
     OnCategoriesError(current)
     check_value("Current failure reports once and retires", true, m.licenseChecks = 1 and m.catTask = invalid)
     CheckColumnFailureAndRetry()
+    if IncludePendingColumnsCase() then CheckPendingColumnsKeepRail()
     print "FAILURES=";m.failures
 end sub
 
@@ -135,4 +136,20 @@ sub CheckColumnFailureAndRetry()
     SetGridError("channelList", "timeout_20s")
     Select_()
     check_value("A channel-list error still retries items", previousReloads + 1, m.itemReloads)
+end sub
+
+sub CheckPendingColumnsKeepRail()
+    m.navCursor = m.navIdx
+    m.region = "nav"
+    m.gridState = "loading"
+    m.categories = [{id:700}]
+    m.response = {childColumnList:[{id:800}]}
+    task = {fixtureId:8, IsSameNode:IsSameTask}
+    m.catTask = task
+    Select_()
+    check_value("OK cannot enter foreign categories while Live columns are pending", true, m.region = "nav" and m.catTask.IsSameNode(task))
+    m.region = "nav"
+    OnCategoriesResp({sender:task,GetRoSGNode:FixtureNode,GetData:FixtureData})
+    Select_()
+    check_value("OK opens the categories after the current Live result publishes", true, m.region = "cats" and m.catTask = invalid and m.categories[m.liveCatCursor].id = 800)
 end sub

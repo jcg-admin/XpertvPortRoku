@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [interpreter, file, phase] = process.argv.slice(2);
-assert.ok(["red", "columns-red", "green"].includes(phase));
+assert.ok(["red", "columns-red", "green", "columns-pending-green"].includes(phase));
 const code = readFileSync(file, "utf8");
 const bodies = [
   code.match(/^sub OnCategoriesResp\(event as Object\)[\s\S]*?^end sub/m)?.[0],
@@ -25,6 +25,7 @@ try {
   const script = join(root, "Test.brs");
   writeFileSync(script, [
     ...bodies,
+    `function IncludePendingColumnsCase() as Boolean\nreturn ${phase === "columns-pending-green"}\nend function`,
     ...["LiveCategoriesOwnerTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
         .replace(phase === "red" ? "    CheckColumnFailureAndRetry()" : "sub SetGridError(op as String, payload as Dynamic)\n    m.gridState = \"error\"\nend sub", "")),
@@ -37,7 +38,7 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
   assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "FAIL", "FAIL"] :
     phase === "columns-red" ? [...Array(4).fill("PASS"), "FAIL", "FAIL", "PASS", "FAIL", "PASS", "PASS", "PASS"] :
-    Array(11).fill("PASS"));
+    Array(phase === "columns-pending-green" ? 13 : 11).fill("PASS"));
 } finally {
   rmSync(root, {recursive: true, force: true});
 }
