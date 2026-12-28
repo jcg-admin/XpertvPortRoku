@@ -34,5 +34,28 @@ sub Main()
     check_value("A manifest with a TS token in its query is delivered as HLS", true, m.video.content.streamformat = "hls" and m.video.content.url = m.vodUrls[0] and m.vodDirectHeaders.testContext = "manifest" and not m.tsSelectable)
     PlayVodUrlAt(1)
     check_value("An explicit HTTPS TS route goes to Video directly without an inherited map", true, m.video.content.streamformat = "ts" and m.video.content.url = m.vodUrls[1] and m.vodDirectHeaders = invalid and m.tsProxyTask = invalid and m.playingBridge <> true and m.video.control = "play")
+    CheckAlternateNativeRoute("https://fixture.invalid/untyped", "ts")
+    CheckAlternateNativeRoute("https://fixture.invalid/list.m3u8", "hls")
     print "FAILURES="; m.failures.ToStr()
+end sub
+
+sub CheckAlternateNativeRoute(alternateUrl as String, expectedFormat as String)
+    SetupRenderer("error")
+    firstRoute = "https://fixture.invalid/observed"
+    m.vodGen = 8
+    m.vodProbeAttempt = 4
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.vodSourceInstalled = true
+    m.vodIgnoreTerminal = false
+    m.playingVod = true
+    m.vodVariantIdx = 0
+    m.vodVariants = [{format:"ts"}]
+    m.vodUrlIdx = 0
+    m.vodUrls = [firstRoute, alternateUrl]
+    m.vodHeaders = invalid
+    m.vodUrlHeaders = [{testContext:"previous"}]
+    m.vodDuration = 100
+    m.vodObservedRouteFormat = {generation:8, attempt:4, variant:0, index:0, url:firstRoute, format:"hls"}
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    check_value("Alternate uses its own format or plan, not prior MIME: " + expectedFormat, true, m.vodUrlIdx = 1 and m.video.content.url = alternateUrl and m.video.content.streamformat = expectedFormat and m.vodDirectHeaders = invalid and m.playWrites = 1 and m.tsProxyTask = invalid and m.playingBridge <> true)
 end sub
