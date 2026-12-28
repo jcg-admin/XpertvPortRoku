@@ -7,3 +7,8 @@
 
 # Keep the Windows SDK checksum record portable across checkouts.
 build/toolchain/downloads.sha512 text eol=lf
+
+# Keep the replay wrapper and its archived Bash recipes usable in Git Bash.
+tests/roku/replay_sessions.sh text eol=lf
+.agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/replay.sh text eol=lf
+.agents/workspace/product-characterization/runs/w01-characterization-execution/receipts/coverage.sh text eol=lf
