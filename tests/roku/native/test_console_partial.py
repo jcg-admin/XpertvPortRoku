@@ -18,3 +18,25 @@ class ConsoleMalformedTests(unittest.TestCase):
         self.assertEqual(console.since(0), [
             {"kind": "lab_lifecycle", "launch_source": "home", "previous_exit": "user_navigation"},
         ])
+
+    def test_records_only_safe_vod_selection_intent_and_player_result(self):
+        socket = MagicMock()
+        socket.__enter__.return_value.recv.side_effect = [
+            b"[XuperVOD] No playable vari",
+            b"ants found\r\n"
+            b"[XuperPlay] isLive=false fmt=hls codec=H.264/AVC https://private.invalid\r\n"
+            b"[XuperVideo] state=error mode=vod errCode= -5 token=private\r\n"
+            b"[XuperVideo] state=playing mode=vod videoFormat=private audioFormat=private\r\n"
+            b"[XuperProbe] key=private codec=H.264/AVC\r\n"
+            b"[XuperBridge] Error: https://private.invalid\r\n",
+            b"",
+        ]
+        console = Console("unused")
+        with patch("telemetry.socket.create_connection", return_value=socket):
+            console._listen()
+        self.assertEqual(console.since(0), [
+            {"kind": "vod_selection_empty"},
+            {"kind": "play_intent", "format": "hls"},
+            {"kind": "player_error", "code": -5},
+            {"kind": "vod_player_event", "state": "playing"},
+        ])
