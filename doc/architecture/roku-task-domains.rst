@@ -62,6 +62,43 @@ autorizado por separado. No se integra ``ComponentLibrary``, ni
 se instala o descarga un segundo paquete de código. Bridge permanece
 un complemento independiente y no se vuelve requisito del canal.
 
+Construcción independiente y aceptación de la composición
+--------------------------------------------------------
+
+La arquitectura distingue dos proyectos construibles, aplicación y
+biblioteca, y un solo runtime Roku. En el corte local ``3948e2d4`` se
+observaron compilaciones manuales separadas de los proyectos fuente con
+sus configuraciones BrighterScript. Esa observación no acredita una
+receta reproducible ni la emisión de artefactos intermedios. Un
+intermedio de compilación, si la receta lo requiere, no es un producto
+publicable adicional.
+
+Para verificar el flujo reproducible, registra estas tres etapas por
+separado y para el mismo commit exacto:
+
+* Compila la aplicación y la biblioteca en invocaciones aisladas, cada
+  una con su configuración, su raíz y su manifiesto. Registra versión de
+  herramientas, identidad de insumos y resultado por proyecto. Si se
+  generan salidas intermedias, identifica su contenido y huella sin
+  tratarlas como ZIP de distribución.
+* Compón sin red un solo árbol con las fuentes verificadas de ambas
+  construcciones, conservando un único espacio ``pkg:/``. Verifica la
+  coincidencia de versiones y rechaza entradas incompletas o
+  colisiones; la versión de biblioteca no sustituye el manifiesto de
+  aplicación. Compila por separado ese resultado combinado.
+* Comprueba en el árbol combinado que ``source/Main.brs`` de la
+  aplicación puede crear ``MainScene`` de la biblioteca y que una
+  escena inicial inválida se rechaza sin abrir la pantalla. Registra
+  la ejecución del arnés y de las regresiones pertinentes como
+  evidencia local, no como arranque observado en Roku físico.
+
+La aplicación no necesita ejecutar por sí sola la escena que provee
+la biblioteca. La composición no descarga código, no instala
+``ComponentLibrary`` ni inicia un segundo runtime. Vincula los tres
+resultados al mismo origen en el registro de verificación; esta
+prueba no autoriza construir un ZIP de distribución ni instalar,
+publicar o admitir una versión.
+
 Primer corte: VideoPlayer
 -------------------------
 
