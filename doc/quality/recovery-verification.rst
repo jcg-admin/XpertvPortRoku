@@ -338,6 +338,14 @@ VOD borra el error anterior sólo cuando consigue un temporizador con
 observador válido; si no hay alternativa o no se pudo programar,
 conserva el error del intento terminal para el diagnóstico.
 
+En la entrada VOD por URL explícita, un aviso con un valor distinto de
+la URL vigente o posterior al borrado de ese campo no puede reemplazar
+la fuente ni avanzar la generación. Esta guarda de valor no identifica
+dos avisos con una URL idéntica. Para separar las ventanas del monitor,
+se conserva el orden de recepción incluso si dos observaciones caen
+en el mismo milisegundo; el JSON sigue expresando milisegundos enteros.
+Esto no vincula por sí solo una muestra ECP con un título.
+
 .. list-table::
    :header-rows: 1
 

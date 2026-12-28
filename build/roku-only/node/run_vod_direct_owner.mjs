@@ -24,7 +24,6 @@ const player = read("components/VideoPlayer.brs");
 const ownerCase = phase.startsWith("owner-");
 const parts = [routine(player, "OnVodUrlSet"), routine(player, "StreamFormatForUrl"),
   `function CheckDirectSourceOwnership() as Boolean\nreturn ${ownerCase}\nend function`,
-  `function ExpectedDirectSuccessorGeneration() as Integer\nreturn ${phase === "owner-red" ? 4 : 2}\nend function`,
   readFileSync(new URL("VodDirectOwnerFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-direct-format-"));

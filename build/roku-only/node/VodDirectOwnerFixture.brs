@@ -52,10 +52,11 @@ sub Main()
         m.top.vodUrl = ""
         OnVodUrlSet({GetData:DirectUrl,url:current})
         check_value("A cleared direct source cannot be reopened by its queued notification", 1, m.vodGen)
+        generationBeforeSuccessor = m.vodGen
         m.top.vodUrl = "https://synthetic.invalid/next.ts"
         OnVodUrlSet({GetData:DirectUrl,url:m.top.vodUrl})
         check_value("The assigned successor still opens exactly once", true,
-            m.opened.url = m.top.vodUrl and m.opened.fmt = "ts" and m.vodGen = ExpectedDirectSuccessorGeneration())
+            m.opened.url = m.top.vodUrl and m.opened.fmt = "ts" and m.vodGen = generationBeforeSuccessor + 1)
     end if
     print "FAILURES="; m.failures.ToStr()
 end sub

@@ -1,0 +1,20 @@
+RED
+PASS {"actual":true,"expected":true,"label":"New explicit VOD cannot inherit a deferred seek or subtitles"}
+PASS {"actual":true,"expected":true,"label":"New explicit VOD cannot recover with retired alternates"}
+PASS {"actual":true,"expected":true,"label":"New explicit VOD starts the intended native source"}
+PASS {"actual":1,"expected":1,"label":"New explicit VOD increments its owner generation"}
+PASS {"actual":0,"expected":0,"label":"Explicit VOD cannot carry retired duration into ContentNode"}
+FAIL {"actual":"https://retired.invalid/old.mp4","expected":"https://synthetic.invalid/current.mp4","label":"Queued URL cannot reopen a retired source"}
+FAIL {"actual":2,"expected":1,"label":"An obsolete URL cannot revoke the current generation"}
+FAIL {"actual":3,"expected":1,"label":"A cleared direct source cannot be reopened by its queued notification"}
+PASS {"actual":true,"expected":true,"label":"The assigned successor still opens exactly once"}
+GREEN
+PASS {"actual":true,"expected":true,"label":"New explicit VOD cannot inherit a deferred seek or subtitles"}
+PASS {"actual":true,"expected":true,"label":"New explicit VOD cannot recover with retired alternates"}
+PASS {"actual":true,"expected":true,"label":"New explicit VOD starts the intended native source"}
+PASS {"actual":1,"expected":1,"label":"New explicit VOD increments its owner generation"}
+PASS {"actual":0,"expected":0,"label":"Explicit VOD cannot carry retired duration into ContentNode"}
+PASS {"actual":"https://synthetic.invalid/current.mp4","expected":"https://synthetic.invalid/current.mp4","label":"Queued URL cannot reopen a retired source"}
+PASS {"actual":1,"expected":1,"label":"An obsolete URL cannot revoke the current generation"}
+PASS {"actual":1,"expected":1,"label":"A cleared direct source cannot be reopened by its queued notification"}
+PASS {"actual":true,"expected":true,"label":"The assigned successor still opens exactly once"}
