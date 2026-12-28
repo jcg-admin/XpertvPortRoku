@@ -74,6 +74,41 @@ vinculada a esos insumos permite crear el ZIP; la receta no concede esa
 autorización. Tampoco instala, publica ni despliega. Dirección autoriza
 la instalación por separado; consulta :ref:`xpr-roku-physical-lab`.
 
+
+Verificación reproducible en Git Bash para Windows
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Dirección reprodujo el RED en Windows con Git Bash: el carril público
+no resolvía correctamente las rutas entregadas entre el shell y Python.
+La comprobación de la corrección con un doble de rutas en Linux no
+sustituye la ejecución de estas pruebas en Windows.
+
+Selecciona Python instalado y verifica el ejecutable real en la sesión
+de Git Bash. No uses el alias de WindowsApps. Si ``python3`` no resuelve
+a la instalación prevista, no sigas hasta tener una sesión con el
+intérprete aprobado. No cambies el PATH del usuario o del equipo::
+
+   python3 -B -c 'import sys; print(sys.executable); print(sys.version)'
+
+En un checkout limpio del candidato revisado, conserva el OID, las
+versiones, stdout, stderr y el código de cada orden. Ejecuta primero
+las pruebas dirigidas; si pasan, verifica el intervalo completo desde
+la punta publicada ``3d78fdfe`` (ésta es la base de comparación, no
+el checkout donde se ejecuta la receta nueva)::
+
+   XPR_EXECUTION_LANE=public python3 -B -m unittest discover -s tests/ci -v
+   sh build/ci/verify.sh 3d78fdfe671a35552af65ef81f1ed58e7c1975eb
+
+El contrato de rutas valida destinos absolutos y privados fuera del
+checkout. En Git Bash se aceptan formas absolutas como ``D:\datos\archivo``,
+``D:/datos/archivo`` o ``/d/datos/archivo``; encierra en comillas cualquier
+ruta con espacios. La conversión con ``cygpath`` se limita a Windows.
+Se verifica el directorio padre físico antes de entregar rutas nativas
+a Python. No se admiten rutas relativas, rutas relativas a una unidad
+(``D:archivo``), destinos UNC, dentro del checkout o indirectos que no
+acrediten su ubicación física. No sustituyas esta guarda mediante
+variables globales de MSYS o Git. No se construye, instala ni publica
+el producto durante esta verificación.
 Alcance y controles antes de la entrega
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
