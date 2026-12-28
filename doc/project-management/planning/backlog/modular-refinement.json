@@ -171,7 +171,8 @@
         ".agents/workspace/product-characterization/runs/coord-scenegraph-retirement/episode-green.log",
         "tests/roku/LiveCategoryOwnerFixture.brs",
         ".agents/workspace/product-characterization/runs/coord-autonomy-ownership-wave/live-envelope-green.log",
-        ".agents/workspace/product-characterization/runs/coord-autonomy-ownership-wave/live-startup-green.log"
+        ".agents/workspace/product-characterization/runs/coord-autonomy-ownership-wave/live-startup-green.log",
+        ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json"
       ],
       "kind": "workstream",
       "group": "catalog",
@@ -618,7 +619,8 @@
         "build/roku-only/node/native_audio_roster.green.log",
         "build/roku-only/node/native_audio_region.red.log",
         "build/roku-only/node/native_audio_region.green.log",
-        "build/roku-only/node/audio_menu_owner.green.log"
+        "build/roku-only/node/audio_menu_owner.green.log",
+        ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "preferencia VOD caracterizada; falta acreditar los cambios de pista y dueño en conjunto"
@@ -656,7 +658,8 @@
         "build/roku-only/node/transport_preinstall.green.log",
         "build/roku-only/node/subtitle_completion.green.log",
         "build/roku-only/node/subtitle_startup.red.log",
-        "build/roku-only/node/subtitle_startup.green.log"
+        "build/roku-only/node/subtitle_startup.green.log",
+        ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"
@@ -708,7 +711,9 @@
       "test": "Servidor local con HTTP 200 inválido, 503 y timeout; respuesta válida tardía no debe reemplazar la vigente.",
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json"
+      ],
       "context": "xupertv-roku/source/PortalApi.brs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
     },
