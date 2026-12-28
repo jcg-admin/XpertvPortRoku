@@ -1610,11 +1610,35 @@ function LivePreviewRow() as Integer
     playingIdx = -1
     for idx = 0 to m.items.Count() - 1
         if SafeStr(m.items[idx].channelCode) = playingCode
-            if playingIdx >= 0 then return -1
+            if playingIdx >= 0 then return -2
             playingIdx = idx
         end if
     end for
     return playingIdx
+end function
+function IsLivePreviewCategoryProtected() as Boolean
+    if m.catIdx < 0 or m.catIdx >= m.categories.Count() then return false
+    return IsCatAdult(m.categories[m.catIdx])
+end function
+function CanExpandLivePreview(playingIdx as Integer) as Boolean
+    if playingIdx < 0 then return false
+    owner = m.livePreviewOwner
+    if owner = invalid or SafeStr(owner.item.channelCode) <> SafeStr(m.player.channelCode) then return false
+    rowLocked = IsLocked(m.items[playingIdx])
+    if rowLocked and not owner.protected then return false
+    if owner.protected or rowLocked or IsLivePreviewCategoryProtected() then return m.adultUnlocked = true
+    return true
+end function
+function CanFavoriteLivePreview() as Boolean
+    owner = m.livePreviewOwner
+    if owner = invalid or owner.protected then return false
+    if SafeStr(owner.item.channelCode) <> SafeStr(m.player.channelCode) or IsLocked(owner.item) then return false
+    playingIdx = LivePreviewRow()
+    if playingIdx = -2 then return false
+    if playingIdx >= 0
+        if IsLocked(m.items[playingIdx]) or IsLivePreviewCategoryProtected() then return false
+    end if
+    return true
 end function
 sub MakeLiveBrowser()
     if m.items.Count() = 0 then return
@@ -1625,6 +1649,7 @@ sub MakeLiveBrowser()
     playingCode = SafeStr(m.player.channelCode)
     activePreview = HasActiveLivePreview()
     canExpandPreview = false
+    canFavoritePreview = true
     previewTitle = SafeStr(it.name)
     previewArtwork = it
     primaryAction = "Sintonizar canal"
@@ -1632,7 +1657,8 @@ sub MakeLiveBrowser()
         isFav = m.player.isFavorite = true
         previewTitle = SafeStr(m.player.channelName)
         previewArtwork = SafeStr(m.player.channelLogo)
-        canExpandPreview = LivePreviewRow() >= 0
+        canExpandPreview = CanExpandLivePreview(LivePreviewRow())
+        canFavoritePreview = CanFavoriteLivePreview()
         primaryAction = Tern(canExpandPreview, "Pantalla completa", "Vista previa activa")
     end if
 
@@ -1738,11 +1764,11 @@ sub MakeLiveBrowser()
 
     btnTexts = [
         primaryAction,
-        Tern(isFav, "Quitar favorito", "Agregar favorito")
+        Tern(canFavoritePreview, Tern(isFav, "Quitar favorito", "Agregar favorito"), "Favorito no disponible")
     ]
     btnIcons = [
         Tern(activePreview, Tern(canExpandPreview, "pkg:/images/ui/fullscreen.png", ""), "pkg:/images/ui/play.png"),
-        Tern(isFav, "pkg:/images/ui/star_gold.png", "pkg:/images/ui/star_outline.png")
+        Tern(canFavoritePreview, Tern(isFav, "pkg:/images/ui/star_gold.png", "pkg:/images/ui/star_outline.png"), "")
     ]
     btnWidths = [332, 320]
     if btnCount = 3
@@ -1776,9 +1802,9 @@ sub MakeLiveBrowser()
 
         bic = preview.CreateChild("Poster")
         iconUri = btnIcons[b]
-        if b = 1 and bfoc and isFav
+        if canFavoritePreview and b = 1 and bfoc and isFav
             iconUri = "pkg:/images/ui/star_dark.png"
-        else if b = 1 and bfoc and not isFav
+        else if canFavoritePreview and b = 1 and bfoc and not isFav
             iconUri = "pkg:/images/ui/star_white.png"
         end if
         bic.uri = iconUri
@@ -3958,9 +3984,8 @@ sub ToggleFav()
     if (m.region <> "grid" and m.region <> "grid_fav" and m.region <> "preview") or IsVodSection(navId) or navId = "search" then return
     previewFavorite = m.region = "preview" and IsLiveSection(navId) and HasActiveLivePreview()
     if previewFavorite
+        if not CanFavoriteLivePreview() then return
         owner = m.livePreviewOwner
-        if owner = invalid or owner.protected then return
-        if SafeStr(owner.item.channelCode) <> SafeStr(m.player.channelCode) then return
         it = {}
         it.Append(owner.item)
         if it._favColumnId = invalid or CoerceInteger(it._favColumnId) <= 0
@@ -4385,7 +4410,7 @@ sub Select_()
                 RenderRail() : RenderCategories() : RenderGrid()
             else if HasActiveLivePreview()
                 playingIdx = LivePreviewRow()
-                if playingIdx < 0 then return
+                if not CanExpandLivePreview(playingIdx) then return
                 m.gridIdx = playingIdx
                 m.liveFullscreen = true
                 m.fullPanelMode = ""
