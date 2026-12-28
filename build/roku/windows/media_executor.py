@@ -112,6 +112,32 @@ def report_valid(name, report):
         return False
 
 
+def report_problem(name, raw):
+    """Clasifica el fallo sin publicar el contenido de stdout."""
+    class DuplicateField(ValueError):
+        pass
+
+    def read_fields(pairs):
+        try:
+            return unique_fields(pairs)
+        except ValueError as error:
+            raise DuplicateField from error
+
+    def reject_constant(value):
+        raise ValueError("Non-JSON numeric constant")
+
+    try:
+        report = json.loads(raw.decode("utf-8"), object_pairs_hook=read_fields,
+                            parse_constant=reject_constant)
+    except UnicodeDecodeError:
+        return "INVALID_ENCODING"
+    except DuplicateField:
+        return "DUPLICATE_FIELD"
+    except (ValueError, RecursionError):
+        return "INVALID_JSON"
+    return None if report_valid(name, report) else "UNEXPECTED_REPORT"
+
+
 def execute(args, record, output):
     if sys.platform != "win32" or platform.machine().lower() not in {"amd64", "x86_64"}:
         raise ValueError("Windows x64 required")
@@ -160,12 +186,9 @@ def execute(args, record, output):
             stage["status"] = "UNEXPECTED_VERSION"
             return 1
         if expected is None:
-            try:
-                valid = report_valid(name, json.loads(raw, object_pairs_hook=unique_fields))
-            except ValueError:
-                valid = False
-            if not valid:
-                stage["status"] = "INVALID_REPORT"
+            problem = report_problem(name, raw)
+            if problem is not None:
+                stage.update(status="INVALID_REPORT", report_problem=problem)
                 return 1
     return 0
 
@@ -178,10 +201,15 @@ def main():
     parser.add_argument("--expected-revision", required=True)
     parser.add_argument("--offline-confirmed", action="store_true")
     args = parser.parse_args()
-    output = args.output.resolve()
-    if not args.output.is_absolute() or output.is_relative_to(ROOT):
-        parser.error("Use a new absolute output directory outside the checkout")
-    output.mkdir(exist_ok=False)
+    try:
+        output = args.output.resolve()
+        if not args.output.is_absolute() or output.is_relative_to(ROOT):
+            parser.error("Use a new absolute output directory outside the checkout")
+        output.mkdir(exist_ok=False)
+    except FileExistsError:
+        parser.error("Output directory already exists; choose a new directory")
+    except OSError as error:
+        parser.error(f"Cannot prepare output directory: {error.strerror or type(error).__name__}")
     record = {"schema": "xpr_windows_media_executor_v1", "revision": args.expected_revision,
               "physical": "NOT_RUN", "native_video_node": "NOT_RUN", "stages": {},
               "status": "BLOCKED"}

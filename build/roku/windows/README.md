@@ -38,3 +38,11 @@ Controles portables (no cualificación Windows):
 ```text
 python -B -m unittest discover -s build/roku/windows
 ```
+
+Si la salida ya existe, el ejecutor no la modifica: selecciona un
+directorio nuevo. En una etapa con `INVALID_REPORT`, el campo
+`report_problem` distingue codificación inválida (`INVALID_ENCODING`),
+JSON inválido (`INVALID_JSON`), campos duplicados (`DUPLICATE_FIELD`)
+y un comprobante que no cumple el alcance esperado
+(`UNEXPECTED_REPORT`). Consulta el stdout conservado en lugar de
+repetir la ejecución en el mismo directorio.
