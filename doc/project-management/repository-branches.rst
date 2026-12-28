@@ -127,6 +127,37 @@ protecciones de GitHub. Esas comprobaciones siguen pendientes antes de
 cualquier transición. No se crean ni se modifican ramas reales mediante
 este procedimiento, ni se prueban credenciales o protecciones remotas.
 
+Comprobación de un checkout anterior a los atributos LF
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La apariencia de un árbol limpio no acredita que Git pueda ejecutar sus
+hooks. En Linux, un clon local con ``core.autocrlf=true`` avanzó sin
+divergencia de ``315666c03533a88a9604335c5cd3285081dba5cc`` a
+``89fd0cc01579ef407ed8b3064a856cd7399282f4``. El objeto de
+``commit-msg`` no cambió y su copia anterior quedó en CRLF. La salida
+``i/lf w/crlf attr/text eol=lf`` coexistió con un estado limpio, pero
+Git no pudo iniciar el hook. Ni el avance rápido ni forzar el checkout
+desde el índice sobre el archivo presente corrigieron ese ensayo.
+
+Antes de habilitar los hooks, prepara una copia nueva sin tocar la
+copia de trabajo antigua. Fija las variables ``repositorio`` con un
+origen local, ``destino`` con una ruta nueva y ``revision`` con el
+SHA completo aprobado::
+
+   git clone --no-checkout --local --config core.autocrlf=true \
+       "$repositorio" "$destino"
+   git -C "$destino" checkout --detach "$revision"
+   git -C "$destino" ls-files --eol -- .githooks
+   git -C "$destino" ls-files -s -- .githooks
+
+Los cinco hooks deben conservar LF en índice y disco y modo Git
+``100755``. En el clon descartable, la ejecución explícita de
+``commit-msg`` con las identidades de ensayo válidas aceptó un mensaje
+conforme y rechazó un mensaje incompleto. HEAD y árbol permanecieron
+sin cambios y ``git fsck --strict --no-dangling`` fue satisfactorio.
+No modifica atributos ni normaliza otros archivos. Repetir en Git Bash
+antes de atribuirle cualificación Windows o activar la transición.
+
 Antecedente de organización
 ---------------------------
 
