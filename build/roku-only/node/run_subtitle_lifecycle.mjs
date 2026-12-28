@@ -18,7 +18,7 @@ const cycle = phase.startsWith("cycle-");
 const nativeReset = phase.startsWith("native-reset-");
 const cycleOwner = phase.startsWith("cycle-owner-");
 const transport = readFileSync(join(source, "components/PlaybackTransportControls.brs"), "utf8");
-const guard = transport.includes("function PlaybackTransportAdmitted(") ? [routine(transport, "PlaybackTransportAdmitted")] : [];
+const guard = transport.includes("function PlaybackTransportAdmitted(") ? [routine(transport, "PlaybackTransportAdmitted"), ...(transport.includes("function TogglePlaybackPause(") ? [routine(transport, "TogglePlaybackPause")] : [])] : [];
 const parts = [
   `function CheckCycleOwner() as Boolean\nreturn ${cycleOwner}\nend function`,
   ...(cycleOwner ? [routine(transport, "OnTransport"), ...guard] : []),

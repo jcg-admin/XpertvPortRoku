@@ -2839,21 +2839,15 @@ function HandleMenuKey(key as String) as Boolean
         return true
     else if key = "play"
         if m.osdMode = "vod"
-            if m.video.state = "paused"
-                m.video.control = "resume"
-            else
-                m.video.control = "pause"
-            end if
+            pending = m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false
+            TogglePlaybackPause(m.video, m.osdMode, pending, false)
             RenderPlayerMenu()
         end if
         return true
     else if key = "OK"
         if curRow.id = "playpause"
-            if m.video.state = "paused"
-                m.video.control = "resume"
-            else
-                m.video.control = "pause"
-            end if
+            pending = m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false
+            TogglePlaybackPause(m.video, m.osdMode, pending, false)
             RenderPlayerMenu()
         else if curRow.id = "guide"
             ClosePlayerMenu()

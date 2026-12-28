@@ -21,7 +21,7 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const transport = read("components/PlaybackTransportControls.brs");
-const guard = transport.includes("function PlaybackTransportAdmitted(") ? [routine(transport, "PlaybackTransportAdmitted")] : [];
+const guard = transport.includes("function PlaybackTransportAdmitted(") ? [routine(transport, "PlaybackTransportAdmitted"), ...(transport.includes("function TogglePlaybackPause(") ? [routine(transport, "TogglePlaybackPause")] : [])] : [];
 const parts = [routine(transport, "OnTransport"), ...guard,
   `function CheckTerminalSeek() as Boolean\nreturn ${phase.startsWith("terminal-")}\nend function`,
   readFileSync(new URL("TransportGuardFixture.brs", import.meta.url), "utf8"),

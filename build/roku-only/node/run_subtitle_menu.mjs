@@ -22,7 +22,11 @@ const read = (...names) => {
 };
 const player = read("components/VideoPlayer.brs");
 const renderRegistration = player.match(/^ *RememberSubtitleMenu\(\)$/m)?.[0] ?? "";
-const parts = [routine(player, "HandleMenuKey"), routine(player, "AudioKeyPart"),
+const pause = player.includes("TogglePlaybackPause(") ? (() => {
+  const transport = readFileSync(join(source, "components/PlaybackTransportControls.brs"), "utf8");
+  return [routine(transport, "TogglePlaybackPause"), routine(transport, "PlaybackTransportAdmitted"), "sub FlashAV(message as String)\nend sub"];
+})() : [];
+const parts = [...pause, routine(player, "HandleMenuKey"), routine(player, "AudioKeyPart"),
   ...["SubtitleMenuKey", "RememberSubtitleMenu"].filter((name) => player.includes(" " + name + "(")).map((name) => routine(player, name)),
   readFileSync(new URL("subtitle_menu_fixture.brs", import.meta.url), "utf8"),
   "sub RememberRenderedSubtitleMenu()\n" + renderRegistration + "\nend sub",

@@ -7,19 +7,12 @@ sub OnTransport(event as Object)
         hasContent = m.video.content <> invalid
     end if
     pending = m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false
-    if not PlaybackTransportAdmitted(cmd, m.osdMode, pending, hasContent, rendererState) then return
-    if cmd = "cyclesub"
+    if cmd = "playpause"
+        if not TogglePlaybackPause(m.video, m.osdMode, pending, true) then return
+    else if not PlaybackTransportAdmitted(cmd, m.osdMode, pending, hasContent, rendererState)
+        return
+    else if cmd = "cyclesub"
         CycleSub()
-    else if cmd = "playpause"
-        if rendererState = "paused"
-            m.uiPaused = false
-            m.video.control = "resume"
-            FlashAV("Reproduciendo")
-        else
-            m.uiPaused = true
-            m.video.control = "pause"
-            FlashAV("Pausa")
-        end if
     else if cmd = "seekfwd" or cmd = "seekback"
         if cmd = "seekfwd" then SeekBy(15) else SeekBy(-15)
     else if cmd = "sublater"
@@ -29,6 +22,20 @@ sub OnTransport(event as Object)
     end if
     if not m.menuOpen then ShowOSD()
 end sub
+function TogglePlaybackPause(video as Dynamic, mode as Dynamic, pending as Boolean, feedback as Boolean) as Boolean
+    if video = invalid then return false
+    state = video.state
+    if not PlaybackTransportAdmitted("playpause", mode, pending, video.content <> invalid, state) then return false
+    m.uiPaused = state <> "paused"
+    if m.uiPaused
+        video.control = "pause"
+        if feedback then FlashAV("Pausa")
+    else
+        video.control = "resume"
+        if feedback then FlashAV("Reproduciendo")
+    end if
+    return true
+end function
 function PlaybackTransportAdmitted(cmd as Dynamic, mode as Dynamic, pending as Boolean, hasContent as Boolean, state as Dynamic) as Boolean
     seek = cmd = "seekfwd" or cmd = "seekback"
     ' Los subtítulos pertenecen al título y no al Video en transición.

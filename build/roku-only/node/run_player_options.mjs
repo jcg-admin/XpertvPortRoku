@@ -21,7 +21,11 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const player = read("components/VideoPlayer.brs");
-const parts = [
+const pause = player.includes("TogglePlaybackPause(") ? (() => {
+  const transport = readFileSync(join(source, "components/PlaybackTransportControls.brs"), "utf8");
+  return [routine(transport, "TogglePlaybackPause"), routine(transport, "PlaybackTransportAdmitted"), "sub FlashAV(message as String)\nend sub"];
+})() : [];
+const parts = [...pause,
   `function CheckMenuPauseOwner() as Boolean\nreturn ${phase.startsWith("pause-owner-")}\nend function`,routine(player, "HandleMenuKey"), routine(player, "ClosePlayerMenu"),
   readFileSync(new URL("player_options_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
