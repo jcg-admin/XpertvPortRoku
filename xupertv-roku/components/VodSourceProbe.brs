@@ -14,6 +14,7 @@ sub PlayVodUrl()
     m.probeTask = invalid
     if retiredProbe <> invalid then retiredProbe.control = "STOP"
     m.vodProbeAttempt = m.vodProbeAttempt + 1
+    m.vodObservedRouteFormat = invalid
     probe = createObject("roSGNode", "VodProbeTask")
     if probe <> invalid
         probe.generation = m.vodGen
@@ -88,7 +89,10 @@ sub OnVodHostPicked(event as Object)
     if format = ""
         format = m.vodVariants[m.vodVariantIdx].format
         observed = SafeStr(src.observedFormat)
-        if observed = "mp4" or observed = "ts" or observed = "hls" or observed = "dash" or observed = "mkv" then format = observed
+        if observed = "mp4" or observed = "ts" or observed = "hls" or observed = "dash" or observed = "mkv"
+            format = observed
+            m.vodObservedRouteFormat = {generation:m.vodGen, attempt:m.vodProbeAttempt, variant:m.vodVariantIdx, index:index, url:url, format:observed}
+        end if
     end if
     LaunchVodStream(url, h, format)
 end sub
@@ -106,5 +110,16 @@ sub PlayVodUrlAt(idx as Integer)
     SetPlaybackUiState("loading")
     m.playingVod = true
     url = m.vodUrls[idx]
-    LaunchVodStream(url, h, StreamFormatForUrl(url, m.vodVariants[m.vodVariantIdx].format))
+    format = StreamFormatForUrl(url, "")
+    if format = ""
+        format = m.vodVariants[m.vodVariantIdx].format
+        observed = m.vodObservedRouteFormat
+        ' Sólo la misma ruta del mismo intento conserva su evidencia HTTP.
+        if observed <> invalid
+            if observed.generation = m.vodGen and observed.attempt = m.vodProbeAttempt and observed.variant = m.vodVariantIdx and observed.index = idx and observed.url = url
+                format = observed.format
+            end if
+        end if
+    end if
+    LaunchVodStream(url, h, format)
 end sub
