@@ -20,6 +20,7 @@ const names = ["BuildVodSeasons", "EpisodeSeasonKey", "OnVodDetailResp", "OnVodD
 const helpers = ["EnterVodSeasonEpisodes", "CancelVodSeasonRequest", "FinishVodSeasonResponse", "IsAvailableVodSeasonRow", "LogVodDetailTrace", "RememberVodEpisodeFocus", "RestoreVodEpisodeFocus"];
 const code = [
   `function IncludeDuplicateSeasonDirectory() as Boolean\nreturn ${mode === "duplicate-directory"}\nend function`,
+  `function IncludeMalformedSeason() as Boolean\nreturn ${mode === "malformed-season"}\nend function`,
   `function IncludeEmptySeasonFocus() as Boolean\nreturn ${mode === "empty-season-focus"}\nend function`,
   ...names.map(name => helper(home, name)),
   ...helpers.filter(name => home.includes(name + "(")).map(name => helper(home, name)),
@@ -38,7 +39,7 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : 13).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(mode === "duplicate-directory" ? 15 : mode === "empty-season-focus" ? 16 : mode === "malformed-season" ? 17 : 13).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
   if (mode === "trace") {
     const lines = result.stdout.split(/\r?\n/).filter(line => line.startsWith("XPR_VOD_TRACE "));
