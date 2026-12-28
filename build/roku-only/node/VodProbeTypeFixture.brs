@@ -44,6 +44,7 @@ sub Main()
         CheckProbe("Out-of-range code does not change fallback", [[600,{}],invalid], 0, "", 2)
         CheckProbe("Nonmedia classifications stay terminal", [[200,{"content-type":"text/html"}],[200,{"content-type":"application/json"}]], -1, "non_media", 2)
     end if
+    if CheckMimeContrast() then CheckConflictingHints()
     print "FAILURES=";m.failures
 end sub
 
@@ -66,4 +67,24 @@ sub CheckObservedTypes()
     m.tried = 0
     Probe()
     check_value("Failed probes and timeout fallbacks never report a format", "", m.top.observedFormat)
+end sub
+
+sub CheckConflictingHints()
+    print "MIME_CONTRAST_BEGIN"
+    route = "https://contrast-fixture.invalid/start.mp4?label=.ts"
+    RunContrastRoute(route, 206, "application/vnd.apple.mpegurl")
+    check_value("Selected MIME differs from the MP4 URL hint without rejecting the route", true, StreamFormatForUrl(route) = "mp4" and m.top.observedFormat = "hls" and m.top.selectedIndex = 0 and m.tried = 1)
+    RunContrastRoute(route, 200, "application/octet-stream")
+    check_value("Generic MIME neither replaces the URL hint nor rejects the route", true, StreamFormatForUrl(route) = "mp4" and m.top.observedFormat = "" and m.top.selectedIndex = 0 and m.tried = 1)
+    for each code in [401,403]
+        RunContrastRoute(route, code, "application/vnd.apple.mpegurl")
+        check_value("Access rejection is terminal despite a known MIME: " + code.ToStr(), true, m.tried = 1 and m.top.sourceOutcome = "access_denied" and m.top.observedFormat = "" and m.top.okUrl = "")
+    end for
+end sub
+
+sub RunContrastRoute(route as String, code as Integer, mime as String)
+    m.responses = [[code, {"content-type":mime}],[206,{"content-type":"video/mp4"}]]
+    m.tried = 0
+    m.top = {urls:[route,"https://contrast-fixture.invalid/alternate.mp4"]}
+    Probe()
 end sub
