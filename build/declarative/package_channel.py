@@ -204,4 +204,5 @@ if __name__ == '__main__':
         raise SystemExit(0 if report["matches"] else 1)
     if not all((a.stage, a.output, a.authorization, a.authorization_sha256, a.revision, a.profile)):
         p.error('Indicar staging, destino, autorización, digest, revisión y perfil')
-    print(json.dumps(pack(a.stage, a.output, a.authorization, a.authorization_sha256, a.revision, a.profile)))
+    print(json.dumps(pack(a.stage, a.output, a.authorization, a.authorization_sha256,
+                          a.revision, a.profile, gate_evidence=a.gate_evidence)))
