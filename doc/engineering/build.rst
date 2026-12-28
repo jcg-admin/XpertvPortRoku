@@ -857,3 +857,31 @@ Nota de cualificación XPR-TSK-ASIS-Q02-01
 Los dos perfiles registran cinco artefactos cada uno: Channel.zip, dos aliases, Bridge.exe e Installer.exe. No se regeneró ninguno en ASIS-0001.
 
 Referencia: ``XPR-TSK-ASIS-Q02-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+Identidad visual de Roku
+-----------------------
+
+Los recursos propios del canal usan la marca de referencia
+`images/jglcustoms_logo.png` y la combinación de blanco, azul oscuro
+y cian de `images/ui_rail_identity_fhd.png`. Las dos referencias quedan
+intactas. Los siete archivos derivados conservan sus nombres, formatos
+y dimensiones; no cambian las referencias activas de SceneGraph.
+HD y FHD representan el mismo diseño. Se reserva la parte inferior
+del arranque para el indicador y su texto.
+
+Para regenerar sólo los recursos en un directorio nuevo de revisión,
+usa Python, Inkscape y el ejecutable ``convert`` de ImageMagick::
+
+    python3 -B build/roku/branding/render_assets.py /tmp/xpr-brand-review
+
+El diseño utiliza vectores para fondos, acentos y encuadres. La marca
+se incorpora desde su archivo original, sin recolorearla. Se verificó
+la exportación local con Inkscape 1.4 e ImageMagick 7.1.1-43.
+Para verificar decodificación, dimensiones, transparencia, paleta y
+fondo del aviso en los recursos versionados, usa Pillow en este
+control local::
+
+    python3 -B -m unittest discover -s build/roku/branding
+
+Estos útiles no forman parte del canal ni se requieren para construir
+el ZIP. No sustituyen una revisión física del menú o del arranque.
