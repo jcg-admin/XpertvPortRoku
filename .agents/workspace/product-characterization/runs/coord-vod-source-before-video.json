@@ -1,0 +1,75 @@
+{
+  "base": "ba0bea79dfa356320a040951cb3c1d2033aa8efe",
+  "verified_revision": "210ff09f9ca1e23879b230650d122a59ae4a6f12",
+  "scope": "VOD local before native Video starts",
+  "checks": {
+    "ts_proxy_startup_deadline": {
+      "red_failures": 4,
+      "green": 19,
+      "setup_deadline_seconds": 6,
+      "native_watchdog_regression": 10
+    },
+    "owned_empty_probe": {
+      "red_failures": 1,
+      "green": 17,
+      "retained_route_context": true
+    },
+    "portal_start_observers": {
+      "red_failures": 3,
+      "cached_owner_regression_red": 1,
+      "green": 6,
+      "live_to_vod_transition": 8
+    },
+    "series_playable_ids": {
+      "red_failures": 1,
+      "green": 16,
+      "history_regression": 16
+    }
+  },
+  "roku_replay": {
+    "assertions": 362,
+    "suites": 11
+  },
+  "public_ci": {
+    "tests": 49,
+    "owned_lab_members": 121
+  },
+  "roku_compile": {
+    "compile_input_sha256": "6d906739f69fab80814043874cdebdd9e6c5b1ea6a07c14abe6276b67411c587",
+    "compile_input_files": 122,
+    "compile_input_globs": [
+      "source/**/*.*",
+      "components/**/*.*",
+      "images/**/*.*",
+      "locale/**/*",
+      "manifest"
+    ],
+    "compile_profile_sha256": "c0c82e7fc837db3da7b2e01b3ddf2f36edc59a38fa9cf0489cd86af6249ebf3e",
+    "scope": "bright_script_source_compile",
+    "compile": "PASS",
+    "node": "22.16.0",
+    "brighterscript": "0.73.9",
+    "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+    "package_generated": false,
+    "staging_written": false,
+    "deploy": false,
+    "physical": "NOT_RUN"
+  },
+  "logs_sha256": {
+    "deadline-red.log": "afff66c976abde728faf7fe5cd5efb1d58a4d7e0959a3ddf36d61b168a0a82a8",
+    "deadline-green.log": "1891dee8dd99d89d2282b21f3f85293aabe1ec9485827173ad0dd43da14786a4",
+    "watchdog.log": "f40ae3e8fd630da1ac030e802f13c66bf32da9288b660f9d8760078a95d6e3ae",
+    "empty.log": "4e567ffbd912581923411c62352bcc6906e97ea21a947bceb50fc9af25b02ecc",
+    "cached-cdn-red.log": "9fe0234c19c42395a06bebb8ead25701530771dc8560571b7e5bdc659e2c8ddb",
+    "cached-cdn-green.log": "6867bf285b237cd2954dd55c5f820ad5887503a8a808ac1b34e66b22a4e9da85",
+    "live-title-transition.log": "d85e9b35902324f20aa4be2d026787775fdd8998e1f6aa9193559180ee67ac7c",
+    "episodes.log": "6135ac71ad97fc8e1067ff7624ec865dc2165cc5ed976b65d7c390915fa6d20a",
+    "episode-history.log": "b15193da8c1a925d0a2352be41c510bbf686a07f88db43636862ea2eb7d9a8d5",
+    "replay-exact.log": "de936a8c9e8c536cb17fb129f46300b8488dda9df410277b60b9a1bb8c3e2c03",
+    "public-exact.log": "f62de11b3e9ac30572764178dcb10688cba90054623decd0e7685adedd4b8441"
+  },
+  "physical": "NOT_RUN",
+  "windows_native": "NOT_RUN",
+  "existing_lab_changed": false,
+  "package_generated": false
+}
