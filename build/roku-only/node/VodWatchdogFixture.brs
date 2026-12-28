@@ -371,6 +371,7 @@ sub CheckAlternateStartupRoute()
     m.vodUrlIdx = 0
     m.routeOrders = []
     m.retiredBeforeRoute = false
+    m.playingVod = true
     StartSyntheticVod()
     timeout = m.vodWatchTimer
     PublishState("buffering")

@@ -86,6 +86,20 @@ sub OnVodWatchdog(event as Object)
     if progress <> invalid and progress.position > 0 then beforeAdvance = false
     if beforeAdvance and (timer.watchKind = "startup" or timer.watchKind = "buffering")
         if m.vodSourceInstalled = true and (m.playingVod = true or startupSeekUnconfirmed) and m.playingBridge <> true and m.bridgeUsed <> true
+            if Type(m.vodUrls) = "roArray" and m.vodUrlIdx <> invalid and m.vodUrlIdx >= 0 and m.vodUrlIdx + 1 < m.vodUrls.Count()
+                ' Revoca este intento antes de que la ruta siguiente instale su Video.
+                m.vodIgnoreTerminal = true
+                m.vodSourceInstalled = false
+                m.playingVod = false
+                if m.vodDurTask <> invalid then StopVodDurTask()
+                if m.tsProxyTask <> invalid then StopTsProxy()
+                m.video.control = "stop"
+                m.video.content = invalid
+                SetVodPlaybackState("PLAYBACK_LOADING")
+                SetPlaybackUiState("recovering")
+                ProbeVodAlternateRoute(m.vodUrlIdx + 1)
+                return
+            end if
             if TryNextVodVariant("startup_timeout")
                 ' El relevo ya revocó los avisos de la fuente anterior.
                 m.video.control = "stop"
