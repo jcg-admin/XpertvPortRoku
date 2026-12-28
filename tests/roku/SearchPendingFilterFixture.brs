@@ -86,6 +86,7 @@ sub Main()
     OnSearchResp(SearchEvent(m.searchTask, []))
     check_value("A completed empty query still shows an empty catalog", true, m.items.Count() = 0 and m.gridState = "empty")
     CheckFilterKeepsSearchError()
+    CheckFilterKeepsResultKind()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -99,4 +100,14 @@ sub CheckFilterKeepsSearchError()
     check_value("The failed search exposes an error before changing its filter", true, m.gridState = "error" and m.gridErrorScope = "search")
     CycleVodFilter()
     check_value("Changing the filter keeps the same query retryable", true, m.gridState = "error" and m.errorDetail = previousDetail and m.lastSearch = "failed query" and m.region = "grid" and m.requests.Count() = requestCount and m.savedFixtureFilter = "only_h264")
+end sub
+
+sub CheckFilterKeepsResultKind()
+    m.vodFilter = "all"
+    RunSearch("colliding titles")
+    mixed = {resourceResult:{resourceList:[{contentId:"shared",title:"Movie"}]}, seriesResult:{seriesList:[{contentId:"shared",title:"Series"}]}}
+    OnSearchResp({owner:m.searchTask,payload:mixed,GetRoSGNode:SourceNode,GetData:ResponseData})
+    m.gridIdx = 1
+    CycleVodFilter()
+    check_value("Filtering keeps the selected series when a movie has the same ID", true, m.items.Count() = 2 and m.items[m.gridIdx].title = "Series")
 end sub
