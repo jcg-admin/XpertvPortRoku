@@ -109,6 +109,7 @@ sub Main()
     OnVodDetailResp(Reply(m.detailTask, {assetData:{description:"  "}}))
     CheckSeasonEpisodeFocus()
     if IncludeDuplicateSeasonDirectory() then CheckDuplicateSeasonDirectory()
+    if IncludeEmptySeasonFocus() then CheckEmptySeasonFocus()
     print "FAILURES=";m.failures
 end sub
 
@@ -163,4 +164,25 @@ sub CheckDuplicateSeasonDirectory()
     count = m.requests.Count()
     HandleVodDetailKey("OK")
     check_value("Opening that season reuses its existing chapters", true, m.vodDetailRegion = "episodes" and m.requests.Count() = count and active.episodes.Count() = 1 and active.episodes[0].contentId = "loaded-chapter")
+end sub
+
+sub CheckEmptySeasonFocus()
+    m.vodDetailMode = "series"
+    m.vodDetailSeries = {contentId:"series-empty-season"}
+    m.vodDetailRegion = "seasons"
+    m.vodDetailSeasonIdx = 0
+    m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = [
+        {seasonId:"empty-season",loaded:false,episodes:[]},
+        {seasonId:"available-season",loaded:true,episodes:[{contentId:"chapter-available"}]}
+    ]
+    HandleVodDetailKey("OK")
+    OnVodDetailResp(Reply(m.detailTask, {assetData:{contentId:"empty-season",simpleProgramList:[]}}))
+    check_value("An empty season response leaves focus on the season row", "seasons", m.vodDetailRegion)
+    count = m.requests.Count()
+    HandleVodDetailKey("right")
+    check_value("Confirming the cached empty season keeps focus without another request", true, m.vodDetailRegion = "seasons" and m.requests.Count() = count)
+    HandleVodDetailKey("down")
+    HandleVodDetailKey("OK")
+    check_value("Down and OK can enter the adjacent season without pressing Left first", true, m.vodDetailSeasonIdx = 1 and m.vodDetailRegion = "episodes")
 end sub
