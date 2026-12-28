@@ -480,3 +480,21 @@ Retorno desde Ajustes y cambio directo de subtítulos
   transición que el menú en vez de dejar ambos modos activos. Se
   reprodujeron dos fallas ante dobles; las 15 comprobaciones pasaron
   con la corrección. No se verificó decodificación ni Roku físico.
+
+Rutas de recuperación antes del primer avance
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Cuando una ruta directa agota el plazo sin avanzar y quedan otras
+  rutas de la misma variante, se retira el intento anterior antes de
+  evaluar la siguiente. Se usa el sondeo acotado existente sin
+  incorporar Bridge. El doble reproduce un relevo síncrono y confirma
+  que el aviso retirado no detiene el sucesor ni solicita otra ruta.
+* Una respuesta afirmativa que llega al vencer el sondeo no confirma
+  el formato; la clasificación inconclusa conserva las reglas de
+  recuperación. Un rechazo de acceso tardío no abre otra ruta.
+* Una lista HLS con etiquetas de máster y de segmentos mezcladas no
+  acredita el códec anunciado. El diagnóstico de inicialización
+  permanece separado.
+
+Los controles dirigidos verifican decisiones sobre dobles y no
+acreditan ni reproducción física ni acceso a contenido real.
