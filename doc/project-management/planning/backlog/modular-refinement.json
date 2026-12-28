@@ -882,7 +882,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-lib/src/source/PortalApi.brs en el corte vigente.",
       "done": "Distinguir respuesta inválida, condición de transporte y rechazo; conservar orden y cancelación existente.",
       "test": "Servidor local con HTTP 200 inválido, 503 y timeout; respuesta válida tardía no debe reemplazar la vigente.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física. PRE 6edf2a9ffc44f4b309f7f3fd16593a213644eb9f: P0 Arquitectura y Roku Portal: reservar auxiliares puros de coerción y escape JSON en PortalApi/PortalSessionState y un dueño compartido. Reproducir ciclo de símbolos, caracterizar bytes y valores antes/después, revisar XML y llamadas activas. Sin cambiar credenciales, autorización, protocolo, rutas o política de renovación. Aceptación no otorgada; Windows y Roku físico NOT_RUN. POST de la tanda Portal y replays: JsonEsc y CoerceInteger quedaron en un único dueño puro, con cuerpos idénticos y cinco cargas XML actualizadas. Línea base y resultado 6/6 de equivalencia, seis controles existentes y tres poblaciones de códec (10, 1, 4). Sin cambios en autenticación, protocolo, política de rutas o ejecución. BLD07, Quality Gate y aceptación sin cambio; no hubo paquete ni ejecución nativa. PRE a3a5479d71dac5de9539ed44b4fe66b0f28361af: P0 Roku Portal reserva parser y arnés aislado para caracterizar devolución de datos frente a notificación de renovación: respuesta válida/malformada, rechazo, expiración, escena ausente, intervalo, dueño retirado. Pre/post de datos y efectos; si no hay paridad, no separar. No cambiar rutas, autorización, política ni cifrado. Aceptación no otorgada; Roku físico, Windows y hosted NOT_RUN.",
+      "residual": "La verificación local se adjudica por separado de cualquier cualificación física. PRE 6edf2a9ffc44f4b309f7f3fd16593a213644eb9f: P0 Arquitectura y Roku Portal: reservar auxiliares puros de coerción y escape JSON en PortalApi/PortalSessionState y un dueño compartido. Reproducir ciclo de símbolos, caracterizar bytes y valores antes/después, revisar XML y llamadas activas. Sin cambiar credenciales, autorización, protocolo, rutas o política de renovación. Aceptación no otorgada; Windows y Roku físico NOT_RUN. POST de la tanda Portal y replays: JsonEsc y CoerceInteger quedaron en un único dueño puro, con cuerpos idénticos y cinco cargas XML actualizadas. Línea base y resultado 6/6 de equivalencia, seis controles existentes y tres poblaciones de códec (10, 1, 4). Sin cambios en autenticación, protocolo, política de rutas o ejecución. BLD07, Quality Gate y aceptación sin cambio; no hubo paquete ni ejecución nativa. PRE a3a5479d71dac5de9539ed44b4fe66b0f28361af: P0 Roku Portal reserva parser y arnés aislado para caracterizar devolución de datos frente a notificación de renovación: respuesta válida/malformada, rechazo, expiración, escena ausente, intervalo, dueño retirado. Pre/post de datos y efectos; si no hay paridad, no separar. No cambiar rutas, autorización, política ni cifrado. Aceptación no otorgada; Roku físico, Windows y hosted NOT_RUN. POST 181e878535554360c0d0d710f9f19228ce68b3ad: 0ccf87b6 separa la clasificación pura del código Portal de los efectos de renovación. Salidas antes/después idénticas en 24/24 y arnés histórico 12/12; BSC de la raíz compuesta con 129 entradas. No cambió comportamiento observable, autenticación ni política de renovación. Sin cambios de compuertas; no hubo distribución ni ejecución nativa.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json",
@@ -893,7 +893,8 @@
         ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-portal-evidence-layers/receipt.json",
         ".agents/workspace/product-characterization/runs/coord-vod-handoff-observation/receipt.json",
-        "xupertv-lib/src/source/PortalApi.brs"
+        "xupertv-lib/src/source/PortalApi.brs",
+        "build/roku-only/node/run_portal_scene_recovery.mjs"
       ],
       "context": "xupertv-lib/src/source/PortalApi.brs",
       "disposition": "planificador caracterizado; quedan las respuestas y la cualificación"
@@ -943,9 +944,11 @@
       "entry": "Caracterizar el contrato actual en xupertv-lib/src/components/MainScene.brs en el corte vigente.",
       "done": "La indisponibilidad de configuración no bloquea la activación ni cambia o publica configuración sin autoridad.",
       "test": "Arranque con configuración ausente, inválida, tardía y conocida; pruebas sin acceder al servidor.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física. PRE a3a5479d71dac5de9539ed44b4fe66b0f28361af: P0 carril de arranque independiente: reservar sólo app/bootstrap y arnés propio. Probar evidencia acotada de arranque/composición de un canal offline con insumos fijados; corregir sólo con reproducción verificable y sin introducir proveedor, segundo runtime o paquete. Aceptación no otorgada; Roku físico, Windows y hosted NOT_RUN.",
+      "residual": "La verificación local se adjudica por separado de cualquier cualificación física. PRE a3a5479d71dac5de9539ed44b4fe66b0f28361af: P0 carril de arranque independiente: reservar sólo app/bootstrap y arnés propio. Probar evidencia acotada de arranque/composición de un canal offline con insumos fijados; corregir sólo con reproducción verificable y sin introducir proveedor, segundo runtime o paquete. Aceptación no otorgada; Roku físico, Windows y hosted NOT_RUN. POST 181e878535554360c0d0d710f9f19228ce68b3ad: Main productivo sin cambios: arnés de arranque 4/4, y comparador con expectativa intencionalmente distinta 3/4. Se rechazó recibo incongruente antes de invocar intérprete. Evidencia sintética sobre raíz compuesta; no acredita Roku ni segundo runtime. Sin cambios de compuertas; no hubo distribución ni ejecución nativa.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        "xupertv-app/src/source/Main.brs"
+      ],
       "context": "xupertv-lib/src/components/MainScene.brs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
     },
