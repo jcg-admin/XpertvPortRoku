@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "noop-rewind-red", "noop-rewind-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green", "established-resume-red", "established-resume-green", "menu-projection-red", "menu-projection-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "rebuffer-rewind-red", "rebuffer-rewind-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "noop-rewind-red", "noop-rewind-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green", "established-resume-red", "established-resume-green", "menu-projection-red", "menu-projection-green"].includes(phase),
   "Usage: node run_vod_watchdog.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -34,6 +34,8 @@ if (player.includes("RetireVodFallbackTimer()")) {
 }
 const resume = phase.startsWith("resume-");
 parts.push(`function CheckStartupResume() as Boolean\nreturn ${resume}\nend function`);
+const rebufferRewind = phase.startsWith("rebuffer-rewind-");
+parts.push(`function CheckRebufferRewind() as Boolean\nreturn ${rebufferRewind}\nend function`);
 const rebuffer = phase.startsWith("rebuffer-");
 parts.push(`function CheckRebuffer() as Boolean\nreturn ${rebuffer}\nend function`);
 const cycle = phase.startsWith("cycle-");
@@ -86,6 +88,7 @@ try {
   if (resume) expected.push(...(phase === "resume-red" ? Array(5).fill("FAIL") : Array(5).fill("PASS")));
   if (pause) expected.push(...(phase === "pause-red" ? ["PASS", "FAIL", "FAIL", "FAIL", "PASS"] : Array(5).fill("PASS")));
   if (rebuffer) expected.push(...(phase === "rebuffer-red" ? ["FAIL", "FAIL", "PASS", "FAIL", "PASS", "PASS"] : Array(6).fill("PASS")));
+  if (rebufferRewind) expected.push(phase.endsWith("-red") ? "FAIL" : "PASS", "PASS");
   if (cycle) expected.push(...(phase === "cycle-red" ? ["PASS", "PASS", "PASS", "FAIL", "PASS", "FAIL"] : Array(6).fill("PASS")));
   if (retained) expected.push(...(phase === "retained-red" ? ["FAIL", "FAIL", "FAIL", "PASS"] : Array(4).fill("PASS")));
   if (pending) expected.push(...(phase === "pending-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")));

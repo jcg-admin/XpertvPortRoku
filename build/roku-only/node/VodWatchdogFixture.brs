@@ -142,6 +142,7 @@ sub Init()
         CheckAlternateStartupRoute("playing", 0)
         CheckAlternateStartupRoute("playing", 95)
     end if
+    if CheckRebufferRewind() then CheckRebufferRewindDirection()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -430,4 +431,21 @@ sub CheckClampedRewindPreservesResume()
     SeekBy(-15)
     check_value("Rewind on the zero boundary preserves the pending resume", true, m.vodRetrySeek <> invalid and m.vodRetrySeek.position = 42 and m.vodRetrySeek.attempt = resume.attempt)
     check_value("Rewind on the zero boundary does not write Video.seek", -1, m.video.seek)
+end sub
+
+sub CheckRebufferRewindDirection()
+    m.video.position = 0
+    StartSyntheticVod()
+    m.video.position = 1
+    PublishState("playing")
+    PublishState("buffering")
+    owned = m.vodWatchTimer
+    SeekBy(-15)
+    PublishState("playing")
+    SendCurrentVodPosition(1)
+    SendCurrentVodPosition(2)
+    check_value("Forward notices before rewind landing cannot cancel the rebuffer watchdog", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(owned))
+    SendCurrentVodPosition(0)
+    SendCurrentVodPosition(1)
+    check_value("Actual landing and subsequent advance still clear the watchdog", invalid, m.vodWatchTimer)
 end sub
