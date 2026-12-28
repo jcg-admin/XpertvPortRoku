@@ -130,6 +130,7 @@ sub Init()
     if CheckRetainedPosition() then CheckRetainedStartupPosition()
     if CheckPendingSeekBeforePlaying() then CheckRetainedPendingSeek()
     if CheckManualStartupSeek() then CheckManualSeekDuringStartup()
+    if CheckRewindNearStart() then CheckRewindToZero()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -336,4 +337,20 @@ sub CheckManualSeekDuringStartup()
     check_value("Rewind landing keeps its original startup deadline", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(original))
     SendCurrentVodPosition(81)
     check_value("Post-landing rewind advancement confirms startup", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 81)
+end sub
+
+sub CheckRewindToZero()
+    m.pendingVodSeek = 0
+    m.video.position = 1
+    StartSyntheticVod()
+    PublishState("playing")
+    original = m.vodWatchTimer
+    SeekBy(-15)
+    SendCurrentVodPosition(1)
+    SendCurrentVodPosition(2)
+    check_value("Old forward movement near zero is not rewind landing", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(original) and m.vodRetryProgress = invalid)
+    SendCurrentVodPosition(0)
+    check_value("Rewind to zero still needs subsequent advance", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(original))
+    SendCurrentVodPosition(1)
+    check_value("Forward position after observed zero confirms startup", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 1)
 end sub

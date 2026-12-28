@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "manual-start-red", "manual-start-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green"].includes(phase),
   "Usage: node run_vod_watchdog.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -40,12 +40,14 @@ const cycle = phase.startsWith("cycle-");
 parts.push(`function CheckAlternateCycle() as Boolean\nreturn ${cycle}\nend function`);
 const manual = phase.startsWith("manual-start-");
 parts.push(`function CheckManualStartupSeek() as Boolean\nreturn ${manual}\nend function`);
-if (rebuffer || cycle || manual) parts.push(routine(read("components/PlaybackTransportControls.brs"), "SeekBy"));
+const rewind = phase.startsWith("rewind-zero-");
+parts.push(`function CheckRewindNearStart() as Boolean\nreturn ${rewind}\nend function`);
+if (rebuffer || cycle || manual || rewind) parts.push(routine(read("components/PlaybackTransportControls.brs"), "SeekBy"));
 const retained = phase.startsWith("retained-");
 parts.push(`function CheckRetainedPosition() as Boolean\nreturn ${retained}\nend function`);
 const pending = phase.startsWith("pending-");
 parts.push(`function CheckPendingSeekBeforePlaying() as Boolean\nreturn ${pending}\nend function`);
-if (resume || rebuffer || cycle || retained || pending || manual) parts.push(routine(player, "OnPosition"), "sub RenderSubAt(position as Dynamic)\nend sub");
+if (resume || rebuffer || cycle || retained || pending || manual || rewind) parts.push(routine(player, "OnPosition"), "sub RenderSubAt(position as Dynamic)\nend sub");
 const pause = phase.startsWith("pause-");
 parts.push(`function CheckPausedStartup() as Boolean\nreturn ${pause}\nend function`);
 const enabled = watchdog.includes("sub OnVodWatchdog(");
@@ -76,6 +78,7 @@ try {
   if (retained) expected.push(...(phase === "retained-red" ? ["FAIL", "FAIL", "FAIL", "PASS"] : Array(4).fill("PASS")));
   if (pending) expected.push(...(phase === "pending-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")));
   if (manual) expected.push(...(phase === "manual-start-red" ? ["FAIL", "PASS", "FAIL", "FAIL", "PASS"] : Array(5).fill("PASS")));
+  if (rewind) expected.push(...(phase === "rewind-zero-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
