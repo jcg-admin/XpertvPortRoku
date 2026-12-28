@@ -409,3 +409,13 @@ Clasificación HLS, catálogo y cronología VOD
 
 Estos resultados son locales y no se suman a las campañas nativas.
 La observación física de la reproducción permanece pendiente.
+
+* El sondeo VOD descarta HTTP 204 y 205 sin representación y conserva
+  el código original en la traza. No bloquea otra ruta y no cambia el
+  tratamiento de 401/403. La prueba con dobles HTTP pasó de seis
+  controles aprobados y cuatro fallidos a diez aprobados.
+* Durante la preparación de otra fuente VOD, las pistas manuales del
+  reproductor anterior no cambian el audio ni reinician un flujo TS.
+  Con la fuente instalada se conserva la selección manual. La prueba
+  dirigida pasó de once controles aprobados y tres fallidos a catorce
+  aprobados; no ejerce el decodificador ni Bridge.
