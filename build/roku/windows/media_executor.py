@@ -84,6 +84,16 @@ def report_valid(name, report):
         return (report.get("scope") == "bright_script_source_compile"
                 and report.get("compile") == "PASS" and report.get("node") == "22.16.0"
                 and report.get("brighterscript") == "0.73.9"
+                and type(report.get("compile_input_files")) is int
+                and report["compile_input_files"] > 0
+                and isinstance(report.get("compile_input_sha256"), str)
+                and re.fullmatch(r"[0-9a-f]{64}", report["compile_input_sha256"]) is not None
+                and report.get("compile_input_globs") == [
+                    "source/**/*.*", "components/**/*.*", "images/**/*.*", "locale/**/*", "manifest"]
+                and report.get("compile_profile_sha256") == digest(
+                    (ROOT / "build/roku/compile-profile.json").read_bytes())
+                and report.get("lock_sha256") == digest(
+                    (ROOT / "build/toolchain/bsc/package-lock.json").read_bytes())
                 and all(report.get(key) is False for key in
                         ("package_generated", "staging_written", "deploy")))
     try:
