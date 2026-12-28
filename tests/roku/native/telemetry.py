@@ -127,6 +127,18 @@ def vod_provider_trace(payload):
     if not isinstance(raw, dict) or not isinstance(raw.get("stage"), str):
         return None
     stage = raw["stage"]
+    if stage == "probe":
+        event = {"kind": "vod_provider_trace", "stage": "probe"}
+        sample = raw.get("sample")
+        if sample == "hls" and raw.get("protocol") == "hls" and raw.get("map") in ("present", "absent"):
+            return {**event, "sample": sample, "protocol": "hls", "map": raw["map"]}
+        container = raw.get("container")
+        if sample == "range" and isinstance(container, str):
+            compatible = {"mpegts": ("transport_tables",), "iso_bmff": ("file_type",),
+                          "fmp4": ("fragment_init", "fragment_media"), "unknown": ("none",)}
+            if raw.get("structure") in compatible.get(container, ()):
+                return {**event, "sample": sample, "container": container, "structure": raw["structure"]}
+        return None
     codec = ("avc", "hevc", "av1", "vp9", "mpeg2", "unknown")
     formats = ("mp4", "hls", "ts", "dash", "mkv", "smooth", "unknown")
     results = ("accepted", "invalid_response", "request_error")
