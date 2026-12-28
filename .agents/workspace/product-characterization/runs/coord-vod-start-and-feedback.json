@@ -1,0 +1,73 @@
+{
+  "base": "b7a06521d6174d9da79e2a92c13c5da1bb09fd30",
+  "verified_revision": "0054031da0b587c55e92f8b777f619e0d6e9c42c",
+  "physical_report": {
+    "observation": "Películas y episodios no reproducen; se observa H.264 y no se ve el indicador de carga.",
+    "device_build_confirmed": false,
+    "physical_cause": "UNCONFIRMED"
+  },
+  "engineering": {
+    "vod_route_hint": {
+      "red_fails": 2,
+      "green_pass": 25,
+      "fix": "0054031d",
+      "scope": "Whitespace in MP4 hint must not force TS when H.264 is locally compatible"
+    },
+    "catalog_detail_indicator": {
+      "red_fails": 2,
+      "green_pass": 4,
+      "fix": "470cb43f",
+      "scope": "Waiting for movie or series metadata and episodes"
+    },
+    "player_handoff_indicator": {
+      "red_fails": 2,
+      "green_pass": 14,
+      "fix": "a914db5e",
+      "scope": "Do not clear busy feedback before asynchronous VOD launch or retry",
+      "owned_lab_probe_source_same_as_pre_fix_base": true
+    },
+    "projection_controls": 8,
+    "probe_producer_controls": 3,
+    "roku_replay": {
+      "assertions": 362,
+      "suites": 11
+    },
+    "roku_source_compile": {
+      "compile_input_sha256": "8fd4119b69762b27e6bf662e9eef1d99fe7c699f64cb2a7a0647f9db93d53bb0",
+      "compile_input_files": 122,
+      "compile_input_globs": [
+        "source/**/*.*",
+        "components/**/*.*",
+        "images/**/*.*",
+        "locale/**/*",
+        "manifest"
+      ],
+      "compile_profile_sha256": "c0c82e7fc837db3da7b2e01b3ddf2f36edc59a38fa9cf0489cd86af6249ebf3e",
+      "scope": "bright_script_source_compile",
+      "compile": "PASS",
+      "node": "22.16.0",
+      "brighterscript": "0.73.9",
+      "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+      "package_generated": false,
+      "staging_written": false,
+      "deploy": false,
+      "physical": "NOT_RUN"
+    },
+    "linux_public_ci_controls": 49,
+    "private_frozen_lab_inputs_reconciled": 121
+  },
+  "physical_revalidation": "NOT_RUN",
+  "native_windows": "NOT_RUN",
+  "ota": "NOT_RUN",
+  "package_generated": false,
+  "log_digests": {
+    "handoff-red.log": "4bf4b5a1155a3315b6c5b368dbe441b79f2d28d2831adfcdd08fa438fa530d75",
+    "handoff-green.log": "8f22f9dc982e4696cd29350219093aab0b86de4dbc58560986b6df70de104eca",
+    "detail.log": "a54fec43672e7f8c9e9bdc22eb190f2e4bb0629fe6c040fad3600e5e57202b3d",
+    "native-format.log": "0661c7e28e6cb8a099d2bda6b51e79f3c8afa6932583e3cf834bc5b4bbae43cc",
+    "status.log": "a8b12d7aaa0c411e6e5daf9769266d71d9ce5c541f2b8edfaee26f1cc475c417",
+    "probe-context.log": "5a295feeed550b1d121ef7e03f1ddb44221246a79bb3b8d8520cecb5538dcafc",
+    "replay.log": "de936a8c9e8c536cb17fb129f46300b8488dda9df410277b60b9a1bb8c3e2c03",
+    "public.log": "cfcd42170ef90f4ae67d536142fbeaff75e0028336a7611fe544a017a7783421"
+  }
+}

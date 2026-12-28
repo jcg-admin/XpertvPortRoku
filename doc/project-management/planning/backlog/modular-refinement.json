@@ -45,7 +45,8 @@
         "build/roku-only/node/direct_vod_retry.green.log",
         "build/roku-only/node/video_state_context.green.log",
         ".agents/workspace/product-characterization/runs/coord-media-specialties/network-green.log",
-        ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json"
+        ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json",
+        ".agents/workspace/product-characterization/runs/coord-vod-start-and-feedback.json"
       ],
       "kind": "workstream",
       "group": "playback",
@@ -86,7 +87,8 @@
         ".agents/workspace/product-characterization/runs/coord-roku-reference-navigation/vod-green.log",
         ".agents/workspace/product-characterization/runs/coord-native-codec-contract/score-green.log",
         ".agents/workspace/product-characterization/runs/coord-native-codec-contract/mixed-green.log",
-        ".agents/workspace/product-characterization/runs/coord-native-codec-contract/profile-green.log"
+        ".agents/workspace/product-characterization/runs/coord-native-codec-contract/profile-green.log",
+        ".agents/workspace/product-characterization/runs/coord-vod-start-and-feedback.json"
       ],
       "kind": "workstream",
       "group": "media",
@@ -174,7 +176,8 @@
         ".agents/workspace/product-characterization/runs/coord-autonomy-ownership-wave/live-envelope-green.log",
         ".agents/workspace/product-characterization/runs/coord-autonomy-ownership-wave/live-startup-green.log",
         ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json",
-        ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json"
+        ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json",
+        ".agents/workspace/product-characterization/runs/coord-vod-start-and-feedback.json"
       ],
       "kind": "workstream",
       "group": "catalog",

@@ -288,6 +288,25 @@ evidencia es insuficiente. Un incumplimiento observado es FAIL.
        sin dependencia de una IP fija ni pérdida no prevista del canal.
        Distingue reconexión automática de intervención del operador.
 
+Diagnóstico si el VOD no presenta imagen
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La etiqueta H.264 identifica el códec declarado o detectado, no
+confirma el contenedor, una respuesta útil del origen ni imagen
+decodificada. Registra si la etiqueta aparece en la ficha o al abrir
+el reproductor. Anota por separado el indicador del detalle y el
+indicador del reproductor; son etapas distintas.
+
+Para una ejecución física que Dirección autorice, identifica la
+versión instalada y usa un caso anónimo de película y otro de
+episodio. Anota el primer mensaje, el tiempo aproximado, si hubo
+imagen o audio y si la app se quedó en el reproductor o volvió al
+catálogo. Si está disponible el monitor nativo, conserva únicamente
+las señales depuradas de formato, intento de salida y código
+numérico de Video. Omite consola sin filtrar, URL, encabezados,
+cuentas e identificadores de títulos. No reinstales sólo para recoger
+este diagnóstico.
+
 Retorno manual
 ~~~~~~~~~~~~~~
 
