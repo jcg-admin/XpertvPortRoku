@@ -40,3 +40,16 @@ class ConsoleMalformedTests(unittest.TestCase):
             {"kind": "player_error", "code": -5},
             {"kind": "vod_player_event", "state": "playing"},
         ])
+
+    def test_vod_notice_ignores_raw_text_and_duplicate_codes(self):
+        socket = MagicMock()
+        socket.__enter__.return_value.recv.side_effect = [
+            b'[XuperVideo] detail=https://private.invalid/VOD-005\r\n'
+            b'XPR_NATIVE_NOTICE {"code":"VOD-002","code":"VOD-005"}\r\n'
+            b'XPR_NATIVE_NOTICE {"code":"VOD-005","url":"https://private.invalid"}\r\n',
+            b"",
+        ]
+        console = Console("unused")
+        with patch("telemetry.socket.create_connection", return_value=socket):
+            console._listen()
+        self.assertEqual(console.since(0), [{"kind": "native_notice", "code": "VOD-005"}])
