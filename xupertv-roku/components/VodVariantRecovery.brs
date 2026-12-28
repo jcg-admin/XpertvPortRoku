@@ -15,8 +15,8 @@ function TryNextVodVariant(reason as String) as Boolean
         m.playingVod = false
         ClearPlaybackError()
         SetVodPlaybackState("PLAYBACK_LOADING")
-        SetPlaybackUiState("loading")
         m.vodFallbackTimer = fallbackTimer
+        SetPlaybackUiState("recovering")
         fallbackTimer.control = "start"
         return true
     end if

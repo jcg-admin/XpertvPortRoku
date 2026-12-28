@@ -5,7 +5,7 @@ sub OnStatusMessage(event as Object)
     m.liveStatus.visible = (msg <> "" and m.top.displayMode = "fullscreen" and (m.playbackStatus = invalid or m.playbackStatus.visible <> true))
 end sub
 sub SetPlaybackUiState(state as String)
-    busy = state = "loading" or state = "buffering"
+    busy = state = "loading" or state = "buffering" or state = "recovering"
     m.playbackStatusIsBusy = busy
     if m.spinner <> invalid
         m.spinner.visible = busy
@@ -20,6 +20,8 @@ sub SetPlaybackUiState(state as String)
         status = "Preparando reproducción…"
     else if state = "buffering"
         status = "Cargando contenido…"
+    else if state = "recovering"
+        status = "Probando otra fuente…"
     else if state = "timeout"
         status = "Tiempo de espera agotado"
     else if state = "error"
@@ -29,6 +31,9 @@ sub SetPlaybackUiState(state as String)
     end if
     if m.playbackStatus <> invalid
         m.playbackStatus.message = status
+        hint = ""
+        if busy and m.osdMode = "vod" and m.menuOpen <> true then hint = "Atrás: cancelar"
+        m.playbackStatus.hint = hint
         ' La vista previa mantiene el aro, sin el letrero de espera.
         m.playbackStatus.visible = (status <> "" and (not busy or m.top.displayMode <> "embedded"))
     end if
