@@ -4,6 +4,7 @@ set -eu
 
 usage() {
     printf '%s\n' 'Usage: sh build/roku/plan_package.sh plan FULL_COMMIT' \
+        '       sh build/roku/plan_package.sh check-plan FULL_COMMIT CONTRACT_JSON' \
         '       sh build/roku/plan_package.sh check-authority FULL_COMMIT EVIDENCE_JSON' \
         '       sh build/roku/plan_package.sh package FULL_COMMIT EVIDENCE_JSON AUTH_JSON AUTH_SHA256 OUTPUT' >&2
     exit 2
@@ -11,7 +12,7 @@ usage() {
 
 case "${1-}" in
     plan) [ "$#" -eq 2 ] || usage ;;
-    check-authority) [ "$#" -eq 3 ] || usage ;;
+    check-authority|check-plan) [ "$#" -eq 3 ] || usage ;;
     package) [ "$#" -eq 6 ] || usage ;;
     *) usage ;;
 esac
@@ -56,6 +57,9 @@ trap 'exit 1' HUP INT TERM
     --proof "$work/receipt.json" "$work/source"
 if [ "$mode" = plan ]; then
     cat "$work/receipt.json"
+elif [ "$mode" = check-plan ]; then
+    "$python" -B "$root/build/declarative/package_channel.py" "$work/source" \
+        --revision "$revision" --check-plan "$3"
 else
     "$python" -B "$root/build/declarative/package_channel.py" "$work/source" "$6" "$4" \
         --authorization-sha256 "$5" --revision "$revision" --profile owned-roku --gate-evidence "$3"

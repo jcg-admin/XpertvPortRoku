@@ -78,6 +78,47 @@ def validate_owned_contract(record):
     return mode
 
 
+def read_owned_contract(raw):
+    """Aplica el mismo contrato en la inspección y en la construcción."""
+    record = json.loads(raw, object_pairs_hook=unique_members)
+    if not isinstance(record, dict):
+        raise ValueError("Invalid owned Roku authorization fields or mode")
+    mode = validate_owned_contract(record)
+    return record, mode
+
+
+def compare_owned_plan(stage, contract, revision):
+    """Compara el inventario real; no admite ni genera un distribuible."""
+    raw = contract.read_bytes()
+    record, _ = read_owned_contract(raw)
+    if not re.fullmatch("[0-9a-f]{40}", revision) or record["revision"] != revision:
+        raise ValueError("Contract revision differs from the prepared revision")
+    if (record["profile"] != "owned-roku" or record["version"] != roku_version(stage)):
+        raise ValueError("Contract profile or manifest version differs")
+    expected = record["inputs"]
+    actual = inventory(stage)
+    missing = sorted(expected.keys() - actual.keys())
+    unexpected = sorted(actual.keys() - expected.keys())
+    shared = sorted(actual.keys() & expected.keys())
+    changed = {
+        name: [field for field in ("size", "sha256") if actual[name][field] != expected[name][field]]
+        for name in shared if actual[name] != expected[name]
+    }
+    return {
+        "revision": revision,
+        "profile": record["profile"],
+        "version": record["version"],
+        "contract_sha256": identity(raw)["sha256"],
+        "expected_files": len(expected),
+        "prepared_files": len(actual),
+        "matched_files": len(shared) - len(changed),
+        "missing": missing, "unexpected": unexpected, "changed": changed,
+        "matches": not (missing or unexpected or changed),
+        "authorization": "NOT_EVALUATED",
+        "package_generated": False,
+    }
+
+
 def pack(stage, output, authorization, digest, revision, profile, *, gate_evidence=None):
     owned = profile == "owned-roku"
     if owned:
@@ -96,10 +137,7 @@ def pack(stage, output, authorization, digest, revision, profile, *, gate_eviden
     raw = authorization.read_bytes()
     if not re.fullmatch('[a-f0-9]{64}', digest) or identity(raw)['sha256'] != digest:
         raise ValueError('Identidad de autorización distinta')
-    record = json.loads(raw, object_pairs_hook=unique_members) if owned else json.loads(raw)
-    if owned and not isinstance(record, dict):
-        raise ValueError("Invalid owned Roku authorization fields or mode")
-    mode = validate_owned_contract(record) if owned else "rebuild"
+    record, mode = read_owned_contract(raw) if owned else (json.loads(raw), "rebuild")
     if not re.fullmatch('[a-f0-9]{40}', revision) or (record['revision'], record['profile']) != (revision, profile):
         raise ValueError('Revisión o perfil no autorizado')
     subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor',
@@ -152,7 +190,18 @@ if __name__ == '__main__':
     p.add_argument('authorization', nargs='?')
     p.add_argument('--authorization-sha256'); p.add_argument('--revision'); p.add_argument('--profile')
     p.add_argument('--gate-evidence', type=Path)
+    p.add_argument('--check-plan', type=Path)
     a = p.parse_args()
+    if a.check_plan is not None:
+        if not a.stage or not a.revision or any(
+                (a.output, a.authorization, a.authorization_sha256, a.profile, a.gate_evidence)):
+            p.error("Plan comparison requires only the stage, contract and revision")
+        try:
+            report = compare_owned_plan(Path(a.stage), a.check_plan, a.revision)
+        except (OSError, ValueError, RecursionError) as error:
+            p.error(str(error))
+        print(json.dumps(report, indent=2))
+        raise SystemExit(0 if report["matches"] else 1)
     if not all((a.stage, a.output, a.authorization, a.authorization_sha256, a.revision, a.profile)):
         p.error('Indicar staging, destino, autorización, digest, revisión y perfil')
     print(json.dumps(pack(a.stage, a.output, a.authorization, a.authorization_sha256, a.revision, a.profile)))
