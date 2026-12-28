@@ -83,6 +83,7 @@ sub Main()
     if CheckManualTrackOwnership() then CheckStaleManualTracks()
     if CheckCaptionSourceOwner() then CheckPendingCaptionSourceOwnership()
     if CheckPendingVodMenu() then CheckTransitionQualityAndAudio()
+    if CheckVariantCompatibility() then CheckQualityCompatibility()
     print "FAILURES="; m.failures
 end sub
 
@@ -184,4 +185,39 @@ sub CheckTransitionQualityAndAudio()
     q = GetQualityChoices()
     a = GetAudioChoices()
     check_value("A settled single variant and native default still retain their labels", true, q.Count() = 1 and Instr(1, q[0].label, "Única disponible") > 0 and a[0].label = "Por defecto")
+end sub
+
+sub CheckQualityCompatibility()
+    StartMenuFixture()
+    m.slbTask = invalid
+    m.licTask = invalid
+    m.vodSourceInstalled = true
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.playbackUiState = "playing"
+    m.hardwareInfo = {avc:true, avc1080:true, hevc:true, hevcMain4k:false}
+    m.vodVariants = [
+        {mediaCode:"hevc-4k", codec:"H.265/HEVC", height:2160},
+        {mediaCode:"avc-hd", codec:"H.264/AVC", height:1080},
+        {mediaCode:"unknown-hd", codec:"", height:1080}
+    ]
+    m.vodVariantIdx = 1
+    q = GetQualityChoices()
+    foundBlocked = false
+    foundAvc = false
+    foundUnknown = false
+    for each row in q
+        if row.kind = "variant" and row.varIdx = 0 then foundBlocked = true
+        if row.kind = "variant" and row.varIdx = 1 and row.active then foundAvc = true
+        if row.kind = "variant" and row.varIdx = 2 and not row.active and Instr(1, row.label, "Códec sin confirmar") > 0 then foundUnknown = true
+    end for
+    check_value("A known incompatible 4K codec and height are not selectable", false, foundBlocked)
+    check_value("AVC keeps the active row and its original index", true, foundAvc)
+    check_value("Unknown codec is selectable without a compatibility claim", true, foundUnknown)
+    m.vodVariants = [{mediaCode:"hevc-4k", codec:"H.265/HEVC", height:2160}]
+    m.vodVariantIdx = 0
+    q = GetQualityChoices()
+    check_value("A fully rejected list has no default or selected variant", true, q.Count() = 1 and q[0].kind = "none" and not q[0].active and Instr(1, q[0].label, "Única disponible") = 0)
+    m.hardwareInfo = invalid
+    q = GetQualityChoices()
+    check_value("A known codec without device evidence remains selectable and marked", true, q.Count() = 1 and q[0].kind = "variant" and Instr(1, q[0].label, "Compatibilidad sin confirmar") > 0)
 end sub
