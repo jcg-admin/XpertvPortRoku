@@ -109,3 +109,22 @@ por ``path.join()``, y la sonda aislada pasó dos aserciones con la
 normalización sobre dependencias privadas. Consulta
 ``quality/windows-scenegraph-pattern-confirmed.json``. Este RED/GREEN
 no ejecutó las cuatro suites ni cambia sus 180 NOT_RUN.
+
+Windows x64: complemento de reinicio SceneGraph en 7b58ca63
+----------------------------------------------------------
+
+Se verificó ``quality/windows-roku-replay-complementary.json`` contra
+el ZIP recibido: 43 entradas, 16,409 bytes de archivo y CRC válidos.
+La primera ejecución permaneció con 182 PASS y 180 NOT_RUN; en la
+segunda, la copia experimental de brs recuperó Playback Transitions
+31/31, Session Ownership 46/46, Session Delivery 64/64 y Audio Ownership
+39/39. El total de 362/362 es cobertura acumulada sin duplicar los
+casos, no una ejecución única. Las aserciones coinciden en orden,
+etiqueta y resultado con una referencia Linux del corte histórico.
+
+La procedencia Windows del corte es la declarada en el recibo de
+Dirección; este ZIP no incluye huellas independientes de cada fuente
+productiva. Sí se reconstruyó desde la huella del módulo original la
+huella experimental de su única sustitución. El resultado no se
+transfiere al adaptador versionado, a la revisión integrada posterior
+ni a Roku físico.

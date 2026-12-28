@@ -512,11 +512,14 @@ replay:
    & $Node tests/roku/check_scenegraph_prerequisite.mjs $BrsCli --adapter $Adapter
    if ($LASTEXITCODE -ne 0) { throw 'Descubrimiento SceneGraph no verificado' }
 
-Desde Git Bash, con las rutas privadas habituales y salida nueva:
+Desde Git Bash, selecciona el ``node.exe`` absoluto privado. La
+raíz ``tools`` contiene los lotes restaurados ``brs/`` y ``bsc/``.
+Este modo usa sus entradas JavaScript, no necesita lanzadores de npm
+ni reemplazar el Node de PATH. Selecciona una salida nueva:
 
 .. code-block:: bash
 
-   export PATH="$private_node_home:$PATH"
+   export XPR_NODE_EXE="$private_node_exe"
    export tools="$private_toolchain_root"
    export results="$new_replay_results"
    XPR_SCENEGRAPH_ADAPTER=on coverage=off bash tests/roku/replay_sessions.sh
@@ -525,5 +528,7 @@ En ese modo el replay usa el mismo adaptador para la precondición y los
 casos, y verifica los códigos de salida y los conteos originales. No es
 modo de cobertura. Los tres guiones Bash tienen conversión de checkout
 LF limitada por ruta; no requiere cambios en Git global. El pase local
-con el adaptador no sustituye la reejecución nativa en Windows de las
-cuatro suites pendientes.
+con el adaptador no sustituye la reejecución nativa en Windows. La
+excepción histórica es el complemento de 180 casos en ``7b58ca63``
+con la normalización experimental, no con este adaptador versionado.
+Consulta :doc:`../project-management/planning/execution-populations`.

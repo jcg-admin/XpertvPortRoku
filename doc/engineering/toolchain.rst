@@ -221,10 +221,10 @@ destino nuevo y fuera del checkout para cada lote:
 
    python3 -B build/toolchain/restore_windows_node.py brs \
        --node-home "/ruta/node-v22.16.0-win-x64" --cache "/ruta/cache npm" \
-       --output "/ruta/test brs"
+       --output "/ruta/tools/brs" --audit-scenegraph
    python3 -B build/toolchain/restore_windows_node.py bsc \
        --node-home "/ruta/node-v22.16.0-win-x64" --cache "/ruta/cache npm" \
-       --output "/ruta/test bsc"
+       --output "/ruta/tools/bsc"
 
 La restauración ejecuta ``node.exe`` con ``npm-cli.js`` del mismo SDK;
 no usa ``npm.ps1`` ni depende de los comandos de ``PATH``. Exige
@@ -568,3 +568,11 @@ migración candidata, el inventario y los fixtures se localizan en::
 
 Su identidad original y la aprobación independiente se conservan.
 No se autoriza el uso operativo de los sucesores por su ubicación.
+
+La opción ``--audit-scenegraph`` es optativa y exclusiva de brs.
+Comparte con el adaptador la comprobación de versión y huella del
+procesador instalado, y registra ``VERIFIED_BYTES_ONLY`` sin arrancar
+el simulador. Un error de integridad impide emitir el recibo. La
+verificación no cambia el árbol de herramientas ni sustituye el
+preflight de descubrimiento. Para ejecutar usa el Node privado
+explícito y el modo de compatibilidad del runbook de Windows.

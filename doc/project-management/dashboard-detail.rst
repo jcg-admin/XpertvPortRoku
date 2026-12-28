@@ -30,6 +30,10 @@ Actividades al 12 de diciembre de 2026
    RED/GREEN experimental del XML personalizado; las cuatro suites
    todavía requieren revalidación.
 
+   El complemento Windows de ``7b58ca63`` recuperó los 180 casos en
+   cuatro suites con una copia experimental de brs. Los 362/362 se
+   acumulan entre dos ejecuciones y no se acreditan a la punta actual.
+
 Base de trabajo
 ---------------
 
