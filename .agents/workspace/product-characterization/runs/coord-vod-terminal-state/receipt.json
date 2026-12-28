@@ -1,0 +1,100 @@
+{
+  "base": "5c8cdc550364b94a1781b33e359a4a6426cc0df0",
+  "tested_revision": "5cc54607640cdb9302bdb2d93e62236fad5bbc0e",
+  "scope": "portable synthetic controls; physical playback and Windows qualification not exercised",
+  "checks": {
+    "selection": {
+      "red_source": "31445e51c63892767f3034739e2b97274a1a5ac5",
+      "green_source": "384f0a2878fe8d759acc397a59bfdce42c521683",
+      "green_command": "node tests/roku/run_vod_startup_observers.mjs \"$brs\" xupertv-roku/components/VideoPlayer.brs selection-green",
+      "red_failures": 3,
+      "green_pass": 11,
+      "assertion_extract": {
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/selection.log",
+        "sha256": "8c4b32172898562a1d373f082b73076709bdadc06f6a94a206a4cd4d0db4378b",
+        "bytes": 2323
+      }
+    },
+    "catalog": {
+      "red_source": "a2b6d35cc72d35f48992c4e10866aef9c68c3d5e",
+      "green_source": "5cc54607640cdb9302bdb2d93e62236fad5bbc0e",
+      "green_command": "node build/roku-only/run_vod_detail_owner_probe.mjs \"$brs\" xupertv-roku/components/HomeScreen.brs observer-green",
+      "red_failures": 18,
+      "green_pass": 32,
+      "assertion_extract": {
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/catalog.log",
+        "sha256": "416e292719a795ae4824d8616461149f01a6a804ff650b8885ad78af459ddc78",
+        "bytes": 6353
+      }
+    },
+    "portal": {
+      "red_source": "2c1369d3426edfc26540d686299ac1b6b09157bd",
+      "green_source": "24bcdcd3724c4b15e8c6a4fd7fe0bf89d3809db7",
+      "green_command": "node tests/roku/run_portal_task_factory.mjs \"$brs\" xupertv-roku/source/PortalApi.brs",
+      "red_failures": 1,
+      "green_pass": 4,
+      "assertion_extract": {
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/portal.log",
+        "sha256": "807f8fbeaafc2cf1647d240fbf5c51f2ce806c0d58abf00497eca2244a6bdf26",
+        "bytes": 565
+      }
+    },
+    "audio": {
+      "red_source": "172fac87ca89dfac287bfd154de302961b62f0eb",
+      "green_source": "367cf28cff4694e1b27a5789750b473aa0ffc1ac",
+      "green_command": "node build/roku-only/node/run_native_audio_preference.mjs xupertv-roku \"$brs\" regional-conflict-green",
+      "red_failures": 1,
+      "green_pass": 22,
+      "assertion_extract": {
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/audio.log",
+        "sha256": "74cb62b7e7322f125321189f76da0482d1215086cf2f4fb6a2f5ad10b9bc25cf",
+        "bytes": 4724
+      }
+    }
+  },
+  "monitor": {
+    "source": "4306197df14810e1c0aad950ab5e710d214c1bea",
+    "red_subtest_failures": 5,
+    "green_command": "PYTHONPATH=tests/roku/native python3 -B -m unittest discover -s tests/roku/native -p 'test_*.py'",
+    "integrated_pass": 89,
+    "green_log": {
+      "path": ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/monitor.log",
+      "sha256": "a5c28003693e080800839d4cc741c1b079713a773a6f41ea89f4e650955a2306",
+      "bytes": 188
+    }
+  },
+  "bridge": {
+    "portable_pass": 8,
+    "net48": "COMPILED_NOT_RUN",
+    "command": "python3 -B tests/desktop/d02_reused_sid/replay.py \"$sdk\" \"$output\"",
+    "net48_option": "--net48-references \"$refs\"",
+    "portable_log": {
+      "path": ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/bridge-portable.log",
+      "sha256": "6dd01bc8011db5a49bb32a52cd46acf17671316f42b8cd789a9c0ab4db92868f",
+      "bytes": 499
+    },
+    "net48_log": {
+      "path": ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/bridge-net48.log",
+      "sha256": "f038ac2c19a4b82c78356ce992cda12586024d0179c80ce83e6231e71796da0f",
+      "bytes": 295
+    }
+  },
+  "regression": {
+    "roku_replay": 362,
+    "public_ci": 49,
+    "frozen_lab_plan_inputs": 121,
+    "compile_inputs": 122,
+    "compile_input_sha256": "3e2e99e970a013a410fbe2ef69dd9206ea4bb76e0370cf8c6daca56d47197952",
+    "replay_summary": {
+      "path": ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/roku-replay.log",
+      "sha256": "884a5d7381222183b72797f3a045b2b07d51bd1c9b6a4d7c5a3c570a212b78ff",
+      "bytes": 245
+    }
+  },
+  "verification": {
+    "physical": "NOT_RUN",
+    "windows_native": "NOT_RUN",
+    "package": false,
+    "ota": false
+  }
+}
