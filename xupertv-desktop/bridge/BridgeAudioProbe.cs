@@ -46,6 +46,7 @@ namespace XuperTvBridge
                     while (CanStart(owner, budget) && budget.ElapsedMilliseconds < limit)
                     {
                         if (!probe.WaitForExit(50)) continue;
+                        if (!CanStart(owner, budget) || budget.ElapsedMilliseconds >= limit) return fallback;
                         lock (report)
                         {
                             if (complete) return overflow ? fallback : BridgeAudioMapping.AudioMap(report.ToString(), hints);
