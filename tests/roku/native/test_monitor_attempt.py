@@ -62,3 +62,34 @@ class MonitorAttemptTests(TestCase):
                         clock=lambda: now[0], output=lambda *args, **kwargs: None)
         ecp.media.assert_not_called()
         self.assertEqual(report["samples"], [])
+
+
+    def test_vod_boundary_uses_receipt_order_within_a_millisecond(self):
+        for intent_time, expected in (
+            (0.00005, [(2, 1)]),
+            (0.0006, [(1, 0), (1, 0)]),
+        ):
+            with self.subTest(intent_time=intent_time):
+                now = [0.0]
+                console = Console("unused")
+                console.events.append((intent_time, parse_line("[XuperPlay] isLive=false fmt=mp4")))
+                console.events.append((0.5, parse_line("XPR_NATIVE_VOD_HANDOFF")))
+                ecp = Mock()
+                ecp.active.return_value = {"development_slot": True, "version": "2.0.154"}
+                positions = iter((1000, 5000))
+
+                def media():
+                    now[0] += 0.0001
+                    return {"state": "playing", "position_ms": next(positions)}
+
+                ecp.media.side_effect = media
+                report = follow(ecp, console, "2.0.154", 2, clock=lambda: now[0],
+                                sleep=lambda delay: now.__setitem__(0, now[0] + delay),
+                                output=lambda *args, **kwargs: None)
+                self.assertEqual(report["samples"][0]["media_elapsed_ms"], 0)
+                self.assertEqual(report["console_timeline"], [
+                    {"kind": "play_intent", "format": "mp4", "elapsed_ms": 0},
+                    {"kind": "vod_handoff", "elapsed_ms": 500},
+                ])
+                self.assertEqual([(row["samples"], row["advances"])
+                                  for row in report["playback_windows"]], expected)
