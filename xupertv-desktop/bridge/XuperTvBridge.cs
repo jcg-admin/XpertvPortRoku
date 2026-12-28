@@ -327,7 +327,7 @@ namespace XuperTvBridge
                 operations = new SessionOperations
                 {
                     Probe = ProbeAudioTracks, Launch = LaunchTranscode,
-                    TempRoot = GetBridgeTempRoot, Log = Log, Label = SetStreamLabel
+                    TempRoot = BridgeTempWorkspace.GetBridgeTempRoot, Log = Log, Label = SetStreamLabel
                 };
             // La época observada pertenece a esta admisión local. Una operación
             // retenida no puede reemplazar una sesión admitida después de ella.
@@ -405,7 +405,7 @@ namespace XuperTvBridge
                 {
                     if (!CanStart(owner, budget)) break;
                     string sid = Guid.NewGuid().ToString("N").Substring(0, 12);
-                    string dir = Path.Combine(operations.TempRoot(), NextSessionWorkspaceName());
+                    string dir = Path.Combine(operations.TempRoot(), BridgeTempWorkspace.NextSessionWorkspaceName());
                     if (!CanStart(owner, budget)) break;
 
                     if (StartSessionProducer(() => operations.Launch(sid, dir, title, srcUrl, hdrs, enc, startSec, owner, budget, audioMap), owner, sid) && CanStart(owner, budget))

@@ -4,9 +4,9 @@ using System.Threading;
 
 namespace XuperTvBridge
 {
-    public partial class BridgeForm
+    internal static class BridgeTempWorkspace
     {
-        private static string GetBridgeTempRoot()
+        internal static string GetBridgeTempRoot()
         {
             string root = Path.Combine(Path.GetTempPath(), "XuperTvBridge");
             Directory.CreateDirectory(root);
@@ -16,7 +16,7 @@ namespace XuperTvBridge
         private static readonly string workspaceNamespace = Guid.NewGuid().ToString("N");
         private static long workspaceSequence;
 
-        private static string NextSessionWorkspaceName()
+        internal static string NextSessionWorkspaceName()
         {
             long sequence = Interlocked.Increment(ref workspaceSequence);
             if (sequence <= 0) throw new InvalidOperationException("Workspace sequence exhausted");

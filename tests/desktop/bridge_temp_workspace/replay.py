@@ -10,9 +10,14 @@ scratch = out / "system-temp"; scratch.mkdir()
 src = Path(__file__).resolve().parents[3] / "xupertv-desktop/bridge"
 part = src / "BridgeTempWorkspace.cs"
 text = (part if part.is_file() else src/"XuperTvBridge.cs").read_text(encoding="utf-8-sig")
-start = text.index("        private static string GetBridgeTempRoot(")
-end = text.rindex("\n    }") if part.is_file() else text.index("        private static bool ReadHttpRequest", start)
-body = text[start:end]
+standalone = "    internal static class BridgeTempWorkspace"
+if standalone in text:
+    body = text[text.index(standalone):text.rindex("\n}")] + "\n"
+    body += "private static string GetBridgeTempRoot() { return BridgeTempWorkspace.GetBridgeTempRoot(); }\n"
+else:
+    start = text.index("        private static string GetBridgeTempRoot(")
+    end = text.rindex("\n    }") if part.is_file() else text.index("        private static bool ReadHttpRequest", start)
+    body = text[start:end]
 bridge = (src / "XuperTvBridge.cs").read_text(encoding="utf-8-sig")
 line = next(line.strip() for line in bridge.splitlines() if "string dir = Path.Combine(operations.TempRoot()" in line)
 body += "\nprivate static string Allocate(string root, string sid) { return " + line.split(" = ", 1)[1].replace("operations.TempRoot()", "root") + " }\n"
