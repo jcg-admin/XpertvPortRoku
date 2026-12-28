@@ -82,6 +82,10 @@ function TryHead(url as String, headers as Object, clock as Object) as String
         if code = 401 or code = 403 then return "access_denied"
         return "inconclusive"
     end if
+    if code = 204 or code = 205
+        LogVodCdnResponse(code, "unknown")
+        return "non_media"
+    end if
     mediaType = VodReadConsistentMime(msg.GetResponseHeadersArray())
     isHtml = mediaType = "text/html" or mediaType = "application/xhtml+xml"
     isJson = mediaType = "application/json" or (Left(mediaType, 12) = "application/" and Right(mediaType, 5) = "+json")
