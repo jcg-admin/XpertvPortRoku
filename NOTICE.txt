@@ -3,6 +3,9 @@ XpertvPortRoku — aviso de atribución histórica
 Este repositorio contiene un port no oficial de XuperTV para Roku y
 trabajo de ingeniería posterior. La atribución histórica del canal
 se conserva en xupertv-roku/NOTICE.txt.
+La interfaz histórica de Bridge mostraba el crédito «wastrike»;
+se conserva aquí como atribución histórica, no como una declaración de
+autoría o titularidad del ejecutable actual.
 
 Fuentes históricas en Git, revisión af91fc30203e163a63917184abdee2f9275f9fd2:
 - xupertv-roku/manifest: Edición Manguangua (by wastrike)
