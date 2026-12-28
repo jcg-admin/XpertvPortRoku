@@ -43,6 +43,11 @@ sub LoadItemsForCurrentCategory()
 end sub
 sub Main()
     m.failures = 0
+    if IncludeColumnObserverCase()
+        CheckColumnObserverRejection()
+        print "FAILURES=";m.failures
+        return
+    end if
     if IncludeColumnCacheCase()
         CheckColumnsCacheRevisit()
         print "FAILURES=";m.failures
@@ -171,11 +176,16 @@ end function
 function GetCatId(category as Object) as Integer
     return category.id
 end function
-sub ObserveColumn(field as String, callback as String)
+function ObserveColumn(field as String, callback as String) as Boolean
+    return m.deniedField <> field
+end function
+sub UnobserveColumn(field as String)
+    m.detached.Push(field)
 end sub
 function Api_OpTask(operation as String, args as Object) as Object
     m.columnRequests.Push(args.columnId)
-    return {fixtureId:m.columnRequests.Count(), IsSameNode:IsSameTask, ObserveField:ObserveColumn}
+    m.latestColumn = {fixtureId:m.columnRequests.Count(), IsSameNode:IsSameTask, ObserveField:ObserveColumn, UnobserveField:UnobserveColumn, deniedField:m.deniedField, detached:[]}
+    return m.latestColumn
 end function
 sub CheckColumnsCacheRevisit()
     m.NAV = [{id:"vivo", rootCol:13}, {id:"vod"}]
@@ -203,4 +213,25 @@ sub CheckColumnsCacheRevisit()
     SetSection(1)
     SetSection(0)
     check_value("A populated columns cache still avoids a redundant request", true, FormatJson(m.columnRequests) = "[13,13]" and m.catTask = invalid)
+end sub
+
+sub CheckColumnObserverRejection()
+    for each denied in ["rawResp", "error"]
+        m.NAV = [{id:"vivo",rootCol:13}]
+        m.navIdx = 0 : m.navCursor = 0 : m.region = "grid"
+        m.catCache = {} : m.categories = [] : m.favList = [] : m.startupActive = false
+        m.columnRequests = [] : m.deniedField = denied : m.parsed = 0 : m.savedLiveCatIdx = 0
+        LoadCategoriesForSection()
+        rejected = m.latestColumn
+        check_value("Rejected observer releases the Live task and makes columns retryable: " + denied, true, m.catTask = invalid and m.gridState = "error" and m.gridErrorScope = "columns")
+        check_value("Rejected registration removes both observers and stops instead of running: " + denied, true, rejected.control = "STOP" and rejected.detached.Count() = 2)
+        m.deniedField = ""
+        Select_()
+        OnCategoriesResp({sender:rejected,GetRoSGNode:FixtureNode,GetData:FixtureData})
+        check_value("OK retries only Live columns and the retired callback cannot publish: " + denied, true, FormatJson(m.columnRequests) = "[13,13]" and m.catTask <> invalid and m.catTask.IsSameNode(m.latestColumn) and m.latestColumn.control = "RUN" and m.parsed = 0)
+    end for
+    m.NAV = [{id:"legacy",rootCol:21}]
+    m.catCache = {} : m.deniedField = "rawResp"
+    LoadCategoriesForSection()
+    check_value("The non-Live columns path keeps its existing lifecycle", true, m.catTask <> invalid and m.catTask.IsSameNode(m.latestColumn) and m.latestColumn.control = "RUN" and m.latestColumn.detached.Count() = 0)
 end sub

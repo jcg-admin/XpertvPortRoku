@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [interpreter, file, phase] = process.argv.slice(2);
-assert.ok(["red", "columns-red", "green", "columns-pending-green", "columns-cache-green"].includes(phase));
+assert.ok(["red", "columns-red", "green", "columns-pending-green", "columns-cache-green", "columns-observer"].includes(phase));
 const code = readFileSync(file, "utf8");
 const bodies = [
   code.match(/^sub OnCategoriesResp\(event as Object\)[\s\S]*?^end sub/m)?.[0],
@@ -19,8 +19,9 @@ if (phase !== "red") {
   }
 }
 const cacheCase = phase === "columns-cache-green";
+const observerCase = phase === "columns-observer";
 const reused = ["LoadCategoriesForSection", "SetSection", "InjectFavCategory", "IsFavCat"];
-if (cacheCase) {
+if (cacheCase || observerCase) {
   for (const name of reused) {
     bodies.push(code.match(new RegExp("^(sub|function) " + name
       + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "m"))?.[0]);
@@ -35,9 +36,10 @@ try {
     ...bodies,
     `function IncludeColumnCacheCase() as Boolean\nreturn ${cacheCase}\nend function`,
     `function IncludePendingColumnsCase() as Boolean\nreturn ${phase === "columns-pending-green"}\nend function`,
+    `function IncludeColumnObserverCase() as Boolean\nreturn ${observerCase}\nend function`,
     ...["LiveCategoriesOwnerTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
-        .replace(cacheCase ? /^(sub|function) (?:LoadCategoriesForSection|InjectFavCategory|IsFavCat)\([^\n]*\)[\s\S]*?^end \1\n/gm : /$a/, "")
+        .replace((cacheCase || observerCase) ? /^(sub|function) (?:LoadCategoriesForSection|InjectFavCategory|IsFavCat)\([^\n]*\)[\s\S]*?^end \1\n/gm : /$a/, "")
         .replace(phase === "red" ? "    CheckColumnFailureAndRetry()" : "sub SetGridError(op as String, payload as Dynamic)\n    m.gridState = \"error\"\nend sub", "")),
   ].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", root, script], {encoding: "utf8", timeout: 15000});
@@ -48,7 +50,7 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
   assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "FAIL", "FAIL", "FAIL"] :
     phase === "columns-red" ? [...Array(4).fill("PASS"), "FAIL", "FAIL", "PASS", "FAIL", "PASS", "PASS", "PASS"] :
-    Array(cacheCase ? 4 : phase === "columns-pending-green" ? 13 : 11).fill("PASS"));
+    Array(observerCase ? 7 : cacheCase ? 4 : phase === "columns-pending-green" ? 13 : 11).fill("PASS"));
 } finally {
   rmSync(root, {recursive: true, force: true});
 }
