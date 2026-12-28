@@ -33,6 +33,7 @@ sub Main()
     if CheckCueClockRange() then CheckClockRange()
     if CheckTimingBoundary() then CheckTimingLineBoundary()
     if CheckBlankCue() then CheckBlankSanitizedCue()
+    if CheckLegacyLineEndings() then CheckSubtitleLineEndingForms()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -87,4 +88,24 @@ sub CheckBlankSanitizedCue()
     check_value("Formatting-only cues cannot mask a real overlapping caption", 0, ParseSrt(blank).Count())
     cues = ParseSrt(visible)
     check_value("Visible multiline captions preserve their line break", "Frase visible" + lf + "Segunda línea", cues[0].t)
+end sub
+
+sub CheckSubtitleLineEndingForms()
+    cr = Chr(13)
+    lf = Chr(10)
+    first = "1" + lf + "00:00:01,000 --> 00:00:02,000" + lf + "Línea uno" + lf + "Línea dos"
+    second = "2" + lf + "00:00:03,000 --> 00:00:04,000" + lf + "Otro bloque"
+    input = first + lf + lf + second
+    cues = ParseSrt(input.Replace(lf, cr))
+    legacyValid = false
+    if cues.Count() = 2
+        legacyValid = cues[0].t = "Línea uno" + lf + "Línea dos" and cues[1].t = "Otro bloque"
+    end if
+    check_value("CR-only subtitles retain block and multiline boundaries", true, legacyValid)
+    cues = ParseSrt(input.Replace(lf, cr + lf))
+    windowsValid = false
+    if cues.Count() = 2
+        windowsValid = cues[0].t = "Línea uno" + lf + "Línea dos" and cues[1].t = "Otro bloque"
+    end if
+    check_value("CRLF remains one line break rather than a block separator", true, windowsValid)
 end sub
