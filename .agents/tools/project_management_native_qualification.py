@@ -390,6 +390,44 @@ def apply_windows_scenegraph_discovery_report(root, sheets, summary):
     ])
 
 
+SCENEGRAPH_PATTERN_REPORT = "doc/project-management/planning/quality/windows-scenegraph-pattern-confirmed.json"
+SCENEGRAPH_PATTERN_AUTHORITY = "7c9051eff409e6afe4e1d99c94d6131fd8be1253"
+
+
+def apply_windows_scenegraph_pattern_report(root, sheets, summary):
+    """Distingue confirmar el patrón de ejecutar el arnés corregido."""
+    raw = (root / SCENEGRAPH_PATTERN_REPORT).read_bytes()
+    require(raw == audit.git(root, "show", f"{SCENEGRAPH_PATTERN_AUTHORITY}:{SCENEGRAPH_PATTERN_REPORT}"),
+            "Windows SceneGraph pattern report differs from its committed bytes")
+    report = json.loads(raw)
+    prior = summary["windows_scenegraph_discovery"]
+    require(report["previous_record"] == prior["record"]
+            and report["revision"] == prior["revision"] == ROKU_MEDIA_REVISION
+            and report["source"] == "DIRECTION_TARGETED_WINDOWS_REPRODUCTION"
+            and report["same_synthetic_xml"] is True
+            and report["brs"] == "0.45.0"
+            and report["windows_absolute_join_matches"] == []
+            and report["slash_absolute_found"] == "XprDiscoveryProbe.xml"
+            and report["relative_cwd_found"] == "components/XprDiscoveryProbe.xml"
+            and report["builtin_group"] == "PASS" and report["unadapted_custom_component"] == "FAIL"
+            and report["cause"] == "WIN32_ABSOLUTE_GLOB_SEPARATOR_INCOMPATIBILITY"
+            and report["historical_pass"] == prior["historical_pass"] == 182
+            and report["historical_not_run"] == prior["historical_not_run"] == 180
+            and report["historical_functional_failures_confirmed"] == 0
+            and report["compatibility_reexecution"] == report["roku_physical"] == "NOT_RUN",
+            "Windows SceneGraph pattern reproduction scope")
+    summary["windows_scenegraph_pattern_confirmed"] = {
+        "record": report["record"], "revision": report["revision"], "cause": report["cause"],
+        "historical_pass": 182, "historical_not_run": 180,
+        "compatibility_reexecution": "NOT_RUN", "physical": "NOT_RUN",
+    }
+    sheets["Traceability Matrix"]["rows"].append([
+        SCENEGRAPH_PATTERN_REPORT, "EVIDENCES", "XPR-COORD-OBL-NATIVE",
+        "Incompatibilidad de patrón confirmada; ejecución corregida pendiente.",
+        SCENEGRAPH_PATTERN_REPORT,
+    ])
+
+
 def apply(root, sheets, summary):
     """Registra la campaña única y sus límites, sin cambiar las 113 filas históricas."""
     apply_windows_desktop_partial(root, sheets, summary)
@@ -398,6 +436,7 @@ def apply(root, sheets, summary):
     apply_windows_roku_media(root, sheets, summary)
     apply_windows_roku_replay_report(root, sheets, summary)
     apply_windows_scenegraph_discovery_report(root, sheets, summary)
+    apply_windows_scenegraph_pattern_report(root, sheets, summary)
     report, results = verify_campaign(root)
     evidence = RUN + "native-stdout.log"
     receipt = RUN + "xpr-native-0007-final-verification.json"
