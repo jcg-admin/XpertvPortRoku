@@ -10,6 +10,11 @@ sub init()
     m.top.ObserveField("showSettings", "OnShowSettings")
     m.top.ObserveField("sessionStale", "OnSessionStale")
 
+    ActivateMainUi()
+end sub
+sub ActivateMainUi()
+    if m.mainUiActivated = true then return
+    m.mainUiActivated = true
     m.introDone    = false
     m.enteredHome  = false
     m.introTimer   = invalid
