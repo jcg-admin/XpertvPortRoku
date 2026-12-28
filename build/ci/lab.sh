@@ -28,9 +28,9 @@ case "$digest" in *[!0123456789abcdef]*|'') usage ;; esac
 case "$output" in /*|[A-Za-z]:/*) ;; *) usage ;; esac
 case "$output" in */|*/.|*/..) usage ;; esac
 
-root=$(CDPATH= cd "$(dirname "$0")/../.." && pwd -P)
+root=$(CDPATH='' cd "$(dirname "$0")/../.." && pwd -P)
 name=$(basename "$output")
-parent=$(CDPATH= cd "$(dirname "$output")" && pwd -P) ||
+parent=$(CDPATH='' cd "$(dirname "$output")" && pwd -P) ||
     deny 'Use an existing directory for private LAB custody'
 case "$parent/" in
     "$root/"*) deny 'Keep private LAB custody outside the checkout' ;;

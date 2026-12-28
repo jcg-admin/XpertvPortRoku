@@ -18,3 +18,6 @@ tests/roku/replay_sessions.sh text eol=lf
 
 # El contrato y las pruebas de admisión del laboratorio se cotejan por bytes.
 /.agents/workspace/build-engineering/runs/coord-roku-lab-preflight/corrected-source/*.json text eol=lf
+
+# Los ejecutores portables de CI no dependen del EOL del checkout.
+/build/ci/*.sh text eol=lf

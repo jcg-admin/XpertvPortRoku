@@ -17,7 +17,19 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Check POSIX shell
-        run: shellcheck -s sh build/ci/verify.sh build/ci/lab.sh build/roku/plan_package.sh
+        shell: sh
+        run: |
+          set -eu
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' 0
+          asset=shellcheck-v0.11.0.linux.x86_64.tar.xz
+          curl -fsSL --max-time 60 -o "$work/$asset" \
+            "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/$asset"
+          python3 -B build/toolchain/verify_archive.py build/ci/shellcheck-linux.sha256 \
+            --algorithm sha256 --artifact-root "$work"
+          tar -xJOf "$work/$asset" shellcheck-v0.11.0/shellcheck > "$work/shellcheck"
+          chmod 700 "$work/shellcheck"
+          sh build/ci/lint.sh "$work/shellcheck"
       - name: Verify integrated sources and the lab input plan
         env:
           XPR_EXECUTION_LANE: public

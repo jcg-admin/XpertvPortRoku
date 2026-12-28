@@ -6,7 +6,7 @@ if [ "$#" -gt 1 ]; then
     printf '%s\n' 'Usage: sh build/ci/verify.sh [BASE_REVISION]' >&2
     exit 2
 fi
-root=$(CDPATH= cd "$(dirname "$0")/../.." && pwd -P)
+root=$(CDPATH='' cd "$(dirname "$0")/../.." && pwd -P)
 cd "$root"
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
     GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR GIT_NAMESPACE
