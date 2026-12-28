@@ -2842,7 +2842,7 @@ sub RenderPlayerMenu()
     m.menuRows = BuildPlayerMenuRows()
 
     scrim = m.playerMenu.CreateChild("Rectangle")
-    scrim.width = 1920 : scrim.height = 1080 : scrim.color = "0x05060C99"
+    scrim.width = 1920 : scrim.height = 1080 : scrim.color = "0x08132199"
 
     hasSub = (m.menuSubMode <> "")
     if m.menuSubMode <> "audio"
@@ -2874,7 +2874,7 @@ sub RenderPlayerMenu()
     panel.uri = "pkg:/images/ui/card_white.9.png"
     panel.translation = [PANEL_X, PANEL_Y]
     panel.width = MAIN_W : panel.height = PANEL_H
-    panel.blendColor = "0x121624EE"
+    panel.blendColor = "0x101F38EE"
 
     accent = m.playerMenu.CreateChild("Rectangle")
     accent.translation = [PANEL_X + 18, PANEL_Y + 28] : accent.width = 5 : accent.height = 68 : accent.color = THEME_ACCENT()
@@ -2903,17 +2903,17 @@ sub RenderPlayerMenu()
             rRing.uri = "pkg:/images/ui/pill_white.9.png"
             rRing.translation = [PANEL_X + 24, ry - 2]
             rRing.width = MAIN_W - 48 : rRing.height = ROW_H + 4
-            rRing.blendColor = "0xFFFFFF66"
+            rRing.blendColor = "0x39BBFF66"
         end if
         rbg = m.playerMenu.CreateChild("Poster")
         rbg.uri = "pkg:/images/ui/pill_white.9.png"
         rbg.translation = [PANEL_X + 26, ry]
         rbg.width = MAIN_W - 52 : rbg.height = ROW_H
-        rbg.blendColor = Tern(foc, Tern(hasSub, "0x102B56EA", THEME_ACCENT()), "0x1A2033D8")
+        rbg.blendColor = Tern(foc, Tern(hasSub, "0x174D76EA", "0x174D76FF"), "0x101F38D8")
 
         if foc
             rbar = m.playerMenu.CreateChild("Rectangle")
-            rbar.translation = [PANEL_X + 34, ry + 14] : rbar.width = 4 : rbar.height = ROW_H - 28 : rbar.color = "0xFFFFFFFF"
+            rbar.translation = [PANEL_X + 34, ry + 14] : rbar.width = 4 : rbar.height = ROW_H - 28 : rbar.color = "0x39BBFFFF"
         end if
 
         rlbl = m.playerMenu.CreateChild("Label")
@@ -2976,7 +2976,7 @@ sub RenderPlayerMenu()
         spanel.uri = "pkg:/images/ui/card_white.9.png"
         spanel.translation = [SUB_X, PANEL_Y]
         spanel.width = SUB_W : spanel.height = spanH
-        spanel.blendColor = "0x121624F2"
+        spanel.blendColor = "0x101F38F2"
 
         sacc = m.playerMenu.CreateChild("Rectangle")
         sacc.translation = [SUB_X + 16, PANEL_Y + 34] : sacc.width = 4 : sacc.height = 40 : sacc.color = THEME_ACCENT_LT()
@@ -3005,13 +3005,13 @@ sub RenderPlayerMenu()
                 srRing.uri = "pkg:/images/ui/pill_white.9.png"
                 srRing.translation = [SUB_X + 22, sy - 2]
                 srRing.width = SUB_W - 44 : srRing.height = ROW_H + 4
-                srRing.blendColor = "0xFFFFFF66"
+                srRing.blendColor = "0x39BBFF66"
             end if
             sbg = m.playerMenu.CreateChild("Poster")
             sbg.uri = "pkg:/images/ui/pill_white.9.png"
             sbg.translation = [SUB_X + 24, sy]
             sbg.width = SUB_W - 48 : sbg.height = ROW_H
-            sbg.blendColor = Tern(sfoc, THEME_ACCENT(), Tern(sact, "0x102B56E8", "0x1A2033D8"))
+            sbg.blendColor = Tern(sfoc, "0x174D76FF", Tern(sact, "0x174D76E8", "0x101F38D8"))
 
             prefix = Tern(sact, "✓  ", "    ")
             slbl = m.playerMenu.CreateChild("Label")
