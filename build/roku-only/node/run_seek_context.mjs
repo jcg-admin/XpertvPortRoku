@@ -21,7 +21,8 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const transport = read("components/PlaybackTransportControls.brs");
-const parts = [routine(transport, "OnTransport"),
+const guard = transport.includes("function PlaybackTransportAdmitted(") ? [routine(transport, "PlaybackTransportAdmitted")] : [];
+const parts = [routine(transport, "OnTransport"), ...guard,
   readFileSync(new URL("seek_context_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));

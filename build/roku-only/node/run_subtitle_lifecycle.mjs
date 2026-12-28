@@ -17,9 +17,11 @@ const subtitles = readFileSync(join(source, "components/ApplicationSubtitles.brs
 const cycle = phase.startsWith("cycle-");
 const nativeReset = phase.startsWith("native-reset-");
 const cycleOwner = phase.startsWith("cycle-owner-");
+const transport = readFileSync(join(source, "components/PlaybackTransportControls.brs"), "utf8");
+const guard = transport.includes("function PlaybackTransportAdmitted(") ? [routine(transport, "PlaybackTransportAdmitted")] : [];
 const parts = [
   `function CheckCycleOwner() as Boolean\nreturn ${cycleOwner}\nend function`,
-  ...(cycleOwner ? [routine(readFileSync(join(source, "components/PlaybackTransportControls.brs"), "utf8"), "OnTransport")] : []),
+  ...(cycleOwner ? [routine(transport, "OnTransport"), ...guard] : []),
   `function CheckNativeCaptionReset() as Boolean\nreturn ${nativeReset}\nend function`,
   ...(nativeReset || cycle ? [routine(readFileSync(join(source, "components/CaptionTrackSelection.brs"), "utf8"), "ApplySubChoice")] : []),
   ...(nativeReset ? [

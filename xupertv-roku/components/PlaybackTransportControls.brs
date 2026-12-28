@@ -1,15 +1,17 @@
 sub OnTransport(event as Object)
     cmd = event.GetData()
-    if m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false
-        if cmd = "playpause" or cmd = "seekfwd" or cmd = "seekback" then return
+    rendererState = invalid
+    hasContent = false
+    if m.video <> invalid
+        rendererState = m.video.state
+        hasContent = m.video.content <> invalid
     end if
+    pending = m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false
+    if not PlaybackTransportAdmitted(cmd, m.osdMode, pending, hasContent, rendererState) then return
     if cmd = "cyclesub"
         CycleSub()
     else if cmd = "playpause"
-        if m.video = invalid or m.video.content = invalid then return
-        state = m.video.state
-        if state = "error" or state = "stopped" or state = "stopping" or state = "finished" or state = "closed" then return
-        if state = "paused"
+        if rendererState = "paused"
             m.uiPaused = false
             m.video.control = "resume"
             FlashAV("Reproduciendo")
@@ -19,7 +21,6 @@ sub OnTransport(event as Object)
             FlashAV("Pausa")
         end if
     else if cmd = "seekfwd" or cmd = "seekback"
-        if m.osdMode <> "vod" or m.video = invalid or m.video.content = invalid then return
         if cmd = "seekfwd" then SeekBy(15) else SeekBy(-15)
     else if cmd = "sublater"
         NudgeSub(0.5)
@@ -28,6 +29,13 @@ sub OnTransport(event as Object)
     end if
     if not m.menuOpen then ShowOSD()
 end sub
+function PlaybackTransportAdmitted(cmd as Dynamic, mode as Dynamic, pending as Boolean, hasContent as Boolean, state as Dynamic) as Boolean
+    seek = cmd = "seekfwd" or cmd = "seekback"
+    ' Los subtítulos pertenecen al título y no al Video en transición.
+    if cmd <> "playpause" and not seek then return true
+    if pending or not hasContent or (seek and mode <> "vod") then return false
+    return state <> "error" and state <> "stopped" and state <> "stopping" and state <> "finished" and state <> "closed"
+end function
 sub NudgeSub(delta as Float)
     m.subOffset = m.subOffset + delta
     RenderSubAt(SubtitlePosition())
