@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ARCHIVE = "shellcheck-v0.11.0.linux.x86_64.tar.xz"
 MEMBER = "shellcheck-v0.11.0/shellcheck"
 SCRIPT = b"""#!/bin/sh
+: > "$STARTED"
 if [ "$1" = --version ]; then printf '%s\n' 'version: 0.11.0'; exit 0; fi
 printf '%s\n' "$@" > "$OBSERVED"
 """
@@ -39,6 +40,7 @@ class ShellcheckArchiveTest(unittest.TestCase):
         self.input.mkdir()
         self.scratch = self.root / "private temporary"
         self.scratch.mkdir()
+        self.started = self.root / "tool started"
         self.observed = self.root / "observed arguments"
         self.manifest = self.root / "build/ci/shellcheck-linux.sha256"
 
@@ -59,7 +61,7 @@ class ShellcheckArchiveTest(unittest.TestCase):
         return subprocess.run(
             ["sh", str(self.root / "build/ci/lint.sh"), *args], cwd=self.root.parent,
             env=dict(os.environ, PYTHON=sys.executable, OBSERVED=str(self.observed),
-                     TMPDIR=str(self.scratch)),
+                     TMPDIR=str(self.scratch), STARTED=str(self.started)),
             capture_output=True, text=True, timeout=15,
         )
 
@@ -67,6 +69,7 @@ class ShellcheckArchiveTest(unittest.TestCase):
         self.write_archive()
         result = self.run_lint("--archive-root", str(self.input))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue(self.started.is_file())
         args = self.observed.read_text().splitlines()
         self.assertEqual(args[:3], ["--norc", "-s", "sh"])
         self.assertIn(str(self.root / "build/ci/verify.sh"), args)
@@ -78,6 +81,7 @@ class ShellcheckArchiveTest(unittest.TestCase):
         result = self.run_lint("--archive-root", str(self.input))
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("checksum_mismatch", result.stderr)
+        self.assertFalse(self.started.exists())
         self.assertFalse(self.observed.exists())
         self.assertEqual(list(self.scratch.iterdir()), [])
 
@@ -86,6 +90,7 @@ class ShellcheckArchiveTest(unittest.TestCase):
         result = self.run_lint("--archive-root", str(self.input))
         self.assertNotEqual(result.returncode, 0)
         self.assertIn(MEMBER, result.stderr)
+        self.assertFalse(self.started.exists())
         self.assertFalse(self.observed.exists())
         self.assertEqual(list(self.scratch.iterdir()), [])
 
@@ -95,6 +100,7 @@ class ShellcheckArchiveTest(unittest.TestCase):
         result = self.run_lint("--archive-root", str(self.input))
         self.assertNotEqual(result.returncode, 0)
         self.assertIn(MEMBER, result.stderr)
+        self.assertFalse(self.started.exists())
         self.assertFalse(self.observed.exists())
         self.assertEqual(list(self.scratch.iterdir()), [])
 
