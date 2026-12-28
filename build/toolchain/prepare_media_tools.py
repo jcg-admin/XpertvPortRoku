@@ -33,7 +33,7 @@ def select_members(archive, prefix):
             raise ValueError(f"invalid_media_archive_member: {name}")
         member = matches[0]
         mode = stat.S_IFMT(member.external_attr >> 16)
-        if (member.filename != expected or member.is_dir() or
+        if (member.orig_filename != expected or member.filename != expected or member.is_dir() or
                 mode not in (0, stat.S_IFREG) or not 0 < member.file_size <= 1024 ** 3):
             raise ValueError(f"invalid_media_archive_member: {name}")
         members[name] = member
