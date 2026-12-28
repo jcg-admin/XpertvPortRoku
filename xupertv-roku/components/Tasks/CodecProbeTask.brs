@@ -277,6 +277,12 @@ function FetchByteRange(url as String, headers as Object, startByte as Integer, 
         DeleteFile(tmp)
         return invalid
     end if
+    filesystem = CreateObject("roFileSystem")
+    metadata = filesystem.Stat(tmp)
+    if Type(metadata) <> "roAssociativeArray" or metadata.type <> "file" or metadata.size <> expectedBytes
+        DeleteFile(tmp)
+        return invalid
+    end if
     ba = CreateObject("roByteArray")
     ok = ba.ReadFile(tmp)
     DeleteFile(tmp)
