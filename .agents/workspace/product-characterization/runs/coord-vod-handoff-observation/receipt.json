@@ -1,0 +1,56 @@
+{
+  "base": "576385b6d342300585a22f403d22fe0e29c9a877",
+  "tested_revision": "2fd336f34fe8ef7f6d1188924a2557191445f413",
+  "evidence": {
+    "search": {
+      "negative_fail": 8,
+      "green_pass": 43,
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-handoff-observation/search.log",
+        "sha256": "925de414fec82d615801641d81d6887d8053db6cff3a0767b63830d2f8f888d8"
+      }
+    },
+    "audio": {
+      "negative_fail": 1,
+      "green_pass": 22,
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-handoff-observation/audio.log",
+        "sha256": "3ca74be23a4a9035a5c12433c92576bf59dd6df9e88cfb6f7d649ccaab55fa7b"
+      }
+    },
+    "retired-port": {
+      "negative_fail": 6,
+      "green_pass": 6,
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-handoff-observation/retired-port.log",
+        "sha256": "2384adeae29bffbf7653ee361833e0e9395a19b2785d854afc4dbf7b642419df"
+      }
+    },
+    "handoff": {
+      "marker_without_playing": true,
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-handoff-observation/marker.log",
+        "sha256": "9e319edabc4dd8f6ab92312b45c6965a004a03a78b3dc90757f1f16949add23f"
+      }
+    },
+    "monitor": {
+      "green_pass": 90,
+      "log": {
+        "path": ".agents/workspace/product-characterization/runs/coord-vod-handoff-observation/monitor.log",
+        "sha256": "603239f85573ecac3254ddbcf29d233c76dfb501eac2f73ea0bdadf817b959aa"
+      }
+    }
+  },
+  "scope": "BrightScript with doubles and offline monitor framing; the marker shows a program step, not decoded output.",
+  "regression": {
+    "roku_replay": 362,
+    "public_ci": 49,
+    "source_compile_inputs": 122,
+    "frozen_lab_inputs": 121
+  },
+  "physical": "NOT_RUN",
+  "windows_native": "NOT_RUN",
+  "provider_calls": false,
+  "package_generated": false,
+  "ota": false
+}

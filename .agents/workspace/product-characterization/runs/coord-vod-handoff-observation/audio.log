@@ -1,0 +1,46 @@
+NEGATIVE
+PASS {"actual":true,"expected":true,"label":"Single existing track waits for additional tracks"}
+PASS {"actual":true,"expected":true,"label":"Retired Video cannot choose from the current list"}
+PASS {"actual":true,"expected":true,"label":"Owned tracks select Latin American Spanish over Spain"}
+PASS {"actual":"spain","expected":"spain","label":"Repeated current notification does not reapply preference"}
+PASS {"actual":true,"expected":true,"label":"Manual audio remains selected"}
+PASS {"actual":true,"expected":true,"label":"VOD unnamed track uses current variant language metadata"}
+PASS {"actual":true,"expected":true,"label":"Live ignores residual VOD metadata"}
+PASS {"actual":true,"expected":true,"label":"Video without content ignores delayed current-node event"}
+PASS {"actual":true,"expected":true,"label":"Previous audio list does not consume replacement preference"}
+PASS {"actual":true,"expected":true,"label":"Direct audio preference cannot consume a preinstall track list"}
+PASS {"actual":true,"expected":true,"label":"Installed replacement applies preference to its available tracks"}
+PASS {"actual":true,"expected":true,"label":"Conflicting names do not outrank explicit non-Spanish language"}
+PASS {"actual":true,"expected":true,"label":"Explicit Spanish wins over a misleading descriptive label"}
+PASS {"actual":true,"expected":true,"label":"Sparse native roster cannot consume ordinal VOD preference"}
+PASS {"actual":true,"expected":true,"label":"Explicit Spanish still applies even with unequal rosters"}
+PASS {"actual":"latin","expected":"latin","label":"Regional language overrides contradictory description"}
+PASS {"actual":"general","expected":"general","label":"Generic Spanish ranks above separately described Spain track"}
+PASS {"actual":true,"expected":true,"label":"Equal Spanish priorities preserve the effective native choice"}
+PASS {"actual":true,"expected":true,"label":"A strictly better preference still changes the native track"}
+PASS {"actual":true,"expected":true,"label":"Equal length cannot authorize ordinal preference when an explicit language contradicts metadata"}
+FAIL {"actual":false,"expected":true,"label":"An explicit foreign language disproves paired Spanish metadata"}
+PASS {"actual":"unknown","expected":"unknown","label":"Matching foreign metadata does not block a Spanish alternative"}
+GREEN
+PASS {"actual":true,"expected":true,"label":"Single existing track waits for additional tracks"}
+PASS {"actual":true,"expected":true,"label":"Retired Video cannot choose from the current list"}
+PASS {"actual":true,"expected":true,"label":"Owned tracks select Latin American Spanish over Spain"}
+PASS {"actual":"spain","expected":"spain","label":"Repeated current notification does not reapply preference"}
+PASS {"actual":true,"expected":true,"label":"Manual audio remains selected"}
+PASS {"actual":true,"expected":true,"label":"VOD unnamed track uses current variant language metadata"}
+PASS {"actual":true,"expected":true,"label":"Live ignores residual VOD metadata"}
+PASS {"actual":true,"expected":true,"label":"Video without content ignores delayed current-node event"}
+PASS {"actual":true,"expected":true,"label":"Previous audio list does not consume replacement preference"}
+PASS {"actual":true,"expected":true,"label":"Direct audio preference cannot consume a preinstall track list"}
+PASS {"actual":true,"expected":true,"label":"Installed replacement applies preference to its available tracks"}
+PASS {"actual":true,"expected":true,"label":"Conflicting names do not outrank explicit non-Spanish language"}
+PASS {"actual":true,"expected":true,"label":"Explicit Spanish wins over a misleading descriptive label"}
+PASS {"actual":true,"expected":true,"label":"Sparse native roster cannot consume ordinal VOD preference"}
+PASS {"actual":true,"expected":true,"label":"Explicit Spanish still applies even with unequal rosters"}
+PASS {"actual":"latin","expected":"latin","label":"Regional language overrides contradictory description"}
+PASS {"actual":"general","expected":"general","label":"Generic Spanish ranks above separately described Spain track"}
+PASS {"actual":true,"expected":true,"label":"Equal Spanish priorities preserve the effective native choice"}
+PASS {"actual":true,"expected":true,"label":"A strictly better preference still changes the native track"}
+PASS {"actual":true,"expected":true,"label":"Equal length cannot authorize ordinal preference when an explicit language contradicts metadata"}
+PASS {"actual":true,"expected":true,"label":"An explicit foreign language disproves paired Spanish metadata"}
+PASS {"actual":"unknown","expected":"unknown","label":"Matching foreign metadata does not block a Spanish alternative"}

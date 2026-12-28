@@ -320,6 +320,16 @@ Sólo para un despacho físico autorizado y un corte identificado.
 Registra tiempos desde la selección hasta fin de preparación, entrega
 a Video, primer cuadro y primer audio, cuando se observen.
 
+En una revisión con la nueva marca, el monitor registra ``play_intent``
+antes del traspaso y ``vod_handoff`` cuando el código de VOD ya asignó
+la fuente a ``Video`` y solicitó ``play``. La segunda señal no confirma
+descarga, decodificación ni primer cuadro. ``vod_player_event`` se
+registra por separado. No se infiere que dos señales correspondan al
+mismo intento sólo por su proximidad. El silencio del monitor, por sí
+solo, no significa que faltó una fuente; versiones previas no incluyen
+la marca y una captura parcial puede perderla. La marca no contiene
+URL, identificadores, títulos ni credenciales.
+
 .. list-table::
    :header-rows: 1
 

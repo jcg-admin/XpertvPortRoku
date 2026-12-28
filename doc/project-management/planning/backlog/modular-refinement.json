@@ -92,7 +92,8 @@
         ".agents/workspace/product-characterization/runs/coord-native-codec-contract/profile-green.log",
         ".agents/workspace/product-characterization/runs/coord-vod-start-and-feedback.json",
         ".agents/workspace/product-characterization/runs/coord-vod-portal-deadline.json",
-        ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/receipt.json"
+        ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/receipt.json",
+        ".agents/workspace/product-characterization/runs/coord-vod-handoff-observation/receipt.json"
       ],
       "kind": "workstream",
       "group": "media",
@@ -737,7 +738,8 @@
         ".agents/workspace/product-characterization/runs/coord-vod-portal-deadline.json",
         ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/receipt.json",
         ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/receipt.json",
-        ".agents/workspace/connection-lifecycle/runs/coord-portal-evidence-layers/receipt.json"
+        ".agents/workspace/connection-lifecycle/runs/coord-portal-evidence-layers/receipt.json",
+        ".agents/workspace/product-characterization/runs/coord-vod-handoff-observation/receipt.json"
       ],
       "context": "xupertv-roku/source/PortalApi.brs",
       "disposition": "planificador caracterizado; quedan las respuestas y la cualificación"

@@ -1,0 +1,14 @@
+NEGATIVE
+FAIL {"actual":false,"expected":true,"label":"Expired request is cancelled and late completion stays on its private port"}
+FAIL {"actual":false,"expected":true,"label":"Next request is distinct and only follows one expired attempt"}
+FAIL {"actual":false,"expected":true,"label":"Only current payload is read and only current origin may be saved"}
+FAIL {"actual":false,"expected":true,"label":"Expired request is cancelled and late completion stays on its private port"}
+FAIL {"actual":false,"expected":true,"label":"Next request is distinct and only follows one expired attempt"}
+FAIL {"actual":false,"expected":true,"label":"Current rejection remains terminal without reading any payload"}
+GREEN
+PASS {"actual":true,"expected":true,"label":"Expired request is cancelled and late completion stays on its private port"}
+PASS {"actual":true,"expected":true,"label":"Next request is distinct and only follows one expired attempt"}
+PASS {"actual":true,"expected":true,"label":"Only current payload is read and only current origin may be saved"}
+PASS {"actual":true,"expected":true,"label":"Expired request is cancelled and late completion stays on its private port"}
+PASS {"actual":true,"expected":true,"label":"Next request is distinct and only follows one expired attempt"}
+PASS {"actual":true,"expected":true,"label":"Current rejection remains terminal without reading any payload"}
