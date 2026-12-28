@@ -39,3 +39,16 @@ class WindowsRokuReplayReportTests(unittest.TestCase):
         self.assertEqual(summary["audit_populations"], {"kit_executed": 120})
         self.assertEqual(summary["windows_roku_synthetic_media"], {"formats_pass": 4})
         self.assertEqual(len(sheets["Traceability Matrix"]["rows"]), 2)
+
+    def test_confirmed_pattern_does_not_adjudicate_the_corrective_run(self):
+        sheets = {"Traceability Matrix": {"rows": []}}
+        summary = {}
+        native.apply_windows_roku_replay_report(ROOT, sheets, summary)
+        native.apply_windows_scenegraph_discovery_report(ROOT, sheets, summary)
+        native.apply_windows_scenegraph_pattern_report(ROOT, sheets, summary)
+        fixed = summary["windows_scenegraph_pattern_confirmed"]
+        self.assertEqual(fixed["cause"], "WIN32_ABSOLUTE_GLOB_SEPARATOR_INCOMPATIBILITY")
+        self.assertEqual(fixed["compatibility_reexecution"], "NOT_RUN")
+        self.assertEqual(fixed["historical_not_run"], 180)
+        self.assertEqual(summary["windows_roku_replay_reported"]["assertions_added"], 0)
+        self.assertEqual(len(sheets["Traceability Matrix"]["rows"]), 3)
