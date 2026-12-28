@@ -14,7 +14,7 @@ const owner = phase === "before" ? theme : "source/ManifestProxyEndpoint.brs";
 const port = read(app + owner).match(/^function PROXY_PORT\(\).*?end function$/im)?.[0];
 assert.ok(port);
 const manifest = "components/VideoPlayer/hls/ManifestProxy";
-const player = "components/VideoPlayer";
+const player = "components/VideoPlayer/VideoPlayer";
 for (const consumer of [manifest, player]) {
   assert.ok(read(app + consumer + ".xml").includes('uri="pkg:/' + owner + '"'), consumer);
 }
@@ -28,7 +28,7 @@ function routine(component, name) {
   assert.ok(found, name);
   return found[0];
 }
-const transport = phase === "before" ? player : "components/LiveManifestTransport";
+const transport = phase === "before" ? player : "components/VideoPlayer/hls/LiveManifestTransport";
 let server = routine(manifest, "RunProxy");
 for (const [name, dummy] of [
   ["roStreamSocket", "FixtureSocket()"],
