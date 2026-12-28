@@ -95,9 +95,9 @@ class OwnedSourceStageTest(unittest.TestCase):
         self.assertTrue(name.startswith("xupertv-roku/"))
         return self.files[name.removeprefix("xupertv-roku/")]
 
-    def prepare(self, output):
+    def prepare(self, output, *, development=False):
         with patch.object(candidate, "git", self.git_tree), patch.object(candidate, "blob", self.read_blob):
-            return candidate.prepare_owned_stage(self.revision, output)
+            return candidate.prepare_owned_stage(self.revision, output, development=development)
 
     def use_composition(self):
         app, lib = "xupertv-app/src/", "xupertv-lib/src/"
@@ -125,6 +125,33 @@ class OwnedSourceStageTest(unittest.TestCase):
             self.assertEqual(proof["source_roots"], [app.rstrip("/"), lib.rstrip("/")])
             self.assertEqual(proof["version"], "2.0.56")
             self.assertFalse(proof["package_generated"])
+
+    def test_development_keeps_authentic_factory_and_omits_the_descriptor(self):
+        app, lib = self.use_composition()
+        factory = "source/VideoBridgeFactory.brs"
+        self.composed[lib + factory] = b'sub Marker()\nend sub\n'
+        self.composed[lib + "components/bridge/BridgeTask.brs"] = b"development Bridge"
+        self.composed[lib + "components/DebugScreen.brs"] = b"development debug"
+        self.composed[lib + "components/DebugScreen.xml"] = b"<component />"
+        self.composed[lib + "components/MainScene.xml"] = (
+            b'<component><children><DebugScreen id="debugScreen"/></children></component>'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            developer = self.prepare(root / "developer", development=True)
+            owned = self.prepare(root / "owned")
+            self.assertEqual(developer["source_profile"], "development")
+            self.assertNotIn("source_profile", owned)
+            self.assertEqual((root / "developer" / factory).read_bytes(), self.composed[lib + factory])
+            self.assertNotEqual((root / "owned" / factory).read_bytes(), self.composed[lib + factory])
+            for name in ("components/DebugScreen.brs", "components/bridge/BridgeTask.brs"):
+                self.assertIn(name, developer["files"])
+                self.assertNotIn(name, owned["files"])
+            self.assertIn(b"DebugScreen", (root / "developer/components/MainScene.xml").read_bytes())
+            self.assertNotIn(b"DebugScreen", (root / "owned/components/MainScene.xml").read_bytes())
+            self.assertEqual((root / "developer/manifest").read_bytes(), self.composed[app + "manifest"])
+            self.assertFalse(developer["package_generated"])
+            self.assertFalse(developer["network"])
 
     def test_single_root_mixed_roots_wrong_owner_and_skew_are_rejected(self):
         app, lib = self.use_composition()
@@ -442,7 +469,8 @@ class OwnedSourceStageTest(unittest.TestCase):
                 candidate.main()
         self.assertEqual(stopped.exception.code, 0)
         help_text = stdout.getvalue()
-        self.assertNotIn("--profile", help_text)
+        self.assertIn("--profile {owned-roku,development}", help_text)
+        self.assertNotIn("--authorization", help_text)
         self.assertNotIn("--bsc", help_text)
         self.assertNotIn("0006", help_text)
 
