@@ -1,6 +1,8 @@
-sub FixtureObserve(field as String, callback as String)
+function FixtureObserve(field as String, callback as String) as Boolean
+    if m.rejectObserver = true then return false
     m.observer = callback
-end sub
+    return true
+end function
 sub FixtureUnobserve(field as String)
     m.observer = ""
 end sub
@@ -9,7 +11,9 @@ function SameTimer(other as Object) as Boolean
 end function
 function FixtureNewTimer() as Object
     m.lastId = m.lastId + 1
-    return {fixtureId:m.lastId, IsSameNode:SameTimer, ObserveField:FixtureObserve, UnobserveField:FixtureUnobserve}
+    timer = {fixtureId:m.lastId, IsSameNode:SameTimer, ObserveField:FixtureObserve, UnobserveField:FixtureUnobserve, rejectObserver:m.rejectObserver}
+    m.latestTimer = timer
+    return timer
 end function
 function EventSource() as Object
     return m.timer
@@ -59,6 +63,15 @@ sub Main()
         m.hasContext = true
         OnRetryTick({timer:fired, GetRoSGNode:EventSource})
         check_value("Consumed fire detaches even when cached context suppresses registration", true, m.retryTimer = invalid and fired.observer = "" and m.started = 1)
+    end if
+    if m.checkRegistration
+        prior = m.retryTimer
+        m.rejectObserver = true
+        RenewFailed("fixture")
+        check_value("Rejected observer leaves no current or running timer", true, m.retryTimer = invalid and prior.control = "stop" and m.latestTimer.control <> "start")
+        check_value("Rejected observer does not promise scheduled retry", true, Instr(1, m.setupScreen.status, "Reintentando en") = 0 and m.renewing = false)
+        OnRetryTick({timer:prior, GetRoSGNode:EventSource})
+        check_value("Retired owner cannot restart after failed registration", 1, m.started)
     end if
     print "FAILURES=";m.failures
 end sub
