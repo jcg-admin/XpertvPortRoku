@@ -4,6 +4,9 @@ on:
   push:
     branches: [xpr-coord-operational-milestone]
 
+  pull_request:
+    branches: [xpr-coord-operational-milestone]
+
 permissions:
   contents: read
 
@@ -14,6 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Check POSIX shell
@@ -31,7 +35,15 @@ jobs:
           chmod 700 "$work/shellcheck"
           sh build/ci/lint.sh "$work/shellcheck"
       - name: Verify integrated sources and the lab input plan
+        if: github.event_name == 'push'
         env:
           XPR_EXECUTION_LANE: public
           INTEGRATION_BASE: ${{ github.event.before }}
         run: sh build/ci/verify.sh "$INTEGRATION_BASE"
+      - name: Verify the authoring head and the lab input plan
+        if: github.event_name == 'pull_request'
+        env:
+          XPR_EXECUTION_LANE: public
+          REVIEW_BASE: ${{ github.event.pull_request.base.sha }}
+          REVIEW_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: sh build/ci/verify.sh "$REVIEW_BASE" "$REVIEW_HEAD"

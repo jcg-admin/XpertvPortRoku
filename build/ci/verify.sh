@@ -2,8 +2,8 @@
 # Verificación pública: sólo fuentes y pruebas sintéticas, sin empaquetar.
 set -eu
 
-if [ "$#" -gt 1 ]; then
-    printf '%s\n' 'Usage: sh build/ci/verify.sh [BASE_REVISION]' >&2
+if [ "$#" -gt 2 ]; then
+    printf '%s\n' 'Usage: sh build/ci/verify.sh [BASE_REVISION [REVIEW_HEAD]]' >&2
     exit 2
 fi
 root=$(CDPATH='' cd "$(dirname "$0")/../.." && pwd -P)
@@ -17,13 +17,31 @@ head=$(git rev-parse --verify 'HEAD^{commit}')
 if [ "$#" -eq 0 ]; then
     base=$(git rev-parse --verify 'HEAD^1')
 fi
-case "$base" in
-    ''|*[!0-9a-f]*) valid=false ;;
-    *) valid=true ;;
-esac
-if [ "$valid" = false ] || [ "${#base}" -ne 40 ] ||
-    [ "$base" = "$head" ] ||
-    [ "$(git -c protocol.allow=never cat-file -t "$base" 2>/dev/null)" != commit ] ||
+exact_commit() {
+    case "$1" in ''|*[!0-9a-f]*) return 1 ;; esac
+    [ "${#1}" -eq 40 ] &&
+        [ "$(git -c protocol.allow=never cat-file -t "$1" 2>/dev/null)" = commit ]
+}
+
+if [ "$#" -eq 2 ]; then
+    if ! exact_commit "$2" || [ "$head" != "$2" ]; then
+        printf '%s\n' 'The checkout does not match the exact review head' >&2
+        exit 2
+    fi
+    if ! exact_commit "$base" ||
+        [ "$(git rev-parse --is-shallow-repository)" != false ]; then
+        printf '%s\n' 'Expected an exact review base and complete local history' >&2
+        exit 2
+    fi
+    # Se verifica el delta de autoría, no un resultado de integración.
+    if ! common=$(git -c protocol.allow=never merge-base --all "$base" "$head") ||
+        ! exact_commit "$common"; then
+        printf '%s\n' 'Expected a unique common base for the review' >&2
+        exit 2
+    fi
+    base=$common
+fi
+if ! exact_commit "$base" || [ "$base" = "$head" ] ||
     ! git -c protocol.allow=never merge-base --is-ancestor "$base" "$head"; then
     printf '%s\n' 'Expected an exact Git integration base ancestral to HEAD' >&2
     exit 2
