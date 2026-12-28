@@ -103,6 +103,7 @@ sub Init()
     check_value("Elapsed same timer remains retired", true, m.vodWatchTimer = invalid)
     StartSyntheticVod()
     beforePlaying = m.vodWatchTimer
+    m.video.position = 1
     PublishState("playing")
     Fire(beforePlaying)
     check_value("Playing cancels startup timeout", true, m.vodWatchTimer = invalid and m.top.state = "playing")
@@ -132,6 +133,7 @@ sub Init()
     if CheckManualStartupSeek() then CheckManualSeekDuringStartup()
     if CheckRewindNearStart() then CheckRewindToZero()
     if CheckStartRouteRecovery() then CheckAlternateStartupRoute("buffering", 0)
+    if CheckMissingPosition() then CheckAlternateStartupRoute("playing", invalid)
     if CheckPlayingWithoutMovement()
         CheckAlternateStartupRoute("playing", 0)
         CheckAlternateStartupRoute("playing", 95)
@@ -368,7 +370,7 @@ sub ProbeVodAlternateRoute(index as Integer)
     m.video.control = "play"
 end sub
 
-sub CheckAlternateStartupRoute(initialState as String, position as Integer)
+sub CheckAlternateStartupRoute(initialState as String, position as Dynamic)
     m.pendingVodSeek = 0
     m.video.position = position
     m.vodUrls = ["https://synthetic.invalid/current.mp4", "https://synthetic.invalid/next.mp4"]
