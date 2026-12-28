@@ -26,13 +26,14 @@ assert.equal(setup.length, 2);
 const probeSource = read("components/VodSourceProbe.brs");
 const cross = phase.startsWith("cross-");
 const opaqueCase = phase.startsWith("opaque-") || cross;
-const recovery = cross ? read("components/VodVariantRecovery.brs") : "";
-const crossReady = cross && probeSource.includes('\n    if TryNextVodVariant("hosts_agotados") then return');
+const withVariantRecovery = probeSource.includes('\n    if TryNextVodVariant("hosts_agotados") then return');
+const crossReady = cross && withVariantRecovery;
+const recovery = cross || withVariantRecovery ? read("components/VodVariantRecovery.brs") : "";
 const withAlternateProbe = probeSource.includes("sub ProbeVodAlternateRoute(");
 const parts = [
   `function CheckCrossVariantProbe() as Boolean\nreturn ${cross}\nend function`,
   `function HasCrossVariantProbe() as Boolean\nreturn ${crossReady}\nend function`,
-  ...(cross ? [routine(recovery, "TryNextVodVariant").replace('CreateObject("roSGNode", "Timer")', "FixtureFallbackTimer()"),
+  ...(cross || withVariantRecovery ? [routine(recovery, "TryNextVodVariant").replace('CreateObject("roSGNode", "Timer")', "FixtureFallbackTimer()"),
     routine(recovery, "OnVodFallbackTimer"), routine(recovery, "RetireVodFallbackTimer"),
     routine(player, "RetireVodSelection"), routine(player, "ClearPlaybackError"),
     routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"),

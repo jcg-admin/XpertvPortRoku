@@ -16,6 +16,10 @@ sub PlayVodUrl()
     if retiredProbe <> invalid then retiredProbe.control = "STOP"
     m.vodProbeAttempt = m.vodProbeAttempt + 1
     m.vodObservedRouteFormat = invalid
+    if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen
+        ProbeVodAlternateRoute(0)
+        return
+    end if
     probe = createObject("roSGNode", "VodProbeTask")
     if probe <> invalid
         probe.generation = m.vodGen
@@ -184,6 +188,7 @@ sub ProbeVodAlternateRoute(firstIndex as Integer)
             end if
         end if
     end for
+    if TryNextVodVariant("hosts_agotados") then return
     SetVodPlaybackState("PLAYBACK_FAILED")
     SetPlaybackUiState("error")
     m.top.state = "error"

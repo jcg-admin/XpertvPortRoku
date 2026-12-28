@@ -1,6 +1,26 @@
 function TryNextVodVariant(reason as String) as Boolean
     if m.vodVariants = invalid then return false
     nextIdx = FindNextDirectVodVariant(m.vodVariants, m.vodVariantIdx, m.hardwareInfo)
+    if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen
+        if m.vodAltProbeClock.TotalMilliseconds() >= 6000
+            ' Sin tiempo para sondeos, sólo admitir otra variante con ruta explícita.
+            while nextIdx >= 0
+                hasExplicitRoute = false
+                routes = m.vodVariants[nextIdx].urls
+                if Type(routes) = "roArray"
+                    for each route in routes
+                        url = LCase(SafeStr(route))
+                        if Left(url, 7) = "http://" or Left(url, 8) = "https://"
+                            if StreamFormatForUrl(url, "") <> "" then hasExplicitRoute = true
+                        end if
+                        if hasExplicitRoute then exit for
+                    end for
+                end if
+                if hasExplicitRoute then exit while
+                nextIdx = FindNextDirectVodVariant(m.vodVariants, nextIdx, m.hardwareInfo)
+            end while
+        end if
+    end if
     if nextIdx >= 0
         fallbackTimer = CreateObject("roSGNode", "Timer")
         if fallbackTimer = invalid then return false
