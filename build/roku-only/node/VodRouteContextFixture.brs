@@ -112,6 +112,33 @@ sub Main()
         OnVodHostPicked({node:owner,url:"",GetRoSGNode:EventOwner,GetData:EventUrl})
         check_value("Explicit access denial stops without opening a route or trying a variant", true, m.launches.Count() = launchCount and m.variantRecoveries = 1 and m.vodPlaybackState = "PLAYBACK_FAILED")
     end if
+    if CheckObservedRouteFormat()
+        observedOwner = {generation:14, attempt:4, tag:"probe-format", IsSameNode:SameProbe, selectedIndex:0}
+        m.vodVariants = [{format:"hls"}]
+        m.vodUrlHeaders = [{fixture:"range-context"}]
+        m.launches = []
+        m.probeTask = observedOwner
+        actualRoute = "https://example.invalid/watch"
+        m.vodUrls = [actualRoute]
+        observedOwner.observedFormat = "mp4"
+        OnVodHostPicked({node:observedOwner,url:actualRoute,GetRoSGNode:EventOwner,GetData:EventUrl})
+        check_value("A recognized response format identifies an extensionless route", actualRoute + ":range-context:mp4", m.launches.Peek())
+        m.probeTask = observedOwner
+        explicitRoute = "https://example.invalid/playlist.m3u8?fixture=mp4"
+        m.vodUrls = [explicitRoute]
+        OnVodHostPicked({node:observedOwner,url:explicitRoute,GetRoSGNode:EventOwner,GetData:EventUrl})
+        check_value("A contradictory response cannot change an explicit manifest path", explicitRoute + ":range-context:hls", m.launches.Peek())
+        m.probeTask = observedOwner
+        m.vodUrls = [actualRoute]
+        observedOwner.observedFormat = "nonsense"
+        OnVodHostPicked({node:observedOwner,url:actualRoute,GetRoSGNode:EventOwner,GetData:EventUrl})
+        check_value("An unknown response format preserves the planned route", actualRoute + ":range-context:hls", m.launches.Peek())
+        owner.observedFormat = "mp4"
+        count = m.launches.Count()
+        m.probeTask = observedOwner
+        OnVodHostPicked({node:owner,url:actualRoute,GetRoSGNode:EventOwner,GetData:EventUrl})
+        check_value("A retired probe cannot apply its format to the current route", count, m.launches.Count())
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
 sub SetVodPlaybackState(value as String)
