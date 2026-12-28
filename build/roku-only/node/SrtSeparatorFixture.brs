@@ -30,6 +30,7 @@ sub Main()
         check_value("Reordering preserves precedence for tied cues", "Dos", unorderedTies[1].t)
     end if
     if CheckCueFraction() then CheckFractionalCueTimes()
+    if CheckCueClockRange() then CheckClockRange()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -52,4 +53,15 @@ sub CheckFractionalCueTimes()
     check_value("Two decimal digits keep the cue visible until its real end", "Preciso", m.subLabel.text)
     RenderSubAt(1.5)
     check_value("An ordinary three digit endpoint still accepts a rewind", "Breve", m.subLabel.text)
+end sub
+
+sub CheckClockRange()
+    lf = Chr(10)
+    badStart = "00:00:60,000 --> 00:01:02,000" + lf + "Inicio inválido"
+    badEnd = "00:59:59,900 --> 00:60:00,100" + lf + "Fin inválido"
+    rollover = "00:59:59,900 --> 01:00:00,100" + lf + "Cambio de hora"
+    check_value("Invalid start seconds cannot shift a cue into another minute", 0, ParseSrt(badStart).Count())
+    check_value("Invalid end minutes cannot extend a cue into another hour", 0, ParseSrt(badEnd).Count())
+    cues = ParseSrt(rollover)
+    check_value("A legal hour rollover retains its cue", "Cambio de hora", cues[0].t)
 end sub
