@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "epoch-red", "epoch-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "epoch-red", "epoch-green", "terminal-red", "terminal-green"].includes(phase),
   "Usage: node run_audio_tracks_owner.mjs SOURCE BRS red|green|epoch-red|epoch-green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -23,6 +23,7 @@ const read = (...names) => {
 const path = join(source, "components/NativeAudioPreference.brs");
 const audio = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer.brs");
 const parts = [routine(audio, "OnAvailableAudioTracks"),
+  `function CheckTerminalAudioNotice() as Boolean\nreturn ${phase.startsWith("terminal-")}\nend function`,
   `function CheckAudioNoticeEpoch() as Boolean\nreturn ${phase.startsWith("epoch-")}\nend function`,
   readFileSync(new URL("AudioTracksOwnerFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
@@ -41,6 +42,8 @@ try {
     green: Array(4).fill("PASS"),
     "epoch-red": [...Array(4).fill("PASS"), "FAIL", "FAIL", "PASS", "PASS"],
     "epoch-green": Array(8).fill("PASS"),
+    "terminal-red": [...Array(4).fill("PASS"), ...Array(3).fill("FAIL"), "PASS"],
+    "terminal-green": Array(8).fill("PASS"),
   }[phase];
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;

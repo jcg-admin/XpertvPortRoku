@@ -30,6 +30,7 @@ sub Main()
     check_value("Current Video can apply track selection", 1, m.selections)
     check_value("Current Video can redraw audio menu", 1, m.redraws)
     if CheckAudioNoticeEpoch() then CheckAudioTracksFromPreviousAttempt()
+    if CheckTerminalAudioNotice() then CheckTerminalAudioNoticeOwnership()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -60,4 +61,20 @@ sub CheckAudioTracksFromPreviousAttempt()
     m.redraws = 0
     OnAvailableAudioTracks(TracksEvent(m.video))
     check_value("Legacy observation still accepts an owned notice", true, m.selections = 1 and m.redraws = 1)
+end sub
+
+sub CheckTerminalAudioNoticeOwnership()
+    m.osdMode = "vod"
+    m.vodSourceInstalled = true
+    m.video.playbackNoticeEpoch = 8
+    m.audioTracksHaveNoticeEpoch = true
+    for each state in ["PLAYBACK_FAILED", "PLAYBACK_FINISHED", "PLAYBACK_CANCELLED", "PLAYBACK_PLAYING"]
+        m.vodPlaybackState = state
+        m.selections = 0
+        m.redraws = 0
+        OnAvailableAudioTracks(AudioEpochEvent(m.video, {playbackNoticeEpoch:8}))
+        expected = 0
+        if state = "PLAYBACK_PLAYING" then expected = 1
+        check_value("Owned roster may dispatch only during current playback: " + state, true, m.selections = expected and m.redraws = expected)
+    end for
 end sub
