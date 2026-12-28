@@ -12,27 +12,35 @@ namespace XuperTvBridge
 
         private void StartTcpListener()
         {
-            listener = new TcpListener(IPAddress.Any, DefaultPort);
-            listener.Start(32);
-            running = true;
-            TcpListener owner = listener;
+            var candidate = new TcpListener(IPAddress.Any, DefaultPort);
             try
             {
-                acceptThread = new Thread(() => AcceptLoop(owner)) { IsBackground = true };
+                candidate.Start(32);
+                listener = candidate;
+                running = true;
+                acceptThread = new Thread(() => AcceptLoop(candidate)) { IsBackground = true };
                 acceptThread.Start();
             }
             catch
             {
-                StopTcpListener();
-                acceptThread = null;
+                if (ReferenceEquals(listener, candidate)) StopTcpListener();
+                else ReleaseListener(candidate);
                 throw;
             }
         }
 
         private void StopTcpListener()
         {
+            var retired = listener;
             running = false;
-            try { if (listener != null) listener.Stop(); } catch { }
+            listener = null;
+            acceptThread = null;
+            ReleaseListener(retired);
+        }
+
+        private static void ReleaseListener(TcpListener retired)
+        {
+            try { if (retired != null) retired.Stop(); } catch { }
         }
 
         private void AcceptLoop(TcpListener owner)
