@@ -113,8 +113,12 @@ function AppendSearchRows(items as Object, group as Dynamic, listField as String
     allowedRows = []
     for each row in rows
         if IsMergeableVodRow(row)
-            validGroup = true
-            if not IsLocked(row) then allowedRows.Push(row)
+            restrictionType = Type(row.restricted)
+            lockType = Type(row.isLock)
+            if restrictionType <> "roAssociativeArray" and restrictionType <> "roArray" and lockType <> "roAssociativeArray" and lockType <> "roArray"
+                validGroup = true
+                if not IsLocked(row) then allowedRows.Push(row)
+            end if
         end if
     end for
     uniqueRows = []
