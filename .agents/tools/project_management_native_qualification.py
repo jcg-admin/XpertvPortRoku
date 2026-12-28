@@ -428,6 +428,60 @@ def apply_windows_scenegraph_pattern_report(root, sheets, summary):
     ])
 
 
+ROKU_REPLAY_COMPLEMENT = "doc/project-management/planning/quality/windows-roku-replay-complementary.json"
+ROKU_REPLAY_COMPLEMENT_AUTHORITY = "26ebae1aef030f477b48ed10f992012ab0487482"
+ROKU_REPLAY_COMPLEMENT_SHA = "3d623936188808d58fa1c01c06e377f3132dc23c4c3c251642fc85a718d480b7"
+
+
+def apply_windows_roku_replay_complement(root, sheets, summary):
+    """Muestra sólo la cobertura histórica acumulada en dos ejecuciones."""
+    raw = (root / ROKU_REPLAY_COMPLEMENT).read_bytes()
+    require(raw == audit.git(root, "show", f"{ROKU_REPLAY_COMPLEMENT_AUTHORITY}:{ROKU_REPLAY_COMPLEMENT}"),
+            "Windows replay complement differs from its committed bytes")
+    receipt = json.loads(raw)
+    initial = summary["windows_roku_replay_reported"]
+    archive = receipt["archive"]
+    original = receipt["original_run"]
+    complement = receipt["complementary_run"]
+    suites = complement["suites"]
+    require(receipt["revision"] == initial["revision"] == ROKU_MEDIA_REVISION
+            and receipt["previous_record"] == initial["record"]
+            and (archive["sha256"], archive["bytes"], archive["entries_crc_verified"]) ==
+                (ROKU_REPLAY_COMPLEMENT_SHA, 16409, 43)
+            and original["pass"] == initial["pass_reported"] == 182
+            and original["not_run"] == initial["assertions_not_emitted"] == 180
+            and original["aggregate_status"] == "INCOMPLETE"
+            and original["aggregate_exit_from_direction"] == 1
+            and complement["pass"] == 180 and complement["original_cases_recounted"] == 0
+            and receipt["accumulated_distinct_assertions"] == receipt["independent_linux_assertions_matched"] == 362
+            and receipt["single_complete_run"] is receipt["experimental_dependency"]["versioned_adapter"] is False
+            and receipt["versioned_adapter_windows_revalidation"] == receipt["physical_roku"] ==
+                receipt["production_build"] == "NOT_RUN"
+            and receipt["successor"] == "REVALIDATION_REQUIRED",
+            "Windows replay complement scope")
+    expected = {"playback_transitions": 31, "session_ownership": 46,
+                "session_delivery": 64, "audio_ownership": 39}
+    require(set(suites) == set(expected)
+            and {key for key, value in original["suites"].items() if value["state"] == "NOT_RUN"} == set(expected)
+            and all(suites[key]["assertions_passed"] == count
+                    and suites[key]["child_exit_code"] == 0 and suites[key]["state"] == "PASS"
+                    and suites[key]["matches_independent_linux_assertions"] is True
+                    and original["suites"][key]["assertions_passed"] == 0
+                    for key, count in expected.items()),
+            "Windows replay complementary suites are not disjoint")
+    summary["windows_roku_replay_complementary"] = {
+        "record": receipt["record"], "revision": receipt["revision"],
+        "original_pass": 182, "original_not_run": 180, "complementary_pass": 180,
+        "accumulated_distinct": 362, "single_complete_run": False,
+        "adapter_windows_revalidation": "NOT_RUN", "successor": "REVALIDATION_REQUIRED",
+    }
+    sheets["Traceability Matrix"]["rows"].append([
+        ROKU_REPLAY_COMPLEMENT, "EVIDENCES", "XPR-COORD-OBL-NATIVE",
+        "Dos ejecuciones históricas; sin aceptación de la punta ni del adaptador versionado.",
+        ROKU_REPLAY_COMPLEMENT,
+    ])
+
+
 def apply(root, sheets, summary):
     """Registra la campaña única y sus límites, sin cambiar las 113 filas históricas."""
     apply_windows_desktop_partial(root, sheets, summary)
@@ -437,6 +491,7 @@ def apply(root, sheets, summary):
     apply_windows_roku_replay_report(root, sheets, summary)
     apply_windows_scenegraph_discovery_report(root, sheets, summary)
     apply_windows_scenegraph_pattern_report(root, sheets, summary)
+    apply_windows_roku_replay_complement(root, sheets, summary)
     report, results = verify_campaign(root)
     evidence = RUN + "native-stdout.log"
     receipt = RUN + "xpr-native-0007-final-verification.json"
