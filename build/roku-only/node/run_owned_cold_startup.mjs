@@ -23,7 +23,9 @@ const quote = (value) => '"' + value.replaceAll('"','""') + '"';
 const hasActivation = /^sub ActivateMainUi\(/mi.test(scene);
 const activation = hasActivation ? matchSub("ActivateMainUi") :
   "sub ActivateMainUi()\n    InitScene()\nend sub";
-const files = [activation,
+const keyHandler = scene.match(/^function onKeyEvent\([^\n]*\n[\s\S]*?^end function/m);
+const files = [activation, keyHandler[0],
+  "function CheckLibraryActivation() as Boolean\nreturn " + (phase === "library") + "\nend function",
   "function CheckExplicitActivation() as Boolean\nreturn " + (phase === "activation") + "\nend function",matchSub("init").replace("sub init()", "sub InitScene()"),
   ...["FinishIntro", "TryEnterHome", "ShowHome"].map(matchSub),
   read("source/AppTitleVersionLabel.brs"),
@@ -42,7 +44,7 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "activation" ? 9 : 5);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "library" ? 11 : phase === "activation" ? 9 : 5);
   assert.match(result.stdout,/FAILURES= 0\s*$/);
 } finally {
   rmSync(temp,{recursive:true,force:true});

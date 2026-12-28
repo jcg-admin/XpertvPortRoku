@@ -59,6 +59,10 @@ sub Main()
         VerifyExplicitActivation(false)
         VerifyExplicitActivation(true)
     end if
+    if CheckLibraryActivation()
+        VerifyLibraryActivation(false)
+        VerifyLibraryActivation(true)
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -70,4 +74,17 @@ sub VerifyExplicitActivation(cached as Boolean)
     check_value("Legacy init wires signals before starting the UI", true, m.allSignalsInstalled and m.authReads = 1 and m.introStarts = 1 and m.activationEntries = registrations and m.setupScreen.focused)
     ActivateMainUi()
     check_value("Explicit activation does not repeat auth, intro, or observer wiring", true, m.allSignalsInstalled and m.authReads = 1 and m.introStarts = 1 and m.activationEntries = registrations and GetGlobalAA().startupObservations.Count() = 4)
+end sub
+
+sub VerifyLibraryActivation(cached as Boolean)
+    ResetStartup(cached)
+    m.top.deferLibraryActivation = true
+    InitScene()
+    check_value("Library construction only wires observers", true, m.authReads = 0 and m.activationEntries = 0 and m.introStarts = 0 and GetGlobalAA().startupObservations.Count() = 4)
+    check_value("Dormant library does not claim remote keys", false, onKeyEvent("OK", true))
+    ActivateMainUi()
+    ActivateMainUi()
+    registrations = 1
+    if cached then registrations = 0
+    check_value("Library activation runs once after observer wiring", true, m.allSignalsInstalled and m.authReads = 1 and m.introStarts = 1 and m.activationEntries = registrations)
 end sub
