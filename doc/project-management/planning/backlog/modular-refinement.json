@@ -13,11 +13,11 @@
       "parent_task": "XPR-TSK-ASIS-C06-01",
       "owner": "XPR-COORD-01",
       "executor": "XPR-COORD-01",
-      "executor_scope": "owner_pending_assignment",
+      "executor_scope": "assigned",
       "kind": "increment",
       "group": "playback",
       "priority": "P0",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [
         "playback-source-recovery",
         "native-media-selection"
@@ -25,11 +25,14 @@
       "entry": "La interfaz muestra AVC 1080p y 0:00 durante la carga; se observa VOD-002. Una etiqueta no prueba reproducción.",
       "done": "Distinguir resolución, transporte, entrega al nodo Video y primer avance. Confirmar imagen, audio y avance con una fuente compatible y autorizada; ante fallo, explicar la etapa comprobada y permitir reintento acotado.",
       "test": "Muestras sintéticas AVC/AAC: arranque, timeout, interrupción y reintento. Posteriormente, Roku físico con un caso autorizado y sólo eventos, códigos y tiempos.",
-      "residual": "La foto no identifica la causa ni demuestra ausencia de imagen o audio fuera de la captura.",
+      "residual": "El reloj de arranque conserva el plazo si Video informa playing sin avance; el mensaje diferencia inicio del video de resolución de fuente. Sigue pendiente reproducir el VOD-002 reportado en el equipo.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        ".agents/workspace/roku-engineering/runs/coord-vod-detail-veracity/timeout-copy-green.log",
+        ".agents/workspace/playback-lifecycle/runs/vod-startup-at-zero/zero-green.log"
+      ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
-      "disposition": "observación de LAB-0002; sin imágenes versionadas ni aceptación física"
+      "disposition": "avance local trazable; sin imágenes versionadas ni aceptación física"
     },
     {
       "key": "lab-vod-buffering-overlay",
@@ -43,18 +46,20 @@
       "kind": "increment",
       "group": "playback",
       "priority": "P1",
-      "state": "queued",
+      "state": "awaiting_qualification",
       "dependencies": [
         "live-vod-attempt-state"
       ],
       "entry": "En pantalla completa el aro de carga se superpone a la banda y a parte del texto.",
       "done": "Ubicar aro y mensaje en zonas separadas; no duplicarlos y retirarlos al iniciar, cancelar, agotar el tiempo o fallar.",
       "test": "Verificar límites y transiciones en 720p y 1080p; en Roku físico verificar legibilidad y animación.",
-      "residual": "Las fotos no demuestran si el aro gira ni cuánto dura la espera.",
+      "residual": "En simulación el aro y la banda no se superponen; la banda tiene prioridad sobre avisos simultáneos. Verificar escalado, legibilidad y animación en el Roku.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        ".agents/workspace/roku-engineering/runs/coord-vod-detail-veracity/layout-green.log"
+      ],
       "context": "xupertv-roku/components/VideoPlayer.xml",
-      "disposition": "observación de LAB-0002; sin imágenes versionadas ni aceptación física"
+      "disposition": "avance local trazable; sin imágenes versionadas ni aceptación física"
     },
     {
       "key": "lab-vod-detail-poster-fallback",
@@ -68,18 +73,20 @@
       "kind": "increment",
       "group": "catalog",
       "priority": "P1",
-      "state": "queued",
+      "state": "awaiting_qualification",
       "dependencies": [
         "catalog-presentation-transform"
       ],
       "entry": "El detalle muestra un recuadro sin póster en una captura; el arte aparece en otra.",
       "done": "Mostrar marcador hasta que llegue el arte y conservarlo ante fallo. No mostrar el arte tardío de otro título.",
       "test": "Casos de carga tardía, imagen ausente, error, cambio A→B y salida del detalle.",
-      "residual": "No está comprobado si el vacío fue transitorio o falló una petición.",
+      "residual": "El detalle reutiliza el marcador existente al faltar, cargar o fallar la imagen; notificaciones tardías retiradas. Pendiente comprobar apariencia y carga nativas.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        ".agents/workspace/roku-engineering/runs/coord-vod-detail-veracity/poster-green.log"
+      ],
       "context": "xupertv-roku/components/HomeScreen.brs",
-      "disposition": "observación de LAB-0002; sin imágenes versionadas ni aceptación física"
+      "disposition": "avance local trazable; sin imágenes versionadas ni aceptación física"
     },
     {
       "key": "lab-vod-detail-metadata-confidence",
@@ -89,11 +96,11 @@
       "parent_task": "XPR-TSK-ASIS-C06-01",
       "owner": "XPR-COORD-01",
       "executor": "XPR-COORD-01",
-      "executor_scope": "owner_pending_assignment",
+      "executor_scope": "assigned",
       "kind": "increment",
       "group": "catalog",
       "priority": "P1",
-      "state": "queued",
+      "state": "in_progress",
       "dependencies": [
         "catalog-presentation-transform",
         "native-media-selection"
@@ -101,11 +108,13 @@
       "entry": "La ficha combina título en español y sinopsis en inglés, y muestra Compatible antes de abrir la fuente.",
       "done": "Priorizar sinopsis es-MX cuando exista; si sólo hay otro idioma no inventar traducción. Distinguir códec declarado, capacidad del equipo y reproducción verificada.",
       "test": "Probar combinaciones de idioma y un título declarado AVC que no llega a reproducirse.",
-      "residual": "Confirmar disponibilidad de sinopsis localizada. Revalidar paleta azul sin duplicar ese incremento.",
+      "residual": "La etiqueta ya no promete reproducción; una capacidad desconocida no equivale a rechazo. Queda confirmar el campo de sinopsis localizado en datos autorizados y revisar el detalle en Roku.",
       "acceptance": "not_granted",
-      "evidence": [],
+      "evidence": [
+        ".agents/workspace/roku-engineering/runs/coord-vod-detail-veracity/badge-green.log"
+      ],
       "context": "xupertv-roku/source/VodMetadataPresentation.brs",
-      "disposition": "observación de LAB-0002; sin imágenes versionadas ni aceptación física"
+      "disposition": "avance local trazable; sin imágenes versionadas ni aceptación física"
     },
     {
       "key": "playback-source-recovery",
