@@ -2480,6 +2480,7 @@ sub ProbeDetailItemCodec(item as Object, seriesMode = false as Boolean, seriesId
     t = CreateObject("roSGNode", "CodecProbeTask")
     if t = invalid then return
     t.generation = m.detailProbeGen
+    t.traceEvidence = true
     t.items = [{
         key: VodCodecKey(item),
         id: ItemCode(item),

@@ -1,0 +1,10 @@
+FAIL {"actual":"unknown:none:H.264/AVC","expected":"iso_bmff:file_type:H.264/AVC","label":"ISO BMFF is separate from codec evidence"}
+FAIL {"actual":"unknown:none:","expected":"fmp4:fragment_init:","label":"Complete fragmented init with trex is identified"}
+FAIL {"actual":"unknown:none:","expected":"fmp4:fragment_media:","label":"Complete moof traf and mdat is a fragment without codec evidence"}
+PASS {"actual":"unknown:none:","expected":"unknown:none:","label":"A moof without mdat does not establish fragment evidence"}
+PASS {"actual":"unknown:none:","expected":"unknown:none:","label":"HTML with codec text has no container evidence"}
+PASS {"actual":"unknown:none:","expected":"unknown:none:","label":"An incomplete file type string is not a box"}
+FAIL {"actual":"unknown:none:","expected":"fmp4:fragment_media:","label":"Optional styp does not hide a complete media fragment"}
+FAIL {"actual":"unknown:none:","expected":"mpegts:transport_tables:","label":"Audio-only PAT PMT still establishes MPEG TS container"}
+PASS {"actual":"unknown:none:","expected":"unknown:none:","label":"Sync bytes without matching PMT do not establish container"}
+FAILURES= 5

@@ -41,7 +41,8 @@
   "scope": "format_selection_and_real_loopback_decode",
   "physical": "NOT_RUN",
   "native_video_node": "NOT_RUN",
-  "revision": "01899c5310d27642210afb2d4f8fd15e86207cbb",
   "http_requests": 59,
-  "fixture_origin": "generated_in_loopback_harness_no_provider"
+  "fixture_origin": "generated_in_loopback_harness_no_provider",
+  "harness_revision": "a267690a85e5fb99f9e3c9bd7002f99acb579c34",
+  "source_revision": "01899c5310d27642210afb2d4f8fd15e86207cbb"
 }
