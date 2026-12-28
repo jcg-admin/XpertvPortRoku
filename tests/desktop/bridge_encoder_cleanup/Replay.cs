@@ -16,7 +16,7 @@ internal sealed partial class Replay
         internal static readonly List<string> Encoders = new List<string>();
         internal static string AvailableCodec;
         internal static readonly List<string> Steps = new List<string>();
-        internal static bool RejectKill;
+        internal static bool RejectKill, RejectLiveness;
         internal static int Started;
         private Process(int candidate, string codec)
         {
@@ -33,12 +33,21 @@ internal sealed partial class Replay
             return new Process(Started, codec);
         }
         internal void BeginErrorReadLine() { }
-        internal bool HasExited { get { return AvailableCodec != null || candidate == 2; } }
+        private bool Exited { get { return AvailableCodec != null || candidate == 2; } }
+        internal bool HasExited
+        {
+            get
+            {
+                if (RejectLiveness && candidate == 1)
+                    throw new InvalidOperationException("Synthetic unavailable process state");
+                return Exited;
+            }
+        }
         internal int ExitCode { get { return AvailableCodec == null || codec == AvailableCodec ? 0 : 1; } }
         internal bool WaitForExit(int timeout)
         {
             Steps.Add("wait:" + candidate + ":" + timeout);
-            return HasExited;
+            return Exited;
         }
         internal void Kill()
         {
@@ -75,6 +84,23 @@ internal sealed partial class Replay
         return passed;
     }
 
+    private static bool VerifyUnknownLiveness()
+    {
+        Process.Steps.Clear();
+        Process.Started = 0;
+        Process.AvailableCodec = null;
+        Process.RejectKill = false;
+        Process.RejectLiveness = true;
+        string selected = DetectEncoder("fixture");
+        Process.RejectLiveness = false;
+        string trace = string.Join(";", Process.Steps);
+        bool passed = selected == "h264_nvenc" &&
+            trace == "start:1;wait:1:3500;wait:1:500;dispose:1;start:2;wait:2:3500;dispose:2";
+        Console.WriteLine((passed ? "PASS " : "FAIL ") +
+            "Unknown liveness waits once without killing [" + trace + "]");
+        return passed;
+    }
+
     private static int Main()
     {
         bool normal = Verify(false, "A timed-out encoder waits before the next candidate");
@@ -83,6 +109,7 @@ internal sealed partial class Replay
         bool nvenc = VerifyAdvertisedEncoder("h264_nvenc", "h264_nvenc", "h264_qsv,h264_nvenc");
         bool amf = VerifyAdvertisedEncoder("h264_amf", "libx264", "h264_qsv,h264_nvenc");
         bool none = VerifyAdvertisedEncoder("", "libx264", "h264_qsv,h264_nvenc");
-        return normal && failedKill && qsv && nvenc && amf && none ? 0 : 1;
+        bool unknown = VerifyUnknownLiveness();
+        return unknown && normal && failedKill && qsv && nvenc && amf && none ? 0 : 1;
     }
 }
