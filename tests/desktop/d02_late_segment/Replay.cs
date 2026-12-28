@@ -285,6 +285,31 @@ internal sealed partial class Replay
         }
     }
 
+    private static int segmentRetryWaits;
+
+    private static void WaitForSegmentRetryFixture(int milliseconds)
+    {
+        if (milliseconds != 35) throw new InvalidOperationException("Unexpected retry interval");
+        segmentRetryWaits++;
+    }
+
+    private static void CheckSegmentReadRetry(string directory)
+    {
+        string file = Path.Combine(directory, "retry-fixture.ts");
+        segmentRetryWaits = 0;
+        int ownershipChecks = 0;
+        var missing = BridgeHlsFileReads.ReadSharedBytes(file, () => { ownershipChecks++; return true; });
+        Check(missing == null && ownershipChecks == 6, "Missing segment retains six owned read attempts");
+        Check(segmentRetryWaits == 5, "The final failed read does not wait for a nonexistent retry");
+        segmentRetryWaits = 0;
+        File.WriteAllText(file, "fixture");
+        var skipped = BridgeHlsFileReads.ReadSharedBytes(file, () => false);
+        Check(skipped == null && segmentRetryWaits == 0, "Retired read performs no retry wait");
+        var current = BridgeHlsFileReads.ReadSharedBytes(file, () => true);
+        Check(Encoding.ASCII.GetString(current) == "fixture" && segmentRetryWaits == 0,
+            "Current readable segment returns without waiting");
+    }
+
     private static int Main()
     {
         string root = Path.Combine(Path.GetTempPath(), "xpr-late-segment-" + Guid.NewGuid().ToString("N"));
@@ -466,6 +491,7 @@ internal sealed partial class Replay
                 Check(response.StartsWith("HTTP/1.1 200") && response.EndsWith("#EXTM3U"),
                     "An exited current producer can still serve its existing playlist");
             }
+            CheckSegmentReadRetry(root);
             return 0;
         }
         finally { Directory.Delete(root, true); }
