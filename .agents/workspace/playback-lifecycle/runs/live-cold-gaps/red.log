@@ -1,0 +1,9 @@
+PASS {"actual":true,"expected":true,"label":"A repeated media list keeps ownership and the existing window"}
+PASS {"actual":true,"expected":true,"label":"A gap-only refresh allows playable fallback media"}
+PASS {"actual":true,"expected":true,"label":"A promoted alternate keeps its URL and own headers"}
+PASS {"actual":true,"expected":true,"label":"With no usable alternate the proxy keeps the same absolute window"}
+PASS {"actual":true,"expected":true,"label":"A warm refresh with available media still preserves its gap"}
+FAIL {"actual":false,"expected":true,"label":"A cold gap-only primary does not hide an available alternate"}
+FAIL {"actual":false,"expected":true,"label":"A cold gap-only origin cannot publish a playable window"}
+PASS {"actual":true,"expected":true,"label":"A cold mixed window still carries its declared gap and available media"}
+FAILURES= 2

@@ -29,6 +29,23 @@ sub Main()
     m.first = gap + "#EXTINF:6," + lf + "https://main.invalid/live_9.ts" + lf
     mixed = AccumulateAndBuild()
     check_value("A warm refresh with available media still preserves its gap", true, Instr(1, mixed, "#EXT-X-GAP" + lf) > 0 and Instr(1, mixed, "live_9.ts") > 0)
+    if CheckColdGaps()
+        ResetWindow()
+        m.first = gap
+        m.second = fallback
+        delivered = AccumulateAndBuild()
+        check_value("A cold gap-only primary does not hide an available alternate", true, Instr(1, delivered, "live_8.ts") > 0 and Instr(1, delivered, "missing_8.ts") = 0 and m.candIdx = 1)
+        ResetWindow()
+        m.first = gap
+        m.second = ""
+        delivered = AccumulateAndBuild()
+        check_value("A cold gap-only origin cannot publish a playable window", true, delivered = "" and m.nextIdx = 0)
+        ResetWindow()
+        m.first = gap + "#EXTINF:6," + lf + "https://main.invalid/live_9.ts" + lf
+        m.second = fallback
+        delivered = AccumulateAndBuild()
+        check_value("A cold mixed window still carries its declared gap and available media", true, Instr(1, delivered, "#EXT-X-GAP") > 0 and Instr(1, delivered, "live_9.ts") > 0 and m.candIdx = 0)
+    end if
     print "FAILURES="; m.failures
 end sub
 
