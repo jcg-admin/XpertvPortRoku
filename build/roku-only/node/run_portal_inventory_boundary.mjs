@@ -26,6 +26,8 @@ const docPath = new URL("../../../doc/engineering/portal-host-inventory.json", i
 const inventory = JSON.parse(readFileSync(docPath, "utf8"));
 assert.equal(inventory.length, 12, "Documentary inventory cardinality");
 assert.equal(new Set(inventory.map((row) => row.host)).size, 12, "Documentary host identity");
+assert.ok(inventory.every((row) => row.qualification === "not_verified"),
+  "Inventory entries must not imply native provider qualification");
 assert.equal(inventory.filter((row) => row.disposition === "candidate_only" &&
   row.role === "portal_core" && row.source === "windows_reference").length, 2, "Documentary candidate cardinality");
 const docDefaults = inventory.filter((row) => row.disposition === "deployed_default" &&
