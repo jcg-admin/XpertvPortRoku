@@ -365,9 +365,16 @@ variante nativa. Agotado ese saldo, no se abre otra sonda opaca,
 pero se conserva una ruta directa con formato explícito. El ciclo
 se cierra sólo con dos posiciones crecientes del intento vigente,
 sin contar una primera notificación o el aterrizaje de un salto;
-una interrupción posterior puede iniciar otro ciclo. Se mantiene
-pendiente el caso de una Task que no publica ningún callback, que no
-equivale a un timeout de su solicitud HTTP.
+una interrupción posterior puede iniciar otro ciclo.
+
+La Task de una alternativa sin extensión tiene un Timer exterior
+de una sola ejecución. Si no publica, el Timer retira dueño y
+observadores; una respuesta encolada no reabre la tarea. Un rechazo
+401/403 ya publicado conserva autoridad. Cuando no puede registrarse
+el Timer, no arranca la Task: sólo se conserva una ruta directa
+explícita o se termina la espera. El reloj no se amplía al rearmar
+un aviso temprano. Este alcance no supone el orden físico de
+SceneGraph ni cubre un bloqueo completo de su hilo de interfaz.
 
 Encabezados MIME repetidos
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
