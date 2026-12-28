@@ -59,9 +59,21 @@ sub OnProxyError(event as Object)
                     end if
                 end for
                 if matchCount = 1
-                    if Type(m.liveBackupHeaders[matchIndex]) = "roAssociativeArray"
-                        m.liveBackupUrls.Delete(matchIndex)
-                        m.liveBackupHeaders.Delete(matchIndex)
+                    queuedHeaders = m.liveBackupHeaders[matchIndex]
+                    if Type(queuedHeaders) = "roAssociativeArray" and Type(directHeaders) = "roAssociativeArray"
+                        sameHeaders = queuedHeaders.Count() = directHeaders.Count()
+                        for each key in directHeaders
+                            queuedValue = queuedHeaders[key]
+                            directValue = directHeaders[key]
+                            if Type(queuedValue) <> "String" or Type(directValue) <> "String" or queuedValue <> directValue
+                                sameHeaders = false
+                                exit for
+                            end if
+                        end for
+                        if sameHeaders
+                            m.liveBackupUrls.Delete(matchIndex)
+                            m.liveBackupHeaders.Delete(matchIndex)
+                        end if
                     end if
                 end if
             end if
