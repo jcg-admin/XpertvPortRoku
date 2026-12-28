@@ -73,7 +73,11 @@ sub OnVodHostPicked(event as Object)
         alternateFormat = SafeStr(src.observedFormat)
         formatKnown = alternateFormat = "mp4" or alternateFormat = "ts" or alternateFormat = "hls" or alternateFormat = "dash" or alternateFormat = "mkv"
         if m.vodAltProbeClock = invalid or m.vodAltProbeClock.TotalMilliseconds() >= 6000 or outcome = "non_media" or not formatKnown or src.selectedIndex <> 0 or event.GetData() <> m.vodUrls[indexOverride]
-            ProbeVodAlternateRoute(indexOverride + 1)
+            reason = "hosts_agotados"
+            if deadline <> invalid and m.vodAltProbeClock <> invalid and m.vodAltProbeClock.TotalMilliseconds() < 6000
+                if deadline.reason = "format" then reason = "format"
+            end if
+            ProbeVodAlternateRoute(indexOverride + 1, reason)
             return
         end if
     end if
@@ -166,7 +170,7 @@ sub PlayVodUrlAt(idx as Integer)
     LaunchVodStream(url, h, format)
 end sub
 
-sub ProbeVodAlternateRoute(firstIndex as Integer)
+sub ProbeVodAlternateRoute(firstIndex as Integer, reason = "hosts_agotados" as String)
     ' Un reloj local cubre todo el rescate de esta selección. Un nuevo
     ' título o cambio explícito puede iniciar otro ciclo independiente.
     if m.vodAltProbeClock = invalid or m.vodAltProbeGeneration <> m.vodGen
@@ -199,6 +203,7 @@ sub ProbeVodAlternateRoute(firstIndex as Integer)
                         m.vodProbeAlternateIndex = idx
                         m.probeTask = probe
                         if ArmVodAlternateProbeDeadline(probe, idx, budget)
+                            m.vodAltProbeDeadline.reason = reason
                             probe.control = "RUN"
                             return
                         end if
@@ -212,6 +217,15 @@ sub ProbeVodAlternateRoute(firstIndex as Integer)
             end if
         end if
     end for
+    if reason = "format" and m.vodAltProbeClock.TotalMilliseconds() < 6000
+        if TryNextVodVariant("format") then return
+        if m.tsProxyTask <> invalid then StopTsProxy()
+        if m.vodDurTask <> invalid then StopVodDurTask()
+        SetVodPlaybackState("PLAYBACK_FAILED")
+        SetPlaybackUiState("nocodec")
+        m.top.state = "nocodec"
+        return
+    end if
     if TryNextVodVariant("hosts_agotados") then return
     SetVodPlaybackState("PLAYBACK_FAILED")
     if m.vodAltProbeClock.TotalMilliseconds() >= 6000

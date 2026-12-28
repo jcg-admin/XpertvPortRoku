@@ -1867,7 +1867,7 @@ sub OnVideoState(event as Object)
         if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen and Type(m.vodUrls) = "roArray"
             nextRoute = m.vodUrlIdx + 1
             if nextRoute < m.vodUrls.Count()
-                ProbeVodAlternateRoute(nextRoute)
+                ProbeVodAlternateRoute(nextRoute, "format")
                 return
             end if
         end if
