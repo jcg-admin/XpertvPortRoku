@@ -134,3 +134,107 @@ Cualificación discriminante XPR-TSK-ASIS-Q01-04
 Los seis contratos restantes de staging conservan los oráculos de rechazo de adjudicación, destino, licencia e instantánea. La ausencia de una interfaz interna autónoma es estructural y no una frontera de seguridad Python. No acredita rollback ni TOCTOU integral.
 
 Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/evidence.json``. Adjudicación pendiente.
+
+.. _xpr-roku-physical-lab:
+
+LAB-0001: procedimiento dirigido de Roku físico
+------------------------------------------------
+
+Este procedimiento prepara la ejecución. No autoriza construir, instalar,
+publicar, activar OTA ni ejecutar pruebas físicas. No cambia BLD07 ni
+constituye aceptación de C06, del producto o del Sprint.
+
+Puertas y preparación
+~~~~~~~~~~~~~~~~~~~~~
+
+#. **Construcción.** Dirección debe autorizarla por separado para la revisión
+   exacta y el alcance del laboratorio. Antes de preparar el ZIP, conserva
+   el OID completo, las identidades de insumos y herramientas, los resultados
+   de las comprobaciones pertinentes y la disposición de Calidad. Registra
+   el SHA-256 y tamaño del ZIP resultante junto con su revisión de origen.
+   No uses este procedimiento para pasar por alto una guarda de construcción.
+#. **Instalación.** Dirección debe autorizar expresamente la carga de ese
+   ZIP y el uso del Roku. Antes de reemplazar el canal de desarrollo,
+   verifica el SHA-256 del candidato y que esté disponible el ZIP de retorno
+   previamente autorizado, también con huella y revisión verificadas.
+   Registra modelo, versión y compilación de Roku OS, canal activo y
+   condiciones iniciales. Si falta la referencia de retorno, no instales.
+#. Carga el ZIP manualmente mediante Development Application Installer,
+   sin OTA. Registra si fue instalación, reemplazo o recarga; confirma
+   el inicio en el dispositivo antes de correr la matriz. No captures
+   credenciales, identificadores privados, URL protegidas ni datos
+   personales en el expediente. Usa cuenta y medios autorizados o
+   recursos sintéticos; mantén sus identidades técnicas por separado.
+
+Matriz de observación
+~~~~~~~~~~~~~~~~~~~~~
+
+Propón para el primer despacho: dos arranques con el equipo apagado,
+tres cambios de canal con dos minutos de imagen y audio por señal, un
+VOD por formato disponible con dos minutos de reproducción y un salto,
+una recuperación de catálogo y dos interrupciones controladas de red.
+Mide inicio de señal y retorno desde que se restaura la red; usa 30 y
+60 segundos, respectivamente, como umbrales propuestos, no como resultados
+ni criterios aprobados. Si Windows sirve los medios por loopback para una
+prueba auxiliar, sepárala de la prueba física con la computadora apagada.
+Dirección deberá fijar los límites y recursos concretos antes de ejecutar. Registra tiempos reales y repeticiones por caso. Para
+cada fila conserva revisión, versión instalada, resultado, condición de
+prueba y evidencia. Si una precondición falta o no se observa la salida
+exigida, no marques PASS: usa NOT_RUN si no se ejecutó o REVIEW si la
+evidencia es insuficiente. Un incumplimiento observado es FAIL.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 38 40
+
+   * - Control
+     - Ejecución dirigida
+     - Evidencia mínima para PASS
+   * - Inicio y autonomía
+     - Abre el canal con el equipo de escritorio y Bridge apagados;
+       comprueba acceso autorizado y reapertura con la sesión prevista.
+     - Se abre y carga el catálogo sin Bridge, Installer ni FFmpeg
+       externos. Registra tiempo de inicio, y presencia o ausencia de
+       solicitud de credenciales sin guardar su contenido.
+   * - Catálogo y navegación
+     - Recorre Vivo, Películas y Series. Carga otra página y vuelve al
+       listado desde detalle; repite con una falla controlada de página.
+     - Conserva selección y filas válidas; recupera la página sin
+       duplicados. Registra las pantallas y acciones observadas.
+   * - Vivo y estabilidad
+     - Reproduce una señal autorizada compatible y cambia de canal
+       según la matriz. Mantén cada señal el intervalo acordado.
+     - Imagen y audio observados; tiempo al primer cuadro y sonido,
+       intervalos de interrupción y resultado de cada cambio. Un inicio
+       transitorio no acredita estabilidad.
+   * - VOD y variantes
+     - Abre película y episodio compatibles, pausa, reanuda y salta.
+       Prueba una fuente incompatible y, si existe, una compatible alterna.
+     - Posición observada antes y después del salto, continuidad al
+       reanudar y decisión explícita ante incompatibilidad. No se inicia
+       un transcodificador para salvar la variante.
+   * - Medios, audio y subtítulos
+     - Usa los formatos autorizados de la matriz (MP4, TS progresivo,
+       HLS/TS y HLS/fMP4 cuando estén disponibles). Cambia las pistas
+       de audio y de subtítulos que anuncia el recurso.
+     - Registra formato, variante y pistas por caso. Confirma imagen,
+       audio audible y subtítulo visible y sincronizado. Descargar un SRT
+       o analizar medios con FFprobe no sustituye la observación física.
+   * - Recuperación y permanencia
+     - Interrumpe y restablece de forma controlada la conectividad;
+       sal con Home y vuelve a abrir. Incluye cambio de red si se autorizó.
+     - Registra tiempo hasta recuperación, estado de sesión y reapertura,
+       sin dependencia de una IP fija ni pérdida no prevista del canal.
+       Distingue reconexión automática de intervención del operador.
+
+Retorno manual
+~~~~~~~~~~~~~~
+
+Detén la prueba ante pérdida de acceso, fallo de instalación u otro umbral
+de interrupción acordado. Conserva primero el resultado y el estado
+observado. Si Dirección autorizó el retorno, verifica nuevamente la
+huella del ZIP de referencia y cárgalo manualmente por Development
+Application Installer, sin OTA. Registra inicio y reapertura, y documenta
+si el estado previo no se recuperó. No borres datos o sesiones para
+forzar la restauración. El retorno restablece una referencia controlada;
+no borra resultados ni convierte esa referencia en un producto aprobado.
