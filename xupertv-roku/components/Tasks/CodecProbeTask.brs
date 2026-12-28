@@ -208,7 +208,7 @@ function ClassifyHlsMasterCodec(body as String) as String
     if lines.Count() = 0 or lines[0].Trim() <> "#EXTM3U" then return ""
     quote = Chr(34)
     uriPattern = CreateObject("roRegex", "^[^\s<>" + quote + "]+$", "")
-    avcPattern = CreateObject("roRegex", "^avc[13](\.|$)", "")
+    avcPattern = CreateObject("roRegex", "^avc[13](\.[0-9a-f]{6})?$", "")
     hevcPattern = CreateObject("roRegex", "^(hvc1|hev1)(\.|$)", "")
     audioPattern = CreateObject("roRegex", "^(mp4a|ac-3|ec-3|opus|flac|alac)(\.|$)", "i")
     uniform = ""
