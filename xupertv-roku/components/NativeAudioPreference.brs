@@ -1,5 +1,9 @@
 sub OnAvailableAudioTracks(event as Object)
-    if m.osdMode = "vod" and m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
+    if m.osdMode = "vod"
+        state = m.vodPlaybackState
+        if state = "PLAYBACK_FAILED" or state = "PLAYBACK_FINISHED" or state = "PLAYBACK_CANCELLED" then return
+        if m.vodIgnoreTerminal = true and m.vodSourceInstalled = false then return
+    end if
     ' Una notificación en cola puede llegar después de retirar el contenido.
     if m.video = invalid or m.video.content = invalid then return
     src = event.GetRoSGNode()
