@@ -137,6 +137,8 @@ def stage_owned_sources(revision, stage, *, development=False):
     required = APP_MEMBERS if composed else {"manifest", "NOTICE.txt"}
     if not required <= selected.keys():
         raise ValueError("Missing owned manifest or notice or composed application member")
+    if composed and descriptor is None:
+        raise ValueError("Missing composed library manifest")
     for name, origin in sorted(selected.items()):
         target = stage / name
         target.parent.mkdir(parents=True, exist_ok=True)
