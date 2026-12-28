@@ -180,7 +180,7 @@ function ParseBlock(block as Dynamic, lineRx as Object, tsRx as Object, tagRx as
         end if
     end for
     txt = tagRx.ReplaceAll(txt, "")
-    if txt = "" then return invalid
+    if txt.Trim() = "" then return invalid
     return { s: startS, e: endS, t: txt }
 end function
 function HmsToSec(h as String, mn as String, s as String, fractionDigits as String) as Float
