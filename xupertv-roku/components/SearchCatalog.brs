@@ -99,6 +99,11 @@ sub OnSearchResp(event as Object)
         previousCount = m.rawItems.Count()
         MergeSearchPageRows(m.rawItems, items)
         m.searchExhausted = m.rawItems.Count() = previousCount
+        if m.searchExhausted and malformedGroup
+            m.searchExhausted = false
+            FinishSearchPageFailure(page, "invalid_response")
+            return
+        end if
     end if
     m.searchPage = page
     m.searchPageFailed = false
