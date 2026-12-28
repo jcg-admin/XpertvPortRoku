@@ -31,6 +31,7 @@ sub Main()
     end if
     if CheckCueFraction() then CheckFractionalCueTimes()
     if CheckCueClockRange() then CheckClockRange()
+    if CheckTimingBoundary() then CheckTimingLineBoundary()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -64,4 +65,15 @@ sub CheckClockRange()
     check_value("Invalid end minutes cannot extend a cue into another hour", 0, ParseSrt(badEnd).Count())
     cues = ParseSrt(rollover)
     check_value("A legal hour rollover retains its cue", "Cambio de hora", cues[0].t)
+end sub
+
+sub CheckTimingLineBoundary()
+    lf = Chr(10)
+    negative = "-00:00:01,000 --> 00:00:02,000" + lf + "Negativo"
+    fused = "00:00:01,000 --> 00:00:02,000bad" + lf + "Sufijo fusionado"
+    positioned = "  00:00:01,000 --> 00:00:02,000 X1:10 X2:20 Y1:30 Y2:40" + lf + "Posición"
+    check_value("Negative timestamps cannot be reinterpreted as positive", 0, ParseSrt(negative).Count())
+    check_value("A fused suffix cannot be discarded from an end timestamp", 0, ParseSrt(fused).Count())
+    cues = ParseSrt(positioned)
+    check_value("Indented timing with separated position fields remains readable", "Posición", cues[0].t)
 end sub
