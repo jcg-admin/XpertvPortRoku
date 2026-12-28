@@ -84,11 +84,13 @@ end sub
 function NativeAudioOrdinalMetadataMatches(tracks as Object, tokens as Object) as Boolean
     if tracks.Count() <> tokens.Count() or not NativeAudioRosterHasIdentities(tracks) then return false
     ' La misma cantidad no demuestra que ambos inventarios tengan el mismo orden.
+    hasLanguageAnchor = false
     for i = 0 to tracks.Count() - 1
         track = tracks[i]
         explicitLanguage = LCase(NativeAudioFieldText(track.Language).Trim())
         explicitRank = AudioTokenPenalty(explicitLanguage)
-        metadataRank = AudioTokenPenalty(tokens[i])
+        metadataLanguage = LCase(tokens[i].Trim())
+        metadataRank = AudioTokenPenalty(metadataLanguage)
         ' Español genérico no contradice una región; dos regiones opuestas sí.
         if (explicitRank = 0 and metadataRank = 200) or (explicitRank = 200 and metadataRank = 0) then return false
         ' Un idioma explícito fuera del catálogo de preferencias sigue siendo evidencia.
@@ -97,7 +99,10 @@ function NativeAudioOrdinalMetadataMatches(tracks as Object, tokens as Object) a
             if explicitRank > 200 or metadataRank > 200
                 if explicitRank <> metadataRank then return false
             end if
+            hasLanguageAnchor = true
+        else if explicitLanguage <> "" and explicitLanguage <> "und" and explicitLanguage = metadataLanguage
+            hasLanguageAnchor = true
         end if
     end for
-    return true
+    return hasLanguageAnchor
 end function
