@@ -100,6 +100,38 @@ try {
       "-map","0:v:0","-map","0:a:0","-f","null","-"],{timeout:20000});
     entry.decode = "PASS";
   }
+  // Control de calibración separado: no altera los cuatro medios silenciosos.
+  const sampleRateHz = 48000;
+  const calibrationPath = "/calibration.m4a";
+  execFileSync(ffmpeg, ["-nostdin", "-v", "error", "-f", "lavfi", "-i",
+    "sine=frequency=997:sample_rate=48000:duration=0.5", "-c:a", "aac", "calibration.m4a"],
+    {cwd: work, timeout: 10000});
+  files.set(calibrationPath, readFileSync(join(work, "calibration.m4a")));
+  const calibrationInfo = await run(ffprobe, ["-v", "error", "-select_streams", "a:0",
+    "-show_entries", "stream=codec_name,channels,sample_rate", "-of", "json",
+    base + calibrationPath], {timeout: 10000});
+  assert.deepEqual(JSON.parse(calibrationInfo.stdout).streams,
+    [{codec_name: "aac", sample_rate: String(sampleRateHz), channels: 1}]);
+  const audioPcm = async (path) => {
+    const {stdout} = await run(ffmpeg, ["-nostdin", "-v", "error", "-xerror", "-i",
+      base + path, "-map", "0:a:0", "-t", "0.5", "-ac", "1", "-ar", String(sampleRateHz),
+      "-f", "s16le", "-c:a", "pcm_s16le", "-"], {encoding: "buffer", timeout: 10000});
+    assert.equal(stdout.length, sampleRateHz);
+    let nonzeroSamples = 0;
+    let peakAbs = 0;
+    for (let offset = 0; offset < stdout.length; offset += 2) {
+      const magnitude = Math.abs(stdout.readInt16LE(offset));
+      if (magnitude > 0) nonzeroSamples++;
+      peakAbs = Math.max(peakAbs, magnitude);
+    }
+    return {samples: stdout.length / 2, nonzeroSamples, peakAbs};
+  };
+  const silent = await audioPcm("/direct.MP4");
+  const tone = await audioPcm(calibrationPath);
+  assert.equal(silent.nonzeroSamples, 0);
+  assert.ok(tone.nonzeroSamples > 0 && tone.peakAbs > 128);
+  const audioCalibration = {scope: "ffmpeg_loopback_pcm_not_roku_audio",
+    codec: "aac", sampleRateHz, silent, tone};
   assert.ok(!files.get("/ts/index.m3u8").toString().includes("#EXT-X-MAP:"));
   assert.ok(files.get("/fmp4/index.m3u8").toString().includes('#EXT-X-MAP:URI="init.mp4"'));
   assert.equal(files.get("/ts/seg00.ts")[0], 0x47);
@@ -391,7 +423,7 @@ try {
   const absent = await fetch(base+"/absent.ts");
   assert.equal(absent.status,404);
   await absent.arrayBuffer();
-  console.log(JSON.stringify({cases,requests,finalSegmentLoss,fmp4InitLoss,fmp4FragmentTruncation,directMp4Metadata,copyRemux,rangeValidation,scope:"format_selection_and_real_loopback_decode",
+  console.log(JSON.stringify({cases,requests,finalSegmentLoss,fmp4InitLoss,fmp4FragmentTruncation,directMp4Metadata,copyRemux,rangeValidation,audioCalibration,scope:"format_selection_and_real_loopback_decode",
     physical:"NOT_RUN", native_video_node:"NOT_RUN"},null,2));
 } finally {
   if (server.listening) await new Promise(done=>server.close(done));
