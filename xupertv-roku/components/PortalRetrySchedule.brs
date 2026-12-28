@@ -10,6 +10,8 @@ sub RenewFailed(why as String)
     detail = "Sin conexion."
     if why = "http_401" or why = "http_403"
         detail = "El servicio no permitió el acceso."
+    else if why = "non_json_response" or why = "invalid_response"
+        detail = "La respuesta del servicio no es válida."
     else if Left(why, 5) = "http_"
         detail = "El servicio devolvió un error HTTP."
     end if
