@@ -456,6 +456,28 @@ internal sealed partial class Replay
             Check(unqueuedEpoch == 8L && schedulingAttempts == 1 &&
                 !Directory.Exists(unqueued) && Directory.Exists(retained),
                 "Rejected cleanup scheduling still removes only the retired workspace");
+            string unsupported = Path.Combine(root, "scheduler-unavailable");
+            Directory.CreateDirectory(unsupported);
+            var unavailableStop = new Replay { activeDir = unsupported };
+            var previousScheduler = ThreadPool.Accept;
+            int attempts = 0;
+            try
+            {
+                ThreadPool.Accept = () =>
+                {
+                    attempts++;
+                    Check(!System.Threading.Monitor.IsEntered(unavailableStop.procLock) &&
+                        unavailableStop.activeDir == null, "Unavailable scheduler is invoked after detach");
+                    unavailableStop.activeDir = retained;
+                    unavailableStop.activeSid = "same";
+                    throw new NotSupportedException("Fixture queue unavailable");
+                };
+                long unavailableEpoch = unavailableStop.KillActiveStream(null, "same", 7L);
+                Check(unavailableEpoch == 8L && attempts == 1 && !Directory.Exists(unsupported) &&
+                    Directory.Exists(retained) && unavailableStop.activeDir == retained,
+                    "Unavailable scheduler cleans only the retired workspace and preserves replacement");
+            }
+            finally { ThreadPool.Accept = previousScheduler; }
             Directory.CreateDirectory(successor);
             File.WriteAllText(Path.Combine(successor, "index.m3u8"), "");
             var reading = new Replay { activeDir = successor };
