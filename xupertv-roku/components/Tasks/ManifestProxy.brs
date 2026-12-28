@@ -447,6 +447,8 @@ sub IngestManifest(body as String, origin as String)
             end if
         end if
     end for
+    ' Un EXTINF sin URI no puede confirmar el fin de una ventana.
+    if expectSegment then declaredEnd = false
     ' Una lista atrasada no debe cambiar los metadatos de la ventana vigente.
     if m.nextIdx > nextBefore
         ' La ventana aún puede contener bloques admitidos bajo la versión previa.
