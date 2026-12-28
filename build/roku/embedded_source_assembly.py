@@ -7,9 +7,15 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from bind_source_proof import source_node_environment
+from embedded_archive_guard import HOST_MEMBERS, NESTED_BLOCKED, NESTED_REQUIRED, NESTED_ROOT
 from embedded_library import LIBRARY_ROLE, LIBRARY_URI, plan_embedded_library
+from library_provider import MANIFEST_PATH, ROOT_PATH
 from embedded_source_preflight import prove_embedded_sources
-from prepare_sources import APP_ROOT, LIB_ROOT, ROOT, blob, roku_version, runtime_entries, sha
+from prepare_sources import (
+    APP_MEMBERS, APP_ROOT, LIB_ROOT, ROOT, admitted, blob, compose_owned_profile,
+    remember_portable_member, runtime_entries, sha,
+)
+from build_candidate import roku_version_text
 
 
 MAIN = "source/Main.brs"
@@ -42,6 +48,57 @@ def assemble_source_members(members, compiled_entry, payload, receipt, host,
     return dict(sorted({**members, MAIN: compiled_entry, library.member: library.payload}.items()))
 
 
+def inventory_bytes(members):
+    """Proyecta una tabla reproducible sin guardar contenido ni artefactos."""
+    return {name: {"bytes": len(data), "sha256": sha(data)} for name, data in sorted(members.items())}
+
+
+def project_library_sources(revision, entries):
+    """Proyecta sólo las fuentes de la biblioteca bajo la política propia."""
+    members, portable = {}, {}
+    wrapper = "components/MainScene.xml"
+    wrapper_bytes = None
+    reserved = {name.casefold(): name for name in NESTED_REQUIRED | NESTED_BLOCKED | {wrapper}}
+    app_only = {name.casefold() for name in APP_MEMBERS - {"manifest"}}
+    for path, mode, kind in entries:
+        if not path.startswith(LIB_ROOT + "/"):
+            continue
+        name = path.removeprefix(LIB_ROOT + "/")
+        folded = name.casefold()
+        if folded in app_only or (folded in reserved and reserved[folded] != name):
+            raise ValueError("Misplaced or incorrectly cased embedded library member")
+        if name != wrapper and (not admitted(name) or name in NESTED_BLOCKED):
+            continue
+        if (mode, kind) != (b"100644", b"blob") or name in members:
+            raise ValueError("Expected regular unique embedded library sources")
+        remember_portable_member(name, portable)
+        data = blob(revision, path)
+        if name == wrapper:
+            if wrapper_bytes is not None:
+                raise ValueError("Duplicate transitional Scene declaration")
+            wrapper_bytes = data
+        else:
+            members[name] = data
+    if not NESTED_REQUIRED <= members.keys() or wrapper_bytes is None:
+        raise ValueError("Missing required embedded library source inputs")
+
+    # Reutiliza exactamente el filtro owned de XML y el factory sin Bridge.
+    factory = "source/VideoBridgeFactory.brs"
+    transformed = {NESTED_ROOT}
+    if factory in members:
+        transformed.add(factory)
+    with TemporaryDirectory(prefix="xpr-embedded-library-source-") as directory:
+        root = Path(directory)
+        for name, data in {**{name: members[name] for name in transformed}, wrapper: wrapper_bytes}.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        compose_owned_profile(revision, root, transformed)
+        for name in transformed:
+            members[name] = (root / name).read_bytes()
+    return dict(sorted(members.items()))
+
+
 def simulate_assembly(revision, node, toolchain):
     """Usa el flujo local y sólo un marcador sintético interno, no un artefacto externo."""
     preflight = prove_embedded_sources(revision, node, toolchain)
@@ -52,13 +109,12 @@ def simulate_assembly(revision, node, toolchain):
             if (mode, kind) != (b"100644", b"blob"):
                 raise ValueError("Expected regular app source members")
             members[path.removeprefix(APP_ROOT + "/")] = blob(revision, path)
-    with TemporaryDirectory(prefix="xpr-embedded-version-") as directory:
-        manifest = Path(directory) / "manifest"
-        manifest.write_bytes(members["manifest"])
-        version = roku_version(manifest.parent)
-        manifest.write_bytes(blob(revision, LIB_ROOT + "/manifest"))
-        if roku_version(manifest.parent) != version:
-            raise ValueError("Application and library manifest versions differ")
+    if members.keys() != HOST_MEMBERS:
+        raise ValueError("Expected the exact embedded host members before planning")
+    library_sources = project_library_sources(revision, entries)
+    version = roku_version_text(members["manifest"].decode("utf-8"))
+    if roku_version_text(library_sources["manifest"].decode("utf-8")) != version:
+        raise ValueError("Application and library manifest versions differ")
     entry = subprocess.run(
         [str(node), "--input-type=module", "-e", ENTRY_TRANSFORM], cwd=ROOT,
         input=members[MAIN], stdout=subprocess.PIPE, env=source_node_environment(),
@@ -76,6 +132,14 @@ def simulate_assembly(revision, node, toolchain):
         library_payload="SYNTHETIC_ONLY_NOT_ZIP", library_archive_present=False,
         package_generated=False, runtime="NOT_RUN", authorization="NOT_CONFERRED",
         source_preflight=preflight, member_sha256={name: sha(data) for name, data in assembly.items()},
+        planned_source_inventories={
+            "xupertv-app": inventory_bytes({**members, MAIN: entry}),
+            "xupertv-lib": inventory_bytes(library_sources),
+        },
+        planned_library_provider_files={
+            MANIFEST_PATH: sha(library_sources["manifest"]),
+            ROOT_PATH: sha(library_sources[NESTED_ROOT]),
+        },
     )
 
 

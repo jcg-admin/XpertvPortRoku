@@ -87,6 +87,7 @@ class EmbeddedSourceAssemblyTest(unittest.TestCase):
             [("xupertv-lib/src/manifest", b"120000", b"blob")],
             [("xupertv-lib/src/source/Main.brs", b"100644", b"blob")],
             [("xupertv-lib/src/components/libraryroot.xml", b"100644", b"blob")],
+            [("xupertv-lib/src/components/debugscreen.xml", b"100644", b"blob")],
         ):
             with self.subTest(entries=entries), self.assertRaises(ValueError):
                 project_library_sources(self.revision, entries)
