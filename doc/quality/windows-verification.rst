@@ -491,3 +491,39 @@ El probe compara patrones; no invoca SceneGraph nativo ni reproduce
 automáticamente las cuatro suites. Si el arnés heredado aborta antes
 de toda aserción con ``pipefail``, revisa los finales de línea de
 los guiones en una copia de diagnóstico, sin cambiar los originales.
+
+Modo de compatibilidad explícito
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El adaptador versionado trabaja con una copia desechable de las
+dependencias privadas. Verifica la huella conocida del procesador de
+brs 0.45.0 antes de modificar sólo esa copia. Busca los XML mediante
+un patrón relativo con ``cwd`` literal y usa separadores de glob en
+las rutas de scripts. Esto evita tratar caracteres del directorio como
+sintaxis del patrón. La dependencia original y ambos locks no cambian.
+
+En PowerShell, para un diagnóstico mínimo del mismo modo que usará el
+replay:
+
+.. code-block:: powershell
+
+   $BrsCli = Join-Path $BrsPackageRoot 'bin/cli.js'
+   $Adapter = (Resolve-Path 'tests/roku/run_scenegraph_brs.mjs').Path
+   & $Node tests/roku/check_scenegraph_prerequisite.mjs $BrsCli --adapter $Adapter
+   if ($LASTEXITCODE -ne 0) { throw 'Descubrimiento SceneGraph no verificado' }
+
+Desde Git Bash, con las rutas privadas habituales y salida nueva:
+
+.. code-block:: bash
+
+   export PATH="$private_node_home:$PATH"
+   export tools="$private_toolchain_root"
+   export results="$new_replay_results"
+   XPR_SCENEGRAPH_ADAPTER=on coverage=off bash tests/roku/replay_sessions.sh
+
+En ese modo el replay usa el mismo adaptador para la precondición y los
+casos, y verifica los códigos de salida y los conteos originales. No es
+modo de cobertura. Los tres guiones Bash tienen conversión de checkout
+LF limitada por ruta; no requiere cambios en Git global. El pase local
+con el adaptador no sustituye la reejecución nativa en Windows de las
+cuatro suites pendientes.
