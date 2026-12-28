@@ -12,13 +12,15 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red-transaction", "red-retry-scope", "green", "handoff", "red-context", "context"].includes(phase));
+assert.ok(source && brs && ["red-transaction", "red-retry-scope", "green", "handoff", "red-context", "context", "state-rejection-red", "state-rejection-green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/VideoPlayer/VideoPlayer.brs");
 const launch = routine(player, "PlayUrl");
 const playWrite = 'm.video.control = "play"';
 assert.equal(launch.split(playWrite).length, 2);
+const stateRejection = phase.startsWith("state-rejection-");
 const parts = [launch.replace(playWrite, "RecordPlayWrite()\n    " + playWrite)];
+parts.push(`function CheckStateObserverRejection() as Boolean\nreturn ${stateRejection}\nend function`);
 parts.push(`function CheckRendererHandoff() as Boolean\nreturn ${phase === "handoff"}\nend function`);
 parts.push(`function CheckQueuedNoticeContext() as Boolean\nreturn ${phase.endsWith("context")}\nend function`);
 parts.push(`function CheckContextRegistrationFallback() as Boolean\nreturn ${phase === "context"}\nend function`);
@@ -46,6 +48,7 @@ try {
   if (phase === "handoff") expected.push(...Array(4).fill("PASS"));
   if (phase.endsWith("context")) expected.push(phase === "red-context" ? "FAIL" : "PASS", phase === "red-context" ? "FAIL" : "PASS", "PASS");
   if (phase === "context") expected.push(...Array(3).fill("PASS"));
+  if (stateRejection) expected.push(phase.endsWith("-red") ? "FAIL" : "PASS", "PASS");
   const fails = expected.filter((mark) => mark === "FAIL").length;
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
