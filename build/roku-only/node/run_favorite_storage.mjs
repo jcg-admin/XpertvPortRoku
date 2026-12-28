@@ -15,8 +15,13 @@ function read(path, names) {
     return matched[0].replace('CreateObject("roRegistrySection", "jglcustoms")', "FixtureRegistry()");
   });
 }
+const home = "components/HomeScreen.brs";
+const names = ["FavLoad", "ItemCode", "IsLocked"];
+if (/^function HasValidCatalogIdentity\(/m.test(readFileSync(join(source, home), "utf8"))) {
+  names.push("HasValidCatalogIdentity");
+}
 const code = [
-  ...read("components/HomeScreen.brs", ["FavLoad", "ItemCode", "IsLocked"]),
+  ...read(home, names),
   ...read("source/ChannelUtilities.brs", ["SafeStr"]),
   ...["FavoriteStorageFixture.brs", "check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8")),

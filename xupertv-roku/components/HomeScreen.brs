@@ -778,10 +778,12 @@ sub FavLoad()
     arr = ParseJSON(reg.Read("favorites"))
     if arr = invalid or Type(arr) <> "roArray" then return
     for each it in arr
-        code = ItemCode(it)
-        if code <> "" and not IsLocked(it) and m.favs[code] = invalid
-            m.favList.Push(it)
-            m.favs[code] = it
+        if Type(it) = "roAssociativeArray" and HasValidCatalogIdentity(it)
+            code = ItemCode(it)
+            if code <> "" and not IsLocked(it) and m.favs[code] = invalid
+                m.favList.Push(it)
+                m.favs[code] = it
+            end if
         end if
     end for
 end sub
@@ -905,7 +907,7 @@ function ToggleFavItem(it as Object) as Boolean
     RefreshFavCategoryLabel()
     return added
 end function
-function HasValidHistoryIdentity(item as Object) as Boolean
+function HasValidCatalogIdentity(item as Object) as Boolean
     for each field in ["channelCode", "contentId", "id"]
         identityType = Type(item[field])
         if identityType = "roAssociativeArray" or identityType = "roArray" then return false
@@ -920,13 +922,13 @@ function HistoryItems() as Object
     safe = []
     for each item in items
         if Type(item) = "roAssociativeArray"
-            if HasValidHistoryIdentity(item) and not IsLocked(item) then safe.Push(item)
+            if HasValidCatalogIdentity(item) and not IsLocked(item) then safe.Push(item)
         end if
     end for
     return safe
 end function
 sub HistoryAdd(it as Object, kind as String)
-    if not HasValidHistoryIdentity(it) or IsLocked(it) then return
+    if not HasValidCatalogIdentity(it) or IsLocked(it) then return
     if kind = "live" and m.catIdx >= 0 and m.catIdx < m.categories.Count()
         if IsCatAdult(m.categories[m.catIdx]) then return
     end if

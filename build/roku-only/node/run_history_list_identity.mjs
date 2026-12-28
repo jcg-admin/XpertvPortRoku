@@ -18,6 +18,7 @@ function extract(filename, names) {
 }
 const home = "components/HomeScreen.brs";
 const names = ["HistoryItems","HistoryAdd","ItemCode","IsLocked"];
+if (/^function HasValidCatalogIdentity\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("HasValidCatalogIdentity");
 if (/^function HasValidHistoryIdentity\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("HasValidHistoryIdentity");
 const history = extract(home, names).join("\n");
 const registry = 'CreateObject("roRegistrySection", "jglcustoms")';
