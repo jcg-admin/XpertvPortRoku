@@ -30,7 +30,12 @@ APP_MEMBERS = frozenset({
     "images/icon_focus_hd.png", "images/icon_side_hd.png",
     "images/splash_hd.jpg", "images/splash_fhd.jpg",
 })
-APP_IDENTITIES = {name.casefold(): name for name in APP_MEMBERS}
+APP_BOOTSTRAP_PAIR = frozenset({
+    "components/BootstrapScene/BootstrapScene.brs",
+    "components/BootstrapScene/BootstrapScene.xml",
+})
+APP_ALLOWED_MEMBERS = APP_MEMBERS | APP_BOOTSTRAP_PAIR
+APP_IDENTITIES = {name.casefold(): name for name in APP_ALLOWED_MEMBERS}
 DEVELOPMENT_OMIT = frozenset({"rsc/intro.mp3", "components/Tasks/OtaKitTask.brs",
                               "components/Tasks/OtaKitTask.xml"})
 
@@ -129,7 +134,7 @@ def stage_owned_sources(revision, stage, *, development=False):
             descriptor = path
             continue
         if composed:
-            if root == APP_ROOT and name not in APP_MEMBERS:
+            if root == APP_ROOT and name not in APP_ALLOWED_MEMBERS:
                 raise ValueError(f"Incorrect composed source owner: {name}")
             remember_portable_member(name, identities)
         selected[name] = path
@@ -137,6 +142,12 @@ def stage_owned_sources(revision, stage, *, development=False):
     required = APP_MEMBERS if composed else {"manifest", "NOTICE.txt"}
     if not required <= selected.keys():
         raise ValueError("Missing owned manifest or notice or composed application member")
+    bootstrap_members = APP_BOOTSTRAP_PAIR & selected.keys()
+    if composed and bootstrap_members and bootstrap_members != APP_BOOTSTRAP_PAIR:
+        raise ValueError("Incomplete app bootstrap pair")
+    if composed and not development:
+        for member in bootstrap_members:
+            del selected[member]
     if composed and descriptor is None:
         raise ValueError("Missing composed library manifest")
     for name, origin in sorted(selected.items()):

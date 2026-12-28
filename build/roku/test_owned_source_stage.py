@@ -207,7 +207,7 @@ class OwnedSourceStageTest(unittest.TestCase):
                             continue
                         report = self.prepare(output, development=development)
                         self.assertFalse(report["package_generated"])
-                        if label == "pair":
+                        if label == "pair" and development:
                             self.assertEqual((output / xml).read_bytes(), xml_bytes)
                             self.assertEqual((output / script).read_bytes(), script_bytes)
                         else:
