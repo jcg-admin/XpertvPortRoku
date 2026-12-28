@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 
 internal static partial class Replay
 {
@@ -9,6 +10,31 @@ internal static partial class Replay
         bool result = IsHlsReady(playlist, bytes);
         if (result != expected) failures++;
         Console.WriteLine((result == expected ? "PASS " : "FAIL ") + label);
+    }
+
+    private static void VerifySegment(string label, string playlist, string path, bool expected)
+    {
+        bool passed = CheckSegment(playlist, path) == expected;
+        if (!passed) failures++;
+        Console.WriteLine((passed ? "PASS " : "FAIL ") + label);
+    }
+
+    private static void CheckPublication(string playlist)
+    {
+        string path = Path.GetTempFileName();
+        try
+        {
+            VerifySegment("Empty first segment is not ready", playlist, path, false);
+            byte[] payload = new byte[2256];
+            payload[0] = 0x47;
+            File.WriteAllBytes(path, payload);
+            using (File.Open(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+                VerifySegment("Locked nonempty segment is not ready", playlist, path, false);
+            VerifySegment("Transient lock release allows admission", playlist, path, true);
+            File.Delete(path);
+            VerifySegment("Missing segment is not ready", playlist, path, false);
+        }
+        finally { File.Delete(path); }
     }
 
     private static int Main()
@@ -36,6 +62,7 @@ internal static partial class Replay
             "#EXTM3U\n#EXTINF:1.5,\n# synthetic entry\nseg_00000.ts\n", 2049, true);
         Check("Accept a finite playlist with its available first segment", ready + "#EXT-X-ENDLIST\n", 2049, true);
         Check("End of an empty playlist does not indicate readiness", "#EXTM3U\n#EXT-X-ENDLIST\n", 2049, false);
+        CheckPublication(ready);
         return failures == 0 ? 0 : 1;
     }
 }

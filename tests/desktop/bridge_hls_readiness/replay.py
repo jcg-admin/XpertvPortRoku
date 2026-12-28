@@ -22,10 +22,20 @@ def main():
     stop = source.index("        private static bool IsHlsSessionCurrent(", start)
     declarations = output / "Declarations.cs"
     declarations.write_text(
-        "using System; internal static partial class Replay {\n"
+        "using System; using System.IO; internal static partial class Replay {\n"
         + source[start:stop] + "}\n",
         encoding="utf-8",
     )
+    loop_start = source.index("                    long segLen = 0;") if "                    long segLen = 0;" in source else -1
+    if loop_start >= 0:
+        loop_stop = source.index("                    if (IsHlsReady", loop_start)
+        admission = source[loop_start:loop_stop] + "return IsHlsReady(playlist, segLen);"
+    else:
+        assert "if (IsHlsReady(txt, firstSegPath))" in source
+        admission = "return IsHlsReady(playlist, firstSegPath);"
+    with declarations.open("a", encoding="utf-8") as handle:
+        handle.write("internal static partial class Replay { private static bool CheckSegment(string playlist, string firstSegPath) {"
+                     + admission + "}}")
     companion = bridge.with_name("BridgeHlsReadiness.cs")
     refs = sorted((sdk / "packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0").glob("*.dll"))
     dll = output / "Replay.dll"
