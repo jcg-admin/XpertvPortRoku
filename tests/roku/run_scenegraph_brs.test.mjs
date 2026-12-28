@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,8 +16,9 @@ test("discovers custom XML and runs its relative BrightScript in a literal root"
         mkdirSync(path.join(root, "components"));
         writeFileSync(path.join(root, "manifest"), "title=Test\nmajor_version=1\n");
         writeFileSync(path.join(root, "components", "Probe.xml"),
-            '<component name="Probe" extends="Group"><script type="text/brightscript" uri="Probe.brs" /></component>');
-        writeFileSync(path.join(root, "components", "Probe.brs"), "sub init()\n print \"component_init\"\nend sub\n");
+            '<component name="Probe" extends="Group"><script type="text/brightscript" uri="Probe.brs" /><script type="text/brightscript" uri="pkg:/components/ProbeHelper.brs" /></component>');
+        writeFileSync(path.join(root, "components", "Probe.brs"), "sub init()\n print ProbeHelper()\nend sub\n");
+        writeFileSync(path.join(root, "components", "ProbeHelper.brs"), 'function ProbeHelper()\n return "component_init"\nend function\n');
         const script = path.join(root, "Main.brs");
         writeFileSync(script, 'sub Main()\n node = CreateObject("roSGNode", "Probe")\n print node.subtype()\nend sub\n');
         const observed = spawnSync(process.execPath, [adapter, entry, "-r", root, script],
@@ -36,4 +37,27 @@ test("rejects a relative interpreter before launching it", () => {
     assert.equal(observed.status, 2);
     assert.match(observed.stderr, /absolute brs CLI/);
     assert.equal(observed.stdout, "");
+});
+
+test("rejects unsupported processor bytes without changing the supplied copy", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "xpr-brs-drift-"));
+    try {
+        const modules = path.join(root, "node_modules");
+        cpSync(path.resolve(path.dirname(entry), "..", ".."), modules, {
+            recursive: true,
+            filter: source => path.basename(source) !== ".bin",
+        });
+        const processor = path.join(modules, "brs", "lib", "componentprocessor", "index.js");
+        const changed = readFileSync(processor, "utf8") + "\n// fixture drift\n";
+        writeFileSync(processor, changed);
+        const copiedEntry = path.join(modules, "brs", "bin", "cli.js");
+        const result = spawnSync(process.execPath, [adapter, copiedEntry, "--version"],
+            { encoding: "utf8", timeout: 30000 });
+        assert.equal(result.status, 2);
+        assert.match(result.stderr, /Unsupported brs component processor bytes/);
+        assert.equal(result.stdout, "");
+        assert.equal(readFileSync(processor, "utf8"), changed);
+    } finally {
+        rmSync(root, {recursive: true, force: true});
+    }
 });
