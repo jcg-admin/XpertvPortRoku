@@ -1,6 +1,8 @@
 """Controles portables del ejecutor; no sustituyen Windows."""
 
+import json
 from pathlib import Path
+from types import SimpleNamespace
 import subprocess
 import tempfile
 import unittest
@@ -10,6 +12,46 @@ import media_executor as executor
 
 
 class MediaExecutorTest(unittest.TestCase):
+    def test_preparation_requires_exact_revision_and_records_proof(self):
+        revision = "a" * 40
+        manifest = b"synthetic manifest"
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            source = output / "tree"
+            git = output / "tools" / "git.exe"
+            record = {"stages": {}}
+
+            def compose(name, command, path, checkout, env, timeout):
+                self.assertEqual(name, "source")
+                self.assertIn(revision, command)
+                self.assertIn("development", command)
+                self.assertEqual(command[-1], str(source))
+                self.assertEqual(env["PATH"], str(git.parent))
+                source.mkdir(exist_ok=True)
+                (source / "manifest").write_bytes(manifest)
+                (path / "source-proof.json").write_text(json.dumps({
+                    "source_revision": revision, "source_profile": "development",
+                    "source_tree": "composed-roku", "native": "NOT_RUN",
+                    "network": False, "package_generated": False,
+                    "source_roots": ["xupertv-app/src", "xupertv-lib/src"],
+                    "files": {"manifest": executor.digest(manifest)},
+                }), encoding="utf-8")
+                return {"status": "PASS"}
+
+            with patch.object(executor, "capture", side_effect=compose):
+                executor.prepare_source(SimpleNamespace(expected_revision=revision),
+                                        str(git), record, output, {}, source)
+            self.assertEqual(record["source_proof"]["file"], "source-proof.json")
+
+            proof = output / "source-proof.json"
+            invalid = json.loads(proof.read_text(encoding="utf-8"))
+            invalid["source_revision"] = "b" * 40
+            proof.write_text(json.dumps(invalid), encoding="utf-8")
+            with patch.object(executor, "capture", return_value={"status": "PASS"}):
+                with self.assertRaisesRegex(ValueError, "Unbound"):
+                    executor.prepare_source(SimpleNamespace(expected_revision=revision),
+                                            str(git), record, output, {}, source)
+
     def test_stage_persists_bytes_and_exit(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)

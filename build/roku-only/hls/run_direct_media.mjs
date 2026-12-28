@@ -12,8 +12,14 @@ import { fileURLToPath } from "node:url";
 const run = promisify(execFile);
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const toolArgs = process.argv.slice(2);
+let sourceRoot = join(root, "xupertv-roku");
+if (toolArgs[0] === "--source") {
+  if (!toolArgs[1]?.trim()) throw Error("Expected a source root");
+  sourceRoot = resolve(toolArgs[1]);
+  toolArgs.splice(0, 2);
+}
 if (![1, 3].includes(toolArgs.length) || toolArgs.some(arg => !arg.trim())) {
-  throw Error("Usage: run_direct_media.mjs BRS [FFMPEG FFPROBE]");
+  throw Error("Usage: run_direct_media.mjs [--source ROOT] BRS [FFMPEG FFPROBE]");
 }
 const [brs, ffmpeg = "ffmpeg", ffprobe = "ffprobe"] = toolArgs;
 const work = mkdtempSync(join(tmpdir(), "xpr-avc-direct-"));
@@ -66,7 +72,7 @@ try {
     {path:"/fmp4/index.m3u8", format:"hls", transport:"hls_fmp4"},
     {path:"/progressive.ts", format:"ts", transport:"progressive_mpegts"},
   ];
-  const source = readFileSync(join(root,"xupertv-roku/components/VideoPlayer/VideoPlayer.brs"),"utf8");
+  const source = readFileSync(join(sourceRoot,"components/VideoPlayer/VideoPlayer.brs"),"utf8");
   const routine = source.match(/^function StreamFormatForUrl\([^\n]*\)[\s\S]*?^end function/im);
   assert.ok(routine);
   const probe = join(work,"probe");
@@ -401,7 +407,7 @@ try {
     });
     rangeRecords.push({key, ...response, accepted});
   }
-  const rangeProduct = readFileSync(join(root, "xupertv-roku/components/HomeScreen/CodecProbeTask/CodecProbeTask.brs"), "utf8");
+  const rangeProduct = readFileSync(join(sourceRoot, "components/HomeScreen/CodecProbeTask/CodecProbeTask.brs"), "utf8");
   const rangeRoutines = [...rangeProduct.matchAll(/^function (?:ValidateCodecContentRange|ParseCodecRangeInteger)\([^\n]*\)[\s\S]*?^end function/gmi)];
   assert.equal(rangeRoutines.length, 2);
   const rangeProgram = join(probe, "ranges.brs");
