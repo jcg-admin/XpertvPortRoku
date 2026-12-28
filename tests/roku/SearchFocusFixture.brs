@@ -83,6 +83,7 @@ sub Main()
         check_value("Intentionally cleared query is not submitted", 2, m.submitted.Count())
     end if
     if IncludeCatalogCancelCase() then CheckCatalogCancel(active)
+    if IncludeSearchButtonIndex() then CheckSearchButtonIndex(active)
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -106,4 +107,20 @@ sub CheckCatalogCancel(dialog as Object)
     check_value("Cancel leaves the current catalog requests and retry untouched", true, m.itemTask.control = "RUN" and m.catTask.control = "RUN" and m.vodFailedPage = 2)
     OnSearchClosed(MakeEvent(dialog, true))
     check_value("Duplicate close does not steal focus or change retained rows", true, m.top.focusCount = 1 and m.rawItems[0].contentId = "retained" and m.gridIdx = 0 and m.rowOffset = 2)
+end sub
+
+sub CheckSearchButtonIndex(dialog as Object)
+    m.searchDlg = dialog
+    m.searchCancel = false
+    m.searchTargetIdx = invalid
+    m.submitted = []
+    dialog.text = "new query"
+    for each index in [-1, 2]
+        dialog.close = false
+        OnSearchButton(MakeEvent(dialog, index))
+        check_value("Unmapped button index cannot close search: " + index.ToStr(), true, not dialog.close and not m.searchCancel and m.searchDlg <> invalid)
+    end for
+    OnSearchButton(MakeEvent(dialog, 0))
+    OnSearchClosed(MakeEvent(dialog, true))
+    check_value("The Search button still submits the current term on close", true, m.submitted.Count() = 1 and m.submitted[0] = "new query")
 end sub
