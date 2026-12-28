@@ -330,6 +330,14 @@ solo, no significa que faltó una fuente; versiones previas no incluyen
 la marca y una captura parcial puede perderla. La marca no contiene
 URL, identificadores, títulos ni credenciales.
 
+La captura descarta respuestas ECP recibidas después de su corte, igual
+que excluye de la cronología las líneas de consola que llegan fuera de
+la ventana. Un avance entre consultas no demuestra continuidad entre
+dos títulos ni reproducción física. En el producto, una alternativa
+VOD borra el error anterior sólo cuando consigue un temporizador con
+observador válido; si no hay alternativa o no se pudo programar,
+conserva el error del intento terminal para el diagnóstico.
+
 .. list-table::
    :header-rows: 1
 

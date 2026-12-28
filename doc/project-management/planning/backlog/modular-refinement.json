@@ -93,7 +93,8 @@
         ".agents/workspace/product-characterization/runs/coord-vod-start-and-feedback.json",
         ".agents/workspace/product-characterization/runs/coord-vod-portal-deadline.json",
         ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/receipt.json",
-        ".agents/workspace/product-characterization/runs/coord-vod-handoff-observation/receipt.json"
+        ".agents/workspace/product-characterization/runs/coord-vod-handoff-observation/receipt.json",
+        ".agents/workspace/product-characterization/runs/coord-vod-attempt-isolation/receipt.json"
       ],
       "kind": "workstream",
       "group": "media",

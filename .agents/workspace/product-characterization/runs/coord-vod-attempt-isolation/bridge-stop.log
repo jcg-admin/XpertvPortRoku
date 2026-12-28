@@ -1,0 +1,15 @@
+RED fixture extraction: CS1519
+GREEN portable C#5
+PASS Direct label
+PASS Deferred label and log
+PASS Ordered UI callbacks and CRLF
+PASS Direct log
+PASS Stop retires resources before publishing stopped presentation
+PASS Failed startup presentation rolls back the listener and session
+PASS Fresh start succeeds after presentation rollback
+PASS Failure before binding reports the port and skips rollback of unowned resources
+PASS A later bind can start without inheriting the earlier failure
+PASS STOP completed before replacement does not overwrite successor status
+PASS Queued STOP presentation does not overwrite successor status
+PASS Current STOP still shows idle status
+PASS Rejected STOP does not post a presentation

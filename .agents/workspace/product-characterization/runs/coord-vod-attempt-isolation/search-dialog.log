@@ -1,0 +1,38 @@
+RED
+PASS {"actual":"current","expected":"current","label":"Retired text does not mutate active query"}
+PASS {"actual":false,"expected":false,"label":"Retired button neither cancels nor closes active dialog"}
+PASS {"actual":0,"expected":0,"label":"Retired closure does not submit or focus"}
+PASS {"actual":true,"expected":true,"label":"Retired closure preserves active owner"}
+PASS {"actual":1,"expected":1,"label":"Active closure restores focus once"}
+PASS {"actual":1,"expected":1,"label":"Active closure submits latest query once"}
+PASS {"actual":3,"expected":3,"label":"Active closure removed all observers"}
+PASS {"actual":1,"expected":1,"label":"Active cancellation restores focus without search"}
+PASS {"actual":"final query","expected":"final query","label":"Closure submits current dialog text without waiting for queued text"}
+PASS {"actual":2,"expected":2,"label":"Intentionally cleared query is not submitted"}
+FAIL {"actual":false,"expected":true,"label":"A rejected buttonSelected observer cannot publish the modal"}
+FAIL {"actual":false,"expected":true,"label":"A rejected buttonSelected observer releases setup and keeps the catalog"}
+FAIL {"actual":false,"expected":true,"label":"A late close cannot submit or steal focus: buttonSelected"}
+FAIL {"actual":false,"expected":true,"label":"A rejected wasClosed observer cannot publish the modal"}
+FAIL {"actual":false,"expected":true,"label":"A rejected wasClosed observer releases setup and keeps the catalog"}
+FAIL {"actual":false,"expected":true,"label":"A late close cannot submit or steal focus: wasClosed"}
+PASS {"actual":true,"expected":true,"label":"Missing optional text watch does not prevent a usable modal"}
+PASS {"actual":true,"expected":true,"label":"Close still reads the query from the dialog snapshot"}
+GREEN
+PASS {"actual":"current","expected":"current","label":"Retired text does not mutate active query"}
+PASS {"actual":false,"expected":false,"label":"Retired button neither cancels nor closes active dialog"}
+PASS {"actual":0,"expected":0,"label":"Retired closure does not submit or focus"}
+PASS {"actual":true,"expected":true,"label":"Retired closure preserves active owner"}
+PASS {"actual":1,"expected":1,"label":"Active closure restores focus once"}
+PASS {"actual":1,"expected":1,"label":"Active closure submits latest query once"}
+PASS {"actual":3,"expected":3,"label":"Active closure removed all observers"}
+PASS {"actual":1,"expected":1,"label":"Active cancellation restores focus without search"}
+PASS {"actual":"final query","expected":"final query","label":"Closure submits current dialog text without waiting for queued text"}
+PASS {"actual":2,"expected":2,"label":"Intentionally cleared query is not submitted"}
+PASS {"actual":true,"expected":true,"label":"A rejected buttonSelected observer cannot publish the modal"}
+PASS {"actual":true,"expected":true,"label":"A rejected buttonSelected observer releases setup and keeps the catalog"}
+PASS {"actual":true,"expected":true,"label":"A late close cannot submit or steal focus: buttonSelected"}
+PASS {"actual":true,"expected":true,"label":"A rejected wasClosed observer cannot publish the modal"}
+PASS {"actual":true,"expected":true,"label":"A rejected wasClosed observer releases setup and keeps the catalog"}
+PASS {"actual":true,"expected":true,"label":"A late close cannot submit or steal focus: wasClosed"}
+PASS {"actual":true,"expected":true,"label":"Missing optional text watch does not prevent a usable modal"}
+PASS {"actual":true,"expected":true,"label":"Close still reads the query from the dialog snapshot"}
