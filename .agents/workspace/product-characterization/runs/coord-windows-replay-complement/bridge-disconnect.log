@@ -1,0 +1,3 @@
+Bridge_sha256=d621f349e238882d6b72b1eedd788d98827eb0bf47cb566c144b7c370c3d06c2
+PASS Empty client sees EOF without a response
+PASS GET /ping dispatch, JSON and EOF

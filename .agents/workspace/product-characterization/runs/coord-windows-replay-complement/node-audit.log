@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: discovers custom XML and runs its relative BrightScript in a literal root
+ok 1 - discovers custom XML and runs its relative BrightScript in a literal root
+  ---
+  duration_ms: 857.342683
+  type: 'test'
+  ...
+# Subtest: rejects a relative interpreter before launching it
+ok 2 - rejects a relative interpreter before launching it
+  ---
+  duration_ms: 45.542665
+  type: 'test'
+  ...
+# Subtest: rejects unsupported processor bytes without changing the supplied copy
+ok 3 - rejects unsupported processor bytes without changing the supplied copy
+  ---
+  duration_ms: 370.634248
+  type: 'test'
+  ...
+# Subtest: audits original inputs without starting or changing brs
+ok 4 - audits original inputs without starting or changing brs
+  ---
+  duration_ms: 71.487572
+  type: 'test'
+  ...
+# Subtest: require XML discovery even when the simulator exits zero
+ok 5 - require XML discovery even when the simulator exits zero
+  ---
+  duration_ms: 310.317013
+  type: 'test'
+  ...
+# Subtest: use an adapter only when passed explicitly and preserve failures
+ok 6 - use an adapter only when passed explicitly and preserve failures
+  ---
+  duration_ms: 439.40566
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1446.561383

@@ -1,0 +1,2 @@
+scenegraph_adapter=on; node_driver=private; physical=NOT_RUN
+PASS SCENEGRAPH_XML_DISCOVERY

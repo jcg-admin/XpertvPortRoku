@@ -1,0 +1,6 @@
+PASS {"actual":true,"expected":true,"label":"A repeated media list keeps ownership and the existing window"}
+FAIL {"actual":false,"expected":true,"label":"A gap-only refresh allows playable fallback media"}
+FAIL {"actual":false,"expected":true,"label":"A promoted alternate keeps its URL and own headers"}
+FAIL {"actual":false,"expected":true,"label":"With no usable alternate the proxy keeps the same absolute window"}
+PASS {"actual":true,"expected":true,"label":"A warm refresh with available media still preserves its gap"}
+FAILURES= 3
