@@ -9,9 +9,10 @@ end function
 sub Close()
     m.timeline.Push("close:" + m.top.error)
 end sub
-sub SendManifest(client as Object, body as String)
+function SendManifest(client as Object, body as String) as Boolean
     m.timeline.Push("send:" + body)
-end sub
+    return true
+end function
 function AccumulateAndBuild() as String
     m.requiresDirectMaster = m.testMaster
     m.directHandoffReason = m.testReason

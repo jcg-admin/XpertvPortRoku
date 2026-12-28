@@ -56,9 +56,10 @@ function Receive(bytes as Dynamic, offset as Integer, size as Integer) as Intege
 end function
 sub Close()
 end sub
-sub SendManifest(client as Object, body as String)
+function SendManifest(client as Object, body as String) as Boolean
     m.servedBody = body
-end sub
+    return true
+end function
 sub Main()
     m.failures = 0
     m.osdMode = "live"

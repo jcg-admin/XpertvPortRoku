@@ -120,9 +120,10 @@ sub ServeOne(c as Object)
             end for
         end if
         m.top.warmPrimaryNeedsNative = m.candIdx <> invalid and m.candIdx = 0 and (m.directHandoffReason = "warm_relative_segments_require_native" or m.directHandoffReason = "warm_target_requires_native")
-        if body <> "" then m.hasServedMedia = true
         m.hits = m.hits + 1
-        SendManifest(c, body)
+        complete = SendManifest(c, body)
+        ' Una escritura corta no prueba que se envió toda la ventana.
+        if complete and body <> "" then m.hasServedMedia = true
     end if
     c.Close()
     ' Permitir que el Video nativo resuelva las variantes del origen actual.
@@ -548,7 +549,7 @@ function FetchManifest(url as String, headers as Object) as String
     if Instr(1, body, "#EXTM3U") = 0 then return ""
     return body
 end function
-sub SendManifest(c as Object, body as String)
+function SendManifest(c as Object, body as String) as Boolean
     CRLF = Chr(13) + Chr(10)
     if body = ""
         out = "HTTP/1.1 503 Service Unavailable" + CRLF + "Content-Length: 0" + CRLF + "Connection: close" + CRLF + CRLF
@@ -566,7 +567,8 @@ sub SendManifest(c as Object, body as String)
     sent  = 0
     while sent < total
         n = c.Send(ba, sent, total - sent)
-        if n <= 0 then exit while
+        if n <= 0 or n > total - sent then return false
         sent = sent + n
     end while
-end sub
+    return true
+end function
