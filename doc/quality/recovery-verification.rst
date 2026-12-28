@@ -419,6 +419,14 @@ Si no se puede crear la tarea de Portal, la preparación termina con
 el estado ``transport_error`` sin enviar ninguna solicitud. Se verificaron
 cuatro controles dirigidos y 41 de regresión relacionados.
 
+Si el índice o la URL del aviso SRT VOD ya no coincide con la
+selección vigente, se descarta sin efectos. Se verificaron siete
+controles dirigidos y 64 de regresión local. En Portal, una respuesta
+de aplicación malformada no provoca renovación ni consume su
+intervalo de espera; se verificaron diez controles dirigidos y
+siete relacionados. Estas pruebas usan datos sintéticos y no
+acreditan ejecución física ni una renovación real.
+
 Matriz sintética para discriminar VOD
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
