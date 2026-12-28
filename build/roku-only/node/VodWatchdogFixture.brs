@@ -193,6 +193,7 @@ function Tern(condition as Boolean, yes as Dynamic, no as Dynamic) as Dynamic
 end function
 
 function BeginSyntheticRebuffer() as Dynamic
+    m.video.position = 0
     StartSyntheticVod()
     m.pendingVodSeek = 0
     m.video.position = 30
@@ -241,6 +242,7 @@ sub SendCurrentVodPosition(position as Integer, node = invalid as Dynamic)
     OnPosition({GetRoSGNode:source_node, node:node, GetData:state_data, data:position})
 end sub
 sub CheckAlternateProgressBudget()
+    m.video.position = 0
     m.pendingVodSeek = 0
     StartSyntheticVod()
     m.video.position = 5
@@ -259,6 +261,7 @@ sub CheckAlternateProgressBudget()
     SendCurrentVodPosition(26)
     check_value("Owned forward movement closes the completed alternate cycle", true, m.vodAltProbeClock = invalid and m.vodAltProbeGeneration = invalid)
 
+    m.video.position = 0
     StartSyntheticVod()
     m.video.position = 40
     m.vodAltProbeClock = {elapsed:7000}

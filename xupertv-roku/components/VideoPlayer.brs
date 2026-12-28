@@ -82,6 +82,7 @@ sub init()
     m.vodVariantIdx = 0
     m.vodProbeAttempt = 0
     m.vodFallbackTimer = invalid
+    m.vodStartupRetainedPosition = invalid
     m.vodWatchTimer = invalid
     m.vodWatchdogEnabled = true
     m.vodIgnoreTerminal = false
@@ -1837,7 +1838,12 @@ sub OnVideoState(event as Object)
             if previousState = "paused" and m.vodWatchTimer = invalid and m.vodSourceInstalled = true and m.video.position = 0
                 ArmVodWatchdog("startup")
             else if m.vodWatchTimer <> invalid and m.vodWatchTimer.watchKind <> "buffering"
-                if m.vodWatchTimer.watchKind <> "startup" or (m.video.position <> 0 and not resumePending)
+                retainedPosition = m.vodStartupRetainedPosition
+                newPosition = m.video.position <> 0
+                if retainedPosition <> invalid
+                    newPosition = m.video.position <> invalid and m.video.position > retainedPosition
+                end if
+                if m.vodWatchTimer.watchKind <> "startup" or (newPosition and not resumePending)
                     RetireVodWatchdog()
                 end if
             end if
@@ -2033,7 +2039,15 @@ sub OnPosition(event as Object)
         end if
     end if
     if m.osdMode = "vod" and m.vodWatchTimer <> invalid and m.video.state = "playing"
-        if m.vodWatchTimer.watchKind = "buffering" and m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial
+        if m.vodWatchTimer.watchKind = "startup" and m.vodStartupRetainedPosition <> invalid
+            if startupSeekBeforeNotice = invalid and m.vodStartupSeekAnchor = invalid and m.vodRetrySeek = invalid
+                if posn < m.vodStartupRetainedPosition
+                    m.vodStartupRetainedPosition = posn
+                else if posn > m.vodStartupRetainedPosition
+                    RetireVodWatchdog()
+                end if
+            end if
+        else if m.vodWatchTimer.watchKind = "buffering" and m.vodWatchTimer.vodGeneration = m.vodGen and m.vodWatchTimer.playbackAttempt = m.audioMenuPlaybackSerial
             if m.vodRebufferSeekTarget <> invalid
                 if m.vodRebufferSeekSample = invalid
                     ' Llegar al destino no acredita un avance en reproducción.
@@ -2048,7 +2062,7 @@ sub OnPosition(event as Object)
     end if
     if m.osdMode = "vod" and m.vodSourceInstalled = true and m.video.state = "playing" and m.vodPlaybackState = "PLAYBACK_PLAYING"
         if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen and m.playingBridge <> true and m.bridgeUsed <> true
-            if posn > 0 and startupSeekBeforeNotice = invalid and m.vodStartupSeekAnchor = invalid and m.vodRetrySeek = invalid
+            if posn > 0 and startupSeekBeforeNotice = invalid and m.vodStartupSeekAnchor = invalid and m.vodRetrySeek = invalid and m.vodStartupRetainedPosition = invalid
                 if m.pendingVodSeek = invalid or m.pendingVodSeek <= 0
                     sample = m.vodAltProbeProgress
                     if sample = invalid or sample.generation <> m.vodGen or sample.attempt <> m.audioMenuPlaybackSerial
@@ -2063,7 +2077,7 @@ sub OnPosition(event as Object)
             end if
         end if
     end if
-    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid
+    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid and m.vodStartupRetainedPosition = invalid
         ' La posición de Bridge puede ser relativa al inicio de su sesión.
         if m.playingBridge <> true and m.bridgeUsed <> true
             m.vodRetryProgress = { contentId:SafeStr(m.top.vodContentId), seriesId:SafeStr(m.top.vodSeriesContentId),

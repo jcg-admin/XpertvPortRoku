@@ -26,6 +26,10 @@ sub ArmVodWatchdog(kind as String)
     timer.repeat = false
     if not timer.ObserveField("fire", "OnVodWatchdog") then return
     if kind = "buffering" then m.vodRebufferPosition = m.video.position
+    if kind = "startup" and m.video.position <> invalid and m.video.position > 0
+        ' El nodo reutilizado puede conservar la posición de la fuente retirada.
+        m.vodStartupRetainedPosition = m.video.position
+    end if
     m.vodWatchTimer = timer
     timer.control = "start"
 end sub
@@ -33,6 +37,7 @@ end sub
 sub RetireVodWatchdog()
     timer = m.vodWatchTimer
     m.vodWatchTimer = invalid
+    m.vodStartupRetainedPosition = invalid
     m.vodStartupSeekAnchor = invalid
     m.vodStartupSeekSample = invalid
     m.vodRebufferPosition = invalid
@@ -49,6 +54,12 @@ sub OnVodWatchdog(event as Object)
     if not timer.IsSameNode(m.vodWatchTimer) then return
     if timer.vodGeneration <> m.vodGen or timer.playbackAttempt <> m.audioMenuPlaybackSerial then return
     startupSeekUnconfirmed = timer.watchKind = "startup" and m.vodStartupSeekAnchor <> invalid
+    startupPositionUnconfirmed = false
+    if timer.watchKind = "startup" and m.vodStartupRetainedPosition <> invalid
+        if m.video <> invalid
+            startupPositionUnconfirmed = m.video.position = invalid or m.video.position <= m.vodStartupRetainedPosition
+        end if
+    end if
     RetireVodWatchdog()
     if m.osdMode <> "vod" or m.video = invalid then return
     if m.vodPlaybackState = "PLAYBACK_FAILED" or m.vodPlaybackState = "PLAYBACK_CANCELLED" then return
@@ -65,10 +76,10 @@ sub OnVodWatchdog(event as Object)
     if m.video.content = invalid then return
     state = SafeStr(m.video.state)
     if timer.watchKind = "buffering" and state <> "buffering" and state <> "playing" then return
-    if state = "playing" and timer.watchKind = "startup" and m.video.position <> 0 and not startupSeekUnconfirmed then return
+    if state = "playing" and timer.watchKind = "startup" and m.video.position <> 0 and not startupSeekUnconfirmed and not startupPositionUnconfirmed then return
     if state = "paused" or state = "error" or state = "finished" or state = "closed" then return
     ' Sólo una ruta directa sin avance confirmado puede ceder al siguiente intento.
-    beforeAdvance = m.video.position = 0 or startupSeekUnconfirmed
+    beforeAdvance = m.video.position = 0 or startupSeekUnconfirmed or startupPositionUnconfirmed
     progress = m.vodRetryProgress
     if progress <> invalid and progress.position > 0 then beforeAdvance = false
     if beforeAdvance and (timer.watchKind = "startup" or timer.watchKind = "buffering")
