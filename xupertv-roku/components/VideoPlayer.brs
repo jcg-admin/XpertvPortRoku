@@ -912,7 +912,7 @@ sub StopPcBridge()
     m.bridgeStopTask = t
     t.control = "RUN"
 end sub
-function StreamFormatForUrl(url as String) as String
+function StreamFormatForUrl(url as String, fallback = "hls" as String) as String
     path = LCase(url)
     fragmentPos = Instr(1, path, "#")
     if fragmentPos > 0 then path = Left(path, fragmentPos - 1)
@@ -924,7 +924,7 @@ function StreamFormatForUrl(url as String) as String
     if Left(path, 2) = "//" then authorityStart = 3
     if authorityStart > 0
         pathStart = Instr(authorityStart, path, "/")
-        if pathStart = 0 then return "hls"
+        if pathStart = 0 then return fallback
         path = Mid(path, pathStart)
     end if
     if Right(path, 5) = ".m3u8" then return "hls"
@@ -933,7 +933,7 @@ function StreamFormatForUrl(url as String) as String
     if Right(path, 4) = ".mkv" then return "mkv"
     if Right(path, 3) = ".ts" then return "ts"
     if Right(path, 4) = ".ism" then return "smooth"
-    return "hls"
+    return fallback
 end function
 sub LaunchVodStream(url as String, headers as Dynamic, fmt as String)
     StopVodDurTask()
