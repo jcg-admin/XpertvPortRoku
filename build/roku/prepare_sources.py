@@ -99,7 +99,9 @@ def compose_owned_profile(revision, stage, inventory):
             if len(developers) != 1 or developers[0].get("id") != "debugScreen":
                 raise ValueError("Unexpected diagnostic scene composition")
             children.remove(developers[0])
-            scene.write(scene_path, encoding="utf-8", xml_declaration=True)
+            # Un flujo binario conserva LF incluso cuando el anfitrión usa CRLF.
+            with scene_path.open("wb") as target:
+                scene.write(target, encoding="utf-8", xml_declaration=True)
 
 
 def prepare_owned_stage(revision, output):
