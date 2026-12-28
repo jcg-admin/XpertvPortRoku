@@ -60,6 +60,20 @@ sub OnVodWatchdog(event as Object)
     if timer.watchKind = "buffering" and state <> "buffering" then return
     if state = "playing" and (timer.watchKind <> "startup" or m.video.position <> 0) then return
     if state = "paused" or state = "error" or state = "finished" or state = "closed" then return
+    ' Sólo una ruta directa sin avance confirmado puede ceder al siguiente intento.
+    beforeAdvance = m.video.position = 0
+    progress = m.vodRetryProgress
+    if progress <> invalid and progress.position > 0 then beforeAdvance = false
+    if beforeAdvance and (timer.watchKind = "startup" or timer.watchKind = "buffering")
+        if m.vodSourceInstalled = true and m.playingVod = true and m.playingBridge <> true and m.bridgeUsed <> true
+            if TryNextVodVariant("startup_timeout")
+                ' El relevo ya revocó los avisos de la fuente anterior.
+                m.video.control = "stop"
+                m.video.content = invalid
+                return
+            end if
+        end if
+    end if
     m.playingVod = false
     m.vodSourceInstalled = false
     SetVodPlaybackState("PLAYBACK_FAILED")

@@ -1,0 +1,7 @@
+PASS {"actual":true,"expected":true,"label":"Owned startup expiry schedules one admitted direct variant"}
+PASS {"actual":true,"expected":true,"label":"Outgoing renderer stops without reporting terminal failure"}
+PASS {"actual":true,"expected":true,"label":"Duplicate startup expiry cannot schedule another route"}
+PASS {"actual":true,"expected":true,"label":"Rebuffer at zero after prior advance stays terminal"}
+PASS {"actual":true,"expected":true,"label":"Initial buffering checks alternatives before reporting exhaustion"}
+PASS {"actual":true,"expected":true,"label":"Terminal access denial never schedules a replacement"}
+FAILURES= 0
