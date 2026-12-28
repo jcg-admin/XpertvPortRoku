@@ -12,7 +12,8 @@ namespace XuperTvBridge
             string scale = "scale=min(1920\\,iw):min(1080\\,ih)" +
                 ":force_original_aspect_ratio=decrease:force_divisible_by=2";
             // A 1080p, treinta cuadros respetan la tasa de macrobloques del nivel.
-            string cadence = "fps='if(gt(source_fps,0),min(source_fps,30),30)'";
+            // El fin de una fuente corta no debe perder su único cuadro.
+            string cadence = "fps='if(gt(source_fps,0),min(source_fps,30),30)':eof_action=pass";
             if (enc == "h264_qsv")
             {
                 return "-vf \"" + scale + "," + cadence + ",format=nv12\" -c:v h264_qsv -profile:v high -level 4.1 -preset veryfast -b:v 4500k -maxrate 6000k -bufsize 9000k -g 48";
