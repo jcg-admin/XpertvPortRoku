@@ -86,7 +86,12 @@ function TryHead(url as String, headers as Object, clock as Object) as String
         LogVodCdnResponse(code, "unknown")
         return "non_media"
     end if
-    mediaType = VodReadConsistentMime(msg.GetResponseHeadersArray())
+    responseHeaders = msg.GetResponseHeadersArray()
+    if code = 200 and VodHasExplicitZeroLength(responseHeaders)
+        LogVodCdnResponse(code, "unknown")
+        return "non_media"
+    end if
+    mediaType = VodReadConsistentMime(responseHeaders)
     isHtml = mediaType = "text/html" or mediaType = "application/xhtml+xml"
     isJson = mediaType = "application/json" or (Left(mediaType, 12) = "application/" and Right(mediaType, 5) = "+json")
     if isHtml or isJson
@@ -98,6 +103,30 @@ function TryHead(url as String, headers as Object, clock as Object) as String
     if m.attemptObservedFormat <> "" then mimeClass = m.attemptObservedFormat
     LogVodCdnResponse(code, mimeClass)
     return "accepted"
+end function
+
+function VodHasExplicitZeroLength(responseHeaders as Dynamic) as Boolean
+    if Type(responseHeaders) <> "roArray" then return false
+    empty = false
+    for each header in responseHeaders
+        if Type(header) <> "roAssociativeArray" or header.Count() <> 1 then return false
+        for each key in header
+            name = LCase(key)
+            ' La codificación de transferencia impide usar Content-Length como prueba.
+            if name = "transfer-encoding" then return false
+            if name = "content-length"
+                value = header[key]
+                if Type(value) <> "String" and Type(value) <> "roString" then return false
+                text = value.Trim()
+                if Len(text) = 0 then return false
+                for i = 1 to Len(text)
+                    if Mid(text, i, 1) <> "0" then return false
+                end for
+                empty = true
+            end if
+        end for
+    end for
+    return empty
 end function
 
 function VodReadConsistentMime(responseHeaders as Dynamic) as String
