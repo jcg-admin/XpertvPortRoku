@@ -41,7 +41,8 @@ class PublicVerificationTest(unittest.TestCase):
     def git(self, *args):
         return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
 
-    def run_entry(self, revision, *, model_native_python=False, model_status_failure=False):
+    def run_entry(self, revision, *, model_native_python=False, model_status_failure=False,
+                  review=False, simulated_merge=False):
         script = self.root / "build/ci/verify.sh"
         script.parent.mkdir(parents=True)
         script.write_bytes(ENTRY.read_bytes())
@@ -91,9 +92,16 @@ class PublicVerificationTest(unittest.TestCase):
             environment["PATH"] = str(git_dir) + os.pathsep + environment["PATH"]
         self.git("add", ".")
         self.git("commit", "-q", "-m", "Add verification fixture")
+        self.reviewed_head = self.git("rev-parse", "HEAD")
+        if simulated_merge:
+            tree = self.git("rev-parse", "HEAD^{tree}")
+            merge = self.git("commit-tree", tree, "-p", revision, "-p", self.reviewed_head,
+                             "-m", "Simulated platform merge")
+            self.git("checkout", "-q", "--detach", merge)
+        args = [revision, self.reviewed_head] if review else [revision]
         return subprocess.run(
-            ["sh", "-c", 'PYTHON="$1" sh "$2" "$3"', "test",
-             python, str(script), revision], cwd=self.root.parent, env=environment,
+            ["sh", "-c", 'PYTHON="$1"; export PYTHON; shift; sh "$@"', "test",
+             python, str(script), *args], cwd=self.root.parent, env=environment,
             capture_output=True, text=True, timeout=20,
         )
 
@@ -130,6 +138,29 @@ class PublicVerificationTest(unittest.TestCase):
             self.assertLess(result.stdout.index(control), result.stdout.index("plan check-plan"))
         self.assertNotIn("plan package ", result.stdout)
         self.assertNotIn("provision.sh ", result.stdout)
+
+    def test_pull_request_checks_head_from_unique_common_base(self):
+        tree = self.git("rev-parse", self.base + "^{tree}")
+        target = self.git("commit-tree", tree, "-p", self.base, "-m", "Target advanced")
+        result = self.run_entry(target, review=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("git_gate.py " + self.base + ".." + self.reviewed_head, result.stdout)
+        self.assertNotIn("git_gate.py " + target, result.stdout)
+        self.assertIn("plan check-plan ", result.stdout)
+
+    def test_pull_request_rejects_platform_merge_checkout(self):
+        result = self.run_entry(self.base, review=True, simulated_merge=True)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("checkout does not match the exact review head", result.stderr)
+        self.assertNotIn("python ", result.stdout)
+
+    def test_pull_request_rejects_unrelated_target(self):
+        tree = self.git("rev-parse", self.base + "^{tree}")
+        target = self.git("commit-tree", tree, "-m", "Unrelated target")
+        result = self.run_entry(target, review=True)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("unique common base", result.stderr)
+        self.assertNotIn("python ", result.stdout)
 
     @unittest.skipIf(os.name == "nt", "Linux model of Git Bash conversion")
     def test_uses_a_native_windows_python_path_via_the_shell_converter(self):
