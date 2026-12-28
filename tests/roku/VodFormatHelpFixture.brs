@@ -50,5 +50,17 @@ sub Main()
     m.vodErrorDetail = "untrusted fixture detail"
     RenderVodErrorPanel(panel)
     check_value("Unknown detail is neither echoed nor treated as measured timeout", true, IsDisplayed(panel, "Error al cargar contenido") and not IsDisplayed(panel, "untrusted fixture detail"))
+    panel.children = []
+    m.vodErrorCode = "https://fixture.invalid/video?token=SENTINEL"
+    m.vodErrorDetail = "http_503://fixture.invalid/?token=SENTINEL"
+    RenderVodErrorPanel(panel)
+    check_value("Unknown input never echoes an endpoint or token", true, not ContainsText(panel, "fixture.invalid") and not ContainsText(panel, "SENTINEL"))
     print "FAILURES="; m.failures
 end sub
+
+function ContainsText(panel as Object, fragment as String) as Boolean
+    for each child in panel.children
+        if Instr(1, SafeStr(child.text), fragment) > 0 then return true
+    end for
+    return false
+end function
