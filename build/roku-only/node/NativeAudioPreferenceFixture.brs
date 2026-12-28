@@ -113,6 +113,7 @@ sub Main()
     if CheckRegionalAudioConflict() then CheckNativeAudioRegionAlignment(signal)
     if CheckForeignAudioConflict() then CheckForeignTrackEvidence(signal)
     if CheckAudioRosterAnchor() then CheckUnanchoredTrackRoster(signal)
+    if CheckExplicitRosterLanguages() then CheckRosterLanguageTags(signal)
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -166,4 +167,23 @@ sub CheckUnanchoredTrackRoster(signal as Object)
     m.video.availableAudioTracks = [{Track:"current",Language:"und"}, {Track:"different",Language:"es-MX"}]
     OnAvailableAudioTracks(signal)
     check_value("An arriving explicit language can select its own current track ID", true, m.video.audioTrack = "different" and m.autoAudioPicked)
+end sub
+
+sub CheckRosterLanguageTags(signal as Object)
+    m.autoAudioPicked = false
+    m.video.audioTrack = "first"
+    m.video.availableAudioTracks = [{Track:"first", Language:"en"}, {Track:"second", Language:"fr"}, {Track:"third", Language:"und"}]
+    m.vodVariants = [{audioInfo:"eng,de,es-MX"}]
+    OnAvailableAudioTracks(signal)
+    check_value("French and German tags conflict despite the same ranking penalty", true, m.video.audioTrack = "first" and not m.autoAudioPicked)
+    m.autoAudioPicked = false
+    m.video.audioTrack = "first"
+    m.vodVariants = [{audioInfo:"eng,fra,es-MX"}]
+    OnAvailableAudioTracks(signal)
+    check_value("An explicit French alias can coexist with a known English anchor", true, m.video.audioTrack = "third" and m.autoAudioPicked)
+    m.autoAudioPicked = false
+    m.video.audioTrack = "first"
+    m.vodVariants = [{audioInfo:"eng,Director commentary,es-MX"}]
+    OnAvailableAudioTracks(signal)
+    check_value("A free-form label is not mistaken for a contradictory language tag", true, m.video.audioTrack = "third" and m.autoAudioPicked)
 end sub
