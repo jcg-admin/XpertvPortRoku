@@ -3545,8 +3545,13 @@ sub OnPlayerState(event as Object)
         if m.vodErrorActive then return
         m.vodErrorActive = true
         m.vodRetrySnapshot = m.player.CallFunc("GetVodRetrySnapshot")
+        detail = m.player.lastErrorDetail
         ClosePlayer()
-        ShowVodPlaybackError(true)
+        if detail = "vod_4k_not_supported"
+            ShowVodPlaybackError(true, detail)
+        else
+            ShowVodPlaybackError(true)
+        end if
     else if state = "error"
         m.switchingLive = false
         m.pendingLiveSave = invalid
@@ -3578,6 +3583,7 @@ sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
     m.vodErrorCode = Tern(formatError, "VOD-005", "VOD-002")
     m.top.recentVodErrors = AppendVodDiagnostic(m.top.recentVodErrors, formatError, detail)
     m.vodErrorChoice = 0
+    if formatError and detail = "vod_4k_not_supported" then m.vodErrorChoice = 1
     if m.vodDetailMode <> ""
         m.vodDetailOverlay.visible = true
         m.content.visible = false
