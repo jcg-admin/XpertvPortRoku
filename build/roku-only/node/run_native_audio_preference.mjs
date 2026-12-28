@@ -19,6 +19,7 @@ const player = read("components/VideoPlayer/VideoPlayer.brs");
 const metadata = read("components/VideoPlayer/audio/VodAudioPreference.brs");
 const standardFixture = readFileSync(new URL("NativeAudioPreferenceFixture.brs", import.meta.url), "utf8");
 const shapeFixture = new URL("../../../tests/roku/NativeAudioRosterShapeTests.brs", import.meta.url);
+const effective = phase === "effective";
 const numeric = phase.startsWith("numeric-");
 const shape = phase === "shape" || numeric;
 const duplicates = phase.startsWith("duplicates-");
@@ -44,9 +45,15 @@ const parts = [
   ...["AudioTokenPenalty", "SplitVodAudioMetadata"].map((name) => routine(metadata, name)),
   routine(read("source/ChannelUtilities.brs"), "SafeStr"),
   read("source/NativeAudioTracks.brs"),
+  ...(effective ? [
+    ...["GetAudioChoices", "VodMenuSourcePending", "VodVariantLabel", "LangName", "SingleLangName",
+      "OnAudioFormat", "OwnsVideoFormatEvent"].map(name => routine(player, name)),
+    standardFixture.split("sub Main()")[0],
+    readFileSync(new URL("EffectiveNativeAudioFixture.brs", import.meta.url), "utf8"),
+  ] : []),
   ...(shape ? [routine(player, "GetAudioChoices"),
     ...(player.includes("function VodMenuSourcePending(") ? [routine(player, "VodMenuSourcePending")] : []),
-    standardFixture.split("sub Main()")[0], readFileSync(shapeFixture, "utf8")] : [standardFixture]),
+    standardFixture.split("sub Main()")[0], readFileSync(shapeFixture, "utf8")] : effective ? [] : [standardFixture]),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
 const dir = mkdtempSync(join(tmpdir(), "xpr-native-audio-preference-"));
@@ -59,7 +66,11 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  if (shape) {
+  if (effective) {
+    assert.deepEqual(outcomes, Array(6).fill("PASS"));
+    assert.match(result.stdout, /^FAILURES= 0\s*$/m);
+    assert.equal((result.stdout.match(/^\[XuperAudio\] /gm) ?? []).length, 1);
+  } else if (shape) {
     assert.deepEqual(outcomes, [...Array(7).fill("PASS"), ...(numeric ? [phase === "numeric-red" ? "FAIL" : "PASS", "PASS", "PASS"] : [])]);
     assert.match(result.stdout, new RegExp(`FAILURES= ${phase === "numeric-red" ? 1 : 0}\\s*$`));
   } else {
