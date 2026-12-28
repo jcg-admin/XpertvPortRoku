@@ -88,6 +88,17 @@ class PublicVerificationTest(unittest.TestCase):
         self.assertIn("base", result.stderr.lower())
         self.assertNotIn("python ", result.stdout)
 
+    def test_rejects_an_annotated_tag_object_as_integration_base(self):
+        self.git("-c", "tag.gpgSign=false", "tag", "-a", "fixture-base",
+                 "-m", "Annotated fixture", self.base)
+        tag_oid = self.git("rev-parse", "refs/tags/fixture-base")
+        self.assertEqual(self.git("cat-file", "-t", tag_oid), "tag")
+        self.assertEqual(self.git("rev-parse", tag_oid + "^{commit}"), self.base)
+        result = self.run_entry(tag_oid)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("exact Git integration base", result.stderr)
+        self.assertNotIn("python ", result.stdout)
+
     def test_uses_existing_checks_and_never_calls_package(self):
         self.assertTrue(ENTRY.is_file(), "Missing portable public verification")
         result = self.run_entry(self.base)
