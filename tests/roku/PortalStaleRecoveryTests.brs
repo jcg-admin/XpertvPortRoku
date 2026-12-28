@@ -107,6 +107,7 @@ sub Main()
     RenewFailed("timeout_11s")
     check_value("Successful activation clears forced retry mode", true, m.retryTimer = invalid)
     if m.checkHttpRearm = true then CheckHttpRenewalRearm()
+    if m.checkBlankUser = true then CheckBlankUserRenewal()
     print "FAILURES=";m.failures
 end sub
 
@@ -127,4 +128,12 @@ sub CheckHttpRenewalRearm()
     m.actTask = FixtureNewTimer()
     OnRenewActive({owner:m.actTask, GetRoSGNode:FixtureEventNode, payload:{portalCodeList:[{portalCode:"test"}]}, GetData:FixtureEventData})
     check_value("Partial activation cannot replace user and rearms renewal", true, m.savedUser = "local-user" and m.retryTimer <> invalid and m.renewing = false)
+end sub
+
+sub CheckBlankUserRenewal()
+    retry = m.retryTimer
+    OnRetryTick({owner:retry, GetRoSGNode:FixtureEventNode})
+    m.actTask = FixtureNewTimer()
+    OnRenewActive({owner:m.actTask, GetRoSGNode:FixtureEventNode, payload:{userId:"   "}, GetData:FixtureEventData})
+    check_value("Blank activation user preserves the session and rearms renewal", true, m.savedUser = "local-user" and m.retryTimer <> invalid and not m.renewing)
 end sub
