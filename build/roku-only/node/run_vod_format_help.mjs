@@ -1,0 +1,32 @@
+/** Verifica el texto y las acciones del error VOD con nodos sintéticos. */
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const [source, brs] = process.argv.slice(2);
+assert.ok(source && brs, "Usage: run_vod_format_help.mjs <source> <brs>");
+const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
+const utils = readFileSync(join(source, "source/ChannelUtilities.brs"), "utf8");
+const render = home.match(/^sub RenderVodErrorPanel\([^\n]*\)[\s\S]*?^end sub/m);
+const safeStr = utils.match(/^function SafeStr\([^\n]*\)[\s\S]*?^end function/m);
+assert.ok(render && safeStr);
+const help = readFileSync(join(source, "source/HelpContent.brs"), "utf8");
+const work = mkdtempSync(join(tmpdir(), "xpr-vod-format-help-"));
+try {
+  const program = join(work, "Probe.brs");
+  const fixtures = ["VodFormatHelpFixture.brs", "check_value.brs"].map(name =>
+    readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));
+  writeFileSync(program, [render[0], safeStr[0], help, ...fixtures].join("\n"));
+  const result = spawnSync(resolve(brs), ["-r", work, program], {encoding:"utf8", timeout:15000});
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  process.stdout.write(result.stdout);
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]),
+    Array(4).fill("PASS"));
+  assert.match(result.stdout, /^FAILURES= 0\s*$/m);
+} finally {
+  rmSync(work, {recursive:true, force:true});
+}
