@@ -39,6 +39,7 @@ sub Main()
     MakeLiveBrowser()
     card = m.gridArea.children[0]
     check_value("Without an active player the preview describes the selected candidate", true, HasCardText(card, "Candidate") and HasCardText(card, "Sintonizar canal") and card.children[3].uri = "candidate-logo")
+    CheckPreviewPinOwnership()
     print "FAILURES="; m.failures
 end sub
 sub PreparePreview(protected as Boolean)
@@ -128,4 +129,28 @@ end sub
 sub RenderCategories()
 end sub
 sub RenderGrid()
+end sub
+
+sub CheckPreviewPinOwnership()
+    PreparePreview(true)
+    m.adultUnlocked = false
+    m.previewBtnIdx = 0
+    MakeLiveBrowser()
+    card = m.gridArea.children[0]
+    check_value("Revoked authorization exposes neither fullscreen nor a favorite action", true, HasCardText(card, "Vista previa activa") and HasCardText(card, "Favorito no disponible"))
+    Select_()
+    check_value("A formerly authorized adult category cannot promote after PIN is revoked", true, not m.liveFullscreen and m.opened.Count() = 0)
+    PreparePreview(false)
+    replacement = {channelCode:"active",name:"Replacement",isLock:true}
+    m.items = [replacement]
+    m.adultUnlocked = false
+    m.previewBtnIdx = 0
+    Select_()
+    m.previewBtnIdx = 1
+    Select_()
+    check_value("A locked replacement row with the same code blocks fullscreen and favorites", true, not m.liveFullscreen and m.opened.Count() = 0 and m.favList.Count() = 0)
+    PreparePreview(false)
+    m.livePreviewOwner = invalid
+    MakeLiveBrowser()
+    check_value("Missing favorite owner does not promise an action", true, HasCardText(m.gridArea.children[0], "Favorito no disponible"))
 end sub
