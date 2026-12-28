@@ -27,11 +27,29 @@ class PlanPackageTest(unittest.TestCase):
             text=True, timeout=15,
         ).strip()
 
-    def invoke(self, *args):
+    def invoke(self, *args, **environment):
         return subprocess.run(
-            ["sh", str(SCRIPT), *args], cwd=self.work, env=self.env,
+            ["sh", SCRIPT.as_posix(), *args], cwd=self.work, env=self.env | environment,
             capture_output=True, text=True, timeout=45,
         )
+
+    @unittest.skipIf(os.name == "nt", "Linux model of Git Bash temporary paths")
+    def test_plan_normalizes_native_temporary_directory(self):
+        tools = self.work / "fake host tools"
+        tools.mkdir()
+        uname = tools / "uname"
+        uname.write_bytes(b"#!/bin/sh\necho MINGW64_NT\n")
+        uname.chmod(0o755)
+        cygpath = tools / "cygpath"
+        cygpath.write_bytes(b'#!/bin/sh\n[ "$1" = -au ] && [ "$2" = -- ] || exit 3\n'
+                            b'printf "%s\\n" "$WORK"\n')
+        cygpath.chmod(0o755)
+        result = self.invoke("plan", self.revision,
+                             TMPDIR=r"D:\native temp", WORK=str(self.work),
+                             PATH=str(tools) + os.pathsep + os.environ["PATH"])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["source_revision"], self.revision)
+        self.assertEqual(list(self.work.iterdir()), [tools])
 
     def test_plan_shell_wrapper_keeps_lf_on_crlf_checkouts(self):
         attrs = subprocess.check_output(
