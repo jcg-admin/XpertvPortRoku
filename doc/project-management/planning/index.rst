@@ -21,6 +21,24 @@ conservan como procedencia; aplica :doc:`coordination-continuity`.
 planificación. Los esquemas de ejecución residen en ``.agents/schemas/``
 y referencian identificadores de planificación, sin redefinirlos.
 
+Responsabilidad y trazabilidad del incremento
+----------------------------------------------
+
+XPR-COORD-01 mantiene Product Backlog, Sprint Backlog, tablero y RTM
+a través del perfil Project Manager Agile, distinto de Documentación
+y Calidad. Conserva los registros antes y después de cada incremento,
+ligando criterio, evidencia, aceptación y paso siguiente. Los frentes
+técnicos preparan sus tareas; Calidad reproduce de manera independiente.
+Dirección conserva la decisión de alcance y aceptación. Las fuentes
+vigentes del Sprint y del desglose modular alimentan la RTM; no se
+crea otro tablero ni se cambia la población histórica.
+
+La `fe de erratas de PMI
+<https://www.pmi.org/-/media/pmi/documents/public/pdf/pmbok-standards/pg8-errata---second-printing.pdf#page=2>`_ para PMBOK 8 documenta el desglose del alcance ágil en el
+Product Backlog y su seguimiento iterativo. La `Guía Scrum <https://scrumguides.org/scrum-guide.html>`_ distingue
+el orden del Product Backlog del plan del Sprint Backlog. Se aplican
+como orientación, no como adopción formal de Scrum.
+
 .. toctree::
    :maxdepth: 1
 

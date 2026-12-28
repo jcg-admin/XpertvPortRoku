@@ -53,10 +53,12 @@
         ".agents/workspace/connection-lifecycle/runs/coord-display-mode-owner/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-live-status-notice/receipt.json",
         ".agents/workspace/connection-lifecycle/runs/coord-subtitle-delay-start/receipt.json",
-        ".agents/workspace/connection-lifecycle/runs/coord-vod-timeout-partial-catalog/receipt.json"
+        ".agents/workspace/connection-lifecycle/runs/coord-vod-timeout-partial-catalog/receipt.json",
+        "doc/project-management/planning/backlog/modular-refinement.json",
+        "doc/quality/recovery-verification.rst"
       ],
       "done": "Verificar autonomía del canal y carga manual del ZIP por Development Application Installer; sin Bridge obligatorio ni OTA.",
-      "residual": "Recuperación VOD, catálogo parcial y propiedad de tareas verificados localmente. P0: conservar las fronteras de recuperación. El arnés Windows pasó 362 aserciones en 92eb592d, sin heredar su aceptación en el próximo corte. La carga y el reemplazo manual de un ZIP autorizado, Live/VOD, audio, subtítulos y recuperación en Roku físico siguen pendientes.",
+      "residual": "Recuperación VOD, catálogo parcial y propiedad de tareas verificados localmente. P0: conservar las fronteras de recuperación. El arnés Windows pasó 362 aserciones en 92eb592d, sin heredar su aceptación en el próximo corte. La carga y el reemplazo manual de un ZIP autorizado, Live/VOD, audio, subtítulos y recuperación en Roku físico siguen pendientes. Siguiente objetivo de implementación, sin alterar el Sprint Goal autorizado: demostrar recuperación de Vivo ante cambio de manifiesto y primer avance VOD tras reanudación con controles sintéticos reproducibles. Confirmar continuidad del catálogo, diagnóstico Portal y audio efectivo en el mismo corte. Calidad reproduce de forma independiente y vincula por PBI, tarea y revisión. El siguiente recorrido físico requiere autorización separada y debe distinguir fuente, avance, audio y error; físico NOT_RUN en este incremento. Dependencia de la siguiente inspección: CI Git Bash en el corte exacto, con sus insumos y evidencia para Dirección. No heredar aceptación de otro corte.",
       "priority": "P0"
     },
     {
@@ -119,10 +121,11 @@
         ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/bridge-preflight.json",
         "doc/project-management/planning/quality/windows-desktop-partial.json",
         "doc/project-management/planning/quality/windows-desktop-resume.json",
-        "doc/project-management/planning/quality/windows-desktop-automated.json"
+        "doc/project-management/planning/quality/windows-desktop-automated.json",
+        "doc/project-management/planning/backlog/modular-refinement.json"
       ],
       "done": "Construir y verificar Bridge como producto net48 opcional, sin exigirlo para reproducción Roku.",
-      "residual": "Bridge propio 2.0.57: Restore y ResolveReferences offline aprobados en Linux con 12 referencias fijadas. La recepción complementaria d7566996 verifica 9 controles TCP del listener y 19 de sesión bajo .NET Framework en Windows; no se transfieren al Bridge vigente. El ejecutor offline de 8f524480 acredita 9 controles TCP y 31 de sesión en Windows, sin volver a contar los 28 históricos. Quedan cualificación del producto, WinForms, FFmpeg real y ejecución integral de sesión.",
+      "residual": "Bridge propio 2.0.57: Restore y ResolveReferences offline aprobados en Linux con 12 referencias fijadas. La recepción complementaria d7566996 verifica 9 controles TCP del listener y 19 de sesión bajo .NET Framework en Windows; no se transfieren al Bridge vigente. El ejecutor offline de 8f524480 acredita 9 controles TCP y 31 de sesión en Windows, sin volver a contar los 28 históricos. Quedan cualificación del producto, WinForms, FFmpeg real y ejecución integral de sesión. El incremento de retiro de candidato del listener aporta sólo evidencia sintética, TCP localhost y compilación net48; ejecutar el control Windows/net48 de propiedad de listener por separado, sin convertirlo en dependencia de Roku.",
       "priority": "P0"
     },
     {

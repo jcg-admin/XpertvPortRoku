@@ -8,6 +8,10 @@ Dirección mantiene a XPR-COORD-01 como responsable de coordinación e
 integración local. Se reutilizan agentes nativos con especialidades separadas
 de Roku, Desktop, Build, Calidad y Documentación. Las definiciones canónicas
 están en ``.agents/roles/README.md``; no requieren perfiles de proveedor.
+El perfil Project Manager Agile se asigna por separado de Documentación
+y Calidad; XPR-COORD-01 conserva la responsabilidad de las fuentes del
+Sprint y de la RTM, según :doc:`index`.
+
 Cada encargo utiliza una revisión de partida, rutas exclusivas, evidencia
 y criterios verificables. Ningún agente reactiva los despachos históricos.
 

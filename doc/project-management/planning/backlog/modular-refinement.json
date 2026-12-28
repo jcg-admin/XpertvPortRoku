@@ -25,16 +25,18 @@
       "entry": "La interfaz muestra AVC 1080p y 0:00 durante la carga; se observa VOD-002. Una etiqueta no prueba reproducción.",
       "done": "Distinguir resolución, transporte, entrega al nodo Video y primer avance. Confirmar imagen, audio y avance con una fuente compatible y autorizada; ante fallo, explicar la etapa comprobada y permitir reintento acotado.",
       "test": "Muestras sintéticas AVC/AAC: arranque, timeout, interrupción y reintento. Posteriormente, Roku físico con un caso autorizado y sólo eventos, códigos y tiempos.",
-      "residual": "El reloj de arranque conserva el plazo si Video informa playing sin avance; el mensaje diferencia inicio del video de resolución de fuente. Al vencer el inicio sin avance, se probó el relevo al siguiente candidato directo admitido, sin Bridge. El salto de reanudación no equivale a avance observado: queda distinguirlo del progreso real y reproducir VOD-002 en el equipo. Los HTTP 204/205 no aportan una fuente reproducible. La cronología separa intentos aunque el formato solicitado sea desconocido, sin atribuir primer cuadro. Una posición positiva que retiene el nodo al cambiar de fuente no confirma arranque ni habilita reanudar desde ese punto. Un salto manual antes de confirmar el arranque mantiene el plazo hasta observar avance después de llegar al destino. El plazo vencido antes de avanzar da paso a la siguiente ruta de la variante, si existe, antes de cambiar variante.",
+      "residual": "El reloj de arranque conserva el plazo si Video informa playing sin avance; el mensaje diferencia inicio del video de resolución de fuente. Al vencer el inicio sin avance, se probó el relevo al siguiente candidato directo admitido, sin Bridge. El salto de reanudación no equivale a avance observado: queda distinguirlo del progreso real y reproducir VOD-002 en el equipo. Los HTTP 204/205 no aportan una fuente reproducible. La cronología separa intentos aunque el formato solicitado sea desconocido, sin atribuir primer cuadro. Una posición positiva que retiene el nodo al cambiar de fuente no confirma arranque ni habilita reanudar desde ese punto. Un salto manual antes de confirmar el arranque mantiene el plazo hasta observar avance después de llegar al destino. El plazo vencido antes de avanzar da paso a la siguiente ruta de la variante, si existe, antes de cambiar variante. 13/13 dirigidos y 87/87 de regresión: reanudar en cola exige observar avance en la dirección solicitada. Siguiente: Separar el salto de reanudación del primer avance y capturar ambos por generación antes de adjudicar VOD-002.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/roku-engineering/runs/coord-vod-startup-fallback/seek-characterization.log",
         ".agents/workspace/roku-engineering/runs/coord-vod-startup-fallback/watchdog-handoff.log",
         ".agents/workspace/roku-engineering/runs/coord-vod-detail-veracity/timeout-copy-green.log",
-        ".agents/workspace/playback-lifecycle/runs/vod-startup-at-zero/zero-green.log"
+        ".agents/workspace/playback-lifecycle/runs/vod-startup-at-zero/zero-green.log",
+        "build/roku-only/node/run_vod_watchdog.mjs",
+        "build/roku-only/node/VodWatchdogFixture.brs"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
-      "disposition": "avance local trazable; sin imágenes versionadas ni aceptación física"
+      "disposition": "avance local trazable; sin imágenes versionadas ni aceptación física; ejecución: Roku Engineering (Video/VOD); evidencia local, cualificación nativa/física NOT_RUN para este incremento"
     },
     {
       "key": "lab-vod-buffering-overlay",
@@ -545,7 +547,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/Tasks/ManifestProxy.brs en el corte vigente.",
       "done": "Clasificar segmento ausente vs ventana expirada y acotar reintentos; preservar PTS, contexto y URL del manifiesto vigente.",
       "test": "Servidor local con 404 temporal, segmentos adelantados y restablecimiento; no contar ffprobe como recuperación Roku.",
-      "residual": "Un master inicial sin ventana propia se delega una vez a Video nativo. Quedan orden nativo de avisos, recargas superpuestas y continuidad física. ENDLIST implícito exige coincidencia de origen y último bloque aceptado, incluido el rango de bytes resuelto; no acredita reproducción física. Si no hay ventana local, una lista principal con mapa de inicio se delega íntegra a Video; no resuelve URI ni rangos por inferencia. La reconstrucción local fMP4, la selección de variantes y la reproducción en hardware quedan pendientes. Cuando un alterno promovido por TS cambia a master o mapa de inicio, se retienen la ventana y el contexto del alterno. Falta distinguir recuperación transitoria de ventana vencida; el plazo de transferencia no acredita caducidad. La secuencia decimal se conserva exactamente en el dominio Int64 con un margen acotado por la lista. Quedan validación nativa y continuidad física. La ventana local deslizante ya no anuncia EVENT. El manifiesto del origen y la entrega directa permanecen intactos. Una lista atrasada con secuencia verificable permite probar el alterno; un refresco repetido que llega al extremo mantiene el origen. La proyección local deja de publicar el desplazamiento inicial de una línea temporal ajena. Se conserva el manifiesto de origen. Un aumento del límite desde el propio origen no reemplaza el límite de la ventana. El proxy busca una alterna admisible y preserva la recuperación ya disponible. Una respuesta delta no fusionada ya no cambia el orden de segmentos. Se pide una lista completa o se conserva la ventana.",
+      "residual": "Un master inicial sin ventana propia se delega una vez a Video nativo. Quedan orden nativo de avisos, recargas superpuestas y continuidad física. ENDLIST implícito exige coincidencia de origen y último bloque aceptado, incluido el rango de bytes resuelto; no acredita reproducción física. Si no hay ventana local, una lista principal con mapa de inicio se delega íntegra a Video; no resuelve URI ni rangos por inferencia. La reconstrucción local fMP4, la selección de variantes y la reproducción en hardware quedan pendientes. Cuando un alterno promovido por TS cambia a master o mapa de inicio, se retienen la ventana y el contexto del alterno. Falta distinguir recuperación transitoria de ventana vencida; el plazo de transferencia no acredita caducidad. La secuencia decimal se conserva exactamente en el dominio Int64 con un margen acotado por la lista. Quedan validación nativa y continuidad física. La ventana local deslizante ya no anuncia EVENT. El manifiesto del origen y la entrega directa permanecen intactos. Una lista atrasada con secuencia verificable permite probar el alterno; un refresco repetido que llega al extremo mantiene el origen. La proyección local deja de publicar el desplazamiento inicial de una línea temporal ajena. Se conserva el manifiesto de origen. Un aumento del límite desde el propio origen no reemplaza el límite de la ventana. El proxy busca una alterna admisible y preserva la recuperación ya disponible. Una respuesta delta no fusionada ya no cambia el orden de segmentos. Se pide una lista completa o se conserva la ventana. 44/44 dirigidos y 131/131 de regresión: un cambio EXT-X-MAP o de lista maestra durante Vivo usa la señal de recuperación nativa existente. Siguiente: Reproducir la transición del proxy al nodo Video con origen controlado y verificar imagen y audio en Roku físico sólo con autorización.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/product-characterization/runs/coord-92eb-windows-acceptance/hls.log",
@@ -569,10 +571,12 @@
         ".agents/workspace/product-characterization/runs/coord-autonomy-ownership-wave/hls-range-green.log",
         ".agents/workspace/product-characterization/runs/coord-native-init-map/map-green.log",
         ".agents/workspace/product-characterization/runs/coord-native-init-map/delivery-green.log",
-        "build/roku-only/node/manifest_warm_topology.log"
+        "build/roku-only/node/manifest_warm_topology.log",
+        "build/roku-only/node/run_warm_live_terminal.mjs",
+        "build/roku-only/node/WarmLiveTerminalFixture.brs"
       ],
       "context": "xupertv-roku/components/Tasks/ManifestProxy.brs",
-      "disposition": "criterio local comprobado; alcance integral abierto"
+      "disposition": "criterio local comprobado; alcance integral abierto; ejecución: Roku Engineering (Media/Live); evidencia local, cualificación nativa/física NOT_RUN para este incremento"
     },
     {
       "key": "ts-proxy-transfer-lifetime",
@@ -753,7 +757,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
       "done": "La preferencia persiste; el ID efectivo, el formato observado y las pistas no pasan a otro contenido.",
       "test": "Dos fuentes con IDs iguales y pistas diferentes, cambio manual y preferencia desconocida.",
-      "residual": "El idioma explícito no español prevalece ante una etiqueta española contradictoria. No acredita preferencia regional estricta, compatibilidad de códec ni audibilidad nativa. La selección nativa no adivina el ordinal con la lista de interfaz incompleta; con tamaños iguales la correspondencia sigue siendo heurística. En los casos es-ES y es-MX, el idioma explícito prevalece sobre la descripción contradictoria y permite precisar el español genérico: 17 controles, no una regla universal de regiones ni de códecs. Una contradicción entre idiomas conocidos ya descarta la inferencia ordinal aun con listas del mismo tamaño. Audibilidad nativa pendiente.",
+      "residual": "El idioma explícito no español prevalece ante una etiqueta española contradictoria. No acredita preferencia regional estricta, compatibilidad de códec ni audibilidad nativa. La selección nativa no adivina el ordinal con la lista de interfaz incompleta; con tamaños iguales la correspondencia sigue siendo heurística. En los casos es-ES y es-MX, el idioma explícito prevalece sobre la descripción contradictoria y permite precisar el español genérico: 17 controles, no una regla universal de regiones ni de códecs. Una contradicción entre idiomas conocidos ya descarta la inferencia ordinal aun con listas del mismo tamaño. Audibilidad nativa pendiente. 10/10 dirigidos y 161/161 de regresión: se conserva la identidad efectiva numérica de la pista nativa. Siguiente: Confirmar pista efectiva y audio con una fuente autorizada y dispositivo; no inferir salida audible del arnés.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/product-characterization/runs/coord-recovery-ownership-intake/xpr-audio-ordinal-green.log",
@@ -775,10 +779,12 @@
         ".agents/workspace/product-characterization/runs/coord-vod-bounded-start-and-errors.json",
         ".agents/workspace/product-characterization/runs/coord-vod-source-before-video.json",
         ".agents/workspace/product-characterization/runs/coord-vod-portal-deadline.json",
-        ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/receipt.json"
+        ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/receipt.json",
+        "build/roku-only/node/run_native_audio_preference.mjs",
+        "tests/roku/NativeAudioRosterShapeTests.brs"
       ],
       "context": "xupertv-roku/components/VideoPlayer.brs",
-      "disposition": "preferencia VOD caracterizada; falta acreditar los cambios de pista y dueño en conjunto"
+      "disposition": "preferencia VOD caracterizada; falta acreditar los cambios de pista y dueño en conjunto; ejecución: Roku Engineering (Audio); evidencia local, cualificación nativa/física NOT_RUN para este incremento"
     },
     {
       "key": "subtitle-position-boundary",
@@ -836,16 +842,18 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/source/PortalSessionState.brs en el corte vigente.",
       "done": "Mantener la activación automática y contratos existentes; retirar propietarios anteriores tras renovación.",
       "test": "Transporte autorizado simulado: sesión reutilizada, renovación simultánea, cancelación y 401/403 sin evasión.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física. Una identidad vacía o no textual no reemplaza la sesión guardada en la renovación. Se conserva su reintento; no acredita transporte real. La tarea de renovación fallida pierde sus observadores antes de programar el reintento. El flujo de red real no fue ejecutado. El registro consumido libera sus observadores antes de entregar el control a la activación, incluso si no se puede crear esa tarea. El temporizador consumido desvincula su aviso antes de evaluar la respuesta de sesión. No cambió la política de reintento.",
+      "residual": "La verificación local se adjudica por separado de cualquier cualificación física. Una identidad vacía o no textual no reemplaza la sesión guardada en la renovación. Se conserva su reintento; no acredita transporte real. La tarea de renovación fallida pierde sus observadores antes de programar el reintento. El flujo de red real no fue ejecutado. El registro consumido libera sus observadores antes de entregar el control a la activación, incluso si no se puede crear esa tarea. El temporizador consumido desvincula su aviso antes de evaluar la respuesta de sesión. No cambió la política de reintento. 9/9 dirigidos y 35/35 de regresión: el indicador de actividad se retira si falla la preparación del temporizador y no queda reintento programado. Siguiente: Revisar en el recorrido autorizado que el estado terminal no aparente actividad; no confundirlo con indisponibilidad del servicio.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/portal-api/runs/consumed-retry-fire/green.log",
         ".agents/workspace/portal-api/runs/registration-handoff-observers/green.log",
         ".agents/workspace/portal-api/runs/failed-task-observers/green.log",
-        ".agents/workspace/portal-api/runs/blank-renewal-user/green.log"
+        ".agents/workspace/portal-api/runs/blank-renewal-user/green.log",
+        "build/roku-only/node/run_portal_retry_rearm.mjs",
+        "tests/roku/PortalRetryRearmTests.brs"
       ],
       "context": "xupertv-roku/source/PortalSessionState.brs",
-      "disposition": "avance local; renovación nativa pendiente"
+      "disposition": "avance local; renovación nativa pendiente; ejecución: Roku Engineering (Portal); evidencia local, cualificación nativa/física NOT_RUN para este incremento"
     },
     {
       "key": "portal-response-boundary",
@@ -1002,7 +1010,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-roku/components/HomeScreen.brs en el corte vigente.",
       "done": "Transformaciones puras para categorías, búsqueda y títulos; conservar orden, permisos y datos válidos.",
       "test": "Filas sintéticas válidas y malformadas, filtro del proveedor, control parental y restauración de selección.",
-      "residual": "Las imágenes de catálogo y el detalle de series se caracterizaron con datos mixtos. Quedan permisos, filtros y render completo. Los diagnósticos de VideoPlayer son evidencia separada de reproducción. Roku conserva el número real de capítulo (seriesNumber). La selección solicita el detalle por ID de temporada, conserva capítulos admitidos y descarta respuesta retirada; falta verificar el flujo y foco con datos autorizados en el equipo. La ficha conserva el capítulo por ID dentro de cada temporada en caché; el foco físico queda por verificar. Un ID de temporada repetido no separa los capítulos ya cargados ni causa otra petición. La ficha y la carga por temporada excluyen capítulos restringidos con la misma regla. Una temporada vacía no traslada el foco a una columna sin capítulos.",
+      "residual": "Las imágenes de catálogo y el detalle de series se caracterizaron con datos mixtos. Quedan permisos, filtros y render completo. Los diagnósticos de VideoPlayer son evidencia separada de reproducción. Roku conserva el número real de capítulo (seriesNumber). La selección solicita el detalle por ID de temporada, conserva capítulos admitidos y descarta respuesta retirada; falta verificar el flujo y foco con datos autorizados en el equipo. La ficha conserva el capítulo por ID dentro de cada temporada en caché; el foco físico queda por verificar. Un ID de temporada repetido no separa los capítulos ya cargados ni causa otra petición. La ficha y la carga por temporada excluyen capítulos restringidos con la misma regla. Una temporada vacía no traslada el foco a una columna sin capítulos. 11/11 dirigidos y 33/33 de regresión: un episodio sólo muestra «Sinopsis de la serie» si hereda ese texto; su sinopsis propia sigue siendo de episodio. Siguiente: Comprobar el detalle Películas/Series en el recorrido físico autorizado, con texto propio y heredado; no inferir cobertura de catálogo.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/roku-engineering/runs/coord-directplay-inputs/focus-green.log",
@@ -1014,10 +1022,12 @@
         ".agents/workspace/product-characterization/runs/coord-vod-detail-shape/red.log",
         ".agents/workspace/product-characterization/runs/coord-vod-detail-shape/green.log",
         ".agents/workspace/product-characterization/runs/coord-catalog-poster-shape/red.log",
-        ".agents/workspace/product-characterization/runs/coord-catalog-poster-shape/green.log"
+        ".agents/workspace/product-characterization/runs/coord-catalog-poster-shape/green.log",
+        "build/roku-only/node/run_vod_detail_title.mjs",
+        "tests/roku/VodDetailTitleFixture.brs"
       ],
       "context": "xupertv-roku/components/HomeScreen.brs",
-      "disposition": "avance local con criterio acotado; sin aceptación del incremento"
+      "disposition": "avance local con criterio acotado; sin aceptación del incremento; ejecución: Roku Engineering (Catálogo); evidencia local, cualificación nativa/física NOT_RUN para este incremento"
     },
     {
       "key": "application-state-restoration",
@@ -1220,7 +1230,7 @@
       "entry": "Caracterizar el contrato actual en xupertv-desktop/bridge/XuperTvBridge.cs en el corte vigente.",
       "done": "Aislar épocas, STOP y escritura en curso sin variar contrato de transporte ni crear dependencia Roku.",
       "test": "C# portable sobre selección, evento tardío y nuevo dueño; la prueba nativa residual pertenece a D02/R02.",
-      "residual": "La configuración del productor está separada; cierre interno y rechazo de trabajo con admisión capturada tras STOP verificados localmente. Quedan proceso, transporte completo y Windows reales. Stage 2 aporta Late Segment y Deadline portables en Windows; sin ejecutar net48 ni acreditar cierre nativo. El aviso diferido de STOP comprueba la época antes de mostrar espera; contrato HTTP preservado. No acredita WinForms nativo. Se difiere el reintento de limpieza por ruta hasta acreditar que no puede eliminar un directorio sucesor con el mismo nombre. No se incorpora ese cambio. El espacio privado distingue dos sesiones con el mismo SID dentro de un proceso. Sigue pendiente la limpieza segura entre instancias y la cualificación NTFS; no se habilitó el reintento. El arranque ya no borra carpetas de la raíz compartida. Se conserva el retiro ordinario de una sesión propia. Falta una política de huérfanos verificada y la prueba NTFS. El módulo TCP independiente posee el flujo y el cierre; WinForms conserva despacho y rutas. Loopback local no acredita el producto en Windows. La elección de dirección LAN anunciada no depende de WinForms; se mantienen loopback, prioridad y el listener. Interfaces dobles; falta validación nativa.",
+      "residual": "La configuración del productor está separada; cierre interno y rechazo de trabajo con admisión capturada tras STOP verificados localmente. Quedan proceso, transporte completo y Windows reales. Stage 2 aporta Late Segment y Deadline portables en Windows; sin ejecutar net48 ni acreditar cierre nativo. El aviso diferido de STOP comprueba la época antes de mostrar espera; contrato HTTP preservado. No acredita WinForms nativo. Se difiere el reintento de limpieza por ruta hasta acreditar que no puede eliminar un directorio sucesor con el mismo nombre. No se incorpora ese cambio. El espacio privado distingue dos sesiones con el mismo SID dentro de un proceso. Sigue pendiente la limpieza segura entre instancias y la cualificación NTFS; no se habilitó el reintento. El arranque ya no borra carpetas de la raíz compartida. Se conserva el retiro ordinario de una sesión propia. Falta una política de huérfanos verificada y la prueba NTFS. El módulo TCP independiente posee el flujo y el cierre; WinForms conserva despacho y rutas. Loopback local no acredita el producto en Windows. La elección de dirección LAN anunciada no depende de WinForms; se mantienen loopback, prioridad y el listener. Interfaces dobles; falta validación nativa. 13/13 sintéticos y 9/9 TCP localhost; net48 sólo compilación: se libera el candidato propio ante fallo de bind o STOP durante el relevo. Siguiente: Cualificar ciclo del listener en Windows/net48 por separado; conservar Bridge como complemento optativo, no bloqueo de autonomía Roku.",
       "acceptance": "not_granted",
       "evidence": [
         ".agents/workspace/product-characterization/runs/coord-92eb-windows-acceptance/bridge-lan.log",
@@ -1265,10 +1275,12 @@
         ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/session-portable.log",
         ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/session-net48.log",
         ".agents/workspace/product-characterization/runs/coord-target-duration-and-launch/stage-contract.log",
-        ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json"
+        ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json",
+        "tests/desktop/bridge_tcp_lifecycle/Replay.cs",
+        "tests/desktop/bridge_tcp_lifecycle/Loopback.cs"
       ],
       "context": "xupertv-desktop/bridge/XuperTvBridge.cs",
-      "disposition": "avance local con criterio acotado; sin aceptación del incremento"
+      "disposition": "avance local con criterio acotado; sin aceptación del incremento; ejecución: Desktop Engineering; evidencia local, cualificación nativa/física NOT_RUN para este incremento"
     },
     {
       "key": "installer-package-authority",

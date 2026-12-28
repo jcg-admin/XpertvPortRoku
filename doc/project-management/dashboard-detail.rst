@@ -1,6 +1,22 @@
 Actividades al 12 de diciembre de 2026
 ======================================
 
+Seguimiento del incremento modular
+-----------------------------------
+
+La revisión local ``527d970043cee04687a6eb2ac8c1c0017e2035b4``
+reprodujo el flujo sintético de Roku (362 aserciones), además de
+controles dirigidos de catálogo, audio, inicio VOD, Portal y
+recuperación de Vivo. Bridge se comprobó con dobles y TCP localhost;
+el arnés net48 sólo se compiló. Las cohortes no son aditivas.
+Consulta :doc:`/quality/recovery-verification` para la evidencia y
+:ref:`xpr-adaptive-planning` para la trazabilidad a PBI y tareas.
+
+Prioridad P0: reproducir el corte en CI Git Bash con su revisión e
+insumos exactos y dejar la evidencia a disposición de Dirección.
+La reproducción física sigue bloqueada hasta la autorización
+correspondiente. C06, Quality Gate y BLD07 no cambian de estado.
+
 .. note::
 
    Para la recepción Windows del 27 de diciembre, consulta

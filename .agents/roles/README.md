@@ -33,6 +33,8 @@ Referencias: [AGENTS.md](https://agents.md/),
 
 ## Perfiles de encargos
 
+- [Project Manager Agile](project-manager.md) · Coordinación
+
 Selecciona un perfil según el criterio del encargo, no según disponibilidad
 de un proveedor. Estos perfiles concretan los cinco roles siguientes y no
 conceden reservas, permisos ni capacidad adicionales.
