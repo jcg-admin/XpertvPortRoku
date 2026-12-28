@@ -11,11 +11,13 @@ function routine(data, symbol) {
   return matches[0][0];
 }
 
-const [source, brs] = process.argv.slice(2);
-assert.ok(source && brs, "Usage: node run_ts_audio_playback.mjs SOURCE BRS");
+const [source, brs, phase = "green"] = process.argv.slice(2);
+assert.ok(source && brs && ["red", "green"].includes(phase), "Usage: node run_ts_audio_playback.mjs SOURCE BRS");
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/TsAudioPlayback.brs");
 const parts = [
+  routine(player, "StartTsAudioProxy").replace('CreateObject("roSGNode", "TsAudioProxy")', "MakeTsProxyFixture()"),
+  ...(player.includes("sub FallBackFromTsProxy(") ? [routine(player, "FallBackFromTsProxy")] : []),
   ...["StopTsProxy", "OnTsProxyReady", "OnTsProxyError", "OnTsProxyTracks"]
     .map((name) => routine(player, name)),
   routine(read("source/ChannelUtilities.brs"), "SafeStr"),
@@ -32,9 +34,11 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  assert.deepEqual(outcomes, Array(8).fill("PASS"));
-  assert.match(result.stdout, /FAILURES= 0\s*$/);
-  console.log("SUMMARY 8 PASS 0 FAIL");
+  const expected = phase === "red" ? [...Array(8).fill("PASS"),"FAIL","FAIL","FAIL","PASS","FAIL","FAIL"] : Array(14).fill("PASS");
+  assert.deepEqual(outcomes, expected);
+  const failures = outcomes.filter((state) => state === "FAIL").length;
+  assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), "FAILURES= " + failures);
+  console.log(`SUMMARY ${outcomes.length - failures} PASS ${failures} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
