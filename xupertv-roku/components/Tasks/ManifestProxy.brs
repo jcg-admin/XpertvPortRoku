@@ -92,6 +92,12 @@ sub ServeOne(c as Object)
     if got
         m.top.coldNativeRequest = {}
         body = AccumulateAndBuild()
+        if body = "" and m.hasServedMedia <> true and not m.requiresDirectMaster and m.coldMasterAlternate <> invalid
+            m.top.coldNativeRequest = m.coldMasterAlternate
+            m.coldNativeHandoffPending = true
+            m.directHandoffReason = "master_playlist_requires_native"
+            m.requiresDirectMaster = true
+        end if
         if body <> "" and m.hasServedMedia <> true
             ' En el arranque, Roku conserva la base efectiva del origen.
             for each raw in body.Split(Chr(10))
@@ -138,6 +144,7 @@ function AccumulateAndBuild() as String
     gotAny = false
     m.directHandoffReason = ""
     m.warmLongAlternateUrl = ""
+    m.coldMasterAlternate = invalid
     publishedTarget = invalid
     if m.hasServedMedia = true and m.headerTpl <> invalid
         for each headerLine in m.headerTpl.Split(Chr(10))
@@ -163,7 +170,11 @@ function AccumulateAndBuild() as String
             ' Una delta no es una lista autónoma: faltan los segmentos omitidos.
             if deltaTag.IsMatch(body) then body = ""
             if IsHlsMasterPlaylist(body)
-                if idx = m.candIdx then m.directHandoffReason = "master_playlist_requires_native"
+                if idx = m.candIdx
+                    m.directHandoffReason = "master_playlist_requires_native"
+                else if m.hasServedMedia <> true and m.coldMasterAlternate = invalid
+                    if Type(curHeaders) = "roAssociativeArray" then m.coldMasterAlternate = {url:curUrl, headers:curHeaders}
+                end if
                 exit for
             end if
             if initMapTag.IsMatch(body)
