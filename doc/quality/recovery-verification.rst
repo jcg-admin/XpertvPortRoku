@@ -325,6 +325,23 @@ por separado; un PASS del arnés no sustituye ninguna de ellas:
   foco de la ficha conservada. Provoca por separado una falla de página
   posterior y confirma que las filas ya cargadas siguen navegables.
 
+Foco y sintonización en la guía Vivo incrustada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Con el foco en una acción de la vista previa, como Categorías, Arriba
+y Abajo no deben cambiar el canal seleccionado, la tarjeta ni el código
+del canal que se reproduce, ni iniciar otra solicitud. Ya en la lista
+de canales, las flechas sólo cambian el resaltado; OK solicita
+explícitamente la sintonización y respeta la protección por PIN.
+El alcance no incluye pantalla completa.
+
+La prueba local distingue foco, selección y solicitud con datos
+sintéticos. En una prueba física autorizada, registra por separado
+la acción, el cambio de tarjeta y la reproducción observada, sin
+identificar el canal ni incluir imágenes. Una discrepancia en el
+nombre mostrado no prueba que haya cambiado la señal. No se acredita
+un nuevo resultado físico.
+
 Diagnóstico si el VOD no presenta imagen
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
