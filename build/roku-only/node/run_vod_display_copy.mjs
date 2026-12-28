@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta texto productivo de ficha VOD con registros sintéticos. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
@@ -8,9 +9,9 @@ import {join, resolve} from "node:path";
 const [interpreter, phase] = process.argv.slice(2);
 assert.ok(["before", "after", "provider-synopsis"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (name) => readFileSync(new URL(name, root), "utf8");
-const home = "xupertv-roku/components/HomeScreen";
-const projection = "xupertv-roku/source/VodMetadataPresentation.brs";
+const read = (name) => readFileSync(rokuHarnessURL(name, root), "utf8");
+const home = "roku:/components/HomeScreen/HomeScreen";
+const projection = "roku:/source/VodMetadataPresentation.brs";
 function routine(path, name) {
   const found = read(path).match(new RegExp("^(sub|function) " + name
     + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
@@ -20,7 +21,7 @@ function routine(path, name) {
 const owner = phase === "before" ? home + ".brs" : projection;
 const program = [routine(home + ".brs", "VodSynopsis"), routine(owner, "VodSecondaryLine")];
 program.push(...["VodRawValue", "VodTextValue"].map((name) => routine(projection, name)));
-program.push(routine("xupertv-roku/source/ChannelUtilities.brs", "SafeStr"));
+program.push(routine("roku:/source/ChannelUtilities.brs", "SafeStr"));
 if (phase !== "before") {
   assert.match(read(home + ".xml"), /uri="pkg:\/source\/VodMetadataPresentation\.brs"/);
   program.push(routine(projection, "BuildVodSynopsis"));

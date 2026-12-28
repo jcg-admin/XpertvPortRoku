@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./node/roku_harness_source.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -11,7 +12,7 @@ const brs = process.env.XPR_BRS_ENTRY;
 test("renewal probe runs a non-executable brs JavaScript entry",
   { skip: !brs && "Set XPR_BRS_ENTRY to the locked brs cli.js" }, () => {
     const runner = fileURLToPath(new URL("run_renewal_error_owner_probe.mjs", import.meta.url));
-    const source = fileURLToPath(new URL("../../xupertv-roku/components/MainScene.brs", import.meta.url));
+    const source = fileURLToPath(rokuHarnessURL("roku:/components/MainScene.brs", new URL("../../", import.meta.url)));
     const dir = mkdtempSync(join(tmpdir(), "xpr-renewal-cli-"));
     try {
       const entry = join(dir, "brs entry.cjs");

@@ -1,0 +1,49 @@
+/** Resuelve rutas pkg de arneses sin fusionar árboles de distintas procedencias. */
+import {existsSync, statSync} from "node:fs";
+import {join, resolve} from "node:path";
+import {fileURLToPath, pathToFileURL} from "node:url";
+const isDirectory = path => existsSync(path) && statSync(path).isDirectory();
+const isFile = path => existsSync(path) && statSync(path).isFile();
+
+function sourceRoots(repo, explicit = process.env.XPR_ROKU_SOURCE_ROOT) {
+  if (explicit) {
+    const source = resolve(explicit);
+    if (!isFile(join(source, "manifest")) || !isFile(join(source, "source/Main.brs")) ||
+        !isDirectory(join(source, "components"))) throw new Error("Explicit Roku source must be a composed tree");
+    return [source];
+  }
+  const root = fileURLToPath(repo);
+  const app = join(root, "xupertv-app");
+  const lib = join(root, "xupertv-lib");
+  const legacy = join(root, "xupertv-roku");
+  const split = isDirectory(app) || isDirectory(lib);
+  if (split && isDirectory(legacy)) throw new Error("Mixed Roku source layouts");
+  if (split) {
+    const roots = [join(app, "src"), join(lib, "src")];
+    if (!roots.every(isDirectory)) throw new Error("Incomplete split Roku source layout");
+    return roots;
+  }
+  if (!isDirectory(legacy)) throw new Error("Missing Roku source layout");
+  return [legacy];
+}
+
+export function rokuHarnessURL(path, repo, {optional = false, explicit} = {}) {
+  if (!path.startsWith("roku:/")) return new URL(path, repo);
+  const relative = path.slice("roku:/".length);
+  if (!relative || relative.split("/").some(part => !part || part === "." || part === "..") ||
+      /[\\:\0]/.test(relative)) throw new Error("Invalid Roku package-relative path");
+  const roots = sourceRoots(repo, explicit);
+  const historical = /^components\/HomeScreen\/HomeScreen\.(brs|xml)$/.test(relative)
+    ? [relative.replace("/HomeScreen/HomeScreen.", "/HomeScreen.")] : [];
+  const candidates = relative === "manifest" && roots.length === 2 ? roots.slice(0, 1) : roots;
+  const paths = candidates.flatMap(root => [relative, ...historical].map(name => join(root, name))).filter(isFile);
+  if (paths.length === 1) return pathToFileURL(paths[0]);
+  if (paths.length > 1) throw new Error("Ambiguous Roku source path: " + relative);
+  if (optional) return undefined;
+  throw new Error("Missing Roku source path: " + relative);
+}
+
+// Las pruebas de arranque del intérprete sólo consumen archivos de la biblioteca.
+export function rokuHarnessLibraryPath(repo) {
+  return sourceRoots(repo).at(-1);
+}

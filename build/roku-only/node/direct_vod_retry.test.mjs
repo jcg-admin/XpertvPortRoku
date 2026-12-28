@@ -1,3 +1,4 @@
+import {rokuHarnessLibraryPath} from "./roku_harness_source.mjs";
 /** Verifica el lanzamiento del arnés sin depender de permisos POSIX. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -8,7 +9,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const runner = fileURLToPath(new URL("run_direct_vod_retry.mjs", import.meta.url));
-const source = fileURLToPath(new URL("../../../xupertv-roku", import.meta.url));
+const source = rokuHarnessLibraryPath(new URL("../../../", import.meta.url));
 
 test("launches the JavaScript CLI from a path with spaces and Unicode", () => {
   const lab = mkdtempSync(join(tmpdir(), "xpr vídeo prueba "));
@@ -22,7 +23,7 @@ const [flag, root, source] = process.argv.slice(2);
 assert.equal(flag, "-r");
 assert.equal(source, join(root, "probe.brs"));
 assert.match(readFileSync(source, "utf8"), /sub OnVideoState\\(/i);
-for (let i = 0; i < 6; i++) console.log("PASS {}");
+for (let i = 0; i < 10; i++) console.log("PASS {}");
 console.log("FAILURES= 0");
 `, {mode: 0o644});
     const result = spawnSync(process.execPath, [runner, source, cli], {
@@ -30,7 +31,7 @@ console.log("FAILURES= 0");
     });
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /SUMMARY 6 PASS 0 FAIL/);
+    assert.match(result.stdout, /SUMMARY 10 PASS 0 FAIL/);
   } finally {
     rmSync(lab, {recursive: true, force: true});
   }

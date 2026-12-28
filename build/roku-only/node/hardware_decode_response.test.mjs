@@ -1,3 +1,4 @@
+import {rokuHarnessLibraryPath} from "./roku_harness_source.mjs";
 /** Comprueba el arranque portable del ejecutor de capacidad de Video. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -8,7 +9,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const runner = fileURLToPath(new URL("run_hardware_decode_response.mjs", import.meta.url));
-const source = fileURLToPath(new URL("../../../xupertv-roku", import.meta.url));
+const source = rokuHarnessLibraryPath(new URL("../../../", import.meta.url));
 
 test("launches an interpreter JavaScript entry without a shell or executable bit", () => {
   const lab = mkdtempSync(join(tmpdir(), "xpr hardware launch "));

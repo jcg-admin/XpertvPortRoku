@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta el constructor real sobre nodos SceneGraph sintéticos. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
@@ -8,10 +9,10 @@ import {join, resolve} from "node:path";
 const [interpreter, phase] = process.argv.slice(2);
 assert.ok(["before", "after"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (path) => readFileSync(new URL(path, root), "utf8");
-const home = "xupertv-roku/components/HomeScreen";
-const module = "xupertv-roku/source/VodBadgeLayout.brs";
-const theme = "xupertv-roku/source/VisualTheme.brs";
+const read = (path) => readFileSync(rokuHarnessURL(path, root), "utf8");
+const home = "roku:/components/HomeScreen/HomeScreen";
+const module = "roku:/source/VodBadgeLayout.brs";
+const theme = "roku:/source/VisualTheme.brs";
 function routine(path, name) {
   const found = read(path).match(new RegExp("^function " + name
     + "\\([^\\r\\n]*\\)[\\s\\S]*?^end function", "m"));

@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Prueba los consumidores productivos sin abrir sockets. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
@@ -7,8 +8,8 @@ import {join, resolve} from "node:path";
 const [interpreter, phase] = process.argv.slice(2);
 assert.ok(["before", "after"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (name) => readFileSync(new URL(name, root), "utf8");
-const app = "xupertv-roku/";
+const read = (name) => readFileSync(rokuHarnessURL(name, root), "utf8");
+const app = "roku:/";
 const theme = "source/VisualTheme.brs";
 const owner = phase === "before" ? theme : "source/ManifestProxyEndpoint.brs";
 const port = read(app + owner).match(/^function PROXY_PORT\(\).*?end function$/im)?.[0];

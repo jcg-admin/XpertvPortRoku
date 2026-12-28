@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {dirname, join} from "node:path";
+import test from "node:test";
+import {pathToFileURL} from "node:url";
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
+
+test("resolves split app and lib by package path without mixing", t => {
+  const root = mkdtempSync(join(tmpdir(), "xpr-harness-roots-"));
+  t.after(() => rmSync(root, {recursive:true, force:true}));
+  const repo = pathToFileURL(root + "/");
+  const file = (path, value) => {
+    const target = join(root, path);
+    mkdirSync(dirname(target), {recursive:true});
+    writeFileSync(target, value);
+  };
+  const read = path => readFileSync(rokuHarnessURL("roku:/" + path, repo, {explicit:""}), "utf8");
+  file("xupertv-app/src/manifest", "app manifest");
+  file("xupertv-lib/src/manifest", "library descriptor");
+  file("xupertv-app/src/source/Main.brs", "app");
+  file("xupertv-lib/src/source/Shared.brs", "lib");
+  assert.equal(read("source/Main.brs"), "app");
+  assert.equal(read("source/Shared.brs"), "lib");
+  assert.equal(read("manifest"), "app manifest");
+  assert.throws(() => read("../secrets"), /Invalid Roku package-relative path/);
+  file("xupertv-app/src/source/Shared.brs", "collision");
+  assert.throws(() => read("source/Shared.brs"), /Ambiguous/);
+  file("xupertv-roku/components/HomeScreen.brs", "historic");
+  assert.throws(() => read("source/Shared.brs"), /Mixed/);
+  file("composed/manifest", "app manifest");
+  file("composed/source/Main.brs", "app");
+  file("composed/components/HomeScreen/HomeScreen.brs", "composed");
+  const options = {explicit:join(root, "composed")};
+  assert.equal(readFileSync(rokuHarnessURL("roku:/components/HomeScreen/HomeScreen.brs", repo, options), "utf8"), "composed");
+  assert.throws(() => rokuHarnessURL("roku:/source/Shared.brs", repo, options), /Missing Roku source path/);
+  rmSync(join(root, "xupertv-app"), {recursive:true});
+  rmSync(join(root, "xupertv-lib"), {recursive:true});
+  assert.equal(read("components/HomeScreen/HomeScreen.brs"), "historic");
+});

@@ -1,27 +1,28 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta agrupación productiva de temporadas con episodios sintéticos. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
-import {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [interpreter, phase] = process.argv.slice(2);
 assert.ok(["before", "after", "provider-episode"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (name) => readFileSync(new URL(name, root), "utf8");
-const home = "xupertv-roku/components/HomeScreen";
-const projection = "xupertv-roku/source/VodSeasonPresentation.brs";
+const read = (name) => readFileSync(rokuHarnessURL(name, root), "utf8");
+const home = "roku:/components/HomeScreen/HomeScreen";
+const projection = "roku:/source/VodSeasonPresentation.brs";
 function routine(path, name) {
   const found = read(path).match(new RegExp("^(sub|function) " + name
     + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
   assert.ok(found, name);
   return found[0];
 }
-const metadata = "xupertv-roku/source/VodMetadataPresentation.brs";
-const metadataSource = existsSync(new URL(metadata, root)) ? metadata : home + ".brs";
+const metadata = "roku:/source/VodMetadataPresentation.brs";
+const metadataSource = rokuHarnessURL(metadata, root, {optional:true}) !== undefined ? metadata : home + ".brs";
 const program = ["BuildVodSeasons", "EpisodeSeasonKey"].map((name) => routine(home + ".brs", name));
 program.push(...["VodTextValue", "VodRawValue"].map((name) => routine(metadataSource, name)));
-program.push(routine("xupertv-roku/source/ChannelUtilities.brs", "SafeStr"));
+program.push(routine("roku:/source/ChannelUtilities.brs", "SafeStr"));
 const providerEpisode = phase === "provider-episode";
 program.push(`function IncludeProviderEpisodeCase() as Boolean\nreturn ${providerEpisode}\nend function`);
 if (providerEpisode) {

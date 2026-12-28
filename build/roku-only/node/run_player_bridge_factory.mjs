@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta inicio/retiro del Puente con construcción sintética. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -7,8 +8,8 @@ import { join, resolve } from "node:path";
 const [brs, phase] = process.argv.slice(2);
 assert.ok(["start-red", "stop-red", "owner-red", "green", "bounded", "observer-red", "observer-green"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (p) => readFileSync(new URL(p, root), "utf8");
-const player = read("xupertv-roku/components/VideoPlayer/VideoPlayer.brs");
+const read = (p) => readFileSync(rokuHarnessURL(p, root), "utf8");
+const player = read("roku:/components/VideoPlayer/VideoPlayer.brs");
 const blocks = ["TryStartVodViaBridge", "StopPcBridge"].map((name) => {
   const routine = player.match(new RegExp("^sub " + name + "\\([^\\n]*\\n[\\s\\S]*?^end sub", "m"))?.[0];
   assert.ok(routine, name);
@@ -16,8 +17,8 @@ const blocks = ["TryStartVodViaBridge", "StopPcBridge"].map((name) => {
 });
 if (["owner-red", "green", "bounded", "observer-red", "observer-green"].includes(phase)) {
   assert.doesNotMatch(player, /CreateObject\("roSGNode", "BridgeTask"\)|PcBridge_LoadHost\(/);
-  assert.match(read("xupertv-roku/components/VideoPlayer/VideoPlayer.xml"), /pkg:\/source\/VideoBridgeFactory\.brs/);
-  const hostSource = read("xupertv-roku/source/VideoBridgeFactory.brs");
+  assert.match(read("roku:/components/VideoPlayer/VideoPlayer.xml"), /pkg:\/source\/VideoBridgeFactory\.brs/);
+  const hostSource = read("roku:/source/VideoBridgeFactory.brs");
   const host = hostSource.match(/^function ReadVideoBridgeHost\(\)[^\n]*\n[\s\S]*?^end function/m)?.[0];
   assert.ok(host);
   blocks.push(host);

@@ -1,3 +1,4 @@
+import {rokuHarnessURL} from "./roku_harness_source.mjs";
 /** Ejecuta la composición real de categorías con nodos SceneGraph sintéticos. */
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
@@ -7,8 +8,8 @@ import {join, resolve} from "node:path";
 const [interpreter, phase] = process.argv.slice(2);
 assert.ok(["before", "after"].includes(phase));
 const root = new URL("../../../", import.meta.url);
-const read = (path) => readFileSync(new URL(path, root), "utf8");
-const screen = "xupertv-roku/components/SettingsScreen";
+const read = (path) => readFileSync(rokuHarnessURL(path, root), "utf8");
+const screen = "roku:/components/SettingsScreen";
 const program = [];
 function append(path, names) {
   for (const name of names) {
@@ -21,7 +22,7 @@ function append(path, names) {
 append(screen + ".brs", ["onKeyEvent"]);
 if (phase === "after") {
   assert.match(read(screen + ".xml"), /uri="pkg:\/source\/SettingsOptionNavigation\.brs"/);
-  append("xupertv-roku/source/SettingsOptionNavigation.brs", ["NextVisibleSettingsOption"]);
+  append("roku:/source/SettingsOptionNavigation.brs", ["NextVisibleSettingsOption"]);
 }
 const lab = mkdtempSync(join(tmpdir(), "xpr-settings-option-"));
 try {
