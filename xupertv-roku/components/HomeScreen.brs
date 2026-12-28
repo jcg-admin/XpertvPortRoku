@@ -2559,7 +2559,7 @@ sub RenderVodPlayableDetail(g as Object)
     SetupVodDetailPoster(poster, item, data, 400, 600)
     title = g.CreateChild("Label")
     title.translation = [560, 104] : title.width = 1190 : title.height = 76
-    title.text = SafeStr(item.name) : title.font = ThemeFont(42, true) : title.color = THEME_TEXT()
+    title.text = VodDetailTitle(item, data) : title.font = ThemeFont(42, true) : title.color = THEME_TEXT()
     title.ellipsisText = "..."
     meta = g.CreateChild("Label")
     meta.translation = [560, 180] : meta.width = 1190 : meta.height = 38
@@ -2622,7 +2622,7 @@ sub RenderVodSeriesDetail(g as Object)
     SetupVodDetailPoster(poster, item, data, 260, 390)
     title = g.CreateChild("Label")
     title.translation = [410, 96] : title.width = 1340 : title.height = 68
-    title.text = SafeStr(item.name) : title.font = ThemeFont(38, true) : title.color = THEME_TEXT()
+    title.text = VodDetailTitle(item, data) : title.font = ThemeFont(38, true) : title.color = THEME_TEXT()
     meta = g.CreateChild("Label")
     meta.translation = [410, 164] : meta.width = 1340 : meta.height = 34
     meta.text = VodSecondaryLine(item, data) : meta.font = ThemeFont(18, false) : meta.color = THEME_ACCENT_LT()

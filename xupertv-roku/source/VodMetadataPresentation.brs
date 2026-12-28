@@ -125,3 +125,29 @@ function VodSecondaryLine(item as Object, data as Dynamic) as String
     end for
     return out
 end function
+
+function VodDetailTitle(item as Dynamic, detail as Dynamic) as String
+    if Type(item) = "roAssociativeArray"
+        title = FirstVodTitleText(item)
+        if title <> "" then return title
+    end if
+    if Type(detail) = "roAssociativeArray"
+        if Type(item) = "roAssociativeArray" and item.contentId <> invalid and detail.contentId <> invalid
+            if FormatJson(item.contentId) <> FormatJson(detail.contentId) then return "Sin título"
+        end if
+        title = FirstVodTitleText(detail)
+        if title <> "" then return title
+    end if
+    return "Sin título"
+end function
+function FirstVodTitleText(source as Object) as String
+    for each field in ["name", "title"]
+        value = source[field]
+        kind = LCase(Type(value))
+        if kind = "string" or kind = "rostring"
+            text = value.Trim()
+            if text <> "" then return text
+        end if
+    end for
+    return ""
+end function
