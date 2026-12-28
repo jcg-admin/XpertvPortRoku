@@ -14,6 +14,7 @@ function ClassifyPortalEnvelope(response as Dynamic) as Object
     resultType = LCase(Type(resultCode))
     ' Sólo texto y enteros representan un código de aplicación.
     if resultType = "string" or resultType = "rostring"
+        if resultCode.Trim() = "" then return {errorCode: "invalid_response", successful: false}
         return {errorCode: "", successful: resultCode = "0"}
     end if
     if resultType = "integer" or resultType = "roint" or resultType = "longinteger" or resultType = "rolonginteger"
