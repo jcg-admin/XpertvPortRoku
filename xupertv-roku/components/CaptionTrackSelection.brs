@@ -70,6 +70,18 @@ sub ApplySubChoice(it as Object)
         if m.probeTask <> invalid or m.bridgeTask <> invalid or m.vodFallbackTimer <> invalid then return
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
     end if
+    if m.osdMode = "vod" and it.kind = "srt"
+        ' Una fila de otro título no es dueña de la pista ni del Video actual.
+        idxType = Type(it.idx)
+        if idxType <> "Integer" and idxType <> "roInt" and idxType <> "LongInteger" and idxType <> "roLongInteger" then return
+        if Type(m.vodSubs) <> "roArray" then return
+        if it.idx < 0 or it.idx >= m.vodSubs.Count() then return
+        current = m.vodSubs[it.idx]
+        if Type(current) <> "roAssociativeArray" then return
+        urlType = Type(current.url)
+        if urlType <> "String" and urlType <> "roString" then return
+        if current.url = "" or current.url <> it.url then return
+    end if
     if it.kind = "off"
         m.subLangIdx = -1
         m.nativeSubTrack = ""
