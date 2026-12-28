@@ -114,6 +114,7 @@ sub Main()
     end for
     CheckPlayingOwnership()
     CheckForeignPlayer()
+    if IncludeFourKTerminal() then CheckFourKTerminalDetail()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -153,4 +154,17 @@ sub CheckPlayingOwnership()
     timer = m.watchTimer
     NotifyOwnedPlayer(notification)
     check_value("Current playing stops the startup timer and commits the channel", true, m.recoveryState = "PLAYING" and m.recoveryWasPlaying and not m.switchingLive and m.watchTimer = invalid and timer.control = "stop" and m.saveCalls = 1)
+end sub
+
+sub CheckFourKTerminalDetail()
+    PrepareVodFailure()
+    m.player.state = "nocodec"
+    m.player.lastErrorDetail = "vod_4k_not_supported"
+    NotifyOwnedPlayer({GetData:ReadState, data:"nocodec"})
+    check_value("The owned format failure carries its measured 4K detail into the catalog", true, m.vodErrorActive and m.vodErrorCode = "VOD-005" and m.vodErrorDetail = "vod_4k_not_supported" and m.playerCloses = 1)
+    check_value("The 4K notice initially focuses the catalog action", 1, m.vodErrorChoice)
+    PrepareVodFailure()
+    m.player.state = "nocodec"
+    NotifyOwnedPlayer({GetData:ReadState, data:"nocodec"})
+    check_value("A generic format failure keeps retry initially selected", true, m.vodErrorCode = "VOD-005" and m.vodErrorChoice = 0)
 end sub

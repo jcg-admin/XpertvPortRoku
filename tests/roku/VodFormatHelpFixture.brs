@@ -68,6 +68,14 @@ sub Main()
     m.vodErrorDetail = "vod_timeout_initial_probe"
     RenderVodErrorPanel(panel)
     check_value("Initial probe expiry does not blame an alternate source", true, IsDisplayed(panel, "No se pudo comprobar la fuente a tiempo") and IsDisplayed(panel, "VOD-002"))
+    if IncludeFourKHelp()
+        panel.children = []
+        m.vodErrorCode = "VOD-005"
+        m.vodErrorDetail = "vod_4k_not_supported"
+        RenderVodErrorPanel(panel)
+        check_value("The known 4K detail explains that no compatible option was found", true, IsDisplayed(panel, "No se encontró una opción compatible") and ContainsText(panel, "4K") and IsDisplayed(panel, "VOD-005"))
+        check_value("The 4K notice offers the catalog without promising a variant or requiring Bridge", true, ContainsText(panel, "Volver al catálogo") and not ContainsText(panel, "Bridge") and not ContainsText(panel, "vod_4k_not_supported"))
+    end if
     print "FAILURES="; m.failures
 end sub
 

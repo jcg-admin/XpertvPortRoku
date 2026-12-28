@@ -12,9 +12,10 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "red-retired-terminal", "red-playing", "foreign-red", "green", "home-retry"].includes(phase), "Usage: node run_vod_terminal_error.mjs SOURCE BRS");
+assert.ok(source && brs && ["red", "red-retired-terminal", "red-playing", "foreign-red", "green", "home-retry", "four-k-terminal"].includes(phase), "Usage: node run_vod_terminal_error.mjs SOURCE BRS");
 const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
 const theme = readFileSync(join(source, "source/VisualTheme.brs"), "utf8");
+const fourK = phase === "four-k-terminal";
 const retry = phase === "home-retry";
 const fixture = readFileSync(new URL("VodTerminalErrorFixture.brs", import.meta.url), "utf8");
 const startVod = retry ? routine(home, "StartVodPlayback") : "";
@@ -28,6 +29,7 @@ if (retry) {
   }
 }
 const parts = [
+  `function IncludeFourKTerminal() as Boolean\nreturn ${fourK}\nend function`,
   ...["OnPlayerState", "ShowVodPlaybackError", "HandleVodErrorKey", "IsLiveSection"]
     .map((name) => routine(home, name)),
   routine(theme, "Tern"),
@@ -38,7 +40,7 @@ const parts = [
     fixture.replace(routine(fixture, "Main"), "").replace(routine(fixture, "StartVodPlayback"), ""),
     readFileSync(new URL("VodHomeRetryFixture.brs", import.meta.url), "utf8")] : [fixture
     .replace(phase === "red" || phase === "red-retired-terminal" ? "    CheckPlayingOwnership()" : "\0", "")
-    .replace(["foreign-red", "green"].includes(phase) ? "\0" : "    CheckForeignPlayer()", "")]),
+    .replace(["foreign-red", "green", "four-k-terminal"].includes(phase) ? "\0" : "    CheckForeignPlayer()", "")]),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-terminal-"));
@@ -55,10 +57,11 @@ try {
     ...Array(8).fill("PASS"),
     ...Array(3).fill(phase === "red" ? "FAIL" : "PASS"),
     ...Array(3).fill("PASS"),
-    ...Array(3).fill(["green", "foreign-red", "red-playing"].includes(phase) ? "PASS" : "FAIL"),
+    ...Array(3).fill(["green", "foreign-red", "red-playing", "four-k-terminal"].includes(phase) ? "PASS" : "FAIL"),
     ...(phase === "red-playing" ? ["FAIL", "FAIL", "PASS"] :
-      ["green", "foreign-red"].includes(phase) ? ["PASS", "PASS", "PASS"] : []),
-    ...(["green", "foreign-red"].includes(phase) ? [phase === "foreign-red" ? "FAIL" : "PASS"] : []),
+      ["green", "foreign-red", "four-k-terminal"].includes(phase) ? ["PASS", "PASS", "PASS"] : []),
+    ...(["green", "foreign-red", "four-k-terminal"].includes(phase) ? [phase === "foreign-red" ? "FAIL" : "PASS"] : []),
+    ...(fourK ? Array(3).fill("PASS") : []),
   ];
   assert.deepEqual(outcomes, expected);
   const failed = expected.filter((status) => status === "FAIL").length;
