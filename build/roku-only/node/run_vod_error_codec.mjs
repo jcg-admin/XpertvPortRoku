@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "diagnosis-red", "diagnosis-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "diagnosis-red", "diagnosis-green", "history-red", "history-green"].includes(phase),
   "Usage: node run_vod_error_codec.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -21,6 +21,7 @@ const read = (...names) => {
   return readFileSync(available[0], "utf8");
 };
 const diagnose = phase.startsWith("diagnosis-");
+const history = phase.startsWith("history-");
 const parts = diagnose
   ? [routine(read("components/VideoPlayer.brs"), "IsFormatError"),
     routine(read("source/ChannelUtilities.brs"), "SafeStr"),
@@ -28,6 +29,20 @@ const parts = diagnose
   : [routine(read("components/HomeScreen.brs"), "ShowVodPlaybackError"),
     readFileSync(new URL("vod_error_codec_fixture.brs", import.meta.url), "utf8")];
 parts.push(readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
+if (!diagnose && parts[0].includes("AppendVodDiagnostic(")) {
+  parts.push(routine(read("source/DebugStatusPresentation.brs"), "AppendVodDiagnostic"));
+}
+if (history) {
+  if (phase === "history-green") {
+    const xml = read("components/HomeScreen.xml");
+    assert.match(xml, /<field id="recentVodErrors" type="array"/);
+    assert.match(xml, /uri="pkg:\/source\/DebugStatusPresentation\.brs"/);
+  }
+  const main = parts[1].indexOf("sub Main()");
+  assert.ok(main > 0);
+  parts[1] = parts[1].slice(0, main) + readFileSync(
+    new URL("../../../tests/roku/VodDiagnosticHistoryTests.brs", import.meta.url), "utf8");
+}
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
 try {
   const program = join(dir, "probe.brs");
@@ -38,7 +53,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const expected = diagnose
+  const expected = history ? [...Array(4).fill(phase === "history-red" ? "FAIL" : "PASS"), "PASS"] : diagnose
     ? [...Array(4).fill(phase === "diagnosis-red" ? "FAIL" : "PASS"), ...Array(6).fill("PASS")]
     : [phase === "red" ? "FAIL" : "PASS", ...Array(4).fill("PASS")];
   assert.deepEqual(outcomes, expected);
