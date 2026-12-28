@@ -347,7 +347,13 @@ previa pública que sigue activa. La lista indica «Cargando canales»
 sin mostrar filas ni acciones de la categoría anterior; OK en la
 vista previa no actúa mientras la carga está pendiente. Esta prueba
 local cubrió 17 controles, sin cambiar los casos de vista protegida,
-sin dueño, pantalla completa o respuesta vacía o fallida.
+sin dueño o pantalla completa.
+
+Si la categoría consultada responde vacía o con error, se conserva la
+vista previa pública cuando coincide con el dueño activo y se ocultan
+las acciones anteriores. En error, OK reintenta esa misma categoría,
+sin pedir una nueva sintonización. Se verificaron 22 controles dirigidos
+y 29 de regresión de casos relacionados, sin ejecución física.
 
 La prueba local distingue foco, selección y solicitud con datos
 sintéticos. En una prueba física autorizada, registra por separado
@@ -380,6 +386,13 @@ las señales depuradas de formato, intento de salida y código
 numérico de Video. Omite consola sin filtrar, URL, encabezados,
 cuentas e identificadores de títulos. No reinstales sólo para recoger
 este diagnóstico.
+
+Si una sonda alternativa del intento vigente responde que el recurso
+no es un medio, ese resultado no reemplaza una clasificación previa
+de error de formato del decodificador. Un rechazo de acceso sigue
+siendo terminal. El cambio se limita a la alternativa del intento
+vigente y conserva sus límites. Se verificaron 12 controles dirigidos
+y 120 de regresión local.
 
 Matriz sintética para discriminar VOD
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -542,6 +555,14 @@ debe poder abrir el archivo en modo compartido y leer al menos un byte.
 Si el archivo no se puede leer temporalmente, el inicio sigue pendiente
 según el sondeo y plazo existentes. Esta comprobación no valida el
 contenido del segmento ni acredita decodificación o comportamiento NTFS.
+
+
+Un primer segmento TS de hasta 2048 bytes puede admitirse únicamente
+si la lista está cerrada, el segmento se puede leer y sus paquetes
+cumplen la alineación y sincronía TS. Con una lista abierta se
+mantiene el umbral anterior. El control incluyó un segmento sintético
+de 1504 bytes generado por FFmpeg. No acredita una sesión Windows:
+su ejecución nativa permanece NOT_RUN.
 
 La salida por software se probó con video sintético: 1080p60 se redujo
 a 30 fps con AVC High 4.1 y AAC estéreo. Las cadencias 29.97, 25
