@@ -1092,9 +1092,20 @@ function RetryLiveLicenseFallback() as Boolean
     return true
 end function
 function IsFormatError() as Boolean
+    if m.video.HasField("errorInfo")
+        info = m.video.GetField("errorInfo")
+        if Type(info) = "roAssociativeArray"
+            category = LCase(SafeStr(info.category).Trim())
+            if category = "http" or category = "drm" then return false
+        end if
+    end if
     msg = LCase(SafeStr(m.video.errorMsg))
-    if Instr(1, msg, "unsupported") > 0 then return true
-    if Instr(1, msg, "format") > 0 then return true
+    ' Una falla de red o licencia no acredita incompatibilidad del contenido.
+    for each phrase in ["unsupported format", "unsupported stream format", "unsupported media format",
+        "unsupported audio", "unsupported video", "unsupported codec", "unknown media format",
+        "format is not supported", "format not supported", "codec is not supported", "codec not supported"]
+        if Instr(1, msg, phrase) > 0 then return true
+    end for
     return false
 end function
 sub OnStreamError(event as Object)
