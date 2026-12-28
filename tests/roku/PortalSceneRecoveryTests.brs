@@ -2,6 +2,14 @@ function FixtureScene() as Dynamic
     return m.scene
 end function
 
+function FixtureHasField(name as String) as Boolean
+    return m.DoesExist(name)
+end function
+
+function FixtureSameScene(node as Object) as Boolean
+    return m.nodeId = node.nodeId
+end function
+
 function SafeStr(value as Dynamic) as String
     if value = invalid then return ""
     if Type(value) = "roAssociativeArray" then return ""
@@ -60,7 +68,7 @@ sub Main()
     check_value("Detached response yields no data or pending renewal", true, result = invalid and status.renewing = false)
     check_value("Detached response does not consume retry cooldown", 0, m.registry.writes)
 
-    scene = {sessionStale:false}
+    scene = {sessionStale:false, HasField:FixtureHasField}
     m.top.scene = scene
     Api_ParseOp(refused, status)
     check_value("First attached refusal can still request recovery", true, scene.sessionStale and status.renewing)
@@ -117,5 +125,30 @@ sub Main()
         result = Api_ParseOp("{""returnCode"":""fixture_expired""}", status)
         check_value("Detached expiry preserves an existing pending status", true, result = invalid and status.renewing and m.registry.writes = 1)
     end if
+    if m.checkSignalOwner then CheckSignalOwner(refused)
     print "FAILURES=";m.failures
+end sub
+
+sub CheckSignalOwner(refused as String)
+    child = {nodeId:"library", sessionStale:false, HasField:FixtureHasField}
+    host = {nodeId:"host", sessionStale:false, librarySignalOwner:child, HasField:FixtureHasField, IsSameNode:FixtureSameScene}
+    m.top.scene = host
+    m.registry.timestamp = invalid
+    m.registry.writes = 0
+    status = {renewing:false}
+    result = Api_ParseOp(refused, status)
+    check_value("Embedded signal reaches library owner only", true, result = invalid and child.sessionStale and not host.sessionStale and status.renewing and m.registry.writes = 1)
+    missingField = {nodeId:"not-owner", HasField:FixtureHasField}
+    for each owner in [invalid, host, missingField]
+        host.librarySignalOwner = owner
+        host.sessionStale = false
+        status.renewing = false
+        m.registry.timestamp = invalid
+        m.registry.writes = 0
+        result = Api_ParseOp(refused, status)
+        check_value("Declared host without a valid child does not consume cooldown", true, result = invalid and not host.sessionStale and not status.renewing and m.registry.writes = 0)
+    end for
+    m.top.scene = missingField
+    result = Api_ParseOp(refused, status)
+    check_value("Flat scene without a declared signal does not consume cooldown", true, result = invalid and not status.renewing and m.registry.writes = 0)
 end sub
