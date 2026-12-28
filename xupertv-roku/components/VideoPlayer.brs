@@ -1835,11 +1835,11 @@ sub OnVideoState(event as Object)
         else if state = "playing"
             ' Un aviso de reproducción sin avance no confirma el arranque.
             resumePending = m.vodStartupSeekAnchor <> invalid or m.vodRetrySeek <> invalid or (m.pendingVodSeek <> invalid and m.pendingVodSeek > 0)
-            if previousState = "paused" and m.vodWatchTimer = invalid and m.vodSourceInstalled = true and m.video.position = 0
+            if previousState = "paused" and m.vodWatchTimer = invalid and m.vodSourceInstalled = true and (m.video.position = invalid or m.video.position = 0)
                 ArmVodWatchdog("startup")
             else if m.vodWatchTimer <> invalid and m.vodWatchTimer.watchKind <> "buffering"
                 retainedPosition = m.vodStartupRetainedPosition
-                newPosition = m.video.position <> 0
+                newPosition = m.video.position <> invalid and m.video.position > 0
                 if retainedPosition <> invalid
                     newPosition = m.video.position <> invalid and m.video.position > retainedPosition
                 end if

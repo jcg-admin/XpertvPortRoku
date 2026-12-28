@@ -78,10 +78,12 @@ sub OnVodWatchdog(event as Object)
     if m.video.content = invalid then return
     state = SafeStr(m.video.state)
     if timer.watchKind = "buffering" and state <> "buffering" and state <> "playing" then return
-    if state = "playing" and timer.watchKind = "startup" and m.video.position <> 0 and not startupSeekUnconfirmed and not startupPositionUnconfirmed then return
+    position = m.video.position
+    positivePosition = position <> invalid and position > 0
+    if state = "playing" and timer.watchKind = "startup" and positivePosition and not startupSeekUnconfirmed and not startupPositionUnconfirmed then return
     if state = "paused" or state = "error" or state = "finished" or state = "closed" then return
     ' Sólo una ruta directa sin avance confirmado puede ceder al siguiente intento.
-    beforeAdvance = m.video.position = 0 or startupSeekUnconfirmed or startupPositionUnconfirmed
+    beforeAdvance = not positivePosition or startupSeekUnconfirmed or startupPositionUnconfirmed
     progress = m.vodRetryProgress
     if progress <> invalid and progress.position > 0 then beforeAdvance = false
     if beforeAdvance and (timer.watchKind = "startup" or timer.watchKind = "buffering")
