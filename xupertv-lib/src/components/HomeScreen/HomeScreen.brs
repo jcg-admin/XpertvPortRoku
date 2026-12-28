@@ -3788,16 +3788,17 @@ sub SetSection(i as Integer)
     RenderRail()
     LoadCategoriesForSection()
 end sub
-sub RequestHomeSettings()
+function ResolveHomeSettingsOwner() as Dynamic
     scene = m.top.GetScene()
-    if scene = invalid then return
+    if scene = invalid then return invalid
     owner = scene
     if scene.HasField("librarySignalOwner")
         owner = scene.librarySignalOwner
-        if owner = invalid or scene.IsSameNode(owner) then return
+        if owner = invalid or scene.IsSameNode(owner) then return invalid
     end if
-    if owner.HasField("showSettings") then owner.showSettings = true
-end sub
+    if not owner.HasField("showSettings") then return invalid
+    return owner
+end function
 sub EnterContent()
     if m.region = "nav" and m.navCursor <> m.navIdx
         target = m.NAV[m.navCursor]
@@ -3806,6 +3807,8 @@ sub EnterContent()
             ShowSearchDialog()
             return
         else if target.id = "settings"
+            settingsOwner = ResolveHomeSettingsOwner()
+            if settingsOwner = invalid then return
             SuspendCatalogForSettings()
             searchInterrupted = m.NAV[m.navIdx].id = "search" and m.gridState = "loading" and m.searchTask <> invalid
             RetireSearchTask()
@@ -3816,7 +3819,7 @@ sub EnterContent()
             ' Ajustes abre una pantalla modal; no toma propiedad del catálogo.
             m.navCursor = m.navIdx
             RenderRail() : RenderHeader()
-            RequestHomeSettings()
+            settingsOwner.showSettings = true
             return
         end if
         m.pendingEnter = true
@@ -3828,7 +3831,8 @@ sub EnterContent()
         ShowSearchDialog()
         return
     else if id = "settings"
-        RequestHomeSettings()
+        settingsOwner = ResolveHomeSettingsOwner()
+        if settingsOwner <> invalid then settingsOwner.showSettings = true
         return
     else if id = "home" or id = "history"
         if m.gridState <> "ready" or m.items.Count() = 0 then return
