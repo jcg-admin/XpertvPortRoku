@@ -31,6 +31,7 @@ end function
 sub UpdateVodProgress(position as Integer)
 end sub
 sub RenderPlayerMenu()
+    m.lastMenuUiState = m.playbackUiState
 end sub
 sub ShowOSD()
 end sub
@@ -135,6 +136,7 @@ sub Init()
     if CheckStartRouteRecovery() then CheckAlternateStartupRoute("buffering", 0)
     if CheckMissingPosition() then CheckAlternateStartupRoute("playing", invalid)
     if CheckEstablishedResume() then CheckMissingPositionAfterPause()
+    if CheckMenuProjection() then CheckMenuAfterPlaying()
     if CheckPlayingWithoutMovement()
         CheckAlternateStartupRoute("playing", 0)
         CheckAlternateStartupRoute("playing", 95)
@@ -406,4 +408,14 @@ sub CheckMissingPositionAfterPause()
     resumed = m.vodWatchTimer
     if resumed <> invalid then Fire(resumed)
     check_value("Missing position after established resume is not startup failure", true, m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodWatchTimer = invalid)
+end sub
+
+sub CheckMenuAfterPlaying()
+    m.pendingVodSeek = 0
+    m.video.position = 0
+    StartSyntheticVod()
+    m.lastMenuUiState = invalid
+    m.video.position = 1
+    PublishState("playing")
+    check_value("Open menu receives the playing projection on its first redraw", "playing", m.lastMenuUiState)
 end sub
