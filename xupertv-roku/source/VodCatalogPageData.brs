@@ -13,6 +13,15 @@ function VodPageValidationError(data as Dynamic, page as Integer) as String
     return "invalid_list"
 end function
 
+function ResolveVodPageProgress(page as Integer, reportedTotal as Dynamic, previousTotal as Dynamic, previousCount as Integer, mergedCount as Integer) as Object
+    if page = 1 then previousTotal = invalid
+    total = ResolveVodPageTotal(reportedTotal, previousTotal)
+    advanced = mergedCount <> previousCount
+    ' Una página vacía o repetida sin total conocido detiene la continuación.
+    if total = invalid and not advanced then total = mergedCount
+    return {total:total, advanced:advanced}
+end function
+
 function ResolveVodPageTotal(total as Dynamic, previousTotal as Dynamic) as Dynamic
     totalType = LCase(Type(total))
     if totalType = "integer" or totalType = "roint" or totalType = "longinteger" or totalType = "rolonginteger" or totalType = "float" or totalType = "rofloat" or totalType = "double" or totalType = "rodouble"

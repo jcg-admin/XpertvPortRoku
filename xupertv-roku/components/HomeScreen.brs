@@ -457,12 +457,8 @@ sub OnVodPageResp(event as Object)
     previousCount = m.rawItems.Count()
     MergeVodPageRows(m.rawItems, newItems)
     m.vodPage = m.pendingVodPage
-    if m.pendingVodPage = 1 then m.vodTotal = invalid
-    m.vodTotal = ResolveVodPageTotal(data.totalSize, m.vodTotal)
-    if m.vodTotal = invalid and m.rawItems.Count() = previousCount
-        ' Una página vacía o repetida no autoriza recorrer páginas indefinidamente.
-        m.vodTotal = m.rawItems.Count()
-    end if
+    progress = ResolveVodPageProgress(m.pendingVodPage, data.totalSize, m.vodTotal, previousCount, m.rawItems.Count())
+    m.vodTotal = progress.total
     retryingPartial = m.vodRetryInFlight = true
     m.vodFailedPage = invalid
     m.vodRetryInFlight = false
@@ -473,7 +469,7 @@ sub OnVodPageResp(event as Object)
     MaybeEnterPending()
     if retryingPartial or m.vodTotal = invalid then return
     ' Sin avance no encadenamos otra petición automática; el cursor queda vigente.
-    if m.rawItems.Count() = previousCount then return
+    if not progress.advanced then return
     if m.vodFilter <> "all" and m.items.Count() < (GRID_COLS() * 2) and m.rawItems.Count() < m.vodTotal
         if m.vodAutoFetchCount = invalid then m.vodAutoFetchCount = 0
         if m.vodAutoFetchCount < 25
