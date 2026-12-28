@@ -108,6 +108,7 @@ sub Main()
     StartVodDetailRequest("synthetic-private", "1")
     OnVodDetailResp(Reply(m.detailTask, {assetData:{description:"  "}}))
     CheckSeasonEpisodeFocus()
+    if IncludeDuplicateSeasonDirectory() then CheckDuplicateSeasonDirectory()
     print "FAILURES=";m.failures
 end sub
 
@@ -139,4 +140,27 @@ sub CheckSeasonEpisodeFocus()
     m.vodDetailSeasons[0].episodes = [third, shared, selected]
     HandleVodDetailKey("right")
     check_value("Focus resolves the episode by ID rather than old index or title", true, m.vodDetailEpisodeIdx = 2 and m.vodDetailRegion = "episodes" and m.requests.Count() = count)
+end sub
+
+sub CheckDuplicateSeasonDirectory()
+    m.vodDetailMode = "series"
+    m.vodDetailSeries = {contentId:"selected-season"}
+    m.vodDetailItem = m.vodDetailSeries
+    m.vodDetailRegion = "seasons"
+    m.vodDetailSeasonIdx = 0
+    m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = []
+    StartVodDetailRequest("selected-season", "0")
+    firstOwner = m.detailTask
+    listing = {assetData:{simpleProgramList:[{contentId:"loaded-chapter",seasonNumber:2}],sameSeasonSeriesList:[{contentId:"selected-season",seasonNumber:2},{contentId:"selected-season",seasonNumber:2},{contentId:"other-season",seasonNumber:3}]}}
+    OnVodDetailResp(Reply(firstOwner, listing))
+    for each season in m.vodDetailSeasons
+        if season.seasonId = "selected-season" then exit for
+        HandleVodDetailKey("down")
+    end for
+    active = m.vodDetailSeasons[m.vodDetailSeasonIdx]
+    check_value("Duplicate entries for one season ID do not split its loaded episodes", true, m.vodDetailSeasons.Count() = 2 and active.seasonId = "selected-season" and active.loaded = true)
+    count = m.requests.Count()
+    HandleVodDetailKey("OK")
+    check_value("Opening that season reuses its existing chapters", true, m.vodDetailRegion = "episodes" and m.requests.Count() = count and active.episodes.Count() = 1 and active.episodes[0].contentId = "loaded-chapter")
 end sub
