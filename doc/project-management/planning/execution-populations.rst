@@ -57,3 +57,21 @@ No es identidad del árbol completo.
 Este expediente no se suma a Windows 0007 ni modifica los totales del
 Dashboard. No acredita Bridge completo, ejecución net48, FFmpeg real,
 WinForms en Windows ni Roku físico.
+
+Windows x64: medios sintéticos en 7b58ca63
+----------------------------------------
+
+Recibo: ``quality/windows-roku-media.json``. Dirección entregó el ZIP
+de la revisión ``7b58ca63303d3269d218d1db26f7876a247f827b``; se
+cotejaron los bytes y las 24 entradas. Los siete procesos registrados
+terminaron con código cero y stderr vacío. Se reprodujo la huella de
+las 122 entradas, el perfil y los dos locks en una copia Git con
+conversión de fin de línea. Los conteos de restauración offline de npm
+fueron observados por Dirección en consola y no se incluyen en el ZIP.
+
+La compilación de fuentes y los cuatro casos con FFmpeg/FFprobe fueron
+verificados como evidencia de Windows x64. Las 55 solicitudes incluyen
+siete respuestas 404 esperadas en controles de falla; no son 55 casos
+ni se suman a las cohortes Desktop. Las salidas no acreditan el
+decodificador ni los eventos de un Roku, la ejecución productiva, el
+despliegue o una revisión posterior.

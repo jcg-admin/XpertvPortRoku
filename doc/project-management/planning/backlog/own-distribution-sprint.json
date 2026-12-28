@@ -137,6 +137,9 @@
       ],
       "state": "in_progress",
       "evidence": [
+        "doc/project-management/planning/quality/windows-roku-media.json",
+        "build/toolchain/restore_windows_node.py",
+        "build/roku/windows/media_executor.py",
         ".agents/tools/git_gate.py",
         ".agents/workspace/build-engineering/runs/coord-bundle-publication/integration-tests.log",
         ".agents/workspace/build-engineering/runs/coord-bundle-publication/real-local-chain.json",
@@ -174,7 +177,7 @@
         ".agents/workspace/product-characterization/runs/coord-recovery-ownership-intake/intake-green.log"
       ],
       "done": "Conservar la aceptación exclusiva del integrador; normalizar automatizaciones Git y de preflight sencillas y verificar su portabilidad con las protecciones vigentes.",
-      "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. El ejecutor offline y los arneses de 8f524480 tienen recibo Windows con 40 controles; no sustituye la prueba de adquisición y caché. Sigue pendiente el aprovisionamiento completo por plataforma. La incorporación offline del perfil windows-x64 reutiliza una caché verificada; faltan adquisición idempotente por red y la prueba de la caché en NTFS. Pendiente ejecutar la nueva validación de Python en PowerShell nativo. Propuesta FFmpeg/FFprobe con SHA-256 del ZIP y preparación offline probada con archivos sintéticos; falta adjudicar y ejecutar el par real.",
+      "residual": "Se conserva la aceptación del integrador; los cinco hooks y la política LF selectiva pasaron en Linux. La ejecución nativa Windows/Git Bash sigue pendiente. Los perfiles no habilitan operaciones. El ejecutor offline y los arneses de 8f524480 tienen recibo Windows con 40 controles; no sustituye la prueba de adquisición y caché. Sigue pendiente el aprovisionamiento completo por plataforma. La incorporación offline del perfil windows-x64 reutiliza una caché verificada; faltan adquisición idempotente por red y la prueba de la caché en NTFS. Pendiente ejecutar la nueva validación de Python en PowerShell nativo. Propuesta FFmpeg/FFprobe con SHA-256 del ZIP y preparación offline probada con archivos sintéticos; falta adjudicar y ejecutar el par real. Se registró la cohorte multimedia Windows x64 de 7b58ca63. La nueva automatización offline aún requiere ejecución nativa en un corte vigente.",
       "priority": "P1",
       "criteria": [
         {
@@ -332,6 +335,7 @@
       ],
       "state": "not_run",
       "evidence": [
+        "doc/project-management/planning/quality/windows-roku-media.json",
         "doc/project-management/planning/backlog/direct-obligations.json",
         ".agents/workspace/build-engineering/runs/coord-own-distribution-cut/preflight.json",
         "doc/project-management/planning/execution-populations.rst",
@@ -339,7 +343,7 @@
         "doc/project-management/planning/quality/windows-desktop-automated.json"
       ],
       "done": "Cualificar el ZIP por carga manual con Roku físico y Bridge en Windows por revisión exacta y SHA-256.",
-      "residual": "No repetir 0007 ni heredar sus resultados. Registrar carga, reemplazo o recarga manual verificada de Roku y los casos de Bridge Windows en poblaciones separadas. Stage 1 acredita preparación y Stage 2 documenta 31 controles portables en Windows. El corte histórico d7566996 acredita 9 controles TCP y 19 de sesión con arneses .NET Framework; no acredita el Bridge actual, WinForms ni Roku físico. La ejecución automatizada de 8f524480 acredita 40 resultados de arnés por separado, no una distribución del producto.",
+      "residual": "No repetir 0007 ni heredar sus resultados. Registrar carga, reemplazo o recarga manual verificada de Roku y los casos de Bridge Windows en poblaciones separadas. Stage 1 acredita preparación y Stage 2 documenta 31 controles portables en Windows. El corte histórico d7566996 acredita 9 controles TCP y 19 de sesión con arneses .NET Framework; no acredita el Bridge actual, WinForms ni Roku físico. La ejecución automatizada de 8f524480 acredita 40 resultados de arnés por separado, no una distribución del producto. En 7b58ca63 se verificaron por separado 122 entradas y cuatro casos multimedia sintéticos con 55 solicitudes locales. No acredita carga manual, Roku físico ni revisiones sucesoras.",
       "priority": "P0"
     },
     {

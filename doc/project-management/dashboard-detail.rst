@@ -17,6 +17,11 @@ Actividades al 12 de diciembre de 2026
    Los 40 resultados pertenecen sólo a esa revisión y no se suman a los
    28 históricos. No se construyó ni ejecutó el producto.
 
+   En ``7b58ca63`` se verificaron 122 entradas de compilación de
+   fuentes y 4/4 formatos con medios sintéticos en Windows x64.
+   Las 55 solicitudes fueron por loopback; esta cohorte no se suma
+   a Desktop ni acredita Roku físico o una revisión posterior.
+
 Base de trabajo
 ---------------
 
