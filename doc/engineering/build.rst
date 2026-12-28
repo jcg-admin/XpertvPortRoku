@@ -97,7 +97,25 @@ la punta publicada ``3d78fdfe`` (ésta es la base de comparación, no
 el checkout donde se ejecuta la receta nueva)::
 
    XPR_EXECUTION_LANE=public python3 -B -m unittest discover -s tests/ci -v
-   sh build/ci/verify.sh 3d78fdfe671a35552af65ef81f1ed58e7c1975eb
+   XPR_EXECUTION_LANE=public sh build/ci/verify.sh 3d78fdfe671a35552af65ef81f1ed58e7c1975eb
+
+Si el diagnóstico de CI señala una diferencia en el contrato de
+propuesta, inspecciona el archivo sin modificarlo::
+
+   contract=.agents/workspace/build-engineering/runs/coord-roku-lab-preflight/corrected-source/first-construction-for-review.json
+   git ls-files --eol -- "$contract"
+   git check-attr text eol -- "$contract"
+
+Dirección observó ``i/lf w/crlf attr/text eol=lf`` después de avanzar
+por fast-forward: la regla estaba vigente, pero la copia de trabajo
+conservaba bytes anteriores. El blob autorizado tiene 18066 bytes y
+SHA-256 ``5ae38a26f83ddfcc0c4ffe7fa3b21d2b7e8908f4a89774ad242a5bedb18703d8``;
+la copia CRLF observada tenía 18558 bytes y
+SHA-256 ``c24ece7377c1f44c4905beaaf98a913653303ca7dad7967fa84e64729d82c594``.
+Un checkout nuevo con ``core.autocrlf=true`` respetó la regla ``eol=lf``.
+No cambies la configuración global ni normalices el contrato
+externo para forzar una coincidencia. Conserva ambas observaciones
+y repite la validación pública sobre el candidato revisado.
 
 El contrato de rutas valida destinos absolutos y privados fuera del
 checkout. En Git Bash se aceptan formas absolutas como ``D:\datos\archivo``,
