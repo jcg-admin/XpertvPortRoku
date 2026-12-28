@@ -83,6 +83,11 @@ function RunPortalTransferAttempt(req as Object, port as Object, body as Dynamic
         req.AsyncCancel()
         return {errorCode: "unexpected_event", mayRetry: false}
     end if
+    ' Un POST normal sólo entrega el evento final de su propia transferencia.
+    if msg.GetSourceIdentity() <> req.GetIdentity() or msg.GetInt() <> 1
+        req.AsyncCancel()
+        return {errorCode: "unexpected_event", mayRetry: false}
+    end if
     return {errorCode: "", message: msg}
 end function
 
