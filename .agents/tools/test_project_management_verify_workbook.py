@@ -1,6 +1,8 @@
 """Contratos estrictos de las fórmulas emitidas por el Dashboard."""
 import unittest
 
+import project_management_verify_workbook as verifier
+
 from project_management_verify_workbook import resolved
 
 
@@ -31,6 +33,23 @@ class DashboardFormulaTests(unittest.TestCase):
             with self.subTest(formula=formula):
                 with self.assertRaises(ValueError):
                     resolved(formula, self.sheets, {})
+
+
+class DashboardPopulationTests(unittest.TestCase):
+    def test_counts_independent_model_obligations(self):
+        summary = {"operational": {"dependencies": {}}}
+        base = {"summary": summary, "sheets": {}}
+        self.assertEqual(verifier.expected_dashboard_formulas(base), 97)
+        obligations = {"Modular Backlog": 2, "Remaining Work": 3,
+                       "Modular Completion": 3, "Sprint Backlog": 3}
+        for sheet, count in obligations.items():
+            with self.subTest(sheet=sheet):
+                model = {**base, "sheets": {sheet: {}}}
+                self.assertEqual(verifier.expected_dashboard_formulas(model), 97 + count)
+        with_review = {**summary, "product_value_review": {}}
+        self.assertEqual(verifier.expected_dashboard_formulas({**base, "summary": with_review}), 100)
+        model = {"summary": with_review, "sheets": dict.fromkeys(obligations, {})}
+        self.assertEqual(verifier.expected_dashboard_formulas(model), 111)
 
 
 if __name__ == "__main__":
