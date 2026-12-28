@@ -149,3 +149,18 @@ propiedad de las tareas y la política de acceso siguen intactos.
 El paso siguiente evalúa el separador entre el resultado de parseo
 y la entrega de sessionStale, con controles de respuesta válida,
 rechazo, expiración, escena ausente y propietario retirado.
+
+Clasificación de la respuesta
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Api_ReadReturnCode recibe la envoltura ya parseada y entrega un código
+o invalid. No lee una escena, no modifica el estado ni activa la
+renovación. Api_ParseOp sigue siendo el coordinador: conserva la
+comprobación de escena, el intervalo de renovación, la entrega del
+aviso y el tratamiento de datos. Los controles con dobles ejercen un
+código válido, un rechazo, una sesión vencida, tipos no admitidos y
+la ausencia de escena; sus resultados coinciden antes y después.
+
+El aviso no se ha externalizado todavía. Una extracción posterior
+debe conservar los controles y la propiedad actuales, sin inferir
+cualificación de un proveedor o un Roku físico.
