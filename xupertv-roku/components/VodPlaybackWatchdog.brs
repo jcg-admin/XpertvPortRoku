@@ -55,7 +55,9 @@ sub OnVodWatchdog(event as Object)
     if not timer.IsSameNode(m.vodWatchTimer) then return
     if timer.vodGeneration <> m.vodGen or timer.playbackAttempt <> m.audioMenuPlaybackSerial then return
     resumeQueued = m.pendingVodSeek <> invalid and m.pendingVodSeek > 0
-    startupSeekUnconfirmed = timer.watchKind = "startup" and (m.vodStartupSeekAnchor <> invalid or resumeQueued)
+    retry = m.vodRetrySeek
+    retryPending = retry <> invalid and retry.generation = timer.vodGeneration and retry.attempt = timer.playbackAttempt
+    startupSeekUnconfirmed = timer.watchKind = "startup" and (m.vodStartupSeekAnchor <> invalid or resumeQueued or retryPending)
     startupPositionUnconfirmed = false
     if timer.watchKind = "startup" and m.vodStartupRetainedPosition <> invalid
         if m.video <> invalid
