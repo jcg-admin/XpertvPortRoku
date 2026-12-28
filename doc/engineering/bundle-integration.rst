@@ -111,6 +111,29 @@ existían en la base publicada y no existen en la revisión objetivo. No
 autoriza modificarlas, reintroducirlas ni mover sus contenidos. Tampoco
 cambia las restricciones de BLD07, custodia privada u OTA.
 
+Relevo de evidencia por carril
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Para ``PUBLIC_VERIFY`` entrega la base y punta Git completas, comandos,
+salidas depuradas y huellas de los resultados que sí se verificaron.
+No entregues credenciales, insumos de laboratorio ni ubicaciones de
+custodia privada. Una comprobación pública no acredita ejecución
+del proveedor ni confiere autorización de publicación.
+
+La evidencia privada de pruebas permanece bajo custodia autorizada,
+separada del flujo público y de cualquier rama ``test`` propuesta.
+Registra su identidad y acceso en el expediente previsto, no en
+una salida pública. Custodia, verificación y autorización son
+decisiones distintas. Usa el flujo de :doc:`build` sin extenderlo
+a empaquetado, instalación o promoción por inferencia.
+
+Cuando las rutas no se superponen, el dueño puede continuar mientras
+Calidad reproduce desde una copia aislada con base y punta exactas.
+El autor no verifica su propia entrega. Si cambia el árbol combinado,
+repite el control afectado antes de adjudicar su evidencia, conforme
+al :doc:`/quality/qualification-register`. Esto no habilita ramas ni
+concede aceptación.
+
 Nueva cualificación de fines de línea
 -------------------------------------
 
