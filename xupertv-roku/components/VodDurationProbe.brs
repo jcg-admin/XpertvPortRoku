@@ -5,7 +5,7 @@ sub StartVodDurTask(url as String, headers as Dynamic)
     dt.generation = m.vodGen
     dt.url = url
     dt.headers = headers
-    dt.ObserveField("duration", "OnVodDurDone")
+    if not dt.ObserveField("duration", "OnVodDurDone") then return
     m.vodDurTask = dt
     dt.control = "RUN"
 end sub
