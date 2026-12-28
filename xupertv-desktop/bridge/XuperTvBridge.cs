@@ -344,7 +344,7 @@ namespace XuperTvBridge
             internal Func<string, string, string, string, Dictionary<string, string>, string, int, long, Stopwatch, string, bool> Launch;
             internal Func<string> TempRoot;
             internal Action<string> Log;
-            internal Action<string> Label;
+            internal Action<string, Func<bool>> Label;
             internal Func<Stopwatch, long> ResponseElapsedMilliseconds;
         }
 
@@ -397,7 +397,8 @@ namespace XuperTvBridge
                 return;
             }
             operations.Log(string.Format("Solicitud Roku ({0} fuentes)", sources.Count));
-            operations.Label(string.Format("Transmisión activa: preparando {0}...", title));
+            operations.Label(string.Format("Transmisión activa: preparando {0}...", title),
+                () => IsSessionPresentationCurrent(owner, null));
             string[] encodersToTry = encoderName == "libx264" ? new[] { "libx264" } : new[] { encoderName, "libx264" };
             int maxUrls = Math.Min(sources.Count, 3);
 
@@ -423,7 +424,8 @@ namespace XuperTvBridge
                         try
                         {
                             operations.Log(string.Format("Listo [{0}]", enc));
-                            operations.Label(string.Format("Transmitiendo ({0}): {1}", enc, title));
+                            operations.Label(string.Format("Transmitiendo ({0}): {1}", enc, title),
+                                () => IsSessionPresentationCurrent(owner, sid));
                             string okJson = ser.Serialize(new { ok = true, sid = sid, playUrl = playUrl, encoder = enc });
                             // La presentación y la serialización pueden ceder el propietario.
                             Func<bool> current = () =>
@@ -456,7 +458,8 @@ namespace XuperTvBridge
             {
                 if (owner != sessionEpoch || !running) return;
             }
-            operations.Label("Transmisión activa: error al iniciar fuente");
+            operations.Label("Transmisión activa: error al iniciar fuente",
+                () => IsSessionPresentationCurrent(owner, null));
             SendJson(ns, 502, "{\"ok\":false,\"error\":\"transcode_fallo\"}", () =>
             {
                 lock (procLock)
@@ -464,6 +467,16 @@ namespace XuperTvBridge
                     return BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner);
                 }
             });
+        }
+
+        // El despacho UI vuelve a probar la propiedad al ejecutar el callback.
+        private bool IsSessionPresentationCurrent(long owner, string sid)
+        {
+            lock (procLock)
+            {
+                return BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner)
+                    && (sid == null || activeSid == sid);
+            }
         }
 
         private bool CanStart(long owner, Stopwatch budget)

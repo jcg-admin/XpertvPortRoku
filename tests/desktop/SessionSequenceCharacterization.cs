@@ -58,7 +58,7 @@ namespace XpertvPortRoku.Tests
                     return true;
                 },
                 Log = _ => { },
-                Label = _ => { }
+                Label = (_, current) => { }
             };
         }
 
@@ -127,7 +127,7 @@ namespace XpertvPortRoku.Tests
                 };
                 // La presentación sucede después de CanStart y antes del envío.
                 // La expectativa vigente exige que A no emita éxito después de sustituirse.
-                operations.Label = text =>
+                operations.Label = (text, current) =>
                 {
                     if (!text.StartsWith("Transmitiendo")) return;
                     using (var successor = new MemoryStream())
@@ -151,7 +151,7 @@ namespace XpertvPortRoku.Tests
             {
                 BridgeForm form = UninitializedBridge();
                 var operations = SessionOperations(root, form);
-                operations.Label = text =>
+                operations.Label = (text, current) =>
                 {
                     if (text.StartsWith("Transmitiendo")) StopSession(form, null, null);
                 };

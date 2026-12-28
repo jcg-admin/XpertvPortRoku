@@ -19,7 +19,7 @@ def main():
     output.mkdir()
     bridge = ROOT / "xupertv-desktop/bridge"
     source = (bridge / "XuperTvBridge.cs").read_text(encoding="utf-8-sig")
-    label = source.index('            operations.Label("Transmisión activa: error al iniciar fuente");')
+    label = source.index('            operations.Label("Transmisión activa: error al iniciar fuente",')
     start = source.rindex("            lock (procLock)", 0, label)
     end = source.index("        private bool CanStart(", label)
     response = (bridge / "BridgeHttpResponse.cs").read_text(encoding="utf-8-sig")

@@ -8,10 +8,11 @@ internal sealed partial class Replay
     private readonly object procLock = new object();
     private long sessionEpoch = 7;
     private bool running = true;
+    private string activeSid = null;
 
     private sealed class TestOperations
     {
-        internal Action<string> Label;
+        internal Action<string, Func<bool>> Label;
     }
 
     private sealed class ObservedStream : MemoryStream
@@ -37,7 +38,7 @@ internal sealed partial class Replay
         using (var response = new ObservedStream { SessionLock = state.procLock })
         {
             if (afterHeader != null) response.AfterHeader = () => afterHeader(state);
-            var operations = new TestOperations { Label = _ => afterLabel(state) };
+            var operations = new TestOperations { Label = (_, current) => afterLabel(state) };
             state.SendFailure(response, 7, operations);
             return Encoding.UTF8.GetString(response.ToArray());
         }

@@ -60,7 +60,7 @@ class Case {
     string Serialize(object x)=>"ok";
     void SendJson(object o,int status,string data) { code=status; }
     void Log(string s) {}
-    void SetStreamLabel(string s) {}
+    void SetStreamLabel(string s, Func<bool> current) {}
     bool Exists(string p)=>mode=="fast" || (mode=="late" && ms>=20000);
     void Tick(int n) {
         ms+=n;
@@ -78,6 +78,7 @@ class Case {
         string encoderName="h264_qsv", title="demo", reqHost="local", localIp="local";
         int startSec=0, DefaultPort=0;
         var urls=new List<string>{"a","b","c","d"};
+        var sources=urls.ConvertAll(url => new { Url=url, Headers=new Dictionary<string,string>() });
         var headerList=new List<Dictionary<string,string>>();
         var defaultHeaders=new Dictionary<string,string>();
         // SESSION
@@ -191,6 +192,11 @@ else:
                .replace('new[]{"fast"', 'new[]{"cancel-probe","fail","fast"')
                .replace("pToKill = activeFfmpeg;", 'if(activeSid=="new") lostNew=true; pToKill = activeFfmpeg;')
                .replace("ser.Serialize", "Serialize").replace("budget.ElapsedMilliseconds", "ms")
+               .replace("BridgeTempWorkspace.NextSessionWorkspaceName()", "Guid.NewGuid().ToString()")
+               .replace("BridgeEncoderArguments.BuildTranscodeArguments(", "BuildTranscodeArguments(")
+               .replace("BridgeHlsFileReads.ReadSharedText(", "ReadSharedText(")
+               .replace("BridgeHlsReadiness.IsReadable(txt, firstSegPath)",
+                        "IsHlsReady(txt, new FileInfo(firstSegPath).Length)")
                .replace("File.Exists", "Exists").replace("Thread.Sleep(120)", "Tick(120)")
                .replace(r"#EXTINF:2,\nseg.ts", r"#EXTM3U\n#EXTINF:2,\nseg_00000.ts")
                .replace("void SendJson(object o,int status,string data) { code=status; }",
