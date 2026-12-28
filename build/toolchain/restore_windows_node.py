@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import shutil
 import subprocess
 import sys
@@ -67,11 +68,15 @@ def restore_lot(lot, node_home, cache, output):
         version, entry = LOTS[lot]
         check_output([node, output / entry, "--version"], version,
                      "unexpected_tool_version", env, output)
+        host_platform, host_architecture = platform.system(), platform.machine()
+        windows_x64 = host_platform == "Windows" and host_architecture.casefold() in ("amd64", "x86_64")
         receipt = {
             "lot": lot, "node_version": "22.16.0", "npm_version": "10.9.2",
             "tool_version": version, "entry": entry, "offline": True,
             "lock_sha256": hashlib.sha256(lock).hexdigest(),
-            "native_windows": "NOT_RUN", "activation": "NOT_GRANTED",
+            "host_platform": host_platform, "host_architecture": host_architecture,
+            "windows_x64_restore": "COMPLETED" if windows_x64 else "NOT_RUN",
+            "product_qualification": "NOT_RUN", "activation": "NOT_GRANTED",
         }
         (output / "restore-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n",
                                                     encoding="utf-8")
