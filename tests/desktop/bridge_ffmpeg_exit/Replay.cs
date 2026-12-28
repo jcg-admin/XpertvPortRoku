@@ -17,6 +17,7 @@ internal sealed partial class Replay
         public int Code;
         public int ReadCount;
         public bool Unavailable;
+        public bool HasExited;
 
         public int ExitCode
         {
@@ -73,6 +74,26 @@ internal sealed partial class Replay
         Check(!fixture.ReadStartupExit(current, fixture.sessionEpoch, "current") &&
             fixture.message != null && fixture.message.Contains("code=-1, enc=current") && fixture.running,
             "Current startup reports its own exit code");
-        return 0;
+        return CheckReadyPublication() ? 0 : 1;
+    }
+
+    private static bool CheckReadyPublication()
+    {
+        var fixture = new Replay();
+        var proc = new Process();
+        fixture.activeFfmpeg = proc;
+        bool passed = fixture.PublishReady(proc, 8L);
+        proc.HasExited = true;
+        passed &= fixture.PublishReady(proc, 8L);
+        proc.Code = 1;
+        bool rejectsFailure = !fixture.PublishReady(proc, 8L);
+        Console.WriteLine((rejectsFailure ? "PASS " : "FAIL ") + "Ready files cannot mask a failure before callback");
+        bool rejectsRetired = !fixture.PublishReady(proc, 7L);
+        Console.WriteLine((rejectsRetired ? "PASS " : "FAIL ") + "Ready files cannot revive a retired owner");
+        passed &= rejectsFailure && rejectsRetired;
+        bool rejectsReplacement = !fixture.PublishReady(new Process(), 8L);
+        Console.WriteLine((rejectsReplacement ? "PASS " : "FAIL ") + "Replaced producer cannot publish ready files");
+        passed &= rejectsReplacement;
+        return passed;
     }
 }

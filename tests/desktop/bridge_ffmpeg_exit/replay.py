@@ -32,13 +32,18 @@ def main():
         observer = ""
     branch = source.index("\n", source.index("                if (File.Exists(m3u8Path)")) + 1
     branch = source.index("\n                }", branch) + len("\n                }")
+    ready_from = source.index("if (BridgeHlsReadiness.IsReadable")
+    ready_start = source.index("{", ready_from)
+    ready_stop = source.index("}", ready_start)
+    ready_body = source[ready_start + 1:ready_stop]
     stop_wait = source.index("                Thread.Sleep(120);", branch)
     readiness_exit = source[branch:stop_wait]
     program = output / "Subscription.cs"
     program.write_text("internal sealed partial class Replay {\nprivate void Bind(Process proc) {\n"
                        + source[start:stop] + "\n}\n" + observer
                        + "\nprivate bool ReadStartupExit(Process proc, long owner, string enc) {\n"
-                       + readiness_exit + "\nreturn true;\n}\n}\n", encoding="utf-8")
+                       + readiness_exit + "\nreturn true;\n}\n"
+                       + "private bool PublishReady(Process proc, long owner) {" + ready_body + "}\n}\n", encoding="utf-8")
     runtime = {"runtimeOptions": {"tfm": "net8.0", "framework":
                {"name": "Microsoft.NETCore.App", "version": "8.0.34"}}}
     (output / "Replay.runtimeconfig.json").write_text(json.dumps(runtime), encoding="utf-8")
