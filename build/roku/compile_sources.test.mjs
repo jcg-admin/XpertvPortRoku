@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { compilerArgs, flags, validatePolicy, verifyLock } from "./compile_sources.mjs";
+import { compilerArgs, flags, validatePolicy, validateProjectConfig, verifyLock } from "./compile_sources.mjs";
 
 const policy = JSON.parse(readFileSync(new URL("compile-profile.json", import.meta.url), "utf8"));
 const locked = readFileSync(new URL("../toolchain/bsc/package-lock.json", import.meta.url));
@@ -37,4 +37,16 @@ test("Independent compilation requires an exact revision and excludes composed i
   assert.throws(() => flags(["--toolchain", ".", "--independent-revision", "HEAD"]), /exact Git commit/);
   assert.throws(() => flags(["--toolchain", ".", "--source", "runtime",
     "--independent-revision", revision]), /separate/);
+});
+
+test("Tracked project config permits no side effects or external inputs", () => {
+  const safe = { rootDir: "src", createPackage: false, copyToStaging: false, deploy: false };
+  validateProjectConfig(JSON.stringify(safe));
+  for (const override of [
+    { rootDir: "../borrowed" }, { createPackage: true }, { copyToStaging: true },
+    { deploy: true }, { plugins: [] }, { extends: "other.json" }, { files: [] }, { outFile: "x.zip" },
+  ]) {
+    assert.throws(() => validateProjectConfig(JSON.stringify({ ...safe, ...override })),
+      /source-only Roku project config/);
+  }
 });

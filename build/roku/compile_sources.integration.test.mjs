@@ -89,3 +89,27 @@ test("Real BSC receipt distinguishes paths and excludes unconfigured resources",
     assert.equal(renamed.compile_input_files, original.compile_input_files);
     assert.deepEqual(receipt({ excludedData: "another unconfigured asset" }), original);
   });
+
+test("Real BSC validates independent projects from one exact Git revision",
+  { skip: !toolchain && "Set XPR_BSC_TOOLCHAIN to the locked installation" }, () => {
+    const git = spawnSync("git", ["rev-parse", "--verify", "HEAD^{commit}"], {
+      cwd: new URL("../../", import.meta.url), encoding: "utf8", timeout: 5_000,
+    });
+    assert.equal(git.status, 0, git.stderr);
+    const revision = git.stdout.trim();
+    const result = spawnSync(process.execPath, [runner, "--toolchain", resolve(toolchain),
+      "--independent-revision", revision], { encoding: "utf8", timeout: 45_000 });
+    assert.equal(result.status, 0, result.stderr);
+    const report = JSON.parse(result.stdout);
+    assert.equal(report.scope, "independent_roku_project_source_compile");
+    assert.equal(report.source_revision, revision);
+    assert.deepEqual(report.projects.map(({ project }) => project), ["xupertv-app", "xupertv-lib"]);
+    for (const project of report.projects) {
+      assert.equal(project.source_revision, revision);
+      assert.equal(project.compile, "PASS");
+      assert.equal(project.physical, "NOT_RUN");
+      assert.equal(project.package_generated || project.staging_written || project.deploy, false);
+      assert.match(project.config_sha256, /^[a-f0-9]{64}$/);
+    }
+    assert.notEqual(report.projects[0].compile_input_sha256, report.projects[1].compile_input_sha256);
+  });
