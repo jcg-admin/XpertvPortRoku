@@ -3788,6 +3788,16 @@ sub SetSection(i as Integer)
     RenderRail()
     LoadCategoriesForSection()
 end sub
+sub RequestHomeSettings()
+    scene = m.top.GetScene()
+    if scene = invalid then return
+    owner = scene
+    if scene.HasField("librarySignalOwner")
+        owner = scene.librarySignalOwner
+        if owner = invalid or scene.IsSameNode(owner) then return
+    end if
+    if owner.HasField("showSettings") then owner.showSettings = true
+end sub
 sub EnterContent()
     if m.region = "nav" and m.navCursor <> m.navIdx
         target = m.NAV[m.navCursor]
@@ -3806,8 +3816,7 @@ sub EnterContent()
             ' Ajustes abre una pantalla modal; no toma propiedad del catálogo.
             m.navCursor = m.navIdx
             RenderRail() : RenderHeader()
-            scene = m.top.GetScene()
-            if scene <> invalid then scene.showSettings = true
+            RequestHomeSettings()
             return
         end if
         m.pendingEnter = true
@@ -3819,8 +3828,7 @@ sub EnterContent()
         ShowSearchDialog()
         return
     else if id = "settings"
-        scene = m.top.GetScene()
-        if scene <> invalid then scene.showSettings = true
+        RequestHomeSettings()
         return
     else if id = "home" or id = "history"
         if m.gridState <> "ready" or m.items.Count() = 0 then return
