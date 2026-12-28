@@ -111,7 +111,7 @@ sub ServeOne(c as Object)
                 end if
             end for
         end if
-        m.top.warmPrimaryNeedsNative = m.candIdx <> invalid and m.candIdx = 0 and m.directHandoffReason = "warm_relative_segments_require_native"
+        m.top.warmPrimaryNeedsNative = m.candIdx <> invalid and m.candIdx = 0 and (m.directHandoffReason = "warm_relative_segments_require_native" or m.directHandoffReason = "warm_target_requires_native")
         if body <> "" then m.hasServedMedia = true
         m.hits = m.hits + 1
         SendManifest(c, body)
@@ -197,7 +197,7 @@ function AccumulateAndBuild() as String
                 ' Una lista sin segmentos disponibles no desplaza la ventana servida.
                 if sawGapUri and not sawAvailableUri then body = ""
             end if
-            if body <> "" and publishedTarget <> invalid and idx <> m.candIdx
+            if body <> "" and publishedTarget <> invalid
                 candidateTarget = invalid
                 pendingOverLimit = false
                 hasOverLimitSegment = false
@@ -224,7 +224,11 @@ function AccumulateAndBuild() as String
                 end for
                 if candidateTarget <> invalid and candidateTarget > publishedTarget and hasOverLimitSegment
                     ' No cambiar el objetivo publicado ni mezclar segmentos fuera de él.
-                    if m.warmLongAlternateUrl = "" then m.warmLongAlternateUrl = curUrl
+                    if idx = m.candIdx
+                        m.directHandoffReason = "warm_target_requires_native"
+                    else if m.warmLongAlternateUrl = ""
+                        m.warmLongAlternateUrl = curUrl
+                    end if
                     exit for
                 end if
             end if
