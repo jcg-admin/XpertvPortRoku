@@ -25,7 +25,8 @@ namespace XuperTvBridge
             {
                 if (!ReferenceEquals(activeFfmpeg, producer)) return;
             }
-            Log("FFmpeg informó un error de transcodificación.");
+            try { Log("FFmpeg informó un error de transcodificación."); }
+            catch (ObjectDisposedException) { } // La interfaz puede cerrarse después de verificar al productor.
         }
 
         private void ObserveTranscodeExit(Process proc)
