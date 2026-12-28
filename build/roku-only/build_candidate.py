@@ -45,6 +45,7 @@ LEGACY_ENTRYPOINT = "source/main.brs"
 OWNED_LIVE_LOOPBACK_PATHS = {
     "components/VideoPlayer.brs",
     "components/LiveManifestTransport.brs",
+    "components/VideoPlayer/hls/LiveManifestTransport.brs",
 }
 OWNED_LIVE_LOOPBACK_SITE = (
     b'    url = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"'
@@ -98,7 +99,8 @@ def validate(stage, inventory, *, owned=False):
             raise ValueError(f"Legacy OTA dependency in {path}")
         allowed_loopback = {"components/5ac93.brs", "components/Tasks/TsAudioProxy.brs"}
         if owned:
-            allowed_loopback.add("components/playback/audio/TsAudioProxy.brs")
+            allowed_loopback.update({"components/playback/audio/TsAudioProxy.brs",
+                                     "components/VideoPlayer/audio/TsAudioProxy.brs"})
         scan = data.replace(b"127.0.0.1", b"localhost") if path in allowed_loopback else data
         if owned and path in OWNED_LIVE_LOOPBACK_PATHS:
             lines = scan.splitlines(keepends=True)
