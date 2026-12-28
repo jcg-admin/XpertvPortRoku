@@ -21,6 +21,7 @@ materializado por esta actualización.
    as-is-views
    current-flows-persistence-and-operations
    portal-routing
+   roku-task-domains
    design-vocabulary
    target-architecture-and-evolution
    decisions/index
