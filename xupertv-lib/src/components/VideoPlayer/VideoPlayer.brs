@@ -1833,7 +1833,7 @@ sub OnVideoState(event as Object)
                 if videoToken <> invalid then observedCodec = videoToken
             end if
             if Type(observedAudioFormat) = "String" or Type(observedAudioFormat) = "roString"
-                audioTokens = {"aac":"aac", "ac-3":"ac3", "ac3":"ac3", "ec-3":"eac3", "e-ac-3":"eac3", "eac3":"eac3", "mp3":"mp3", "opus":"opus", "vorbis":"vorbis", "flac":"flac", "pcm":"pcm"}
+                audioTokens = {"aac":"aac", "aac_adif":"aac", "aac_adts":"aac", "aac_latm":"aac", "ac-3":"ac3", "ac3":"ac3", "ec-3":"eac3", "e-ac-3":"eac3", "eac3":"eac3", "mp3":"mp3", "opus":"opus", "vorbis":"vorbis", "flac":"flac", "pcm":"pcm"}
                 audioToken = audioTokens[LCase(observedAudioFormat.Trim())]
                 if audioToken <> invalid then observedAudio = audioToken
             end if
