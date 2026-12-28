@@ -30,7 +30,7 @@ sub Main()
     outcome = TryHead("http://fixture.invalid/test", invalid)
     check_value("Timeout still cancels the unfinished probe", true, not outcome and m.transfer.cancels = 1)
     m.transfer.cancels = 0
-    m.event = {GetResponseCode:CompleteResponse, GetResponseHeaders:FixtureHeaders}
+    m.event = {GetResponseCode:CompleteResponse, GetResponseHeaders:FixtureHeaders, GetResponseHeadersArray:FixtureHeadersArray}
     outcome = TryHead("http://fixture.invalid/test", invalid)
     check_value("Completed range probe succeeds without cancellation", true, outcome and m.transfer.cancels = 0)
     m.transfer.starts = false
@@ -46,4 +46,8 @@ end function
 
 function FixtureHeaders() as Object
     return { "Content-Type": "video/mp4" }
+end function
+
+function FixtureHeadersArray() as Object
+    return [FixtureHeaders()]
 end function

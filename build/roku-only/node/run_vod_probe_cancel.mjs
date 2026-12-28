@@ -23,8 +23,9 @@ try {
   const probe = usesBudget
     ? 'function FixtureTryHead(url as String, headers as Dynamic) as Boolean\nreturn TryHead(url, headers, {TotalMilliseconds:FixtureElapsed}) = "accepted"\nend function'
     : 'function FixtureTryHead(url as String, headers as Dynamic) as Boolean\nreturn TryHead(url, headers)\nend function';
-  const format = task.match(/^function VodFormatForContentType\([^\n]*\)[\s\S]*?^end function/m)?.[0] ?? "";
-  writeFileSync(program, [entry, format, probe, check, fixture("check_value.brs")].join("\n"));
+  const related = [...task.matchAll(/^(function|sub) (?:VodFormatForContentType|VodReadConsistentMime|LogVodCdnResponse)\([^\n]*\)[\s\S]*?^end \1/gm)]
+    .map(match => match[0]);
+  writeFileSync(program, [entry, ...related, probe, check, fixture("check_value.brs")].join("\n"));
   const run = spawnSync(resolve(brs), ["-r", dir, program], {encoding:"utf8", timeout:15000});
   assert.ifError(run.error);
   assert.equal(run.status, 0, run.stderr);
