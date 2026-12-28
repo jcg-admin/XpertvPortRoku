@@ -9,6 +9,9 @@ function SearchFixtureMatch(other as Object) as Boolean
 end function
 function Api_ParseOp(value as String) as Object
     m.parseCount += 1
+    if value = "paged_restriction_shapes"
+        return {resourceResult:{resourceList:[{contentId:"bad-object", restricted:{unknown:true}}, {contentId:"bad-array",isLock:["unknown"]}, {contentId:"locked",isLock:true}, {contentId:"next-valid",title:"Next valid row"}]}}
+    end if
     if value = "duplicate_hits"
         return {resourceResult:{resourceList:[{contentId:"hit",title:"Primary"}, {contentId:"hit",title:"Duplicate"}, {contentId:"HIT",title:"Distinct case"}]}, seriesResult:{seriesList:[{contentId:"hit",title:"Different result kind"}]}}
     end if
@@ -126,6 +129,7 @@ sub Main()
     CheckMalformedSearchIdentities()
     CheckPartialSearchGroups()
     CheckSearchObserverFailure()
+    CheckRestrictionShapeDuringPaging()
     print "FAILURES=";m.failures
 end sub
 
@@ -223,4 +227,16 @@ sub CheckSearchObserverFailure()
         OnSearchResp(ResultEvent(active, "fresh synthetic result"))
         check_value("OK restarts the same term and only its new owner publishes: " + deniedField, true, m.searchRequests.Count() = 2 and m.searchRequests[1].term = "synthetic query" and m.searchTask = invalid and m.licenseChecks = 0 and m.parseCount = 1 and m.items.Count() = 1 and m.items[0].title = "fresh synthetic result")
     end for
+end sub
+
+sub CheckRestrictionShapeDuringPaging()
+    ConfigureFixture("search")
+    m.rawItems = [{contentId:"previous-valid",title:"Previously retained",_searchResultKind:"resourceList"}]
+    m.items = m.rawItems
+    m.gridIdx = 0
+    m.searchPage = 1
+    m.searchPendingPage = 2
+    OnSearchResp(ResultEvent(m.searchTask, "paged_restriction_shapes"))
+    check_value("Malformed or locked rows cannot abort a valid catalog continuation", true, m.items.Count() = 2 and m.items[0].contentId = "previous-valid" and m.items[1].contentId = "next-valid")
+    check_value("The owned page still completes without losing current focus", true, m.searchPage = 2 and m.searchTask = invalid and not m.searchExhausted and m.gridIdx = 0)
 end sub

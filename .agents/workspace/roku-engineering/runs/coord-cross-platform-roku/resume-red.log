@@ -1,0 +1,16 @@
+PASS {"actual":true,"expected":true,"label":"Installed VOD starts a bounded startup timer"}
+PASS {"actual":true,"expected":true,"label":"Repeated buffering cannot reset the startup deadline"}
+PASS {"actual":"PLAYBACK_FAILED:error","expected":"PLAYBACK_FAILED:error","label":"Owned expiration produces one actionable VOD failure"}
+PASS {"actual":true,"expected":true,"label":"Timeout closes busy indicator and explains the wait"}
+PASS {"actual":true,"expected":true,"label":"Elapsed same timer remains retired"}
+PASS {"actual":true,"expected":true,"label":"Playing cancels startup timeout"}
+PASS {"actual":true,"expected":true,"label":"Manual pause cancels buffering timeout"}
+PASS {"actual":true,"expected":true,"label":"Superseded source timer cannot fail the new attempt"}
+PASS {"actual":true,"expected":true,"label":"Retiring VOD cancels timeout without publishing an error"}
+PASS {"actual":0,"expected":0,"label":"Timeout never launches a silent alternative request"}
+FAIL {"actual":false,"expected":true,"label":"A duplicate playing event at the resume target keeps the startup deadline"}
+FAIL {"actual":"PLAYBACK_PLAYING","expected":"PLAYBACK_FAILED","label":"A seek-only startup can still expire"}
+FAIL {"actual":false,"expected":true,"label":"Landing at the resume target does not publish retry progress"}
+FAIL {"actual":false,"expected":true,"label":"A retired renderer cannot acknowledge post-seek movement"}
+FAIL {"actual":false,"expected":true,"label":"Owned forward movement acknowledges startup and records progress"}
+SUMMARY resume-red 10 PASS 5 FAIL
