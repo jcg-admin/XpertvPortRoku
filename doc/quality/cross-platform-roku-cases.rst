@@ -498,3 +498,20 @@ Rutas de recuperación antes del primer avance
 
 Los controles dirigidos verifican decisiones sobre dobles y no
 acreditan ni reproducción física ni acceso a contenido real.
+
+Posición ausente y controles durante la recuperación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Un aviso de reproducción cuya posición aún no está disponible
+  no confirma el arranque. Se conserva el plazo y, al vencer, se
+  evalúa la siguiente ruta nativa. Cuatro fallas reproducidas pasan
+  en el arnés con dobles.
+* Mientras cambia una fuente VOD, el menú de subtítulos sólo ofrece
+  apagarlos. Las solicitudes anteriores de pistas nativas o SRT no
+  se aplican. El menú vuelve a ofrecer ambas al instalar la fuente.
+* Una página de búsqueda que repite series ya vistas y trae un grupo
+  de películas malformado no se toma como final del catálogo. Se
+  conserva el foco y se puede reintentar esa página. Una repetición
+  bien formada sí termina la consulta.
+
+No se acredita salida de imagen, audio ni subtítulos en Roku físico.
