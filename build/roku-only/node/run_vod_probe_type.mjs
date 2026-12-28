@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join, resolve} from "node:path";
+
+const [source, brs, phase] = process.argv.slice(2);
+assert.ok(source && brs && ["red", "green"].includes(phase));
+const tmp = mkdtempSync(join(tmpdir(), "xpr-vod-probe-type-"));
+try {
+  let code = readFileSync(source, "utf8");
+  for (const [before, after] of [
+    ['CreateObject("roTimespan")', '{TotalMilliseconds:Elapsed}'],
+    ['CreateObject("roUrlTransfer")', 'FakeTransfer()'],
+    ['CreateObject("roMessagePort")', '{}'],
+    ['wait(remaining, port)', 'FixtureWait()'],
+    ['type(msg) <> "roUrlEvent"', 'msg.synthetic <> true'],
+  ]) {
+    assert.equal(code.split(before).length, 2);
+    code = code.replace(before, after);
+  }
+  const script = join(tmp, "Probe.brs");
+  writeFileSync(script, [code, ...["VodProbeTypeFixture.brs", "../../../tests/roku/check_value.brs"].map(
+    path => readFileSync(new URL(path, import.meta.url), "utf8"))].join("\n"));
+  const result = spawnSync(resolve(brs), ["-r", tmp, script], {encoding:"utf8", timeout:15000});
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  process.stdout.write(result.stdout);
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),
+    [...Array(4).fill(phase === "red" ? "FAIL" : "PASS"), "PASS", "PASS"]);
+} finally {
+  rmSync(tmp, {recursive:true, force:true});
+}

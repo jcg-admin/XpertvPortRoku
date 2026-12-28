@@ -1,0 +1,40 @@
+function Elapsed() as Integer
+    return 0
+end function
+sub Noop(value = invalid as Dynamic, other = invalid as Dynamic)
+end sub
+function StartRequest() as Boolean
+    return true
+end function
+function FakeTransfer() as Object
+    return {SetUrl:Noop, AddHeader:Noop, SetCertificatesFile:Noop, InitClientCertificates:Noop, SetMessagePort:Noop, AsyncGetToString:StartRequest, AsyncCancel:Noop}
+end function
+function Code() as Integer
+    return m.status
+end function
+function Headers() as Object
+    return m.headers
+end function
+function FixtureWait() as Dynamic
+    response = m.responses[m.tried]
+    m.tried = m.tried + 1
+    if response = invalid then return invalid
+    return {synthetic:true, status:response[0], headers:response[1], GetResponseCode:Code, GetResponseHeaders:Headers}
+end function
+sub CheckProbe(label as String, responses as Object, index as Integer, expectedOutcome as String, tries as Integer)
+    m.responses = responses
+    m.tried = 0
+    m.top = {urls:["fixture-one","fixture-two"], sourceOutcome:""}
+    Probe()
+    check_value(label, true, m.top.selectedIndex = index and m.top.sourceOutcome = expectedOutcome and m.tried = tries and (m.top.okUrl = "") = (index = -1))
+end sub
+sub Main()
+    m.failures = 0
+    CheckProbe("Explicit HTML is skipped for typed video", [[200,{"Content-Type":"Text/HTML; charset=utf-8"}],[206,{"content-type":"video/mp4"}]], 1, "", 2)
+    CheckProbe("HTML followed by JSON does not fall back", [[200,{"Content-Type":"text/html"}],[200,{"Content-Type":"application/problem+json"}]], -1, "non_media", 2)
+    CheckProbe("Explicit nonmedia does not mask an inconclusive fallback", [[200,{"Content-Type":"application/json"}],invalid], 1, "", 2)
+    CheckProbe("Denied access never probes the next route", [[403,{}],[206,{"content-type":"video/mp4"}]], -1, "access_denied", 1)
+    CheckProbe("Missing content type keeps an otherwise successful response", [[200,{}]], 0, "", 1)
+    CheckProbe("Generic content type retains compatibility", [[200,{"Content-Type":"application/octet-stream"}]], 0, "", 1)
+    print "FAILURES=";m.failures
+end sub
