@@ -283,7 +283,7 @@ sub IngestManifest(body as String, origin as String)
     pending = ""      ' tags del segmento en curso (#EXT-SEGMENT, #EXTINF)
     sawSeg  = false
     expectSegment = false
-    sourceSeq = -1
+    sourceSeq = -1&
     sourceDisc = 0
     transition = false
     rangeTag = ""
@@ -302,7 +302,21 @@ sub IngestManifest(body as String, origin as String)
                 sourceDisc = Mid(ln, 31).ToInt()
                 declaredDisc = true
             else if Left(ln, 22) = "#EXT-X-MEDIA-SEQUENCE:"
-                sourceSeq = Mid(ln, 23).ToInt()
+                sequenceText = Mid(ln, 23)
+                sourceSeq = -1&
+                ' Dieciocho dígitos dejan margen para avanzar sin desbordar Int64.
+                if Len(sequenceText) > 0 and Len(sequenceText) <= 18
+                    parsedSequence = 0&
+                    for digitIndex = 1 to Len(sequenceText)
+                        digit = Asc(Mid(sequenceText, digitIndex, 1)) - 48
+                        if digit < 0 or digit > 9
+                            parsedSequence = -1&
+                            exit for
+                        end if
+                        parsedSequence = parsedSequence * 10& + digit
+                    end for
+                    sourceSeq = parsedSequence
+                end if
             else if Left(ln, 17) = "#EXT-X-BYTERANGE:"
                 rangeTag = ln
                 pending = pending + ln + Chr(10)
@@ -379,7 +393,7 @@ sub IngestManifest(body as String, origin as String)
                     AddSeg(key, block, transition, sourceSeq, sourceDisc, switching)
                     if m.nextIdx > previousIndex then m.lastAcceptedSegmentIdentity = lastListedSegmentIdentity
                 end if
-                if sourceSeq >= 0 then sourceSeq = sourceSeq + 1
+                if sourceSeq >= 0 then sourceSeq = sourceSeq + 1&
                 if transition then sourceDisc = sourceDisc + 1
                 transition = false
             else
@@ -397,7 +411,7 @@ sub IngestManifest(body as String, origin as String)
     else if declaredEnd and sawSeg and origin = m.segmentOrigin
         ' Una secuencia repetida no demuestra que se conservó el último segmento.
         if lastListedSegmentIdentity <> "" and lastListedSegmentIdentity = m.lastAcceptedSegmentIdentity
-            if sourceSeq > 0 and sourceSeq - 1 = m.lastSourceSeq then m.windowEnded = true
+            if sourceSeq > 0 and sourceSeq - 1& = m.lastSourceSeq then m.windowEnded = true
             if sourceSeq < 0 and m.lastSourceSeq < 0 then m.windowEnded = true
         end if
     end if
@@ -423,7 +437,7 @@ function IsSegmentLine(ln as String) as Boolean
     if Instr(1, lower, "http") > 0 or Instr(1, lower, "/") > 0 then return true
     return false
 end function
-sub AddSeg(key as String, block as String, transition as Boolean, sourceSeq as Integer, sourceDisc as Integer, switching as Boolean)
+sub AddSeg(key as String, block as String, transition as Boolean, sourceSeq as LongInteger, sourceDisc as Integer, switching as Boolean)
     ' Una URI puede repetirse o carecer de contador. La secuencia manda.
     if sourceSeq >= 0
         if sourceSeq <= m.lastSourceSeq then return
@@ -437,7 +451,7 @@ sub AddSeg(key as String, block as String, transition as Boolean, sourceSeq as I
     ' Los nombres de archivo por sí solos no demuestran un hueco.
     if m.nextIdx = 0 then m.discNext = sourceDisc
     m.discBefore[key] = m.discNext
-    missing = m.lastSourceSeq >= 0 and sourceSeq > m.lastSourceSeq + 1
+    missing = m.lastSourceSeq >= 0 and sourceSeq > m.lastSourceSeq + 1&
     removed = m.lastSourceDisc >= 0 and sourceDisc > m.lastSourceDisc
     if switching or transition or missing or removed
         block = "#EXT-X-DISCONTINUITY" + Chr(10) + block
