@@ -217,7 +217,7 @@ class Console:
         """Alinea categorías saneadas con el reloj monotónico del monitor."""
         return self.snapshot_since(earliest)[1]
 
-    def snapshot_since(self, earliest, latest=None):
+    def snapshot_since(self, earliest, latest=None, *, receipt_offsets=None):
         """Proyecta ambas vistas de un solo corte de recepción."""
         with self.lock:
             entries = [
@@ -231,7 +231,10 @@ class Console:
             timed = dict(event)
             if event.get("kind") == "live_probe":
                 timed["attempt_elapsed_ms"] = event["elapsed_ms"]
-            timed["elapsed_ms"] = int((instant - earliest) * 1000)
+            offset = (instant - earliest) * 1000
+            if receipt_offsets is not None:
+                receipt_offsets.append(offset)
+            timed["elapsed_ms"] = int(offset)
             timeline.append(timed)
         return console, timeline
 

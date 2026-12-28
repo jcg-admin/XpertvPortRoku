@@ -23,6 +23,7 @@ def follow(ecp, console, version, seconds, *, observe_slot=False,
     start = clock()
     deadline = start + seconds
     samples = []
+    media_receipt_offsets = {}
     interrupted = False
     next_slot = start
     media_forbidden = False
@@ -47,7 +48,9 @@ def follow(ecp, console, version, seconds, *, observe_slot=False,
                     if observed > deadline:
                         break
                     sample["player"] = player
-                    sample["media_elapsed_ms"] = int((observed - start) * 1000)
+                    offset = (observed - start) * 1000
+                    media_receipt_offsets[len(samples)] = offset
+                    sample["media_elapsed_ms"] = int(offset)
                 except NativeError as exc:
                     if clock() > deadline:
                         break
@@ -68,10 +71,14 @@ def follow(ecp, console, version, seconds, *, observe_slot=False,
             sleep(min(1, max(0, deadline - clock())))
     except KeyboardInterrupt:
         interrupted = True
-    rows, timeline = console.snapshot_since(start, min(deadline, clock()))
+    console_receipt_offsets = []
+    rows, timeline = console.snapshot_since(start, min(deadline, clock()),
+                                            receipt_offsets=console_receipt_offsets)
+    windows = playback_windows(samples, timeline, media_receipt_offsets=media_receipt_offsets,
+                               console_receipt_offsets=console_receipt_offsets)
     return {"status": "observed_not_adjudicated", "interrupted": interrupted, "console_only": ecp is None,
             "media_query_stopped_403": media_forbidden, "slot_query_stopped_403": slot_forbidden,
-            "samples": samples, "playback_windows": playback_windows(samples, timeline),
+            "samples": samples, "playback_windows": windows,
             "console": rows, "console_timeline": timeline}
 
 

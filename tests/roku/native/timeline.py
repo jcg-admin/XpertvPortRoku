@@ -4,10 +4,14 @@ MAX_GAP_MS = 3500
 MIN_STATIONARY_MS = 3000
 
 
-def playback_windows(samples, console_timeline=()):
+def playback_windows(samples, console_timeline=(), *, media_receipt_offsets=None,
+                     console_receipt_offsets=()):
     """Agrupa estados observados; corta cuando falta visibilidad del reproductor."""
     # El reloj es de recepción; sólo separa observaciones, no prueba causalidad.
-    boundaries = iter(sorted(row["elapsed_ms"] for row in console_timeline
+    media_receipt_offsets = media_receipt_offsets or {}
+    boundaries = iter(sorted(console_receipt_offsets[index] if index < len(console_receipt_offsets)
+                             else row["elapsed_ms"]
+                             for index, row in enumerate(console_timeline)
                              if (row.get("kind") == "play_intent"
                                  or (row.get("kind") == "live_probe"
                                      and row.get("event") in ("source_start", "hidden")))
@@ -15,20 +19,21 @@ def playback_windows(samples, console_timeline=()):
     boundary = next(boundaries, None)
     windows = []
     window = None
-    previous_ms = None
+    previous_ms = previous_receipt = None
     seen_playing = False
     last_position = None
-    for sample in samples:
+    for index, sample in enumerate(samples):
         player = sample.get("player")
         at = sample.get("media_elapsed_ms")
         if (not player or player.get("state") in (None, "unknown")
                 or type(at) is not int or at < 0 or sample.get("player_issue")
                 or sample.get("foreground", "expected") != "expected"):
-            window = previous_ms = last_position = None
+            window = previous_ms = previous_receipt = last_position = None
             seen_playing = False
             continue
-        while boundary is not None and boundary <= at:
-            if previous_ms is None or boundary >= previous_ms:
+        receipt = media_receipt_offsets.get(index, at)
+        while boundary is not None and boundary <= receipt:
+            if previous_receipt is None or boundary >= previous_receipt:
                 window = last_position = None
                 seen_playing = False
             boundary = next(boundaries, None)
@@ -60,7 +65,7 @@ def playback_windows(samples, console_timeline=()):
             last_position = position
         if state == "error" and player.get("error_code") is not None:
             window["last_error_code"] = player["error_code"]
-        previous_ms = at
+        previous_ms, previous_receipt = at, receipt
     for window in windows:
         if window["state"] == "playing":
             window["same_position_observed"] = (
