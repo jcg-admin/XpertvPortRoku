@@ -16,8 +16,28 @@ namespace XuperTvBridge
 
         private void SetStreamLabel(string text)
         {
-            if (InvokeRequired) { BeginInvoke(new Action(() => lblStream.Text = text)); return; }
-            lblStream.Text = text;
+            SetStreamLabel(text, null);
+        }
+
+        private void SetStreamLabel(string text, Func<bool> current)
+        {
+            Action publish = () =>
+            {
+                if (current == null || current()) lblStream.Text = text;
+            };
+            if (InvokeRequired) BeginInvoke(publish);
+            else publish();
+        }
+
+        private void PresentIdleAfterStop(long stoppedEpoch)
+        {
+            SetStreamLabel("Transmisión activa: en espera de conexión desde el Roku", () =>
+            {
+                lock (procLock)
+                {
+                    return running && sessionEpoch == stoppedEpoch && activeSid == null;
+                }
+            });
         }
 
         private void Log(string msg)

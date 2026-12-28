@@ -346,12 +346,13 @@ namespace XuperTvBridge
                         {
                             string expectedSid;
                             hdrs.TryGetValue("X-XuperTV-Sid", out expectedSid);
-                            if (KillActiveStream(null, expectedSid) < 0)
+                            long stoppedEpoch = KillActiveStream(null, expectedSid);
+                            if (stoppedEpoch < 0)
                             {
                                 SendJson(ns, 409, "{\"ok\":false,\"error\":\"session_expired\"}");
                                 return;
                             }
-                            SetStreamLabel("Transmisión activa: en espera de conexión desde el Roku");
+                            PresentIdleAfterStop(stoppedEpoch);
                             SendJson(ns, 200, "{\"ok\":true}");
                             return;
                         }

@@ -12,7 +12,7 @@ internal partial class Replay
 
     // Las rutas fuera de este alcance no se simulan como exitosas.
     private long KillActiveStream(long? owner, string sid) { throw new InvalidOperationException(); }
-    private void SetStreamLabel(string text) { throw new InvalidOperationException(); }
+    private void PresentIdleAfterStop(long stoppedEpoch) { throw new InvalidOperationException(); }
     private void HandleSession(Stream stream, string body, string host) { throw new InvalidOperationException(); }
     private void HandleHlsFile(Stream stream, string route) { throw new InvalidOperationException(); }
 
