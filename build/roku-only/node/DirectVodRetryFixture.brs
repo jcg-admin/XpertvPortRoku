@@ -37,6 +37,7 @@ sub Main()
     CheckAlternateNativeRoute("https://fixture.invalid/movie.ts", "ts")
     CheckAlternateNativeRoute("https://fixture.invalid/list.m3u8", "hls")
     if CheckOpaqueAlternateProbe() then CheckOpaqueFallback()
+    if CheckCrossVariantProbe() then CheckCrossVariantDeadline()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -146,4 +147,57 @@ sub CheckOpaqueFallback()
     OnVodHostPicked(ProbeNotice(missing, m.vodUrls[1]))
     check_value("Without MIME the opaque route is skipped for a known path", true, m.playWrites = 1 and m.vodUrlIdx = 2 and m.video.content.streamformat = "hls")
     check_value("A known extension does not allocate another alternate probe", 1, GetGlobalAA().probeCreates)
+end sub
+
+function FixtureFallbackTimer() as Object
+    g = GetGlobalAA()
+    if g.fallbackTimerSerial = invalid then g.fallbackTimerSerial = 20
+    g.fallbackTimerSerial++
+    return {serial:g.fallbackTimerSerial, ObserveField:TrackFallbackTimer, UnobserveField:IgnoreFallbackTimer, IsSameNode:FixtureSameProbe}
+end function
+function TrackFallbackTimer(field as String, callback as String) as Boolean
+    return field = "fire" and callback = "OnVodFallbackTimer"
+end function
+sub IgnoreFallbackTimer(field as String)
+end sub
+sub StopPcBridge()
+end sub
+sub TryStartVodViaBridge(variant as Object)
+    m.fixtureBridgeCalled = true
+end sub
+function PcBridge_LoadHost() as String
+    return ""
+end function
+
+sub CheckCrossVariantDeadline()
+    SetupOpaqueFallback()
+    first = "https://fixture.invalid/failed"
+    opaque = "https://fixture.invalid/opaque"
+    m.hardwareInfo = {avc:true,hevc:false}
+    m.vodUrls = [first, opaque]
+    m.vodVariants = [
+        {codec:"H.264/AVC", format:"ts", urls:[first, opaque], duration:100},
+        {codec:"H.264/AVC", format:"ts", urls:["https://fixture.invalid/variant-two"], urlHeaders:[{testContext:"variant-two"}], duration:100},
+        {codec:"H.264/AVC", format:"ts", urls:["https://fixture.invalid/variant-three"], duration:100},
+        {codec:"H.264/AVC", format:"ts", urls:["https://fixture.invalid/variant-four.m3u8"], urlHeaders:[{testContext:"variant-four"}], duration:100}
+    ]
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    probe = m.probeTask
+    GetGlobalAA().elapsed = 4250
+    probe.sourceOutcome = "non_media"
+    OnVodHostPicked(ProbeNotice(probe, ""))
+    check_value("Exhausting opaque slots admits the next native variant without leaving the cycle", true, m.vodVariantIdx = 1 and m.vodFallbackTimer <> invalid and m.playWrites = 0)
+    if not HasCrossVariantProbe() then return
+    GetGlobalAA().elapsed = 4500
+    fallback = m.vodFallbackTimer
+    OnVodFallbackTimer(ProbeNotice(fallback, ""))
+    nextProbe = m.probeTask
+    check_value("The variant timer consumes wall budget and the new probe only gets its own map", true, m.vodAltProbeClock.TotalMilliseconds() = 4500 and nextProbe.budgetMs = 1500 and nextProbe.headers.testContext = "variant-two")
+    GetGlobalAA().elapsed = 6000
+    nextProbe.sourceOutcome = "non_media"
+    OnVodHostPicked(ProbeNotice(nextProbe, ""))
+    check_value("Expired fallback skips an opaque-only variant and admits an explicit manifest variant", true, m.vodVariantIdx = 3 and m.vodFallbackTimer <> invalid and GetGlobalAA().probeCreates = 2)
+    fallback = m.vodFallbackTimer
+    OnVodFallbackTimer(ProbeNotice(fallback, ""))
+    check_value("An eligible explicit manifest still reaches native Video after expiry", true, m.playWrites = 1 and m.video.content.streamformat = "hls" and m.vodDirectHeaders.testContext = "variant-four" and GetGlobalAA().probeCreates = 2 and m.fixtureBridgeCalled <> true)
 end sub

@@ -24,9 +24,21 @@ assert.equal(renewal.split(factory).length, 2);
 const setup = readFileSync(new URL("TerminalVideoRenewalFixture.brs", import.meta.url), "utf8").split("sub Main()");
 assert.equal(setup.length, 2);
 const probeSource = read("components/VodSourceProbe.brs");
-const opaqueCase = phase.startsWith("opaque-");
+const cross = phase.startsWith("cross-");
+const opaqueCase = phase.startsWith("opaque-") || cross;
+const recovery = cross ? read("components/VodVariantRecovery.brs") : "";
+const crossReady = cross && probeSource.includes('\n    if TryNextVodVariant("hosts_agotados") then return');
 const withAlternateProbe = probeSource.includes("sub ProbeVodAlternateRoute(");
 const parts = [
+  `function CheckCrossVariantProbe() as Boolean\nreturn ${cross}\nend function`,
+  `function HasCrossVariantProbe() as Boolean\nreturn ${crossReady}\nend function`,
+  ...(cross ? [routine(recovery, "TryNextVodVariant").replace('CreateObject("roSGNode", "Timer")', "FixtureFallbackTimer()"),
+    routine(recovery, "OnVodFallbackTimer"), routine(recovery, "RetireVodFallbackTimer"),
+    routine(player, "RetireVodSelection"), routine(player, "ClearPlaybackError"),
+    routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"),
+    routine(read("source/VodFallbackSelection.brs"), "FindNextDirectVodVariant"),
+    routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"),
+    routine(probeSource, "PlayVodUrl").replace('createObject("roSGNode", "VodProbeTask")', "FixtureAlternateProbe()")] : []),
   `function HasOpaqueAlternateProbe() as Boolean\nreturn ${withAlternateProbe}\nend function`,
   `function CheckOpaqueAlternateProbe() as Boolean\nreturn ${opaqueCase}\nend function`,
   ...(withAlternateProbe ? [routine(probeSource, "ProbeVodAlternateRoute").replace('CreateObject("roTimespan")', "FixtureAlternateClock()")
@@ -60,6 +72,8 @@ try {
   const expected = Array(10).fill("PASS");
   if (opaqueCase) expected.push(phase === "opaque-red" ? "FAIL" : "PASS");
   if (opaqueCase && withAlternateProbe) expected.push(...Array(9).fill("PASS"));
+  if (cross) expected.push(phase === "cross-red" ? "FAIL" : "PASS");
+  if (crossReady) expected.push(...Array(3).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));
