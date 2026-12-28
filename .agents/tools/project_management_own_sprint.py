@@ -43,9 +43,27 @@ def apply_roku_lab(root, edges, summary):
         for focus in ("SPRINT-OWN-QUALITY-GATE", "SPRINT-OWN-BUILD",
                       "SPRINT-OWN-QUALIFICATION"):
             edges.append([lab_id, "PREPARES", focus, entry["state"], LAB_SOURCE])
-        rows.append({"id": lab_id, "revision": revision, "state": entry["state"],
-                     "version": entry["version"], "artifact_sha256": None,
-                     "physical": entry["installation"]["status"]})
+        row = {"id": lab_id, "revision": revision, "state": entry["state"],
+               "version": entry["version"], "artifact_sha256": None,
+               "physical": entry["installation"]["status"]}
+        alternative = entry.get("alternative_for_review", {})
+        private = alternative.get("private_construction")
+        if private is not None:
+            if (alternative["not_selected"] is not False
+                    or private["status"] != "BUILT_PRIVATE"
+                    or private["physical"] != "NOT_RUN"
+                    or private["distribution"] != "NOT_RUN"
+                    or private["receipt_visibility"] != "PRIVATE_ONLY"
+                    or type(private["verified_members"]) is not int
+                    or private["verified_members"] <= 0):
+                raise ValueError(f"Invalid private laboratory outcome: {lab_id}")
+            audit.git(root, "merge-base", "--is-ancestor",
+                      alternative["revision"], private["tools_revision"])
+            audit.git(root, "merge-base", "--is-ancestor", private["tools_revision"], "HEAD")
+            edges.append([lab_id, "RECORDS", "SPRINT-OWN-BUILD",
+                          "private_lab_only_not_product_acceptance", LAB_SOURCE])
+            row["private_construction"] = {"source_revision": alternative["revision"], **private}
+        rows.append(row)
     summary["roku_lab_builds"] = rows
 
 

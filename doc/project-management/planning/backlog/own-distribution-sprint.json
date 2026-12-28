@@ -25,7 +25,7 @@
         ".agents/workspace/build-engineering/runs/coord-own-2057-reconciled/unpublished-message-repair.json"
       ],
       "done": "Consolidar cadena hasta be8bb8b y sucesores autorizados.",
-      "residual": "Dirección confirmó c6342256 en la rama operativa, 11 commits desde 512a5438. Conservar el corte de laboratorio e79c2c91 separado de la punta publicada.",
+      "residual": "Dirección confirmó 3d78fdfe publicado, 13 commits desde c6342256. Las herramientas de laboratorio y la revisión de fuentes e79c2c91 se registran por separado.",
       "priority": "P0"
     },
     {
@@ -215,6 +215,11 @@
           "id": "WINDOWS-PYTHON-INPUT",
           "state": "in_progress",
           "done": "Rechazar alias de WindowsApps, archivos ausentes o ilegibles y huellas no disponibles antes de crear evidencia. Confirmar el ejecutable real sin modificar PATH o políticas permanentes."
+        },
+        {
+          "id": "PORTABLE-PUBLIC-CI-PRIVATE-LAB",
+          "state": "in_progress",
+          "done": "Versionar guardas POSIX y GitHub de sólo lectura, separar custodia privada del laboratorio y ejecutar hosted CI y Git Bash nativo antes de automatizar más recetas."
         }
       ]
     },
@@ -279,7 +284,7 @@
         ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/plan-reconciliation.json"
       ],
       "done": "Ejecutar pruebas y determinar si procede autorizar construcción.",
-      "residual": "El corte 90d68237 es histórico. Dirección habilitó preparar LAB-0001 sólo en 512a5438. El plan owned-roku se detiene ante el localizador de loopback duplicado; no hay admisión, contrato ejecutable ni autorización de construcción.",
+      "residual": "LAB-0001 construido bajo admisión privada sobre e79c2c91 y herramientas 3d78fdfe. Conserva su expediente en custodia privada. La calificación física, la liberación oficial y el alcance general del Gate siguen pendientes.",
       "priority": "P0",
       "criteria": [
         {
@@ -289,8 +294,8 @@
         },
         {
           "id": "ROKU-LAB-CROSS-PLATFORM-INPUTS",
-          "state": "in_progress",
-          "done": "Comparar los 121 tamaños y SHA-256 del corte propuesto e79c2c91 con check-plan, sin construir. Linux con checkout LF y CRLF coincide; falta revalidar Windows nativo y adjudicar el corte y las huellas."
+          "state": "accepted",
+          "done": "Dirección adjudicó 121/121 insumos Windows, la identidad binaria del contrato y las evidencias del corte e79c2c91 para la primera construcción privada."
         }
       ]
     },
@@ -321,7 +326,7 @@
         "doc/project-management/planning/quality/roku-lab-builds.json"
       ],
       "done": "Construir sólo los dos productos autorizados: ZIP Roku y EXE Bridge. Emitir manifiesto y checksums vinculados a la revisión exacta.",
-      "residual": "Roku y Bridge tienen versión fuente propia 2.0.57; receta Roku comprobada con fixtures y Bridge preparado offline. Falta autorización expresa antes de construir los dos artefactos y emitir su manifiesto. LAB-0001 es un ámbito separado sin autorización para generar su ZIP.",
+      "residual": "Construcción privada de laboratorio verificada por bytes para Roku 2.0.57. No autoriza instalar ni publicar; no se construyó Bridge ni se adjudicaron entregables de producto.",
       "priority": "P0",
       "criteria": [
         {

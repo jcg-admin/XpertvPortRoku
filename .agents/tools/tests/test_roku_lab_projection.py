@@ -21,6 +21,9 @@ class RokuLabProjectionTest(unittest.TestCase):
         self.assertEqual(edges[0][3], "blocked_preflight")
         self.assertEqual(summary["roku_lab_builds"][0]["physical"], "NOT_RUN")
         self.assertIsNone(summary["roku_lab_builds"][0]["artifact_sha256"])
+        self.assertEqual(summary["roku_lab_builds"][0]["private_construction"]["status"],
+                         "BUILT_PRIVATE")
+        self.assertIn("private_lab_only_not_product_acceptance", [edge[3] for edge in edges])
 
     def test_blocked_lab_cannot_claim_an_installed_artifact(self):
         read = sprint.audit.read

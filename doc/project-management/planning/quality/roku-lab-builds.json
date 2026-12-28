@@ -53,14 +53,22 @@
       ],
       "alternative_for_review": {
         "revision": "e79c2c9131831bb86ba0aeb19a9bca3dca6f738d",
-        "not_selected": true,
+        "not_selected": false,
         "contract": ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/corrected-source/first-construction-for-review.json",
         "contract_sha256": "5ae38a26f83ddfcc0c4ffe7fa3b21d2b7e8908f4a89774ad242a5bedb18703d8",
         "gate_proposal": ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/corrected-source/evidence-for-review.json",
         "gate_result": ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/corrected-source/gate-decision.json",
         "source_reproducibility": {
-          "state": "local_verified_native_recheck_pending",
+          "state": "windows_121_inputs_and_contract_identity_adjudicated",
           "receipt": ".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/plan-reconciliation.json"
+        },
+        "private_construction": {
+          "status": "BUILT_PRIVATE",
+          "tools_revision": "3d78fdfe671a35552af65ef81f1ed58e7c1975eb",
+          "verified_members": 121,
+          "physical": "NOT_RUN",
+          "distribution": "NOT_RUN",
+          "receipt_visibility": "PRIVATE_ONLY"
         }
       }
     }
