@@ -21,7 +21,8 @@ if (available) {
   assert.match(xml, /pkg:\/source\/VisualTheme\.brs/);
 }
 const names = ["RenderGrid", "ClearGridArea", "IsLiveSection", "IsVodSection", "IsViewingFavorites"];
-if (!available) names.push("MakeStatusLabel", "MakeErrorState", "MakeEmptyState");
+if (available) names.push("HandleRemoteKey", "CycleVodFilter", "ApplyVodFilter", "IsVodFilterContext", "ItemCode");
+else names.push("MakeStatusLabel", "MakeErrorState", "MakeEmptyState");
 const routines = names.map(name => {
   const match = home.match(new RegExp(
     "^(sub|function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
@@ -35,13 +36,13 @@ const fixtures = ["CatalogStateViewFixture.brs", "check_value.brs"].map(name =>
 const work = mkdtempSync(join(tmpdir(), "xpr-catalog-state-view-"));
 try {
   const program = join(work, "Probe.brs");
-  writeFileSync(program, [...routines, theme, presentation, ...fixtures].join("\n"));
+  writeFileSync(program, [...routines, theme, presentation, `function IncludeFilterEntry() as Boolean\nreturn ${available}\nend function`, ...fixtures].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", work, program], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
-  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(9).fill("PASS"));
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(available ? 12 : 9).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive:true, force:true});

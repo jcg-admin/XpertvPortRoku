@@ -77,5 +77,44 @@ sub Main()
     PresentCatalogState({state:"empty", isFavorites:true, isHistory:false})
     check_value("Reusing the view replaces the previous loading visuals", false, HasLabel(m.top, "Cargando..."))
     check_value("Empty Favorites keeps its own instructions", true, HasLabel(m.top, "Tu lista de Favoritos está vacía"))
+    if IncludeFilterEntry() then CheckFilteredCatalogCopy()
     print "FAILURES=";m.failures
+end sub
+
+function SafeStr(value as Dynamic) as String
+    if value = invalid then return ""
+    return value.ToStr()
+end function
+function VodCodecForItem(item as Object) as String
+    return item.fixtureCodec
+end function
+sub VodFilterPref_Save(filter as String)
+end sub
+sub ShowUiNotice(message as String)
+end sub
+function VodFilterLabel() as String
+    return m.vodFilter
+end function
+sub EnsureRowVisible()
+end sub
+sub MaybeLoadMoreVod()
+end sub
+sub CheckFilteredCatalogCopy()
+    m.NAV = [{id:"search"}]
+    m.navIdx = 0
+    m.player = {visible:false}
+    m.vodDetailMode = ""
+    m.vodFilter = "all"
+    m.region = "grid"
+    m.gridState = "ready"
+    m.rawItems = [{contentId:"retained", fixtureCodec:"H.265/HEVC"}]
+    m.items = m.rawItems
+    HandleRemoteKey("options")
+    check_value("Options keeps results behind a filter that hides all rows", true, m.gridState = "empty" and m.items.Count() = 0 and m.rawItems.Count() = 1 and m.region = "grid")
+    m.top = NewVisual("CatalogStateView")
+    PresentCatalogState(m.gridArea.children[0].config)
+    check_value("Filtered empty search is not announced as an empty catalog", true, HasLabel(m.top, "Sin coincidencias con el filtro actual") and not HasLabel(m.top, "Sin contenido por aquí"))
+    HandleRemoteKey("options")
+    HandleRemoteKey("options")
+    check_value("Returning to all codecs restores retained rows and grid focus", true, m.gridState = "ready" and m.region = "grid" and m.items[m.gridIdx].contentId = "retained")
 end sub
