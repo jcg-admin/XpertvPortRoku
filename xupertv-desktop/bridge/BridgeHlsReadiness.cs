@@ -21,10 +21,10 @@ internal static class BridgeHlsReadiness
                 // Un HLS breve puede finalizar con un solo cuadro y pocos paquetes.
                 if (length < 3 * TsPacketBytes || length % TsPacketBytes != 0 ||
                     !IsPlaylistReady(playlist) ||
-                    !playlist.TrimEnd().EndsWith("\n#EXT-X-ENDLIST", StringComparison.Ordinal)) return false;
-                for (int packet = 0; packet < 3; packet++)
+                    !HasSingleFinalEndList(playlist)) return false;
+                for (long offset = 0; offset < length; offset += TsPacketBytes)
                 {
-                    segment.Position = packet * TsPacketBytes;
+                    segment.Position = offset;
                     if (segment.ReadByte() != 0x47) return false;
                 }
                 return segment.Length == length;
@@ -32,6 +32,23 @@ internal static class BridgeHlsReadiness
         }
         catch (IOException) { return false; }
         catch (UnauthorizedAccessException) { return false; }
+    }
+
+    private static bool HasSingleFinalEndList(string playlist)
+    {
+        using (var reader = new StringReader(playlist))
+        {
+            bool endList = false;
+            string line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                line = line.Trim();
+                if (line.Length == 0) continue;
+                if (endList) return false;
+                endList = line == "#EXT-X-ENDLIST";
+            }
+            return endList;
+        }
     }
 
     internal static bool IsReady(string playlist, long segmentLength)
