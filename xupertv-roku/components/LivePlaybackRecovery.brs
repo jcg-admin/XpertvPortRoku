@@ -69,15 +69,20 @@ sub RecoveryQueue(reason as String)
     m.recoveryState = "RECOVERING"
     m.player.statusMessage = "Canal no disponible · Probando siguiente"
     t = CreateObject("roSGNode", "Timer")
-    t.AddField("generation", "integer", false)
-    t.AddField("reason", "string", false)
-    t.generation = m.recoveryGeneration
-    t.reason = reason
-    t.duration = 0.05
-    t.repeat = false
-    t.ObserveField("fire", "OnRecoveryTransition")
-    m.recoveryTimer = t
-    t.control = "start"
+    if t <> invalid
+        if t.AddField("generation", "integer", false) and t.AddField("reason", "string", false)
+            t.generation = m.recoveryGeneration
+            t.reason = reason
+            t.duration = 0.05
+            t.repeat = false
+            if t.ObserveField("fire", "OnRecoveryTransition")
+                m.recoveryTimer = t
+                t.control = "start"
+                return
+            end if
+        end if
+    end if
+    CompleteLiveRecoveryFailure("No se pudo reintentar · OK Opciones · Atrás Regresar")
 end sub
 sub OnRecoveryTransition(event as Object)
     t = event.GetRoSGNode()
@@ -103,8 +108,13 @@ sub OnRecoveryTransition(event as Object)
             return
         end if
     end for
+    CompleteLiveRecoveryFailure("LIVE-003 · No hay canales disponibles · OK Opciones · Atrás Regresar")
+end sub
+
+sub CompleteLiveRecoveryFailure(message as String)
     m.recoveryState = "FAILED"
+    StopRecoveryTimers()
     m.switchingLive = false
     m.player.control = "stop"
-    m.player.statusMessage = "LIVE-003 · No hay canales disponibles · OK Opciones · Atrás Regresar"
+    m.player.statusMessage = message
 end sub
