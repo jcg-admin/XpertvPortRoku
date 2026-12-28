@@ -10,6 +10,7 @@ function SameTimer(other as Object) as Boolean
     return m.fixtureId = other.fixtureId
 end function
 function FixtureNewTimer() as Object
+    if m.rejectTimer = true then return invalid
     m.lastId = m.lastId + 1
     timer = {fixtureId:m.lastId, IsSameNode:SameTimer, ObserveField:FixtureObserve, UnobserveField:FixtureUnobserve, rejectObserver:m.rejectObserver}
     m.latestTimer = timer
@@ -72,6 +73,11 @@ sub Main()
         check_value("Rejected observer does not promise scheduled retry", true, Instr(1, m.setupScreen.status, "Reintentando en") = 0 and m.renewing = false)
         OnRetryTick({timer:prior, GetRoSGNode:EventSource})
         check_value("Retired owner cannot restart after failed registration", 1, m.started)
+        if m.checkAllocation
+            m.rejectTimer = true
+            RenewFailed("fixture")
+            check_value("Missing timer leaves no owner or announced retry", true, m.retryTimer = invalid and Instr(1, m.setupScreen.status, "Reintentando en") = 0)
+        end if
     end if
     print "FAILURES=";m.failures
 end sub

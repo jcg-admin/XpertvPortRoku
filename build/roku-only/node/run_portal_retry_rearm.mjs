@@ -24,7 +24,7 @@ try {
     ...bodies,
     ...["PortalRetryRearmTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
-        .replace("m.failures = 0", "m.failures = 0\n    m.checkDuplicates = " + (phase === "duplicates") + "\n    m.checkFireCleanup = " + phase.startsWith("fire-") + "\n    m.checkRegistration = " + phase.startsWith("registration-"))),
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkDuplicates = " + (phase === "duplicates") + "\n    m.checkFireCleanup = " + phase.startsWith("fire-") + "\n    m.checkRegistration = " + phase.startsWith("registration-") + "\n    m.checkAllocation = " + (phase === "registration-green"))),
   ].join("\n"));
   const result = spawnSync(resolve(interpreter), ["-r", root, script], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
@@ -34,7 +34,8 @@ try {
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((m) => m[1]);
   if (phase.startsWith("registration-")) {
     assert.deepEqual(outcomes, [...Array(7).fill("PASS"),
-      ...Array(2).fill(phase === "registration-red" ? "FAIL" : "PASS"), "PASS"]);
+      ...Array(2).fill(phase === "registration-red" ? "FAIL" : "PASS"), "PASS",
+      ...(phase === "registration-green" ? ["PASS"] : [])]);
   } else if (phase.startsWith("fire-")) {
     assert.deepEqual(outcomes, [...Array(7).fill("PASS"), phase === "fire-red" ? "FAIL" : "PASS"]);
     assert.match(result.stdout, phase === "fire-red" ? /^FAILURES=\s*1$/m : /^FAILURES=\s*0$/m);

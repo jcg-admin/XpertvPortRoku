@@ -17,7 +17,6 @@ sub RenewFailed(why as String)
     else if Left(why, 5) = "http_"
         detail = "El servicio devolvió un error HTTP."
     end if
-    m.setupScreen.status = detail + " Reintentando en " + m.retryDelay.ToStr() + " s..."
     previousTimer = m.retryTimer
     m.retryTimer = invalid
     if previousTimer <> invalid
@@ -26,10 +25,14 @@ sub RenewFailed(why as String)
     end if
     ' Cada programación tiene un dueño distinto, aunque quede un evento en cola.
     timer = CreateObject("roSGNode", "Timer")
+    if timer = invalid or not timer.ObserveField("fire", "OnRetryTick")
+        m.setupScreen.status = detail + " No se pudo programar el reintento."
+        return
+    end if
     timer.repeat = false
-    timer.ObserveField("fire", "OnRetryTick")
     timer.duration = m.retryDelay
     m.retryTimer = timer
+    m.setupScreen.status = detail + " Reintentando en " + m.retryDelay.ToStr() + " s..."
     timer.control = "start"
 end sub
 sub OnRetryTick(event as Object)
