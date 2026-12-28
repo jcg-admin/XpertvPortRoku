@@ -311,3 +311,29 @@ fragmentado. El contenedor cambió; se conservaron los códecs y los
 48 cuadros decodificados por FFmpeg fueron idénticos. Esto caracteriza
 la diferencia entre remultiplexar y transcodificar. No agrega FFmpeg
 al canal ni demuestra HEVC compatible o reproducción física.
+
+Integridad del rango y propiedad de la alternativa
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Un HTTP 206 no basta para interpretar un prefijo. El sondeo compara
+el rango pedido con un solo Content-Range, comprueba el tamaño del
+archivo temporal antes de leerlo y vuelve a verificar la cantidad
+de bytes obtenida. Sólo admite un intervalo corto cuando el total
+demuestra el fin del recurso. Un total desconocido es válido para
+el intervalo exacto. Se rechazan duplicados, codificación distinta
+de identity y respuestas explícitas que no son medios. Ante una
+inconsistencia, la evidencia se queda como desconocida; no se bloquea
+DirectPlay. El control del tamaño anterior a la lectura limita el
+uso de memoria, no una descarga ya escrita por roUrlTransfer.
+
+El arnés reproduce diez respuestas mediante HTTP de lazo local
+y pasa sus encabezados al mismo validador de BrightScript. El
+sondeo conserva los parámetros y fragmentos al formar una variante
+sintáctica MP4. El lector de fragmentos fMP4 comprueba todas las
+cajas hermanas antes de atribuir la estructura.
+
+Una alternativa conserva su índice y contexto HTTP y no hereda el
+MIME de la anterior. Para una URL sin extensión que no fue sondeada,
+se usa el formato planeado; aún falta un sondeo compartiendo el
+plazo vigente, sin volver a las rutas agotadas ni evadir 401/403.
+Las pruebas no declaran compatibilidad de Roku físico.
