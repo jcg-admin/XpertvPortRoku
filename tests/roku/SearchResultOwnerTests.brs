@@ -20,6 +20,8 @@ function Api_ParseOp(value as String) as Object
     if value = "bad_groups" then return {resourceResult:"bad", seriesResult:{seriesList:[17]}}
     if value = "malformed_resources_empty_series" then return {resourceResult:"bad", seriesResult:{seriesList:[]}}
     if value = "empty_resources_malformed_series" then return {resourceResult:{resourceList:[]}, seriesResult:{seriesList:[17]}}
+    if value = "new_series_only" then return {seriesResult:{seriesList:[{contentId:"series-1"}]}}
+    if value = "fixed_movie_and_series" then return {resourceResult:{resourceList:[{contentId:"movie-new"}]},seriesResult:{seriesList:[{contentId:"series-1"}]}}
     if value = "malformed_resources_valid_series" then return {resourceResult:"bad", seriesResult:{seriesList:[{contentId:"series-1"}]}}
     if value = "explicit_empty" then return {resourceResult:{resourceList:[]}}
     if value = "omitted_groups" then return {}
@@ -128,6 +130,7 @@ sub Main()
     check_value("Search keeps first row, case distinction and cross-kind identity", "Primary|Distinct case|Different result kind", m.items[0].title + "|" + m.items[1].title + "|" + m.items[2].title)
     CheckMalformedSearchIdentities()
     CheckPartialSearchGroups()
+    CheckPartialSearchGrowth()
     CheckSearchObserverFailure()
     CheckRestrictionShapeDuringPaging()
     CheckBlockedFirstPageContinuation()
@@ -274,4 +277,27 @@ sub CheckBlockedFirstPageContinuation()
     ConfigureSearchRetry("search", "Consulta vacía")
     OnSearchResp(ResultEvent(m.searchTask, "explicit_empty"))
     check_value("A truly empty first page still stops continuation", true, m.searchExhausted and SearchPageNotice() = "" and not RequestMoreSearchResults())
+end sub
+
+sub CheckPartialSearchGrowth()
+    for each repaired in ["fixed_movie_and_series", "new_series_only"]
+        ConfigureSearchRetry("search", "Consulta sintética")
+        RunSearch(m.lastSearch)
+        OnSearchResp(ResultEvent(m.searchTask, "first page"))
+        first = m.items[0]
+        RequestMoreSearchResults()
+        partial = m.searchTask
+        OnSearchResp(ResultEvent(partial, "malformed_resources_valid_series"))
+        check_value("Incomplete page keeps its valid new series without advancing", true, m.searchPage = 1 and m.items.Count() = 2 and m.items[0].title = first.title and m.searchPageFailed and m.searchRequests.Count() = 2)
+        requested = RequestMoreSearchResults()
+        check_value("Next gesture retries the same incomplete page without automatic requests", true, requested and m.searchRequests.Count() = 3 and m.searchRequests[2].page = 2)
+        if requested
+            retry = m.searchTask
+            OnSearchResp(ResultEvent(partial, "duplicate_hits"))
+            if m.searchTask <> invalid and m.searchTask.IsSameNode(retry) then OnSearchResp(ResultEvent(retry, repaired))
+        end if
+        expectedCount = 2
+        if repaired = "fixed_movie_and_series" then expectedCount = 3
+        check_value("Corrected page settles without duplicates or loss of cumulative progress", true, m.searchPage = 2 and not m.searchExhausted and not m.searchPageFailed and m.items.Count() = expectedCount and m.items[0].title = first.title)
+    end for
 end sub

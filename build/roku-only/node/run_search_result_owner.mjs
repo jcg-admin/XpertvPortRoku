@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {dirname, join, resolve} from "node:path";
 
 const [interpreter, path, phase] = process.argv.slice(2);
-assert.ok(["red", "retry-red", "dedup-red", "green", "nested-id-red", "nested-id-green", "partial-group-green", "observer-red", "observer-green", "restriction-shape-green", "blocked-first-page"].includes(phase));
+assert.ok(["red", "retry-red", "dedup-red", "green", "nested-id-red", "nested-id-green", "partial-group-green", "observer-red", "observer-green", "restriction-shape-green", "blocked-first-page", "partial-growth"].includes(phase));
 const observerCase = ["observer-red", "observer-green"].includes(phase);
 let source = readFileSync(path, "utf8");
 if (!/^sub RetireSearchTask\(/mi.test(source) && phase !== "red") {
@@ -41,6 +41,7 @@ try {
     .map((name) => {
       let fixture = readFileSync(new URL(name, fixtureRoot), "utf8");
       if (phase !== "restriction-shape-green") fixture = fixture.replace("    CheckRestrictionShapeDuringPaging()\n", "");
+      if (phase !== "partial-growth") fixture = fixture.replace("    CheckPartialSearchGrowth()\n", "");
       if (phase !== "blocked-first-page") fixture = fixture.replace("    CheckBlockedFirstPageContinuation()\n", "");
       if (!observerCase) fixture = fixture.replace("    CheckSearchObserverFailure()\n", "");
       if (phase !== "partial-group-green") fixture = fixture.replace("    CheckPartialSearchGroups()\n", "");
@@ -63,7 +64,7 @@ try {
   } else {
     assert.deepEqual(rows, observerCase ? [...Array(35).fill("PASS"), ...Array(8).fill(phase === "observer-red" ? "FAIL" : "PASS")] : phase === "retry-red" ?
       [...Array(28).fill("PASS"), "FAIL", "PASS", "FAIL", "FAIL", "PASS"] : phase === "dedup-red" ? [...Array(33).fill("PASS"), "FAIL", "FAIL"] : phase === "nested-id-red" ? [...Array(35).fill("PASS"), "FAIL", "FAIL", "PASS"] :
-        Array(phase === "blocked-first-page" ? 40 : phase === "partial-group-green" ? 42 : phase === "nested-id-green" ? 38 : phase === "restriction-shape-green" ? 37 : 35).fill("PASS"));
+        Array(phase === "partial-growth" ? 41 : phase === "blocked-first-page" ? 40 : phase === "partial-group-green" ? 42 : phase === "nested-id-green" ? 38 : phase === "restriction-shape-green" ? 37 : 35).fill("PASS"));
   }
 } finally {
   rmSync(lab, {recursive:true, force:true});
