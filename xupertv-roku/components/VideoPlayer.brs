@@ -2328,7 +2328,7 @@ function GetAudioChoices() as Object
     curTrack = GetActiveAudioTrackId()
     if Type(at) = "roArray"
         varTokens = invalid
-        useOrdinalMetadata = NativeAudioRosterHasIdentities(at)
+        useOrdinalMetadata = false
         matchedAny = false
         idx = 0
         for each t in at
@@ -2340,9 +2340,13 @@ function GetAudioChoices() as Object
             end for
             if tid <> "" and not duplicate
                 lang = NativeAudioFieldText(t.Language)
-                if useOrdinalMetadata and (lang = "" or LCase(lang) = "und") and m.vodVariants <> invalid and m.vodVariants.Count() > 0
-                    if varTokens = invalid then varTokens = VodVariantAudioTokens()
-                    if idx < varTokens.Count() then lang = varTokens[idx]
+                if lang.Trim() = "" or LCase(lang.Trim()) = "und"
+                    lang = ""
+                    if varTokens = invalid
+                        varTokens = VodVariantAudioTokens()
+                        useOrdinalMetadata = NativeAudioOrdinalMetadataMatches(at, varTokens)
+                    end if
+                    if useOrdinalMetadata then lang = varTokens[idx]
                 end if
                 tName = NativeAudioFieldText(t.Name)
                 lbl = ""
