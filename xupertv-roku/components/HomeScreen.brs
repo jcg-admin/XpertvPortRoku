@@ -4555,6 +4555,7 @@ sub Move(d as String)
         return
     end if
     if r = "preview"
+        if d = "up" or d = "down" then return
         maxBtn = PreviewBtnCount() - 1
         if d = "left"
             if m.previewBtnIdx > 0
@@ -4568,12 +4569,6 @@ sub Move(d as String)
             else
                 m.region = "grid"
             end if
-        else if d = "up" and m.gridIdx > 0
-            m.gridIdx = m.gridIdx - 1
-            EnsureLiveChannelVisible()
-        else if d = "down" and m.gridIdx < m.items.Count() - 1
-            m.gridIdx = m.gridIdx + 1
-            EnsureLiveChannelVisible()
         end if
         RenderRail() : RenderCategories() : RenderGrid()
         return
