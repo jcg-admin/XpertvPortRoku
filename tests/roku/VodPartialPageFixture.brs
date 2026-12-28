@@ -128,6 +128,7 @@ sub Main()
     CheckLockedCategoryRetiresVodPage()
     CheckActualVodCategorySwitch()
     CheckMalformedLaterPage()
+    CheckCompletedPageOwner()
     CheckEmptyCatalogRetry()
     CheckPartialBackFocus()
     CheckFilterDuringPartialRetry()
@@ -438,4 +439,15 @@ sub CheckEmptyCatalogRetry()
     check_value("Explicit retry replaces misleading empty grid with loading", true, started and m.gridState = "loading" and m.items.Count() = 0 and m.vodRetryInFlight and FormatJson(m.requests) = "[2,2]")
     OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
     check_value("A second failure settles back to empty with explicit retry", true, m.gridState = "empty" and m.vodFailedPage = 2 and not m.vodLoadingMore and m.rawItems.Count() = 1)
+end sub
+
+sub CheckCompletedPageOwner()
+    PreparePage()
+    finished = m.itemTask
+    OnVodPageResp(EventFor(finished, {assetList:[{contentId:"C"}],totalSize:3}))
+    check_value("Completed page keeps published rows but releases its task", true, m.itemTask = invalid and not m.vodLoadingMore and m.vodPage = 2 and m.items.Count() = 3)
+    LoadVodPage(3)
+    replacement = m.itemTask
+    OnVodPageError(EventFor(finished, "timeout_20s"))
+    check_value("A late error cannot consume the new task or stop the old completed task", true, m.itemTask.IsSameNode(replacement) and finished.control = "RUN" and m.gridState = "ready" and m.items.Count() = 3)
 end sub
