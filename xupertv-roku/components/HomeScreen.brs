@@ -1049,6 +1049,14 @@ sub RenderHeader()
     else if not m.seriesMode
         m.sectionTitle.text = nav.label
     end if
+    if nav.id = "search"
+        searchNotice = SearchPageNotice()
+        if searchNotice <> ""
+            m.sectionSub.color = THEME_GOLD()
+            m.sectionSub.text = searchNotice
+            return
+        end if
+    end if
     if IsVodSection(nav.id) and not m.seriesMode
         partialNotice = VodPartialPageNotice()
         if partialNotice <> ""
@@ -4360,6 +4368,8 @@ sub Select_()
             else
                 LoadItemsForCurrentCategory()
             end if
+        else if m.gridState = "empty" and m.NAV[m.navIdx].id = "search"
+            RequestMoreSearchResults()
         else if m.gridState = "empty" and m.vodFilter <> "all" and m.rawItems.Count() > 0
             MaybeLoadMoreVod()
             RenderHeader()
@@ -4489,6 +4499,10 @@ sub Move(d as String)
     end if
     if r = "grid"
         if m.gridState <> "ready"
+            if d = "down" and m.gridState = "empty" and m.NAV[m.navIdx].id = "search"
+                RequestMoreSearchResults()
+                return
+            end if
             if d = "left"
                 m.region = "nav"
                 RenderRail()
@@ -4527,6 +4541,8 @@ sub Move(d as String)
             m.gridIdx = nextIndex
             EnsureRowVisible()
             RenderGrid()
+        else if d = "down" and m.NAV[m.navIdx].id = "search"
+            RequestMoreSearchResults()
         else if d = "down" and IsVodSection(m.NAV[m.navIdx].id)
             MaybeLoadMoreVod()
         end if

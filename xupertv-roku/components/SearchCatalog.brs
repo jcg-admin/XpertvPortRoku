@@ -15,6 +15,10 @@ sub RunSearch(term as String)
     if m.NAV[m.navIdx].id <> "search" then return
     RetireSearchTask()
     m.lastSearch = term
+    m.searchPage = 0
+    m.searchPendingPage = invalid
+    m.searchPageFailed = false
+    m.searchExhausted = false
     m.region = "grid"
     m.gridIdx = 0
     m.rowOffset = 0
@@ -23,9 +27,34 @@ sub RunSearch(term as String)
     m.gridState = "loading"
     m.sectionTitle.text = "Buscar: " + term
     RenderHeader() : RenderRail() : RenderGrid()
-    m.searchTask = Api_OpTask("search", { value: term, page: 1 })
+    LoadSearchPage(1)
+end sub
+
+function RequestMoreSearchResults() as Boolean
+    if m.NAV[m.navIdx].id <> "search" or m.searchTask <> invalid then return false
+    if m.searchPage = invalid or m.searchPage < 1 or m.searchExhausted = true then return false
+    LoadSearchPage(m.searchPage + 1)
+    return true
+end function
+
+function SearchPageNotice() as String
+    if m.NAV[m.navIdx].id <> "search" then return ""
+    if m.searchTask <> invalid and m.searchPendingPage <> invalid and m.searchPendingPage > 1
+        return "Cargando más resultados…"
+    end if
+    if m.searchPageFailed = true then return "Resultados parciales · Reintenta cargar más"
+    if m.searchPage <> invalid and m.searchPage > 0 and m.searchExhausted <> true and m.items.Count() = 0 and m.rawItems.Count() > 0
+        return "Sin coincidencias · OK para cargar más"
+    end if
+    return ""
+end function
+
+sub LoadSearchPage(page as Integer)
+    m.searchPendingPage = page
+    m.searchPageFailed = false
+    m.searchTask = Api_OpTask("search", { value: m.lastSearch, page: page })
     if m.searchTask = invalid
-        SetGridError("search", "operation_unavailable") : return
+        FinishSearchPageFailure(page, "operation_unavailable") : return
     end if
     searchTask = m.searchTask
     responseObserved = searchTask.ObserveField("rawResp", "OnSearchResp")
@@ -35,17 +64,21 @@ sub RunSearch(term as String)
         searchTask.UnobserveField("rawResp")
         searchTask.UnobserveField("error")
         searchTask.control = "STOP"
-        SetGridError("search", "operation_unavailable")
+        FinishSearchPageFailure(page, "operation_unavailable")
         return
     end if
     searchTask.control = "RUN"
+    if page > 1 then RenderHeader()
 end sub
 sub OnSearchResp(event as Object)
     if not TakeOwnedSearchTask(event) then return
+    page = m.searchPendingPage
+    if page = invalid then page = 1
+    m.searchPendingPage = invalid
     raw = event.GetData()
     data = Api_ParseOp(raw)
     if Type(data) <> "roAssociativeArray"
-        SetGridError("search", "invalid_response")
+        FinishSearchPageFailure(page, "invalid_response")
         return
     end if
     items = []
@@ -53,13 +86,22 @@ sub OnSearchResp(event as Object)
     seriesValid = AppendSearchRows(items, data.seriesResult, "seriesList")
     malformedGroup = (data.DoesExist("resourceResult") and not resourceValid) or (data.DoesExist("seriesResult") and not seriesValid)
     if malformedGroup and items.Count() = 0
-        SetGridError("search", "invalid_response")
+        FinishSearchPageFailure(page, "invalid_response")
         return
     end if
-    m.rawItems = items
-    m.gridIdx = 0
-    m.rowOffset = 0
-    ApplyVodFilter(false)
+    if page = 1
+        m.rawItems = items
+        m.gridIdx = 0
+        m.rowOffset = 0
+        m.searchExhausted = items.Count() = 0
+    else
+        previousCount = m.rawItems.Count()
+        MergeSearchPageRows(m.rawItems, items)
+        m.searchExhausted = m.rawItems.Count() = previousCount
+    end if
+    m.searchPage = page
+    m.searchPageFailed = false
+    ApplyVodFilter(page > 1)
     RenderHeader() : RenderGrid()
 end sub
 function AppendSearchRows(items as Object, group as Dynamic, listField as String) as Boolean
@@ -84,6 +126,40 @@ function AppendSearchRows(items as Object, group as Dynamic, listField as String
 end function
 sub OnSearchErr(event as Object)
     if not TakeOwnedSearchTask(event) then return
+    page = m.searchPendingPage
+    if page = invalid then page = 1
+    m.searchPendingPage = invalid
     if Api_LicenseGone(event.GetData()) then return
-    SetGridError("search", event.GetData())
+    FinishSearchPageFailure(page, event.GetData())
+end sub
+
+sub FinishSearchPageFailure(page as Integer, detail as Dynamic)
+    m.searchPendingPage = invalid
+    if page = 1
+        SetGridError("search", detail)
+    else
+        m.searchPageFailed = true
+        RenderHeader()
+    end if
+end sub
+
+function SearchRowKey(row as Object) as String
+    contentId = SafeStr(row.contentId)
+    if contentId = "" then return FormatJson([row._searchResultKind, row])
+    return FormatJson([row._searchResultKind, contentId])
+end function
+
+sub MergeSearchPageRows(previous as Object, incoming as Object)
+    seen = {}
+    seen.SetModeCaseSensitive()
+    for each row in previous
+        seen[SearchRowKey(row)] = true
+    end for
+    for each row in incoming
+        key = SearchRowKey(row)
+        if not seen.DoesExist(key)
+            previous.Push(row)
+            seen[key] = true
+        end if
+    end for
 end sub
