@@ -15,9 +15,42 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - name: Select exact sources
+        id: source
+        shell: sh
+        env:
+          SOURCE_EVENT: ${{ github.event_name }}
+          PUSH_HEAD: ${{ github.sha }}
+          REVIEW_BASE: ${{ github.event.pull_request.base.sha }}
+          REVIEW_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          exact_oid() {
+            case "$1" in ''|*[!0-9a-f]*) return 1 ;; esac
+            [ "${#1}" -eq 40 ] && [ "$1" != 0000000000000000000000000000000000000000 ]
+          }
+          case "$SOURCE_EVENT" in
+            push)
+              exact_oid "$PUSH_HEAD" ||
+                { printf '%s\n' 'Expected the exact push head' >&2; exit 2; }
+              head=$PUSH_HEAD
+              ;;
+            pull_request)
+              if ! exact_oid "$REVIEW_BASE" || ! exact_oid "$REVIEW_HEAD"; then
+                printf '%s\n' 'Expected exact pull request base and head' >&2
+                exit 2
+              fi
+              head=$REVIEW_HEAD
+              ;;
+            *)
+              printf '%s\n' 'Unsupported public verification event' >&2
+              exit 2
+              ;;
+          esac
+          printf 'commit=%s\n' "$head" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ steps.source.outputs.commit }}
           fetch-depth: 0
           persist-credentials: false
       - name: Check POSIX shell

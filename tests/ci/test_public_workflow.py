@@ -62,12 +62,18 @@ class PublicWorkflowTest(unittest.TestCase):
 
     def test_review_rejects_missing_or_invalid_event_ids_without_checkout_output(self):
         for base, head in (("", HEAD), (BASE, ""), (BASE[:-1], HEAD),
-                           (BASE, "ABC" + HEAD[3:]), (BASE, HEAD + "\n")):
+                           (BASE, "ABC" + HEAD[3:]), (BASE, HEAD + "\n"),
+                           ("0" * 40, HEAD), (BASE, "0" * 40)):
             with self.subTest(base=base, head=head):
                 result, selected = self.run_selector("pull_request", base=base, head=head)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(selected, "")
                 self.assertIn("Expected exact pull request base and head", result.stderr)
+
+    def test_push_rejects_zero_head_without_checkout_output(self):
+        result, selected = self.run_selector("push", push="0" * 40)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(selected, "")
 
     def test_unknown_event_is_rejected_without_checkout_output(self):
         result, selected = self.run_selector("unexpected")
