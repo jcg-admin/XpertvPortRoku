@@ -24,8 +24,8 @@ try {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
   const marks = result.stdout.trim().split(/\r?\n/);
-  const expected = ["ready", "invalid-child", "timeout", "failure"].flatMap(caseName =>
-    [caseName + "-local", caseName, caseName + "-retired"]);
+  const expected = ["ready", "invalid-child", "refused", "wrong-type", "missing-ack", "timeout", "failure"].flatMap(caseName =>
+    [caseName + "-local", caseName, caseName + "-activation", caseName + "-retired"]);
   expected.push("observer", "timer", "no-loader");
   assert.deepEqual(marks, expected.map(label => "PASS " + label));
   console.log(marks.join("\n"));

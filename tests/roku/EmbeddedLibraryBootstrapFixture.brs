@@ -1,6 +1,9 @@
 sub Main()
     TestBootstrap("ready")
     TestBootstrap("invalid-child")
+    TestBootstrap("refused")
+    TestBootstrap("wrong-type")
+    TestBootstrap("missing-ack")
     TestBootstrap("timeout")
     TestBootstrap("failure")
     TestBootstrap("observer")
@@ -11,10 +14,13 @@ end sub
 sub TestBootstrap(scenario as String)
     m.mode = scenario
     m.creates = 0
+    m.calls = 0
+    m.removes = 0
+    m.ownerFirst = false
     m.loader = { loadStatus: "", uri: "", observed: false, ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
     m.deadline = { control: "", ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
-    m.sentinel = { role: "exact-root" }
-    m.top = { librarySignalOwner: invalid, libraryStatus: "", FindNode: FixtureFindNode, CreateChild: FixtureCreate }
+    m.sentinel = { role: "exact-root", CallFunc: FixtureCall, scene: m }
+    m.top = { librarySignalOwner: invalid, libraryStatus: "", FindNode: FixtureFindNode, CreateChild: FixtureCreate, RemoveChild: FixtureRemove }
     scene = m
     m.top.scene = scene
     m.loader.scene = scene
@@ -38,11 +44,15 @@ sub TestBootstrap(scenario as String)
     if scenario = "ready"
         m.sentinel.role = "updated-exact-root"
         VerifyBootstrap(m.top.libraryStatus = "ready" and m.top.librarySignalOwner.role = "updated-exact-root" and m.creates = 1, scenario)
+    else if scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack"
+        VerifyBootstrap(m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.creates = 1 and m.removes = 1, scenario)
     else if scenario = "invalid-child"
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.creates = 1, scenario)
     else
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.creates = 0, scenario)
     end if
+    shouldCall = scenario = "ready" or scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack"
+    VerifyBootstrap((shouldCall and m.calls = 1 and m.ownerFirst) or (not shouldCall and m.calls = 0), scenario + "-activation")
     VerifyBootstrap(m.deadline.control = "stop" and not m.loader.observed, scenario + "-retired")
 end sub
 
@@ -75,6 +85,20 @@ function FixtureCreate(kind as String) as Dynamic
     if m.scene.mode = "invalid-child" then return invalid
     return m.scene.sentinel
 end function
+
+function FixtureCall(name as String) as Dynamic
+    m.scene.calls++
+    m.scene.ownerFirst = m.scene.top.librarySignalOwner.role = "exact-root" and m.scene.top.libraryStatus <> "ready"
+    if name <> "ActivateLibraryUi" then return invalid
+    if m.scene.mode = "refused" then return false
+    if m.scene.mode = "wrong-type" then return "true"
+    if m.scene.mode = "missing-ack" then return invalid
+    return true
+end function
+
+sub FixtureRemove(child as Object)
+    if child.role = "exact-root" then m.scene.removes++
+end sub
 
 sub VerifyBootstrap(condition as Boolean, label as String)
     if condition
