@@ -35,10 +35,10 @@
         "build/roku-only/node/run_vod_watchdog.mjs",
         "build/roku-only/node/VodWatchdogFixture.brs",
         "build/roku-only/node/VodProgressRetryFixture.brs",
-        "xupertv-roku/components/VideoPlayer.brs",
-        "xupertv-roku/components/VodPlaybackWatchdog.brs"
+        "xupertv-roku/components/VideoPlayer/VideoPlayer.brs",
+        "xupertv-roku/components/VideoPlayer/vod/VodPlaybackWatchdog.brs"
       ],
-      "context": "xupertv-roku/components/VideoPlayer.brs",
+      "context": "xupertv-roku/components/VideoPlayer/VideoPlayer.brs",
       "disposition": "avance local trazable; sin imágenes versionadas ni aceptación física; ejecución: Roku Engineering (Video/VOD); evidencia local, cualificación nativa/física NOT_RUN para este incremento"
     },
     {
@@ -65,7 +65,7 @@
       "evidence": [
         ".agents/workspace/roku-engineering/runs/coord-vod-detail-veracity/layout-green.log"
       ],
-      "context": "xupertv-roku/components/VideoPlayer.xml",
+      "context": "xupertv-roku/components/VideoPlayer/VideoPlayer.xml",
       "disposition": "avance local trazable; sin imágenes versionadas ni aceptación física"
     },
     {
@@ -228,7 +228,7 @@
         ".agents/workspace/product-characterization/runs/coord-vod-handoff-observation/receipt.json",
         ".agents/workspace/product-characterization/runs/coord-vod-attempt-isolation/receipt.json",
         ".agents/workspace/product-characterization/runs/coord-vod-current-source/receipt.json",
-        "xupertv-roku/components/NativeAudioPreference.brs",
+        "xupertv-roku/components/VideoPlayer/audio/NativeAudioPreference.brs",
         "build/roku-only/node/run_audio_tracks_owner.mjs"
       ],
       "kind": "workstream",
@@ -523,7 +523,7 @@
       "priority": "P0",
       "state": "queued",
       "dependencies": [],
-      "entry": "Caracterizar el contrato actual en xupertv-roku/components/playback/hls/ManifestProxy.brs en el corte vigente.",
+      "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer/hls/ManifestProxy.brs en el corte vigente.",
       "done": "Una recarga cancelada no publica URL, variante ni error en otra selección; mantener un dueño exclusivo.",
       "test": "BrightScript productivo: dos recargas superpuestas y cancelación entre la resolución y la publicación.",
       "residual": "La verificación local se adjudica por separado de cualquier cualificación física. Un EXTINF incompleto antes de ENDLIST no termina la ventana; un final completo sí.",
@@ -532,7 +532,7 @@
         ".agents/workspace/roku-engineering/runs/coord-provider-behaviors/hls-green.log",
         ".agents/workspace/product-characterization/runs/coord-cold-hls-and-audio-rosters.json"
       ],
-      "context": "xupertv-roku/components/playback/hls/ManifestProxy.brs",
+      "context": "xupertv-roku/components/VideoPlayer/hls/ManifestProxy.brs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
     },
     {
@@ -549,7 +549,7 @@
       "priority": "P0",
       "state": "in_progress",
       "dependencies": [],
-      "entry": "Caracterizar el contrato actual en xupertv-roku/components/playback/hls/ManifestProxy.brs en el corte vigente.",
+      "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer/hls/ManifestProxy.brs en el corte vigente.",
       "done": "Clasificar segmento ausente vs ventana expirada y acotar reintentos; preservar PTS, contexto y URL del manifiesto vigente.",
       "test": "Servidor local con 404 temporal, segmentos adelantados y restablecimiento; no contar ffprobe como recuperación Roku.",
       "residual": "Un master inicial sin ventana propia se delega una vez a Video nativo. Quedan orden nativo de avisos, recargas superpuestas y continuidad física. ENDLIST implícito exige coincidencia de origen y último bloque aceptado, incluido el rango de bytes resuelto; no acredita reproducción física. Si no hay ventana local, una lista principal con mapa de inicio se delega íntegra a Video; no resuelve URI ni rangos por inferencia. La reconstrucción local fMP4, la selección de variantes y la reproducción en hardware quedan pendientes. Cuando un alterno promovido por TS cambia a master o mapa de inicio, se retienen la ventana y el contexto del alterno. Falta distinguir recuperación transitoria de ventana vencida; el plazo de transferencia no acredita caducidad. La secuencia decimal se conserva exactamente en el dominio Int64 con un margen acotado por la lista. Quedan validación nativa y continuidad física. La ventana local deslizante ya no anuncia EVENT. El manifiesto del origen y la entrega directa permanecen intactos. Una lista atrasada con secuencia verificable permite probar el alterno; un refresco repetido que llega al extremo mantiene el origen. La proyección local deja de publicar el desplazamiento inicial de una línea temporal ajena. Se conserva el manifiesto de origen. Un aumento del límite desde el propio origen no reemplaza el límite de la ventana. El proxy busca una alterna admisible y preserva la recuperación ya disponible. Una respuesta delta no fusionada ya no cambia el orden de segmentos. Se pide una lista completa o se conserva la ventana. 44/44 dirigidos y 131/131 de regresión: un cambio EXT-X-MAP o de lista maestra durante Vivo usa la señal de recuperación nativa existente. Siguiente: Reproducir la transición del proxy al nodo Video con origen controlado y verificar imagen y audio en Roku físico sólo con autorización.",
@@ -580,7 +580,7 @@
         "build/roku-only/node/run_warm_live_terminal.mjs",
         "build/roku-only/node/WarmLiveTerminalFixture.brs"
       ],
-      "context": "xupertv-roku/components/playback/hls/ManifestProxy.brs",
+      "context": "xupertv-roku/components/VideoPlayer/hls/ManifestProxy.brs",
       "disposition": "criterio local comprobado; alcance integral abierto; ejecución: Roku Engineering (Media/Live); evidencia local, cualificación nativa/física NOT_RUN para este incremento"
     },
     {
@@ -597,7 +597,7 @@
       "priority": "P0",
       "state": "in_progress",
       "dependencies": [],
-      "entry": "Caracterizar el contrato actual en xupertv-roku/components/playback/audio/TsAudioProxy.brs en el corte vigente.",
+      "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer/audio/TsAudioProxy.brs en el corte vigente.",
       "done": "Un cliente o upstream retirado no modifica otro; cierre idempotente en cancelación, EOF y desconexión parcial.",
       "test": "BrightScript con dobles de socket: EOF, cierre simultáneo, escritura corta y evento tardío.",
       "residual": "Faltan desconexión parcial, idempotencia de cierre y temporización nativa.",
@@ -608,7 +608,7 @@
         ".agents/workspace/connection-lifecycle/runs/coord-current-scope/ts_client_disconnect-green.log",
         ".agents/workspace/connection-lifecycle/runs/coord-ts-partial-write/current.log"
       ],
-      "context": "xupertv-roku/components/playback/audio/TsAudioProxy.brs",
+      "context": "xupertv-roku/components/VideoPlayer/audio/TsAudioProxy.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"
     },
     {
@@ -625,7 +625,7 @@
       "priority": "P1",
       "state": "in_progress",
       "dependencies": [],
-      "entry": "Caracterizar el contrato actual en xupertv-roku/components/playback/audio/TsAudioProxy.brs en el corte vigente.",
+      "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer/audio/TsAudioProxy.brs en el corte vigente.",
       "done": "La transformación demultiplexa por pista sin poseer sockets ni mezclar paquetes de otra selección.",
       "test": "Control PAT/PMT y PID sintético, preservación de paquetes legales, discontinuidad y datos truncados.",
       "residual": "Ya se separaron PAT y PMT del socket. Queda demostrar la continuidad y el aislamiento de selecciones con transporte y decodificación nativos.",
@@ -635,7 +635,7 @@
         ".agents/workspace/product-characterization/runs/coord-ts-program-tables/before.json",
         ".agents/workspace/product-characterization/runs/coord-ts-program-tables/after.json"
       ],
-      "context": "xupertv-roku/components/playback/audio/TsAudioProxy.brs",
+      "context": "xupertv-roku/components/VideoPlayer/audio/TsAudioProxy.brs",
       "disposition": "avance verificable local; el criterio integral permanece abierto"
     },
     {
@@ -680,7 +680,7 @@
       "priority": "P0",
       "state": "queued",
       "dependencies": [],
-      "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
+      "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer/VideoPlayer.brs en el corte vigente.",
       "done": "Una fuente elegida entrega protocolo y formato sin confundir HLS/TS, HLS/fMP4 ni TS progresivo; no certificar por extensión.",
       "test": "Cuatro fixtures HTTP separados; capacidad desconocida, variante AVC alternativa y fuente sin variante compatible.",
       "residual": "Los masters con rendiciones que no pueden proyectarse se delegan de forma conservadora; el master mixto se entrega íntegro con sus grupos declarados. No acredita selección de grupos, redirección del origen ni reproducción nativa.",
@@ -689,7 +689,7 @@
         "tests/roku/ManifestGroupHandoffTests.brs",
         "tests/roku/ManifestMixedGroupsTests.brs"
       ],
-      "context": "xupertv-roku/components/VideoPlayer.brs",
+      "context": "xupertv-roku/components/VideoPlayer/VideoPlayer.brs",
       "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
     },
     {
@@ -706,7 +706,7 @@
       "priority": "P0",
       "state": "in_progress",
       "dependencies": [],
-      "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
+      "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer/VideoPlayer.brs en el corte vigente.",
       "done": "Separar instalación, buffering, playing, recuperación y cierre; explicitar los eventos indistinguibles.",
       "test": "Cambio A→B, error antes y después del primer buffering, STOP y respuesta de una fuente retirada.",
       "residual": "Posición y formato de A no se publican antes de instalar B. Para state, GetInfo descarta el contexto anterior cuando el aviso ya estaba encolado. Si el productor A escribe después del cambio en el mismo nodo, la captura pertenece a B y sigue sin identificar al productor. Una respuesta Live sin ruta utilizable activa el reintento acotado; se conservan los controles de dueño y el error de la generación vigente. Tras una falla terminal, un aviso del Video retenido no borra el diagnóstico ni reabre el intento. La prueba no resuelve el orden nativo entre intentos que reutilizan nodo. VOD fallido o cancelado tampoco aplica avisos de posición del renderizador anterior. La reapertura explícita conserva el flujo de posición normal. Los avisos de formato del renderizador retenido tampoco cambian la evidencia VOD tras falla o cancelación. VOD evita solicitar duración si no puede observar el resultado; conserva el retiro previo y la selección vigente. Se rearma el plazo de arranque al reanudar VOD en cero sin ampliar el tiempo por avisos duplicados. El aviso playing con posición congelada ya no retira por sí solo el plazo de rebuffering.",
@@ -742,7 +742,7 @@
         "build/roku-only/node/video_format_preinstall.red.log",
         "build/roku-only/node/video_format_preinstall.green.log"
       ],
-      "context": "xupertv-roku/components/VideoPlayer.brs",
+      "context": "xupertv-roku/components/VideoPlayer/VideoPlayer.brs",
       "disposition": "avance local con criterio acotado; sin aceptación del incremento"
     },
     {
@@ -759,7 +759,7 @@
       "priority": "P1",
       "state": "in_progress",
       "dependencies": [],
-      "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
+      "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer/VideoPlayer.brs en el corte vigente.",
       "done": "La preferencia persiste; el ID efectivo, el formato observado y las pistas no pasan a otro contenido.",
       "test": "Dos fuentes con IDs iguales y pistas diferentes, cambio manual y preferencia desconocida.",
       "residual": "El idioma explícito no español prevalece ante una etiqueta española contradictoria. No acredita preferencia regional estricta, compatibilidad de códec ni audibilidad nativa. La selección nativa no adivina el ordinal con la lista de interfaz incompleta; con tamaños iguales la correspondencia sigue siendo heurística. En los casos es-ES y es-MX, el idioma explícito prevalece sobre la descripción contradictoria y permite precisar el español genérico: 17 controles, no una regla universal de regiones ni de códecs. Una contradicción entre idiomas conocidos ya descarta la inferencia ordinal aun con listas del mismo tamaño. Audibilidad nativa pendiente. 10/10 dirigidos y 161/161 de regresión: se conserva la identidad efectiva numérica de la pista nativa. Siguiente: Confirmar pista efectiva y audio con una fuente autorizada y dispositivo; no inferir salida audible del arnés.",
@@ -788,7 +788,7 @@
         "build/roku-only/node/run_native_audio_preference.mjs",
         "tests/roku/NativeAudioRosterShapeTests.brs"
       ],
-      "context": "xupertv-roku/components/VideoPlayer.brs",
+      "context": "xupertv-roku/components/VideoPlayer/VideoPlayer.brs",
       "disposition": "preferencia VOD caracterizada; falta acreditar los cambios de pista y dueño en conjunto; ejecución: Roku Engineering (Audio); evidencia local, cualificación nativa/física NOT_RUN para este incremento"
     },
     {
@@ -805,7 +805,7 @@
       "priority": "P1",
       "state": "in_progress",
       "dependencies": [],
-      "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer.brs en el corte vigente.",
+      "entry": "Caracterizar el contrato actual en xupertv-roku/components/VideoPlayer/VideoPlayer.brs en el corte vigente.",
       "done": "La fuente retirada no deja duración, temporizador, salto ni SRT pendientes en el nuevo título.",
       "test": "SRT vigente y tardío, apagar pista, pausa, seek de clip corto y cambio de variante.",
       "residual": "Pausa y seek del callback OnTransport no actúan sobre el video anterior antes de instalar el sucesor. Quedan otros puntos de entrada, obtención SRT, glifos y continuidad nativa. OnSrtParsed consume el dueño antes de retirar el observador; el control de reentrada es sintético. La tarea de subtítulos sólo recibe RUN si existe y se pudo observar: 13 controles locales, sin evidencia física. Dos tareas con la misma URL conservan dueños distintos durante el cambio de título. La caracterización no acredita representación física. Se rechazan minutos o segundos fuera de rango en SRT sin cambiar tiempos válidos, fracciones ni selección de pistas. Un tiempo inicial negativo o un tiempo final pegado a otro token no se interpreta como válido. Los campos de posición separados se conservan. El parser SRT normaliza CR aislado sin perder bloques, texto multilínea ni compatibilidad con CRLF. Una marca BOM al inicio del texto no elimina la primera cue sin índice; no se suaviza el rechazo de marcas incrustadas.",
@@ -827,7 +827,7 @@
         "build/roku-only/node/subtitle_startup.green.log",
         ".agents/workspace/product-characterization/runs/coord-ci-caption-portal-recovery.json"
       ],
-      "context": "xupertv-roku/components/VideoPlayer.brs",
+      "context": "xupertv-roku/components/VideoPlayer/VideoPlayer.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"
     },
     {
@@ -1164,11 +1164,11 @@
       "entry": "Caracterizar el contrato actual en doc/architecture/target-architecture-and-evolution.rst en el corte vigente.",
       "done": "Agrupar por responsabilidad sin romper rutas activas ni recibos; cambios de nombre separados de cambios funcionales.",
       "test": "Verificar referencias XML y pkg:/, modo Windows, construcción de fuentes y regresiones antes/después.",
-      "residual": "La verificación local se adjudica por separado de cualquier cualificación física. PRE 63d0611feb3e0f1dde1a918391344737eacb8a1a: P0 Roku Engineering: reservar el conjunto completo de componentes/Tasks y sus consumidores de rutas. Inventariar cada tarea y mover junto a su capacidad funcional con relación unívoca anterior→nueva; preservar nombre SceneGraph, fields, observers y dependencias. Exigir que ningún consumidor activo apunte a rutas retiradas; actualizar manifiestos, pruebas, reglas de staging y referencias pertinentes sin reescribir evidencia histórica. Caracterizar primero, verificar paridad de entradas y ejecutar regresiones sobre fuentes reales; sin construir paquete. Aceptación no otorgada; hosted, Windows y Roku físico NOT_RUN sin evidencia autorizada. POST b1fab14af55c9fed9d5dbaf0c8bd64f653b32a4e: Se movieron ocho pares Task por capacidad; BRS productivos idénticos en bytes y XML con el único cambio de URI de su script. BSC directo mantuvo 128 entradas antes/después, y el replay Linux de línea base 362/362 y Build combinado cubrieron el traslado dentro del alcance local. Pendiente reproducir RTM tras corregir rutas vivas, sin modificar identificadores históricos ni acreditar dispositivo. Sin aceptación ni cambio de compuertas, nativo y hosted NOT_RUN. PRE c9db16d0111782963fc53d225b45ecf4e7567899: P0 Roku Engineering: por aclaración de Dirección, organizar por componente con sus colaboradores exclusivos: components/VideoPlayer/ conserva XML/BRS del componente y agrupa hls, audio, vod y subtitles. CodecProbe compartido por dos flujos de HomeScreen queda fuera como corte posterior explícito; Portal y Bridge compartidos permanecen fuera. Inventario de consumidores activos, paridad verificable de contracts/fields/URI, BSC y regresión; actualizar rutas vivas de gestión JSON y RST sin reescribir evidencia fijada a otro SHA. Calidad revisa el mapa y reproduce en checkout independiente. Aceptación no otorgada.",
+      "residual": "La verificación local se adjudica por separado de cualquier cualificación física. PRE 63d0611feb3e0f1dde1a918391344737eacb8a1a: P0 Roku Engineering: reservar el conjunto completo de componentes/Tasks y sus consumidores de rutas. Inventariar cada tarea y mover junto a su capacidad funcional con relación unívoca anterior→nueva; preservar nombre SceneGraph, fields, observers y dependencias. Exigir que ningún consumidor activo apunte a rutas retiradas; actualizar manifiestos, pruebas, reglas de staging y referencias pertinentes sin reescribir evidencia histórica. Caracterizar primero, verificar paridad de entradas y ejecutar regresiones sobre fuentes reales; sin construir paquete. Aceptación no otorgada; hosted, Windows y Roku físico NOT_RUN sin evidencia autorizada. POST b1fab14af55c9fed9d5dbaf0c8bd64f653b32a4e: Se movieron ocho pares Task por capacidad; BRS productivos idénticos en bytes y XML con el único cambio de URI de su script. BSC directo mantuvo 128 entradas antes/después, y el replay Linux de línea base 362/362 y Build combinado cubrieron el traslado dentro del alcance local. Pendiente reproducir RTM tras corregir rutas vivas, sin modificar identificadores históricos ni acreditar dispositivo. Sin aceptación ni cambio de compuertas, nativo y hosted NOT_RUN. PRE c9db16d0111782963fc53d225b45ecf4e7567899: P0 Roku Engineering: por aclaración de Dirección, organizar por componente con sus colaboradores exclusivos: components/VideoPlayer/ conserva XML/BRS del componente y agrupa hls, audio, vod y subtitles. CodecProbe compartido por dos flujos de HomeScreen queda fuera como corte posterior explícito; Portal y Bridge compartidos permanecen fuera. Inventario de consumidores activos, paridad verificable de contracts/fields/URI, BSC y regresión; actualizar rutas vivas de gestión JSON y RST sin reescribir evidencia fijada a otro SHA. Calidad revisa el mapa y reproduce en checkout independiente. Aceptación no otorgada. POST: El corte productivo organiza VideoPlayer con sus colaboradores exclusivos. Se observaron 26 traslados, 20 BRS idénticos por bytes y seis XML con sólo cambios de URI pkg:/. BSC directo: 128 entradas. CodecProbe compartido, Portal y Bridge no se recolocaron en este corte. La comprobación integral de Calidad/RTM sigue pendiente sobre la revisión combinada; no acredita despliegue, paquete o Roku físico.",
       "acceptance": "not_granted",
       "evidence": [
-        "xupertv-roku/components/playback/hls/ManifestProxy.brs",
-        "xupertv-roku/components/playback/audio/TsAudioProxy.brs",
+        "xupertv-roku/components/VideoPlayer/hls/ManifestProxy.brs",
+        "xupertv-roku/components/VideoPlayer/audio/TsAudioProxy.brs",
         "tests/roku/replay_sessions.sh"
       ],
       "context": "doc/architecture/target-architecture-and-evolution.rst",
