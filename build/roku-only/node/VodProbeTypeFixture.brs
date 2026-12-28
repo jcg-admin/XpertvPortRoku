@@ -36,5 +36,27 @@ sub Main()
     CheckProbe("Denied access never probes the next route", [[403,{}],[206,{"content-type":"video/mp4"}]], -1, "access_denied", 1)
     CheckProbe("Missing content type keeps an otherwise successful response", [[200,{}]], 0, "", 1)
     CheckProbe("Generic content type retains compatibility", [[200,{"Content-Type":"application/octet-stream"}]], 0, "", 1)
+    if CheckObservedFormats() then CheckObservedTypes()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckObservedTypes()
+    for each entry in [[" ViDeO/Mp4 ; charset=binary","mp4"],["application/vnd.apple.mpegurl","hls"],["application/dash+xml","dash"],["video/mp2t","ts"],["video/x-matroska","mkv"]]
+        m.responses = [[206,{"CoNtEnT-TyPe":entry[0]}]]
+        m.tried = 0
+        Probe()
+        check_value("Recognized MIME is normalized as " + entry[1], entry[1], m.top.observedFormat)
+    end for
+    m.responses = [[200,{"content-type":"application/octet-stream"}]]
+    m.tried = 0
+    Probe()
+    check_value("Generic MIME clears the previous observation", "", m.top.observedFormat)
+    m.responses = [[200,{"content-type":"video/mp4, video/mp2t"}]]
+    m.tried = 0
+    Probe()
+    check_value("Multiple MIME values do not select a format", "", m.top.observedFormat)
+    m.responses = [[503,{"content-type":"video/mp4"}],invalid]
+    m.tried = 0
+    Probe()
+    check_value("Failed probes and timeout fallbacks never report a format", "", m.top.observedFormat)
 end sub

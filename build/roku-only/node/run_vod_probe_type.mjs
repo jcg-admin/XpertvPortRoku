@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "format-red", "format-green"].includes(phase));
 const tmp = mkdtempSync(join(tmpdir(), "xpr-vod-probe-type-"));
 try {
   let code = readFileSync(source, "utf8");
@@ -20,7 +20,9 @@ try {
     code = code.replace(before, after);
   }
   const script = join(tmp, "Probe.brs");
-  writeFileSync(script, [code, ...["VodProbeTypeFixture.brs", "../../../tests/roku/check_value.brs"].map(
+  writeFileSync(script, [code, `function CheckObservedFormats() as Boolean
+return ${phase.startsWith("format-")}
+end function`, ...["VodProbeTypeFixture.brs", "../../../tests/roku/check_value.brs"].map(
     path => readFileSync(new URL(path, import.meta.url), "utf8"))].join("\n"));
   const result = spawnSync(resolve(brs), ["-r", tmp, script], {encoding:"utf8", timeout:15000});
   assert.ifError(result.error);
@@ -28,7 +30,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row=>row[1]),
-    [...Array(4).fill(phase === "red" ? "FAIL" : "PASS"), "PASS", "PASS"]);
+    [...Array(4).fill(phase === "red" ? "FAIL" : "PASS"), "PASS", "PASS", ...(phase.startsWith("format-") ? Array(8).fill(phase === "format-red" ? "FAIL" : "PASS") : [])]);
 } finally {
   rmSync(tmp, {recursive:true, force:true});
 }
