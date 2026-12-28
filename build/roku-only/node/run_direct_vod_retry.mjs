@@ -27,6 +27,7 @@ const probeSource = read("components/VodSourceProbe.brs");
 const cross = phase.startsWith("cross-");
 const deadline = phase.startsWith("deadline-");
 const initial = phase.startsWith("initial-deadline-");
+const initialStart = phase.startsWith("initial-start-");
 const initialReady = probeSource.includes("sub FinishInitialVodProbeDeadline(");
 const watchdogReady = probeSource.includes("sub OnVodAlternateProbeDeadline(");
 if (phase === "deadline-green" && watchdogReady) {
@@ -38,6 +39,7 @@ const crossReady = cross && withVariantRecovery;
 const recovery = cross || withVariantRecovery ? read("components/VodVariantRecovery.brs") : "";
 const withAlternateProbe = probeSource.includes("sub ProbeVodAlternateRoute(");
 const parts = [
+  `function CheckInitialProbeStart() as Boolean\nreturn ${initialStart}\nend function`,
   `function CheckInitialProbeDeadline() as Boolean\nreturn ${initial}\nend function`,
   `function HasInitialProbeDeadline() as Boolean\nreturn ${initialReady}\nend function`,
   ...(initialReady ? [routine(probeSource, "FinishInitialVodProbeDeadline")] : []),
@@ -94,6 +96,7 @@ try {
   if (deadline && watchdogReady) expected.push(...Array(14).fill("PASS"));
   if (initial) expected.push(phase === "initial-deadline-red" ? "FAIL" : "PASS");
   if (initial && initialReady) expected.push(...Array(6).fill("PASS"));
+  if (initialStart) expected.push(...(phase === "initial-start-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp("FAILURES= " + fails + "\\s*$"));

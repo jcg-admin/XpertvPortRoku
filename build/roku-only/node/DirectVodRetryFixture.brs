@@ -40,6 +40,7 @@ sub Main()
     if CheckCrossVariantProbe() then CheckCrossVariantDeadline()
     if CheckAlternateProbeDeadline() then CheckSilentAlternateDeadline()
     if CheckInitialProbeDeadline() then CheckSilentInitialProbe()
+    if CheckInitialProbeStart() then CheckInitialProbeStartupFailure()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -72,13 +73,14 @@ function FixtureAlternateClock() as Object
     return {TotalMilliseconds:FixtureElapsed}
 end function
 function FixtureTrackProbe(field as String, callback as String) as Boolean
-    return field = "okUrl" and callback = "OnVodHostPicked"
+    return field = "okUrl" and callback = "OnVodHostPicked" and GetGlobalAA().rejectProbeObservation <> true
 end function
 function FixtureSameProbe(other as Object) as Boolean
     return m.serial = other.serial
 end function
 function FixtureAlternateProbe() as Object
     g = GetGlobalAA()
+    if g.rejectProbeCreation = true then return invalid
     g.probeCreates++
     probe = {serial:g.probeCreates, ObserveField:FixtureTrackProbe, UnobserveField:FixtureUntrackProbe, IsSameNode:FixtureSameProbe}
     g.lastFixtureAlternateProbe = probe
@@ -343,4 +345,19 @@ sub CheckSilentInitialProbe()
     failedProbe = GetGlobalAA().lastFixtureAlternateProbe
     check_value("Without a deadline observer the initial task is detached without RUN", true, failedProbe.unobserved = true and failedProbe.control <> "RUN" and m.playWrites = 1 and m.vodUrlIdx = 1)
     GetGlobalAA().rejectDeadlineRegistration = false
+end sub
+
+sub CheckInitialProbeStartupFailure()
+    SetupInitialProbe(false)
+    GetGlobalAA().rejectProbeCreation = true
+    PlayVodUrl()
+    check_value("Missing initial Task produces a terminal error with no opaque handoff", true, m.vodPlaybackState = "PLAYBACK_FAILED" and m.top.state = "error" and m.playWrites = 0)
+    GetGlobalAA().rejectProbeCreation = false
+    SetupInitialProbe(true)
+    GetGlobalAA().rejectProbeObservation = true
+    PlayVodUrl()
+    check_value("Unobserved initial Task keeps the explicit native alternative", true, m.playWrites = 1 and m.vodUrlIdx = 1 and m.video.content.streamformat = "hls")
+    rejected = GetGlobalAA().lastFixtureAlternateProbe
+    check_value("Rejected initial probe observer never leaves a running or owned Task", true, rejected.control <> "RUN" and m.probeTask = invalid and m.vodAltProbeDeadline = invalid)
+    GetGlobalAA().rejectProbeObservation = false
 end sub
