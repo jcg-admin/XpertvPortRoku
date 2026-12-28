@@ -455,6 +455,17 @@ internal sealed partial class Replay
                 Check(reads == 2 && Encoding.ASCII.GetString(playlist.ToArray()).StartsWith("HTTP/1.1 200"),
                     "Current playlist can recover after an empty read");
             }
+            var finite = new Replay { activeDir = successor, activeExited = true };
+            File.WriteAllText(Path.Combine(successor, "index.m3u8"), "#EXTM3U");
+            Check(!finite.CanWaitForHlsFile(7L, "same", successor),
+                "An exited producer cannot wait for a new file");
+            using (var playlist = new MemoryStream())
+            {
+                finite.HandleHlsFile(playlist, "/hls/same/index.m3u8");
+                string response = Encoding.ASCII.GetString(playlist.ToArray());
+                Check(response.StartsWith("HTTP/1.1 200") && response.EndsWith("#EXTM3U"),
+                    "An exited current producer can still serve its existing playlist");
+            }
             return 0;
         }
         finally { Directory.Delete(root, true); }
