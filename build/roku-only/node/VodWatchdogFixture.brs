@@ -129,6 +129,7 @@ sub Init()
     if CheckAlternateCycle() then CheckAlternateProgressBudget()
     if CheckRetainedPosition() then CheckRetainedStartupPosition()
     if CheckPendingSeekBeforePlaying() then CheckRetainedPendingSeek()
+    if CheckManualStartupSeek() then CheckManualSeekDuringStartup()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -310,4 +311,29 @@ sub CheckRetainedPendingSeek()
     check_value("Landing at resume target keeps the original timer", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(original))
     SendCurrentVodPosition(121)
     check_value("Advancing beyond the landed resume clears the timer", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 121)
+end sub
+
+sub CheckManualSeekDuringStartup()
+    m.pendingVodSeek = 0
+    m.video.position = 95
+    StartSyntheticVod()
+    PublishState("playing")
+    original = m.vodWatchTimer
+    SeekBy(20)
+    SendCurrentVodPosition(115)
+    check_value("Manual forward seek landing does not establish VOD startup", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(original) and m.vodRetryProgress = invalid)
+    SendCurrentVodPosition(116)
+    check_value("Manual forward seek allows post-landing advancement", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 116)
+    m.video.position = 95
+    StartSyntheticVod()
+    PublishState("playing")
+    original = m.vodWatchTimer
+    SeekBy(-15)
+    SendCurrentVodPosition(96)
+    SendCurrentVodPosition(97)
+    check_value("A rewind cannot use forward notices before reaching its target", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(original) and m.vodRetryProgress = invalid)
+    SendCurrentVodPosition(80)
+    check_value("Rewind landing keeps its original startup deadline", true, m.vodWatchTimer <> invalid and m.vodWatchTimer.IsSameNode(original))
+    SendCurrentVodPosition(81)
+    check_value("Post-landing rewind advancement confirms startup", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 81)
 end sub
