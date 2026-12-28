@@ -112,6 +112,7 @@ sub Main()
     if CheckDuplicateAudioCandidates() then CheckDuplicateTrackIdentities(signal)
     if CheckRegionalAudioConflict() then CheckNativeAudioRegionAlignment(signal)
     if CheckForeignAudioConflict() then CheckForeignTrackEvidence(signal)
+    if CheckAudioRosterAnchor() then CheckUnanchoredTrackRoster(signal)
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -153,4 +154,16 @@ sub CheckForeignTrackEvidence(signal as Object)
     m.vodVariants = [{audioInfo:"fra,es-419"}]
     OnAvailableAudioTracks(signal)
     check_value("Matching foreign metadata does not block a Spanish alternative", "unknown", m.video.audioTrack)
+end sub
+
+sub CheckUnanchoredTrackRoster(signal as Object)
+    m.autoAudioPicked = false
+    m.video.audioTrack = "current"
+    m.vodVariants = [{audioInfo:"eng,es-MX"}]
+    m.video.availableAudioTracks = [{Track:"current",Language:"und"}, {Track:"other",Language:""}]
+    OnAvailableAudioTracks(signal)
+    check_value("A same-size roster without explicit evidence cannot consume preference", true, m.video.audioTrack = "current" and not m.autoAudioPicked)
+    m.video.availableAudioTracks = [{Track:"current",Language:"und"}, {Track:"different",Language:"es-MX"}]
+    OnAvailableAudioTracks(signal)
+    check_value("An arriving explicit language can select its own current track ID", true, m.video.audioTrack = "different" and m.autoAudioPicked)
 end sub
