@@ -90,5 +90,36 @@ sub Main()
     Verify("down", 3, 3, 0, 0, "Down ignores absent tile in incomplete row")
     if CheckRailIntent() then CheckPendingRailIntent()
     if CheckTrailingPage() then VerifyTrailingPage()
+    if CheckEmbeddedPreview() then VerifyEmbeddedPreview()
     print "FAILURES="; m.failures
+end sub
+
+sub EnsureLiveChannelVisible()
+    m.scrolls += 1
+end sub
+sub OpenItem(index as Integer)
+    m.tuned.Push(m.items[index].channelCode)
+    m.player.channelCode = m.items[index].channelCode
+end sub
+sub VerifyEmbeddedPreview()
+    Configure(1)
+    m.NAV = [{id:"vivo"}]
+    m.items = [{channelCode:"first"}, {channelCode:"active"}, {channelCode:"candidate"}]
+    m.player = {visible:true,menuOpen:false,channelCode:"active"}
+    m.liveFullscreen = false
+    m.vodDetailMode = ""
+    m.region = "preview"
+    m.previewBtnIdx = 2
+    m.tuned = []
+    handled = HandleRemoteKey("down")
+    check_value("Down on Categorías keeps preview focus and channel selection", true, handled and m.region = "preview" and m.previewBtnIdx = 2 and m.gridIdx = 1 and m.player.channelCode = "active" and m.tuned.Count() = 0)
+    m.gridIdx = 1
+    handled = HandleRemoteKey("up")
+    check_value("Up on Categorías keeps preview focus and channel selection", true, handled and m.region = "preview" and m.previewBtnIdx = 2 and m.gridIdx = 1 and m.player.channelCode = "active" and m.tuned.Count() = 0)
+    m.gridIdx = 1
+    HandleRemoteKey("right")
+    HandleRemoteKey("down")
+    check_value("Right enters the list and Down browses without tuning", true, m.region = "grid" and m.gridIdx = 2 and m.player.channelCode = "active" and m.tuned.Count() = 0)
+    HandleRemoteKey("OK")
+    check_value("OK in the channel list explicitly tunes its selected row", true, m.tuned.Count() = 1 and m.player.channelCode = "candidate")
 end sub

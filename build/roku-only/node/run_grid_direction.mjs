@@ -5,7 +5,7 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 const [interpreter, phase] = process.argv.slice(2);
-assert.ok(["before", "after", "intent-red", "trailing-red"].includes(phase));
+assert.ok(["before", "after", "intent-red", "trailing-red", "embedded-preview"].includes(phase));
 const root = new URL("../../../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 const home = "xupertv-roku/components/HomeScreen";
@@ -21,6 +21,9 @@ function append(path, names) {
 }
 append(home + ".brs", ["Move", "IsLiveSection", "IsVodSection"]);
 const checkTrailing = ["after", "trailing-red"].includes(phase);
+const checkEmbedded = phase === "embedded-preview";
+if (checkEmbedded) append(home + ".brs", ["HandleRemoteKey", "Select_", "PreviewBtnCount"]);
+program.push(`function CheckEmbeddedPreview() as Boolean\nreturn ${checkEmbedded}\nend function`);
 program.push(`function CheckTrailingPage() as Boolean\nreturn ${checkTrailing}\nend function`);
 if (phase === "before") program.push("sub MaybeLoadMoreVod()\nend sub");
 else append(home + ".brs", ["MaybeLoadMoreVod"]);
@@ -47,6 +50,8 @@ try {
   const expected = Array(9).fill("PASS");
   if (phase !== "before") expected.push(phase === "intent-red" ? "FAIL" : "PASS", "PASS");
   if (checkTrailing) expected.push(phase === "trailing-red" ? "FAIL" : "PASS", "PASS", "PASS");
+  if (checkEmbedded) expected.push(...Array(4).fill("PASS"));
+  if (checkEmbedded) console.log(result.stdout.trim());
   assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]), expected);
   const stdout = result.stdout.trim();
   const summary = [...stdout.matchAll(/^FAILURES=[ \t]*(\d+)[ \t]*\r?$/gm)];
@@ -55,7 +60,7 @@ try {
     "Expected failure summary as the final output record");
   assert.equal(Number(summary[0][1]), expected.filter((row) => row === "FAIL").length,
     "Failure summary disagrees with the expected outcomes");
-  console.log(stdout);
+  if (!checkEmbedded) console.log(stdout);
 } finally {
   rmSync(lab, {recursive: true, force: true});
 }
