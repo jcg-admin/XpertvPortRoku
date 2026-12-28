@@ -14,6 +14,11 @@ try {
   const xml = readFileSync(new URL(source + ".xml", root), "utf8");
   assert.match(xml, /<field id="librarySignalOwner" type="node"/);
   assert.match(xml, /<Timer id="libraryDeadline" duration="6" repeat="false"/);
+  const script = readFileSync(new URL(source + ".brs", root), "utf8");
+  if (phase === "green") {
+    assert.match(xml, /<Label id="bootstrapError" visible="false"/);
+    assert.doesNotMatch(script, /\bSetFocus\s*\(/i);
+  }
   const program = join(work, "bootstrap.brs");
   writeFileSync(program, [source + ".brs", "tests/roku/EmbeddedLibraryBootstrapFixture.brs"]
     .map(name => readFileSync(new URL(name, root), "utf8")).join("\n"));

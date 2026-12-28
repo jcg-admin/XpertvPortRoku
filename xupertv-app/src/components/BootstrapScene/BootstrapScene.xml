@@ -6,6 +6,9 @@
     </interface>
     <script type="text/brightscript" uri="pkg:/components/BootstrapScene/BootstrapScene.brs" />
     <children>
+        <Label id="bootstrapError" visible="false" translation="[160, 420]"
+               width="1600" height="140" wrap="true" horizAlign="center"
+               color="0xA4DEFFFF" font="font:MediumSystemFont" />
         <Timer id="libraryDeadline" duration="6" repeat="false" />
     </children>
 </component>

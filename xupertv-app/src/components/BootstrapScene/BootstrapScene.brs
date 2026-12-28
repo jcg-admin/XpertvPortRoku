@@ -1,5 +1,7 @@
 sub Init()
     m.top.librarySignalOwner = invalid
+    m.bootstrapError = m.top.FindNode("bootstrapError")
+    if m.bootstrapError <> invalid then m.bootstrapError.visible = false
     m.libraryPending = true
     m.top.libraryStatus = "loading"
     m.libraryDeadline = m.top.FindNode("libraryDeadline")
@@ -59,5 +61,9 @@ sub FinishLibraryLoad(isReady as Boolean)
     loader = m.libraryLoader
     m.libraryLoader = invalid
     if loader <> invalid then m.top.RemoveChild(loader)
+    if m.bootstrapError <> invalid
+        m.bootstrapError.text = "No se pudo iniciar XuperTV. Vuelve a abrir la aplicación."
+        m.bootstrapError.visible = true
+    end if
     m.top.libraryStatus = "failed"
 end sub
