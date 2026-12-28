@@ -55,7 +55,7 @@ sub Main()
     check_value("Unknown input never echoes an endpoint or token", true, not ContainsText(panel, "fixture.invalid") and not ContainsText(panel, "SENTINEL"))
     m.vodErrorChoice = 1
     RenderVodErrorPanel(panel)
-    check_value("The catalog action receives the blue focus fill", "0x1D4ED8FF", panel.selectedFill)
+    check_value("The catalog action receives the blue focus fill", "0x174D76FF", panel.selectedFill)
     panel.children = []
     m.vodErrorDetail = "vod_timeout_buffering"
     RenderVodErrorPanel(panel)
