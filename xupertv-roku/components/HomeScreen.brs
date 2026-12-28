@@ -2970,7 +2970,9 @@ function HandleVodErrorKey(key as String) as Boolean
     return true
 end function
 function IsSeries(it as Object) as Boolean
-    return LCase(SafeStr(it.programType)) = "teleplay"
+    programType = LCase(SafeStr(it.programType).Trim())
+    if programType <> "" then return programType = "teleplay"
+    return SafeStr(it._searchResultKind) = "seriesList"
 end function
 sub OpenSeries(it as Object)
     m.savedGrid = { items: m.items, rawItems: m.rawItems, gridIdx: m.gridIdx, rowOffset: m.rowOffset, title: m.sectionTitle.text }
