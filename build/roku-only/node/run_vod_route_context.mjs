@@ -30,6 +30,7 @@ const parts = producer
 const route = phase.startsWith("route-");
 if (!producer) parts.push(`function CheckPerRouteHandoff() as Boolean\nreturn ${route}\nend function`);
 const manifestRetry = phase.startsWith("manifest-retry-");
+if (!producer) parts.push(`function CheckRouteEvidenceIdentity() as Boolean\nreturn ${phase === "manifest-retry-green"}\nend function`);
 if (!producer) parts.push(`function CheckManifestRetry() as Boolean\nreturn ${manifestRetry}\nend function`);
 const rejected = phase === "explicit-rejection-green";
 const observed = phase === "observed-format-green";
@@ -69,6 +70,7 @@ try {
   if (observed) expected.push("PASS", "PASS", "PASS", "PASS");
   if (route) expected.push(...(phase === "route-red" ? ["FAIL", "FAIL", "PASS", "PASS"] : Array(4).fill("PASS")));
   if (manifestRetry) expected.push(...(phase === "manifest-retry-red" ? ["PASS","FAIL","PASS","PASS"] : Array(4).fill("PASS")));
+  if (phase === "manifest-retry-green") expected.push(...Array(4).fill("PASS"));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter((status) => status === "FAIL").length;
   assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), "FAILURES= " + fails);
