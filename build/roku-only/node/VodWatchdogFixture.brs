@@ -134,6 +134,7 @@ sub Init()
     if CheckRewindNearStart() then CheckRewindToZero()
     if CheckStartRouteRecovery() then CheckAlternateStartupRoute("buffering", 0)
     if CheckMissingPosition() then CheckAlternateStartupRoute("playing", invalid)
+    if CheckEstablishedResume() then CheckMissingPositionAfterPause()
     if CheckPlayingWithoutMovement()
         CheckAlternateStartupRoute("playing", 0)
         CheckAlternateStartupRoute("playing", 95)
@@ -389,4 +390,20 @@ sub CheckAlternateStartupRoute(initialState as String, position as Dynamic)
     check_value("The synchronous successor is not stopped by the old timer", true, kept)
     Fire(timeout)
     check_value("Retired startup timer cannot request a second route", true, m.routeOrders.Count() = 1)
+end sub
+
+sub CheckMissingPositionAfterPause()
+    m.pendingVodSeek = 0
+    m.video.position = 0
+    StartSyntheticVod()
+    m.video.position = 8
+    PublishState("playing")
+    SendCurrentVodPosition(9)
+    check_value("Confirm owned playback before manual pause", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 9)
+    PublishState("paused")
+    m.video.position = invalid
+    PublishState("playing")
+    resumed = m.vodWatchTimer
+    if resumed <> invalid then Fire(resumed)
+    check_value("Missing position after established resume is not startup failure", true, m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodWatchTimer = invalid)
 end sub

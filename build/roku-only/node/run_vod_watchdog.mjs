@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green", "missing-position-red", "missing-position-green", "established-resume-red", "established-resume-green"].includes(phase),
   "Usage: node run_vod_watchdog.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -42,6 +42,8 @@ const manual = phase.startsWith("manual-start-");
 parts.push(`function CheckManualStartupSeek() as Boolean\nreturn ${manual}\nend function`);
 const playingRoute = phase.startsWith("playing-route-");
 parts.push(`function CheckPlayingWithoutMovement() as Boolean\nreturn ${playingRoute}\nend function`);
+const established = phase.startsWith("established-resume-");
+parts.push(`function CheckEstablishedResume() as Boolean\nreturn ${established}\nend function`);
 const missing = phase.startsWith("missing-position-");
 parts.push(`function CheckMissingPosition() as Boolean\nreturn ${missing}\nend function`);
 const route = phase.startsWith("startup-route-");
@@ -53,7 +55,7 @@ const retained = phase.startsWith("retained-");
 parts.push(`function CheckRetainedPosition() as Boolean\nreturn ${retained}\nend function`);
 const pending = phase.startsWith("pending-");
 parts.push(`function CheckPendingSeekBeforePlaying() as Boolean\nreturn ${pending}\nend function`);
-if (resume || rebuffer || cycle || retained || pending || manual || rewind) parts.push(routine(player, "OnPosition"), "sub RenderSubAt(position as Dynamic)\nend sub");
+if (resume || rebuffer || cycle || retained || pending || manual || rewind || established) parts.push(routine(player, "OnPosition"), "sub RenderSubAt(position as Dynamic)\nend sub");
 const pause = phase.startsWith("pause-");
 parts.push(`function CheckPausedStartup() as Boolean\nreturn ${pause}\nend function`);
 const enabled = watchdog.includes("sub OnVodWatchdog(");
@@ -88,6 +90,7 @@ try {
   if (route) expected.push(...Array(4).fill(phase === "startup-route-red" ? "FAIL" : "PASS"));
   if (playingRoute) expected.push(...Array(8).fill(phase === "playing-route-red" ? "FAIL" : "PASS"));
   if (missing) expected.push(...Array(4).fill(phase === "missing-position-red" ? "FAIL" : "PASS"));
+  if (established) expected.push("PASS", phase === "established-resume-red" ? "FAIL" : "PASS");
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
