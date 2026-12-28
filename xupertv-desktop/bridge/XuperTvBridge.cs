@@ -604,13 +604,7 @@ namespace XuperTvBridge
             {
                 Thread.Sleep(40);
             }
-            bool expired;
-            lock (procLock)
-            {
-                expired = !BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner) ||
-                    !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow);
-            }
-            if (expired || !File.Exists(full))
+            if (!IsCurrentHlsOwner(owner, sid, dirNow) || !File.Exists(full))
             {
                 SendText(ns, 404, "text/plain", "File not found");
                 return;
@@ -644,12 +638,7 @@ namespace XuperTvBridge
 
             // A replacement may have completed during disk I/O. Never hold
             // procLock across a network write to a potentially slow client.
-            lock (procLock)
-            {
-                expired = !BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner) ||
-                    !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow);
-            }
-            if (expired)
+            if (!IsCurrentHlsOwner(owner, sid, dirNow))
             {
                 SendText(ns, 404, "text/plain", "Session expired");
             }
@@ -673,8 +662,7 @@ namespace XuperTvBridge
         {
             lock (procLock)
             {
-                return !activeExited && BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner) &&
-                    IsHlsSessionCurrent(activeSid, activeDir, sid, directory);
+                return !activeExited && IsCurrentHlsOwnerLocked(owner, sid, directory);
             }
         }
 
@@ -682,9 +670,15 @@ namespace XuperTvBridge
         {
             lock (procLock)
             {
-                return BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner) &&
-                    IsHlsSessionCurrent(activeSid, activeDir, sid, directory);
+                return IsCurrentHlsOwnerLocked(owner, sid, directory);
             }
+        }
+
+        // Invocar bajo procLock; la espera agrega su propia comprobación de salida.
+        private bool IsCurrentHlsOwnerLocked(long owner, string sid, string directory)
+        {
+            return BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner) &&
+                IsHlsSessionCurrent(activeSid, activeDir, sid, directory);
         }
 
         private static Dictionary<string, string> ToStrDict(object obj)
