@@ -6,8 +6,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const [root, proof, revision, interpreter] = process.argv.slice(2);
-assert.ok(root && proof && /^[0-9a-f]{40}$/.test(revision) && interpreter);
+const [root, proof, revision, interpreter, phase = "green"] = process.argv.slice(2);
+assert.ok(root && proof && /^[0-9a-f]{40}$/.test(revision) && interpreter && ["red", "green"].includes(phase));
 const receipt = JSON.parse(readFileSync(proof, "utf8"));
 assert.equal(receipt.source_revision, revision);
 assert.deepEqual(receipt.source_roots, ["xupertv-app/src", "xupertv-lib/src"]);
@@ -28,6 +28,7 @@ assert.match(declarations[0][0], /\bextends=["']Scene["']/);
 const embedded = declarations[0][1];
 let main = verified("source/Main.brs");
 for (const [original, replacement] of [
+  ["sub Main()", "sub RunAppEntry()"],
   ['CreateObject("roSGScreen")', "FixtureScreen()"],
   ['CreateObject("roMessagePort")', "FixturePort()"],
   ["wait(0, m.port)", "FixtureWait(0, m.port)"],
@@ -42,11 +43,17 @@ const temp = mkdtempSync(join(tmpdir(), "xpr-app-bootstrap-"));
 try {
   const program = join(temp, "probe.brs");
   writeFileSync(join(temp, "manifest"), manifest);
-  for (const [label, name, expected] of [
-    ["embedded", embedded, ["PASS", "PASS", "PASS", "PASS"]],
-    ["mismatched_scene", "SyntheticMismatchedScene", ["PASS", "FAIL", "PASS", "PASS"]],
+  const abort = phase === "red" ? "FAIL" : "PASS";
+  for (const [label, name, failCreation, expected] of [
+    ["embedded", embedded, false, ["PASS", "PASS", "PASS", "PASS"]],
+    ["mismatched_scene", "SyntheticMismatchedScene", false, ["FAIL", abort, abort]],
+    ["invalid_scene", embedded, true, ["PASS", abort, abort]],
   ]) {
-    writeFileSync(program, [main, ...fixtures, `function EmbeddedSceneName() as String\nreturn "${name}"\nend function`].join("\n"));
+    const declarations = [
+      `function EmbeddedSceneName() as String\nreturn "${name}"\nend function`,
+      `function FixtureRejectScene() as Boolean\nreturn ${failCreation}\nend function`,
+    ];
+    writeFileSync(program, [main, ...fixtures, ...declarations].join("\n"));
     const result = spawnSync(resolve(interpreter), ["-r", temp, program], { encoding: "utf8", timeout: 10000 });
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
