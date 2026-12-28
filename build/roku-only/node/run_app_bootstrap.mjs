@@ -8,11 +8,18 @@ import { join, resolve } from "node:path";
 import { bootstrapEntry } from "../../roku/compile_sources.mjs";
 
 const [root, proof, revision, interpreter, phase = "green"] = process.argv.slice(2);
-assert.ok(root && proof && /^[0-9a-f]{40}$/.test(revision) && interpreter && ["red", "green", "allocation-red", "bootstrap"].includes(phase));
+assert.ok(root && proof && /^[0-9a-f]{40}$/.test(revision) && interpreter && ["red", "green", "allocation-red", "bootstrap", "bootstrap-identity", "flat-replay"].includes(phase));
 const receipt = JSON.parse(readFileSync(proof, "utf8"));
 assert.equal(receipt.source_revision, revision);
 assert.deepEqual(receipt.source_roots, ["xupertv-app/src", "xupertv-lib/src"]);
-assert.equal(receipt.source_profile, "development");
+assert.equal(receipt.source_profile, phase === "flat-replay" ? "development-flat-replay" : "development");
+if (phase === "flat-replay") {
+  const projection = receipt.entry_projection;
+  assert.equal(projection?.tracked_scene, "BootstrapScene");
+  assert.equal(projection.staged_scene, "MainScene");
+  assert.equal(projection.staged_sha256, receipt.files["source/Main.brs"]);
+  assert.notEqual(projection.tracked_sha256, projection.staged_sha256);
+}
 assert.equal(receipt.network, false);
 assert.equal(receipt.package_generated, false);
 assert.equal(receipt.native, "NOT_RUN");
@@ -22,7 +29,7 @@ const verified = name => {
   return bytes.toString("utf8");
 };
 const manifest = verified("manifest");
-const isBootstrap = phase === "bootstrap";
+const isBootstrap = phase === "bootstrap" || phase === "bootstrap-identity";
 const scene = verified(isBootstrap ? "components/BootstrapScene/BootstrapScene.xml" : "components/MainScene.xml");
 const declarations = [...scene.matchAll(/<component\s+[^>]*\bname=["']([A-Za-z][A-Za-z0-9_]*)["'][^>]*>/g)];
 assert.equal(declarations.length, 1, "Expected exactly one embedded Scene declaration");
@@ -31,7 +38,7 @@ const embedded = declarations[0][1];
 let main = verified("source/Main.brs");
 if (isBootstrap) {
   assert.equal(embedded, "BootstrapScene");
-  main = bootstrapEntry(Buffer.from(main)).toString("utf8");
+  main = bootstrapEntry(Buffer.from(main), phase === "bootstrap-identity").toString("utf8");
 }
 for (const [original, replacement] of [
   ["sub Main()", "sub RunAppEntry()"],
