@@ -43,6 +43,7 @@ sub Main()
     if CheckInitialProbeStart() then CheckInitialProbeStartupFailure()
     if CheckExhaustedFormat() then CheckFormatAfterLastRoute()
     if CheckProbeFormatReason() then CheckFormatAfterUnconfirmedRoute()
+    if CheckFallbackFormatOwner() then CheckAutomaticFallbackFormatOwner()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -394,4 +395,21 @@ sub CheckFormatAfterUnconfirmedRoute()
         if outcome = "access_denied" then expectedState = "error"
         check_value("Unconfirmed route must not replace the prior reason or ignore denial: " + outcome, true, m.top.state = expectedState and m.playWrites = 0 and m.probeTask = invalid)
     end for
+end sub
+
+sub CheckAutomaticFallbackFormatOwner()
+    SetupOpaqueFallback()
+    exhausted = "https://fixture.invalid/exhausted.mp4"
+    nextUrl = "https://fixture.invalid/next"
+    m.vodUrls = [exhausted]
+    m.vodVariants = [{codec:"H.264/AVC", format:"mp4", urls:[exhausted]}, {codec:"", format:"mp4", urls:[nextUrl]}]
+    m.top.detectedVideoCodec = "H.264/AVC"
+    m.top.detectedVideoFormat = "avc"
+    m.top.detectedAudioFormat = "aac"
+    m.vodAltProbeClock = FixtureAlternateClock()
+    m.vodAltProbeGeneration = m.vodGen
+    OnVideoState(CaptureRendererState(m.video, "error"))
+    OnVodFallbackTimer(ProbeNotice(m.vodFallbackTimer, ""))
+    check_value("Fallback admits the next source without prematurely playing it", true, m.vodVariantIdx = 1 and m.probeTask <> invalid and m.probeTask.urls[0] = nextUrl and m.playWrites = 0)
+    check_value("The pending source does not publish the retired renderer formats", true, m.top.detectedVideoCodec = "" and m.top.detectedVideoFormat = "" and m.top.detectedAudioFormat = "")
 end sub
