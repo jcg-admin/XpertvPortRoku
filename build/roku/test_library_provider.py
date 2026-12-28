@@ -24,6 +24,7 @@ class LibraryProviderTest(unittest.TestCase):
             MANIFEST.replace(b"1.3", b"1.2"),
             MANIFEST.replace(b"1.3", b""),
             MANIFEST + b"rsg_version=1.3\n",
+            MANIFEST + b" RSG_VERSION = 1.2\n",
             MANIFEST + b"sg_component_libs_provided=XuperTVLib\n",
             b"# sg_component_libs_provided=XuperTVLib\nrsg_version=1.3\n",
         ):
