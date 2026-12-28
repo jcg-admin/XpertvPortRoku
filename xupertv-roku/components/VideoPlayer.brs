@@ -1864,9 +1864,12 @@ sub OnVideoState(event as Object)
     if state = "error" and m.osdMode = "vod" and m.playingVod = true and IsFormatError()
         CapturePlaybackError()
         m.playingVod = false
-        if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen
-            ProbeVodAlternateRoute(m.vodUrlIdx + 1)
-            return
+        if m.vodAltProbeClock <> invalid and m.vodAltProbeGeneration = m.vodGen and Type(m.vodUrls) = "roArray"
+            nextRoute = m.vodUrlIdx + 1
+            if nextRoute < m.vodUrls.Count()
+                ProbeVodAlternateRoute(nextRoute)
+                return
+            end if
         end if
         if TryNextVodVariant("format") then return
         if m.tsProxyTask <> invalid then StopTsProxy()

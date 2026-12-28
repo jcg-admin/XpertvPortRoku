@@ -372,6 +372,7 @@ sub CheckFormatAfterLastRoute()
     m.vodAltProbeClock = FixtureAlternateClock()
     m.vodAltProbeGeneration = m.vodGen
     m.video.errorMsg = "unsupported video"
+    m.bridgeUsed = false
     OnVideoState(CaptureRendererState(m.video, "error"))
     check_value("Format error on the last route stays an incompatibility without Bridge", "nocodec", m.top.state)
 end sub
