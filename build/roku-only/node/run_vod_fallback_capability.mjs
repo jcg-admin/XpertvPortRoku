@@ -25,6 +25,7 @@ const recovery = existsSync(path) ? readFileSync(path, "utf8") : read("component
 const watchdog = phase === "watchdog-green";
 const parts = [routine(recovery, "TryNextVodVariant").replace('CreateObject("roSGNode", "Timer")', "MakeFallbackFixtureTimer()"), routine(recovery, "OnVodFallbackTimer"),
   routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"),
+  routine(read("source/HardwareCapabilities.brs"), "Hardware_VariantSupported"),
   `function CheckFallbackObserver() as Boolean\nreturn ${phase.startsWith("observer-")}\nend function`,
   `function CheckFallbackEvidence() as Boolean\nreturn ${phase.startsWith("evidence-")}\nend function`,
   readFileSync(new URL("VodFallbackCapabilityFixture.brs", import.meta.url), "utf8"),

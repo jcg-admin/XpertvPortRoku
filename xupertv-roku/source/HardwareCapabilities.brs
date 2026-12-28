@@ -70,6 +70,37 @@ function Hardware_CodecSupported(info as Object, codecLabel as String) as Dynami
     if codecLabel = "AV1" then return info.av1
     return invalid
 end function
+function Hardware_VariantSupported(info as Object, codecLabel as String, height as Dynamic) as Dynamic
+    family = Hardware_CodecSupported(info, codecLabel)
+    if info = invalid or codecLabel <> "H.265/HEVC" then return family
+    heightType = Type(height)
+    if heightType <> "Integer" and heightType <> "LongInteger" and heightType <> "roInt" and heightType <> "roLongInteger" then return family
+    if height > 1080
+        ' La tabla de Roku documenta 1080p como límite de reproducción del Express 3930.
+        ' https://developer.roku.com/dev/docs/hardware
+        for each value in [info.model, info.modelNumber]
+            model = UCase(SafeStr(value).Trim())
+            if model = "3930X" or model = "3930EU" or model = "3930RW" then return false
+        end for
+    end if
+    if height = 1080
+        mainProfile = info.hevcMain1080
+        mainTenProfile = info.hevcMain10At1080
+    else if height = 2160
+        mainProfile = info.hevcMain4k
+        mainTenProfile = info.hevcMain10
+    else
+        return family
+    end if
+    ' Sin perfil de la fuente, no decidir con respuestas contradictorias.
+    if mainProfile = invalid and mainTenProfile = invalid
+        if family = false then return false
+        return invalid
+    end if
+    if mainProfile = true and mainTenProfile = true then return true
+    if mainProfile = false and mainTenProfile = false then return false
+    return invalid
+end function
 function Hardware_DescribeDeclaredMedia(data as Dynamic, info as Object) as Object
     container = ""
     protocol = ""
@@ -112,6 +143,7 @@ function Hardware_Detect() as Object
     avc720 = Hardware_Decode(di, { "codec": "mpeg4 avc", "profile": "high", "level": "4.1", "width": 1280, "height": 720 })
     avc1080 = Hardware_Decode(di, { "codec": "mpeg4 avc", "profile": "high", "level": "4.1", "width": 1920, "height": 1080 })
     hevcMain1080 = Hardware_Decode(di, { "codec": "hevc", "profile": "main", "level": "4.1", "width": 1920, "height": 1080 })
+    hevcMain10At1080 = Hardware_Decode(di, { "codec": "hevc", "profile": "main 10", "level": "4.1", "width": 1920, "height": 1080 })
     hevcMain4k = Hardware_Decode(di, { "codec": "hevc", "profile": "main", "level": "5.1", "width": 3840, "height": 2160 })
     hevc10 = Hardware_Decode(di, { "codec": "hevc", "profile": "main 10", "level": "5.1", "width": 3840, "height": 2160 })
     mpeg2 = Hardware_Decode(di, { "codec": "mpeg2", "width": 1920, "height": 1080 })
@@ -139,7 +171,7 @@ function Hardware_Detect() as Object
         modelType: SafeStr(di.GetModelType()), os: osText,
         videoMode: SafeStr(di.GetVideoMode()), display: display,
         avc: avc, hevc: hevc, avc720: avc720, avc1080: avc1080,
-        hevcMain1080: hevcMain1080, hevcMain4k: hevcMain4k, hevcMain10: hevc10,
+        hevcMain1080: hevcMain1080, hevcMain10At1080: hevcMain10At1080, hevcMain4k: hevcMain4k, hevcMain10: hevc10,
         mpeg2: mpeg2, av1: av1,
         hevcHls: hevcHls, hevcTs: hevcTs, hevcMp4: hevcMp4,
         avcHls: avcHls, avcTs: avcTs, avcMp4: avcMp4,

@@ -54,6 +54,7 @@ const parts = [
     routine(recovery, "OnVodFallbackTimer"), routine(recovery, "RetireVodFallbackTimer"),
     routine(player, "RetireVodSelection"), routine(player, "ClearPlaybackError"),
     routine(read("source/HardwareCapabilities.brs"), "Hardware_CodecSupported"),
+    routine(read("source/HardwareCapabilities.brs"), "Hardware_VariantSupported"),
     routine(read("source/VodFallbackSelection.brs"), "FindNextDirectVodVariant"),
     routine(read("source/VideoBridgeFactory.brs"), "ReadVideoBridgeHost"),
     routine(probeSource, "PlayVodUrl").replace('createObject("roSGNode", "VodProbeTask")', "FixtureAlternateProbe()").replace('CreateObject("roTimespan")', "FixtureInitialClock()")] : []),
