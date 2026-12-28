@@ -10,6 +10,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 ENTRY = ROOT / "build/ci/verify.sh"
+CONTRACT = (".agents/workspace/build-engineering/runs/coord-roku-lab-preflight/"
+            "corrected-source/first-construction-for-review.json")
 
 
 @unittest.skipUnless(shutil.which("sh") and shutil.which("git"), "Requires sh and Git")
@@ -23,7 +25,18 @@ class PublicVerificationTest(unittest.TestCase):
         self.git("config", "user.email", "fixture@example.test")
         self.git("commit", "-q", "--allow-empty", "-m", "Base")
         self.base = self.git("rev-parse", "HEAD")
-        self.git("commit", "-q", "--allow-empty", "-m", "Successor")
+        self.git("config", "core.autocrlf", "true")
+        contract = self.root / CONTRACT
+        contract.parent.mkdir(parents=True)
+        contract.write_bytes(b'{\r\n  "fixture": true\r\n}\r\n')
+        self.git("add", CONTRACT)
+        self.git("commit", "-qm", "Track the contract")
+        (self.root / ".gitattributes").write_bytes(f"/{CONTRACT} text eol=lf\n".encode())
+        self.git("add", ".gitattributes")
+        self.git("commit", "-qm", "Pin the contract checkout EOL")
+        self.assertIn("i/lf", self.git("ls-files", "--eol", CONTRACT))
+        self.assertIn("w/crlf", self.git("ls-files", "--eol", CONTRACT))
+        self.assertEqual(self.git("status", "--porcelain"), "")
 
     def git(self, *args):
         return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
@@ -42,11 +55,13 @@ class PublicVerificationTest(unittest.TestCase):
         probe.chmod(0o755)
         wrapper = self.root / "build/roku/plan_package.sh"
         wrapper.parent.mkdir()
-        wrapper.write_bytes(b"#!/bin/sh\nprintf 'plan %s\\n' \"$*\"\n")
+        wrapper.write_bytes(b"#!/bin/sh\n"
+                            b'git cat-file blob "HEAD:$CONTRACT" | cmp - "$3" || exit 4\n'
+                            b"printf 'plan %s\\n' \"$*\"\n")
         helper = ROOT / "build/ci/python_path.sh"
         if helper.is_file():
             shutil.copyfile(helper, script.with_name(helper.name))
-        environment = os.environ.copy()
+        environment = dict(os.environ, CONTRACT=CONTRACT)
         python = str(probe)
         if model_native_python:
             shell_tools = self.root / "simulated host commands"
@@ -56,7 +71,8 @@ class PublicVerificationTest(unittest.TestCase):
             uname.chmod(0o755)
             cygpath = shell_tools / "cygpath"
             cygpath.write_bytes(b'#!/bin/sh\n[ "$1" = -au ] && [ "$2" = -- ] || exit 3\n'
-                                b'printf "%s\\n" "$FIXTURE_SHELL_PYTHON"\n')
+                                b'case "$3" in C:*) printf "%s\\n" "$FIXTURE_SHELL_PYTHON" ;; '
+                                b'*) printf "%s\\n" "$3" ;; esac\n')
             cygpath.chmod(0o755)
             environment["PATH"] = str(shell_tools) + os.pathsep + environment["PATH"]
             environment["FIXTURE_SHELL_PYTHON"] = str(probe)
