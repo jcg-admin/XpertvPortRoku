@@ -19,6 +19,7 @@ def main():
     mutations = cli.add_mutually_exclusive_group()
     mutations.add_argument("--mutant", action="store_true")
     mutations.add_argument("--reverse-audio-ties", action="store_true")
+    cli.add_argument("--net48-references", type=Path)
     args = cli.parse_args()
     sdk = args.sdk.resolve(strict=True)
     output = args.output.resolve()
@@ -51,10 +52,14 @@ def main():
                             "internal static partial class Replay {\n" + fragment + "}\n")
     config = output / "Replay.runtimeconfig.json"
     config.write_text('{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"8.0.34"}}}')
-    paths = sdk / "packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0"
+    paths = sorted((sdk / "packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0").glob("*.dll"))
+    assembly = output / "Replay.dll"
+    if args.net48_references:
+        paths = [args.net48_references / name for name in ("mscorlib.dll", "System.dll", "System.Core.dll")]
+        assembly = output / "Replay.exe"
     cmd = [str(sdk/"dotnet"), str(sdk/"sdk/8.0.428/Roslyn/bincore/csc.dll"),
            "-nologo", "-nostdlib+", "-target:exe", "-deterministic+", "-langversion:5",
-           f"-out:{output/'Replay.dll'}", *("-r:"+str(p) for p in sorted(paths.glob("*.dll"))),
+           f"-out:{assembly}", *("-r:"+str(p) for p in paths),
            str(declarations), str(HERE/"Replay.cs")]
     env = dict(os.environ, DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(output/"home"),
                DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
@@ -62,7 +67,10 @@ def main():
     print("Bridge_sha256=" + hashlib.sha256(original).hexdigest(), flush=True)
     if companion.is_file():
         print("BridgeAudioMapping_sha256=" + hashlib.sha256(mapped_source).hexdigest(), flush=True)
-    return subprocess.run([str(sdk/"dotnet"), str(output/"Replay.dll")], env=env, timeout=15).returncode
+    if args.net48_references:
+        print("COMPILED_NOT_RUN: net48 audio mapping characterization")
+        return 0
+    return subprocess.run([str(sdk/"dotnet"), str(assembly)], env=env, timeout=15).returncode
 
 
 if __name__ == "__main__":

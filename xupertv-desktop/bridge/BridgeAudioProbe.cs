@@ -48,7 +48,7 @@ namespace XuperTvBridge
                         if (!probe.WaitForExit(50)) continue;
                         lock (report)
                         {
-                            if (complete) return overflow ? fallback : AudioMap(report.ToString(), hints);
+                            if (complete) return overflow ? fallback : BridgeAudioMapping.AudioMap(report.ToString(), hints);
                         }
                         Thread.Sleep(10);
                     }

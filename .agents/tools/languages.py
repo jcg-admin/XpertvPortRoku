@@ -45,7 +45,13 @@ def compile_test(tmp, sdk):
     if companion.is_file():
         audio = companion.read_text(encoding="utf-8-sig")
         subset = audio[audio.index("private sealed class AudioTrack"):audio.rindex("\n    }")]
-        subset += source[source.index("private string ProbeAudioTracks"):source.index("private void HandleClient(")]
+        probe = bridge.with_name("BridgeAudioProbe.cs")
+        if probe.is_file():
+            probe_source = probe.read_text(encoding="utf-8-sig")
+            subset += probe_source[probe_source.index("private string ProbeAudioTracks"):
+                                   probe_source.rindex("\n    }")].replace("BridgeAudioMapping.AudioMap(", "AudioMap(")
+        else:
+            subset += source[source.index("private string ProbeAudioTracks"):source.index("private void HandleClient(")]
     else:
         subset = source[source.index("private sealed class AudioTrack"):source.index("private void HandleClient(")]
     transcode = encoder_declarations(bridge)

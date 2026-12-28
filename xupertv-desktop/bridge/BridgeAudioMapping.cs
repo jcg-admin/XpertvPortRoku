@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 
 namespace XuperTvBridge
 {
-    public partial class BridgeForm
+    internal static class BridgeAudioMapping
     {
         private sealed class AudioTrack
         {
@@ -50,7 +50,7 @@ namespace XuperTvBridge
                 : lang == "eng" ? 3 : lang == "por" ? 5 : 4;
         }
 
-        private static string AudioMap(string report, string hints)
+        internal static string AudioMap(string report, string hints)
         {
             // Si una línea de audio es ambigua, conservar todas las pistas en su orden original.
             var tracks = new List<AudioTrack>();
