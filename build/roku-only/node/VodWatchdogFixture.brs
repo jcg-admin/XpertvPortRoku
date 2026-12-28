@@ -127,6 +127,7 @@ sub Init()
     if CheckStartupResume() then CheckOwnedStartupResume()
     if CheckRebuffer() then CheckRebufferDeadline()
     if CheckAlternateCycle() then CheckAlternateProgressBudget()
+    if CheckRetainedPosition() then CheckRetainedStartupPosition()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -269,4 +270,25 @@ sub CheckAlternateProgressBudget()
     check_value("A position sample from a previous attempt cannot close a new attempt", true, m.vodAltProbeClock <> invalid)
     SendCurrentVodPosition(42)
     check_value("Subsequent valid movement closes the alternate cycle", true, m.vodAltProbeClock = invalid)
+end sub
+
+sub CheckRetainedStartupPosition()
+    m.pendingVodSeek = 0
+    m.video.position = 95
+    StartSyntheticVod()
+    original = m.vodWatchTimer
+    PublishState("playing")
+    OnPosition({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:95})
+    check_value("Previous source position cannot confirm startup", true, m.vodWatchTimer <> invalid)
+    check_value("Retained position is not available for retry seek", true, m.vodRetryProgress = invalid)
+    Fire(original)
+    check_value("A silent startup with retained position still expires", "PLAYBACK_FAILED", m.vodPlaybackState)
+    m.video.position = 95
+    StartSyntheticVod()
+    PublishState("playing")
+    m.video.position = 0
+    OnPosition({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:0})
+    m.video.position = 1
+    OnPosition({GetRoSGNode:source_node,node:m.video,GetData:state_data,data:1})
+    check_value("A reset followed by current advance confirms startup", true, m.vodWatchTimer = invalid and m.vodRetryProgress <> invalid and m.vodRetryProgress.position = 1)
 end sub
