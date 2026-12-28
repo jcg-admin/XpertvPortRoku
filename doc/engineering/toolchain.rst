@@ -194,6 +194,47 @@ faltante. Esta verificación no autoriza redistribución GPL, ni acredita
 reproducción física; la propuesta permanece ``NOT_RUN`` en Windows.
 
 
+Node y BrightScript privados para Windows x64
+--------------------------------------------
+
+El perfil ``windows-node-x64`` comprueba únicamente el ZIP de Node
+22.16.0 para Windows x64; no repite la recepción .NET. El pin separado
+``build/toolchain/node-windows.sha256`` coincide con el
+`registro oficial de Node.js <https://nodejs.org/dist/v22.16.0/SHASUMS256.txt>`__.
+Recibe el ZIP oficial con ese nombre en Development y compruébalo
+antes de extraerlo en una carpeta privada nueva. No uses una
+instalación global ni cambies la política de PowerShell.
+
+.. code-block:: bash
+
+   bash build/provision.sh --intake-profile windows-node-x64 \
+       --staging "/ruta/insumos Windows" --cache "/ruta/archivos verificados"
+
+El comando no descarga ni extrae. Tras extraer de forma privada el ZIP
+verificado (por ejemplo, con ``Expand-Archive -LiteralPath`` hacia un
+directorio nuevo), usa la raíz extraída que contiene ``node.exe``.
+Restaura cada lote desde una caché npm privada ya preparada en
+Development; no es la caché de ZIP de la orden anterior. Usa otro
+destino nuevo y fuera del checkout para cada lote:
+
+.. code-block:: bash
+
+   python3 -B build/toolchain/restore_windows_node.py brs \
+       --node-home "/ruta/node-v22.16.0-win-x64" --cache "/ruta/cache npm" \
+       --output "/ruta/test brs"
+   python3 -B build/toolchain/restore_windows_node.py bsc \
+       --node-home "/ruta/node-v22.16.0-win-x64" --cache "/ruta/cache npm" \
+       --output "/ruta/test bsc"
+
+La restauración ejecuta ``node.exe`` con ``npm-cli.js`` del mismo SDK;
+no usa ``npm.ps1`` ni depende de los comandos de ``PATH``. Exige
+Node 22.16.0 y npm 10.9.2, usa ``npm ci --offline --ignore-scripts``
+con los locks en copias privadas y verifica las versiones brs 0.45.0 y
+BrighterScript 0.73.9. Si falta una entrada de caché, no se recurre a red;
+prepara esa caché en Development y repite en otro destino.
+El recibo no concede activación, redistribución ni cualificación nativa.
+
+
 Entorno Python y controles funcionales
 ---------------------------------------
 

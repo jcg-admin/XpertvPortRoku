@@ -12,6 +12,7 @@ from verify_archive import parse_manifest, require_archive, verify_archive
 
 PINS = Path(__file__).resolve().parent
 PROFILES = {
+    "windows-node-x64": (("node-v22.16.0-win-x64.zip", "sha256"),),
     "windows-x64": (
         ("dotnet-sdk-8.0.428-win-x64.zip", "sha512"),
         ("net48.nupkg", "sha256"),
@@ -25,7 +26,8 @@ def intake(profile, staging, cache):
         raise ValueError("staging_and_cache_must_differ")
     expected = []
     for name, algorithm in PROFILES[profile]:
-        pins = parse_manifest(PINS / f"downloads.{algorithm}", algorithm)
+        pin_name = "node-windows.sha256" if profile == "windows-node-x64" else f"downloads.{algorithm}"
+        pins = parse_manifest(PINS / pin_name, algorithm)
         if name not in pins:
             raise ValueError(f"pin_missing: {name}")
         expected.append((name, algorithm, pins[name]))
