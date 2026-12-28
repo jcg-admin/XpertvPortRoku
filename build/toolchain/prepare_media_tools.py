@@ -1,6 +1,7 @@
 """Prepara en modo offline el par del ZIP propuesto para Windows x64."""
 
 import argparse
+from contextlib import ExitStack
 import hashlib
 import json
 import os
@@ -45,38 +46,46 @@ def prepare_media_tools(archive_path, output, pin):
     require_archive(archive_path)
     if archive_path.name != pin["archive_filename"]:
         raise ValueError("media_archive_name_mismatch")
-    with archive_path.open("rb") as stream:
-        identity = file_identity(stream)
-        if identity[0] != pin["archive_size_bytes"]:
-            raise ValueError("media_archive_size_mismatch")
-        if hashlib.file_digest(stream, "sha256").hexdigest() != pin["archive_sha256"]:
-            raise ValueError("media_archive_checksum_mismatch")
-        stream.seek(0)
-        with ZipFile(stream) as archive:
-            members = select_members(archive, archive_path.stem)
-            output.mkdir()
-            binaries = output / "bin"
-            binaries.mkdir()
-            pins = {}
-            for name, member in members.items():
-                digest = hashlib.sha256()
-                with archive.open(member) as source, (binaries / name).open("xb") as target:
-                    for block in iter(lambda: source.read(1024 * 1024), b""):
-                        target.write(block)
-                        digest.update(block)
-                pins[name] = digest.hexdigest()
-        if file_identity(stream) != identity:
-            raise ValueError("media_archive_changed")
-    manifest = {
-        "schema": SCHEMA,
-        "platform": "windows-x64",
-        "version": pin["version"],
-        "source_url": pin["source_url"],
-        "sha256": pins,
-    }
-    raw = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
-    with (output / "media-tools.json").open("xb") as target:
-        target.write(raw)
+    with ExitStack() as rollback:
+        with archive_path.open("rb") as stream:
+            identity = file_identity(stream)
+            if identity[0] != pin["archive_size_bytes"]:
+                raise ValueError("media_archive_size_mismatch")
+            if hashlib.file_digest(stream, "sha256").hexdigest() != pin["archive_sha256"]:
+                raise ValueError("media_archive_checksum_mismatch")
+            stream.seek(0)
+            with ZipFile(stream) as archive:
+                members = select_members(archive, archive_path.stem)
+                output.mkdir()
+                rollback.callback(output.rmdir)
+                binaries = output / "bin"
+                binaries.mkdir()
+                rollback.callback(binaries.rmdir)
+                pins = {}
+                for name, member in members.items():
+                    digest = hashlib.sha256()
+                    destination = binaries / name
+                    with archive.open(member) as source, destination.open("xb") as target:
+                        rollback.callback(destination.unlink)
+                        for block in iter(lambda: source.read(1024 * 1024), b""):
+                            target.write(block)
+                            digest.update(block)
+                    pins[name] = digest.hexdigest()
+            if file_identity(stream) != identity:
+                raise ValueError("media_archive_changed")
+        manifest = {
+            "schema": SCHEMA,
+            "platform": "windows-x64",
+            "version": pin["version"],
+            "source_url": pin["source_url"],
+            "sha256": pins,
+        }
+        raw = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
+        manifest_path = output / "media-tools.json"
+        with manifest_path.open("xb") as target:
+            rollback.callback(manifest_path.unlink)
+            target.write(raw)
+        rollback.pop_all()
     return {
         "status": "PREPARED_PENDING_APPROVAL",
         "archive_sha256": pin["archive_sha256"],
