@@ -37,4 +37,13 @@ sub Main()
     CheckCodec("I-frame codec is not a normal variant", master + "#EXT-X-I-FRAME-STREAM-INF:CODECS=" + Chr(34) + "avc1" + Chr(34) + lf, "")
     CheckCodec("Descriptor without a URI is not evidence", master + StreamInfo("avc1", ""), "")
     CheckCodec("Other attributes are not CODECS", master + "#EXT-X-STREAM-INF:BANDWIDTH=1,NAME=" + Chr(34) + "avc1" + Chr(34) + lf + "variant.m3u8" + lf, "")
+    if TestManifestTrace()
+        initTag = "#EXT-X-MAP:URI=" + Chr(34) + "fixture-private-init.mp4" + Chr(34) + lf
+        m.top = {traceEvidence:true}
+        CheckCodec("An init tag does not declare a video codec", master + initTag, "")
+        CheckCodec("TS segment names do not classify the manifest codec", master + "#EXTINF:1.0," + lf + "segment.ts" + lf, "")
+        CheckCodec("An HTML lookalike does not emit manifest evidence", "<html>" + lf + initTag, "")
+        m.top.traceEvidence = false
+        CheckCodec("Disabled evidence does not change classification", master + avc, "H.264/AVC")
+    end if
 end sub
