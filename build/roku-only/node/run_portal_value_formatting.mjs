@@ -10,7 +10,7 @@ const [interpreter, baseline] = process.argv.slice(2);
 assert.ok(interpreter && (baseline === undefined || baseline === "baseline"));
 const repo = new URL("../../../", import.meta.url);
 const load = (path) => readFileSync(rokuHarnessURL("roku:/" + path, repo), "utf8");
-const helper = "components/portal/PortalValueFormatting.brs";
+const helper = "source/PortalValueFormatting.brs";
 const code = load(baseline ? "source/PortalApi.brs" : helper);
 const symbols = ["JsonEsc", "CoerceInteger"];
 const bodies = symbols.map((name) => {

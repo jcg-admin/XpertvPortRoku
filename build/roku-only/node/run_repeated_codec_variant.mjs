@@ -23,7 +23,7 @@ try {
   writeFileSync(entry, [
     extract("roku:/components/HomeScreen/CodecProbeTask/CodecProbeTask.brs", "ProbeSingleItem"),
     extract("roku:/source/ChannelUtilities.brs", "SafeStr"),
-    extract("roku:/source/PortalApi.brs", "CoerceInteger"),
+    extract("roku:/source/PortalValueFormatting.brs", "CoerceInteger"),
     extract(capabilities, "Hardware_CodecLabel"),
     extract(capabilities, "Hardware_CodecFromMetadata"),
     extract(capabilities, "Hardware_CodecSupported"),
