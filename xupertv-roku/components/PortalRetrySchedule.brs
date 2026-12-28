@@ -34,6 +34,7 @@ sub OnRetryTick(event as Object)
     if owner = invalid then return
     if not m.retryTimer.IsSameNode(owner) then return
     m.retryTimer = invalid
+    owner.UnobserveField("fire")
     if m.portalRenewalRequired <> true and v4a26() then return
     m.setupScreen.status = "Conectando con XuperTV..."
     RegisterAccount()

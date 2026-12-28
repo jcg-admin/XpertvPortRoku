@@ -1,8 +1,11 @@
+sub FixtureUnobserve(field as String)
+end sub
+
 function SameTimer(other as Object) as Boolean
     return m.fixtureId = other.fixtureId
 end function
 function RetryTimer(id as Integer) as Object
-    return {fixtureId:id, IsSameNode:SameTimer, control:"start"}
+    return {fixtureId:id, IsSameNode:SameTimer, UnobserveField:FixtureUnobserve, control:"start"}
 end function
 function EventSource() as Object
     return m.timer
