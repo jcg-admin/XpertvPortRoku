@@ -1539,6 +1539,12 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     content.url          = url
     content.streamformat = fmt
     content.live = isLive
+    handoffFormat = LCase(fmt.Trim())
+    if handoffFormat <> "mp4" and handoffFormat <> "hls" and handoffFormat <> "ts" and handoffFormat <> "dash" and handoffFormat <> "mkv" and handoffFormat <> "smooth" then handoffFormat = "unknown"
+    ' Conservar el intento de reproducción consumido por la cronología heredada.
+    intentMode = "false"
+    if isLive then intentMode = "true"
+    print "[XuperPlay] isLive=" + intentMode + " fmt=" + handoffFormat
     if isLive
         content.playStart = 0
         m.video.enableTrickPlay = false
@@ -1586,8 +1592,6 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
         print "XPR_NATIVE_VOD_HANDOFF"
         if m.osdMode = "vod" and m.playingBridge <> true and m.bridgeUsed <> true
             ' Formato solicitado y códec declarado; no acreditan decodificación.
-            handoffFormat = LCase(fmt.Trim())
-            if handoffFormat <> "mp4" and handoffFormat <> "hls" and handoffFormat <> "ts" and handoffFormat <> "dash" and handoffFormat <> "mkv" and handoffFormat <> "smooth" then handoffFormat = "unknown"
             declaredCodec = "unknown"
             if Type(m.vodVariants) = "roArray" and m.vodVariantIdx <> invalid
                 if m.vodVariantIdx >= 0 and m.vodVariantIdx < m.vodVariants.Count()
@@ -1774,6 +1778,21 @@ sub OnVideoState(event as Object)
     if m.osdMode = "vod" and m.vodIgnoreTerminal
         if state = "error" and (m.vodSourceInstalled <> true or currentState <> "error") then return
         if state = "finished" or state = "stopped" or state = "closed" then return
+    end if
+    legacyMode = ""
+    if m.osdMode = "live" then legacyMode = "live"
+    if m.osdMode = "vod" and m.vodSourceInstalled = true and m.video.content <> invalid then legacyMode = "vod"
+    if legacyMode <> "" and state = currentState
+        if state = "playing"
+            print "[XuperVideo] state=playing mode=" + legacyMode
+        else if state = "error"
+            legacyLine = "[XuperVideo] state=error mode=" + legacyMode
+            errorCode = m.video.errorCode
+            if Type(errorCode) = "Integer" or Type(errorCode) = "roInt" or Type(errorCode) = "roInteger"
+                if errorCode >= -999999999 and errorCode <= 999999999 then legacyLine = legacyLine + " errCode= " + errorCode.ToStr()
+            end if
+            print legacyLine
+        end if
     end if
     if m.osdMode = "vod" and m.vodSourceInstalled = true and m.video.content <> invalid and m.playingBridge <> true and m.bridgeUsed <> true
         ' Los avisos repetidos no agregan una nueva observación.
