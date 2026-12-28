@@ -556,7 +556,7 @@
     },
     {
       "key": "home-player-state-sender",
-      "parent": "scenegraph-navigation-controls",
+      "parent": "application-state-restoration",
       "state": "awaiting_qualification",
       "owner": "XPR-COORD-01",
       "criterion": "Aceptar cambios de estado sólo del reproductor asociado a HomeScreen.",
@@ -632,7 +632,7 @@
     },
     {
       "key": "vod-menu-ready-before-selection",
-      "parent": "playback-track-controls",
+      "parent": "live-vod-attempt-state",
       "state": "awaiting_qualification",
       "owner": "XPR-COORD-01",
       "criterion": "Publicar variantes y subtítulos externos tras preparar rutas, no al recibir licencia provisional. Una selección nueva no reutiliza la licencia de un título fallido.",
@@ -689,7 +689,7 @@
     },
     {
       "key": "pin-reset-active-timer-focus",
-      "parent": "scenegraph-navigation-controls",
+      "parent": "parental-policy-boundary",
       "state": "awaiting_qualification",
       "owner": "XPR-COORD-01",
       "criterion": "Consumir el reinicio del diálogo PIN sólo desde el temporizador propietario.",
@@ -727,7 +727,7 @@
     },
     {
       "key": "home-explicit-vod-retry-context",
-      "parent": "scenegraph-navigation-controls",
+      "parent": "application-state-restoration",
       "state": "awaiting_qualification",
       "owner": "XPR-COORD-01",
       "criterion": "Reabrir la película o episodio correcto sólo al elegir reintentar.",
@@ -765,7 +765,7 @@
     },
     {
       "key": "portal-activation-invalid-first-code",
-      "parent": "automatic-portal-access",
+      "parent": "portal-access-lifecycle",
       "state": "awaiting_qualification",
       "owner": "XPR-COORD-01",
       "criterion": "No persistir un primer elemento de lista inválido como código de Portal.",
@@ -955,7 +955,7 @@
     },
     {
       "key": "live-startup-saved-category-identity",
-      "parent": "scenegraph-navigation-controls",
+      "parent": "application-state-restoration",
       "state": "awaiting_qualification",
       "owner": "XPR-COORD-01",
       "criterion": "Restaurar la categoría guardada por ID antes de considerar nombres repetidos.",
@@ -1050,7 +1050,7 @@
     },
     {
       "key": "live-options-ready-category-only",
-      "parent": "scenegraph-navigation-controls",
+      "parent": "catalog-pagination-owner",
       "state": "awaiting_qualification",
       "owner": "XPR-COORD-01",
       "criterion": "Ignorar Options con la guía cerrada si sólo se conservan filas de una categoría anterior.",
@@ -1430,7 +1430,7 @@
     },
     {
       "key": "history-grid-restore-valid-row",
-      "parent": "scenegraph-navigation-controls",
+      "parent": "application-state-restoration",
       "state": "awaiting_qualification",
       "owner": "XPR-COORD-01",
       "criterion": "Conservar fila y desplazamiento válidos al volver a entrar al mismo Historial.",
@@ -1487,7 +1487,7 @@
     },
     {
       "key": "live-inline-favorite-ready",
-      "parent": "scenegraph-navigation-controls",
+      "parent": "catalog-pagination-owner",
       "state": "awaiting_qualification",
       "owner": "XPR-COORD-01",
       "criterion": "Ignorar favoritos en Vivo incrustado si sólo hay filas retenidas de la categoría previa.",
