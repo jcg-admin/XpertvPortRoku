@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "owner-red", "owner-green"].includes(phase),
   "Usage: node run_caption_switch.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -27,6 +27,10 @@ const parts = [routine(captions, "ApplySubChoice"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-caption-switch-"));
 try {
+  const fixture = parts[1];
+  if (!phase.startsWith("owner-")) {
+    parts[1] = fixture.replace(/    m.osdMode = "vod"[\s\S]*?(?=    print "FAILURES=")/, "");
+  }
   const program = join(dir, "probe.brs");
   writeFileSync(program, parts.join("\n"));
   const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding: "utf8", timeout: 15000});
@@ -35,10 +39,11 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
-  const fails = phase === "red" ? 1 : 0;
-  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "PASS", "PASS", "PASS"] : Array(4).fill("PASS"));
+  const owner = phase.startsWith("owner-");
+  const fails = phase === "red" ? 1 : phase === "owner-red" ? 2 : 0;
+  assert.deepEqual(outcomes, phase === "red" ? ["FAIL", "PASS", "PASS", "PASS"] : [...Array(4).fill("PASS"), ...(owner ? [phase === "owner-red" ? "FAIL" : "PASS", phase === "owner-red" ? "FAIL" : "PASS", "PASS"] : [])]);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
-  console.log(`SUMMARY ${phase} ${4-fails} PASS ${fails} FAIL`);
+  console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
