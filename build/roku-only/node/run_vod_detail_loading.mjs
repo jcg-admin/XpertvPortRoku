@@ -22,7 +22,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]),
-    ["PASS", "PASS", "PASS", "PASS"]);
+    Array(6).fill("PASS"));
   assert.match(result.stdout, /^FAILURES= 0\s*$/m);
 } finally {
   rmSync(work, {recursive:true, force:true});

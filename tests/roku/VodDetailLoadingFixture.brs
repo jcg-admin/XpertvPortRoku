@@ -48,5 +48,14 @@ sub Main()
     m.vodDetailLoading = true
     RenderVodDetail()
     check_value("Playback error presentation does not show a detail spinner", 0, ActiveIndicators())
+    m.vodErrorActive = false
+    m.vodDetailLoading = false
+    m.player = {visible:true}
+    m.vodDetailOverlay.visible = false
+    RenderVodDetail()
+    check_value("Late detail updates cannot reveal the overlay during playback", false, m.vodDetailOverlay.visible)
+    m.player.visible = false
+    RenderVodDetail()
+    check_value("Leaving playback can still reveal the updated detail", true, m.vodDetailOverlay.visible)
     print "FAILURES="; m.failures
 end sub
