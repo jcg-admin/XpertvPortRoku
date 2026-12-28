@@ -515,3 +515,15 @@ Posición ausente y controles durante la recuperación
   bien formada sí termina la consulta.
 
 No se acredita salida de imagen, audio ni subtítulos en Roku físico.
+
+Zona de subtítulos SRT y presentación del catálogo
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* El texto SRT dibujado por la aplicación cambia de posición cuando
+  se muestra la barra VOD. La prueba verifica que quede encima de
+  la portada y los controles y vuelva a su posición original al
+  ocultarlos. No cambia los subtítulos nativos ni su sincronización.
+* Las tarjetas de apariencia deportiva no demuestran una clasificación
+  errónea. Películas y Series piden columnas distintas, y el resultado
+  sólo cambia cuando responde la solicitud vigente. No se ocultan
+  títulos por su imagen o nombre ni se presume un género.

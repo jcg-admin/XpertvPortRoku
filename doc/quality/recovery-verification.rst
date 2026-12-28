@@ -488,9 +488,10 @@ Observación física acotada de LAB-0004
 
 En LAB-0004, revisión ``66786217``, Dirección observó imagen y avance
 visibles en una película y confirmó por testimonio que escuchó audio
-en el televisor. También vio la lista de subtítulos, sin confirmar
-que se mostraran o estuvieran sincronizados. No se verificaron pista,
-idioma ni que Bridge estuviera apagado. No se observó un episodio.
+en el televisor. Se vio texto de subtítulos en algunas capturas;
+no se verificó la sincronización. Tampoco se verificaron la pista,
+el idioma audible, el estado de Bridge ni la reproducción de un
+episodio.
 
 La observación se limita a esa película y a esa revisión. Los controles
 con dobles o con un servidor externo de loopback verifican sus propias
