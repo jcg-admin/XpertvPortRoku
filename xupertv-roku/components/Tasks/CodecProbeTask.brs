@@ -175,10 +175,54 @@ function ProbeHlsManifest(url as String, headers as Object) as String
         return ""
     end if
     if type(msg) <> "roUrlEvent" or msg.GetResponseCode() < 200 or msg.GetResponseCode() >= 300 then return ""
-    body = LCase(SafeStr(msg.GetString()))
-    if Instr(1, body, "avc1") > 0 or Instr(1, body, "avc3") > 0 then return "H.264/AVC"
-    if Instr(1, body, "hvc1") > 0 or Instr(1, body, "hev1") > 0 then return "H.265/HEVC"
-    return ""
+    return ClassifyHlsMasterCodec(SafeStr(msg.GetString()))
+end function
+
+function ClassifyHlsMasterCodec(body as String) as String
+    lines = body.Split(Chr(10))
+    if lines.Count() = 0 or lines[0].Trim() <> "#EXTM3U" then return ""
+    quote = Chr(34)
+    codecAttr = CreateObject("roRegex", "(^|,)[ \t]*CODECS=" + quote + "([^" + quote + "]+)" + quote + "([ \t]*,|[ \t]*$)", "")
+    uriPattern = CreateObject("roRegex", "^[^\s<>" + quote + "]+$", "")
+    avcPattern = CreateObject("roRegex", "^avc[13](\.|$)", "")
+    hevcPattern = CreateObject("roRegex", "^(hvc1|hev1)(\.|$)", "")
+    audioPattern = CreateObject("roRegex", "^(mp4a|ac-3|ec-3|opus|flac|alac)(\.|$)", "i")
+    uniform = ""
+    pending = false
+    descriptor = ""
+    for each raw in lines
+        line = raw.Trim()
+        if pending and line <> ""
+            pending = false
+            if Left(line, 1) <> "#" and uriPattern.IsMatch(line)
+                attributes = codecAttr.Match(descriptor)
+                if attributes.Count() = 0 then return ""
+                variantCodec = ""
+                for each rawToken in attributes[2].Split(",")
+                    token = LCase(rawToken.Trim())
+                    codec = ""
+                    if avcPattern.IsMatch(token)
+                        codec = "H.264/AVC"
+                    else if hevcPattern.IsMatch(token)
+                        codec = "H.265/HEVC"
+                    else if not audioPattern.IsMatch(token)
+                        return ""
+                    end if
+                    if codec <> ""
+                        if variantCodec <> "" and variantCodec <> codec then return ""
+                        variantCodec = codec
+                    end if
+                end for
+                if variantCodec = "" or (uniform <> "" and uniform <> variantCodec) then return ""
+                uniform = variantCodec
+            end if
+        end if
+        if Left(line, 18) = "#EXT-X-STREAM-INF:"
+            descriptor = Mid(line, 19)
+            pending = true
+        end if
+    end for
+    return uniform
 end function
 
 function ProbeSupportsRange(url as String, headers as Object) as Boolean
