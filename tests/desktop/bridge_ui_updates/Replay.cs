@@ -43,6 +43,31 @@ internal sealed partial class Replay
     private void StopTcpListener() { running = false; stopOrder.Add("listener"); }
     private void KillActiveStream() { stopOrder.Add("stream"); }
 
+    private readonly object procLock = new object();
+    private long sessionEpoch = 7;
+    private string activeSid = "retiring";
+    private bool replaceDuringStop;
+    private int responseCode;
+    private long KillActiveStream(long? owner, string expectedSid)
+    {
+        if (expectedSid != activeSid) return -1;
+        long stoppedEpoch = ++sessionEpoch;
+        activeSid = null;
+        if (replaceDuringStop) InstallSuccessor();
+        return stoppedEpoch;
+    }
+    private void InstallSuccessor()
+    {
+        sessionEpoch++;
+        activeSid = "successor";
+        lblStream.Text = "Successor";
+    }
+    private void SendJson(object stream, int code, string body) { responseCode = code; }
+    private void RequestStop(string sid)
+    {
+        DispatchStop(null, new Dictionary<string, string> { { "X-XuperTV-Sid", sid } });
+    }
+
     private readonly Queue<Action> posted = new Queue<Action>();
     private bool InvokeRequired;
     private void BeginInvoke(Action callback) { posted.Enqueue(callback); }
@@ -106,6 +131,26 @@ internal sealed partial class Replay
         Check(unavailable.running && unavailable.starts == 2 && unavailable.stopOrder.Count == 0 &&
             unavailable.btnToggle.Text == "Detener Puente",
             "A later bind can start without inheriting the earlier failure");
+        var staleStop = new Replay { running = true, replaceDuringStop = true };
+        staleStop.RequestStop("retiring");
+        Check(staleStop.responseCode == 200 && staleStop.lblStream.Text == "Successor",
+            "STOP completed before replacement does not overwrite successor status");
+
+        var queuedStop = new Replay { running = true, InvokeRequired = true };
+        queuedStop.RequestStop("retiring");
+        queuedStop.InstallSuccessor();
+        queuedStop.posted.Dequeue()();
+        Check(queuedStop.responseCode == 200 && queuedStop.lblStream.Text == "Successor",
+            "Queued STOP presentation does not overwrite successor status");
+
+        var currentStop = new Replay { running = true, InvokeRequired = true };
+        currentStop.RequestStop("retiring");
+        currentStop.posted.Dequeue()();
+        Check(currentStop.responseCode == 200 && currentStop.lblStream.Text.Contains("en espera"),
+            "Current STOP still shows idle status");
+        currentStop.RequestStop("retiring");
+        Check(currentStop.responseCode == 409 && currentStop.posted.Count == 0,
+            "Rejected STOP does not post a presentation");
         return 0;
     }
 }

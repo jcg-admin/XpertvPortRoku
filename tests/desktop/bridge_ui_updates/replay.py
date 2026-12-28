@@ -30,6 +30,11 @@ def main():
         start = source.index("        private void PresentStoppedServer()")
         stop = source.index("        private void SetStreamLabel(", start)
         methods += "\n" + source[start:stop]
+    stop_route = main_source.index('if (method == "POST" && path == "/stop")')
+    route_start = main_source.index("{", stop_route) + 1
+    route_end = main_source.index("\n                        }", route_start)
+    methods += ("\nprivate void DispatchStop(object ns, System.Collections.Generic.Dictionary<string, string> hdrs) {\n"
+                + main_source[route_start:route_end] + "\n}\n")
     program = output / "UiUpdates.cs"
     program.write_text("using System;\ninternal sealed partial class Replay {\n" + methods + "\n}\n",
                        encoding="utf-8")
