@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const source = dirname(fileURLToPath(import.meta.url));
 const bash = spawnSync("bash", ["--version"], { encoding: "utf8" });
 
-test("private Node drives the replay without npm shell shims",
+for (const mode of ["legacy", "composed", "relative", "split-without-root"]) test(`private Node replay: ${mode}`,
     { skip: (bash.status !== 0 || process.versions.node !== "22.16.0") && "Use Bash and Node 22.16.0" },
     () => {
         const root = mkdtempSync(join(tmpdir(), "xpr private Node "));
@@ -40,13 +40,40 @@ bsc="$tools/bsc/node_modules/.bin/bsc"
 exit 73
 `);
             const results = join(root, "new results");
+            const composed = join(root, "composed source");
+            let override = "";
+            if (mode === "composed" || mode === "relative") {
+                put(join(composed, "manifest"), "title=Source fixture");
+                put(join(composed, "source/main.brs"), "");
+                put(join(composed, "components/VideoPlayer/VideoPlayer.xml"), "<component/>");
+                override = mode === "composed" ? composed : "relative-source";
+                const recipe = join(work, ".agents/workspace/product-characterization/runs/" +
+                    "w01-characterization-execution/receipts/replay.sh");
+                writeFileSync(recipe, [
+                    "set -eu",
+                    'channel="$PWD/XuperTV Roku vmanguangua fixed"',
+                    '[[ -f "$channel/manifest" ]] || exit 74',
+                    'printf "%s\n" "$channel"',
+                    "exit 73",
+                ].join("\n") + "\n");
+            }
+            if (mode === "split-without-root") mkdirSync(join(work, "xupertv-app/src"), { recursive: true });
             const result = spawnSync("bash", [join(localTests, "replay_sessions.sh")], {
                 cwd: work, env: { ...process.env, tools: toolRoot, results,
-                    XPR_NODE_EXE: process.execPath, XPR_SCENEGRAPH_ADAPTER: "off", coverage: "off" },
+                    XPR_ROKU_SOURCE_ROOT: override, XPR_NODE_EXE: process.execPath, XPR_SCENEGRAPH_ADAPTER: "off", coverage: "off" },
                 encoding: "utf8", timeout: 15000,
             });
             assert.ifError(result.error);
+            if (mode === "relative" || mode === "split-without-root") {
+                assert.equal(result.status, 1, result.stderr);
+                assert.match(result.stderr, /NOT_RUN.*absolute composed source/);
+                return;
+            }
             assert.equal(result.status, 73, result.stderr);
+            if (mode === "composed") {
+                assert.ok(result.stdout.includes(composed));
+                return;
+            }
             assert.match(result.stdout, /0\.45\.0\s+0\.73\.9\s+PASS SCENEGRAPH_XML_DISCOVERY/);
         } finally {
             rmSync(root, { recursive: true, force: true });
