@@ -71,6 +71,8 @@ namespace XuperTvBridge
         private readonly FixtureLabel lblStream = new FixtureLabel();
         private readonly Queue<Action> posted = new Queue<Action>();
         private bool InvokeRequired;
+        private bool IsDisposed { get { return false; } }
+        private bool Disposing { get { return false; } }
         private bool launchReady;
         private void BeginInvoke(Action action) { posted.Enqueue(action); }
 
