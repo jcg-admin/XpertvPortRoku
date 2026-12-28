@@ -24,7 +24,9 @@ Actividades al 12 de diciembre de 2026
 
    La repetición integral Windows de BrightScript en ``7b58ca63``
    quedó incompleta según Dirección: 182 PASS reportados y 180 sin
-   aserción. Bitácoras pendientes; no son 180 fallas funcionales.
+   aserción, clasificadas NOT_RUN. Dirección reprodujo el impedimento
+   de descubrimiento SceneGraph fuera del producto; no son 180 fallas
+   funcionales. La rama interna exacta de Windows queda pendiente.
 
 Base de trabajo
 ---------------

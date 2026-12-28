@@ -471,6 +471,22 @@ diagnóstico separado. No cambia la dependencia:
 
    & $Node tests/roku/probe_scenegraph_glob.mjs $BrsPackageRoot
 
+Antes del replay, ejecuta la sonda independiente con el mismo Node y el
+CLI JavaScript de brs que usaría la prueba:
+
+.. code-block:: powershell
+
+   $BrsCli = Join-Path $BrsPackageRoot 'bin/cli.js'
+   & $Node tests/roku/check_scenegraph_prerequisite.mjs $BrsCli
+   if ($LASTEXITCODE -ne 0) { throw 'SceneGraph no descubierto; conserva la salida de la sonda' }
+
+La sonda crea una aplicación temporal con un componente XML propio.
+Exige una marca exacta de descubrimiento además del código cero.
+``replay_sessions.sh`` aplica esa precondición y conserva
+``<results>.scenegraph.log`` sin sobrescribir una bitácora previa.
+Si falla, no inicia las suites; la ausencia de casos no es una falla de
+funcionamiento de Roku. No se modifica el paquete brs ni los locks.
+
 El probe compara patrones; no invoca SceneGraph nativo ni reproduce
 automáticamente las cuatro suites. Si el arnés heredado aborta antes
 de toda aserción con ``pipefail``, revisa los finales de línea de

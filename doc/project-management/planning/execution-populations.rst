@@ -96,3 +96,13 @@ Para cotejar el incidente conserva salida global, códigos, bitácoras por
 suite y las huellas del arnés. Un código cero sin aserciones no acredita
 un resultado. Guarda el worktree original sin alterarlo y haz cualquier
 reproducción en otra copia del mismo corte.
+
+Dirección reprodujo la frontera usando una aplicación mínima sin código
+XuperTV: el nodo incorporado Group funcionó y la instancia XML personalizada
+XprDiscoveryProbe no se creó, aunque brs devolvió 0. El XML del reproductor
+y los cuatro fixtures preparados eran idénticos a los originales. La misma
+excepción de tipo desconocido aparece en las cuatro suites reportadas.
+Se conservan las 182 aserciones PASS y 180 NOT_RUN de este corte, sin
+adjudicar la falla como una regresión funcional. El diagnóstico queda en
+``quality/windows-scenegraph-discovery-reported.json``. La ruta interna
+exacta que causó el fallo de Windows todavía no se confirma.
