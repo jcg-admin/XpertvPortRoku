@@ -119,6 +119,7 @@ sub Main()
     if m.checkFailedObservers = true then CheckFailedObservers()
     if m.checkHandoffObservers = true then CheckHandoffObservers()
     if m.checkEnvelopeDiagnosis = true then CheckEnvelopeDiagnosis()
+    if m.checkConflictDiagnosis = true then CheckConflictDiagnosis()
     print "FAILURES=";m.failures
 end sub
 
@@ -205,4 +206,13 @@ sub CheckEnvelopeDiagnosis()
         prefix = "La respuesta del servicio no es válida."
         check_value("Invalid Portal response stays distinct from transport: " + code, true, Left(m.setupScreen.status, Len(prefix)) = prefix and m.retryTimer <> invalid and m.retryTimer.duration = 5)
     end for
+end sub
+
+sub CheckConflictDiagnosis()
+    ResetSetup()
+    m.nextTask = FixtureNode("", {})
+    ShowSetup()
+    OnRenewError({owner:m.regTask, GetRoSGNode:FixtureEventNode, payload:"http_409", GetData:FixtureEventData})
+    prefix = "El servicio devolvió HTTP 409 (conflicto)."
+    check_value("An HTTP conflict is explicit without attributing a session cause", true, Left(m.setupScreen.status, Len(prefix)) = prefix and m.retryTimer.duration = 5)
 end sub
