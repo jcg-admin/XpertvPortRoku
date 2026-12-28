@@ -74,7 +74,29 @@ internal sealed partial class Replay
         Check(!fixture.ReadStartupExit(current, fixture.sessionEpoch, "current") &&
             fixture.message != null && fixture.message.Contains("code=-1, enc=current") && fixture.running,
             "Current startup reports its own exit code");
-        return CheckReadyPublication() ? 0 : 1;
+        return CheckStartupPolling() & CheckReadyPublication() ? 0 : 1;
+    }
+
+    private static bool CheckStartupPolling()
+    {
+        var fixture = new Replay();
+        var producer = new Process { Code = 29 };
+        fixture.activeFfmpeg = producer;
+        Check(fixture.ReadStartupExit(producer, 8L, "current") && producer.ReadCount == 0,
+            "A running producer needs no exit code and keeps polling");
+        producer.HasExited = true;
+        Check(fixture.ReadStartupExit(producer, 7L, "retired") && producer.ReadCount == 0,
+            "A retired owner cannot inspect an exited process");
+        bool ended = !fixture.ReadStartupExit(producer, 8L, "current") &&
+            producer.ReadCount == 1 && fixture.message != null &&
+            fixture.message.Contains("code=29, enc=current");
+        Console.WriteLine((ended ? "PASS " : "FAIL ") + "Startup recognizes exit before callback");
+        producer.Code = 0;
+        fixture.message = null;
+        bool clean = !fixture.ReadStartupExit(producer, 8L, "current") &&
+            fixture.message != null && fixture.message.Contains("code=0, enc=current");
+        Console.WriteLine((clean ? "PASS " : "FAIL ") + "Clean exit without ready files also stops polling");
+        return ended && clean;
     }
 
     private static bool CheckReadyPublication()
