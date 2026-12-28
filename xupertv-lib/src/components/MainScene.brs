@@ -91,6 +91,7 @@ sub OnShowSettings(event as Object)
     ShowOverlayFromHome(m.homeScreen, m.settingsScreen)
 end sub
 sub OnSettingsAction(event as Object)
+    if m.top.deferLibraryActivation = true and m.mainUiActivated <> true then return
     action = SafeStr(event.GetData())
     if action = "historyCleared"
         m.homeScreen.CallFunc("ClearHistoryMemory")
@@ -153,6 +154,7 @@ sub OnShowDebug(event as Object)
     if m.debugScreen <> invalid then ShowOverlayFromHome(m.homeScreen, m.debugScreen)
 end sub
 sub OnDebugAction(event as Object)
+    if m.top.deferLibraryActivation = true and m.mainUiActivated <> true then return
     action = SafeStr(event.GetData())
     if action = "renew"
         CloseDebug()

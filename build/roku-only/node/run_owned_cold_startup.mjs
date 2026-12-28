@@ -44,7 +44,7 @@ try {
   assert.equal(result.status,0,result.stderr);
   assert.equal(result.stderr,"");
   process.stdout.write(result.stdout);
-  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "library" ? 11 : phase === "activation" ? 9 : 5);
+  assert.equal(result.stdout.match(/^PASS \{/gm)?.length,phase === "library" ? 12 : phase === "activation" ? 9 : 5);
   assert.match(result.stdout,/FAILURES= 0\s*$/);
 } finally {
   rmSync(temp,{recursive:true,force:true});

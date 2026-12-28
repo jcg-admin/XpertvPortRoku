@@ -62,6 +62,12 @@ sub Main()
     if CheckLibraryActivation()
         VerifyLibraryActivation(false)
         VerifyLibraryActivation(true)
+        ResetStartup(false)
+        m.top.deferLibraryActivation = true
+        m.top.nodes.Delete("settingsScreen")
+        InitScene()
+        ActivateMainUi()
+        check_value("Library without a required child stays dormant", true, m.authReads = 0 and m.activationEntries = 0 and m.introStarts = 0 and not m.mainUiActivated)
     end if
     print "FAILURES="; m.failures.ToStr()
 end sub
