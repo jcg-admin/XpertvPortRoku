@@ -40,6 +40,7 @@ sub CapturePlaybackError()
 end sub
 sub NewProgressFixture()
     StartMenuFixture()
+    m.menuOpen = false
     m.requested = []
     m.liveGen = 2
     m.playStartedAt = 0
