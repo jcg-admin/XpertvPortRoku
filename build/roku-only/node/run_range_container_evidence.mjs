@@ -5,9 +5,10 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, interpreter, phase, ffmpeg] = process.argv.slice(2);
-assert.ok(source && interpreter && ["red", "green", "media-red", "media-green", "fragment-tail-red", "fragment-tail-green"].includes(phase));
+assert.ok(source && interpreter && ["red", "green", "media-red", "media-green", "fragment-tail-red", "fragment-tail-green", "sync-collision-red", "sync-collision-green"].includes(phase));
 const fragmentTail = phase.startsWith("fragment-tail-");
-assert.equal(Boolean(ffmpeg), phase.startsWith("media-") || fragmentTail);
+const syncCollision = phase.startsWith("sync-collision-");
+assert.equal(Boolean(ffmpeg), phase.startsWith("media-") || fragmentTail || syncCollision);
 
 const original = readFileSync(join(source, "components/Tasks/CodecProbeTask.brs"), "utf8");
 const routines = [...original.matchAll(/^function (DetectCodecFromBytes|ParseMpegTsCodec|Bmff\w+)\([^\n]*\)[\s\S]*?^end function/gm)];
@@ -77,6 +78,32 @@ try {
       binary.push(damaged);
     }
   }
+  if (syncCollision) {
+    const render = spawnSync(resolve(ffmpeg), [
+      "-nostdin", "-v", "error", "-f", "lavfi", "-i", "color=c=blue:s=96x64:r=5:d=1",
+      "-an", "-c:v", "libx264", "-threads", "1",
+      "-movflags", "empty_moov+frag_keyframe+default_base_moof+skip_trailer", "fixture.mp4",
+    ], {cwd: dir, encoding: "utf8", timeout: 15000});
+    assert.ifError(render.error);
+    assert.equal(render.status, 0, render.stderr);
+    const mp4 = readFileSync(join(dir, "fixture.mp4"));
+    assert.equal(mp4.toString("ascii", 4, 8), "ftyp");
+    const offset = mp4.readUInt32BE(0);
+    assert.equal(mp4.toString("ascii", offset + 4, offset + 8), "moov");
+    assert.ok(offset + 8 < 188);
+    const opaque = Buffer.alloc(377);
+    for (const sync of [0, 188, 376]) opaque[sync] = 0x47;
+    // La caja free no cambia offsets relativos al moof.
+    const collision = Buffer.concat([mp4.subarray(0, offset), box("free", opaque), mp4.subarray(offset)]);
+    writeFileSync(join(dir, "collision.mp4"), collision);
+    const decode = spawnSync(resolve(ffmpeg), [
+      "-nostdin", "-xerror", "-v", "error", "-i", "collision.mp4",
+      "-map", "0:v:0", "-frames:v", "1", "-f", "null", "-",
+    ], {cwd: dir, encoding: "utf8", timeout: 15000});
+    assert.ifError(decode.error);
+    assert.equal(decode.status, 0, decode.stderr);
+    binary.push(mp4, collision);
+  }
   const binaryFixtures = `function BinaryFixtures() as Object\nreturn ${JSON.stringify(binary.map(row => [...row]))}\nend function`;
   const program = join(dir, "Probe.brs");
   writeFileSync(program, [...routines.map(row => row[0].replace("ba.ToAsciiString()", "FixtureAscii(ba)")), binaryFixtures, core, ...fixtures].join("\n"));
@@ -86,7 +113,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const rows = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m => m[1]);
-  assert.deepEqual(rows, phase === "red" ? ["FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","FAIL","PASS"] : [...Array(9).fill("PASS"), ...(ffmpeg ? [phase === "media-red" ? "FAIL" : "PASS", "PASS"] : []), ...(fragmentTail ? [phase === "fragment-tail-red" ? "FAIL" : "PASS"] : [])]);
+  assert.deepEqual(rows, phase === "red" ? ["FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","FAIL","PASS"] : [...Array(9).fill("PASS"), ...(ffmpeg ? [phase === "media-red" ? "FAIL" : "PASS", "PASS"] : []), ...(fragmentTail ? [phase === "fragment-tail-red" ? "FAIL" : "PASS"] : []), ...(syncCollision ? ["PASS", phase === "sync-collision-red" ? "FAIL" : "PASS"] : [])]);
 } finally {
   rmSync(dir,{recursive:true,force:true});
 }

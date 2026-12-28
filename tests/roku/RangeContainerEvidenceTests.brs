@@ -32,8 +32,12 @@ sub Main()
         CheckEvidence("FFmpeg HLS fragment stays identifiable after styp and sidx", inputs[7], "fmp4:fragment_media:")
         CheckEvidence("An indexed fragment with a truncated payload stays unknown", inputs[8], "unknown:none:")
     end if
-    if inputs.Count() > 9
+    if inputs.Count() = 10
         CheckEvidence("A complete traf cannot hide an incomplete sibling box", inputs[9], "unknown:none:")
+    end if
+    if inputs.Count() = 11
+        CheckEvidence("FFmpeg fragmented MP4 init identifies AVC", inputs[9], "fmp4:fragment_init:H.264/AVC")
+        CheckEvidence("Accidental TS sync inside MP4 free preserves AVC evidence", inputs[10], "fmp4:fragment_init:H.264/AVC")
     end if
     print "FAILURES="; m.failures
 end sub
