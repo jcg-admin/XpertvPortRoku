@@ -65,7 +65,7 @@ else parts.push("sub CharacterizeSameVodTitle()\nend sub");
 parts.push(`function CheckVodTitleRecovery() as Boolean\nreturn ${recovery}\nend function`);
 parts.push(`function CheckSameVodRetry() as Boolean\nreturn ${sameRetry}\nend function`);
 if (progress) {
-  const home = read("components/HomeScreen.brs");
+  const home = read("components/HomeScreen/HomeScreen.brs");
   parts.push(...["StartVodPlayback", "OnPlayerState", "ShowVodPlaybackError", "HandleVodErrorKey", "IsLiveSection"]
     .map((name) => routine(home, name)));
   if (probeStop) {

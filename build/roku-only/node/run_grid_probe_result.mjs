@@ -20,7 +20,7 @@ const read = (...names) => {
   assert.equal(available.length, 1, "Missing or ambiguous source: " + names.join(", "));
   return readFileSync(available[0], "utf8");
 };
-const player = read("components/HomeScreen.brs");
+const player = read("components/HomeScreen/HomeScreen.brs");
 const parts = [routine(player, "OnCodecProbeResult"), routine(player, "OnGridCodecProbeDone"),
   ...(phase === "red" ? [] : [routine(player, "OnDetailCodecProbeResult")]),
   ...(phase === "red" ?

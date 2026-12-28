@@ -13,7 +13,7 @@ function routine(data, symbol) {
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "red-retired-terminal", "red-playing", "foreign-red", "green", "home-retry", "four-k-terminal"].includes(phase), "Usage: node run_vod_terminal_error.mjs SOURCE BRS");
-const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
+const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
 const theme = readFileSync(join(source, "source/VisualTheme.brs"), "utf8");
 const fourK = phase === "four-k-terminal";
 const retry = phase === "home-retry";

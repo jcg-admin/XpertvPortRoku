@@ -7,7 +7,7 @@ import {join, resolve} from "node:path";
 const [source, brs] = process.argv.slice(2);
 assert.ok(source && brs);
 const read = path => readFileSync(join(source, path), "utf8");
-const home = read("components/HomeScreen.brs");
+const home = read("components/HomeScreen/HomeScreen.brs");
 const themed = read("source/VisualTheme.brs");
 const helpers = ["RenderVodDetail", "RenderVodPlayableDetail", "RenderVodSeriesDetail", "OpenVodEpisodeDetail", "EpisodeNumberText", "EpisodeSeasonKey", "HasPlayableEpisodeId", "VodSynopsis"].map(name => {
   const match = home.match(new RegExp("^(sub|function) " + name + "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "m"));

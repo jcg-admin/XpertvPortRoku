@@ -18,7 +18,7 @@ try {
   writeFileSync(join(lab, "manifest"), "title=Category display name\nmajor_version=1\n");
   const entry = join(lab, "Probe.brs");
   writeFileSync(entry, [
-    routine("xupertv-roku/components/HomeScreen.brs", "CategoryDisplayName"),
+    routine("xupertv-roku/components/HomeScreen/HomeScreen.brs", "CategoryDisplayName"),
     routine("xupertv-roku/source/ChannelUtilities.brs", "SafeStr"),
     read("tests/roku/CategoryDisplayNameTests.brs"),
     read("tests/roku/check_value.brs"),

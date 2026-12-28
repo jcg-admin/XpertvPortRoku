@@ -84,7 +84,16 @@ xpr_component_xml() {
         ManifestProxy) printf '%s\n' "$1/$xpr_playback_component_root/hls/ManifestProxy.xml" ;;
         BridgeTask) printf '%s\n' "$1/components/bridge/BridgeTask.xml" ;;
         TsAudioProxy) printf '%s\n' "$1/$xpr_playback_component_root/audio/TsAudioProxy.xml" ;;
-        CodecProbeTask) printf '%s\n' "$1/components/playback/compatibility/CodecProbeTask.xml" ;;
+        CodecProbeTask)
+            local component="$1/components/HomeScreen/CodecProbeTask/CodecProbeTask.xml"
+            local previous="$1/components/playback/compatibility/CodecProbeTask.xml"
+            if [[ -f "$component" ]]; then
+                [[ ! -e "$previous" ]] || return 1
+                printf '%s\n' "$component"
+            else
+                printf '%s\n' "$previous"
+            fi
+            ;;
         *) return 1 ;;
     esac
 }

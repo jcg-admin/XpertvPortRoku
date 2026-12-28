@@ -7,7 +7,7 @@ import {join, resolve} from "node:path";
 const [source, brs, mode] = process.argv.slice(2);
 assert.ok(source && brs);
 const read = name => readFileSync(join(source, name), "utf8");
-const home = read("components/HomeScreen.brs");
+const home = read("components/HomeScreen/HomeScreen.brs");
 function routine(name, optional = false, text = home) {
   const match = text.match(new RegExp("^(sub|function) " + name +
     "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "m"));
@@ -16,8 +16,8 @@ function routine(name, optional = false, text = home) {
 }
 const code = ["PlayLiveItem", "RenderGrid", "Select_", "HandleRemoteKey", "MoveBack", "Move", "ToggleFav", "ToggleFavItem",
   "PreviewBtnCount", "ItemCode", "IsLiveSection", "IsVodSection", "IsLocked", "GetCatId"].map(name => routine(name));
-const viewModule = "components/LiveBrowserPresentation.brs";
-const xml = read("components/HomeScreen.xml");
+const viewModule = "components/HomeScreen/LiveBrowserPresentation.brs";
+const xml = read("components/HomeScreen/HomeScreen.xml");
 const registered = xml.includes(`uri="pkg:/${viewModule}"`);
 if (mode === "module-boundary") {
   assert.ok(registered, "HomeScreen must register the Live presentation module");

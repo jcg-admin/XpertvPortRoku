@@ -8,7 +8,7 @@ const [interpreter, phase = "green"] = process.argv.slice(2);
 assert.ok(["red", "green"].includes(phase));
 const root = new URL("../../../", import.meta.url);
 const from = (p) => readFileSync(new URL(p, root), "utf8");
-const home = from("xupertv-roku/components/HomeScreen.brs");
+const home = from("xupertv-roku/components/HomeScreen/HomeScreen.brs");
 const hardware = from("xupertv-roku/source/HardwareCapabilities.brs");
 const names = ["VodContentVersion", "VodCodecKey", "VodCodecForItem", "PlayVodDetail",
   "StartVodDetailPlayback", "OnVodDetailWarning", "RetireVodDetailWarning", "OpenItem", "IsVodSection"];

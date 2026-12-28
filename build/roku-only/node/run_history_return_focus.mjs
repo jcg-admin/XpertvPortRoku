@@ -7,9 +7,9 @@ import { join, resolve } from "node:path";
 
 const [source, brs, mode] = process.argv.slice(2);
 assert.ok(source && brs);
-const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
+const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
 if (mode === "selection-module") {
-  const xml = readFileSync(join(source, "components/HomeScreen.xml"), "utf8");
+  const xml = readFileSync(join(source, "components/HomeScreen/HomeScreen.xml"), "utf8");
   assert.match(xml, /pkg:\/source\/CatalogSelection\.brs/);
   assert.match(home, /ResolveCatalogSelection\(/);
 }

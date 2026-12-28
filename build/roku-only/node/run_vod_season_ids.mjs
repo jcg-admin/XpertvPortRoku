@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 const [source, brs, mode] = process.argv.slice(2);
 assert.ok(source && brs);
 const read = path => readFileSync(join(source, path), "utf8");
-const home = read("components/HomeScreen.brs");
+const home = read("components/HomeScreen/HomeScreen.brs");
 const helper = (code, name) => {
   const match = code.match(new RegExp("^(sub|function) " + name +
     "\\([^\\n]*\\)[\\s\\S]*?^end \\1", "m"));

@@ -15,7 +15,7 @@ function read(path, names) {
     return matched[0].replace('CreateObject("roRegistrySection", "jglcustoms")', "FixtureRegistry()");
   });
 }
-const home = "components/HomeScreen.brs";
+const home = "components/HomeScreen/HomeScreen.brs";
 const names = ["FavLoad", "ItemCode", "IsLocked"];
 if (/^function HasValidCatalogIdentity\(/m.test(readFileSync(join(source, home), "utf8"))) {
   names.push("HasValidCatalogIdentity");

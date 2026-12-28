@@ -401,7 +401,7 @@ try {
     });
     rangeRecords.push({key, ...response, accepted});
   }
-  const rangeProduct = readFileSync(join(root, "xupertv-roku/components/playback/compatibility/CodecProbeTask.brs"), "utf8");
+  const rangeProduct = readFileSync(join(root, "xupertv-roku/components/HomeScreen/CodecProbeTask/CodecProbeTask.brs"), "utf8");
   const rangeRoutines = [...rangeProduct.matchAll(/^function (?:ValidateCodecContentRange|ParseCodecRangeInteger)\([^\n]*\)[\s\S]*?^end function/gmi)];
   assert.equal(rangeRoutines.length, 2);
   const rangeProgram = join(probe, "ranges.brs");

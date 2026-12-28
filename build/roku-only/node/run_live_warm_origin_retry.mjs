@@ -36,8 +36,8 @@ if (player.includes("LiveProxyPlaybackUrl(")) {
 }
 if (phase === "watchdog") {
   for (const name of ["OnPlayerState", "IsLiveSection"])
-    parts.push(routine(read("components/HomeScreen.brs"), name));
-  parts.push(routine(read("components/LivePlaybackRecovery.brs"), "OnRecoveryWatch"));
+    parts.push(routine(read("components/HomeScreen/HomeScreen.brs"), name));
+  parts.push(routine(read("components/HomeScreen/LivePlaybackRecovery.brs"), "OnRecoveryWatch"));
   parts.push(here("LiveOriginWatchdogFixture.brs"));
 } else parts.push("sub CheckLiveOriginWatchdog()\nend sub");
 const dir = mkdtempSync(join(tmpdir(), "xpr-live-warm-origin-"));

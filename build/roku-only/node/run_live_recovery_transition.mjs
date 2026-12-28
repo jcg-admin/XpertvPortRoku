@@ -14,8 +14,8 @@ function routine(data, symbol) {
 const [source, brs, mode = "green"] = process.argv.slice(2);
 assert.ok(["green", "observer"].includes(mode));
 assert.ok(source && brs, "Usage: node run_live_recovery_transition.mjs SOURCE BRS");
-const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
-const recovery = readFileSync(join(source, "components/LivePlaybackRecovery.brs"), "utf8");
+const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
+const recovery = readFileSync(join(source, "components/HomeScreen/LivePlaybackRecovery.brs"), "utf8");
 const utilities = readFileSync(join(source, "source/ChannelUtilities.brs"), "utf8");
 const parts = [
   ...["RecoveryKey", "RecoveryEligible", "OnRecoveryTransition"].map((name) => routine(recovery, name)),

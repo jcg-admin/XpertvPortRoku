@@ -13,8 +13,8 @@ function routine(data, symbol) {
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs, "Usage: node run_live_remote_navigation.mjs SOURCE BRS");
-const navigation = readFileSync(join(source, "components/LiveRemoteNavigation.brs"), "utf8");
-const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
+const navigation = readFileSync(join(source, "components/HomeScreen/LiveRemoteNavigation.brs"), "utf8");
+const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
 const parts = [
   routine(home, "OpenFullLivePanel"),
   routine(navigation, "RequestFullLiveChannel"),

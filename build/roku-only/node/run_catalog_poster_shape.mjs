@@ -17,7 +17,7 @@ function extract(filename, names) {
   });
 }
 const code = [
-  ...extract("components/CatalogPosterArtwork.brs", ["ImageUrlsForItem", "FirstImageUrl"]),
+  ...extract("components/HomeScreen/CatalogPosterArtwork.brs", ["ImageUrlsForItem", "FirstImageUrl"]),
   ...extract("source/ChannelUtilities.brs", ["SafeStr"]),
   ...["CatalogPosterShapeFixture.brs","check_value.brs"].map(name =>
     readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8")),

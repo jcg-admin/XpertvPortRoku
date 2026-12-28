@@ -7,9 +7,9 @@ import { join, resolve } from "node:path";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(["red", "green", "identity-red", "identity-green"].includes(phase));
-const home = readFileSync(join(source, "components/HomeScreen.brs"), "utf8");
+const home = readFileSync(join(source, "components/HomeScreen/HomeScreen.brs"), "utf8");
 const startup = home.includes("sub BeginLiveStartup(") ? home :
-  readFileSync(join(source, "components/LiveStartupRecovery.brs"), "utf8");
+  readFileSync(join(source, "components/HomeScreen/LiveStartupRecovery.brs"), "utf8");
 const names = ["FindLiveCategory", "StartLiveCategory", "BeginLiveStartup", "TryNextStartupCategory",
   "FindStartupChannel", "ContinueLiveStartup", "TryStartupFallback", "ContinueLiveResume"];
 if (startup.includes("function LiveStartupPlayable(")) names.push("LiveStartupPlayable");

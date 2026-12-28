@@ -79,7 +79,7 @@ def assemble(suite, revision=None):
         raw = (current(ROOT / APP, path).read_bytes() if revision is None
                else revision_bytes(ROOT, revision, path))
         if suite == "poster-provenance" and path.startswith("components/") and b"function UrlHost(" not in raw:
-            artwork = "components/CatalogPosterArtwork.brs"
+            artwork = "components/HomeScreen/CatalogPosterArtwork.brs"
             raw = (current(ROOT / APP, artwork).read_bytes() if revision is None
                    else revision_bytes(ROOT, revision, artwork))
         if suite == "catalog-page-retry" and b"MergeVodPageRows(" in raw:
@@ -87,7 +87,7 @@ def assemble(suite, revision=None):
             output.append(current(ROOT / APP, page_data).read_bytes() if revision is None
                           else revision_bytes(ROOT, revision, page_data))
         if suite == "startup-provider" and path.startswith("components/") and b"function FindStartupChannel(" not in raw:
-            startup = "components/LiveStartupRecovery.brs"
+            startup = "components/HomeScreen/LiveStartupRecovery.brs"
             raw = (current(ROOT / APP, startup).read_bytes() if revision is None
                    else revision_bytes(ROOT, revision, startup))
         if suite == "vod-cta" and b"sub RetireVodDetailWarning(" in raw:

@@ -26,7 +26,7 @@ const parts = diagnose
   ? [routine(read("components/VideoPlayer/VideoPlayer.brs"), "IsFormatError"),
     routine(read("source/ChannelUtilities.brs"), "SafeStr"),
     readFileSync(new URL("VodFormatDiagnosisFixture.brs", import.meta.url), "utf8")]
-  : [routine(read("components/HomeScreen.brs"), "ShowVodPlaybackError"),
+  : [routine(read("components/HomeScreen/HomeScreen.brs"), "ShowVodPlaybackError"),
     readFileSync(new URL("vod_error_codec_fixture.brs", import.meta.url), "utf8")];
 parts.push(readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"));
 if (!diagnose && parts[0].includes("AppendVodDiagnostic(")) {
@@ -34,7 +34,7 @@ if (!diagnose && parts[0].includes("AppendVodDiagnostic(")) {
 }
 if (history) {
   if (phase === "history-green") {
-    const xml = read("components/HomeScreen.xml");
+    const xml = read("components/HomeScreen/HomeScreen.xml");
     assert.match(xml, /<field id="recentVodErrors" type="array"/);
     assert.match(xml, /uri="pkg:\/source\/DebugStatusPresentation\.brs"/);
   }

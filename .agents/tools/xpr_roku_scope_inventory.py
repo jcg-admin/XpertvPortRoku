@@ -8,6 +8,7 @@ import subprocess
 
 SOURCES = (
     "xupertv-roku/components/HomeScreen.brs",
+    "xupertv-roku/components/HomeScreen/HomeScreen.brs",
     "xupertv-roku/components/VideoPlayer.brs",
     "xupertv-roku/components/VideoPlayer/VideoPlayer.brs",
     "xupertv-roku/components/Tasks/TsAudioProxy.brs",

@@ -16,7 +16,7 @@ function extract(filename, names) {
     return matches[0][0];
   });
 }
-const home = "components/HomeScreen.brs";
+const home = "components/HomeScreen/HomeScreen.brs";
 const names = ["HistoryItems","HistoryAdd","ItemCode","IsLocked"];
 if (/^function HasValidCatalogIdentity\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("HasValidCatalogIdentity");
 if (/^function HasValidHistoryIdentity\(/m.test(readFileSync(join(source,home),"utf8"))) names.push("HasValidHistoryIdentity");

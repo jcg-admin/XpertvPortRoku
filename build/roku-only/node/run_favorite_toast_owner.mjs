@@ -18,8 +18,8 @@ try {
   writeFileSync(join(lab, "manifest"), "title=Favorite toast owner\nmajor_version=1\n");
   const entry = join(lab, "Probe.brs");
   writeFileSync(entry, [
-    routine("xupertv-roku/components/HomeScreen.brs", "ShowFavToast").replace('CreateObject("roSGNode", "Timer")', "FixtureTimer()"),
-    routine("xupertv-roku/components/HomeScreen.brs", "OnFavToastHide"),
+    routine("xupertv-roku/components/HomeScreen/HomeScreen.brs", "ShowFavToast").replace('CreateObject("roSGNode", "Timer")', "FixtureTimer()"),
+    routine("xupertv-roku/components/HomeScreen/HomeScreen.brs", "OnFavToastHide"),
     read("tests/roku/FavoriteToastOwnerTests.brs"),
     read("tests/roku/check_value.brs"),
   ].join("\n"));

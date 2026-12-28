@@ -16,7 +16,7 @@ function routines(component, names) {
     return rows[0][0];
   });
 }
-const searchSource = readFileSync(join(source, "components/SearchCatalog.brs"), "utf8");
+const searchSource = readFileSync(join(source, "components/HomeScreen/SearchCatalog.brs"), "utf8");
 const optional = ["LoadSearchPage", "FinishSearchPageFailure", "MergeSearchPageRows",
   "SearchRowKey", "RequestMoreSearchResults", "SearchPageNotice"]
   .filter(name => searchSource.includes(name + "("));
