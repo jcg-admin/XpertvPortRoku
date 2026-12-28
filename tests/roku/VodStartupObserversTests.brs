@@ -98,6 +98,7 @@ sub Main()
     OnVodContentSet(event)
     check_value("A cached CDN cannot restart a retired request", true, retired.control = "STOP" and retired.removed.Count() = 2 and m.slbTask = invalid and m.licence.control = "RUN")
     if IncludePortalDeadline() then CheckPortalDeadline(event)
+    CheckSelectionCompletion()
     print "FAILURES="; m.failures
 end sub
 

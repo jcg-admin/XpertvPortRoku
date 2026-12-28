@@ -6,10 +6,13 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [brs, player, phase = "normal"] = process.argv.slice(2);
-assert.ok(brs && player && ["normal", "deadline-red", "deadline-green"].includes(phase), "Usage: run_vod_startup_observers.mjs BRS VIDEOPLAYER");
+assert.ok(brs && player && ["normal", "deadline-red", "deadline-green", "selection-red", "selection-green"].includes(phase), "Usage: run_vod_startup_observers.mjs BRS VIDEOPLAYER");
 const source = readFileSync(player, "utf8");
-const routines = ["OnVodContentSet", "DetachVodPortalTask", "FailVodPortalSelection"].map(name => {
-    const routine = source.match(new RegExp("^sub " + name + "\\([^\\n]+\\n[\\s\\S]*?^end sub", "m"));
+const selection = phase.startsWith("selection-");
+const playerRoutines = ["OnVodContentSet", "DetachVodPortalTask", "FailVodPortalSelection"];
+if (selection) playerRoutines.push("TryStartVod", "VodCollectCdns");
+const routines = playerRoutines.map(name => {
+    const routine = source.match(new RegExp("^(?:sub|function) " + name + "\\([^\\n]+\\n[\\s\\S]*?^end (?:sub|function)", "m"));
     assert.ok(routine, name);
     return routine[0];
 });
@@ -19,11 +22,17 @@ for (const name of ["ArmVodWatchdog", "RetireVodWatchdog", "OnVodWatchdog"]) {
     assert.ok(routine, name);
     routines.push(routine[0].replace('CreateObject("roSGNode", "Timer")', "MakePortalTimerFixture()"));
 }
-routines.push(`function IncludePortalDeadline() as Boolean\nreturn ${phase !== "normal"}\nend function`);
+routines.push(`function IncludePortalDeadline() as Boolean\nreturn ${phase.startsWith("deadline-")}\nend function`);
 const dir = mkdtempSync(join(tmpdir(), "xpr-vod-startup-"));
 try {
     const entry = join(dir, "Probe.brs");
     const fixtures = ["VodStartupObserversTests.brs", "check_value.brs"];
+    if (selection) {
+        fixtures.push("VodSelectionCompletionFixture.brs");
+        routines.push("sub CheckSelectionCompletion()\nRunSelectionCompletionCases()\nend sub");
+    } else {
+        routines.push("sub CheckSelectionCompletion()\nend sub");
+    }
     writeFileSync(entry, [...routines, ...fixtures.map(name =>
         readFileSync(new URL(name, import.meta.url), "utf8"))].join("\n"));
     const run = spawnSync(resolve(brs), ["-r", dir, entry], { encoding: "utf8", timeout: 15000 });
@@ -35,6 +44,8 @@ try {
     const expected = Array(6).fill("PASS");
     if (phase === "deadline-red") expected.push("FAIL", "FAIL", "FAIL", "PASS", "FAIL");
     if (phase === "deadline-green") expected.push(...Array(5).fill("PASS"));
+    if (phase === "selection-red") expected.push("FAIL", "FAIL", "FAIL", "PASS", "PASS");
+    if (phase === "selection-green") expected.push(...Array(5).fill("PASS"));
     assert.deepEqual(outcomes, expected);
     assert.equal(run.stdout.trim().split(/\r?\n/).at(-1),
                  "FAILURES= " + expected.filter((item) => item === "FAIL").length);
