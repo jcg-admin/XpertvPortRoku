@@ -79,6 +79,7 @@ sub Main()
         check_value("Installed session can still select the title caption", true, m.loadedSubtitles = 1 and m.subLangIdx = 0)
     end if
     if CheckManualTrackOwnership() then CheckStaleManualTracks()
+    if CheckCaptionSourceOwner() then CheckPendingCaptionSourceOwnership()
     print "FAILURES="; m.failures
 end sub
 
@@ -117,4 +118,35 @@ sub CheckStaleManualTracks()
     m.manualAudioSet = false
     ApplyAudioChoice({kind:"tsidx",idx:2,label:"Español"})
     check_value("A current TS choice still requests its route with the chosen index", true, m.fixtureLaunches = 1 and m.vodTargetAudioIdx = 2 and m.manualAudioSet)
+end sub
+
+function FixtureNativeCaptionField(field as String) as Boolean
+    return m.DoesExist(field)
+end function
+
+sub CheckPendingCaptionSourceOwnership()
+    m.osdMode = "vod"
+    m.vodSourceInstalled = false
+    m.vodIgnoreTerminal = true
+    m.vodFallbackTimer = {control:"start"}
+    m.probeTask = invalid
+    m.nativeSubTrack = ""
+    m.subLangIdx = -1
+    m.loadedSubtitles = 0
+    m.vodSubs = [{lang:"spa",url:"active.srt"}]
+    m.video = {availableSubtitleTracks:[{Track:"old-caption",Language:"spa"}], subtitleTrack:"", globalCaptionMode:"Off", HasField:FixtureNativeCaptionField}
+    check_value("Pending source offers only Off despite an earlier renderer roster", 1, GetSubChoices().Count())
+    ApplySubChoice({kind:"native",trackId:"old-caption",label:"Español"})
+    check_value("A stale native caption cannot change the previous renderer", true, m.video.subtitleTrack = "" and m.video.globalCaptionMode = "Off" and m.nativeSubTrack = "")
+    ApplySubChoice({kind:"srt",url:"active.srt",idx:0,label:"Español"})
+    check_value("Pending alternate cannot start a stale external caption", 0, m.loadedSubtitles)
+    m.vodFallbackTimer = invalid
+    m.vodSourceInstalled = true
+    m.video.availableSubtitleTracks = [{Track:"new-caption",Language:"spa"}]
+    rows = GetSubChoices()
+    ApplySubChoice(rows[2])
+    check_value("Installed source keeps both caption options and selects its native ID", true, rows.Count() = 3 and m.video.subtitleTrack = "new-caption" and m.nativeSubTrack = "new-caption")
+    m.vodFallbackTimer = {control:"start"}
+    ApplySubChoice({kind:"off"})
+    check_value("An explicit Off remains available while the source changes", true, m.video.subtitleTrack = "" and m.video.globalCaptionMode = "Off" and m.nativeSubTrack = "")
 end sub

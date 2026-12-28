@@ -10,7 +10,7 @@ function routine(data, name) {
   return code;
 }
 const [source, brs, phase = "green"] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual", "probe-stop", "caption-red", "caption", "track-owner-red", "track-owner-green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "characterize", "same-retry", "progress-red", "progress", "bounded-red", "bounded", "manual-red", "manual", "probe-stop", "caption-red", "caption", "track-owner-red", "track-owner-green", "caption-owner-red", "caption-owner-green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const here = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const player = read("components/VideoPlayer.brs");
@@ -75,6 +75,8 @@ else parts.push("sub CharacterizeManualRetry()\nend sub");
 parts.push(`function CheckManualVodRetry() as Boolean\nreturn ${manual}\nend function`);
 const caption = ["caption-red", "caption"].includes(phase);
 const trackOwner = phase.startsWith("track-owner-");
+const captionOwner = phase.startsWith("caption-owner-");
+parts.push(`function CheckCaptionSourceOwner() as Boolean\nreturn ${captionOwner}\nend function`);
 parts.push(`function CheckManualTrackOwnership() as Boolean\nreturn ${trackOwner}\nend function`);
 parts.push(`function CheckPendingBridgeCaptions() as Boolean\nreturn ${caption}\nend function`);
 parts.push(`function CheckVodProbeStop() as Boolean\nreturn ${probeStop}\nend function`);
@@ -105,9 +107,10 @@ try {
       ...Array(2).fill(phase === "bounded-red" ? "FAIL" : "PASS")] : []),
     ...(manual ? ["PASS", phase === "manual-red" ? "FAIL" : "PASS", "PASS"] : []),
     ...(trackOwner ? (phase === "track-owner-red" ? ["FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(5).fill("PASS")) : []),
+    ...(captionOwner ? (phase === "caption-owner-red" ? ["FAIL", "FAIL", "FAIL", "PASS", "PASS"] : Array(5).fill("PASS")) : []),
     ...(caption ? [...Array(2).fill(phase === "caption-red" ? "FAIL" : "PASS"), "PASS"] : []),
   ]);
-  assert.match(run.stdout, phase === "red" ? /FAILURES= 6\s*$/ : phase === "progress-red" ? /FAILURES= 3\s*$/ : phase === "bounded-red" ? /FAILURES= 4\s*$/ : phase === "manual-red" ? /FAILURES= 1\s*$/ : phase === "track-owner-red" ? /FAILURES= 3\s*$/ : phase === "caption-red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
+  assert.match(run.stdout, phase === "red" ? /FAILURES= 6\s*$/ : phase === "progress-red" ? /FAILURES= 3\s*$/ : phase === "bounded-red" ? /FAILURES= 4\s*$/ : phase === "manual-red" ? /FAILURES= 1\s*$/ : phase === "track-owner-red" ? /FAILURES= 3\s*$/ : phase === "caption-owner-red" ? /FAILURES= 3\s*$/ : phase === "caption-red" ? /FAILURES= 2\s*$/ : /FAILURES= 0\s*$/);
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
