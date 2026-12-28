@@ -1,0 +1,3 @@
+FAIL {"actual":false,"expected":true,"label":"Explicitly supplied preference has a callable planner"}
+PASS {"actual":"https://remembered.invalid/api/columns|1","expected":"https://remembered.invalid/api/columns|1","label":"Compatible wrapper still reads preference exactly once"}
+PASS {"actual":"0|1","expected":"0|1","label":"Unsupported operation returns without reading preference"}

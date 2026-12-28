@@ -1,0 +1,10 @@
+PASS {"actual":true,"expected":true,"label":"License alone leaves the pending deadline in place"}
+PASS {"actual":true,"expected":true,"label":"Valid pair retires its deadline and produces a playable route"}
+PASS {"actual":true,"expected":true,"label":"Consumed producers detach and cannot keep ownership"}
+PASS {"actual":1,"expected":1,"label":"Repeated license cannot probe again"}
+PASS {"actual":"playing","expected":"playing","label":"Retired same-generation errors cannot fail active playback"}
+PASS {"actual":0,"expected":0,"label":"Same generation is not authority for an obsolete license"}
+PASS {"actual":true,"expected":true,"label":"CDN before the current license still opens the route"}
+PASS {"actual":"error","expected":"error","label":"Current owned failure still surfaces the error"}
+PASS {"actual":true,"expected":true,"label":"Repeated CDN while waiting cannot rewrite cache"}
+PASS {"actual":true,"expected":true,"label":"Terminal error revokes both producers before late success"}

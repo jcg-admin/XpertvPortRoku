@@ -1,0 +1,83 @@
+{
+  "comparison_base": "d3b2a314a1a1c7da3c710245981a27cb159142fb",
+  "tested_revision": "d3c8de1154a2c8bbcc046e0a7d79df77c499702b",
+  "verification": {
+    "roku_replay_pass": 362,
+    "ci_checks_pass": 49,
+    "source_compile_inputs": 122,
+    "frozen_lab_inputs": 121,
+    "physical": "NOT_RUN",
+    "windows_native": "NOT_RUN",
+    "product_artifact": false,
+    "ota": false
+  },
+  "scope": "Portable tests with synthetic inputs; VOD handoff characterization ran at comparison base.",
+  "toolchain": {
+    "node": "22.16.0",
+    "brs": "0.45.0",
+    "brighterscript": "0.73.9"
+  },
+  "reference_basis": "doc/engineering/multiplatform-reference-custody.rst",
+  "logs": {
+    "route-red": {
+      "file": ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/route-red.log",
+      "pass": 2,
+      "fail": 1,
+      "sha256": "750a8f7435bda5cae3151e6d1571d73c8994be732e38b839a2e904ae98bd8c67"
+    },
+    "route-planner": {
+      "file": ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/route-planner.log",
+      "pass": 4,
+      "fail": 0,
+      "sha256": "459b4e1607c7288bb2f14db17bf5ff672d9e3a82a7d1dc528276ced22e62b382"
+    },
+    "route-inventory": {
+      "file": ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/route-inventory.log",
+      "pass": 12,
+      "fail": 0,
+      "sha256": "232038bb8377416a01e7420cf9e3db88b9044172a77d182b08b64f697b114b44"
+    },
+    "route-membership": {
+      "file": ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/route-membership.log",
+      "pass": 11,
+      "fail": 0,
+      "sha256": "0c4b92dc02b91b455aba2f934d7d74afcd0c08e185e8d023900e051f72f64834"
+    },
+    "page-red": {
+      "file": ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/page-red.log",
+      "pass": 52,
+      "fail": 12,
+      "sha256": "819707321d81405f2cd1e2f5b0453d8922f49e66b94f4bc002cf7c0ac6e308e1"
+    },
+    "page-observers": {
+      "file": ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/page-observers.log",
+      "pass": 64,
+      "fail": 0,
+      "sha256": "d9c927d9f8483309fa1be86153a06d4f8987d150f98f60eda4be04941427aa33"
+    },
+    "vod_portal_handoff": {
+      "file": ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/vod_portal_handoff.log",
+      "pass": 10,
+      "fail": 0,
+      "sha256": "4d53bccee054bb776291a5df96d4a909fca3775e3f2c794fa759a3e71eaf45ad"
+    },
+    "vod_uninstalled_error": {
+      "file": ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/vod_uninstalled_error.log",
+      "pass": 4,
+      "fail": 0,
+      "sha256": "c1076c3b1b82d8e1e150dfc2113ddb01a63649d57c2a4ca09308c209138307be"
+    },
+    "direct_play_handoff": {
+      "file": ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/direct_play_handoff.log",
+      "pass": 8,
+      "fail": 0,
+      "sha256": "5e08d42a95f32ac60a499e55b722a9e3bbed08aaab11add8acade7c5114aab0b"
+    },
+    "vod_watchdog": {
+      "file": ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/vod_watchdog.log",
+      "pass": 10,
+      "fail": 0,
+      "sha256": "7fc757351b173570999e00fe071742f9c92fa267099d8b5fdeea2668085f9b0e"
+    }
+  }
+}

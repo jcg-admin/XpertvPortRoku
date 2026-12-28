@@ -735,10 +735,11 @@
         ".agents/workspace/product-characterization/runs/coord-vod-bounded-start-and-errors.json",
         ".agents/workspace/product-characterization/runs/coord-vod-source-before-video.json",
         ".agents/workspace/product-characterization/runs/coord-vod-portal-deadline.json",
-        ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/receipt.json"
+        ".agents/workspace/product-characterization/runs/coord-vod-terminal-state/receipt.json",
+        ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/receipt.json"
       ],
       "context": "xupertv-roku/source/PortalApi.brs",
-      "disposition": "pendiente de ejecución; no acepta ni reabre el antecedente"
+      "disposition": "planificador caracterizado; quedan las respuestas y la cualificación"
     },
     {
       "key": "connectivity-diagnostics-provenance",
@@ -831,7 +832,8 @@
         ".agents/workspace/product-characterization/runs/coord-catalog-intent-and-initial-page/initial-page.red.log",
         ".agents/workspace/product-characterization/runs/coord-catalog-intent-and-initial-page/initial-page.green.log",
         "tests/roku/GridDirectionTests.brs",
-        ".agents/workspace/product-characterization/runs/coord-vod-edge-reload/green.log"
+        ".agents/workspace/product-characterization/runs/coord-vod-edge-reload/green.log",
+        ".agents/workspace/product-characterization/runs/coord-roku-module-boundaries/receipt.json"
       ],
       "context": "xupertv-roku/components/HomeScreen.brs",
       "disposition": "criterio local comprobado; alcance integral abierto"
