@@ -340,28 +340,31 @@ sub OnVodContentSet(event as Object)
     else
         slb = Api_OpTask("slbInfo", {})
         if slb = invalid
-            SetPlaybackUiState("error")
-            m.top.state = "error"
+            FailVodPortalSelection()
             return
         end if
         slb.generation = m.vodGen
-        if m.slbTask <> invalid then m.slbTask.control = "STOP"
+        if m.slbTask <> invalid then DetachVodPortalTask(m.slbTask)
         m.slbTask = slb
-        m.slbTask.ObserveField("rawResp", "OnVodSlbResp")
-        m.slbTask.ObserveField("error",   "OnVodStreamError")
-        m.slbTask.control = "RUN"
+        if not slb.ObserveField("rawResp", "OnVodSlbResp") or not slb.ObserveField("error", "OnVodStreamError")
+            FailVodPortalSelection()
+            return
+        end if
     end if
     lic = Api_OpTask(op, args)
     if lic = invalid
-        SetPlaybackUiState("error")
-        m.top.state = "error"
+        FailVodPortalSelection()
         return
     end if
     lic.generation = m.vodGen
-    if m.licTask <> invalid then m.licTask.control = "STOP"
+    if m.licTask <> invalid then DetachVodPortalTask(m.licTask)
     m.licTask = lic
-    m.licTask.ObserveField("rawResp", "OnVodLicResp")
-    m.licTask.ObserveField("error",   "OnVodStreamError")
+    if not lic.ObserveField("rawResp", "OnVodLicResp") or not lic.ObserveField("error", "OnVodStreamError")
+        FailVodPortalSelection()
+        return
+    end if
+    ' No iniciar productores sin un receptor para el resultado y el error.
+    if m.slbTask <> invalid then m.slbTask.control = "RUN"
     m.licTask.control = "RUN"
 end sub
 function GetCachedSlb() as Dynamic
