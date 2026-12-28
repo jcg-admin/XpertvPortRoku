@@ -2524,7 +2524,7 @@ function GetQualityChoices() as Object
         end if
     end if
     if items.Count() = 0
-        if rejected then return [{kind:"none", height:0, shortLabel:"Sin opciones compatibles", label:"Sin opciones compatibles", active:false}]
+        if rejected then return [{kind:"unavailable", height:0, shortLabel:"Sin opciones compatibles", label:"Sin opciones compatibles", active:false}]
         fmtInfo = SafeStr(m.video.videoFormat)
         audInfo = SafeStr(m.video.audioFormat)
         lbl = "Automática"
@@ -2646,7 +2646,7 @@ sub ApplyAudioChoice(it as Object)
 end sub
 
 sub ApplySubItemChoice(subMode as String, it as Object)
-    if it = invalid or it.kind = "pending" then return
+    if it = invalid or it.kind = "pending" or it.kind = "unavailable" then return
     if subMode = "audio"
         ApplyAudioChoice(it)
     else if subMode = "subs"
@@ -2691,7 +2691,7 @@ sub QuickCycleRow(rowId as String, stepDir as Integer)
         NudgeSub(stepDir * 0.5)
     else if rowId = "audio" or rowId = "subs" or rowId = "quality"
         items = GetSubListForMode(rowId)
-        if items.Count() = 1 and items[0].kind = "pending" then return
+        if items.Count() = 1 and (items[0].kind = "pending" or items[0].kind = "unavailable") then return
         if items.Count() <= 1
             if rowId = "quality" then FlashAV("Solo " + ActiveLabelOf(items, "esta calidad") + " en este título")
             return

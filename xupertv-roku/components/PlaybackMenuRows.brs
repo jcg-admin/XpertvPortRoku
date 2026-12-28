@@ -1,6 +1,6 @@
 function ActiveLabelOf(items as Object, fallback as String) as String
     for each it in items
-        if it.active = true or it.kind = "pending" then return SafeStr(it.label)
+        if it.active = true or it.kind = "pending" or it.kind = "unavailable" then return SafeStr(it.label)
     end for
     return fallback
 end function

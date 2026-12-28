@@ -216,7 +216,7 @@ sub CheckQualityCompatibility()
     m.vodVariants = [{mediaCode:"hevc-4k", codec:"H.265/HEVC", height:2160}]
     m.vodVariantIdx = 0
     q = GetQualityChoices()
-    check_value("A fully rejected list has no default or selected variant", true, q.Count() = 1 and q[0].kind = "none" and not q[0].active and Instr(1, q[0].label, "Única disponible") = 0)
+    check_value("A fully rejected list has no default or selected variant", true, q.Count() = 1 and q[0].kind <> "variant" and not q[0].active and Instr(1, q[0].label, "Única disponible") = 0)
     m.hardwareInfo = invalid
     q = GetQualityChoices()
     check_value("A known codec without device evidence remains selectable and marked", true, q.Count() = 1 and q[0].kind = "variant" and Instr(1, q[0].label, "Compatibilidad sin confirmar") > 0)
