@@ -355,6 +355,12 @@ las acciones anteriores. En error, OK reintenta esa misma categoría,
 sin pedir una nueva sintonización. Se verificaron 22 controles dirigidos
 y 29 de regresión de casos relacionados, sin ejecución física.
 
+En ese mismo estado vacío o fallido, Atrás abre Categorías con el
+foco en la selección activa. Las flechas permiten cambiar el resaltado,
+sin sintonizar, y otro Atrás vuelve a la barra lateral. La prueba
+reprodujo tres fallas en RED; GREEN verificó 25 controles y 29 de
+regresión de casos relacionados, sin ejecución física.
+
 La prueba local distingue foco, selección y solicitud con datos
 sintéticos. En una prueba física autorizada, registra por separado
 la acción, el cambio de tarjeta y la reproducción observada, sin
@@ -393,6 +399,15 @@ de error de formato del decodificador. Un rechazo de acceso sigue
 siendo terminal. El cambio se limita a la alternativa del intento
 vigente y conserva sus límites. Se verificaron 12 controles dirigidos
 y 120 de regresión local.
+
+Al cambiar la calidad, si la variante nueva no aporta evidencia, se
+retiran las observaciones de códec, contenedor y audio de la variante
+anterior. Se verificaron 44 controles locales; los datos retirados
+no se atribuyen a la variante nueva.
+
+Si no se puede crear la tarea de Portal, la preparación termina con
+el estado ``transport_error`` sin enviar ninguna solicitud. Se verificaron
+cuatro controles dirigidos y 41 de regresión relacionados.
 
 Matriz sintética para discriminar VOD
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -563,6 +578,12 @@ cumplen la alineación y sincronía TS. Con una lista abierta se
 mantiene el umbral anterior. El control incluyó un segmento sintético
 de 1504 bytes generado por FFmpeg. No acredita una sesión Windows:
 su ejecución nativa permanece NOT_RUN.
+
+La lectura HLS de Bridge comprueba además que el productor pertenezca
+a la sesión activa. Rechaza una salida no cero observada y admite al
+productor que sigue en ejecución o al que terminó correctamente al
+completar una salida finita. Se verificaron diez controles locales;
+no se acredita ejecución Windows ni reproducción Roku.
 
 La salida por software se probó con video sintético: 1080p60 se redujo
 a 30 fps con AVC High 4.1 y AAC estéreo. Las cadencias 29.97, 25
