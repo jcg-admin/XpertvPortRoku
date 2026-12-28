@@ -63,6 +63,7 @@ sub Main()
     end if
     if CheckMimeContrast() then CheckConflictingHints()
     if CheckDuplicateMime() then CheckDuplicateMimeDisposition()
+    if CheckNoContent() then CheckNoContentDisposition()
     print "FAILURES=";m.failures
 end sub
 
@@ -139,4 +140,13 @@ sub CheckDuplicateMimeDisposition()
         Probe()
         check_value("Ambiguous MIME never weakens access denial", true, m.top.selectedIndex = -1 and m.top.sourceOutcome = "access_denied" and m.tried = 1)
     end for
+end sub
+
+sub CheckNoContentDisposition()
+    typed = {"Content-Type":"video/mp4"}
+    for each code in [204,205]
+        CheckProbe("Bodyless HTTP status cannot hide an available route: " + code.ToStr(), [[code,typed],[206,typed]], 1, "", 2)
+    end for
+    CheckProbe("Explicitly bodyless routes cannot become fallback", [[204,typed],[205,typed]], -1, "non_media", 2)
+    CheckProbe("Bodyless response does not displace an inconclusive alternate", [[204,typed],invalid], 1, "", 2)
 end sub
