@@ -226,7 +226,7 @@ sub OnStart(event as Object)
 end sub
 sub OnHalt(event as Object)
     if event.GetData() <> true then return
-    ClosePlayer()
+    ClosePlayer(false)
 end sub
 function IsVodSection(id as String) as Boolean
     return id = "home" or id = "vod" or id = "anime"
@@ -3358,7 +3358,7 @@ sub ShowVodPlaybackError(formatError as Boolean, detail = invalid as Dynamic)
     end if
     m.top.SetFocus(true)
 end sub
-sub ClosePlayer()
+sub ClosePlayer(restoreFocus = true as Boolean)
     if not m.player.visible or m.closingPlayer then return
     m.closingPlayer = true
     RecoveryCancel()
@@ -3389,7 +3389,7 @@ sub ClosePlayer()
     if m.catIdx >= 0 and m.catIdx < m.categories.Count() and IsCatAdult(m.categories[m.catIdx])
         m.gridState = "locked"
     end if
-    m.top.SetFocus(true)
+    if restoreFocus then m.top.SetFocus(true)
     if m.vodDetailMode <> "" then RenderVodDetail() else RenderGrid()
     m.closingPlayer = false
 end sub
