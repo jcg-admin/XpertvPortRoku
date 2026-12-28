@@ -9,7 +9,7 @@ internal sealed partial class Replay
         var headers = new Dictionary<string, string> { { "X-Local-Fixture", "quoted\"value" } };
         string arguments = BuildTranscodeArguments("fixture", "source.ts", headers, codec, seek, audioMap);
         string boundedScale = "-vf \"scale=min(1920\\,iw):min(1080\\,ih)" +
-            ":force_original_aspect_ratio=decrease:force_divisible_by=2,format=" + pixelFormat + "\" ";
+            ":force_original_aspect_ratio=decrease:force_divisible_by=2,fps='if(gt(source_fps,0),min(source_fps,30),30)',format=" + pixelFormat + "\" ";
         if (!arguments.Contains(boundedScale))
             throw new InvalidOperationException("Missing bounded aspect-preserving scale for " + codec);
         if (!arguments.Contains("-c:v " + expectedCodec + " ") ||

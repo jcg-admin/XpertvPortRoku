@@ -11,17 +11,19 @@ namespace XuperTvBridge
             // Ajusta al tamaño de origen y al límite, sin ampliar ningún eje.
             string scale = "scale=min(1920\\,iw):min(1080\\,ih)" +
                 ":force_original_aspect_ratio=decrease:force_divisible_by=2";
+            // A 1080p, treinta cuadros respetan la tasa de macrobloques del nivel.
+            string cadence = "fps='if(gt(source_fps,0),min(source_fps,30),30)'";
             if (enc == "h264_qsv")
             {
-                return "-vf \"" + scale + ",format=nv12\" -c:v h264_qsv -profile:v high -level 4.1 -preset veryfast -b:v 4500k -maxrate 6000k -bufsize 9000k -g 48";
+                return "-vf \"" + scale + "," + cadence + ",format=nv12\" -c:v h264_qsv -profile:v high -level 4.1 -preset veryfast -b:v 4500k -maxrate 6000k -bufsize 9000k -g 48";
             }
             else if (enc == "h264_nvenc")
             {
-                return "-vf \"" + scale + ",format=yuv420p\" -c:v h264_nvenc -profile:v high -level 4.1 -preset p3 -b:v 4500k -maxrate 6000k -bufsize 9000k -g 48";
+                return "-vf \"" + scale + "," + cadence + ",format=yuv420p\" -c:v h264_nvenc -profile:v high -level 4.1 -preset p3 -b:v 4500k -maxrate 6000k -bufsize 9000k -g 48";
             }
             else
             {
-                return "-vf \"" + scale + ",format=yuv420p\" -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48";
+                return "-vf \"" + scale + "," + cadence + ",format=yuv420p\" -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48";
             }
         }
 
