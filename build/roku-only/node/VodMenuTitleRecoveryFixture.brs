@@ -1,9 +1,10 @@
 function MissingVodMenuNode(identifier as String) as Dynamic
     return invalid
 end function
-sub WatchVodMenuTask(field as String, callback as String)
+function WatchVodMenuTask(field as String, callback as String) as Boolean
     m.subscriptions.Push(field)
-end sub
+    return true
+end function
 function Api_OpTask(operation as String, arguments as Object) as Object
     t = VodPortalTask(operation + ":" + m.requested.Count().ToStr())
     t.ObserveField = WatchVodMenuTask
