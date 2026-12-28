@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Net.Sockets;
 using System.Text;
 
@@ -103,13 +104,19 @@ namespace XuperTvBridge
                 }
             }
 
+            return TryReadRequestBody(ns, contentLen, out body);
+        }
+
+        private static bool TryReadRequestBody(Stream input, int contentLen, out byte[] body)
+        {
+            body = null;
             if (contentLen > 0)
             {
                 body = new byte[contentLen];
                 int off = 0;
                 while (off < contentLen)
                 {
-                    int n = ns.Read(body, off, contentLen - off);
+                    int n = input.Read(body, off, contentLen - off);
                     if (n <= 0) return false;
                     off += n;
                 }
