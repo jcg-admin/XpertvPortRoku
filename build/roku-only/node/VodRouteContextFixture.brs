@@ -142,6 +142,7 @@ sub Main()
         check_value("A retired probe cannot apply its format to the current route", count, m.launches.Count())
     end if
     if CheckPerRouteHandoff() then CheckExactRouteHandoff(owner)
+    if CheckManifestRetry() then CheckObservedManifestRetry(owner)
     print "FAILURES="; m.failures.ToStr()
 end sub
 sub SetVodPlaybackState(value as String)
@@ -172,4 +173,25 @@ sub CheckExactRouteHandoff(owner as Object)
     check_value("A route without a context inherits no previous map", m.vodUrls[2] + ":none:mp4", m.launches.Peek())
     OnVodHostPicked({node:owner,url:m.vodUrls[1],GetRoSGNode:EventOwner,GetData:EventUrl})
     check_value("A retired probe cannot reapply its previous route or map", 3, m.launches.Count())
+end sub
+
+sub CheckObservedManifestRetry(owner as Object)
+    manifestRoute = "https://synthetic.invalid/open"
+    m.vodVariants = [{format:"ts"}]
+    m.vodUrls = [manifestRoute,manifestRoute]
+    m.vodUrlHeaders = [{fixture:"first"},{fixture:"second"}]
+    m.vodVariantIdx = 0
+    m.launches = []
+    m.probeTask = owner
+    owner.selectedIndex = 0
+    owner.observedFormat = "hls"
+    OnVodHostPicked({node:owner,url:manifestRoute,GetRoSGNode:EventOwner,GetData:EventUrl})
+    check_value("An owned extensionless HLS response reaches native handoff as HLS", manifestRoute + ":first:hls", m.launches.Peek())
+    PlayVodUrlAt(0)
+    check_value("Retrying the same owned manifest never treats it as progressive TS", manifestRoute + ":first:hls", m.launches.Peek())
+    PlayVodUrlAt(1)
+    check_value("An equal URL in another slot does not borrow manifest evidence", manifestRoute + ":second:ts", m.launches.Peek())
+    m.vodProbeAttempt = m.vodProbeAttempt + 1
+    PlayVodUrlAt(0)
+    check_value("Selection replacement cannot reuse an earlier probe format", manifestRoute + ":first:ts", m.launches.Peek())
 end sub

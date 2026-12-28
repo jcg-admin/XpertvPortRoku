@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["green", "index-red", "producer", "failed-red", "handoff-red", "budget-red", "budget-green", "empty-red", "empty-green", "explicit-rejection-green", "observed-format-green", "route-red", "route-green"].includes(phase),
+assert.ok(source && brs && ["green", "index-red", "producer", "failed-red", "handoff-red", "budget-red", "budget-green", "empty-red", "empty-green", "explicit-rejection-green", "observed-format-green", "route-red", "route-green", "manifest-retry-red", "manifest-retry-green"].includes(phase),
   "Usage: node run_vod_route_context.mjs SOURCE BRS green|index-red|producer");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -29,6 +29,8 @@ const parts = producer
   : [routine(probe, "OnVodHostPicked"), routine(probe, "PlayVodUrlAt")];
 const route = phase.startsWith("route-");
 if (!producer) parts.push(`function CheckPerRouteHandoff() as Boolean\nreturn ${route}\nend function`);
+const manifestRetry = phase.startsWith("manifest-retry-");
+if (!producer) parts.push(`function CheckManifestRetry() as Boolean\nreturn ${manifestRetry}\nend function`);
 const rejected = phase === "explicit-rejection-green";
 const observed = phase === "observed-format-green";
 const empty = phase.startsWith("empty-") || rejected;
@@ -64,6 +66,7 @@ try {
   if (rejected) expected.push("PASS", "PASS");
   if (observed) expected.push("PASS", "PASS", "PASS", "PASS");
   if (route) expected.push(...(phase === "route-red" ? ["FAIL", "FAIL", "PASS", "PASS"] : Array(4).fill("PASS")));
+  if (manifestRetry) expected.push(...(phase === "manifest-retry-red" ? ["PASS","FAIL","PASS","PASS"] : Array(4).fill("PASS")));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter((status) => status === "FAIL").length;
   assert.equal(result.stdout.trim().split(/\r?\n/).at(-1), "FAILURES= " + fails);
