@@ -271,3 +271,11 @@ la preferencia. Esto no consulta ni supone el códec de una pista
 candidata. En Series, la ficha recuerda el capítulo seleccionado por
 ID dentro de cada temporada cargada. El foco nativo y la respuesta
 real del proveedor siguen pendientes.
+
+Para bytes MP4 parciales, el sondeo sólo atribuye AVC o HEVC si
+encuentra la estructura ISO-BMFF, la entrada de muestra de video
+y su caja de configuración compatible. Un prefijo truncado o con
+moov fuera de los bytes recibidos queda desconocido. La detección
+MPEG-TS por PAT/PMT no se sustituye. Se verificó también un MP4
+silencioso sintético con fast-start y el sondeo productivo; no se
+ejecutó el nodo Video en el dispositivo.
