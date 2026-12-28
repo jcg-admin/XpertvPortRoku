@@ -124,14 +124,20 @@ sub Main()
     check_value("Search keeps first row, case distinction and cross-kind identity", "Primary|Distinct case|Different result kind", m.items[0].title + "|" + m.items[1].title + "|" + m.items[2].title)
     CheckMalformedSearchIdentities()
     CheckPartialSearchGroups()
+    CheckSearchObserverFailure()
     print "FAILURES=";m.failures
 end sub
 
-sub ObserveSearchField(field as String, callback as String)
+function ObserveSearchField(field as String, callback as String) as Boolean
+    return m.deniedField <> field
+end function
+sub UnobserveSearchField(field as String)
+    m.detachedFields.Push(field)
 end sub
 function Api_OpTask(operation as String, args as Object) as Object
     m.searchRequests.Push({operation:operation, term:args.value, page:args.page})
-    return {key:"retry", IsSameNode:SearchFixtureMatch, ObserveField:ObserveSearchField}
+    m.latestSearch = {key:m.searchRequests.Count().ToStr(), deniedField:m.deniedField, control:"INIT", detachedFields:[], IsSameNode:SearchFixtureMatch, ObserveField:ObserveSearchField, UnobserveField:UnobserveSearchField}
+    return m.latestSearch
 end function
 function IsLiveSection(section as String) as Boolean
     return section = "vivo"
@@ -152,6 +158,7 @@ sub ConfigureSearchRetry(section as String, term as Dynamic)
     m.sectionTitle = {text:""}
     m.categoryRequests = 0
     m.keyboardShows = 0
+    m.deniedField = ""
 end sub
 sub CheckSearchRetry()
     ConfigureSearchRetry("search", "Título de prueba")
@@ -196,4 +203,23 @@ sub CheckPartialSearchGroups()
     ConfigureFixture("search")
     OnSearchResp(ResultEvent(m.searchTask, "malformed_resources_valid_series"))
     check_value("Malformed sibling preserves valid series", true, m.rawItems.Count() = 1 and m.rawItems[0].contentId = "series-1")
+end sub
+
+sub CheckSearchObserverFailure()
+    for each deniedField in ["rawResp", "error"]
+        ConfigureSearchRetry("search", "")
+        m.deniedField = deniedField
+        RunSearch("synthetic query")
+        rejected = m.latestSearch
+        check_value("Search leaves loading when " + deniedField + " registration fails", true, m.gridState = "error" and m.errorCode = "operation_unavailable" and m.searchTask = invalid)
+        check_value("Search removes both observers after " + deniedField + " registration fails", true, rejected.control = "STOP" and rejected.detachedFields.Count() = 2)
+        OnSearchResp(ResultEvent(rejected, "late synthetic result"))
+        check_value("Rejected search owner cannot parse a late result: " + deniedField, 0, m.parseCount)
+        m.deniedField = ""
+        Select_()
+        active = m.searchTask
+        OnSearchErr(ResultEvent(rejected, "fixture_renew"))
+        OnSearchResp(ResultEvent(active, "fresh synthetic result"))
+        check_value("OK restarts the same term and only its new owner publishes: " + deniedField, true, m.searchRequests.Count() = 2 and m.searchRequests[1].term = "synthetic query" and m.searchTask = invalid and m.licenseChecks = 0 and m.parseCount = 1 and m.items.Count() = 1 and m.items[0].title = "fresh synthetic result")
+    end for
 end sub
