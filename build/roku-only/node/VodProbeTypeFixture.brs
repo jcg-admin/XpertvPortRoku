@@ -1,5 +1,6 @@
 function Elapsed() as Integer
-    return 0
+    if m.owner.elapsed = invalid then return 0
+    return m.owner.elapsed
 end function
 sub Noop(value = invalid as Dynamic, other = invalid as Dynamic)
 end sub
@@ -35,6 +36,7 @@ end function
 function FixtureWait() as Dynamic
     response = m.responses[m.tried]
     m.tried = m.tried + 1
+    if m.completionTick <> invalid then m.elapsed = m.completionTick
     if response = invalid then return invalid
     return {synthetic:true, status:response[0], headers:response[1], GetResponseCode:Code, GetResponseHeaders:Headers, GetResponseHeadersArray:HeadersArray}
 end function
@@ -65,6 +67,7 @@ sub Main()
     if CheckDuplicateMime() then CheckDuplicateMimeDisposition()
     if CheckNoContent() then CheckNoContentDisposition()
     if CheckZeroLength() then CheckZeroLengthDisposition()
+    if CheckLateCompletion() then CheckLateProbeCompletion()
     print "FAILURES=";m.failures
 end sub
 
@@ -163,4 +166,38 @@ sub CheckZeroLengthDisposition()
     CheckProbe("Transfer encoding is not proof that content length applies", [[200,encoded]], 0, "", 1)
     CheckProbe("Conflicting lengths do not establish a bodyless response", [[200,ambiguous]], 0, "", 1)
     CheckProbe("Positive explicit length remains eligible", [[200,normal]], 0, "", 1)
+end sub
+
+sub CheckLateProbeCompletion()
+    typed = {"Content-Type":"video/mp4"}
+    m.elapsed = 0
+    m.completionTick = 999
+    m.responses = [[206,typed]]
+    m.tried = 0
+    m.top = {urls:["fixture-one"], budgetMs:1000}
+    Probe()
+    check_value("Completion before deadline confirms the observed MIME", true, m.top.observedFormat = "mp4" and m.top.selectedIndex = 0 and m.tried = 1)
+
+    m.elapsed = 0
+    m.completionTick = 1000
+    m.tried = 0
+    m.responses = [[206,typed],[206,typed]]
+    m.top = {urls:["fixture-one","fixture-two"], budgetMs:1000}
+    Probe()
+    check_value("Completion at deadline remains only an inconclusive fallback", true, m.top.observedFormat = "" and m.top.selectedIndex = 0 and m.tried = 1)
+
+    m.elapsed = 0
+    m.completionTick = 1001
+    m.tried = 0
+    m.responses = [[403,typed],[206,typed]]
+    Probe()
+    check_value("Late access denial remains terminal", true, m.top.sourceOutcome = "access_denied" and m.top.selectedIndex = -1 and m.tried = 1)
+
+    m.elapsed = 0
+    m.completionTick = 1001
+    m.tried = 0
+    m.responses = [[200,{"Content-Type":"text/html"}]]
+    m.top.urls = ["fixture-one"]
+    Probe()
+    check_value("Late explicit nonmedia cannot become the fallback", true, m.top.sourceOutcome = "non_media" and m.top.selectedIndex = -1 and m.tried = 1)
 end sub
