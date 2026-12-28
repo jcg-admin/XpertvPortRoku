@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock
-from zipfile import ZipFile, ZipInfo
+from zipfile import BadZipFile, ZipFile, ZipInfo
 
 from prepare_media_tools import prepare_media_tools, select_members
 from verify_media_tools import verify_media_tools
@@ -77,3 +77,16 @@ class PrepareMediaToolsTests(unittest.TestCase):
         directory.infolist.return_value = [first, second]
         with self.assertRaisesRegex(ValueError, "invalid_media_archive_member"):
             select_members(directory, self.name)
+
+    def test_cleans_partial_output_when_second_member_crc_fails(self):
+        pin = self.make_archive(self.exact_entries())
+        data = self.archive.read_bytes()
+        payload = self.payload["ffprobe.exe"]
+        self.assertEqual(data.count(payload), 1)
+        patched = data.replace(payload, b"X" * len(payload))
+        self.archive.write_bytes(patched)
+        pin["archive_sha256"] = hashlib.sha256(patched).hexdigest()
+        with self.assertRaisesRegex(BadZipFile, "Bad CRC"):
+            prepare_media_tools(self.archive, self.output, pin)
+        self.assertFalse(self.output.exists())
+        self.assertEqual(self.archive.read_bytes(), patched)
