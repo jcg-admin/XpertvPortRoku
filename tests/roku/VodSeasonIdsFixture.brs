@@ -107,5 +107,36 @@ sub Main()
     m.vodDetailItem = {contentId:"synthetic-private", synopsis:"synthetic-private fallback"}
     StartVodDetailRequest("synthetic-private", "1")
     OnVodDetailResp(Reply(m.detailTask, {assetData:{description:"  "}}))
+    CheckSeasonEpisodeFocus()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckSeasonEpisodeFocus()
+    m.vodDetailMode = "series"
+    m.vodDetailRegion = "seasons"
+    m.vodDetailSeasonIdx = 0
+    m.vodDetailEpisodeIdx = 0
+    m.vodDetailLoading = false
+    shared = {contentId:"chapter-shared",name:"Same title"}
+    selected = {contentId:"chapter-chosen",name:"Same title"}
+    third = {contentId:"chapter-third",name:"Another title"}
+    m.vodDetailSeasons = [
+        {seasonId:"one",loaded:true,episodes:[shared, selected, third]},
+        {seasonId:"two",loaded:true,episodes:[{contentId:"chapter-other"}, shared]}
+    ]
+    count = m.requests.Count()
+    HandleVodDetailKey("OK")
+    HandleVodDetailKey("down")
+    HandleVodDetailKey("left")
+    HandleVodDetailKey("down")
+    HandleVodDetailKey("OK")
+    check_value("A second season uses its own focus, even with an overlapping episode ID", true, m.vodDetailEpisodeIdx = 0 and m.vodDetailSeasons[1].episodes[m.vodDetailEpisodeIdx].contentId = "chapter-other")
+    HandleVodDetailKey("left")
+    HandleVodDetailKey("up")
+    HandleVodDetailKey("OK")
+    check_value("Returning to a cached season remembers the selected episode", true, m.vodDetailEpisodeIdx = 1 and m.vodDetailSeasons[0].episodes[m.vodDetailEpisodeIdx].contentId = "chapter-chosen")
+    HandleVodDetailKey("left")
+    m.vodDetailSeasons[0].episodes = [third, shared, selected]
+    HandleVodDetailKey("right")
+    check_value("Focus resolves the episode by ID rather than old index or title", true, m.vodDetailEpisodeIdx = 2 and m.vodDetailRegion = "episodes" and m.requests.Count() = count)
 end sub
