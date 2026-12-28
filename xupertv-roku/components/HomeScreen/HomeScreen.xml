@@ -28,14 +28,14 @@
   <script type="text/brightscript" uri="pkg:/source/PortalApi.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalSessionState.brs" />
   <script type="text/brightscript" uri="pkg:/source/PortalIdentityHelpers.brs" />
-  <script type="text/brightscript" uri="pkg:/components/LivePlaybackRecovery.brs" />
-  <script type="text/brightscript" uri="pkg:/components/LiveRemoteNavigation.brs" />
-  <script type="text/brightscript" uri="pkg:/components/SearchCatalog.brs" />
-  <script type="text/brightscript" uri="pkg:/components/CatalogPosterArtwork.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/LivePlaybackRecovery.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveRemoteNavigation.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/SearchCatalog.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/CatalogPosterArtwork.brs" />
   <script type="text/brightscript" uri="pkg:/source/VodCatalogPageData.brs" />
-  <script type="text/brightscript" uri="pkg:/components/LiveStartupRecovery.brs" />
-  <script type="text/brightscript" uri="pkg:/components/LiveBrowserPresentation.brs" />
-  <script type="text/brightscript" uri="pkg:/components/HomeScreen.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveStartupRecovery.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/LiveBrowserPresentation.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/HomeScreen.brs" />
   <children>
     <Rectangle id="background" width="1920" height="1080" color="0x081321FF" />
     <Group id="content" translation="[300,0]">

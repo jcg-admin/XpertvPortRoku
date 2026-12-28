@@ -4,7 +4,7 @@
     <function name="SetPlaybackError" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/HelpContent.brs" />
-  <script type="text/brightscript" uri="pkg:/components/ui/PlaybackErrorDialog.brs" />
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen/PlaybackErrorDialog/PlaybackErrorDialog.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x00000099" />
     <Rectangle translation="[350,220]" width="1220" height="680" color="0x081321FF" />
