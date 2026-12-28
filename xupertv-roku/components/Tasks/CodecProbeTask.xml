@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="CodecProbeTask" extends="Task">
-  <interface>
+  <interface><field id="traceEvidence" type="boolean" value="false" />
     <field id="generation" type="integer" />
     <field id="items" type="array" />
     <field id="probeResult" type="assocarray" alwaysNotify="true" />

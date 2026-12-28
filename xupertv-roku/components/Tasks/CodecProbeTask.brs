@@ -154,8 +154,13 @@ function ProbeVariantBytes(k as Object, cdns as Object, mediaCode as String, lic
                 if c <> "" then return c
             else if ProbeSupportsRange(url, headers)
                 ba = FetchByteRange(url, headers, 0, 65535)
-                if ba <> invalid and ba.Count() >= 376
-                    c = DetectCodecFromBytes(ba)
+                if ba <> invalid
+                    evidence = BmffRangeEvidence(ba)
+                    if m.top <> invalid and m.top.traceEvidence = true
+                        print "XPR_VOD_TRACE "; FormatJson({stage:"probe", sample:"range", container:evidence.container, structure:evidence.structure})
+                    end if
+                    c = ""
+                    if ba.Count() >= 376 then c = evidence.codec
                     if c <> "" then return c
                 end if
             end if
@@ -175,7 +180,17 @@ function ProbeHlsManifest(url as String, headers as Object) as String
         return ""
     end if
     if type(msg) <> "roUrlEvent" or msg.GetResponseCode() < 200 or msg.GetResponseCode() >= 300 then return ""
-    return ClassifyHlsMasterCodec(SafeStr(msg.GetString()))
+    body = SafeStr(msg.GetString())
+    if m.top <> invalid and m.top.traceEvidence = true
+        header = CreateObject("roRegex", "^#EXTM3U(\r?\n|$)", "")
+        if header.IsMatch(body)
+            mapTag = CreateObject("roRegex", "(^|\n)#EXT-X-MAP:", "")
+            mapStatus = "absent"
+            if mapTag.IsMatch(body) then mapStatus = "present"
+            print "XPR_VOD_TRACE "; FormatJson({stage:"probe", sample:"hls", protocol:"hls", map:mapStatus})
+        end if
+    end if
+    return ClassifyHlsMasterCodec(body)
 end function
 
 function ClassifyHlsMasterCodec(body as String) as String
@@ -270,20 +285,75 @@ function FetchByteRange(url as String, headers as Object, startByte as Integer, 
 end function
 
 function DetectCodecFromBytes(ba as Object) as String
+    return BmffRangeEvidence(ba).codec
+end function
+
+function BmffRangeEvidence(ba as Object) as Object
     n = ba.Count()
-    ' No interpretar texto o marcas de contenedor como entradas de muestra.
+    result = {codec:"", container:"unknown", structure:"none", conflict:false, fragmentInit:false}
     for i = 0 to 187
         if i + 376 < n and ba[i] = 71 and ba[i + 188] = 71 and ba[i + 376] = 71
-            return ParseMpegTsCodec(ba, i)
+            result.codec = ParseMpegTsCodec(ba, i, result)
+            return result
         end if
     end for
-    if n < 16 or BmffKind(ba, 4) <> "ftyp" then return ""
-    if BmffSize(ba, 0) < 16 then return ""
-    evidence = {codec:"", conflict:false}
-    BmffWalk(ba, 0, n, "root", evidence)
-    if evidence.conflict then return ""
-    return evidence.codec
+    if n < 8 then return result
+    kind = BmffKind(ba, 4)
+    size = BmffSize(ba, 0)
+    if kind = "ftyp" and size >= 16 and size <= n and size mod 4 = 0
+        for offset = 8 to 11
+            if ba[offset] < 32 or ba[offset] > 126 then return result
+        end for
+        result.container = "iso_bmff"
+        result.structure = "file_type"
+        BmffWalk(ba, 0, n, "root", result)
+        if result.conflict then result.codec = ""
+        if result.fragmentInit
+            result.container = "fmp4"
+            result.structure = "fragment_init"
+        end if
+    else
+        offset = 0
+        if kind = "styp" and size >= 16 and size <= n then offset = size
+        if BmffHasFragment(ba, offset, n)
+            result.container = "fmp4"
+            result.structure = "fragment_media"
+        end if
+    end if
+    return result
+end function
 
+function BmffHasFragment(ba as Object, start as Integer, limit as Integer) as Boolean
+    if start + 16 > limit or BmffKind(ba, start + 4) <> "moof" then return false
+    moofSize = BmffSize(ba, start)
+    if moofSize < 16 or moofSize > limit - start - 8 then return false
+    mediaStart = start + moofSize
+    mediaSize = BmffSize(ba, mediaStart)
+    if BmffKind(ba, mediaStart + 4) <> "mdat" or mediaSize <= 8 or mediaSize > limit - mediaStart then return false
+    cursor = start + 8
+    while cursor + 8 <= mediaStart
+        size = BmffSize(ba, cursor)
+        if size < 8 or size > mediaStart - cursor then return false
+        if BmffKind(ba, cursor + 4) = "traf"
+            ending = cursor + size
+            child = cursor + 8
+            hasTrack = false
+            hasSamples = false
+            while child + 8 <= ending
+                childSize = BmffSize(ba, child)
+                if childSize < 8 or childSize > ending - child then return false
+                if childSize >= 16 and BmffSize(ba, child + 12) > 0
+                    childKind = BmffKind(ba, child + 4)
+                    if childKind = "tfhd" then hasTrack = true
+                    if childKind = "trun" then hasSamples = true
+                end if
+                child = child + childSize
+            end while
+            if child = ending and hasTrack and hasSamples then return true
+        end if
+        cursor = cursor + size
+    end while
+    return false
 end function
 
 function BmffSize(ba as Object, offset as Integer) as LongInteger
@@ -308,8 +378,10 @@ function BmffWalk(ba as Object, start as Integer, limit as Integer, parent as St
         if size < 8 or size > limit - cursor then exit while
         finish = cursor + size
         kind = BmffKind(ba, cursor + 4)
-        if (parent = "root" and kind = "moov") or (parent = "moov" and kind = "trak") or (parent = "trak" and kind = "mdia") or (parent = "mdia" and kind = "minf") or (parent = "minf" and kind = "stbl") or (parent = "stbl" and kind = "stsd")
+        if (parent = "root" and kind = "moov") or (parent = "moov" and (kind = "trak" or kind = "mvex")) or (parent = "trak" and kind = "mdia") or (parent = "mdia" and kind = "minf") or (parent = "minf" and kind = "stbl") or (parent = "stbl" and kind = "stsd")
             BmffWalk(ba, cursor + 8, finish, kind, evidence)
+        else if parent = "mvex" and kind = "trex" and size >= 32
+            if BmffSize(ba, cursor + 12) > 0 then evidence.fragmentInit = true
         else if parent = "stsd"
             codec = BmffVideoEntry(ba, cursor, finish, kind)
             if codec <> ""
@@ -347,9 +419,10 @@ function BmffVideoEntry(ba as Object, start as Integer, limit as Integer, kind a
 end function
 
 
-function ParseMpegTsCodec(ba as Object, startOff as Integer) as String
+function ParseMpegTsCodec(ba as Object, startOff as Integer, evidence = invalid as Dynamic) as String
     n = ba.Count()
     pmtPids = {}
+    validPat = {}
     pktOff = startOff
     while pktOff + 188 <= n
         if ba[pktOff] <> 71 then exit while
@@ -376,7 +449,10 @@ function ParseMpegTsCodec(ba as Object, startOff as Integer) as String
                         while k + 4 <= endSec
                             progNum = (ba[k] * 256) + ba[k + 1]
                             pmtPid = ((ba[k + 2] and 31) * 256) + ba[k + 3]
-                            if progNum <> 0 then pmtPids[pmtPid.ToStr()] = true
+                            if progNum <> 0
+                                pmtPids[pmtPid.ToStr()] = true
+                                if p + 3 + secLen <= pktOff + 188 then validPat[pmtPid.ToStr()] = true
+                            end if
                             k = k + 4
                         end while
                     else if pmtPids[pid.ToStr()] = true and ba[p] = 2 and p + 12 < pktOff + 188
@@ -386,11 +462,17 @@ function ParseMpegTsCodec(ba as Object, startOff as Integer) as String
                         endSec = p + 3 + secLen - 4
                         if endSec > pktOff + 188 then endSec = pktOff + 188
                         while esPos + 5 <= endSec
+                            esInfoLen = ((ba[esPos + 3] and 15) * 256) + ba[esPos + 4]
+                            if evidence <> invalid and validPat[pid.ToStr()] = true
+                                if p + 3 + secLen <= pktOff + 188 and esPos + 5 + esInfoLen <= endSec
+                                    evidence.container = "mpegts"
+                                    evidence.structure = "transport_tables"
+                                end if
+                            end if
                             st = ba[esPos]
                             if st = 27 then return "H.264/AVC"
                             if st = 36 then return "H.265/HEVC"
                             if st = 2 or st = 1 then return "MPEG-2"
-                            esInfoLen = ((ba[esPos + 3] and 15) * 256) + ba[esPos + 4]
                             esPos = esPos + 5 + esInfoLen
                         end while
                     end if
