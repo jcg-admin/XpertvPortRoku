@@ -2541,7 +2541,7 @@ function EpisodeSeasonKey(ep as Object) as String
     return VodTextValue(ep, invalid, ["seasonNumber", "season", "seasonNum", "seasonNo", "seriesNo"])
 end function
 function EpisodeNumberText(ep as Object) as String
-    return VodTextValue(ep, invalid, ["episodeNumber", "episode", "episodeNum", "episodeNo", "seriesEpisode"])
+    return VodTextValue(ep, invalid, ["episodeNumber", "episode", "episodeNum", "episodeNo", "seriesEpisode", "seriesNumber"])
 end function
 sub BuildVodSeasons(episodes as Object)
     groups = BuildVodSeasonGroups(episodes, EpisodeSeasonKey)
