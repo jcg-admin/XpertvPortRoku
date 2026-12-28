@@ -30,3 +30,11 @@ test("BrighterScript lock must match byte for byte", () => {
   assert.equal(verifyLock(locked, Buffer.from(locked)), "0.73.9");
   assert.throws(() => verifyLock(locked, Buffer.concat([locked, Buffer.from("\n")])), /differs/);
 });
+
+test("Independent compilation requires an exact revision and excludes composed input", () => {
+  const revision = "1".repeat(40);
+  assert.equal(flags(["--toolchain", ".", "--independent-revision", revision]).revision, revision);
+  assert.throws(() => flags(["--toolchain", ".", "--independent-revision", "HEAD"]), /exact Git commit/);
+  assert.throws(() => flags(["--toolchain", ".", "--source", "runtime",
+    "--independent-revision", revision]), /separate/);
+});
