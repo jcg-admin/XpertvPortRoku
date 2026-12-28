@@ -4,6 +4,7 @@ end sub
 sub Probe()
     m.top.selectedIndex = -1
     m.top.sourceOutcome = ""
+    m.top.observedFormat = ""
     urls = m.top.urls
     if urls = invalid or urls.Count() = 0
         m.top.okUrl = ""
@@ -23,9 +24,11 @@ sub Probe()
         if headerList <> invalid and i < headerList.Count() and headerList[i] <> invalid
             h = headerList[i]
         end if
+        m.attemptObservedFormat = ""
         outcome = TryHead(url, h, clock)
         if outcome = "accepted"
             m.top.selectedIndex = i
+            m.top.observedFormat = m.attemptObservedFormat
             m.top.okUrl = url
             return
         end if
@@ -73,17 +76,31 @@ function TryHead(url as String, headers as Object, clock as Object) as String
     if code = 401 or code = 403 then return "access_denied"
     if code < 200 or code >= 300 then return "inconclusive"
     responseHeaders = msg.GetResponseHeaders()
+    contentTypeCount = 0
+    observed = ""
     if Type(responseHeaders) = "roAssociativeArray"
         for each key in responseHeaders
             if LCase(key) = "content-type"
+                contentTypeCount = contentTypeCount + 1
                 value = responseHeaders[key]
                 if Type(value) = "String" or Type(value) = "roString"
                     mediaType = LCase(value.Split(";")[0].Trim())
+                    if Instr(1, value, ",") = 0 then observed = VodFormatForContentType(mediaType)
                     if mediaType = "text/html" or mediaType = "application/xhtml+xml" then return "non_media"
                     if mediaType = "application/json" or (Left(mediaType, 12) = "application/" and Right(mediaType, 5) = "+json") then return "non_media"
                 end if
             end if
         end for
     end if
+    if contentTypeCount = 1 then m.attemptObservedFormat = observed
     return "accepted"
+end function
+
+function VodFormatForContentType(mediaType as String) as String
+    if mediaType = "video/mp4" then return "mp4"
+    if mediaType = "application/vnd.apple.mpegurl" or mediaType = "application/x-mpegurl" then return "hls"
+    if mediaType = "application/dash+xml" then return "dash"
+    if mediaType = "video/mp2t" then return "ts"
+    if mediaType = "video/x-matroska" then return "mkv"
+    return ""
 end function
