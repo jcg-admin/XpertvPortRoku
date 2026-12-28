@@ -130,6 +130,7 @@ sub Main()
     CheckPartialSearchGroups()
     CheckSearchObserverFailure()
     CheckRestrictionShapeDuringPaging()
+    CheckBlockedFirstPageContinuation()
     print "FAILURES=";m.failures
 end sub
 
@@ -256,4 +257,21 @@ sub CheckRestrictionShapeDuringPaging()
     OnSearchResp(ResultEvent(m.searchTask, "paged_restriction_shapes"))
     check_value("Malformed or locked rows cannot abort a valid catalog continuation", true, m.items.Count() = 2 and m.items[0].contentId = "previous-valid" and m.items[1].contentId = "next-valid")
     check_value("The owned page still completes without losing current focus", true, m.searchPage = 2 and m.searchTask = invalid and not m.searchExhausted and m.gridIdx = 0)
+end sub
+
+sub CheckBlockedFirstPageContinuation()
+    ConfigureSearchRetry("search", "Consulta sintética")
+    m.searchQuery = m.lastSearch
+    oldOwner = m.searchTask
+    OnSearchResp(ResultEvent(oldOwner, "fully_locked"))
+    check_value("A restricted-only first page publishes no rows or automatic requests", true, m.rawItems.Count() = 0 and m.items.Count() = 0 and m.searchRequests.Count() = 0)
+    check_value("Restricted-only first page keeps a generic continue affordance", "Sin coincidencias · OK para cargar más", SearchPageNotice())
+    requested = RequestMoreSearchResults()
+    duplicate = RequestMoreSearchResults()
+    check_value("Explicit continuation requests page two exactly once", true, requested and not duplicate and m.searchRequests.Count() = 1 and m.searchRequests[0].page = 2)
+    if requested then OnSearchResp(ResultEvent(m.searchTask, "public page two"))
+    check_value("Public results can appear on page two without exposing the blocked row", true, m.searchPage = 2 and m.items.Count() = 1 and m.items[0].title = "public page two")
+    ConfigureSearchRetry("search", "Consulta vacía")
+    OnSearchResp(ResultEvent(m.searchTask, "explicit_empty"))
+    check_value("A truly empty first page still stops continuation", true, m.searchExhausted and SearchPageNotice() = "" and not RequestMoreSearchResults())
 end sub
