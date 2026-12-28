@@ -20,6 +20,7 @@ sub TestBootstrap(scenario as String)
     m.loaderRetiredBeforeDetach = false
     m.ownerFirst = false
     m.loader = { role: "loader", loadStatus: "", uri: "", observed: false, ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
+    m.errorLabel = { visible: false, text: "" }
     m.deadline = { control: "", ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
     m.sentinel = { role: "exact-root", CallFunc: FixtureCall, scene: m }
     m.top = { librarySignalOwner: invalid, libraryStatus: "", FindNode: FixtureFindNode, CreateChild: FixtureCreate, RemoveChild: FixtureRemove }
@@ -32,6 +33,7 @@ sub TestBootstrap(scenario as String)
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.loader.uri = "" and m.creates = 0, scenario)
         if scenario = "observer" then VerifyBootstrap(m.loaderRemoves = 1 and m.loaderRetiredBeforeDetach and m.libraryLoader = invalid, scenario + "-detach")
         if scenario <> "observer" then VerifyBootstrap(m.loaderRemoves = 0, scenario + "-detach")
+        VerifyBootstrapError(scenario)
         return
     end if
     VerifyBootstrap(m.loader.observed and m.loader.uri = "pkg:/lib/xupertv-lib.zip" and m.deadline.control = "start", scenario + "-local")
@@ -63,6 +65,15 @@ sub TestBootstrap(scenario as String)
     else
         VerifyBootstrap(m.loaderRemoves = 1 and m.loaderRetiredBeforeDetach and m.libraryLoader = invalid, scenario + "-detach")
     end if
+    VerifyBootstrapError(scenario)
+end sub
+
+sub VerifyBootstrapError(scenario as String)
+    if scenario = "ready"
+        VerifyBootstrap(not m.errorLabel.visible, scenario + "-message")
+    else
+        VerifyBootstrap(m.errorLabel.visible and m.errorLabel.text = "No se pudo iniciar XuperTV. Vuelve a abrir la aplicación.", scenario + "-message")
+    end if
 end sub
 
 function FixtureObserve(field as String, callback as String) as Boolean
@@ -80,6 +91,7 @@ sub FixtureUnobserve(field as String)
 end sub
 
 function FixtureFindNode(id as String) as Dynamic
+    if id = "bootstrapError" then return m.scene.errorLabel
     if id <> "libraryDeadline" then return invalid
     return m.scene.deadline
 end function
