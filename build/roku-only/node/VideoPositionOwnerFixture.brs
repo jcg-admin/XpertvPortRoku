@@ -11,6 +11,7 @@ function PositionEvent(src as Object, pos as Dynamic) as Object
     return {src:src,pos:pos,GetData:PositionValue,GetRoSGNode:PositionNode}
 end function
 sub AutoSelectSpanishAudio()
+    if m.audioSelections <> invalid then m.audioSelections = m.audioSelections + 1
 end sub
 sub RenderSubAt(pos as Dynamic)
     m.subPos = pos
@@ -84,6 +85,7 @@ sub Main()
     check_value("Pending optional route does not project previous direct position", true, m.progress = 0 and m.subPos = 0)
     check_value("Configured optional helper still starts its request", true, m.bridgeTask.control = "RUN" and m.bridgeTask.bridgeHost = "synthetic-helper" and m.vodPlaybackState = "PLAYBACK_LOADING")
     if CheckPositionEpoch() then CheckPositionInReusedVideo()
+    if CheckTerminalPosition() then CheckPositionAfterFailure()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -119,4 +121,29 @@ sub CheckPositionInReusedVideo()
     check_value("Missing context cannot publish a position on an epoch-aware observer", true, m.progress = 0 and m.subPos = 0 and m.vodRetryProgress = invalid)
     OnPosition(PositionWithContext(m.video,7.5,{playbackNoticeEpoch:8}))
     check_value("Current fractional position updates display and current retry snapshot", true, m.progress = 7.5 and m.subPos = 7.5 and m.vodRetryProgress.position = 7 and m.vodRetryProgress.contentId = "current-title")
+end sub
+
+
+sub CheckPositionAfterFailure()
+    m.vodPlaybackState = "PLAYBACK_FAILED"
+    m.positionHasNoticeEpoch = true
+    m.video.playbackNoticeEpoch = 12
+    m.vodIgnoreTerminal = false
+    m.vodSourceInstalled = true
+    m.vodRetryProgress = {position:42}
+    m.audioSelections = 0
+    m.subPos = 42
+    m.progress = 42
+    notice = PositionWithContext(m.video,7.5,{playbackNoticeEpoch:12})
+    OnPosition(notice)
+    check_value("Terminal VOD keeps its last captions and progress", true, m.subPos = 42 and m.progress = 42)
+    check_value("Terminal VOD neither auto-selects audio nor overwrites retry progress", true, m.audioSelections = 0 and m.vodRetryProgress.position = 42)
+
+    m.vodPlaybackState = "PLAYBACK_PLAYING"
+    m.playingBridge = false
+    m.bridgeUsed = false
+    m.audioMenuPlaybackSerial = 12
+    m.top.vodContentId = "replacement"
+    OnPosition(notice)
+    check_value("An explicit replacement still publishes its position", true, m.subPos = 7.5 and m.progress = 7.5 and m.vodRetryProgress.contentId = "replacement")
 end sub
