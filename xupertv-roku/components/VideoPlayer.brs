@@ -1112,21 +1112,26 @@ sub OnLicResp(event as Object)
     if not src.IsSameNode(m.licTask) then return
     if src.generation <> m.liveGen then return
     data = Api_ParseOp(event.GetData())
-    if data = invalid or data.liveAddressList = invalid or data.liveAddressList.Count() = 0
+    chosen = invalid
+    if Type(data) = "roAssociativeArray" and Type(data.liveAddressList) = "roArray"
+        for each route in data.liveAddressList
+            if Type(route) = "roAssociativeArray"
+                if IsValidStr(route.playCode) and IsValidStr(route.license)
+                    if route.playCode.Trim() <> "" and route.license.Trim() <> ""
+                        chosen = route
+                        exit for
+                    end if
+                end if
+            end if
+        end for
+    end if
+    if chosen = invalid
         if RetryLiveLicenseFallback() then return
         m.top.stateGeneration = m.liveGen
         SetPlaybackUiState("error")
         m.top.state = "error"
         return
     end if
-    chosen = invalid
-    for each la in data.liveAddressList
-        if la <> invalid and IsValidStr(SafeStr(la.playCode)) and IsValidStr(SafeStr(la.license))
-            chosen = la
-            exit for
-        end if
-    end for
-    if chosen = invalid then chosen = data.liveAddressList[0]
     m.liveAddr = chosen
     TryStartPlayback()
 end sub
