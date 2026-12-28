@@ -4,9 +4,10 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const [cli] = process.argv.slice(2);
-if (!cli || process.argv.length !== 3) {
-    console.error("Usage: node check_scenegraph_prerequisite.mjs BRS_CLI_JS");
+const args = process.argv.slice(2);
+const [cli, flag, adapter] = args;
+if (!cli || !(args.length === 1 || (args.length === 3 && flag === "--adapter" && adapter))) {
+    console.error("Usage: node check_scenegraph_prerequisite.mjs BRS_CLI_JS [--adapter RUNNER]");
     process.exitCode = 2;
 } else {
     const root = mkdtempSync(join(tmpdir(), "xpr scenegraph "));
@@ -25,7 +26,9 @@ if (!cli || process.argv.length !== 3) {
             '    if node.xprSmokeToken = "xml-fixture" then print "PASS SCENEGRAPH_XML_DISCOVERY"',
             "end sub", "",
         ].join("\n"));
-        const child = spawnSync(process.execPath, [resolve(cli), "-r", root, program], {
+        const cliArguments = [resolve(cli), "-r", root, program];
+        const argv = adapter ? [resolve(adapter), ...cliArguments] : cliArguments;
+        const child = spawnSync(process.execPath, argv, {
             encoding: "utf8", timeout: 15000,
         });
         process.stdout.write(child.stdout ?? "");

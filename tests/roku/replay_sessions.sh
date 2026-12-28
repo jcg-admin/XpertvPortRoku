@@ -14,10 +14,34 @@ brs="$tools/brs/node_modules/.bin/brs"
 bsc="$tools/bsc/node_modules/.bin/bsc"
 [[ $("$brs" --version) = 0.45.0 && $("$bsc" --version) = 0.73.9 ]]
 
+# El adaptador es una opción de simulación; no se usa en cobertura ni de forma implícita.
+adapter_mode=${XPR_SCENEGRAPH_ADAPTER:-off}
+adapter_args=()
+adapter_expression='s|^$|&|'
+xpr_brs_cli="$tools/brs/node_modules/brs/bin/cli.js"
+xpr_scenegraph_runner="$tests/run_scenegraph_brs.mjs"
+case "$adapter_mode" in
+    off) ;;
+    on)
+        if [[ ${coverage:-off} = on || ! -f $xpr_scenegraph_runner ]]; then
+            echo "NOT_RUN SceneGraph adapter requires its runner and coverage=off" >&2
+            exit 1
+        fi
+        adapter_args=(--adapter "$xpr_scenegraph_runner")
+        adapter_expression='s|"$brs" -r |xpr_replay_brs -r |g'
+        export xpr_brs_cli xpr_scenegraph_runner
+        xpr_replay_brs() { node "$xpr_scenegraph_runner" "$xpr_brs_cli" "$@"; }
+        export -f xpr_replay_brs
+        ;;
+    *) echo "NOT_RUN Set XPR_SCENEGRAPH_ADAPTER to on or off" >&2; exit 1 ;;
+esac
+
 # No iniciar las suites si brs no puede registrar un componente XML propio.
 preflight_log="${results}.scenegraph.log"
-if ! (set -C; node "$tests/check_scenegraph_prerequisite.mjs" \
-    "$tools/brs/node_modules/brs/bin/cli.js" > "$preflight_log" 2>&1); then
+if ! (set -C; {
+    printf 'scenegraph_adapter=%s; physical=NOT_RUN\n' "$adapter_mode"
+    node "$tests/check_scenegraph_prerequisite.mjs" "$xpr_brs_cli" "${adapter_args[@]}"
+} > "$preflight_log" 2>&1); then
     printf 'NOT_RUN session replay; inspect %s or select a fresh results path\n' "$preflight_log" >&2
     exit 1
 fi
@@ -31,7 +55,9 @@ run_archived_recipe() {
     fi
     if [[ -f "$channel/components/Tasks/ManifestProxy.brs" ]]; then
         [[ ! -e "$channel/components/Tasks/68d2f.brs" ]] || return 1
-        bash <(sed -e 's|/68d2f[.]brs|/ManifestProxy.brs|g' -e 's|/XuperTV Roku vmanguangua fixed|/xupertv-roku|g' -e 's|/source/d29a3[.]brs|/source/ChannelUtilities.brs|g' -e "$policy_expression" "$recipe")
+        bash <(sed -e 's|/68d2f[.]brs|/ManifestProxy.brs|g' -e 's|/XuperTV Roku vmanguangua fixed|/xupertv-roku|g' -e 's|/source/d29a3[.]brs|/source/ChannelUtilities.brs|g' -e "$policy_expression" -e "$adapter_expression" "$recipe")
+    elif [[ $adapter_mode = on ]]; then
+        bash <(sed -e "$adapter_expression" "$recipe")
     else
         bash "$recipe"
     fi
@@ -59,6 +85,8 @@ if [[ ${coverage:-off} = on ]]; then
     node "$collector" "$tools/brs/node_modules/brs" \
         "$results/session_delivery.json" "$host" "$tests/player_host.brs" \
         > "$host.log" 2>&1 || status=$?
+elif [[ $adapter_mode = on ]]; then
+    xpr_replay_brs -r "$host" "$tests/player_host.brs" > "$host.log" 2>&1 || status=$?
 else
     "$brs" -r "$host" "$tests/player_host.brs" > "$host.log" 2>&1 || status=$?
 fi
