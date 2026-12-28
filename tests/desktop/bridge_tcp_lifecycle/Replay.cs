@@ -24,8 +24,19 @@ internal sealed partial class Replay
         public int Accepted;
         public int Stops;
         public readonly TcpClient Client = new TcpClient();
-        public TcpListener(IPAddress address, int port) { Address = address; Port = port; }
-        public void Start(int backlog) { Backlog = backlog; }
+        internal static TcpListener LastCreated;
+        internal static bool FailBind;
+        public TcpListener(IPAddress address, int port)
+        {
+            Address = address;
+            Port = port;
+            LastCreated = this;
+        }
+        public void Start(int backlog)
+        {
+            if (FailBind) throw new InvalidOperationException("Fixture binding rejected");
+            Backlog = backlog;
+        }
         public TcpClient AcceptTcpClient()
         {
             if (++Accepted != 1) throw new InvalidOperationException("Unexpected accept");
@@ -89,9 +100,10 @@ internal sealed partial class Replay
             fixture.listener.Backlog == 32, "Listener binding and backlog");
         Check(fixture.running && fixture.acceptThread.IsBackground && fixture.acceptThread.Started,
             "Background accept startup");
+        var acceptedListener = fixture.listener;
         fixture.acceptThread.Run();
-        Check(fixture.listener.Accepted == 1 && fixture.handled == 1 && ThreadPool.Dispatches.Count == 1 &&
-            !fixture.running && fixture.listener.Stops == 1, "Dispatch and stop");
+        Check(acceptedListener.Accepted == 1 && fixture.handled == 1 && ThreadPool.Dispatches.Count == 1 &&
+            !fixture.running && acceptedListener.Stops == 1, "Dispatch and stop");
 
         fixture = new Replay();
         fixture.StartTcpListener();
@@ -101,8 +113,9 @@ internal sealed partial class Replay
         retiredThread.Run();
         Check(fixture.running && fixture.listener.Accepted == 0 && fixture.handled == 0,
             "Delayed retired worker leaves restarted listener alone");
+        var restartedListener = fixture.listener;
         fixture.acceptThread.Run();
-        Check(!fixture.running && fixture.listener.Accepted == 1 && fixture.handled == 1,
+        Check(!fixture.running && restartedListener.Accepted == 1 && fixture.handled == 1,
             "Current worker owns the restarted listener");
         foreach (bool restart in new[] { false, true })
         {
@@ -124,6 +137,7 @@ internal sealed partial class Replay
         {
             var unavailable = new Replay();
             unavailable.StartTcpListener();
+            var unavailableListener = unavailable.listener;
             ThreadPool.BeforeDispatch = unavailable.StopTcpListener;
             ThreadPool.RejectDispatch = !throws;
             ThreadPool.ThrowOnDispatch = throws;
@@ -134,7 +148,7 @@ internal sealed partial class Replay
                 ThreadPool.RejectDispatch = false;
                 ThreadPool.ThrowOnDispatch = false;
             }
-            Check(unavailable.listener.Client.Disposals == 1 && unavailable.handled == 0,
+            Check(unavailableListener.Client.Disposals == 1 && unavailable.handled == 0,
                 throws ? "Throwing dispatch disposes unassigned client" : "Rejected dispatch disposes unassigned client");
         }
         var failed = new Replay();
@@ -146,11 +160,31 @@ internal sealed partial class Replay
             reported = error.Message == "Fixture worker start rejected";
         }
         finally { Thread.FailStart = false; }
-        Check(reported && !failed.running && failed.listener.Stops == 1 && failed.acceptThread == null,
+        Check(reported && !failed.running && TcpListener.LastCreated.Stops == 1 && failed.acceptThread == null,
             "Failed accept worker rolls back listener startup");
         failed.StartTcpListener();
         Check(failed.running && failed.acceptThread.Started, "Listener can start after worker startup failure");
         failed.StopTcpListener();
+        var failedBind = new Replay();
+        TcpListener.FailBind = true;
+        reported = false;
+        try { failedBind.StartTcpListener(); }
+        catch (InvalidOperationException error)
+        {
+            reported = error.Message == "Fixture binding rejected";
+        }
+        finally { TcpListener.FailBind = false; }
+        var unbound = TcpListener.LastCreated;
+        Check(reported && !failedBind.running && failedBind.listener == null &&
+            failedBind.acceptThread == null && unbound.Stops == 1,
+            "Failed bind disposes its unpublished listener candidate");
+        failedBind.StartTcpListener();
+        var owner = failedBind.listener;
+        failedBind.StopTcpListener();
+        failedBind.StopTcpListener();
+        Check(!failedBind.running && failedBind.listener == null &&
+            failedBind.acceptThread == null && owner.Stops == 1 && unbound.Stops == 1,
+            "Repeated stop does not revisit a retired listener");
         return 0;
     }
 }
