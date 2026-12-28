@@ -34,6 +34,10 @@ Actividades al 12 de diciembre de 2026
    cuatro suites con una copia experimental de brs. Los 362/362 se
    acumulan entre dos ejecuciones y no se acreditan a la punta actual.
 
+   Dirección adjudicó por separado la campaña Windows con adaptador
+   versionado en ``92eb592d``: 362/362 y 11 suites, una ejecución.
+   No se suma a las pruebas históricas ni acredita Roku físico.
+
 Base de trabajo
 ---------------
 

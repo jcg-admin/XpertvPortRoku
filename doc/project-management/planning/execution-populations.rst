@@ -128,3 +128,21 @@ productiva. Sí se reconstruyó desde la huella del módulo original la
 huella experimental de su única sustitución. El resultado no se
 transfiere al adaptador versionado, a la revisión integrada posterior
 ni a Roku físico.
+
+Windows: campaña única con adaptador versionado en 92eb592d
+----------------------------------------------------------
+
+Dirección adjudicó la campaña de revisión
+``92eb592d09440cc8a266228fa9e6197ac5ebc1f8``.
+El recibo ``quality/windows-roku-replay-versioned.json`` preserva la
+huella del ZIP, 33 entradas CRC válidas y los 11 resultados de suite.
+Las 362 aserciones pertenecen a una sola ejecución, con salida global 0,
+descubrimiento SceneGraph positivo, Node privado y BSC aprobados.
+La huella del procesador original se preservó. El cotejo independiente
+de las aserciones ordenadas se hizo con una ejecución Linux del mismo
+corte, no con una nueva ejecución de Windows.
+
+Este resultado acepta la portabilidad del arnés en la revisión probada.
+No es cobertura de código, ejecución nativa de Bridge ni cualificación
+de Roku físico. No se agregan los resultados anteriores de ``7b58ca63``
+ni se acredita una revisión sucesora.

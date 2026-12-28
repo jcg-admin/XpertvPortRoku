@@ -545,3 +545,10 @@ Ante un fallo, revisa ``failure_phase`` y la salida de la etapa:
 compilación, ejecución y validación de la transcripción no tienen el
 mismo significado. Un arnés net48 no acredita WinForms, procesos
 FFmpeg ni entrega de un distribuible.
+
+Vigencia de las evidencias: Dirección adjudicó el replay de
+``92eb592d`` en Windows con adaptador versionado y Node privado.
+Consulta :doc:`../project-management/planning/execution-populations`.
+Para una revisión posterior conserva nuevas huellas y recibos, y
+repite sólo las verificaciones aplicables que hayan cambiado. La
+validación BSC en ese expediente es del canal fuente, no de un ZIP.
