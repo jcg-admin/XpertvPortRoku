@@ -477,6 +477,33 @@ y la conversión tiene alcance acotado: la salida de la receta actual es
 HLS/TS con H.264 y AAC estéreo. No se anuncia como disponible sin una
 ruta Windows verificada.
 
+Selección declarada y verificación del decodificador
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Para una variante independiente anunciada como AVC a 1920×1080,
+comprueba URI, dimensiones declaradas y grupo de audio correspondiente.
+Seleccionarla no demuestra que se haya reproducido a esa resolución.
+Para el Express 3930 conocido, el control rechaza opciones AVC o HEVC
+con altura declarada superior a 1080; no clasifica las de metadatos
+desconocidos ni sustituye la selección adaptativa nativa de un máster
+HLS opaco con variantes mixtas. No deduzcas AVC, HEVC ni resolución
+efectiva sólo del máster.
+
+En un despacho físico autorizado, separa la selección declarada del
+primer cuadro, audio audible y avance efectivo. Para acreditar 1080p
+real, identifica la representación activa mediante evidencia del flujo,
+o usa una fixture con una sola variante conocida y verifica su
+identidad. Una etiqueta de ficha no basta.
+
+Bridge se verifica por separado y sólo en Windows autorizado. Los seis
+controles con dobles distinguen QSV y NVENC reportados de una oferta sólo
+AMF, que selecciona libx264. El arnés net48 compiló, pero no se ejecutó.
+Estos resultados no prueban disponibilidad de GPU, uso físico de
+codificador ni reproducción Roku. Para un pase Windows posterior,
+conserva elección de software o hardware, resultado de la prueba del
+encoder, fallback si ocurre y códec/contenedor de la salida sintética.
+No mezcles este resultado con la aceptación del ZIP Roku.
+
 El campo ``errorInfo.category`` del `nodo Video
 <https://developer.roku.com/dev/docs/video>`_ separa HTTP o DRM de los
 errores de formato. Un rechazo HTTP o de licencia no activa la ruta de
