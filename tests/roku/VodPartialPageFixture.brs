@@ -401,6 +401,9 @@ sub CheckPartialBackFocus()
     check_value("Back opens the current categories without retrying the failed page", true, handled and m.region = "cats" and m.vodFailedPage = 2 and FormatJson(m.requests) = "[2]")
     Select_()
     check_value("Reentering partial results preserves the selected row and retry", true, m.region = "grid" and m.gridIdx = 1 and m.rowOffset = 3 and m.items[m.gridIdx].contentId = "B" and m.vodFailedPage = 2 and FormatJson(m.requests) = "[2]")
+    MoveBack()
+    Move("down")
+    check_value("Down from the current categories preserves the partial grid focus", true, m.region = "grid" and m.gridIdx = 1 and m.rowOffset = 3 and m.items[m.gridIdx].contentId = "B" and m.vodFailedPage = 2 and FormatJson(m.requests) = "[2]")
 end sub
 
 function IsFavCat(category as Object) as Boolean
