@@ -27,7 +27,7 @@ function Tern(condition as Boolean, yes as Dynamic, no as Dynamic) as Dynamic
     return no
 end function
 function FirstImageUrl(item as Object) as String
-    return ""
+    return SafeStr(item.posterUrl)
 end function
 sub RenderVodDetail()
 end sub
@@ -50,7 +50,7 @@ end sub
 sub Main()
     m.failures = 0
     m.requests = []
-    m.vodDetailItem = {contentId:"series-root"}
+    m.vodDetailItem = {contentId:"series-root",posterUrl:"series-art"}
     m.vodDetailSeries = m.vodDetailItem
     m.vodDetailMode = "series"
     m.vodDetailRegion = "seasons"
@@ -61,10 +61,10 @@ sub Main()
     m.content = {} : m.rail = {} : m.top = {SetFocus:SetFocus}
     m.vodDetailOverlay = {GetChildren:Children, RemoveChildren:RemoveChildren}
     StartVodDetailRequest("series-root","0")
-    listing = {assetData:{description:"synthetic-private description", synopsis:"synthetic-private synopsis", posterUrl:"https://fixture.invalid/image", seasonNumber:1, simpleProgramList:[{contentId:"embedded-locked",seasonNumber:1,isLock:true},{contentId:"embedded-restricted",seasonNumber:1,restricted:"1"},{contentId:"chapter-one",seasonNumber:1},{contentId:"embedded-malformed",seasonNumber:1,restricted:{bad:true}}],sameSeasonSeriesList:[{contentId:"series-root",seasonNumber:1},{contentId:"season-two",seasonNumber:2},{contentId:"season-three",seasonNumber:3},{contentId:"blocked",seasonNumber:3,isLock:true}]}}
+    listing = {assetData:{description:"synthetic-private description", synopsis:"synthetic-private synopsis", posterUrl:"https://fixture.invalid/image", seasonNumber:1, simpleProgramList:[{contentId:"embedded-locked",seasonNumber:1,isLock:true},{contentId:"embedded-restricted",seasonNumber:1,restricted:"1"},{contentId:"chapter-one",seasonNumber:1,posterUrl:"episode-art"},{contentId:"embedded-malformed",seasonNumber:1,restricted:{bad:true}}],sameSeasonSeriesList:[{contentId:"series-root",seasonNumber:1},{contentId:"season-two",seasonNumber:2},{contentId:"season-three",seasonNumber:3},{contentId:"blocked",seasonNumber:3,isLock:true}]}}
     OnVodDetailResp(Reply(m.detailTask, listing))
     check_value("The directory adds a remote season but excludes locked seasons", true, m.vodDetailSeasons.Count() = 3)
-    check_value("Only the eligible embedded chapter stays available without a request", true, m.vodDetailSeasons[0].episodes.Count() = 1 and m.vodDetailSeasons[0].episodes[0].contentId = "chapter-one" and FormatJson(m.requests) = "[""series-root""]")
+    check_value("Only the eligible embedded chapter stays available without a request", true, m.vodDetailSeasons[0].episodes.Count() = 1 and m.vodDetailSeasons[0].episodes[0].contentId = "chapter-one" and FormatJson(m.requests) = "[""series-root""]" and m.vodDetailSeasons[0].episodes[0].posterUrl = "episode-art")
     HandleVodDetailKey("down")
     HandleVodDetailKey("OK")
     retired = m.detailTask
@@ -79,7 +79,7 @@ sub Main()
     HandleVodDetailKey("OK")
     current = m.detailTask
     if current <> invalid then OnVodDetailResp(Reply(current,{assetData:{contentId:"season-two",simpleProgramList:[{contentId:"chapter-two"},{contentId:"blocked-chapter",restricted:"1"}]}}))
-    check_value("The owned season publishes only eligible chapters", true, current <> invalid and m.vodDetailRegion = "episodes" and m.vodDetailSeasons[1].episodes.Count() = 1 and m.vodDetailSeasons[1].episodes[0].contentId = "chapter-two")
+    check_value("The owned season publishes only eligible chapters", true, current <> invalid and m.vodDetailRegion = "episodes" and m.vodDetailSeasons[1].episodes.Count() = 1 and m.vodDetailSeasons[1].episodes[0].contentId = "chapter-two" and m.vodDetailSeasons[1].episodes[0].posterUrl = "series-art")
     if current <> invalid
         HandleVodDetailKey("OK")
         StartVodDetailPlayback()
