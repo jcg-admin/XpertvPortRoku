@@ -99,7 +99,7 @@ def apply(root, sheets, summary):
                  "ni obligaciones. No se adjudica producto, PBI ni dispositivo."),
     }
     summary["modular_completion"] = {
-        state: sum(row[2] == state for row in rows) for state in STATES
+        state: sum(row[2] == state for row in rows) for state in sorted(STATES)
     }
     summary["modular_completion"]["parents_with_residual"] = len({row[1] for row in rows})
     for row in rows:
