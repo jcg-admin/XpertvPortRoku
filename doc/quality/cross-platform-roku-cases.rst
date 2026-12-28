@@ -43,10 +43,10 @@ ejecutar el nodo Video en Roku físico.
        segmento presente, HTTP 404 y restauración con SHA y PTS iguales.
      - La restauración usa un sondeo nuevo, no el mismo nodo Video.
    * - live-409-diagnostics
-     - Mantener separado el concepto de estado HTTP, error de
-       transporte y respuesta no válida.
-     - No se acreditó HTTP 409 como conflicto de sesión específico
-       del proveedor ni se incorporó una política automática.
+     - Un HTTP 409 sintético se presenta como conflicto HTTP,
+       distinto de falta de conexión o cuerpo inválido.
+     - No se acreditó un conflicto de sesión específico del proveedor
+       ni se cambió la política de reintentos o recuperación.
    * - live-replaced-channel-scenario
      - node/run_live_channel_notice.mjs y
        node/run_live_warm_origin_retry.mjs comprueban el rechazo de
