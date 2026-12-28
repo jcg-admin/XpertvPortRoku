@@ -63,5 +63,16 @@ sub Main()
     check_value("Leaving detail closes its warning", true, current.close and m.vodDetailWarning = invalid)
     OnVodDetailWarning(WarningEvent(current, "buttonSelected", 0))
     check_value("Leaving detail prevents queued confirmation", 0, m.starts)
+    if IncludeProbeClose()
+        ResetWarning()
+        probe = {control:"RUN",UnobserveField:RecordUnobserve}
+        m.detailProbeTask = probe
+        CloseVodDetail()
+        check_value("Closing a detail retires its probe and restores catalog focus", true, m.detailProbeTask = invalid and probe.control = "STOP" and probe.removed = "probeResult" and m.top.focused)
+    end if
     print "FAILURES="; m.failures
+end sub
+
+sub RecordUnobserve(field as String)
+    m.removed = field
 end sub
