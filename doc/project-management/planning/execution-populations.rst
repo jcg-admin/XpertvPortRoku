@@ -75,3 +75,24 @@ siete respuestas 404 esperadas en controles de falla; no son 55 casos
 ni se suman a las cohortes Desktop. Las salidas no acreditan el
 decodificador ni los eventos de un Roku, la ejecución productiva, el
 despliegue o una revisión posterior.
+
+Windows x64: repetición integral incompleta en 7b58ca63
+-----------------------------------------------------
+
+Dirección informó siete de once suites con 182 de 362 aserciones
+``PASS`` y salida global 1 con Node 22.16.0, brs 0.45.0 y
+BSC 0.73.9. Las 180 restantes no emitieron aserciones:
+``playback_transitions`` (31), ``session_ownership`` (46),
+``session_delivery`` (64) y ``audio_ownership`` (39).
+El diagnóstico espera las bitácoras originales. No hay adjudicación de
+fallas funcionales, ni cambio de totales de campañas, ni ampliación de
+la cualificación multimedia de cuatro formatos registrada arriba.
+
+Las cuatro suites sin resultados preparan un árbol local del reproductor
+y comparten ``player_host.brs``, ``player_events.brs`` y la carga
+de ``active_cases.brs``. ``session_delivery`` también requiere una
+línea ``SESSION_RESULTS`` del control ``bridge_transport``.
+Para cotejar el incidente conserva salida global, códigos, bitácoras por
+suite y las huellas del arnés. Un código cero sin aserciones no acredita
+un resultado. Guarda el worktree original sin alterarlo y haz cualquier
+reproducción en otra copia del mismo corte.

@@ -22,6 +22,10 @@ Actividades al 12 de diciembre de 2026
    Las 55 solicitudes fueron por loopback; esta cohorte no se suma
    a Desktop ni acredita Roku físico o una revisión posterior.
 
+   La repetición integral Windows de BrightScript en ``7b58ca63``
+   quedó incompleta según Dirección: 182 PASS reportados y 180 sin
+   aserción. Bitácoras pendientes; no son 180 fallas funcionales.
+
 Base de trabajo
 ---------------
 

@@ -66,6 +66,14 @@ rama ni volver a entregar los bundles ya integrados. La verificación
 Windows de ese corte se conserva por separado y no autoriza
 construcción, promoción ni distribución.
 
+Dirección confirmó como nueva punta integrada y publicada
+``a125877b8920fcedec143e87ebdf57d3feb64839`` en la misma rama, con
+árbol limpio y controles Git aprobados. Los seis bundles de la
+confirmación comprenden los 83 commits posteriores a ``7b58ca63``;
+Coordinación cotejó ese intervalo y su ascendencia en Git local.
+No se transfieren a la punta los resultados nativos de cortes anteriores.
+
+
 Contraste local con referencias Roku
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
