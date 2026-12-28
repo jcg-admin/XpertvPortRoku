@@ -206,6 +206,39 @@ class OwnedSourceStageTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid owned product transport"):
                 self.prepare(Path(tmp) / "stage")
 
+    def move_fixture_transport(self):
+        old = "components/Tasks/PortalRequestTask"
+        new = "components/portal/PortalRequestTask"
+        for suffix in (".brs", ".xml"):
+            self.files[new + suffix] = self.files.pop(old + suffix).replace(
+                old.encode(), new.encode())
+
+    def test_functional_layout_stages_portal_and_excludes_bridge(self):
+        self.move_fixture_transport()
+        for suffix in (".brs", ".xml"):
+            self.files["components/bridge/BridgeTask" + suffix] = b"excluded"
+        self.files["components/playback/audio/TsAudioProxy.brs"] = b'address = "127.0.0.1"'
+        with tempfile.TemporaryDirectory() as tmp:
+            report = self.prepare(Path(tmp) / "stage")
+        self.assertIn("components/portal/PortalRequestTask.xml", report["files"])
+        self.assertIn("components/playback/audio/TsAudioProxy.brs", report["files"])
+        self.assertFalse(any(name.startswith("components/bridge/") for name in report["files"]))
+        self.assertFalse(report["package_generated"])
+
+    def test_mixed_or_duplicate_transport_paths_are_rejected(self):
+        old = "components/Tasks/PortalRequestTask"
+        new = "components/portal/PortalRequestTask"
+        historical = {old + ext: self.files[old + ext] for ext in (".brs", ".xml")}
+        self.move_fixture_transport()
+        with tempfile.TemporaryDirectory() as tmp:
+            self.files[old + ".brs"] = historical[old + ".brs"]
+            with self.assertRaisesRegex(ValueError, "Ambiguous owned product transport"):
+                self.prepare(Path(tmp) / "mixed")
+            self.files.update(historical)
+            with self.assertRaisesRegex(ValueError, "Ambiguous owned product transport"):
+                self.prepare(Path(tmp) / "duplicate")
+        self.assertIn(new + ".xml", self.files)
+
     def invoke_cli(self, output, proof):
         args = ["prepare_sources.py", "--revision", self.revision, "--proof", str(proof), str(output)]
         with patch("sys.argv", args), patch.object(candidate, "git", self.git_tree), \
