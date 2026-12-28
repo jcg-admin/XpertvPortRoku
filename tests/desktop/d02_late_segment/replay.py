@@ -53,6 +53,9 @@ def main():
                else "        private static Dictionary<string, string> ToStrDict")
     fragment = policy + response + extract(
                        "        private static bool IsHlsSessionCurrent", hls_end)
+    fragment = (fragment.replace("DateTime.UtcNow", "FixtureUtcNow")
+                .replace("Thread.Sleep(40)", "WaitForFixtureFile(40)")
+                .replace("Stopwatch.StartNew(); // HLS elapsed", "StartFixtureFileClock();"))
     reader = src.with_name("BridgeHlsFileReads.cs")
     if reader.is_file():
         shared_reads = reader.read_text(encoding="utf-8-sig")
@@ -84,11 +87,13 @@ def main():
     fragment += (
         "private void SendStartup(Stream ns, long owner, string sid, Action<string> present = null) {\n"
         + 'const string enc = "test", title = "fixture", playUrl = "fixture";\n'
-        + 'var operations = new StartupPresentation { Label = present ?? (_ => {}) };\n'
+        + "var operations = new StartupPresentation { Label = (label, current) => { if (present != null) present(label); } };\n"
         + 'var ser = new StartupSerializer(); var budget = Stopwatch.StartNew();\n'
         + text[success_start:success_end] + "\n"
         + "}\n"
     )
+    if "private bool IsSessionPresentationCurrent(" in text:
+        fragment += extract("        private bool IsSessionPresentationCurrent(", "        private bool CanStart(")
     launch_line = next(line.strip() for line in text.splitlines()
                        if "operations.Launch(" in line and "&& CanStart(owner, budget)" in line)
     launch_expression = launch_line.removeprefix("if (").split(" && CanStart(owner, budget)", 1)[0]

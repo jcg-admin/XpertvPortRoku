@@ -172,7 +172,7 @@ internal sealed partial class Replay
 
     private sealed class StartupPresentation
     {
-        public Action<string> Label;
+        public Action<string, Func<bool>> Label;
         public Func<System.Diagnostics.Stopwatch, long> ResponseElapsedMilliseconds;
         public void Log(string label) { }
     }
@@ -252,6 +252,37 @@ internal sealed partial class Replay
         Check(effects == 3 && bridge.activeFfmpeg == null && bridge.activeSid == null &&
             bridge.sessionEpoch == 8L,
             "Form shutdown stops listening before detached producer disposal");
+    }
+
+    private int fixtureElapsed;
+    private Action<int> onFixtureWait;
+
+    private DateTime FixtureUtcNow
+    {
+        get { return onFixtureWait == null ? DateTime.UtcNow :
+            new DateTime(2020, 1, 1).AddMilliseconds(-fixtureElapsed); }
+    }
+
+    private void WaitForFixtureFile(int delay)
+    {
+        if (onFixtureWait == null) Thread.Sleep(delay);
+        else
+        {
+            fixtureElapsed += delay;
+            onFixtureWait(fixtureElapsed);
+        }
+    }
+
+    private void CheckFileWaitBudget()
+    {
+        onFixtureWait = elapsed => { if (elapsed >= 6000) activeExited = true; };
+        using (var response = new MemoryStream())
+        {
+            HandleHlsFile(response, "/hls/same/missing.ts");
+            Check(fixtureElapsed == 4000 &&
+                Encoding.ASCII.GetString(response.ToArray()).StartsWith("HTTP/1.1 404 "),
+                "Backward wall clock does not extend the four-second HLS wait");
+        }
     }
 
     private static int Main()
@@ -344,6 +375,7 @@ internal sealed partial class Replay
             CheckAbandonedStartup(true);
             CheckAbandonedStartup(false);
             CheckStartupPresentationFailure();
+            new Replay { activeDir = former }.CheckFileWaitBudget();
             CheckExceptionalLaunch(true);
             CheckExceptionalLaunch(false);
 
