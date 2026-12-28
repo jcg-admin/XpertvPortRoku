@@ -32,7 +32,7 @@ try {
   assert.equal(result.stderr, "");
   console.log(result.stdout.trim());
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((row) => row[1]);
-  assert.equal(outcomes.length, 5);
+  assert.equal(outcomes.length, 11);
   assert.equal(outcomes.filter((mark) => mark === "FAIL").length, phase === "red" ? 2 : 0);
 } finally {
   rmSync(lab, {recursive: true, force: true});
