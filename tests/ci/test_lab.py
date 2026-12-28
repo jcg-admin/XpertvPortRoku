@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -34,25 +35,29 @@ class PrivateLabTests(unittest.TestCase):
         self.evidence.touch()
         self.contract.touch()
         self.trace = self.root / "calls.txt"
+        self.argv_trace = self.root / "argv.txt"
         self.python = self.root / "python fixture"
         self.python.write_text(
             '#!/bin/sh\nprintf "%s\\n" "${7-}" >> "$TRACE"\n'
+            'printf "%s\\n" "$2" "$3" >> "$ARGV_TRACE"\n'
             '[ "${FAIL_LAB-}" != yes ] || { printf \'{"admitted":false}\\n\'; exit 8; }\n'
             'printf \'{"admitted":true}\\n\'\n', encoding="utf-8", newline="\n")
         self.python.chmod(0o755)
         (self.repo / "build/roku/plan_package.sh").write_text(
             '#!/bin/sh\nprintf "%s\\n" "$1" >> "$TRACE"\n'
+            'if [ "$1" = package ]; then printf "%s\\n" "$3" "$4" "$6" >> "$ARGV_TRACE"; fi\n'
             '[ "${FAIL_PACKAGING-}" != yes ] || { printf \'{"admitted":false}\\n\'; exit 7; }\n'
             'if [ "$1" = package ]; then printf \'{"fake_recipe":true}\\n\';\n'
             'else printf \'{"admitted":true}\\n\'; fi\n', encoding="utf-8", newline="\n")
 
-    def invoke(self, output=None, **changes):
+    def invoke(self, output=None, evidence=None, contract=None, **changes):
         env = {key: value for key, value in os.environ.items()
                if key != "XPR_EXECUTION_LANE"}
-        env.update(PYTHON=str(self.python), TRACE=str(self.trace), XPR_EXECUTION_LANE="private")
+        env.update(PYTHON=str(self.python), TRACE=str(self.trace),
+                   ARGV_TRACE=str(self.argv_trace), XPR_EXECUTION_LANE="private")
         env.update(changes)
         return subprocess.run(
-            ["sh", self.script, REVISION, self.evidence, self.contract, DIGEST,
+            ["sh", self.script, REVISION, evidence or self.evidence, contract or self.contract, DIGEST,
              self.out if output is None else output],
             cwd=self.root, env=env, capture_output=True, timeout=10,
         )
@@ -98,3 +103,68 @@ class PrivateLabTests(unittest.TestCase):
             self.skipTest("Symbolic links unavailable")
         self.assertEqual(self.invoke(alias / "inside.zip").returncode, 2)
         self.assertFalse(self.trace.exists())
+
+    def windows_model(self):
+        tools = self.root / "fake Git Bash tools"
+        tools.mkdir()
+        (tools / "uname").write_text("#!/bin/sh\nprintf MINGW64_NT\n", encoding="utf-8")
+        (tools / "cygpath").write_text(
+            f"#!{sys.executable}\n"
+            "from pathlib import PureWindowsPath, Path\n"
+            "import os,sys\n"
+            "mode, marker, arg = sys.argv[1:]\n"
+            "assert marker == '--'\n"
+            "root = Path(os.environ['MODEL_ROOT'])\n"
+            "if arg.startswith(('D:', 'd:')):\n"
+            "    path = root.joinpath(*PureWindowsPath(arg).parts[1:])\n"
+            "else:\n"
+            "    path = Path(arg).absolute()\n"
+            "print(path.as_posix() if mode == '-au' else 'D:/' + path.relative_to(root).as_posix())\n",
+            encoding="utf-8",
+        )
+        for tool in tools.iterdir():
+            tool.chmod(0o755)
+        return dict(PATH=str(tools) + os.pathsep + os.environ["PATH"], MODEL_ROOT=str(self.root))
+
+    def test_git_bash_native_paths_preserve_arguments_and_gate_codes(self):
+        env = self.windows_model()
+        env["PYTHON"] = r"D:\python fixture"
+        evidence = r"D:\private custody\gate evidence.json"
+        contract = r"D:\private custody\construction contract.json"
+        for output in (r"D:\private custody\XuperTV-Roku-2.0.57.zip",
+                       "D:/private custody/XuperTV-Roku-2.0.57.zip", self.out):
+            with self.subTest(output=output):
+                result = self.invoke(output, evidence=evidence, contract=contract, **env)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(self.trace.read_text().splitlines(),
+                                 ["check-authority", "supervised_lab", "package"])
+                self.assertEqual(self.argv_trace.read_text().splitlines(), [
+                    "D:/checkout with spaces/build/roku/verify_qualification_gate.py",
+                    "D:/private custody/gate evidence.json",
+                    "D:/private custody/gate evidence.json",
+                    "D:/private custody/construction contract.json",
+                    "D:/private custody/XuperTV-Roku-2.0.57.zip",
+                ])
+                self.trace.unlink()
+                self.argv_trace.unlink()
+        for key, code, stages in (("FAIL_PACKAGING", 7, ["check-authority"]),
+                                  ("FAIL_LAB", 8, ["check-authority", "supervised_lab"])):
+            result = self.invoke(output, evidence=evidence, contract=contract,
+                                 **env, **{key: "yes"})
+            self.assertEqual(result.returncode, code, result.stderr)
+            self.assertEqual(self.trace.read_text().splitlines(), stages)
+            self.trace.unlink()
+
+    def test_git_bash_refuses_unsafe_paths_before_gate(self):
+        env = self.windows_model()
+        for output, reason in (
+            (r"D:relative.zip", "Usage:"),
+            (r"\\server\share\lab.zip", "Usage:"),
+            (r"D:\checkout with spaces\inside.zip", "outside the checkout"),
+            ("D:\\private custody\\", "Usage:"),
+        ):
+            with self.subTest(output=output):
+                result = self.invoke(output, **env)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(reason.encode(), result.stderr)
+                self.assertFalse(self.trace.exists())
