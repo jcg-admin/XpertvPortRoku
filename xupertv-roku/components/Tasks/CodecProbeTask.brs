@@ -256,18 +256,28 @@ function ReadHlsDeclaredCodecs(descriptor as String) as String
     quoted = false
     start = 1
     declared = ""
+    hasResolution = false
     for cursor = 1 to Len(descriptor) + 1
         character = Mid(descriptor, cursor, 1)
         if character = quote then quoted = not quoted
         if not quoted and (character = "," or character = "")
             field = Mid(descriptor, start, cursor - start).Trim()
             equals = Instr(1, field, "=")
-            if equals > 0 and Left(field, equals - 1).Trim() = "CODECS"
+            name = ""
+            if equals > 0 then name = Left(field, equals - 1).Trim()
+            if name = "CODECS"
                 if declared <> "" then return ""
                 value = Mid(field, equals + 1)
                 if Len(value) < 3 or Left(value, 1) <> quote or Right(value, 1) <> quote then return ""
                 declared = Mid(value, 2, Len(value) - 2)
                 if Instr(1, declared, quote) > 0 then return ""
+            else if name = "RESOLUTION"
+                if hasResolution then return ""
+                dimensionPattern = CreateObject("roRegex", "^0*[1-9][0-9]*x0*[1-9][0-9]*$", "")
+                if not dimensionPattern.IsMatch(Mid(field, equals + 1)) then return ""
+                hasResolution = true
+            else if field = "RESOLUTION"
+                return ""
             end if
             start = cursor + 1
         end if
