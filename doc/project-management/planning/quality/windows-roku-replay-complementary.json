@@ -1,0 +1,158 @@
+{
+  "record": "XPR-WIN-7B58CA63-BRS-COMPLEMENTARY",
+  "revision": "7b58ca63303d3269d218d1db26f7876a247f827b",
+  "scope": "historical_windows_brs_experimental",
+  "previous_record": "XPR-WIN-7B58CA63-ROKU-REPLAY-REPORTED",
+  "source_attribution": "DIRECTION_ARCHIVE_RECEIPT_AND_REPLAY_ASSERTIONS",
+  "source_message": "Sentinel_5ad5162b2b90819185267ea246c1731b",
+  "archive": {
+    "name": "xpr-windows-7b58ca63-brs-portability-verification.zip",
+    "sha256": "3d623936188808d58fa1c01c06e377f3132dc23c4c3c251642fc85a718d480b7",
+    "bytes": 16409,
+    "entries_crc_verified": 43,
+    "library_file_id": "libfile_14ec0c41b0f881918631b64c9fdaec9a"
+  },
+  "experimental_dependency": {
+    "brs": "0.45.0",
+    "original_sha256": "c4ec4c070d07d89b2cefc4834917e525b8d4fc87978ea29cbc04315b1bc81858",
+    "modified_sha256": "5955151c0faad8dc11ae8873a1361aab5f38b10245e7c323af690f98700a57c8",
+    "single_change_independently_reconstructed": true,
+    "versioned_adapter": false
+  },
+  "isolated_discovery": {
+    "red_group": "PASS",
+    "red_custom": "FAIL",
+    "red_exit": 0,
+    "green_group": "PASS",
+    "green_custom": "PASS",
+    "green_exit": 0
+  },
+  "original_run": {
+    "pass": 182,
+    "not_run": 180,
+    "suites": {
+      "audio": {
+        "assertions_passed": 19,
+        "state": "PASS",
+        "child_exit_code": 0,
+        "log_sha256": "532d9bbdecd82bc73a73eefd199d9b4db71329fb3a10cc5a0d55a4deb59a65b5",
+        "matches_independent_linux_assertions": true
+      },
+      "manifest": {
+        "assertions_passed": 12,
+        "state": "PASS",
+        "child_exit_code": 0,
+        "log_sha256": "237912d6c87c50415fb276ba4fd01d9aafb9a932323b78099d959921ab8731a7",
+        "matches_independent_linux_assertions": true
+      },
+      "manifest_window": {
+        "assertions_passed": 48,
+        "state": "PASS",
+        "child_exit_code": 0,
+        "log_sha256": "8915586cd707c9e608ec84ba1f3fab56d64a1ad543c723cda5a2761f45f5d103",
+        "matches_independent_linux_assertions": true
+      },
+      "bridge_transport": {
+        "assertions_passed": 35,
+        "state": "PASS",
+        "child_exit_code": 0,
+        "log_sha256": "b88f87e23471b2122ed7da065b87c980e2ca9cc1e6d2a902d812ce74824e06f0",
+        "matches_independent_linux_assertions": true
+      },
+      "track_selection": {
+        "assertions_passed": 35,
+        "state": "PASS",
+        "child_exit_code": 0,
+        "log_sha256": "6ab4d1fa037cf2905d7598708d35edf14442be82cf4a3b24aca4a7cd5511b9a2",
+        "matches_independent_linux_assertions": true
+      },
+      "codec_capabilities": {
+        "assertions_passed": 23,
+        "state": "PASS",
+        "child_exit_code": 0,
+        "log_sha256": "2d60d5db563b6e9c8278ccbbac0cf2e0535c9f2bdbe6dedb73d33c8fcf508e3e",
+        "matches_independent_linux_assertions": true
+      },
+      "audio_language_priority": {
+        "assertions_passed": 10,
+        "state": "PASS",
+        "child_exit_code": 0,
+        "log_sha256": "8ee2c86bf02b08f6778287f7d412a1421848e22bf9d186db5c543b9ee582e4a2",
+        "matches_independent_linux_assertions": true
+      },
+      "playback_transitions": {
+        "assertions_passed": 0,
+        "state": "NOT_RUN",
+        "child_exit_code": 0,
+        "log_sha256": "fc8399cb2a8a82f702f88eab2159e94d48d93b76ea491a029f26cd29162d6608",
+        "matches_independent_linux_assertions": false
+      },
+      "session_ownership": {
+        "assertions_passed": 0,
+        "state": "NOT_RUN",
+        "child_exit_code": 0,
+        "log_sha256": "fc8399cb2a8a82f702f88eab2159e94d48d93b76ea491a029f26cd29162d6608",
+        "matches_independent_linux_assertions": false
+      },
+      "session_delivery": {
+        "assertions_passed": 0,
+        "state": "NOT_RUN",
+        "child_exit_code": 0,
+        "log_sha256": "fc8399cb2a8a82f702f88eab2159e94d48d93b76ea491a029f26cd29162d6608",
+        "matches_independent_linux_assertions": false
+      },
+      "audio_ownership": {
+        "assertions_passed": 0,
+        "state": "NOT_RUN",
+        "child_exit_code": 0,
+        "log_sha256": "fc8399cb2a8a82f702f88eab2159e94d48d93b76ea491a029f26cd29162d6608",
+        "matches_independent_linux_assertions": false
+      }
+    },
+    "aggregate_status": "INCOMPLETE",
+    "aggregate_exit_from_direction": 1
+  },
+  "complementary_run": {
+    "pass": 180,
+    "suites": {
+      "playback_transitions": {
+        "assertions_passed": 31,
+        "state": "PASS",
+        "child_exit_code": 0,
+        "log_sha256": "bf4ea9ecffa9146b7c4c4963f1bc84fa1da1714b133fe8cc4bf3e819acd26f64",
+        "matches_independent_linux_assertions": true
+      },
+      "session_ownership": {
+        "assertions_passed": 46,
+        "state": "PASS",
+        "child_exit_code": 0,
+        "log_sha256": "9855cf5fb05610621d5b4cd492c4f7fa5e5e2435ce833778b416ab297349c345",
+        "matches_independent_linux_assertions": true
+      },
+      "session_delivery": {
+        "assertions_passed": 64,
+        "state": "PASS",
+        "child_exit_code": 0,
+        "log_sha256": "f311a6533e9c54caad8199ff107123c88715bdc33ac27698c34f6241031dfdea",
+        "matches_independent_linux_assertions": true
+      },
+      "audio_ownership": {
+        "assertions_passed": 39,
+        "state": "PASS",
+        "child_exit_code": 0,
+        "log_sha256": "5be2ec9c4ca6832669ca0969a54ab4143bb6d498b65ee6ffcd65f13dd26ad355",
+        "matches_independent_linux_assertions": true
+      }
+    },
+    "original_cases_recounted": 0
+  },
+  "accumulated_distinct_assertions": 362,
+  "single_complete_run": false,
+  "independent_linux_assertions_matched": 362,
+  "historical_windows_reexecuted_by_coordination": false,
+  "product_source_hashes_in_new_archive": false,
+  "versioned_adapter_windows_revalidation": "NOT_RUN",
+  "successor": "REVALIDATION_REQUIRED",
+  "production_build": "NOT_RUN",
+  "physical_roku": "NOT_RUN"
+}
