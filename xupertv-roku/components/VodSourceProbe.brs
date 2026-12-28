@@ -9,7 +9,11 @@ sub PlayVodUrl()
     m.vodUrlHeaders = variant.urlHeaders
     m.vodHeaders = variant.headers
     m.vodDuration = variant.duration
-    if SafeStr(variant.codec) <> "" then m.top.detectedVideoCodec = SafeStr(variant.codec)
+    ' La variante admitida aporta únicamente su propio indicio de códec.
+    ' Los formatos observados se publican cuando el nuevo Video los confirma.
+    m.top.detectedVideoCodec = SafeStr(variant.codec)
+    m.top.detectedVideoFormat = ""
+    m.top.detectedAudioFormat = ""
     if m.vodAltProbeDeadline <> invalid then RetireVodAlternateProbeDeadline()
     retiredProbe = m.probeTask
     m.probeTask = invalid
