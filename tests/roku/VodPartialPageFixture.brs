@@ -7,11 +7,16 @@ end function
 function SameTask(other as Object) as Boolean
     return m.identifier = other.identifier
 end function
-sub Observe(field as String, callback as String)
+function Observe(field as String, callback as String) as Boolean
+    return m.deniedField <> field
+end function
+sub Unobserve(field as String)
+    m.detached.Push(field)
 end sub
 function Api_OpTask(operation as String, args as Object) as Object
     m.requests.Push(args.page)
-    return {identifier:m.requests.Count(), IsSameNode:SameTask, ObserveField:Observe}
+    m.latestTask = {identifier:m.requests.Count(), deniedField:m.deniedField, control:"INIT", detached:[], IsSameNode:SameTask, ObserveField:Observe, UnobserveField:Unobserve}
+    return m.latestTask
 end function
 function Api_ParseOp(data as Dynamic) as Dynamic
     return data
@@ -76,6 +81,7 @@ sub PreparePage()
     m.vodRetryInFlight = false
     m.itemTask = invalid
     m.requests = []
+    m.deniedField = ""
     LoadVodPage(2)
 end sub
 sub Main()
@@ -133,6 +139,7 @@ sub Main()
     CheckEmptyCatalogRetry()
     CheckPartialBackFocus()
     CheckFilterDuringPartialRetry()
+    CheckPageObserverFailures()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -467,4 +474,37 @@ sub CheckInconsistentFirstPage()
     LoadVodPage(1)
     OnVodPageResp(EventFor(m.itemTask, {assetList:[],totalSize:0}))
     check_value("An explicitly empty first page still settles normally", true, m.gridState = "empty" and m.vodPage = 1 and m.items.Count() = 0 and not m.vodLoadingMore)
+end sub
+
+sub CheckPageObserverFailures()
+    for each field in ["rawResp", "error"]
+        PreparePage()
+        m.rawItems = []
+        m.items = []
+        m.vodPage = 0
+        m.vodTotal = 0
+        m.gridState = "loading"
+        m.deniedField = field
+        LoadVodPage(1)
+        unavailable = m.latestTask
+        check_value("First page shows an error when " + field + " registration fails", true, m.gridState = "error" and not m.vodLoadingMore and m.itemTask = invalid)
+        check_value("First page detaches and stops after failed " + field + " registration", true, unavailable.control = "STOP" and unavailable.detached.Count() = 2)
+        OnVodPageResp(EventFor(unavailable, {assetList:[{contentId:"stale"}],totalSize:1}))
+        check_value("Rejected initial owner cannot publish: " + field, true, m.rawItems.Count() = 0 and m.vodPage = 0)
+
+        PreparePage()
+        OnVodPageError(EventFor(m.itemTask, "timeout_20s"))
+        m.deniedField = field
+        RetryFailedVodPage()
+        unavailable = m.latestTask
+        check_value("Failed retry registration preserves visible results: " + field, true, not m.vodLoadingMore and not m.vodRetryInFlight and m.itemTask = invalid and m.vodFailedPage = 2 and m.vodPage = 1 and m.items.Count() = 2 and m.items[m.gridIdx].contentId = "B" and m.rowOffset = 3 and m.vodFilter = "all")
+        check_value("Retry detaches and stops after failed " + field + " registration", true, unavailable.control = "STOP" and unavailable.detached.Count() = 2)
+        m.deniedField = ""
+        RetryFailedVodPage()
+        OnVodPageResp(EventFor(unavailable, {assetList:[{contentId:"stale"}],totalSize:3}))
+        if m.itemTask <> invalid
+            OnVodPageResp(EventFor(m.itemTask, {assetList:[{contentId:"fresh"}],totalSize:3}))
+        end if
+        check_value("Only the newly observed retry can append: " + field, true, FormatJson(m.requests) = "[2,2,2]" and m.vodPage = 2 and m.rawItems.Count() = 3 and m.rawItems[2].contentId = "fresh" and m.items[m.gridIdx].contentId = "B" and not m.vodLoadingMore)
+    end for
 end sub
