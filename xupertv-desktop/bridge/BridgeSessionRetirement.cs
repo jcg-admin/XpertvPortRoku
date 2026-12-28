@@ -16,7 +16,7 @@ namespace XuperTvBridge
             lock (procLock)
             {
                 // La comprobación y el cambio de propietario son atómicos.
-                if (!CanReplaceSession(running, sessionEpoch, admissionEpoch, activeSid, expectedSid))
+                if (!BridgeSessionPolicy.CanReplaceSession(running, sessionEpoch, admissionEpoch, activeSid, expectedSid))
                     return -1;
                 if (owner.HasValue && owner.Value != sessionEpoch) return sessionEpoch;
                 if (!owner.HasValue) sessionEpoch++;

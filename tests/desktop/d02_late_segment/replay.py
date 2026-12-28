@@ -40,8 +40,12 @@ def main():
     session = src.with_name("BridgeSessionPolicy.cs")
     if session.is_file():
         policies = session.read_text(encoding="utf-8-sig")
-        policy_start = policies.index("        private static bool IsCurrentOwner")
-        policy = policies[policy_start:policies.rindex("\n    }")] + "\n"
+        standalone = "    internal static class BridgeSessionPolicy"
+        if standalone in policies:
+            policy = policies[policies.index(standalone):policies.rindex("\n}")] + "\n"
+        else:
+            policy_start = policies.index("        private static bool IsCurrentOwner")
+            policy = policies[policy_start:policies.rindex("\n    }")] + "\n"
     else:
         policy = extract("        private static bool IsCurrentOwner", encoder_boundary)
     hls_end = ("        private static string GetBridgeTempRoot" if "        private static string GetBridgeTempRoot" in text

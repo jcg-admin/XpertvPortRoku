@@ -25,7 +25,11 @@ def main():
     response = (bridge / "BridgeHttpResponse.cs").read_text(encoding="utf-8-sig")
     response = response[response.index("        private static bool SendJson"):response.rindex("\n    }")]
     policy = (bridge / "BridgeSessionPolicy.cs").read_text(encoding="utf-8-sig")
-    policy = policy[policy.index("        private static bool IsCurrentOwner"):policy.rindex("\n    }")]
+    standalone = "    internal static class BridgeSessionPolicy"
+    if standalone in policy:
+        policy = policy[policy.index(standalone):policy.rindex("\n}")]
+    else:
+        policy = policy[policy.index("        private static bool IsCurrentOwner"):policy.rindex("\n    }")]
     program = output / "FailureTail.cs"
     program.write_text(
         "using System; using System.IO; using System.Text; internal sealed partial class Replay {\n"

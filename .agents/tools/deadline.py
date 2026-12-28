@@ -140,8 +140,12 @@ else:
             member = "private void ObserveTranscodeExit("
         session += callbacks[callbacks.index(member):callbacks.rindex("\n    }")]
     policy_source = retirement.with_name("BridgeSessionPolicy.cs").read_text(encoding="utf-8")
-    policy = policy_source[policy_source.index("private static bool IsCurrentOwner("):
-                           policy_source.rindex("\n    }")]
+    standalone = "    internal static class BridgeSessionPolicy"
+    if standalone in policy_source:
+        policy = policy_source[policy_source.index(standalone):policy_source.rindex("\n}")]
+    else:
+        policy = policy_source[policy_source.index("private static bool IsCurrentOwner("):
+                               policy_source.rindex("\n    }")]
     readiness_source = retirement.with_name("BridgeHlsReadiness.cs").read_text(encoding="utf-8")
     readiness = readiness_source[readiness_source.index("internal static class BridgeHlsReadiness"):]
     program = (PROGRAM[:PROGRAM.index("// SESSION")] + session + kill + policy

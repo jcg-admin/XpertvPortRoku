@@ -425,7 +425,7 @@ namespace XuperTvBridge
                                     ? (long?)null : operations.ResponseElapsedMilliseconds(budget);
                                 lock (procLock)
                                 {
-                                    return CanSendSessionResponse(running, sessionEpoch,
+                                    return BridgeSessionPolicy.CanSendSessionResponse(running, sessionEpoch,
                                         owner, activeSid, sid, observed ?? budget.ElapsedMilliseconds);
                                 }
                             };
@@ -454,7 +454,7 @@ namespace XuperTvBridge
             {
                 lock (procLock)
                 {
-                    return IsCurrentOwner(running, sessionEpoch, owner);
+                    return BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner);
                 }
             });
         }
@@ -463,8 +463,8 @@ namespace XuperTvBridge
         {
             lock (procLock)
             {
-                return IsCurrentOwner(running, sessionEpoch, owner) &&
-                    IsSessionBudgetAvailable(budget.ElapsedMilliseconds);
+                return BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner) &&
+                    BridgeSessionPolicy.IsSessionBudgetAvailable(budget.ElapsedMilliseconds);
             }
         }
 
@@ -530,7 +530,7 @@ namespace XuperTvBridge
 
             lock (procLock)
             {
-                if (!IsCurrentOwner(running, sessionEpoch, owner)) return false;
+                if (!BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner)) return false;
             }
             Log(string.Format("Timeout esperando primer segmento ({0})", enc));
             return false;
@@ -585,7 +585,7 @@ namespace XuperTvBridge
             {
                 lock (procLock)
                 {
-                    if (!IsCurrentOwner(running, sessionEpoch, owner) ||
+                    if (!BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner) ||
                         !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow)) break;
                 }
                 Thread.Sleep(40);
@@ -593,7 +593,7 @@ namespace XuperTvBridge
             bool expired;
             lock (procLock)
             {
-                expired = !IsCurrentOwner(running, sessionEpoch, owner) ||
+                expired = !BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner) ||
                     !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow);
             }
             if (expired || !File.Exists(full))
@@ -632,7 +632,7 @@ namespace XuperTvBridge
             // procLock across a network write to a potentially slow client.
             lock (procLock)
             {
-                expired = !IsCurrentOwner(running, sessionEpoch, owner) ||
+                expired = !BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner) ||
                     !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow);
             }
             if (expired)
@@ -659,7 +659,7 @@ namespace XuperTvBridge
         {
             lock (procLock)
             {
-                return IsCurrentOwner(running, sessionEpoch, owner) &&
+                return BridgeSessionPolicy.IsCurrentOwner(running, sessionEpoch, owner) &&
                     IsHlsSessionCurrent(activeSid, activeDir, sid, directory);
             }
         }
