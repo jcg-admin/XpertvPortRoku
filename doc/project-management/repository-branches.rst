@@ -94,6 +94,21 @@ Antes de habilitar la transición, Dirección debe poder cotejar:
    referencias, reescribir historia publicada ni perder evidencia.
    Si una comprobación falla, se conserva el flujo vigente.
 
+Verificación de PR no equivale a admisión
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+En la receta de PR, el delta del autor se compara contra un ancestro
+común único del destino y del commit exacto en revisión. Un resultado
+conforme no confirma que se pueda mover el destino. La prueba
+``test_public_verification.py`` conserva ambos resultados en el mismo
+repositorio temporal: el delta de una rama divergente pasa como
+revisión; intentar avance rápido sobre ese destino falla y conserva su
+SHA y el árbol limpio. La comprobación real de integración sigue
+exigiendo que la punta exacta del destino sea ancestro del candidato.
+Si cambia el destino, vuelve a fijar su SHA y a comprobar el intervalo;
+no reutilices el resultado de PR como permiso o resultado de merge.
+Véase :doc:`/engineering/bundle-integration`.
+
 Ensayo local de transición
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 

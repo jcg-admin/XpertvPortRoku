@@ -139,7 +139,7 @@ class PublicVerificationTest(unittest.TestCase):
         self.assertNotIn("plan package ", result.stdout)
         self.assertNotIn("provision.sh ", result.stdout)
 
-    def test_pull_request_checks_head_from_unique_common_base(self):
+    def test_pull_request_checks_delta_without_admitting_divergent_integration(self):
         tree = self.git("rev-parse", self.base + "^{tree}")
         target = self.git("commit-tree", tree, "-p", self.base, "-m", "Target advanced")
         result = self.run_entry(target, review=True)
@@ -147,6 +147,15 @@ class PublicVerificationTest(unittest.TestCase):
         self.assertIn("git_gate.py " + self.base + ".." + self.reviewed_head, result.stdout)
         self.assertNotIn("git_gate.py " + target, result.stdout)
         self.assertIn("plan check-plan ", result.stdout)
+
+        self.git("checkout", "-q", "--detach", target)
+        rejected = subprocess.run(
+            ["git", "merge", "--ff-only", self.reviewed_head], cwd=self.root,
+            capture_output=True, text=True, timeout=20,
+        )
+        self.assertNotEqual(rejected.returncode, 0, rejected.stdout + rejected.stderr)
+        self.assertEqual(self.git("rev-parse", "HEAD"), target)
+        self.assertEqual(self.git("status", "--porcelain"), "")
 
     def test_pull_request_rejects_platform_merge_checkout(self):
         result = self.run_entry(self.base, review=True, simulated_merge=True)
