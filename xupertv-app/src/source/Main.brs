@@ -2,6 +2,7 @@ sub Main()
     info = CreateObject("roAppInfo")
     screen = CreateObject("roSGScreen")
     m.port = CreateObject("roMessagePort")
+    if screen = invalid or m.port = invalid then return
     screen.setMessagePort(m.port)
     scene = screen.CreateScene("MainScene")
     if scene = invalid then return
