@@ -2799,7 +2799,16 @@ sub RenderVodDetail()
     else
         RenderVodPlayableDetail(g)
     end if
-    if m.vodErrorActive then RenderVodErrorPanel(g)
+    if m.vodErrorActive
+        RenderVodErrorPanel(g)
+    else if m.vodDetailLoading
+        indicator = g.CreateChild("LoadingIndicator")
+        indicator.translation = [122, 745]
+        indicator.control = "start"
+        loading = g.CreateChild("Label")
+        loading.translation = [202, 763] : loading.width = 330 : loading.height = 40
+        loading.text = "Cargando información..." : loading.font = ThemeFont(18, false) : loading.color = THEME_TEXT()
+    end if
 end sub
 sub RenderVodErrorPanel(g as Object)
     help = Help_Get(m.vodErrorCode)
@@ -2980,12 +2989,7 @@ sub RenderVodSeriesDetail(g as Object)
     episodesTitle = g.CreateChild("Label")
     episodesTitle.translation = [470, 520] : episodesTitle.width = 1240 : episodesTitle.height = 40
     episodesTitle.text = "EPISODIOS" : episodesTitle.font = ThemeFont(20, true) : episodesTitle.color = THEME_ACCENT_LT()
-    if m.vodDetailLoading
-        loading = g.CreateChild("Label")
-        loading.translation = [104, 590] : loading.width = 900 : loading.height = 48
-        loading.text = "Cargando información..." : loading.font = ThemeFont(20, false) : loading.color = THEME_MUTED()
-        return
-    end if
+    if m.vodDetailLoading then return
     if m.vodDetailSeasons.Count() = 0
         empty = g.CreateChild("Label")
         empty.translation = [104, 590] : empty.width = 1100 : empty.height = 48
