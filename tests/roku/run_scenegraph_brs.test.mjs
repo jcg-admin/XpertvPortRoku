@@ -56,6 +56,11 @@ test("rejects unsupported processor bytes without changing the supplied copy", (
         assert.equal(result.status, 2);
         assert.match(result.stderr, /Unsupported brs component processor bytes/);
         assert.equal(result.stdout, "");
+        const audit = spawnSync(process.execPath, [adapter, "--audit", copiedEntry],
+            { encoding: "utf8", timeout: 30000 });
+        assert.equal(audit.status, 2);
+        assert.match(audit.stderr, /Unsupported brs component processor bytes/);
+        assert.equal(audit.stdout, "");
         assert.equal(readFileSync(processor, "utf8"), changed);
     } finally {
         rmSync(root, {recursive: true, force: true});

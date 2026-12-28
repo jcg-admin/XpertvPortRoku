@@ -18,26 +18,42 @@ const portableRelative = `path.posix.relative(
                 path.resolve(rootDir).split(path.sep).join("/"),
                 path.resolve(xmlPath).split(path.sep).join("/"))`;
 
-function verifyAndAdapt(file) {
+function inspectProcessor(file) {
+    const load = createRequire(file);
+    const brsVersion = load("../../package.json").version;
+    const globVersion = load("fast-glob/package.json").version;
+    if (brsVersion !== "0.45.0" || globVersion !== "3.3.3") {
+        throw Error("Unsupported brs or fast-glob version");
+    }
     const bytes = readFileSync(file);
-    if (createHash("sha256").update(bytes).digest("hex") !== originalDigest) {
+    const digest = createHash("sha256").update(bytes).digest("hex");
+    if (digest !== originalDigest) {
         throw Error("Unsupported brs component processor bytes");
     }
     const code = bytes.toString("utf8");
     for (const fragment of [originalGlob, originalRelative]) {
         if (code.split(fragment).length !== 2) throw Error("Unexpected brs component processor structure");
     }
-    writeFileSync(file, code.replace(originalGlob, portableGlob).replace(originalRelative, portableRelative));
+    return { code, record: {
+        status: "VERIFIED_BYTES_ONLY", brs_version: brsVersion, fast_glob_version: globVersion,
+        component_processor_sha256: digest, adapter_execution: "NOT_RUN",
+    }};
 }
 
-function run(entry, argumentsForBrs) {
+function modulesFor(entry) {
     if (!entry || !path.isAbsolute(entry)) throw Error("Expected an absolute brs CLI entry");
     const canonical = realpathSync(entry);
     const modules = path.resolve(path.dirname(canonical), "..", "..");
     if (canonical !== path.join(modules, "brs", "bin", "cli.js")
-            || path.basename(modules) !== "node_modules" || !argumentsForBrs.length) {
-        throw Error("Expected node_modules/brs/bin/cli.js and explicit brs arguments");
+            || path.basename(modules) !== "node_modules") {
+        throw Error("Expected node_modules/brs/bin/cli.js");
     }
+    return modules;
+}
+
+function run(entry, argumentsForBrs) {
+    const modules = modulesFor(entry);
+    if (!argumentsForBrs.length) throw Error("Expected explicit brs arguments");
     const temporary = mkdtempSync(path.join(tmpdir(), "xpr-brs-xml-"));
     try {
         const copiedModules = path.join(temporary, "node_modules");
@@ -47,12 +63,8 @@ function run(entry, argumentsForBrs) {
             return true;
         }});
         const file = path.join(copiedModules, processor);
-        const load = createRequire(file);
-        if (load("../../package.json").version !== "0.45.0"
-                || load("fast-glob/package.json").version !== "3.3.3") {
-            throw Error("Unsupported brs or fast-glob version");
-        }
-        verifyAndAdapt(file);
+        const { code } = inspectProcessor(file);
+        writeFileSync(file, code.replace(originalGlob, portableGlob).replace(originalRelative, portableRelative));
         const env = Object.fromEntries(Object.entries(process.env)
             .filter(([key]) => !["NODE_PATH", "NODE_OPTIONS"].includes(key.toUpperCase())));
         const result = spawnSync(process.execPath,
@@ -68,7 +80,12 @@ function run(entry, argumentsForBrs) {
 
 try {
     const [entry, ...args] = process.argv.slice(2);
-    process.exitCode = run(entry, args);
+    if (entry === "--audit") {
+        if (args.length !== 1) throw Error("Usage: --audit ABSOLUTE_BRS_JS_ENTRY");
+        console.log(JSON.stringify(inspectProcessor(path.join(modulesFor(args[0]), processor)).record));
+    } else {
+        process.exitCode = run(entry, args);
+    }
 } catch (error) {
     console.error("SceneGraph adapter: " + error.message);
     process.exitCode = 2;

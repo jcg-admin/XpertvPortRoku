@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -31,8 +32,26 @@ def check_output(args, expected, diagnostic, env, cwd):
         raise ValueError(diagnostic)
 
 
-def restore_lot(lot, node_home, cache, output):
+def inspect_scenegraph_inputs(node, entry, env, cwd):
+    """Verifica la compatibilidad de los originales sin activar el adaptador."""
+    adapter = REPO / "tests/roku/run_scenegraph_brs.mjs"
+    result = subprocess.run([str(node), str(adapter), "--audit", str(entry)],
+                            cwd=cwd, env=env, timeout=30, check=True,
+                            capture_output=True, encoding="utf-8")
+    report = json.loads(result.stdout)
+    expected = {"status": "VERIFIED_BYTES_ONLY", "brs_version": "0.45.0",
+                "fast_glob_version": "3.3.3", "adapter_execution": "NOT_RUN"}
+    pin = report.get("component_processor_sha256") if isinstance(report, dict) else None
+    if (result.stderr or not isinstance(pin, str) or not re.fullmatch(r"[0-9a-f]{64}", pin)
+            or report != {**expected, "component_processor_sha256": pin}):
+        raise ValueError("invalid_scenegraph_audit")
+    return report
+
+
+def restore_lot(lot, node_home, cache, output, *, audit_scenegraph=False):
     """Usa sólo los manifiestos versionados y nunca altera el checkout."""
+    if audit_scenegraph and lot != "brs":
+        raise ValueError("scenegraph_audit_requires_brs")
     node_home = node_home.resolve(strict=True)
     cache = cache.resolve(strict=True)
     output = output.resolve()
@@ -78,6 +97,8 @@ def restore_lot(lot, node_home, cache, output):
             "windows_x64_restore": "COMPLETED" if windows_x64 else "NOT_RUN",
             "product_qualification": "NOT_RUN", "activation": "NOT_GRANTED",
         }
+        if audit_scenegraph:
+            receipt["scenegraph_adapter_inputs"] = inspect_scenegraph_inputs(node, output / entry, env, output)
         (output / "restore-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n",
                                                     encoding="utf-8")
     except (OSError, ValueError, subprocess.SubprocessError):
@@ -92,9 +113,11 @@ def main():
     parser.add_argument("--node-home", required=True, type=Path)
     parser.add_argument("--cache", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--audit-scenegraph", action="store_true", help="verify brs adapter inputs without running it")
     args = parser.parse_args()
     try:
-        print(json.dumps(restore_lot(args.lot, args.node_home, args.cache, args.output), indent=2))
+        print(json.dumps(restore_lot(args.lot, args.node_home, args.cache, args.output,
+                                     audit_scenegraph=args.audit_scenegraph), indent=2))
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print(exc, file=sys.stderr)
         return 1
