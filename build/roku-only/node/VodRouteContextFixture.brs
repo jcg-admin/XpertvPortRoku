@@ -15,7 +15,9 @@ sub SetPlaybackUiState(state as String)
     m.projectedState = state
 end sub
 sub LaunchVodStream(url as String, headers as Dynamic, fmt as String)
-    m.launches.Push(url + ":" + headers.fixture + ":" + fmt)
+    context = "none"
+    if headers <> invalid then context = headers.fixture
+    m.launches.Push(url + ":" + context + ":" + fmt)
     m.launchUiStates.Push(m.projectedState)
 end sub
 sub Main()
@@ -139,6 +141,7 @@ sub Main()
         OnVodHostPicked({node:owner,url:actualRoute,GetRoSGNode:EventOwner,GetData:EventUrl})
         check_value("A retired probe cannot apply its format to the current route", count, m.launches.Count())
     end if
+    if CheckPerRouteHandoff() then CheckExactRouteHandoff(owner)
     print "FAILURES="; m.failures.ToStr()
 end sub
 sub SetVodPlaybackState(value as String)
@@ -149,3 +152,24 @@ function TryNextVodVariant(reason as String) as Boolean
     if m.variantRecoveries <> invalid then m.variantRecoveries++
     return m.nextProbeVariant = true
 end function
+
+sub CheckExactRouteHandoff(owner as Object)
+    m.launches = []
+    m.vodVariants = [{format:"mp4"}]
+    m.vodVariantIdx = 0
+    m.vodUrls = ["https://synthetic.invalid/open.mp4", "https://synthetic.invalid/list.m3u8?fixture=mp4", "https://synthetic.invalid/watch"]
+    m.vodUrlHeaders = [{fixture:"first"}, {fixture:"playlist"}]
+    m.vodHeaders = invalid
+    m.vodUrlIdx = 0
+    owner.selectedIndex = 1
+    owner.observedFormat = "mp4"
+    m.probeTask = owner
+    OnVodHostPicked({node:owner,url:m.vodUrls[1],GetRoSGNode:EventOwner,GetData:EventUrl})
+    check_value("Owned probe uses actual path format and the winning map", true, m.launches.Peek() = m.vodUrls[1] + ":playlist:hls" and m.vodUrlIdx = 1)
+    PlayVodUrlAt(0)
+    check_value("Explicit retry updates the route index and keeps its own map", true, m.launches.Peek() = m.vodUrls[0] + ":first:mp4" and m.vodUrlIdx = 0)
+    PlayVodUrlAt(2)
+    check_value("A route without a context inherits no previous map", m.vodUrls[2] + ":none:mp4", m.launches.Peek())
+    OnVodHostPicked({node:owner,url:m.vodUrls[1],GetRoSGNode:EventOwner,GetData:EventUrl})
+    check_value("A retired probe cannot reapply its previous route or map", 3, m.launches.Count())
+end sub
