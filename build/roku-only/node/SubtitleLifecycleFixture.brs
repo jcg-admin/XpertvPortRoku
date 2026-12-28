@@ -87,6 +87,7 @@ sub Main()
         CheckExactSubtitleUrlCache()
     end if
     if CheckSubtitleTaskOwnership() then CheckReusedSubtitleUrlOwnership()
+    if CheckSubtitleCycle() then CheckMalformedCycleRows()
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -133,4 +134,18 @@ sub CheckReusedSubtitleUrlOwnership()
     check_value("Same URL cannot grant a retired task replacement ownership", true, retired.control = "STOP" and m.srtTask <> invalid and m.srtTask.identity = "replacement" and m.subCache.Count() = 0 and not m.subGroup.visible)
     OnSrtParsed({GetRoSGNode:ReadNode, GetData:ReadCues, node:replacement, cues:[{s:0.5,e:1.0,t:"Replacement"}]})
     check_value("Replacement task owns cache and display after reset", true, m.srtTask = invalid and m.subCache.Count() = 1 and m.subGroup.visible and m.subLabel.text = "Replacement")
+end sub
+
+sub CheckMalformedCycleRows()
+    ResetSubContent()
+    m.vodSubs = [{lang:"es"}, {url:"next.srt", lang:"en"}]
+    replacement = {ObserveField:ObserveFixtureCues, UnobserveField:StopObserving, observeAccepted:true}
+    m.nextSubtitleTask = replacement
+    CycleSub()
+    foundTrack = false
+    if m.srtTask <> invalid then foundTrack = m.srtTask.url = "next.srt" and m.subLangIdx = 1
+    check_value("Cycling skips unusable records and starts the next real subtitle", true, foundTrack)
+    m.subLangIdx = 1
+    CycleSub()
+    check_value("Cycling past the last real track still turns captions off", true, m.subLangIdx = -1 and m.srtTask = invalid and not m.subGroup.visible)
 end sub
