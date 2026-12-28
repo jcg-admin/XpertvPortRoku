@@ -16,5 +16,8 @@ sub Main()
     m.favoriteFixtureRegistry.raw = FormatJson([{channelCode:"channel", name:"First"}, {channelCode:"CHANNEL", name:"Second"}])
     FavLoad()
     check_value("Case-distinct channel identities restore as separate favorites", true, m.favList.Count() = 2 and m.favs["channel"].name = "First" and m.favs["CHANNEL"].name = "Second")
+    m.favoriteFixtureRegistry.raw = FormatJson([{channelCode:"one"},{channelCode:{broken:"ID"}},{channelCode:["bad"]},{channelCode:"two"}])
+    FavLoad()
+    check_value("Nested identifiers cannot prevent valid favorites from restoring", true, m.favList.Count() = 2 and m.favList[0].channelCode = "one" and m.favList[1].channelCode = "two")
     print "FAILURES="; m.failures
 end sub
