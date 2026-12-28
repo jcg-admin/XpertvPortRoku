@@ -419,3 +419,21 @@ La observación física de la reproducción permanece pendiente.
   Con la fuente instalada se conserva la selección manual. La prueba
   dirigida pasó de once controles aprobados y tres fallidos a catorce
   aprobados; no ejerce el decodificador ni Bridge.
+
+Controles locales de entradas ambiguas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* En HLS, una etiqueta AVC con sufijo malformado no acredita AVC.
+  La prueba dirigida verificó 14 controles; no demuestra compatibilidad
+  con el decodificador del dispositivo.
+* Portal no anuncia un reintento si no pudo registrar el temporizador.
+  Se verificaron 11 controles locales de esta transición.
+* La ficha inicial omite los episodios restringidos de la misma forma
+  que la vista por temporada. Se verificaron 13 controles locales con
+  datos sintéticos.
+* El menú de audio no asigna un idioma por posición si el inventario
+  contradice la correspondencia. Se verificaron seis controles locales;
+  no se observó audio físico.
+
+Estos controles no se suman a campañas nativas ni cierran criterios
+pendientes de cualificación física.
