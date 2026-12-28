@@ -131,7 +131,11 @@ sub Init()
     if CheckPendingSeekBeforePlaying() then CheckRetainedPendingSeek()
     if CheckManualStartupSeek() then CheckManualSeekDuringStartup()
     if CheckRewindNearStart() then CheckRewindToZero()
-    if CheckStartRouteRecovery() then CheckAlternateStartupRoute()
+    if CheckStartRouteRecovery() then CheckAlternateStartupRoute("buffering", 0)
+    if CheckPlayingWithoutMovement()
+        CheckAlternateStartupRoute("playing", 0)
+        CheckAlternateStartupRoute("playing", 95)
+    end if
     print "FAILURES="; m.failures.ToStr()
 end sub
 
@@ -364,9 +368,9 @@ sub ProbeVodAlternateRoute(index as Integer)
     m.video.control = "play"
 end sub
 
-sub CheckAlternateStartupRoute()
+sub CheckAlternateStartupRoute(initialState as String, position as Integer)
     m.pendingVodSeek = 0
-    m.video.position = 0
+    m.video.position = position
     m.vodUrls = ["https://synthetic.invalid/current.mp4", "https://synthetic.invalid/next.mp4"]
     m.vodUrlIdx = 0
     m.routeOrders = []
@@ -374,7 +378,7 @@ sub CheckAlternateStartupRoute()
     m.playingVod = true
     StartSyntheticVod()
     timeout = m.vodWatchTimer
-    PublishState("buffering")
+    PublishState(initialState)
     Fire(timeout)
     check_value("Startup timeout advances to the next route of the same variant", true, m.routeOrders.Count() = 1 and m.routeOrders[0] = 1)
     check_value("The old renderer is stopped before alternative handoff", true, m.retiredBeforeRoute)

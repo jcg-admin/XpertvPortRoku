@@ -13,7 +13,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "startup-route-red", "startup-route-green"].includes(phase),
+assert.ok(source && brs && ["red", "green", "resume-red", "resume-green", "pause-red", "pause-green", "rebuffer-red", "rebuffer-green", "cycle-red", "cycle-green", "retained-red", "retained-green", "pending-red", "pending-green", "manual-start-red", "manual-start-green", "rewind-zero-red", "rewind-zero-green", "startup-route-red", "startup-route-green", "playing-route-red", "playing-route-green"].includes(phase),
   "Usage: node run_vod_watchdog.mjs SOURCE BRS red|green");
 const read = (...names) => {
   const available = names.map((name) => join(source, name)).filter(existsSync);
@@ -40,6 +40,8 @@ const cycle = phase.startsWith("cycle-");
 parts.push(`function CheckAlternateCycle() as Boolean\nreturn ${cycle}\nend function`);
 const manual = phase.startsWith("manual-start-");
 parts.push(`function CheckManualStartupSeek() as Boolean\nreturn ${manual}\nend function`);
+const playingRoute = phase.startsWith("playing-route-");
+parts.push(`function CheckPlayingWithoutMovement() as Boolean\nreturn ${playingRoute}\nend function`);
 const route = phase.startsWith("startup-route-");
 parts.push(`function CheckStartRouteRecovery() as Boolean\nreturn ${route}\nend function`);
 const rewind = phase.startsWith("rewind-zero-");
@@ -82,6 +84,7 @@ try {
   if (manual) expected.push(...(phase === "manual-start-red" ? ["FAIL", "PASS", "FAIL", "FAIL", "PASS"] : Array(5).fill("PASS")));
   if (rewind) expected.push(...(phase === "rewind-zero-red" ? ["FAIL", "FAIL", "PASS"] : Array(3).fill("PASS")));
   if (route) expected.push(...Array(4).fill(phase === "startup-route-red" ? "FAIL" : "PASS"));
+  if (playingRoute) expected.push(...Array(8).fill(phase === "playing-route-red" ? "FAIL" : "PASS"));
   assert.deepEqual(outcomes, expected);
   const fails = expected.filter(mark => mark === "FAIL").length;
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
