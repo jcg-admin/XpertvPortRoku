@@ -68,3 +68,19 @@ class WindowsRokuReplayReportTests(unittest.TestCase):
         self.assertEqual(coverage["adapter_windows_revalidation"], "NOT_RUN")
         self.assertEqual(coverage["successor"], "REVALIDATION_REQUIRED")
         self.assertEqual(summary["windows_roku_synthetic_media"], {"formats_pass": 4})
+
+    def test_versioned_campaign_stays_separate_from_historical_windows(self):
+        sheets = {"Traceability Matrix": {"rows": []}}
+        summary = {"windows_desktop_automated": {"native_harness_pass": 40}}
+        native.apply_windows_roku_replay_report(ROOT, sheets, summary)
+        native.apply_windows_scenegraph_discovery_report(ROOT, sheets, summary)
+        native.apply_windows_scenegraph_pattern_report(ROOT, sheets, summary)
+        native.apply_windows_roku_replay_complement(ROOT, sheets, summary)
+        native.apply_windows_roku_replay_versioned(ROOT, sheets, summary)
+        campaign = summary["windows_roku_replay_versioned"]
+        self.assertEqual(campaign["revision"], "92eb592d09440cc8a266228fa9e6197ac5ebc1f8")
+        self.assertEqual((campaign["assertions_passed"], campaign["suites_passed"]), (362, 11))
+        self.assertTrue(campaign["single_run"])
+        self.assertEqual(campaign["physical_roku"], "NOT_RUN")
+        self.assertFalse(summary["windows_roku_replay_complementary"]["single_complete_run"])
+        self.assertEqual(summary["windows_desktop_automated"]["native_harness_pass"], 40)
