@@ -2334,6 +2334,24 @@ sub ScheduleGridCodecProbe()
     m.codecProbeTimer.control = "start"
 end sub
 
+sub SyncGridCodecProbeScope()
+    scope = SafeStr(m.navIdx) + "|" + SafeStr(m.catIdx) + "|"
+    if m.seriesMode = true then scope = scope + SafeStr(m.seriesContentId)
+    if m.NAV <> invalid and m.navIdx >= 0 and m.navIdx < m.NAV.Count()
+        if m.NAV[m.navIdx].id = "search" then scope = scope + "|" + SafeStr(m.searchQuery)
+    end if
+    if m.codecGridScope <> scope or m.codecGridAttempted = invalid
+        m.codecGridScope = scope
+        m.codecGridAttempted = {}
+    end if
+end sub
+
+function GridCodecProbeEligible(item as Object) as Boolean
+    if SafeStr(item.contentId) = "" or VodCodecForItem(item) <> "" then return false
+    key = VodCodecKey(item)
+    return key <> "" and m.codecGridAttempted[key] = invalid
+end function
+
 sub OnGridCodecProbeTimer(event as Object)
     timer = event.GetRoSGNode()
     if timer = invalid or m.codecProbeTimer = invalid then return
@@ -2341,6 +2359,8 @@ sub OnGridCodecProbeTimer(event as Object)
     m.codecProbeTimer = invalid
     timer.control = "stop"
     if not IsVodFilterContext() or m.items.Count() = 0 then return
+    SyncGridCodecProbeScope()
+    if m.codecProbeTask <> invalid and m.codecProbeTaskScope = m.codecGridScope then return
     cols = GRID_COLS()
     firstIdx = m.rowOffset * cols
     lastIdx = firstIdx + (VisRows() * cols) - 1
@@ -2350,7 +2370,7 @@ sub OnGridCodecProbeTimer(event as Object)
     ' 1) Prioridad: los visibles en pantalla ahora
     for i = firstIdx to lastIdx
         it = m.items[i]
-        if VodCodecForItem(it) = ""
+        if GridCodecProbeEligible(it)
             cid = SafeStr(it.contentId)
             if cid <> "" and seenQ[cid] = invalid
                 seenQ[cid] = true
@@ -2370,7 +2390,7 @@ sub OnGridCodecProbeTimer(event as Object)
     if bgList = invalid or bgList.Count() = 0 then bgList = m.items
     for each it in bgList
         if queue.Count() >= 30 then exit for
-        if VodCodecForItem(it) = ""
+        if GridCodecProbeEligible(it)
             cid = SafeStr(it.contentId)
             if cid <> "" and seenQ[cid] = invalid
                 seenQ[cid] = true
@@ -2403,6 +2423,7 @@ sub StartGridCodecProbe(queue as Object)
     t.ObserveField("probeResult", "OnCodecProbeResult")
     t.ObserveField("done", "OnGridCodecProbeDone")
     m.codecProbeTask = t
+    m.codecProbeTaskScope = m.codecGridScope
     m.codecResultOwner = t
     t.control = "RUN"
 end sub
@@ -2414,6 +2435,13 @@ sub OnGridCodecProbeDone(event as Object)
     if src.generation <> m.codecProbeGen or event.GetData() <> true then return
     m.codecProbeTask = invalid
     if not IsVodFilterContext() then return
+    SyncGridCodecProbeScope()
+    if m.codecProbeTaskScope <> m.codecGridScope then return
+    if src.items <> invalid
+        for each entry in src.items
+            if entry.key <> "" then m.codecGridAttempted[entry.key] = true
+        end for
+    end if
     if m.gridState = "loading" or m.gridState = "error" then return
     if m.vodFilter <> "all"
         ApplyVodFilter(true)
@@ -2423,7 +2451,7 @@ sub OnGridCodecProbeDone(event as Object)
     if bgList = invalid or bgList.Count() = 0 then bgList = m.items
     hasPending = false
     for each it in bgList
-        if VodCodecForItem(it) = "" and SafeStr(it.contentId) <> ""
+        if GridCodecProbeEligible(it)
             hasPending = true
             exit for
         end if

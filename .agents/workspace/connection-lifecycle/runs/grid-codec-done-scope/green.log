@@ -1,0 +1,10 @@
+PASS {"actual":0,"expected":0,"label":"Retired timer cannot start a probe for the newly visible title"}
+PASS {"actual":"start","expected":"start","label":"Retired timer does not stop the current debounce"}
+PASS {"actual":"1:current-title","expected":"1:current-title","label":"Current timer starts the visible title exactly once"}
+PASS {"actual":1,"expected":1,"label":"A duplicate timer notice cannot start a second probe"}
+PASS {"actual":0,"expected":0,"label":"Owned unknown completion does not schedule itself again"}
+PASS {"actual":true,"expected":true,"label":"New titles remain eligible without replaying the unknown title"}
+PASS {"actual":true,"expected":true,"label":"A changed source version remains eligible"}
+PASS {"actual":true,"expected":true,"label":"An explicit category change allows a fresh attempt"}
+FAILURES= 0
+SUMMARY done-green 8 PASS 0 FAIL

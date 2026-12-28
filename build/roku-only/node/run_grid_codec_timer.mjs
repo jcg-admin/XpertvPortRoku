@@ -39,7 +39,7 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   const fails = phase === "red" ? 3 : phase === "done-red" ? 2 : 0;
-  assert.deepEqual(outcomes, phase === "red" ? ["FAIL","FAIL","PASS","FAIL"] : [...Array(4).fill("PASS"), ...(checkDone ? [phase === "done-red" ? "FAIL" : "PASS", phase === "done-red" ? "FAIL" : "PASS", "PASS"] : [])]);
+  assert.deepEqual(outcomes, phase === "red" ? ["FAIL","FAIL","PASS","FAIL"] : [...Array(4).fill("PASS"), ...(checkDone ? [phase === "done-red" ? "FAIL" : "PASS", phase === "done-red" ? "FAIL" : "PASS", "PASS", "PASS"] : [])]);
   assert.match(result.stdout, new RegExp(`FAILURES= ${fails}\\s*$`));
   console.log(`SUMMARY ${phase} ${outcomes.length-fails} PASS ${fails} FAIL`);
 } finally {

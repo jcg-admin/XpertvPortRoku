@@ -82,6 +82,7 @@ sub CheckCompletedBatch()
     m.gridState = "ready"
     m.scheduled = 0
     m.codecGridScope = "2|1|"
+    m.codecProbeTaskScope = m.codecGridScope
     first = {contentId:"inconclusive"}
     m.items = [first]
     m.rawItems = m.items
@@ -100,4 +101,11 @@ sub CheckCompletedBatch()
     m.codecProbeTimer = timer
     OnGridCodecProbeTimer({node:timer, GetRoSGNode:Owner})
     check_value("A changed source version remains eligible", true, m.lastQueueSize = 1 and m.startedTitle = "inconclusive")
+    m.catIdx = 2
+    m.items = [first]
+    m.rawItems = m.items
+    m.starts = 0
+    m.codecProbeTimer = timer
+    OnGridCodecProbeTimer({node:timer, GetRoSGNode:Owner})
+    check_value("An explicit category change allows a fresh attempt", true, m.starts = 1 and m.startedTitle = "inconclusive")
 end sub
