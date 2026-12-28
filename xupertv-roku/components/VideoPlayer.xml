@@ -154,7 +154,7 @@
         <Font role="font" uri="font:BoldSystemFontFile" size="18" />
       </Label>
 
-      <!-- Cápsula flotante centrada cristal esmerilado con barra morada #4F01A3 -->
+      <!-- Cápsula flotante centrada cristal esmerilado con barra de progreso cian -->
       <Poster id="vodBarBoxBorder" uri="pkg:/images/ui/card_white.9.png" width="1480" height="74" translation="[220,906]" blendColor="0xFFFFFF55" />
       <Poster id="vodBarBoxBg" uri="pkg:/images/ui/card_white.9.png" width="1476" height="70" translation="[222,908]" blendColor="0x101F38DC" />
 
