@@ -32,5 +32,8 @@ sub Main()
         CheckEvidence("FFmpeg HLS fragment stays identifiable after styp and sidx", inputs[7], "fmp4:fragment_media:")
         CheckEvidence("An indexed fragment with a truncated payload stays unknown", inputs[8], "unknown:none:")
     end if
+    if inputs.Count() > 9
+        CheckEvidence("A complete traf cannot hide an incomplete sibling box", inputs[9], "unknown:none:")
+    end if
     print "FAILURES="; m.failures
 end sub

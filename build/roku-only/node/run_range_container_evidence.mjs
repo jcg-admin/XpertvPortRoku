@@ -5,8 +5,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const [source, interpreter, phase, ffmpeg] = process.argv.slice(2);
-assert.ok(source && interpreter && ["red", "green", "media-red", "media-green"].includes(phase));
-assert.equal(Boolean(ffmpeg), phase.startsWith("media-"));
+assert.ok(source && interpreter && ["red", "green", "media-red", "media-green", "fragment-tail-red", "fragment-tail-green"].includes(phase));
+const fragmentTail = phase.startsWith("fragment-tail-");
+assert.equal(Boolean(ffmpeg), phase.startsWith("media-") || fragmentTail);
 
 const original = readFileSync(join(source, "components/Tasks/CodecProbeTask.brs"), "utf8");
 const routines = [...original.matchAll(/^function (DetectCodecFromBytes|ParseMpegTsCodec|Bmff\w+)\([^\n]*\)[\s\S]*?^end function/gm)];
@@ -59,6 +60,22 @@ try {
     const typeSize = media.readUInt32BE(0);
     assert.equal(media.toString("ascii", typeSize + 4, typeSize + 8), "sidx");
     binary.push(media, media.subarray(0, media.length - 1));
+    if (fragmentTail) {
+      const sidxSize = media.readUInt32BE(typeSize);
+      const moof = typeSize + sidxSize;
+      assert.equal(media.toString("ascii", moof + 4, moof + 8), "moof");
+      const moofSize = media.readUInt32BE(moof);
+      const mdat = moof + moofSize;
+      assert.equal(media.toString("ascii", mdat + 4, mdat + 8), "mdat");
+      const damagedChild = Buffer.alloc(8);
+      damagedChild.writeUInt32BE(16, 0);
+      damagedChild.write("free", 4, "ascii");
+      const damaged = Buffer.concat([media.subarray(0, mdat), damagedChild, media.subarray(mdat)]);
+      damaged.writeUInt32BE(moofSize + damagedChild.length, moof);
+      const referenceOffset = moof - 12;
+      damaged.writeUInt32BE(damaged.readUInt32BE(referenceOffset) + damagedChild.length, referenceOffset);
+      binary.push(damaged);
+    }
   }
   const binaryFixtures = `function BinaryFixtures() as Object\nreturn ${JSON.stringify(binary.map(row => [...row]))}\nend function`;
   const program = join(dir, "Probe.brs");
@@ -69,7 +86,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const rows = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(m => m[1]);
-  assert.deepEqual(rows, phase === "red" ? ["FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","FAIL","PASS"] : [...Array(9).fill("PASS"), ...(ffmpeg ? [phase === "media-red" ? "FAIL" : "PASS", "PASS"] : [])]);
+  assert.deepEqual(rows, phase === "red" ? ["FAIL","FAIL","FAIL","PASS","PASS","PASS","FAIL","FAIL","PASS"] : [...Array(9).fill("PASS"), ...(ffmpeg ? [phase === "media-red" ? "FAIL" : "PASS", "PASS"] : []), ...(fragmentTail ? [phase === "fragment-tail-red" ? "FAIL" : "PASS"] : [])]);
 } finally {
   rmSync(dir,{recursive:true,force:true});
 }
