@@ -2709,7 +2709,7 @@ sub RenderVodSeriesDetail(g as Object)
         thumb.translation = [482, y + 6]
         SetupPoster(thumb, ep, 86, 50, "scaleToFill")
         epNo = EpisodeNumberText(ep)
-        epName = SafeStr(ep.name)
+        epName = VodDetailTitle(ep, invalid)
         if epNo <> "" then epName = "E" + epNo + "  ·  " + epName
         label = g.CreateChild("Label")
         label.translation = [586, y] : label.width = 820 : label.height = 62
