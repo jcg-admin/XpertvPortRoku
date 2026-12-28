@@ -200,3 +200,16 @@ class PrivateLabTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 2)
                 self.assertIn(reason.encode(), result.stderr)
                 self.assertFalse(self.trace.exists())
+
+    def test_git_bash_rejects_drive_relative_or_unc_documents(self):
+        env = self.windows_test_environment()
+        output = str(self.windows_fixture_path(self.out))
+        drive = self.windows_fixture_path(self.out).drive
+        cases = (("evidence", drive + "gate.json", b"evidence path"),
+                 ("contract", r"\\server\share\contract.json", b"authorization path"))
+        for field, value, message in cases:
+            with self.subTest(field=field):
+                result = self.invoke(output, **{field: value}, **env)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(message, result.stderr)
+                self.assertFalse(self.trace.exists())
