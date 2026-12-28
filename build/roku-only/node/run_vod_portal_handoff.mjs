@@ -14,6 +14,10 @@ for (const name of [...symbols, "DetachVodPortalTask", "FailVodPortalSelection"]
   if (symbols.includes(name)) assert.ok(code, name);
   if (code) routines.push(code);
 }
+const watchdog = readFileSync(join(source, "components/VodPlaybackWatchdog.brs"), "utf8");
+const retire = watchdog.match(/^sub RetireVodWatchdog\([^\n]*\n[\s\S]*?^end sub/m)?.[0];
+assert.ok(retire);
+routines.push(retire);
 const fixtures = ["../../../.agents/workspace/product-characterization/runs/coord-hevc-route-gate/doubles.brs",
   "VodPortalHandoffFixture.brs", "../../../tests/roku/check_value.brs"].map((file) =>
   readFileSync(new URL(file, import.meta.url), "utf8"));

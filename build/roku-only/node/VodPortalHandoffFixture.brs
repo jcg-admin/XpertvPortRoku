@@ -53,9 +53,11 @@ sub Main()
     lic = m.licTask
     slb = m.slbTask
     OnVodLicResp(VodPortalNotice(lic, license))
-    check_value("License before CDN waits for the matching pair", 0, m.directCalls)
+    deadline = {watchKind:"portal", control:"start", UnobserveField:DropVodPortalObserver, removed:[]}
+    m.vodWatchTimer = deadline
+    check_value("License alone leaves the pending deadline in place", true, m.directCalls = 0 and deadline.control = "start")
     OnVodSlbResp(VodPortalNotice(slb, route))
-    check_value("Valid pair produces a playable route", true, m.directCalls = 1 and m.vodVariants[0].format = "mp4")
+    check_value("Valid pair retires its deadline and produces a playable route", true, m.vodWatchTimer = invalid and deadline.control = "stop" and m.directCalls = 1 and m.vodVariants[0].format = "mp4")
     check_value("Consumed producers detach and cannot keep ownership", true, m.licTask = invalid and m.slbTask = invalid and lic.removed.Count() = 2 and slb.removed.Count() = 2)
     OnVodLicResp(VodPortalNotice(lic, license))
     check_value("Repeated license cannot probe again", 1, m.directCalls)
