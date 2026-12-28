@@ -2116,8 +2116,14 @@ sub OnPosition(event as Object)
     if m.osdMode = "vod" and m.vodSourceInstalled = true and m.vodPlaybackState = "PLAYBACK_PLAYING" and m.vodStartupSeekAnchor = invalid and m.vodStartupRetainedPosition = invalid and not resumeQueued
         ' La posición de Bridge puede ser relativa al inicio de su sesión.
         if m.playingBridge <> true and m.bridgeUsed <> true
-            m.vodRetryProgress = { contentId:SafeStr(m.top.vodContentId), seriesId:SafeStr(m.top.vodSeriesContentId),
-                generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:Int(posn) }
+            title = SafeStr(m.top.vodContentId)
+            series = SafeStr(m.top.vodSeriesContentId)
+            ' Los campos del próximo título pueden adelantarse al cambio de Video.
+            rendererOwnsTitle = m.rendererVodTitle = invalid or (title = SafeStr(m.rendererVodTitle) and series = SafeStr(m.rendererVodSeries))
+            if rendererOwnsTitle
+                m.vodRetryProgress = { contentId:title, seriesId:series,
+                    generation:m.vodGen, attempt:m.audioMenuPlaybackSerial, position:Int(posn) }
+            end if
         end if
     end if
     if m.autoAudioPicked <> true and m.manualAudioSet <> true and posn < 15
