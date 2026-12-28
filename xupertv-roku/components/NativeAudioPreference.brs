@@ -85,6 +85,8 @@ function NativeAudioOrdinalMetadataMatches(tracks as Object, tokens as Object) a
     if tracks.Count() <> tokens.Count() or not NativeAudioRosterHasIdentities(tracks) then return false
     ' La misma cantidad no demuestra que ambos inventarios tengan el mismo orden.
     hasLanguageAnchor = false
+    languageTag = CreateObject("roRegex", "^[a-z]{2,3}(-[a-z0-9]{2,8})*$", "")
+    knownAliases = {"fra":"fr", "fre":"fr", "deu":"de", "ger":"de"}
     for i = 0 to tracks.Count() - 1
         track = tracks[i]
         explicitLanguage = LCase(NativeAudioFieldText(track.Language).Trim())
@@ -95,6 +97,16 @@ function NativeAudioOrdinalMetadataMatches(tracks as Object, tokens as Object) a
         if (explicitRank = 0 and metadataRank = 200) or (explicitRank = 200 and metadataRank = 0) then return false
         ' Un idioma explícito fuera del catálogo de preferencias sigue siendo evidencia.
         if explicitRank = 1000 and metadataRank <= 200 and explicitLanguage <> "" and explicitLanguage <> "und" then return false
+        ' La misma penalización no vuelve equivalentes dos etiquetas de idioma.
+        if explicitRank = 1000 and metadataRank = 1000 and explicitLanguage <> "und" and metadataLanguage <> "und"
+            if languageTag.IsMatch(explicitLanguage) and languageTag.IsMatch(metadataLanguage)
+                explicitPrimary = explicitLanguage.Split("-")[0]
+                metadataPrimary = metadataLanguage.Split("-")[0]
+                if knownAliases.DoesExist(explicitPrimary) then explicitPrimary = knownAliases[explicitPrimary]
+                if knownAliases.DoesExist(metadataPrimary) then metadataPrimary = knownAliases[metadataPrimary]
+                if explicitPrimary <> metadataPrimary then return false
+            end if
+        end if
         if explicitRank <> 1000 and metadataRank <> 1000
             if explicitRank > 200 or metadataRank > 200
                 if explicitRank <> metadataRank then return false
