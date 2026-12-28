@@ -84,3 +84,60 @@ valores vacíos o malformados. No determina el idioma por el nombre del
 campo ni modifica el idioma de la solicitud. Si el proveedor sólo entrega
 una sinopsis en otro idioma, se conserva tal cual. No se agrega un servicio
 externo.
+
+Lecturas Roku por especialidad
+------------------------------
+
+Copias autorizadas bajo ``Roku/References``: los SHA-256 identifican
+los archivos examinados en sitio, no una revisión integral de su
+contenido. Los nombres con ``master`` son rótulos, no versiones
+inferidas. Este subconjunto no amplía la población del procedimiento
+de restauración anterior.
+
+* Plataforma e integración: ``dev-doc-v2.0.tar.gz``
+  (``aefa38bf32fe14e05dc840d79e8945ba846eb3bf3a34fcc23cc44bd645cf4aa2``).
+  En ``docs/REFERENCES``: ``scenegraph/control-nodes/componentlibrary.md``
+  (manifiesto, estados y nombres calificados) y
+  ``brightscript/components/rosgnode.md`` (creación y ciclo de escena).
+  ``playlet-0.48.11.tar.gz``
+  (``02a5a487d788aeecdbf9611cd994ff2bc290468f824faca2f4c8df6219a184ca``)
+  ilustra el orden en ``playlet-app/src/components/BootstrapScene/BootstrapScene.bs``:
+  observar, asignar URI y crear el componente calificado al quedar listo.
+  El manifiesto de la app señala una ruta embebida y
+  ``playlet-lib/package.json`` copia el ZIP de biblioteca. No adoptar sus
+  alternativas remotas ni inferir compatibilidad en el Roku objetivo.
+* Video y catálogo: ``SceneGraphDeveloperExtensions-master.tar.gz``
+  (``0b127d103ea31c52867ba5f87c56f52944f0f999b64fe30f400f16289be99d7e``),
+  bajo ``extensions/SGDEX``: ``Views/VideoView/VideoView.brs`` retira
+  observadores y limpia el nodo; ``Views/CategoryListView/CategoryListView.brs``
+  y ``ContentManager/ContentManagerUtils.brs`` separan paginación y
+  propiedad de la respuesta. XPR conserva sus propias guardas de
+  generación, categoría y reintento.
+  ``videoplayer-channel-master.tar.gz``
+  (``141d50529941704f208ffbe5bbdcdc6eaa75c88ac2d166f914572d39902a635a``),
+  ``components/SpringBoard.brs``, distingue estado, subtítulos y
+  restauración de foco; no prueba reproducción en XPR.
+  ``Emby.Roku-master.zip``
+  (``8c157c931adcd8f8a6c77d87554bdd4154bec0ace53189c590510fed5e2d0431``),
+  ``source/PaginatedDataLoader.brs``, ilustra cancelar por pantalla y
+  no mutar resultados ante error; no copiar sus umbrales.
+* Audio: ``dolby-audio-sample-master.tar.gz``
+  (``52c8328cabb63d56af6cfc9cd77493fddee696e226e4066aba05f9648248ef09``),
+  ``components/HomeScene.brs`` (líneas 56–64) consulta capacidad E-AC-3.
+  En ``dev-doc-v2.0``, ``docs/SPECIFICATIONS/media/index.md`` y
+  ``ifdeviceinfo.md`` precisan límites de multicanal y salida.
+  Capacidad anunciada no prueba pista efectiva ni audio audible.
+* Red: en ``dev-doc-v2.0``, ``ifurltransfer.md`` y ``rourlevent.md``
+  distinguen identidad, cancelación, estado y evento de terminación.
+  ``network-benchmark-master.zip``
+  (``f68ed651296e2d0dfd4c036a28ea580b8518e87b0a588de35174d27b6f79e769``),
+  ``HttpTransaction.brs`` (líneas 61–89), separa envío y terminación,
+  pero no aporta el contrato requerido de identidad o cancelación.
+* Build y Quality: ``SDK-Development-Guide-master.tar.gz``
+  (``8464e5db9a54f76304a61e4af0d5f57ab1ca397fb75e52a9a3aff024cb5a61b2``),
+  ``README.md`` hacia ``project-setup.md``, orienta sobre estructura;
+  ``unit-testing-framework-master.tar.gz``
+  (``8f109902b66d3bdc36c3375b6fbab1a73233fa1a5bb7caf45b9e2a050a934b4f``),
+  ``docs/unit-test-framework.md`` y ``samples/RSGTestsExample/README.md``,
+  orienta sobre aislamiento y traza de pruebas. No sustituye el lock,
+  no actualiza BrighterScript y no constituye prueba nativa.
