@@ -52,6 +52,12 @@ sub Main()
         CheckCodec("Uppercase AVC profile hex remains evidence", master + StreamInfo("avc3.64001F", "uppercase.m3u8"), "H.264/AVC")
         CheckCodec("A bare AVC sample entry still identifies the family", master + StreamInfo("avc1", "family.m3u8"), "H.264/AVC")
     end if
+    if TestMixedPlaylists()
+        CheckCodec("Media payload after a variant invalidates master evidence", master + avc + "#EXTINF:4," + lf + "actual.ts" + lf, "")
+        CheckCodec("Media target duration before a variant invalidates master evidence", master + "#EXT-X-TARGETDURATION:4" + lf + hevc, "")
+        CheckCodec("Media init map cannot coexist with master codec evidence", master + avc + "#EXT-X-MAP:URI=" + Chr(34) + "init.mp4" + Chr(34) + lf, "")
+        CheckCodec("Shared independent segments tag does not invalidate master", master + "#EXT-X-INDEPENDENT-SEGMENTS" + lf + avc + avc3, "H.264/AVC")
+    end if
     if TestManifestTrace()
         initTag = "#EXT-X-MAP:URI=" + Chr(34) + "fixture-private-init.mp4" + Chr(34) + lf
         m.top = {traceEvidence:true}

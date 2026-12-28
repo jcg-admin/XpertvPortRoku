@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green", "trace-green", "attributes-red", "attributes-green", "identifier-red", "identifier-green"].includes(phase));
+assert.ok(source && brs && ["red", "green", "trace-green", "attributes-red", "attributes-green", "identifier-red", "identifier-green", "mixed-red", "mixed-green"].includes(phase));
 const original = readFileSync(join(source, "components/Tasks/CodecProbeTask.brs"), "utf8");
 const probe = original.match(/^function ProbeHlsManifest\([^\n]*\)[\s\S]*?^end function/m)?.[0];
 assert.ok(probe);
@@ -24,6 +24,9 @@ return ${phase.startsWith("attributes-")}
 end function
 function TestAvcIdentifiers() as Boolean
 return ${phase.startsWith("identifier-")}
+end function
+function TestMixedPlaylists() as Boolean
+return ${phase.startsWith("mixed-")}
 end function`;
   writeFileSync(program, [filtered, format, declaration, tests, flag].join("\n"));
   const run = spawnSync(resolve(brs), ["-r", work, program], {encoding:"utf8", timeout:15000});
@@ -32,7 +35,7 @@ end function`;
   assert.equal(run.stderr, "");
   process.stdout.write(run.stdout);
   const outcomes = [...run.stdout.matchAll(/^(PASS|FAIL) /gm)].map(m => m[1]);
-  assert.deepEqual(outcomes, phase === "red" ? ["PASS","PASS",...Array(7).fill("FAIL")] : [...Array(phase === "trace-green" ? 13 : 9).fill("PASS"), ...(phase.startsWith("attributes-") ? [phase === "attributes-red" ? "FAIL" : "PASS", phase === "attributes-red" ? "FAIL" : "PASS", "PASS"] : []), ...(phase.startsWith("identifier-") ? [...Array(3).fill(phase === "identifier-red" ? "FAIL" : "PASS"), "PASS", "PASS"] : [])]);
+  assert.deepEqual(outcomes, phase === "red" ? ["PASS","PASS",...Array(7).fill("FAIL")] : [...Array(phase === "trace-green" ? 13 : 9).fill("PASS"), ...(phase.startsWith("attributes-") ? [phase === "attributes-red" ? "FAIL" : "PASS", phase === "attributes-red" ? "FAIL" : "PASS", "PASS"] : []), ...(phase.startsWith("identifier-") ? [...Array(3).fill(phase === "identifier-red" ? "FAIL" : "PASS"), "PASS", "PASS"] : []), ...(phase.startsWith("mixed-") ? [...Array(3).fill(phase === "mixed-red" ? "FAIL" : "PASS"), "PASS"] : [])]);
   if (phase === "trace-green") {
     const observed = run.stdout.split(/\r?\n/).filter(line => line.startsWith("XPR_VOD_TRACE "))
       .map(line => JSON.parse(line.slice("XPR_VOD_TRACE ".length)));
