@@ -166,3 +166,65 @@ tokens encontrados en URL, HTML o listas de cuadros I. Ante un
 máster mixto, no inventa una etiqueta ni altera la selección de
 reproducción. La cuadrícula no repite indefinidamente el sondeo de
 un título sin evidencia dentro del mismo contexto.
+
+Cotejo privado por etapas
+-------------------------
+
+El monitor existente de tests/roku/native lee la consola sin
+archivarla y conserva únicamente campos de una lista permitida.
+La marca XPR_VOD_TRACE separa estas observaciones:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 45 35
+
+   * - Etapa
+     - Dato permitido
+     - Qué no demuestra
+   * - detail
+     - Presencia de description y synopsis utilizables en el detalle,
+       alias elegido, origen (detalle o catálogo) y conteos de filas.
+     - El idioma no se deduce del nombre del campo. No se archiva texto.
+   * - season
+     - Resultado de la solicitud vigente y episodios recibidos/admitidos.
+     - La lista no acredita el catálogo completo del proveedor.
+   * - cdn
+     - Estado HTTP y clase MIME de la sonda existente.
+     - Un HEAD aceptado no acredita segmentos, pistas ni decodificación.
+       Un rechazo 401/403 no se convierte en una alternativa de acceso.
+   * - handoff
+     - Códec declarado por la variante y formato solicitado a Video.
+     - El formato solicitado no es una lectura del contenedor.
+   * - video
+     - Estado y familias de códec observadas en el nodo Video vigente.
+     - Playing no demuestra avance, imagen visible ni audio audible.
+
+Usa una película (caso A) y un episodio (caso B) de acceso autorizado.
+Haz una captura separada para cada caso, desde antes de abrir su ficha.
+Anota imagen, audio y dos posiciones crecientes como observaciones
+independientes. No infieras el idioma, el origen de una alternativa o
+la causa de un error a partir de una etapa que no emitió datos. Marca
+esa etapa NOT_RUN. Si revisas la misma entrada con FFprobe sobre medios
+de prueba autorizados, mantén su resultado separado del nodo Video.
+
+La captura física requiere un ZIP instrumentado e instalado con
+autorización específica, su SHA-256, recibo Git y registro compatible
+con el verificador del monitor. Un bundle de código no cumple ese
+requisito. Por ahora el monitor no tiene registrada la versión 2.0.57;
+no desactives esa protección ni uses el ZIP de otro laboratorio.
+Cuando esté admitido el artefacto, desde PowerShell en Windows::
+
+   $version = '2.0.57'
+   $zip = Read-Host 'Ruta del ZIP privado ya admitido'
+   py -3 -B .\tests\roku\native\run_native.py verify --archive "$zip" --version $version
+   if ($LASTEXITCODE -ne 0) { throw 'ZIP no verificado; no inicia la captura' }
+   $env:XPR_ROKU_IP = Read-Host 'IPv4 privada del Roku de pruebas'
+   $run = Join-Path $env:TEMP ('xpr-vod-' + [guid]::NewGuid())
+   py -3 -B .\tests\roku\native\run_native.py monitor --archive "$zip" --version $version --seconds 90 --out "$run"
+   Remove-Item Env:XPR_ROKU_IP
+
+El monitor no instala, abre ni opera el canal. En modo --console-only
+no consulta ECP y no mide avance por esa vía. Si se pierde la consola,
+el resultado queda en revisión. Comparte sólo el informe depurado y
+la observación manual A/B; no adjuntes consola íntegra, capturas,
+encabezados, IP, enlaces, credenciales o nombres de títulos.
