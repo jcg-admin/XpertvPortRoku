@@ -18,6 +18,8 @@ def parse_line(line):
         return {"kind": "vod_handoff"}
     # Las marcas anteriores conservan el recorte de espacios de consola.
     line = line.strip()
+    if line.startswith("XPR_VOD_TRACE "):
+        return vod_provider_trace(line.removeprefix("XPR_VOD_TRACE "))
     if line.startswith("XPR_LAB_LIFECYCLE "):
         return lab_lifecycle_line(line.removeprefix("XPR_LAB_LIFECYCLE "))
     if line.startswith("XPR_NATIVE_CAUSE "):
@@ -112,6 +114,70 @@ def unique_json_object(pairs):
             raise ValueError("duplicate_console_field")
         fields[key] = value
     return fields
+
+
+def vod_provider_trace(payload):
+    """Proyecta enums y conteos; no persiste el cuerpo del evento."""
+    if len(payload) > 4096:
+        return None
+    try:
+        raw = json.loads(payload, object_pairs_hook=unique_json_object)
+    except (ValueError, RecursionError):
+        return None
+    if not isinstance(raw, dict) or not isinstance(raw.get("stage"), str):
+        return None
+    stage = raw["stage"]
+    codec = ("avc", "hevc", "av1", "vp9", "mpeg2", "unknown")
+    formats = ("mp4", "hls", "ts", "dash", "mkv", "smooth", "unknown")
+    results = ("accepted", "invalid_response", "request_error")
+    rules = {
+        "detail": {
+            "result": (*results, "retry"),
+            "description": bool,
+            "synopsis": bool,
+            "chosen": ("none", "description", "desc", "synopsis", "summary",
+                       "shortDescription", "introduce", "introduction", "plot",
+                       "programDesc", "brief", "story", "remark", "overview",
+                       "programUpdateContent", "viewPoint", "credits"),
+            "source": ("none", "detail", "catalog", "series_detail", "series_catalog"),
+            "directoryReceived": range(0, 100001),
+            "directoryAdmitted": range(0, 100001),
+            "episodesReceived": range(0, 100001),
+            "episodesAdmitted": range(0, 100001),
+        },
+        "season": {
+            "result": results,
+            "received": range(0, 100001),
+            "admitted": range(0, 100001),
+        },
+        "cdn": {"http_status": range(100, 600),
+                "mime": ("mp4", "hls", "ts", "dash", "mkv", "non_media", "unknown")},
+        "handoff": {"codec": codec, "format": formats},
+        "video": {
+            "state": ("buffering", "playing", "paused", "error", "finished", "stopped", "closed"),
+            "codec": codec,
+            "audio_codec": ("aac", "ac3", "eac3", "mp3", "opus", "vorbis", "flac", "pcm", "unknown"),
+        },
+    }.get(stage)
+    if rules is None:
+        return None
+    event = {"kind": "vod_provider_trace", "stage": stage}
+    for name, rule in rules.items():
+        value = raw.get(name)
+        if rule is bool:
+            if type(value) is not bool:
+                return None
+        elif isinstance(rule, range):
+            if type(value) is not int or value not in rule:
+                return None
+        elif not isinstance(value, str) or value not in rule:
+            return None
+        event[name] = value
+    for received, admitted in (("directoryReceived", "directoryAdmitted"),
+                               ("episodesReceived", "episodesAdmitted"), ("received", "admitted")):
+        if received in event and event[admitted] > event[received]:
+            return None
+    return event
 
 
 def lab_lifecycle_line(payload):
