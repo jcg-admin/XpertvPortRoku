@@ -18,6 +18,7 @@ def main():
     cli.add_argument("output", type=Path)
     variant = cli.add_mutually_exclusive_group()
     variant.add_argument("--mutant", action="store_true")
+    variant.add_argument("--body", action="store_true")
     variant.add_argument("--ping", action="store_true")
     variant.add_argument("--head", action="store_true")
     variant.add_argument("--disconnect", action="store_true")
@@ -63,6 +64,13 @@ def main():
             module = connection.read_text(encoding="utf-8-sig")
             fragment += module[module.index("    internal static class BridgeClientConnection"):module.rindex("\n}")]
         fixture = "PingReplay.cs"
+    if args.body:
+        request_source = src.with_name("BridgeHttpRequest.cs").read_text(encoding="utf-8-sig")
+        parser = request_source[request_source.index("        private static bool ReadHttpRequest("):
+                                request_source.rindex("\n    }")]
+        # Sustituye sólo el tipo de entrada por un stream fragmentado determinista.
+        fragment += "\n" + parser.replace("ReadHttpRequest(NetworkStream ns,", "ReadHttpRequest(Stream ns,")
+        fixture = "RequestBodyReplay.cs"
     declarations = output / "Declarations.cs"
     declarations.write_text(
         "using System; using System.IO; using System.Text; using System.Net.Sockets; using System.Collections.Generic;\n"
