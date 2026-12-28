@@ -8,6 +8,7 @@ CURRENT_APP = "xupertv-roku"
 APP_ROOTS = (HISTORICAL_APP, CURRENT_APP)
 SPLIT_ROOTS = ("xupertv-app/src", "xupertv-lib/src")
 SOURCE_ROOTS = APP_ROOTS + SPLIT_ROOTS
+LIBRARY_DESCRIPTOR = "xupertv-lib/src/manifest"
 
 
 def layout(present):
@@ -53,7 +54,8 @@ def current_path(root, locator):
         return desktop_source_path(root, component)
     roots = worktree_roots(root)
     candidates = [root / name / relative for name in roots]
-    located = [path for path in candidates if path.exists() or path.is_symlink()]
+    located = [path for path in candidates if path != root / LIBRARY_DESCRIPTOR
+               and (path.exists() or path.is_symlink())]
     if len(located) > 1:
         raise ValueError(f"Ambiguous application source: {relative}")
     return located[0] if located else candidates[0]
@@ -76,6 +78,8 @@ def source_inventory(paths):
     """Relaciona la identidad pkg-relative con un solo archivo físico."""
     by_relative = {}
     for physical in paths:
+        if physical == LIBRARY_DESCRIPTOR:
+            continue
         relative = app_relative(physical)
         if relative in by_relative:
             raise ValueError(f"Ambiguous application source: {relative}")

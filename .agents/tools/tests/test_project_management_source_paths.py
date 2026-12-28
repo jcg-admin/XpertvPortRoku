@@ -95,6 +95,8 @@ class ManagementSourcePathsTest(unittest.TestCase):
             (old / "manifest").rename(app / "manifest")
             old.rmdir()
             (library / "Helper.brs").write_bytes(b"helper")
+            (library / "manifest").write_bytes(b"descriptor only")
+            self.assertEqual(current_path(root, f"{CURRENT_APP}/manifest"), app / "manifest")
             run("add", "-A")
             self.assertEqual(revision_source_inventory(root, prior), {
                 "manifest": "xupertv-roku/manifest",
