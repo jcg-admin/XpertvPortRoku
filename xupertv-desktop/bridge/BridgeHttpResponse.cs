@@ -20,11 +20,7 @@ namespace XuperTvBridge
         private static bool SendBytes(Stream ns, int code, string contentType, byte[] data,
             string extraHeaders = "", Func<bool> current = null, bool omitBody = false)
         {
-            string statusText = code == 200 ? "OK" : (code == 404 ? "Not Found" : (code == 503 ? "Service Unavailable" : "Error"));
-            string head = string.Format(
-                "HTTP/1.1 {0} {1}\r\nContent-Type: {2}\r\nContent-Length: {3}\r\n{4}Connection: close\r\n\r\n",
-                code, statusText, contentType, data.Length, extraHeaders);
-            byte[] hb = Encoding.ASCII.GetBytes(head);
+            byte[] hb = BuildHttpResponseHeader(code, contentType, data.Length, extraHeaders);
             if (current != null && !current()) return false;
             ns.Write(hb, 0, hb.Length);
             // Si se revocó la propiedad durante el encabezado, no enviar el cuerpo.
@@ -32,6 +28,16 @@ namespace XuperTvBridge
             if (current != null && !current()) return false;
             if (!omitBody && data.Length > 0) ns.Write(data, 0, data.Length);
             return true;
+        }
+
+        private static byte[] BuildHttpResponseHeader(int code, string contentType,
+            int contentLength, string extraHeaders)
+        {
+            string statusText = code == 200 ? "OK" : (code == 404 ? "Not Found" : (code == 503 ? "Service Unavailable" : "Error"));
+            string head = string.Format(
+                "HTTP/1.1 {0} {1}\r\nContent-Type: {2}\r\nContent-Length: {3}\r\n{4}Connection: close\r\n\r\n",
+                code, statusText, contentType, contentLength, extraHeaders);
+            return Encoding.ASCII.GetBytes(head);
         }
     }
 }
