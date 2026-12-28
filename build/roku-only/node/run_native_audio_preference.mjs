@@ -17,6 +17,9 @@ const read = (path) => readFileSync(join(source, path), "utf8");
 const audio = read("components/NativeAudioPreference.brs");
 const player = read("components/VideoPlayer.brs");
 const metadata = read("source/VodAudioPreference.brs");
+const standardFixture = readFileSync(new URL("NativeAudioPreferenceFixture.brs", import.meta.url), "utf8");
+const shapeFixture = new URL("../../../tests/roku/NativeAudioRosterShapeTests.brs", import.meta.url);
+const shape = phase === "shape";
 const parts = [
   ...["OnAvailableAudioTracks", "AutoSelectSpanishAudio", "NativeAudioOrdinalMetadataMatches"]
     .filter((name) => name !== "NativeAudioOrdinalMetadataMatches" || audio.includes("function NativeAudioOrdinalMetadataMatches("))
@@ -26,7 +29,8 @@ const parts = [
   ...["AudioTokenPenalty", "SplitVodAudioMetadata"].map((name) => routine(metadata, name)),
   routine(read("source/ChannelUtilities.brs"), "SafeStr"),
   read("source/NativeAudioTracks.brs"),
-  readFileSync(new URL("NativeAudioPreferenceFixture.brs", import.meta.url), "utf8"),
+  ...(shape ? [routine(player, "GetAudioChoices"),
+    standardFixture.split("sub Main()")[0], readFileSync(shapeFixture, "utf8")] : [standardFixture]),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),
 ];
 const dir = mkdtempSync(join(tmpdir(), "xpr-native-audio-preference-"));
@@ -39,6 +43,10 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
+  if (shape) {
+    assert.deepEqual(outcomes, Array(7).fill("PASS"));
+    assert.match(result.stdout, /FAILURES= 0\s*$/);
+  } else {
   assert.ok(["red", "red-preinstall", "red-language", "red-roster", "red-region", "red-tie", "red-ordinal-conflict", "green"].includes(phase));
   const profile = phase === "red-ordinal-conflict" ? "green" : phase;
   const expected = [...Array(8).fill("PASS"),
@@ -53,6 +61,7 @@ try {
   else expected.push("FAIL");
   assert.deepEqual(outcomes, expected);
   assert.match(result.stdout, new RegExp(`FAILURES= ${outcomes.filter(x => x === "FAIL").length}\\s*$`));
+  }
   console.log(`SUMMARY ${phase} ${outcomes.filter(x => x === "PASS").length} PASS ${outcomes.filter(x => x === "FAIL").length} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
