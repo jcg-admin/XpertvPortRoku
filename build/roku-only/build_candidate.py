@@ -29,6 +29,7 @@ FUTURE_FORBIDDEN = re.compile(rb"XPR_(?:NATIVE|LAB)_|Xpr(?:Live|ObserveLaunch|Ar
 OMIT = {
     "components/03fa1.brs", "components/DebugScreen.xml", "rsc/intro.mp3",
     "components/Tasks/BridgeTask.brs", "components/Tasks/BridgeTask.xml",
+    "components/bridge/BridgeTask.brs", "components/bridge/BridgeTask.xml",
     "components/Tasks/OtaKitTask.brs", "components/Tasks/OtaKitTask.xml",
 }
 ALLOWED = {
@@ -96,6 +97,8 @@ def validate(stage, inventory, *, owned=False):
         ):
             raise ValueError(f"Legacy OTA dependency in {path}")
         allowed_loopback = {"components/5ac93.brs", "components/Tasks/TsAudioProxy.brs"}
+        if owned:
+            allowed_loopback.add("components/playback/audio/TsAudioProxy.brs")
         scan = data.replace(b"127.0.0.1", b"localhost") if path in allowed_loopback else data
         if owned and path in OWNED_LIVE_LOOPBACK_PATHS:
             lines = scan.splitlines(keepends=True)
@@ -126,8 +129,15 @@ def validate(stage, inventory, *, owned=False):
         if manifest.splitlines().count(line) != 1:
             raise ValueError(f"Invalid candidate manifest: {line}")
     if owned:
-        transport = "components/Tasks/PortalRequestTask.xml"
-        script = "components/Tasks/PortalRequestTask.brs"
+        transport_roots = ("components/Tasks/PortalRequestTask",
+                           "components/portal/PortalRequestTask")
+        present = [stem for stem in transport_roots
+                   if any(stem + suffix in inventory for suffix in (".brs", ".xml"))]
+        if len(present) > 1:
+            raise ValueError("Ambiguous owned product transport")
+        if not present:
+            raise ValueError("Missing owned product transport")
+        transport, script = present[0] + ".xml", present[0] + ".brs"
         if not {transport, script} <= inventory:
             raise ValueError("Missing owned product transport")
         node = ET.parse(stage / transport).getroot()
