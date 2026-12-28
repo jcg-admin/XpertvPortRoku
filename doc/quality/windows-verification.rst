@@ -28,6 +28,38 @@ no autoriza construir o iniciar Bridge, crear un ZIP, usar proveedor,
 Roku físico, Installer u OTA, ni publicar. Los únicos ejecutables
 producidos son arneses descartables.
 
+Intérprete y política de la sesión
+----------------------------------
+
+Obtén la ruta del intérprete instalado desde el lanzador oficial
+``py``, o usa la ruta absoluta conocida de una instalación confiable.
+No uses el alias ``python.exe`` de ``WindowsApps``. Confirma el ejecutable
+antes de iniciar la verificación, en la misma sesión PowerShell::
+
+   $resolvedPython = & py -3 -c "import sys; print(sys.executable)"
+   if ($LASTEXITCODE -ne 0 -or -not $resolvedPython) {
+       throw 'No se pudo localizar Python instalado'
+   }
+   $pythonExe = $resolvedPython.Trim()
+
+Si no tienes el lanzador, sustituye el bloque anterior por una asignación
+como ``$pythonExe = 'C:\Tools\Python312\python.exe'`` con tu ruta real.
+Para ambos métodos, verifica la ruta y versión a continuación::
+   if (-not [IO.Path]::IsPathRooted($pythonExe) -or
+       $pythonExe -match '[\\/]WindowsApps[\\/]' -or
+       -not (Test-Path -LiteralPath $pythonExe -PathType Leaf)) {
+       throw 'Se requiere un intérprete instalado fuera de WindowsApps'
+   }
+   & $pythonExe -c "import sys; assert sys.version_info >= (3, 11); print(sys.executable)"
+   if ($LASTEXITCODE -ne 0) { throw 'Falló la verificación de Python' }
+
+No cambies ``PATH`` ni la política de usuario o máquina. Si la política
+aplicable permite scripts locales y el operador está autorizado, puede
+usar ``Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned``
+en esa sesión. Consulta primero ``Get-ExecutionPolicy -List``. Si una
+política superior impide ejecutar el script, detente y registra el
+bloqueo. No uses ``Bypass`` ni modifiques directivas de grupo.
+
 Ejecutor offline para Bridge
 ----------------------------
 
@@ -39,7 +71,6 @@ en NTFS fuera del repositorio::
    $out = 'D:\Pruebas XPR\bridge-verification'
    $sdkZip = 'D:\Insumos XPR\dotnet-sdk-8.0.428-win-x64.zip'
    $net48 = 'D:\Insumos XPR\net48.nupkg'
-   $pythonExe = (Get-Command python.exe).Source
    & .\tests\desktop\run_windows_verification.ps1 `
        -ExpectedRevision $head -OutputDirectory $out `
        -SdkArchive $sdkZip -Net48Package $net48 -Python $pythonExe `
@@ -116,7 +147,6 @@ a ``listener``, lo cual crea otra carpeta de evidencia::
    $harness = 'session'
    $cases = @{ listener = 9; session = 19 }
    if (-not $cases.ContainsKey($harness)) { throw 'Arnés desconocido' }
-   $pythonExe = (Get-Command python.exe).Source
    $dotnetExe = Join-Path $sdk 'dotnet.exe'
    if ((& $dotnetExe --version) -cne '8.0.428' -or $LASTEXITCODE -ne 0) {
        throw 'SDK histórico incorrecto'
@@ -405,7 +435,7 @@ en NTFS. El criterio de sesión real con FFmpeg y WinForms queda abierto.
        (Join-Path $lab 'media-loopback.json')
    $LASTEXITCODE | Set-Content (Join-Path $lab 'media-loopback.exit')
    if ($LASTEXITCODE -ne 0) { throw 'Falló el control HTTP/media' }
-   python -B build/source_identity.py $root $head xupertv-desktop/bridge/XuperTvBridge.cs > `
+   & $pythonExe -B build/source_identity.py $root $head xupertv-desktop/bridge/XuperTvBridge.cs > `
        (Join-Path $lab 'bridge-source-identity.json')
    if ($LASTEXITCODE -ne 0) { throw 'No se pudieron leer ambas huellas' }
    git ls-files --eol -- xupertv-desktop/bridge/XuperTvBridge.cs |
