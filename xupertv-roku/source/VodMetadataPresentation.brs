@@ -89,10 +89,12 @@ function ChooseVodSynopsis(primary as Dynamic, secondary as Dynamic, isEpisode a
     return ""
 end function
 
-function BuildVodSynopsis(item as Object, data as Dynamic, isEpisode as Boolean, series as Dynamic, seriesData as Dynamic) as String
+function BuildVodSynopsis(item as Object, data as Dynamic, isEpisode as Boolean, series as Dynamic, seriesData as Dynamic, provenance = invalid as Dynamic) as String
+    if provenance <> invalid then provenance.fromSeries = false
     txt = ChooseVodSynopsis(data, item, isEpisode)
     if txt = "" and isEpisode
         txt = ChooseVodSynopsis(seriesData, series, false)
+        if txt <> "" and provenance <> invalid then provenance.fromSeries = true
     end if
     if txt = ""
         vp = VodTextValue(data, item, ["viewPoint"])

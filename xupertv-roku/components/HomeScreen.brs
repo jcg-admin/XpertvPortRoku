@@ -2309,7 +2309,10 @@ function VodAudioForItem(it as Object, data as Dynamic) as String
     return ""
 end function
 function VodSynopsis(item as Object, data as Dynamic) as String
-    return BuildVodSynopsis(item, data, m.vodDetailMode = "episode", m.vodDetailSeries, m.vodDetailSeriesData)
+    provenance = {}
+    text = BuildVodSynopsis(item, data, m.vodDetailMode = "episode", m.vodDetailSeries, m.vodDetailSeriesData, provenance)
+    if provenance.fromSeries then return "Sinopsis de la serie: " + text
+    return text
 end function
 sub AddVodTechnicalTags(root as Object, item as Object, data as Dynamic, x as Integer, y as Integer)
     codec = Hardware_CodecFromMetadata(data)

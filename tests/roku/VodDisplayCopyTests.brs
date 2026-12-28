@@ -4,7 +4,7 @@ sub Main()
     m.vodDetailSeriesData = {summary:"Serie sintética"}
     m.vodDetailSeries = {synopsis:"No prioritaria"}
     check_value("Episode data synopsis outranks item and series", "Dato de episodio", VodSynopsis({synopsis:"Elemento"}, {summary:"Dato de episodio"}))
-    check_value("Only an episode may inherit series synopsis", "Serie sintética", VodSynopsis({}, {}))
+    check_value("Only an episode may inherit a labeled series synopsis", "Sinopsis de la serie: Serie sintética", VodSynopsis({}, {}))
     m.vodDetailMode = "movie"
     check_value("A movie does not inherit series synopsis", "", VodSynopsis({}, {}))
     check_value("Long viewpoint is accepted as fallback", "1234567890123", VodSynopsis({}, {viewPoint:"1234567890123"}))
