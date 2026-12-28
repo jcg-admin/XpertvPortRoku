@@ -26,6 +26,7 @@ const projection = existsSync(projectionPath) ? readFileSync(projectionPath, "ut
 const watchdogPath = join(source, "components/VodPlaybackWatchdog.brs");
 const watchdog = existsSync(watchdogPath) ? readFileSync(watchdogPath, "utf8") : player;
 const parts = [routine(player, "OnVideoState"), routine(projection, "SetPlaybackUiState"),
+  routine(read("source/ChannelUtilities.brs"), "SafeStr"),
   readFileSync(new URL("vod_error_notice_fixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (watchdog.includes("sub OnVodWatchdog(")) {
