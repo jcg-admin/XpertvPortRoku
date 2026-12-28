@@ -71,11 +71,13 @@ def parse_line(line):
         match = re.search(r"\bcodec=\s*(H\.264/AVC|H\.265/HEVC|AV1|VP9)\s+fmt=\s*(hls|mp4|ts|dash|mkv)\b", line)
         if match:
             return {"kind": "metadata_hint", "codec": match[1], "format": match[2]}
-    if line.startswith(("[XuperPlay]", "[XuperVideo]")):
-        live_play = re.match(r"^\[XuperPlay\] isLive=\s*true\s+fmt=\s*(hls|mp4|ts|dash|mkv)\b",
-                             line, re.I)
-        if live_play:
-            return {"kind": "live_play_intent", "format": live_play[1].lower()}
+    if line.startswith("[XuperPlay]"):
+        intent = re.match(r"^\[XuperPlay\] isLive=\s*(true|false)\s+"
+                          r"fmt=\s*(hls|mp4|ts|dash|mkv)(?=\s|$)", line, re.I)
+        if intent:
+            kind = "live_play_intent" if intent[1].lower() == "true" else "play_intent"
+            return {"kind": kind, "format": intent[2].lower()}
+    if line.startswith("[XuperVideo]"):
         live_state = re.match(r"^\[XuperVideo\] state=(playing|error) mode=\s*live\b", line)
         if live_state:
             event = {"kind": "live_player_event", "state": live_state[1]}
@@ -83,10 +85,6 @@ def parse_line(line):
             if live_state[1] == "error" and err:
                 event["error_code"] = int(err[1])
             return event
-    if line.startswith("[XuperPlay]"):
-        match = re.search(r"\bfmt=\s*(hls|mp4|ts|dash|mkv)\b", line)
-        if match:
-            return {"kind": "play_intent", "format": match[1]}
     if line.startswith("[XuperVideo]"):
         match = re.search(r"\b(?:code|errCode|errorCode)\s*[=:]?\s*(-?\d{1,9})\b", line, re.I)
         if match:

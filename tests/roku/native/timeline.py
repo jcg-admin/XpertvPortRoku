@@ -8,8 +8,9 @@ def playback_windows(samples, console_timeline=()):
     """Agrupa estados observados; corta cuando falta visibilidad del reproductor."""
     # El reloj es de recepción; sólo separa observaciones, no prueba causalidad.
     boundaries = iter(sorted(row["elapsed_ms"] for row in console_timeline
-                             if row.get("kind") == "live_probe"
-                             and row.get("event") in ("source_start", "hidden")
+                             if (row.get("kind") == "play_intent"
+                                 or (row.get("kind") == "live_probe"
+                                     and row.get("event") in ("source_start", "hidden")))
                              and type(row.get("elapsed_ms")) is int))
     boundary = next(boundaries, None)
     windows = []
