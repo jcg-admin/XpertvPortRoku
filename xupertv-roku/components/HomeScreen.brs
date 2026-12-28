@@ -2530,15 +2530,17 @@ sub OnGridCodecProbeDone(event as Object)
 end sub
 
 sub ProbeDetailItemCodec(item as Object, seriesMode = false as Boolean, seriesId = "" as String)
+    previousProbe = m.detailProbeTask
+    m.detailProbeTask = invalid
+    if previousProbe <> invalid
+        previousProbe.UnobserveField("probeResult")
+        previousProbe.control = "STOP"
+    end if
     if item = invalid then return
     if VodCodecForItem(item) <> "" then return
     cid = SafeStr(item.contentId)
     if cid = "" then return
     m.detailProbeGen = m.detailProbeGen + 1
-    if m.detailProbeTask <> invalid
-        m.detailProbeTask.UnobserveField("probeResult")
-        m.detailProbeTask.control = "STOP"
-    end if
     t = CreateObject("roSGNode", "CodecProbeTask")
     if t = invalid then return
     t.generation = m.detailProbeGen
