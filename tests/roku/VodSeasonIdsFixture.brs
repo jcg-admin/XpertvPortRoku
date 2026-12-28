@@ -1,0 +1,107 @@
+function SameTask(other as Object) as Boolean
+    return m.serial = other.serial
+end function
+function ObserveTask(field as String, callback as String) as Boolean
+    return true
+end function
+sub UnobserveTask(field as String)
+end sub
+function Api_OpTask(op as String, args as Object) as Object
+    m.requests.Push(args.contentId)
+    return {serial:m.requests.Count(), IsSameNode:SameTask, ObserveField:ObserveTask, UnobserveField:UnobserveTask}
+end function
+function Sender() as Object
+    return m.task
+end function
+function ReadPayload() as Dynamic
+    return m.payload
+end function
+function Reply(task as Object, payload as Dynamic) as Object
+    return {task:task, payload:payload, GetRoSGNode:Sender, GetData:ReadPayload}
+end function
+function Api_ParseOp(payload as Dynamic) as Dynamic
+    return payload
+end function
+function Tern(condition as Boolean, yes as Dynamic, no as Dynamic) as Dynamic
+    if condition then return yes
+    return no
+end function
+function FirstImageUrl(item as Object) as String
+    return ""
+end function
+sub RenderVodDetail()
+end sub
+sub RetireVodDetailWarning()
+end sub
+sub RetireVodDetailProbe()
+end sub
+sub ProbeDetailItemCodec(item as Object, seriesMode as Boolean, seriesId as String)
+end sub
+sub StartVodPlayback(item as Object, seriesMode as Boolean, seriesId as String)
+    m.played = {chapter:item.contentId, parent:seriesId}
+end sub
+sub SetFocus(value as Boolean)
+end sub
+function Children(count as Integer, offset as Integer) as Object
+    return []
+end function
+sub RemoveChildren(nodes as Object)
+end sub
+sub Main()
+    m.failures = 0
+    m.requests = []
+    m.vodDetailItem = {contentId:"series-root"}
+    m.vodDetailSeries = m.vodDetailItem
+    m.vodDetailMode = "series"
+    m.vodDetailRegion = "seasons"
+    m.vodDetailSeasonIdx = 0
+    m.vodDetailEpisodeIdx = 0
+    m.vodDetailSeasons = []
+    m.vodErrorActive = false
+    m.content = {} : m.rail = {} : m.top = {SetFocus:SetFocus}
+    m.vodDetailOverlay = {GetChildren:Children, RemoveChildren:RemoveChildren}
+    StartVodDetailRequest("series-root","0")
+    listing = {assetData:{seasonNumber:1, simpleProgramList:[{contentId:"chapter-one",seasonNumber:1}],sameSeasonSeriesList:[{contentId:"series-root",seasonNumber:1},{contentId:"season-two",seasonNumber:2},{contentId:"season-three",seasonNumber:3},{contentId:"blocked",seasonNumber:3,isLock:true}]}}
+    OnVodDetailResp(Reply(m.detailTask, listing))
+    check_value("The directory adds a remote season but excludes locked seasons", true, m.vodDetailSeasons.Count() = 3)
+    check_value("The initial chapter stays available with no speculative load", true, m.vodDetailSeasons[0].episodes[0].contentId = "chapter-one" and FormatJson(m.requests) = "[""series-root""]")
+    HandleVodDetailKey("down")
+    HandleVodDetailKey("OK")
+    retired = m.detailTask
+    check_value("Selecting a season requests its ID, not a chapter ID", true, retired <> invalid and m.requests.Peek() = "season-two")
+    HandleVodDetailKey("left")
+    if retired <> invalid then OnVodDetailResp(Reply(retired,{assetData:{contentId:"season-two",simpleProgramList:[{contentId:"stale"}]}}))
+    check_value("Cancel releases the transfer and its late response cannot publish", true, retired <> invalid and retired.control = "STOP" and m.detailTask = invalid and m.vodDetailRegion = "seasons" and (m.vodDetailSeasons.Count() > 1 and m.vodDetailSeasons[1].episodes.Count() = 0))
+    HandleVodDetailKey("OK")
+    retry = m.detailTask
+    if retry <> invalid then OnVodDetailResp(Reply(retry,{assetData:{contentId:"other-season",simpleProgramList:[{contentId:"wrong"}]}}))
+    check_value("A mismatched response leaves the selected season retryable", true, retry <> invalid and m.vodDetailRegion = "seasons" and (m.vodDetailSeasons.Count() > 1 and m.vodDetailSeasons[1].episodes.Count() = 0))
+    HandleVodDetailKey("OK")
+    current = m.detailTask
+    if current <> invalid then OnVodDetailResp(Reply(current,{assetData:{contentId:"season-two",simpleProgramList:[{contentId:"chapter-two"},{contentId:"blocked-chapter",restricted:"1"}]}}))
+    check_value("The owned season publishes only eligible chapters", true, current <> invalid and m.vodDetailRegion = "episodes" and m.vodDetailSeasons[1].episodes.Count() = 1 and m.vodDetailSeasons[1].episodes[0].contentId = "chapter-two")
+    if current <> invalid
+        HandleVodDetailKey("OK")
+        StartVodDetailPlayback()
+    end if
+    check_value("Playback keeps chapter and selected season parent IDs separate", true, m.played <> invalid and m.played.chapter = "chapter-two" and m.played.parent = "season-two")
+    check_value("Loading a season does not change the series title owner", "series-root", m.vodDetailSeries.contentId)
+    if current <> invalid
+        ReturnToVodSeriesDetail()
+        HandleVodDetailKey("left")
+        requestCount = m.requests.Count()
+        HandleVodDetailKey("OK")
+        check_value("Reopening the loaded season reuses its cached chapters", true, m.requests.Count() = requestCount and m.vodDetailRegion = "episodes")
+        HandleVodDetailKey("left")
+        HandleVodDetailKey("down")
+        HandleVodDetailKey("OK")
+        closing = m.detailTask
+        HandleVodDetailKey("back")
+        if closing <> invalid then OnVodDetailResp(Reply(closing,{assetData:{contentId:"season-three",simpleProgramList:[{contentId:"late-on-close"}]}}))
+        check_value("Closing a series retires its pending season without reopening detail", true, closing <> invalid and closing.control = "STOP" and m.vodDetailMode = "" and m.vodSeasonRequest = invalid and m.vodDetailSeasons[2].episodes.Count() = 0)
+    else
+        check_value("Reopening the loaded season reuses its cached chapters", true, false)
+        check_value("Closing a series retires its pending season without reopening detail", true, false)
+    end if
+    print "FAILURES=";m.failures
+end sub
