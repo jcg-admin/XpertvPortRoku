@@ -1,0 +1,48 @@
+/** Reproduce los estados de catálogo sobre nodos sintéticos, sin dispositivo. */
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const [source, brs] = process.argv.slice(2);
+assert.ok(source && brs, "Usage: run_catalog_state_view.mjs <source> <brs>");
+const read = path => readFileSync(join(source, path), "utf8");
+const home = read("components/HomeScreen.brs");
+const theme = read("source/VisualTheme.brs")
+  .replace(/^function ThemeFont\([^\n]*\)[\s\S]*?^end function\s*/m, "");
+const xmlPath = "components/CatalogStateView.xml";
+const available = existsSync(join(source, xmlPath));
+if (available) {
+  const xml = read(xmlPath);
+  assert.match(xml, /<component name="CatalogStateView" extends="Group">/);
+  assert.match(xml, /<function name="PresentCatalogState"\s*\/>/);
+  assert.match(xml, /pkg:\/components\/CatalogStateView\.brs/);
+  assert.match(xml, /pkg:\/source\/VisualTheme\.brs/);
+}
+const names = ["RenderGrid", "ClearGridArea", "IsLiveSection", "IsVodSection", "IsViewingFavorites"];
+if (!available) names.push("MakeStatusLabel", "MakeErrorState", "MakeEmptyState");
+const routines = names.map(name => {
+  const match = home.match(new RegExp(
+    "^(sub|function) " + name + "\\([^\\r\\n]*\\)[\\s\\S]*?^end \\1", "m"));
+  assert.ok(match, name);
+  return match[0];
+});
+const presentation = available ? read("components/CatalogStateView.brs") :
+  "sub PresentCatalogState(model as Object)\nend sub";
+const fixtures = ["CatalogStateViewFixture.brs", "check_value.brs"].map(name =>
+  readFileSync(new URL("../../../tests/roku/" + name, import.meta.url), "utf8"));
+const work = mkdtempSync(join(tmpdir(), "xpr-catalog-state-view-"));
+try {
+  const program = join(work, "Probe.brs");
+  writeFileSync(program, [...routines, theme, presentation, ...fixtures].join("\n"));
+  const result = spawnSync(resolve(brs), ["-r", work, program], {encoding:"utf8", timeout:15000});
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  process.stdout.write(result.stdout);
+  assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]), Array(9).fill("PASS"));
+  assert.match(result.stdout, /^FAILURES= 0\s*$/m);
+} finally {
+  rmSync(work, {recursive:true, force:true});
+}
