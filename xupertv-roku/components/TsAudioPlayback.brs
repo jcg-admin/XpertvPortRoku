@@ -2,7 +2,7 @@ sub StartTsAudioProxy(url as String, headers as Dynamic, audioInfo as String, ta
     StopTsProxy()
     t = CreateObject("roSGNode", "TsAudioProxy")
     if t = invalid
-        PlayUrl(url, headers, false, "ts")
+        FallBackFromTsProxy(url, headers)
         return
     end if
     t.generation = m.vodGen
@@ -10,16 +10,21 @@ sub StartTsAudioProxy(url as String, headers as Dynamic, audioInfo as String, ta
     t.headers = headers
     t.audioInfo = audioInfo
     t.targetAudioIdx = targetIdx
-    t.ObserveField("ready", "OnTsProxyReady")
-    t.ObserveField("error", "OnTsProxyError")
-    t.ObserveField("detectedTracksJson", "OnTsProxyTracks")
     m.tsProxyTask = t
+    observesReady = t.ObserveField("ready", "OnTsProxyReady")
+    observesError = t.ObserveField("error", "OnTsProxyError")
+    if not observesReady or not observesError
+        FallBackFromTsProxy(url, headers)
+        return
+    end if
+    t.ObserveField("detectedTracksJson", "OnTsProxyTracks")
     m.audioMenuPlaybackSerial = m.audioMenuPlaybackSerial + 1
     t.control = "RUN"
 end sub
 sub StopTsProxy()
     retiringTask = m.tsProxyTask
     m.tsProxyTask = invalid
+    m.tsProxyReadyAccepted = false
     if retiringTask = invalid then return
     retiringTask.UnobserveField("ready")
     retiringTask.UnobserveField("error")
@@ -32,23 +37,29 @@ sub OnTsProxyReady(event as Object)
     if src = invalid or m.tsProxyTask = invalid then return
     if not src.isSameNode(m.tsProxyTask) then return
     if src.generation <> m.vodGen or event.GetData() <> true then return
+    if m.tsProxyReadyAccepted = true then return
     pUrl = SafeStr(src.proxyUrl)
-    if pUrl <> ""
-        PlayUrl(pUrl, invalid, false, "ts")
+    if pUrl = ""
+        FallBackFromTsProxy(SafeStr(m.vodDirectUrl), m.vodDirectHeaders)
+        return
     end if
+    m.tsProxyReadyAccepted = true
+    PlayUrl(pUrl, invalid, false, "ts")
 end sub
 sub OnTsProxyError(event as Object)
     src = event.GetRoSGNode()
     if src = invalid or m.tsProxyTask = invalid then return
     if not src.isSameNode(m.tsProxyTask) then return
     if src.generation <> m.vodGen then return
-    print "[XuperTsProxy] Fallback directo error="; SafeStr(event.GetData())
+    FallBackFromTsProxy(SafeStr(m.vodDirectUrl), m.vodDirectHeaders)
+end sub
+sub FallBackFromTsProxy(url as String, headers as Dynamic)
     StopTsProxy()
     m.tsActiveAudioIdx = 0
     m.vodTargetAudioIdx = -1
     m.tsAudioTracks = invalid
     m.manualAudioSet = false
-    if SafeStr(m.vodDirectUrl) <> "" then PlayUrl(m.vodDirectUrl, m.vodDirectHeaders, false, "ts")
+    if url <> "" then PlayUrl(url, headers, false, "ts")
 end sub
 sub OnTsProxyTracks(event as Object)
     src = event.GetRoSGNode()
