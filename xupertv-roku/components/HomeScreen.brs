@@ -3049,11 +3049,32 @@ sub CancelVodSeasonRequest()
     RetireVodDetailTask()
 end sub
 
+sub RememberVodEpisodeFocus()
+    season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
+    idx = m.vodDetailEpisodeIdx
+    if idx < 0 or idx >= season.episodes.Count() then return
+    contentId = season.episodes[idx].contentId
+    if HasPlayableEpisodeId(contentId) then season.selectedEpisodeId = SafeStr(contentId)
+end sub
+
+sub RestoreVodEpisodeFocus(season as Object)
+    m.vodDetailEpisodeIdx = 0
+    selectedId = season.selectedEpisodeId
+    if selectedId = invalid then return
+    for idx = 0 to season.episodes.Count() - 1
+        contentId = season.episodes[idx].contentId
+        if HasPlayableEpisodeId(contentId) and SafeStr(contentId) = selectedId
+            m.vodDetailEpisodeIdx = idx
+            return
+        end if
+    end for
+end sub
+
 sub EnterVodSeasonEpisodes()
     if m.vodSeasonRequest <> invalid or m.vodDetailLoading = true then return
     season = m.vodDetailSeasons[m.vodDetailSeasonIdx]
     if season.seasonId = invalid or season.loaded = true
-        if m.vodDetailRegion <> "episodes" then m.vodDetailEpisodeIdx = 0
+        if m.vodDetailRegion <> "episodes" then RestoreVodEpisodeFocus(season)
         m.vodDetailRegion = "episodes"
         return
     end if
@@ -3106,7 +3127,7 @@ sub FinishVodSeasonResponse(event as Object, hasResponse as Boolean)
                 season.episodes = episodes
                 season.loaded = true
                 season.failed = false
-                m.vodDetailEpisodeIdx = 0
+                RestoreVodEpisodeFocus(season)
                 m.vodDetailRegion = "episodes"
             end if
         end if
@@ -3132,6 +3153,7 @@ function HandleVodDetailKey(key as String) as Boolean
     end if
     if m.vodDetailSeasons.Count() = 0 then return true
     if key = "left"
+        if m.vodDetailRegion = "episodes" then RememberVodEpisodeFocus()
         CancelVodSeasonRequest()
         m.vodDetailRegion = "seasons"
     else if key = "right"
