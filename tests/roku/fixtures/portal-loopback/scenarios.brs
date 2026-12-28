@@ -50,29 +50,31 @@ sub Main()
     m.errors = 0
     m.NAV = [{id:"vivo"},{id:"vod"}]
     m.navIdx = 0
-    m.catTask = {id:"current",isSameNode:NodeMatch}
+    m.catTask = {id:"reject-request",isSameNode:NodeMatch}
     m.catCache = {}
     m.categories = [{title:"prior"}]
     m.startupActive = false
     m.savedLiveCatIdx = 0
     m.columnsRetried = false
     m.favList = []
-    Deliver("reject","current")
+    Deliver("reject","reject-request")
     check_value("HTTP 403 sends error path despite success-shaped payload",1,m.errors)
     check_value("403 cannot overwrite catalogue","prior",m.categories[0].title)
-    Deliver("malformed","current")
+    m.catTask = {id:"malformed-request",isSameNode:NodeMatch}
+    Deliver("malformed","malformed-request")
     check_value("HTTP 200 malformed triggers parse error",2,m.errors)
     check_value("Malformed response cannot load items",0,m.loads)
-    Deliver("reject","current")
+    Deliver("reject","malformed-request")
     check_value("A second terminal event from the completed request is ignored",2,m.errors)
-    Deliver("valid","retired")
+    m.catTask = {id:"valid-request",isSameNode:NodeMatch}
+    Deliver("valid","malformed-request")
     check_value("Retired node cannot overwrite catalogue","prior",m.categories[0].title)
     check_value("Retired node cannot load items",0,m.loads)
     m.navIdx = 1
-    Deliver("valid","current")
+    Deliver("valid","valid-request")
     check_value("Non-live navigation rejects live categories","prior",m.categories[0].title)
     m.navIdx = 0
-    Deliver("valid","current")
+    Deliver("valid","valid-request")
     check_value("200 valid current node installs categories","new",m.categories[0].title)
     check_value("Catalogue cache is updated","new",m.catCache.vivo[0].title)
     check_value("Valid response causes one item load",1,m.loads)
