@@ -20,5 +20,6 @@ jobs:
         run: shellcheck -s sh build/ci/verify.sh build/ci/lab.sh build/roku/plan_package.sh
       - name: Verify integrated sources and the lab input plan
         env:
+          XPR_EXECUTION_LANE: public
           INTEGRATION_BASE: ${{ github.event.before }}
         run: sh build/ci/verify.sh "$INTEGRATION_BASE"

@@ -13,8 +13,9 @@ deny() {
 }
 
 [ "$#" -eq 5 ] || usage
-[ -z "${GITHUB_ACTIONS:-}${GITHUB_RUN_ID:-}" ] ||
-    deny 'Private LAB custody is not supported in GitHub Actions'
+[ "${XPR_EXECUTION_LANE:-}" = private ] ||
+    deny 'Select the supervised private execution lane explicitly'
+umask 077
 
 revision=$1
 evidence=$2
