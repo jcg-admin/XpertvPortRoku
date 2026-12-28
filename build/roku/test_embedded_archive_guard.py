@@ -32,7 +32,8 @@ class EmbeddedArchiveGuardTest(unittest.TestCase):
         self.revision = "1" * 40
         self.version = "2.0.57"
         self.inner_entries = [("manifest", LIBRARY_MANIFEST),
-                              ("components/LibraryRoot.xml", ROOT_XML)]
+                              ("components/LibraryRoot.xml", ROOT_XML),
+                              ("components/MainScene.brs", b"fixture shared lifecycle")]
         self.library = fixture_zip(self.inner_entries)
         self.expected = sha256(self.library).hexdigest()
         self.outer_entries = [
@@ -40,6 +41,9 @@ class EmbeddedArchiveGuardTest(unittest.TestCase):
             ("source/Main.brs", b'scene = screen.CreateScene("BootstrapScene")\n'),
             ("components/BootstrapScene/BootstrapScene.xml", b"fixture"),
             ("components/BootstrapScene/BootstrapScene.brs", b"fixture"),
+            ("NOTICE.txt", b"fixture"),
+            *((f"images/{name}", b"fixture") for name in (
+                "icon_focus_hd.png", "icon_side_hd.png", "splash_hd.jpg", "splash_fhd.jpg")),
             (SLOT, self.library),
         ]
         self.receipt = dict(role="xupertv-lib", revision=self.revision,
@@ -75,7 +79,8 @@ class EmbeddedArchiveGuardTest(unittest.TestCase):
             self.outer_entries + [("LIB/XUPERTV-LIB.ZIP", self.library)],
             self.outer_entries + [("lib/other.zip", self.library)],
             self.outer_entries[:-1] + [(SLOT, self.library + b"changed")],
-            self.outer_entries + [("components/LibraryRoot.xml", ROOT_XML)],
+            self.outer_entries + [("components/LibraryRoot.xml", ROOT_XML),
+                              ("components/MainScene.brs", b"fixture shared lifecycle")],
         ):
             with self.subTest(entries=[name for name, _ in entries]), self.assertRaises(ValueError):
                 self.inspect(entries)
@@ -84,11 +89,13 @@ class EmbeddedArchiveGuardTest(unittest.TestCase):
         for entries in (
             self.inner_entries[1:],
             self.inner_entries[:-1],
+            self.inner_entries[:1] + self.inner_entries[2:],
             self.inner_entries + [("MANIFEST", LIBRARY_MANIFEST)],
-            self.inner_entries + [("components/LibraryRoot.xml", ROOT_XML)],
-            [("manifest", MANIFEST), self.inner_entries[1]],
+            self.inner_entries + [("components/LibraryRoot.xml", ROOT_XML),
+                              ("components/MainScene.brs", b"fixture shared lifecycle")],
+            [("manifest", MANIFEST), *self.inner_entries[1:]],
             [self.inner_entries[0], ("components/LibraryRoot.xml",
-                                     b'<component name="LibraryRoot" extends="Scene"/>')],
+                                     b'<component name="LibraryRoot" extends="Scene"/>'), *self.inner_entries[2:]],
             self.inner_entries + [("source/Main.brs", b"wrong role")],
         ):
             with self.subTest(entries=[name for name, _ in entries]), self.assertRaises(ValueError):
@@ -111,3 +118,9 @@ class EmbeddedArchiveGuardTest(unittest.TestCase):
             self.inspect(self.outer_entries)
         with patch("embedded_archive_guard.MAX_MEMBER_BYTES", 8), self.assertRaises(ValueError):
             self.inspect(self.outer_entries)
+
+    def test_rejects_bad_crc_in_a_digest_matched_nested_member(self):
+        nested = self.library.replace(b"fixture shared lifecycle", b"fixture bruise lifecycle")
+        self.assertNotEqual(nested, self.library)
+        with self.assertRaisesRegex(ValueError, "Invalid embedded ZIP structure"):
+            self.inspect(self.outer_entries[:-1] + [(SLOT, nested)], library=nested)

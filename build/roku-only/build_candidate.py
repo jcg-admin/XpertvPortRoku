@@ -73,9 +73,14 @@ def admitted(name):
 
 
 def roku_version(stage):
+    return roku_version_text((stage / "manifest").read_text(encoding="utf-8"))
+
+
+def roku_version_text(manifest):
+    """Lee el triplete canónico de una declaración ya disponible."""
     keys = ("major_version", "minor_version", "build_version")
     fields = {key: [] for key in keys}
-    for line in (stage / "manifest").read_text(encoding="utf-8").splitlines():
+    for line in manifest.splitlines():
         key, separator, value = line.partition("=")
         if separator and key in fields:
             fields[key].append(value)
