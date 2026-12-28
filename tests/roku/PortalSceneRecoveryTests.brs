@@ -89,5 +89,33 @@ sub Main()
             check_value("Malformed application envelope does not trigger renewal or persist cooldown", true, result = invalid and not scene.sessionStale and not status.renewing and m.registry.writes = 0)
         end for
     end if
+    if m.checkBoundary
+        m.registry.timestamp = invalid
+        m.registry.writes = 0
+        status.renewing = true
+        scene.sessionStale = true
+        samples = ["null", "[]", "{}", "{""returnCode"":0.5}", "{""returnCode"":false}"]
+        for each raw in samples
+            result = Api_ParseOp(raw, status)
+            check_value("Unclassified response preserves pending state", true, result = invalid and scene.sessionStale and status.renewing and m.registry.writes = 0)
+        end for
+        samples = ["{""returnCode"":""0"",""data"":false}", "{""returnCode"":0,""data"":[]}", "{""returnCode"":0,""data"":""""}"]
+        expected = ["false", "[]", Chr(34) + Chr(34)]
+        for index = 0 to samples.Count() - 1
+            result = Api_ParseOp(samples[index], status)
+            check_value("Successful payload bytes remain unchanged", expected[index], FormatJson(result))
+        end for
+        check_value("Successful payloads leave pending flags untouched", true, scene.sessionStale and status.renewing and m.registry.writes = 0)
+        scene.sessionStale = false
+        status.renewing = false
+        result = Api_ParseOp("{""returnCode"":"" 0 "",""data"":true}", status)
+        check_value("Padded zero remains failure, not success", true, result = invalid and scene.sessionStale and status.renewing and m.registry.writes = 1)
+        scene.sessionStale = false
+        result = Api_ParseOp("{""returnCode"":""fixture_expired""}")
+        check_value("Expiry does not require a status output", true, result = invalid and scene.sessionStale and m.registry.writes = 1)
+        m.top.scene = invalid
+        result = Api_ParseOp("{""returnCode"":""fixture_expired""}", status)
+        check_value("Detached expiry preserves an existing pending status", true, result = invalid and status.renewing and m.registry.writes = 1)
+    end if
     print "FAILURES=";m.failures
 end sub
