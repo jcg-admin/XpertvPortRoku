@@ -165,6 +165,9 @@ function ParseBlock(block as Dynamic, lineRx as Object, tsRx as Object, tagRx as
     if tsIdx < 0 then return invalid
     mm = tsRx.Match(lines[tsIdx])
     if mm.Count() < 9 then return invalid
+    ' Los minutos y segundos no pueden desbordar al campo siguiente.
+    if Val(mm[2]) >= 60 or Val(mm[3]) >= 60 then return invalid
+    if Val(mm[6]) >= 60 or Val(mm[7]) >= 60 then return invalid
     startS = HmsToSec(mm[1], mm[2], mm[3], mm[4])
     endS   = HmsToSec(mm[5], mm[6], mm[7], mm[8])
     if endS <= startS then return invalid
