@@ -146,6 +146,54 @@ medios sintéticos por separado. No habilita acceso a proveedor,
 distribución ni Roku físico.
 
 
+Distribución propuesta para test sintético
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El archivo ``build/toolchain/windows_media_release.json`` registra una
+**propuesta sin cualificar**, no una aprobación de binarios. La
+`página oficial de FFmpeg <https://ffmpeg.org/download.html#build-windows>`__
+enlaza a BtbN. Para fijar los bytes, se seleccionó el activo GPL estático
+Windows x64 de la rama 8.1 con
+`release fechado <https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-24-12-54>`__
+y SHA-256 publicado en sus
+`metadatos de GitHub <https://api.github.com/repos/FFmpeg-Builds/FFmpeg-Builds/releases/tags/autobuild-2026-12-24-12-54>`__.
+GitHub informa ``immutable: false``: la URL no es una garantía de
+inmutabilidad. Si el archivo se sustituye o desaparece, no sustituyas
+la huella ni uses ``latest``. La
+`configuración del distribuidor <https://github.com/FFmpeg-Builds/FFmpeg-Builds/blob/master/README.md>`__
+distingue GPL de LGPL, que excluye libx264, entre otros.
+
+Tras recibir el ZIP exacto por separado y autorizar su preparación
+privada, ejecuta desde la raíz (no hay descarga por este comando)::
+
+   python3 -B build/toolchain/prepare_media_tools.py \
+       --archive "/ruta/ffmpeg-n8.1.4-45-gf8dfad3613-win64-gpl-8.1.zip" \
+       --output "/ruta/nueva/media-windows-x64"
+
+Se cotejan nombre, tamaño y SHA-256 antes de leer el ZIP. Se escriben
+sólo ``bin/ffmpeg.exe``, ``bin/ffprobe.exe`` y ``media-tools.json`` en
+un destino nuevo, sin instalar ni ejecutar. Si una extracción falla,
+no reutilices su salida parcial. Conserva el ZIP original y sus
+avisos de licencia fuera del repositorio. El manifiesto resultante
+corresponde al par de ese ZIP, pero requiere adjudicación independiente
+antes de pasarlo a ``verify_media_tools.py``.
+
+Tras la adjudicación y la verificación de ambos binarios, comprueba en
+Windows x64, con red externa deshabilitada y rutas absolutas, que
+``ffmpeg -version`` y ``ffprobe -version`` identifiquen el mismo build y
+que ``ffmpeg -hide_banner -encoders`` incluya un encoder ``libx264`` y
+uno ``aac``. Luego, con Node 22.16.0 y brs 0.45.0 fijados, usa sólo el
+arnés sintético local::
+
+   node build/roku-only/hls/run_direct_media.mjs "/ruta/brs/bin/cli.js" \
+       "/ruta/media-windows-x64/bin/ffmpeg.exe" "/ruta/media-windows-x64/bin/ffprobe.exe"
+
+Conserva OID, código de salida, huellas y los cuatro resultados
+(MP4, TS progresivo, HLS/TS y HLS/fMP4), incluido el control de segmento
+faltante. Esta verificación no autoriza redistribución GPL, ni acredita
+reproducción física; la propuesta permanece ``NOT_RUN`` en Windows.
+
+
 Entorno Python y controles funcionales
 ---------------------------------------
 
