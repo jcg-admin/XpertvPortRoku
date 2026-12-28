@@ -174,6 +174,45 @@ class OwnedSourceStageTest(unittest.TestCase):
                 with self.subTest(label=label), self.assertRaisesRegex(ValueError, expected):
                     self.prepare(Path(tmp) / label)
 
+    def test_transitional_app_bootstrap_requires_the_exact_owned_pair(self):
+        app, lib = self.use_composition()
+        original = self.composed
+        prefix = "components/BootstrapScene/BootstrapScene"
+        xml, script = prefix + ".xml", prefix + ".brs"
+        xml_bytes = b'<component name="BootstrapScene" extends="Scene"/>'
+        script_bytes = b"sub Init()\nend sub\n"
+        cases = (
+            ("historic", {}, None),
+            ("pair", {app + xml: xml_bytes, app + script: script_bytes}, None),
+            ("xml-only", {app + xml: xml_bytes}, "Incomplete app bootstrap pair"),
+            ("script-only", {app + script: script_bytes}, "Incomplete app bootstrap pair"),
+            ("wrong-owner", {app + xml: xml_bytes, lib + script: script_bytes},
+             "Incorrect composed source owner"),
+            ("wrong-case", {app + xml.lower(): xml_bytes, app + script: script_bytes},
+             "Incorrect composed source owner"),
+            ("extra", {app + xml: xml_bytes, app + script: script_bytes,
+                       app + "components/BootstrapScene/Extra.brs": script_bytes},
+             "Incorrect composed source owner"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            for development in (False, True):
+                for label, additions, error in cases:
+                    with self.subTest(development=development, scenario=label):
+                        self.composed = {**original, **additions}
+                        output = Path(tmp) / f"{development}-{label}"
+                        if error is not None:
+                            with self.assertRaisesRegex(ValueError, error):
+                                self.prepare(output, development=development)
+                            self.assertFalse(output.exists())
+                            continue
+                        report = self.prepare(output, development=development)
+                        self.assertFalse(report["package_generated"])
+                        if label == "pair":
+                            self.assertEqual((output / xml).read_bytes(), xml_bytes)
+                            self.assertEqual((output / script).read_bytes(), script_bytes)
+                        else:
+                            self.assertTrue({xml, script}.isdisjoint(report["files"]))
+
     def test_both_profiles_require_matching_library_manifest(self):
         app, lib = self.use_composition()
         original = self.composed
