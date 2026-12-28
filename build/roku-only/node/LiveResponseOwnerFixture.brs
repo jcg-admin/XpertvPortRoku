@@ -45,7 +45,7 @@ sub Main()
     m.slbTask = {identity:"current-cache", generation:7, isSameNode:SameNode}
     oldRoute = {identity:"old-route", generation:7, isSameNode:SameNode}
     oldCache = {identity:"old-cache", generation:7, isSameNode:SameNode}
-    route = {liveAddressList:[{name:"candidate"}]}
+    route = {liveAddressList:[{name:"candidate", playCode:"synthetic-code", license:"synthetic-license"}]}
     cache = {cdn_list:[], name:"candidate"}
     ResetResponse()
     OnLicResp(Event(oldRoute, route))
@@ -74,5 +74,20 @@ sub Main()
     m.licTask.generation = 6
     OnLicResp(Event(m.licTask, route))
     check_value("Matching node with retired generation cannot start playback", true, m.parsed = 0 and m.starts = 0)
+    m.licTask.generation = 7
+    ResetResponse()
+    OnLicResp(Event(m.licTask, {liveAddressList:[{playCode:"first"}, {license:"second"}]}))
+    check_value("Incomplete live routes retry instead of consuming the CDN pair", true, m.retries = 1 and m.starts = 0 and m.liveAddr.name = "preserved")
+
+    ResetResponse()
+    blankPreferred = {name:"blank", playCode:"  ", license:"synthetic-license"}
+    usable = {name:"usable", playCode:"synthetic-code", license:"synthetic-license"}
+    OnLicResp(Event(m.licTask, {liveAddressList:[blankPreferred, usable]}))
+    check_value("Blank live code does not hide a usable route", true, m.retries = 0 and m.starts = 1 and m.liveAddr.name = "usable")
+
+    ResetResponse()
+    invalidType = {name:"invalid", playCode:42, license:"synthetic-license"}
+    OnLicResp(Event(m.licTask, {liveAddressList:[invalidType, usable]}))
+    check_value("Nontext live code does not hide a usable route", true, m.retries = 0 and m.starts = 1 and m.liveAddr.name = "usable")
     print "FAILURES="; m.failures.ToStr()
 end sub

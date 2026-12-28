@@ -12,7 +12,7 @@ function routine(data, symbol) {
 }
 
 const [source, brs, phase] = process.argv.slice(2);
-assert.ok(source && brs && ["red", "green"].includes(phase));
+assert.ok(source && brs && ["red", "route-red", "green"].includes(phase));
 const read = (path) => readFileSync(join(source, path), "utf8");
 const player = read("components/VideoPlayer.brs");
 const parts = [
@@ -32,9 +32,10 @@ try {
   process.stdout.write(result.stdout);
   const outcomes = [...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map((match) => match[1]);
   assert.deepEqual(outcomes, [...Array(4).fill(phase === "red" ? "FAIL" : "PASS"),
-    ...Array(4).fill("PASS")]);
-  assert.match(result.stdout, phase === "red" ? /FAILURES= 4\s*$/ : /FAILURES= 0\s*$/);
-  console.log(phase === "red" ? "SUMMARY 4 PASS 4 FAIL" : "SUMMARY 8 PASS 0 FAIL");
+    ...Array(4).fill("PASS"), ...Array(3).fill(phase === "route-red" ? "FAIL" : "PASS")]);
+  const failures = outcomes.filter((status) => status === "FAIL").length;
+  assert.match(result.stdout, new RegExp(`FAILURES= ${failures}\\s*$`));
+  console.log(`SUMMARY ${outcomes.length - failures} PASS ${failures} FAIL`);
 } finally {
   rmSync(dir, {recursive: true, force: true});
 }
