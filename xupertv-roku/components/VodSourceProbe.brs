@@ -56,7 +56,7 @@ sub OnVodHostPicked(event as Object)
     end if
     m.vodUrlIdx = index
     h = ResolveVodRouteContext(m.vodUrlIdx, m.vodUrlHeaders, m.vodHeaders)
-    SetPlaybackUiState("none")
+    SetPlaybackUiState("loading")
     m.playingVod = true
     LaunchVodStream(url, h, m.vodVariants[m.vodVariantIdx].format)
 end sub
@@ -70,6 +70,7 @@ sub PlayVodUrlAt(idx as Integer)
     m.probeTask = invalid
     if retiredProbe <> invalid then retiredProbe.control = "STOP"
     h = ResolveVodRouteContext(idx, m.vodUrlHeaders, m.vodHeaders)
+    SetPlaybackUiState("loading")
     m.playingVod = true
     LaunchVodStream(m.vodUrls[idx], h, m.vodVariants[m.vodVariantIdx].format)
 end sub
