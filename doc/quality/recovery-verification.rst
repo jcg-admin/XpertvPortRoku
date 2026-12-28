@@ -380,6 +380,55 @@ Conserva sólo revisión, ID sintético, etapa, tiempos, estado y código
 numérico si existe. Sin fotografías, títulos, URL, encabezados ni
 credenciales. Hasta autorizar y ejecutar, el resultado es NOT_RUN.
 
+Cobertura por capacidad, no por una sola codificación
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+H.264 con AAC estéreo queda como control positivo, no como condición
+de entrada. La matriz registra por separado protocolo, contenedor,
+video (códec, perfil y resolución), audio (códec y canales), modelo y
+firmware. Consulta las `especificaciones de Roku
+<https://developer.roku.com/dev/docs/media>`_ y la capacidad que reporta
+el dispositivo en `ifDeviceInfo
+<https://developer.roku.com/dev/docs/ifdeviceinfo>`_. La sonda no
+sustituye el primer cuadro ni la salida audible.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Familia de casos
+     - Comparación dirigida
+   * - Live y VOD en HLS
+     - Probar TS y fMP4. En una lista mixta AVC/HEVC, verificar que la
+       selección conserve el grupo de audio de la variante elegida.
+   * - VOD progresivo
+     - Probar MP4 y MKV con códecs identificados por separado. Seleccionar
+       el contenedor no acredita que el equipo pueda decodificar su contenido.
+   * - HEVC y AV1
+     - Probar HEVC Main y Main10 en el equipo que lo admita. Probar AV1
+       en DASH donde se declare compatible. En un equipo que rechace el
+       perfil, probar la elección de una alternativa nativa autorizada.
+   * - Audio y subtítulos
+     - Aislar AAC, AC-3 y E-AC-3 según capacidad del equipo y salida;
+       verificar pista seleccionada, audio audible y subtítulos por separado.
+   * - Sin alternativa nativa
+     - Con Bridge apagado, explicar la incompatibilidad o la falta de
+       evidencia. Probar conversión sólo en un despacho separado, con
+       Bridge configurado y un ejecutable Windows cualificado.
+
+En el Roku Express de referencia sólo consta el rechazo del perfil HEVC
+probado; no se extrapola a todos los perfiles ni a otros modelos. Cuando
+el origen no ofrece alternativa y el equipo no puede decodificar la
+fuente, una app no agrega por sí sola ese decodificador. Bridge es opcional
+y la conversión tiene alcance acotado: la salida de la receta actual es
+HLS/TS con H.264 y AAC estéreo. No se anuncia como disponible sin una
+ruta Windows verificada.
+
+El campo ``errorInfo.category`` del `nodo Video
+<https://developer.roku.com/dev/docs/video>`_ separa HTTP o DRM de los
+errores de formato. Un rechazo HTTP o de licencia no activa la ruta de
+conversión por palabras coincidentes. No se prueba contenido restringido
+ni se altera su autorización.
+
 Retorno manual
 ~~~~~~~~~~~~~~
 

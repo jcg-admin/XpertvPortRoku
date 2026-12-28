@@ -476,6 +476,20 @@ A.B.C`` es inerte y planifica sólo Bridge. La entrada es
 ``xupertv-desktop/bridge/XuperTvBridge.csproj`` (SDK/MSBuild, ``net48``),
 sin ZIP Roku embebido y con cualificación Windows independiente.
 
+El plan de Bridge 2.0.57 coteja 18 unidades de compilación en orden,
+cada una con tamaño y SHA-256; no confunde ese inventario con las
+12 referencias net48 que resuelve MSBuild. El ejecutable
+``XuperTV-Bridge-2.0.57.exe`` no es un instalador ni sale del carril
+de laboratorio Roku. La autorización de un ZIP Roku tampoco autoriza
+compilar, entregar o publicar Bridge.
+
+Después de la construcción expresamente autorizada, verifica el
+ejecutable y su versión, conserva la huella y el recibo, y prueba en
+Windows con .NET Framework 4.8, ``ffmpeg.exe`` verificado por separado y
+medios sintéticos. La opción de conversión sólo se considera disponible
+después de comprobar WinForms, producción HLS, recepción en Roku y
+limpieza tras STOP. Consulta :doc:`/quality/windows-verification`.
+
 Con la decisión de Dirección registrada, ejecuta la receta Roku así:
 
 .. code-block:: sh
