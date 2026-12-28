@@ -38,6 +38,8 @@ sub CheckResult(label as String, expected as Dynamic, actual as Dynamic)
 end sub
 sub Setup(codec as String, capable as Dynamic, host as String)
     m.vodDetailItem = {codec:codec,id:"same-content"}
+    m.NAV = [{id:"vod"}]
+    m.navIdx = 0
     m.vodDetailMode = "movie"
     m.vodDetailOverlay = {}
     m.vodDetailWarning = invalid
@@ -97,15 +99,15 @@ sub Main()
     m.vodDetailItem.version = "current"
     m.vodCodecCache = {"same-content|current":"H.265/HEVC"}
     PlayVodDetail()
-    check_value("Same-version incompatible observation still warns", true, m.vodDetailWarning <> invalid and m.calls = 0)
-    warning = m.vodDetailWarning
-    OnVodDetailWarning({GetData:FakeChoice, GetRoSGNode:FakeNode, GetField:FakeField, dlg:warning, choice:0})
-    check_value("Warning confirmation hands the same title to selection", "1:same-content", m.calls.ToStr()+":"+m.itemId)
+    check_value("A same-version codec observation cannot block a different rendition", true, m.vodDetailWarning = invalid and m.calls = 1)
     Setup("",false,"")
     m.vodCodecCache = {}
     m.vodDetailItem.videoCodec = "hev1"
     PlayVodDetail()
     check_value("Explicit incompatible metadata still warns", true, m.vodDetailWarning <> invalid and m.calls = 0)
+    warning = m.vodDetailWarning
+    OnVodDetailWarning({GetData:FakeChoice, GetRoSGNode:FakeNode, GetField:FakeField, dlg:warning, choice:0})
+    check_value("Warning confirmation hands the same title to selection", "1:same-content", m.calls.ToStr()+":"+m.itemId)
     Setup("",false,"")
     m.vodCodecCache = {"same-content":"H.265/HEVC"}
     m.vodDetailItem.videoCodec = "avc1"
