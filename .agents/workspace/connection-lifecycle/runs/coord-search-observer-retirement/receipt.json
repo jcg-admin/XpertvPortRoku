@@ -1,0 +1,36 @@
+{
+  "base": "ace4a2188a55d924528ebc1dfb8c4925a2c16ac1",
+  "scope": "portal_search_observer_retirement",
+  "environment": {"platform": "Linux", "node": "22.16.0", "brs": "0.45.0"},
+  "command": "node build/roku-only/node/run_search_result_owner.mjs ABSOLUTE_BRS_CLI xupertv-lib/src/components/HomeScreen/HomeScreen.brs PHASE",
+  "red": {"phase": "retirement-red", "pass": 37, "fail": 4, "expected_fail": 4, "log": "red.log"},
+  "green": {"phase": "retirement-green", "pass": 41, "fail": 0, "log": "green.log"},
+  "acceptance": [
+    "Retirar dueño y ambos observadores antes de detener una búsqueda sustituida.",
+    "El callback terminal del dueño consume ambos observadores una sola vez.",
+    "Callbacks anteriores no pueden renovar sesión ni modificar al dueño nuevo.",
+    "No detener una transferencia ya completada; conservar resultados tras error de continuación."
+  ],
+  "neighboring_regressions": {
+    "blocked-later-page-green": 40,
+    "blocked-first-page": 40,
+    "partial-growth": 41,
+    "partial-group-green": 42,
+    "observer-green": 43,
+    "restriction-shape-green": 37,
+    "nested-id-green": 38,
+    "green": 35,
+    "catalog_rail_green": 14,
+    "settings_hosted": 32,
+    "search_pending_green": 6,
+    "search_pending_error_green": 8,
+    "search_pending_kind_focus_green": 7,
+    "search_pending_demand_green": 15
+  },
+  "harness_recovery": "Los dos otros arneses que consumen la rutina ya estaban impedidos por rutas y resolución de dueño omitida; se actualizó sólo la ruta efectiva de HomeScreen y su colaborador, y se dotaron los dobles de UnobserveField.",
+  "cohorts_additive": false,
+  "provider": "NOT_RUN",
+  "roku_physical": "NOT_RUN",
+  "windows_native": "NOT_RUN",
+  "package": "NOT_RUN"
+}

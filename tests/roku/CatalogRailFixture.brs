@@ -14,6 +14,9 @@ sub ShowSearchDialog()
 end sub
 sub RenderRail()
 end sub
+function FixtureHasSettings(field as String) as Boolean
+    return field = "showSettings"
+end function
 sub RenderHeader()
 end sub
 sub RenderCategories()
@@ -59,11 +62,11 @@ sub ArmCatalogFixture()
     m.categories = [{id:10}]
     m.player = {visible:false}
     m.previewCloseCount = 0
-    m.top = {focusCount:0, SetFocus:CountFocus, GetScene:FixtureScene, scene:{showSettings:false}}
+    m.top = {focusCount:0, SetFocus:CountFocus, GetScene:FixtureScene, scene:{showSettings:false, HasField:FixtureHasSettings}}
     m.savedLiveCatIdx = 0
     m.liveSessionChannelId = ""
     m.itemTask = {control:"RUN"}
-    m.searchTask = {control:"RUN"}
+    m.searchTask = {control:"RUN", UnobserveField:Unobserve}
     m.activeItemCacheKey = "old-live"
     m.submitted = ""
 end sub

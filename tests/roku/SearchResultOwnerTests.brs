@@ -56,7 +56,7 @@ sub ConfigureFixture(section as String)
     m.NAV = [{id:section}]
     m.navIdx = 0
     m.searchPendingPage = invalid
-    m.searchTask = {key:"new", IsSameNode:SearchFixtureMatch}
+    m.searchTask = {key:"new", detachedFields:[], control:"RUN", IsSameNode:SearchFixtureMatch, UnobserveField:UnobserveSearchField}
     m.rawItems = [{title:"Fila actual"}]
     m.items = m.rawItems
     m.gridIdx = 3
@@ -135,6 +135,7 @@ sub Main()
     CheckRestrictionShapeDuringPaging()
     CheckBlockedFirstPageContinuation()
     CheckBlockedLaterPageContinuation()
+    CheckSearchObserverRetirement()
     print "FAILURES=";m.failures
 end sub
 
@@ -326,4 +327,25 @@ sub CheckBlockedLaterPageContinuation()
     requested = RequestMoreSearchResults()
     if requested then OnSearchResp(ResultEvent(m.searchTask, "explicit_empty"))
     check_value("Explicit empty page terminates continuation", true, requested and m.searchPage = 4 and m.searchExhausted and not RequestMoreSearchResults() and m.items.Count() = 4)
+end sub
+
+sub CheckSearchObserverRetirement()
+    ConfigureSearchRetry("search", "Consulta sintética")
+    RunSearch(m.lastSearch)
+    former = m.searchTask
+    RunSearch("Nueva consulta")
+    current = m.searchTask
+    check_value("Replacing search detaches both retired response observers", true, former.detachedFields.Count() = 2 and former.detachedFields[0] = "rawResp" and former.detachedFields[1] = "error")
+    check_value("Replacing search stops the retired request, not its successor", true, former.control = "STOP" and current.control = "RUN" and current.detachedFields.Count() = 0)
+    OnSearchResp(ResultEvent(former, "late synthetic result"))
+    OnSearchErr(ResultEvent(former, "fixture_renew"))
+    check_value("Late events cannot detach observers from the current owner", true, m.searchTask.IsSameNode(current) and current.detachedFields.Count() = 0 and m.parseCount = 0 and m.licenseChecks = 0)
+    OnSearchResp(ResultEvent(current, "fresh synthetic result"))
+    check_value("Consumed response detaches both observers without aborting a completed transfer", true, current.detachedFields.Count() = 2 and current.detachedFields[0] = "rawResp" and current.detachedFields[1] = "error" and current.control = "RUN" and m.searchTask = invalid)
+    OnSearchErr(ResultEvent(current, "fixture_renew"))
+    check_value("A duplicate terminal callback has no effect", true, current.detachedFields.Count() = 2 and m.licenseChecks = 0 and m.items.Count() = 1)
+    RequestMoreSearchResults()
+    failed = m.searchTask
+    OnSearchErr(ResultEvent(failed, "http_503"))
+    check_value("Consumed error detaches both observers, preserving prior results", true, failed.detachedFields.Count() = 2 and m.searchTask = invalid and m.searchPageFailed and m.items.Count() = 1)
 end sub
