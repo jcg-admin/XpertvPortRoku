@@ -37,18 +37,35 @@ def checked_bytes(revision, name):
 
 def verify_outer_admission(revision, outer_contract, source_plan, outer_evidence,
                            library_path, receipt_path, inner_contract, inner_recipe, inner_evidence):
-    """Admite sólo el contrato que fija bytes del recibo y revisión histórica."""
+    """Verifica la modalidad de sólo lectura, sin aceptar un contrato writer."""
+    report, _ = verify_outer_inputs(
+        revision, outer_contract, source_plan, outer_evidence, library_path, receipt_path,
+        inner_contract, inner_recipe, inner_evidence,
+    )
+    return report
+
+
+def verify_outer_inputs(revision, outer_contract, source_plan, outer_evidence,
+                        library_path, receipt_path, inner_contract, inner_recipe, inner_evidence,
+                        *, writer_recipe=None):
+    """Retorna bytes auditados retenidos en memoria; no abre la custodia."""
+
     if not isinstance(revision, str) or not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise ValueError("Expected the exact outer product revision")
     require_local_commit(revision)
     head = git("rev-parse", "--verify", "HEAD").strip().decode("ascii")
     git("merge-base", "--is-ancestor", revision, head)
-    recipe = checked_bytes(revision, RECIPE)
-    checked_bytes(revision, CANONICAL_VERIFIER)
+    if writer_recipe is None:
+        recipe = checked_bytes(revision, RECIPE)
+        checked_bytes(revision, CANONICAL_VERIFIER)
+    else:
+        # El contrato writer conserva la identidad del auditor del producto.
+        # Su ejecución actual queda fijada además por el cierre de herramientas.
+        recipe = regular_git_blob(revision, RECIPE)
     checked_bytes(head, POLICY)
     approved = read_embedded_contract(
         outer_contract, expected_phase="outer", revision=revision, require_inner_provenance=True,
-        observed_source_plan=source_plan, observed_recipe=recipe,
+        observed_source_plan=source_plan, observed_recipe=recipe, observed_writer_recipe=writer_recipe,
     )
     outer_digest = digest(outer_contract)
     read_regular(outer_evidence, MAX_OBSERVED_BYTES)
@@ -65,15 +82,16 @@ def verify_outer_admission(revision, outer_contract, source_plan, outer_evidence
         inner_contract, source_plan, inner_recipe, library, receipt,
     )
     verify_canonical_zip(library)
-    composition = check_outer_composition(
+    composition, members = check_outer_composition(
         revision, approved, json.loads(source_plan, object_pairs_hook=unique_members),
         library, json.loads(receipt, object_pairs_hook=unique_members), contract_digest=outer_digest,
     )
-    return dict(scope="roku_embedded_outer_admission_review", **composition, inner_provenance=history,
+    report = dict(scope="roku_embedded_outer_admission_review", **composition, inner_provenance=history,
                 inner_receipt_sha256=approved["inner_receipt_sha256"], recipe_sha256=digest(recipe),
                 inner_archive_canonical=True,
                 source_plan_sha256=digest(source_plan), authorization="NOT_CONFERRED",
                 package_generated=False, runtime="NOT_RUN")
+    return report, members
 
 
 def main():
