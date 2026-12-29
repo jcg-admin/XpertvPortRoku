@@ -537,9 +537,9 @@ namespace XuperTvBridge
             {
                 if (File.Exists(m3u8Path) && File.Exists(firstSegPath))
                 {
-                    string txt = BridgeHlsFileReads.ReadSharedText(m3u8Path,
-                        () => budget.ElapsedMilliseconds < deadline && CanStart(owner, budget));
-                    if (BridgeHlsReadiness.IsReadable(txt, firstSegPath))
+                    Func<bool> current = () => budget.ElapsedMilliseconds < deadline && CanStart(owner, budget);
+                    string txt = BridgeHlsFileReads.ReadSharedText(m3u8Path, current);
+                    if (BridgeHlsReadiness.IsReadable(txt, firstSegPath, current))
                     {
                         if (budget.ElapsedMilliseconds >= deadline) break;
                         return CanPublishReadyProducer(proc, owner);
