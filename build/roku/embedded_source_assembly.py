@@ -100,6 +100,31 @@ def project_library_sources(revision, entries):
     return dict(sorted(members.items()))
 
 
+def verify_projected_library(revision, plan):
+    """Coteja un plan de fuentes con la biblioteca proyectada del Git exacto."""
+    if (not isinstance(plan, dict) or plan.get("scope") != "roku_embedded_source_assembly_simulation"
+            or plan.get("source_revision") != revision):
+        raise ValueError("Projected library plan scope or revision differs")
+    inventories = plan.get("planned_source_inventories")
+    if not isinstance(inventories, dict) or not isinstance(inventories.get("xupertv-lib"), dict):
+        raise ValueError("Missing projected library source inventory")
+    _, entries = runtime_entries(revision)
+    members = project_library_sources(revision, entries)
+    observed = inventory_bytes(members)
+    if inventories["xupertv-lib"] != observed:
+        raise ValueError("Projected library source inventory differs")
+    provider = {MANIFEST_PATH: observed["manifest"]["sha256"],
+                ROOT_PATH: observed[NESTED_ROOT]["sha256"]}
+    if plan.get("planned_library_provider_files") != provider:
+        raise ValueError("Projected library provider files differ")
+    version = roku_version_text(members["manifest"].decode("utf-8"))
+    if plan.get("version") != version:
+        raise ValueError("Projected library version differs")
+    return dict(scope="roku_projected_library_source_match", source_revision=revision,
+                version=version, library_members=len(observed), package_generated=False,
+                authorization="NOT_CONFERRED", runtime="NOT_RUN")
+
+
 def simulate_assembly(revision, node, toolchain, *, bootstrap_identity=False):
     """Usa el flujo local y sólo un marcador sintético interno, no un artefacto externo."""
     preflight = prove_embedded_sources(revision, node, toolchain, bootstrap_identity=bootstrap_identity)
