@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { runDirectedBrs } from "./directed_brs.mjs";
 
 const [interpreter, phase = "green", ...gitTarget] = process.argv.slice(2);
-assert.ok(interpreter && ["green", "handoff-red", "timing-red"].includes(phase), "Pass the pinned brs interpreter");
+assert.ok(interpreter && ["green", "handoff-red", "timing-red", "activation-timeout-red"].includes(phase), "Pass the pinned brs interpreter");
 const root = new URL("../../../", import.meta.url);
 const source = "xupertv-app/src/components/BootstrapScene/BootstrapScene";
 const revision = gitTarget[1];
@@ -46,6 +46,15 @@ try {
   const uriAssignment = /^([ \t]*m\.libraryLoader\.uri = "pkg:\/lib\/xupertv-lib\.zip")$/m;
   assert.match(script, uriAssignment);
   script = script.replace(uriAssignment, '$1\n    FixtureAfterLibraryUri()');
+  const exerciseDeadlineRace = ["green", "activation-timeout-red"].includes(phase);
+  if (exerciseDeadlineRace) {
+    // La expiración durante start no debe activar un hijo ya desprendido.
+    const start = /^([ \t]*m\.activationDeadline\.control = "start")$/m;
+    assert.match(script, start);
+    script = script.replace(start, '$1\n    FixtureAfterActivationStart()');
+  }
+  script += "\nfunction IncludeActivationDeadlineRace() as Boolean\nreturn " +
+    exerciseDeadlineRace + "\nend function\n";
   const program = join(work, "bootstrap.brs");
   const fixture = readFileSync(new URL("tests/roku/EmbeddedLibraryBootstrapFixture.brs", root), "utf8");
   writeFileSync(program, [script, fixture].join("\n"));
@@ -64,6 +73,7 @@ try {
     const cases = ["ready", "invalid-child", "refused", "wrong-type", "missing-ack", "timeout",
       "failure", "observer", "timer", "no-loader", "foreign-loader", "foreign-timer", "async-ack",
       "foreign-root", "ack-observer", "request-rejected", "activation-timer", "sync-ready", "global-unavailable"];
+    if (exerciseDeadlineRace) cases.push("activation-expiry-before-request");
     const normal = ["activation", "retired", "detach", "message", "code"];
     const expected = cases.flatMap(name => {
       if (["observer", "timer", "no-loader", "global-unavailable"].includes(name)) {
@@ -80,10 +90,13 @@ try {
         assert.ok(marks.includes("FAIL " + name), name);
       }
     } else {
-      assert.deepEqual(marks, expected.map(label => "PASS " + label));
+      const expectedFailure = "activation-expiry-before-request-activation";
+      assert.deepEqual(marks, expected.map(label =>
+        ((phase === "activation-timeout-red" && label === expectedFailure) ? "FAIL " : "PASS ") + label));
       const diagnostics = lines.filter(line => line.startsWith("[XPR_BOOTSTRAP] "));
       const codes = ["000", "005", "006", "007", "007", "004", "003", "002", "001", "002",
         "000", "000", "000", "000", "008", "008", "008", "000", "009"];
+      if (exerciseDeadlineRace) codes.push("007");
       assert.equal(diagnostics.length, codes.length, "Exactly one terminal diagnostic per scenario");
       diagnostics.forEach((line, index) => {
         assert.match(line, new RegExp("^\\[XPR_BOOTSTRAP\\] code=BOOT-" + codes[index]
