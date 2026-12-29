@@ -75,6 +75,10 @@ sub Main()
         RenderVodErrorPanel(panel)
         check_value("The known 4K detail explains that no compatible option was found", true, IsDisplayed(panel, "No se encontró una opción compatible") and ContainsText(panel, "4K") and IsDisplayed(panel, "VOD-005"))
         check_value("The 4K notice offers the catalog without promising a variant or requiring Bridge", true, ContainsText(panel, "Volver al catálogo") and not ContainsText(panel, "Bridge") and not ContainsText(panel, "vod_4k_not_supported"))
+        panel.children = []
+        m.vodErrorDetail = "vod_no_compatible_variant"
+        RenderVodErrorPanel(panel)
+        check_value("A confirmed non-UHD rejection explains no compatible option", true, IsDisplayed(panel, "No se encontró una opción compatible") and not ContainsText(panel, "4K") and ContainsText(panel, "Volver al catálogo"))
     end if
     print "FAILURES="; m.failures
 end sub

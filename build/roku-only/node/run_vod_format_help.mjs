@@ -33,7 +33,7 @@ try {
   assert.equal(result.stderr, "");
   process.stdout.write(result.stdout);
   assert.deepEqual([...result.stdout.matchAll(/^(PASS|FAIL) \{/gm)].map(row => row[1]),
-    [...Array(9).fill("PASS"), ...Array(3).fill(phase === "timeout-red" ? "FAIL" : "PASS"), ...Array(phase === "four-k-help" ? 2 : 0).fill("PASS")]);
+    [...Array(9).fill("PASS"), ...Array(3).fill(phase === "timeout-red" ? "FAIL" : "PASS"), ...Array(phase === "four-k-help" ? 3 : 0).fill("PASS")]);
   assert.match(result.stdout, new RegExp("^FAILURES= " + (phase === "timeout-red" ? 3 : 0) + "\\s*$", "m"));
 } finally {
   rmSync(work, {recursive:true, force:true});
