@@ -115,6 +115,21 @@ function Hardware_VariantSupported(info as Object, codecLabel as String, height 
             if model = "3930X" or model = "3930EU" or model = "3930RW" then return false
         end for
     end if
+    if codecLabel = "H.264/AVC"
+        ' La consulta genérica de familia no acredita una resolución UHD.
+        if height > 1080
+            if family = false then return false
+            return invalid
+        end if
+        profile = invalid
+        if height = 720 then profile = info.avc720
+        if height = 1080 then profile = info.avc1080
+        ' Las consultas HD son de perfil High. Una contradicción con la
+        ' familia sólo acredita incertidumbre, no la capacidad del flujo.
+        if profile = false and family = true then return invalid
+        if profile = true and family = false then return invalid
+        return family
+    end if
     if codecLabel <> "H.265/HEVC" then return family
     if height = 1080
         mainProfile = info.hevcMain1080
