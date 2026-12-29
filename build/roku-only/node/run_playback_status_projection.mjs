@@ -49,6 +49,7 @@ const parts = [
   `function BandSize() as Object\nreturn [${band[1]},${band[2]}]\nend function`,
   routine(player, "OnStatusMessage"),
   routine(player, "SetPlaybackUiState"),
+  ...(player.includes("sub RefreshPlaybackForeground(") ? [routine(player, "RefreshPlaybackForeground")] : []),
   ...["OnDisplayMode", "ApplyScreenFormat", "ScreenFormats"].map((symbol) => routine(layout, symbol)),
   phases || menu || foreground ? fixture.replace(routine(fixture, "ClosePlayerMenu"), "") : fixture,
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8"),

@@ -22,7 +22,10 @@ const read = (...names) => {
 };
 const path = join(source, "components/VideoPlayer/VideoViewportLayout.brs");
 const layout = existsSync(path) ? readFileSync(path, "utf8") : read("components/VideoPlayer/VideoPlayer.brs");
+const foreground = join(source, "components/VideoPlayer/PlaybackStatusProjection.brs");
+const projection = existsSync(foreground) ? readFileSync(foreground, "utf8") : "";
 const parts = [routine(layout, "OnDisplayMode"), routine(layout, "ApplyScreenFormat"), routine(layout, "ScreenFormats"),
+  ...(projection.includes("sub RefreshPlaybackForeground(") ? [routine(projection, "RefreshPlaybackForeground")] : []),
   readFileSync(new URL("DisplayModeOwnerFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));

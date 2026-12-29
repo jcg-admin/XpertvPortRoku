@@ -30,6 +30,7 @@ const trace = phase.startsWith("trace-") || legacy;
 const aac = phase.startsWith("aac-format-");
 const profile = trace || aac ? "green" : phase;
 const parts = [`function CheckAacFormatTrace() as Boolean\nreturn ${aac}\nend function`, `function CheckLegacyVideoTrace() as Boolean\nreturn ${legacy}\nend function`, `function CheckObservedTrace() as Boolean\nreturn ${trace}\nend function`, routine(player, "OnVideoState"), routine(projection, "SetPlaybackUiState"),
+  ...(projection.includes("sub RefreshPlaybackForeground(") ? [routine(projection, "RefreshPlaybackForeground")] : []),
   readFileSync(new URL("PlayingNoticeFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 if (watchdog.includes("sub OnVodWatchdog(")) {

@@ -24,6 +24,7 @@ const player = read("components/VideoPlayer/VideoPlayer.brs");
 const projectionPath = join(source, "components/VideoPlayer/PlaybackStatusProjection.brs");
 const projection = existsSync(projectionPath) ? readFileSync(projectionPath, "utf8") : player;
 const parts = [routine(projection, "OnStatusMessage"),
+  ...(projection.includes("sub RefreshPlaybackForeground(") ? [routine(projection, "RefreshPlaybackForeground")] : []),
   readFileSync(new URL("LiveStatusNoticeFixture.brs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../tests/roku/check_value.brs", import.meta.url), "utf8")];
 const dir = mkdtempSync(join(tmpdir(), "xpr-seek-context-"));
