@@ -85,5 +85,5 @@ class GenealogyTest(unittest.TestCase):
                 result = self.verify(altered)
                 self.assertEqual(result.returncode, 2, result.stderr)
                 self.assertEqual(result.stdout, b"")
-                self.assertIn({ "hidden": b"reachability", "swapped": b"parents",
+                self.assertIn({"hidden": b"reachability", "swapped": b"parents",
                                  "content": b"edge delta", "omitted": b"edge delta"}[failure], result.stderr)
