@@ -23,6 +23,12 @@ end function
 function Hardware_Detect() as Object
     return {modelName:"Fixture", avc:true, hevc:true}
 end function
+function HardwareSupportStatusText(value as Dynamic) as String
+    return "fixture"
+end function
+function FixtureDisplayMode() as String
+    return "1080p"
+end function
 function Hardware_Mark(value as Dynamic) as String
     return "fixture"
 end function
@@ -60,7 +66,7 @@ sub Main()
     m.labels = [{},{},{},{}]
     m.bgs = [{},{},{},{}]
     m.status = {}
-    device = {GetInternetStatus:FixtureInternetStatus, GetLinkStatus:FixtureLinkStatus, online:true, samples:0}
+    device = {GetInternetStatus:FixtureInternetStatus, GetLinkStatus:FixtureLinkStatus, GetDisplayMode:FixtureDisplayMode, online:true, samples:0}
     m.device = device
     OnSettingsShown({GetData:FixtureVisibility,shown:true})
     check_value("Online means cached Roku status only", "Internet (estado guardado por Roku): con conexión.", m.diagnostic.text)
