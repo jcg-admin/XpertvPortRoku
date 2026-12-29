@@ -135,8 +135,8 @@ La inspección posterior registra subtítulos nativos, continuación de
 búsqueda filtrada, propiedad de overlays, vencimiento de activación de
 LibraryRoot y procedencia de la admisión privada. Las filas existentes
 del backlog modular contienen los OID y las poblaciones RED/GREEN
-por criterio. Las cuatro filas previamente en cola con trabajo ejecutado
-pasan a avance parcial (27 en avance, ocho en cola, dos pendientes
+por criterio. Las cinco filas previamente en cola con trabajo ejecutado
+pasan a avance parcial (28 en avance, siete en cola, dos pendientes
 de cualificación y dos archivadas); no se cierra el criterio padre. El siguiente
 trabajo requiere revisión independiente del alcance integrado.
 
