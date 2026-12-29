@@ -79,6 +79,37 @@ def verify_member(archive, entry, expected_sha256):
         raise ValueError("Embedded archive inventory digest differs")
 
 
+def inspect_inner_library(library_bytes, *, expected_version, expected_provider_files,
+                          expected_library_inventory):
+    """Coteja una biblioteca en memoria, sin requerir anfitrión ni otorgar autoridad."""
+    if not isinstance(library_bytes, bytes) or not 0 < len(library_bytes) <= MAX_ARCHIVE_BYTES:
+        raise ValueError("Invalid or oversized nested library archive")
+    try:
+        with ZipFile(BytesIO(library_bytes)) as nested:
+            library = scan_members(nested)
+            if (not NESTED_REQUIRED <= library.keys()
+                    or any(not admitted(name) or name in NESTED_BLOCKED for name in library)):
+                raise ValueError("Missing or unexpected nested library member")
+            check_inventory(library, expected_library_inventory)
+            manifest = nested.read(library["manifest"])
+            root = nested.read(library[NESTED_ROOT])
+            names = {MANIFEST_PATH: sha256(manifest).hexdigest(), ROOT_PATH: sha256(root).hexdigest()}
+            if names != expected_provider_files:
+                raise ValueError("Nested provider files differ from expected identity")
+            if roku_version_text(manifest.decode("utf-8")) != expected_version:
+                raise ValueError("Nested library version differs from expected release")
+            provider = inspect_provider(manifest, root)
+            for name, entry in library.items():
+                verify_member(nested, entry, expected_library_inventory[name]["sha256"])
+    except (BadZipFile, RuntimeError, EOFError, NotImplementedError, zlib.error) as error:
+        raise ValueError("Invalid embedded ZIP structure or member data") from error
+    return dict(
+        scope="roku_inner_archive_structure", version=expected_version,
+        library_sha256=sha256(library_bytes).hexdigest(), library_bytes=len(library_bytes),
+        provider=provider, members=len(library), authorization="NOT_CONFERRED", runtime="NOT_RUN",
+    )
+
+
 def inspect_embedded_archives(outer_bytes, receipt, *, expected_revision, expected_version,
                               expected_sha256, expected_provider_files,
                               expected_app_inventory, expected_library_inventory):
@@ -102,26 +133,13 @@ def inspect_embedded_archives(outer_bytes, receipt, *, expected_revision, expect
                 expected_revision=expected_revision, expected_version=expected_version,
                 expected_sha256=expected_sha256, app_members=HOST_MEMBERS,
             )
-            if len(plan.payload) > MAX_ARCHIVE_BYTES:
-                raise ValueError("Oversized nested library archive")
             if roku_version_text(outer.read(app["manifest"]).decode("utf-8")) != expected_version:
                 raise ValueError("Outer app version differs from expected release")
-            with ZipFile(BytesIO(plan.payload)) as nested:
-                library = scan_members(nested)
-                if (not NESTED_REQUIRED <= library.keys()
-                        or any(not admitted(name) or name in NESTED_BLOCKED for name in library)):
-                    raise ValueError("Missing or unexpected nested library member")
-                check_inventory(library, expected_library_inventory)
-                manifest = nested.read(library["manifest"])
-                root = nested.read(library[NESTED_ROOT])
-                names = {MANIFEST_PATH: sha256(manifest).hexdigest(), ROOT_PATH: sha256(root).hexdigest()}
-                if names != expected_provider_files:
-                    raise ValueError("Nested provider files differ from expected identity")
-                if roku_version_text(manifest.decode("utf-8")) != expected_version:
-                    raise ValueError("Nested library version differs from expected release")
-                provider = inspect_provider(manifest, root)
-                for name, entry in library.items():
-                    verify_member(nested, entry, expected_library_inventory[name]["sha256"])
+            library = inspect_inner_library(
+                plan.payload, expected_version=expected_version,
+                expected_provider_files=expected_provider_files,
+                expected_library_inventory=expected_library_inventory,
+            )
             for name, entry in app.items():
                 if name != LIBRARY_MEMBER:
                     verify_member(outer, entry, expected_app_inventory[name]["sha256"])
@@ -131,6 +149,6 @@ def inspect_embedded_archives(outer_bytes, receipt, *, expected_revision, expect
         scope="roku_embedded_archive_structure",
         source_revision=expected_revision, version=expected_version, embedded_slot=LIBRARY_URI,
         outer_sha256=sha256(outer_bytes).hexdigest(), nested_library_sha256=expected_sha256,
-        provider=provider, outer_members=len(app), nested_members=len(library),
+        provider=library["provider"], outer_members=len(app), nested_members=library["members"],
         authorization="NOT_CONFERRED", runtime="NOT_RUN",
     )
