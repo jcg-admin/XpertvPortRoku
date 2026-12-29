@@ -38,7 +38,7 @@ esac
 ''')
             qemu = '''
 tool=${3##*/}
-printf '%s version fixture\n' "$tool"
+if [ "$tool" != "${SILENT_TOOL:-none}" ]; then printf '%s version fixture\n' "$tool"; fi
 if [ "$tool" = "${FAIL_TOOL:-none}" ]; then exit 19; fi
 '''
             self.executable(tools / "qemu-arm", qemu)
@@ -64,6 +64,12 @@ if [ "$tool" = "${FAIL_TOOL:-none}" ]; then exit 19; fi
                 result = self.run_fixture("arm-linux-gnueabihf", FAIL_TOOL=tool)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(f"QEMU execution failed for {tool}", result.stderr)
+
+    def test_qemu_zero_without_version_is_not_a_success(self):
+        result = self.run_fixture("aarch64-linux-gnu", SILENT_TOOL="ffprobe")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Missing QEMU version marker for ffprobe", result.stderr)
+        self.assertNotIn("scope=generic_linux_user_emulation", result.stdout)
 
     def test_wrong_elf_machine_class_or_loader_is_not_a_success(self):
         for overrides in ({"MACHINE": "AArch64"}, {"CLASS": "ELF64"}, {"FLAGS": "0x0"},
