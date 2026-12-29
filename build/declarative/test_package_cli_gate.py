@@ -31,7 +31,7 @@ class PackageCliGateTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Synthetic Gate denial"):
                     runpy.run_path(str(SCRIPT), run_name="__main__")
             gate.assert_called_once_with(
-                [sys.executable, "-B", str(SCRIPT.parents[1] / "roku/verify_qualification_gate.py"),
+                [sys.executable, "-B", "-E", "-s", str(SCRIPT.parents[1] / "roku/verify_qualification_gate.py"),
                  str(evidence), "--revision", revision, "--action", "packaging",
                  "--package-authorization-sha256", digest],
                 capture_output=True, text=True, check=False,

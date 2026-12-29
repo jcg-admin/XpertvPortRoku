@@ -7,8 +7,11 @@ from pathlib import Path
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
+from embedded_library_build import custody_path
 from embedded_source_assembly import inventory_bytes
 from test_embedded_archive_guard import LIBRARY_MANIFEST, ROOT_XML
 import test_embedded_phase_contract
@@ -180,4 +183,10 @@ class EmbeddedLibraryBuildTest(unittest.TestCase):
         result = self.build()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn(b"action_not_authorized", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_rejects_custody_without_native_permission_verification(self):
+        with patch("embedded_library_build.os", SimpleNamespace(name="nt")):
+            with self.assertRaisesRegex(ValueError, "Verified POSIX custody"):
+                custody_path(self.output)
         self.assertFalse(self.output.exists())
