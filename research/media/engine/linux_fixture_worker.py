@@ -9,7 +9,7 @@ import re
 import subprocess
 
 from engine_contract import OUTPUT, accepted_result, parse_request
-from verify_software_transcode import read_streams, sha256_file
+from verify_software_transcode import invoke, sha256_file
 from run_synthetic_media_matrix import check_tone
 
 
@@ -45,17 +45,20 @@ class FileSession:
 MAX_PROGRESS_BYTES = 64 * 1024
 PROGRESS_END = re.compile(rb"(?m)^progress=continue\r?\n")
 OUTPUT_TIME = re.compile(rb"(?m)^out_time_us=([0-9]{1,12})\r?$")
+OUTPUT_TIME_FIELD = re.compile(rb"(?m)^out_time_us=")
+MP4_INPUT = ("-protocol_whitelist", "file", "-f", "mov", "-enable_drefs", "0",
+             "-use_absolute_path", "0")
 
 
-def latest_progress_time(path):
+def latest_progress_time(path, *, dir_fd=None):
     """Lee una cola acotada y descarta el prefijo que puede estar cortado."""
     try:
-        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=dir_fd)
     except OSError:
         return None
     with os.fdopen(descriptor, "rb") as stream:
         info = os.fstat(stream.fileno())
-        if not stat.S_ISREG(info.st_mode):
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
             return None
         offset = max(0, info.st_size - MAX_PROGRESS_BYTES)
         stream.seek(offset)
@@ -66,17 +69,24 @@ def latest_progress_time(path):
     # Si hay prefijo parcial, el último bloque sólo es completo si se
     # observó también la terminación del registro anterior.
     start = ends[-2].end() if len(ends) > 1 else 0
-    times = list(OUTPUT_TIME.finditer(sample[start:ends[-1].start()]))
-    if len(times) != 1:
+    record = sample[start:ends[-1].start()]
+    times = list(OUTPUT_TIME.finditer(record))
+    if len(times) != 1 or len(OUTPUT_TIME_FIELD.findall(record)) != 1:
         return None
     return int(times[0][1])
 
 
 def validate_fixture_output(output, duration):
     """Coteja parámetros y audio observado del fixture lógico, no su etiqueta."""
-    if output.is_symlink() or not output.is_file():
+    info = output.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
         raise ValueError("Expected the owned regular artifact")
-    tracks = read_streams("ffprobe", output)
+    observed = json.loads(invoke("ffprobe", "-v", "error", *MP4_INPUT,
+                                 "-count_frames", "-show_streams", "-show_format",
+                                 "-of", "json", str(output)))
+    if observed["format"].get("tags", {}).get("major_brand") != "isom":
+        raise ValueError("Expected the generated MP4 brand")
+    tracks = observed["streams"]
     if [(t["codec_type"], t["codec_name"]) for t in tracks] != [
             ("video", "h264"), ("audio", "aac")]:
         raise ValueError("Unexpected observed output tracks")
@@ -92,7 +102,7 @@ def validate_fixture_output(output, duration):
     if Fraction(audio["start_time"]) != 0 or Fraction(audio["duration"]) != duration:
         raise ValueError("Unexpected observed AAC duration")
     pcm = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-xerror",
-                          "-i", str(output), "-map", "0:a:0", "-t", "1",
+                          *MP4_INPUT, "-i", str(output), "-map", "0:a:0", "-t", "1",
                           "-ac", "1", "-ar", "48000", "-f", "s16le", "pipe:1"],
                          check=True, stdin=subprocess.DEVNULL, capture_output=True,
                          timeout=10).stdout
@@ -122,6 +132,8 @@ class FixtureWorker:
         self.root = root
         self.attempt_dir = root / f"attempt-{self.generation}.mp4"
         self.attempt_dir.mkdir(mode=0o700)
+        metadata = self.attempt_dir.lstat()
+        self.attempt_identity = (metadata.st_dev, metadata.st_ino)
         self.output = self.attempt_dir / "output.mp4"
         self.released = False
         self.settled = False
@@ -136,12 +148,32 @@ class FixtureWorker:
                  *(["-re"] if paced else []), "-f", "lavfi",
                  "-i", f"testsrc2=size=160x90:rate=20:duration={duration}",
                  "-f", "lavfi", "-i", f"sine=frequency=440:duration={duration}",
-                 "-c:v", "libx264", "-threads", "1", "-c:a", "aac", str(self.output)],
+                 "-c:v", "libx264", "-threads", "1", "-c:a", "aac",
+                 "-f", "mp4", "-brand", "isom", str(self.output)],
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
         except OSError:
-            self.attempt_dir.rmdir()
+            self.remove_owned_attempt()
             raise
+
+    def open_owned_attempt(self):
+        """Abre el directorio creado por este intento, nunca el sustituto."""
+        try:
+            descriptor = os.open(self.attempt_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        except OSError as error:
+            raise OSError("Unexpected worker workspace identity") from error
+        info = os.fstat(descriptor)
+        if (info.st_dev, info.st_ino) != self.attempt_identity:
+            os.close(descriptor)
+            raise OSError("Unexpected worker workspace identity")
+        return descriptor
+
+    def remove_owned_attempt(self):
+        descriptor = self.open_owned_attempt()
+        try:
+            self.attempt_dir.rmdir()
+        finally:
+            os.close(descriptor)
 
     def require_intent(self, intent, action):
         if intent != dict(action=action, job_id=self.job_id, generation=self.generation):
@@ -155,7 +187,14 @@ class FixtureWorker:
         """Lee solo registros completos y nunca equipara progreso con ready."""
         if self.settled or self.child.poll() is not None:
             return None
-        timestamp = latest_progress_time(self.progress_path)
+        try:
+            descriptor = self.open_owned_attempt()
+        except OSError:
+            return None
+        try:
+            timestamp = latest_progress_time(self.progress_path.name, dir_fd=descriptor)
+        finally:
+            os.close(descriptor)
         if timestamp is None:
             return None
         percentage = min(99, timestamp * 100 // (self.duration * 1_000_000))
@@ -172,8 +211,15 @@ class FixtureWorker:
         except subprocess.TimeoutExpired:
             self.child.kill()
             self.child.wait(timeout=2)
-        self.output.unlink(missing_ok=True)
-        self.progress_path.unlink(missing_ok=True)
+        descriptor = self.open_owned_attempt()
+        try:
+            for name in (self.output.name, self.progress_path.name):
+                try:
+                    os.unlink(name, dir_fd=descriptor)
+                except FileNotFoundError:
+                    pass
+        finally:
+            os.close(descriptor)
 
     def cancel(self, intent):
         self.require_intent(intent, "cancel")
@@ -190,7 +236,11 @@ class FixtureWorker:
         try:
             if self.child.wait(timeout=timeout):
                 raise ValueError("FFmpeg did not complete")
-            frames = validate_fixture_output(self.output, self.duration)
+            descriptor = self.open_owned_attempt()
+            try:
+                frames = validate_fixture_output(self.output, self.duration)
+            finally:
+                os.close(descriptor)
             receipt = accepted_result(self.request, dict(
                 {key: value for key, value in self.request.items() if key != "fixture_id"}, state="ready", artifact_sha256=sha256_file(self.output),
                 decoded_video_frames=frames, runtime="linux-host",
@@ -205,7 +255,7 @@ class FixtureWorker:
         if not self.settled or self.released:
             raise ValueError("Worker is not releasable")
         self.stop()
-        self.attempt_dir.rmdir()
+        self.remove_owned_attempt()
         self.released = True
         return self.event("released")
 
@@ -215,4 +265,4 @@ class FixtureWorker:
     def __exit__(self, *_):
         if not self.released:
             self.stop()
-            self.attempt_dir.rmdir()
+            self.remove_owned_attempt()
