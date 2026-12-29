@@ -290,9 +290,8 @@ exterior, valida los inventarios y la URI canónica local y devuelve
 el mapa de miembros con huellas. No concede autorización ni
 demuestra por sí mismo la procedencia histórica de la construcción
 interna: para ese alcance usa la auditoría separada de arriba.
-El escritor exterior sigue pendiente. La construcción
-exterior y la carga en Roku permanecen ``NOT_RUN``; el cotejo no
-genera ni publica un ZIP.
+La construcción exterior real y la carga en Roku permanecen
+``NOT_RUN``; el cotejo no genera ni publica un ZIP.
 
 Cotejo estricto de admisión exterior
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -322,6 +321,48 @@ entorno de ejecución supervisado y aprobado. El cotejo canónico
 contrasta los registros ZIP y rechaza discrepancias aun cuando
 coincidan el contenido y el CRC; no acredita que el ZIP provenga
 de una ejecución autorizada, no ejecuta el paquete y no lo firma.
+
+Escritura exterior supervisada
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+El escritor exterior se verificó sólo con insumos sintéticos.
+Para preparar una adjudicación real de Modelo B, identifica primero
+la revisión de fuentes y la de herramientas; registra la receta
+del escritor desde el checkout exacto, sin crear un ZIP::
+
+   sh build/ci/embedded_host_build.sh recipe >"$writer_recipe"
+   sha256sum "$writer_recipe"
+
+En la primera fase Dirección debe adjudicar la construcción interna
+y recibir su ZIP y recibo verificados. En la segunda, fija esos bytes
+y la procedencia interna en un contrato exterior distinto, con
+``inner_authority_commit`` e ``inner_receipt_sha256``. Distingue
+``recipe_sha256``, que identifica la receta del auditor en la
+revisión de fuentes, de ``writer_recipe_sha256``, que identifica el
+cierre de herramientas del escritor. El cotejo estricto no sustituye
+la adjudicación exterior. Dirección debe aceptar ambas decisiones
+del Quality Gate, ``packaging`` sobre el contrato exterior exacto y
+``supervised_lab``, antes de ejecutar lo siguiente::
+
+   XPR_EXECUTION_LANE=private sh build/ci/embedded_host_build.sh \
+      build "$revision" "$outer_contract" "$source_plan" \
+      "$outer_gate_evidence" "$inner_zip" "$build_receipt" \
+      "$inner_contract" "$recipe_proof" "$inner_gate_evidence" \
+      "$custody/XuperTV-Roku-$version.zip" >"$host_receipt"
+
+Usa un checkout limpio y custodia POSIX privada fuera del checkout,
+con directorio directo, propiedad del UID efectivo y sin permisos
+para grupo ni otros. El nombre debe coincidir con la versión
+adjudicada y el destino no puede existir. El escritor vuelve a
+verificar la admisión estricta, el ZIP compuesto canónico, los
+inventarios y los bytes de la biblioteca embebida antes de exponer
+el resultado sin sobrescribir. No hay ruta de respaldo a la
+composición plana ni a descargas. Conserva el ZIP y su recibo
+privado junto con los OID, huellas y decisiones que permiten
+adjudicar su construcción. LAB-0004 permanece histórico e
+inmutable: no uses ese paquete ni su aceptación como evidencia del
+modelo embebido. La construcción real, instalación, publicación y
+cualificación física aún no están acreditadas.
 
 Referencia Playlet 0.48.11
 -------------------------
