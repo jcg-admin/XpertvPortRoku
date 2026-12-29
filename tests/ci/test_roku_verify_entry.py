@@ -19,6 +19,7 @@ PORTAL_PREFLIGHTS = [
 ]
 RUNNERS = (
     ("run_scene_overlay_navigation.mjs", "green"),
+    ("run_scene_overlay_resume.mjs", "green"),
     ("run_startup_timer_owner.mjs", "green"),
     ("run_settings_device_presentation.mjs", "green"),
     ("run_settings_preference_lifecycle.mjs", "green"),
@@ -38,6 +39,7 @@ RUNNERS = (
     ("run_vod_season_ids.mjs", "artwork-green"),
     ("run_vod_season_ids.mjs", "season-order-green"),
     ("run_vod_partial_page.mjs", "recommend-green"),
+    ("run_vod_partial_page.mjs", "lifecycle-green"),
     ("run_subtitle_payload.mjs", "green"),
     ("run_subtitle_selection.mjs", "green"),
     ("run_subtitle_status.mjs", "allocation-green"),
@@ -45,6 +47,9 @@ RUNNERS = (
     ("run_caption_roster.mjs", "green"),
     ("run_codec_identity.mjs", "green"),
     ("run_codec_identity.mjs", "malformed-green"),
+    ("run_codec_metadata_conflict.mjs", "green"),
+    ("run_vod_track_number.mjs", "green"),
+    ("run_vod_dimension_evidence.mjs", "green"),
     ("run_avc_capability_evidence.mjs", "green"),
     ("run_vod_variant_height.mjs", "other-codec-green"),
     ("run_player_menu_rows.mjs", "caption-summary-green"),
