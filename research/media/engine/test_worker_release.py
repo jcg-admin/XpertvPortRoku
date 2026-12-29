@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import shutil
 import tempfile
+import time
 import unittest
 
 from linux_fixture_worker import FixtureWorker
@@ -16,7 +17,12 @@ class WorkerReleaseTest(unittest.TestCase):
             root = Path(directory)
             owner = {"job_id": "fixture-job", "generation": 1}
             with FixtureWorker(root, dict(owner, action="start"), paced=True) as worker:
+                deadline = time.monotonic() + 5
+                while (not worker.output.exists() and worker.child.poll() is None
+                       and time.monotonic() < deadline):
+                    time.sleep(0.05)
                 self.assertIsNone(worker.child.poll())
+                self.assertTrue(worker.output.is_file())
                 self.assertEqual(worker.cancel(dict(owner, action="cancel"))["kind"],
                                  "cancelled")
                 with self.assertRaises(ChildProcessError):
