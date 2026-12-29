@@ -451,9 +451,24 @@ puede derivar de un hijo directo que cambió el slot de admisión,
 sin alterar el resto de la política. Ambas fases conservan el mismo
 OID de herramientas. Las 160 pruebas de Build pasaron, incluidas
 las negativas por cambios ajenos a la política o el ancla.
-El generador de LAB-0010 sigue acotado a sus fuentes exactas;
-no se extiende su aprobación a otro corte. No se construyó un
-paquete nuevo ni se cualificó Roku físico.
+El generador histórico de LAB-0010 sigue acotado a sus fuentes exactas.
+En 67dc4f47de83b40a393eaaf3bc7a86fe4a125606 se admite una receta
+adicional mediante el perfil versionado de LAB-0011. El perfil debe
+coincidir con el OID productivo y un RED distinto y ancestral, receta
+nombrada y huella de baseline aprobada. Un perfil pendiente (revisiones
+nulas) deniega. El orquestador histórico acepta --source-revision sin
+cambiar el valor por defecto del corte histórico. El OID de herramientas
+se selecciona y verifica fuera del informe entrante. Se cotejan por
+identidad y orden los 19 casos de parser/selección; 13 fallos RED
+esperados y 19 GREEN, sin afirmar visibilidad física. Las otras dos
+evidencias requieren loopback y reconstrucción independiente del
+delta por fase. Las 169 pruebas de Build pasaron; no se construyó
+un paquete nuevo en ese incremento. La aprobación no se extiende a
+otro corte ni a una instalación.
+El incremento 98a39886396998f41a0edddca88356b829aefc2e
+contrasta el recibo del ejecutor con el OID de autoridad, herramientas
+y SHA-256 de cada receta en el árbol Git exacto antes de escribir la
+admisión; conserva el informe crudo sólo dentro de custodia local.
 
 Receta interna supervisada
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
