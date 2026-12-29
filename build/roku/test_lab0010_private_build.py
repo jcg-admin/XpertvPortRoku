@@ -55,3 +55,41 @@ class PrivateBuildFlowTests(unittest.TestCase):
             encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "differs"):
             verified_package(path, receipt, "roku_private_inner_library_build", authority)
+
+    def test_private_environment_refuses_inherited_execution_configuration(self):
+        from unittest.mock import patch
+        from lab0010_private_build import environment
+
+        with patch.dict(os.environ, {"PATH": "/untrusted", "BASH_ENV": "/untrusted",
+                                     "LD_PRELOAD": "/untrusted", "NODE_OPTIONS": "bad",
+                                     "GIT_DIR": "/untrusted", "PYTHONPATH": "/untrusted"}):
+            isolated = environment(self.root)
+        self.assertEqual(isolated["PATH"], "/usr/bin:/bin")
+        for name in ("BASH_ENV", "LD_PRELOAD", "NODE_OPTIONS", "GIT_DIR", "PYTHONPATH"):
+            self.assertNotIn(name, isolated)
+
+    def test_plan_uses_fresh_locked_tools_not_preinstalled_executables(self):
+        from unittest.mock import patch
+        from lab0010_private_build import source_plan
+
+        prepared = self.root / "fresh-node"
+        compiler = self.root / "fresh-bsc"
+        runtime = {"PATH": "/usr/bin:/bin"}
+        with patch("lab0010_qualification.install_tools", return_value=(
+                prepared, self.root / "unused-brs", compiler, runtime)) as provision, \
+                patch("lab0010_private_build.execute_tool", return_value=b"plan") as execute:
+            self.assertEqual(source_plan(self.repo, runtime, self.root, self.root), b"plan")
+        self.assertTrue(provision.called)
+        execute.assert_called_once_with(self.repo, runtime, "embedded_source_assembly",
+                                        "--revision", SOURCE, "--node", prepared,
+                                        "--toolchain", compiler, "--bootstrap-entry-identity")
+
+    def test_plan_rejects_provision_failure_before_execution(self):
+        from unittest.mock import patch
+        from lab0010_private_build import source_plan
+
+        with patch("lab0010_qualification.install_tools", side_effect=ValueError("Pin differs")), \
+                patch("lab0010_private_build.execute_tool") as execute, \
+                self.assertRaisesRegex(ValueError, "Pin differs"):
+            source_plan(self.repo, {}, self.root, self.root)
+        execute.assert_not_called()

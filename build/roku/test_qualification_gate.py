@@ -173,6 +173,7 @@ class AutomatedGateTests(unittest.TestCase):
         script.write_bytes((POLICY.parents[1] / "roku/verify_qualification_gate.py").read_bytes())
         argv = [sys.executable, "-B", str(script),
                 "generate-private-admission", "--revision", self.fixture.revision, "--phase", "inner",
+                "--tools-revision", self.fixture.revision,
                 "--baseline-package", str(self.baseline), "--contract", str(self.root / "contract"),
                 "--source-plan", str(self.root / "sources"), "--recipe", str(self.root / "recipe"),
                 "--custody", str(self.root)]
@@ -221,3 +222,69 @@ class AutomatedGateTests(unittest.TestCase):
         (self.root / "functional_red_green").write_text("tampered", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "evidence_not_verified"):
             self.generate(producer=self.producer)
+
+
+class ReviewedToolingTests(unittest.TestCase):
+    """Comprueba la frontera de revisión mediante commits Git reales."""
+
+    def setUp(self):
+        from verify_qualification_gate import require_reviewed_tooling
+        self.check = require_reviewed_tooling
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.git("init", "-q")
+        self.git("config", "user.name", "Fixture")
+        self.git("config", "user.email", "fixture@example.invalid")
+        self.policy = self.root / "build/roku-only/qualification_gate.json"
+        self.policy.parent.mkdir(parents=True)
+        self.initial = {"schema": "fixture", "admission": None}
+        self.policy.write_text(json.dumps(self.initial))
+        self.recipe = self.root / "recipe.py"
+        self.recipe.write_text("original")
+        self.reviewed = self.commit("Reviewed")
+        self.policy.write_text(json.dumps(self.initial | {"admission": {"fixture": True}}))
+        self.authority = self.commit("Authority")
+
+    def git(self, *args):
+        return subprocess.run(["git", *args], cwd=self.root, check=True,
+                              capture_output=True).stdout
+
+    def commit(self, title):
+        self.git("add", ".")
+        self.git("commit", "-qm", title)
+        return self.git("rev-parse", "HEAD").decode().strip()
+
+    def test_inner_only_accepts_exact_reviewed_tooling(self):
+        self.git("checkout", "-q", "--detach", self.reviewed)
+        self.assertEqual(self.check(self.git, self.reviewed, "inner"), self.reviewed)
+        self.git("checkout", "-q", "--detach", self.authority)
+        with self.assertRaises(ValueError):
+            self.check(self.git, self.reviewed, "inner")
+
+    def test_outer_accepts_only_immediate_policy_child(self):
+        self.assertEqual(self.check(self.git, self.reviewed, "outer"), self.authority)
+        self.recipe.write_text("altered")
+        self.commit("Change executable")
+        with self.assertRaises(ValueError):
+            self.check(self.git, self.reviewed, "outer")
+
+    def test_outer_rejects_policy_changes_beyond_admission(self):
+        self.git("checkout", "-q", "--detach", self.reviewed)
+        self.policy.write_text(json.dumps({"schema": "changed", "admission": {"fixture": True}}))
+        self.commit("Changed policy")
+        with self.assertRaises(ValueError):
+            self.check(self.git, self.reviewed, "outer")
+
+    def test_outer_rejects_recipe_changes_in_authority_commit(self):
+        self.git("checkout", "-q", "--detach", self.reviewed)
+        self.policy.write_text(json.dumps(self.initial | {"admission": {"fixture": True}}))
+        self.recipe.write_text("altered")
+        self.commit("Changed recipe")
+        with self.assertRaises(ValueError):
+            self.check(self.git, self.reviewed, "outer")
+
+    def test_invalid_review_pin_is_denied(self):
+        for revision in ("HEAD", "0" * 40, "missing"):
+            with self.subTest(revision=revision), self.assertRaises(ValueError):
+                self.check(self.git, revision, "outer")
