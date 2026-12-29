@@ -15,6 +15,7 @@ from github_rest import REPO, github_api
 BOOTSTRAP_BASE = "98a92972d45d6b61147c30afd58fcdc67669dd9d"
 DEVELOP = "refs/heads/develop"
 TEST = "refs/heads/test"
+WORKFLOW_CONTROLLER = "refs/heads/ci/workflow-publication"
 ZERO = "0" * 40
 WORK_REF = re.compile(
     r"refs/heads/(?:feature|fix|refactor|docs|qa|release)/[a-z0-9]+(?:[._-][a-z0-9]+)*"
@@ -28,7 +29,7 @@ PRIVATE_PATH = re.compile(
 
 
 def allowed_ref(ref):
-    return ref in {DEVELOP, TEST} or WORK_REF.fullmatch(ref) is not None
+    return ref in {DEVELOP, TEST, WORKFLOW_CONTROLLER} or WORK_REF.fullmatch(ref) is not None
 
 
 def require(condition, detail):
@@ -97,6 +98,8 @@ def flow_base(git, destination, head, upstream, hosted=hosted_develop_pass):
     verify_anchor(git, head)
     require(remote_tip(git, destination) == upstream,
             "The destination changed; recompute the plan")
+    require(destination != WORKFLOW_CONTROLLER or upstream == ZERO,
+            "Trusted workflow controller permits initial publication only")
     require(destination != DEVELOP or upstream == ZERO,
             "Update develop through an approved pull request")
     if upstream != ZERO:
@@ -114,7 +117,7 @@ def flow_base(git, destination, head, upstream, hosted=hosted_develop_pass):
         elif upstream == ZERO:
             # Un encargo nuevo empieza en la punta pública actual de develop.
             git("merge-base", "--is-ancestor", develop, head)
-        base = (develop if WORK_REF.fullmatch(destination) else BOOTSTRAP_BASE
+        base = (develop if WORK_REF.fullmatch(destination) or destination == WORKFLOW_CONTROLLER else BOOTSTRAP_BASE
                 ) if upstream == ZERO else upstream
     require(base != head, "No new commit to publish")
     return base
