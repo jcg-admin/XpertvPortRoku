@@ -162,8 +162,39 @@ def av_offsets(ffprobe, path, streams, video_start, video_end):
     return offsets
 
 
-def conversion(ffmpeg, ffprobe, case, seconds, work):
+def output_dimensions(width, height, target):
+    """Admite reducción par de aspecto intacto, nunca una ampliación."""
+    if target is None:
+        return width, height
+    if (not isinstance(target, (tuple, list)) or len(target) != 2
+            or any(type(value) is not int or value <= 0 or value % 2
+                   for value in target)):
+        raise ValueError("Invalid output geometry: expected positive even dimensions")
+    output_width, output_height = target
+    if (output_width > width or output_height > height
+            or width * output_height != height * output_width):
+        raise ValueError("Invalid output geometry: expected aspect-preserving reduction")
+    return output_width, output_height
+
+
+def subtitle_packets(ffprobe, path):
+    """Comprueba carga útil y tiempo del subtítulo español conservado en MKV."""
+    data = json.loads(invoke(
+        ffprobe, "-v", "error", "-select_streams", "s:0", "-show_streams",
+        "-show_packets", "-show_data_hash", "sha256", "-show_entries",
+        "stream=time_base:packet=pts,duration,data_hash", "-of", "json", path))
+    if len(data.get("streams", [])) != 1 or not data.get("packets"):
+        raise ValueError("Missing decoded subtitle inventory")
+    time_base = Fraction(data["streams"][0]["time_base"])
+    return [(int(packet["pts"]) * time_base, int(packet["duration"]) * time_base,
+             packet["data_hash"]) for packet in data["packets"]]
+
+
+def conversion(ffmpeg, ffprobe, case, seconds, work, *, output_geometry=None):
     width, height, fps, pixel = case
+    output_width, output_height = output_dimensions(width, height, output_geometry)
+    resize = (() if (output_width, output_height) == (width, height) else
+              ("-vf", f"scale={output_width}:{output_height}:flags=bilinear"))
     source, output = work / "source.mkv", work / "output.mkv"
     cue = work / "caption.vtt"
     duration = min(seconds, 2)
@@ -188,15 +219,19 @@ def conversion(ffmpeg, ffprobe, case, seconds, work):
         raise ValueError("Unexpected HEVC profile or geometry")
     started = time.monotonic()
     measured = subprocess.run([ffmpeg, "-nostdin", "-v", "info", "-nostats", "-xerror", "-y",
-           "-benchmark", "-threads", "2", "-i", str(source), "-map", "0",
+           "-benchmark", "-threads", "2", "-filter_threads", "1",
+           "-copyts", "-i", str(source), "-map", "0", *resize,
            "-c:v", "libx264", "-preset", "ultrafast", "-threads:v", "2",
            "-pix_fmt", "yuv420p", "-fps_mode", "passthrough", "-c:a", "copy",
-           "-c:s", "copy", "-g", str(fps * 2), "-sc_threshold", "0", str(output)],
+           "-c:s", "copy", "-g", str(fps * 2), "-sc_threshold", "0",
+           "-avoid_negative_ts", "disabled", str(output)],
            check=True, capture_output=True, stdin=subprocess.DEVNULL, timeout=240)
     elapsed = time.monotonic() - started
     converted = json.loads(invoke(ffprobe, *stream_info, output))["streams"]
     check_tracks(converted, "h264")
-    check_video_shape(converted[0], width, height, "yuv420p")
+    check_video_shape(converted[0], output_width, output_height, "yuv420p")
+    if subtitle_packets(ffprobe, output) != subtitle_packets(ffprobe, source):
+        raise ValueError("Observed subtitle payload or timing differs")
     for track, frequency in enumerate((440, 660)):
         pcm = invoke(ffmpeg, *common, "-ss", "0.5", "-i", output, "-map", f"0:a:{track}",
                      "-t", "1", "-ac", "1", "-ar", "48000", "-f", "s16le", "pipe:1")
@@ -223,7 +258,7 @@ def conversion(ffmpeg, ffprobe, case, seconds, work):
     aac_residual = None
     if seconds >= 60:
         invoke(ffmpeg, *common, "-threads", "2", "-i", source, "-map", "0:v:0",
-               "-map", "0:a", "-c:v", "libx264", "-preset", "ultrafast", "-threads:v", "2",
+               "-map", "0:a", *resize, "-c:v", "libx264", "-preset", "ultrafast", "-threads:v", "2",
                "-pix_fmt", "yuv420p", "-fps_mode", "passthrough", "-g", fps * 2,
                "-sc_threshold", 0, "-c:a", "copy", "-f", "segment", "-segment_time", 2,
                work / "segment-%03d.ts")
@@ -232,9 +267,11 @@ def conversion(ffmpeg, ffprobe, case, seconds, work):
         for path in sorted(work.glob("segment-*.ts")):
             observed = json.loads(invoke(ffprobe, "-v", "error", "-select_streams", "v:0",
                                          "-show_streams", "-show_frames", "-show_entries",
-                                         "frame=best_effort_timestamp_time:stream=codec_name", "-of", "json", path))
+                                         "frame=best_effort_timestamp_time:stream=codec_name,width,height,pix_fmt",
+                                         "-of", "json", path))
             if [track["codec_name"] for track in observed["streams"]] != ["h264"]:
                 raise ValueError("Expected encoded AVC video in each segment")
+            check_video_shape(observed["streams"][0], output_width, output_height, "yuv420p")
             observed_aac.append(observe_segment_aac(ffprobe, path))
             observed_segments.append((path.name, [frame["best_effort_timestamp_time"]
                                                  for frame in observed["frames"]]))
@@ -250,7 +287,8 @@ def conversion(ffmpeg, ffprobe, case, seconds, work):
         else:
             raise ValueError("Missing segment was not detected")
         segments = len(observed_segments)
-    return dict(width=width, height=height, fps=fps, profile=advertised,
+    return dict(width=width, height=height, output_width=output_width,
+                output_height=output_height, fps=fps, profile=advertised,
                 frames=fps * seconds, media_seconds=seconds, wall_seconds=round(elapsed, 4),
                 speed_ratio=round(seconds / elapsed, 3),
                 conversion_cpu_seconds=sum(map(float, usage.groups())), peak_rss_kib=int(rss[1]),
@@ -260,23 +298,34 @@ def conversion(ffmpeg, ffprobe, case, seconds, work):
                 ts_aac_missing_unit="REJECTED" if segments else "NOT_RUN",
                 ts_path="HEVC_TO_AVC_SEGMENT_MUX" if segments else "NOT_RUN", av_decode="PASS",
                 decoded_video_pts="PASS", output_video_geometry="PASS",
-                muxed_tracks="PASS", decoded_audio_tones="PASS", av_boundary_preservation="PASS",
+                muxed_tracks="PASS", decoded_audio_tones="PASS",
+                subtitle_packet_preservation="PASS", av_boundary_preservation="PASS",
                 av_boundary_tolerance_ms=25)
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--seconds", type=int, choices=(2, 60), required=True)
-    cli.add_argument("--case-index", type=int, choices=range(len(CASES)))
+    profile = cli.add_mutually_exclusive_group()
+    profile.add_argument("--case-index", type=int, choices=range(len(CASES)))
+    profile.add_argument("--uhd-to-hd", action="store_true",
+                         help="Run the short UHD Main 10 to 1080p AVC profile")
     args = cli.parse_args()
+    if args.uhd_to_hd and args.seconds != 2:
+        cli.error("The UHD downscale profile is limited to two seconds")
     ffmpeg, ffprobe = shutil.which("ffmpeg"), shutil.which("ffprobe")
     if platform.system() != "Linux" or not ffmpeg or not ffprobe:
         cli.error("Expected Linux with FFmpeg and FFprobe available")
     cases = CASES if args.case_index is None else (CASES[args.case_index],)
+    target = None
+    if args.uhd_to_hd:
+        cases = ((3840, 2160, 30, "yuv420p10le"),)
+        target = (1920, 1080)
     rows = []
     for case in cases:
         with tempfile.TemporaryDirectory(prefix="xpr-synthetic-media-") as directory:
-            rows.append(conversion(ffmpeg, ffprobe, case, args.seconds, Path(directory)))
+            rows.append(conversion(ffmpeg, ffprobe, case, args.seconds, Path(directory),
+                                   output_geometry=target))
     print(json.dumps(dict(scope="generic_linux_software", architecture=platform.machine(),
                           ffmpeg=invoke(ffmpeg, "-version").decode().splitlines()[0],
                           subtitle_rendering="NOT_RUN", audio_sync="NOT_RUN",

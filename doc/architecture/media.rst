@@ -519,3 +519,45 @@ La confirmación pertenece sólo al ejecutor local confiable del arnés;
 no autentica mensajes de terceros ni implica ejecución FFmpeg en Roku.
 Las evidencias y comandos están en
 ``research/media/evidence/lifecycle-release-acknowledgement.txt``.
+
+Reducción explícita de resolución en el motor experimental
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+El ensayo de software permite reducir por separado las dimensiones
+codificadas de entrada y salida, manteniendo la relación de aspecto y
+rechazando ampliaciones, dimensiones impares o deformaciones antes de
+invocar FFmpeg. No declara AVC compatible a partir de una etiqueta:
+FFprobe revisa la geometría y el formato observados de cada salida MKV
+y de cada segmento TS. Se conserva el cotejo de cuadros, cadencia,
+identidades de ambas pistas AAC y límites de tiempos A/V.
+
+Durante RED se observó que el subtítulo WebVTT cambiaba de PTS 100 ms
+a 121 ms al convertir el archivo MKV con audio que empieza en -21 ms.
+El ajuste automático del origen desplazaba el subtítulo aun con el
+mismo hash y duración. La conversión MKV conserva el reloj original y
+comprueba cada paquete de subtítulo por PTS, duración y SHA-256.
+
+El perfil acotado de UHD Main 10 de dos segundos se ejecuta con:
+
+.. code-block:: sh
+
+   python3 -B research/media/run_synthetic_media_matrix.py \
+       --seconds 2 --uhd-to-hd
+
+El resultado separado de la matriz histórica fue HEVC 3840x2160 a
+30 FPS convertido a AVC 1920x1080 de ocho bits, 60/60 cuadros y dos
+tonos AAC distinguibles, con carga útil y tiempo del subtítulo WebVTT
+conservados en MKV. La conversión midió 2.8187 s de pared, 6.106 s de
+CPU y 331924 KiB de RSS máximo: 0.71 veces tiempo real en el anfitrión.
+La prueba de 60 s a menor resolución (320x180 a 160x90) obtuvo 1800
+cuadros, 30 segmentos TS y continuidad de ambas pistas AAC, residual
+máximo de 15 ticks a 90 kHz; se detectaron el segmento omitido y la
+unidad AAC omitida. El resultado del subtítulo corresponde sólo a MKV.
+La métrica de pared corresponde a la conversión MKV, no al paso TS.
+
+Se consultó la referencia privada dev-doc-v2.0, nodo Video,
+MaxVideoDecodeResolution: describe memoria y resolución de
+decodificación, no una interfaz de codificación. Los resultados no
+acreditan rendimiento UHD sostenido, aceleración, compatibilidad
+ARM, audio audible, subtítulos visibles ni ejecución Roku. No se
+incorporan al Modelo B ni al laboratorio productivo.
