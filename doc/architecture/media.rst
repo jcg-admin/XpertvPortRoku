@@ -224,3 +224,10 @@ observaciones son contradictorias, sin ocultar límites conocidos
 del equipo o un rechazo explícito. El fallback a una alternativa
 compatible se prueba con datos controlados, no con una cualificación
 física de la fuente.
+
+Las declaraciones de códec o contenedor que no son textuales no
+se convierten por ToStr en una etiqueta ni deben abortar la
+selección. Conservar evidencia de campos válidos hermanos y
+anidados, sin imponer compatibilidad cuando un campo es inválido.
+El caso está verificado con fixtures de metadatos sintéticos; no
+modifica permisos del proveedor.
