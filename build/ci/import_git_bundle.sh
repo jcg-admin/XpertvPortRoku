@@ -93,11 +93,25 @@ tab=$(printf '\t')
 case "$entry" in "100644 blob "*"${tab}$proof_path") ;; *) deny 'Proof path is not a regular tracked file' ;; esac
 size=$(qgit cat-file -s "$head:$proof_path")
 [ "$size" -gt 0 ] && [ "$size" -le 4096 ] || deny 'Synthetic proof file size is out of range'
+printf '%s\n' 'XPR synthetic bundle intake proof. No product changes or credentials.' > "$work/expected-proof"
+qgit cat-file blob "$head:$proof_path" > "$work/observed-proof"
+cmp -s "$work/expected-proof" "$work/observed-proof" || deny 'Synthetic proof bytes differ'
 (cd "$work/quarantine" && python3 -I -B "$work/git_gate.py" "$base..$head") ||
     deny 'Trusted Git Gate rejected the quarantined commit'
 if [ -n "$output" ]; then
+    # No se conserva el pack recibido: sólo los objetos alcanzables del delta.
+    printf '%s\n^%s\n' "$head" "$base" > "$work/revisions"
+    qgit pack-objects --revs --stdout --no-reuse-delta --no-reuse-object \
+        < "$work/revisions" > "$work/verified.pack" 2> "$work/pack.log" ||
+        deny 'Could not isolate reachable bundle objects'
+    git init -q --bare --template= --object-format=sha1 "$work/verified"
+    printf '%s\n' "$objects" > "$work/verified/objects/info/alternates"
+    git -C "$work/verified" -c protocol.allow=never index-pack --stdin --strict \
+        < "$work/verified.pack" > "$work/retained.log" 2>&1 &&
+        git -C "$work/verified" fsck --strict --no-dangling "$head" > "$work/retained-fsck.log" 2>&1 ||
+        deny 'Reachable-only retained repository did not verify'
     mkdir "$output" || deny 'Could not reserve new verified output'
-    if ! mv "$work/quarantine" "$output/repository"; then
+    if ! mv "$work/verified" "$output/repository"; then
         rm -rf "$output"
         deny 'Could not retain verified quarantine repository'
     fi
