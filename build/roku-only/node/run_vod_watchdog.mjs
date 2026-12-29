@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { runDirectedBrs } from "./directed_brs.mjs";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -93,7 +93,7 @@ try {
   const host = join(dir, "host.brs");
   writeFileSync(host, 'sub Main()\nCreateObject("roSGNode", "WatchFixture")\nend sub\n');
   writeFileSync(program, parts.join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", dir, host], {encoding: "utf8", timeout: 15000});
+  const result = runDirectedBrs(brs, ["-r", dir, host], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stderr, "");
