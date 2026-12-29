@@ -195,3 +195,11 @@ VOD-002 siguen abiertos hasta observar la etapa exacta del fallo;
 no se atribuye a códec ni a plazo por esta entrega. Las identidades
 y los oráculos RED/GREEN quedan en las filas existentes y las
 compuertas permanecen vigentes.
+
+Los controles de presentación de esta tanda se limitan a presupuesto
+de ancho de badges, fallback de arte, orden de temporadas y estado
+de capacidad en Ajustes. Permanecen pendientes la revisión completa
+de encabezados/contadores y tarjetas a escala física, localización
+de todos los metadatos y géneros, preferencias no implementadas o
+no cualificadas, pruebas auditivas, sincronización y visibilidad
+de pistas. No se otorga aceptación funcional por el incremento.

@@ -1237,9 +1237,11 @@ que se va a comprobar. No uses una ruta fija de laboratorio.
        actual="$(sha256sum "$XPR_LAB_ARCHIVE" | cut -d ' ' -f 1)"
        test "$actual" = "$XPR_EXPECTED_SHA256"
        unzip -t "$XPR_LAB_ARCHIVE"
-       curl -fsS --noproxy '*' --connect-timeout 5 --max-time 10 \
-           "http://$ROKU_IP:8060/query/device-info" |
-           grep -E '<(model-number|software-version|software-build|developer-enabled)>'
+       device_info="$(curl -fsS --noproxy '*' --connect-timeout 5 --max-time 10 \
+           "http://$ROKU_IP:8060/query/device-info")"
+       printf '%s\n' "$device_info" |
+           grep -Eo '<(model-number|software-version|software-build|developer-enabled)>[^<]*</(model-number|software-version|software-build|developer-enabled)>'
+       unset device_info
    )
 
 Si ECP no responde, registra el impedimento y diagnostica la
