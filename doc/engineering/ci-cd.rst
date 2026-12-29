@@ -92,6 +92,9 @@ Se mantienen los roles existentes: PM prioriza y conserva evidencias
 en el Sprint Backlog; BA define criterios observables; Architecture
 revisa contratos app/lib; cada especialidad implementa en su worktree;
 Build mantiene las recetas; Quality verifica de forma independiente.
+DevOps Engineering mantiene el flujo CI/CD, el alcance de verificación,
+los tiempos de ejecución y la integración de releases
+(``.agents/roles/devops-engineer.md``).
 Dirección conserva la aceptación, las protecciones y las autorizaciones
 de empaquetado, instalación y publicación de productos.
 
@@ -136,8 +139,13 @@ el instalador vigente, sin omitirlos::
 
 El modo plan consulta origin sin escribir. El modo apply comprueba Git
 Gate, integridad, custodia, árbol limpio y ascendencia con autorización
-por destino; el hook coteja nuevamente el SHA previo anunciado. No
-omite hooks, no fuerza referencias ni escribe en upstream. No se
+por destino; el hook coteja nuevamente el SHA previo anunciado.
+En ramas de trabajo ordinarias no repite las suites completas: el
+preflight publica fuentes, no admite su integración; el PR exige la
+CI hospedada de ese SHA. ``XPR_LOCAL_CI=full`` conserva la receta
+completa local cuando se necesita. Desarrollo experimental sin PR,
+creación de develop y promoción a test mantienen la CI local completa.
+No omite hooks, no fuerza referencias ni escribe en upstream. No se
 presupone autenticación Git ni acceso de escritura.
 
 La ascendencia usa el objeto Git de recepción fijado por OID y la
@@ -184,6 +192,36 @@ Las reglas del servidor deben exigir PR y CI; el nombre del committer
 no autentica al actor. Squash y rebase no sustituyen los OID originales.
 Los merges con resolución de conflictos se realizan primero en la rama
 de trabajo y se verifican como commits de autoría.
+
+Selección de verificación por impacto
+--------------------------------------
+
+La CI pública mantiene un único check ``Public verification`` aun
+cuando el delta sea sólo documental. El selector
+``build/ci/verification_scope.py`` compara objetos Git exactos:
+para PR usa el ancestro común único; para push, la base ancestral.
+Sólo altas y modificaciones de texto regular reStructuredText o
+Markdown dentro de doc/ pueden usar el perfil ``documentation``
+hacia develop. Renombres, bajas, cambios de modo, archivos de
+control, datos, código y cualquier caso no reconocido usan
+``full``. Las promociones a test y main usan siempre full.
+
+El perfil documental ejecuta diff-check, fsck, Git Gate, la
+clasificación repetida dentro de verify.sh, lectura UTF-8 de los
+blobs modificados y comprobación de estructura y recursos. No
+descarga ShellCheck ni Node, no compila el producto y registra
+las pruebas de producto como NOT_RUN. El perfil completo
+conserva todas las suites actuales. Se mantiene TDD local por
+responsabilidad antes de publicar; el preflight no sustituye
+la verificación funcional ni la CI requerida del PR.
+
+PM y DevOps registran los tiempos de cola, ejecución y perfiles;
+Quality verifica con cambios controlados que un delta documentado
+no puede ocultar un cambio productivo. Los cambios de CI, permisos
+y reglas de integración requieren una revisión técnica específica.
+Antes de habilitar auto-merge, configurar las reglas de develop
+para exigir PR y CI. No se considera integrado un commit por un
+preflight local.
 
 Promoción a test
 ----------------
@@ -472,13 +510,20 @@ Se utiliza un runner estándar ubuntu-24.04 del repositorio público,
 un job por evento, timeout de 15 minutos y cancelación de ejecuciones
 obsoletas de la misma referencia. No se ejecuta en un fork distinto ni
 en un repositorio privado, no se usan runners grandes, servicios de
-terceros, cron, cachés remotas, upload-artifact, Packages o tokens PAT
-en workflows. Sólo lectura de contenidos, checkout fijado a commit
+terceros, cron, upload-artifact, Packages o tokens PAT en workflows.
+Se habilita sólo la caché de paquetes npm públicos con setup-node.
+No se guardan credenciales, node_modules, resultados de pruebas,
+paquetes LAB ni artefactos privados. Sólo lectura de contenidos,
+checkout fijado a commit
 completo y ShellCheck 0.11.0 con verificación de SHA-256. La CI
 pública verifica fuentes, contratos y pruebas locales. El job restaura
 Node 22.16.0 y npm 10.9.2 con brs/BSC desde locks públicos en un
-directorio efímero. No usa scripts de instalación de npm ni cache
-remota; se exige integridad SHA-512 y origen registry.npmjs.org.
+directorio efímero. No usa scripts de instalación de npm; se
+exige integridad SHA-512 y origen registry.npmjs.org. La caché se
+asocia a los dos locks de brs/BSC; npm ci restaura y verifica una
+instalación nueva en cada ejecución completa. En un runner sin caché
+se usa la restauración normal. Localmente la caché es efímera salvo
+directorio explícito ``XPR_NPM_CACHE_DIR``.
 Compila app/lib por separado y el árbol transitorio, y reproduce
 las suites BrightScript con el adaptador existente. No acredita
 carga por ComponentLibrary, BLD07, Windows/net48 ni Roku físico.
@@ -496,6 +541,7 @@ Referencias oficiales:
 
 * https://docs.github.com/en/actions/concepts/billing-and-usage
 * https://docs.github.com/en/actions/reference/security/secure-use
+* https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
 * https://docs.github.com/en/rest/actions/workflow-runs
 
 Las mismas entradas POSIX sirven en Git Bash o en un runner Linux

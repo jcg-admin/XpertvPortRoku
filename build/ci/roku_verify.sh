@@ -40,6 +40,8 @@ if [ "$1" = --restore ]; then
         { printf '%s\n' 'Expected npm 10.9.2 from the same Node installation' >&2; exit 2; }
     : > "$work/user.npmrc"
     : > "$work/global.npmrc"
+    # Se conservan sólo los tarballs npm; npm ci valida integridad y reconstruye.
+    npm_cache=${XPR_NPM_CACHE_DIR:-$work/cache}
     for consumer in brs bsc; do
         mkdir -p "$tools/$consumer"
         for file in package.json package-lock.json; do
@@ -59,7 +61,7 @@ PY
         (
             cd "$tools/$consumer"
             "$npm" ci --ignore-scripts --engine-strict --no-audit --no-fund \
-                --registry=https://registry.npmjs.org/ --cache "$work/cache" \
+                --registry=https://registry.npmjs.org/ --cache "$npm_cache" --prefer-offline \
                 --userconfig "$work/user.npmrc" --globalconfig "$work/global.npmrc"
         )
     done

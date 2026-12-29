@@ -18,4 +18,8 @@ if [ "$base" = 0000000000000000000000000000000000000000 ]; then
     python=$(sh build/ci/python_path.sh "${PYTHON:-python3}")
     base=$("$python" -B .agents/tools/branch_flow.py anchor)
 fi
+case "$ref" in
+    refs/heads/develop) ;;
+    *) export XPR_CI_PROFILE=full ;;
+esac
 exec sh build/ci/verify.sh "$base"

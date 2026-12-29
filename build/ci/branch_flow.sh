@@ -47,7 +47,22 @@ if [ "$action" = plan ]; then
     printf '%s\n' 'READY; no remote write'
     exit 0
 fi
-XPR_EXECUTION_LANE=public sh build/ci/verify.sh "$base"
+# El plan y el hook ya verifican la genealogía, publicación y Git Gate.
+# El PR ejecuta CI hospedada; nunca se promociona una rama sólo por publicar.
+case "${XPR_LOCAL_CI:-preflight}" in
+    preflight|full) ;;
+    *) printf '%s\n' 'Unsupported local CI mode' >&2; exit 2 ;;
+esac
+case "$branch" in
+    feature/experimental-*|develop|test)
+        XPR_CI_PROFILE=full XPR_EXECUTION_LANE=public sh build/ci/verify.sh "$base" ;;
+    *)
+        if [ "${XPR_LOCAL_CI:-preflight}" = full ]; then
+            XPR_CI_PROFILE=full XPR_EXECUTION_LANE=public sh build/ci/verify.sh "$base"
+        else
+            printf '%s\n' 'Source preflight verified; hosted PR CI required for merge'
+        fi ;;
+esac
 # Sólo la receta explícita habilita este destino en el hook. Git compara
 # también el OID anterior anunciado; no se utiliza force ni --no-verify.
 XPR_BRANCH_FLOW=apply XPR_FLOW_EXPECTED="$previous" \
