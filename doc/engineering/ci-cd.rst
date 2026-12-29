@@ -433,20 +433,19 @@ de los productos oficiales.
 Endurecimiento de la admisión reutilizable
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-La siguiente revisión de Build y Seguridad debe anclar el OID de
-herramientas a una decisión externa confiable, antes de ejecutar
-código de un checkout. Una evidencia de PASS o un OID autodeclarado
-no constituye confianza. La receta de plan inicial debe consumir
-Node, npm, brs y BrighterScript verificados y restaurados offline.
+En el incremento 0437536a1093e4ac5bda0d8b55f8a600319e151a,
+el generador exige un OID de herramientas revisado externamente
+mediante la opción --tools-revision. Una evidencia de PASS o un
+OID autodeclarado no constituye confianza. El plan inicial restaura
+Node, npm, brs y BrighterScript desde insumos verificados offline.
 La fase interna parte de la política sin admisión; la externa sólo
 puede derivar de un hijo directo que cambió el slot de admisión,
-sin alterar el resto de la política. Ambas fases conservan el
-mismo OID de herramientas. La prueba negativa deberá rechazar
-antes de escribir o admitir si cambia el ancla o cualquier otro
-archivo o campo de política. El generador de LAB-0010 sigue
-acotado a sus fuentes exactas; no se extiende su aprobación a otro
-corte. Estos criterios de endurecimiento no son una construcción
-nueva ni cualificación.
+sin alterar el resto de la política. Ambas fases conservan el mismo
+OID de herramientas. Las 160 pruebas de Build pasaron, incluidas
+las negativas por cambios ajenos a la política o el ancla.
+El generador de LAB-0010 sigue acotado a sus fuentes exactas;
+no se extiende su aprobación a otro corte. No se construyó un
+paquete nuevo ni se cualificó Roku físico.
 
 Receta interna supervisada
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

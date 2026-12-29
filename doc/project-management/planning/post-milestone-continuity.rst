@@ -127,3 +127,14 @@ mantiene como prerrequisito de reutilización. La instalación y la
 cualificación física están separadas, al igual que Windows/net48,
 host Linux, emulación ARM y publicación estable. Ninguna compuerta
 se cierra por esta conciliación.
+
+Resultados parciales del incremento
+----------------------------------
+
+La inspección posterior registra subtítulos nativos, continuación de
+búsqueda filtrada, propiedad de overlays, vencimiento de activación de
+LibraryRoot y procedencia de la admisión privada. Las filas existentes
+del backlog modular contienen los OID y las poblaciones RED/GREEN
+por criterio. Las tres filas previamente en cola con trabajo ejecutado
+pasan a avance parcial; no se cierra el criterio padre. El siguiente
+trabajo requiere revisión independiente del alcance integrado.
