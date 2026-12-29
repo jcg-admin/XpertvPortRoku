@@ -2633,8 +2633,19 @@ sub ApplyAudioChoice(it as Object)
         if m.vodIgnoreTerminal = true and m.vodSourceInstalled <> true then return
     end if
     if it.kind = "native" and SafeStr(it.trackId) <> ""
-        m.manualAudioSet = true
         requested = SafeStr(it.trackId)
+        if m.osdMode = "vod"
+            ' El menú puede haber quedado abierto mientras cambió el inventario.
+            if m.video = invalid then return
+            tracks = m.video.availableAudioTracks
+            if Type(tracks) <> "roArray" then return
+            matches = 0
+            for each track in tracks
+                if NativeAudioTrackId(track) = requested then matches += 1
+            end for
+            if matches <> 1 then return
+        end if
+        m.manualAudioSet = true
         m.video.audioTrack = requested
         prefix = "Audio: "
         if m.osdMode = "vod"

@@ -117,6 +117,7 @@ sub CheckStaleManualTracks()
     m.vodFallbackTimer = invalid
     m.vodSourceInstalled = true
     m.manualAudioSet = false
+    m.video.availableAudioTracks = [{Track:"owned"}]
     ApplyAudioChoice({kind:"native",trackId:"owned",label:"Español"})
     check_value("The installed renderer still accepts a native choice", true, m.video.audioTrack = "owned" and m.manualAudioSet)
     m.fixtureLaunches = 0
