@@ -11,6 +11,11 @@ sub Main()
     TestBootstrap("no-loader")
     TestBootstrap("foreign-loader")
     TestBootstrap("foreign-timer")
+    TestBootstrap("async-ack")
+    TestBootstrap("foreign-root")
+    TestBootstrap("ack-observer")
+    TestBootstrap("request-rejected")
+    TestBootstrap("activation-timer")
 end sub
 
 sub TestBootstrap(scenario as String)
@@ -24,12 +29,17 @@ sub TestBootstrap(scenario as String)
     m.loader = { role: "loader", IsSameNode: FixtureSameNode, loadStatus: "", uri: "", observed: false, ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
     m.errorLabel = { visible: false, text: "" }
     m.deadline = { role: "deadline", IsSameNode: FixtureSameNode, control: "", ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
-    m.sentinel = { role: "exact-root", CallFunc: FixtureCall, scene: m }
+    m.activation = { role: "activation", IsSameNode: FixtureSameNode, control: "",
+        ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
+    m.sentinel = { role: "exact-root", CallFunc: FixtureCall, scene: m, observed: false,
+        libraryStartRequested: false, libraryActivationStatus: "idle", IsSameNode: FixtureSameNode,
+        ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve, SetField: FixtureRequest }
     m.top = { librarySignalOwner: invalid, libraryStatus: "", bootstrapCode: "", FindNode: FixtureFindNode, CreateChild: FixtureCreate, RemoveChild: FixtureRemove }
     scene = m
     m.top.scene = scene
     m.loader.scene = scene
     m.deadline.scene = scene
+    m.activation.scene = scene
     Init()
     if scenario = "observer" or scenario = "timer" or scenario = "no-loader"
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.loader.uri = "" and m.creates = 0, scenario)
@@ -57,21 +67,39 @@ sub TestBootstrap(scenario as String)
     end if
     m.loader.loadStatus = "ready"
     OnLibraryLoadStatus(MakeFixtureEvent(m.loader))
+    if scenario = "async-ack" or scenario = "foreign-root"
+        VerifyBootstrap(m.top.libraryStatus = "activating" and m.activation.control = "start" and m.sentinel.observed, scenario + "-waiting")
+        foreign = { role: "retired-root", libraryActivationStatus: "ready" }
+        OnLibraryActivationStatus(MakeFixtureEvent(foreign))
+        OnLibraryTimeout(MakeFixtureEvent(m.deadline))
+        VerifyBootstrap(m.top.libraryStatus = "activating", scenario + "-owner")
+        m.sentinel.libraryActivationStatus = "ready"
+        OnLibraryActivationStatus(MakeFixtureEvent(m.sentinel))
+    else if scenario = "missing-ack" or scenario = "wrong-type"
+        if scenario = "wrong-type"
+            m.sentinel.libraryActivationStatus = "true"
+            OnLibraryActivationStatus(MakeFixtureEvent(m.sentinel))
+        end if
+        VerifyBootstrap(m.top.libraryStatus = "activating", scenario + "-waiting")
+        OnLibraryActivationTimeout(MakeFixtureEvent(m.activation))
+    end if
+    OnLibraryActivationStatus(MakeFixtureEvent(m.sentinel))
+    OnLibraryActivationTimeout(MakeFixtureEvent(m.activation))
     OnLibraryLoadStatus(MakeFixtureEvent(m.loader))
     OnLibraryTimeout(MakeFixtureEvent(m.deadline))
     if BootstrapShouldSucceed(scenario)
         m.sentinel.role = "updated-exact-root"
         VerifyBootstrap(m.top.libraryStatus = "ready" and m.top.librarySignalOwner.role = "updated-exact-root" and m.creates = 1, scenario)
-    else if scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack"
+    else if scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack" or scenario = "ack-observer" or scenario = "request-rejected" or scenario = "activation-timer"
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.creates = 1 and m.removes = 1, scenario)
     else if scenario = "invalid-child"
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.creates = 1, scenario)
     else
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.creates = 0, scenario)
     end if
-    shouldCall = BootstrapShouldSucceed(scenario) or scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack"
+    shouldCall = BootstrapShouldSucceed(scenario) or scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack" or scenario = "request-rejected"
     VerifyBootstrap((shouldCall and m.calls = 1 and m.ownerFirst) or (not shouldCall and m.calls = 0), scenario + "-activation")
-    VerifyBootstrap(m.deadline.control = "stop" and not m.loader.observed, scenario + "-retired")
+    VerifyBootstrap(m.deadline.control = "stop" and not m.loader.observed and not m.sentinel.observed, scenario + "-retired")
     if BootstrapShouldSucceed(scenario)
         VerifyBootstrap(m.loaderRemoves = 0 and m.libraryLoader <> invalid, scenario + "-detach")
     else
@@ -82,7 +110,7 @@ sub TestBootstrap(scenario as String)
 end sub
 
 function BootstrapShouldSucceed(scenario as String) as Boolean
-    return scenario = "ready" or scenario = "foreign-loader" or scenario = "foreign-timer"
+    return scenario = "ready" or scenario = "foreign-loader" or scenario = "foreign-timer" or scenario = "async-ack" or scenario = "foreign-root"
 end function
 
 function FixtureSameNode(other as Dynamic) as Boolean
@@ -94,8 +122,12 @@ function FixtureEventSender() as Dynamic
     return m.sender
 end function
 
+function FixtureEventData() as Dynamic
+    return m.sender.libraryActivationStatus
+end function
+
 function MakeFixtureEvent(sender as Object) as Object
-    return {sender:sender, GetRoSGNode:FixtureEventSender}
+    return {sender:sender, GetRoSGNode:FixtureEventSender, GetData:FixtureEventData}
 end function
 
 sub VerifyBootstrapError(scenario as String)
@@ -122,6 +154,10 @@ sub VerifyBootstrapCode(scenario as String)
         code = "BOOT-004"
     else if scenario = "invalid-child"
         code = "BOOT-005"
+    else if scenario = "missing-ack" or scenario = "wrong-type"
+        code = "BOOT-007"
+    else if scenario = "ack-observer" or scenario = "request-rejected" or scenario = "activation-timer"
+        code = "BOOT-008"
     end if
     suffix = "(" + code + ")"
     visibleCode = BootstrapShouldSucceed(scenario) or Right(m.errorLabel.text, Len(suffix)) = suffix
@@ -132,6 +168,11 @@ function FixtureObserve(field as String, callback as String) as Boolean
     if field = "loadStatus"
         if m.scene.mode = "observer" or m.scene.loader.uri <> "" or callback <> "OnLibraryLoadStatus" then return false
         m.scene.loader.observed = true
+    else if field = "libraryActivationStatus"
+        if m.scene.mode = "ack-observer" or callback <> "OnLibraryActivationStatus" then return false
+        m.observed = true
+    else if callback = "OnLibraryActivationTimeout"
+        return m.scene.mode <> "activation-timer" and field = "fire"
     else if m.scene.mode = "timer" or field <> "fire" or callback <> "OnLibraryTimeout"
         return false
     end if
@@ -140,10 +181,12 @@ end function
 
 sub FixtureUnobserve(field as String)
     if field = "loadStatus" then m.scene.loader.observed = false
+    if field = "libraryActivationStatus" then m.observed = false
 end sub
 
 function FixtureFindNode(id as String) as Dynamic
     if id = "bootstrapError" then return m.scene.errorLabel
+    if id = "activationDeadline" then return m.scene.activation
     if id <> "libraryDeadline" then return invalid
     return m.scene.deadline
 end function
@@ -160,12 +203,19 @@ function FixtureCreate(kind as String) as Dynamic
 end function
 
 function FixtureCall(name as String) as Dynamic
+    ' Reproduce una llamada sin retorno utilizable entre la aplicación y la biblioteca.
+    return invalid
+end function
+
+function FixtureRequest(field as String, requested as Boolean) as Boolean
     m.scene.calls++
-    m.scene.ownerFirst = m.scene.top.librarySignalOwner.role = "exact-root" and m.scene.top.libraryStatus <> "ready"
-    if name <> "ActivateLibraryUi" then return invalid
-    if m.scene.mode = "refused" then return false
-    if m.scene.mode = "wrong-type" then return "true"
-    if m.scene.mode = "missing-ack" then return invalid
+    m.scene.ownerFirst = m.scene.top.librarySignalOwner.role = "exact-root" and m.scene.top.libraryStatus = "activating" and m.observed and m.scene.activation.control = "start"
+    if field <> "libraryStartRequested" or not requested or m.scene.mode = "request-rejected" then return false
+    m.libraryStartRequested = true
+    if m.scene.mode = "async-ack" or m.scene.mode = "foreign-root" or m.scene.mode = "missing-ack" or m.scene.mode = "wrong-type" then return true
+    m.libraryActivationStatus = "ready"
+    if m.scene.mode = "refused" then m.libraryActivationStatus = "failed"
+    OnLibraryActivationStatus(MakeFixtureEvent(m.scene.sentinel))
     return true
 end function
 

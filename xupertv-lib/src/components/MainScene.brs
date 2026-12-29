@@ -10,7 +10,12 @@ sub init()
     m.top.ObserveField("showSettings", "OnShowSettings")
     m.top.ObserveField("sessionStale", "OnSessionStale")
 
-    if m.top.deferLibraryActivation <> true then ActivateMainUi()
+    if m.top.deferLibraryActivation <> true
+        ActivateMainUi()
+    else
+        m.libraryUiInitialized = true
+        OnLibraryStartRequested()
+    end if
 end sub
 sub ActivateMainUi()
     if m.mainUiActivated = true then return
@@ -37,12 +42,21 @@ sub ActivateMainUi()
     end if
     PlayStartupIntro()
 end sub
-function ActivateLibraryUi() as Boolean
-    ' Confirma entrada a la activación, no autenticación ni renderizado.
-    if m.top.deferLibraryActivation <> true or m.mainUiActivated = true then return false
+sub OnLibraryStartRequested()
+    if m.top.deferLibraryActivation <> true or m.libraryUiInitialized <> true then return
+    if m.top.libraryStartRequested <> true or m.libraryActivationStarted = true then return
+    m.libraryActivationStarted = true
+    if m.top.GetParent() = invalid or m.setupScreen = invalid or m.homeScreen = invalid or m.settingsScreen = invalid
+        m.top.libraryActivationStatus = "failed"
+        return
+    end if
     ActivateMainUi()
-    return m.mainUiActivated = true
-end function
+    if m.mainUiActivated = true
+        m.top.libraryActivationStatus = "ready"
+    else
+        m.top.libraryActivationStatus = "failed"
+    end if
+end sub
 
 sub PlayStartupIntro()
     if m.introTimer <> invalid then m.introTimer.control = "stop"

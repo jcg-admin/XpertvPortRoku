@@ -11,5 +11,6 @@
                width="1600" height="140" wrap="true" horizAlign="center"
                color="0xA4DEFFFF" font="font:MediumSystemFont" />
         <Timer id="libraryDeadline" duration="6" repeat="false" />
+        <Timer id="activationDeadline" duration="6" repeat="false" />
     </children>
 </component>

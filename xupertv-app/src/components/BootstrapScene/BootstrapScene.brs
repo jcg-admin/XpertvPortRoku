@@ -1,5 +1,8 @@
 sub Init()
     m.top.librarySignalOwner = invalid
+    m.libraryRoot = invalid
+    m.activationDeadline = invalid
+    m.libraryActivationObserved = false
     m.bootstrapError = m.top.FindNode("bootstrapError")
     if m.bootstrapError <> invalid then m.bootstrapError.visible = false
     m.libraryPending = true
@@ -7,13 +10,13 @@ sub Init()
     m.top.bootstrapCode = ""
     m.libraryDeadline = m.top.FindNode("libraryDeadline")
     if m.libraryDeadline = invalid or not m.libraryDeadline.ObserveField("fire", "OnLibraryTimeout")
-        FinishLibraryLoad(false, "BOOT-001")
+        FinishLibraryStartup(false, "BOOT-001")
         return
     end if
 
     m.libraryLoader = m.top.CreateChild("ComponentLibrary")
     if m.libraryLoader = invalid or not m.libraryLoader.ObserveField("loadStatus", "OnLibraryLoadStatus")
-        FinishLibraryLoad(false, "BOOT-002")
+        FinishLibraryStartup(false, "BOOT-002")
         return
     end if
 
@@ -22,18 +25,20 @@ sub Init()
 end sub
 
 sub OnLibraryLoadStatus(event as Object)
+    if m.top.libraryStatus <> "loading" then return
     if not IsPendingLibraryEvent(m.libraryLoader, event) then return
     state = m.libraryLoader.loadStatus
     if state = "ready"
-        FinishLibraryLoad(true, "BOOT-000")
+        StartLibraryActivation()
     else if state = "failed"
-        FinishLibraryLoad(false, "BOOT-003")
+        FinishLibraryStartup(false, "BOOT-003")
     end if
 end sub
 
 sub OnLibraryTimeout(event as Object)
+    if m.top.libraryStatus <> "loading" then return
     if not IsPendingLibraryEvent(m.libraryDeadline, event) then return
-    FinishLibraryLoad(false, "BOOT-004")
+    FinishLibraryStartup(false, "BOOT-004")
 end sub
 
 function IsPendingLibraryEvent(owner as Dynamic, event as Object) as Boolean
@@ -43,35 +48,85 @@ function IsPendingLibraryEvent(owner as Dynamic, event as Object) as Boolean
     return owner.IsSameNode(sender)
 end function
 
-sub FinishLibraryLoad(isReady as Boolean, code as String)
-    if not m.libraryPending then return
+sub StartLibraryActivation()
+    m.top.libraryStatus = "activating"
+    RetireLoadDeadline()
+    m.libraryLoader.UnobserveField("loadStatus")
 
-    loadState = ReadBootstrapLoadState()
-    m.libraryPending = false
-    if m.libraryDeadline <> invalid
-        m.libraryDeadline.control = "stop"
-        m.libraryDeadline.UnobserveField("fire")
+    child = m.top.CreateChild("XuperTVLib:LibraryRoot")
+    if child = invalid
+        FinishLibraryStartup(false, "BOOT-005")
+        return
     end if
-    if m.libraryLoader <> invalid then m.libraryLoader.UnobserveField("loadStatus")
+    m.libraryRoot = child
+    m.top.librarySignalOwner = child
 
+    m.activationDeadline = m.top.FindNode("activationDeadline")
+    if m.activationDeadline = invalid or not m.activationDeadline.ObserveField("fire", "OnLibraryActivationTimeout")
+        FinishLibraryStartup(false, "BOOT-008")
+        return
+    end if
+    if not child.ObserveField("libraryActivationStatus", "OnLibraryActivationStatus")
+        FinishLibraryStartup(false, "BOOT-008")
+        return
+    end if
+    m.libraryActivationObserved = true
+    m.activationDeadline.control = "start"
+    if not child.SetField("libraryStartRequested", true)
+        FinishLibraryStartup(false, "BOOT-008")
+    end if
+end sub
+
+sub OnLibraryActivationStatus(event as Object)
+    if m.top.libraryStatus <> "activating" then return
+    if not IsPendingLibraryEvent(m.libraryRoot, event) then return
+    state = event.GetData()
+    if Type(state) <> "String" and Type(state) <> "roString" then return
+    if state = "ready"
+        FinishLibraryStartup(true, "BOOT-000")
+    else if state = "failed"
+        FinishLibraryStartup(false, "BOOT-006")
+    end if
+end sub
+
+sub OnLibraryActivationTimeout(event as Object)
+    if m.top.libraryStatus <> "activating" then return
+    if not IsPendingLibraryEvent(m.activationDeadline, event) then return
+    FinishLibraryStartup(false, "BOOT-007")
+end sub
+
+sub RetireLoadDeadline()
+    if m.libraryDeadline = invalid then return
+    m.libraryDeadline.control = "stop"
+    m.libraryDeadline.UnobserveField("fire")
+    m.libraryDeadline = invalid
+end sub
+
+sub FinishLibraryStartup(isReady as Boolean, code as String)
+    if not m.libraryPending then return
+    m.libraryPending = false
+    loadState = ReadBootstrapLoadState()
+    RetireLoadDeadline()
+    if m.activationDeadline <> invalid
+        m.activationDeadline.control = "stop"
+        m.activationDeadline.UnobserveField("fire")
+        m.activationDeadline = invalid
+    end if
+    root = m.libraryRoot
+    if root <> invalid and m.libraryActivationObserved then root.UnobserveField("libraryActivationStatus")
+    m.libraryActivationObserved = false
     if isReady
-        child = m.top.CreateChild("XuperTVLib:LibraryRoot")
-        if child <> invalid
-            m.top.librarySignalOwner = child
-            admitted = child.CallFunc("ActivateLibraryUi")
-            if Type(admitted) = "Boolean" and admitted = true
-                RecordBootstrapOutcome(code, loadState)
-                m.top.libraryStatus = "ready"
-                return
-            end if
-            m.top.librarySignalOwner = invalid
-            m.top.RemoveChild(child)
-            code = "BOOT-006"
-        else
-            code = "BOOT-005"
-        end if
+        RecordBootstrapOutcome(code, loadState)
+        m.top.libraryStatus = "ready"
+        return
+    end if
+
+    m.libraryRoot = invalid
+    if m.libraryLoader <> invalid and m.top.libraryStatus = "loading"
+        m.libraryLoader.UnobserveField("loadStatus")
     end if
     m.top.librarySignalOwner = invalid
+    if root <> invalid then m.top.RemoveChild(root)
     loader = m.libraryLoader
     m.libraryLoader = invalid
     if loader <> invalid then m.top.RemoveChild(loader)

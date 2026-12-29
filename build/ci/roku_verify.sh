@@ -94,11 +94,13 @@ printf '%s\n' 'Directed Roku bootstrap checks passed (separate host cohort)'
 # Portal conserva sus fuentes de biblioteca, sin la proyección transitoria.
 portal_source=$work/portal
 mkdir -p "$portal_source/components" "$portal_source/source"
-for member in components/MainScene.brs source/ChannelUtilities.brs; do
+for member in components/MainScene.brs source/ChannelUtilities.brs source/AppTitleVersionLabel.brs manifest; do
     git cat-file blob "$revision:xupertv-lib/src/$member" > "$portal_source/$member"
 done
 "$node" tests/roku/run_portal_activation_owner.mjs "$brs_cli" "$work_native/portal" green
 printf '%s\n' 'Directed Roku Portal activation checks passed (separate library cohort)'
+"$node" build/roku-only/node/run_owned_cold_startup.mjs "$work_native/portal" "$brs_cli" ack
+printf '%s\n' 'Directed Roku library handoff checks passed (separate library cohort)'
 # Esta cohorte dirigida se informa aparte del replay general.
 run_directed() {
     printf 'Directed Roku regression: %s (%s)\n' "$1" "$2"

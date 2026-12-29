@@ -11,6 +11,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 BOOTSTRAP = "run_embedded_library_bootstrap.mjs"
 PORTAL_ACTIVATION = "run_portal_activation_owner.mjs"
+LIBRARY_HANDOFF = "run_owned_cold_startup.mjs"
 RUNNERS = (
     ("run_live_item_observer_owner.mjs", "green"),
     ("run_playback_status_projection.mjs", "foreground-green"),
@@ -42,6 +43,8 @@ class RokuVerifyEntryTest(unittest.TestCase):
                 self.write(self.tools / tool / name, b"{}\n")
         self.write(self.project / "xupertv-lib/src/components/MainScene.brs", b"fixture scene\n")
         self.write(self.project / "xupertv-lib/src/source/ChannelUtilities.brs", b"fixture utilities\n")
+        self.write(self.project / "xupertv-lib/src/source/AppTitleVersionLabel.brs", b"fixture title\n")
+        self.write(self.project / "xupertv-lib/src/manifest", b"fixture manifest\n")
         self.write(self.project / "tests/roku/replay_sessions.sh",
                    b'printf "replay\\n" >> "$TRACE"\n')
         self.node = self.write(self.work / "node", b"""#!/bin/sh
@@ -61,6 +64,13 @@ case "$1" in
     git cat-file blob HEAD:xupertv-lib/src/source/ChannelUtilities.brs > "$3/expected"
     cmp "$3/expected" "$3/source/ChannelUtilities.brs" || exit 2
     [ ! -e "$3/fixture-staged" ] || exit 2
+    printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
+    [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
+  build/roku-only/node/run_owned_cold_startup.mjs)
+    [ "$#" -eq 4 ] && [ "$3" = "$EXPECTED_BRS" ] && [ "$4" = ack ] || exit 2
+    for path in manifest source/AppTitleVersionLabel.brs components/MainScene.brs; do
+        git cat-file blob "HEAD:xupertv-lib/src/$path" | cmp - "$2/$path" || exit 2
+    done
     printf '%s %s\\n' "${1##*/}" "$4" >> "$TRACE"
     [ "${1##*/}" != "$FAIL_RUNNER" ] || exit 7 ;;
   build/roku-only/node/run_*.mjs)
@@ -107,7 +117,7 @@ fi
         result = self.run_verification()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.trace.read_text().splitlines(),
-                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green"] +
+                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green", f"{LIBRARY_HANDOFF} ack"] +
                          [f"{name} {phase}" for name, phase in RUNNERS] + ["replay"])
         self.assertIn("Directed Roku bootstrap checks passed", result.stdout)
         self.assertIn("Directed Roku Portal activation checks passed", result.stdout)
@@ -117,7 +127,7 @@ fi
         result = self.run_verification(fail_runner=RUNNERS[-1][0])
         self.assertEqual(result.returncode, 7, result.stderr)
         self.assertEqual(self.trace.read_text().splitlines(),
-                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green"] +
+                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green", f"{LIBRARY_HANDOFF} ack"] +
                          [f"{name} {phase}" for name, phase in RUNNERS])
         self.assertNotIn("Directed Roku ownership and recovery checks passed", result.stdout)
 
@@ -133,3 +143,11 @@ fi
         self.assertEqual(self.trace.read_text().splitlines(),
                          [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green"])
         self.assertNotIn("Directed Roku Portal activation checks passed", result.stdout)
+
+
+    def test_library_handoff_failure_stops_before_flat_directed_and_replay(self):
+        result = self.run_verification(fail_runner=LIBRARY_HANDOFF)
+        self.assertEqual(result.returncode, 7, result.stderr)
+        self.assertEqual(self.trace.read_text().splitlines(),
+                         [f"{BOOTSTRAP} green", f"{PORTAL_ACTIVATION} green", f"{LIBRARY_HANDOFF} ack"])
+        self.assertNotIn("Directed Roku library handoff checks passed", result.stdout)
