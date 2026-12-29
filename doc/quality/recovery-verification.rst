@@ -745,25 +745,38 @@ si el estado previo no se recuperó. No borres datos o sesiones para
 forzar la restauración. El retorno restablece una referencia controlada;
 no borra resultados ni convierte esa referencia en un producto aprobado.
 
-Arranque sin Internet del futuro perfil embebido
-------------------------------------------------
+Cualificación física de arranque embebido
+-----------------------------------------
 
+LAB-0005 es el objetivo para cualificar el arranque de Modelo B. La
+construcción, instalación y ejecución física aún están ``NOT_RUN``.
 Esta matriz complementa, no sustituye, las compuertas de construcción e
 instalación anteriores y el contrato de
 :doc:`/architecture/roku-task-domains`. Sólo se ejecuta tras admitir la
-revisión y el perfil exactos, verificar la huella del anfitrión y de la
-biblioteca incluida, y recibir autorización expresa para instalar en el
-equipo con un respaldo de retorno verificado. Cualquier variante negativa
+revisión y el perfil exactos, construir bajo las adjudicaciones interna
+y exterior, verificar la huella del anfitrión y de la biblioteca incluida
+y recibir autorización expresa para instalar. Conserva LAB-0004 como
+referencia de retorno manual, previa verificación de su huella y
+autorización del retorno. No modifiques su expediente ni atribuyas
+aceptación de LAB-0005 a ese antecedente. Cualquier variante negativa
 instalable requiere también su propia admisión; no alterar el ZIP
 autorizado. Si no existe esa variante, el caso físico queda ``NOT_RUN``.
 
 #. **Control positivo.** Instalar solamente el anfitrión autorizado.
-   Mantener acceso local al equipo si hace falta para la consola, pero
-   desconectar la salida a Internet y mantener Bridge apagado. Arrancar
-   desde el canal cerrado y registrar si la biblioteca embebida llega a
+   Usar manualmente Development Application Installer por la LAN,
+   sin OTA. Cerrar el canal tras la instalación y, antes de iniciar la
+   observación, bloquear Internet para el Roku sin interrumpir la LAN
+   necesaria para la consola. Mantener Bridge apagado y registrar
+   ambas condiciones. Reiniciar el Roku, abrir el canal desde Home y
+   registrar si la biblioteca embebida llega a
    ``ready``, si se crea y activa exactamente un ``LibraryRoot`` y si
    aparece la vista inicial. Registrar esos hechos por separado:
    ``ready`` por sí solo no acredita creación, activación ni interfaz.
+   Después vuelve a Home y reabre el canal sin reinstalar, con la
+   misma condición de red. Registra por separado el arranque frío y
+   la reapertura, cualquier aviso local y la presencia de una ruta
+   alternativa plana o remota. No des por observado un evento que
+   la consola u otra evidencia no permitan distinguir.
 #. **Controles negativos.** Con variantes admitidas por separado,
    verificar ausencia del recurso embebido y versión incompatible.
    En cada caso registrar el aviso local, ausencia de activación y
