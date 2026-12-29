@@ -609,25 +609,30 @@ sub LoadItemsForCurrentCategory()
     end if
     m.gridState = "loading"
     RenderGrid()
-    m.activeItemCacheKey = cacheKey
-    m.itemTask = Api_OpTask("channels", { columnId: GetCatId(cat) })
-    if m.itemTask = invalid
-        m.activeItemCacheKey = invalid
-        if nav.id = "vivo" and m.startupActive = true
-            if TryNextStartupCategory() then return
-            m.startupActive = false
+    candidate = Api_OpTask("channels", { columnId: GetCatId(cat) })
+    if candidate <> invalid
+        responseObserved = candidate.ObserveField("rawResp", "OnItemsResp")
+        errorObserved = candidate.ObserveField("error", "OnItemsError")
+        if responseObserved = true and errorObserved = true
+            m.activeItemCacheKey = cacheKey
+            m.itemTask = candidate
+            candidate.control = "RUN"
+            return
         end if
-        if m.fullPanelWaiting = true
-            m.fullPanelWaiting = false
-            m.fullPanelMode = "categories"
-            RenderFullLivePanel()
-        end if
-        SetGridError("channelList", "operation_unavailable")
-        return
+        candidate.UnobserveField("rawResp")
+        candidate.UnobserveField("error")
+        candidate.control = "STOP"
     end if
-    m.itemTask.ObserveField("rawResp", "OnItemsResp")
-    m.itemTask.ObserveField("error",   "OnItemsError")
-    m.itemTask.control = "RUN"
+    if nav.id = "vivo" and m.startupActive = true
+        if TryNextStartupCategory() then return
+        m.startupActive = false
+    end if
+    if m.fullPanelWaiting = true
+        m.fullPanelWaiting = false
+        m.fullPanelMode = "categories"
+        RenderFullLivePanel()
+    end if
+    SetGridError("channelList", "operation_unavailable")
 end sub
 sub OnItemsResp(event as Object)
     sender = event.GetRoSGNode()
