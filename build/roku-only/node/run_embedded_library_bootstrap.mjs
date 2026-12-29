@@ -33,7 +33,7 @@ try {
   assert.match(xml, /<Timer id="libraryDeadline" duration="6" repeat="false"/);
   let script = readHostSource(".brs");
   if (phase === "green") {
-    assert.match(xml, /<field id="bootstrapCode" type="string"\/>/);
+    assert.match(xml, /<field id="bootstrapCode" type="string"\s*\/>/);
     assert.match(xml, /<Label id="bootstrapError" visible="false"/);
     assert.doesNotMatch(script, /\bSetFocus\s*\(/i);
   }
