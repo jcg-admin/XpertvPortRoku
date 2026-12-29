@@ -167,7 +167,8 @@ class EmbeddedOuterReadinessTest(unittest.TestCase):
         for name in paths:
             target_path = root / name
             target_path.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source / name, target_path)
+            # La fixture versiona texto LF aunque el checkout anfitrión tenga CRLF.
+            target_path.write_bytes((source / name).read_bytes().replace(b"\r\n", b"\n"))
         for project, members in (("xupertv-app", self.host), ("xupertv-lib", self.library)):
             for name, data in members.items():
                 destination = root / project / "src" / name
@@ -234,3 +235,9 @@ class EmbeddedOuterReadinessTest(unittest.TestCase):
         self.assertEqual(measured["app_inventory"][LIBRARY_MEMBER]["sha256"],
                          self.contract["library_sha256"])
         self.assertEqual({path.relative_to(base) for path in base.rglob("*")}, files)
+        # Normalizar saltos no debe aceptar cambios de contenido en la receta.
+        script.write_bytes(script.read_bytes() + b"# altered recipe\r\n")
+        changed = subprocess.run(command, cwd=base, capture_output=True, text=True, timeout=20)
+        self.assertNotEqual(changed.returncode, 0)
+        self.assertIn("Outer verification recipe differs from the checkout", changed.stderr)
+        self.assertEqual(changed.stdout, "")
