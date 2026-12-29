@@ -1412,6 +1412,32 @@
       ],
       "context": "doc/architecture/target-architecture-and-evolution.rst",
       "disposition": "Independencia de insumos comprobada; preparación Roku-only bloqueada y salidas Desktop no ejecutadas."
+    },
+    {
+      "key": "native-media-viability-spike",
+      "product": "roku",
+      "title": "Evaluar viabilidad multimedia nativa en Roku",
+      "pbi": "XPR-PBI-ASIS-C06",
+      "parent_task": "XPR-TSK-ASIS-C06-01",
+      "owner": "XPR-COORD-01",
+      "executor": "XPR-COORD-01",
+      "executor_scope": "owner_pending_assignment",
+      "kind": "increment",
+      "group": "media",
+      "priority": "P0",
+      "state": "queued",
+      "dependencies": [
+        "native-media-selection",
+        "roku-source-organization"
+      ],
+      "entry": "Arquitectura coordina Media, Video, Audio y Rendimiento. Usar sólo API y capacidades oficiales; conservar Modelo B autónomo como frontera.",
+      "done": "Decisión viable, no viable o inconclusa por combinación multimedia, con alcance, evidencia y bloqueos. Distinguir decodificación del hardware, codificación y remultiplexado. Un ZIP o compilación no acredita ejecución.",
+      "test": "Diseñar controles reproducibles en Roku HD y 4K con fuentes sintéticas o autorizadas y Bridge apagado. Medir latencia, continuidad y sincronía A/V; medir CPU y memoria sólo con instrumentación oficial disponible. Separar dobles, loopback y ejecución física.",
+      "residual": "Definir umbrales antes de medir. No incluye exploits, jailbreak ni evasión de restricciones; sin empaquetado ni publicación. Cualificación física NOT_RUN hasta contar con autorización y evidencia propia.",
+      "acceptance": "not_granted",
+      "evidence": [],
+      "context": "doc/architecture/target-architecture-and-evolution.rst",
+      "disposition": "Spike P0; no implementa ni autoriza una capacidad productiva."
     }
   ],
   "scope_revision": "94e4d416e65ba634782357a8214ed6b3de668e92",
