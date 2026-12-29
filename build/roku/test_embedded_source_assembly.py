@@ -111,3 +111,43 @@ class EmbeddedSourceAssemblyTest(unittest.TestCase):
         ):
             with self.subTest(data=data, identity=identity), self.assertRaises(ValueError):
                 plan(data, report, identity)
+
+    def test_reconciles_projected_sources_against_an_exact_plan(self):
+        from unittest.mock import patch
+        from embedded_source_assembly import inventory_bytes, verify_projected_library
+
+        files = {
+            "manifest": b"major_version=2\nminor_version=0\nbuild_version=57\n",
+            "components/LibraryRoot.xml": b"<fixture/>",
+            "components/MainScene.brs": b"fixture script",
+        }
+        inventory = inventory_bytes(files)
+        provider = {
+            "xupertv-lib/src/manifest": inventory["manifest"]["sha256"],
+            "xupertv-lib/src/components/LibraryRoot.xml":
+                inventory["components/LibraryRoot.xml"]["sha256"],
+        }
+        plan = dict(scope="roku_embedded_source_assembly_simulation",
+                    source_revision=self.revision, version=self.version,
+                    planned_source_inventories={"xupertv-lib": inventory},
+                    planned_library_provider_files=provider)
+        with patch("embedded_source_assembly.runtime_entries", return_value=(None, [])), patch(
+            "embedded_source_assembly.project_library_sources", return_value=files,
+        ) as project:
+            result = verify_projected_library(self.revision, plan)
+            self.assertEqual(result["library_members"], 3)
+            self.assertEqual(result["authorization"], "NOT_CONFERRED")
+            self.assertEqual(result["runtime"], "NOT_RUN")
+            project.assert_called_once_with(self.revision, [])
+            for bad_plan in (
+                {**plan, "source_revision": "2" * 40},
+                {**plan, "version": "2.0.56"},
+                {**plan, "planned_library_provider_files": {}},
+                {**plan, "planned_source_inventories": {"xupertv-lib": {}}},
+            ):
+                with self.subTest(bad_plan=bad_plan), self.assertRaises(ValueError):
+                    verify_projected_library(self.revision, bad_plan)
+            changed = {**files, "components/MainScene.brs": b"fixture altered"}
+            project.return_value = changed
+            with self.assertRaisesRegex(ValueError, "inventory differs"):
+                verify_projected_library(self.revision, plan)
