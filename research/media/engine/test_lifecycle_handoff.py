@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from linux_fixture_worker import FileSession, FixtureWorker
 
@@ -85,3 +86,25 @@ class LifecycleHandoffTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "released predecessor"):
                 FixtureWorker(self.session.root, restart, paced=False)
             old.release(release)
+
+    def test_attempt_never_adopts_preexisting_file_or_link(self):
+        start = self.session.step("start")["intent"]
+        entry = self.session.root / "attempt-1.mp4"
+        target = self.session.root / "unrelated.mp4"
+        for indirect in (False, True):
+            with self.subTest(indirect=indirect):
+                target.write_bytes(b"unrelated")
+                if indirect:
+                    entry.symlink_to(target)
+                else:
+                    entry.write_bytes(b"preexisting")
+                with patch("linux_fixture_worker.subprocess.Popen") as spawn:
+                    with self.assertRaises(FileExistsError):
+                        FixtureWorker(self.session.root, start, paced=False)
+                    spawn.assert_not_called()
+                self.assertEqual(target.read_bytes(), b"unrelated")
+                if indirect:
+                    self.assertEqual(entry.readlink(), target)
+                else:
+                    self.assertEqual(entry.read_bytes(), b"preexisting")
+                entry.unlink()
