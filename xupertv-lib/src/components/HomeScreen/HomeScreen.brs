@@ -3002,14 +3002,21 @@ sub OpenSeries(it as Object)
     m.activeItemCacheKey = invalid
     m.episodeErrorSeriesId = ""
     if previousTask <> invalid then previousTask.control = "STOP"
-    m.itemTask = Api_OpTask("itemData", { contentId: m.seriesContentId })
-    if m.itemTask = invalid
-        SetGridError("itemData", "operation_unavailable") : return
+    candidate = Api_OpTask("itemData", { contentId: m.seriesContentId })
+    if candidate <> invalid
+        responseObserved = candidate.ObserveField("rawResp", "OnEpisodesResp")
+        errorObserved = candidate.ObserveField("error", "OnItemsError")
+        if responseObserved = true and errorObserved = true
+            m.episodeErrorSeriesId = m.seriesContentId
+            m.itemTask = candidate
+            candidate.control = "RUN"
+            return
+        end if
+        candidate.UnobserveField("rawResp")
+        candidate.UnobserveField("error")
+        candidate.control = "STOP"
     end if
-    m.episodeErrorSeriesId = m.seriesContentId
-    m.itemTask.ObserveField("rawResp", "OnEpisodesResp")
-    m.itemTask.ObserveField("error",   "OnItemsError")
-    m.itemTask.control = "RUN"
+    SetGridError("itemData", "operation_unavailable")
 end sub
 sub OnEpisodesResp(event as Object)
     sender = event.GetRoSGNode()
