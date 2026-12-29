@@ -9,6 +9,8 @@ sub Main()
     TestBootstrap("observer")
     TestBootstrap("timer")
     TestBootstrap("no-loader")
+    TestBootstrap("foreign-loader")
+    TestBootstrap("foreign-timer")
 end sub
 
 sub TestBootstrap(scenario as String)
@@ -19,9 +21,9 @@ sub TestBootstrap(scenario as String)
     m.loaderRemoves = 0
     m.loaderRetiredBeforeDetach = false
     m.ownerFirst = false
-    m.loader = { role: "loader", loadStatus: "", uri: "", observed: false, ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
+    m.loader = { role: "loader", IsSameNode: FixtureSameNode, loadStatus: "", uri: "", observed: false, ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
     m.errorLabel = { visible: false, text: "" }
-    m.deadline = { control: "", ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
+    m.deadline = { role: "deadline", IsSameNode: FixtureSameNode, control: "", ObserveField: FixtureObserve, UnobserveField: FixtureUnobserve }
     m.sentinel = { role: "exact-root", CallFunc: FixtureCall, scene: m }
     m.top = { librarySignalOwner: invalid, libraryStatus: "", FindNode: FixtureFindNode, CreateChild: FixtureCreate, RemoveChild: FixtureRemove }
     scene = m
@@ -37,17 +39,25 @@ sub TestBootstrap(scenario as String)
         return
     end if
     VerifyBootstrap(m.loader.observed and m.loader.uri = "pkg:/lib/xupertv-lib.zip" and m.deadline.control = "start", scenario + "-local")
+    if scenario = "foreign-loader"
+        m.loader.loadStatus = "ready"
+        OnLibraryLoadStatus(MakeFixtureEvent({role:"old-loader"}))
+        VerifyBootstrap(m.libraryPending and m.top.librarySignalOwner = invalid and m.creates = 0, scenario + "-owner")
+    else if scenario = "foreign-timer"
+        OnLibraryTimeout(MakeFixtureEvent({role:"other-timer"}))
+        VerifyBootstrap(m.libraryPending and m.top.libraryStatus = "loading" and m.loaderRemoves = 0, scenario + "-owner")
+    end if
     if scenario = "timeout"
-        OnLibraryTimeout()
+        OnLibraryTimeout(MakeFixtureEvent(m.deadline))
     else if scenario = "failure"
         m.loader.loadStatus = "failed"
-        OnLibraryLoadStatus()
+        OnLibraryLoadStatus(MakeFixtureEvent(m.loader))
     end if
     m.loader.loadStatus = "ready"
-    OnLibraryLoadStatus()
-    OnLibraryLoadStatus()
-    OnLibraryTimeout()
-    if scenario = "ready"
+    OnLibraryLoadStatus(MakeFixtureEvent(m.loader))
+    OnLibraryLoadStatus(MakeFixtureEvent(m.loader))
+    OnLibraryTimeout(MakeFixtureEvent(m.deadline))
+    if BootstrapShouldSucceed(scenario)
         m.sentinel.role = "updated-exact-root"
         VerifyBootstrap(m.top.libraryStatus = "ready" and m.top.librarySignalOwner.role = "updated-exact-root" and m.creates = 1, scenario)
     else if scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack"
@@ -57,10 +67,10 @@ sub TestBootstrap(scenario as String)
     else
         VerifyBootstrap(m.top.libraryStatus = "failed" and m.top.librarySignalOwner = invalid and m.creates = 0, scenario)
     end if
-    shouldCall = scenario = "ready" or scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack"
+    shouldCall = BootstrapShouldSucceed(scenario) or scenario = "refused" or scenario = "wrong-type" or scenario = "missing-ack"
     VerifyBootstrap((shouldCall and m.calls = 1 and m.ownerFirst) or (not shouldCall and m.calls = 0), scenario + "-activation")
     VerifyBootstrap(m.deadline.control = "stop" and not m.loader.observed, scenario + "-retired")
-    if scenario = "ready"
+    if BootstrapShouldSucceed(scenario)
         VerifyBootstrap(m.loaderRemoves = 0 and m.libraryLoader <> invalid, scenario + "-detach")
     else
         VerifyBootstrap(m.loaderRemoves = 1 and m.loaderRetiredBeforeDetach and m.libraryLoader = invalid, scenario + "-detach")
@@ -68,8 +78,25 @@ sub TestBootstrap(scenario as String)
     VerifyBootstrapError(scenario)
 end sub
 
+function BootstrapShouldSucceed(scenario as String) as Boolean
+    return scenario = "ready" or scenario = "foreign-loader" or scenario = "foreign-timer"
+end function
+
+function FixtureSameNode(other as Dynamic) as Boolean
+    if other = invalid then return false
+    return other.role = m.role
+end function
+
+function FixtureEventSender() as Dynamic
+    return m.sender
+end function
+
+function MakeFixtureEvent(sender as Object) as Object
+    return {sender:sender, GetRoSGNode:FixtureEventSender}
+end function
+
 sub VerifyBootstrapError(scenario as String)
-    if scenario = "ready"
+    if BootstrapShouldSucceed(scenario)
         VerifyBootstrap(not m.errorLabel.visible, scenario + "-message")
     else
         VerifyBootstrap(m.errorLabel.visible and m.errorLabel.text = "No se pudo iniciar XuperTV. Vuelve a abrir la aplicación.", scenario + "-message")
