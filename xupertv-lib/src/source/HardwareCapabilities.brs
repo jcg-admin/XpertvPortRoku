@@ -7,6 +7,14 @@ function Hardware_Decode(di as Object, spec as Object) as Dynamic
     if decisionType <> "Boolean" and decisionType <> "roBoolean" then return invalid
     return decision
 end function
+function Hardware_DecodeAudio(di as Object, codec as String) as Dynamic
+    if di = invalid or codec = "" then return invalid
+    answer = di.CanDecodeAudio({ "codec": codec })
+    if Type(answer) <> "roAssociativeArray" then return invalid
+    decisionType = Type(answer.result)
+    if decisionType <> "Boolean" and decisionType <> "roBoolean" then return invalid
+    return answer.result
+end function
 function HardwareSupportStatusText(value as Dynamic) as String
     if value = invalid then return "No determinado"
     if value = true then return "Sí"

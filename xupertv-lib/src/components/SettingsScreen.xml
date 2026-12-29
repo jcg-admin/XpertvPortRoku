@@ -29,6 +29,9 @@
     <Label id="hevcMark" translation="[500,236]" width="360" height="38">
       <Font role="font" uri="font:BoldSystemFontFile" size="25" />
     </Label>
+    <Label id="audioCapability" translation="[900,236]" width="830" height="38" color="0xA4DEFFFF">
+      <Font role="font" uri="font:SystemFontFile" size="23" />
+    </Label>
     <Label id="codecStatus" translation="[190,288]" width="1540" height="38" wrap="true">
       <Font role="font" uri="font:BoldSystemFontFile" size="23" />
     </Label>

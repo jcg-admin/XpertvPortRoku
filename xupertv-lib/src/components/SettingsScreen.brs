@@ -5,6 +5,7 @@ sub init()
     m.avcMark = m.top.FindNode("avcMark")
     m.hevcMark = m.top.FindNode("hevcMark")
     m.status = m.top.FindNode("status")
+    m.audioCapability = m.top.FindNode("audioCapability")
     m.labels = [m.top.FindNode("opt0"), m.top.FindNode("opt1"), m.top.FindNode("opt2"), m.top.FindNode("opt3")]
     m.bgs = [m.top.FindNode("optBg0"), m.top.FindNode("optBg1"), m.top.FindNode("optBg2"), m.top.FindNode("optBg3")]
     m.idx = 0
@@ -53,6 +54,11 @@ sub ShowConnectionSnapshot(deviceInfo as Object)
     presentation = BuildSettingsConnectionPresentation(linked, online)
     m.top.FindNode("networkDiagnostic").text = presentation.networkText
     m.top.FindNode("observabilityDiagnostic").text = presentation.limitsText
+    if m.audioCapability <> invalid
+        aac = Hardware_DecodeAudio(deviceInfo, "aac")
+        eac3 = Hardware_DecodeAudio(deviceInfo, "eac3")
+        m.audioCapability.text = "Audio del equipo: AAC " + HardwareSupportStatusText(aac) + " · Dolby Digital Plus " + HardwareSupportStatusText(eac3)
+    end if
 end sub
 function CodecMarkColor(value as Dynamic) as String
     if value = invalid then return "0x94A3B8FF"
