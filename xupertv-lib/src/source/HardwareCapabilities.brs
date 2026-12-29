@@ -26,7 +26,9 @@ function Hardware_Mark(value as Dynamic) as String
     return "✕"
 end function
 function Hardware_CodecLabel(raw as Dynamic) as String
-    value = LCase(SafeStr(raw).Trim()).Replace("_", " ").Replace("-", " ")
+    rawType = LCase(Type(raw))
+    if rawType <> "string" and rawType <> "rostring" then return ""
+    value = LCase(raw.Trim()).Replace("_", " ").Replace("-", " ")
     if value = "" or value = "unknown" or value = "none" then return ""
     if Instr(1, value, ",") > 0
         family = ""
@@ -74,12 +76,15 @@ function Hardware_CodecFromMetadata(data as Dynamic) as String
     if data = invalid or GetInterface(data, "ifAssociativeArray") = invalid then return ""
     for each key in ["encodeFormat", "videoCodec", "video_codec", "vCodec", "videoEncoding", "videoCoding", "codec", "videoFormat"]
         value = data[key]
-        compact = LCase(SafeStr(value)).Replace("-", "").Replace("_", "").Replace(" ", "")
-        ' MPEG-2 Transport Stream identifica el contenedor, aun en un campo de códec.
-        containerOnly = (compact = "mpeg2ts" or compact = "mpeg2transportstream")
-        if not containerOnly
-            label = Hardware_CodecLabel(value)
-            if label <> "" then return label
+        valueType = LCase(Type(value))
+        if valueType = "string" or valueType = "rostring"
+            compact = LCase(value).Replace("-", "").Replace("_", "").Replace(" ", "")
+            ' MPEG-2 Transport Stream identifica el contenedor, aun en un campo de códec.
+            containerOnly = (compact = "mpeg2ts" or compact = "mpeg2transportstream")
+            if not containerOnly
+                label = Hardware_CodecLabel(value)
+                if label <> "" then return label
+            end if
         end if
     end for
     for each key in ["videoInfo", "videoTrack", "technicalInfo", "mediaInfo", "selectedTrack"]
@@ -153,7 +158,9 @@ function Hardware_DescribeDeclaredMedia(data as Dynamic, info as Object) as Obje
     container = ""
     protocol = ""
     if data <> invalid and GetInterface(data, "ifAssociativeArray") <> invalid
-        format = LCase(SafeStr(data.videoFormat).Trim())
+        format = ""
+        formatType = LCase(Type(data.videoFormat))
+        if formatType = "string" or formatType = "rostring" then format = LCase(data.videoFormat.Trim())
         compact = format.Replace("-", "").Replace("_", "").Replace(" ", "")
         if compact = "ts" or compact = "mpegts" or compact = "mpeg2ts" or compact = "mpeg2transportstream"
             container = "mpeg-ts"

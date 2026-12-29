@@ -1,0 +1,17 @@
+PASS {"actual":"","expected":"","label":"Negated HEVC text is not codec evidence"}
+PASS {"actual":"","expected":"","label":"Unrelated AVC text is not codec evidence"}
+PASS {"actual":"","expected":"","label":"Container alone is not codec evidence in direct label"}
+PASS {"actual":"","expected":"","label":"An unsupported MPEG subpart is not AVC"}
+PASS {"actual":"","expected":"","label":"AV1 substring in unrelated label remains unknown"}
+PASS {"actual":"","expected":"","label":"Contradictory AVC VC1 report is not a positive AVC identity"}
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"Documented HEVC Annex B renderer token"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"Documented AVC Annex B renderer token"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"Documented AVC packetized renderer token"}
+PASS {"actual":"MPEG-4 Part 2","expected":"MPEG-4 Part 2","label":"Documented MPEG4 part 2 renderer token"}
+PASS {"actual":"H.265/HEVC","expected":"H.265/HEVC","label":"Valid HEVC sample entry retains family"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"Valid AVC sample entry retains family"}
+PASS {"actual":"","expected":"","label":"Invalid AVC sample-entry syntax is not evidence"}
+PASS {"actual":"","expected":"","label":"Mixed sample-entry video families remain ambiguous"}
+PASS {"actual":"H.264/AVC","expected":"H.264/AVC","label":"False primary label cannot hide explicit alternate codec"}
+PASS {"actual":"","expected":"","label":"Unknown sample entry cannot invent codec from MP4"}
+FAILURES= 0

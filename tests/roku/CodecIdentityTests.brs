@@ -16,5 +16,15 @@ sub Main()
     check_value("Mixed sample-entry video families remain ambiguous", "", Hardware_CodecLabel("avc1.640028,hev1.1.6.L93.B0"))
     check_value("False primary label cannot hide explicit alternate codec", "H.264/AVC", Hardware_CodecFromMetadata({encodeFormat:"not_hevc", videoCodec:"avc1"}))
     check_value("Unknown sample entry cannot invent codec from MP4", "", Hardware_CodecFromMetadata({encodeFormat:"non_avc", videoFormat:"mp4"}))
+    if IncludeMalformedCodecIdentity() then CheckMalformedCodecIdentity()
     print "FAILURES=";m.failures
+end sub
+
+sub CheckMalformedCodecIdentity()
+    check_value("Object cannot supply a direct codec identity", "", Hardware_CodecLabel({codec:"avc"}))
+    check_value("Array cannot supply a direct codec identity", "", Hardware_CodecLabel(["avc"]))
+    check_value("Malformed primary codec preserves valid sibling identity", "H.264/AVC", Hardware_CodecFromMetadata({encodeFormat:{bogus:"shape"},videoCodec:"avc1"}))
+    check_value("Malformed array permits valid nested metadata", "H.265/HEVC", Hardware_CodecFromMetadata({videoCodec:[],videoInfo:{codec:"hvc1"}}))
+    described = Hardware_DescribeDeclaredMedia({videoFormat:{container:"mp4"},encodeFormat:"avc1"},{avc:true})
+    check_value("Malformed container cannot erase valid codec evidence", true, described.container = "" and described.protocol = "" and described.codec = "H.264/AVC" and described.codecCapability = true)
 end sub
