@@ -26,12 +26,17 @@ chmod 700 "$work/hooks/pre-push"
 git_safe() { git --git-dir="$work/repo" -c credential.helper= -c core.hooksPath="$work/hooks" -c http.followRedirects=false "$@"; }
 tab=$(printf '\t')
 fail() { echo "$1" >&2; exit 2; }
-while IFS="$tab" read -r ref old destination; do
+[ "$(wc -l < build/ci/resume_cleanup.tsv | tr -d ' ')" = 7 ] || fail 'Unexpected cleanup manifest count'
+[ "$(cut -f1 build/ci/resume_cleanup.tsv | LC_ALL=C sort -u | wc -l | tr -d ' ')" = 7 ] || fail 'Duplicate cleanup reference'
+while IFS="$tab" read -r ref old destination expected_target; do
   case "$ref:$destination" in
-    refs/heads/intake/dot/resume-verified-ci:refs/heads/develop|\
-    refs/heads/intake/dot/resume-verified-ci-sync:refs/heads/develop|\
-    refs/heads/intake/dot/resume-verified-roku:refs/heads/develop|\
-    refs/heads/intake/dot/resume-verified-experiment:refs/heads/feature/experimental-media-engine) ;;
+    refs/heads/intake/dot/resume-verified-experimental-release-ack:refs/heads/feature/experimental-media-engine|\
+    refs/heads/intake/dot/resume-verified-lab11-experimental-media:refs/heads/feature/experimental-media-engine|\
+    refs/heads/intake/dot/resume-verified-lab11-post-freeze:refs/heads/develop|\
+    refs/heads/intake/dot/resume-verified-lab11-product-cut:refs/heads/develop|\
+    refs/heads/intake/dot/resume-verified-lab-policy:refs/heads/develop|\
+    refs/heads/intake/dot/resume-verified-lab-policy-result-doc:refs/heads/develop|\
+    refs/heads/intake/dot/resume-verified-sprint-goal:refs/heads/develop) ;;
     *) fail 'Reference outside explicit redundant staging scope' ;;
   esac
   observed=$(git_safe ls-remote "$url" "$ref")
@@ -39,6 +44,7 @@ while IFS="$tab" read -r ref old destination; do
   [ "$observed" = "$old$tab$ref" ] || fail 'Staging reference changed'
   git_safe fetch -q --no-tags "$url" "$destination:refs/preserved/${destination##*/}"
   target=$(git_safe rev-parse "refs/preserved/${destination##*/}")
+  [ "$target" = "$expected_target" ] || fail 'Permanent destination no longer matches reviewed OID'
   [ "$(git_safe ls-remote "$url" "$destination")" = "$target$tab$destination" ] || fail 'Destination changed'
   git_safe merge-base --is-ancestor "$old" "$target" || fail 'Staging commit is not preserved'
   if [ "$mode" = cleanup ]; then
