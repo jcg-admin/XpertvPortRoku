@@ -906,3 +906,52 @@ El RED detectó tres expectativas incumplidas. El GREEN terminó con 15
 controles dirigidos y 362 regresiones de reproducción en el árbol
 transitorio de caracterización. El Modelo B y LAB-0009 no se modificaron;
 la cualificación física requiere un corte y autorización posteriores.
+
+LAB-0010: preparación de la campaña física
+-----------------------------------------
+
+Dirección conserva la adjudicación. Esta planificación toma como
+referencia de fuentes ``66626460`` y excluye el frente experimental
+de procesamiento multimedia. Build prepara sólo el cotejo preliminar
+de receta, revisión exacta e inventarios Modelo B; no emite contrato
+ni ZIP. Coordinación y Análisis registran criterios, recursos, riesgos,
+alcance y resultado por caso; Calidad revisa de manera independiente.
+Construcción, instalación y cualificación siguen ``NOT_RUN``.
+
+Antes de ejecutar, acordar dispositivos HD y 4K, versión del sistema,
+medios sintéticos o autorizados, casos repetibles y presupuesto nativo
+de arranque, reanudación y cambio de pista. El presupuesto sigue sin
+adjudicar: no trasladar a Roku los tiempos de host, dobles ni
+emulación. Registrar detección de capacidades por dispositivo, sin
+inferirlas de la resolución mostrada en Ajustes. Conservar SHA e
+inventarios del paquete anfitrión y de la biblioteca sólo cuando
+existan y se hayan adjudicado. Ejecutar únicamente después de obtener
+las autorizaciones separadas correspondientes.
+
+* **Roku y Media (P0):** arranque frío y reapertura de Modelo B;
+  distinguir carga, activación y vista usable. Bridge apagado.
+  Verificar imagen, audio y avance en Vivo tras sintonización y en
+  película y episodio. Anotar contenedor, códecs, resolución y
+  variante observados. Probar alternativa compatible y ausencia de
+  alternativa para HEVC/4K; separar incompatibilidad de transporte.
+* **Audio y Subtítulos (P0):** distinguir calidad de idioma. Cambiar
+  audio, confirmar pista efectiva y oír el cambio; activar y apagar
+  subtítulos, comprobar texto sincronizado y volver a comprobarlo
+  tras una transición de fuente. La etiqueta no acredita sonido ni
+  la lista de pistas acredita texto visible.
+* **Video y SceneGraph (P0):** cambiar calidad conservando posición
+  según el caso, verificar avance posterior, cancelar un intento y
+  comprobar que un evento previo no modifica el actual. Validar
+  foco al abrir y cerrar menús, glifos, guía Vivo sin resintonización
+  involuntaria y ausencia de carga indefinida.
+* **Calidad (P0):** anotar resultado, modelo, versión del sistema,
+  condiciones de red y Bridge, tiempos y evidencia depurada por caso.
+  Separar pruebas físicas HD/4K, dobles e integración. Un caso
+  ejecutado sin evidencia suficiente queda en revisión; uno no
+  ejecutado permanece ``NOT_RUN``.
+
+LAB-0009 permanece como referencia de retorno, no como evidencia de
+aceptación de LAB-0010. Si Dirección autoriza la reversión, verificar
+primero la huella custodiada y usar el procedimiento manual anterior.
+No modificar su expediente ni incorporar fotos, credenciales ni
+datos del proveedor a Git.
