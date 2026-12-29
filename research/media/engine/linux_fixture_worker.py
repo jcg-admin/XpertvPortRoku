@@ -1,12 +1,16 @@
 """Transporte offline experimental; no integración con Roku ni medios externos."""
 
+from fractions import Fraction
 import json
+import os
+import stat
 from pathlib import Path
 import re
 import subprocess
 
 from engine_contract import OUTPUT, accepted_result, parse_request
 from verify_software_transcode import read_streams, sha256_file
+from run_synthetic_media_matrix import check_tone
 
 
 class FileSession:
@@ -41,6 +45,59 @@ class FileSession:
 MAX_PROGRESS_BYTES = 64 * 1024
 PROGRESS_END = re.compile(rb"(?m)^progress=continue\r?\n")
 OUTPUT_TIME = re.compile(rb"(?m)^out_time_us=([0-9]{1,12})\r?$")
+
+
+def latest_progress_time(path):
+    """Lee una cola acotada y descarta el prefijo que puede estar cortado."""
+    try:
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except OSError:
+        return None
+    with os.fdopen(descriptor, "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode):
+            return None
+        offset = max(0, info.st_size - MAX_PROGRESS_BYTES)
+        stream.seek(offset)
+        sample = stream.read(info.st_size - offset)
+    ends = list(PROGRESS_END.finditer(sample))
+    if not ends or (offset and len(ends) < 2):
+        return None
+    # Si hay prefijo parcial, el último bloque sólo es completo si se
+    # observó también la terminación del registro anterior.
+    start = ends[-2].end() if len(ends) > 1 else 0
+    times = list(OUTPUT_TIME.finditer(sample[start:ends[-1].start()]))
+    if len(times) != 1:
+        return None
+    return int(times[0][1])
+
+
+def validate_fixture_output(output, duration):
+    """Coteja parámetros y audio observado del fixture lógico, no su etiqueta."""
+    if output.is_symlink() or not output.is_file():
+        raise ValueError("Expected the owned regular artifact")
+    tracks = read_streams("ffprobe", output)
+    if [(t["codec_type"], t["codec_name"]) for t in tracks] != [
+            ("video", "h264"), ("audio", "aac")]:
+        raise ValueError("Unexpected observed output tracks")
+    video, audio = tracks
+    frames = int(video["nb_read_frames"])
+    if ((video["width"], video["height"], video["pix_fmt"]) != (160, 90, "yuv420p")
+            or Fraction(video["avg_frame_rate"]) != 20
+            or Fraction(video["start_time"]) != 0 or Fraction(video["duration"]) != duration
+            or frames != duration * 20):
+        raise ValueError("Unexpected observed video fixture")
+    if (audio["sample_rate"], audio["channels"]) != ("44100", 1):
+        raise ValueError("Unexpected observed AAC fixture")
+    if Fraction(audio["start_time"]) != 0 or Fraction(audio["duration"]) != duration:
+        raise ValueError("Unexpected observed AAC duration")
+    pcm = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-xerror",
+                          "-i", str(output), "-map", "0:a:0", "-t", "1",
+                          "-ac", "1", "-ar", "48000", "-f", "s16le", "pipe:1"],
+                         check=True, stdin=subprocess.DEVNULL, capture_output=True,
+                         timeout=10).stdout
+    check_tone(pcm, 440)
+    return frames
 
 
 class FixtureWorker:
@@ -98,21 +155,10 @@ class FixtureWorker:
         """Lee solo registros completos y nunca equipara progreso con ready."""
         if self.settled or self.child.poll() is not None:
             return None
-        try:
-            with self.progress_path.open("rb") as stream:
-                sample = stream.read(MAX_PROGRESS_BYTES + 1)
-        except FileNotFoundError:
-            return None
-        if len(sample) > MAX_PROGRESS_BYTES:
-            return None
-        ends = list(PROGRESS_END.finditer(sample))
-        if not ends:
-            return None
-        start = ends[-2].end() if len(ends) > 1 else 0
-        timestamp = OUTPUT_TIME.search(sample[start:ends[-1].start()])
+        timestamp = latest_progress_time(self.progress_path)
         if timestamp is None:
             return None
-        percentage = min(99, int(timestamp[1]) * 100 // (self.duration * 1_000_000))
+        percentage = min(99, timestamp * 100 // (self.duration * 1_000_000))
         if percentage <= self.last_progress:
             return None
         self.last_progress = percentage
@@ -144,15 +190,12 @@ class FixtureWorker:
         try:
             if self.child.wait(timeout=timeout):
                 raise ValueError("FFmpeg did not complete")
-            tracks = read_streams("ffprobe", self.output)
-            if [(t["codec_type"], t["codec_name"]) for t in tracks] != [
-                    ("video", "h264"), ("audio", "aac")]:
-                raise ValueError("Unexpected observed output tracks")
+            frames = validate_fixture_output(self.output, self.duration)
             receipt = accepted_result(self.request, dict(
                 {key: value for key, value in self.request.items() if key != "fixture_id"}, state="ready", artifact_sha256=sha256_file(self.output),
-                decoded_video_frames=int(tracks[0]["nb_read_frames"]), runtime="linux-host",
+                decoded_video_frames=frames, runtime="linux-host",
             ))
-        except (subprocess.SubprocessError, ValueError, KeyError):
+        except (subprocess.SubprocessError, OSError, ValueError, KeyError, TypeError, ZeroDivisionError):
             self.stop()
             return self.event("failed")
         return self.event("ready", receipt=receipt)

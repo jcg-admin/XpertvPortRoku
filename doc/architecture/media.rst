@@ -605,3 +605,33 @@ aceleración efectiva, ARM físico y Roku siguen NOT_RUN. No se
 alteró el aislamiento de Roku ni se procesó contenido protegido.
 Los resultados están en research/media/evidence/ y su alcance es
 independiente del producto y de LAB.
+
+Telemetría de duración extendida y verificación del resultado
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+En el ejecutor de fixtures de Linux, la lectura inicial de progreso
+dejaba de notificar por completo al superar 64 KiB acumulados de
+registros FFmpeg. La lectura ahora toma sólo una cola acotada de
+64 KiB, exige dos terminaciones cuando el comienzo pudo quedar
+cortado, utiliza un registro terminado y rechaza relojes duplicados
+o ambiguos. No adopta archivos indirectos ni especiales. El adaptador
+conserva la propiedad del trabajo y el progreso monótono, sin
+convertirlo en confirmación de resultado.
+
+Un recibo listo requiere observar los 20 cuadros por segundo,
+dimensiones 160x90, AVC de ocho bits y duración esperada del fixture,
+junto con una pista AAC mono a 44100 Hz de la duración correspondiente
+y un tono de 440 Hz comprobado en PCM decodificado. Los casos negativos
+con archivos AVC/AAC realmente decodificables pero de otras dimensiones,
+duración o tono ya no se anuncian listos. El rechazo retira los
+recursos del proceso propio como antes; no adopta un archivo simbólico
+como resultado. Estas comprobaciones verifican un fixture local
+específico, no autenticación de un productor externo ni recepción
+de multimedia del proveedor.
+
+Con un origen sintético de 120 segundos, FFmpeg produjo 241061 bytes
+de registros de progreso. El lector de cola de 65536 bytes recuperó
+el último registro continuo a 119816667 microsegundos, sin leer
+el archivo completo. Este ensayo no modifica los tiempos de Roku,
+no mide red, aceleración o rendimiento físico, y mantiene separado
+el contrato de reproducción del proceso experimental de laboratorio.
