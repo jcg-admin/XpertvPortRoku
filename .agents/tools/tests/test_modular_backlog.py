@@ -1,5 +1,7 @@
 """Comprueba límites, autoridades y proyección del backlog modular."""
 
+from collections import Counter
+from copy import deepcopy
 import json
 from pathlib import Path
 import sys
@@ -24,19 +26,41 @@ class ModularBacklogTest(unittest.TestCase):
     def rows(self):
         return modular.validated_rows(self.plan, PBIS, TASKS)
 
+    def assert_projection_matches(self, rows):
+        expected = Counter((item["key"], item["product"], item["kind"],
+                            item["group"], item["state"])
+                           for item in self.plan["items"])
+        actual = Counter((row[0], row[1], row[16], row[17], row[7]) for row in rows)
+        self.assertEqual(actual, expected)
+        self.assertEqual(len({row[0] for row in rows}), len(rows))
+        self.assertEqual({row[16] for row in rows}, {"workstream", "increment"})
+        self.assertEqual({row[1] for row in rows}, {"roku", "desktop"})
+
     def test_separate_modular_population_and_archived_scope(self):
         rows = self.rows()
-        self.assertEqual(sum(row[16] == "workstream" for row in rows), 8)
-        self.assertEqual(sum(row[16] == "increment" for row in rows), 30)
-        self.assertEqual(len({row[0] for row in rows}), 38)
-        self.assertEqual({row[1] for row in rows}, {"roku", "desktop"})
+        self.assert_projection_matches(rows)
         archived = {row[0] for row in rows if row[7] == "archived" and row[16] == "increment"}
         self.assertEqual(archived, {"installer-package-authority", "installer-retirement-state"})
-        self.assertEqual(sum(row[16] == "increment" and row[7] != "archived" for row in rows), 28)
         for item in self.plan["items"]:
             if item["key"] in archived:
                 self.assertTrue(all((ROOT / evidence).is_file() for evidence in item["evidence"]))
         self.assertEqual({row[13] for row in rows}, {"not_granted"})
+
+    def test_accepts_new_tracked_increment_without_count_edits(self):
+        source = next(item for item in self.plan["items"]
+                      if item["kind"] == "increment" and item["state"] == "queued")
+        new_item = deepcopy(source)
+        new_item["key"] = "verify-canonical-projection"
+        self.plan["items"].append(new_item)
+        self.assert_projection_matches(self.rows())
+
+    def test_projection_rejects_lost_duplicated_or_misclassified_row(self):
+        rows = self.rows()
+        misclassified = list(rows[0])
+        misclassified[16] = "increment" if rows[0][16] == "workstream" else "workstream"
+        for projection in (rows[1:], rows + rows[:1], [misclassified, *rows[1:]]):
+            with self.subTest(rows=len(projection)), self.assertRaises(AssertionError):
+                self.assert_projection_matches(projection)
 
     def test_rejects_reported_progress_without_evidence(self):
         self.plan["items"][0]["evidence"] = []
