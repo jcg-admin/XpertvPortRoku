@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import {runDirectedBrs} from "./directed_brs.mjs";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 
 const [source, brs, phase = "green"] = process.argv.slice(2);
 assert.ok(source && brs && ["red", "green"].includes(phase));
@@ -19,7 +19,7 @@ const dir = mkdtempSync(join(tmpdir(), "xpr-live-item-observers-"));
 try {
   const program = join(dir, "probe.brs");
   writeFileSync(program, parts.join("\n"));
-  const result = spawnSync(resolve(brs), ["-r", dir, program], {encoding: "utf8", timeout: 15000});
+  const result = runDirectedBrs(brs, ["-r", dir, program], {encoding: "utf8", timeout: 15000});
   assert.ifError(result.error);
   assert.equal(result.stderr, "");
   assert.equal(result.status, 0);
