@@ -265,10 +265,18 @@ solicitado expresa un contrato; no implica un motor implementado.
 El proceso de datos quedaría separado del cliente: un ejecutor dado
 de alta de forma autorizada resuelve fixtures y produce medios; un
 observador mide los bytes; un adaptador de UI recibe sólo el resultado
-admitido, sin poder lanzar el proceso. Todavía no existe transporte,
-ejecutor de trabajos ni adaptador SceneGraph en este prototipo. En
-particular no se incorporó una dependencia de servicio al Modelo B
-ni se presume acceso a un motor en el Roku.
+admitido, sin poder lanzar el proceso. El adaptador experimental
+``research/media/scenegraph/EngineLifecycle.brs`` modela esa última
+frontera con dobles: acepta un identificador lógico de trabajo ya
+validado, asigna una generación por intento y devuelve intenciones de
+inicio, cancelación y liberación. Sólo el intento vigente puede actualizar
+el progreso o terminar el trabajo. La recuperación emite liberación del
+intento anterior antes de solicitar otro inicio. El receptor deberá
+confirmar el cierre real antes de reutilizar recursos; el orden de
+intenciones por sí solo no lo garantiza. El estado listo sólo debe
+invocarse tras la validación independiente del resultado. No existe un
+transporte ni un ejecutor conectados a este adaptador, y el Modelo B no
+adquirió dependencia de un servicio.
 
 El control freestanding de ``arm_linux_smoke.sh`` compila C para
 ``arm-linux-gnueabihf`` y ``aarch64-linux-gnu``, verifica el campo
@@ -315,3 +323,44 @@ incluyen lanzamiento y emulación y no predicen tiempo real en un
 dispositivo. Son resultados distintos al control Linux x86_64 de
 720p, que no se repitió. Sin binarios redistribuidos, encoder de
 hardware, prueba física, audio, subtítulos o integración del canal.
+
+
+Evidencia del siguiente incremento experimental
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Para un Linux ARM genérico, la receta registra arquitectura y clase ELF,
+cargador Debian, tamaño, huella y dependencias declaradas para cada
+binario. Un banner de versión sólo cuenta si QEMU termina con código cero.
+En ARM32 exige además EABI v5 con punto flotante por hardware. Que libx264
+se enlace estáticamente no implica un ejecutable estático: el perfil
+dinámico exige el cargador y puede declarar libc y libm. Estas son
+características del Linux invitado, no del ABI de Roku OS.
+
+El manual de `V4L2 Mem2Mem <https://docs.kernel.org/userspace-api/media/v4l/dev-mem2mem.html>`_
+describe una interfaz Linux que puede acelerar codificación o
+decodificación donde exista un controlador compatible. Ver un backend
+en la lista de FFmpeg no demuestra acceso, formatos soportados ni
+rendimiento. La referencia local ``dev-doc-v2.0`` documenta
+``CanDecodeVideo()`` y ``CanDecodeAudio()`` para reproducción y
+``ComponentLibrary`` para componentes SceneGraph, no como interfaz
+para codificar o ejecutar un binario. Se cotejó con el
+`contrato público ifDeviceInfo <https://developer.roku.com/dev/docs/ifdeviceinfo>`_.
+El ensayo de hardware requiere equipo Linux compatible; la ejecución
+Roku requiere una interfaz soportada por el fabricante para el modelo
+y firmware exactos. Son requisitos independientes.
+
+Los arneses difieren en alcance:
+
+* ``run_synthetic_media_matrix.py`` genera medios para FFmpeg del
+  anfitrión Linux y conserva mediciones de software. La continuidad de
+  segmentos se verifica sobre los tiempos y cuadros del video que el
+  lector restituyó después del remux, no sobre la reproducción de un
+  cliente de streaming ni sobre la continuidad de sus pistas.
+* ``run_arm_linux_ffmpeg_fixture.py --preset sustained`` mide una carga
+  visual de 60 segundos en QEMU usuario. Los tiempos, CPU y RSS
+  corresponden al proceso emulado en el anfitrión. El oráculo del
+  anfitrión vuelve a decodificar el video. El perfil no incluye audio
+  ni subtítulos. No permite extrapolar al ARM físico ni a Roku.
+* ``scenegraph/run_lifecycle.sh`` verifica con BrightScript las
+  transiciones de propiedad, cancelación, recuperación y avisos tardíos.
+  No inicia un proceso ni conecta su resultado al nodo ``Video``.
