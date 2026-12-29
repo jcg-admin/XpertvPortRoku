@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {dirname, join, resolve} from "node:path";
 
 const [interpreter, file, phase] = process.argv.slice(2);
-assert.ok(["red", "green", "characterize", "reopened", "layers-red", "layers-green"].includes(phase));
+assert.ok(["red", "green", "characterize", "reopened", "layers-red", "layers-green", "refresh"].includes(phase));
 const code = readFileSync(file, "utf8");
 const bodies = [code.match(/^sub OnSettingsShown\([^(\r\n]*\)[\s\S]*?^end sub/m)?.[0]];
 if (code.includes("sub ShowConnectionSnapshot(")) {
@@ -21,6 +21,9 @@ if (code.includes("BuildSettingsCodecGuidance(")) {
 if (code.includes("BuildSettingsConnectionPresentation(")) {
   bodies.push(readFileSync(join(dirname(file), "../source/SettingsConnectionPresentation.brs"), "utf8"));
 }
+if (phase === "refresh") {
+  bodies.push(code.match(/^sub ActivateSetting\(\)[\s\S]*?^end sub/m)?.[0]);
+}
 assert.ok(bodies.every(Boolean));
 const root = mkdtempSync(join(tmpdir(), "xpr-settings-connection-"));
 try {
@@ -30,7 +33,7 @@ try {
     ...bodies.map((body) => body.replaceAll('CreateObject("roDeviceInfo")', "FixtureNetwork()")),
     ...["SettingsConnectionTests.brs", "check_value.brs"].map((path) =>
       readFileSync(new URL("../../../tests/roku/" + path, import.meta.url), "utf8")
-        .replace("m.failures = 0", "m.failures = 0\n    m.checkSamples = " + (["characterize", "reopened"].includes(phase)) + "\n    m.checkReopen = " + (phase === "reopened") + "\n    m.checkLayerSeparation = " + phase.startsWith("layers-"))),
+        .replace("m.failures = 0", "m.failures = 0\n    m.checkSamples = " + (["characterize", "reopened"].includes(phase)) + "\n    m.checkReopen = " + (phase === "reopened") + "\n    m.checkLayerSeparation = " + phase.startsWith("layers-") + "\n    m.checkRefresh = " + (phase === "refresh"))),
   ].join("\n"));
   if (phase === "reopened") {
     assert.match(bodies[0], /ShowConnectionSnapshot\(CreateObject\("roDeviceInfo"\)\)/);
@@ -48,7 +51,7 @@ try {
     assert.deepEqual(outcomes, [...Array(5).fill("PASS"), ...observed]);
     assert.match(result.stdout, phase === "layers-red" ? /FAILURES= 3\s*$/ : /FAILURES= 0\s*$/);
   } else {
-    assert.deepEqual(outcomes, Array(phase === "reopened" ? 12 : phase === "characterize" ? 7 : 5).fill(phase === "red" ? "FAIL" : "PASS"));
+    assert.deepEqual(outcomes, Array(phase === "refresh" ? 10 : phase === "reopened" ? 12 : phase === "characterize" ? 7 : 5).fill(phase === "red" ? "FAIL" : "PASS"));
   }
 } finally {
   rmSync(root, {recursive: true, force: true});
