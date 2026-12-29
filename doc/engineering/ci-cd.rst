@@ -159,6 +159,17 @@ o despliegues. El plan stable se ejecuta sólo para una revisión
 autorizada en main.
 Un plan generado por CI no crea una release ni concede permisos.
 
+Para cotejar el plan canary conservado antes de proponer stable,
+usa un checkout limpio en el commit canary exacto. Pasa el JSON
+observado, fuera del checkout, y el SHA completo::
+
+   sh build/ci/release.sh check-promotion "$candidate" "$canary_plan"
+
+El control regenera el plan canary, coteja el árbol, versión y
+huellas de manifiestos, y devuelve el plan stable propuesto y el
+SHA-256 del reporte observado. Es una comprobación local, no
+adjudica QA ni crea una etiqueta, release o artefacto.
+
 QA debe comprobar el artefacto específico de app/lib, el contrato de
 biblioteca embebida y sus huellas, primero en la ejecución privada
 adjudicada y después en el dispositivo autorizado. Sólo un canary
