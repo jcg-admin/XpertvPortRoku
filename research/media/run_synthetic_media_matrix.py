@@ -78,6 +78,30 @@ def invoke(executable, *args):
                           stdin=subprocess.DEVNULL, timeout=240).stdout
 
 
+def check_av_bounds(source_offsets, output_offsets):
+    """Compara extremos relativos, no sincronía de muestras individuales."""
+    # 25 ms admite un cuadro AAC de 1024 muestras a 48 kHz y redondeo.
+    if any(abs(actual - expected) > Fraction(25, 1000)
+           for expected, actual in zip(source_offsets, output_offsets, strict=True)):
+        raise ValueError("Observed A/V timestamp boundary drift")
+
+
+def av_offsets(ffprobe, path, streams, video_start, video_end):
+    offsets = []
+    for index, track in enumerate(track for track in streams if track["codec_type"] == "audio"):
+        frames = json.loads(invoke(ffprobe, "-v", "error", "-select_streams", f"a:{index}",
+                                   "-show_frames", "-show_entries",
+                                   "frame=best_effort_timestamp_time,nb_samples", "-of", "json", path))["frames"]
+        rate = int(track["sample_rate"])
+        starts = [Fraction(frame["best_effort_timestamp_time"]) for frame in frames]
+        if not starts or rate != 48000:
+            raise ValueError("Expected decoded 48 kHz audio frames")
+        ends = [start + Fraction(int(frame["nb_samples"]), rate)
+                for start, frame in zip(starts, frames, strict=True)]
+        offsets.append((min(starts) - video_start, max(ends) - video_end))
+    return offsets
+
+
 def conversion(ffmpeg, ffprobe, case, seconds, work):
     width, height, fps, pixel = case
     source, output = work / "source.mkv", work / "output.mkv"
@@ -122,12 +146,17 @@ def conversion(ffmpeg, ffprobe, case, seconds, work):
     rss = re.search(r"maxrss=(\d+)\s*(?:KiB|kB)", report)
     if not usage or not rss:
         raise ValueError("FFmpeg did not report conversion CPU and peak RSS")
-    for path in (source, output):
+    observed_offsets = []
+    for path, inventory in ((source, streams), (output, converted)):
         result = json.loads(invoke(ffprobe, "-v", "error", "-select_streams", "v:0",
                                    "-show_frames", "-show_entries",
                                    "frame=best_effort_timestamp_time", "-of", "json", path))
-        check_timeline([frame["best_effort_timestamp_time"] for frame in result["frames"]],
-                       fps, fps * seconds)
+        stamps = [frame["best_effort_timestamp_time"] for frame in result["frames"]]
+        check_timeline(stamps, fps, fps * seconds)
+        observed_offsets.append(av_offsets(ffprobe, path, inventory, Fraction(stamps[0]),
+                                           Fraction(stamps[-1]) + Fraction(1, fps)))
+    for source_bounds, output_bounds in zip(*observed_offsets, strict=True):
+        check_av_bounds(source_bounds, output_bounds)
     invoke(ffmpeg, *common, "-threads", "2", "-i", output, "-map", "0:v", "-map",
            "0:a", "-f", "null", "-")
     segments = 0
@@ -164,7 +193,8 @@ def conversion(ffmpeg, ffprobe, case, seconds, work):
                 ts_video_continuity="PASS" if segments else "NOT_RUN", ts_segments=segments, ts_missing_segment="REJECTED" if segments else "NOT_RUN",
                 ts_path="HEVC_TO_AVC_SEGMENT_MUX" if segments else "NOT_RUN", av_decode="PASS",
                 decoded_video_pts="PASS", output_video_geometry="PASS",
-                muxed_tracks="PASS", decoded_audio_tones="PASS")
+                muxed_tracks="PASS", decoded_audio_tones="PASS", av_boundary_preservation="PASS",
+                av_boundary_tolerance_ms=25)
 
 
 def main():
