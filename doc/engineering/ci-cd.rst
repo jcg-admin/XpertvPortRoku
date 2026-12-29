@@ -318,8 +318,10 @@ la biblioteca observada en la URI local.
 El informe no adjudica la autorización efectiva de Dirección ni
 construye, instala o publica un paquete. El escritor exterior
 requiere un paso separado de autorización y, cuando aplique, un
-entorno de ejecución supervisado y aprobado. La aplicación de
-reglas adicionales de representación canónica sigue pendiente.
+entorno de ejecución supervisado y aprobado. El cotejo canónico
+contrasta los registros ZIP y rechaza discrepancias aun cuando
+coincidan el contenido y el CRC; no acredita que el ZIP provenga
+de una ejecución autorizada, no ejecuta el paquete y no lo firma.
 
 Referencia Playlet 0.48.11
 -------------------------
